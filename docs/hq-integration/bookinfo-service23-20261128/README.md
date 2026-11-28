@@ -1,0 +1,7 @@
+# Original Book Info Service23 qualification
+
+The original 23 source-control cases and both exact one-case omission controls executed once on current integration f6156008 and passed. The actual process exited zero only after final resource and deadline gates. The definitive FINAL_ACCEPTANCE pins the provisional RESULT and raw manifest; RESULT alone is not acceptance.
+
+The archive preserves all236 original raw members, the definitive receipt and manifest, complete source continuation, original failed authoring/staging/finalizer harness evidence, four real finalizer outcomes, their explicit qualification, and the independent source review. The first finalizer harness exited1 because an exclusive-create filesystem error was incorrectly expected to be IsADirectoryError; actual FileExistsError errno17 was retained and independently qualified without rerunning healthy controls.
+
+Source under test is the unchanged whole NativeBookInfoIntentService b04198dd plus its explicit original identifier/completion boundary, linked to exact original Core31/UI13 and private LibraryHost43 products. Current integration Host45 additionally includes two AnnotationEditor and two Inspector files; this source membership distinction is preserved and no rebuilt-module equivalence is claimed. The canonical integration remained atf6156008. No native UI, full app, ABI, SDK, physical device or release acceptance is supplied.

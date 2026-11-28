@@ -1,0 +1,22 @@
+{
+  "candidateStatus": "SOURCE_CONTROLS_PASSED_PENDING_TERMINAL_ACCEPTANCE",
+  "evidence": {
+    "RAW_MANIFEST.json": {
+      "bytes": 34503,
+      "path": "/home/ubuntu/otzaria-wave3-bookinfo-service-controls-20261127/attempt-1/RAW_MANIFEST.json",
+      "sha256": "24cf5cb122ed69e15927a6d0a2e0811c40ffe0b340db83149ca66915c702ff6a"
+    },
+    "RESULT.json": {
+      "bytes": 248624,
+      "path": "/home/ubuntu/otzaria-wave3-bookinfo-service-controls-20261127/attempt-1/RESULT.json",
+      "sha256": "ed45fa63ff169dc891fa864473e2c39c1bb971a69651d7b4243da64712d6c81c"
+    }
+  },
+  "fullAppAccepted": false,
+  "nativeRuns": 0,
+  "requiresZeroProcessExitAfterPostwriteGate": true,
+  "schema": "otzaria.service23.final-acceptance/1",
+  "source": "f6156008f1095986fefe3b619dd5936df0d72aa5",
+  "status": "PASS_SOURCE_ONLY",
+  "terminalReserveBytes": 2097152
+}
