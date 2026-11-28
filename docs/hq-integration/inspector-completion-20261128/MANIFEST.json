@@ -1,0 +1,264 @@
+{
+  "excludes": [
+    "MANIFEST.json",
+    "RESULT.json"
+  ],
+  "files": [
+    {
+      "bytes": 76326,
+      "path": "EVIDENCE_JOIN.json",
+      "sha256": "af7337a9e87961a2de95167a1086ba6a519fd9955cd472ed39c26ff02dd69296"
+    },
+    {
+      "bytes": 139377,
+      "path": "INTEGRATION.patch",
+      "sha256": "d6ef9f2260bf79fb4545284395003c675cb036e63e5c5edd2e42ffd65d92986c"
+    },
+    {
+      "bytes": 1790,
+      "path": "README.md",
+      "sha256": "7a699b36e7255fdfea8fc8ef0504e33946b4e4902df1833c6d08af9791307c00"
+    },
+    {
+      "bytes": 6351,
+      "path": "SOURCE_JOIN.json",
+      "sha256": "7757bab064f416a6b7029c652ced5774b5c5cc0efa013fb421a28c01e82c4cf0"
+    },
+    {
+      "bytes": 650458,
+      "path": "candidate/Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d"
+    },
+    {
+      "bytes": 5988,
+      "path": "candidate/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+    },
+    {
+      "bytes": 66811,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+      "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+    },
+    {
+      "bytes": 294348,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "sha256": "e66db7b4b79d00b248787fe69f391f9ae673c61e927e50115d059c01182f41f6"
+    },
+    {
+      "bytes": 30011,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "sha256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada"
+    },
+    {
+      "bytes": 216910,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "871bf07150b5e6039734e59b9d27f632aa5213e572999a32f02e0b3b1fba517a"
+    },
+    {
+      "bytes": 13040,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+    },
+    {
+      "bytes": 3155,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+    },
+    {
+      "bytes": 48720,
+      "path": "candidate/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36"
+    },
+    {
+      "bytes": 49469,
+      "path": "candidate/Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad"
+    },
+    {
+      "bytes": 23189,
+      "path": "candidate/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f"
+    },
+    {
+      "bytes": 1481220,
+      "path": "evidence/book26/RAW.zip",
+      "sha256": "e4099a71adb47ba97805e84bfd2e7c07c45da61a82d4e546d7edb1cf682af012"
+    },
+    {
+      "bytes": 38752,
+      "path": "evidence/book26/RAW_MANIFEST.json",
+      "sha256": "fa30289618e2daecd6ea08c47e56615295f814e523b428c6722064821338a104"
+    },
+    {
+      "bytes": 223883,
+      "path": "evidence/book26/RESULT.json",
+      "sha256": "4385b24b264bb85bbf8d9dd8410098fb6b9ccc7ded6d3a08c25051b2bc95c434"
+    },
+    {
+      "bytes": 4400918,
+      "path": "evidence/host45/HOST45_RAW.zip",
+      "sha256": "d3a7a5b3138295ff842fbd8c32ea4b48b1375c32dae5297dca48b3a49eeaf4db"
+    },
+    {
+      "bytes": 756,
+      "path": "evidence/host45/ORACLE_READBACK.json",
+      "sha256": "ea5910b0fbee8e2c88baf9b4b60710135f49ab23104fbd779ad60d9c16218a9a"
+    },
+    {
+      "bytes": 67618,
+      "path": "evidence/host45/PRESERVATION_MANIFEST.json",
+      "sha256": "aa24b9251ce5352bfd25f188190716a06d7b4fa6086cd776006c7776c1491cda"
+    },
+    {
+      "bytes": 981110,
+      "path": "evidence/inspector19/RAW.zip",
+      "sha256": "2db792dfa137f089018d0a6327ee797ce75d3fa0ca976eaac0fda66c5dbfb5fc"
+    },
+    {
+      "bytes": 7753,
+      "path": "evidence/inspector19/RAW_MANIFEST.json",
+      "sha256": "532ab0cdb5689262dcde144e540fb8d1618e221918911a5f12f0330024f7291e"
+    },
+    {
+      "bytes": 38050,
+      "path": "evidence/inspector19/RESULT.json",
+      "sha256": "ba2badf63126d85d975537e67d9c7861ff95a264f098c9f56b46c3443b1af0fb"
+    },
+    {
+      "bytes": 1807,
+      "path": "evidence/kit414/debug/ADMISSION.json",
+      "sha256": "19e759b0e55b23c6e7e504c44a697893e180e0b82f22f223a0d9d218940c1e89"
+    },
+    {
+      "bytes": 601,
+      "path": "evidence/kit414/debug/DISPATCH_RESULT.json",
+      "sha256": "a8f6e4ef1609e3c88bd9b3280950be7600676c2661a74cc69cef3f36960ca643"
+    },
+    {
+      "bytes": 1061,
+      "path": "evidence/kit414/debug/MAC_SOURCE_READBACK.json",
+      "sha256": "5cb57d274d3fa4ac5d93eaac87e4b844dc611b8a48d20e0df17af2502b21f980"
+    },
+    {
+      "bytes": 27398,
+      "path": "evidence/kit414/debug/SOURCE_TRANSFER_RESULT.json",
+      "sha256": "ef3917db03883af61823f17bc94748e79229510e2305970862a562574ab53c3c"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/kit414/debug/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 23010,
+      "path": "evidence/kit414/debug/compile.stdout",
+      "sha256": "9ec0d12b1b5eba674d586d4c322ed8767945fad70372bfd28dc17c0f2a41255f"
+    },
+    {
+      "bytes": 2020,
+      "path": "evidence/kit414/release/ADMISSION.json",
+      "sha256": "5fd313549e72d10c2fd119a2f85d48742a10bcdacc5337d00936e7a4d4e2c07a"
+    },
+    {
+      "bytes": 605,
+      "path": "evidence/kit414/release/DISPATCH_RESULT.json",
+      "sha256": "5d6d34a64367a166682611188d2b497828c1f48b534048758885393f12643d97"
+    },
+    {
+      "bytes": 1158,
+      "path": "evidence/kit414/release/MAC_SOURCE_READBACK.json",
+      "sha256": "76a8ecf32ba7927990fbcfb3f84aa6c61f67597b1dc0a6705961c0438b429a13"
+    },
+    {
+      "bytes": 27398,
+      "path": "evidence/kit414/release/SOURCE_TRANSFER_RESULT.json",
+      "sha256": "ef3917db03883af61823f17bc94748e79229510e2305970862a562574ab53c3c"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/kit414/release/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 23094,
+      "path": "evidence/kit414/release/compile.stdout",
+      "sha256": "f015a4c2477d13c4499148f56e828a670ad5e8439cd6104dd4d5baa03db0854b"
+    },
+    {
+      "bytes": 13955,
+      "path": "provenance/completion-repair/CONTROL_PLAN.json",
+      "sha256": "70d8aed5722e67cd0bee5c6833b3431529dddcbf02fc5e00b0ef0ca871aa249b"
+    },
+    {
+      "bytes": 13200,
+      "path": "provenance/completion-repair/EXACT_EDITS.json",
+      "sha256": "34c29e29495010a76dc462dbdaa82ac774168b3d8176a032d6f08450f033f877"
+    },
+    {
+      "bytes": 1323,
+      "path": "provenance/completion-repair/FINAL_SOURCE_JOIN.json",
+      "sha256": "ae5dd236c0c3005045c9a24799de31b4ad5b3104001b85c77519b99ccfb3e1ee"
+    },
+    {
+      "bytes": 7385,
+      "path": "provenance/completion-repair/README.md",
+      "sha256": "26c2dfcc862ecfa78efb00d6eeca6672d44800b091fcba96414a92561a00b32b"
+    },
+    {
+      "bytes": 5756,
+      "path": "provenance/completion-repair/SOURCE_MANIFEST.json",
+      "sha256": "33194a2e016525d85fd4911cb92460e4b36acfdc361c91c64df5313d2440460d"
+    },
+    {
+      "bytes": 263872,
+      "path": "provenance/completion-repair/SOURCE_RAW.zip",
+      "sha256": "8a89e57b1d9882ad580156650baf14ff48b7e1d22128f0efac751dbce9a57d46"
+    },
+    {
+      "bytes": 3676,
+      "path": "provenance/original-intake/ANNOTATION_CONTEXT_ADAPTATIONS.json",
+      "sha256": "88308780417c02605593900bf7c535dce11ba959392ab8b8d8b918ad720e73cd"
+    },
+    {
+      "bytes": 52352,
+      "path": "provenance/original-intake/CURRENT_ANNOTATION_COMPATIBILITY.json",
+      "sha256": "2b54f8cdce154bfe48fdbc3ea6e11b9fcedbbe43fea36d923a9bfeb466f25ab4"
+    },
+    {
+      "bytes": 3622,
+      "path": "provenance/original-intake/EVIDENCE_REUSE.json",
+      "sha256": "b27d5c1d26d2989fd8f21fda4943063e77d06341c1ec15040d13eee1184ed502"
+    },
+    {
+      "bytes": 62931,
+      "path": "provenance/original-intake/EXACT_PRODUCT_EDITS.json",
+      "sha256": "179d14fcf0c841d95458f02a99e69597bca2258d03e1673b065373c3165547c2"
+    },
+    {
+      "bytes": 30619,
+      "path": "provenance/original-intake/EXACT_SHARED_EDITS.json",
+      "sha256": "974c0bfbb0d703b0fbee0ad1abe5a6fa1adb408b24c7e27570d0497a50aa48c5"
+    },
+    {
+      "bytes": 5378,
+      "path": "provenance/original-intake/PACKAGE_MEMBERSHIP.json",
+      "sha256": "10eeeda2327f7bb1837be3631ec1ce48b3767bbbfa65ce5c3ab7dc4fae976b9c"
+    },
+    {
+      "bytes": 8014,
+      "path": "provenance/original-intake/PRODUCT_INPUTS.json",
+      "sha256": "f2a83760c9752ab720228da30ac6a87bb28c5a5d0ed9c79589e43b21bb79fe0d"
+    },
+    {
+      "bytes": 16381,
+      "path": "provenance/original-intake/PROTECTED_METHOD_JOINS.json",
+      "sha256": "0dd7644cad72be6965032b7923a7c5943e28c4e4aa1f8e05fa115a66172741a3"
+    },
+    {
+      "bytes": 6524,
+      "path": "provenance/original-intake/SOURCE_MANIFEST.json",
+      "sha256": "8700775cdc1e26e23e36427df8fc449eb7f633b4c649415df4d3595cb2014223"
+    }
+  ],
+  "schema": "otzaria.inspector-integration-proposal-manifest/1"
+}

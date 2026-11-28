@@ -1,0 +1,1193 @@
+{
+  "allCurrentAnnotationOpeningLinesAndOrderPreserved": true,
+  "annotationNamedMembers": 22,
+  "annotationNamedWholeBodiesUnchanged": 21,
+  "baseCommit": "d62b1a24bd7a93f4cfce6dfa487966a0ace41c1d",
+  "changedSharedMethodsAreExplicitlyNotCalledByteUnchanged": true,
+  "declaredPublicationDeferAdditionOnly": true,
+  "input": {
+    "bytes": 170331,
+    "path": "/home/ubuntu/otzaria-wave3-primary-shared-current-composition-plan-20261128/ANNOTATION_PRESERVATION.json",
+    "sha256": "baff48cc867d657c27a3d2453c7ae24dc244b336aaf9cabf485d06bc863fad29"
+  },
+  "openingLineSequences": [
+    {
+      "allOriginalLinesAndOrderRetained": true,
+      "lineCount": 41,
+      "normalizedCandidateSequenceSHA256": "44a3b9503c6aba0c7fdcea14cc5424c6743243e80cbace0a51a0935d27b7e3be",
+      "onlyNormalizations": [
+        "append inspectorSelection retirement to the exact Search defer",
+        "append inspectorSelection to the exact bounded-parent predicate"
+      ],
+      "originalSequenceSHA256": "44a3b9503c6aba0c7fdcea14cc5424c6743243e80cbace0a51a0935d27b7e3be",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "allOriginalLinesAndOrderRetained": true,
+      "lineCount": 5,
+      "normalizedCandidateSequenceSHA256": "fc9b43687024c4ed9afb278b7932f63e0c12f2a011020fea039aa6fac593fc5c",
+      "onlyNormalizations": [
+        "append inspectorSelection retirement to the exact Search defer",
+        "append inspectorSelection to the exact bounded-parent predicate"
+      ],
+      "originalSequenceSHA256": "fc9b43687024c4ed9afb278b7932f63e0c12f2a011020fea039aa6fac593fc5c",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "allOriginalLinesAndOrderRetained": true,
+      "lineCount": 4,
+      "normalizedCandidateSequenceSHA256": "b8a00b8941d1f4ed2f1c0ff54bd1fccb3b76637ebae0cc0021dc24023b360750",
+      "onlyNormalizations": [
+        "append inspectorSelection retirement to the exact Search defer",
+        "append inspectorSelection to the exact bounded-parent predicate"
+      ],
+      "originalSequenceSHA256": "b8a00b8941d1f4ed2f1c0ff54bd1fccb3b76637ebae0cc0021dc24023b360750",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+    },
+    {
+      "allOriginalLinesAndOrderRetained": true,
+      "lineCount": 0,
+      "normalizedCandidateSequenceSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "onlyNormalizations": [
+        "append inspectorSelection retirement to the exact Search defer",
+        "append inspectorSelection to the exact bounded-parent predicate"
+      ],
+      "originalSequenceSHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
+    }
+  ],
+  "schema": "otzaria.inspector-only-annotation-source-compatibility/1",
+  "scope": "Source byte preservation; no execution, semantic equivalence or native claim",
+  "wholeMembers": [
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 9004,
+      "baseByteStart": 5776,
+      "before": {
+        "bytes": 3228,
+        "sha256": "c97addcc8bb10d2f3595ca66ae7fbe1cb00003594d294a93cfe3bea9c7de0dcd"
+      },
+      "candidateByteStart": 5776,
+      "declaration": "    init(bindings: MaktabahNativeSceneBindings,\n         workspace: MaktabahNativeWorkspacePresentationBinding,\n         originalWindow: MaktabahNativeWindowObservation? = nil,\n         windowPublication: NativeComponentSourcePublication? = nil,\n         annotationPublication: NativeComponentSourcePublication,\n         retainAnnotationObservation: @MainActor () throws -> (@MainActor () throws -> Void),\n         readForeignPresentations: @MainActor () -> Void) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "initializer",
+      "name": "init",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 10359,
+      "baseByteStart": 9005,
+      "before": {
+        "bytes": 1354,
+        "sha256": "6eef880bc26f4bd9c0f861b97e69c2b7e7c11b6713b6a3ffe2ad85129e4ed350"
+      },
+      "candidateByteStart": 9005,
+      "declaration": "    func validate(_ bindings: MaktabahNativeSceneBindings,\n                  workspace: MaktabahNativeWorkspacePresentationBinding?) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "validate",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 19877,
+      "baseByteStart": 16271,
+      "before": {
+        "bytes": 3606,
+        "sha256": "ee57ab9b4d8caf9020f57ce7a6c03303374a3449a6bd4ecbad5bbabaa64aebff"
+      },
+      "candidateByteStart": 16495,
+      "declaration": "    func retainParentSource(destination: UIDestinationID, requestID: UUID) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainParentSource",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 22608,
+      "baseByteStart": 19877,
+      "before": {
+        "bytes": 2731,
+        "sha256": "4a0e5918e2cb82bb47f9fe5d96d4803d5250ebb8724c41d2d13057009168d03d"
+      },
+      "declaration": "    func validateParentSource(destination: UIDestinationID, requestID: UUID) throws ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "validateParentSource",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 23711,
+      "baseByteStart": 22608,
+      "before": {
+        "bytes": 1103,
+        "sha256": "773e7ce256bc942a2720aff66bbd1207411577aa31c95aec054ccfc1284c82c0"
+      },
+      "candidateByteStart": 23092,
+      "declaration": "    func releaseParentSource(destination: UIDestinationID, requestID: UUID) ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "releaseParentSource",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 29021,
+      "baseByteStart": 28225,
+      "before": {
+        "bytes": 796,
+        "sha256": "e1f19b866a54c21c0a62a5bd009e89823e060fd8ba16c1042e3119fd6aeb5cab"
+      },
+      "declaration": "    func nativeWindowDidChange(_ source: MaktabahNativeWindowSource) ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "nativeWindowDidChange",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 29678,
+      "baseByteStart": 29176,
+      "before": {
+        "bytes": 502,
+        "sha256": "fc576516087ce08bf095c3b4e06202c1fa4e4b654d6912bbd5ef21bf6d7d0073"
+      },
+      "candidateByteStart": 29697,
+      "declaration": "    func observeAnnotationPresentation(owner: UUID, isBlocked: @escaping @MainActor () -> Bool) ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "observeAnnotationPresentation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 30029,
+      "baseByteStart": 29678,
+      "before": {
+        "bytes": 351,
+        "sha256": "766e17339bdbb36e55bcdae8a2f54394a5fe2b9a76d6afba4b3f9417d493288b"
+      },
+      "candidateByteStart": 30199,
+      "declaration": "    func originalAnnotationPresentationWillChange(owner: UUID) ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "originalAnnotationPresentationWillChange",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 30752,
+      "baseByteStart": 30029,
+      "before": {
+        "bytes": 723,
+        "sha256": "545f0a1776efb88ed47fc84aa0875fe6680aaa5248ed918ca4e62e43be9921b1"
+      },
+      "candidateByteStart": 30550,
+      "declaration": "    func removeAnnotationPresentation(owner: UUID) ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "removeAnnotationPresentation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 31365,
+      "baseByteStart": 30752,
+      "before": {
+        "bytes": 613,
+        "sha256": "d82f49781ad6804a4dbdc99279a61ca6e1ddb207a48a70ecf224733f6d548d83"
+      },
+      "candidateBody": {
+        "bytes": 643,
+        "sha256": "f48a7d2230c3be09e1993f61c5c5328fbe8e045c11f8edf43e01ddd7c95fbd6e"
+      },
+      "declaration": "    private func advanceOriginalAnnotationPresentationPublication() ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "advanceOriginalAnnotationPresentationPublication",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "onlyOriginalDeferExtended": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 31832,
+      "baseByteStart": 31365,
+      "before": {
+        "bytes": 467,
+        "sha256": "3c9145099c3fcdba428499db17c608c187528403cc5ce0d83abe4ec3c31369ac"
+      },
+      "candidateByteStart": 31916,
+      "declaration": "    private var hasOriginalAnnotationPresentation: Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "property",
+      "name": "hasOriginalAnnotationPresentation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 33658,
+      "baseByteStart": 32073,
+      "before": {
+        "bytes": 1585,
+        "sha256": "5131084c131a4d9b1a17c0fb3a075c86df615c7be926fa6093efcb824ba3f427"
+      },
+      "candidateByteStart": 32624,
+      "declaration": "    func retainOriginalAnnotationPresentationObservation() throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainOriginalAnnotationPresentationObservation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 35414,
+      "baseByteStart": 33806,
+      "before": {
+        "bytes": 1608,
+        "sha256": "32d41f980ab19a9e79299ea2076525e7e956132d8f1d09e34fb9efbbacfa3c23"
+      },
+      "candidateByteStart": 34357,
+      "declaration": "    private func retainOriginalAnnotationEditorPresentationObservation(owner: UUID) throws\n        -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainOriginalAnnotationEditorPresentationObservation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 38033,
+      "baseByteStart": 35574,
+      "before": {
+        "bytes": 2459,
+        "sha256": "7ed376379da6cddaaf52ead29660816cb508423bc550595503cfae3d7de5cc29"
+      },
+      "candidateByteStart": 36125,
+      "declaration": "    private func retainOriginalAnnotationOpeningPresentationObservation(owner: UUID,\n        annotation: Annotation, requestID: UUID) throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainOriginalAnnotationOpeningPresentationObservation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 40376,
+      "baseByteStart": 39855,
+      "before": {
+        "bytes": 521,
+        "sha256": "b03b0cd1e7a02155d5005dd6620e75cd522a5e8f79a01b096a1f0087255811d0"
+      },
+      "declaration": "    private func advanceOriginalSearchPresentationPublication() ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "advanceOriginalSearchPresentationPublication",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 46069,
+      "baseByteStart": 45593,
+      "before": {
+        "bytes": 476,
+        "sha256": "60bdfa40cb3c0f3d5fc8d171320203b3d6c58a17cb93885e69e92778e60c2266"
+      },
+      "candidateByteStart": 46174,
+      "declaration": "    private var isSefariaOriginalRootReady: Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "property",
+      "name": "isSefariaOriginalRootReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 46656,
+      "baseByteStart": 46069,
+      "before": {
+        "bytes": 587,
+        "sha256": "0843bb13487cc54d5e1b21027ee9f40082812becdc924af1c30ef3587e418f3f"
+      },
+      "candidateByteStart": 46650,
+      "declaration": "    var isPresentationReady: Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "property",
+      "name": "isPresentationReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 47852,
+      "baseByteStart": 47064,
+      "before": {
+        "bytes": 788,
+        "sha256": "66c17c69e0a64c29c06913cb4814ecf10de45588e804bfebb86adaea9235cd58"
+      },
+      "candidateByteStart": 47645,
+      "declaration": "    private var isOriginalAnnotationEditorRootReady: Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "property",
+      "name": "isOriginalAnnotationEditorRootReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 55183,
+      "baseByteStart": 47853,
+      "before": {
+        "bytes": 7330,
+        "sha256": "00bfdbd786825a60f66c21cc76158d6716fb9976a36b0714e501efeb68ecbd1d"
+      },
+      "candidateByteStart": 48434,
+      "declaration": "    func isPresentationReady(for destination: UIDestinationID) -> Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "isPresentationReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 56790,
+      "baseByteStart": 55184,
+      "before": {
+        "bytes": 1606,
+        "sha256": "5102117270e0401ee712b39340e2bca29ace69ec8df149b603f0bd425729549d"
+      },
+      "candidateByteStart": 55765,
+      "declaration": "    private func boundedRenderValidation(for value: UISceneCommand,\n                                         owner: MaktabahNativeComponentOwner? = nil,\n                                         anchor: UIDestinationID? = nil) throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "boundedRenderValidation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 57584,
+      "baseByteStart": 57070,
+      "before": {
+        "bytes": 514,
+        "sha256": "311e4397a32a0c2f2b2c7103c0c123e7fa8267e221f5e6f98c473ffc81acd121"
+      },
+      "candidateByteStart": 57651,
+      "declaration": "    func attachNoteEditor(id: UUID, reader: ReaderViewModel, annotation: Binding<Annotation?>,\n                          presentationID: @escaping @MainActor () -> UUID) ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "attachNoteEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 58654,
+      "baseByteStart": 57584,
+      "before": {
+        "bytes": 1070,
+        "sha256": "335a39ca48a86738c066961c021898a158f71af78f65ecbca30d087f45663e07"
+      },
+      "declaration": "    func originalNoteEditorStateWillChange(id: UUID, reader: ReaderViewModel) ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "originalNoteEditorStateWillChange",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 63002,
+      "baseByteStart": 60814,
+      "before": {
+        "bytes": 2188,
+        "sha256": "dba83305150eddaccddeee7ba2029d398df50c5353248238e860daba7a802225"
+      },
+      "candidateByteStart": 61432,
+      "declaration": "    func diagnoseNoteDraftSurface(stage: String, reader: ReaderViewModel? = nil, draft: Annotation? = nil) ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "diagnoseNoteDraftSurface",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 63506,
+      "baseByteStart": 63055,
+      "before": {
+        "bytes": 451,
+        "sha256": "e49866e04ed0260fc5557b4581cfe944d65c4790bba78f3416abf7fa09769dbd"
+      },
+      "candidateByteStart": 63673,
+      "declaration": "    private var isReaderTabSourceReady: Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "property",
+      "name": "isReaderTabSourceReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 77446,
+      "baseByteStart": 76536,
+      "before": {
+        "bytes": 910,
+        "sha256": "c47a2db7042f577cfc8ae79a3fbf24c9a56d09ce573f4197d76243a682220927"
+      },
+      "candidateByteStart": 77154,
+      "declaration": "    func prepareNoteDraftRoute(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareNoteDraftRoute",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 80606,
+      "baseByteStart": 79405,
+      "before": {
+        "bytes": 1201,
+        "sha256": "e7c7126cee52a20a5738ae8f6ec02cd22df135ac6f8e54f88807ce336fabc964"
+      },
+      "candidateByteStart": 80023,
+      "declaration": "    func isRootAvailable(_ destination: UIDestinationID) -> Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "isRootAvailable",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 93037,
+      "baseByteStart": 80607,
+      "before": {
+        "bytes": 12430,
+        "sha256": "7ee06188134aace592a4fd17a8dffa460e7d5add6d808ee7257f633e1e6bef83"
+      },
+      "declaration": "    init(sceneID: UIStableID, directory: NativeSceneDirectory, bindings: MaktabahNativeSceneBindings,\n         workspaceSource: MaktabahNativeWorkspaceProjectionSource? = nil,\n         project: @escaping @MainActor () throws -> MaktabahNativeSceneProjection) ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "initializer",
+      "name": "init",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 95298,
+      "baseByteStart": 93038,
+      "before": {
+        "bytes": 2260,
+        "sha256": "6414642bbc3da7bc4a7215addfe60286bcdee55b7cb56460b4e8a4d8c89ecd37"
+      },
+      "candidateByteStart": 95303,
+      "declaration": "    func mount(validateLifetime: @escaping NativeSceneDirectory.ValidateLifetime) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "mount",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 105688,
+      "baseByteStart": 95457,
+      "before": {
+        "bytes": 10231,
+        "sha256": "e7c7f6f29985367e682bdacfa3df9bdf1c886ccbf5f7fab2e8a60525a999e33b"
+      },
+      "declaration": "    func beginObservation(_ value: UISceneCommand) throws ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "beginObservation",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 106823,
+      "baseByteStart": 105689,
+      "before": {
+        "bytes": 1134,
+        "sha256": "3508e55c36101366c505795687e3c85ca2eb556449b37b269de1f87e0d948df4"
+      },
+      "candidateByteStart": 108763,
+      "declaration": "    func retainReader(_ content: ActionReaderDestination, requestID: UUID,\n                      historySource: MaktabahNativeHistoryReaderSource? = nil,\n                      revoke: @escaping @MainActor () -> Void) throws -> MaktabahNativeReaderBinding ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainReader",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 107388,
+      "baseByteStart": 107236,
+      "before": {
+        "bytes": 152,
+        "sha256": "d8865e491cafc74cd6963e8aa5359c3e574bdc4bacc82e57950a98ce30275322"
+      },
+      "candidateByteStart": 110310,
+      "declaration": "    func captureHistoryReaderWindow() throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 108064,
+      "baseByteStart": 107388,
+      "before": {
+        "bytes": 676,
+        "sha256": "110bb935aeebbc1a98e86fbd2028c384e52f000bbbb2d1b63e619e2682d239e1"
+      },
+      "candidateByteStart": 110462,
+      "declaration": "    private func captureHistoryReaderWindow(annotationEditorOwner: UUID?) throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 112188,
+      "baseByteStart": 108064,
+      "before": {
+        "bytes": 4124,
+        "sha256": "0f735c79326dad8340e696c5df5718503fd0167023a982ab889a3710d4b7d847"
+      },
+      "candidateByteStart": 111138,
+      "declaration": "    private func captureHistoryReaderWindow(searchPresentation: @escaping @MainActor () throws -> Void,\n        annotationPresentation: @escaping @MainActor () throws -> Void) throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 113718,
+      "baseByteStart": 112409,
+      "before": {
+        "bytes": 1309,
+        "sha256": "983ee88fdc1a538cd683c8ad3c5e7ee851d0cf03786c1a5abdd3555bd159da6a"
+      },
+      "candidateByteStart": 115483,
+      "declaration": "    private func captureAnnotationEditorWindow(owner: UUID) throws -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "captureAnnotationEditorWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 115228,
+      "baseByteStart": 113719,
+      "before": {
+        "bytes": 1509,
+        "sha256": "f58f207f32676de0a2ec156ff08809dff3a3b3c6ca7062d084764e0207cb8f24"
+      },
+      "candidateByteStart": 116793,
+      "declaration": "    private func captureAnnotationOpeningWindow(owner: UUID, annotation: Annotation, requestID: UUID) throws\n        -> @MainActor () throws -> Void ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "captureAnnotationOpeningWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 115657,
+      "baseByteStart": 115228,
+      "before": {
+        "bytes": 429,
+        "sha256": "8d655dc87f6412fa3106462debfd67a13292cd3a3170a5e21c5c5bd6c6444724"
+      },
+      "candidateByteStart": 118302,
+      "declaration": "    func retainAnnotationEditor(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n        -> MaktabahNativeAnnotationEditorOpening ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 116777,
+      "baseByteStart": 115657,
+      "before": {
+        "bytes": 1120,
+        "sha256": "63f1a98def9ab7ed75bf1d106f3b207c5d71e61fd2683124fd2d9079404d1dfd"
+      },
+      "candidateByteStart": 118731,
+      "declaration": "    func prepareAnnotationEditor(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 117547,
+      "baseByteStart": 116777,
+      "before": {
+        "bytes": 770,
+        "sha256": "486b5bd629ede101f26f7e48c8d7593be0a8a0697c26ff55787548070229fe0e"
+      },
+      "candidateByteStart": 119851,
+      "declaration": "    func validateCompletedAnnotationEditor(_ receipt: UISceneReceipt,\n        original: MaktabahNativeAnnotationEditorOpening) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "validateCompletedAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 117967,
+      "baseByteStart": 117548,
+      "before": {
+        "bytes": 419,
+        "sha256": "c30a5b9ac19cc58262729739f337b54b44c37c156177c0f4be70db22a01f6364"
+      },
+      "candidateByteStart": 126459,
+      "declaration": "    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n        -> MaktabahNativeAnnotationSelectionBinding ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "retainAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 119070,
+      "baseByteStart": 117967,
+      "before": {
+        "bytes": 1103,
+        "sha256": "e8b013e90a38ac43c534ce52ba0eb3166a5c20ec46c06068417b77e609a5c8a5"
+      },
+      "candidateByteStart": 126878,
+      "declaration": "    func prepareAnnotation(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 119862,
+      "baseByteStart": 119070,
+      "before": {
+        "bytes": 792,
+        "sha256": "8ecbfc04f89962613a5fd1b6c5afab2991095bee1d5df2e6415602a5780ff872"
+      },
+      "candidateByteStart": 127981,
+      "declaration": "    func validateCompletedAnnotation(_ receipt: UISceneReceipt,\n                                     original: MaktabahNativeAnnotationSelectionBinding) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "validateCompletedAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 121352,
+      "baseByteStart": 120264,
+      "before": {
+        "bytes": 1088,
+        "sha256": "03f7bcdf3611294a7180d65ec5e4cde9f774fa03ee13f01c25f4c855126a2452"
+      },
+      "candidateByteStart": 129175,
+      "declaration": "    func prepareSavedResult(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareSavedResult",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 123745,
+      "baseByteStart": 122697,
+      "before": {
+        "bytes": 1048,
+        "sha256": "c1857e8507a627dc5e643b0eb83b7d5ab78512b45d5bb6de6d17f4e8a7380a5e"
+      },
+      "candidateByteStart": 131608,
+      "declaration": "    func prepareHistoryRecord(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareHistoryRecord",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 135518,
+      "baseByteStart": 124461,
+      "before": {
+        "bytes": 11057,
+        "sha256": "94fe7d466c52aced4e5496be211eb011f49e10ddfe70245bb5c7e7aad8310622"
+      },
+      "declaration": "    func validateSurface(_ command: UISceneCommand) throws ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "validateSurface",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 152724,
+      "baseByteStart": 143824,
+      "before": {
+        "bytes": 8900,
+        "sha256": "7a14244a899734ce27ba972456a58553d166930bbf07d6a375cfa9919ce49e75"
+      },
+      "declaration": "    func apply(_ command: UISceneCommand) throws ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "apply",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 155918,
+      "baseByteStart": 152725,
+      "before": {
+        "bytes": 3193,
+        "sha256": "29836e8c5633fd0ebf8b9a386040829a6ca86eb7b17b1847944961c5f229a94e"
+      },
+      "candidateByteStart": 162873,
+      "declaration": "    func waitUntilVisible(_ command: UISceneCommand) async throws -> NativeSurfaceState ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "waitUntilVisible",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 161355,
+      "baseByteStart": 156186,
+      "before": {
+        "bytes": 5169,
+        "sha256": "93a063cb9b105de690759db10f1d872d588e90c27b059fc94c3b1c7b9d917572"
+      },
+      "declaration": "    func surface(_ kind: MaktabahNativeSceneProjection.Surface) throws -> NativeSurfaceState? ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "surface",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 163087,
+      "baseByteStart": 161445,
+      "before": {
+        "bytes": 1642,
+        "sha256": "922799e832af9d9da453f5ed3b119c31119a68a5fc035305445d79a67ad7eb48"
+      },
+      "candidateByteStart": 172136,
+      "declaration": "    func guidePresentationIdentity(for route: RouteSpec) throws -> NativeSceneIdentity? ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "guidePresentationIdentity",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 166217,
+      "baseByteStart": 163369,
+      "before": {
+        "bytes": 2848,
+        "sha256": "fe2c4568ae679763eba1da1ca62340807256b4160618432a8be5c9436e40a651"
+      },
+      "candidateByteStart": 174060,
+      "declaration": "    func publicBindingPresentation() throws -> MaktabahNativePublicPresentation ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "publicBindingPresentation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 166902,
+      "baseByteStart": 166641,
+      "before": {
+        "bytes": 261,
+        "sha256": "518445d34a3777b951b6984d4501aa8cfd4d729cde34dd3d545d58909c73cb9e"
+      },
+      "candidateByteStart": 177332,
+      "declaration": "    func hanlinSelectionRange() throws -> UIUTF16Range? ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "hanlinSelectionRange",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 177151,
+      "baseByteStart": 176081,
+      "before": {
+        "bytes": 1070,
+        "sha256": "2a2f6affc65357631b8ce9c5f23cd0c52c248ae2babbcbd2347373a9259f8e9a"
+      },
+      "candidateByteStart": 186772,
+      "declaration": "    func prepareSearchResults(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareSearchResults",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 179229,
+      "baseByteStart": 178174,
+      "before": {
+        "bytes": 1055,
+        "sha256": "9a1573ccad68fadfe6d0f4ecc370efe6b20097a5ec8770206c31d10097750b29"
+      },
+      "candidateByteStart": 188865,
+      "declaration": "    func prepare(_ route: PublicRouteSpec, invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepare",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 180679,
+      "baseByteStart": 179390,
+      "before": {
+        "bytes": 1289,
+        "sha256": "922770c25618809570b712cf232610fbfa0af95457e090683b30c244b4515870"
+      },
+      "candidateByteStart": 190081,
+      "declaration": "    func prepareOriginalSefariaGuide(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepareOriginalSefariaGuide",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 182095,
+      "baseByteStart": 180680,
+      "before": {
+        "bytes": 1415,
+        "sha256": "48e5078cecc31ba06a141ae99c1c110573cad5a7b2959caa3629e63075a51d8d"
+      },
+      "candidateByteStart": 191371,
+      "declaration": "    func prepare(destination: UIDestinationID, invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "prepare",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 192704,
+      "baseByteStart": 182096,
+      "before": {
+        "bytes": 10608,
+        "sha256": "71a06a4e09df8914d4d894acbfe23bb6249a13ff17eca1a552c79035d415f8f5"
+      },
+      "declaration": "    func observe(_ evidence: NativeSurfaceWitness.Evidence) ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "observe",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 196179,
+      "baseByteStart": 193704,
+      "before": {
+        "bytes": 2475,
+        "sha256": "eb01cf708cfb61de0bcafc6fcc61c0158a0c330a37b6b3776a572c4de95db935"
+      },
+      "declaration": "    func endObservation(requestID: UUID) ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "endObservation",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 200574,
+      "baseByteStart": 197974,
+      "before": {
+        "bytes": 2600,
+        "sha256": "1a0dba18918d957cb1e3a0e97e6183f856f07e2601959885fc389bafe80ec248"
+      },
+      "declaration": "    func unmount() ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "unmount",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 201828,
+      "baseByteStart": 200575,
+      "before": {
+        "bytes": 1253,
+        "sha256": "9e0f1a3abaaf35714d5de4871fc2aee253008faba98ffd9bd351cf5d0df3ba0f"
+      },
+      "candidateByteStart": 212730,
+      "declaration": "    private func surfaceKind(_ destination: UIDestinationID) -> MaktabahNativeSceneProjection.Surface? ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "surfaceKind",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 24584,
+      "baseByteStart": 9819,
+      "before": {
+        "bytes": 14765,
+        "sha256": "373dba45a363a031f3b1a0f0cb2f6da8688e7c17c245c126d2e2ff811183837e"
+      },
+      "candidateByteStart": 9819,
+      "declaration": "    init(backend: any ActionSynchronousBackendStatePort & ActionResolverDataPort & ActionSearchPort) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "initializer",
+      "name": "init",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 59129,
+      "baseByteStart": 55940,
+      "before": {
+        "bytes": 3189,
+        "sha256": "b58695b5d69e68cb7f5dc97313f99a7fcaf63fde08488fc3e6979398bf4f9176"
+      },
+      "candidateByteStart": 55940,
+      "declaration": "    func open(destination: NativeIntentService.Destination) async throws -> UISceneAcknowledgement ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "open",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 59945,
+      "baseByteStart": 59129,
+      "before": {
+        "bytes": 816,
+        "sha256": "cc034e08443356c8667698d411ac2d70f967eabad0e441522f7c37180546b3bf"
+      },
+      "candidateByteStart": 65700,
+      "declaration": "    private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "annotationSelectionCatalog",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 60158,
+      "baseByteStart": 59945,
+      "before": {
+        "bytes": 213,
+        "sha256": "28edfe8d0961d15bd1a2f06ab4ef7121f67069e36e632021c59c5139acb29dd7"
+      },
+      "candidateByteStart": 66516,
+      "declaration": "    private func annotationSelectionWindows() throws -> [NativeIntentService.Destination] ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "annotationSelectionWindows",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 64341,
+      "baseByteStart": 60158,
+      "before": {
+        "bytes": 4183,
+        "sha256": "67cdf7b5e885c107de5360e6e48d97a661505b8ab76e127f4ff4aeb0e3aec703"
+      },
+      "candidateByteStart": 66729,
+      "declaration": "    private func revealAnnotation(_ request: NativeAnnotationSelectionIntentService.OpenRequest) async throws\n        -> UISceneAcknowledgement ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "revealAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 68572,
+      "baseByteStart": 64342,
+      "before": {
+        "bytes": 4230,
+        "sha256": "166dec420b93297a2a70f99c305526599f8a0b08a232c8be96fbb1d84dd31a3b"
+      },
+      "candidateByteStart": 70913,
+      "declaration": "    private func openAnnotationEditor(_ request: NativeAnnotationEditorIntentService.OpenRequest) async throws\n        -> UISceneAcknowledgement ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "openAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": true,
+      "baseByteEnd": 69756,
+      "baseByteStart": 68573,
+      "before": {
+        "bytes": 1183,
+        "sha256": "d1191e57158f284662f78949a7ae9c5fab52264b0da8fbbe6c286c9746b61541"
+      },
+      "candidateByteStart": 75144,
+      "declaration": "    private func validateAnnotationEditorCompletion(_ request: NativeAnnotationEditorIntentService.OpenRequest,\n        receipt: UISceneReceipt) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "validateAnnotationEditorCompletion",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 211696,
+      "baseByteStart": 204927,
+      "before": {
+        "bytes": 6769,
+        "sha256": "e1971b4b53d95badb61b33aa218db85b830292fead7118f40e333ca9bcb16477"
+      },
+      "declaration": "    func installIntentDependency() ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "installIntentDependency",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 227529,
+      "baseByteStart": 224066,
+      "before": {
+        "bytes": 3463,
+        "sha256": "6ff9ca60838100e091e17c8a03681dd5e9ef7735ddd93463610f1f98d75c77d0"
+      },
+      "candidateByteStart": 231110,
+      "declaration": "    func runNoteDraftAcceptanceProbe(manager: iOSNavigationManager, reader: ReaderViewModel,\n                                    currentDraft: @escaping @MainActor () -> Annotation?) async ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "runNoteDraftAcceptanceProbe",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 255998,
+      "baseByteStart": 246449,
+      "before": {
+        "bytes": 9549,
+        "sha256": "cf4754e12f27a61408d6ec5c2bafcca088e896ea6852cacaaef094fc187ce00b"
+      },
+      "candidateByteStart": 253493,
+      "declaration": "    private func runSemanticCommentaryDraftAcceptanceProbe(_ probe: MaktabahNativeActionAcceptanceProbe,\n                                                           manager: iOSNavigationManager,\n                                                           reader: ReaderViewModel) async ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "runSemanticCommentaryDraftAcceptanceProbe",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 4068,
+      "baseByteStart": 1368,
+      "before": {
+        "bytes": 2700,
+        "sha256": "78958965a93bcfc4902da77d4514958b5b3b0029a94f8a09f3c00b20c9bd603b"
+      },
+      "candidateByteStart": 1368,
+      "declaration": "    func identity(workspacePresentation: MaktabahNativeWorkspacePresentationBinding? = nil,\n                  sefariaSurface: MaktabahNativeSefariaSurfaceBinding? = nil,\n                  savedResults: MaktabahNativeSavedResultsBinding? = nil,\n                  annotationEditor: MaktabahNativeAnnotationEditorControls? = nil) throws -> NativeSceneIdentity ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "identity",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 17504,
+      "baseByteStart": 4231,
+      "before": {
+        "bytes": 13273,
+        "sha256": "f81d27e5e8317de1041352dc477d9cb6ed603c9310c689adfaf462fc71e171f1"
+      },
+      "declaration": "    func surface(_ surface: Surface,\n                 workspacePresentation: MaktabahNativeWorkspacePresentationBinding? = nil,\n                 phoneTOCPresentation: MaktabahNativePhoneTOCPresentationBinding? = nil,\n                 sefariaSurface: MaktabahNativeSefariaSurfaceBinding? = nil,\n                 historyRecord: MaktabahNativeHistoryRecordBinding? = nil,\n                 annotationSelection: MaktabahNativeAnnotationSelectionBinding? = nil,\n                 annotationRequestID: UUID? = nil,\n                 annotationOpening: MaktabahNativeAnnotationEditorOpening? = nil,\n                 annotationOpeningRequestID: UUID? = nil,\n                 annotationEditor: MaktabahNativeAnnotationEditorControls? = nil,\n                 annotationEditorRequestID: UUID? = nil,\n                 savedResults: MaktabahNativeSavedResultsBinding? = nil,\n                 savedResultsRequestID: UUID? = nil) throws -> NativeSurfaceState? ",
+      "declaredChangedSharedMethod": true,
+      "exactWholeBodyPresentOnce": false,
+      "kind": "function",
+      "name": "surface",
+      "oldBodyRecoverableFromExactGitBase": true,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 1612,
+      "baseByteStart": 951,
+      "before": {
+        "bytes": 661,
+        "sha256": "8ef8b5156339ab930218b579d3fdfa9182ff8cd83555f0c7d66b477044d8bbd5"
+      },
+      "candidateByteStart": 951,
+      "declaration": "    func ready(for destination: UIDestinationID) -> Bool ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "ready",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 5778,
+      "baseByteStart": 3237,
+      "before": {
+        "bytes": 2541,
+        "sha256": "c6667a414b1f07fe96fc3e7ed02cbc72fe65c8e55475c6db8075dfc389127de0"
+      },
+      "candidateByteStart": 3237,
+      "declaration": "    init(sceneID: UIStableID, manager: iOSNavigationManager, workspace: StudyWorkspaceNavigationAdapter,\n         workspaceOwner: MaktabahNativeWorkspaceOwner,\n         authority: NativeNavigationAuthority, lease: NativeNavigationAuthority.Lease,\n         directory: NativeSceneDirectory, backend: any ActionSynchronousBackendStatePort,\n         presentation: @escaping @MainActor () throws -> MaktabahNativePublicPresentation,\n         validateParentSource: @escaping @MainActor (UIDestinationID, UUID) throws -> Void = { destination, _ in\n             guard MaktabahNativeWorkspacePresentationBinding.Parent(rawValue: destination.rawValue) == nil,\n                   !MaktabahNativeSefariaSurfaceBinding.accepts(destination),\n                   destination != MaktabahNativeSavedResultsBinding.destination,\n                   destination != MaktabahNativeAnnotationEditorControls.destination,\n                   destination != MaktabahNativeAnnotationEditorOpening.destination,\n                   MaktabahApp.isIpad || destination != MaktabahNativeTOCComponents.destination else {\n                 throw UIRouteError(.unavailable, \"native_parent_source_missing\")\n             }\n         },\n         validateComponentSource: @escaping @MainActor (UIDestinationID, UIDestinationID, UUID) throws -> Void = { destination, anchor, _ in\n             guard destination.rawValue == \"native.search\", anchor.rawValue == \"native.search.query\" else {\n                 throw UIRouteError(.unavailable, \"native_component_source_missing\")\n             }\n         },\n         invalidated: @escaping @MainActor () -> Void) throws ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "initializer",
+      "name": "init",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 11246,
+      "baseByteStart": 7717,
+      "before": {
+        "bytes": 3529,
+        "sha256": "9e3a50ac68579f4002c6cd4ffd49b4eea08ac09e83fda2470332f1e66bff1e68"
+      },
+      "candidateByteStart": 7717,
+      "declaration": "    private func shape(destination: UIDestinationID, presentation: PublicNavigationSpecV2.Presentation,\n                       component: UIDestinationID?, hasContent: Bool) throws -> Shape ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "shape",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
+    },
+    {
+      "annotationNamed": false,
+      "baseByteEnd": 19320,
+      "baseByteStart": 11247,
+      "before": {
+        "bytes": 8073,
+        "sha256": "2f267bc840d42f5401ab5d1c2ddbd5cf94379ca2a9217f0422631ba64582cac5"
+      },
+      "candidateByteStart": 11247,
+      "declaration": "    func observePublicNavigationBinding(_ intent: PublicNavigationSpecV2, requestId: UUID,\n                                       sceneID: UIStableID) throws -> UIPublicNavigationLocalBinding ",
+      "exactWholeBodyPresentOnce": true,
+      "kind": "function",
+      "name": "observePublicNavigationBinding",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
+    }
+  ]
+}

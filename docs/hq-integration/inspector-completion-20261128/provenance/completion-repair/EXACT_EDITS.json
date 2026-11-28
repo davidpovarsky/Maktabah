@@ -1,0 +1,106 @@
+{
+  "schema": "otzaria.inspector-completion-source-edits/1",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "before": {
+        "bytes": 10888,
+        "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5"
+      },
+      "after": {
+        "bytes": 13040,
+        "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+      },
+      "edits": [
+        {
+          "label": "required completion-bearing return",
+          "old": "    public typealias Reveal = @MainActor @Sendable (Request) async throws -> UISceneAcknowledgement\n",
+          "new": "    /// The actual app return and its already-retained completion source travel\n    /// together. This read-only check cannot authorize or repeat an effect.\n    /// A failed, mismatched or recursively consumed check cannot be retried.\n    @MainActor public final class Execution: Sendable {\n        public let acknowledgement: UISceneAcknowledgement\n        private let request: Request\n        private let validateOriginalCompletion: @MainActor @Sendable () throws -> Void\n        private enum Phase { case ready, validating, retired }\n        private var phase: Phase = .ready\n\n        public init(request: Request, acknowledgement: UISceneAcknowledgement,\n                    validateCompletion: @escaping @MainActor @Sendable () throws -> Void) {\n            self.request = request\n            self.acknowledgement = acknowledgement\n            validateOriginalCompletion = validateCompletion\n        }\n\n        fileprivate func validateCompletion(for value: Request,\n                                             acknowledgement actual: UISceneAcknowledgement) throws {\n            guard phase == .ready, value.requestID == request.requestID,\n                  value.record == request.record, value.window == request.window,\n                  value.snapshot == request.snapshot, actual == acknowledgement,\n                  case .acknowledged = actual else {\n                phase = .retired\n                throw UIRouteError(.staleState, \"inspector_completion_not_owned\")\n            }\n            // Consume before calling the exact original source. Reentrant use\n            // poisons this phase even when the nested error is caught.\n            phase = .validating\n            defer { phase = .retired }\n            try validateOriginalCompletion()\n            guard phase == .validating else {\n                throw UIRouteError(.staleState, \"inspector_completion_reentered\")\n            }\n        }\n\n        fileprivate func retireCompletion() { phase = .retired }\n    }\n\n    public typealias Reveal = @MainActor @Sendable (Request) async throws -> Execution\n",
+          "offsetBytes": 3777,
+          "beforeSHA256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5",
+          "afterSHA256": "e82b47a4ff53239f6539a7c452717b38a40cfb4cbf6e031d375cc8bd1f78ef68"
+        },
+        {
+          "label": "retain exact returned acknowledgement and close completion on every exit",
+          "old": "        let result = try await revealOriginal(request)\n        guard case .acknowledged(let receipt) = result else { return result }\n",
+          "new": "        let execution = try await revealOriginal(request)\n        defer { execution.retireCompletion() }\n        let result = execution.acknowledgement\n        guard case .acknowledged(let receipt) = result else { return result }\n",
+          "offsetBytes": 8814,
+          "beforeSHA256": "e82b47a4ff53239f6539a7c452717b38a40cfb4cbf6e031d375cc8bd1f78ef68",
+          "afterSHA256": "db2a9c19fe42deeb742533d9706c3390647955d7e8dd6d26f1f1b8d26f4e7f51"
+        },
+        {
+          "label": "same original source after final catalog callback",
+          "old": "            let final = try catalog()\n            guard final.snapshot == source.snapshot, final.records.contains(record) else {\n                throw UIRouteError(.staleState, \"inspector_completion_source_changed\")\n            }\n            try Task.checkCancellation()\n",
+          "new": "            let final = try catalog()\n            guard final.snapshot == source.snapshot, final.records.contains(record) else {\n                throw UIRouteError(.staleState, \"inspector_completion_source_changed\")\n            }\n            try execution.validateCompletion(for: request, acknowledgement: result)\n            try Task.checkCancellation()\n",
+          "offsetBytes": 10970,
+          "beforeSHA256": "db2a9c19fe42deeb742533d9706c3390647955d7e8dd6d26f1f1b8d26f4e7f51",
+          "afterSHA256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+        }
+      ],
+      "inverseExact": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "before": {
+        "bytes": 290544,
+        "sha256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b"
+      },
+      "after": {
+        "bytes": 294348,
+        "sha256": "e66db7b4b79d00b248787fe69f391f9ae673c61e927e50115d059c01182f41f6"
+      },
+      "edits": [
+        {
+          "label": "return required same-source execution",
+          "old": "    private func revealInspectorSelection(_ request: NativeInspectorSelectionIntentService.Request) async throws\n        -> UISceneAcknowledgement {\n",
+          "new": "    private func revealInspectorSelection(_ request: NativeInspectorSelectionIntentService.Request) async throws\n        -> NativeInspectorSelectionIntentService.Execution {\n",
+          "offsetBytes": 61520,
+          "beforeSHA256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b",
+          "afterSHA256": "7caa065a20cb5e5577a892bc4fadf64fc6c688db854f84561b5f405186f3e12f"
+        },
+        {
+          "label": "capture exact registration before retention callbacks and await",
+          "old": "        let retained = try original.session.retainInspectorSelection(request.record, requestID: request.requestID)\n",
+          "new": "        let originalSession = original.session\n        let originalManagerID = original.managerID\n        let originalLease = original.lease\n        let retained = try originalSession.retainInspectorSelection(request.record, requestID: request.requestID)\n",
+          "offsetBytes": 62430,
+          "beforeSHA256": "7caa065a20cb5e5577a892bc4fadf64fc6c688db854f84561b5f405186f3e12f",
+          "afterSHA256": "9cdb72bd315d9df532d7b1f7f204ffac2401725eda4211db0f2ce6c03831ace5"
+        },
+        {
+          "label": "carry completed source through service final getter",
+          "old": "        return result\n    }\n\n    private func annotationSelectionCatalog()",
+          "new": "        return makeInspectorSelectionExecution(\n            request, acknowledgement: result, session: originalSession, owner: retained,\n            manager: manager, managerID: originalManagerID, lease: originalLease, end: end)\n    }\n\n    private func makeInspectorSelectionExecution(\n        _ request: NativeInspectorSelectionIntentService.Request,\n        acknowledgement: UISceneAcknowledgement,\n        session: MaktabahNativeSceneSession, owner: MaktabahNativeInspectorSelection,\n        manager: iOSNavigationManager, managerID: ObjectIdentifier,\n        lease: NativeNavigationAuthority.Lease, end: UInt64\n    ) -> NativeInspectorSelectionIntentService.Execution {\n        NativeInspectorSelectionIntentService.Execution(\n            request: request, acknowledgement: acknowledgement\n        ) { [weak self, weak session, weak manager, weak owner] in\n            guard let self, let session, let manager, let owner,\n                  case .acknowledged(let receipt) = acknowledgement else {\n                throw UIRouteError(.staleState, \"native_inspector_completion_source_released\")\n            }\n            try self.validateInspectorSelectionCompletion(\n                request, receipt: receipt, session: session, owner: owner,\n                manager: manager, managerID: managerID, lease: lease, end: end)\n        }\n    }\n\n    /// Only the completion-bearing return retains this exact original source.\n    /// Backend callbacks precede the last source proof; no later catalog read\n    /// may substitute a new source or recreate a completed request.\n    private func validateInspectorSelectionCompletion(\n        _ request: NativeInspectorSelectionIntentService.Request, receipt: UISceneReceipt,\n        session: MaktabahNativeSceneSession, owner: MaktabahNativeInspectorSelection,\n        manager: iOSNavigationManager, managerID: ObjectIdentifier,\n        lease: NativeNavigationAuthority.Lease, end: UInt64\n    ) throws {\n        func requireOriginal() throws {\n            guard let current = scenes[request.window.sceneID],\n                  current.session === session, current.manager === manager,\n                  current.managerID == managerID, ObjectIdentifier(manager) == managerID,\n                  current.lease == lease, session.mounted, session.foreground,\n                  session.sceneID == request.window.sceneID,\n                  session.inspectorSelection === owner, owner.sceneID == session.sceneID,\n                  request.record.sceneID == session.sceneID,\n                  request.window.destination == MaktabahNativeInspectorSelection.destination,\n                  receipt.requestId == request.requestID, receipt.sceneID == session.sceneID,\n                  receipt.route.state.selectedItemID == request.record.itemID,\n                  SystemActionClock().now() < end else {\n                throw UIRouteError(.staleState, \"native_inspector_completion_owner_changed\")\n            }\n        }\n        try Task.checkCancellation()\n        try requireOriginal()\n        guard try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_completion_backend_changed\")\n        }\n        try session.validateReleasedInspectorSelectionCompletion(receipt, original: owner)\n        let finalSnapshot = try backend.currentBackendSnapshot()\n        guard finalSnapshot == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_completion_backend_changed\")\n        }\n        try session.validateReleasedInspectorSelectionCompletion(receipt, original: owner)\n        try Task.checkCancellation()\n        try requireOriginal()\n    }\n\n    private func annotationSelectionCatalog()",
+          "offsetBytes": 65836,
+          "beforeSHA256": "9cdb72bd315d9df532d7b1f7f204ffac2401725eda4211db0f2ce6c03831ace5",
+          "afterSHA256": "e66db7b4b79d00b248787fe69f391f9ae673c61e927e50115d059c01182f41f6"
+        }
+      ],
+      "inverseExact": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "before": {
+        "bytes": 215751,
+        "sha256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0"
+      },
+      "after": {
+        "bytes": 216910,
+        "sha256": "871bf07150b5e6039734e59b9d27f632aa5213e572999a32f02e0b3b1fba517a"
+      },
+      "edits": [
+        {
+          "label": "separate completed-after-release source validation; old helper untouched",
+          "old": "    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n",
+          "new": "    /// Service completion runs after revealInspectorSelection's source-release\n    /// defer. The SAME completed proof survives that release; it is never\n    /// recaptured or turned back into a retained/applying request.\n    func validateReleasedInspectorSelectionCompletion(_ receipt: UISceneReceipt,\n        original: MaktabahNativeInspectorSelection) throws {\n        guard mounted, foreground, inspectorSelection === original,\n              receipt.sceneID == sceneID,\n              receipt.route.destination == MaktabahNativeInspectorSelection.destination,\n              receipt.route.state.selectedItemID != nil else {\n            throw UIRouteError(.staleState, \"native_inspector_released_completion_changed\")\n        }\n        try original.validateCompletedSurface(requestID: receipt.requestId)\n        try validateCompletedJourneySurface(receipt)\n        try original.validateCompletedSurface(requestID: receipt.requestId)\n        guard mounted, foreground, inspectorSelection === original,\n              receipt.sceneID == sceneID else {\n            throw UIRouteError(.staleState, \"native_inspector_released_completion_changed\")\n        }\n    }\n\n    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n",
+          "offsetBytes": 126459,
+          "beforeSHA256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0",
+          "afterSHA256": "871bf07150b5e6039734e59b9d27f632aa5213e572999a32f02e0b3b1fba517a"
+        }
+      ],
+      "inverseExact": true
+    }
+  ],
+  "noSourceExecution": true,
+  "ownerUnchanged": true,
+  "preReleaseHelperUnchanged": true
+}

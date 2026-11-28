@@ -1,0 +1,40 @@
+{
+  "actualDebugJob": "job_b57a334e5daa",
+  "actualMaterializationJob": "job_89929cfb652f",
+  "cacheMutationAuthority": "Owned new package/private scratch and supported SwiftPM cache operations; no foreign reset/clear/prune.",
+  "configuration": "release",
+  "controllerSHA256": "3596c225df447f9141a2342c2813c57eef58b5de9b0409231b373ee601f267dd",
+  "decision": "ADMIT_ONE_ACTUAL_KIT414_APPLE_RELEASE_BUILD",
+  "freshSourceReadback": {
+    "bytes": 1158,
+    "path": "/home/ubuntu/otzaria-wave3-inspector-kit-apple-release-root-20261128/MAC_SOURCE_READBACK.json",
+    "sha256": "76a8ecf32ba7927990fbcfb3f84aa6c61f67597b1dc0a6705961c0438b429a13"
+  },
+  "independentDebugFullArtifactReadback": "job_c1662124715c",
+  "independentDebugProofSHA256": "e2334ad5061c07a886ee4e549eb285826e7060ca8fcad4e73a42ac1a5df3b4ad",
+  "independentSourceReview": "script_a64ed590957949b2bf0b584cfaa3be6e; all55 exact edits/inverses and original lifecycle bodies unchanged; no source blocker",
+  "nativeRuns": 0,
+  "originalGuards": {
+    "admission": 3221225472,
+    "fullAppUnchanged": 15032385536,
+    "hardOuterSeconds": 675,
+    "jobs": 2,
+    "live": 2415919104,
+    "workSeconds": 600
+  },
+  "privateScratch": "/Users/m1/builds/otzaria-wave3-inspector-kit414-apple-package-20261128/apple-sdk-release-attempt-1/swift-build",
+  "rootCodeReviewJobs": [
+    "job_443ce4b35358",
+    "job_d76d8b9a8de3"
+  ],
+  "schema": "otzaria.kit414-apple-package-root-admission/1",
+  "scope": "Whole published Kit169 files; Core8/UI15; original EN/HE resources; no package replacements. FullApp/Integration/PBX/native/system acceptance separate.",
+  "sourceBase": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+  "sourceTree": "294f57e29cdb414df4647358221755c3e2ebcf99",
+  "transferReceipt": {
+    "bytes": 27398,
+    "path": "/home/ubuntu/otzaria-wave3-inspector-kit-apple-release-root-20261128/SOURCE_TRANSFER_RESULT.json",
+    "sha256": "ef3917db03883af61823f17bc94748e79229510e2305970862a562574ab53c3c"
+  },
+  "utc": "2026-11-28T10:52:54.303255+00:00"
+}

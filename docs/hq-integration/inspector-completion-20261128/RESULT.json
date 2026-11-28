@@ -1,0 +1,19 @@
+{
+  "allocated_bytes": 9687040,
+  "base": "7b0ec73c13a8e3a9d59521042ee9d122bceee6e2",
+  "canonical_source_mutated": false,
+  "cap_bytes": 67108864,
+  "completion_repairs": 3,
+  "elapsed_seconds": 1.8739885734394193,
+  "full_app_accepted": false,
+  "kit_revision": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+  "manifest_sha256": "5e9a526b05070363020ce74fb394acd04912caa3505dae3e74a8c80d67727ad3",
+  "new_compilers": 0,
+  "new_native_runs": 0,
+  "new_tests": 0,
+  "patch_sha256": "d6ef9f2260bf79fb4545284395003c675cb036e63e5c5edd2e42ffd65d92986c",
+  "product_paths": 11,
+  "schema": "otzaria.inspector-completion-integration-proposal/1",
+  "source_join_sha256": "7757bab064f416a6b7029c652ced5774b5c5cc0efa013fb421a28c01e82c4cf0",
+  "status": "READY_FOR_SOURCE_REVIEW"
+}

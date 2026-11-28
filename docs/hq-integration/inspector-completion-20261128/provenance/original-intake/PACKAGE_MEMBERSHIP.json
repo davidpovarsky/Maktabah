@@ -1,0 +1,90 @@
+{
+  "app": {
+    "AppShortcutsProvider": "Unchanged",
+    "catalog": "Root-owned separate794 composition; not read, copied or changed by this author",
+    "exactlyOneNewAppSourceMembership": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+    "group": "CFEE00000000000000000001",
+    "newBuildID": "DE465FFA13C4D27CAC102274",
+    "newFileID": "290DD7F493F92FCD81E1180D",
+    "noHostSourceDuplicateAppMembership": true,
+    "onlyResolvedChange": "torahinspectorkit.state.revision 23db -> 414e",
+    "pbxAfter": {
+      "bytes": 650458,
+      "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d"
+    },
+    "pbxBefore": {
+      "bytes": 649868,
+      "sha256": "f77ff75bc96174022ea88dbc66d3bc8b3ee8cc82861fdcc6402fccf3ddbce4e5"
+    },
+    "publicAliases": "Still separate open scope",
+    "resolvedAfter": {
+      "bytes": 5988,
+      "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+    },
+    "resolvedBefore": {
+      "bytes": 5988,
+      "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
+    },
+    "sourcesPhase": "F30576E22FA46222005732C6",
+    "target": "F30576DD2FA46222005732C6"
+  },
+  "futureAppleRoute": "Root may compile the actual Kit UI package and Host target with the iOS27 SDK under its existing component route; complete app integration/AppIntents/native evidence remains separate. This packet dispatches no build.",
+  "host": {
+    "addedSources": [
+      {
+        "bytes": 10888,
+        "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+        "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5"
+      },
+      {
+        "bytes": 3155,
+        "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+        "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+      }
+    ],
+    "automaticSwiftPMTargetMembership": true,
+    "currentSwiftSourceCount": 43,
+    "newExternalDependencies": [],
+    "package": {
+      "bytes": 701,
+      "sha256": "f89a4943ec3b20027ff315e99e7e20296087f414d9cbcc81e27b47f18699b4b2"
+    },
+    "packageText": "// swift-tools-version: 6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"ChavrusaUIRoutingHost\",\n    platforms: [.iOS(\"27.0\")],\n    products: [.library(name: \"ChavrusaUIRoutingHost\", targets: [\"ChavrusaUIRoutingHost\"])],\n    dependencies: [.package(path: \"../../Otzaria/UIRouting\"), .package(path: \"../../Otzaria/Actions\")],\n    targets: [\n        .target(name: \"ChavrusaUIRoutingHost\", dependencies: [\n            .product(name: \"OtzariaUIRouting\", package: \"UIRouting\"),\n            .product(name: \"OtzariaActionCore\", package: \"Actions\")\n        ]),\n        .testTarget(name: \"ChavrusaUIRoutingHostTests\", dependencies: [\"ChavrusaUIRoutingHost\"])\n    ], swiftLanguageModes: [.v6]\n)\n",
+    "privateLibraryHost43IsDifferentAndNotSubstituted": true,
+    "prospectiveInspectorOnlyCount": 45,
+    "reusedLinuxHost41DoesNotIncludeCurrentAnnotation2OrNewInspector2": true
+  },
+  "kit": {
+    "UIBuildAndAppIntegration": "NOT_RUN",
+    "adoptionIncludesPreservedPeer26History": true,
+    "newExternalDependencies": [],
+    "oldAppRevision": "23db0f84e88d9ee9c7053c49de86903fc7bb5785",
+    "package": {
+      "bytes": 841,
+      "sha256": "2fd7d2fda776da4ee55a50a67d6cfd8b7171f2311304a8d836fb5e4b7ad86401"
+    },
+    "packageText": "// swift-tools-version: 6.0\nimport PackageDescription\n\nlet package = Package(\n    name: \"TorahInspectorKit\",\n    defaultLocalization: \"en\",\n    platforms: [.iOS(\"17.0\"), .macOS(\"14.0\")],\n    products: [\n        .library(name: \"TorahInspectorCore\", targets: [\"TorahInspectorCore\"]),\n        .library(name: \"TorahInspectorUI\", targets: [\"TorahInspectorUI\"])\n    ],\n    targets: [\n        .target(name: \"TorahInspectorCore\"),\n        .target(\n            name: \"TorahInspectorUI\",\n            dependencies: [\"TorahInspectorCore\"],\n            resources: [.process(\"Resources\")]\n        ),\n        .testTarget(\n            name: \"TorahInspectorCoreTests\",\n            dependencies: [\"TorahInspectorCore\"]\n        ),\n        .testTarget(\n            name: \"TorahInspectorUITests\",\n            dependencies: [\"TorahInspectorUI\"]\n        )\n    ]\n)\n",
+    "packageUnchangedFromOldPin": true,
+    "parent": "26beca175d64a4d34e3567f2bbb4bf308d714478",
+    "repository": "/home/ubuntu/otzaria-wave3-inspector-kit-source-20261128/repo",
+    "revision": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+    "sourceInputs": [
+      {
+        "bytes": 20634,
+        "path": "Sources/TorahInspectorUI/TorahInspectorNavigationSurface.swift",
+        "sha256": "8ebf45c900f30ccf48fd5f6efa61a0d204f4bb08c178f1b3fa473b9307e31114"
+      },
+      {
+        "bytes": 30948,
+        "path": "Sources/TorahInspectorUI/TorahInspectorView.swift",
+        "sha256": "00e26fa48c0f5313fb223bd0025d370f66e46ea7421b14dbe4da535fadb44a36"
+      },
+      {
+        "bytes": 63385,
+        "path": "Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+        "sha256": "9410237c166e262f601c5db8be5bb4ce7200ae4d56afef458e6f758382680ac4"
+      }
+    ]
+  },
+  "schema": "otzaria.inspector-only-package-membership/1"
+}

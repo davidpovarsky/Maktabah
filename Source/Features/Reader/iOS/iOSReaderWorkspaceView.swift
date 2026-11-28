@@ -89,6 +89,7 @@ struct iOSReaderWorkspaceView: View {
 
     @State private var detailColumnWidth: CGFloat = 0
     @State private var nativePhoneTOCAttachment = MaktabahNativePhoneTOCViewAttachment()
+    @State private var nativeInspectorWorkspace = MaktabahNativeInspectorWorkspace()
     @State private var compactContentsRequested = false
     @State private var compactUsesContentsFallback = false
     @State private var panelWidth = Self.defaultPanelWidth
@@ -232,6 +233,15 @@ struct iOSReaderWorkspaceView: View {
                 workspaceDetail
             }
         }
+        .background {
+            MaktabahNativeInspectorWorkspaceWitness(workspace: nativeInspectorWorkspace,
+                binding: nativeRoutingSession?.inspectorSelection,
+                access: .init(reader: viewModel, book: book, manager: navigationManager,
+                    session: { inspectorSession }, tool: { selectedTool }, contentID: { inspectorContentID },
+                    isPeek: { usesNativeStudySheet && nativeStudyDetent == NativeStudySheetPresentation.peek },
+                    blocked: { (!useWideLayout && (compactContentsRequested || compactUsesContentsFallback))
+                        || pendingCompactContentsOpen || editingAnnotation != nil || noteErrorMessage != nil }))
+        }
         .onAppear {
             updatePanelPresentation(animated: false)
             attachNativeNoteEditor()
@@ -284,7 +294,7 @@ struct iOSReaderWorkspaceView: View {
                 runsFloatingFullSmoke = false
                 try? await Task.sleep(for: .seconds(1))
                 withAnimation(.spring(response: 0.42, dampingFraction: 0.90, blendDuration: 0.08)) {
-                    if usesNativeStudySheet { nativeStudyDetent = .large }
+                    if usesNativeStudySheet { nativeInspectorDetentBinding.wrappedValue = .large }
                     else { floatingPanelState = .full }
                 }
             }
@@ -544,8 +554,8 @@ struct iOSReaderWorkspaceView: View {
         OtzariaReaderSourcesInspectorHost(
             viewModel: viewModel,
             navigationManager: navigationManager,
-            inspectorSession: $inspectorSession,
-            selectedTool: $selectedTool,
+            inspectorSession: nativeInspectorWorkspace.originalBinding($inspectorSession, field: .session),
+            selectedTool: nativeInspectorWorkspace.originalBinding($selectedTool, field: .tool),
             showsCloseButton: showsCloseButton,
             chrome: chrome,
             contentID: inspectorContentID,
@@ -560,7 +570,8 @@ struct iOSReaderWorkspaceView: View {
             onDeleteNote: { note, _, completion in
                 deleteNote(note, completion: completion)
             },
-            nativeSheet: nativeSheet
+            nativeSheet: nativeSheet,
+            nativeNavigation: nativeInspectorWorkspace
         )
         .id("\(BackendCoordinator.shared.generation):\(viewModel.currentReaderTextMode.rawValue):\(inspectorContentID)")
     }
@@ -586,6 +597,7 @@ struct iOSReaderWorkspaceView: View {
                 guard value == nil, let id,
                       nativeStudyPresentation.presentation?.id == id,
                       nativeStudyPresentation.isPresented else { return }
+                nativeInspectorWorkspace.originalWillChange(.foreign)
                 nativeStudyPresentation.requestDismissal()
                 // Commit the same original close intent before layout callbacks
                 // can interpret the old model value as a new open request.
@@ -606,7 +618,7 @@ struct iOSReaderWorkspaceView: View {
                 title: readerHeaderTitle,
                 subtitle: readerHeaderSubtitle,
                 excerpt: nativeStudyExcerpt,
-                expand: { nativeStudyDetent = .medium }
+                expand: { nativeInspectorDetentBinding.wrappedValue = .medium }
             )
         )
         // Keep the real child presenter and observation mounted while the
@@ -628,7 +640,7 @@ struct iOSReaderWorkspaceView: View {
         }
         #endif
         .modifier(NativeStudySheetPresentation(
-            detent: $nativeStudyDetent,
+            detent: nativeInspectorDetentBinding,
             noteIsPresented: nativeStudyPresentation.note?.host == noteHost
         ))
         .sheet(isPresented: annotationEditorBinding(for: noteHost), onDismiss: {
@@ -651,8 +663,13 @@ struct iOSReaderWorkspaceView: View {
         return String(text.prefix(220))
     }
 
+    private var nativeInspectorDetentBinding: Binding<PresentationDetent> {
+        nativeInspectorWorkspace.originalBinding($nativeStudyDetent, field: .detent)
+    }
+
     private func nativeStudyDidDismiss(id: UUID) {
         guard nativeStudyPresentation.presentation?.id == id else { return }
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         // A completed parent dismissal also proves any child presentation ended.
         // The exact child UUID makes a later child callback harmless.
         if let note = nativeStudyPresentation.note, note.host == .study(id) {
@@ -766,6 +783,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func setEditingAnnotation(_ value: Annotation?) {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         nativeRoutingSession?.originalNoteEditorStateWillChange(
             id: nativeNoteEditorOwnerID, reader: viewModel)
         nativePhoneTOCAttachment.originalStateWillChange()
@@ -810,6 +828,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func setNoteErrorMessage(_ value: String?) {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         nativePhoneTOCAttachment.originalStateWillChange()
         noteErrorMessage = value
     }
@@ -851,6 +870,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func openContents() {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         nativePhoneTOCAttachment.originalStateWillChange()
         if usesNativeStudySheet, nativeStudyPresentation.presentation != nil {
             nativeStudyPresentation.requestDismissal(showContents: true)
@@ -882,6 +902,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func presentContents(nativePhoneOwner: MaktabahNativePhoneTOCPresentationBinding? = nil) {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         if let nativePhoneOwner {
             // Only the exact retained canonical callback bypasses user-state
             // retirement. Ordinary, deferred and reentrant user calls do not.
@@ -913,6 +934,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func closeContents() {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         nativePhoneTOCAttachment.originalStateWillChange()
         if sidebarCoordinator != nil {
             preferredCompactColumn = .detail
@@ -933,6 +955,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func selectTOCNode(_ id: Int) {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         nativePhoneTOCAttachment.originalStateWillChange()
         viewModel.didSelectTOCNode(id: id)
         if !useWideLayout { closeContents() }
@@ -991,6 +1014,7 @@ struct iOSReaderWorkspaceView: View {
     }
 
     private func compactPanelDidDismiss() {
+        nativeInspectorWorkspace.originalWillChange(.foreign)
         if fallbackNoteHost == .compactStudy, editingAnnotation != nil {
             let presentationID = nativeNoteEditorPresentationID
             setEditingAnnotation(nil)

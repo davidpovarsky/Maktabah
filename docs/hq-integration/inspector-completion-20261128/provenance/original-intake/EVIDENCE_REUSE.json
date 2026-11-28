@@ -1,0 +1,82 @@
+{
+  "AppleSDK": "NOT_RUN",
+  "app52": {
+    "actualJob": "job_cf9daf875f30",
+    "all52NamesUniqueAndPass": true,
+    "bytes": 44734,
+    "continuation": {
+      "capsule": "59521f822590ca17e53917d3639aa95a240157562dc59f3b2006dd1c32287c2f",
+      "maintenanceReserve": 251658240,
+      "newExecutionNotRecoveredCandidate5": true,
+      "noSeparateNegativeVariantsRecovered": true,
+      "originalRunnerSHA256": "34b6287921fc2cf9a1d4bcee75335c904c4e9c1844b6c836b78d46270d405cc2",
+      "overallSeconds": 600,
+      "preservedControls": 52,
+      "stageDeadlines": {
+        "compile": 180,
+        "ldd": 15,
+        "readOnlyGit": 15,
+        "run": 45
+      },
+      "terminalReportReserve": 262144,
+      "wholeSource": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+    },
+    "earlierRecursionFailureAndOneShotCorrection": "Retained separately, not altered or rerun",
+    "failed": 0,
+    "passed": 52,
+    "path": "/home/ubuntu/otzaria-wave3-inspector-controls-rootfs-20261127/controls-app-new-e718-once-2/RESULT.json",
+    "scope": "Complete actual app binding/Workspace/ReaderSource/marker/geometry; actual original Inspector apply, ignored visibility setter and Swift Observation, original content lifetime and Kit methods. UIKit/SwiftUI/domain/Store/scene/Core admission are explicit boundaries. No app/native ACK qualification.",
+    "sha256": "876626143119a70bf6dec3babf4cc93103398dff13d6e37c13e1a745c61cd3ef",
+    "stageExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "kit28": {
+    "archive": {
+      "bytes": 46279,
+      "sha256": "f863871af4bef7a793dfd0f8d5b7431432f456155cd94731c4af4608ecb68f7f"
+    },
+    "archivePath": "docs/validation/20261127-original-inspector-selection/original-source-controls.tar.gz",
+    "repository": "/home/ubuntu/otzaria-wave3-inspector-kit-source-20261128/repo",
+    "results": [
+      {
+        "bytes": 10534,
+        "failed": 0,
+        "member": "controls-kit-attempt-1/RESULT.json",
+        "passed": 28,
+        "scope": "Actual Kit Core module, unchanged document/load state, complete navigation retention/catalog bodies, and verbatim original tool/path/disclosure/catalog/scroll-proxy methods. Explicit SwiftUI storage/localization/layout boundary. No native/SDK/geometry/ACK.",
+        "sha256": "b363680b5130d1bd93123273382c4f37fa6cadea8543488cea35a61057d5578a",
+        "status": "COMPONENT_CONTROLS_COMPLETED"
+      },
+      {
+        "bytes": 8115,
+        "failed": 1,
+        "member": "controls-kit-path-counterfactual/RESULT.json",
+        "passed": 27,
+        "scope": "Actual Kit Core module, unchanged document/load state, complete navigation retention/catalog bodies, and verbatim original tool/path/disclosure/catalog/scroll-proxy methods. Explicit SwiftUI storage/localization/layout boundary. No native/SDK/geometry/ACK.",
+        "sha256": "74565da72f77411682c081be5f007a92f2c3510d1c48e2c086458db80aa272d2",
+        "status": "EXPECTED_SINGLE_GUARD_FAILURE_OBSERVED"
+      }
+    ],
+    "revision": "414e0d3e95d53509381d233a23fcdd28ef24167a"
+  },
+  "newCompilerInvocations": 0,
+  "newNativeRuns": 0,
+  "newTests": 0,
+  "remaining": [
+    "Apple Kit/app/Host compilation and AppIntents metadata",
+    "original phone Peek/full panel and actual selected row geometry",
+    "system delivery and correlated actual ACK",
+    "accessibility/VoiceOver/RTL/keyboard/window/resize",
+    "physical device and production Release",
+    "finite public-v2/Guide aliases for three tools",
+    "cold Reader navigation/inner-row discovery"
+  ],
+  "schema": "otzaria.inspector-only-existing-evidence/1"
+}

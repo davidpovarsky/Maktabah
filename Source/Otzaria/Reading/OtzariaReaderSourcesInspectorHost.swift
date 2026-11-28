@@ -21,6 +21,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     let onOpenNote: ((TorahInspectorNote, TorahInspectorSelection, @escaping TorahInspectorHostActions.NotesDidChange) -> Void)?
     let onDeleteNote: ((TorahInspectorNote, TorahInspectorSelection, @escaping TorahInspectorHostActions.NotesDidChange) -> Void)?
     var nativeSheet: NativeStudySheetContent? = nil
+    var nativeNavigation: MaktabahNativeInspectorWorkspace? = nil
     @ObservedObject private var backendCoordinator = BackendCoordinator.shared
 
     var body: some View {
@@ -55,29 +56,43 @@ struct OtzariaReaderSourcesInspectorHost: View {
 
     @ViewBuilder
     private func presentedInspector(selection: TorahInspectorSelection) -> some View {
-        if let nativeSheet {
-            ZStack(alignment: .top) {
-                // Never remove/recreate the Kit at a detent boundary. Its
-                // private NavigationStack and expanded source state stay owned
-                // by this exact Reader/session/contentID.
-                originalInspector(selection: selection)
-                    .opacity(nativeSheet.isPeek ? 0 : 1)
-                    .allowsHitTesting(!nativeSheet.isPeek)
-                    .accessibilityHidden(nativeSheet.isPeek)
-                if nativeSheet.isPeek {
-                    NativeStudySheetPeek(content: nativeSheet, selectedTool: selectedTool,
-                        close: closeOriginalInspector)
+        Group {
+            if let nativeSheet {
+                ZStack(alignment: .top) {
+                    // Never remove/recreate the Kit at a detent boundary. Its
+                    // private NavigationStack and expanded source state stay owned
+                    // by this exact Reader/session/contentID.
+                    originalInspector(selection: selection)
+                        .opacity(nativeSheet.isPeek ? 0 : 1)
+                        .allowsHitTesting(!nativeSheet.isPeek)
+                        .accessibilityHidden(nativeSheet.isPeek)
+                    if nativeSheet.isPeek {
+                        NativeStudySheetPeek(content: nativeSheet, selectedTool: selectedTool,
+                            close: closeOriginalInspector)
+                    }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
+            } else {
+                originalInspector(selection: selection)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
-        } else {
-            originalInspector(selection: selection)
+        }
+        .background {
+            if let nativeNavigation {
+                let context = MaktabahNativeInspectorSelection.HostContext(
+                    session: inspectorSession, repository: inspectorSession.repository, selection: selection,
+                    contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
+                let marker = MaktabahNativeInspectorMarkerView(workspace: nativeNavigation, context: context, role: .host)
+                marker.id(marker.identity)
+            }
         }
     }
 
     private func originalInspector(selection: TorahInspectorSelection) -> some View {
         let repository = inspectorSession.repository
+        let originalNavigation = MaktabahNativeInspectorSelection.HostContext(
+            session: inspectorSession, repository: repository, selection: selection,
+            contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
         return TorahInspectorUI.TorahInspectorView(
                 repository: repository,
                 selection: selection,
@@ -99,6 +114,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 onDeleteNote: onDeleteNote,
                 showsCloseButton: showsCloseButton
             )
+            .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))
             .id(ObjectIdentifier(repository))
             #if DEBUG
             .background {

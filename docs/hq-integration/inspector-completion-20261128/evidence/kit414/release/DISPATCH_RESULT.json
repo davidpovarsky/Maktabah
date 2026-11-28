@@ -1,0 +1,18 @@
+{
+  "actualStatus": "PASS_COMPONENT_APPLE_SDK_ONLY",
+  "commands": 17,
+  "failure": null,
+  "nativeRuns": 0,
+  "sshExit": 0,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/ubuntu/otzaria-wave3-inspector-kit-apple-release-root-20261128/compile.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 23094,
+    "path": "/home/ubuntu/otzaria-wave3-inspector-kit-apple-release-root-20261128/compile.stdout",
+    "sha256": "f015a4c2477d13c4499148f56e828a670ad5e8439cd6104dd4d5baa03db0854b"
+  },
+  "utc": "2026-11-28T10:53:48.592197+00:00"
+}

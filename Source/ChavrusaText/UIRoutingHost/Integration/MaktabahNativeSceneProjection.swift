@@ -69,6 +69,8 @@ struct MaktabahNativeSceneProjection {
                  phoneTOCPresentation: MaktabahNativePhoneTOCPresentationBinding? = nil,
                  sefariaSurface: MaktabahNativeSefariaSurfaceBinding? = nil,
                  historyRecord: MaktabahNativeHistoryRecordBinding? = nil,
+                 inspectorSelection: MaktabahNativeInspectorSelection? = nil,
+                 inspectorRequestID: UUID? = nil,
                  annotationSelection: MaktabahNativeAnnotationSelectionBinding? = nil,
                  annotationRequestID: UUID? = nil,
                  annotationOpening: MaktabahNativeAnnotationEditorOpening? = nil,
@@ -204,6 +206,13 @@ struct MaktabahNativeSceneProjection {
             guard !settingsPresented, selectedTab.canonical == .viewer,
                   let reader = MaktabahNativeInspectorBinding.currentReader(in: manager),
                   reader.readerInspectorVisible else { return nil }
+            if let original = inspectorSelection {
+                guard let requestID = inspectorRequestID, original.hasVisibleSurface(requestID: requestID),
+                      let item = original.observedItem(requestID: requestID) else { return nil }
+                return .init(destination: id("native.reader.inspector"), presentation: .init(kind: .inspector),
+                    content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,
+                                              selectedItemID: item, inspectorVisible: true), focus: nil)
+            }
             return .init(destination: id("native.reader.inspector"), presentation: .init(kind: .inspector),
                 content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,
                                           inspectorVisible: true), focus: nil)

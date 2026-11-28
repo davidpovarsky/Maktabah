@@ -1,0 +1,187 @@
+{
+  "baseCommit": "d62b1a24bd7a93f4cfce6dfa487966a0ace41c1d",
+  "gate": "Exact selected product preimages and current worktree bytes; not exact docs HEAD or whole Source tree",
+  "observedHead": "152b30100e27b21a273e624a289b44211a2b2b13",
+  "paths": [
+    {
+      "after": {
+        "bytes": 650458,
+        "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d"
+      },
+      "before": {
+        "bytes": 649868,
+        "sha256": "f77ff75bc96174022ea88dbc66d3bc8b3ee8cc82861fdcc6402fccf3ddbce4e5"
+      },
+      "candidatePath": "candidate/Maktabah.xcodeproj/project.pbxproj",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "one app source membership and explicit Kit revision",
+        "newBuildID": "DE465FFA13C4D27CAC102274",
+        "newFileID": "290DD7F493F92FCD81E1180D"
+      },
+      "path": "Maktabah.xcodeproj/project.pbxproj"
+    },
+    {
+      "after": {
+        "bytes": 5988,
+        "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+      },
+      "before": {
+        "bytes": 5988,
+        "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
+      },
+      "candidatePath": "candidate/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "single exact resolved dependency revision"
+      },
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    },
+    {
+      "after": {
+        "bytes": 66811,
+        "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+      },
+      "before": null,
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+      "operation": "CREATE_NEW_FILE",
+      "origin": {
+        "kind": "exact recovered actor source",
+        "path": "/home/ubuntu/otzaria-wave3-inspector-app-source-recovery-20261128/candidate/MaktabahNativeInspectorSelection.swift",
+        "predecessorSHA256": "04565af26ebe46c6d8ea01c788043f9b4a900dc04c9c01c2794439ee5c47ab8b"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift"
+    },
+    {
+      "after": {
+        "bytes": 290544,
+        "sha256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b"
+      },
+      "before": {
+        "bytes": 283500,
+        "sha256": "53ceafc8e8b3085e2279af3319945528790c2270e5b0656d553bdc134b9ff4d7"
+      },
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "original Inspector26 ledger plus four exact current Annotation contexts",
+        "ledgerSHA256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "after": {
+        "bytes": 30011,
+        "sha256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada"
+      },
+      "before": {
+        "bytes": 29289,
+        "sha256": "a72174264f68ce10af35c596166a1342e60f5eec124fb9ccc3261f2a0ae8e243"
+      },
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "original Inspector26 ledger plus four exact current Annotation contexts",
+        "ledgerSHA256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+    },
+    {
+      "after": {
+        "bytes": 215751,
+        "sha256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0"
+      },
+      "before": {
+        "bytes": 203596,
+        "sha256": "66b971765ac6b3e749a6a9b5780b654d7dd2c473fc0dae673c8b04592cea4acc"
+      },
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "original Inspector26 ledger plus four exact current Annotation contexts",
+        "ledgerSHA256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "after": {
+        "bytes": 10888,
+        "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5"
+      },
+      "before": null,
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "operation": "CREATE_NEW_FILE",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift"
+    },
+    {
+      "after": {
+        "bytes": 3155,
+        "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+      },
+      "before": null,
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "operation": "CREATE_NEW_FILE",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift"
+    },
+    {
+      "after": {
+        "bytes": 48720,
+        "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36"
+      },
+      "before": {
+        "bytes": 46951,
+        "sha256": "877129c0a126562ed93aa31a237c9769454ec4cbce46950ba4229833b49bc603"
+      },
+      "candidatePath": "candidate/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
+      },
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
+    },
+    {
+      "after": {
+        "bytes": 49469,
+        "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad"
+      },
+      "before": {
+        "bytes": 48689,
+        "sha256": "722c3e6dae328a217944d5298f60a2d6afc5125fdced02821cf34f2621d3b9e4"
+      },
+      "candidatePath": "candidate/Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift"
+      },
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift"
+    },
+    {
+      "after": {
+        "bytes": 23189,
+        "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f"
+      },
+      "before": {
+        "bytes": 22103,
+        "sha256": "1fb9c8c8db81b50f86541dd970e22bca8da934434c4c4990d47926f0f710ebb2"
+      },
+      "candidatePath": "candidate/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift"
+      },
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift"
+    }
+  ],
+  "schema": "otzaria.inspector-only-products/1"
+}

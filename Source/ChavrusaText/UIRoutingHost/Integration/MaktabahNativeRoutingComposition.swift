@@ -877,6 +877,171 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         record(result)
         return result
     }
+    private func inspectorSelectionCatalog() throws -> NativeInspectorSelectionIntentService.Catalog {
+        try Task.checkCancellation()
+        let snapshot = try backend.currentBackendSnapshot()
+        var records: [NativeInspectorSelectionIntentService.Record] = []
+        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {
+            guard entry.session.sceneID == id, let original = entry.session.inspectorSelection,
+                  original.sceneID == id else { continue }
+            records += try original.catalog()
+        }
+        try Task.checkCancellation()
+        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
+        return .init(snapshot: snapshot, records: records)
+    }
+
+    /// Typed metadata names only an existing original Reader/Inspector owner.
+    /// It performs no selection, backend switch, Core action or public URL grant.
+    private func inspectorSelectionWindows() throws -> [NativeIntentService.Destination] {
+        try Task.checkCancellation()
+        let snapshot = try backend.currentBackendSnapshot()
+        guard let descriptor = registry.descriptor(for: MaktabahNativeInspectorSelection.destination),
+              descriptor.implementation == .implemented,
+              descriptor.supportedBackends.contains(snapshot.backend),
+              descriptor.presentations.contains(.inspector), descriptor.requiredCoreActions.isEmpty,
+              !descriptor.requiresContent, !descriptor.mutatesUserData, !descriptor.allowsPrivateState else { return [] }
+        var values: [NativeIntentService.Destination] = []
+        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {
+            guard entry.session.sceneID == id, let original = entry.session.inspectorSelection,
+                  original.sceneID == id, original.isAvailable else { continue }
+            let windowLabel = entry.session.windowLabel(number: entry.windowNumber)
+            values.append(.init(backend: snapshot.backend, destination: descriptor.id,
+                title: descriptor.title + " — " + windowLabel, sceneID: id))
+        }
+        try Task.checkCancellation()
+        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
+        return values
+    }
+
+    private func revealInspectorSelection(_ request: NativeInspectorSelectionIntentService.Request) async throws
+        -> NativeInspectorSelectionIntentService.Execution {
+        try Task.checkCancellation()
+        let window = request.window, end = deadline()
+        let matches = try inspectorSelectionWindows().filter { $0 == window }
+        guard matches.count == 1, request.record.sceneID == window.sceneID,
+              window.backend == request.snapshot.backend,
+              window.destination == MaktabahNativeInspectorSelection.destination,
+              let original = scenes[window.sceneID], original.session.mounted, let manager = original.manager,
+              ObjectIdentifier(manager) == original.managerID,
+              try backend.currentBackendSnapshot() == request.snapshot else {
+            throw UIRouteError(.staleState, "native_inspector_selection_window_changed")
+        }
+        let originalSession = original.session
+        let originalManagerID = original.managerID
+        let originalLease = original.lease
+        let retained = try originalSession.retainInspectorSelection(request.record, requestID: request.requestID)
+        defer { retained.releaseSource(requestID: request.requestID) }
+        let activated = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await waitForMount(managerID: original.managerID)
+        }
+        try Task.checkCancellation()
+        guard activated == window.sceneID, let current = scenes[window.sceneID],
+              current.session === original.session, current.managerID == original.managerID,
+              current.manager === manager, current.session.mounted, current.session.foreground,
+              current.session.inspectorSelection === retained,
+              try backend.currentBackendSnapshot() == request.snapshot else {
+            throw UIRouteError(.staleState, "native_inspector_selection_activation_changed")
+        }
+        try retained.validateSource(requestID: request.requestID)
+        let context = context(sceneID: window.sceneID, origin: .appIntent, snapshot: request.snapshot)
+        try issue(context, sceneID: window.sceneID)
+        defer { finish(context, sceneID: window.sceneID) }
+        let invocation = ActionPortInvocation(requestId: request.requestID, snapshot: request.snapshot,
+                                             deadlineUptimeNanoseconds: end)
+        let scene = try await directory.currentScene(sceneID: window.sceneID, context: context, invocation: invocation)
+        try retained.validateSource(requestID: request.requestID)
+        guard scenes[window.sceneID]?.session === original.session,
+              original.session.inspectorSelection === retained,
+              try backend.currentBackendSnapshot() == request.snapshot else {
+            throw UIRouteError(.staleState, "native_inspector_selection_source_changed")
+        }
+        let route = try original.session.prepareInspectorSelection(invocation: invocation, scene: scene)
+        let command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)
+        let result = try await orchestrator.commit(command, context: context)
+        record(result)
+        if case .acknowledged(let receipt) = result {
+            do {
+                try Task.checkCancellation()
+                guard scenes[window.sceneID]?.session === original.session,
+                      original.session.inspectorSelection === retained,
+                      try backend.currentBackendSnapshot() == request.snapshot,
+                      SystemActionClock().now() < end else {
+                    throw UIRouteError(.staleState, "native_inspector_selection_completion_changed")
+                }
+                try original.session.validateCompletedInspectorSelection(receipt, original: retained)
+                guard receipt.requestId == request.requestID, receipt.sceneID == window.sceneID,
+                      receipt.route.state.selectedItemID == request.record.itemID else {
+                    throw UIRouteError(.failed, "native_effect_uncertain")
+                }
+            } catch {
+                throw NativeInspectorSelectionIntentService.Failure(acknowledgement: result, underlying: error)
+            }
+        }
+        return makeInspectorSelectionExecution(
+            request, acknowledgement: result, session: originalSession, owner: retained,
+            manager: manager, managerID: originalManagerID, lease: originalLease, end: end)
+    }
+
+    private func makeInspectorSelectionExecution(
+        _ request: NativeInspectorSelectionIntentService.Request,
+        acknowledgement: UISceneAcknowledgement,
+        session: MaktabahNativeSceneSession, owner: MaktabahNativeInspectorSelection,
+        manager: iOSNavigationManager, managerID: ObjectIdentifier,
+        lease: NativeNavigationAuthority.Lease, end: UInt64
+    ) -> NativeInspectorSelectionIntentService.Execution {
+        NativeInspectorSelectionIntentService.Execution(
+            request: request, acknowledgement: acknowledgement
+        ) { [weak self, weak session, weak manager, weak owner] in
+            guard let self, let session, let manager, let owner,
+                  case .acknowledged(let receipt) = acknowledgement else {
+                throw UIRouteError(.staleState, "native_inspector_completion_source_released")
+            }
+            try self.validateInspectorSelectionCompletion(
+                request, receipt: receipt, session: session, owner: owner,
+                manager: manager, managerID: managerID, lease: lease, end: end)
+        }
+    }
+
+    /// Only the completion-bearing return retains this exact original source.
+    /// Backend callbacks precede the last source proof; no later catalog read
+    /// may substitute a new source or recreate a completed request.
+    private func validateInspectorSelectionCompletion(
+        _ request: NativeInspectorSelectionIntentService.Request, receipt: UISceneReceipt,
+        session: MaktabahNativeSceneSession, owner: MaktabahNativeInspectorSelection,
+        manager: iOSNavigationManager, managerID: ObjectIdentifier,
+        lease: NativeNavigationAuthority.Lease, end: UInt64
+    ) throws {
+        func requireOriginal() throws {
+            guard let current = scenes[request.window.sceneID],
+                  current.session === session, current.manager === manager,
+                  current.managerID == managerID, ObjectIdentifier(manager) == managerID,
+                  current.lease == lease, session.mounted, session.foreground,
+                  session.sceneID == request.window.sceneID,
+                  session.inspectorSelection === owner, owner.sceneID == session.sceneID,
+                  request.record.sceneID == session.sceneID,
+                  request.window.destination == MaktabahNativeInspectorSelection.destination,
+                  receipt.requestId == request.requestID, receipt.sceneID == session.sceneID,
+                  receipt.route.state.selectedItemID == request.record.itemID,
+                  SystemActionClock().now() < end else {
+                throw UIRouteError(.staleState, "native_inspector_completion_owner_changed")
+            }
+        }
+        try Task.checkCancellation()
+        try requireOriginal()
+        guard try backend.currentBackendSnapshot() == request.snapshot else {
+            throw UIRouteError(.staleState, "native_inspector_completion_backend_changed")
+        }
+        try session.validateReleasedInspectorSelectionCompletion(receipt, original: owner)
+        let finalSnapshot = try backend.currentBackendSnapshot()
+        guard finalSnapshot == request.snapshot else {
+            throw UIRouteError(.staleState, "native_inspector_completion_backend_changed")
+        }
+        try session.validateReleasedInspectorSelectionCompletion(receipt, original: owner)
+        try Task.checkCancellation()
+        try requireOriginal()
+    }
+
     private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -3155,6 +3320,15 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             catch { logIntentFailure(error, stage: "history_record"); throw error }
         })
         AppDependencyManager.shared.add(dependency: historyService)
+        let inspectorService = NativeInspectorSelectionIntentService(read: { [self] in
+            try inspectorSelectionCatalog()
+        }, windows: { [self] in
+            try inspectorSelectionWindows()
+        }, reveal: { [self] in
+            do { return try await revealInspectorSelection($0) }
+            catch { logIntentFailure(error, stage: "inspector_selection"); throw error }
+        })
+        AppDependencyManager.shared.add(dependency: inspectorService)
         let annotationService = NativeAnnotationSelectionIntentService(read: { [self] in
             try annotationSelectionCatalog()
         }, windows: { [self] in

@@ -1,0 +1,167 @@
+{
+  "SDKBuilds": 0,
+  "annotationContextAdaptations": 4,
+  "baseCommit": "d62b1a24bd7a93f4cfce6dfa487966a0ace41c1d",
+  "files": [
+    {
+      "afterSHA256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0",
+      "beforeSHA256": "66b971765ac6b3e749a6a9b5780b654d7dd2c473fc0dae673c8b04592cea4acc",
+      "hunks": [
+        {
+          "label": "typed original owner fields",
+          "new": "    private(set) var inspectorSelection: MaktabahNativeInspectorSelection?\n    @ObservationIgnored private var retainedInspectorSelection = false\n    @ObservationIgnored private var inspectorSelectionUpdateScheduled = false\n    private(set) var annotationSelectionBinding: MaktabahNativeAnnotationSelectionBinding?\n",
+          "old": "    private(set) var annotationSelectionBinding: MaktabahNativeAnnotationSelectionBinding?\n"
+        },
+        {
+          "label": "same retained typed source; generic root unchanged",
+          "new": "    func validateParentSource(destination: UIDestinationID, requestID: UUID) throws {\n        if destination == MaktabahNativeInspectorSelection.destination,\n           let original = inspectorSelection, original.hasRetainedSource(requestID: requestID) {\n            try original.validateSource(requestID: requestID)\n            return\n        }\n",
+          "old": "    func validateParentSource(destination: UIDestinationID, requestID: UUID) throws {\n"
+        },
+        {
+          "label": "window replacement retires exact owner",
+          "new": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        inspectorSelection?.retire()\n        sefariaRootSources.values.forEach",
+          "old": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        sefariaRootSources.values.forEach"
+        },
+        {
+          "label": "original annotation publication",
+          "new": "        defer { annotationEditorControls?.retire(); inspectorSelection?.retire() }\n",
+          "old": "        defer { annotationEditorControls?.retire() }\n"
+        },
+        {
+          "label": "original search publication",
+          "new": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); inspectorSelection?.retire() }\n",
+          "old": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire() }\n"
+        },
+        {
+          "label": "original note State publication",
+          "new": "        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        inspectorSelection?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n",
+          "old": "        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n"
+        },
+        {
+          "label": "scene factory; exact original source callbacks",
+          "new": "            let inspector = MaktabahNativeInspectorSelection(sceneID: sceneID, bindings: bindings,\n                workspaceSource: workspaceSource,\n                commonReady: { [weak self] in\n                    guard let self else { return false }\n                    return mounted && isPresentationReady && !bindings.showSettings.wrappedValue\n                        && readerBinding == nil && searchResultsBinding == nil && searchContinuationOwner == nil\n                        && searchPresentationBlocked?() != true\n                }, windowReady: { [weak self] in\n                    guard let self else { return false }\n                    return foreground && windowSource?.isPresentationReady(in: sceneID) == true\n                }, retainWindow: { [weak self] in\n                    guard let self else { throw UIRouteError(.staleState, \"native_inspector_window_detached\") }\n                    return try retainOriginalWindowObservation()\n                }, retainForeign: { [weak self] in\n                    guard let self else { throw UIRouteError(.staleState, \"native_inspector_foreign_owner_detached\") }\n                    return try retainInspectorForeignPresentations()\n                })\n            inspectorSelection = inspector\n            inspector.install(changed: { [weak self, weak inspector] in\n                guard let self, let inspector, inspectorSelection === inspector else { return }\n                inspectorOriginalStateDidChange()\n            }, invalidated: { [weak self] in\n                guard let self, retainedInspectorSelection else { return }\n                presentation.revoke()\n            })\n            let annotations = MaktabahNativeAnnotationSelectionBinding(sceneID: sceneID, bindings: bindings,\n",
+          "old": "            let annotations = MaktabahNativeAnnotationSelectionBinding(sceneID: sceneID, bindings: bindings,\n"
+        },
+        {
+          "label": "typed request discriminator",
+          "new": "        let inspectorSelection = value.route.route.destination == MaktabahNativeInspectorSelection.destination\n            && value.route.route.state.selectedItemID != nil\n        let annotationSelection = value.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination\n",
+          "old": "        let annotationSelection = value.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination\n"
+        },
+        {
+          "label": "original bounded lifetime for typed route",
+          "new": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || inspectorSelection {",
+          "old": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening {"
+        },
+        {
+          "label": "generic root keeps original owner; typed uses same owner once",
+          "new": "        if value.route.route.destination.rawValue == \"native.reader.inspector\", !inspectorSelection {\n",
+          "old": "        if value.route.route.destination.rawValue == \"native.reader.inspector\" {\n"
+        },
+        {
+          "label": "begin exact typed lifetime",
+          "new": "            if inspectorSelection {\n                guard let original = self.inspectorSelection, let parentValidation else {\n                    throw UIRouteError(.staleState, \"native_inspector_selection_not_retained\")\n                }\n                try original.begin(requestID: value.invocation.requestId, validate: parentValidation)\n            }\n            if annotationSelection {\n",
+          "old": "            if annotationSelection {\n"
+        },
+        {
+          "label": "failed begin releases pending observation",
+          "new": "            self.inspectorSelection?.finish(requestID: value.invocation.requestId, completed: false)\n            annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)\n",
+          "old": "            annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)\n"
+        },
+        {
+          "label": "retained flag and old-proof retirement",
+          "new": "        retainedInspectorSelection = inspectorSelection\n        if !inspectorSelection { self.inspectorSelection?.clearCompletedProof() }\n        retainedAnnotationSelection = annotationSelection\n",
+          "old": "        retainedAnnotationSelection = annotationSelection\n"
+        },
+        {
+          "label": "typed preparation and original foreign capture",
+          "new": "    /// Original non-Inspector presentations are retained separately from the\n    /// one declared Inspector visibility write. The Reader/mapping/window and\n    /// exact +0/+1 visibility proof remain owned by InspectorSelection.\n    private func retainInspectorForeignPresentations() throws -> @MainActor () throws -> Void {\n        guard mounted, let editorRevision = readerToolEditorPublicationRevision,\n              noteEditorOwner?.current == nil, noteEditorOwner?.presentationActive != true else {\n            throw UIRouteError(.unavailable, \"native_inspector_foreign_owner_unavailable\")\n        }\n        let editor = noteEditorOwner\n        let observation = MaktabahNativeComponentSourceObservation {\n            _ = mounted; _ = studyChatPresentationID\n            _ = workspacePresentation?.originalStateRevision\n            _ = sefariaSurfaceBinding?.presentationFacets\n            _ = savedResultsBinding?.isRequestedOrMounted\n        }\n        let search = try retainHistorySearchPresentationObservation()\n        let annotations = try retainOriginalAnnotationPresentationObservation()\n        let validate: @MainActor () throws -> Void = { [weak self, weak editor] in\n            try observation.validate(); try search(); try annotations()\n            guard let self, self.mounted, self.isPresentationReady,\n                  self.readerBinding == nil, self.searchResultsBinding == nil,\n                  self.searchContinuationOwner == nil,\n                  self.readerToolEditorPublicationRevision == editorRevision,\n                  self.noteEditorOwner === editor, editor?.current == nil,\n                  editor?.presentationActive != true else {\n                throw UIRouteError(.staleState, \"native_inspector_foreign_owner_changed\")\n            }\n            // Actual original blocker/Binding getters above may publish a\n            // different State owner. Check retained publications again.\n            try search(); try annotations(); try observation.validate()\n            guard self.readerToolEditorPublicationRevision == editorRevision,\n                  self.noteEditorOwner === editor else {\n                throw UIRouteError(.staleState, \"native_inspector_foreign_owner_changed\")\n            }\n        }\n        try validate()\n        return validate\n    }\n\n    /// Only an actual original host/layout publication wakes this continuation.\n    /// A queued wake retains the original command/deadline and cannot grant it\n    /// another effect or manufacture any selected-control evidence.\n    private func inspectorOriginalStateDidChange() {\n        guard mounted, !inspectorSelectionUpdateScheduled else { return }\n        inspectorSelectionUpdateScheduled = true\n        Task { @MainActor [weak self] in\n            guard let self else { return }\n            inspectorSelectionUpdateScheduled = false\n            guard mounted else { return }\n            if retainedInspectorSelection, let original = inspectorSelection,\n               let command, command.route.route.destination == MaktabahNativeInspectorSelection.destination,\n               command.route.route.state.selectedItemID != nil {\n                do { try original.renderOriginalIfReady(requestID: command.invocation.requestId) }\n                catch { presentation.revoke() }\n            }\n            originalPresentationStateDidChange()\n        }\n    }\n\n    func retainInspectorSelection(_ record: NativeInspectorSelectionIntentService.Record,\n                                  requestID: UUID) throws -> MaktabahNativeInspectorSelection {\n        guard mounted, let original = inspectorSelection else {\n            throw UIRouteError(.unavailable, \"native_inspector_selection_owner_missing\")\n        }\n        try original.retain(record: record, requestID: requestID)\n        return original\n    }\n\n    func prepareInspectorSelection(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {\n        guard mounted, foreground, scene.sceneID == sceneID, let original = inspectorSelection else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_window_changed\")\n        }\n        let selected = try original.selectedItem(requestID: invocation.requestId)\n        let identity = try project().identity(workspacePresentation: workspacePresentation,\n            sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding,\n            annotationEditor: annotationEditorControls)\n        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeInspectorSelection.destination,\n            backend: invocation.snapshot.backend, presentation: .init(kind: .inspector),\n            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,\n                         selectedItemID: selected, inspectorVisible: true),\n            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),\n            expectedBackendSnapshot: invocation.snapshot)\n    }\n\n    func validateCompletedInspectorSelection(_ receipt: UISceneReceipt,\n                                            original: MaktabahNativeInspectorSelection) throws {\n        guard inspectorSelection === original,\n              receipt.route.destination == MaktabahNativeInspectorSelection.destination,\n              receipt.route.state.selectedItemID != nil,\n              original.hasVisibleSurface(requestID: receipt.requestId),\n              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_completion_changed\")\n        }\n        try original.validateCompletedSurface(requestID: receipt.requestId)\n        try validateCompletedJourneySurface(receipt)\n        try original.validateSource(requestID: receipt.requestId)\n    }\n\n    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n",
+          "old": "    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n"
+        },
+        {
+          "label": "exact private route shape before generic root validation",
+          "new": "        if route.destination == MaktabahNativeInspectorSelection.destination, route.state.selectedItemID != nil {\n            guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .inspector),\n                  let original = inspectorSelection,\n                  route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,\n                      selectedItemID: try original.selectedItem(requestID: command.invocation.requestId), inspectorVisible: true) else {\n                throw UIRouteError(.staleState, \"native_inspector_selection_route_changed\")\n            }\n            try original.validateSource(requestID: command.invocation.requestId)\n            return\n        }\n        if route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "old": "        if route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n"
+        },
+        {
+          "label": "sole canonical typed apply",
+          "new": "        if command.route.route.destination == MaktabahNativeInspectorSelection.destination,\n           command.route.route.state.selectedItemID != nil {\n            try validateSurface(command)\n            guard retainedInspectorSelection, let original = inspectorSelection else {\n                throw UIRouteError(.staleState, \"native_inspector_selection_not_prepared\")\n            }\n            try original.apply(requestID: command.invocation.requestId)\n            return\n        }\n        if command.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "old": "        if command.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n"
+        },
+        {
+          "label": "exact current/completed typed surface discriminator",
+          "new": "        let inspectorSource = kind == .inspector && (retainedInspectorSelection\n            || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeInspectorSelection.destination\n                && lastCompletedSurface?.route.state.selectedItemID != nil)) ? inspectorSelection : nil\n        let annotationSource = kind == .annotations && (retainedAnnotationSelection\n",
+          "old": "        let annotationSource = kind == .annotations && (retainedAnnotationSelection\n"
+        },
+        {
+          "label": "project actual selected original control",
+          "new": "                                               historyRecord: historySource,\n                                               inspectorSelection: inspectorSource,\n                                               inspectorRequestID: inspectorSource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,\n",
+          "old": "                                               historyRecord: historySource,\n"
+        },
+        {
+          "label": "exact original witness and same-source canonical ACK",
+          "new": "        if evidence.isVisible, evidence.surface.destination == MaktabahNativeInspectorSelection.destination,\n           evidence.surface.state.selectedItemID != nil {\n            do {\n                guard retainedInspectorSelection, let original = inspectorSelection,\n                      let requestID = evidence.submissionID, submissionID == requestID,\n                      command?.invocation.requestId == requestID else {\n                    throw UIRouteError(.staleState, \"native_inspector_selection_report_not_owned\")\n                }\n                try original.withValidatedSurface(requestID: requestID) {\n                    guard isPresentationReady(for: evidence.surface.destination),\n                          let actual = try surface(.inspector), actual == evidence.surface else {\n                        throw UIRouteError(.staleState, \"native_inspector_selection_report_changed\")\n                    }\n                    recordNativeObservation(evidence)\n                }\n            } catch {\n                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }\n                presentation.revoke()\n            }\n            return\n        }\n        if evidence.isVisible, evidence.surface.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "old": "        if evidence.isVisible, evidence.surface.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n"
+        },
+        {
+          "label": "finish original observed request",
+          "new": "        inspectorSelection?.finish(requestID: requestID, completed: completed && retainedInspectorSelection)\n        annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)\n",
+          "old": "        annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)\n"
+        },
+        {
+          "label": "clear typed pending flag",
+          "new": "        retainedInspectorSelection = false\n        retainedAnnotationSelection = false\n",
+          "old": "        retainedAnnotationSelection = false\n"
+        },
+        {
+          "label": "unmount exact scene owner",
+          "new": "        inspectorSelection?.unmount(); inspectorSelection = nil; retainedInspectorSelection = false\n        annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false\n",
+          "old": "        annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false\n"
+        }
+      ],
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "afterSHA256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada",
+      "beforeSHA256": "a72174264f68ce10af35c596166a1342e60f5eec124fb9ccc3261f2a0ae8e243",
+      "hunks": [
+        {
+          "label": "optional typed Inspector proof",
+          "new": "                 historyRecord: MaktabahNativeHistoryRecordBinding? = nil,\n                 inspectorSelection: MaktabahNativeInspectorSelection? = nil,\n                 inspectorRequestID: UUID? = nil,\n",
+          "old": "                 historyRecord: MaktabahNativeHistoryRecordBinding? = nil,\n"
+        },
+        {
+          "label": "private item only from actual target; generic root preserved",
+          "new": "            if let original = inspectorSelection {\n                guard let requestID = inspectorRequestID, original.hasVisibleSurface(requestID: requestID),\n                      let item = original.observedItem(requestID: requestID) else { return nil }\n                return .init(destination: id(\"native.reader.inspector\"), presentation: .init(kind: .inspector),\n                    content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,\n                                              selectedItemID: item, inspectorVisible: true), focus: nil)\n            }\n            return .init(destination: id(\"native.reader.inspector\"), presentation: .init(kind: .inspector),\n                content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,\n                                          inspectorVisible: true), focus: nil)\n",
+          "old": "            return .init(destination: id(\"native.reader.inspector\"), presentation: .init(kind: .inspector),\n                content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,\n                                          inspectorVisible: true), focus: nil)\n"
+        }
+      ],
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+    },
+    {
+      "afterSHA256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b",
+      "beforeSHA256": "53ceafc8e8b3085e2279af3319945528790c2270e5b0656d553bdc134b9ff4d7",
+      "hunks": [
+        {
+          "label": "typed original catalog and same Core request",
+          "new": "    private func inspectorSelectionCatalog() throws -> NativeInspectorSelectionIntentService.Catalog {\n        try Task.checkCancellation()\n        let snapshot = try backend.currentBackendSnapshot()\n        var records: [NativeInspectorSelectionIntentService.Record] = []\n        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {\n            guard entry.session.sceneID == id, let original = entry.session.inspectorSelection,\n                  original.sceneID == id else { continue }\n            records += try original.catalog()\n        }\n        try Task.checkCancellation()\n        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }\n        return .init(snapshot: snapshot, records: records)\n    }\n\n    /// Typed metadata names only an existing original Reader/Inspector owner.\n    /// It performs no selection, backend switch, Core action or public URL grant.\n    private func inspectorSelectionWindows() throws -> [NativeIntentService.Destination] {\n        try Task.checkCancellation()\n        let snapshot = try backend.currentBackendSnapshot()\n        guard let descriptor = registry.descriptor(for: MaktabahNativeInspectorSelection.destination),\n              descriptor.implementation == .implemented,\n              descriptor.supportedBackends.contains(snapshot.backend),\n              descriptor.presentations.contains(.inspector), descriptor.requiredCoreActions.isEmpty,\n              !descriptor.requiresContent, !descriptor.mutatesUserData, !descriptor.allowsPrivateState else { return [] }\n        var values: [NativeIntentService.Destination] = []\n        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {\n            guard entry.session.sceneID == id, let original = entry.session.inspectorSelection,\n                  original.sceneID == id, original.isAvailable else { continue }\n            let windowLabel = entry.session.windowLabel(number: entry.windowNumber)\n            values.append(.init(backend: snapshot.backend, destination: descriptor.id,\n                title: descriptor.title + \" — \" + windowLabel, sceneID: id))\n        }\n        try Task.checkCancellation()\n        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }\n        return values\n    }\n\n    private func revealInspectorSelection(_ request: NativeInspectorSelectionIntentService.Request) async throws\n        -> UISceneAcknowledgement {\n        try Task.checkCancellation()\n        let window = request.window, end = deadline()\n        let matches = try inspectorSelectionWindows().filter { $0 == window }\n        guard matches.count == 1, request.record.sceneID == window.sceneID,\n              window.backend == request.snapshot.backend,\n              window.destination == MaktabahNativeInspectorSelection.destination,\n              let original = scenes[window.sceneID], original.session.mounted, let manager = original.manager,\n              ObjectIdentifier(manager) == original.managerID,\n              try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_window_changed\")\n        }\n        let retained = try original.session.retainInspectorSelection(request.record, requestID: request.requestID)\n        defer { retained.releaseSource(requestID: request.requestID) }\n        let activated = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in\n            try await waitForMount(managerID: original.managerID)\n        }\n        try Task.checkCancellation()\n        guard activated == window.sceneID, let current = scenes[window.sceneID],\n              current.session === original.session, current.managerID == original.managerID,\n              current.manager === manager, current.session.mounted, current.session.foreground,\n              current.session.inspectorSelection === retained,\n              try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_activation_changed\")\n        }\n        try retained.validateSource(requestID: request.requestID)\n        let context = context(sceneID: window.sceneID, origin: .appIntent, snapshot: request.snapshot)\n        try issue(context, sceneID: window.sceneID)\n        defer { finish(context, sceneID: window.sceneID) }\n        let invocation = ActionPortInvocation(requestId: request.requestID, snapshot: request.snapshot,\n                                             deadlineUptimeNanoseconds: end)\n        let scene = try await directory.currentScene(sceneID: window.sceneID, context: context, invocation: invocation)\n        try retained.validateSource(requestID: request.requestID)\n        guard scenes[window.sceneID]?.session === original.session,\n              original.session.inspectorSelection === retained,\n              try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_source_changed\")\n        }\n        let route = try original.session.prepareInspectorSelection(invocation: invocation, scene: scene)\n        let command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)\n        let result = try await orchestrator.commit(command, context: context)\n        record(result)\n        if case .acknowledged(let receipt) = result {\n            do {\n                try Task.checkCancellation()\n                guard scenes[window.sceneID]?.session === original.session,\n                      original.session.inspectorSelection === retained,\n                      try backend.currentBackendSnapshot() == request.snapshot,\n                      SystemActionClock().now() < end else {\n                    throw UIRouteError(.staleState, \"native_inspector_selection_completion_changed\")\n                }\n                try original.session.validateCompletedInspectorSelection(receipt, original: retained)\n                guard receipt.requestId == request.requestID, receipt.sceneID == window.sceneID,\n                      receipt.route.state.selectedItemID == request.record.itemID else {\n                    throw UIRouteError(.failed, \"native_effect_uncertain\")\n                }\n            } catch {\n                throw NativeInspectorSelectionIntentService.Failure(acknowledgement: result, underlying: error)\n            }\n        }\n        return result\n    }\n\n    private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog {\n",
+          "old": "    private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog {\n"
+        },
+        {
+          "label": "register only the typed service",
+          "new": "        let inspectorService = NativeInspectorSelectionIntentService(read: { [self] in\n            try inspectorSelectionCatalog()\n        }, windows: { [self] in\n            try inspectorSelectionWindows()\n        }, reveal: { [self] in\n            do { return try await revealInspectorSelection($0) }\n            catch { logIntentFailure(error, stage: \"inspector_selection\"); throw error }\n        })\n        AppDependencyManager.shared.add(dependency: inspectorService)\n        let annotationService = NativeAnnotationSelectionIntentService(read: { [self] in\n",
+          "old": "        let annotationService = NativeAnnotationSelectionIntentService(read: { [self] in\n"
+        }
+      ],
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    }
+  ],
+  "nativeRuns": 0,
+  "originalLedger": {
+    "archive": "/var/lib/sentinelx/uploads/otzaria-wave3-primary-bookinfo-proposals-20261128.zip",
+    "bytes": 29983,
+    "path": "inspector-selection-implementation/shared-proposal/EXACT_SHARED_PROPOSAL.json",
+    "sha256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+  },
+  "requiresOwnedBindingReadOnlyAPI": "hasRetainedSource(requestID:) -> Bool; no grant or refresh",
+  "status": "SOURCE_ONLY_CURRENT_ANNOTATION_ADAPTED_INSPECTOR26"
+}

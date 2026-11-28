@@ -1,0 +1,24 @@
+{
+  "status": "ALL_285_MEMBERS_VERIFIED",
+  "archive": {
+    "path": "/home/ubuntu/otzaria-host45-apple-evidence-20261128/HOST45_RAW.zip",
+    "bytes": 4400918,
+    "sha256": "d3a7a5b3138295ff842fbd8c32ea4b48b1375c32dae5297dca48b3a49eeaf4db"
+  },
+  "manifest": {
+    "path": "/home/ubuntu/otzaria-host45-apple-evidence-20261128/PRESERVATION_MANIFEST.json",
+    "bytes": 67618,
+    "sha256": "aa24b9251ce5352bfd25f188190716a06d7b4fa6086cd776006c7776c1491cda"
+  },
+  "sourceFiles": 211,
+  "AppleConfigurations": [
+    "Debug",
+    "Release"
+  ],
+  "rawResults": [
+    "f99708d970ac50b8cee8091e5b9247beae125c1417792a9f3ccfaa54f5b486a6",
+    "9705af3b16dc86e1d0562e7c4bb6407186f737dbd188f843473b34ba64a89e03"
+  ],
+  "deletions": 0,
+  "compilerExecutions": 0
+}

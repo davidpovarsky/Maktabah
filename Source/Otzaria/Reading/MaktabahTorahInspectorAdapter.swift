@@ -18,6 +18,20 @@ final class MaktabahTorahInspectorSession {
     private var otzariaUnitLinksLRU: [String] = []
     private let otzariaUnitLinksCapacity = 30
 
+    /// Read-only identity of the actual retained session/cache owner. Discovery
+    /// must never call repository/selection, which refresh or allocate caches.
+    struct NativeNavigationSource {
+        let generation: UInt64
+        let mode: LibraryReaderTextMode
+        let repository: TorahInspectorRepository?
+    }
+    func nativeNavigationSource(for reader: ReaderViewModel) -> NativeNavigationSource? {
+        guard readerViewModel === reader, coordinator === BackendCoordinator.shared,
+              !coordinator.isTransitioning, resourceGeneration == coordinator.generation,
+              preferredMode == reader.currentReaderTextMode else { return nil }
+        return .init(generation: resourceGeneration, mode: preferredMode, repository: cachedRepository)
+    }
+
     convenience init() {
         self.init(
             coordinator: .shared,

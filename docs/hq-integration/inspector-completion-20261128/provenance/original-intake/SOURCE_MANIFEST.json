@@ -1,0 +1,216 @@
+{
+  "candidateCount": 11,
+  "coverage": "Every candidate/controller/proof leaf except this manifest and terminal RESULT; terminal pins both",
+  "files": [
+    {
+      "bytes": 3676,
+      "gid": 1001,
+      "mode": 384,
+      "path": "ANNOTATION_CONTEXT_ADAPTATIONS.json",
+      "sha256": "88308780417c02605593900bf7c535dce11ba959392ab8b8d8b918ad720e73cd",
+      "uid": 1001
+    },
+    {
+      "bytes": 41927,
+      "gid": 1001,
+      "mode": 384,
+      "path": "AUTHOR_PACKET.py",
+      "sha256": "5e303b8770dd24728db88e77b0585803c1071d17eea5f25bb288004dfa643af9",
+      "uid": 1001
+    },
+    {
+      "bytes": 52352,
+      "gid": 1001,
+      "mode": 384,
+      "path": "CURRENT_ANNOTATION_COMPATIBILITY.json",
+      "sha256": "2b54f8cdce154bfe48fdbc3ea6e11b9fcedbbe43fea36d923a9bfeb466f25ab4",
+      "uid": 1001
+    },
+    {
+      "bytes": 132136,
+      "gid": 1001,
+      "mode": 384,
+      "path": "CURRENT_TO_INSPECTOR.patch",
+      "sha256": "84ee9e7e236fd5e910bf0c53fdd09d4626a74e7fb22cbde29e54ec609cf3c7ab",
+      "uid": 1001
+    },
+    {
+      "bytes": 3622,
+      "gid": 1001,
+      "mode": 384,
+      "path": "EVIDENCE_REUSE.json",
+      "sha256": "b27d5c1d26d2989fd8f21fda4943063e77d06341c1ec15040d13eee1184ed502",
+      "uid": 1001
+    },
+    {
+      "bytes": 62931,
+      "gid": 1001,
+      "mode": 384,
+      "path": "EXACT_PRODUCT_EDITS.json",
+      "sha256": "179d14fcf0c841d95458f02a99e69597bca2258d03e1673b065373c3165547c2",
+      "uid": 1001
+    },
+    {
+      "bytes": 30619,
+      "gid": 1001,
+      "mode": 384,
+      "path": "EXACT_SHARED_EDITS.json",
+      "sha256": "974c0bfbb0d703b0fbee0ad1abe5a6fa1adb408b24c7e27570d0497a50aa48c5",
+      "uid": 1001
+    },
+    {
+      "bytes": 1585,
+      "gid": 1001,
+      "mode": 384,
+      "path": "HANDOFF.json",
+      "sha256": "3f2b708cdf0b266f9d9a22b37dc362ca00497bb2eb752296b74bacdc95a08015",
+      "uid": 1001
+    },
+    {
+      "bytes": 26470,
+      "gid": 1001,
+      "mode": 384,
+      "path": "INPUT_READS.json",
+      "sha256": "4c8ae827735e3fef459210ceecf5a04a282440baeffc922d0e407640875069c8",
+      "uid": 1001
+    },
+    {
+      "bytes": 5378,
+      "gid": 1001,
+      "mode": 384,
+      "path": "PACKAGE_MEMBERSHIP.json",
+      "sha256": "10eeeda2327f7bb1837be3631ec1ce48b3767bbbfa65ce5c3ab7dc4fae976b9c",
+      "uid": 1001
+    },
+    {
+      "bytes": 8014,
+      "gid": 1001,
+      "mode": 384,
+      "path": "PRODUCT_INPUTS.json",
+      "sha256": "f2a83760c9752ab720228da30ac6a87bb28c5a5d0ed9c79589e43b21bb79fe0d",
+      "uid": 1001
+    },
+    {
+      "bytes": 16381,
+      "gid": 1001,
+      "mode": 384,
+      "path": "PROTECTED_METHOD_JOINS.json",
+      "sha256": "0dd7644cad72be6965032b7923a7c5943e28c4e4aa1f8e05fa115a66172741a3",
+      "uid": 1001
+    },
+    {
+      "bytes": 3228,
+      "gid": 1001,
+      "mode": 384,
+      "path": "README.md",
+      "sha256": "41761a38ecb991e096f434d5e414b16e4fd68d46505ae749c098c23384c056ca",
+      "uid": 1001
+    },
+    {
+      "bytes": 650458,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d",
+      "uid": 1001
+    },
+    {
+      "bytes": 5988,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8",
+      "uid": 1001
+    },
+    {
+      "bytes": 66811,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+      "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54",
+      "uid": 1001
+    },
+    {
+      "bytes": 290544,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "sha256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b",
+      "uid": 1001
+    },
+    {
+      "bytes": 30011,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "sha256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada",
+      "uid": 1001
+    },
+    {
+      "bytes": 215751,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0",
+      "uid": 1001
+    },
+    {
+      "bytes": 10888,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5",
+      "uid": 1001
+    },
+    {
+      "bytes": 3155,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55",
+      "uid": 1001
+    },
+    {
+      "bytes": 48720,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36",
+      "uid": 1001
+    },
+    {
+      "bytes": 49469,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad",
+      "uid": 1001
+    },
+    {
+      "bytes": 23189,
+      "gid": 1001,
+      "mode": 384,
+      "path": "candidate/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f",
+      "uid": 1001
+    },
+    {
+      "bytes": 913,
+      "gid": 1001,
+      "mode": 384,
+      "path": "review/AUTHORING_FAILURE_V1.json",
+      "sha256": "1fe84dafe8c28bde997d158dfd7c78cfbf0782705314e2ec634f5bcfed358438",
+      "uid": 1001
+    },
+    {
+      "bytes": 39957,
+      "gid": 1001,
+      "mode": 384,
+      "path": "review/AUTHOR_PACKET_V1.py",
+      "sha256": "4f044ab6845556ce82598e658cc3082b37bb3529fe4e45c71fa2ac0cfcfe56e5",
+      "uid": 1001
+    }
+  ],
+  "schema": "otzaria.inspector-only-source-manifest/1",
+  "sourceOnly": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "otzaria.inspector-completion-final-source-join/1",
+  "allSevenHunksForwardAndInverse": true,
+  "preReleaseHelper": {
+    "bytes": 849,
+    "sha256": "45f15586648d143cdeec077e6b1f0cbb5309c244f7a547446c30b60322447600",
+    "byteExact": true
+  },
+  "owner": {
+    "bytes": 66811,
+    "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54",
+    "unchanged": true
+  },
+  "candidate": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "bytes": 13040,
+      "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 294348,
+      "sha256": "e66db7b4b79d00b248787fe69f391f9ae673c61e927e50115d059c01182f41f6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 216910,
+      "sha256": "871bf07150b5e6039734e59b9d27f632aa5213e572999a32f02e0b3b1fba517a"
+    }
+  ],
+  "controls": {
+    "bytes": 46468,
+    "sha256": "d6f903a1ae2ff0eab6bd0af26b44d1c570ec7eec6c1e3f35a9092e762e793308"
+  },
+  "cases": 19,
+  "omissions": 4,
+  "sourceExecution": false,
+  "compilerRuns": 0,
+  "testRuns": 0
+}

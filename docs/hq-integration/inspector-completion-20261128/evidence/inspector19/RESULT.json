@@ -1,0 +1,1074 @@
+{
+  "allocatedBytes": 21385216,
+  "allocationAuthorization": "Root /root explicitly assigned separate bounded 80MiB on 2026-11-28; original 300MiB lane and failures remain unchanged.",
+  "candidate": {
+    "CoreEffects": 0,
+    "cases": [
+      {
+        "id": "C01",
+        "name": "same completed source survives actual finish and release",
+        "pass": true
+      },
+      {
+        "id": "C02",
+        "name": "final catalog backend callback retires same owner with unchanged snapshot",
+        "pass": true
+      },
+      {
+        "id": "C03",
+        "name": "last completion backend callback retires same completed owner",
+        "pass": true
+      },
+      {
+        "id": "C04",
+        "name": "last original journey callback retires source before return",
+        "pass": true
+      },
+      {
+        "id": "C05",
+        "name": "same owner loses original window before completion",
+        "pass": true
+      },
+      {
+        "id": "C06",
+        "name": "replacement scene cannot borrow original owner completion",
+        "pass": true
+      },
+      {
+        "id": "C07",
+        "name": "replacement manager cannot borrow same scene completion",
+        "pass": true
+      },
+      {
+        "id": "C08",
+        "name": "new authority lease cannot reuse original completed request",
+        "pass": true
+      },
+      {
+        "id": "C09",
+        "name": "backend mutation in completion callback keeps returned ACK in failure",
+        "pass": true
+      },
+      {
+        "id": "C10",
+        "name": "expired original absolute deadline is not renewed",
+        "pass": true
+      },
+      {
+        "id": "C11",
+        "name": "different request poisons execution before callback",
+        "pass": true
+      },
+      {
+        "id": "C12",
+        "name": "different acknowledgement poisons execution before callback",
+        "pass": true
+      },
+      {
+        "id": "C13",
+        "name": "successful execution cannot be consumed twice",
+        "pass": true
+      },
+      {
+        "id": "C14",
+        "name": "caught recursive completion poisons outer success",
+        "pass": true
+      },
+      {
+        "id": "C15",
+        "name": "throwing final catalog closes completion and preserves ACK",
+        "pass": true
+      },
+      {
+        "id": "C16",
+        "name": "post-ACK cancellation preserves ACK and retires validation",
+        "pass": true
+      },
+      {
+        "id": "C17",
+        "name": "non-acknowledged return stays unchanged and does not validate completion",
+        "pass": true
+      },
+      {
+        "id": "C18",
+        "name": "cleared completed proof cannot be replaced by fresh catalog records",
+        "pass": true
+      },
+      {
+        "id": "C19",
+        "name": "same owner with a different completed request refuses original receipt",
+        "pass": true
+      }
+    ],
+    "failed": 0,
+    "nativeRuns": 0,
+    "passed": 19,
+    "schema": "otzaria.inspector-completion-source-controls/1",
+    "scope": "Actual service, completion/capture helper bodies, catalog last getter and e718 finish/release/retire; explicit app/platform/renderer boundaries.",
+    "status": "SOURCE_CONTROLS_PASS"
+  },
+  "compiledSourcePins": {
+    "input/InspectorCompletionCapsule.swift": {
+      "bytes": 46468,
+      "sha256": "d6f903a1ae2ff0eab6bd0af26b44d1c570ec7eec6c1e3f35a9092e762e793308"
+    },
+    "input/omit-final-backend-source-check.swift": {
+      "bytes": 46377,
+      "sha256": "f99874784bc862047e99261b39aade64ae1d5e93a6105121f8c9451e96896108"
+    },
+    "input/omit-post-callback-phase-check.swift": {
+      "bytes": 46326,
+      "sha256": "d7d9e9e74834b5d4041d749fbe38150901267aa636670c6f97c6438e4d13e42a"
+    },
+    "input/omit-post-journey-source-check.swift": {
+      "bytes": 46392,
+      "sha256": "148434e63f92d40975f3e9c68fe89cc0ef201c3f7d1c7e025a85489bd325ab12"
+    },
+    "input/omit-service-final-check.swift": {
+      "bytes": 46384,
+      "sha256": "89b2c424d62ec287569350e01c00d5381265a73df4ca211d0cad2b137e8275de"
+    }
+  },
+  "continuation": {
+    "compilerLink": "swiftc -> swift-driver",
+    "exactTargetSHA256": "39d41b0dc9eba623b0e37cea42c3145720168214ba4349d6fa3bd9db9b1e651a",
+    "onlyCompileArgumentChange": {
+      "after": "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/module-cache",
+      "before": "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/module-cache"
+    },
+    "preservedPreviousScopesCharged": true,
+    "previousAttempt": "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128",
+    "previousCompilerRuns": 0,
+    "previousResultSHA256": "1781f6b3ee42f992fae53807c26d203ee8ee27cc88a2bf109171d09de868c2bd",
+    "sourceControlsAndOmissionsUnchanged": true
+  },
+  "current85SourceAndReusedProductsJoined": true,
+  "currentHEAD": "7b0ec73c13a8e3a9d59521042ee9d122bceee6e2",
+  "currentSource": "a57f519b24c85537c4cac1f72e7072aaa46042da",
+  "dataFree": 7834107904,
+  "finalHEAD": "7b0ec73c13a8e3a9d59521042ee9d122bceee6e2",
+  "finished": "2026-11-28T17:41:32.018209+00:00",
+  "fullAppBuilds": 0,
+  "healthyReruns": 0,
+  "moduleRebuilds": 0,
+  "nativeRuns": 0,
+  "omissions": [
+    {
+      "case": "C02",
+      "id": "omit-service-final-check",
+      "result": {
+        "CoreEffects": 0,
+        "cases": [
+          {
+            "error": "InspectorControlFailure(message: \"source refusal was bypassed\")",
+            "id": "C02",
+            "name": "final catalog backend callback retires same owner with unchanged snapshot",
+            "pass": false
+          }
+        ],
+        "failed": 1,
+        "nativeRuns": 0,
+        "passed": 0,
+        "schema": "otzaria.inspector-completion-source-controls/1",
+        "scope": "Actual service, completion/capture helper bodies, catalog last getter and e718 finish/release/retire; explicit app/platform/renderer boundaries.",
+        "status": "SOURCE_CONTROLS_FAIL"
+      }
+    },
+    {
+      "case": "C03",
+      "id": "omit-final-backend-source-check",
+      "result": {
+        "CoreEffects": 0,
+        "cases": [
+          {
+            "error": "InspectorControlFailure(message: \"source refusal was bypassed\")",
+            "id": "C03",
+            "name": "last completion backend callback retires same completed owner",
+            "pass": false
+          }
+        ],
+        "failed": 1,
+        "nativeRuns": 0,
+        "passed": 0,
+        "schema": "otzaria.inspector-completion-source-controls/1",
+        "scope": "Actual service, completion/capture helper bodies, catalog last getter and e718 finish/release/retire; explicit app/platform/renderer boundaries.",
+        "status": "SOURCE_CONTROLS_FAIL"
+      }
+    },
+    {
+      "case": "C04",
+      "id": "omit-post-journey-source-check",
+      "result": {
+        "CoreEffects": 0,
+        "cases": [
+          {
+            "error": "InspectorControlFailure(message: \"source refusal was bypassed\")",
+            "id": "C04",
+            "name": "last original journey callback retires source before return",
+            "pass": false
+          }
+        ],
+        "failed": 1,
+        "nativeRuns": 0,
+        "passed": 0,
+        "schema": "otzaria.inspector-completion-source-controls/1",
+        "scope": "Actual service, completion/capture helper bodies, catalog last getter and e718 finish/release/retire; explicit app/platform/renderer boundaries.",
+        "status": "SOURCE_CONTROLS_FAIL"
+      }
+    },
+    {
+      "case": "C14",
+      "id": "omit-post-callback-phase-check",
+      "result": {
+        "CoreEffects": 0,
+        "cases": [
+          {
+            "error": "InspectorControlFailure(message: \"source refusal was bypassed\")",
+            "id": "C14",
+            "name": "caught recursive completion poisons outer success",
+            "pass": false
+          }
+        ],
+        "failed": 1,
+        "nativeRuns": 0,
+        "passed": 0,
+        "schema": "otzaria.inspector-completion-source-controls/1",
+        "scope": "Actual service, completion/capture helper bodies, catalog last getter and e718 finish/release/retire; explicit app/platform/renderer boundaries.",
+        "status": "SOURCE_CONTROLS_FAIL"
+      }
+    }
+  ],
+  "policy": {
+    "automaticRetries": 0,
+    "compileReserve": 25165824,
+    "compileSeconds": 180,
+    "dataAdmissionMargin": 4194304,
+    "dataFloor": 2147483648,
+    "eachTerminalReceiptLimit": 1048576,
+    "lddSeconds": 15,
+    "overallSeconds": 600,
+    "reservedTerminalReceipts": 2097152,
+    "rootFloor": 1593835520,
+    "runSeconds": 45,
+    "separateAttemptCap": 83886080,
+    "workCap": 81788928
+  },
+  "products": [
+    {
+      "bytes": 607784,
+      "path": "output/omit-post-journey-source-check",
+      "sha256": "a6322d215de727ea4a79676822beb9cdc8a4501e331fb62ba341a620118b9d44"
+    },
+    {
+      "bytes": 607776,
+      "path": "output/omit-service-final-check",
+      "sha256": "aa65b1113d4fe53208bf23656362a840a9f64f9d037d565f16c5565327ee100a"
+    },
+    {
+      "bytes": 607784,
+      "path": "output/omit-final-backend-source-check",
+      "sha256": "bfa5864d432b3dfb8c6a93c62ad0cdec7fd3825a55fc6c56b7ad423c4c6dbc35"
+    },
+    {
+      "bytes": 607752,
+      "path": "output/omit-post-callback-phase-check",
+      "sha256": "9527c3eeafa9aa0057d8658dbeac821fa036c4b2882efaf3c5f8e24e28d95e44"
+    },
+    {
+      "bytes": 615408,
+      "path": "output/candidate",
+      "sha256": "e9c1b33de393fc788f1cf9da1ddd20c4ca78bf5dea14222c073040d3f3a9457d"
+    }
+  ],
+  "reusedProducts": [
+    {
+      "bytes": 444488,
+      "path": "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output/ChavrusaUIRoutingHost.swiftmodule",
+      "sha256": "66f9ec0fb9581527b483ef6e766c1ce7c5e405c8417f54dc9d6504af8e2e88cb"
+    },
+    {
+      "bytes": 3097048,
+      "path": "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output/libChavrusaUIRoutingHost.so",
+      "sha256": "88d6217c0bec3136ad9a2f36c4bc68ef0daeb886fe994b1536560038a3b90f77"
+    },
+    {
+      "bytes": 315448,
+      "path": "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output/OtzariaUIRouting.swiftmodule",
+      "sha256": "7d3b1cb4f488ef5178a117c9200458a33d5e83578255f648d87feb6a7d0793e4"
+    },
+    {
+      "bytes": 1578856,
+      "path": "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output/libOtzariaUIRouting.so",
+      "sha256": "d5f0b4a3880467dab9103481dd11b825008c74958395d1ac122671b2d482595d"
+    },
+    {
+      "bytes": 708952,
+      "path": "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output/OtzariaActionCore.swiftmodule",
+      "sha256": "c45482e0c872e1378e9048b9f1b9fef473b0a9b8973ef0e17ee9e2df22a24103"
+    },
+    {
+      "bytes": 3002144,
+      "path": "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output/libOtzariaActionCore.so",
+      "sha256": "f7a7d43d27b341f53a32b5205306c6bcec69c7a05b1f381d6e2239d5803d049a"
+    }
+  ],
+  "rootFree": 2997264384,
+  "schema": "otzaria.inspector-completion-execution/1",
+  "scope": "Whole candidate service + nine exact production method bodies with explicit app/platform/renderer boundaries; actual Core/UI values and Host authority types.",
+  "started": "2026-11-28T17:41:13.602403+00:00",
+  "status": "PASS_SOURCE_CONTROLS_ONLY",
+  "steps": [
+    {
+      "allocatedAfter": 18874368,
+      "allocatedBefore": 487424,
+      "argv": [
+        "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/module-cache",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-lChavrusaUIRoutingHost",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-lOtzariaUIRouting",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-I",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-L",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/input/InspectorCompletionCapsule.swift",
+        "-o",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/candidate"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:19.623421+00:00",
+      "freeAfter": 3553472512,
+      "freeBefore": 3571904512,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "name": "compile-candidate",
+      "owner": {
+        "group": 1396626,
+        "parent": 1396403,
+        "pid": 1396626,
+        "startTicks": 741474660
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1396626,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:14.769030+00:00"
+    },
+    {
+      "allocatedAfter": 18882560,
+      "allocatedBefore": 18874368,
+      "argv": [
+        "ldd",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/candidate"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:19.855987+00:00",
+      "freeAfter": 3553464320,
+      "freeBefore": 3553472512,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 3192,
+          "sha256": "4141e078986592f94f230dc4bf41ac1aba86a2c4054ccb9c86e1c28964d5c401"
+        }
+      },
+      "name": "ldd-candidate",
+      "owner": {
+        "group": 1397019,
+        "parent": 1396403,
+        "pid": 1397019,
+        "startTicks": 741475148
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397019,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:19.648242+00:00"
+    },
+    {
+      "allocatedAfter": 18886656,
+      "allocatedBefore": 18882560,
+      "argv": [
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/candidate"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:20.090106+00:00",
+      "freeAfter": 3553460224,
+      "freeBefore": 3553464320,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 2099,
+          "sha256": "65dd5de98b3c66e893d98e76c14d07e8b9c634d0d2683acf19deb36b7158a913"
+        }
+      },
+      "name": "candidate",
+      "owner": {
+        "group": 1397026,
+        "parent": 1396403,
+        "pid": 1397026,
+        "startTicks": 741475171
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397026,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:19.881365+00:00"
+    },
+    {
+      "allocatedAfter": 19501056,
+      "allocatedBefore": 18886656,
+      "argv": [
+        "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/module-cache",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-lChavrusaUIRoutingHost",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-lOtzariaUIRouting",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-I",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-L",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/input/omit-service-final-check.swift",
+        "-o",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-service-final-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:22.336098+00:00",
+      "freeAfter": 3552837632,
+      "freeBefore": 3553460224,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "name": "compile-omit-service-final-check",
+      "owner": {
+        "group": 1397031,
+        "parent": 1396403,
+        "pid": 1397031,
+        "startTicks": 741475195
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397031,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:20.116423+00:00"
+    },
+    {
+      "allocatedAfter": 19509248,
+      "allocatedBefore": 19501056,
+      "argv": [
+        "ldd",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-service-final-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:22.572489+00:00",
+      "freeAfter": 3552821248,
+      "freeBefore": 3552837632,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 3192,
+          "sha256": "3ff23203283aa705787546415afca6d8fb8a9c2b9e1f373f7260dc1c421c7b59"
+        }
+      },
+      "name": "ldd-omit-service-final-check",
+      "owner": {
+        "group": 1397136,
+        "parent": 1396403,
+        "pid": 1397136,
+        "startTicks": 741475419
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397136,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:22.361826+00:00"
+    },
+    {
+      "allocatedAfter": 19513344,
+      "allocatedBefore": 19509248,
+      "argv": [
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-service-final-check"
+      ],
+      "exit": 1,
+      "finished": "2026-11-28T17:41:22.828924+00:00",
+      "freeAfter": 3552817152,
+      "freeBefore": 3552821248,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 501,
+          "sha256": "4e74a0a3f2f43e463eb06d2f28f3d8fd272390e09253c04559ddab3b473255c5"
+        }
+      },
+      "name": "omit-service-final-check",
+      "owner": {
+        "group": 1397150,
+        "parent": 1396403,
+        "pid": 1397150,
+        "startTicks": 741475444
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397150,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:22.606723+00:00"
+    },
+    {
+      "allocatedAfter": 20127744,
+      "allocatedBefore": 19513344,
+      "argv": [
+        "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/module-cache",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-lChavrusaUIRoutingHost",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-lOtzariaUIRouting",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-I",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-L",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/input/omit-final-backend-source-check.swift",
+        "-o",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-final-backend-source-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:25.090218+00:00",
+      "freeAfter": 3552186368,
+      "freeBefore": 3552817152,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "name": "compile-omit-final-backend-source-check",
+      "owner": {
+        "group": 1397184,
+        "parent": 1396403,
+        "pid": 1397184,
+        "startTicks": 741475469
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397184,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:22.856400+00:00"
+    },
+    {
+      "allocatedAfter": 20131840,
+      "allocatedBefore": 20127744,
+      "argv": [
+        "ldd",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-final-backend-source-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:25.326904+00:00",
+      "freeAfter": 3552182272,
+      "freeBefore": 3552186368,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 3192,
+          "sha256": "379df618fbd9aab7f84d9b533b790a77c8e2bd84b6bc69d13431db8c8068a46a"
+        }
+      },
+      "name": "ldd-omit-final-backend-source-check",
+      "owner": {
+        "group": 1397325,
+        "parent": 1396403,
+        "pid": 1397325,
+        "startTicks": 741475695
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397325,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:25.116458+00:00"
+    },
+    {
+      "allocatedAfter": 20135936,
+      "allocatedBefore": 20131840,
+      "argv": [
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-final-backend-source-check"
+      ],
+      "exit": 1,
+      "finished": "2026-11-28T17:41:25.563143+00:00",
+      "freeAfter": 3552178176,
+      "freeBefore": 3552182272,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 489,
+          "sha256": "5d42bf540fe0572d9b527f3bf1c4cf0779a8521bffe1b635ac37bafa923e4868"
+        }
+      },
+      "name": "omit-final-backend-source-check",
+      "owner": {
+        "group": 1397332,
+        "parent": 1396403,
+        "pid": 1397332,
+        "startTicks": 741475718
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397332,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:25.352872+00:00"
+    },
+    {
+      "allocatedAfter": 20750336,
+      "allocatedBefore": 20135936,
+      "argv": [
+        "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/module-cache",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-lChavrusaUIRoutingHost",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-lOtzariaUIRouting",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-I",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-L",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/input/omit-post-journey-source-check.swift",
+        "-o",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-post-journey-source-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:27.811318+00:00",
+      "freeAfter": 3551559680,
+      "freeBefore": 3552178176,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "name": "compile-omit-post-journey-source-check",
+      "owner": {
+        "group": 1397333,
+        "parent": 1396403,
+        "pid": 1397333,
+        "startTicks": 741475742
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397333,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:25.590711+00:00"
+    },
+    {
+      "allocatedAfter": 20754432,
+      "allocatedBefore": 20750336,
+      "argv": [
+        "ldd",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-post-journey-source-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:28.048793+00:00",
+      "freeAfter": 3551555584,
+      "freeBefore": 3551559680,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 3192,
+          "sha256": "2817c6b3fb2b6f1c794aa529c24a19e9e71bc35c303ca752afeb3e16a06c1741"
+        }
+      },
+      "name": "ldd-omit-post-journey-source-check",
+      "owner": {
+        "group": 1397462,
+        "parent": 1396403,
+        "pid": 1397462,
+        "startTicks": 741475967
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397462,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:27.837255+00:00"
+    },
+    {
+      "allocatedAfter": 20762624,
+      "allocatedBefore": 20758528,
+      "argv": [
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-post-journey-source-check"
+      ],
+      "exit": 1,
+      "finished": "2026-11-28T17:41:28.288050+00:00",
+      "freeAfter": 3551547392,
+      "freeBefore": 3551551488,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 487,
+          "sha256": "b217c4200c546c196e2f2f35f864677d09607417541387b3898f6e66240d1575"
+        }
+      },
+      "name": "omit-post-journey-source-check",
+      "owner": {
+        "group": 1397478,
+        "parent": 1396403,
+        "pid": 1397478,
+        "startTicks": 741475991
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397478,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:28.074981+00:00"
+    },
+    {
+      "allocatedAfter": 21377024,
+      "allocatedBefore": 20762624,
+      "argv": [
+        "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/module-cache",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-lChavrusaUIRoutingHost",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+        "-I",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-L",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-lOtzariaUIRouting",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+        "-I",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-L",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/input/omit-post-callback-phase-check.swift",
+        "-o",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-post-callback-phase-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:30.336596+00:00",
+      "freeAfter": 3550920704,
+      "freeBefore": 3551547392,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "name": "compile-omit-post-callback-phase-check",
+      "owner": {
+        "group": 1397501,
+        "parent": 1396403,
+        "pid": 1397501,
+        "startTicks": 741476015
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397501,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:28.316048+00:00"
+    },
+    {
+      "allocatedAfter": 21381120,
+      "allocatedBefore": 21377024,
+      "argv": [
+        "ldd",
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-post-callback-phase-check"
+      ],
+      "exit": 0,
+      "finished": "2026-11-28T17:41:30.580902+00:00",
+      "freeAfter": 3550912512,
+      "freeBefore": 3550920704,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 3192,
+          "sha256": "6187b12be2993fc97cf95966f06ee479e33f51fce0b6676746c8731696663af3"
+        }
+      },
+      "name": "ldd-omit-post-callback-phase-check",
+      "owner": {
+        "group": 1397549,
+        "parent": 1396403,
+        "pid": 1397549,
+        "startTicks": 741476220
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397549,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:30.366323+00:00"
+    },
+    {
+      "allocatedAfter": 21385216,
+      "allocatedBefore": 21381120,
+      "argv": [
+        "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-2-20261128/output/omit-post-callback-phase-check"
+      ],
+      "exit": 1,
+      "finished": "2026-11-28T17:41:30.823051+00:00",
+      "freeAfter": 3550916608,
+      "freeBefore": 3550920704,
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 477,
+          "sha256": "ab28a7179eaf0c71994b52e60b1cfbc523a1746d0db89d412babb9a35c56dc9f"
+        }
+      },
+      "name": "omit-post-callback-phase-check",
+      "owner": {
+        "group": 1397574,
+        "parent": 1396403,
+        "pid": 1397574,
+        "startTicks": 741476244
+      },
+      "postReapGroupObservation": {
+        "members": [],
+        "numericGroup": 1397574,
+        "probe": "absent",
+        "signalsAfterReap": 0,
+        "uncertain": []
+      },
+      "startAttempted": true,
+      "started": "2026-11-28T17:41:30.611346+00:00"
+    }
+  ],
+  "verifiedActualWholeServiceAndFragments": {
+    "capsule": {
+      "bytes": 46468,
+      "sha256": "d6f903a1ae2ff0eab6bd0af26b44d1c570ec7eec6c1e3f35a9092e762e793308"
+    },
+    "exactSingleOmissions": 4,
+    "fragments": 9,
+    "wholeService": {
+      "bytes": 13040,
+      "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+    }
+  }
+}

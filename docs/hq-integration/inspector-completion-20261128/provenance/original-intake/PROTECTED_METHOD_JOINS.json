@@ -1,0 +1,338 @@
+{
+  "absentBookRowsNotClaimedPreserved": "Future Book-only declarations were absent from current Source and are not adopted",
+  "distinctDeclarations": 30,
+  "input": {
+    "bytes": 15558,
+    "path": "/home/ubuntu/otzaria-wave3-toc-primary-bookinfo-composition-proposal-20261128/PROTECTED_METHOD_JOINS.json",
+    "sha256": "1ca3b26a267aa82f0fc4d58c2104cb8d584a334cfa6410572ea90fed635f2e10"
+  },
+  "method": "Exact observed declaration and same-indentation full closing line; complete old bytes compared. No Swift parser/compiler.",
+  "originalRows": 34,
+  "rows": [
+    {
+      "after": {
+        "bytes": 502,
+        "sha256": "fc576516087ce08bf095c3b4e06202c1fa4e4b654d6912bbd5ef21bf6d7d0073"
+      },
+      "before": {
+        "bytes": 502,
+        "sha256": "fc576516087ce08bf095c3b4e06202c1fa4e4b654d6912bbd5ef21bf6d7d0073"
+      },
+      "declaration": "func observeAnnotationPresentation(owner: UUID, isBlocked: @escaping @MainActor () -> Bool)",
+      "name": "observeAnnotationPresentation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 351,
+        "sha256": "766e17339bdbb36e55bcdae8a2f54394a5fe2b9a76d6afba4b3f9417d493288b"
+      },
+      "before": {
+        "bytes": 351,
+        "sha256": "766e17339bdbb36e55bcdae8a2f54394a5fe2b9a76d6afba4b3f9417d493288b"
+      },
+      "declaration": "func originalAnnotationPresentationWillChange(owner: UUID)",
+      "name": "originalAnnotationPresentationWillChange",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 723,
+        "sha256": "545f0a1776efb88ed47fc84aa0875fe6680aaa5248ed918ca4e62e43be9921b1"
+      },
+      "before": {
+        "bytes": 723,
+        "sha256": "545f0a1776efb88ed47fc84aa0875fe6680aaa5248ed918ca4e62e43be9921b1"
+      },
+      "declaration": "func removeAnnotationPresentation(owner: UUID)",
+      "name": "removeAnnotationPresentation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 643,
+        "sha256": "f48a7d2230c3be09e1993f61c5c5328fbe8e045c11f8edf43e01ddd7c95fbd6e"
+      },
+      "before": {
+        "bytes": 613,
+        "sha256": "d82f49781ad6804a4dbdc99279a61ca6e1ddb207a48a70ecf224733f6d548d83"
+      },
+      "declaration": "private func advanceOriginalAnnotationPresentationPublication()",
+      "name": "advanceOriginalAnnotationPresentationPublication",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "ONLY_DECLARED_INSPECTOR_RETIREMENT_APPEND"
+    },
+    {
+      "after": {
+        "bytes": 1585,
+        "sha256": "5131084c131a4d9b1a17c0fb3a075c86df615c7be926fa6093efcb824ba3f427"
+      },
+      "before": {
+        "bytes": 1585,
+        "sha256": "5131084c131a4d9b1a17c0fb3a075c86df615c7be926fa6093efcb824ba3f427"
+      },
+      "declaration": "func retainOriginalAnnotationPresentationObservation() throws -> @MainActor () throws -> Void",
+      "name": "retainOriginalAnnotationPresentationObservation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 1608,
+        "sha256": "32d41f980ab19a9e79299ea2076525e7e956132d8f1d09e34fb9efbbacfa3c23"
+      },
+      "before": {
+        "bytes": 1608,
+        "sha256": "32d41f980ab19a9e79299ea2076525e7e956132d8f1d09e34fb9efbbacfa3c23"
+      },
+      "declaration": "private func retainOriginalAnnotationEditorPresentationObservation(owner: UUID) throws\n        -> @MainActor () throws -> Void",
+      "name": "retainOriginalAnnotationEditorPresentationObservation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 2459,
+        "sha256": "7ed376379da6cddaaf52ead29660816cb508423bc550595503cfae3d7de5cc29"
+      },
+      "before": {
+        "bytes": 2459,
+        "sha256": "7ed376379da6cddaaf52ead29660816cb508423bc550595503cfae3d7de5cc29"
+      },
+      "declaration": "private func retainOriginalAnnotationOpeningPresentationObservation(owner: UUID,\n        annotation: Annotation, requestID: UUID) throws -> @MainActor () throws -> Void",
+      "name": "retainOriginalAnnotationOpeningPresentationObservation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "declaration": "private func isBookInformationPresentationReady() -> Bool",
+      "name": "isBookInformationPresentationReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "after": {
+        "bytes": 152,
+        "sha256": "d8865e491cafc74cd6963e8aa5359c3e574bdc4bacc82e57950a98ce30275322"
+      },
+      "before": {
+        "bytes": 152,
+        "sha256": "d8865e491cafc74cd6963e8aa5359c3e574bdc4bacc82e57950a98ce30275322"
+      },
+      "declaration": "func captureHistoryReaderWindow() throws -> @MainActor () throws -> Void",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 676,
+        "sha256": "110bb935aeebbc1a98e86fbd2028c384e52f000bbbb2d1b63e619e2682d239e1"
+      },
+      "before": {
+        "bytes": 676,
+        "sha256": "110bb935aeebbc1a98e86fbd2028c384e52f000bbbb2d1b63e619e2682d239e1"
+      },
+      "declaration": "private func captureHistoryReaderWindow(annotationEditorOwner: UUID?) throws -> @MainActor () throws -> Void",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 4124,
+        "sha256": "0f735c79326dad8340e696c5df5718503fd0167023a982ab889a3710d4b7d847"
+      },
+      "before": {
+        "bytes": 4124,
+        "sha256": "0f735c79326dad8340e696c5df5718503fd0167023a982ab889a3710d4b7d847"
+      },
+      "declaration": "private func captureHistoryReaderWindow(searchPresentation: @escaping @MainActor () throws -> Void,\n        annotationPresentation: @escaping @MainActor () throws -> Void) throws -> @MainActor () throws -> Void",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 1309,
+        "sha256": "983ee88fdc1a538cd683c8ad3c5e7ee851d0cf03786c1a5abdd3555bd159da6a"
+      },
+      "before": {
+        "bytes": 1309,
+        "sha256": "983ee88fdc1a538cd683c8ad3c5e7ee851d0cf03786c1a5abdd3555bd159da6a"
+      },
+      "declaration": "private func captureAnnotationEditorWindow(owner: UUID) throws -> @MainActor () throws -> Void",
+      "name": "captureAnnotationEditorWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "declaration": "private func isOriginalBookInformationBindingsReady(\n        _ setter: MaktabahNativeBookInfoSetterPublication.Retained\n    ) -> Bool",
+      "name": "isOriginalBookInformationBindingsReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "private func captureHistoryReaderWindow(\n        bookInfoSetter: MaktabahNativeBookInfoSetterPublication.Retained,\n        originalWindow: MaktabahNativeWindowObservation\n    ) throws -> @MainActor () throws -> Void",
+      "name": "captureHistoryReaderWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "private func captureBookInfoForeignSource(\n        setter: MaktabahNativeBookInfoSetterPublication.Retained,\n        window: MaktabahNativeWindowObservation\n    ) throws -> @MainActor () throws -> Void",
+      "name": "captureBookInfoForeignSource",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "private func isOriginalBookInformationRootReady(\n        setter: MaktabahNativeBookInfoSetterPublication.Retained\n    ) -> Bool",
+      "name": "isOriginalBookInformationRootReady",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "after": {
+        "bytes": 1509,
+        "sha256": "f58f207f32676de0a2ec156ff08809dff3a3b3c6ca7062d084764e0207cb8f24"
+      },
+      "before": {
+        "bytes": 1509,
+        "sha256": "f58f207f32676de0a2ec156ff08809dff3a3b3c6ca7062d084764e0207cb8f24"
+      },
+      "declaration": "private func captureAnnotationOpeningWindow(owner: UUID, annotation: Annotation, requestID: UUID) throws\n        -> @MainActor () throws -> Void",
+      "name": "captureAnnotationOpeningWindow",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 429,
+        "sha256": "8d655dc87f6412fa3106462debfd67a13292cd3a3170a5e21c5c5bd6c6444724"
+      },
+      "before": {
+        "bytes": 429,
+        "sha256": "8d655dc87f6412fa3106462debfd67a13292cd3a3170a5e21c5c5bd6c6444724"
+      },
+      "declaration": "func retainAnnotationEditor(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n        -> MaktabahNativeAnnotationEditorOpening",
+      "name": "retainAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 1120,
+        "sha256": "63f1a98def9ab7ed75bf1d106f3b207c5d71e61fd2683124fd2d9079404d1dfd"
+      },
+      "before": {
+        "bytes": 1120,
+        "sha256": "63f1a98def9ab7ed75bf1d106f3b207c5d71e61fd2683124fd2d9079404d1dfd"
+      },
+      "declaration": "func prepareAnnotationEditor(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec",
+      "name": "prepareAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 770,
+        "sha256": "486b5bd629ede101f26f7e48c8d7593be0a8a0697c26ff55787548070229fe0e"
+      },
+      "before": {
+        "bytes": 770,
+        "sha256": "486b5bd629ede101f26f7e48c8d7593be0a8a0697c26ff55787548070229fe0e"
+      },
+      "declaration": "func validateCompletedAnnotationEditor(_ receipt: UISceneReceipt,\n        original: MaktabahNativeAnnotationEditorOpening) throws",
+      "name": "validateCompletedAnnotationEditor",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "declaration": "func retainBookInformation(_ record: NativeBookInfoIntentService.Record, requestID: UUID) throws\n        -> MaktabahNativeBookInfoPresentation",
+      "name": "retainBookInformation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "func prepareBookInformation(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec",
+      "name": "prepareBookInformation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "func validateCompletedBookInformation(_ receipt: UISceneReceipt,\n        original: MaktabahNativeBookInfoPresentation) throws",
+      "name": "validateCompletedBookInformation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "after": {
+        "bytes": 419,
+        "sha256": "c30a5b9ac19cc58262729739f337b54b44c37c156177c0f4be70db22a01f6364"
+      },
+      "before": {
+        "bytes": 419,
+        "sha256": "c30a5b9ac19cc58262729739f337b54b44c37c156177c0f4be70db22a01f6364"
+      },
+      "declaration": "func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n        -> MaktabahNativeAnnotationSelectionBinding",
+      "name": "retainAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 1103,
+        "sha256": "e8b013e90a38ac43c534ce52ba0eb3166a5c20ec46c06068417b77e609a5c8a5"
+      },
+      "before": {
+        "bytes": 1103,
+        "sha256": "e8b013e90a38ac43c534ce52ba0eb3166a5c20ec46c06068417b77e609a5c8a5"
+      },
+      "declaration": "func prepareAnnotation(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec",
+      "name": "prepareAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "after": {
+        "bytes": 792,
+        "sha256": "8ecbfc04f89962613a5fd1b6c5afab2991095bee1d5df2e6415602a5780ff872"
+      },
+      "before": {
+        "bytes": 792,
+        "sha256": "8ecbfc04f89962613a5fd1b6c5afab2991095bee1d5df2e6415602a5780ff872"
+      },
+      "declaration": "func validateCompletedAnnotation(_ receipt: UISceneReceipt,\n                                     original: MaktabahNativeAnnotationSelectionBinding) throws",
+      "name": "validateCompletedAnnotation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "status": "FULL_OLD_BODY_BYTE_EXACT"
+    },
+    {
+      "declaration": "private func bookInformationWindows() throws -> [NativeIntentService.Destination]",
+      "name": "bookInformationWindows",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "private func requireBookInformationCompletion(_ value: BookInformationCompletion,\n        phase: BookInformationCompletion.Phase, foreground: Bool) throws\n        -> (MaktabahNativeSceneSession, MaktabahNativeBookInfoPresentation)",
+      "name": "requireBookInformationCompletion",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "private func openBookInformation(_ request: NativeBookInfoIntentService.OpenRequest) async throws\n        -> UISceneAcknowledgement",
+      "name": "openBookInformation",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    },
+    {
+      "declaration": "private func validateBookInformationCompletion(_ request: NativeBookInfoIntentService.OpenRequest,\n        receipt: UISceneReceipt) throws",
+      "name": "validateBookInformationCompletion",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "status": "FUTURE_BOOK_ONLY_ABSENT_FROM_CURRENT_AND_NOT_ADOPTED"
+    }
+  ],
+  "schema": "otzaria.inspector-only-old-protected-methods/1"
+}

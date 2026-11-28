@@ -1,0 +1,179 @@
+{
+  "all11_current_preimages_match": true,
+  "all_forward_inverse_edits_exact": true,
+  "base": "7b0ec73c13a8e3a9d59521042ee9d122bceee6e2",
+  "original_source_untouched": true,
+  "product_paths": [
+    {
+      "before": {
+        "bytes": 649868,
+        "sha256": "f77ff75bc96174022ea88dbc66d3bc8b3ee8cc82861fdcc6402fccf3ddbce4e5"
+      },
+      "final_after": {
+        "bytes": 650458,
+        "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d"
+      },
+      "original_intake_after": {
+        "bytes": 650458,
+        "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d"
+      },
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "repair_applied": false
+    },
+    {
+      "before": {
+        "bytes": 5988,
+        "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
+      },
+      "final_after": {
+        "bytes": 5988,
+        "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+      },
+      "original_intake_after": {
+        "bytes": 5988,
+        "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+      },
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "repair_applied": false
+    },
+    {
+      "before": null,
+      "final_after": {
+        "bytes": 66811,
+        "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+      },
+      "original_intake_after": {
+        "bytes": 66811,
+        "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+      "repair_applied": false
+    },
+    {
+      "before": {
+        "bytes": 283500,
+        "sha256": "53ceafc8e8b3085e2279af3319945528790c2270e5b0656d553bdc134b9ff4d7"
+      },
+      "final_after": {
+        "bytes": 294348,
+        "sha256": "e66db7b4b79d00b248787fe69f391f9ae673c61e927e50115d059c01182f41f6"
+      },
+      "original_intake_after": {
+        "bytes": 290544,
+        "sha256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "repair_applied": true
+    },
+    {
+      "before": {
+        "bytes": 29289,
+        "sha256": "a72174264f68ce10af35c596166a1342e60f5eec124fb9ccc3261f2a0ae8e243"
+      },
+      "final_after": {
+        "bytes": 30011,
+        "sha256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada"
+      },
+      "original_intake_after": {
+        "bytes": 30011,
+        "sha256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "repair_applied": false
+    },
+    {
+      "before": {
+        "bytes": 203596,
+        "sha256": "66b971765ac6b3e749a6a9b5780b654d7dd2c473fc0dae673c8b04592cea4acc"
+      },
+      "final_after": {
+        "bytes": 216910,
+        "sha256": "871bf07150b5e6039734e59b9d27f632aa5213e572999a32f02e0b3b1fba517a"
+      },
+      "original_intake_after": {
+        "bytes": 215751,
+        "sha256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "repair_applied": true
+    },
+    {
+      "before": null,
+      "final_after": {
+        "bytes": 13040,
+        "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+      },
+      "original_intake_after": {
+        "bytes": 10888,
+        "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "repair_applied": true
+    },
+    {
+      "before": null,
+      "final_after": {
+        "bytes": 3155,
+        "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+      },
+      "original_intake_after": {
+        "bytes": 3155,
+        "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "repair_applied": false
+    },
+    {
+      "before": {
+        "bytes": 46951,
+        "sha256": "877129c0a126562ed93aa31a237c9769454ec4cbce46950ba4229833b49bc603"
+      },
+      "final_after": {
+        "bytes": 48720,
+        "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36"
+      },
+      "original_intake_after": {
+        "bytes": 48720,
+        "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36"
+      },
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "repair_applied": false
+    },
+    {
+      "before": {
+        "bytes": 48689,
+        "sha256": "722c3e6dae328a217944d5298f60a2d6afc5125fdced02821cf34f2621d3b9e4"
+      },
+      "final_after": {
+        "bytes": 49469,
+        "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad"
+      },
+      "original_intake_after": {
+        "bytes": 49469,
+        "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad"
+      },
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "repair_applied": false
+    },
+    {
+      "before": {
+        "bytes": 22103,
+        "sha256": "1fb9c8c8db81b50f86541dd970e22bca8da934434c4c4990d47926f0f710ebb2"
+      },
+      "final_after": {
+        "bytes": 23189,
+        "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f"
+      },
+      "original_intake_after": {
+        "bytes": 23189,
+        "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f"
+      },
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "repair_applied": false
+    }
+  ],
+  "published_kit_ref": "414e0d3e95d53509381d233a23fcdd28ef24167a\trefs/heads/codex/otzaria-wave3-inspector-selection-qualified-20261128",
+  "published_kit_revision": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+  "repair_layers": 3,
+  "schema": "otzaria.inspector-completion-source-join/1"
+}

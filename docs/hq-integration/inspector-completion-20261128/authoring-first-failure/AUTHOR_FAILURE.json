@@ -1,0 +1,9 @@
+{
+  "exit_code": 1,
+  "finished_at": "2026-11-28T19:26:52.992758+00:00",
+  "job": "job_c6f089e80bff",
+  "output": "Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n  File \"<string>\", line 30, in transform\nAssertionError: exact preserved full-source diff 0",
+  "scope": "Proposal authoring failed before candidate files or existing source changes; original product ledger preserved.",
+  "started_at": "2026-11-28T19:26:51.854397+00:00",
+  "status": "failed"
+}

@@ -1,0 +1,665 @@
+{
+  "files": [
+    {
+      "after": {
+        "bytes": 650458,
+        "sha256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d"
+      },
+      "before": {
+        "bytes": 649868,
+        "sha256": "f77ff75bc96174022ea88dbc66d3bc8b3ee8cc82861fdcc6402fccf3ddbce4e5"
+      },
+      "candidatePath": "candidate/Maktabah.xcodeproj/project.pbxproj",
+      "edits": [
+        {
+          "label": "new iOS build-file record",
+          "new": "\t\tDE465FFA13C4D27CAC102274 /* MaktabahNativeInspectorSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */; };\n\t\t7B9903EC81F4E32BFE0D0F22 /* MaktabahNativeAnnotationEditorOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41AE74BC78D1328897798652 /* MaktabahNativeAnnotationEditorOpening.swift */; };\n",
+          "offsetInStepInput": 243615,
+          "old": "\t\t7B9903EC81F4E32BFE0D0F22 /* MaktabahNativeAnnotationEditorOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41AE74BC78D1328897798652 /* MaktabahNativeAnnotationEditorOpening.swift */; };\n",
+          "stepAfterSHA256": "377b6ed39a8f565f800a561cdd135d6607dbf46bc4a212ea0eed2aa1134d2a60",
+          "stepBeforeSHA256": "f77ff75bc96174022ea88dbc66d3bc8b3ee8cc82861fdcc6402fccf3ddbce4e5"
+        },
+        {
+          "label": "new same-group file reference",
+          "new": "\t\t290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = \"UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift\"; sourceTree = \"<group>\"; };\n\t\t41AE74BC78D1328897798652 /* MaktabahNativeAnnotationEditorOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = \"UIRoutingHost/Integration/MaktabahNativeAnnotationEditorOpening.swift\"; sourceTree = \"<group>\"; };\n",
+          "offsetInStepInput": 410247,
+          "old": "\t\t41AE74BC78D1328897798652 /* MaktabahNativeAnnotationEditorOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = \"UIRoutingHost/Integration/MaktabahNativeAnnotationEditorOpening.swift\"; sourceTree = \"<group>\"; };\n",
+          "stepAfterSHA256": "c05108317d0e5e3165e75a0d393608f5c1c15ba398703fd89eb74c16362001b9",
+          "stepBeforeSHA256": "377b6ed39a8f565f800a561cdd135d6607dbf46bc4a212ea0eed2aa1134d2a60"
+        },
+        {
+          "label": "same ChavrusaText group membership",
+          "new": "\t\t\t\t290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */,\n\t\t\t\t41AE74BC78D1328897798652 /* MaktabahNativeAnnotationEditorOpening.swift */,\n",
+          "offsetInStepInput": 414885,
+          "old": "\t\t\t\t41AE74BC78D1328897798652 /* MaktabahNativeAnnotationEditorOpening.swift */,\n",
+          "stepAfterSHA256": "bf65f59640dd806c33c43b4f1ac4d66af5b3e827f0b244da0904aff4c615b403",
+          "stepBeforeSHA256": "c05108317d0e5e3165e75a0d393608f5c1c15ba398703fd89eb74c16362001b9"
+        },
+        {
+          "label": "one original iOS sources membership",
+          "new": "\t\t\t\tDE465FFA13C4D27CAC102274 /* MaktabahNativeInspectorSelection.swift in Sources */,\n\t\t\t\t7B9903EC81F4E32BFE0D0F22 /* MaktabahNativeAnnotationEditorOpening.swift in Sources */,\n",
+          "offsetInStepInput": 556795,
+          "old": "\t\t\t\t7B9903EC81F4E32BFE0D0F22 /* MaktabahNativeAnnotationEditorOpening.swift in Sources */,\n",
+          "stepAfterSHA256": "e8306d208721f040e8bdfa156ff10a0f530797d79a72754cfe8fcb427c19fd54",
+          "stepBeforeSHA256": "bf65f59640dd806c33c43b4f1ac4d66af5b3e827f0b244da0904aff4c615b403"
+        },
+        {
+          "label": "Kit exact revision",
+          "new": "\t\t\t\trevision = 414e0d3e95d53509381d233a23fcdd28ef24167a;",
+          "offsetInStepInput": 644514,
+          "old": "\t\t\t\trevision = 23db0f84e88d9ee9c7053c49de86903fc7bb5785;",
+          "stepAfterSHA256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d",
+          "stepBeforeSHA256": "e8306d208721f040e8bdfa156ff10a0f530797d79a72754cfe8fcb427c19fd54"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "one app source membership and explicit Kit revision",
+        "newBuildID": "DE465FFA13C4D27CAC102274",
+        "newFileID": "290DD7F493F92FCD81E1180D"
+      },
+      "path": "Maktabah.xcodeproj/project.pbxproj"
+    },
+    {
+      "after": {
+        "bytes": 5988,
+        "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+      },
+      "before": {
+        "bytes": 5988,
+        "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
+      },
+      "candidatePath": "candidate/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "edits": [
+        {
+          "label": "only torahinspectorkit resolved revision",
+          "new": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+          "offsetInStepInput": 5391,
+          "old": "23db0f84e88d9ee9c7053c49de86903fc7bb5785",
+          "stepAfterSHA256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8",
+          "stepBeforeSHA256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "single exact resolved dependency revision"
+      },
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    },
+    {
+      "after": {
+        "bytes": 66811,
+        "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+      },
+      "before": null,
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+      "edits": [],
+      "inverse": "For an owned new file, verify exact candidate hash and restore original absence; no automatic deletion is authorized.",
+      "operation": "CREATE_NEW_FILE",
+      "origin": {
+        "kind": "exact recovered actor source",
+        "path": "/home/ubuntu/otzaria-wave3-inspector-app-source-recovery-20261128/candidate/MaktabahNativeInspectorSelection.swift",
+        "predecessorSHA256": "04565af26ebe46c6d8ea01c788043f9b4a900dc04c9c01c2794439ee5c47ab8b"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift"
+    },
+    {
+      "after": {
+        "bytes": 290544,
+        "sha256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b"
+      },
+      "before": {
+        "bytes": 283500,
+        "sha256": "53ceafc8e8b3085e2279af3319945528790c2270e5b0656d553bdc134b9ff4d7"
+      },
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "edits": [
+        {
+          "label": "typed original catalog and same Core request",
+          "new": "    private func inspectorSelectionCatalog() throws -> NativeInspectorSelectionIntentService.Catalog {\n        try Task.checkCancellation()\n        let snapshot = try backend.currentBackendSnapshot()\n        var records: [NativeInspectorSelectionIntentService.Record] = []\n        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {\n            guard entry.session.sceneID == id, let original = entry.session.inspectorSelection,\n                  original.sceneID == id else { continue }\n            records += try original.catalog()\n        }\n        try Task.checkCancellation()\n        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }\n        return .init(snapshot: snapshot, records: records)\n    }\n\n    /// Typed metadata names only an existing original Reader/Inspector owner.\n    /// It performs no selection, backend switch, Core action or public URL grant.\n    private func inspectorSelectionWindows() throws -> [NativeIntentService.Destination] {\n        try Task.checkCancellation()\n        let snapshot = try backend.currentBackendSnapshot()\n        guard let descriptor = registry.descriptor(for: MaktabahNativeInspectorSelection.destination),\n              descriptor.implementation == .implemented,\n              descriptor.supportedBackends.contains(snapshot.backend),\n              descriptor.presentations.contains(.inspector), descriptor.requiredCoreActions.isEmpty,\n              !descriptor.requiresContent, !descriptor.mutatesUserData, !descriptor.allowsPrivateState else { return [] }\n        var values: [NativeIntentService.Destination] = []\n        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {\n            guard entry.session.sceneID == id, let original = entry.session.inspectorSelection,\n                  original.sceneID == id, original.isAvailable else { continue }\n            let windowLabel = entry.session.windowLabel(number: entry.windowNumber)\n            values.append(.init(backend: snapshot.backend, destination: descriptor.id,\n                title: descriptor.title + \" — \" + windowLabel, sceneID: id))\n        }\n        try Task.checkCancellation()\n        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }\n        return values\n    }\n\n    private func revealInspectorSelection(_ request: NativeInspectorSelectionIntentService.Request) async throws\n        -> UISceneAcknowledgement {\n        try Task.checkCancellation()\n        let window = request.window, end = deadline()\n        let matches = try inspectorSelectionWindows().filter { $0 == window }\n        guard matches.count == 1, request.record.sceneID == window.sceneID,\n              window.backend == request.snapshot.backend,\n              window.destination == MaktabahNativeInspectorSelection.destination,\n              let original = scenes[window.sceneID], original.session.mounted, let manager = original.manager,\n              ObjectIdentifier(manager) == original.managerID,\n              try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_window_changed\")\n        }\n        let retained = try original.session.retainInspectorSelection(request.record, requestID: request.requestID)\n        defer { retained.releaseSource(requestID: request.requestID) }\n        let activated = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in\n            try await waitForMount(managerID: original.managerID)\n        }\n        try Task.checkCancellation()\n        guard activated == window.sceneID, let current = scenes[window.sceneID],\n              current.session === original.session, current.managerID == original.managerID,\n              current.manager === manager, current.session.mounted, current.session.foreground,\n              current.session.inspectorSelection === retained,\n              try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_activation_changed\")\n        }\n        try retained.validateSource(requestID: request.requestID)\n        let context = context(sceneID: window.sceneID, origin: .appIntent, snapshot: request.snapshot)\n        try issue(context, sceneID: window.sceneID)\n        defer { finish(context, sceneID: window.sceneID) }\n        let invocation = ActionPortInvocation(requestId: request.requestID, snapshot: request.snapshot,\n                                             deadlineUptimeNanoseconds: end)\n        let scene = try await directory.currentScene(sceneID: window.sceneID, context: context, invocation: invocation)\n        try retained.validateSource(requestID: request.requestID)\n        guard scenes[window.sceneID]?.session === original.session,\n              original.session.inspectorSelection === retained,\n              try backend.currentBackendSnapshot() == request.snapshot else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_source_changed\")\n        }\n        let route = try original.session.prepareInspectorSelection(invocation: invocation, scene: scene)\n        let command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)\n        let result = try await orchestrator.commit(command, context: context)\n        record(result)\n        if case .acknowledged(let receipt) = result {\n            do {\n                try Task.checkCancellation()\n                guard scenes[window.sceneID]?.session === original.session,\n                      original.session.inspectorSelection === retained,\n                      try backend.currentBackendSnapshot() == request.snapshot,\n                      SystemActionClock().now() < end else {\n                    throw UIRouteError(.staleState, \"native_inspector_selection_completion_changed\")\n                }\n                try original.session.validateCompletedInspectorSelection(receipt, original: retained)\n                guard receipt.requestId == request.requestID, receipt.sceneID == window.sceneID,\n                      receipt.route.state.selectedItemID == request.record.itemID else {\n                    throw UIRouteError(.failed, \"native_effect_uncertain\")\n                }\n            } catch {\n                throw NativeInspectorSelectionIntentService.Failure(acknowledgement: result, underlying: error)\n            }\n        }\n        return result\n    }\n\n    private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog {\n",
+          "offsetInStepInput": 59129,
+          "old": "    private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog {\n",
+          "stepAfterSHA256": "e8b4a450d9764657d947423339c80fed951de425a8e40c56e7f13cc919023bfc",
+          "stepBeforeSHA256": "53ceafc8e8b3085e2279af3319945528790c2270e5b0656d553bdc134b9ff4d7"
+        },
+        {
+          "label": "register only the typed service",
+          "new": "        let inspectorService = NativeInspectorSelectionIntentService(read: { [self] in\n            try inspectorSelectionCatalog()\n        }, windows: { [self] in\n            try inspectorSelectionWindows()\n        }, reveal: { [self] in\n            do { return try await revealInspectorSelection($0) }\n            catch { logIntentFailure(error, stage: \"inspector_selection\"); throw error }\n        })\n        AppDependencyManager.shared.add(dependency: inspectorService)\n        let annotationService = NativeAnnotationSelectionIntentService(read: { [self] in\n",
+          "offsetInStepInput": 213327,
+          "old": "        let annotationService = NativeAnnotationSelectionIntentService(read: { [self] in\n",
+          "stepAfterSHA256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b",
+          "stepBeforeSHA256": "e8b4a450d9764657d947423339c80fed951de425a8e40c56e7f13cc919023bfc"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "original Inspector26 ledger plus four exact current Annotation contexts",
+        "ledgerSHA256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+    },
+    {
+      "after": {
+        "bytes": 30011,
+        "sha256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada"
+      },
+      "before": {
+        "bytes": 29289,
+        "sha256": "a72174264f68ce10af35c596166a1342e60f5eec124fb9ccc3261f2a0ae8e243"
+      },
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "edits": [
+        {
+          "label": "optional typed Inspector proof",
+          "new": "                 historyRecord: MaktabahNativeHistoryRecordBinding? = nil,\n                 inspectorSelection: MaktabahNativeInspectorSelection? = nil,\n                 inspectorRequestID: UUID? = nil,\n",
+          "offsetInStepInput": 4525,
+          "old": "                 historyRecord: MaktabahNativeHistoryRecordBinding? = nil,\n",
+          "stepAfterSHA256": "2ba0190b50eb57b7735d2534b47caf8350ef5e640fa2a0fd407d861b86fe8256",
+          "stepBeforeSHA256": "a72174264f68ce10af35c596166a1342e60f5eec124fb9ccc3261f2a0ae8e243"
+        },
+        {
+          "label": "private item only from actual target; generic root preserved",
+          "new": "            if let original = inspectorSelection {\n                guard let requestID = inspectorRequestID, original.hasVisibleSurface(requestID: requestID),\n                      let item = original.observedItem(requestID: requestID) else { return nil }\n                return .init(destination: id(\"native.reader.inspector\"), presentation: .init(kind: .inspector),\n                    content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,\n                                              selectedItemID: item, inspectorVisible: true), focus: nil)\n            }\n            return .init(destination: id(\"native.reader.inspector\"), presentation: .init(kind: .inspector),\n                content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,\n                                          inspectorVisible: true), focus: nil)\n",
+          "offsetInStepInput": 15097,
+          "old": "            return .init(destination: id(\"native.reader.inspector\"), presentation: .init(kind: .inspector),\n                content: nil, state: .init(workspaceID: state.workspaceID, profileID: state.profileID,\n                                          inspectorVisible: true), focus: nil)\n",
+          "stepAfterSHA256": "61e0d61f43b13d10d3cd64c770341e288473a2e7971e84525a2b230f6f3f7ada",
+          "stepBeforeSHA256": "2ba0190b50eb57b7735d2534b47caf8350ef5e640fa2a0fd407d861b86fe8256"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "original Inspector26 ledger plus four exact current Annotation contexts",
+        "ledgerSHA256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift"
+    },
+    {
+      "after": {
+        "bytes": 215751,
+        "sha256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0"
+      },
+      "before": {
+        "bytes": 203596,
+        "sha256": "66b971765ac6b3e749a6a9b5780b654d7dd2c473fc0dae673c8b04592cea4acc"
+      },
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "edits": [
+        {
+          "label": "typed original owner fields",
+          "new": "    private(set) var inspectorSelection: MaktabahNativeInspectorSelection?\n    @ObservationIgnored private var retainedInspectorSelection = false\n    @ObservationIgnored private var inspectorSelectionUpdateScheduled = false\n    private(set) var annotationSelectionBinding: MaktabahNativeAnnotationSelectionBinding?\n",
+          "offsetInStepInput": 13734,
+          "old": "    private(set) var annotationSelectionBinding: MaktabahNativeAnnotationSelectionBinding?\n",
+          "stepAfterSHA256": "894017cdee32480f49751bb56b0683f0b4eeae4288fdd502de5d8f4147f40064",
+          "stepBeforeSHA256": "66b971765ac6b3e749a6a9b5780b654d7dd2c473fc0dae673c8b04592cea4acc"
+        },
+        {
+          "label": "same retained typed source; generic root unchanged",
+          "new": "    func validateParentSource(destination: UIDestinationID, requestID: UUID) throws {\n        if destination == MaktabahNativeInspectorSelection.destination,\n           let original = inspectorSelection, original.hasRetainedSource(requestID: requestID) {\n            try original.validateSource(requestID: requestID)\n            return\n        }\n",
+          "offsetInStepInput": 20101,
+          "old": "    func validateParentSource(destination: UIDestinationID, requestID: UUID) throws {\n",
+          "stepAfterSHA256": "ad11b2dedb2190b8f907b28839f6a84e7dc1da424ee8d07bb74a7c0c56013864",
+          "stepBeforeSHA256": "894017cdee32480f49751bb56b0683f0b4eeae4288fdd502de5d8f4147f40064"
+        },
+        {
+          "label": "window replacement retires exact owner",
+          "new": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        inspectorSelection?.retire()\n        sefariaRootSources.values.forEach",
+          "offsetInStepInput": 29194,
+          "old": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        sefariaRootSources.values.forEach",
+          "stepAfterSHA256": "ef028da91b96a56316c67e3f2f022a83f6f206806e6cb8480c4f8715deda92f0",
+          "stepBeforeSHA256": "ad11b2dedb2190b8f907b28839f6a84e7dc1da424ee8d07bb74a7c0c56013864"
+        },
+        {
+          "label": "original annotation publication",
+          "new": "        defer { annotationEditorControls?.retire(); inspectorSelection?.retire() }\n",
+          "offsetInStepInput": 31578,
+          "old": "        defer { annotationEditorControls?.retire() }\n",
+          "stepAfterSHA256": "330641ef988879a1a0f1d54c01eed79b42a93945f1a9651fb1977c7b9b654219",
+          "stepBeforeSHA256": "ef028da91b96a56316c67e3f2f022a83f6f206806e6cb8480c4f8715deda92f0"
+        },
+        {
+          "label": "original search publication",
+          "new": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); inspectorSelection?.retire() }\n",
+          "offsetInStepInput": 40558,
+          "old": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire() }\n",
+          "stepAfterSHA256": "a55ca71e2c888b6d9b4938bf50e215ddb91e347d79c4bce5e9f367217dc7554c",
+          "stepBeforeSHA256": "330641ef988879a1a0f1d54c01eed79b42a93945f1a9651fb1977c7b9b654219"
+        },
+        {
+          "label": "original note State publication",
+          "new": "        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        inspectorSelection?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n",
+          "offsetInStepInput": 59084,
+          "old": "        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n",
+          "stepAfterSHA256": "ad19402517666718259d70c26a6e5774c0eff418323f12454f321c386e7745a3",
+          "stepBeforeSHA256": "a55ca71e2c888b6d9b4938bf50e215ddb91e347d79c4bce5e9f367217dc7554c"
+        },
+        {
+          "label": "scene factory; exact original source callbacks",
+          "new": "            let inspector = MaktabahNativeInspectorSelection(sceneID: sceneID, bindings: bindings,\n                workspaceSource: workspaceSource,\n                commonReady: { [weak self] in\n                    guard let self else { return false }\n                    return mounted && isPresentationReady && !bindings.showSettings.wrappedValue\n                        && readerBinding == nil && searchResultsBinding == nil && searchContinuationOwner == nil\n                        && searchPresentationBlocked?() != true\n                }, windowReady: { [weak self] in\n                    guard let self else { return false }\n                    return foreground && windowSource?.isPresentationReady(in: sceneID) == true\n                }, retainWindow: { [weak self] in\n                    guard let self else { throw UIRouteError(.staleState, \"native_inspector_window_detached\") }\n                    return try retainOriginalWindowObservation()\n                }, retainForeign: { [weak self] in\n                    guard let self else { throw UIRouteError(.staleState, \"native_inspector_foreign_owner_detached\") }\n                    return try retainInspectorForeignPresentations()\n                })\n            inspectorSelection = inspector\n            inspector.install(changed: { [weak self, weak inspector] in\n                guard let self, let inspector, inspectorSelection === inspector else { return }\n                inspectorOriginalStateDidChange()\n            }, invalidated: { [weak self] in\n                guard let self, retainedInspectorSelection else { return }\n                presentation.revoke()\n            })\n            let annotations = MaktabahNativeAnnotationSelectionBinding(sceneID: sceneID, bindings: bindings,\n",
+          "offsetInStepInput": 85648,
+          "old": "            let annotations = MaktabahNativeAnnotationSelectionBinding(sceneID: sceneID, bindings: bindings,\n",
+          "stepAfterSHA256": "977ab3952d6ddaa9281b5619430029327c8cd7a81334ef33ba27f920c26859d6",
+          "stepBeforeSHA256": "ad19402517666718259d70c26a6e5774c0eff418323f12454f321c386e7745a3"
+        },
+        {
+          "label": "typed request discriminator",
+          "new": "        let inspectorSelection = value.route.route.destination == MaktabahNativeInspectorSelection.destination\n            && value.route.route.state.selectedItemID != nil\n        let annotationSelection = value.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination\n",
+          "offsetInStepInput": 99766,
+          "old": "        let annotationSelection = value.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination\n",
+          "stepAfterSHA256": "25efecf920efff1b8ea2d12d5c7483cd6d8a9075a0f8a96bd7c116e57122ce9b",
+          "stepBeforeSHA256": "977ab3952d6ddaa9281b5619430029327c8cd7a81334ef33ba27f920c26859d6"
+        },
+        {
+          "label": "original bounded lifetime for typed route",
+          "new": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || inspectorSelection {",
+          "offsetInStepInput": 100464,
+          "old": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening {",
+          "stepAfterSHA256": "0bae2a90d27b22ca104c6dba299de975cb578f4324878338b09458b95b3e3828",
+          "stepBeforeSHA256": "25efecf920efff1b8ea2d12d5c7483cd6d8a9075a0f8a96bd7c116e57122ce9b"
+        },
+        {
+          "label": "generic root keeps original owner; typed uses same owner once",
+          "new": "        if value.route.route.destination.rawValue == \"native.reader.inspector\", !inspectorSelection {\n",
+          "offsetInStepInput": 100822,
+          "old": "        if value.route.route.destination.rawValue == \"native.reader.inspector\" {\n",
+          "stepAfterSHA256": "d4112df9b5f273a0295055f46f76ab257239fc1524c755d5181821240f5627c7",
+          "stepBeforeSHA256": "0bae2a90d27b22ca104c6dba299de975cb578f4324878338b09458b95b3e3828"
+        },
+        {
+          "label": "begin exact typed lifetime",
+          "new": "            if inspectorSelection {\n                guard let original = self.inspectorSelection, let parentValidation else {\n                    throw UIRouteError(.staleState, \"native_inspector_selection_not_retained\")\n                }\n                try original.begin(requestID: value.invocation.requestId, validate: parentValidation)\n            }\n            if annotationSelection {\n",
+          "offsetInStepInput": 104633,
+          "old": "            if annotationSelection {\n",
+          "stepAfterSHA256": "973eceac95c8d59674da17c341854399738423219635141eee02088e6ad8c8aa",
+          "stepBeforeSHA256": "d4112df9b5f273a0295055f46f76ab257239fc1524c755d5181821240f5627c7"
+        },
+        {
+          "label": "failed begin releases pending observation",
+          "new": "            self.inspectorSelection?.finish(requestID: value.invocation.requestId, completed: false)\n            annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)\n",
+          "offsetInStepInput": 107149,
+          "old": "            annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)\n",
+          "stepAfterSHA256": "46eef5fb929868d24199ff359b374ddc95e256b8baac218e96778f08d72b57f2",
+          "stepBeforeSHA256": "973eceac95c8d59674da17c341854399738423219635141eee02088e6ad8c8aa"
+        },
+        {
+          "label": "retained flag and old-proof retirement",
+          "new": "        retainedInspectorSelection = inspectorSelection\n        if !inspectorSelection { self.inspectorSelection?.clearCompletedProof() }\n        retainedAnnotationSelection = annotationSelection\n",
+          "offsetInStepInput": 107876,
+          "old": "        retainedAnnotationSelection = annotationSelection\n",
+          "stepAfterSHA256": "6bcee72bcf5f318a8b55a8ff3a47027d4b2318957cb037bd69d9fb4531a005f5",
+          "stepBeforeSHA256": "46eef5fb929868d24199ff359b374ddc95e256b8baac218e96778f08d72b57f2"
+        },
+        {
+          "label": "typed preparation and original foreign capture",
+          "new": "    /// Original non-Inspector presentations are retained separately from the\n    /// one declared Inspector visibility write. The Reader/mapping/window and\n    /// exact +0/+1 visibility proof remain owned by InspectorSelection.\n    private func retainInspectorForeignPresentations() throws -> @MainActor () throws -> Void {\n        guard mounted, let editorRevision = readerToolEditorPublicationRevision,\n              noteEditorOwner?.current == nil, noteEditorOwner?.presentationActive != true else {\n            throw UIRouteError(.unavailable, \"native_inspector_foreign_owner_unavailable\")\n        }\n        let editor = noteEditorOwner\n        let observation = MaktabahNativeComponentSourceObservation {\n            _ = mounted; _ = studyChatPresentationID\n            _ = workspacePresentation?.originalStateRevision\n            _ = sefariaSurfaceBinding?.presentationFacets\n            _ = savedResultsBinding?.isRequestedOrMounted\n        }\n        let search = try retainHistorySearchPresentationObservation()\n        let annotations = try retainOriginalAnnotationPresentationObservation()\n        let validate: @MainActor () throws -> Void = { [weak self, weak editor] in\n            try observation.validate(); try search(); try annotations()\n            guard let self, self.mounted, self.isPresentationReady,\n                  self.readerBinding == nil, self.searchResultsBinding == nil,\n                  self.searchContinuationOwner == nil,\n                  self.readerToolEditorPublicationRevision == editorRevision,\n                  self.noteEditorOwner === editor, editor?.current == nil,\n                  editor?.presentationActive != true else {\n                throw UIRouteError(.staleState, \"native_inspector_foreign_owner_changed\")\n            }\n            // Actual original blocker/Binding getters above may publish a\n            // different State owner. Check retained publications again.\n            try search(); try annotations(); try observation.validate()\n            guard self.readerToolEditorPublicationRevision == editorRevision,\n                  self.noteEditorOwner === editor else {\n                throw UIRouteError(.staleState, \"native_inspector_foreign_owner_changed\")\n            }\n        }\n        try validate()\n        return validate\n    }\n\n    /// Only an actual original host/layout publication wakes this continuation.\n    /// A queued wake retains the original command/deadline and cannot grant it\n    /// another effect or manufacture any selected-control evidence.\n    private func inspectorOriginalStateDidChange() {\n        guard mounted, !inspectorSelectionUpdateScheduled else { return }\n        inspectorSelectionUpdateScheduled = true\n        Task { @MainActor [weak self] in\n            guard let self else { return }\n            inspectorSelectionUpdateScheduled = false\n            guard mounted else { return }\n            if retainedInspectorSelection, let original = inspectorSelection,\n               let command, command.route.route.destination == MaktabahNativeInspectorSelection.destination,\n               command.route.route.state.selectedItemID != nil {\n                do { try original.renderOriginalIfReady(requestID: command.invocation.requestId) }\n                catch { presentation.revoke() }\n            }\n            originalPresentationStateDidChange()\n        }\n    }\n\n    func retainInspectorSelection(_ record: NativeInspectorSelectionIntentService.Record,\n                                  requestID: UUID) throws -> MaktabahNativeInspectorSelection {\n        guard mounted, let original = inspectorSelection else {\n            throw UIRouteError(.unavailable, \"native_inspector_selection_owner_missing\")\n        }\n        try original.retain(record: record, requestID: requestID)\n        return original\n    }\n\n    func prepareInspectorSelection(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {\n        guard mounted, foreground, scene.sceneID == sceneID, let original = inspectorSelection else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_window_changed\")\n        }\n        let selected = try original.selectedItem(requestID: invocation.requestId)\n        let identity = try project().identity(workspacePresentation: workspacePresentation,\n            sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding,\n            annotationEditor: annotationEditorControls)\n        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeInspectorSelection.destination,\n            backend: invocation.snapshot.backend, presentation: .init(kind: .inspector),\n            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,\n                         selectedItemID: selected, inspectorVisible: true),\n            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),\n            expectedBackendSnapshot: invocation.snapshot)\n    }\n\n    func validateCompletedInspectorSelection(_ receipt: UISceneReceipt,\n                                            original: MaktabahNativeInspectorSelection) throws {\n        guard inspectorSelection === original,\n              receipt.route.destination == MaktabahNativeInspectorSelection.destination,\n              receipt.route.state.selectedItemID != nil,\n              original.hasVisibleSurface(requestID: receipt.requestId),\n              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {\n            throw UIRouteError(.staleState, \"native_inspector_selection_completion_changed\")\n        }\n        try original.validateCompletedSurface(requestID: receipt.requestId)\n        try validateCompletedJourneySurface(receipt)\n        try original.validateSource(requestID: receipt.requestId)\n    }\n\n    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n",
+          "offsetInStepInput": 120622,
+          "old": "    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws\n",
+          "stepAfterSHA256": "720563eaf99203740c4045171828ba244ec3af65fcb438d52aa9e953e23b1d2e",
+          "stepBeforeSHA256": "6bcee72bcf5f318a8b55a8ff3a47027d4b2318957cb037bd69d9fb4531a005f5"
+        },
+        {
+          "label": "exact private route shape before generic root validation",
+          "new": "        if route.destination == MaktabahNativeInspectorSelection.destination, route.state.selectedItemID != nil {\n            guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .inspector),\n                  let original = inspectorSelection,\n                  route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,\n                      selectedItemID: try original.selectedItem(requestID: command.invocation.requestId), inspectorVisible: true) else {\n                throw UIRouteError(.staleState, \"native_inspector_selection_route_changed\")\n            }\n            try original.validateSource(requestID: command.invocation.requestId)\n            return\n        }\n        if route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "offsetInStepInput": 136131,
+          "old": "        if route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "stepAfterSHA256": "f332a73aedf92010a71c49d0d7824dff92aee8e20d2f9379d155fcb47d3c1249",
+          "stepBeforeSHA256": "720563eaf99203740c4045171828ba244ec3af65fcb438d52aa9e953e23b1d2e"
+        },
+        {
+          "label": "sole canonical typed apply",
+          "new": "        if command.route.route.destination == MaktabahNativeInspectorSelection.destination,\n           command.route.route.state.selectedItemID != nil {\n            try validateSurface(command)\n            guard retainedInspectorSelection, let original = inspectorSelection else {\n                throw UIRouteError(.staleState, \"native_inspector_selection_not_prepared\")\n            }\n            try original.apply(requestID: command.invocation.requestId)\n            return\n        }\n        if command.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "offsetInStepInput": 155029,
+          "old": "        if command.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "stepAfterSHA256": "46a4949d094dbe4f6f34c1978f7f07a5fe08c622161c4283e224d05b81eafc75",
+          "stepBeforeSHA256": "f332a73aedf92010a71c49d0d7824dff92aee8e20d2f9379d155fcb47d3c1249"
+        },
+        {
+          "label": "exact current/completed typed surface discriminator",
+          "new": "        let inspectorSource = kind == .inspector && (retainedInspectorSelection\n            || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeInspectorSelection.destination\n                && lastCompletedSurface?.route.state.selectedItemID != nil)) ? inspectorSelection : nil\n        let annotationSource = kind == .annotations && (retainedAnnotationSelection\n",
+          "offsetInStepInput": 168156,
+          "old": "        let annotationSource = kind == .annotations && (retainedAnnotationSelection\n",
+          "stepAfterSHA256": "bef065ccc98aa1fa6905573a8e1fa390c7cb5ecdd2679e096a4201e73ddc382d",
+          "stepBeforeSHA256": "46a4949d094dbe4f6f34c1978f7f07a5fe08c622161c4283e224d05b81eafc75"
+        },
+        {
+          "label": "project actual selected original control",
+          "new": "                                               historyRecord: historySource,\n                                               inspectorSelection: inspectorSource,\n                                               inspectorRequestID: inspectorSource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,\n",
+          "offsetInStepInput": 169002,
+          "old": "                                               historyRecord: historySource,\n",
+          "stepAfterSHA256": "c7ad0b56862d28ef7845cbead9429dc65ca489216258aa3bfabc1ac7acad8a19",
+          "stepBeforeSHA256": "bef065ccc98aa1fa6905573a8e1fa390c7cb5ecdd2679e096a4201e73ddc382d"
+        },
+        {
+          "label": "exact original witness and same-source canonical ACK",
+          "new": "        if evidence.isVisible, evidence.surface.destination == MaktabahNativeInspectorSelection.destination,\n           evidence.surface.state.selectedItemID != nil {\n            do {\n                guard retainedInspectorSelection, let original = inspectorSelection,\n                      let requestID = evidence.submissionID, submissionID == requestID,\n                      command?.invocation.requestId == requestID else {\n                    throw UIRouteError(.staleState, \"native_inspector_selection_report_not_owned\")\n                }\n                try original.withValidatedSurface(requestID: requestID) {\n                    guard isPresentationReady(for: evidence.surface.destination),\n                          let actual = try surface(.inspector), actual == evidence.surface else {\n                        throw UIRouteError(.staleState, \"native_inspector_selection_report_changed\")\n                    }\n                    recordNativeObservation(evidence)\n                }\n            } catch {\n                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }\n                presentation.revoke()\n            }\n            return\n        }\n        if evidence.isVisible, evidence.surface.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "offsetInStepInput": 195267,
+          "old": "        if evidence.isVisible, evidence.surface.destination == MaktabahNativeAnnotationSelectionBinding.destination {\n",
+          "stepAfterSHA256": "b0d1830dc574732b2206731248e6dba2b147af586188ce6125c5ea00d4ba990a",
+          "stepBeforeSHA256": "c7ad0b56862d28ef7845cbead9429dc65ca489216258aa3bfabc1ac7acad8a19"
+        },
+        {
+          "label": "finish original observed request",
+          "new": "        inspectorSelection?.finish(requestID: requestID, completed: completed && retainedInspectorSelection)\n        annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)\n",
+          "offsetInStepInput": 206660,
+          "old": "        annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)\n",
+          "stepAfterSHA256": "5df4697e93421bbcd9ef5a29af51b3e9766524527d5d64d74b9a41d72f7c7c0a",
+          "stepBeforeSHA256": "b0d1830dc574732b2206731248e6dba2b147af586188ce6125c5ea00d4ba990a"
+        },
+        {
+          "label": "clear typed pending flag",
+          "new": "        retainedInspectorSelection = false\n        retainedAnnotationSelection = false\n",
+          "offsetInStepInput": 207662,
+          "old": "        retainedAnnotationSelection = false\n",
+          "stepAfterSHA256": "c94f040016572df2789b84bd1f444d749f65de621b77d3d0454588731e9d1fc9",
+          "stepBeforeSHA256": "5df4697e93421bbcd9ef5a29af51b3e9766524527d5d64d74b9a41d72f7c7c0a"
+        },
+        {
+          "label": "unmount exact scene owner",
+          "new": "        inspectorSelection?.unmount(); inspectorSelection = nil; retainedInspectorSelection = false\n        annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false\n",
+          "offsetInStepInput": 211289,
+          "old": "        annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false\n",
+          "stepAfterSHA256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0",
+          "stepBeforeSHA256": "c94f040016572df2789b84bd1f444d749f65de621b77d3d0454588731e9d1fc9"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "original Inspector26 ledger plus four exact current Annotation contexts",
+        "ledgerSHA256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+    },
+    {
+      "after": {
+        "bytes": 10888,
+        "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5"
+      },
+      "before": null,
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "edits": [],
+      "inverse": "For an owned new file, verify exact candidate hash and restore original absence; no automatic deletion is authorized.",
+      "operation": "CREATE_NEW_FILE",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift"
+    },
+    {
+      "after": {
+        "bytes": 3155,
+        "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+      },
+      "before": null,
+      "candidatePath": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "edits": [],
+      "inverse": "For an owned new file, verify exact candidate hash and restore original absence; no automatic deletion is authorized.",
+      "operation": "CREATE_NEW_FILE",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift"
+    },
+    {
+      "after": {
+        "bytes": 48720,
+        "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36"
+      },
+      "before": {
+        "bytes": 46951,
+        "sha256": "877129c0a126562ed93aa31a237c9769454ec4cbce46950ba4229833b49bc603"
+      },
+      "candidatePath": "candidate/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "edits": [
+        {
+          "label": "exact preserved full-source diff 0",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 42402,
+          "old": "",
+          "stepAfterSHA256": "c9f083e35d61f53ee9d9f9a17d9c571d218fb10dbacc337740f9e58aea5d94d7",
+          "stepBeforeSHA256": "877129c0a126562ed93aa31a237c9769454ec4cbce46950ba4229833b49bc603"
+        },
+        {
+          "label": "exact preserved full-source diff 1",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 40346,
+          "old": "",
+          "stepAfterSHA256": "d3182c377c2cfa9472d980ceb1d1de028560f1894adac7381db4e6e57b2c6372",
+          "stepBeforeSHA256": "c9f083e35d61f53ee9d9f9a17d9c571d218fb10dbacc337740f9e58aea5d94d7"
+        },
+        {
+          "label": "exact preserved full-source diff 2",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 39603,
+          "old": "",
+          "stepAfterSHA256": "4182274768783317e041c4da91f7b1aea65748dca4ae47bf7ff08d3b722a46f1",
+          "stepBeforeSHA256": "d3182c377c2cfa9472d980ceb1d1de028560f1894adac7381db4e6e57b2c6372"
+        },
+        {
+          "label": "exact preserved full-source diff 3",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 38322,
+          "old": "",
+          "stepAfterSHA256": "a3fb14b0582e8a29d92749a6334f631055cbfb794c1e28088044c1bde41b2ced",
+          "stepBeforeSHA256": "4182274768783317e041c4da91f7b1aea65748dca4ae47bf7ff08d3b722a46f1"
+        },
+        {
+          "label": "exact preserved full-source diff 4",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 37251,
+          "old": "",
+          "stepAfterSHA256": "6e1805ca3d03f339e648b53cbb1c1f1e52b6074a4b85b92f8c6b2d0fc5959c48",
+          "stepBeforeSHA256": "a3fb14b0582e8a29d92749a6334f631055cbfb794c1e28088044c1bde41b2ced"
+        },
+        {
+          "label": "exact preserved full-source diff 5",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 35250,
+          "old": "",
+          "stepAfterSHA256": "20b82c0a441e7263411d15b08fe47e07e1e04f3b9ae335164b75348afb933086",
+          "stepBeforeSHA256": "6e1805ca3d03f339e648b53cbb1c1f1e52b6074a4b85b92f8c6b2d0fc5959c48"
+        },
+        {
+          "label": "exact preserved full-source diff 6",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 33318,
+          "old": "",
+          "stepAfterSHA256": "14d85330aede4cf65cb127a5039618ab6587cecc475c0c07008a1bf232a50c8d",
+          "stepBeforeSHA256": "20b82c0a441e7263411d15b08fe47e07e1e04f3b9ae335164b75348afb933086"
+        },
+        {
+          "label": "exact preserved full-source diff 7",
+          "new": "        nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 27674,
+          "old": "",
+          "stepAfterSHA256": "a327709bcafc88b66ec84733018321699a6cdbf156d964553e82d2fae13d4146",
+          "stepBeforeSHA256": "14d85330aede4cf65cb127a5039618ab6587cecc475c0c07008a1bf232a50c8d"
+        },
+        {
+          "label": "exact preserved full-source diff 8",
+          "new": "    private var nativeInspectorDetentBinding: Binding<PresentationDetent> {\n        nativeInspectorWorkspace.originalBinding($nativeStudyDetent, field: .detent)\n    }\n\n",
+          "offsetInStepInput": 27546,
+          "old": "",
+          "stepAfterSHA256": "8bc19ea5f71514a5af984364e6e522207aa415b2db272e532a73834cd6e9e3b6",
+          "stepBeforeSHA256": "a327709bcafc88b66ec84733018321699a6cdbf156d964553e82d2fae13d4146"
+        },
+        {
+          "label": "exact preserved full-source diff 9",
+          "new": "            detent: nativeInspectorDetentBinding,\n",
+          "offsetInStepInput": 26630,
+          "old": "            detent: $nativeStudyDetent,\n",
+          "stepAfterSHA256": "b7d41048e1762f31026b4bf46afc4bf3e08796201b3b0a90b71e8c92bad0f0c3",
+          "stepBeforeSHA256": "8bc19ea5f71514a5af984364e6e522207aa415b2db272e532a73834cd6e9e3b6"
+        },
+        {
+          "label": "exact preserved full-source diff 10",
+          "new": "                expand: { nativeInspectorDetentBinding.wrappedValue = .medium }\n",
+          "offsetInStepInput": 25717,
+          "old": "                expand: { nativeStudyDetent = .medium }\n",
+          "stepAfterSHA256": "7d059398b340082861fc78e4993b3816c4a996af9eef868d7633ae19f02c20d5",
+          "stepBeforeSHA256": "b7d41048e1762f31026b4bf46afc4bf3e08796201b3b0a90b71e8c92bad0f0c3"
+        },
+        {
+          "label": "exact preserved full-source diff 11",
+          "new": "                nativeInspectorWorkspace.originalWillChange(.foreign)\n",
+          "offsetInStepInput": 24747,
+          "old": "",
+          "stepAfterSHA256": "37ee9f06ebe08d8fa9135f3b4a9a5166e1fecc1f3d997d32c0f2ad9449dad200",
+          "stepBeforeSHA256": "7d059398b340082861fc78e4993b3816c4a996af9eef868d7633ae19f02c20d5"
+        },
+        {
+          "label": "exact preserved full-source diff 12",
+          "new": "            nativeSheet: nativeSheet,\n            nativeNavigation: nativeInspectorWorkspace\n",
+          "offsetInStepInput": 23457,
+          "old": "            nativeSheet: nativeSheet\n",
+          "stepAfterSHA256": "21ce29da386426a4ef7c699e83783abf82843abc5e31ef0b44749b317799be01",
+          "stepBeforeSHA256": "37ee9f06ebe08d8fa9135f3b4a9a5166e1fecc1f3d997d32c0f2ad9449dad200"
+        },
+        {
+          "label": "exact preserved full-source diff 13",
+          "new": "            inspectorSession: nativeInspectorWorkspace.originalBinding($inspectorSession, field: .session),\n            selectedTool: nativeInspectorWorkspace.originalBinding($selectedTool, field: .tool),\n",
+          "offsetInStepInput": 22823,
+          "old": "            inspectorSession: $inspectorSession,\n            selectedTool: $selectedTool,\n",
+          "stepAfterSHA256": "26b22c710eee092886158fdb97a4ed28c92bf550fcc30c901974a5c5b1acffc3",
+          "stepBeforeSHA256": "21ce29da386426a4ef7c699e83783abf82843abc5e31ef0b44749b317799be01"
+        },
+        {
+          "label": "exact preserved full-source diff 14",
+          "new": "                    if usesNativeStudySheet { nativeInspectorDetentBinding.wrappedValue = .large }\n",
+          "offsetInStepInput": 11969,
+          "old": "                    if usesNativeStudySheet { nativeStudyDetent = .large }\n",
+          "stepAfterSHA256": "8fa5165ed5575d1324463fc1058e128495a1dc3f5b43c82a6918d79a0dd852d1",
+          "stepBeforeSHA256": "26b22c710eee092886158fdb97a4ed28c92bf550fcc30c901974a5c5b1acffc3"
+        },
+        {
+          "label": "exact preserved full-source diff 15",
+          "new": "        .background {\n            MaktabahNativeInspectorWorkspaceWitness(workspace: nativeInspectorWorkspace,\n                binding: nativeRoutingSession?.inspectorSelection,\n                access: .init(reader: viewModel, book: book, manager: navigationManager,\n                    session: { inspectorSession }, tool: { selectedTool }, contentID: { inspectorContentID },\n                    isPeek: { usesNativeStudySheet && nativeStudyDetent == NativeStudySheetPresentation.peek },\n                    blocked: { (!useWideLayout && (compactContentsRequested || compactUsesContentsFallback))\n                        || pendingCompactContentsOpen || editingAnnotation != nil || noteErrorMessage != nil }))\n        }\n",
+          "offsetInStepInput": 9327,
+          "old": "",
+          "stepAfterSHA256": "5087d9f25e4291d6da04491fa29c74f494ddc3b475b93c71ace7a63cd0c6364a",
+          "stepBeforeSHA256": "8fa5165ed5575d1324463fc1058e128495a1dc3f5b43c82a6918d79a0dd852d1"
+        },
+        {
+          "label": "exact preserved full-source diff 16",
+          "new": "    @State private var nativeInspectorWorkspace = MaktabahNativeInspectorWorkspace()\n",
+          "offsetInStepInput": 3089,
+          "old": "",
+          "stepAfterSHA256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36",
+          "stepBeforeSHA256": "5087d9f25e4291d6da04491fa29c74f494ddc3b475b93c71ace7a63cd0c6364a"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
+      },
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
+    },
+    {
+      "after": {
+        "bytes": 49469,
+        "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad"
+      },
+      "before": {
+        "bytes": 48689,
+        "sha256": "722c3e6dae328a217944d5298f60a2d6afc5125fdced02821cf34f2621d3b9e4"
+      },
+      "candidatePath": "candidate/Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "edits": [
+        {
+          "label": "exact preserved full-source diff 0",
+          "new": "\n    /// Read-only identity of the actual retained session/cache owner. Discovery\n    /// must never call repository/selection, which refresh or allocate caches.\n    struct NativeNavigationSource {\n        let generation: UInt64\n        let mode: LibraryReaderTextMode\n        let repository: TorahInspectorRepository?\n    }\n    func nativeNavigationSource(for reader: ReaderViewModel) -> NativeNavigationSource? {\n        guard readerViewModel === reader, coordinator === BackendCoordinator.shared,\n              !coordinator.isTransitioning, resourceGeneration == coordinator.generation,\n              preferredMode == reader.currentReaderTextMode else { return nil }\n        return .init(generation: resourceGeneration, mode: preferredMode, repository: cachedRepository)\n    }\n",
+          "offsetInStepInput": 826,
+          "old": "",
+          "stepAfterSHA256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad",
+          "stepBeforeSHA256": "722c3e6dae328a217944d5298f60a2d6afc5125fdced02821cf34f2621d3b9e4"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift"
+      },
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift"
+    },
+    {
+      "after": {
+        "bytes": 23189,
+        "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f"
+      },
+      "before": {
+        "bytes": 22103,
+        "sha256": "1fb9c8c8db81b50f86541dd970e22bca8da934434c4c4990d47926f0f710ebb2"
+      },
+      "candidatePath": "candidate/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "edits": [
+        {
+          "label": "exact preserved full-source diff 0",
+          "new": "            .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))\n",
+          "offsetInStepInput": 4671,
+          "old": "",
+          "stepAfterSHA256": "04097d0cbb0043b904ea7034de7d530667f5a0758de2bc2a8babf7d2a517c891",
+          "stepBeforeSHA256": "1fb9c8c8db81b50f86541dd970e22bca8da934434c4c4990d47926f0f710ebb2"
+        },
+        {
+          "label": "exact preserved full-source diff 1",
+          "new": "        let originalNavigation = MaktabahNativeInspectorSelection.HostContext(\n            session: inspectorSession, repository: repository, selection: selection,\n            contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })\n",
+          "offsetInStepInput": 3583,
+          "old": "",
+          "stepAfterSHA256": "3beea7865ce33af9f846e9ccd17592c85c752320a7fb247e2e3432ac6598ca35",
+          "stepBeforeSHA256": "04097d0cbb0043b904ea7034de7d530667f5a0758de2bc2a8babf7d2a517c891"
+        },
+        {
+          "label": "exact preserved full-source diff 2",
+          "new": "        }\n        .background {\n            if let nativeNavigation {\n                let context = MaktabahNativeInspectorSelection.HostContext(\n                    session: inspectorSession, repository: inspectorSession.repository, selection: selection,\n                    contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })\n                let marker = MaktabahNativeInspectorMarkerView(workspace: nativeNavigation, context: context, role: .host)\n                marker.id(marker.identity)\n            }\n",
+          "offsetInStepInput": 3273,
+          "old": "            .frame(maxWidth: .infinity, maxHeight: .infinity)\n            .clipped()\n        } else {\n            originalInspector(selection: selection)\n",
+          "stepAfterSHA256": "295722456237d6380195d3c1fe7763b0e6a87503913e783c179f0096bbf6603c",
+          "stepBeforeSHA256": "3beea7865ce33af9f846e9ccd17592c85c752320a7fb247e2e3432ac6598ca35"
+        },
+        {
+          "label": "exact preserved full-source diff 3",
+          "new": "",
+          "offsetInStepInput": 2878,
+          "old": "                    .opacity(nativeSheet.isPeek ? 0 : 1)\n                    .allowsHitTesting(!nativeSheet.isPeek)\n                    .accessibilityHidden(nativeSheet.isPeek)\n                if nativeSheet.isPeek {\n                    NativeStudySheetPeek(content: nativeSheet, selectedTool: selectedTool,\n                        close: closeOriginalInspector)\n                }\n",
+          "stepAfterSHA256": "b62831736eb4a14155b1c25c56c70a452c00b85ed9449f4781200c9594a61d67",
+          "stepBeforeSHA256": "295722456237d6380195d3c1fe7763b0e6a87503913e783c179f0096bbf6603c"
+        },
+        {
+          "label": "exact preserved full-source diff 4",
+          "new": "        Group {\n            if let nativeSheet {\n                ZStack(alignment: .top) {\n                    // Never remove/recreate the Kit at a detent boundary. Its\n                    // private NavigationStack and expanded source state stay owned\n                    // by this exact Reader/session/contentID.\n                    originalInspector(selection: selection)\n                        .opacity(nativeSheet.isPeek ? 0 : 1)\n                        .allowsHitTesting(!nativeSheet.isPeek)\n                        .accessibilityHidden(nativeSheet.isPeek)\n                    if nativeSheet.isPeek {\n                        NativeStudySheetPeek(content: nativeSheet, selectedTool: selectedTool,\n                            close: closeOriginalInspector)\n                    }\n                }\n                .frame(maxWidth: .infinity, maxHeight: .infinity)\n                .clipped()\n            } else {\n",
+          "offsetInStepInput": 2541,
+          "old": "        if let nativeSheet {\n            ZStack(alignment: .top) {\n                // Never remove/recreate the Kit at a detent boundary. Its\n                // private NavigationStack and expanded source state stay owned\n                // by this exact Reader/session/contentID.\n",
+          "stepAfterSHA256": "1be11428737a97bc6aecb42529ca7775b4a94cc24adc5a3ec8f21c70cd2db7bc",
+          "stepBeforeSHA256": "b62831736eb4a14155b1c25c56c70a452c00b85ed9449f4781200c9594a61d67"
+        },
+        {
+          "label": "exact preserved full-source diff 5",
+          "new": "    var nativeNavigation: MaktabahNativeInspectorWorkspace? = nil\n",
+          "offsetInStepInput": 917,
+          "old": "",
+          "stepAfterSHA256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f",
+          "stepBeforeSHA256": "1be11428737a97bc6aecb42529ca7775b4a94cc24adc5a3ec8f21c70cd2db7bc"
+        }
+      ],
+      "inverse": "Reverse the ordered exact edits and verify the complete preimage.",
+      "operation": "EXACT_REVERSIBLE_EDIT",
+      "origin": {
+        "kind": "FFA",
+        "logicalPath": "inspector-selection-implementation/app-candidate/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift"
+      },
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift"
+    }
+  ],
+  "fullForwardAndInverseVerified": true,
+  "newProductFiles": 3,
+  "oldProductFiles": 8,
+  "schema": "otzaria.inspector-only-exact-product-edits/1"
+}

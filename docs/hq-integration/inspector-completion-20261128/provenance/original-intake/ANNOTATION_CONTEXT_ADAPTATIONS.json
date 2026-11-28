@@ -1,0 +1,60 @@
+{
+  "adaptations": [
+    {
+      "adapted": {
+        "label": "window replacement retires exact owner",
+        "new": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        inspectorSelection?.retire()\n        sefariaRootSources.values.forEach",
+        "old": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        sefariaRootSources.values.forEach"
+      },
+      "original": {
+        "label": "window replacement retires exact owner",
+        "new": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        inspectorSelection?.retire()\n        sefariaRootSources.values.forEach",
+        "old": "        annotationSelectionBinding?.retire()\n        annotationEditorControls?.retire()\n        sefariaRootSources.values.forEach"
+      },
+      "sessionHunkIndexZeroBased": 2
+    },
+    {
+      "adapted": {
+        "label": "original search publication",
+        "new": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); inspectorSelection?.retire() }\n",
+        "old": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire() }\n"
+      },
+      "original": {
+        "label": "original search publication",
+        "new": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); inspectorSelection?.retire() }\n",
+        "old": "        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire() }\n"
+      },
+      "sessionHunkIndexZeroBased": 4
+    },
+    {
+      "adapted": {
+        "label": "original note State publication",
+        "new": "        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        inspectorSelection?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n",
+        "old": "        annotationEditorControls?.retire()\n        annotationEditorOpening?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n"
+      },
+      "original": {
+        "label": "original note State publication",
+        "new": "        annotationEditorControls?.retire()\n        inspectorSelection?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n",
+        "old": "        annotationEditorControls?.retire()\n        if retainedSefariaSurface { presentation.revoke() }\n"
+      },
+      "sessionHunkIndexZeroBased": 5
+    },
+    {
+      "adapted": {
+        "label": "original bounded lifetime for typed route",
+        "new": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || inspectorSelection {",
+        "old": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening {"
+      },
+      "original": {
+        "label": "original bounded lifetime for typed route",
+        "new": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || inspectorSelection {",
+        "old": "if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor {"
+      },
+      "sessionHunkIndexZeroBased": 8
+    }
+  ],
+  "originalLedger": {
+    "bytes": 29983,
+    "sha256": "5edaeceed97f930e4f53a651d0fc154caf3c4cdf6fcdd72844926342986b3fcf"
+  }
+}

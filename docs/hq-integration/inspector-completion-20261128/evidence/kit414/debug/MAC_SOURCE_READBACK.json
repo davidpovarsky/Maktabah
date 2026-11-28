@@ -1,0 +1,26 @@
+{
+  "actualAll172SourceBytesAndModesReverified": true,
+  "attemptAbsent": true,
+  "baseIdentity": {
+    "device": 16777232,
+    "gid": 20,
+    "inode": 80257034,
+    "uid": 501
+  },
+  "controllers": {
+    "APPLE_KIT_DEBUG_CONTROLLER.py": "d3605a1397d0dadd3e5f1b68acb0aac14c085aea4e7ffb6ecc19ad03232b8e93",
+    "APPLE_KIT_RELEASE_CONTROLLER.py": "3596c225df447f9141a2342c2813c57eef58b5de9b0409231b373ee601f267dd"
+  },
+  "freeBefore": 10391117824,
+  "inputManifestSHA256": "42ca6741b449867a8b83f9d31ba990cbc285e694cdeba3bd34e5f1f9da78a16c",
+  "readOnly": true,
+  "receiptBytes": 27398,
+  "receiptSHA256": "ef3917db03883af61823f17bc94748e79229510e2305970862a562574ab53c3c",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "sourceBase": "414e0d3e95d53509381d233a23fcdd28ef24167a",
+  "sourceBytes": 984255,
+  "sourceFiles": 169,
+  "sourceTree": "294f57e29cdb414df4647358221755c3e2ebcf99",
+  "utc": "2026-11-28T10:38:54.151023+00:00",
+  "xcode": "Xcode 27.0\nBuild version 27A266a"
+}

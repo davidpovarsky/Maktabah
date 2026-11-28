@@ -237,6 +237,9 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     @ObservationIgnored private var retainedAnnotationEditorOpening = false
     private(set) var annotationEditorControls: MaktabahNativeAnnotationEditorControls?
     @ObservationIgnored private var retainedAnnotationEditor = false
+    private(set) var inspectorSelection: MaktabahNativeInspectorSelection?
+    @ObservationIgnored private var retainedInspectorSelection = false
+    @ObservationIgnored private var inspectorSelectionUpdateScheduled = false
     private(set) var annotationSelectionBinding: MaktabahNativeAnnotationSelectionBinding?
     @ObservationIgnored private var retainedAnnotationSelection = false
     private(set) var savedResultsBinding: MaktabahNativeSavedResultsBinding?
@@ -332,6 +335,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try workspacePresentation.retainSource(parent: parent, requestID: requestID)
     }
     func validateParentSource(destination: UIDestinationID, requestID: UUID) throws {
+        if destination == MaktabahNativeInspectorSelection.destination,
+           let original = inspectorSelection, original.hasRetainedSource(requestID: requestID) {
+            try original.validateSource(requestID: requestID)
+            return
+        }
         if destination == MaktabahNativeAnnotationEditorOpening.destination {
             guard let original = annotationEditorOpening else {
                 throw UIRouteError(.staleState, "original_annotation_editor_opening_detached")
@@ -497,6 +505,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         annotationSelectionBinding?.retire()
         annotationEditorControls?.retire()
         annotationEditorOpening?.retire()
+        inspectorSelection?.retire()
         sefariaRootSources.values.forEach { $0.invalidate() }
         completedSefariaRootSource?.invalidate()
         presentation.revoke()
@@ -535,7 +544,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         // Fixed weak one-way latches only. No user/State callback runs under a
         // source lock; RN claims can be refused before the original setter.
         originalAnnotationPresentationPublication.invalidateRetainedSources()
-        defer { annotationEditorControls?.retire() }
+        defer { annotationEditorControls?.retire(); inspectorSelection?.retire() }
         guard let revision = annotationPresentationPublicationRevision, revision < .max else {
             annotationPresentationPublicationRevision = nil
             return
@@ -684,7 +693,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     private func advanceOriginalSearchPresentationPublication() {
         // This original foreign State publication cannot rearm an annotation source.
-        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire() }
+        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); inspectorSelection?.retire() }
         guard let revision = searchPresentationPublicationRevision, revision < .max else {
             searchPresentationPublicationRevision = nil
             return
@@ -995,6 +1004,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         annotationSelectionBinding?.retire()
         annotationEditorControls?.retire()
         annotationEditorOpening?.retire()
+        inspectorSelection?.retire()
         if retainedSefariaSurface { presentation.revoke() }
     }
     func detachNoteEditor(id: UUID) {
@@ -1430,6 +1440,31 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 guard let self, retainedHistoryRecord else { return }
                 presentation.revoke()
             })
+            let inspector = MaktabahNativeInspectorSelection(sceneID: sceneID, bindings: bindings,
+                workspaceSource: workspaceSource,
+                commonReady: { [weak self] in
+                    guard let self else { return false }
+                    return mounted && isPresentationReady && !bindings.showSettings.wrappedValue
+                        && readerBinding == nil && searchResultsBinding == nil && searchContinuationOwner == nil
+                        && searchPresentationBlocked?() != true
+                }, windowReady: { [weak self] in
+                    guard let self else { return false }
+                    return foreground && windowSource?.isPresentationReady(in: sceneID) == true
+                }, retainWindow: { [weak self] in
+                    guard let self else { throw UIRouteError(.staleState, "native_inspector_window_detached") }
+                    return try retainOriginalWindowObservation()
+                }, retainForeign: { [weak self] in
+                    guard let self else { throw UIRouteError(.staleState, "native_inspector_foreign_owner_detached") }
+                    return try retainInspectorForeignPresentations()
+                })
+            inspectorSelection = inspector
+            inspector.install(changed: { [weak self, weak inspector] in
+                guard let self, let inspector, inspectorSelection === inspector else { return }
+                inspectorOriginalStateDidChange()
+            }, invalidated: { [weak self] in
+                guard let self, retainedInspectorSelection else { return }
+                presentation.revoke()
+            })
             let annotations = MaktabahNativeAnnotationSelectionBinding(sceneID: sceneID, bindings: bindings,
                 workspaceSource: workspaceSource, workspacePresentation: original,
                 commonReady: { [weak self] in
@@ -1606,16 +1641,18 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let historyRecord = value.route.route.destination == MaktabahNativeHistoryRecords.destination
             && value.route.route.state.selectedItemID != nil
         let workspaceSelection = value.route.route.destination == MaktabahNativeWorkspaceSelectionBinding.destination
+        let inspectorSelection = value.route.route.destination == MaktabahNativeInspectorSelection.destination
+            && value.route.route.state.selectedItemID != nil
         let annotationSelection = value.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination
         let annotationEditor = value.route.route.destination == MaktabahNativeAnnotationEditorControls.destination
         let annotationOpening = value.route.route.destination == MaktabahNativeAnnotationEditorOpening.destination
         let savedResults = value.route.route.destination == MaktabahNativeSavedResultsBinding.destination
         let parentValidation: (@MainActor () throws -> Void)?
-        if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening {
+        if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || inspectorSelection {
             parentValidation = try renderValidation ?? boundedRenderValidation(for: value)
         } else { parentValidation = nil }
         let inspector: MaktabahNativeInspectorBinding?
-        if value.route.route.destination.rawValue == "native.reader.inspector" {
+        if value.route.route.destination.rawValue == "native.reader.inspector", !inspectorSelection {
             guard try publicBindingPresentation().inspectorAvailable else {
                 throw UIRouteError(.unavailable, "native_inspector_reader_unavailable")
             }
@@ -1677,6 +1714,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 }
                 try annotationEditorControls.begin(requestID: value.invocation.requestId, validate: parentValidation)
             }
+            if inspectorSelection {
+                guard let original = self.inspectorSelection, let parentValidation else {
+                    throw UIRouteError(.staleState, "native_inspector_selection_not_retained")
+                }
+                try original.begin(requestID: value.invocation.requestId, validate: parentValidation)
+            }
             if annotationSelection {
                 guard let annotationSelectionBinding, let parentValidation else {
                     throw UIRouteError(.staleState, "native_annotation_parent_not_retained")
@@ -1709,6 +1752,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             sefariaSurfaceBinding?.finish(requestID: value.invocation.requestId, completed: false)
             historyRecordBinding?.finish(requestID: value.invocation.requestId, completed: false)
             savedResultsBinding?.finish(requestID: value.invocation.requestId, completed: false)
+            self.inspectorSelection?.finish(requestID: value.invocation.requestId, completed: false)
             annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)
             annotationEditorControls?.finish(requestID: value.invocation.requestId, completed: false)
             annotationEditorOpening?.finish(requestID: value.invocation.requestId, completed: false)
@@ -1720,6 +1764,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         retainedSefariaSurface = sefaria
         retainedHistoryRecord = historyRecord
         retainedSavedResults = savedResults
+        retainedInspectorSelection = inspectorSelection
+        if !inspectorSelection { self.inspectorSelection?.clearCompletedProof() }
         retainedAnnotationSelection = annotationSelection
         retainedAnnotationEditor = annotationEditor
         retainedAnnotationEditorOpening = annotationOpening
@@ -1922,6 +1968,124 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try original.validateSource(requestID: receipt.requestId)
     }
 
+    /// Original non-Inspector presentations are retained separately from the
+    /// one declared Inspector visibility write. The Reader/mapping/window and
+    /// exact +0/+1 visibility proof remain owned by InspectorSelection.
+    private func retainInspectorForeignPresentations() throws -> @MainActor () throws -> Void {
+        guard mounted, let editorRevision = readerToolEditorPublicationRevision,
+              noteEditorOwner?.current == nil, noteEditorOwner?.presentationActive != true else {
+            throw UIRouteError(.unavailable, "native_inspector_foreign_owner_unavailable")
+        }
+        let editor = noteEditorOwner
+        let observation = MaktabahNativeComponentSourceObservation {
+            _ = mounted; _ = studyChatPresentationID
+            _ = workspacePresentation?.originalStateRevision
+            _ = sefariaSurfaceBinding?.presentationFacets
+            _ = savedResultsBinding?.isRequestedOrMounted
+        }
+        let search = try retainHistorySearchPresentationObservation()
+        let annotations = try retainOriginalAnnotationPresentationObservation()
+        let validate: @MainActor () throws -> Void = { [weak self, weak editor] in
+            try observation.validate(); try search(); try annotations()
+            guard let self, self.mounted, self.isPresentationReady,
+                  self.readerBinding == nil, self.searchResultsBinding == nil,
+                  self.searchContinuationOwner == nil,
+                  self.readerToolEditorPublicationRevision == editorRevision,
+                  self.noteEditorOwner === editor, editor?.current == nil,
+                  editor?.presentationActive != true else {
+                throw UIRouteError(.staleState, "native_inspector_foreign_owner_changed")
+            }
+            // Actual original blocker/Binding getters above may publish a
+            // different State owner. Check retained publications again.
+            try search(); try annotations(); try observation.validate()
+            guard self.readerToolEditorPublicationRevision == editorRevision,
+                  self.noteEditorOwner === editor else {
+                throw UIRouteError(.staleState, "native_inspector_foreign_owner_changed")
+            }
+        }
+        try validate()
+        return validate
+    }
+
+    /// Only an actual original host/layout publication wakes this continuation.
+    /// A queued wake retains the original command/deadline and cannot grant it
+    /// another effect or manufacture any selected-control evidence.
+    private func inspectorOriginalStateDidChange() {
+        guard mounted, !inspectorSelectionUpdateScheduled else { return }
+        inspectorSelectionUpdateScheduled = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            inspectorSelectionUpdateScheduled = false
+            guard mounted else { return }
+            if retainedInspectorSelection, let original = inspectorSelection,
+               let command, command.route.route.destination == MaktabahNativeInspectorSelection.destination,
+               command.route.route.state.selectedItemID != nil {
+                do { try original.renderOriginalIfReady(requestID: command.invocation.requestId) }
+                catch { presentation.revoke() }
+            }
+            originalPresentationStateDidChange()
+        }
+    }
+
+    func retainInspectorSelection(_ record: NativeInspectorSelectionIntentService.Record,
+                                  requestID: UUID) throws -> MaktabahNativeInspectorSelection {
+        guard mounted, let original = inspectorSelection else {
+            throw UIRouteError(.unavailable, "native_inspector_selection_owner_missing")
+        }
+        try original.retain(record: record, requestID: requestID)
+        return original
+    }
+
+    func prepareInspectorSelection(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
+        guard mounted, foreground, scene.sceneID == sceneID, let original = inspectorSelection else {
+            throw UIRouteError(.staleState, "native_inspector_selection_window_changed")
+        }
+        let selected = try original.selectedItem(requestID: invocation.requestId)
+        let identity = try project().identity(workspacePresentation: workspacePresentation,
+            sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding,
+            annotationEditor: annotationEditorControls)
+        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeInspectorSelection.destination,
+            backend: invocation.snapshot.backend, presentation: .init(kind: .inspector),
+            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,
+                         selectedItemID: selected, inspectorVisible: true),
+            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
+            expectedBackendSnapshot: invocation.snapshot)
+    }
+
+    func validateCompletedInspectorSelection(_ receipt: UISceneReceipt,
+                                            original: MaktabahNativeInspectorSelection) throws {
+        guard inspectorSelection === original,
+              receipt.route.destination == MaktabahNativeInspectorSelection.destination,
+              receipt.route.state.selectedItemID != nil,
+              original.hasVisibleSurface(requestID: receipt.requestId),
+              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
+            throw UIRouteError(.staleState, "native_inspector_selection_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateSource(requestID: receipt.requestId)
+    }
+
+    /// Service completion runs after revealInspectorSelection's source-release
+    /// defer. The SAME completed proof survives that release; it is never
+    /// recaptured or turned back into a retained/applying request.
+    func validateReleasedInspectorSelectionCompletion(_ receipt: UISceneReceipt,
+        original: MaktabahNativeInspectorSelection) throws {
+        guard mounted, foreground, inspectorSelection === original,
+              receipt.sceneID == sceneID,
+              receipt.route.destination == MaktabahNativeInspectorSelection.destination,
+              receipt.route.state.selectedItemID != nil else {
+            throw UIRouteError(.staleState, "native_inspector_released_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        guard mounted, foreground, inspectorSelection === original,
+              receipt.sceneID == sceneID else {
+            throw UIRouteError(.staleState, "native_inspector_released_completion_changed")
+        }
+    }
+
     func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws
         -> MaktabahNativeAnnotationSelectionBinding {
         guard mounted, let original = annotationSelectionBinding else {
@@ -2056,6 +2220,16 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                     selectedItemID: try original.selectedItem(requestID: command.invocation.requestId)) else {
                 throw UIRouteError(.staleState, "original_annotation_opening_route_changed")
             }
+            return
+        }
+        if route.destination == MaktabahNativeInspectorSelection.destination, route.state.selectedItemID != nil {
+            guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .inspector),
+                  let original = inspectorSelection,
+                  route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,
+                      selectedItemID: try original.selectedItem(requestID: command.invocation.requestId), inspectorVisible: true) else {
+                throw UIRouteError(.staleState, "native_inspector_selection_route_changed")
+            }
+            try original.validateSource(requestID: command.invocation.requestId)
             return
         }
         if route.destination == MaktabahNativeAnnotationSelectionBinding.destination {
@@ -2355,6 +2529,15 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             originalPresentationStateDidChange()
             return
         }
+        if command.route.route.destination == MaktabahNativeInspectorSelection.destination,
+           command.route.route.state.selectedItemID != nil {
+            try validateSurface(command)
+            guard retainedInspectorSelection, let original = inspectorSelection else {
+                throw UIRouteError(.staleState, "native_inspector_selection_not_prepared")
+            }
+            try original.apply(requestID: command.invocation.requestId)
+            return
+        }
         if command.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination {
             try validateSurface(command)
             guard retainedAnnotationSelection, let annotationSelectionBinding else {
@@ -2570,6 +2753,9 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let annotationOpening = kind == .annotationEditor && (retainedAnnotationEditorOpening
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeAnnotationEditorOpening.destination))
             ? annotationEditorOpening : nil
+        let inspectorSource = kind == .inspector && (retainedInspectorSelection
+            || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeInspectorSelection.destination
+                && lastCompletedSurface?.route.state.selectedItemID != nil)) ? inspectorSelection : nil
         let annotationSource = kind == .annotations && (retainedAnnotationSelection
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeAnnotationSelectionBinding.destination))
             ? annotationSelectionBinding : nil
@@ -2577,6 +2763,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                                                phoneTOCPresentation: phoneTOCPresentation,
                                                sefariaSurface: sefariaSurfaceBinding,
                                                historyRecord: historySource,
+                                               inspectorSelection: inspectorSource,
+                                               inspectorRequestID: inspectorSource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                annotationSelection: annotationSource,
                                                annotationRequestID: annotationSource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                annotationOpening: annotationOpening,
@@ -2949,6 +3137,27 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             }
             return
         }
+        if evidence.isVisible, evidence.surface.destination == MaktabahNativeInspectorSelection.destination,
+           evidence.surface.state.selectedItemID != nil {
+            do {
+                guard retainedInspectorSelection, let original = inspectorSelection,
+                      let requestID = evidence.submissionID, submissionID == requestID,
+                      command?.invocation.requestId == requestID else {
+                    throw UIRouteError(.staleState, "native_inspector_selection_report_not_owned")
+                }
+                try original.withValidatedSurface(requestID: requestID) {
+                    guard isPresentationReady(for: evidence.surface.destination),
+                          let actual = try surface(.inspector), actual == evidence.surface else {
+                        throw UIRouteError(.staleState, "native_inspector_selection_report_changed")
+                    }
+                    recordNativeObservation(evidence)
+                }
+            } catch {
+                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }
+                presentation.revoke()
+            }
+            return
+        }
         if evidence.isVisible, evidence.surface.destination == MaktabahNativeAnnotationSelectionBinding.destination {
             do {
                 guard retainedAnnotationSelection, let original = annotationSelectionBinding,
@@ -3119,6 +3328,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         searchEntryBinding?.finish(requestID: requestID, completed: completed)
         historyRecordBinding?.finish(requestID: requestID, completed: completed && retainedHistoryRecord)
         savedResultsBinding?.finish(requestID: requestID, completed: completed && retainedSavedResults)
+        inspectorSelection?.finish(requestID: requestID, completed: completed && retainedInspectorSelection)
         annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)
         annotationEditorControls?.finish(requestID: requestID, completed: completed && retainedAnnotationEditor)
         annotationEditorOpening?.finish(requestID: requestID, completed: completed && retainedAnnotationEditorOpening)
@@ -3131,6 +3341,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         retainedSefariaSurface = false
         retainedHistoryRecord = false
         retainedSavedResults = false
+        retainedInspectorSelection = false
         retainedAnnotationSelection = false
         retainedAnnotationEditor = false
         retainedAnnotationEditorOpening = false
@@ -3187,6 +3398,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         searchEntryBinding?.unmount(); searchEntryBinding = nil
         historyRecordBinding?.unmount(); historyRecordBinding = nil; retainedHistoryRecord = false
         savedResultsBinding?.unmount(); savedResultsBinding = nil; retainedSavedResults = false
+        inspectorSelection?.unmount(); inspectorSelection = nil; retainedInspectorSelection = false
         annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false
         annotationEditorControls?.unmount(); annotationEditorControls = nil; retainedAnnotationEditor = false
         annotationEditorOpening?.unmount(); annotationEditorOpening = nil; retainedAnnotationEditorOpening = false

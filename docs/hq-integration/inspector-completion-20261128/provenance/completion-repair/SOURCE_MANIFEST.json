@@ -1,0 +1,165 @@
+{
+  "schema": "otzaria.inspector-completion-closed-source/1",
+  "files": [
+    {
+      "path": "CONTROL_PLAN.json",
+      "bytes": 13955,
+      "sha256": "70d8aed5722e67cd0bee5c6833b3431529dddcbf02fc5e00b0ef0ca871aa249b"
+    },
+    {
+      "path": "EXACT_EDITS.json",
+      "bytes": 13200,
+      "sha256": "34c29e29495010a76dc462dbdaa82ac774168b3d8176a032d6f08450f033f877"
+    },
+    {
+      "path": "FINAL_SOURCE_JOIN.json",
+      "bytes": 1323,
+      "sha256": "ae5dd236c0c3005045c9a24799de31b4ad5b3104001b85c77519b99ccfb3e1ee"
+    },
+    {
+      "path": "GUIDANCE_INPUTS.json",
+      "bytes": 602,
+      "sha256": "10a0e9ee24cf77dd62344df83cbcacaed27f81c7c3683f368ed5fa06081ef89b"
+    },
+    {
+      "path": "ORIGINAL_REVIEW.json",
+      "bytes": 5355,
+      "sha256": "68783804f3147464ecfde7db81817a5de74ec25eccf818ce992da3b2e9f4b7c9"
+    },
+    {
+      "path": "PRODUCT_CHECKPOINT.json",
+      "bytes": 1658,
+      "sha256": "7b417c1e4f1fc8b164b033f29fb2667893de3593e8a8d285880e7a3daca1587e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7385,
+      "sha256": "26c2dfcc862ecfa78efb00d6eeca6672d44800b091fcba96414a92561a00b32b"
+    },
+    {
+      "path": "baseline/MaktabahNativeInspectorSelection.e718.swift",
+      "bytes": 66811,
+      "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
+    },
+    {
+      "path": "baseline/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 290544,
+      "sha256": "9f21bbeae1dffbf7020c792a34accd8b3131b5ecd942849e02ccf7d7f1d97c2b"
+    },
+    {
+      "path": "baseline/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 215751,
+      "sha256": "aca80b08fcd05bd67a149a590ad06543e05c7b0245488e9d268a1d47cd7146e0"
+    },
+    {
+      "path": "baseline/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "bytes": 10888,
+      "sha256": "a79af7d6d598f6ec919de0b33000e636a15e74d23821762c5d7109b476a390e5"
+    },
+    {
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 294348,
+      "sha256": "e66db7b4b79d00b248787fe69f391f9ae673c61e927e50115d059c01182f41f6"
+    },
+    {
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 216910,
+      "sha256": "871bf07150b5e6039734e59b9d27f632aa5213e572999a32f02e0b3b1fba517a"
+    },
+    {
+      "path": "candidate/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "bytes": 13040,
+      "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+    },
+    {
+      "path": "controls/ActualNativeReaderEntityIdentifier.swift",
+      "bytes": 1632,
+      "sha256": "0fd4f4e6cd3419f90051aaafc192dfdc6fafca848cbda5bb6f7c2d8f72c65ebb"
+    },
+    {
+      "path": "controls/CompletionControls.swift",
+      "bytes": 13726,
+      "sha256": "0187364ee98f110de3e30b985b1c4dff403d27a9d9a62da169e1773298c1b79e"
+    },
+    {
+      "path": "controls/CompositionBoundary.template.swift",
+      "bytes": 11924,
+      "sha256": "ffd57979ef78b791d931e94e1e327194c76f9bc9d9b87a7e4be38a99040892cd"
+    },
+    {
+      "path": "controls/EXTRACTION_LEDGER.json",
+      "bytes": 9922,
+      "sha256": "661305d08e49d65441377750fc93fa1c227185cd0accf5d3621589c9b1eaeed0"
+    },
+    {
+      "path": "controls/InspectorCompletionCapsule.swift",
+      "bytes": 46468,
+      "sha256": "d6f903a1ae2ff0eab6bd0af26b44d1c570ec7eec6c1e3f35a9092e762e793308"
+    },
+    {
+      "path": "controls/OMISSION_CAPSULES.json.gz",
+      "bytes": 34662,
+      "sha256": "496d706513a97fa69efb82883cc5bb2746571f46d2018f8d9ccd0d14a2687ff3"
+    },
+    {
+      "path": "controls/OMISSION_EDITS.json",
+      "bytes": 2142,
+      "sha256": "58e412e06ea234dc9c2b3a3a1e10d2ce545d9dea47fe40262c650be68f73cb51"
+    },
+    {
+      "path": "diffs/MaktabahNativeRoutingComposition.swift.patch",
+      "bytes": 5464,
+      "sha256": "fd9bcff52cff0de04d31ee081589e0dd3c27229e3e7350e69657a812cbbf3e4b"
+    },
+    {
+      "path": "diffs/MaktabahNativeSceneSession.swift.patch",
+      "bytes": 1699,
+      "sha256": "fb57054f2d290f49a3de7abb7ed76b0fc8e41ad5d40036204e32ea035a4bd545"
+    },
+    {
+      "path": "diffs/NativeInspectorSelectionIntentService.swift.patch",
+      "bytes": 3821,
+      "sha256": "63549d7e0f0eed6916f7622d7822feaa21835b2f991ecca7b28926382ab39bd6"
+    },
+    {
+      "path": "evidence/READ_ONLY_REVIEW_ATTEMPTS.json",
+      "bytes": 469,
+      "sha256": "758967d9fb2d3a33790cdc655736a9713bbd8413d935c6054f3b1a6e4c7f9b47"
+    },
+    {
+      "path": "evidence/READ_TRANSPORT_FAILURE.json",
+      "bytes": 220,
+      "sha256": "8098600a875c3553d473eb04df978a486abe92e41d0e5b49bbb4730c78f1710b"
+    },
+    {
+      "path": "evidence/REUSED_CURRENT_SOURCE_AND_PRODUCT_JOIN.json",
+      "bytes": 69321,
+      "sha256": "f1677e02f279b795dba375cc06c666759a016668cb0aa4d1be0dcf5c4820e599"
+    },
+    {
+      "path": "evidence/REVIEW_BYTE_OFFSET_RESULT.json",
+      "bytes": 2864,
+      "sha256": "05930b29ca8e93c4ce4335bfb9147bc15f5a1b27c88a1ad0552d0d55ab8a0ff0"
+    },
+    {
+      "path": "evidence/REVIEW_CHARACTER_OFFSET_FAILURE.json",
+      "bytes": 704,
+      "sha256": "5fef2d44156db86dea537a293968ee6cb086ee29f1fab870fe7bc2f5890ca3ee"
+    }
+  ],
+  "archive": {
+    "path": "SOURCE_RAW.zip",
+    "bytes": 263872,
+    "sha256": "8a89e57b1d9882ad580156650baf14ff48b7e1d22128f0efac751dbce9a57d46",
+    "members": 29
+  },
+  "excludesOnly": [
+    "SOURCE_RAW.zip",
+    "SOURCE_MANIFEST.json",
+    "HANDOFF.json"
+  ],
+  "sourceCapBytes": 2097152,
+  "sourceOnly": true,
+  "compilerRuns": 0,
+  "testRuns": 0
+}

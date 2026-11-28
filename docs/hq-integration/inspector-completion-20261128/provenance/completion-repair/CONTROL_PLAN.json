@@ -1,0 +1,344 @@
+{
+  "schema": "otzaria.inspector-completion-control-proposal/1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceScope": "/home/ubuntu/otzaria-wave3-inspector-completion-source-repair-20261128",
+  "attempt": "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128",
+  "executionAuthorized": false,
+  "counts": {
+    "candidate": 19,
+    "omissions": 4,
+    "newRuns": 0,
+    "healthyReruns": 0,
+    "moduleRebuilds": 0
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "name": "same completed source survives actual finish and release",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C02",
+      "name": "final catalog backend callback retires same owner with unchanged snapshot",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C03",
+      "name": "last completion backend callback retires same completed owner",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C04",
+      "name": "last original journey callback retires source before return",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C05",
+      "name": "same owner loses original window before completion",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C06",
+      "name": "replacement scene cannot borrow original owner completion",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C07",
+      "name": "replacement manager cannot borrow same scene completion",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C08",
+      "name": "new authority lease cannot reuse original completed request",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C09",
+      "name": "backend mutation in completion callback keeps returned ACK in failure",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C10",
+      "name": "expired original absolute deadline is not renewed",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C11",
+      "name": "different request poisons execution before callback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C12",
+      "name": "different acknowledgement poisons execution before callback",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C13",
+      "name": "successful execution cannot be consumed twice",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C14",
+      "name": "caught recursive completion poisons outer success",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C15",
+      "name": "throwing final catalog closes completion and preserves ACK",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C16",
+      "name": "post-ACK cancellation preserves ACK and retires validation",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C17",
+      "name": "non-acknowledged return stays unchanged and does not validate completion",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C18",
+      "name": "cleared completed proof cannot be replaced by fresh catalog records",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C19",
+      "name": "same owner with a different completed request refuses original receipt",
+      "status": "NOT_RUN"
+    }
+  ],
+  "sourceBoundary": [
+    "Full unmodified candidate service, including Execution, reveal and final failure wrapping.",
+    "Byte-exact actual Composition catalog, completion factory, and new completion validator.",
+    "Byte-exact actual Session completed-after-release validation.",
+    "Byte-exact e718 finish, releaseSource, validateCompletedSurface, retire, clearCompletedProof; their Reader/Source/visible geometry collaborators are explicitly declared app/platform boundaries.",
+    "Actual immutable Core/UI receipt/snapshot/route types and existing Host NativeNavigationAuthority lease generation.",
+    "Explicit boundary supplies one returned canonical acknowledgement; no canonical Core grant, UIKit effect, physical window/row geometry, Apple SDK or whole-App claim."
+  ],
+  "omissions": [
+    {
+      "id": "omit-service-final-check",
+      "case": "C02",
+      "old": "            try execution.validateCompletion(for: request, acknowledgement: result)\n",
+      "occurrence": 1,
+      "expectedOccurrences": 1,
+      "new": "",
+      "expectedExit": 1,
+      "expectedFailed": 1,
+      "expectedPassed": 0,
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "omit-final-backend-source-check",
+      "case": "C03",
+      "old": "        try session.validateReleasedInspectorSelectionCompletion(receipt, original: owner)\n",
+      "occurrence": 2,
+      "expectedOccurrences": 2,
+      "new": "",
+      "expectedExit": 1,
+      "expectedFailed": 1,
+      "expectedPassed": 0,
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "omit-post-journey-source-check",
+      "case": "C04",
+      "old": "        try original.validateCompletedSurface(requestID: receipt.requestId)\n",
+      "occurrence": 2,
+      "expectedOccurrences": 2,
+      "new": "",
+      "expectedExit": 1,
+      "expectedFailed": 1,
+      "expectedPassed": 0,
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "omit-post-callback-phase-check",
+      "case": "C14",
+      "old": "            guard phase == .validating else {\n                throw UIRouteError(.staleState, \"inspector_completion_reentered\")\n            }\n",
+      "occurrence": 1,
+      "expectedOccurrences": 1,
+      "new": "",
+      "expectedExit": 1,
+      "expectedFailed": 1,
+      "expectedPassed": 0,
+      "status": "NOT_RUN"
+    }
+  ],
+  "recipe": {
+    "originalResultPath": "/home/ubuntu/otzaria-wave3-inspector-controls-rootfs-20261127/controls-app-new-e718-once-2/RESULT.json",
+    "originalResultSHA256": "876626143119a70bf6dec3babf4cc93103398dff13d6e37c13e1a745c61cd3ef",
+    "moduleSourceJoin": {
+      "path": "/home/ubuntu/otzaria-wave3-inspector-controls-rootfs-20261127/controls-app-new-e718-once-2/CURRENT_SOURCE_AND_PRODUCT_JOIN.json",
+      "bytes": 69321,
+      "sha256": "f1677e02f279b795dba375cc06c666759a016668cb0aa4d1be0dcf5c4820e599"
+    },
+    "identifierHelper": {
+      "path": "/home/ubuntu/otzaria-wave3-inspector-controls-rootfs-20261127/controls-app-new-e718-once-2/input/ActualNativeReaderEntityIdentifier.swift",
+      "bytes": 1632,
+      "sha256": "0fd4f4e6cd3419f90051aaafc192dfdc6fafca848cbda5bb6f7c2d8f72c65ebb"
+    },
+    "originalFlags": [
+      "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/home/ubuntu/otzaria-wave3-inspector-controls-rootfs-20261127/controls-app-new-e718-once-2/module-cache",
+      "-I",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-L",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-lChavrusaUIRoutingHost",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-I",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-L",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-lOtzariaUIRouting",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-I",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "-L",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "-lOtzariaActionCore",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output"
+    ],
+    "prospectiveCommonFlags": [
+      "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/module-cache",
+      "-I",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-L",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-lChavrusaUIRoutingHost",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-I",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-L",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-lOtzariaUIRouting",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-I",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "-L",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "-lOtzariaActionCore",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output"
+    ],
+    "actualExistingRecipeChange": "Retain Swift6/strict concurrency/parse-as-library and Host41-first UI13/Core31 -I/-L/rpath. Only substitute the new capsule/output/private cache. KitCore block is unnecessary because these completion controls import no TorahInspector type. No module rebuild.",
+    "candidateCompile": [
+      "/mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/module-cache",
+      "-I",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-L",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-lChavrusaUIRoutingHost",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-annotation-selection-intake-20261127-attempt2/output",
+      "-I",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-L",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-lOtzariaUIRouting",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/mnt/development/projects/diagnostics/otzaria-wave3-rn-semantic-intake-20261127/output",
+      "-I",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "-L",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "-lOtzariaActionCore",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/home/ubuntu/.codex/worktrees/Maktabah-wave3-integration-rootfs-20261127/.git/search-continuation-integrated-controls-20261127/output",
+      "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/input/InspectorCompletionCapsule.swift",
+      "-o",
+      "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/output/candidate"
+    ],
+    "candidateRun": [
+      "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/output/candidate"
+    ],
+    "ldd": [
+      "ldd",
+      "/home/ubuntu/otzaria-wave3-inspector-completion-controls-attempt-1-20261128/output/candidate"
+    ],
+    "expectedDynamicLibraries": [
+      "libChavrusaUIRoutingHost.so",
+      "libOtzariaUIRouting.so",
+      "libOtzariaActionCore.so"
+    ],
+    "omissionRunEnvironment": "INSPECTOR_COMPLETION_CASE=<declared case>",
+    "sourceMaterialization": "Copy exact checked capsule; apply one declared omission at its exact byte occurrence into the fresh attempt. Compare full SHA before compile. The complete generated variant bytes are preserved in a bounded gzip object.",
+    "launcher": "A separately reviewed instance of the existing bounded source-control controller is required; this packet contains no automatically executing compiler/runner."
+  },
+  "guards": {
+    "sourceCap": 2097152,
+    "rootLiveFloor": 1593835520,
+    "DataLiveFloor": 2147483648,
+    "DataAdmissionMargin": 4194304,
+    "attemptCap": 83886080,
+    "laneCap": 314572800,
+    "rootStartupReserve": 83886080,
+    "compileStageAdditionalReserve": 25165824,
+    "overallSeconds": 600,
+    "compileSeconds": 180,
+    "runSeconds": 45,
+    "lddSeconds": 15,
+    "cache": "Fresh private attempt cache only; one writer; all reusable products read-only",
+    "noRetries": "Failure and all outputs preserved; no automatic retry or deletion"
+  },
+  "remaining": [
+    "Independent source review and fresh resource admission",
+    "New Linux compile/control evidence",
+    "Host45 repaired-service Apple variant",
+    "Full App and native original Inspector selection"
+  ],
+  "capsule": {
+    "bytes": 46468,
+    "sha256": "d6f903a1ae2ff0eab6bd0af26b44d1c570ec7eec6c1e3f35a9092e762e793308"
+  },
+  "omissionPayload": {
+    "compressedBytes": 34662,
+    "compressedSHA256": "496d706513a97fa69efb82883cc5bb2746571f46d2018f8d9ccd0d14a2687ff3",
+    "decodedBytes": 190425,
+    "decodedSHA256": "3556aed2cef944f60df645204a7cd5bddb7f9e84319ca4d99060b00c271cdb65",
+    "members": 4
+  },
+  "attemptAbsenceObserved": true
+}
