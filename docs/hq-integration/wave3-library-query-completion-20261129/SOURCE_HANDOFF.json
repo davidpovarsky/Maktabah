@@ -1,0 +1,185 @@
+{
+  "schema": "otzaria-private-library-query-shared-handoff/1",
+  "scope": "SOURCE_INTEGRATION_ONLY",
+  "native_qualified": false,
+  "sourceBase": "a856d0a0efd5a55240ff27dd75ef84c303075743",
+  "rootPreimagesVerifiedAt": "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4",
+  "changedProductFiles": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 657054,
+      "sha256": "578fb632e5a572405b0dad45e33b57d0e2cf64f85713f7e9d6035b92f79260f2",
+      "preimageBlob": "8fd332e29ca6d553544e0dcbc96a5f5f237a0f44",
+      "rootPreimageMatches": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 329351,
+      "sha256": "b931b0b7d6f8bfcebfec4f69b245fc21f865743707840e727cfdff4da7b1da23",
+      "preimageBlob": "2b5d2219f76fd4b2540be30cf0c905313d5d48ef",
+      "rootPreimageMatches": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "bytes": 32245,
+      "sha256": "9f07d765fff6d7813e6dd6234aa1bf84ee69bf3a760290ff74fe4dde64ee3966",
+      "preimageBlob": "2878507bf313a70e940394627828bb011d7ec1df",
+      "rootPreimageMatches": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 316247,
+      "sha256": "0adf547c6e082913b1e009761bf506fa19c02b3e341c0792dd093060dab40dba",
+      "preimageBlob": "140ecca907f884e4ef39071c7ea3817ee0326dd5",
+      "rootPreimageMatches": true
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "bytes": 413502,
+      "sha256": "fbaa08a7bbcfb57e43bc62e842a135ca5dbce60d8e2fe9dcc7ada11a2657ddf6",
+      "preimageBlob": "61cf5821843644b6c679cad8efca46c868b5bc44",
+      "rootPreimageMatches": true
+    }
+  ],
+  "contract": {
+    "destination": "native.library.query",
+    "privateQuery": true,
+    "optionalCategoryScope": "canonical unfiltered original Library occurrence; exact retained object and publication; no copied filtered subtree",
+    "route": "currentTab with workspace/profile only; no query/category/content/focus/private payload",
+    "completion": "one-shot Execution with final original completed-source check after backend rediscovery",
+    "appIntegrationNewSources": [
+      "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift"
+    ]
+  },
+  "localization": {
+    "preserved": 795,
+    "added": [
+      "Category scope",
+      "Filter the library",
+      "Filter the original Library catalog in a selected visible window.",
+      "Library category",
+      "Library query"
+    ]
+  },
+  "finalCombinedInputs": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 657054,
+      "sha256": "578fb632e5a572405b0dad45e33b57d0e2cf64f85713f7e9d6035b92f79260f2"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "bytes": 13644,
+      "sha256": "00bafe9b7437554b8f58d40bfbe971f04473de0544e7d04eb899159fb45b1ec5"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "bytes": 12179,
+      "sha256": "bd4d35c49f2d31099bc5e5d40c31592f00681c43dd58d3e5aaacccdbf271225b"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "bytes": 33285,
+      "sha256": "acff1db0012ce80ca647ee6cba92b2d7d41085dade80cd4e1773bf907d700c30"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 329351,
+      "sha256": "b931b0b7d6f8bfcebfec4f69b245fc21f865743707840e727cfdff4da7b1da23"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "bytes": 32245,
+      "sha256": "9f07d765fff6d7813e6dd6234aa1bf84ee69bf3a760290ff74fe4dde64ee3966"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 316247,
+      "sha256": "0adf547c6e082913b1e009761bf506fa19c02b3e341c0792dd093060dab40dba"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryCategoryRevision.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryCategoryRevision.swift",
+      "bytes": 1147,
+      "sha256": "ce9cc30562cb0885e2e135b9bf1f3cd43f220c30990f28853d91fda65bb9a52b"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+      "bytes": 13084,
+      "sha256": "450ba155ac52752be59fcc1d45b6dbaa70f6ab58e6a3ff984a847ff052e23e8d"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+      "bytes": 3183,
+      "sha256": "12aabe17f4e87f37fc7793f5e14ad2c719c85d12432c4faf4833c6681d45fcc2"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryPublication.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryPublication.swift",
+      "bytes": 7138,
+      "sha256": "e45d5550a63a05cf5b59dbd34c037ffda900f57599ab2ffbc5e289c27edf20da"
+    },
+    {
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/Models/CategoryData.swift",
+      "bytes": 2855,
+      "sha256": "20773b80e20c44e7b010f0f18e17f7d1318fdcbfaf455543c0d18213172025b6"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "bytes": 6253,
+      "sha256": "d109277f600a10f8ee9ad761e971dd98b75a34791a35d4b4c757f2d5bba05699"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/iOS/iOSLibraryView.swift",
+      "bytes": 9222,
+      "sha256": "10b783eae925bffd1cf289f2a9ec2997d7687343b908c2687545d251befb2367"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "bytes": 7658,
+      "sha256": "76c959dfa42060e08701c78f943e610257299add3a0684f06929578db04d16b8"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/Localizable.xcstrings",
+      "bytes": 413502,
+      "sha256": "fbaa08a7bbcfb57e43bc62e842a135ca5dbce60d8e2fe9dcc7ada11a2657ddf6"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "bytes": 22907,
+      "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
+    }
+  ],
+  "exactSourceArchive": "/home/ubuntu/otzaria-wave3-ui-completion-artifacts-20261129/library-query-scoped-parse-2.tar.gz",
+  "exactSourceArchiveSHA256": "06c4cde93baee65aab62331c6071b5f41f0c056fbbaed169bf2acc48f7285e31",
+  "appleCheck": {
+    "priorUnscopedRevision": "passed syntax only; APPLE_PARSE_RESULT.json retains exact old inputs",
+    "scopedAttempt": "staging failed with ENOSPC before Swift invocation",
+    "failedDirectory": "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-scoped-parse-2",
+    "errorEvidence": "APPLE_SCOPED_PARSE_TRANSPORT.stderr",
+    "nextOwner": "wave2_library hosted xcode-27 combined exact-source job"
+  },
+  "originalInspectorAndLibrarySelection": "existing accepted source retained; new private typed path is separate",
+  "publicNavigationV2": "unchanged"
+}

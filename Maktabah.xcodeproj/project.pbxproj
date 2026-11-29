@@ -1501,6 +1501,7 @@
 		E18F7E62D562EF4DA96D9AB5 /* MaktabahNativeLibraryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A38D4C8AAF7DD855B1B2D7D /* MaktabahNativeLibraryController.swift */; };
 		1F444E164631BBB428E025D9 /* MaktabahNativeLibraryListPublication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474B2D0FD4C1870022588665 /* MaktabahNativeLibraryListPublication.swift */; };
 		0B6F881D70AB4DEAB101FF4B /* MaktabahNativeLibrarySelectionBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01965B5DC3B7CB2B97A920AD /* MaktabahNativeLibrarySelectionBinding.swift */; };
+		0D041FFF8B1D2504C236AE6D /* MaktabahNativeLibraryQueryBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D70FFEEE708FE82C7DF3D5 /* MaktabahNativeLibraryQueryBinding.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2379,6 +2380,7 @@
 		7A38D4C8AAF7DD855B1B2D7D /* MaktabahNativeLibraryController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeLibraryController.swift"; sourceTree = "<group>"; };
 		474B2D0FD4C1870022588665 /* MaktabahNativeLibraryListPublication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift"; sourceTree = "<group>"; };
 		01965B5DC3B7CB2B97A920AD /* MaktabahNativeLibrarySelectionBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeLibrarySelectionBinding.swift"; sourceTree = "<group>"; };
+		D2D70FFEEE708FE82C7DF3D5 /* MaktabahNativeLibraryQueryBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -2479,6 +2481,7 @@
 				19CC9E671ADE09B048FC6B1E /* MaktabahNativeAnnotationEditorControls.swift */,
 				290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */,
 				01965B5DC3B7CB2B97A920AD /* MaktabahNativeLibrarySelectionBinding.swift */,
+				D2D70FFEEE708FE82C7DF3D5 /* MaktabahNativeLibraryQueryBinding.swift */,
 				474B2D0FD4C1870022588665 /* MaktabahNativeLibraryListPublication.swift */,
 				7A38D4C8AAF7DD855B1B2D7D /* MaktabahNativeLibraryController.swift */,
 				C9C8A0D3B34F7723BD680503 /* MaktabahNativeTOCQueryParentPublication.swift */,
@@ -5364,6 +5367,7 @@
 				391EA830625F5FB1A8E1A6BE /* MaktabahNativeAnnotationEditorControls.swift in Sources */,
 				DE465FFA13C4D27CAC102274 /* MaktabahNativeInspectorSelection.swift in Sources */,
 				0B6F881D70AB4DEAB101FF4B /* MaktabahNativeLibrarySelectionBinding.swift in Sources */,
+				0D041FFF8B1D2504C236AE6D /* MaktabahNativeLibraryQueryBinding.swift in Sources */,
 				1F444E164631BBB428E025D9 /* MaktabahNativeLibraryListPublication.swift in Sources */,
 				E18F7E62D562EF4DA96D9AB5 /* MaktabahNativeLibraryController.swift in Sources */,
 				A5924E76941C0CF7B5225208 /* MaktabahNativeTOCQueryParentPublication.swift in Sources */,

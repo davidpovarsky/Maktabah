@@ -234,6 +234,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     private(set) var searchEntryBinding: MaktabahNativeSearchEntryBinding?
     private(set) var librarySelectionBinding: MaktabahNativeLibrarySelectionBinding?
     @ObservationIgnored private var retainedLibrarySelection = false
+    private(set) var libraryQueryBinding: MaktabahNativeLibraryQueryBinding?
+    @ObservationIgnored private var retainedLibraryQuery = false
     private(set) var bookInfoPresentation: MaktabahNativeBookInfoPresentation?
     @ObservationIgnored private var retainedBookInformation = false
     private(set) var historyRecordBinding: MaktabahNativeHistoryRecordBinding?
@@ -1182,6 +1184,16 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             try original.validateSource(requestID: requestID)
             return
         }
+        if destination == MaktabahNativeLibraryQueryBinding.destination {
+            guard let original = libraryQueryBinding else {
+                throw UIRouteError(.staleState, "native_library_query_owner_detached")
+            }
+            try original.validateSource(requestID: requestID)
+            guard libraryQueryBinding === original else {
+                throw UIRouteError(.staleState, "native_library_query_owner_changed")
+            }
+            return
+        }
         if destination == MaktabahNativeLibrarySelectionBinding.destination {
             guard let original = librarySelectionBinding else {
                 throw UIRouteError(.staleState, "native_library_owner_detached")
@@ -1385,7 +1397,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         annotationSelectionBinding?.retire()
         annotationEditorControls?.retire()
         annotationEditorOpening?.retire()
-        librarySelectionBinding?.retire()
+        librarySelectionBinding?.retire(); libraryQueryBinding?.retire()
         bookInfoPresentation?.retire()
         inspectorSelection?.retire()
         sefariaRootSources.values.forEach { $0.invalidate() }
@@ -1426,7 +1438,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         // Fixed weak one-way latches only. No user/State callback runs under a
         // source lock; RN claims can be refused before the original setter.
         originalAnnotationPresentationPublication.invalidateRetainedSources()
-        defer { annotationEditorControls?.retire(); librarySelectionBinding?.retire(); inspectorSelection?.retire(); bookInfoPresentation?.retire() }
+        defer { annotationEditorControls?.retire(); librarySelectionBinding?.retire(); libraryQueryBinding?.retire(); inspectorSelection?.retire(); bookInfoPresentation?.retire() }
         guard let revision = annotationPresentationPublicationRevision, revision < .max else {
             annotationPresentationPublicationRevision = nil
             return
@@ -1575,7 +1587,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     private func advanceOriginalSearchPresentationPublication() {
         // This original foreign State publication cannot rearm an annotation source.
-        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); librarySelectionBinding?.retire(); inspectorSelection?.retire(); bookInfoPresentation?.retire() }
+        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); librarySelectionBinding?.retire(); libraryQueryBinding?.retire(); inspectorSelection?.retire(); bookInfoPresentation?.retire() }
         guard let revision = searchPresentationPublicationRevision, revision < .max else {
             searchPresentationPublicationRevision = nil
             return
@@ -1764,6 +1776,10 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             return mounted && foreground && librarySelectionBinding?.isAvailable == true
                 && windowSource?.isPresentationReady(in: sceneID) == true
         }
+        if destination == MaktabahNativeLibraryQueryBinding.destination {
+            return mounted && foreground && libraryQueryBinding?.isAvailable == true
+                && windowSource?.isPresentationReady(in: sceneID) == true
+        }
         if destination == MaktabahNativeAnnotationSelectionBinding.destination {
             return mounted && foreground && annotationSelectionBinding?.isAvailable == true
                 && windowSource?.isPresentationReady(in: sceneID) == true
@@ -1894,7 +1910,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
 
     private func advanceReaderToolEditorPublication() {
-        defer { librarySelectionBinding?.retire(); bookInfoPresentation?.retire() }
+        defer { librarySelectionBinding?.retire(); libraryQueryBinding?.retire(); bookInfoPresentation?.retire() }
         guard let revision = readerToolEditorPublicationRevision else { return }
         let (next, overflow) = revision.addingReportingOverflow(1)
         readerToolEditorPublicationRevision = overflow ? nil : next
@@ -2397,6 +2413,39 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 guard let self, retainedLibrarySelection else { return }
                 presentation.revoke()
             })
+            let libraryQuery = MaktabahNativeLibraryQueryBinding(sceneID: sceneID, bindings: bindings,
+                workspaceSource: workspaceSource, workspacePresentation: original,
+                commonReady: { [weak self] in
+                    guard let self else { return false }
+                    return mounted && isPresentationReady && !bindings.showSettings.wrappedValue
+                        && readerBinding == nil && readerTabBinding == nil && workspaceSelectionBinding == nil
+                        && searchResultsBinding == nil && searchContinuationOwner == nil
+                        && searchPresentationBlocked?() != true
+                }, windowReady: { [weak self] in
+                    guard let self else { return false }
+                    return foreground && windowSource?.isPresentationReady(in: sceneID) == true
+                }, originalLibrarySurfaceReady: { [weak self] in
+                    guard let self else { return false }
+                    // Call the unchanged original projection WITHOUT a query
+                    // owner: actual Viewer/sidebar/compact state, no recursion.
+                    return (try? project().surface(.library)) != nil
+                }, retainWindow: { [weak self] in
+                    guard let self else { throw UIRouteError(.staleState, "native_library_query_window_detached") }
+                    return try retainOriginalWindowObservation()
+                }, readForeignPresentations: { [weak self] in
+                    guard let self else { return }
+                    _ = mounted; _ = studyChatPresentationID; _ = workspacePresentation?.originalStateRevision
+                    // Original Search, Annotations and Notes State publications
+                    // synchronously retire this owner through their existing hooks.
+                })
+            libraryQueryBinding = libraryQuery
+            libraryQuery.install(changed: { [weak self, weak libraryQuery] in
+                guard let self, let libraryQuery, libraryQueryBinding === libraryQuery else { return }
+                originalPresentationStateDidChange()
+            }, invalidated: { [weak self] in
+                guard let self, retainedLibraryQuery else { return }
+                presentation.revoke()
+            })
             let bookInformation = MaktabahNativeBookInfoPresentation(sceneID: sceneID,
                 manager: bindings.manager, library: library,
                 retainWindow: { [weak self] in
@@ -2654,6 +2703,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             && value.route.route.state.selectedItemID != nil
         let workspaceSelection = value.route.route.destination == MaktabahNativeWorkspaceSelectionBinding.destination
         let librarySelection = value.route.route.destination == MaktabahNativeLibrarySelectionBinding.destination
+        let libraryQuery = value.route.route.destination == MaktabahNativeLibraryQueryBinding.destination
         let bookInformation = value.route.route.destination == MaktabahNativeBookInfoPresentation.destination
         let inspectorSelection = value.route.route.destination == MaktabahNativeInspectorSelection.destination
             && value.route.route.state.selectedItemID != nil
@@ -2662,7 +2712,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let annotationOpening = value.route.route.destination == MaktabahNativeAnnotationEditorOpening.destination
         let savedResults = value.route.route.destination == MaktabahNativeSavedResultsBinding.destination
         let parentValidation: (@MainActor () throws -> Void)?
-        if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || librarySelection || inspectorSelection || bookInformation {
+        if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || librarySelection || libraryQuery || inspectorSelection || bookInformation {
             parentValidation = try renderValidation ?? boundedRenderValidation(for: value)
         } else { parentValidation = nil }
         let inspector: MaktabahNativeInspectorBinding?
@@ -2755,6 +2805,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 }
                 try librarySelectionBinding.begin(requestID: value.invocation.requestId, validate: parentValidation)
             }
+            if libraryQuery {
+                guard let libraryQueryBinding, let parentValidation else {
+                    throw UIRouteError(.staleState, "native_library_query_parent_not_retained")
+                }
+                try libraryQueryBinding.begin(requestID: value.invocation.requestId, validate: parentValidation)
+            }
             if inspectorSelection {
                 guard let original = self.inspectorSelection, let parentValidation else {
                     throw UIRouteError(.staleState, "native_inspector_selection_not_retained")
@@ -2806,6 +2862,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             historyRecordBinding?.finish(requestID: value.invocation.requestId, completed: false)
             savedResultsBinding?.finish(requestID: value.invocation.requestId, completed: false)
             librarySelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)
+            libraryQueryBinding?.finish(requestID: value.invocation.requestId, completed: false)
             bookInfoPresentation?.finish(requestID: value.invocation.requestId, completed: false)
             self.inspectorSelection?.finish(requestID: value.invocation.requestId, completed: false)
             annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)
@@ -2821,6 +2878,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         retainedHistoryRecord = historyRecord
         retainedSavedResults = savedResults
         retainedLibrarySelection = librarySelection
+        retainedLibraryQuery = libraryQuery
         retainedBookInformation = bookInformation
         retainedInspectorSelection = inspectorSelection
         if !inspectorSelection { self.inspectorSelection?.clearCompletedProof() }
@@ -2829,6 +2887,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         retainedAnnotationEditorOpening = annotationOpening
         if !annotationOpening { annotationEditorOpening?.clearCompletedProof() }
         if !librarySelection { librarySelectionBinding?.clearCompletedProof() }
+        if !libraryQuery { libraryQueryBinding?.clearCompletedProof() }
         if !annotationSelection { annotationSelectionBinding?.clearCompletedProof() }
         if !savedResults { savedResultsBinding?.clearCompletedProof() }
         if !historyRecord { historyRecordBinding?.clearCompletedProof() }
@@ -3248,6 +3307,64 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         // Only the next capture or actual source retirement clears this proof.
     }
 
+    /// Private query text lives only in the exact original Library owner.
+    /// The route and acknowledgement contain no query, item or content payload.
+    func retainLibraryQuery(_ query: String, scope: NativeLibraryQueryIntentService.ScopeRecord? = nil,
+                            requestID: UUID) throws -> MaktabahNativeLibraryQueryBinding {
+        guard mounted, let original = libraryQueryBinding else {
+            throw UIRouteError(.unavailable, "native_library_query_owner_missing")
+        }
+        try original.retainSource(query: query, scope: scope, requestID: requestID)
+        return original
+    }
+    func prepareLibraryQuery(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
+        guard mounted, foreground, scene.sceneID == sceneID, let original = libraryQueryBinding else {
+            throw UIRouteError(.staleState, "native_library_query_window_changed")
+        }
+        try original.validateSource(requestID: invocation.requestId)
+        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
+        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeLibraryQueryBinding.destination,
+            backend: invocation.snapshot.backend, presentation: .init(kind: .currentTab),
+            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID),
+            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
+            expectedBackendSnapshot: invocation.snapshot)
+    }
+    func validateCompletedLibraryQuery(_ receipt: UISceneReceipt,
+                                      original: MaktabahNativeLibraryQueryBinding) throws {
+        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
+        guard libraryQueryBinding === original,
+              receipt.route.destination == MaktabahNativeLibraryQueryBinding.destination,
+              receipt.route.presentation == .init(kind: .currentTab),
+              receipt.route.content == nil, receipt.route.focus == nil,
+              receipt.route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID),
+              original.hasVisibleSurface(requestID: receipt.requestId) else {
+            throw UIRouteError(.staleState, "native_library_query_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateSource(requestID: receipt.requestId)
+    }
+
+    func validateReleasedLibraryQueryCompletion(_ receipt: UISceneReceipt,
+        original: MaktabahNativeLibraryQueryBinding) throws {
+        guard mounted, foreground, libraryQueryBinding === original,
+              receipt.sceneID == sceneID,
+              receipt.route.destination == MaktabahNativeLibraryQueryBinding.destination,
+              receipt.route.presentation == .init(kind: .currentTab),
+              receipt.route.content == nil, receipt.route.focus == nil else {
+            throw UIRouteError(.staleState, "native_library_query_released_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        guard mounted, foreground, libraryQueryBinding === original,
+              receipt.sceneID == sceneID,
+              receipt.route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID) else {
+            throw UIRouteError(.staleState, "native_library_query_released_completion_changed")
+        }
+    }
+
     func retainLibraryItem(_ record: NativeLibrarySelectionIntentService.Record, requestID: UUID) throws
         -> MaktabahNativeLibrarySelectionBinding {
         guard mounted, let original = librarySelectionBinding else {
@@ -3545,6 +3662,15 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                     selectedItemID: try original.selectedItem(requestID: command.invocation.requestId)) else {
                 throw UIRouteError(.staleState, "original_annotation_opening_route_changed")
             }
+            return
+        }
+        if route.destination == MaktabahNativeLibraryQueryBinding.destination {
+            guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .currentTab),
+                  let original = libraryQueryBinding,
+                  route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID) else {
+                throw UIRouteError(.staleState, "native_library_query_route_changed")
+            }
+            try original.validateSource(requestID: command.invocation.requestId)
             return
         }
         if route.destination == MaktabahNativeLibrarySelectionBinding.destination {
@@ -3903,6 +4029,14 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             try librarySelectionBinding.apply(requestID: command.invocation.requestId)
             return
         }
+        if command.route.route.destination == MaktabahNativeLibraryQueryBinding.destination {
+            try validateSurface(command)
+            guard retainedLibraryQuery, let libraryQueryBinding else {
+                throw UIRouteError(.staleState, "native_library_query_owner_missing")
+            }
+            try libraryQueryBinding.apply(requestID: command.invocation.requestId)
+            return
+        }
         if command.route.route.destination == MaktabahNativeInspectorSelection.destination,
            command.route.route.state.selectedItemID != nil {
             try validateSurface(command)
@@ -4133,6 +4267,9 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let librarySource = kind == .library && (retainedLibrarySelection
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeLibrarySelectionBinding.destination))
             ? librarySelectionBinding : nil
+        let libraryQuerySource = kind == .library && (retainedLibraryQuery
+            || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeLibraryQueryBinding.destination))
+            ? libraryQueryBinding : nil
         let inspectorSource = kind == .inspector && (retainedInspectorSelection
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeInspectorSelection.destination
                 && lastCompletedSurface?.route.state.selectedItemID != nil)) ? inspectorSelection : nil
@@ -4148,6 +4285,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                                                    ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                librarySelection: librarySource,
                                                libraryRequestID: librarySource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
+                                               libraryQuery: libraryQuerySource,
+                                               libraryQueryRequestID: libraryQuerySource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                inspectorSelection: inspectorSource,
                                                inspectorRequestID: inspectorSource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                annotationSelection: annotationSource,
@@ -4600,6 +4739,26 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             }
             return
         }
+        if evidence.isVisible, evidence.surface.destination == MaktabahNativeLibraryQueryBinding.destination {
+            do {
+                guard retainedLibraryQuery, let original = libraryQueryBinding,
+                      let requestID = evidence.submissionID, submissionID == requestID,
+                      command?.invocation.requestId == requestID else {
+                    throw UIRouteError(.staleState, "native_library_query_report_not_owned")
+                }
+                try original.withValidatedSurface(requestID: requestID) {
+                    guard isPresentationReady(for: evidence.surface.destination),
+                          let actual = try surface(.library), actual == evidence.surface else {
+                        throw UIRouteError(.staleState, "native_library_query_report_changed")
+                    }
+                    recordNativeObservation(evidence)
+                }
+            } catch {
+                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }
+                presentation.revoke()
+            }
+            return
+        }
         if evidence.isVisible, evidence.surface.destination == MaktabahNativeInspectorSelection.destination,
            evidence.surface.state.selectedItemID != nil {
             do {
@@ -4796,6 +4955,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         historyRecordBinding?.finish(requestID: requestID, completed: completed && retainedHistoryRecord)
         savedResultsBinding?.finish(requestID: requestID, completed: completed && retainedSavedResults)
         librarySelectionBinding?.finish(requestID: requestID, completed: completed && retainedLibrarySelection)
+        libraryQueryBinding?.finish(requestID: requestID, completed: completed && retainedLibraryQuery)
         bookInfoPresentation?.finish(requestID: requestID, completed: completed && retainedBookInformation)
         inspectorSelection?.finish(requestID: requestID, completed: completed && retainedInspectorSelection)
         annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)
@@ -4812,6 +4972,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         retainedHistoryRecord = false
         retainedSavedResults = false
         retainedLibrarySelection = false
+        retainedLibraryQuery = false
         retainedBookInformation = false
         retainedInspectorSelection = false
         retainedAnnotationSelection = false
@@ -4876,6 +5037,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         savedResultsBinding?.unmount(); savedResultsBinding = nil; retainedSavedResults = false
         bookInfoPresentation?.unmount(); bookInfoPresentation = nil; retainedBookInformation = false
         librarySelectionBinding?.unmount(); librarySelectionBinding = nil; retainedLibrarySelection = false
+        libraryQueryBinding?.unmount(); libraryQueryBinding = nil; retainedLibraryQuery = false
         inspectorSelection?.unmount(); inspectorSelection = nil; retainedInspectorSelection = false
         annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false
         annotationEditorControls?.unmount(); annotationEditorControls = nil; retainedAnnotationEditor = false
@@ -4897,7 +5059,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     private func surfaceKind(_ destination: UIDestinationID) -> MaktabahNativeSceneProjection.Surface? {
         switch destination.rawValue {
-        case "native.library", "native.library.selection": .library
+        case "native.library", "native.library.selection", "native.library.query": .library
         case "native.library.book-information": .bookInformation
         case "native.reader.toc": .tableOfContents
         case "native.reader", "native.reader.tab": .reader

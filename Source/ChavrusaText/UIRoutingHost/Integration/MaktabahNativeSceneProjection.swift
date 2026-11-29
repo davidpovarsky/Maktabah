@@ -74,6 +74,8 @@ struct MaktabahNativeSceneProjection {
                  bookInformationRequestID: UUID? = nil,
                  librarySelection: MaktabahNativeLibrarySelectionBinding? = nil,
                  libraryRequestID: UUID? = nil,
+                 libraryQuery: MaktabahNativeLibraryQueryBinding? = nil,
+                 libraryQueryRequestID: UUID? = nil,
                  inspectorSelection: MaktabahNativeInspectorSelection? = nil,
                  inspectorRequestID: UUID? = nil,
                  annotationSelection: MaktabahNativeAnnotationSelectionBinding? = nil,
@@ -199,6 +201,13 @@ struct MaktabahNativeSceneProjection {
                 // Original compact Library is a NavigationStack root; its
                 // pushed Reader must be gone before this surface can be visible.
                 guard surface == .library, !MaktabahApp.isIpad, manager.selectedBook == nil else { return nil }
+            }
+            if surface == .library, let original = libraryQuery {
+                guard let requestID = libraryQueryRequestID,
+                      original.hasVisibleSurface(requestID: requestID) else { return nil }
+                return .init(destination: MaktabahNativeLibraryQueryBinding.destination,
+                    presentation: .init(kind: .currentTab), content: nil,
+                    state: .init(workspaceID: state.workspaceID, profileID: state.profileID), focus: nil)
             }
             if surface == .library, let original = librarySelection {
                 guard let requestID = libraryRequestID, original.hasVisibleSurface(requestID: requestID),

@@ -279,6 +279,10 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             .init(id: MaktabahNativeLibrarySelectionBinding.destination, title: "Library item".localized,
                   implementation: .implemented, supportedBackends: ActionBackendID.allCases,
                   presentations: [.currentTab], requiredCoreActions: []),
+            // Private typed Library filter; query text never enters the route or public URL.
+            .init(id: MaktabahNativeLibraryQueryBinding.destination, title: "Search".localized,
+                  implementation: .implemented, supportedBackends: ActionBackendID.allCases,
+                  presentations: [.currentTab], requiredCoreActions: []),
             // The SAME cached Library book, through its private typed Info entry only.
             .init(id: MaktabahNativeBookInfoPresentation.destination, title: String(localized: "Open book information"),
                   implementation: .implemented, supportedBackends: ActionBackendID.allCases,
@@ -938,6 +942,37 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
         return values
     }
+    private func libraryQueryScopeCatalog(_ lookup: NativeLibraryQueryIntentService.Lookup) throws
+        -> NativeLibraryQueryIntentService.ScopeCatalog {
+        try Task.checkCancellation()
+        let snapshot = try backend.currentBackendSnapshot()
+        var records: [NativeLibraryQueryIntentService.ScopeRecord] = []
+        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {
+            guard entry.session.sceneID == id, let original = entry.session.libraryQueryBinding,
+                  original.sceneID == id else { continue }
+            records += try original.scopeCatalog(lookup)
+        }
+        try Task.checkCancellation()
+        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
+        return .init(snapshot: snapshot, records: records)
+    }
+    private func libraryQueryWindows() throws -> [NativeIntentService.Destination] {
+        try Task.checkCancellation()
+        let snapshot = try backend.currentBackendSnapshot()
+        let candidates = try intentRootEntities().filter { $0.destination.rawValue == "native.library" && $0.component == nil }
+        var values: [NativeIntentService.Destination] = []
+        for candidate in candidates {
+            guard let entry = scenes[candidate.sceneID], entry.session.mounted,
+                  let original = entry.session.libraryQueryBinding,
+                  original.sceneID == candidate.sceneID, original.isAvailable,
+                  scenes[candidate.sceneID]?.session === entry.session,
+                  entry.session.libraryQueryBinding === original else { continue }
+            values.append(candidate)
+        }
+        try Task.checkCancellation()
+        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
+        return values
+    }
     private func bookInformationWindows() throws -> [NativeIntentService.Destination] {
         let snapshot = try backend.currentBackendSnapshot()
         let candidates = try librarySelectionWindows()
@@ -1182,6 +1217,135 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             }
         }
         return result
+    }
+
+    private func applyLibraryQuery(_ request: NativeLibraryQueryIntentService.OpenRequest) async throws
+        -> NativeLibraryQueryIntentService.Execution {
+        try Task.checkCancellation()
+        let window = request.window, end = deadline()
+        let matches = try libraryQueryWindows().filter { $0 == window }
+        guard matches.count == 1,
+              (request.scope == nil || request.scope?.sceneID == window.sceneID),
+              window.backend == request.expectedSnapshot.backend, window.destination.rawValue == "native.library",
+              let original = scenes[window.sceneID],
+              original.session.mounted, let manager = original.manager,
+              ObjectIdentifier(manager) == original.managerID,
+              try backend.currentBackendSnapshot() == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_library_query_window_changed")
+        }
+        let retained = try original.session.retainLibraryQuery(request.query, scope: request.scope, requestID: request.requestID)
+        defer { retained.releaseSource(requestID: request.requestID) }
+        let activated = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await waitForMount(managerID: original.managerID)
+        }
+        try Task.checkCancellation()
+        guard activated == window.sceneID, let current = scenes[window.sceneID],
+              current.session === original.session, current.managerID == original.managerID,
+              current.manager === manager, current.session.mounted, current.session.foreground,
+              current.session.libraryQueryBinding === retained,
+              try backend.currentBackendSnapshot() == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_library_query_activation_changed")
+        }
+        try retained.validateSource(requestID: request.requestID)
+        let context = context(sceneID: window.sceneID, origin: .appIntent, snapshot: request.expectedSnapshot)
+        try issue(context, sceneID: window.sceneID)
+        defer { finish(context, sceneID: window.sceneID) }
+        let invocation = ActionPortInvocation(requestId: request.requestID, snapshot: request.expectedSnapshot,
+                                             deadlineUptimeNanoseconds: end)
+        let scene = try await directory.currentScene(sceneID: window.sceneID, context: context, invocation: invocation)
+        try retained.validateSource(requestID: request.requestID)
+        guard scenes[window.sceneID]?.session === original.session,
+              original.session.libraryQueryBinding === retained,
+              try backend.currentBackendSnapshot() == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_library_query_source_changed")
+        }
+        let route = try original.session.prepareLibraryQuery(invocation: invocation, scene: scene)
+        let command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)
+        let result = try await orchestrator.commit(command, context: context)
+        record(result)
+        if case .acknowledged(let receipt) = result {
+            do {
+                try Task.checkCancellation()
+                guard scenes[window.sceneID]?.session === original.session,
+                      original.session.libraryQueryBinding === retained,
+                      try backend.currentBackendSnapshot() == request.expectedSnapshot,
+                      SystemActionClock().now() < end else {
+                    throw UIRouteError(.staleState, "native_library_query_completion_changed")
+                }
+                try original.session.validateCompletedLibraryQuery(receipt, original: retained)
+                guard receipt.requestId == request.requestID, receipt.sceneID == window.sceneID,
+                      receipt.route.destination == NativeLibraryQueryIntentService.destination,
+                      receipt.route.content == nil, receipt.route.focus == nil,
+                      receipt.route.state.selectedItemID == nil, receipt.route.state.privateState == nil else {
+                    throw UIRouteError(.failed, "native_effect_uncertain")
+                }
+            } catch {
+                throw NativeLibraryQueryIntentService.Failure(acknowledgement: result, underlying: error)
+            }
+        }
+        return makeLibraryQueryExecution(
+            request, acknowledgement: result, session: original.session, owner: retained,
+            manager: manager, managerID: original.managerID, lease: original.lease, end: end)
+    }
+
+    private func makeLibraryQueryExecution(
+        _ request: NativeLibraryQueryIntentService.OpenRequest,
+        acknowledgement: UISceneAcknowledgement,
+        session: MaktabahNativeSceneSession, owner: MaktabahNativeLibraryQueryBinding,
+        manager: iOSNavigationManager, managerID: ObjectIdentifier,
+        lease: NativeNavigationAuthority.Lease, end: UInt64
+    ) -> NativeLibraryQueryIntentService.Execution {
+        NativeLibraryQueryIntentService.Execution(
+            request: request, acknowledgement: acknowledgement
+        ) { [weak self, weak session, weak manager, weak owner] in
+            guard let self, let session, let manager, let owner,
+                  case .acknowledged(let receipt) = acknowledgement else {
+                throw UIRouteError(.staleState, "native_library_query_completion_source_released")
+            }
+            try self.validateLibraryQueryCompletion(
+                request, receipt: receipt, session: session, owner: owner,
+                manager: manager, managerID: managerID, lease: lease, end: end)
+        }
+    }
+
+    /// Only the completion-bearing return retains this exact original source.
+    /// Backend callbacks precede the last source proof; no later catalog read
+    /// may substitute a new source or recreate a completed request.
+    private func validateLibraryQueryCompletion(
+        _ request: NativeLibraryQueryIntentService.OpenRequest, receipt: UISceneReceipt,
+        session: MaktabahNativeSceneSession, owner: MaktabahNativeLibraryQueryBinding,
+        manager: iOSNavigationManager, managerID: ObjectIdentifier,
+        lease: NativeNavigationAuthority.Lease, end: UInt64
+    ) throws {
+        func requireOriginal() throws {
+            guard let current = scenes[request.window.sceneID],
+                  current.session === session, current.manager === manager,
+                  current.managerID == managerID, ObjectIdentifier(manager) == managerID,
+                  current.lease == lease, session.mounted, session.foreground,
+                  session.sceneID == request.window.sceneID,
+                  session.libraryQueryBinding === owner, owner.sceneID == session.sceneID,
+                  request.window.destination.rawValue == "native.library",
+                  receipt.route.destination == MaktabahNativeLibraryQueryBinding.destination,
+                  receipt.requestId == request.requestID, receipt.sceneID == session.sceneID,
+                  receipt.route.content == nil, receipt.route.focus == nil,
+                  receipt.route.state.selectedItemID == nil, receipt.route.state.privateState == nil,
+                  SystemActionClock().now() < end else {
+                throw UIRouteError(.staleState, "native_library_query_completion_owner_changed")
+            }
+        }
+        try Task.checkCancellation()
+        try requireOriginal()
+        guard try backend.currentBackendSnapshot() == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_library_query_completion_backend_changed")
+        }
+        try session.validateReleasedLibraryQueryCompletion(receipt, original: owner)
+        let finalSnapshot = try backend.currentBackendSnapshot()
+        guard finalSnapshot == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_library_query_completion_backend_changed")
+        }
+        try session.validateReleasedLibraryQueryCompletion(receipt, original: owner)
+        try Task.checkCancellation()
+        try requireOriginal()
     }
 
     private func inspectorSelectionCatalog() throws -> NativeInspectorSelectionIntentService.Catalog {
@@ -3708,6 +3872,17 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             catch { logIntentFailure(error, stage: "library_item"); throw error }
         })
         AppDependencyManager.shared.add(dependency: libraryService)
+        let libraryQueryService = NativeLibraryQueryIntentService(snapshot: { [self] in
+            try backend.currentBackendSnapshot()
+        }, scopes: { [self] in
+            try libraryQueryScopeCatalog($0)
+        }, windows: { [self] in
+            try libraryQueryWindows()
+        }, navigate: { [self] in
+            do { return try await applyLibraryQuery($0) }
+            catch { logIntentFailure(error, stage: "library_query"); throw error }
+        })
+        AppDependencyManager.shared.add(dependency: libraryQueryService)
         let bookInformationService = NativeBookInfoIntentService(read: { [self] in
             try librarySelectionCatalog($0)
         }, windows: { [self] in

@@ -1,0 +1,144 @@
+{
+  "status": "PASSED_COMPOSED_QUERY_SYNTAX",
+  "startedUTC": 1795951200.434742,
+  "seconds": 0.12702012062072754,
+  "returncode": 0,
+  "swiftFiles": 15,
+  "newIOSMembershipExactlyOnce": true,
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-module-name",
+    "Maktabah",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryPublication.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryIntentServiceTests.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryPublicationTests.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/Features/Library/ViewModel/LibraryViewModel.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/Features/Library/iOS/iOSLibraryView.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/library-query-parse-1/Source/Features/Library/iOS/iOSLibraryViewController.swift"
+  ],
+  "inputs": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 657054,
+      "sha256": "578fb632e5a572405b0dad45e33b57d0e2cf64f85713f7e9d6035b92f79260f2"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "bytes": 13644,
+      "sha256": "00bafe9b7437554b8f58d40bfbe971f04473de0544e7d04eb899159fb45b1ec5"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "bytes": 10926,
+      "sha256": "873be506a6aeebcbd7b0b2fc0f29eb6bf5311f186c606c14027bce08dfbfb75b"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "bytes": 23314,
+      "sha256": "1b52c4e1ff70ef717c738f4b0ef52f4cdee235fd5111623e322c0ce37502d8e1"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 328301,
+      "sha256": "004b882a9ca68936ff655c1acb379444c997158426b51cd533aaebb529f65bdf"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "bytes": 32245,
+      "sha256": "9f07d765fff6d7813e6dd6234aa1bf84ee69bf3a760290ff74fe4dde64ee3966"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 316146,
+      "sha256": "8658382d7f014cc3176972a488bb0f77f843fe7b4f06d21dd2ee7fa989f6e458"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+      "bytes": 8585,
+      "sha256": "de676ac270b196bb3042293d2602f66538aed7e8f0973c4fece3b686d10d5e45"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+      "bytes": 1770,
+      "sha256": "b3b289d06b5d79c3e6f84492df98533aa86ac4bdac9f62e4bc6bd794f6cc7769"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryPublication.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryPublication.swift",
+      "bytes": 5189,
+      "sha256": "83b11a90a48d20b2ea46ee02642d459a918578fdd114bba43f95b8e8a6509e24"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryIntentServiceTests.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryIntentServiceTests.swift",
+      "bytes": 10455,
+      "sha256": "35ea04bac9f175e7db0db5b44aeda8bb4a6a6fe340f381d3ddee3b789b1c628c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryPublicationTests.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryPublicationTests.swift",
+      "bytes": 7561,
+      "sha256": "6a247acc7ae84dbddb112709efd62383287b4f2ef6e19a2f1b85ac712c221808"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "bytes": 11475,
+      "sha256": "1cc294a864085250034e8d9ebfea0bc8e80d944b095293de8bc49116af7b631a"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "bytes": 6253,
+      "sha256": "d109277f600a10f8ee9ad761e971dd98b75a34791a35d4b4c757f2d5bba05699"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/iOS/iOSLibraryView.swift",
+      "bytes": 9222,
+      "sha256": "10b783eae925bffd1cf289f2a9ec2997d7687343b908c2687545d251befb2367"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "origin": "/mnt/development/projects/worktrees/Maktabah-wave2-completion-20261129/Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "bytes": 7658,
+      "sha256": "76c959dfa42060e08701c78f943e610257299add3a0684f06929578db04d16b8"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "origin": "/home/ubuntu/otzaria-wave3-ui-completion-20261129/Source/Localizable.xcstrings",
+      "bytes": 412792,
+      "sha256": "1a454c05e2eb3d489280c7a43de357874b1db1ac024bae34a92ac5731f245d3d"
+    }
+  ],
+  "sourceArchiveSHA256": "fd18a70bdb28aefad4cf732ae736b7fa44e61ad62492d3a9078dc04d82663bf1",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "actual composed UI syntax and explicit iOS target membership only",
+  "preparation_continuation": "Original safe tar staging rejected unsupported Python filter keyword before source extraction; resumed identical archive with strict manual regular-file extraction."
+}
