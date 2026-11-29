@@ -67,6 +67,11 @@ enum StudySQLError: Error { case failed(String) }
         let text = try bridge.fetchStudyText(bookID: 2, lineIndices: [12, 10, 12])
         try expect(text.map(\.lineIndex) == [10, 12] && text.map(\.content) == ["commentary ten", "commentary twelve"],
                    "exact target rows decoded, no intermediate rows")
+        let formatted = OtzariaInspectorDocumentMapper.studySegment(bookID: 2, lineIndex: 12,
+            heRef: "ref12", content: "<p>אָב</p><p>בֵּן &apos;שני&apos;</p>")
+        try expect(formatted.primaryText == "אָב\nבֵּן 'שני'"
+            && formatted.locator == TextLocator(backend: .otzaria, workKey: "book:2", position: .legacyLine(12)),
+            "target paragraphs use original native plain-text conversion and real locator")
 
         let section = LibraryTextSection(locator: .init(backend: .otzaria, workKey: "book:1", position: .legacyLine(0)),
             displayRef: "Base", heRef: nil, segments: [0, 2, 4].map {

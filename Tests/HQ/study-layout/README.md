@@ -37,6 +37,7 @@ Run with the existing Windows Swift toolchain:
 python Tests/HQ/study-layout/run.py --suite data
 python Tests/HQ/study-layout/run.py --suite sql
 python Tests/HQ/study-layout/run.py --suite embedded
+python Tests/HQ/study-layout/run.py --suite actions
 ```
 
 `data` compiles the actual neutral models, ref coverage, repository and bounded
@@ -61,3 +62,42 @@ Receipts retain exact source hashes and actual exits. These are portable data
 checks, not Apple SDK compilation, native interaction, physical iPad, live
 engine, release or TestFlight acceptance. Those gates belong to the integrated
 candidate's validation owner.
+
+## Native study text actions
+
+`LibraryStudyAnnotatedText` wraps the original native text renderer and annotation
+editor with an exact `LibraryStudyTextContext`. Visible paragraph coordinates
+translate to the complete canonical document. Source paragraphs use the original
+reader coordinates only after byte-for-byte verification of `readerRange`.
+Commentary paragraphs retain their own provider and locator, never writing their
+offsets into the parent reader. MiniApps receives the actual annotation draft and
+document selection. Hanlin opens its original composer with a referenced quote
+for user review; current-work read consent is unchanged and nothing is sent.
+
+Segment-local annotation coordinates carry a versioned scope and full text digest
+in the original CloudKit record name. The name is below the existing 512-byte
+budget and stays unchanged throughout persistence. Exchange aliases are registered
+explicitly during creation using its original uniqueness-checked transaction;
+read-only lookups do not migrate anything. The same alias hook runs when a MiniApp
+creates the attached note. Malformed or newer scope names are never interpreted
+as legacy reader offsets. Existing UUID and legacy records keep their behavior.
+
+The two narrow hooks in upstream `Reader+Annotation.swift` merge canonical local
+notes into the real reader, and restore stored coordinates when saving an edited
+projected note. Projection requires the actual rendered segment or cached native
+line anchor, exact document digest, exact selected text at the saved offset, and
+the same provider. A different edition remains saved without a guessed highlight.
+Original bidi controls have an explicit monotonic mapping; occurrence searches
+are not used. Projection retention is bounded to four documents / 2 MiB and
+invalidates with annotation events, backend resources and presentation mode.
+
+The `actions` suite compiles the actual Foundation context, strict scope parser,
+Exchange identity and SQLite wrapper. It exercises Hebrew combining marks,
+repeated paragraphs, emoji UTF16 boundaries, clipping, bilingual bidi mapping,
+provider identity, strict record names, mutation-free lookup, alias registration,
+reverse lookup, collision rejection, idempotency, nested rollback and existing
+UUID lookup. The envelope's unchanged contracts are extracted verbatim; the
+production Apple digest remains an Apple-platform responsibility. This suite
+does not compile SwiftUI/UIKit, execute MiniApps/Hanlin or qualify CloudKit
+transport. The `sql` suite additionally verifies that target paragraph conversion
+uses Otzaria's original native plain-text implementation.

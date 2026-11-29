@@ -1,7 +1,7 @@
 {
   "suite": "sql",
-  "at": "2026-11-29T19:32:22.294053+00:00",
-  "head": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+  "at": "2026-11-29T20:12:34.086490+00:00",
+  "head": "5bdacc16be47e88d994c219bc9cc6b50bfbaeadf",
   "sources": {
     "Source\\LibraryBackend\\LibraryBackendModels.swift": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
     "Source\\LibraryBackend\\LibraryBackendProtocols.swift": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
@@ -19,10 +19,10 @@
     "Source\\Otzaria\\Reading\\OtzariaLineAnchor.swift": "02086e3eb5fd605f041ab801270c6ff3adcf2bf118aa167517ce5f805741a049",
     "Source\\Otzaria\\Reading\\OtzariaCategoryPathResolver.swift": "a5d4aae7cd852cec28043507ac9f59a7aed5a0e5ab9285046efaf43af2820c84",
     "Source\\Otzaria\\Reading\\OtzariaRelationshipClassifier.swift": "2561d4a4c22b685f35e21959c26b8c27d958071259c4ee6e7425ab9e4af62033",
-    "Source\\Otzaria\\Reading\\OtzariaInspectorRelationshipsProvider.swift": "09b1068089fe5074d7b5b42714ac593d74437f207295767c8c9b25a8b5eff0be",
+    "Source\\Otzaria\\Reading\\OtzariaInspectorRelationshipsProvider.swift": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
     "Source\\Otzaria\\Domain\\OtzariaModels.swift": "ebf7f601b0b81f55111e56742e6521fac11b986554c35b275d0a6d3fe1d06853",
     "Source\\Otzaria\\Reading\\OtzariaLineSourcesService.swift": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361",
-    "Tests\\HQ\\study-layout\\StudySQLiteAcceptance.swift": "ed40ac7b08bf0f1ae1b5a999a022e793d10bced8d3797a5677d022d2ee9fb2b2"
+    "Tests\\HQ\\study-layout\\StudySQLiteAcceptance.swift": "a810d260a3fcede9de8a9ec42ebb008ac106b2d095446db3a2d51a5066c76428"
   },
   "command": [
     "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.3.3+Asserts\\usr\\bin\\swiftc.EXE",

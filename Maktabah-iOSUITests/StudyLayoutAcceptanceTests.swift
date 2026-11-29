@@ -260,8 +260,7 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     @MainActor
     private func chooseTOC(_ path: [String]) throws {
         guard !path.isEmpty else { return }
-        let more = try originalTopBarActionInWindow(identifier: "reader-more-menu", labels: ["More", "עוד"])
-        tap(more)
+        try openOriginalMoreMenu()
         tap(try requireControl("reader-toc-toggle"))
         revealTableOfContentsPageIfPresent()
         let list = try requireControl("toc-content-list")
@@ -290,10 +289,21 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     }
 
     @MainActor
+    private func openOriginalMoreMenu() throws {
+        // More belongs to the original bottom toolbar. Its compact overflow
+        // is UIKit's BottomOverflowBarButtonItem, not the top navigation menu.
+        let action = readerBottomChromeAction()
+        tap(action)
+        if action.identifier != "reader-more-menu" {
+            tap(try requireControl("reader-more-menu"))
+        }
+    }
+
+    @MainActor
     fileprivate func chooseMode(_ mode: String) throws {
         if mode == "book", app.textViews["reader-text"].exists { return }
         if mode != "book", control("reader-study-surface-" + mode).exists { return }
-        tap(try originalTopBarActionInWindow(identifier: "reader-more-menu", labels: ["More", "עוד"]))
+        try openOriginalMoreMenu()
         tap(try requireControl("reader-study-layout-menu"))
         let button = try requireControl("reader-study-layout-" + mode)
         try demand(button.isEnabled, "Actual native \(mode) mode must be available for this backend")
@@ -398,6 +408,11 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         try demand(!app.launchArguments.contains("-smokeBypassBootstrap"), "Use normal real-provider bootstrap")
         try openBook(title: fixture.bookTitle, work: fixture.workKey, backend: backend)
         try chooseMode("book")
+        if backend == "otzaria" {
+            try openOriginalMoreMenu()
+            tap(try requireControl("reader-display-unit-menu"))
+            tap(try requireControl("reader-display-unit-chapter"))
+        }
         assertReaderHasText()
         try chooseTOC(fixture.tocPath)
         hideOriginalSidebarIfPresented()
@@ -566,9 +581,21 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         try chooseMode("book")
         assertReaderHasText()
         try demand(!control("reader.clear_search_highlight_button").exists, "Book recreation must not replay a stale search")
+        // Move the original TextKit viewport as well. Re-entering the same
+        // section must consume that fresh position even when its study graph
+        // is already cached; retaining the previous study anchor would fail.
+        let nativeReader = app.textViews["reader-text"]
+        nativeReader.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78))
+            .press(forDuration: 0.15,
+                   thenDragTo: nativeReader.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.26)),
+                   withVelocity: .slow, thenHoldForDuration: 0.15)
+        try demand(app.staticTexts["reader-current-locator"].label == fixture.sectionLocator,
+                   "Original interior scrolling preserves the same section for cache reentry")
         try chooseMode("integrated")
         try waitFor("Reentry consumes the actual native Book viewport rather than a cached old hit") {
-            (try? self.activeDocument().session.studyLayout?.activeSourceLocator?.key) == fixture.later.sourceLocator
+            guard let current = try? self.activeDocument().session.studyLayout?.activeSourceLocator?.key else { return false }
+            return current.hasPrefix(fixture.backend + "|" + fixture.workKey + "|")
+                && current != fixture.first.sourceLocator && current != fixture.later.sourceLocator
         }
         capture("study-sefaria-search-manual-scroll-book-return")
     }

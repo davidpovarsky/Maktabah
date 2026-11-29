@@ -10,7 +10,7 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--suite',choices=['data','sql','embedded'],required=True)
+    ap.add_argument('--suite',choices=['data','sql','embedded','actions'],required=True)
     args=ap.parse_args()
     out=ROOT/'build'/'study-layout-tests'/args.suite
     out.mkdir(parents=True,exist_ok=True)
@@ -26,8 +26,13 @@ def main():
         'Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift','Source/Otzaria/Reading/OtzariaLineAnchor.swift',
         'Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift','Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift',
         'Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift'])
+    if args.suite=='actions':
+        production=neutral+['Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift',
+            'Source/Core/Database/SQLiteDatabase.swift','Source/Core/Database/ZstdShim.swift',
+            'Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift',
+            'Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift']
     extra=[]; inputs=[]; flags=[]; run_args=[]
-    if args.suite=='sql':
+    if args.suite in ('sql','actions'):
         if os.name!='nt': raise RuntimeError('SQL harness reuses installed Windows SQLite and zstd libraries')
         model=ROOT/'Source/Otzaria/Domain/OtzariaModels.swift'
         models=model.read_text(encoding='utf-8-sig')
@@ -37,8 +42,8 @@ def main():
         body=service.read_text(encoding='utf-8-sig')
         assert body.count('import TorahInspectorCore')==1
         (out/'LineSources.swift').write_text(body.replace('import TorahInspectorCore',''),encoding='utf-8')
-        extra=[out/'LinkedSource.swift',out/'LineSources.swift']
-        inputs=[model,service]
+        extra=[out/'LinkedSource.swift',out/'LineSources.swift'] if args.suite=='sql' else []
+        inputs=[model,service] if args.suite=='sql' else []
         dll=Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Git/mingw64/bin/libzstd.dll'
         assert dll.is_file()
         shutil.copyfile(dll,out/'libzstd.dll')
@@ -85,7 +90,13 @@ def main():
         generated=out/'EmbeddedDecoder.swift'
         generated.write_text('import Foundation\nenum SefariaEmbeddedRelationshipsAdapter {\n'+body[a:b]+helper+'}\n',encoding='utf-8')
         extra=[generated];inputs=[adapter]
-    test=HERE/({'data':'StudyDataAcceptance.swift','sql':'StudySQLiteAcceptance.swift','embedded':'StudyEmbeddedDecoderAcceptance.swift'}[args.suite])
+    if args.suite=='actions':
+        envelope=ROOT/'Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift'
+        body=envelope.read_text(encoding='utf-8-sig')
+        prefix=body[:body.index('/// A local optimistic witness.')].replace('import OtzariaActionCore','')
+        generated=out/'ExchangeContracts.swift';generated.write_text(prefix,encoding='utf-8')
+        extra.append(generated);inputs.append(envelope)
+    test=HERE/({'data':'StudyDataAcceptance.swift','sql':'StudySQLiteAcceptance.swift','embedded':'StudyEmbeddedDecoderAcceptance.swift','actions':'StudyActionsAcceptance.swift'}[args.suite])
     exe=out/('acceptance.exe' if os.name=='nt' else 'acceptance')
     command=[swift,'-swift-version','6','-parse-as-library','-Xfrontend','-strict-concurrency=complete',*flags,
              *[str(ROOT/p) for p in production],*[str(p) for p in extra],str(test),'-o',str(exe)]
