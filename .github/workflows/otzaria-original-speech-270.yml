@@ -1,0 +1,40 @@
+name: Original Apple VoiceOver on iOS 27.0
+
+on:
+  push:
+    branches:
+      - codex/otzaria-original-speech-270-20261129
+
+permissions:
+  contents: read
+
+concurrency:
+  group: otzaria-original-speech-270-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-speech-fixture:
+    runs-on: xcode-27
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            Scripts/CI/voiceover-runtime270-probe.py
+            Scripts/CI/voiceover-runtime270.inputs.json
+            Tests/Diagnostics/NativeSpeechToolchain
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Run unchanged original speech assertion on exact iOS 27.0
+        run: python3 Scripts/CI/voiceover-runtime270-probe.py
+
+      - name: Retain actual Apple result and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-apple-speech-270-${{ github.run_id }}
+          path: artifacts/voiceover-runtime270
+          if-no-files-found: error
+          retention-days: 14
