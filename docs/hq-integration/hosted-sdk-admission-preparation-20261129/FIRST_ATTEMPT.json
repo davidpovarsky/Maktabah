@@ -1,0 +1,16 @@
+{
+  "errors": 3,
+  "failures": 0,
+  "native_or_sdk_acceptance": false,
+  "observed_tool_chunk": "88662d",
+  "product_source_changed": false,
+  "reason": "Three synthetic positive variant fixtures assigned a synthetic public-contract asset hash instead of the required reviewed e32 contract. The unchanged original hosted configuration guard correctly refused them. Other nine test methods passed.",
+  "schema": "otzaria.hosted-config-preparation-mechanical-attempt/1",
+  "seconds": 0.056,
+  "source_hashes": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": "6610305c9591ef8fd6aa082026ef5a37196c590f54340bbec610085dd415986b",
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": "7b723a50c74cd653eedfa0f9563f98f7c84814c0764d56b4f19ec8305c9cfe86"
+  },
+  "status": "FAIL",
+  "tests": 10
+}

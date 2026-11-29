@@ -1,0 +1,15 @@
+test_all_payload_paths_are_private_and_separate_per_variant (__main__.PreparationControls.test_all_payload_paths_are_private_and_separate_per_variant) ... ok
+test_all_three_constructed_shapes_match_existing_hosted_consumer (__main__.PreparationControls.test_all_three_constructed_shapes_match_existing_hosted_consumer) ... ok
+test_complete_owner_snapshot_mismatch_is_rejected (__main__.PreparationControls.test_complete_owner_snapshot_mismatch_is_rejected) ... ok
+test_debug_xcode_comes_from_actual_preflight_shape (__main__.PreparationControls.test_debug_xcode_comes_from_actual_preflight_shape) ... ok
+test_failed_live_source_preflight_creates_no_proposal_or_receipt (__main__.PreparationControls.test_failed_live_source_preflight_creates_no_proposal_or_receipt) ... ok
+test_notice_must_name_the_actual_sdk_in_committed_final_product (__main__.PreparationControls.test_notice_must_name_the_actual_sdk_in_committed_final_product) ... ok
+test_release_metadata_cannot_borrow_debug_clang_roots (__main__.PreparationControls.test_release_metadata_cannot_borrow_debug_clang_roots) ... ok
+test_release_producer_facts_and_original_receipt_paths_preserved (__main__.PreparationControls.test_release_producer_facts_and_original_receipt_paths_preserved) ... ok
+test_shared_projection_digest_change_is_rejected (__main__.PreparationControls.test_shared_projection_digest_change_is_rejected) ... ok
+test_small_metadata_reader_refuses_aliases_and_changed_bytes (__main__.PreparationControls.test_small_metadata_reader_refuses_aliases_and_changed_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.055s
+
+OK
