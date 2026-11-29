@@ -67,6 +67,39 @@ missing = []
 parse = runpy.run_path(str(root / 'docs/hq-integration/verify_source_registration.py'))['parse']
 project, _ = parse(text)
 objects = project['objects']
+# Resolve each reference through its real PBX group ancestry. Older host
+# adapters use a repository-relative path; newer ones use a relative path in
+# the existing Source/ChavrusaText group. Both must resolve to the exact file.
+parents = {}
+for identifier, item in objects.items():
+    for child in item.get('children', []):
+        parents.setdefault(child, []).append(identifier)
+main_group = objects[project['rootObject']]['mainGroup']
+
+def project_relative_path(identifier, seen=frozenset()):
+    if identifier in seen or identifier not in objects:
+        return None
+    item = objects[identifier]
+    source_tree = item.get('sourceTree', '<group>')
+    if source_tree == 'SOURCE_ROOT' or identifier == main_group:
+        parent_path = ''
+    elif source_tree == '<group>':
+        owners = parents.get(identifier, [])
+        if len(owners) != 1:
+            return None
+        parent_path = project_relative_path(owners[0], seen | {identifier})
+        if parent_path is None:
+            return None
+    else:
+        return None
+    component = Path(item.get('path', ''))
+    if component.is_absolute() or '..' in component.parts:
+        return None
+    return (Path(parent_path) / component).as_posix()
+
+resolved_source_paths = {identifier: project_relative_path(identifier)
+                         for identifier, item in objects.items()
+                         if item.get('isa') == 'PBXFileReference'}
 target = objects['F30576DD2FA46222005732C6']
 framework_phase = next(objects[item] for item in target['buildPhases'] if objects[item]['isa'] == 'PBXFrameworksBuildPhase')
 package_roots = {'Actions': 'OtzariaActionCore', 'UIRouting': 'OtzariaUIRouting'}
@@ -125,7 +158,7 @@ if host_path in package_specs:
         elif relative.parts[0] == 'Integration':
             expected = source.relative_to(root).as_posix()
             refs = [key for key, item in objects.items()
-                    if item.get('isa') == 'PBXFileReference' and item.get('path') == expected]
+                    if item.get('isa') == 'PBXFileReference' and resolved_source_paths.get(key) == expected]
             if len(refs) != 1 or sum(objects[item].get('fileRef') == refs[0] for item in source_phase['files']) != 1:
                 missing.append(f'Exactly one app host Integration source required: {expected}')
 
