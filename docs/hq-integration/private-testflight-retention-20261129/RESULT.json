@@ -1,0 +1,30 @@
+{
+  "schema": "otzaria.private-testflight-retention-controls/1",
+  "status": "PASS",
+  "executed_at": "2026-11-29T15:22:36.125788+00:00",
+  "exit_code": 0,
+  "tests": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "inputs": {
+    "Scripts/CI/retain-testflight-private-evidence.py": {
+      "bytes": 20031,
+      "sha256": "cab59e762475bea15611b3f52fcbe97cee0ad29890613f5b9059f60444b4989a"
+    },
+    "Scripts/CI/test-retain-testflight-private-evidence.py": {
+      "bytes": 15608,
+      "sha256": "fdac5012218ffa060784c862f6e8998a71dc060088d9445aba037b91102eab0c"
+    }
+  },
+  "reviewed_private_transport_sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f",
+  "original_transport_control_helper_sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1",
+  "scope": "Real temporary filesystem and Git controls; synthetic unsigned IPA/diagnostic bytes and explicit wrapped GitHub API double. No signing, Apple build, live private upload, App Store or TestFlight acceptance.",
+  "log": {
+    "path": "controls.log",
+    "sha256": "68df715c3b196119869429cc26e31d92037d51d0376930578327512d88a260fe"
+  },
+  "native_runs": 0,
+  "signing_operations": 0,
+  "testflight_uploads": 0
+}
