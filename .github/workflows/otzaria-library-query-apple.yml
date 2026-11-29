@@ -1,0 +1,50 @@
+name: Final Library query focused Apple qualification
+
+on:
+  push:
+    branches:
+      - codex/otzaria-library-query-apple-20261129
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: otzaria-library-query-apple-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  library-query-exact-source:
+    name: Host53 and canonical Library category controls
+    if: ${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-library-query-apple-20261129' }}
+    runs-on: xcode-27
+    timeout-minutes: 25
+    env:
+      EXPECTED_CHECKOUT_SHA: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+      - name: Select the existing runtime27 toolchain
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/artifacts/library-query.toolchain.json
+      - name: Qualify final exact Library query sources once
+        run: python3 Scripts/CI/library-query-apple.py
+      - name: Preserve immutable source, compiler and individual behavior evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-query-focused-apple-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            build/artifacts/library-query.toolchain.json
+            build/verification/library-query-apple/RESULT.json
+            build/verification/library-query-apple/SOURCE_INPUTS.json
+            build/verification/library-query-apple/SOURCE_EXTRACTION.json
+            build/verification/library-query-apple/*.log
+            build/verification/library-query-apple/project.pbx.json
+            build/verification/library-query-apple/behavior-package/Package.swift
+            build/verification/library-query-apple/behavior-package/Sources/CanonicalLibraryCategorySource/CanonicalLibraryCategorySource.swift
