@@ -1,6 +1,7 @@
 import XCTest
 import UIKit
 import CryptoKit
+import SQLite3
 
 /// Native acceptance, deliberately separate from portable planner/data checks.
 ///
@@ -19,6 +20,12 @@ import CryptoKit
 /// - Supply two separated real source anchors linked to the same commentary
 ///   group. `tocPath` contains actual original TOC row labels, or is empty for
 ///   the initial section. Excerpts are plain original source, not UI snapshots.
+/// - Annotation cases also require first.sourceText/targetText, the exact full
+///   canonical plain documents independently produced from those real provider
+///   records, and sourcePlainText/targetPlainText for visible quotation checks.
+///   Keep raw HTML/API evidence as well; raw markup is not the annotation scope.
+///   Use the owned simulator's ordinary local annotation store with these two
+///   selections initially unannotated. No account, database, or body is seeded.
 ///
 /// Run StudyLayoutPadAcceptanceTests only on a wide iPad, and
 /// StudyLayoutPhoneAcceptanceTests only on an iPhone. A missing provider,
@@ -34,6 +41,10 @@ private struct StudyLayoutOracle: Decodable {
         let sourceExcerpt: String
         let targetLocator: String
         let targetExcerpt: String
+        let sourceText: String?
+        let targetText: String?
+        let sourcePlainText: String?
+        let targetPlainText: String?
     }
     struct Scenario: Decodable {
         let backend: String
@@ -84,6 +95,7 @@ private struct StudyLayoutWorkspace: Decodable {
         let id: UUID
         let bookId: Int
         let bookTitle: String
+        let contentId: Int?
         let backendLocator: Locator?
         let studyLayout: Preferences?
     }
@@ -615,6 +627,374 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         dismissAlertsIfNeeded()
     }
 
+    private struct AnnotationRow: Equatable {
+        let id: Int64
+        /// Exact stored immutable columns, including both original UTF-16
+        /// ranges, canonical locator, book/content IDs and scoped record ID.
+        let fields: [String: String]
+        let note: String
+    }
+
+    @MainActor
+    private func withAnnotationDatabase<T>(_ operation: (OpaquePointer) throws -> T) throws -> T {
+        let sidecar = try workspaceSidecarURL()
+        let container = (0..<6).reduce(sidecar) { value, _ in value.deletingLastPathComponent() }
+        try demand(container.deletingLastPathComponent().standardizedFileURL == workspaceContainerParent().standardizedFileURL
+                   && container.resolvingSymlinksInPath().standardizedFileURL == container.standardizedFileURL,
+                   "Observe only the existing UUID-bound installed application container")
+        let metadata = try XCTUnwrap(PropertyListSerialization.propertyList(from: Data(contentsOf:
+            container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")), format: nil) as? [String: Any])
+        try demand(metadata["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext",
+                   "The annotation observer must use the actual native application")
+        let preferences = container.appendingPathComponent("Library/Preferences/com.davidpovarsky.chavrusatext.plist")
+        if FileManager.default.fileExists(atPath: preferences.path) {
+            let values = try XCTUnwrap(PropertyListSerialization.propertyList(from: Data(contentsOf: preferences), format: nil) as? [String: Any])
+            try demand(values["annotations_FolderPath"] == nil && !(values["use_icloud_for_annotations"] as? Bool ?? false),
+                       "These owned-simulator cases require the ordinary local store; do not replace a selected folder or cloud store")
+        }
+        let databaseURL = container.appendingPathComponent("Library/Application Support/Maktabah-Debug/Annotations.sqlite")
+        try demand(databaseURL.resolvingSymlinksInPath().standardizedFileURL == databaseURL.standardizedFileURL,
+                   "Read the original annotation database without a symlink substitution")
+        var connection: OpaquePointer?
+        let status = sqlite3_open_v2(databaseURL.path, &connection, SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX, nil)
+        defer { if let connection { sqlite3_close(connection) } }
+        try demand(status == SQLITE_OK, "Open the existing annotation database read-only")
+        let database = try XCTUnwrap(connection)
+        try demand(sqlite3_db_readonly(database, "main") == 1, "No acceptance helper may write the annotation store")
+        return try operation(database)
+    }
+
+    @MainActor
+    private func annotationStats() throws -> (count: Int64, maximumID: Int64) {
+        try withAnnotationDatabase { database in
+            var statement: OpaquePointer?
+            defer { if let statement { sqlite3_finalize(statement) } }
+            try demand(sqlite3_prepare_v2(database, "SELECT count(*), COALESCE(max(id), 0) FROM annotations", -1, &statement, nil) == SQLITE_OK,
+                       "Read the ordinary annotation baseline")
+            let query = try XCTUnwrap(statement)
+            try demand(sqlite3_step(query) == SQLITE_ROW, "Actual annotation baseline exists")
+            let result = (sqlite3_column_int64(query, 0), sqlite3_column_int64(query, 1))
+            try demand(sqlite3_step(query) == SQLITE_DONE, "Exactly one annotation baseline")
+            return result
+        }
+    }
+
+    @MainActor
+    private func annotationRows(after minimum: Int64, exactID: Int64? = nil) throws -> [AnnotationRow] {
+        try withAnnotationDatabase { database in
+            let names = ["bkId", "contentId", "startIndex", "length", "startIndexDiac", "lengthDiac",
+                         "color", "type", "createdAt", "context", "part", "page", "ckRecordId", "backendLocator"]
+            let columns = (["id", "COALESCE(note, '')"] + names).joined(separator: ", ")
+            let predicate = exactID == nil ? "id > ? ORDER BY id LIMIT 33" : "id = ? LIMIT 2"
+            var statement: OpaquePointer?
+            defer { if let statement { sqlite3_finalize(statement) } }
+            try demand(sqlite3_prepare_v2(database, "SELECT \(columns) FROM annotations WHERE \(predicate)", -1, &statement, nil) == SQLITE_OK,
+                       "Read original annotation identities and UTF-16 ranges")
+            let query = try XCTUnwrap(statement)
+            try demand(sqlite3_bind_int64(query, 1, exactID ?? minimum) == SQLITE_OK, "Bind observed annotation identity")
+            var rows: [AnnotationRow] = []
+            while true {
+                let step = sqlite3_step(query)
+                if step == SQLITE_DONE { break }
+                try demand(step == SQLITE_ROW, "Complete actual annotation observation")
+                func column(_ index: Int32) throws -> String {
+                    try demand(sqlite3_column_type(query, index) != SQLITE_NULL && sqlite3_column_bytes(query, index) <= 2_200_000,
+                               "New annotation columns must be present and bounded")
+                    return String(cString: try XCTUnwrap(sqlite3_column_text(query, index)))
+                }
+                var fields: [String: String] = [:]
+                for (index, name) in names.enumerated() { fields[name] = try column(Int32(index + 2)) }
+                rows.append(AnnotationRow(id: sqlite3_column_int64(query, 0), fields: fields, note: try column(1)))
+            }
+            try demand(rows.count <= (exactID == nil ? 32 : 1), "Bounded, unambiguous annotation observation")
+            return rows
+        }
+    }
+
+    private func annotationQuotation(_ value: String) -> String {
+        // Original TextKit may add directional controls; neither those nor the
+        // user's mark display preference changes the selected source identity.
+        let controls: Set<UInt32> = [0x061c, 0x200e, 0x200f, 0x202a, 0x202b, 0x202c, 0x202d, 0x202e, 0x2066, 0x2067, 0x2068, 0x2069]
+        return normalized(String(String.UnicodeScalarView(value.unicodeScalars.filter { !controls.contains($0.value) })))
+    }
+
+    @MainActor
+    private func originalAnnotationMenu(_ labels: [String]) throws -> XCUIElement {
+        let predicate = NSPredicate(format: "label IN %@", labels)
+        func candidates() -> [XCUIElement] {
+            let items = app.menuItems.matching(predicate).allElementsBoundByIndex.filter { visible($0) && $0.isHittable }
+            return items.isEmpty ? app.buttons.matching(predicate).allElementsBoundByIndex.filter { visible($0) && $0.isHittable } : items
+        }
+        try waitFor("One original native selection/menu action: " + labels.joined(separator: "/"), timeout: 20) { candidates().count == 1 }
+        return try XCTUnwrap(candidates().first)
+    }
+
+    @MainActor
+    private func studyParagraph(_ locator: String, plain: String) throws -> XCUIElement {
+        try waitFor("One actual full study paragraph for annotation") {
+            let matches = self.textElements(locator)
+            return matches.count == 1 && self.visible(matches[0]) && matches[0].isHittable
+        }
+        let text = try XCTUnwrap(textElements(locator).first)
+        try demand(annotationQuotation(text.value as? String ?? "") == annotationQuotation(plain),
+                   "The native selection must cover the independently observed entire source paragraph")
+        try demand(text.identifier.hasPrefix("reader-study-text-" + locator + "|fragment:0:"),
+                   "Use the actual first complete document slice, with canonical fragment identity")
+        return text
+    }
+
+    @MainActor
+    private func saveOriginalQuickNote(_ note: String, row: AnnotationRow) throws -> AnnotationRow {
+        let field = try requireControl("annotation-note-text")
+        try demand(field.isHittable, "Original annotation note field is editable")
+        field.tap(); field.typeKey("a", modifierFlags: .command); field.typeText(note)
+        try waitFor("Actual original note editor received the complete text") { field.value as? String == note }
+        let save = try requireControl("annotation-save-toolbar")
+        try demand(save.isEnabled, "Plain original note Save must be enabled")
+        tap(save)
+        try waitFor("Original note sheet saved and closed") { !self.control("annotation-note-text").exists }
+        return try requireAnnotation(row, note: note, stage: "quick-note-saved")
+    }
+
+    @MainActor
+    private func requireAnnotation(_ before: AnnotationRow, note: String, stage: String) throws -> AnnotationRow {
+        try waitFor("The same original annotation row contains the saved note") {
+            (try? self.annotationRows(after: 0, exactID: before.id).first?.note) == note
+        }
+        let after = try XCTUnwrap(annotationRows(after: 0, exactID: before.id).first)
+        try demand(after.id == before.id && after.fields == before.fields && after.note == note,
+                   "Editing preserves canonical book, content, locator, scope and both original UTF-16 ranges")
+        let bytes = try JSONSerialization.data(withJSONObject: [
+            "stage": stage, "id": after.id, "fields": after.fields, "note": after.note,
+            "sqlite_open_mode": "read-only", "qualification_mode": false
+        ], options: [.sortedKeys])
+        let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+        attachment.name = "study-annotation-\(stage)-\(after.id)"; attachment.lifetime = .keepAlways; add(attachment)
+        return after
+    }
+
+    @MainActor
+    private func createStudyAnnotation(locator: String, plain: String, note: String) throws -> AnnotationRow {
+        let baseline = try annotationStats()
+        let text = try studyParagraph(locator, plain: plain)
+        text.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 1)
+        tap(try originalAnnotationMenu(["Select All", "בחר הכל", "בחר הכול"]))
+        tap(try originalAnnotationMenu(["Annotation", "הערה"]))
+        tap(try originalAnnotationMenu(["Underline", "קו תחתון"]))
+        try waitFor("One genuine study selection creates one original annotation") {
+            (try? self.annotationRows(after: baseline.maximumID).count) == 1
+        }
+        let row = try XCTUnwrap(annotationRows(after: baseline.maximumID).first)
+        let storedLocator = try JSONDecoder().decode(StudyLayoutWorkspace.Locator.self, from:
+            Data(try XCTUnwrap(row.fields["backendLocator"]).utf8))
+        try demand(storedLocator.key == locator && row.fields["type"] == "1" && row.note.isEmpty,
+                   "Native Underline creates the selected provider's exact canonical annotation")
+        try demand(annotationQuotation(row.fields["context"] ?? "") == annotationQuotation(plain)
+                   && (Int(row.fields["length"] ?? "") ?? 0) > 0
+                   && (Int(row.fields["lengthDiac"] ?? "") ?? 0) > 0
+                   && (Int(row.fields["startIndex"] ?? "") ?? -1) >= 0
+                   && (Int(row.fields["startIndexDiac"] ?? "") ?? -1) >= 0,
+                   "Actual original selection stores the full independent quotation and valid UTF-16 ranges")
+        try demand(try annotationStats().count == baseline.count + 1, "No duplicate annotation is inserted")
+        // Reopen through the new renderer's own annotation callback, not a
+        // test-created editor or a database mutation.
+        let annotated = try studyParagraph(locator, plain: plain)
+        annotated.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 1)
+        tap(try originalAnnotationMenu(["Annotation", "הערה"]))
+        tap(try originalAnnotationMenu(["Edit Note", "ערוך הערה"]))
+        return try saveOriginalQuickNote(note, row: row)
+    }
+
+    @MainActor
+    private func openOriginalAnnotations(row: AnnotationRow) throws {
+        try openOriginalMoreMenu()
+        tap(try originalAnnotationMenu(["Annotations", "הערות"]))
+        let list = try requireControl("original-book-annotations-list")
+        try waitFor("The original current-book annotation list has loaded") { list.value as? String == "loaded" }
+        let search = app.searchFields.firstMatch
+        try demand(search.exists && search.isHittable, "Use the original annotation list search")
+        search.tap(); search.typeKey("a", modifierFlags: .command); search.typeText(row.note)
+        _ = try requireControl("original-book-annotation-\(row.id)")
+    }
+
+    @MainActor
+    private func editOriginalAnnotation(_ row: AnnotationRow) throws {
+        let item = try requireControl("original-book-annotation-\(row.id)")
+        try demand(item.isHittable, "The exact saved annotation is visible in its actual book")
+        item.press(forDuration: 1)
+        tap(try requireControl("original-book-annotation-edit-\(row.id)"))
+        let note = try requireControl("annotation-note-text")
+        try demand(note.value as? String == row.note, "Original editor opens this same saved annotation")
+    }
+
+    @MainActor
+    private func closeOriginalAnnotations() throws {
+        let bars = app.navigationBars.matching(NSPredicate(format: "identifier IN %@ OR label IN %@",
+            ["Annotations", "הערות"], ["Annotations", "הערות"]))
+        let closes = bars.buttons.matching(NSPredicate(format: "label IN %@", ["Close", "סגור", "סגירה"]))
+        try waitFor("Original annotations Close is uniquely available") {
+            closes.allElementsBoundByIndex.filter { self.visible($0) && $0.isHittable }.count == 1
+        }
+        tap(try XCTUnwrap(closes.allElementsBoundByIndex.first { visible($0) && $0.isHittable }))
+        try waitFor("Original annotation list closed") { !self.control("original-book-annotations-list").exists }
+    }
+
+    @MainActor
+    private func deleteOriginalAnnotation(_ row: AnnotationRow) throws {
+        try editOriginalAnnotation(row)
+        tap(try requireControl("annotation-delete-toolbar"))
+        try waitFor("Original annotation Delete removes only the selected stored row") {
+            (try? self.annotationRows(after: 0, exactID: row.id).isEmpty) == true
+                && !self.control("annotation-note-text").exists
+                && !self.control("original-book-annotation-\(row.id)").exists
+        }
+        try demand(!control("original-book-annotation-\(row.id)").exists, "The deleted original row leaves its book list")
+    }
+
+    @MainActor
+    private func verifyNativeAnnotationBody(_ row: AnnotationRow, uuid: UUID) throws {
+        try withAnnotationDatabase { database in
+            let sql = """
+                SELECT h.revision, v.payload_digest, v.payload_base64
+                FROM otzaria_annotation_exchange_heads AS h
+                JOIN otzaria_annotation_exchange_versions AS v
+                  ON v.namespace=h.namespace AND v.annotation_uuid=h.annotation_uuid AND v.revision=h.revision
+                WHERE h.namespace='otzaria.local.annotation' AND lower(h.annotation_uuid)=lower(?)
+                """
+            var statement: OpaquePointer?
+            defer { if let statement { sqlite3_finalize(statement) } }
+            try demand(sqlite3_prepare_v2(database, sql, -1, &statement, nil) == SQLITE_OK, "Observe the original editor's real saved native body")
+            let query = try XCTUnwrap(statement)
+            let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+            try demand(sqlite3_bind_text(query, 1, uuid.uuidString, -1, transient) == SQLITE_OK
+                       && sqlite3_step(query) == SQLITE_ROW && sqlite3_column_int64(query, 0) > 0,
+                       "The original editor saves under this exact study annotation UUID")
+            try demand(sqlite3_column_bytes(query, 2) <= 2_200_000, "Bounded actual native body observation")
+            let sha = String(cString: try XCTUnwrap(sqlite3_column_text(query, 1)))
+            let encoded = String(cString: try XCTUnwrap(sqlite3_column_text(query, 2)))
+            try demand(sqlite3_step(query) == SQLITE_DONE, "One original native head for the scoped annotation")
+            let bytes = try XCTUnwrap(Data(base64Encoded: encoded))
+            try demand(bytes.base64EncodedString() == encoded && digest(bytes) == sha, "Original native envelope matches its stored digest")
+            let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            let rich = try XCTUnwrap(payload["richBody"] as? [String: Any])
+            let body = try XCTUnwrap(Data(base64Encoded: try XCTUnwrap(rich["bytesBase64"] as? String)))
+            try demand(payload["schemaVersion"] as? Int == 1 && payload["namespace"] as? String == "otzaria.local.annotation"
+                       && UUID(uuidString: payload["annotationUUID"] as? String ?? "") == uuid
+                       && payload["deletionState"] as? String == "active" && payload["textPreview"] as? String == row.note
+                       && rich["format"] as? String == "anytype.native-protobuf-archive" && rich["formatVersion"] as? Int == 1
+                       && body.count > 16 && body.prefix(8) == Data([0x41, 0x54, 0x4f, 0x53, 0x4e, 0x41, 0x50, 0]),
+                       "A real original native document, same canonical UUID and note, is durably committed")
+            let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+            attachment.name = "study-annotation-original-native-envelope-\(row.id)"; attachment.lifetime = .keepAlways; add(attachment)
+        }
+    }
+
+    @MainActor
+    private func editOriginalNativeBody(_ row: AnnotationRow, uuid: UUID, note: String) throws -> AnnotationRow {
+        try editOriginalAnnotation(row)
+        let entry = try requireControl("annotation-expanded-editor-open")
+        try waitFor("Ordinary original native editor entry is available", timeout: 60) { entry.isEnabled }
+        tap(entry)
+        let host = try requireControl("annotation-expanded-editor-host", timeout: 120)
+        let save = try requireControl("annotation-expanded-editor-save", timeout: 120)
+        try waitFor("Original native editor has its actual saved note body", timeout: 120) {
+            save.isEnabled && host.textViews.matching(NSPredicate(format: "value == %@", row.note)).count == 1
+        }
+        let body = host.textViews.matching(NSPredicate(format: "value == %@", row.note)).firstMatch
+        try demand(body.isHittable && body.identifier != "annotation-note-text" && body.identifier != "reader-text",
+                   "Edit the actual original native document body")
+        body.tap(); body.typeKey("a", modifierFlags: .command); body.typeText(note)
+        try waitFor("Original native UITextView contains the complete edited note") {
+            host.textViews.matching(NSPredicate(format: "value == %@", note)).count == 1
+        }
+        tap(save)
+        try waitFor("Original native save completed", timeout: 120) { !self.control("annotation-expanded-editor-save").exists }
+        let saved = try requireAnnotation(row, note: note, stage: "original-native-body-saved")
+        try verifyNativeAnnotationBody(saved, uuid: uuid)
+        tap(try requireControl("annotation-expanded-editor-close"))
+        try waitFor("Original native editor closed back to annotations") { !self.control("annotation-note-text").exists }
+        return saved
+    }
+
+    @MainActor
+    fileprivate func exerciseAnnotations(_ backend: String) throws {
+        try demand(isPad, "Study annotation acceptance requires the actual wide iPad")
+        let fixture = try prepare(backend, landscape: true)
+        let anchor = fixture.first
+        let sourceDocument = try XCTUnwrap(anchor.sourceText, "Independent full canonical source text is required")
+        let targetDocument = try XCTUnwrap(anchor.targetText, "Independent full canonical commentary text is required")
+        let sourcePlain = try XCTUnwrap(anchor.sourcePlainText, "Independent source quotation is required")
+        let targetPlain = try XCTUnwrap(anchor.targetPlainText, "Independent commentary quotation is required")
+        try demand(!sourceDocument.isEmpty && sourceDocument.utf16.count <= 1_200
+                   && !targetDocument.isEmpty && targetDocument.utf16.count <= 1_200
+                   && annotationQuotation(sourceDocument) == annotationQuotation(sourcePlain)
+                   && annotationQuotation(targetDocument) == annotationQuotation(targetPlain),
+                   "Choose independently sealed complete paragraphs for deterministic real Select All")
+        let original = try activeDocument()
+        let originalContent = try XCTUnwrap(original.session.contentId, "The real source reading unit must be durably identified")
+        let baseline = try annotationStats()
+        let token = "study-" + backend + "-" + UUID().uuidString
+        try chooseMode("integrated"); try selectCommentary(fixture); try focus(anchor, scenario: fixture)
+        try requireCommentary(anchor)
+        var source = try createStudyAnnotation(locator: anchor.sourceLocator, plain: sourcePlain, note: token + " source")
+        try demand(source.fields["bkId"] == String(original.session.bookId)
+                   && source.fields["contentId"] == String(originalContent)
+                   && UUID(uuidString: source.fields["ckRecordId"] ?? "") != nil,
+                   "Source selection reuses the original current book, reading unit and annotation identity")
+        var target = try createStudyAnnotation(locator: anchor.targetLocator, plain: targetPlain, note: token + " commentary")
+        let scope = "study.segment.v1." + digest(Data(targetDocument.utf8)) + "."
+        let record = try XCTUnwrap(target.fields["ckRecordId"])
+        try demand(record.hasPrefix(scope), "Commentary annotation scope binds the exact independent canonical document bytes")
+        let targetUUID = try XCTUnwrap(UUID(uuidString: String(record.dropFirst(scope.count))))
+        try demand(source.id != target.id && source.fields["bkId"] != target.fields["bkId"]
+                   && (try annotationStats().count) == baseline.count + 2,
+                   "Source and commentary create exactly two distinct original records")
+        coldRelaunchRemovingScenario()
+        try requireControl("reader-study-surface-integrated", timeout: 90)
+        try demand(try activeDocument().session.id == original.session.id, "Cold relaunch restores the original study document")
+        source = try requireAnnotation(source, note: source.note, stage: "source-cold-persisted")
+        target = try requireAnnotation(target, note: target.note, stage: "commentary-cold-persisted")
+
+        try chooseMode("book"); assertReaderHasText()
+        try openOriginalAnnotations(row: source); try editOriginalAnnotation(source)
+        source = try saveOriginalQuickNote(token + " source edited", row: source)
+        // Search on a stable prefix so changing a note never hides its row.
+        let search = app.searchFields.firstMatch
+        search.tap(); search.typeKey("a", modifierFlags: .command); search.typeText(token)
+        try deleteOriginalAnnotation(source)
+        try closeOriginalAnnotations()
+        try chooseMode("integrated"); try focus(anchor, scenario: fixture); try requireCommentary(anchor)
+        let linked = try requireControl("study-commentary-" + anchor.targetLocator)
+        let references = linked.buttons.allElementsBoundByIndex.filter { visible($0) && $0.isHittable }
+        try demand(references.count == 1, "One actual commentary reference opens its original reader")
+        tap(try XCTUnwrap(references.first))
+        try waitFor("Original commentary reference opens the correct real provider/work", timeout: 90) {
+            self.app.staticTexts["reader-current-locator"].label.hasPrefix(fixture.groupID + "|")
+        }
+        try chooseMode("book"); assertReaderHasText()
+        let targetTab = try activeDocument()
+        try demand(targetTab.backend == backend && targetTab.session.id != original.session.id
+                   && target.fields["bkId"] == String(targetTab.session.bookId)
+                   && annotationQuotation(app.textViews["reader-text"].value as? String ?? "").contains(annotationQuotation(targetPlain)),
+                   "The same commentary annotation belongs to the actual original target book and text")
+        try openOriginalAnnotations(row: target); try editOriginalAnnotation(target)
+        target = try saveOriginalQuickNote(token + " commentary edited", row: target)
+        let targetSearch = app.searchFields.firstMatch
+        targetSearch.tap(); targetSearch.typeKey("a", modifierFlags: .command); targetSearch.typeText(token)
+        target = try editOriginalNativeBody(target, uuid: targetUUID, note: token + " original native body")
+        try editOriginalAnnotation(target)
+        try demand(!control("annotation-save-toolbar").isEnabled,
+                   "Original rich body cannot be overwritten by the secondary plain preview")
+        tap(try requireControl("annotation-cancel-toolbar"))
+        try deleteOriginalAnnotation(target)
+        try closeOriginalAnnotations()
+        try demand(try annotationStats().count == baseline.count
+                   && annotationRows(after: 0, exactID: source.id).isEmpty
+                   && annotationRows(after: 0, exactID: target.id).isEmpty,
+                   "Original deletion removes these two test-created annotations without retaining duplicate records")
+        capture("study-\(backend)-source-commentary-original-annotations-completed")
+    }
+
     @MainActor
     fileprivate func exerciseCompactAndAccessibility(_ backend: String) throws {
         try demand(!isPad, "Compact acceptance must execute on a real iPhone destination")
@@ -660,6 +1040,9 @@ final class StudyLayoutPadAcceptanceTests: StudyLayoutNativeBase {
     @MainActor func testSefariaPaneSyncBookSwitchAndColdRestore() throws { try exerciseSynchronizationAndRestore("sefaria") }
     @MainActor func testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore() throws { try exerciseSynchronizationAndRestore("sefariaEmbedded") }
     @MainActor func testSefariaSearchManualScrollAndBookReentryPreservePosition() throws { try exerciseSearchEventReturn() }
+    @MainActor func testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("otzaria") }
+    @MainActor func testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("sefaria") }
+    @MainActor func testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("sefariaEmbedded") }
 }
 
 final class StudyLayoutPhoneAcceptanceTests: StudyLayoutNativeBase {
