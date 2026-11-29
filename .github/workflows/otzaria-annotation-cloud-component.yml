@@ -1,0 +1,90 @@
+name: Annotation rich envelope and durable queue component
+
+on:
+  push:
+    branches:
+      - codex/otzaria-annotation-cloud-component-20261129
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: otzaria-annotation-cloud-component-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-annotation-component:
+    if: ${{ github.event_name == 'push' && github.repository == 'davidpovarsky/Maktabah' && github.ref == 'refs/heads/codex/otzaria-annotation-cloud-component-20261129' }}
+    runs-on: xcode-27
+    timeout-minutes: 15
+    env:
+      EXPECTED_CHECKOUT_SHA: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+      - name: Select the existing Apple toolchain
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/annotation-cloud/toolchain.json
+      - name: Verify and extract the exact whole-source component packet
+        run: |
+          python3 - <<'PY'
+          import pathlib, hashlib, json, tarfile
+          root = pathlib.Path('.')
+          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/component-1.inputs.json'
+          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == '293596edd38df0606592d629700aff3c2c235ffa5b03fa8154439994b2dc0de5'
+          manifest = json.loads(manifest_path.read_text())
+          packet = root / manifest['archive']
+          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '7a4b620a013c59ed9d210eeb25dd4f3ed2e738db0ab7435eb0af15a076df3746'
+          destination = root / 'build/annotation-cloud/source'
+          destination.mkdir(parents=True, exist_ok=False)
+          with tarfile.open(packet) as archive:
+              members = archive.getmembers()
+              assert len(members) == len(manifest['inputs'])
+              assert len({m.name for m in members}) == len(members)
+              assert {m.name for m in members} == set(manifest['inputs'])
+              for member in members:
+                  relative = pathlib.PurePosixPath(member.name)
+                  assert member.isfile() and not relative.is_absolute() and '..' not in relative.parts
+                  assert member.size == manifest['inputs'][member.name]['bytes']
+                  raw = archive.extractfile(member).read()
+                  assert hashlib.sha256(raw).hexdigest() == manifest['inputs'][member.name]['sha256']
+                  target = destination / relative
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(raw)
+          (root / 'build/annotation-cloud/SOURCE_INPUTS.json').write_bytes(manifest_path.read_bytes())
+          PY
+      - name: Execute original SQLite import and separate process queue controls
+        run: >-
+          python3 build/annotation-cloud/source/Tests/HQ/annotation-cloud-envelope/run.py
+          --source-root build/annotation-cloud/source
+          --evidence build/annotation-cloud/evidence
+      - name: Require all 17 controls and actual distinct-process reopen
+        run: |
+          python3 - <<'PY'
+          import pathlib,json
+          result=json.loads(pathlib.Path('build/annotation-cloud/evidence/RESULT.json').read_text())
+          assert result['status']=='PASS_SQLITE_IMPORT_AND_DURABLE_QUEUE_COMPONENT'
+          assert len(result['cases'])==17 and all(c['status']=='PASS' for c in result['cases'])
+          assert len(result['cold_processes'])==2 and result['cold_processes'][0]['pid']!=result['cold_processes'][1]['pid']
+          assert result['source_unchanged'] is True
+          for key in ['native_ui','cloudkit_transport','anytype_runtime','app_relaunch']:
+              assert result[key]==0
+          PY
+      - name: Retain source bindings, compiler diagnostics and actual cases
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: annotation-cloud-component-${{ github.sha }}-${{ github.run_id }}
+          if-no-files-found: error
+          path: |
+            build/annotation-cloud/toolchain.json
+            build/annotation-cloud/SOURCE_INPUTS.json
+            build/annotation-cloud/evidence/RESULT.json
+            build/annotation-cloud/evidence/*.log
+            build/annotation-cloud/evidence/fixtures/CASES.json
+            build/annotation-cloud/evidence/fixtures/cold-*.json
