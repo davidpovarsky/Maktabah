@@ -143,6 +143,8 @@ Existing divergence outside these new hunks is not declared reviewed by this tas
 | `Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift` | DOWNSTREAM_OWNED | Register local-scope alias in original transactional insert path. | Atomic note/alias persistence and original receipt semantics. |
 | `Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift` | DOWNSTREAM_OWNED | Seed the existing reviewable composer with quote and canonical reference. | No automatic send or expanded read-consent scope. |
 | `Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift` | DOWNSTREAM_OWNED, new | Native real-provider cases through the existing original bootstrap/harness. | Source-sealed oracles, four modes, identity, tabs/restore, adaptive/RTL, sync and stale work. |
+| `.github/workflows/ios-testflight.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Set only process-scoped canonical Git attributes for exact source verification. | Parsed workflow equality after removing the single environment entry; original jobs, signatures and acceptance gates retained. |
+| `.github/workflows/sefaria-embedded-validation.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Propagate the same canonical Git context through existing native validation. | Original full Mac source/dependency preflight passes in that context. |
 | `Tests/HQ/study-layout/*` | DOWNSTREAM_OWNED, new | Focused production-code checks and source-bound receipts. | Executed results report their own limited scope. |
 
 Canonical segment notes retain the original opaque CloudKit record-name field,
@@ -195,6 +197,17 @@ does not overwrite stored segment coordinates with whole-reader coordinates.
   lifecycle, accessibility, archive/export/upload and Apple processing remain
   separate recorded gates. Only genuine execution can change their status.
 - Physical iPad/VoiceOver requirements cannot be marked passed by a simulator.
+
+The original Mac preparation initially rejected a historical Objective-C patch
+whose actual blobs were unchanged. Apple's implicit system Git attributes added
+75 bytes of function-heading context to its diff. Process-scoped
+`GIT_ATTR_NOSYSTEM=1` reproduces the frozen patch exactly while preserving tracked
+repository attributes. Both existing validation/distribution workflows carry
+that environment entry. No source manifest, verifier, signature predicate or
+job condition was relaxed. The unchanged Mac preflight then passed, restored
+the genuine pinned engine frameworks and rebuilt the current Metro bundle.
+The independent reproduction is retained in
+`Tests/HQ/study-layout/git-diff-driver-diagnosis.json`.
 
 ## Rollback and merge risk
 

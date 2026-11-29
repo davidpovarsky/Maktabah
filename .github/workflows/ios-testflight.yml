@@ -34,6 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # Match frozen Git patch serialization; tracked repository attributes stay active.
+  GIT_ATTR_NOSYSTEM: '1'
   ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
   ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
   TESTFLIGHT_EVIDENCE_TRANSPORT: private-release-assets

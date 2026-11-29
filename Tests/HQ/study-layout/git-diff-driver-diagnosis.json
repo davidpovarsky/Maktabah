@@ -1,0 +1,52 @@
+{
+  "schema": "otzaria.cross-platform-git-diff-diagnosis/1",
+  "scope": "READ_ONLY_SOURCE_IDENTITY_DIAGNOSTIC",
+  "source_candidate": "f41deb9dd0307e057297b40c8e4c6dcd0757125a",
+  "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m",
+  "before": "d3da55417a30e9a06b0255e2d0b561955034b260",
+  "after": "a0e3b05df9d914cc886b843524915c509f70a852",
+  "git_diff_arguments": [
+    "diff",
+    "--binary",
+    "--full-index",
+    "--no-ext-diff"
+  ],
+  "frozen_and_windows_normal": {
+    "git_version": "2.52.0.windows.1",
+    "diff_attribute": "unspecified",
+    "bytes": 786,
+    "sha256": "0349452b29bccfa20f35cbe9f0873eafbf6b3055d41952032050acd226229206",
+    "hunk_header": "@@ -14,6 +14,7 @@"
+  },
+  "mac_observation_reported_by_release_runner": {
+    "git_version": "2.54.0 (Apple Git-157)",
+    "diff_attribute": "objc",
+    "bytes": 861,
+    "sha256": "0cb2b993414cd654dc271fd002f44f87bf4f72af90f5c41ac11bf109721c0316"
+  },
+  "independent_windows_negative_control": {
+    "method": "Temporary external attributes file selecting diff=objc through one git -c core.attributesFile command; no persistent configuration or repository edits",
+    "bytes": 861,
+    "sha256": "0cb2b993414cd654dc271fd002f44f87bf4f72af90f5c41ac11bf109721c0316",
+    "exactly_matches_mac": true,
+    "only_changed_line": "@@ -14,6 +14,7 @@ @interface RCT_EXTERN_MODULE(ChavrusaSefariaBridgeModule, RCTEventEmitter)",
+    "added_bytes": 75,
+    "tracked_worktree_clean_after": true
+  },
+  "conclusion": "The selected Objective-C diff driver changes only the hunk-heading context text; frozen blobs, modes and source content match. No frozen manifest or verifier change is warranted.",
+  "next_check_owned_by_release_runner": "Identify the Apple system attribute source and test process-only GIT_ATTR_NOSYSTEM=1; then rerun unchanged source admission.",
+  "historical_receipts_modified": false,
+  "verifier_modified": false,
+  "source_modified": false,
+  "native_qualification_claimed": false,
+  "references": [
+    {
+      "url": "https://git-scm.com/docs/gitattributes",
+      "scope": "Attribute precedence and custom hunk-header behavior"
+    },
+    {
+      "url": "https://kernel.googlesource.com/pub/scm/git/git/+/904339edbd80ec5676616af6e072b41804c1c8eb/attr.c",
+      "scope": "git_attr_system_is_enabled uses GIT_ATTR_NOSYSTEM only to control system-wide attribute loading"
+    }
+  ]
+}
