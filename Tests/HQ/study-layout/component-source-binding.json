@@ -1,28 +1,36 @@
 {
-  "productionCandidate": "0b36ba5857855571a93b260ea9ec3c71e3745a01",
-  "scope": "Exact committed component inputs versus executed receipts; explicitly recorded LF/CRLF conversion only; no native execution inferred",
+  "productionCandidate": "1372dd51dcd86e87ca2cbbae2b49ede0f26e520d",
+  "productionSourceTree": "fb2029be363196850e524c50c686245ce74eac01",
+  "scope": "Actual four-suite execution on clean1372; exact committed component inputs versus executed receipts; explicitly recorded LF/CRLF conversion only; no native UI or physical execution inferred",
   "previousBinding": {
-    "source": "0b36ba5857855571a93b260ea9ec3c71e3745a01",
+    "source": "52e5e582c11692499a96aee3e46ad128471e151c",
+    "productionCandidate": "0b36ba5857855571a93b260ea9ec3c71e3745a01",
     "path": "Tests/HQ/study-layout/component-source-binding.json",
-    "sha256": "1625ca342fdbcdb2bde48220b5cfde83f1cc7eadabdfb8d89ea3ae746c6eb4ec"
+    "sha256": "48c8dc412e3f93829bfe4227be181c2cca488238fef5d6f6b992aa367a53a747",
+    "preservedCopy": "Tests/HQ/study-layout/receipts-order-1372/previous-component-source-binding.json"
   },
   "receipts": {
     "data": {
-      "path": "Tests/HQ/study-layout/receipts/data-RESULT.json",
-      "sha256": "2d4467a50deec4d48d12cd4dd6dc972970957821b6f72c536d55d72124ad2083"
+      "path": "Tests/HQ/study-layout/receipts-order-1372/data-RESULT.json",
+      "sha256": "6f9f98ca5a3b5ed2ac91f6b18b15f5a4d3e0ecb55e79bec85157f76777dab421"
     },
     "sql": {
-      "path": "Tests/HQ/study-layout/receipts/sql-RESULT.json",
-      "sha256": "f0e23c2b42d3d7cd7ce2a8ac90c312e196812f11e45c112685bd51d1af37591b"
+      "path": "Tests/HQ/study-layout/receipts-order-1372/sql-RESULT.json",
+      "sha256": "a0cd7e5f3b7d88e4e2a67f10a52ccae07fc5d61115d4b9e9205e23165d93570d"
     },
     "embedded": {
-      "path": "Tests/HQ/study-layout/receipts/embedded-RESULT.json",
-      "sha256": "60409df8a4413810dcf370666feb3ade53ea12b07c15e0bba917aa51bd8dce8a"
+      "path": "Tests/HQ/study-layout/receipts-order-1372/embedded-RESULT.json",
+      "sha256": "81eef34a8a0a19270798335fa791244afbb586a4a79aff4848429a7bbbcdb830"
     },
     "actions": {
-      "path": "Tests/HQ/study-layout/receipts/actions-RESULT.json",
-      "sha256": "40caf4bd22b25dbe01c2bdd8b6d41fac99d10c7545b96889ce3c0d73ce8d4826"
+      "path": "Tests/HQ/study-layout/receipts-order-1372/actions-RESULT.json",
+      "sha256": "65fec20f98fd140eb4a876ad7a18ead788daff8ba21d09995c1683503b6efe98"
     }
+  },
+  "inputBindingAudit": {
+    "path": "Tests/HQ/study-layout/receipts-order-1372/INPUT-BINDING-AUDIT.json",
+    "sha256": "b383427890465feaef511aadd37020b5639ce030163aea16f6c5da87ce406179",
+    "bindings": 44
   },
   "mismatches": [],
   "files": [
@@ -50,9 +58,9 @@
     {
       "suite": "data",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
-      "receiptSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "committedSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "match": "exact"
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "committedSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "match": "newline-normalization-only"
     },
     {
       "suite": "data",
@@ -64,9 +72,9 @@
     {
       "suite": "data",
       "path": "Tests/HQ/study-layout/StudyDataAcceptance.swift",
-      "receiptSHA256": "abd137b9a78dc8f31e105d0e3cf4a0570ab866d6e279f539a63eaee207e94851",
-      "committedSHA256": "abd137b9a78dc8f31e105d0e3cf4a0570ab866d6e279f539a63eaee207e94851",
-      "match": "exact"
+      "receiptSHA256": "949436934cf88184fe202562816a105a8cfb00023396fb40731f6048a7aa784c",
+      "committedSHA256": "d45958bf2a8aebd68623a3f4bb79dd7792364e07194c14442129fdbc231333e7",
+      "match": "newline-normalization-only"
     },
     {
       "suite": "sql",
@@ -92,9 +100,9 @@
     {
       "suite": "sql",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
-      "receiptSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "committedSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "match": "exact"
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "committedSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "match": "newline-normalization-only"
     },
     {
       "suite": "sql",
@@ -232,9 +240,9 @@
     {
       "suite": "embedded",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
-      "receiptSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "committedSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "match": "exact"
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "committedSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "match": "newline-normalization-only"
     },
     {
       "suite": "embedded",
@@ -281,9 +289,9 @@
     {
       "suite": "actions",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
-      "receiptSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "committedSHA256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
-      "match": "exact"
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "committedSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "match": "newline-normalization-only"
     },
     {
       "suite": "actions",

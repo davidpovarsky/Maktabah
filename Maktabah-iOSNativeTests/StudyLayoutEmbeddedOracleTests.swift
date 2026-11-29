@@ -18,6 +18,7 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
         var artifacts: [[String: Any]] = []
         var observation: [String: Any] = ["backend": "sefariaEmbedded", "sourceRef": "Genesis 1",
             "targetRef": "Rashi on Genesis 1", "originalNativeRuntime": true,
+            "pairedTargetRef": "Ramban on Genesis 1:1:1", "pairedAnchorRef": "Genesis 1:1",
             "studyGraphUsed": false, "directory": directory.path]
 
         @MainActor
@@ -94,7 +95,17 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
                 "ref": "Rashi on Genesis 1", "context": true, "fallbackOnDefaultVersions": true], epoch: epoch)
             let links = try await capture("04-links", method: "relationships.links", parameters: [
                 "ref": "Genesis 1", "online": true], epoch: epoch)
-            try await fence("05-resource-after", epoch: epoch)
+            // Capture both original language fields of the same real segment.
+            // The later UI oracle derives .both from these retained bytes; a
+            // legacy-provider response cannot establish embedded provenance.
+            let pairedText = try await capture("05-ramban-text", method: "text.load", parameters: [
+                "ref": "Ramban on Genesis 1:1", "context": true,
+                "fallbackOnDefaultVersions": true], epoch: epoch)
+            _ = try await capture("06-ramban-versions", method: "text.versions", parameters: [
+                "ref": "Ramban on Genesis"], epoch: epoch)
+            let pairedLinks = try await capture("07-first-verse-links", method: "relationships.links", parameters: [
+                "ref": "Genesis 1:1", "online": true], epoch: epoch)
+            try await fence("08-resource-after", epoch: epoch)
             let sourceCount = try Self.nonemptySegments(source)
             let targetCount = try Self.nonemptySegments(target)
             try Self.require(sourceCount > 0 && targetCount > 0, "original-text-payload-empty")
@@ -103,9 +114,26 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
             try Self.require(!rows.isEmpty, "original-relationships-empty")
             try Self.require(rows.contains { ($0["sourceWorkKey"] as? String) == "Rashi on Genesis" },
                              "original-rashi-relationship-unavailable")
+            let pairedSegment = try Self.pairedSegment(pairedText,
+                expectedSectionRef: "Ramban on Genesis 1:1", expectedRef: "Ramban on Genesis 1:1:1")
+            let pairedRelated = try JSONSerialization.jsonObject(with: pairedLinks)
+            let pairedRows = (pairedRelated as? [[String: Any]])
+                ?? ((pairedRelated as? [String: Any])?["links"] as? [[String: Any]]) ?? []
+            let anchoredRambanRows = pairedRows.filter { row in
+                let expanded = (row["anchorRefExpanded"] as? [String])
+                    ?? (row["anchorRefExpanded"] as? String).map { [$0] } ?? []
+                return (row["sourceWorkKey"] as? String) == "Ramban on Genesis"
+                    && ((row["anchorRef"] as? String) == "Genesis 1:1" || expanded.contains("Genesis 1:1"))
+            }
+            try Self.require(!anchoredRambanRows.isEmpty, "original-ramban-first-verse-relationship-unavailable")
             observation["sourceNonemptySegments"] = sourceCount
             observation["targetNonemptySegments"] = targetCount
             observation["originalRelationshipCount"] = rows.count
+            observation["pairedSegment"] = pairedSegment
+            observation["pairedOriginalRelationshipCount"] = pairedRows.count
+            observation["pairedAnchoredOriginalTargets"] = anchoredRambanRows.compactMap {
+                ($0["sourceRef"] as? String) ?? ($0["ref"] as? String)
+            }
             try finish(status: "PASS")
         } catch {
             try? finish(status: "FAIL", failure: String(describing: error))
@@ -140,5 +168,59 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
         let source = (text["he"] as? [String]) ?? []
         let translated = (text["text"] as? [String]) ?? []
         return (source + translated).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.count
+    }
+
+    private static func pairedSegment(_ raw: Data, expectedSectionRef: String,
+                                      expectedRef: String) throws -> [String: Any] {
+        guard let envelope = try JSONSerialization.jsonObject(with: raw) as? [String: Any] else {
+            throw OracleFailure.violation("original-paired-text-envelope-unavailable")
+        }
+        let text = (envelope["textContent"] as? [String: Any]) ?? envelope
+        let sectionRef = text["sectionRef"] as? String
+        if let sectionRef {
+            // context:true may return a broader genuine section. An explicit
+            // row ref proves segment identity; index-derived refs below still
+            // require the exact returned parent section.
+            try require(!sectionRef.isEmpty && (expectedRef == sectionRef
+                || expectedRef.hasPrefix(sectionRef + ":")), "original-paired-returned-section-mismatch")
+        }
+        var values: [(String, String, String)] = []
+        if let content = text["content"] as? [[String: Any]] {
+            for (index, row) in content.enumerated() {
+                let ref: String
+                if let returnedRef = row["ref"] as? String, !returnedRef.isEmpty {
+                    ref = returnedRef
+                } else {
+                    guard let sectionRef, sectionRef == expectedSectionRef else {
+                        throw OracleFailure.violation("original-paired-returned-section-unavailable")
+                    }
+                    let number = (row["segmentNumber"] as? String) ?? "\(index + 1)"
+                    ref = "\(sectionRef):\(number)"
+                }
+                values.append((ref,
+                    (row["he"] as? String) ?? "", (row["text"] as? String) ?? ""))
+            }
+        } else {
+            guard let sectionRef, sectionRef == expectedSectionRef else {
+                throw OracleFailure.violation("original-paired-returned-section-unavailable")
+            }
+            let primary = (text["he"] as? [String]) ?? []
+            let translated = (text["text"] as? [String]) ?? []
+            for index in 0..<max(primary.count, translated.count) {
+                values.append(("\(sectionRef):\(index + 1)", index < primary.count ? primary[index] : "",
+                    index < translated.count ? translated[index] : ""))
+            }
+        }
+        let matches = values.filter { $0.0 == expectedRef }
+        try require(matches.count == 1, "original-paired-target-identity-unavailable")
+        let value = matches[0]
+        try require(!value.1.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !value.2.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            "original-paired-target-language-unavailable")
+        return ["ref": value.0, "primaryRawSHA256": digest(Data(value.1.utf8)),
+            "translationRawSHA256": digest(Data(value.2.utf8)),
+            "primaryRawUTF16": value.1.utf16.count, "translationRawUTF16": value.2.utf16.count,
+            "source": "SAME_ORIGINAL_EMBEDDED_TEXT_LOAD_SEGMENT",
+            "canonicalPresentationOrNativeFragmentQualificationPerformed": false]
     }
 }

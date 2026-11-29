@@ -83,12 +83,16 @@ private struct StudyLayoutOracle: Decodable {
         let navigation: ExtendedNavigation?
     }
     struct LongCommentary: Decodable {
+        enum Representation: String, Decodable { case wholeDocument, laterFragment }
         let sourceLocator: String
         let sourceExcerpt: String
         let targetLocator: String
         let targetText: String
         let targetPlainText: String
         let selectionQuote: String
+        let tailExcerpt: String
+        let textMode: String
+        let representation: Representation
         let navigation: ExtendedNavigation?
     }
     struct ExtendedCoverage: Decodable {
@@ -1050,6 +1054,68 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     }
 
     @MainActor
+    private func observedExtendedReaderTextModes(_ picker: XCUIElement) -> [String] {
+        // Original ViewOptionsView titles; the current string catalog has no
+        // translated override for these three keys. Prefer the native selected
+        // value over descendants that might also describe unselected options.
+        let labels = ["source": "Source", "translation": "Translation", "both": "Both"]
+        for observations in [[picker.value as? String ?? ""], [picker.label], picker.staticTexts.allElementsBoundByIndex.map(\.label)] {
+            let modes = labels.keys.filter { key in
+                guard let title = labels[key] else { return false }
+                return observations.contains { $0 == title || $0.components(separatedBy: ", ").contains(title) }
+            }
+            if !modes.isEmpty { return modes }
+        }
+        return labels.keys.filter { key in
+            picker.descendants(matching: .any).matching(identifier: "reader-text-mode-" + key).exists
+        }
+    }
+
+    @MainActor
+    private func changeExtendedReaderTextMode(_ mode: String, remembering: (String) -> Void = { _ in }) throws {
+        try demand(["source", "translation", "both"].contains(mode), "Only original supported reader text modes are requested")
+        try openOriginalMoreMenu()
+        tap(try requireControl("reader-text-options"))
+        for _ in 0..<12 {
+            if control("reader-text-mode").exists && control("reader-text-mode").isHittable { break }
+            let popover = app.popovers.firstMatch
+            try demand(popover.waitForExistence(timeout: 10), "The original View Options popover owns text mode selection")
+            popover.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+                .press(forDuration: 0.15, thenDragTo: popover.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)),
+                       withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        let picker = try requireControl("reader-text-mode")
+        try demand(picker.isHittable, "The original text-mode picker is physically reachable")
+        let observedModes = observedExtendedReaderTextModes(picker)
+        try demand(observedModes.count == 1, "Observe the actual original selected mode before changing its persisted preference")
+        let previous = try XCTUnwrap(observedModes.first)
+        remembering(previous) // Register restoration before the native mutation.
+        if previous != mode {
+            tap(picker)
+            tap(try requireControl("reader-text-mode-" + mode))
+        }
+        try waitFor("The original picker reports the requested text mode") {
+            self.observedExtendedReaderTextModes(self.control("reader-text-mode")) == [mode]
+        }
+        tap(try requireControl("reader-options-close"))
+        try waitFor("Original View Options closed after the real text-mode choice") {
+            !self.control("reader-options-close").exists
+        }
+    }
+
+    @MainActor
+    private func restoreExtendedReaderTextMode(_ mode: String) throws {
+        // Ordinary failure cleanup uses only the same original UI dismissal
+        // actions. It never writes a preference or annotation database directly.
+        for identifier in ["annotation-cancel-toolbar", "torah-inspector-close", "reader-options-close"] {
+            let button = control(identifier)
+            if visible(button) && button.isHittable { tap(button) }
+        }
+        if control("original-book-annotations-list").exists { try closeOriginalAnnotations() }
+        try changeExtendedReaderTextMode(mode)
+    }
+
+    @MainActor
     private func extendedNavigation(_ navigation: StudyLayoutOracle.ExtendedNavigation?,
                                     fixture: StudyLayoutOracle.Scenario,
                                     originalOrder: [String]) throws -> StudyLayoutOracle.ExtendedNavigation {
@@ -1314,6 +1380,60 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     }
 
     @MainActor
+    private func createExtendedWholeDocumentAnnotation(locator: String, document: String, quote: String,
+                                                       text: XCUIElement, pane: XCUIElement, note: String) throws -> AnnotationRow {
+        let canonical = document as NSString
+        try demand(canonical.length > 1_200 && document.rangeOfCharacter(from: .newlines) == nil,
+                   "The Otzaria fixture is a genuine long single-paragraph canonical document")
+        let quoteRange = canonical.range(of: quote, options: .literal)
+        try demand(quoteRange.location != NSNotFound && quoteRange.length >= 10,
+                   "The selected long document contains the independently retained original phrase")
+        let remainder = NSRange(location: NSMaxRange(quoteRange), length: canonical.length - NSMaxRange(quoteRange))
+        try demand(canonical.range(of: quote, options: .literal, range: remainder).location == NSNotFound,
+                   "The genuine long-document phrase is unambiguous")
+        let fragment = try extendedFragmentRange(text, locator: locator)
+        try demand(fragment == NSRange(location: 0, length: canonical.length)
+                   && annotationQuotation(text.value as? String ?? "") == annotationQuotation(document),
+                   "Actual fragment zero contains the entire independent long document, without invented splits")
+        let baseline = try annotationStats()
+        try pressExtendedText(text, in: pane)
+        tap(try originalAnnotationMenu(["Select All", "בחר הכל", "בחר הכול"]))
+        tap(try originalAnnotationMenu(["Annotation", "הערה"]))
+        tap(try originalAnnotationMenu(["Underline", "קו תחתון"]))
+        try waitFor("The actual whole long-document selection creates one original annotation") {
+            (try? self.annotationRows(after: baseline.maximumID).count) == 1
+        }
+        let row = try XCTUnwrap(annotationRows(after: baseline.maximumID).first)
+        let storedLocator = try JSONDecoder().decode(StudyLayoutWorkspace.Locator.self,
+            from: Data(try XCTUnwrap(row.fields["backendLocator"]).utf8))
+        let scope = "study.segment.v1." + digest(Data(document.utf8)) + "."
+        let record = try XCTUnwrap(row.fields["ckRecordId"])
+        try demand(storedLocator.key == locator && row.fields["type"] == "1"
+                   && Int(row.fields["startIndexDiac"] ?? "") == 0
+                   && Int(row.fields["lengthDiac"] ?? "") == canonical.length
+                   && Int(row.fields["startIndex"] ?? "") == 0
+                   && (Int(row.fields["length"] ?? "") ?? 0) > 0
+                   && annotationQuotation(row.fields["context"] ?? "") == annotationQuotation(document)
+                   && record.hasPrefix(scope) && UUID(uuidString: String(record.dropFirst(scope.count))) != nil,
+                   "Original persistence binds the complete long source document, full UTF-16 selection and canonical digest")
+        try demand(try annotationStats().count == baseline.count + 1, "The original long-document selection is not duplicated")
+        let witness = try JSONSerialization.data(withJSONObject: [
+            "target": locator, "canonicalDocumentSHA256": digest(Data(document.utf8)),
+            "textMode": "source", "representation": "wholeDocument",
+            "fragmentStartUTF16": 0, "fragmentLengthUTF16": canonical.length,
+            "storedStartUTF16": 0, "storedLengthUTF16": canonical.length,
+            "laterFragmentCoverage": "NOT_EXERCISED_BY_THIS_ORIGINAL_SOURCE_SHAPE",
+            "sqlite_open_mode": "read-only", "qualification_mode": false
+        ], options: [.sortedKeys])
+        let attachment = XCTAttachment(data: witness, uniformTypeIdentifier: "public.json")
+        attachment.name = "study-whole-long-document-original-range-witness"; attachment.lifetime = .keepAlways; add(attachment)
+        try pressExtendedText(text, in: pane)
+        tap(try originalAnnotationMenu(["Annotation", "הערה"]))
+        tap(try originalAnnotationMenu(["Edit Note", "ערוך הערה"]))
+        return try saveOriginalQuickNote(note, row: row)
+    }
+
+    @MainActor
     private func openExtendedReference(locator: String, pane: XCUIElement) throws {
         let linked = pane.descendants(matching: .any).matching(identifier: "study-commentary-" + locator).firstMatch
         try demand(linked.exists, "The original reference belongs to the observed canonical target")
@@ -1335,6 +1455,13 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     fileprivate func exerciseExtendedCoverage(_ backend: String) throws {
         try demand(isPad, "Extended source, two-pane and selection acceptance requires the actual wide iPad")
         let fixture = try prepare(backend, landscape: true)
+        var originalTextModeToRestore: String?
+        defer {
+            if let mode = originalTextModeToRestore {
+                do { try restoreExtendedReaderTextMode(mode) }
+                catch { XCTFail("Could not restore the original reader text mode through its actual UI: \(error)") }
+            }
+        }
         let extended = try XCTUnwrap(fixture.extendedCoverage,
             "Retain genuine independent boundary/dense/long observations; missing data is not a skipped provider")
         let original = try extendedNavigation(nil, fixture: fixture, originalOrder: extended.sectionSourceLocators)
@@ -1428,8 +1555,23 @@ class StudyLayoutNativeBase: R27NativeUIBase {
                    && long.targetLocator.hasPrefix(longContext.groupID + "|")
                    && long.targetText.utf16.count > 1_200
                    && annotationQuotation(long.targetText) == annotationQuotation(long.targetPlainText)
-                   && normalized(long.sourceExcerpt).count >= 10 && normalized(long.selectionQuote).count >= 10,
-                   "The long case is a genuine complete canonical target and an independently retained later phrase")
+                   && normalized(long.sourceExcerpt).count >= 10 && normalized(long.selectionQuote).count >= 10
+                   && normalized(long.tailExcerpt).count >= 10 && long.targetText.hasSuffix(long.tailExcerpt),
+                   "The long case retains a genuine complete canonical document, independent phrase and exact original tail")
+        if backend == "otzaria" {
+            try demand(long.textMode == "source" && long.representation == .wholeDocument
+                       && long.targetText.rangeOfCharacter(from: .newlines) == nil,
+                       "Otzaria's actual long single-paragraph source is explicitly whole-document coverage")
+        } else {
+            let parts = long.targetText.components(separatedBy: "\n")
+            try demand((backend == "sefaria" || backend == "sefariaEmbedded")
+                       && long.textMode == "both" && long.representation == .laterFragment
+                       && parts.count >= 2 && (parts.first?.utf16.count ?? 0) > 1_200
+                       && !parts.dropFirst().joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                       "Each Sefaria provider retains its own real same-segment bilingual document and later fragment")
+            try chooseMode("book")
+            try changeExtendedReaderTextMode(long.textMode) { originalTextModeToRestore = $0 }
+        }
         try chooseMode("page")
         try selectExtendedGroups([longContext.groupID])
         try pickExtendedPane("right", group: longContext.groupID, title: longContext.groupTitle)
@@ -1437,13 +1579,31 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         try focusExtendedSource(locator: long.sourceLocator, excerpt: long.sourceExcerpt,
                                 ordered: longContext.sectionSourceLocators, section: longContext.sectionLocator)
         let longPane = try requireControl("study-commentary-scroll-right")
-        let longText = try seekExtendedTarget(locator: long.targetLocator, excerpt: long.selectionQuote,
-                                             pane: longPane, requireLaterFragment: true)
+        let longTail = try seekExtendedTarget(locator: long.targetLocator, excerpt: long.tailExcerpt,
+                                             pane: longPane, requireBottom: true)
+        let longTailRange = try extendedFragmentRange(longTail, locator: long.targetLocator)
+        try demand(NSMaxRange(longTailRange) == long.targetText.utf16.count,
+                   "The physically visible long-target tail reaches the independently retained full document length")
+        capture("study-\(backend)-\(long.representation.rawValue)-long-document-visible-tail")
+        let longText: XCUIElement
+        if long.representation == .wholeDocument {
+            longText = longTail
+        } else {
+            longText = try seekExtendedTarget(locator: long.targetLocator, excerpt: long.selectionQuote,
+                                              pane: longPane, requireLaterFragment: true)
+        }
         let notesBefore = try annotationStats()
         let token = "study-long-" + backend + "-" + UUID().uuidString
-        var note = try createExtendedAnnotation(locator: long.targetLocator, document: long.targetText,
-                                                quote: long.selectionQuote, text: longText, pane: longPane, note: token)
-        capture("study-\(backend)-later-fragment-original-selection-saved")
+        var note: AnnotationRow
+        switch long.representation {
+        case .wholeDocument:
+            note = try createExtendedWholeDocumentAnnotation(locator: long.targetLocator, document: long.targetText,
+                quote: long.selectionQuote, text: longText, pane: longPane, note: token)
+        case .laterFragment:
+            note = try createExtendedAnnotation(locator: long.targetLocator, document: long.targetText,
+                quote: long.selectionQuote, text: longText, pane: longPane, note: token)
+        }
+        capture("study-\(backend)-\(long.representation.rawValue)-original-selection-saved")
         try openExtendedReference(locator: long.targetLocator, pane: longPane)
         try waitFor("The real reference opens the long commentary's original provider and work", timeout: 90) {
             self.app.staticTexts["reader-current-locator"].label.hasPrefix(longContext.groupID + "|")
@@ -1452,7 +1612,7 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         try demand(try activeDocument().backend == backend
                    && note.fields["bkId"] == String(activeDocument().session.bookId)
                    && annotationQuotation(app.textViews["reader-text"].value as? String ?? "").contains(annotationQuotation(long.selectionQuote)),
-                   "The long-fragment annotation belongs to the actual unchanged original target reader")
+                   "The long-text annotation belongs to the actual unchanged original target reader")
         try openOriginalAnnotations(row: note)
         try editOriginalAnnotation(note)
         note = try saveOriginalQuickNote(token + " edited in original reader", row: note)
@@ -1461,7 +1621,11 @@ class StudyLayoutNativeBase: R27NativeUIBase {
         try deleteOriginalAnnotation(note)
         try closeOriginalAnnotations()
         try demand(try annotationStats().count == notesBefore.count && annotationRows(after: 0, exactID: note.id).isEmpty,
-                   "Original deletion removes only the long-fragment note created by this native case")
+                   "Original deletion removes only the long-text note created by this native case")
+        if let mode = originalTextModeToRestore {
+            try restoreExtendedReaderTextMode(mode)
+            originalTextModeToRestore = nil
+        }
         capture("study-\(backend)-extended-original-editor-roundtrip-completed")
     }
 
@@ -1513,7 +1677,7 @@ final class StudyLayoutPadAcceptanceTests: StudyLayoutNativeBase {
     @MainActor func testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("otzaria") }
     @MainActor func testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("sefaria") }
     @MainActor func testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("sefariaEmbedded") }
-    @MainActor func testOtzariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation() throws { try exerciseExtendedCoverage("otzaria") }
+    @MainActor func testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation() throws { try exerciseExtendedCoverage("otzaria") }
     @MainActor func testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation() throws { try exerciseExtendedCoverage("sefaria") }
     @MainActor func testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation() throws { try exerciseExtendedCoverage("sefariaEmbedded") }
 }
