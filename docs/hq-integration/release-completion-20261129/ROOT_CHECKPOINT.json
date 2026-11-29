@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria-root-integration-checkpoint-v1",
+  "observed_at_utc": "2026-11-29T11:25:03.019542+00:00",
+  "source": "d0c4204627b2946ac3a492ee1e5fc750f79c5b33",
+  "publication": "https://github.com/davidpovarsky/Maktabah/commit/d0c4204627b2946ac3a492ee1e5fc750f79c5b33",
+  "adopted_commits": {
+    "library": {
+      "producer": "2d35e79e70cc84a8c64a9a53013dcb76249f8432",
+      "adoption": "67c1c4aeb75491f0ad213242b26875a0dd64a6e5"
+    },
+    "ui": {
+      "producer": "dc1e2586dceaf3f4676317d261bbd83b856e09ef",
+      "adoption": "d0c4204627b2946ac3a492ee1e5fc750f79c5b33"
+    }
+  },
+  "reused_host_typecheck": {
+    "receipt": "docs/hq-integration/wave3-ui-completion-20261129/HOST49_TYPECHECK_RESULT.json",
+    "receipt_sha256": "cf09b7f1f842acd6664832b73ed36c2177399c0586baa7aa4b0d83968e58b3ec",
+    "original_status": "PASSED_HOST49_TYPECHECK",
+    "bound_source_count": 49,
+    "all_source_bytes_equal": true,
+    "checks_rerun": false
+  },
+  "native_runtime": "NOT_RUN_FOR_THIS_SOURCE",
+  "sdk_qualification": "IN_PROGRESS",
+  "testflight_upload": "NOT_PERFORMED",
+  "remaining": [
+    "Private Library query including original category scope",
+    "Final exact source admission and SDK intake",
+    "Authentic complete protected-patch signature renewal",
+    "Original SDK and full native/production acceptance",
+    "Genuine required VoiceOver speech evidence",
+    "Signed archive, upload and Apple processing VALID"
+  ]
+}
