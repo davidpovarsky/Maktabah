@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria-hanlin-consumer-source-adoption-v1",
+  "observed_at_utc": "2026-11-29T11:39:42.447304+00:00",
+  "base_application_source": "af2f9e7a38183e14f71ae3b69cf5c2ff4bc2b310",
+  "old_gitlink": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "new_gitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "reviewed_miniapps_transition": {
+    "path": "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json",
+    "sha256": "415b927e5ddca90b31e5edf15c1939a77a1455e44f9a980ca549b5ebb789f67f",
+    "scope": "EXACT_BRIDGE_WITH_REVIEWED_PICKER_HIT_AREA_ONLY_NO_NEW_NATIVE_CREDIT",
+    "picker": {
+      "consumer_blob": "97f775753e0f24e446479687176b43071556566b",
+      "operation": "ADD_NATIVE_ROW_CONTENT_SHAPE",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker/MiniAppPicker.swift",
+      "producer_blob": "44e1ec3c59f647c51862a3b886d29443af46d7ef"
+    }
+  },
+  "remote_readback": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "lookup_ref": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "packages_tree": "c90a51454b75481e8ea38284e43defd0d84a2963",
+    "selected_package_trees": {
+      "Packages/HanlinAgentSDK": "498032fa42a1bccbbbfcd0335ee61533af3ad086",
+      "Packages/HanlinPlatform": "ba13838bbc6bf30f271a1d3c366b4a6f4d07a332",
+      "Packages/HanlinPresentationSDK": "b695125356df74b9d31974583d605c381555ad58",
+      "Packages/HanlinMiniAppsBridge": "f9e7a3a2324c88bbceaf81484f9bad1db1b740db"
+    },
+    "picker_sha256": "6ebef61a6c81d4d583d4d8ee94a4657bfb1f1abd53a881bafb8bf0aef8cb9d0d",
+    "picker_bytes": 18382
+  },
+  "product_reason": "Use the already reviewed native full-row picker hit area and align the app shared Hanlin source with the SDK source; unchanged shared package trees retain their exact identity.",
+  "historical_receipts_modified": false,
+  "new_sdk_or_native_acceptance": false,
+  "remaining": "Final source admission, actual qualified SDK/standalone producer intake and genuine integrated MiniApps tests"
+}
