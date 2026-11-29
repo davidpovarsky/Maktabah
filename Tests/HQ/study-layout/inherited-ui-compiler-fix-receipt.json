@@ -1,0 +1,33 @@
+{
+  "kind": "INHERITED_UI_APPLE_COMPILER_FIXES_SYNTAX_ONLY",
+  "parentCandidate": "1372dd51dcd86e87ca2cbbae2b49ede0f26e520d",
+  "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+  "beforeSHA256": "cb5b5cdb1fb695ae70b42b1124c09b42cd90c7331179752ed9b96c744eac5b46",
+  "afterSHA256": "c30085c998aa46142ee9159266af61838327a2bcee55613bc927a54437453cbe",
+  "beforeBytes": 416084,
+  "afterBytes": 416200,
+  "diagnosticSource": {
+    "AppleTypecheckCandidate": "87f26c56438aa9b3f3dede58e16e7ed081d382d1",
+    "fatalErrors": 3,
+    "logSHA256": "f15251a1f807e74d3f2c4ef3f3782d805d7e781331e08e219f3dba56a987c428"
+  },
+  "changes": [
+    "Pass original loop column to sqlite3_column_name",
+    "Use existing XCTest async fulfillment for original15-second absence expectation",
+    "Use existing XCTest async fulfillment for original inverted5-second no-mutation expectation"
+  ],
+  "assertionsAndTimeoutsPreserved": true,
+  "compilerVersion": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "command": [
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Maktabah-iOSUITests\\NativeRoutingAcceptanceTests.swift"
+  ],
+  "syntaxExitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "nativeTypecheckAfterFix": false,
+  "nativeExecution": false,
+  "observedAtUTC": "2026-11-29T22:28:31.312969+00:00"
+}

@@ -5673,7 +5673,7 @@ extension NativeRoutingAcceptanceTests {
                 try requireOriginalAnnotationCondition(totalRows <= 100_000, "Original annotation fixture exceeds the bounded read envelope")
                 var row: OriginalAnnotationSQLRow = [:]
                 for column in 0..<sqlite3_column_count(statement) {
-                    let name = try XCTUnwrap(sqlite3_column_name(statement))
+                    let name = try XCTUnwrap(sqlite3_column_name(statement, column))
                     let key = String(cString: name), kind = sqlite3_column_type(statement, column)
                     let value: String
                     switch kind {
@@ -5987,7 +5987,8 @@ extension NativeRoutingAcceptanceTests {
         let absent = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in MainActor.assumeIsolated {
             !self.originalAnnotationCells(note: fixture.note).firstMatch.exists
         } }, object: nil)
-        try requireOriginalAnnotationCondition(XCTWaiter.wait(for: [absent], timeout: 15) == .completed,
+        let absentResult = await XCTWaiter.fulfillment(of: [absent], timeout: 15)
+        try requireOriginalAnnotationCondition(absentResult == .completed,
                                               "The actual original search B must remove the original row")
         let withdrawn = try await system.entities["NativeAnnotationRecordEntity"].entities(matching: fixture.note)
         try requireOriginalAnnotationCondition(withdrawn.isEmpty, "The original filter must withdraw the successful cached reference")
@@ -6026,7 +6027,8 @@ extension NativeRoutingAcceptanceTests {
             return receipts != refusedReceipts || workspace != refusedWorkspace || snapshot != database
         } }, object: nil)
         mutation.isInverted = true
-        try requireOriginalAnnotationCondition(XCTWaiter.wait(for: [mutation], timeout: 5) == .completed,
+        let mutationResult = await XCTWaiter.fulfillment(of: [mutation], timeout: 5)
+        try requireOriginalAnnotationCondition(mutationResult == .completed,
                                               "No late effect or receipt may follow refusal across the original five-second command bound")
         try requireOriginalAnnotationCondition(try actualNativeReceiptLines() == refusedReceipts
             && originalReaderTabWorkspaceSemantics() == refusedWorkspace
