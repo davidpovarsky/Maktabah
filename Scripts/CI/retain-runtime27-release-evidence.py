@@ -163,9 +163,34 @@ def create_draft(api, context, tag, transport):
 
 def observe(api, environment):
     run_id = environment.get('GITHUB_RUN_ID', '')
-    require(re.fullmatch('[1-9][0-9]*', run_id), 'Missing actual R27 run')
+    attempt = environment.get('GITHUB_RUN_ATTEMPT', '')
+    require(re.fullmatch('[1-9][0-9]*', run_id) and re.fullmatch('[1-9][0-9]*', attempt),
+            'Missing actual R27 run/attempt')
     endpoint = 'repos/' + REPOSITORY + '/actions/runs/' + run_id
-    return api.request(endpoint), api.paged(endpoint + '/jobs')
+    run = api.request(endpoint)
+    require(run.get('id') == int(run_id) and run.get('run_attempt') == int(attempt),
+            'Authenticated current run/attempt changed')
+    # Actions jobs use a wrapped object, unlike the release/assets list endpoints.
+    rows, seen, page, total = [], set(), 1, None
+    while True:
+        value = api.request(endpoint + '/attempts/' + attempt + '/jobs?per_page=100&page=' + str(page))
+        require(isinstance(value, dict) and type(value.get('total_count')) is int and value['total_count'] >= 0
+                and isinstance(value.get('jobs'), list) and len(value['jobs']) <= 100,
+                'Actions jobs response must contain its actual total_count and jobs list')
+        require(total is None or value['total_count'] == total, 'Actions job count changed during pagination')
+        total = value['total_count']
+        for job in value['jobs']:
+            require(isinstance(job, dict) and type(job.get('id')) is int and job['id'] > 0
+                    and job['id'] not in seen and job.get('run_id') == int(run_id)
+                    and job.get('run_attempt') == int(attempt),
+                    'Actions jobs page repeats or changes the exact run/attempt identity')
+            seen.add(job['id'])
+            rows.append(job)
+        require(len(rows) <= total, 'Actions jobs exceed the declared current-attempt count')
+        if len(rows) == total:
+            return run, rows
+        require(value['jobs'], 'Actions jobs pagination ended before its declared closure')
+        page += 1
 
 
 def retain(root, environment, api, event, transport):

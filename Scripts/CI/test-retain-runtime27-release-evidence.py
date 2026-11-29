@@ -11,6 +11,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 
@@ -33,14 +34,26 @@ class FakeAPI(PRIOR.FakeAPI):
         self.job = job
         self.job_reads = 0
         self.change_job_after_archive = False
+        self.job_rows = None
+        self.jobs_requests = []
+        self.jobs_response_mutation = None
+
+    def request(self, endpoint, method='GET', payload=None):
+        if '/attempts/' in endpoint and '/jobs?' in endpoint:
+            self.jobs_requests.append(endpoint)
+            page = int(parse_qs(urlsplit(endpoint).query)['page'][0])
+            if page == 1:
+                self.job_reads += 1
+            rows = copy.deepcopy(self.job_rows if self.job_rows is not None else [self.job])
+            if self.change_job_after_archive and self.job_reads > 1:
+                rows[0]['id'] += 1
+            value = {'total_count': len(rows), 'jobs': rows[(page - 1) * 100:page * 100]}
+            return self.jobs_response_mutation(value, page) if self.jobs_response_mutation else value
+        return super().request(endpoint, method, payload)
 
     def paged(self, endpoint):
-        if endpoint.endswith('/jobs'):
-            self.job_reads += 1
-            job = copy.deepcopy(self.job)
-            if self.change_job_after_archive and self.job_reads > 1:
-                job['id'] += 1
-            return [job]
+        if '/jobs' in endpoint:
+            raise AssertionError('Actions jobs cannot use the release/assets list parser')
         return super().paged(endpoint)
 
 
@@ -186,6 +199,27 @@ class R27Boundaries(unittest.TestCase):
         self.assertTrue(self.api.upload_names)
         self.assertFalse(any(name.endswith('-INDEX.json') for name in self.api.upload_names))
         self.assertEqual((self.artifacts / 'result.json').read_bytes(), self.failed)
+
+    def test_real_wrapped_jobs_shape_paginates_the_exact_run_attempt(self):
+        self.api.job_rows = [{**self.job, 'id': 1000 + index, 'name': 'other ' + str(index)} for index in range(100)] + [self.job]
+        run, jobs = MOD.observe(self.api, self.environment)
+        self.assertEqual(run, self.run)
+        self.assertEqual(jobs, self.api.job_rows)
+        self.assertEqual(len(self.api.jobs_requests), 2)
+        self.assertTrue(self.api.jobs_requests[0].endswith('/attempts/1/jobs?per_page=100&page=1'))
+        self.assertTrue(self.api.jobs_requests[1].endswith('/attempts/1/jobs?per_page=100&page=2'))
+        self.assertEqual(self.identity(jobs=jobs)['job_id'], 201)
+
+    def test_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused(self):
+        mutations = [lambda value, page: value['jobs'],
+                     lambda value, page: {'total_count': 1},
+                     lambda value, page: {'total_count': 2, 'jobs': [self.job, copy.deepcopy(self.job)]},
+                     lambda value, page: {'total_count': 1, 'jobs': [{**self.job, 'run_attempt': 2}]},
+                     lambda value, page: {'total_count': 2, 'jobs': value['jobs']}]
+        for index, mutation in enumerate(mutations):
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.api.jobs_response_mutation = mutation
+                MOD.observe(self.api, self.environment)
 
 
 if __name__ == '__main__':

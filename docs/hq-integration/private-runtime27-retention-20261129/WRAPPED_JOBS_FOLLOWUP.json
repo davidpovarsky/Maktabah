@@ -1,0 +1,29 @@
+{
+  "schema": "otzaria.private-runtime27-retention-wrapped-jobs-controls/1",
+  "status": "PASS",
+  "executed_at": "2026-11-29T15:12:57.113976+00:00",
+  "exit_code": 0,
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "inputs": {
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "bytes": 16259,
+      "sha256": "78babcaaae198dbbcd0a63ae5eb0f82430facacb24d86f3b30cc3ced9d651d1c"
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "bytes": 13329,
+      "sha256": "f2e39bc20845f437f21eda5f7fa506966b27b1a17a2729c2ed0eff66961acf4b"
+    }
+  },
+  "historical_receipt": "RESULT.json",
+  "historical_source_sha256": "f99577102b8c5228ac1b0c94e4862b9ebf081ddac7cc6656fc3a3e8778799ea4",
+  "correction": "GitHub Actions jobs use {total_count,jobs}, unlike release/assets arrays; request explicit current-attempt pages, validate total/unique ids/run/attempt, keep shared transport unchanged.",
+  "api_reference": "https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt",
+  "log": {
+    "path": "wrapped-jobs-controls.log",
+    "sha256": "e4d01e5d63bcdf377a8b8e43b3474fcc0cba83d8c91f30977fb2a18b5311b86b"
+  },
+  "scope": "Real temporary filesystem/Git plus explicit wrapped GitHub API doubles; no live upload, Apple or native acceptance."
+}
