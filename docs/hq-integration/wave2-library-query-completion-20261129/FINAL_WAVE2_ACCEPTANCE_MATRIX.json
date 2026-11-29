@@ -1,0 +1,523 @@
+{
+  "schema": "otzaria.wave2-final-acceptance-map.v1",
+  "createdAt": "2026-11-29T12:26:30.539358+00:00",
+  "inspectedRootSource": "b394a5811d835e82f904a1e9b2afc5d50f595a79",
+  "nativeStatus": "NOT_RUN",
+  "canonicalRequirementMap": {
+    "path": "docs/hq-integration/wave2-20261127/search/ACCEPTANCE_SELECTOR_MAP.md",
+    "sha256": "aab94060ec545d0f7e9340a7730f3e3d9ca5d4af0998186417ca49b954270abe",
+    "tasks": [
+      "1220939536336523",
+      "1219602719070497",
+      "1219602987688812"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "F01",
+      "requirement": "full paragraph/chapter for נפשי",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "PublishedProductionSearchDataTests/testPublishedV40NafshiFirstPageForIndependentFullContextOracle, then /testPublishedV40NafshiFullParagraphAndChapterMatchEveryOriginalSourceSegment",
+      "boundary": "First case only selects real provider hits and checks SQL. The second requires the independently compiled original service/presentation oracle and every actual native text node. No acceptance before both phases execute."
+    },
+    {
+      "id": "F02",
+      "requirement": "Hebrew/source/translation/both",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "SefariaFullSearchContextAcceptanceTests/testHebrewUIEnglishResultHonorsOriginalSourceTranslationAndBothControls",
+      "boundary": "Actual public Sefaria bilingual response, Hebrew UI, genuine source and selected English edition. Never infer translations for production Otzaria."
+    },
+    {
+      "id": "F03",
+      "requirement": "original Zayit paging",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "PublishedProductionSearchDataTests/testPublishedV40ZayitPages50_100_150RetainSQLIdentity",
+      "boundary": "Actual published artifact and installed v40 SQL, counters50/100/150, source IDs/order/metadata. Existing mini selector GlobalSearchNativeAcceptanceTests/testZayitThreeNativePagesRetainCanonicalIdentityAndOriginalMetadata remains a distinct mini regression."
+    },
+    {
+      "id": "F04",
+      "requirement": "three editions, third on later page",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "SefariaFullSearchContextAcceptanceTests/testThreeActualSefariaEditionsAcrossTwoPagesKeepDistinctCompleteBodies",
+      "boundary": "Real soul/Psalms canonical pages100+100, Psalms35:17 editions at offsets98/99/100, one canonical card and all28 complete translated segments. API captures and24 component controls are not this UI pass. Selected-edition Reader persistence is not claimed."
+    },
+    {
+      "id": "F05",
+      "requirement": "links for selection/whole unit, natural link scales, cancellation/errors",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Reader/Inspector agent. Full-v40 relationship-scale/return test and actual link payload receipts; selected-range and whole-unit semantics must each be verified.",
+      "boundary": "Reader/Inspector agent. Full-v40 relationship-scale/return test and actual link payload receipts; selected-range and whole-unit semantics must each be verified."
+    },
+    {
+      "id": "F06",
+      "requirement": "one expanded card without duplicated content",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Reader/Inspector agent. Requires actual complete content/expansion evidence, not merely a nonempty title.",
+      "boundary": "Reader/Inspector agent. Requires actual complete content/expansion evidence, not merely a nonempty title."
+    },
+    {
+      "id": "F07",
+      "requirement": "notes/SQLite repeated cycles",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Wave3 UI/groups agent. Original note UI and30-cycle statement/reset coverage remain separate.",
+      "boundary": "Wave3 UI/groups agent. Original note UI and30-cycle statement/reset coverage remain separate."
+    },
+    {
+      "id": "F08",
+      "requirement": "exact Reader Open/focus",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Reader agent's FullV40ReaderModeAcceptanceTests/testOriginalSearchOpensLineParagraphAndChapterAtExactSourceFocus; existing GlobalSearchNativeAcceptanceTests/testZayitCanonicalRowOpensOriginalReaderAtExactSourceLine and /testZayitNonzeroSourceLineRetainsExactOriginalTextAndHighlight",
+      "boundary": "The original Reader Open path has its own rendering oracle. Search preview text is not interchangeable with Reader raw/rendered text. Existing mini line cases do not accept full-v40 chapter/paragraph Open."
+    },
+    {
+      "id": "F09",
+      "requirement": "same author, two works, multiple chapters",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Reader/Inspector agent. Require actual distinct canonical works/chapters and payload-derived grouping.",
+      "boundary": "Reader/Inspector agent. Require actual distinct canonical works/chapters and payload-derived grouping."
+    },
+    {
+      "id": "F10",
+      "requirement": "commentary versus commentary quotations",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Reader/Inspector agent. Require real classifications, counts and complete linked content.",
+      "boundary": "Reader/Inspector agent. Require real classifications, counts and complete linked content."
+    },
+    {
+      "id": "R01",
+      "requirement": "exact hit identity",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Original stable-ID dispatch plus the actual source ID checks in production and mini Zayit paging/Open selectors above",
+      "boundary": "Do not accept a title/book+line proxy as an exact hit. Source identity must remain bound to the actual provider record through Open; cross-query/stale scope remains subject to original cancellation/routing tests."
+    },
+    {
+      "id": "R02",
+      "requirement": "real SQL line IDs",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Every production page row reads immutable SQL id/bookId/lineIndex; F01 validates every real anchor/segment ID; Reader F08 uses its separate exact destination/focus oracle",
+      "boundary": "No content.id+offset arithmetic, no inferred line IDs from newlines, no fixture arithmetic promoted to full production."
+    },
+    {
+      "id": "R03",
+      "requirement": "cumulative metadata beyond100",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "PublishedProductionSearchDataTests/testPublishedV40OtzariaPagesRetainCumulativeSQLMetadata; existing GlobalSearchNativeAcceptanceTests/testOtzariaNativePagesRetainCanonicalMetadataBeyondOneHundred and /testActualPageFailurePreservesRowsAndRetryAppends",
+      "boundary": "Full-v40100/200 source/page/item agreement is separate from mini error/retry controls. Verify tab return, new query and missing-metadata behavior against their actual receipts."
+    },
+    {
+      "id": "R04",
+      "requirement": "getLinksForLine errors",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Reader/library agent. Empty genuine links and surfaced source failure must be distinguished.",
+      "boundary": "Reader/library agent. Empty genuine links and surfaced source failure must be distinguished."
+    },
+    {
+      "id": "R05",
+      "requirement": "generations/cancellation and selected scope",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "GlobalSearchNativeAcceptanceTests/testHeldSearchCanBeCancelledWithQueryVisible; /testModeEditRequiresExplicitRerun; /testOptionsDismissalReturnsToSameQueryWithoutSubmission; /testLocalTitleFilterPreservesInputsAndRestoresOriginalIdentity",
+      "boundary": "Controlled provider hold/cancellation has its own evidence scope. Cross-backend stale Reader transitions are owned by reader/integration; do not infer them from a pure UI visibility check."
+    },
+    {
+      "id": "R06",
+      "requirement": "Hebrew/English, RTL, Dynamic Type, VoiceOver, resizing",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "/testHebrewHeaderUsesActualRTLGeometry; /testEnglishHeaderUsesActualLTRGeometry; /testHeaderAndHistoryNativeAccessibilityAudit; new source-qualified F01/F02/F04 viewport assertions",
+      "boundary": "The audit remains unfiltered. Native116 had a real audit failure and one Apple AX process crash; source fixes are hypotheses until exact native rerun. Sefaria TOC localization is reader-owned. Orientation changes prove actual viewport resizing, not Stage Manager."
+    },
+    {
+      "id": "R07",
+      "requirement": "safe presentation, Nikud and offsets",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Actual production presentation helper in source oracle; /testZayitNonzeroSourceLineRetainsExactOriginalTextAndHighlight; Reader F08 and Reader annotation/highlight cases",
+      "boundary": "Complete preview text and canonical IDs are checked independently from Reader UTF16 range/focus/highlight and unsafe-HTML sanitization controls. Do not conflate these gates."
+    },
+    {
+      "id": "R08",
+      "requirement": "data/index profiles, cold offline reopening and distribution",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "PublishedProductionSearchDataTests/testPublishedV40PackagesInstallThroughOriginalSearchDataAndColdReopen plus both production page cases; existing SearchDataNativeAcceptanceTests mini recovery cases",
+      "boundary": "Published UI installation/cold readiness/local queries are distinct. Per-process real network denial and physical offline still require their own negative public-request proof; no icon or fixture-error control supplies it. Library/IPA packaging checks are owned by root/library."
+    },
+    {
+      "id": "LIBRARY_V40",
+      "requirement": "Original frozen full v40 cancel/resume/install/integrity/cleanup/cold restore",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Scripts/CI/library-v40-focused-native.py --expected-sha <qualified-final-head>",
+      "boundary": "Reuse exact official identity: 4,355,063,808 bytes; SHA8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01. Existing Oracle quick_check is corpus identity, not installed-app acceptance."
+    },
+    {
+      "id": "BOOKS_UPDATES",
+      "requirement": "Original Settings update/pause/relaunch/resume/recovery/retry with genuine note/favorite/history/group preservation",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "docs/hq-integration/wave2-20261127/library/settings-ui",
+      "boundary": "Run last after original full-v40 observations, then the separate cold R08 test; no alternate installer or user-data removal."
+    },
+    {
+      "id": "FULL_V32",
+      "requirement": "Two unchanged original full-v32 native cases",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "FaithfulProductionReleaseTests/testTwentyOriginalFullV32ReaderOpensAndForcedRelaunch; FaithfulProductionReleaseTests/testOriginalFullV32InspectorRelationshipScalesAndReturn",
+      "boundary": "The additive v40 profile does not replace these."
+    },
+    {
+      "id": "FULL_V40",
+      "requirement": "Additive source-qualified full-v40 reader/Inspector pair",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Scripts/CI/reader-full-v40-ui-observation.py execute",
+      "boundary": "Reuse the already owned originally installed Simulator. Current app/SDK/test images must independently qualify."
+    },
+    {
+      "id": "PERF01",
+      "requirement": "Actual full-corpus cold/warm first visible text/p95/responsiveness in three reader modes",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Scripts/CI/reader-v40-perbook-mode-performance.py execute",
+      "boundary": "9 cells,108 opens,54 cold/warm pairs,216 resource epochs,9 continuous traces. Historical source timings do not establish current UIKit performance."
+    },
+    {
+      "id": "PERF02",
+      "requirement": "Complete natural Inspector100/500/2000 workloads with actual RAM/frame/CPU and linked text",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "FaithfulProductionReleaseTests/testOriginalFullV40InspectorRelationshipScalesAndReturn",
+      "boundary": "An intact natural2006 workload can serve requested2000 only with its true count and exactRequestedCount=false; no slicing."
+    },
+    {
+      "id": "PERF03",
+      "requirement": "Complete original render semantics/UTF16 and native TextKit/render cost",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "FullV40ReaderModeAcceptanceTests and original perbook-mode performance driver",
+      "boundary": "Portable/source/render hashes are distinct from current native UIKit/RSS/frame/CPU/physical acceptance."
+    },
+    {
+      "id": "GROUPS100",
+      "requirement": "100 original UI group transitions on full v40, reader state, RSS and cold restoration",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "Production variant c7330955 plus controller2b00b948; docs/hq-integration/wave2-20261127/EXECUTION_REPORT.md",
+      "boundary": "The existing miniTest10 Groups case does not establish full-v40 acceptance. W3 source and root runtime coordination remain distinct."
+    },
+    {
+      "id": "LIBRARY_PRIVATE_QUERY",
+      "requirement": "inventory.v1.library.query(privateQuery,categoryScope?)",
+      "nativeStatus": "NOT_RUN",
+      "selectorOrOwner": "NativeLibraryQueryPublicationTests; NativeLibraryQueryIntentServiceTests; CanonicalLibraryCategoryTests",
+      "boundary": "Required category scope is implemented and adopted. Four actual Apple stages passed in run46260699051; test-only API fixes and 39-control behavior follow-up are pending."
+    }
+  ],
+  "preservedHistoricalEvidence": {
+    "path": "docs/hq-integration/wave2-20261127/EXECUTION_REPORT.md",
+    "sha256": "2b674789c807796ec3fc4fee31510b7ced18b775ae26cdeaafc70f963b2e60c3",
+    "PASS": "Exact historical component/corpus/Apple results retain their original source and scope. Current native outcome is not inferred.",
+    "FAIL": "Historical Native116 on f2e3fecb is82PASS/34FAIL/0SKIP; not a candidate pass.",
+    "NOT_RUN": "Current original full app/SDK native F01-F10/R01-R08, full-v32, Settings, Groups100 and full-corpus performance remain unexecuted."
+  },
+  "newAdoption": [
+    {
+      "producer": "2d35e79e70cc84a8c64a9a53013dcb76249f8432",
+      "adopted": "67c1c4aeb75491f0ad213242b26875a0dd64a6e5"
+    },
+    {
+      "producer": "84da118e4130081868e2e60f3c4f4803e0dbd4c3",
+      "adopted": "d200024721ec390d8e1657546ce94bce1094e504"
+    },
+    {
+      "testOnlyCorrection": "4af3e570f5b709ec41b0e6e933624327af9cf733",
+      "verificationBranchAdoption": "cf3a84aea"
+    }
+  ],
+  "focusedApple": {
+    "run": 46260699051,
+    "head": "a41efb347c2902047100159703b9be65a081693a",
+    "overall": "FAIL",
+    "Host53IOS": "PASS",
+    "composedParse": "PASS",
+    "PBX": "PASS",
+    "localization": "PASS",
+    "behavior": "NOT_RUN",
+    "behaviorCompile": "FAIL",
+    "reason": "Two test-only route API mismatches, corrected; no product source changed.",
+    "followupSource": "4ba8fabb0131d8b1db2335ef05d2c1efc61c1ee4"
+  },
+  "producerObjectComparisons": [
+    {
+      "producerCommit": "47261ccf6b3ef5005941f03206b0563f7cf79363",
+      "objects": [
+        {
+          "path": "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift",
+          "producerObject": "fcee8ff2785c434ccb8e1ed6ecb67951bdb4fa4d",
+          "currentObject": "fcee8ff2785c434ccb8e1ed6ecb67951bdb4fa4d",
+          "exactCommittedObjectMatch": true
+        }
+      ]
+    },
+    {
+      "producerCommit": "0d0a010c3ee1edda244f9fb37431016d12320234",
+      "objects": [
+        {
+          "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+          "producerObject": "79f659eb3da3b78ad2d67cbc11f52e75213d6336",
+          "currentObject": "79f659eb3da3b78ad2d67cbc11f52e75213d6336",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+          "producerObject": "b1aa0e494e51e17bf3d8039a08b2a95a20e4f2ac",
+          "currentObject": "b1aa0e494e51e17bf3d8039a08b2a95a20e4f2ac",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+          "producerObject": "cb3f9df67e18d0c393089bf2b09bcc5b888589bb",
+          "currentObject": "d8c19519716662f3edc9b06106d96b4ebbf2f785",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "3f062f6c97c12709ae0757fdeb1f7ece86674332",
+      "objects": [
+        {
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+          "producerObject": "d8c19519716662f3edc9b06106d96b4ebbf2f785",
+          "currentObject": "d8c19519716662f3edc9b06106d96b4ebbf2f785",
+          "exactCommittedObjectMatch": true
+        }
+      ]
+    },
+    {
+      "producerCommit": "53769b8d338ef1c3fd24fe73150673dc7544e4a6",
+      "objects": []
+    },
+    {
+      "producerCommit": "0b5b9375d8462020c7c118d5ab3ff650d1cbf417",
+      "objects": [
+        {
+          "path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+          "producerObject": "3ab9809c6042176534aaaffa2515a394aa02d9a4",
+          "currentObject": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "c1ea03786921d683a620e3800c2a9e22cd5bbfcd",
+      "objects": [
+        {
+          "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+          "producerObject": "c8bbd55bf027d0df363436a55c51142055edea84",
+          "currentObject": "c8bbd55bf027d0df363436a55c51142055edea84",
+          "exactCommittedObjectMatch": true
+        }
+      ]
+    },
+    {
+      "producerCommit": "e3af7bc78e4cca198150a6a4205aff1a9bc44a8a",
+      "objects": [
+        {
+          "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+          "producerObject": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+          "currentObject": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+          "producerObject": "f96646f4b645aaa6e9a2312b3347ba80f162272f",
+          "currentObject": "f96646f4b645aaa6e9a2312b3347ba80f162272f",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+          "producerObject": "2e1f2118885db8df17d8aaa95e0c5dde6d690ea8",
+          "currentObject": "2e1f2118885db8df17d8aaa95e0c5dde6d690ea8",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+          "producerObject": "6b39c8f87edaa14c0e813beceec3a46e9bdda0c5",
+          "currentObject": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
+          "exactCommittedObjectMatch": false
+        },
+        {
+          "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+          "producerObject": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+          "currentObject": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "producerObject": "b1ff8f9af6b23667c0f1e91d43b8da29828166db",
+          "currentObject": "40aaee2fd6ba6c7aac66d228f1facb5877ebd2ad",
+          "exactCommittedObjectMatch": false
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "producerObject": "c303ba82bb82c5596a2fa923ed77756551fc4203",
+          "currentObject": "c303ba82bb82c5596a2fa923ed77756551fc4203",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Sefaria/Domain/SefariaModels.swift",
+          "producerObject": "91acd0ee14b93d3ba661d262b267e522b1e44956",
+          "currentObject": "91acd0ee14b93d3ba661d262b267e522b1e44956",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+          "producerObject": "736244c3242b1f483f38b2d606408d45a19bca1f",
+          "currentObject": "736244c3242b1f483f38b2d606408d45a19bca1f",
+          "exactCommittedObjectMatch": true
+        },
+        {
+          "path": "Source/Sefaria/Reading/SefariaHybridStore.swift",
+          "producerObject": "ada50907b254d49f5918691ee7723a2c63505df2",
+          "currentObject": "ada50907b254d49f5918691ee7723a2c63505df2",
+          "exactCommittedObjectMatch": true
+        }
+      ]
+    },
+    {
+      "producerCommit": "8c073dae8345eaf8c84c413019a8eb6141e4c84e",
+      "objects": [
+        {
+          "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+          "producerObject": "1f2289e80e0cca6454c2234c456ece75306b3b6f",
+          "currentObject": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "4449813af3db0cc43d2802c30b9d73ce0459d26d",
+      "objects": [
+        {
+          "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+          "producerObject": "a5066b010668c0981254748145ff564b493cf0b1",
+          "currentObject": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+          "exactCommittedObjectMatch": false
+        },
+        {
+          "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+          "producerObject": "ee178e394f5a441bab72f50eebf1d26686b4529e",
+          "currentObject": "91fbf1eb47136ed87d8309252d025127c6139fa7",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "ace312925b9b8cfe5ae381260995c57b43d305bb",
+      "objects": []
+    },
+    {
+      "producerCommit": "bbc68b0d8125a47f8c195653db77a7f771854837",
+      "objects": [
+        {
+          "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+          "producerObject": "cefdba7518894946196c7678a8f108e9e3bc19ae",
+          "currentObject": "cefdba7518894946196c7678a8f108e9e3bc19ae",
+          "exactCommittedObjectMatch": true
+        }
+      ]
+    },
+    {
+      "producerCommit": "c7330955edc5040dc54afa7af555bfca9e1f7eb9",
+      "objects": [
+        {
+          "path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+          "producerObject": "c4c499f58768d506a70d3ea4014f1c66945458b6",
+          "currentObject": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "2b00b948616f64f7e7ae19c1c1b8b2114bbf2bf7",
+      "objects": []
+    },
+    {
+      "producerCommit": "9d4c6ded641fad00cb9e0ca6fd0b931731e5c3fd",
+      "objects": [
+        {
+          "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+          "producerObject": "db2a45c24bc51b45cc7cdb042a8c96f4b3b41c70",
+          "currentObject": "a12be2b3407f5bffd4b4c55a08f2e325f453be95",
+          "exactCommittedObjectMatch": false
+        },
+        {
+          "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+          "producerObject": "2f7726082b02113fa1c8e3a153fe811e99911916",
+          "currentObject": "87aef6124886477d850d262ba150516cfdc2e6d3",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "9e38d9ac087a6a301299045b8d3114e2c801d81f",
+      "objects": [
+        {
+          "path": "Source/ChavrusaText/Testing/ReaderViewportAcceptanceObserver.swift",
+          "producerObject": "cd819b520e9c7d279855a88d88f3e2a7cc3ca30b",
+          "currentObject": "5106532620bdf04a95fba031adc8fe44732926e1",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "1c1b2a2db869b960e84832acbde9e2d280cd7114",
+      "objects": []
+    },
+    {
+      "producerCommit": "7facfd4b167c2e3c3701dd5d40798ba8e5436844",
+      "objects": [
+        {
+          "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+          "producerObject": "ac548bd9934412fa6e6430519d126e8f8a9d563f",
+          "currentObject": "9e27844113ea1f381255623e021595fe0f8aa53a",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "47d952626444cbbdc30d7889c7d89a4a6969e4e8",
+      "objects": [
+        {
+          "path": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+          "producerObject": "9dd64f3b1d1e304ad56c8a2194ae4236dd89ab21",
+          "currentObject": "6bb26c48cf167d4314f33525d04636d224ec61ce",
+          "exactCommittedObjectMatch": false
+        }
+      ]
+    },
+    {
+      "producerCommit": "f54834b9397b65bc5ee6e78ca3bfa56f8a6bfd93",
+      "objects": [
+        {
+          "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+          "producerObject": "29196701ee6a3aa57623ae0fa46298c65e4c6f52",
+          "currentObject": "d3e08dfcc6a8a666542fff6eac2554fdc695b86d",
+          "exactCommittedObjectMatch": false
+        },
+        {
+          "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+          "producerObject": "91c3f01f876b5e574a10e7fd81b80130215fbacd",
+          "currentObject": "f8f05f312a67ab7e50577ab382bf3c84590c8d53",
+          "exactCommittedObjectMatch": false
+        },
+        {
+          "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift",
+          "producerObject": "7dde3a6c74f0689b1d7d3e3139255625a81d4745",
+          "currentObject": "7dde3a6c74f0689b1d7d3e3139255625a81d4745",
+          "exactCommittedObjectMatch": true
+        }
+      ]
+    }
+  ],
+  "reuseBoundary": "Exact committed object matches support source reuse only. Changed objects require their separate later change/evidence review; rebased/cherry-picked historical producer ancestry is not substituted for actual object comparison.",
+  "executionOwner": "root",
+  "sequence": [
+    "Qualify exact final original app/SDK/test images",
+    "Original frozen v40 install/cancel/resume/restore and retain owned Simulator",
+    "Published packages, full context/editions, reader/Inspector/annotation/group and performance observations",
+    "Explicit offline/cold phases with real denial evidence",
+    "Original Settings update last and independent post-update cold R08",
+    "Unchanged separate full-v32 scenarios, IPA corpus-exclusion and applicable physical-device gates"
+  ]
+}
