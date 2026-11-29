@@ -1543,6 +1543,12 @@
 		060ED93EE3005565B9A6231C /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
 		A9DC01113D997D09D34BE012 /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
 		C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
+		CB5FD069F7728196E33136F0 /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 064B1E7AE1B177B1DF14B29B /* SharedSettingsKit */; };
+		438356378479894A70120D31 /* ITorahSharedAccountAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = 08D11D503BBC4035F6325484 /* ITorahSharedAccountAdapter */; };
+		DF765F4CE24BB41EB4E9B1D2 /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 064B1E7AE1B177B1DF14B29B /* SharedSettingsKit */; };
+		56ED7881D50311C6E8D40211 /* ITorahSharedAccountAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = 08D11D503BBC4035F6325484 /* ITorahSharedAccountAdapter */; };
+		A22553DCFF42B375739A8DB7 /* OtzariaHanlinSharedAccountConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD97F56B2284B0D13E3E343 /* OtzariaHanlinSharedAccountConnection.swift */; };
+		FE4A080D3D49E2ABEAD14C97 /* ITorahSharedAccounts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 7AA2D08271A12A0C4734F69B /* ITorahSharedAccounts.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2445,6 +2451,8 @@
 		74D7C9BFA900120139FAD5E8 /* LibraryStudyAnnotatedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift"; sourceTree = SOURCE_ROOT; };
 		1EDD4B4BE1B8BFF6160CB910 /* LibraryStudyAnnotationActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift"; sourceTree = SOURCE_ROOT; };
 		0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"; sourceTree = SOURCE_ROOT; };
+		4BD97F56B2284B0D13E3E343 /* OtzariaHanlinSharedAccountConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift; sourceTree = SOURCE_ROOT; };
+		7AA2D08271A12A0C4734F69B /* ITorahSharedAccounts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -2504,6 +2512,8 @@
 		F30577472FA46222005732C6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				CB5FD069F7728196E33136F0 /* SharedSettingsKit in Frameworks */,
+				438356378479894A70120D31 /* ITorahSharedAccountAdapter in Frameworks */,
 				9DDFF1C69B69898A4BE82BCA /* HanlinHostContracts in Frameworks */,
 				C329A9364E1D1941A46CACD8 /* HanlinAgentCore in Frameworks */,
 				8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */,
@@ -2532,6 +2542,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DF765F4CE24BB41EB4E9B1D2 /* SharedSettingsKit in Frameworks */,
+				56ED7881D50311C6E8D40211 /* ITorahSharedAccountAdapter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4218,6 +4230,8 @@
 		CF0B63D48A40C4B9D6519A0C /* Native Routing Host */ = {
 			isa = PBXGroup;
 			children = (
+				4BD97F56B2284B0D13E3E343 /* OtzariaHanlinSharedAccountConnection.swift */,
+				7AA2D08271A12A0C4734F69B /* ITorahSharedAccounts.xcstrings */,
 				D32E4455D153D553B8725C5B /* MaktabahNativeIntents.swift */,
 				901E86F1554BCAB407B6A5A6 /* OtzariaHanlinHostAdapter.swift */,
 				6E566DCD8C30AE14FE4CBEBA /* OtzariaHanlinChatOwner.swift */,
@@ -4394,6 +4408,8 @@
 			);
 			name = "Maktabah-iOS";
 			packageProductDependencies = (
+				064B1E7AE1B177B1DF14B29B /* SharedSettingsKit */,
+				08D11D503BBC4035F6325484 /* ITorahSharedAccountAdapter */,
 				F4F6F6D782A07742DDB6DFC4 /* HanlinHostContracts */,
 				97E15224BCE340983B4C2071 /* HanlinAgentCore */,
 				452F1A0D287FDA71D7EABF83 /* HanlinChatCore */,
@@ -4436,6 +4452,10 @@
 				DB44B80150B4C113F2D62723 /* Maktabah-iOSNativeTests */,
 			);
 			name = "Maktabah-iOSNativeTests";
+			packageProductDependencies = (
+				064B1E7AE1B177B1DF14B29B /* SharedSettingsKit */,
+				08D11D503BBC4035F6325484 /* ITorahSharedAccountAdapter */,
+			);
 			productName = "Maktabah-iOSNativeTests";
 			productReference = DA0739AC20CFFFFFB5B5B372 /* Maktabah-iOSNativeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -4491,6 +4511,7 @@
 			mainGroup = 4B32021F2EDAFE85003B95D1;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				9D74EA9BE6086C9A3CEA024D /* Settings-iOS shared accounts */,
 				029CD78E719D2D8F539F1C85 /* Original HanlinAgentSDK */,
 				7E52A289619B444249DD5758 /* Original HanlinPresentationSDK */,
 				8B664D33DF7899B0EDCAB128 /* Original HanlinPlatform */,
@@ -4624,6 +4645,7 @@
 		F305774A2FA46222005732C6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				FE4A080D3D49E2ABEAD14C97 /* ITorahSharedAccounts.xcstrings in Resources */,
 				79DA4EE26773BE98954F6D4E /* AnnotationBackfill.xcstrings in Resources */,
 				8E9E57F25E72945C19008FCD /* OriginalAnnotationEditor.xcstrings in Resources */,
 				1A92E5A3C0E241A340657AD4 /* ThirdPartyNotices in Resources */,
@@ -5468,6 +5490,7 @@
 		F30576E22FA46222005732C6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				A22553DCFF42B375739A8DB7 /* OtzariaHanlinSharedAccountConnection.swift in Sources */,
 				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,
 				2678990995F203102BA125FE /* LibraryStudyAnnotationActions.swift in Sources */,
 				703D29381F15B4BFF5A04051 /* LibraryStudyAnnotatedText.swift in Sources */,
@@ -7207,6 +7230,7 @@
 				version = 1.5.7;
 			};
 		};
+		9D74EA9BE6086C9A3CEA024D /* Settings-iOS shared accounts */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/davidpovarsky/Settings-iOS.git"; requirement = {kind = revision; revision = 43824c32b71f11fa0f4052f57c745a78d3030baa; }; };
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -7277,6 +7301,8 @@
 		61E07D48951CEA128AC5733B /* HanlinChatUI */ = {isa = XCSwiftPackageProductDependency; package = 7E52A289619B444249DD5758; productName = HanlinChatUI; };
 		B8B0F4BF32E70713AE17DB39 /* HanlinPresentationKit */ = {isa = XCSwiftPackageProductDependency; package = 7E52A289619B444249DD5758; productName = HanlinPresentationKit; };
 		D8320A0FB8BA35EB57884C8B /* HanlinRichUI */ = {isa = XCSwiftPackageProductDependency; package = 7E52A289619B444249DD5758; productName = HanlinRichUI; };
+		064B1E7AE1B177B1DF14B29B /* SharedSettingsKit */ = {isa = XCSwiftPackageProductDependency; package = 9D74EA9BE6086C9A3CEA024D; productName = SharedSettingsKit; };
+		08D11D503BBC4035F6325484 /* ITorahSharedAccountAdapter */ = {isa = XCSwiftPackageProductDependency; package = 9D74EA9BE6086C9A3CEA024D; productName = ITorahSharedAccountAdapter; };
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4B3202202EDAFE85003B95D1 /* Project object */;

@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import ITorahSharedAccountAdapter
 import HanlinChatUI
 import HanlinScriptUI
 import HanlinHostContracts
@@ -382,24 +383,49 @@ private struct OtzariaHanlinConnectionView: View {
     @State private var model = ""
     @State private var credential = ""
     @State private var allowCurrentWorkRead = false
+    @State private var usesSharedAccount = false
+    @State private var sharedConnection = OtzariaHanlinSharedAccountConnection()
     var body: some View {
         Form {
             Section(String(localized: "Model connection")) {
-                TextField(String(localized: "Service address"), text: $endpoint)
-                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-service-address")
+                Toggle(OtzariaHanlinSharedAccountConnection.text("Use a shared iTorah account"), isOn: $usesSharedAccount)
+                    .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                    .accessibilityIdentifier("otzaria-hanlin-use-shared-account")
+                if usesSharedAccount {
+                    OtzariaHanlinSharedAccountFields(connection: sharedConnection) {
+                        allowCurrentWorkRead = false
+                    }
+                    .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                } else {
+                    TextField(String(localized: "Service address"), text: $endpoint)
+                        .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-service-address")
+                }
                 TextField(String(localized: "Model"), text: $model)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
                     .accessibilityIdentifier("otzaria-hanlin-model")
-                SecureField(String(localized: "API key"), text: $credential)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-api-key")
+                if !usesSharedAccount {
+                    SecureField(String(localized: "API key"), text: $credential)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-api-key")
+                }
                 Button(String(localized: "Connect")) {
-                    session.configure(endpoint: endpoint, modelID: model, credential: credential,
-                        allowCurrentWorkRead: allowCurrentWorkRead)
+                    if usesSharedAccount {
+                        sharedConnection.connect(modelID: model) { connection in
+                            connection.withAPIKey { key in
+                                session.configure(endpoint: connection.endpoint.absoluteString,
+                                    modelID: connection.modelID, credential: key,
+                                    allowCurrentWorkRead: allowCurrentWorkRead)
+                            }
+                        }
+                    } else {
+                        session.configure(endpoint: endpoint, modelID: model, credential: credential,
+                            allowCurrentWorkRead: allowCurrentWorkRead)
+                    }
                     credential = ""
                 }
-                .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                .disabled(session.isConnecting || session.currentWorkReadScope != nil
+                    || (usesSharedAccount && sharedConnection.selectedAccount == nil))
                 .accessibilityIdentifier("otzaria-hanlin-connect")
             }
             if let scope = session.currentWorkReadOffer, session.currentWorkReadScope == nil {
@@ -425,10 +451,22 @@ private struct OtzariaHanlinConnectionView: View {
             }
             Section {
                 Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Book search is off unless you allow the displayed book. Book selections are not shared."))
-                Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
+                if usesSharedAccount {
+                    Text(OtzariaHanlinSharedAccountConnection.text("This chat uses the selected shared account until it closes. Changes in iTorah Settings apply when you connect again."))
+                } else {
+                    Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
+                }
             }
         }
         .accessibilityIdentifier("otzaria-hanlin-connection-form")
+        .onChange(of: usesSharedAccount) { _, isShared in
+            allowCurrentWorkRead = false
+            if isShared { sharedConnection.refresh() }
+            else { sharedConnection.selectProvider(nil) }
+        }
+        .onChange(of: model) { _, _ in
+            if usesSharedAccount { allowCurrentWorkRead = false }
+        }
         .onAppear {
 #if DEBUG && targetEnvironment(simulator)
             prefillLiveAcceptanceConnectionIfRequested()
