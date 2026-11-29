@@ -1,0 +1,55 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "DDD79FF7-8698-48AD-9949-90C8D91D4EB5",
+        "deviceName" : "Otzaria Original Speech 27.0 5baed21aa74a",
+        "modelName" : "iPad Pro 11-inch (M5)",
+        "osBuildNumber" : "24A434",
+        "osVersion" : "27.0",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "VoiceOverHostProbe · Built with macOS 27.0.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1795957507.987,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+    {
+      "issueType" : "Runtime Warning",
+      "message" : "Update the Info.plist: 1) Support for all orientations will soon be required. 2) Launch screens will soon be required."
+    }
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1795957113.324,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed: caught error: \"Error Domain=AXVoiceOverAutomationErrorDomain Code=3 \"Failed to send moveForward command\" UserInfo={NSLocalizedDescription=Failed to send moveForward command}\"",
+      "targetName" : "VoiceOverHostProbeUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "VoiceOverHostProbeUITests/testAppleVoiceOverEnablesAndProducesSpeech()",
+      "testIdentifierURL" : "test://com.apple.xcode/VoiceOverHostProbe/VoiceOverHostProbeUITests/VoiceOverHostProbeUITests/testAppleVoiceOverEnablesAndProducesSpeech",
+      "testName" : "testAppleVoiceOverEnablesAndProducesSpeech()"
+    }
+  ],
+  "title" : "Test - VoiceOverHostProbe",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

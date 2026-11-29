@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-11-29T13:05:51.799606+00:00",
+  "run_id": 46264697965,
+  "sha": "5baed21aa74ad2deb523b7c81145277afe6bccf4",
+  "status": "completed",
+  "conclusion": "failure",
+  "watch_returncode": 1,
+  "url": "https://github.com/davidpovarsky/Maktabah/actions/runs/46264697965",
+  "scope": "INDEPENDENT_APPLE_FIXTURE_ONLY",
+  "application_native_qualified": false
+}

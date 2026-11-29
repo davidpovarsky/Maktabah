@@ -1,0 +1,81 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 141351946926,
+      "run_id": 46264697965,
+      "workflow_name": "Original Apple VoiceOver on iOS 27.0",
+      "head_branch": "codex/otzaria-original-speech-270-20261129",
+      "run_url": "https://api.github.com/repos/davidpovarsky/Maktabah/actions/runs/46264697965",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTEwysM8AAAAg6TuKrg",
+      "head_sha": "5baed21aa74ad2deb523b7c81145277afe6bccf4",
+      "url": "https://api.github.com/repos/davidpovarsky/Maktabah/actions/jobs/141351946926",
+      "html_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/46264697965/job/141351946926",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-29T12:54:41Z",
+      "started_at": "2026-11-29T12:54:43Z",
+      "completed_at": "2026-11-29T13:05:43Z",
+      "name": "original-speech-fixture",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-29T12:54:43Z",
+          "completed_at": "2026-11-29T12:54:44Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-29T12:54:44Z",
+          "completed_at": "2026-11-29T12:54:48Z"
+        },
+        {
+          "name": "Run unchanged original speech assertion on exact iOS 27.0",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3,
+          "started_at": "2026-11-29T12:54:48Z",
+          "completed_at": "2026-11-29T13:05:33Z"
+        },
+        {
+          "name": "Retain actual Apple result and diagnostic logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-29T13:05:34Z",
+          "completed_at": "2026-11-29T13:05:38Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-29T13:05:38Z",
+          "completed_at": "2026-11-29T13:05:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-29T13:05:38Z",
+          "completed_at": "2026-11-29T13:05:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/davidpovarsky/Maktabah/check-runs/141351946926",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": 1000027492,
+      "runner_name": "GitHub Actions 1000027492",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

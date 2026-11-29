@@ -1,0 +1,38 @@
+{
+  "source": "AUTHENTICATED_GITHUB_API_AND_HASH_VERIFIED_ACTIONS_ARTIFACT",
+  "run_id": 46264697965,
+  "artifact_id": 15312196475,
+  "artifact_sha256": "af731d13410b02a9349a629ffb4abfdb6c0a542f4ec27709edcb485b38ba30a1",
+  "files": [
+    {
+      "path": "RESULT.json",
+      "bytes": 24672,
+      "sha256": "3fdbe19cca1019f068de6815389d0f94625f63cf229ce6e4d99e866a464e907c"
+    },
+    {
+      "path": "apple-summary.json",
+      "bytes": 1884,
+      "sha256": "eb5f33dbd85043b7c0df0a00c986d0da5378df9e3acebf20f16abf82e1e867a3"
+    },
+    {
+      "path": "run.json",
+      "bytes": 14321,
+      "sha256": "1557cf90a119982c020758359f7feb81cffe65e8b9e159e3e0db4fd208d40810"
+    },
+    {
+      "path": "jobs.json",
+      "bytes": 2867,
+      "sha256": "24c9bf9d2f33b8f628a03b822def4e967ecb68ade972c412ebde885eed90f0ee"
+    },
+    {
+      "path": "artifacts.json",
+      "bytes": 980,
+      "sha256": "aa5d1fad3c05ca1db2cc5a36fdd302e5afdabd059991cb9997d9bae7844f1f96"
+    },
+    {
+      "path": "WATCH_RESULT.json",
+      "bytes": 388,
+      "sha256": "06c1a0198f80cf70ba0a20e6ff3e593f8026d9c2a5d65f4e44ae23bd1a764d12"
+    }
+  ]
+}
