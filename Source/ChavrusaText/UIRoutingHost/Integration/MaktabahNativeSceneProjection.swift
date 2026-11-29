@@ -11,7 +11,7 @@ import ChavrusaUIRoutingHost
 /// target. It neither saves reader state nor resolves a requested locator.
 @MainActor
 struct MaktabahNativeSceneProjection {
-    enum Surface { case library, tableOfContents, reader, emptyReader, history, search, searchResults, annotations, annotationEditor, settings, inspector, noteDraft, workspaceProfiles, workspaceOverview, sefariaEmbedded, savedResults }
+    enum Surface { case library, tableOfContents, reader, emptyReader, history, search, searchResults, annotations, annotationEditor, bookInformation, settings, inspector, noteDraft, workspaceProfiles, workspaceOverview, sefariaEmbedded, savedResults }
     let manager: iOSNavigationManager
     let selectedTab: iOSTab
     let columnVisibility: NavigationSplitViewVisibility
@@ -43,6 +43,7 @@ struct MaktabahNativeSceneProjection {
         let sidebarVisible: Bool? = columnVisibility == .all || columnVisibility == .doubleColumn ? true : columnVisibility == .detailOnly ? false : nil
         let originalSheet: UIDestinationID?
         if settingsPresented { originalSheet = id("native.settings") }
+        else if manager.selectedBookForInfo != nil { originalSheet = MaktabahNativeBookInfoPresentation.destination }
         else if workspacePresentation?.presentationFacets(for: .profiles).requested == true {
             originalSheet = MaktabahNativeWorkspacePresentationBinding.Parent.profiles.destination
         } else if workspacePresentation?.presentationFacets(for: .overview).requested == true {
@@ -69,6 +70,10 @@ struct MaktabahNativeSceneProjection {
                  phoneTOCPresentation: MaktabahNativePhoneTOCPresentationBinding? = nil,
                  sefariaSurface: MaktabahNativeSefariaSurfaceBinding? = nil,
                  historyRecord: MaktabahNativeHistoryRecordBinding? = nil,
+                 bookInformation: MaktabahNativeBookInfoPresentation? = nil,
+                 bookInformationRequestID: UUID? = nil,
+                 librarySelection: MaktabahNativeLibrarySelectionBinding? = nil,
+                 libraryRequestID: UUID? = nil,
                  inspectorSelection: MaktabahNativeInspectorSelection? = nil,
                  inspectorRequestID: UUID? = nil,
                  annotationSelection: MaktabahNativeAnnotationSelectionBinding? = nil,
@@ -82,6 +87,13 @@ struct MaktabahNativeSceneProjection {
         let state = UIStateSpec(workspaceID: stable(workspace?.selection?.groupID),
             profileID: stable(workspace?.selection?.profileID), selectedItemID: nil)
         switch surface {
+        case .bookInformation:
+            guard !settingsPresented, let original = bookInformation, let requestID = bookInformationRequestID,
+                  original.hasVisibleSurface(requestID: requestID),
+                  let selected = original.observedItem(requestID: requestID) else { return nil }
+            return .init(destination: MaktabahNativeBookInfoPresentation.destination,
+                presentation: .init(kind: .sheet), content: nil,
+                state: .init(workspaceID: state.workspaceID, profileID: state.profileID, selectedItemID: selected), focus: nil)
         case .annotationEditor:
             if let original = annotationOpening {
                 guard !settingsPresented, selectedTab.canonical == .annotations, manager.currentMode == .annotations,
@@ -187,6 +199,14 @@ struct MaktabahNativeSceneProjection {
                 // Original compact Library is a NavigationStack root; its
                 // pushed Reader must be gone before this surface can be visible.
                 guard surface == .library, !MaktabahApp.isIpad, manager.selectedBook == nil else { return nil }
+            }
+            if surface == .library, let original = librarySelection {
+                guard let requestID = libraryRequestID, original.hasVisibleSurface(requestID: requestID),
+                      let selected = original.observedItem(requestID: requestID) else { return nil }
+                return .init(destination: MaktabahNativeLibrarySelectionBinding.destination,
+                    presentation: .init(kind: .currentTab), content: nil,
+                    state: .init(workspaceID: state.workspaceID, profileID: state.profileID,
+                                 selectedItemID: selected), focus: nil)
             }
             let destination = surface == .library ? "native.library" : "native.reader.toc"
             // Public v2 already defines currentTab roots. No new wire format,

@@ -18,6 +18,7 @@ struct iOSTOCView: View {
     let onSelect: (Int, String) -> Void
 
     @State private var searchText = ""
+    @State private var nativeQueryField = MaktabahNativeTOCQueryOriginalField()
     @State private var expandedPaths: Set<ObjectIdentifier> = []
     @State private var selectionScrollTask: Task<Void, Never>?
     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
@@ -176,7 +177,19 @@ struct iOSTOCView: View {
                             cancelPendingSelectionScroll: cancelPendingSelectionScroll))
                         .accessibilityIdentifier("toc-content-list")
                         .background { MaktabahNativeTOCComponentMarker(anchor: .contents, model: tocViewModel) }
-                        .modifier(ReaderSidebarContentsSearch(text: userSearchText))
+                        .background {
+                            if let binding = nativeRoutingSession?.tocQueryFocusBinding {
+                                MaktabahNativeTOCQueryField(original: nativeQueryField,
+                                    binding: binding, model: tocViewModel,
+                                    usesSharedSearch: sidebarUsesSharedSearch,
+                                    readQuery: { searchText })
+                            }
+                        }
+                        .modifier(ReaderSidebarContentsSearch(text: userSearchText,
+                            nativeQuery: nativeRoutingSession?.tocQueryFocusBinding.map {
+                                MaktabahNativeTOCQueryCopy(context: nativeQueryField,
+                                    binding: $0, model: tocViewModel)
+                            }))
                         .navigationBarTitleDisplayMode(.inline)
                         .modifier(ReaderContentsNavigationTitle(bookTitle: bookTitle))
                         .toolbar {
@@ -214,7 +227,10 @@ struct iOSTOCView: View {
                         .onAppear {
                             scrollSelected(proxy: proxy)
                         }
-                        .onDisappear { cancelPendingSelectionScroll() }
+                        .onDisappear {
+                            nativeQueryField.originalViewWillDisappear()
+                            cancelPendingSelectionScroll()
+                        }
                         .onChange(of: tocViewModel.tocRanges.count) { _, _ in
                             scrollSelected(proxy: proxy)
                         }
@@ -233,6 +249,8 @@ struct iOSTOCView: View {
     /// renderer uses the raw expansion binding for its one authorized reveal.
     private var userSearchText: Binding<String> {
         Binding(get: { searchText }, set: { value in
+            nativeQueryField.originalQueryWillChange(value)
+            defer { nativeQueryField.originalQueryDidChange(searchText) }
             guard value != searchText else { return }
             userTOCStateWillChange()
             searchText = value

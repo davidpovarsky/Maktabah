@@ -66,6 +66,7 @@ final class MaktabahNativePhoneTOCPresentationBinding {
     @ObservationIgnored private var activeSource: Source?
     @ObservationIgnored private var presentedSource: Source?
     @ObservationIgnored private var pending: Pending?
+    @ObservationIgnored private var originalParentPublicationRead: OriginalParentPublicationRead?
     @ObservationIgnored private var changed: @MainActor () -> Void = {}
     @ObservationIgnored private var invalidated: @MainActor () -> Void = {}
 
@@ -299,6 +300,199 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         }
     }
 
+    /// Read-only proof of the exact ORIGINAL pending parent before its effect.
+    /// The query owner may borrow this proof only inside its one consumed
+    /// first-parent-validator scope. This does not call that validator, admit
+    /// presentation, publish state, or grant navigation permission.
+    func captureOriginalParentPreEffectReadiness(
+        requestID: UUID
+    ) throws -> @MainActor () throws -> Void {
+        guard let value = pending, let source = activeSource,
+              value.source === source, source.requestID == requestID,
+              source.valid, source.phase == .retained,
+              !value.applied, !value.rendering, !value.rendered else {
+            throw UIRouteError(.staleState, "native_phone_toc_parent_readiness_unavailable")
+        }
+        let validateRetained: @MainActor () throws -> Void = { [weak self, weak value, weak source] in
+            guard let self, let value, let source,
+                  self.pending === value, self.activeSource === source,
+                  value.source === source, source.requestID == requestID,
+                  source.valid, source.phase == .retained,
+                  !value.applied, !value.rendering, !value.rendered else {
+                throw UIRouteError(.staleState, "native_phone_toc_parent_readiness_changed")
+            }
+            try self.validate(source)
+            guard self.pending === value, self.activeSource === source,
+                  value.source === source, source.requestID == requestID,
+                  source.valid, source.phase == .retained,
+                  !value.applied, !value.rendering, !value.rendered else {
+                throw UIRouteError(.staleState, "native_phone_toc_parent_readiness_changed")
+            }
+        }
+        try validateRetained()
+        return validateRetained
+    }
+
+
+    /// Read-only access to the SAME Pending/Source during the one actual
+    /// presentReader invocation. Normal validate(Source) remains unchanged.
+    /// There is no readiness, render, apply, grant or deadline API here.
+    @MainActor
+    final class OriginalParentPublicationRead {
+        private enum Phase: Equatable { case capturing, prepared, invoking, closed, retired }
+        private var phase: Phase = .capturing
+        private var checking = false
+        private var bookReturned = false
+        private let retained: @MainActor (OriginalParentPublicationRead) throws -> Void
+        private let invoking: @MainActor (OriginalParentPublicationRead) throws -> Void
+        private let data: @MainActor () throws -> Void
+        private let beforeBook: @MainActor () throws -> Void
+        private let afterBook: @MainActor () throws -> Void
+        private let invalidateSource: @MainActor () -> Void
+
+        fileprivate init(retained: @escaping @MainActor (OriginalParentPublicationRead) throws -> Void,
+                         invoking: @escaping @MainActor (OriginalParentPublicationRead) throws -> Void,
+                         data: @escaping @MainActor () throws -> Void,
+                         beforeBook: @escaping @MainActor () throws -> Void,
+                         afterBook: @escaping @MainActor () throws -> Void,
+                         invalidateSource: @escaping @MainActor () -> Void) {
+            self.retained = retained; self.invoking = invoking; self.data = data
+            self.beforeBook = beforeBook; self.afterBook = afterBook
+            self.invalidateSource = invalidateSource
+        }
+        private func changed() -> UIRouteError {
+            UIRouteError(.staleState, "native_phone_toc_original_publication_read_changed")
+        }
+        fileprivate func prepare() throws {
+            guard phase == .capturing, !checking else { retire(); throw changed() }
+            checking = true
+            defer { checking = false }
+            do {
+                try retained(self)
+                try data(); try retained(self)
+                try beforeBook(); try retained(self)
+                guard phase == .capturing else { throw changed() }
+                phase = .prepared
+            } catch { retire(); throw error }
+        }
+        func requireOriginalInvocation() throws {
+            guard phase == .invoking else { retire(); throw changed() }
+            do { try invoking(self) }
+            catch { retire(); throw error }
+            guard phase == .invoking else { retire(); throw changed() }
+        }
+        func validate() throws {
+            guard !checking else { retire(); throw changed() }
+            checking = true
+            defer { checking = false }
+            do {
+                try requireOriginalInvocation()
+                try data(); try requireOriginalInvocation()
+                if bookReturned { try afterBook() } else { try beforeBook() }
+                try requireOriginalInvocation()
+            } catch { retire(); throw error }
+        }
+        /// Called only after the existing conditional selectedBook statement
+        /// returns in the same fixed SceneBindings call. It supplies no setter.
+        func originalBookStatementReturned() throws {
+            guard !checking, !bookReturned else { retire(); throw changed() }
+            checking = true
+            defer { checking = false }
+            do {
+                try requireOriginalInvocation()
+                // Consume before the original callback-bearing book getter.
+                bookReturned = true
+                try afterBook(); try requireOriginalInvocation()
+            } catch { retire(); throw error }
+        }
+        fileprivate func withOriginalInvocation(_ original: @MainActor () throws -> Void) throws {
+            guard phase == .prepared, !checking else { retire(); throw changed() }
+            phase = .invoking // consumed BEFORE the original callback
+            do {
+                try validate()
+                try original()
+                try requireOriginalInvocation()
+                guard bookReturned else { throw changed() }
+                try validate()
+                phase = .closed
+            } catch { retire(); throw error }
+        }
+        func retire() {
+            guard phase != .retired else { return }
+            phase = .retired
+            invalidateSource() // fixed metadata only; no observer/renderer
+        }
+    }
+
+    /// Must be captured once after begin, before canonical apply. Reservation
+    /// precedes all original Source validators, so caught reentry poisons it.
+    func captureOriginalParentPublicationRead(requestID: UUID) throws -> OriginalParentPublicationRead {
+        if let existing = originalParentPublicationRead {
+            existing.retire()
+            throw UIRouteError(.staleState, "native_phone_toc_publication_read_reentered")
+        }
+        guard let value = pending, let source = activeSource,
+              value.source === source, source.requestID == requestID,
+              source.valid, source.phase == .retained,
+              !value.applied, !value.rendering, !value.rendered else {
+            throw UIRouteError(.staleState, "native_phone_toc_publication_read_unavailable")
+        }
+        let result = OriginalParentPublicationRead(
+            retained: { [weak self, weak value, weak source] proof in
+                guard let self, let value, let source, self.originalParentPublicationRead === proof,
+                      self.pending === value, self.activeSource === source, value.source === source,
+                      source.requestID == requestID, source.valid, source.phase == .retained,
+                      !value.applied, !value.rendering, !value.rendered else {
+                    throw UIRouteError(.staleState, "native_phone_toc_publication_read_source_changed")
+                }
+            }, invoking: { [weak self, weak value, weak source] proof in
+                guard let self, let value, let source, self.originalParentPublicationRead === proof,
+                      self.pending === value, self.activeSource === source, value.source === source,
+                      source.requestID == requestID, source.valid, source.phase == .applying,
+                      !value.applied, !value.rendering, !value.rendered else {
+                    throw UIRouteError(.staleState, "native_phone_toc_publication_call_changed")
+                }
+            }, data: { [weak source] in
+                guard let source, source.valid else {
+                    throw UIRouteError(.staleState, "native_phone_toc_publication_source_released")
+                }
+                try source.validateData()
+                guard source.valid else {
+                    throw UIRouteError(.staleState, "native_phone_toc_publication_source_retired")
+                }
+            }, beforeBook: { [weak self, weak source] in
+                guard let self, let source else {
+                    throw UIRouteError(.staleState, "native_phone_toc_publication_source_released")
+                }
+                try source.bookTransition.validateBefore(self.manager)
+            }, afterBook: { [weak self, weak source] in
+                guard let self, let source else {
+                    throw UIRouteError(.staleState, "native_phone_toc_publication_source_released")
+                }
+                try source.bookTransition.validateAfter(self.manager)
+            }, invalidateSource: { [weak source] in source?.valid = false })
+        originalParentPublicationRead = result
+        do {
+            try validate(source)
+            try result.prepare()
+            return result
+        } catch {
+            result.retire()
+            throw error
+        }
+    }
+
+    private func withOriginalParentPublicationRead(_ value: Pending,
+        _ original: @MainActor () throws -> Void) throws {
+        guard let proof = originalParentPublicationRead else { try original(); return }
+        guard pending === value, activeSource === value.source else {
+            proof.retire()
+            throw UIRouteError(.staleState, "native_phone_toc_publication_pending_changed")
+        }
+        defer { if originalParentPublicationRead === proof { originalParentPublicationRead = nil } }
+        try proof.withOriginalInvocation(original)
+    }
+
     func retainedReader() throws -> ReaderViewModel {
         guard let source = activeSource else {
             throw UIRouteError(.staleState, "native_phone_toc_parent_not_retained")
@@ -339,7 +533,9 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         value.source.phase = .applying
         do {
             // The shared ORIGINAL binding has the exact declared +0/+1 rule.
-            try presentReader(value.source.tab)
+            try withOriginalParentPublicationRead(value) {
+                try presentReader(value.source.tab)
+            }
             guard pending === value, value.source.valid else {
                 throw UIRouteError(.staleState, "native_phone_toc_apply_reentered")
             }
@@ -445,6 +641,7 @@ final class MaktabahNativePhoneTOCPresentationBinding {
 
     func finish(requestID: UUID, completed: Bool) {
         guard let value = pending, value.source.requestID == requestID else { return }
+        originalParentPublicationRead?.retire(); originalParentPublicationRead = nil
         pending = nil
         if completed, value.applied, value.rendered {
             do {
@@ -467,6 +664,7 @@ final class MaktabahNativePhoneTOCPresentationBinding {
     }
 
     func retire() {
+        originalParentPublicationRead?.retire(); originalParentPublicationRead = nil
         let wasPending = pending != nil
         activeSource?.valid = false; presentedSource?.valid = false
         activeSource = nil; presentedSource = nil; pending = nil

@@ -12,8 +12,16 @@ enum ChavrusaTextReaderUI {
 @MainActor @Observable
 final class ReaderSidebarPageCoordinator {
     enum Page: Int, CaseIterable, Identifiable { case library, contents; var id: Int { rawValue } }
-    var page: Page = .library
-    var contentsQuery = ""
+    @ObservationIgnored let nativeTOCPagePublication = MaktabahNativeTOCQueryPublication()
+    @ObservationIgnored let nativeTOCQueryPublication = MaktabahNativeTOCQueryPublication()
+    var page: Page = .library {
+        willSet { nativeTOCPagePublication.willPublish(.page(newValue.rawValue)) }
+        didSet { nativeTOCPagePublication.didPublish(.page(page.rawValue)) }
+    }
+    var contentsQuery = "" {
+        willSet { nativeTOCQueryPublication.willPublish(.query(newValue)) }
+        didSet { nativeTOCQueryPublication.didPublish(.query(contentsQuery)) }
+    }
     var requestsLibrary = false
     var overview = ReaderOverviewPresentationState() {
         willSet {

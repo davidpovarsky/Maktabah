@@ -89,7 +89,8 @@ struct MaktabahNativeSceneBindings {
     /// Reveal only the SAME original phone Reader. The source-owned revision
     /// declares exactly zero or one selectedBook assignment; no tab/book opener
     /// or fallback Reader is involved. Its parent proof validates this again.
-    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab) throws {
+    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,
+        tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {
         let matches = manager.openTabs.filter { $0.id == tab.id }
         guard !MaktabahApp.isIpad, !showSettings.wrappedValue, isPresentationReady,
               MaktabahNativeRootDestination.library.isAvailable,
@@ -104,10 +105,18 @@ struct MaktabahNativeSceneBindings {
             throw UIRouteError(.staleState, "native_phone_toc_presentation_exhausted")
         }
         let expectedRevision = assignsBook ? revision + 1 : revision
+        try tocQueryParent?.beginOriginalCall()
+        defer { tocQueryParent?.closeUnfinishedOriginalCall() }
+        try tocQueryParent?.willCall(.phoneSelection)
         selectedTab.wrappedValue = .viewer
+        try tocQueryParent?.didCall(.phoneSelection)
         // selectedBook.didSet captures the ORIGINAL currentMode synchronously.
+        try tocQueryParent?.willCall(.phoneMode)
         manager.switchToMode(.viewer)
+        try tocQueryParent?.didCall(.phoneMode)
+        try tocQueryParent?.willCall(.phoneBook)
         if assignsBook { manager.selectedBook = tab.book }
+        try tocQueryParent?.didCall(.phoneBook)
         let after = manager.openTabs.filter { $0.id == tab.id }
         guard manager.activeTabId == tab.id, after.count == 1, let retained = after.first,
               retained.book === tab.book, retained.viewModel === tab.viewModel,
@@ -116,6 +125,7 @@ struct MaktabahNativeSceneBindings {
               manager.selectedBookPresentationRevision == expectedRevision else {
             throw UIRouteError(.staleState, "native_phone_toc_reader_transition_changed")
         }
+        try tocQueryParent?.finishOriginalCall()
     }
 
     /// Additive Search entry opens the original parent without dismissing
@@ -135,20 +145,34 @@ struct MaktabahNativeSceneBindings {
         try expected.validateAfter(self, requiresPublishedMode: false)
     }
 
-    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil) throws {
+    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,
+               tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {
         switch command.route.route.destination.rawValue {
         case "native.settings": showSettings.wrappedValue = true
         case "native.library", "native.reader.toc", "native.history", "native.search", "native.annotations":
             guard let root = MaktabahNativeRootDestination(rawValue: command.route.route.destination.rawValue),
                   isRootAvailable(root) else { throw UIRouteError(.notSupported, "native_root_unavailable") }
+            if let tocQueryParent {
+                guard root == .tableOfContents, MaktabahApp.isIpad else {
+                    throw UIRouteError(.staleState, "native_toc_parent_wrong_literal_call")
+                }
+                try tocQueryParent.beginOriginalCall(command)
+            }
+            defer { tocQueryParent?.closeUnfinishedOriginalCall() }
+            try tocQueryParent?.willCall(.padSettings)
             showSettings.wrappedValue = false
+            try tocQueryParent?.didCall(.padSettings)
             if root == .library {
                 sidebar?.showLibrary()
                 columnVisibility.wrappedValue = .all
             } else if root == .tableOfContents {
                 guard let sidebar else { throw UIRouteError(.unavailable, "native_sidebar_unavailable") }
+                try tocQueryParent?.willCall(.padContents)
                 sidebar.showContents()
+                try tocQueryParent?.didCall(.padContents)
+                try tocQueryParent?.willCall(.padColumn)
                 columnVisibility.wrappedValue = .all
+                try tocQueryParent?.didCall(.padColumn)
             }
             // The original phone stacks share this optional navigation item.
             // Pop the presented reader without closing its tab or replacing
@@ -156,7 +180,10 @@ struct MaktabahNativeSceneBindings {
             if !MaktabahApp.isIpad { manager.selectedBook = nil }
             // The original TabView selection observer owns mode publication.
             // Use the same selection transition as an original native tab tap.
+            try tocQueryParent?.willCall(.padSelection)
             selectedTab.wrappedValue = root.tab
+            try tocQueryParent?.didCall(.padSelection)
+            try tocQueryParent?.finishOriginalCall()
         case "native.reader":
             if let reservedTab {
                 guard let content = command.route.route.content, content.presentationMode == .newTab,

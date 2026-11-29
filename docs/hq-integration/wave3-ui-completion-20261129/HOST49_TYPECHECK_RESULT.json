@@ -1,0 +1,361 @@
+{
+  "status": "PASSED_HOST49_TYPECHECK",
+  "returncode": 0,
+  "stop": null,
+  "startedUTC": 1795950047.552261,
+  "seconds": 10.939450979232788,
+  "hostSourceCount": 49,
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-typecheck",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-I",
+    "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator",
+    "-module-cache-path",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/typecheck-1/module-cache",
+    "-module-name",
+    "ChavrusaUIRoutingHost",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationSelectionIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationSelectionIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBindingSourceObservation.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentRevealOwner.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeDestinationIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryReaderIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryReaderIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentOutcome.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeNavigationAuthority.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeObservationDeadline.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeParentSelectionSceneDriver.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativePresentationObserver.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativePublicNavigationURLV2.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderPlanBudget.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRouteInbox.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRouteURL.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSceneDirectory.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSceneIdentity.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSceneNavigationOrchestrator.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSurfaceState.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSurfaceWitness.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/host49/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntents.swift"
+  ],
+  "freeBefore": 2642903040,
+  "minimumFree": 2590167040,
+  "freeAfter": 2590154752,
+  "reusedCoreUIInputs": 103,
+  "reusedModules": [
+    {
+      "path": "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator/OtzariaActionCore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator/OtzariaActionCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 732656,
+      "sha256": "5243c3573c2ef6e821b2024eb9c0940ae1ac64ebd4e2507421f582b9cdc6f6c1"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator/OtzariaActionCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 42200,
+      "sha256": "51ced1a4cb24a7e619edd6c43058097d9092f62ec886bcba6128ce85237a949b"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator/OtzariaUIRouting.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator/OtzariaUIRouting.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 337972,
+      "sha256": "c33f0febdf5ff4b04b3f8ac474cac9c6c86c59d61c3e544e99c7c08e21a0e73a"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-wave3-inspector-host45-completion-apple-package-20261128/apple-sdk-attempt-1/swift-build/out/Products/Debug-iphonesimulator/OtzariaUIRouting.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 26316,
+      "sha256": "ffbc3f71332ca85461503befebe29892ff24abb1a567e7819bffedb7d37ed512"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntentService.swift",
+      "bytes": 7406,
+      "sha256": "c787c10eb0e8daa691cac85aca316a72b5d0f9cfb1d329b1da25490d57ac4f64"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntents.swift",
+      "bytes": 1147,
+      "sha256": "d11e94c3bac2fcf26af5c8b008683d919cf1551c88b074865caf383387168970"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationSelectionIntentService.swift",
+      "bytes": 10885,
+      "sha256": "e94b1c3ef3c87dc4d07030486661fcc33de7e7375e171d64c1c8c45132c93842"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationSelectionIntents.swift",
+      "bytes": 3105,
+      "sha256": "a329141587fea8e0b044c4baf141a17e5e6622e76f2da60e26992476b684e16c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBindingSourceObservation.swift",
+      "bytes": 2396,
+      "sha256": "fe9cc784e80a1bf39e570855245aafb13511d77de7399465c776f8b6f2442d55"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntentService.swift",
+      "bytes": 10282,
+      "sha256": "b04198ddc230f53ec60cac3432f15aae6bb35bb8056864cec28a4899296f3ffe"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+      "bytes": 2610,
+      "sha256": "fcba030b5f352ff91069f3252729f8da98e6c101b99975597636a00ec8f55de9"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentRevealOwner.swift",
+      "bytes": 11780,
+      "sha256": "eacf05d1d8d2ec6599bc2f2b1f88c5478059a7cdc37befbfb6c7a7f32b0f4345"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "bytes": 3125,
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeDestinationIntents.swift",
+      "bytes": 2463,
+      "sha256": "dd101e73718de3bfeb245d33799fb189bcd3a23b242f542dfdcdfb29cd833514"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+      "bytes": 5503,
+      "sha256": "8dbcb1d117e84d977cc7610ad754bfd39c1ca3d1cc1b3cf5f073001a90dc85b5"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryReaderIntentService.swift",
+      "bytes": 11024,
+      "sha256": "bc0baea0d1912c685e2a597641dabda88c1ec50ed9fb08f2504147d3247486c1"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryReaderIntents.swift",
+      "bytes": 3437,
+      "sha256": "c035acc6a5e25d0e23870f32ebf03a218f585568ca9091b67e5e6645db5776a9"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntentService.swift",
+      "bytes": 9821,
+      "sha256": "cea5c452b7168eba3f8a9617b2b7f330dbe044eff80059e49366b298a0ab5a3c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntents.swift",
+      "bytes": 5489,
+      "sha256": "a4203fdc1251a04a23e06cb74511dfafff83be76fbe1fd77a8a40f34aa5a582f"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntentService.swift",
+      "bytes": 13040,
+      "sha256": "60859cb0ea1c603f37152480b63724193e208d2a053d2ad89f5430d74cb982c3"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "bytes": 3155,
+      "sha256": "e587dc210cacabc7b8493f1d605575248c258ac028770b22497dcc80e6968d55"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentOutcome.swift",
+      "bytes": 2853,
+      "sha256": "18857428d6a4c9f89a5a243f362368c504af5837f5efbcc54a1213e8aee7e5c9"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentService.swift",
+      "bytes": 9765,
+      "sha256": "4ca00592735cfa9787e326537a74938b032a7c48482623fc85f2795266881051"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntentService.swift",
+      "bytes": 11825,
+      "sha256": "da597e5eb1b35685e66829c754c36ab592e29693057e6ded42c4645c40c38871"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+      "bytes": 3033,
+      "sha256": "bb67d75f6279c0438d888623aeb5a8133817fce141e70c7a1eabe466928671e1"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeNavigationAuthority.swift",
+      "bytes": 4054,
+      "sha256": "f1b0c55c381a5ad53773656aab337801e6faf2ba9d6c9befdf9f7d5eed5c1bf0"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeObservationDeadline.swift",
+      "bytes": 1041,
+      "sha256": "bce22578534f69f4f24fb4472c54786431b427e09e754443f662b0e78fd95943"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeParentSelectionSceneDriver.swift",
+      "bytes": 1654,
+      "sha256": "684dc99eae7c2bbc510532e3cb43538c4b25813e317efe7d9a47974ab53e580a"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativePresentationObserver.swift",
+      "bytes": 3964,
+      "sha256": "1d90db72e592c646f39e069100bf0c5ec9c848412c2529ee9c0f91b66c8a8022"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativePublicNavigationURLV2.swift",
+      "bytes": 4167,
+      "sha256": "6c6d461253cb3891eef0db63bdf9c09ae12ddde133f2dc2841c5ceab8e39eff5"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntentService.swift",
+      "bytes": 21240,
+      "sha256": "3ff5c2d87135b4707b28d953331a34c0c686cc36a1f6e7a115299f2ead7db8cd"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntents.swift",
+      "bytes": 4983,
+      "sha256": "4da5aa29c60f499593a85ed6eeb5488f421f5b084252f8143d7c452aa9944421"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderPlanBudget.swift",
+      "bytes": 2197,
+      "sha256": "c818a4fb51abacc8906642ab1321c7f82392e5d8e8ba873cc21f652bff4f9503"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntentService.swift",
+      "bytes": 6946,
+      "sha256": "bb8da29ae7af5821ffdedca8fbe8908db9953b0e03a4abe1c7bab4c165d6903a"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntents.swift",
+      "bytes": 2178,
+      "sha256": "9b3360819d500fdd6ecc4dbe8dd426a3819c752f1ea36b73960e5b5a2cd5d8e9"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntentService.swift",
+      "bytes": 17186,
+      "sha256": "09ef279f8be48a2f31bdca1d14c36b2267cbaefd106566ea4e34576e9408b6e7"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntents.swift",
+      "bytes": 4649,
+      "sha256": "7f6fdd1b1ec05f5e3fc84ab48303dd5ee6319e329311df3f44ca481bb2a8e786"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRouteInbox.swift",
+      "bytes": 3625,
+      "sha256": "c131bdbaa59a510b7ffb9127e34889128147dda9a9a33ae2dfd4298d7e2ce95c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRouteURL.swift",
+      "bytes": 3878,
+      "sha256": "d56a7291c8bc664ce3265f6046315f500f04267f24e685f58a8bf266aa91f84f"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntentService.swift",
+      "bytes": 11240,
+      "sha256": "176e6943b57f410fe09d9150dbcbc29f5da2b09dd353f1df71a0fa352579de3e"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntents.swift",
+      "bytes": 5472,
+      "sha256": "e13f939d280885783c507a85e1b73e03f22a585aab9384a1c79dea849da241db"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSceneDirectory.swift",
+      "bytes": 10302,
+      "sha256": "61028bdba52398eb73cd3c6d0bbd3fd1a1f4136506311f89c62da8560e79a8ff"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSceneIdentity.swift",
+      "bytes": 1040,
+      "sha256": "c9920860a61c7edfd13b0412b08abe4849f7012d59a4a1eab89e034d7b3e5125"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSceneNavigationOrchestrator.swift",
+      "bytes": 28101,
+      "sha256": "e2ee77411ff2149d515ffdb10e499728eade5f274f131617fcecc0ef02e49223"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntentService.swift",
+      "bytes": 18082,
+      "sha256": "7ea7700979afcf12d42c0226812f172b630d81eaba8fe49496f82e8ef21a990e"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+      "bytes": 5604,
+      "sha256": "a0caa1b1a89e1c130b764982df7b5d69f7efcb61b03b8f43acb0d81ebddbabcc"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationService.swift",
+      "bytes": 8529,
+      "sha256": "5a785feb7b3ddf76d19024ecbae7faec1c1fbbab10e2e76fa2e1d290635fd48f"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchIntentService.swift",
+      "bytes": 11134,
+      "sha256": "3e3f60ec83edd8f2681fce2e718eaf23d87a43cb945c79e9bf8c956adea794d8"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchIntents.swift",
+      "bytes": 4647,
+      "sha256": "706ef6ef6f0eeaf77e18518f310397a33f9c4a85feac94e19251b2b9cd34e4ca"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSurfaceState.swift",
+      "bytes": 1535,
+      "sha256": "aeef7deb1c948a5344542264e59b099c66bd6c53ab34d687bf415530db118a2e"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSurfaceWitness.swift",
+      "bytes": 7096,
+      "sha256": "fb9e9294ebba79103c2c8996c23a4008c01c5f863821f73ddf6f470799cbd82b"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntentService.swift",
+      "bytes": 7204,
+      "sha256": "8ca52f5ed14e9d8a01217fcc8d0e6f04e582b27e7a12afce9a208bcdd45d1dfa"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntents.swift",
+      "bytes": 4580,
+      "sha256": "cef617ef5bd54f470f6fd2f11b4cfd9827d5905491237dc29cdc8c29c5e7cb0b"
+    }
+  ],
+  "scope": "Actual Apple iOS27 Swift6.4 typecheck of49Host packagefiles against exact reusable Core/UI binaries; not fullapp/native/signing acceptance",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

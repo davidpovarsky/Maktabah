@@ -12,6 +12,7 @@ struct MaktabahNativePublicPresentation {
     let witnessedReader: NativeSurfaceState?
     var searchFieldAvailable: Bool = false
     var readyTableOfContents: Bool = false
+    var readyTableOfContentsQuery: Bool = false
     var readySefariaSurface: Bool = false
     var readySavedResults: Bool = false
     var readyAnnotationEditor: Bool = false
@@ -21,7 +22,9 @@ struct MaktabahNativePublicPresentation {
     /// From the independently witnessed original Reader or Inspector; nil is unknown.
     var witnessedInspectorVisible: Bool? = nil
 
-    func ready(for destination: UIDestinationID) -> Bool {
+    func ready(for destination: UIDestinationID, component: UIDestinationID? = nil) -> Bool {
+        if destination == MaktabahNativeTOCQueryFocusBinding.destination,
+           component == MaktabahNativeTOCQueryFocusBinding.anchor { return readyTableOfContentsQuery }
         switch destination.rawValue {
         case "native.reader.toc": return readyTableOfContents
         case "native.sefariaEmbedded", "native.sefariaEmbedded.library", "native.sefariaEmbedded.topics",
@@ -133,6 +136,9 @@ struct MaktabahNativePublicPresentation {
     private enum Shape { case library, tableOfContents, history, search, annotations, annotationEditor, settings, reader, inspector, workspaceProfiles, workspaceOverview, sefariaEmbedded, savedResults }
     private func shape(destination: UIDestinationID, presentation: PublicNavigationSpecV2.Presentation,
                        component: UIDestinationID?, hasContent: Bool) throws -> Shape {
+        guard destination != MaktabahNativeBookInfoPresentation.destination else {
+            throw UIRouteError(.notSupported, "book_information_requires_original_typed_source")
+        }
         if let component {
             let search = destination.rawValue == "native.search" && presentation == .currentTab
                 && (component.rawValue == "native.search.query" || component == MaktabahNativeSearchEntryBinding.anchor)
@@ -141,7 +147,8 @@ struct MaktabahNativePublicPresentation {
             let library = destination == MaktabahNativeLibraryComponents.destination && presentation == .currentTab
                 && MaktabahNativeLibraryComponents.descriptors.contains { $0.anchor == component }
             let tableOfContents = destination == MaktabahNativeTOCComponents.destination && presentation == .currentTab
-                && MaktabahNativeTOCComponents.descriptors.contains { $0.anchor == component }
+                && (MaktabahNativeTOCComponents.descriptors.contains { $0.anchor == component }
+                    || component == MaktabahNativeTOCQueryFocusBinding.anchor)
             let profiles = destination == MaktabahNativeWorkspacePresentationBinding.Parent.profiles.destination
                 && presentation == .sheet && MaktabahNativeWorkspaceComponents.Profiles.allCases.contains { $0.id == component }
             let overview = destination == MaktabahNativeWorkspacePresentationBinding.Parent.overview.destination
@@ -182,7 +189,7 @@ struct MaktabahNativePublicPresentation {
         guard BackendCoordinator.shared.activeBackendID.rawValue == snapshot.backend.rawValue else { throw ActionPortError.staleState }
         guard intent.backend.map({ $0 == snapshot.backend }) ?? true else { throw ActionPortError.staleState }
         let visible = try presentation()
-        guard visible.ready(for: intent.destination) else { throw UIRouteError(.unavailable, "native_presentation_in_progress") }
+        guard visible.ready(for: intent.destination, component: intent.component) else { throw UIRouteError(.unavailable, "native_presentation_in_progress") }
         try validateParentSource(intent.destination, requestId)
         if let component = intent.component {
             guard visible.componentAvailable(component, in: intent.destination) else {
@@ -311,7 +318,7 @@ struct MaktabahNativePublicPresentation {
         let current = try await currentScene(sceneID: scene.sceneID, context: context, invocation: invocation)
         guard current == scene else { throw ActionPortError.staleState }
         let visible = try presentation()
-        let ready = visible.ready(for: variant.destination)
+        let ready = visible.ready(for: variant.destination, component: variant.component)
             && (variant.component.map { visible.componentAvailable($0, in: variant.destination) } ?? true)
             && (variant.destination.rawValue != "native.reader" || variant.presentation == .newTab || visible.witnessedReader != nil)
             && (variant.destination.rawValue != "native.history" || visible.historyRootAvailable)

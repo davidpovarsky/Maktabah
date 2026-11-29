@@ -1,0 +1,122 @@
+[
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-shared-wiring-proposal-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
+    "sha256": "1130a56e8784b734cb39a85c167795f093fa69c18a3868c25cbc78cc4c8107f2",
+    "bytes": 30655,
+    "base_blob_sha256": "7e752dde2a43cf4625e12149dd9bc7b3fb383f0fdfdb529cd380bfa456f60532",
+    "historical_preimage_equal_to_f615": true
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-shared-wiring-proposal-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+    "sha256": "5b17d8c194a8bed5b1d2caada2430a6ff0b4f970f2ba28144b45fbef98bd9211",
+    "bytes": 40082,
+    "base_blob_sha256": "86dbb61cf7e20eb55c1d6b4c4a3504edbb037a816ebaa2a8be2ab7625ae9c085",
+    "historical_preimage_equal_to_f615": true
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-shared-wiring-proposal-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift",
+    "sha256": "714cf7800ddbd4a6781dea6f4f26bb6a7cc8a867f8a706f122342a2a8a678d6c",
+    "bytes": 33404,
+    "base_blob_sha256": "3be167a7855d74e854765c4ae885eec2f07bf9ba0c22028a795a5007b9a2653d",
+    "historical_preimage_equal_to_f615": true
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-shared-wiring-proposal-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
+    "sha256": "458e1b18d804fbc3d8c2456914e4d1263743b5a523f2c6d470516c1b8a5da59c",
+    "bytes": 53159,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryParentPublication.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-shared-wiring-proposal-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryParentPublication.swift",
+    "sha256": "65a6cc8add70ad8a77fa5e71f8c0a477af12d9410cfee658310b84e8e0f8c683",
+    "bytes": 20906,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryField.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-query-new-source-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryField.swift",
+    "sha256": "0aa2668f3e82c207a1e570ab9533eaa15e020f432fcff09cc76d63579c6e174d",
+    "bytes": 21472,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryPublication.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-query-new-source-20261128/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryPublication.swift",
+    "sha256": "e1022dc5c68bfa434910ed4489a3e8e5f77ffc28550a6a72e91f8d7f3687cb3c",
+    "bytes": 10279,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-query-new-source-20261128/candidate/Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift",
+    "sha256": "6795e6e4a1ce162a8a2d1f028e1fd51dd29081f11fa4fdd6be43b17d1b9c9af6",
+    "bytes": 16936,
+    "base_blob_sha256": "96421e6063403149324d2b2f4309b5ddb2aaaefc25d7cd7612f2a91b50aafcf2",
+    "historical_preimage_equal_to_f615": true
+  },
+  {
+    "path": "Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-query-new-source-20261128/candidate/Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift",
+    "sha256": "f1875068203a324421ddccec2e7046bcdc9200414fe08a46272825a993e4ae54",
+    "bytes": 23256,
+    "base_blob_sha256": "4549047d28085a9c3b3a638bbcffd8eed6b21db779e838a6ad26379cccaef612",
+    "historical_preimage_equal_to_f615": true
+  },
+  {
+    "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+    "source": "/home/ubuntu/otzaria-wave3-toc-query-new-source-20261128/candidate/Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+    "sha256": "8ccca6016a8e1562291792df70aac1cc576d0fd4bc6fb8f40dbfacbde0b141fa",
+    "bytes": 15405,
+    "base_blob_sha256": "44bfa60ac7aa6c59d87fe2f9215461574166dd5e77457ab9f6937366266f45bf",
+    "historical_preimage_equal_to_f615": true
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSetterPublication.swift",
+    "source": "/home/ubuntu/otzaria-wave3-primary-shared-current-composition-plan-20261128/objects/22a645c86a9ace54531f74c8559c4f093a5d2bb60c5ce420b869d26c35f5a71b",
+    "sha256": "22a645c86a9ace54531f74c8559c4f093a5d2bb60c5ce420b869d26c35f5a71b",
+    "bytes": 7213,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoPresentation.swift",
+    "source": "/home/ubuntu/otzaria-wave3-primary-shared-current-composition-plan-20261128/objects/8db58fbed574a3ba7dedaea281856d747caf3dccacbec0795db2ec73a49801d9",
+    "sha256": "8db58fbed574a3ba7dedaea281856d747caf3dccacbec0795db2ec73a49801d9",
+    "bytes": 25744,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSheet.swift",
+    "source": "/home/ubuntu/otzaria-wave3-primary-shared-current-composition-plan-20261128/objects/e813f6bae74b0aff9ef8bc28234a285aab0710513d7b951ca15347ee5a5e9621",
+    "sha256": "e813f6bae74b0aff9ef8bc28234a285aab0710513d7b951ca15347ee5a5e9621",
+    "bytes": 6068,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntentService.swift",
+    "source": "/home/ubuntu/otzaria-wave3-bookinfo-service-controls-20261127/attempt-1/inputs/product/NativeBookInfoIntentService.swift",
+    "sha256": "b04198ddc230f53ec60cac3432f15aae6bb35bb8056864cec28a4899296f3ffe",
+    "bytes": 10282,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+    "source": "/home/ubuntu/otzaria-wave3-host47-apple-package-proposal-20261128/payload/NativeBookInfoIntents.swift",
+    "sha256": "fcba030b5f352ff91069f3252729f8da98e6c101b99975597636a00ec8f55de9",
+    "bytes": 2610,
+    "base_blob_sha256": null,
+    "historical_preimage_equal_to_f615": false
+  }
+]

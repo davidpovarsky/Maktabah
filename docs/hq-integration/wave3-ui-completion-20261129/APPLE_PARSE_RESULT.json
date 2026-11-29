@@ -1,0 +1,154 @@
+{
+  "status": "PASSED_SYNTAX_ONLY",
+  "returncode": 0,
+  "files": 21,
+  "startedUTC": 1795949761.50152,
+  "seconds": 0.07926487922668457,
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-module-name",
+    "Maktabah",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoPresentation.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSetterPublication.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSheet.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryField.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryParentPublication.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryPublication.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntentService.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+    "/Users/m1/builds/otzaria-wave3-ui-completion-20261129/Source/UI/iOS/Views/iOSMainView.swift"
+  ],
+  "archiveSHA256": "7166d69ea6aa1793f96e3cd29ee7cd180905323d1de851db1f32be4631caee03",
+  "inputs": [
+    {
+      "path": "Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift",
+      "bytes": 16936,
+      "sha256": "6795e6e4a1ce162a8a2d1f028e1fd51dd29081f11fa4fdd6be43b17d1b9c9af6"
+    },
+    {
+      "path": "Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift",
+      "bytes": 23256,
+      "sha256": "f1875068203a324421ddccec2e7046bcdc9200414fe08a46272825a993e4ae54"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoPresentation.swift",
+      "bytes": 25744,
+      "sha256": "8db58fbed574a3ba7dedaea281856d747caf3dccacbec0795db2ec73a49801d9"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSetterPublication.swift",
+      "bytes": 7213,
+      "sha256": "22a645c86a9ace54531f74c8559c4f093a5d2bb60c5ce420b869d26c35f5a71b"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSheet.swift",
+      "bytes": 6068,
+      "sha256": "e813f6bae74b0aff9ef8bc28234a285aab0710513d7b951ca15347ee5a5e9621"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift",
+      "bytes": 33404,
+      "sha256": "714cf7800ddbd4a6781dea6f4f26bb6a7cc8a867f8a706f122342a2a8a678d6c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift",
+      "bytes": 24104,
+      "sha256": "53dcba0671253613325b98655b8c4e6940c9dc15b3873196349028f1c7ca67db"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 318403,
+      "sha256": "633fea56b567b91c913292ec3445e19992d26a3cc973732909dd42c36e7a2bdc"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+      "bytes": 40082,
+      "sha256": "5b17d8c194a8bed5b1d2caada2430a6ff0b4f970f2ba28144b45fbef98bd9211"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "bytes": 31618,
+      "sha256": "28a4c94e070bc9fc2cbec31063112e13a9a7af087a5977a3b5f5eecfdf4e8dd3"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 305209,
+      "sha256": "5cec5f7e2fa739b643e6f165124d9109c459c41313b4c51616ed76ea1b479134"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
+      "bytes": 30655,
+      "sha256": "1130a56e8784b734cb39a85c167795f093fa69c18a3868c25cbc78cc4c8107f2"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryField.swift",
+      "bytes": 21472,
+      "sha256": "0aa2668f3e82c207a1e570ab9533eaa15e020f432fcff09cc76d63579c6e174d"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
+      "bytes": 53159,
+      "sha256": "458e1b18d804fbc3d8c2456914e4d1263743b5a523f2c6d470516c1b8a5da59c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryParentPublication.swift",
+      "bytes": 20906,
+      "sha256": "65a6cc8add70ad8a77fa5e71f8c0a477af12d9410cfee658310b84e8e0f8c683"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryPublication.swift",
+      "bytes": 10279,
+      "sha256": "e1022dc5c68bfa434910ed4489a3e8e5f77ffc28550a6a72e91f8d7f3687cb3c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntentService.swift",
+      "bytes": 10282,
+      "sha256": "b04198ddc230f53ec60cac3432f15aae6bb35bb8056864cec28a4899296f3ffe"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+      "bytes": 2610,
+      "sha256": "fcba030b5f352ff91069f3252729f8da98e6c101b99975597636a00ec8f55de9"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "bytes": 15405,
+      "sha256": "8ccca6016a8e1562291792df70aac1cc576d0fd4bc6fb8f40dbfacbde0b141fa"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 55396,
+      "sha256": "ee92effed14aa3dbbb44ef4960b1b7f1facce5e37172571ed0af55da5de9ebfd"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "bytes": 34994,
+      "sha256": "91bfeb4ea4e961c268916cf79ecf197165a19dc98ba0bc6279728feb423d8ae8"
+    }
+  ],
+  "freeBefore": 3361050624,
+  "freeAfter": 3359838208,
+  "stdout": "",
+  "stderr": "",
+  "scope": "Apple compiler syntax parsing of21exactcomposed files; no typecheck,build,native acceptance"
+}

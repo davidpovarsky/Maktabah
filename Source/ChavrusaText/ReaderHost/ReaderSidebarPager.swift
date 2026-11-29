@@ -243,12 +243,15 @@ struct ReaderSidebarSearchSurface: ViewModifier {
 /// fixed for this view's lifetime; changing pages does not replace its content.
 struct ReaderSidebarContentsSearch: ViewModifier {
     @Binding var text: String
+    var nativeQuery: MaktabahNativeTOCQueryCopy? = nil
     @Environment(\.readerSidebarContentsQuery) private var sidebarQuery
 
     func body(content: Content) -> some View {
         if let sidebarQuery {
             content
                 .onChange(of: sidebarQuery.wrappedValue, initial: true) { _, value in
+                    let originalCopy = nativeQuery?.begin(value: value, read: { text })
+                    defer { nativeQuery?.end(originalCopy, actual: text) }
                     if text != value { text = value }
                 }
                 .onChange(of: text) { _, value in

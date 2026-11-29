@@ -1,0 +1,80 @@
+{
+  "status": "EXACT_ADDITIVE_SOURCE_REGISTRATION",
+  "originalSHA256": "be017e8c1009c543abebfd9b0e0e2739e9f237ee6cf4f8da91622333658d086d",
+  "resultSHA256": "e6cb5013dd72a66cf0f0ee77c26328d056df871e7d21bf1b6e7225b1e7ced7a9",
+  "newRows": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSetterPublication.swift",
+      "fileReference": "ED972C734A7BB1D836FBE7E9",
+      "buildFile": "129690578B5EAA8DCE33B9CA",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoPresentation.swift",
+      "fileReference": "B94C3DD88609D16E8852BF82",
+      "buildFile": "51D1B7121EA892EFF4ED1C73",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeBookInfoSheet.swift",
+      "fileReference": "CC46FB02BD8C16C56B441897",
+      "buildFile": "DF7EB11311EE21F9CBADC636",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryPublication.swift",
+      "fileReference": "A3A93163D777F0DD63496A27",
+      "buildFile": "C0C2A9DC9521B4CDFE232779",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
+      "fileReference": "A0506F4556F68278AFB7C636",
+      "buildFile": "331642B90759C442313F0A2D",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryField.swift",
+      "fileReference": "A1A6B4825E48F053C9BCFE5B",
+      "buildFile": "923434C77B7FC2AD152B604C",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryParentPublication.swift",
+      "fileReference": "C9C8A0D3B34F7723BD680503",
+      "buildFile": "A5924E76941C0CF7B5225208",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "fileReference": "7A38D4C8AAF7DD855B1B2D7D",
+      "buildFile": "E18F7E62D562EF4DA96D9AB5",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "fileReference": "474B2D0FD4C1870022588665",
+      "buildFile": "1F444E164631BBB428E025D9",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibrarySelectionBinding.swift",
+      "fileReference": "01965B5DC3B7CB2B97A920AD",
+      "buildFile": "0B6F881D70AB4DEAB101FF4B",
+      "target": "Maktabah-iOS",
+      "sourcesBuildPhase": "F30576E22FA46222005732C6"
+    }
+  ],
+  "addedLines": 40,
+  "inverseExact": true,
+  "unrelatedSettingsLocksAndSourcesUnchanged": true
+}

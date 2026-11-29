@@ -15,18 +15,74 @@ final class MaktabahNativeRootPublicationSource {
     private(set) var selectionRevision: UInt64? = 0
     private(set) var settingsRevision: UInt64? = 0
 
+    // Separate TOC column history; the existing generic root publisher and all
+    // its other consumers retain their original one-way invalidation behavior.
+    let nativeTOCColumnPublication = NativeComponentSourcePublication()
+    private(set) var nativeTOCColumnRevision: UInt64? = 0
+    private(set) var nativeTOCRootWriteDepth: UInt64? = 0
+    private(set) weak var nativeTOCQueryParent: MaktabahNativeTOCQueryParentPublication?
+
+    func attachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) throws {
+        guard nativeTOCRootWriteDepth == 0, nativeTOCQueryParent == nil else {
+            nativeTOCQueryParent?.retire(); original.retire()
+            throw UIRouteError(.staleState, "native_toc_root_publication_busy")
+        }
+        nativeTOCQueryParent = original
+    }
+    func detachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) {
+        guard nativeTOCQueryParent === original else { return }
+        nativeTOCQueryParent = nil
+    }
+    private func beginNativeTOCRootWrite() {
+        guard let depth = nativeTOCRootWriteDepth, depth < .max else {
+            nativeTOCRootWriteDepth = nil; nativeTOCQueryParent?.retire(); return
+        }
+        nativeTOCRootWriteDepth = depth + 1
+        if depth != 0 { nativeTOCQueryParent?.retire() }
+    }
+    private func endNativeTOCRootWrite() {
+        guard let depth = nativeTOCRootWriteDepth, depth > 0 else {
+            nativeTOCRootWriteDepth = nil; nativeTOCQueryParent?.retire(); return
+        }
+        nativeTOCRootWriteDepth = depth - 1
+    }
+
+    func columnVisibilityBinding(_ original: Binding<NavigationSplitViewVisibility>)
+        -> Binding<NavigationSplitViewVisibility> {
+        Binding(get: { original.wrappedValue }, set: { [self] value, transaction in
+            beginNativeTOCRootWrite()
+            defer { endNativeTOCRootWrite() }
+            let parent = nativeTOCQueryParent
+            parent?.originalColumnWillChange(root: self, to: value)
+            nativeTOCColumnPublication.invalidateRetainedSources()
+            nativeTOCColumnRevision = Self.advanced(nativeTOCColumnRevision)
+            original.transaction(transaction).wrappedValue = value
+            parent?.originalColumnDidChange(root: self, actual: original.wrappedValue)
+        })
+    }
+
     func selectionBinding(_ original: Binding<iOSTab>) -> Binding<iOSTab> {
         Binding(get: { original.wrappedValue }, set: { [self] value, transaction in
+            beginNativeTOCRootWrite()
+            defer { endNativeTOCRootWrite() }
+            let parent = nativeTOCQueryParent
+            parent?.originalSelectionWillChange(root: self, to: value)
             nativePublication.invalidateRetainedSources()
             selectionRevision = Self.advanced(selectionRevision)
             original.transaction(transaction).wrappedValue = value
+            parent?.originalSelectionDidChange(root: self, actual: original.wrappedValue)
         })
     }
     func settingsBinding(_ original: Binding<Bool>) -> Binding<Bool> {
         Binding(get: { original.wrappedValue }, set: { [self] value, transaction in
+            beginNativeTOCRootWrite()
+            defer { endNativeTOCRootWrite() }
+            let parent = nativeTOCQueryParent
+            parent?.originalSettingsWillChange(root: self, to: value)
             nativePublication.invalidateRetainedSources()
             settingsRevision = Self.advanced(settingsRevision)
             original.transaction(transaction).wrappedValue = value
+            parent?.originalSettingsDidChange(root: self, actual: original.wrappedValue)
         })
     }
     private static func advanced(_ revision: UInt64?) -> UInt64? {

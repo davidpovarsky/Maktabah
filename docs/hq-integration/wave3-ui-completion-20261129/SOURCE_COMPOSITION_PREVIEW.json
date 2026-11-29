@@ -1,0 +1,44 @@
+[
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "rc": 19,
+    "bytes": 326593,
+    "sha256": "07c2d661e3a697c7a11d26cb4b239d25bfdc9984ff98195e36f1b3dfc0124e85",
+    "conflicts": 19
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift",
+    "rc": 0,
+    "bytes": 24104,
+    "sha256": "53dcba0671253613325b98655b8c4e6940c9dc15b3873196349028f1c7ca67db",
+    "conflicts": 0
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "rc": 1,
+    "bytes": 325471,
+    "sha256": "b475c62acf1637bcd851d483ffe8e37f178c1ac1d5c8fd572b02f8dcbe6a14f0",
+    "conflicts": 1
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+    "rc": 1,
+    "bytes": 32234,
+    "sha256": "77c7a3ff661e64ae750b3dab77d03c24563de252df78a5ed3a70fe8622c9a285",
+    "conflicts": 1
+  },
+  {
+    "path": "Source/UI/iOS/Views/iOSMainView.swift",
+    "rc": 0,
+    "bytes": 34994,
+    "sha256": "91bfeb4ea4e961c268916cf79ecf197165a19dc98ba0bc6279728feb423d8ae8",
+    "conflicts": 0
+  },
+  {
+    "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+    "rc": 0,
+    "bytes": 55396,
+    "sha256": "ee92effed14aa3dbbb44ef4960b1b7f1facce5e37172571ed0af55da5de9ebfd",
+    "conflicts": 0
+  }
+]

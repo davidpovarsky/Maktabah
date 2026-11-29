@@ -1,0 +1,170 @@
+[
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 1,
+    "reason": "Retain distinct Inspector original-owner validation, then distinct TOC and Book branches",
+    "f615_sha256": "ce46aa7a506877daf61a4c663487ea904fec22b018db4e8d265c071fa6bb32fd",
+    "proposal_sha256": "e01fb83225faca0b5486c1a6a4015474f83ef3aaa182e5d403aa9f92b7a93c15",
+    "result_sha256": "bf4124da39913158e26856bf82759ca36ab198234b882eb10fcc85c73b28c594"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 2,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "7afa21aa98f48e876cdb5ddc40fc2aa7ebd8c38dba5b19bcffc388508c74d1e6",
+    "proposal_sha256": "4d720bfc98ca3ac433dd21bf115c3eb6cbc9b5de0e41084a1a10bb19ad60b261",
+    "result_sha256": "4d720bfc98ca3ac433dd21bf115c3eb6cbc9b5de0e41084a1a10bb19ad60b261"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 3,
+    "reason": "Add Library/Book retirement or parent membership while preserving every original term/order",
+    "f615_sha256": "8fb7ecbf514b01d300ffeb92678c0346a6d99c3fe7ca0129fee645f3d2722b02",
+    "proposal_sha256": "c3de34abf3a2e416a20ef711697c2a9e41eb9c32d2491412fdf1178362ed6e4e",
+    "result_sha256": "c3de34abf3a2e416a20ef711697c2a9e41eb9c32d2491412fdf1178362ed6e4e"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 4,
+    "reason": "Add Library/Book retirement or parent membership while preserving every original term/order",
+    "f615_sha256": "c40033ea6e70fd7857b4da1f0944f0da70b776caf617fe860e5ca341f412d7d2",
+    "proposal_sha256": "87a53105e005faaec8ab12fc498ccb317fc3a5d48a921e9c5324b52d17ad2f5f",
+    "result_sha256": "87a53105e005faaec8ab12fc498ccb317fc3a5d48a921e9c5324b52d17ad2f5f"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 5,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "bc992e71791d35a165dede5632d638e140e9c419c4641a7d2f772a805f48937b",
+    "proposal_sha256": "24660fa92f45e9ec6841398aa89cb629b65ed9b2e4d3669cdd02daf32c896f77",
+    "result_sha256": "24660fa92f45e9ec6841398aa89cb629b65ed9b2e4d3669cdd02daf32c896f77"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 6,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "3eb49334823e151edb5df3f756da5dc722ddfad9fc26443742eb66d5d6a5e680",
+    "proposal_sha256": "2b3bcd706de7f2e035dc9fd84476e0fe5ead8448520a9ff79af27db1cf062c74",
+    "result_sha256": "2b3bcd706de7f2e035dc9fd84476e0fe5ead8448520a9ff79af27db1cf062c74"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 7,
+    "reason": "Add Library/Book retirement or parent membership while preserving every original term/order",
+    "f615_sha256": "bdc37731f6506968a2ae818ffe510e41bb24147c73b5c1c8a9e8641be998d08e",
+    "proposal_sha256": "6867513f3fc58e34a7f9e5b1d319de16a5856ee20d28681625d5e195479e1bb2",
+    "result_sha256": "6867513f3fc58e34a7f9e5b1d319de16a5856ee20d28681625d5e195479e1bb2"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 8,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "dbe31928c8a8e3b76a55adb5c8551a8e15ed92667ecf3efd9add10caa3410ef4",
+    "proposal_sha256": "bae106d664cde3889048ce55ed91f304d8e419bf06447432100f672b18c7b190",
+    "result_sha256": "bae106d664cde3889048ce55ed91f304d8e419bf06447432100f672b18c7b190"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 9,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "583a1897fcbe20c1e9d8b96d0525cff660a5529b21370fde3979c86c4ea61ddc",
+    "proposal_sha256": "07f7e15ac4680d97d074daf9a0cb956b06c7a78a12d1b3c94a533a3643e564fe",
+    "result_sha256": "07f7e15ac4680d97d074daf9a0cb956b06c7a78a12d1b3c94a533a3643e564fe"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 10,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "19edccccb7f5b3edf3ab51dcd23c47bbce3b15e9c34758102b0cf32f9b583709",
+    "proposal_sha256": "a5d0d0c934aa63190ae6d71ca6e29bfcee859a90a9330a9e55f72510a8017e99",
+    "result_sha256": "a5d0d0c934aa63190ae6d71ca6e29bfcee859a90a9330a9e55f72510a8017e99"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 11,
+    "reason": "Add Book/Library methods and preserve f615 complete Inspector methods including released-completion validation",
+    "f615_sha256": "8f791a581c85c09ad4c0b372b690bf812e2010940bcd0d6c9ed705620b9f6bcc",
+    "proposal_sha256": "66eefbf71db3b4e1d4555f1fceecfdce8c189143dd7f29c05047590230fe9b7a",
+    "result_sha256": "bbab4bfcc1ecd74f88e86a79b71c3bee89709ab2d15356749d8816bad9c1282f"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 12,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "c10963393f92029822ad5726110a419c74204d54d419621d2bec74daa0ca93a8",
+    "proposal_sha256": "c62d55682142eb12c4c9e7fdc2eae9ea55f9cc9fa30bc56b9da6970232d155de",
+    "result_sha256": "c62d55682142eb12c4c9e7fdc2eae9ea55f9cc9fa30bc56b9da6970232d155de"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 13,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "15b75dd01c847ba6994e5a94b3b8c4c061f9b3f168ae1a1f4fabace22406a8ee",
+    "proposal_sha256": "93b46026e396ec673822ec730a9c5cb2f1ef93c8c58b418c67b49197230cfcfd",
+    "result_sha256": "93b46026e396ec673822ec730a9c5cb2f1ef93c8c58b418c67b49197230cfcfd"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 14,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "b0ac989d2920a4bde27d20f40d8cbaf474718d58803277616c3d79dcaace1a7d",
+    "proposal_sha256": "556cb0bf8d2252b1aa0e8383f99fe6363de0399089a6ee6edf9776a4e92494fb",
+    "result_sha256": "556cb0bf8d2252b1aa0e8383f99fe6363de0399089a6ee6edf9776a4e92494fb"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 15,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "f5bd5bab91cbe1be1389482f02954a4e9b34c5d86c563c7322ee209f739c4966",
+    "proposal_sha256": "b6c82e3ddf361891f9a3b645aed880aa1cbeab064c1951328df5c0d58872853c",
+    "result_sha256": "b6c82e3ddf361891f9a3b645aed880aa1cbeab064c1951328df5c0d58872853c"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 16,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "e5467643756f00986a5988a8db4024373ba58263938c4539aa92815063f4305d",
+    "proposal_sha256": "c5d1a1c77d18e809ef763e6e7b9545553e9b8a6b058a138b3c0186e587e2b213",
+    "result_sha256": "c5d1a1c77d18e809ef763e6e7b9545553e9b8a6b058a138b3c0186e587e2b213"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 17,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "8636c553de9f6c5c5d92e31c5164f533bb6d7f86935f3f0d6a042a726867f5c0",
+    "proposal_sha256": "a06cac6b650d0b8904250e06d41b87b1ae803e890ed086790b58b7a443c8b3c7",
+    "result_sha256": "a06cac6b650d0b8904250e06d41b87b1ae803e890ed086790b58b7a443c8b3c7"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 18,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "b27ed05723452a46f272d9c4790fd5935866cac52554152d2b02ed0769f1c7f7",
+    "proposal_sha256": "47e041de99f66283ab5b8c4353a6cf55e5e578366153d072c6715f5d475a530f",
+    "result_sha256": "47e041de99f66283ab5b8c4353a6cf55e5e578366153d072c6715f5d475a530f"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "block": 19,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "e70bc232e54d2bd7a229285280478d626dda7f6ce2b1b0471bf712387c076456",
+    "proposal_sha256": "de8724551333addd578902a6ed64a4c948ec72a352c4e69710083307d8e74dcc",
+    "result_sha256": "de8724551333addd578902a6ed64a4c948ec72a352c4e69710083307d8e74dcc"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "block": 1,
+    "reason": "Add Library/Book methods and retain f615 complete Inspector execution-bearing return and validation closure",
+    "f615_sha256": "3873ca7812d7457da380b7b84cca3ba249abd3e431497e9644ca5bd3f5fa233d",
+    "proposal_sha256": "a0d1e6f8e9bc9ca8ac00e50c6e08691f07c4c6c3eaf7e1b60b1d0d69780ce84f",
+    "result_sha256": "3db0b80a63ad289f2e0e9913fb18b8e3ea514e4b71468ae45df19d246937aa6e"
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+    "block": 1,
+    "reason": "Combined block retains exact complete f615 block and adds separate owners",
+    "f615_sha256": "5a806c359bb6ee3b8366ee16a1226c6647de890a3e5a8732ee4603378c39b12c",
+    "proposal_sha256": "946f9ea35cdaeb18acd3097af30ba99378ad58e1f5cdb6a1b49b15acfab1c85f",
+    "result_sha256": "946f9ea35cdaeb18acd3097af30ba99378ad58e1f5cdb6a1b49b15acfab1c85f"
+  }
+]

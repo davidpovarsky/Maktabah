@@ -123,7 +123,8 @@ import ChavrusaUIRoutingHost
         let manager = bindings.manager
         self.originalWindow = originalWindow
         let publications = [bindings.rootPublications?.nativePublication,
-            manager.nativeModePresentationPublication, windowPublication, annotationPublication].compactMap { $0 }
+            manager.nativeModePresentationPublication, manager.nativeBookInfoSetterPublication.publication,
+            windowPublication, annotationPublication].compactMap { $0 }
         var retainedAnnotation: (@MainActor () throws -> Void)?
         var annotationError: (any Error)?
         let captured = NativeComponentSourceObservation(publications: publications) {
@@ -231,6 +232,10 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     @ObservationIgnored private weak var nativeSearchField: UISearchTextField?
     @ObservationIgnored private var retainedSearchField: UISearchTextField?
     private(set) var searchEntryBinding: MaktabahNativeSearchEntryBinding?
+    private(set) var librarySelectionBinding: MaktabahNativeLibrarySelectionBinding?
+    @ObservationIgnored private var retainedLibrarySelection = false
+    private(set) var bookInfoPresentation: MaktabahNativeBookInfoPresentation?
+    @ObservationIgnored private var retainedBookInformation = false
     private(set) var historyRecordBinding: MaktabahNativeHistoryRecordBinding?
     @ObservationIgnored private var retainedHistoryRecord = false
     private(set) var annotationEditorOpening: MaktabahNativeAnnotationEditorOpening?
@@ -264,6 +269,818 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     @ObservationIgnored private var componentValidation: (@MainActor (UISceneCommand) throws -> (@MainActor () throws -> Void))?
     @ObservationIgnored private var componentUpdateScheduled = false
     private var componentRevision: UInt64 = 0
+
+    // Root owns construction/finite capture-slot wiring for these two fields.
+    private(set) var tocQueryFocusBinding: MaktabahNativeTOCQueryFocusBinding?
+    @ObservationIgnored private var tocQueryCaptureRequestID: UUID?
+    @ObservationIgnored private var tocQueryParentPublication: MaktabahNativeTOCQueryParentPublication?
+    @ObservationIgnored private var retainedTOCQuery = false
+    @ObservationIgnored private var originalTOCQueryReadInProgress = false
+    @ObservationIgnored private var tocQueryCommonSource: TOCQueryCommonSource?
+    @ObservationIgnored private weak var completedTOCQueryCommonSource: TOCQueryCommonSource?
+    @ObservationIgnored private var tocQueryNoteAttachmentTransitions: Set<ObjectIdentifier> = []
+    @ObservationIgnored private var tocQueryCommonUnmounting = false
+
+    // MARK: TOC query common source (isolated, uncompiled proposal)
+    //
+    // The finite Root dispatch/canonical apply wiring is an external prerequisite.
+    // This metadata never grants a UI effect, changes a deadline, or changes an
+    // original readiness predicate. All original presentation remains with Phone
+    // TOC / bindings and the exact query field owner.
+    @MainActor
+    private final class TOCQueryCommonSource {
+        enum Phase: Equatable { case capturing, retained, bound, finished, retired }
+        enum IdleRegistration: Equatable { case unavailable, eligible, claimed, joined, closed }
+        let requestID: UUID
+        let lease: NativeSceneDirectory.Lease
+        let isPhone: Bool
+        weak var query: MaktabahNativeTOCQueryFocusBinding?
+        weak var parentPublication: MaktabahNativeTOCQueryParentPublication?
+        var parentValuesCaptured = false
+        weak var manager: iOSNavigationManager?
+        weak var workspace: MaktabahNativeWorkspacePresentationBinding?
+        let hadWorkspace: Bool
+        let workspaceRevision: UInt64?
+        weak var annotationList: MaktabahNativeAnnotationSelectionBinding?
+        let hadAnnotationList: Bool
+        let annotationOwner: UUID?
+        let annotationRevision: UInt64
+        let searchOwner: UUID?
+        let searchRevision: UInt64
+        weak var notesOwner: MaktabahNativeNoteEditorOwner?
+        var hadNotesOwner: Bool
+        var notesRevision: UInt64
+        let initiallyHadNotesOwner: Bool
+        weak var phone: MaktabahNativePhoneTOCPresentationBinding?
+        weak var reader: ReaderViewModel?
+        var phoneWasMounted = false
+        var window: MaktabahNativeWindowObservation?
+        var search: (@MainActor () throws -> Void)?
+        var annotations: (@MainActor () throws -> Void)?
+        var phoneSource: (@MainActor () throws -> Void)?
+        var foreignObservation: MaktabahNativeComponentSourceObservation?
+        var readerObservation: MaktabahNativeComponentSourceObservation?
+        var phase: Phase = .capturing
+        var idleRegistration: IdleRegistration = .unavailable
+        var command: UISceneCommand?
+        var validating = false
+        var parentStarted = false
+        weak var attachment: TOCQueryNoteRegistration?
+
+        init(requestID: UUID, lease: NativeSceneDirectory.Lease, isPhone: Bool,
+             query: MaktabahNativeTOCQueryFocusBinding, manager: iOSNavigationManager,
+             workspace: MaktabahNativeWorkspacePresentationBinding?, workspaceRevision: UInt64?,
+             annotationList: MaktabahNativeAnnotationSelectionBinding?,
+             annotationOwner: UUID?, annotationRevision: UInt64,
+             searchOwner: UUID?, searchRevision: UInt64,
+             notesOwner: MaktabahNativeNoteEditorOwner?, notesRevision: UInt64) {
+            self.requestID = requestID; self.lease = lease; self.isPhone = isPhone
+            self.query = query; self.manager = manager
+            self.workspace = workspace; hadWorkspace = workspace != nil
+            self.workspaceRevision = workspaceRevision
+            self.annotationList = annotationList; hadAnnotationList = annotationList != nil
+            self.annotationOwner = annotationOwner; self.annotationRevision = annotationRevision
+            self.searchOwner = searchOwner; self.searchRevision = searchRevision
+            self.notesOwner = notesOwner; hadNotesOwner = notesOwner != nil
+            initiallyHadNotesOwner = notesOwner != nil; self.notesRevision = notesRevision
+        }
+        func retire() {
+            phase = .retired; idleRegistration = .closed; attachment = nil
+        }
+    }
+
+    /// One token for one actual non-idempotent original attach call. The Set in
+    /// Session contains identities only; the original function's defer owns the
+    /// token lifetime. A nested call cannot finish an outer call's transition.
+    @MainActor
+    private final class TOCQueryNoteRegistration {
+        let id: UUID
+        weak var reader: ReaderViewModel?
+        var source: TOCQueryCommonSource?
+        var nextRevision: UInt64?
+        init(id: UUID, reader: ReaderViewModel) { self.id = id; self.reader = reader }
+    }
+
+    private static func sameTOCQueryObject<T: AnyObject>(_ current: T?, _ original: T?,
+                                                        wasPresent: Bool) -> Bool {
+        if wasPresent { return original != nil && current === original }
+        return current == nil && original == nil
+    }
+
+    /// Pure metadata only: no original blockers, query validator, Reader getter,
+    /// window getter, observation registration, or user callback.
+    private func requireTOCQueryCommonMetadata(_ source: TOCQueryCommonSource,
+        notesOwner: MaktabahNativeNoteEditorOwner?, hadNotesOwner: Bool,
+        notesRevision: UInt64, attachment: TOCQueryNoteRegistration? = nil) throws {
+        guard mounted, !tocQueryCommonUnmounting, source.phase != .retired,
+              tocQueryCommonSource === source || completedTOCQueryCommonSource === source,
+              lease == source.lease, source.lease.sceneID == sceneID,
+              let query = source.query, tocQueryFocusBinding === query, query.sceneID == sceneID,
+              let manager = source.manager, bindings.manager === manager,
+              Self.sameTOCQueryObject(workspacePresentation, source.workspace, wasPresent: source.hadWorkspace),
+              workspacePresentation?.originalStateRevision == source.workspaceRevision,
+              Self.sameTOCQueryObject(annotationSelectionBinding, source.annotationList,
+                                     wasPresent: source.hadAnnotationList),
+              annotationPresentationOwner == source.annotationOwner,
+              annotationPresentationPublicationRevision == source.annotationRevision,
+              searchPresentationOwner == source.searchOwner,
+              searchPresentationPublicationRevision == source.searchRevision,
+              Self.sameTOCQueryObject(noteEditorOwner, notesOwner, wasPresent: hadNotesOwner),
+              readerToolEditorPublicationRevision == notesRevision,
+              noteDraftBinding == nil else {
+            throw UIRouteError(.staleState, "native_toc_query_common_source_changed")
+        }
+        guard let parent = source.parentPublication, tocQueryParentPublication === parent,
+              parent.requestID == source.requestID else {
+            throw UIRouteError(.staleState, "native_toc_query_common_parent_changed")
+        }
+        try parent.validateRetainedIdentity()
+        if let attachment {
+            guard tocQueryNoteAttachmentTransitions.count == 1,
+                  tocQueryNoteAttachmentTransitions.contains(ObjectIdentifier(attachment)),
+                  attachment.source === source, source.attachment === attachment,
+                  source.idleRegistration == .claimed, source.phase == .bound else {
+                throw UIRouteError(.staleState, "native_toc_query_note_registration_changed")
+            }
+        } else {
+            guard tocQueryNoteAttachmentTransitions.isEmpty,
+                  source.idleRegistration != .claimed else {
+                throw UIRouteError(.staleState, "native_toc_query_note_registration_in_progress")
+            }
+        }
+        if source.isPhone {
+            guard let phone = source.phone, phoneTOCPresentation === phone,
+                  source.phase == .capturing || source.reader != nil else {
+                throw UIRouteError(.staleState, "native_toc_query_phone_owner_changed")
+            }
+        }
+        if let bound = source.command {
+            guard bound.invocation.requestId == source.requestID,
+                  bound.route.route.requestId == source.requestID,
+                  bound.scene.sceneID == sceneID,
+                  SystemActionClock().now() < bound.invocation.deadlineUptimeNanoseconds else {
+                throw UIRouteError(.cancelled, "native_toc_query_common_deadline_or_request_changed")
+            }
+            if source.phase == .finished {
+                guard (command == nil || command == bound),
+                      (submissionID == nil || submissionID == source.requestID) else {
+                    throw UIRouteError(.staleState, "native_toc_query_completed_command_replaced")
+                }
+            } else {
+                guard command == bound, submissionID == source.requestID else {
+                    throw UIRouteError(.staleState, "native_toc_query_bound_command_changed")
+                }
+            }
+        } else if let current = command {
+            // beginObservation assigns its command after all original begin
+            // callbacks. The actual immutable command is bound only by the
+            // canonical apply hook; this read grants no registration permission.
+            guard source.phase == .retained,
+                  current.invocation.requestId == source.requestID,
+                  current.route.route.requestId == source.requestID,
+                  current.scene.sceneID == sceneID,
+                  submissionID == source.requestID,
+                  current.route.route.destination.rawValue == "native.reader.toc",
+                  current.route.route.focus?.kind == .component,
+                  current.route.route.focus?.anchor?.rawValue == "native.reader.toc.query",
+                  current.route.route.focus?.locator == nil,
+                  current.route.route.focus?.range == nil,
+                  SystemActionClock().now() < current.invocation.deadlineUptimeNanoseconds else {
+                throw UIRouteError(.staleState, "native_toc_query_unbound_command_changed")
+            }
+        } else {
+            guard source.phase == .capturing || source.phase == .retained,
+                  submissionID == nil else {
+                throw UIRouteError(.staleState, "native_toc_query_common_command_missing")
+            }
+        }
+    }
+
+    /// The wrapper's validate() also reads the original backend. This final
+    /// read uses its SAME retained one-way latch only, after the last backend/
+    /// window/getter callback; it does not capture or claim another observation.
+    private func requireTOCQueryCommonLatches(_ source: TOCQueryCommonSource) throws {
+        guard let foreign = source.foreignObservation, let reader = source.readerObservation else {
+            throw UIRouteError(.staleState, "native_toc_query_common_latches_missing")
+        }
+        try foreign.retainedClaimObservation.validate()
+        try reader.retainedClaimObservation.validate()
+    }
+
+    /// Brackets every callback-bearing original proof with the same complete
+    /// metadata join. The last operation is the pure join, never another blocker.
+    private func validateTOCQueryCommonSource(_ source: TOCQueryCommonSource,
+        notesOwner: MaktabahNativeNoteEditorOwner? = nil, notesOverride: Bool = false,
+        notesRevision: UInt64? = nil, attachment: TOCQueryNoteRegistration? = nil,
+        originalParent: MaktabahNativeTOCQueryParentPublication.Callsite? = nil) throws {
+        guard !source.validating, source.phase != .capturing, source.phase != .retired else {
+            source.retire()
+            throw UIRouteError(.staleState, "native_toc_query_common_validation_reentered")
+        }
+        source.validating = true
+        defer { source.validating = false }
+        let owner = notesOverride ? notesOwner : source.notesOwner
+        let hadOwner = notesOverride ? notesOwner != nil : source.hadNotesOwner
+        let revision = notesRevision ?? source.notesRevision
+        func same() throws {
+            try requireTOCQueryCommonMetadata(source, notesOwner: owner,
+                hadNotesOwner: hadOwner, notesRevision: revision, attachment: attachment)
+            guard let parent = source.parentPublication else {
+                throw UIRouteError(.staleState, "native_toc_query_common_parent_released")
+            }
+            try parent.validate()
+            try requireTOCQueryCommonMetadata(source, notesOwner: owner,
+                hadNotesOwner: hadOwner, notesRevision: revision, attachment: attachment)
+        }
+        do {
+            try Task.checkCancellation()
+            try same()
+            guard let window = source.window, let search = source.search,
+                  let annotations = source.annotations, let observation = source.foreignObservation,
+                  let readerObservation = source.readerObservation else {
+                throw UIRouteError(.staleState, "native_toc_query_common_capture_incomplete")
+            }
+            _ = try window.validate(); try same()
+            try search(); try same()
+            try annotations(); try same()
+            try observation.validate(); try same()
+            try readerObservation.validate(); try same()
+            if let originalParent {
+                guard let query = source.query, let command = source.command else {
+                    throw UIRouteError(.staleState, "native_toc_query_common_callsite_missing")
+                }
+                try originalParent.validate(query: query, command: command)
+                try originalParent.validateOriginalPhoneData(); try same()
+            } else if let phoneSource = source.phoneSource { try phoneSource(); try same() }
+            guard let manager = source.manager else {
+                throw UIRouteError(.staleState, "native_toc_query_common_manager_released")
+            }
+            guard let reader = source.reader, manager.activeReaderViewModel === reader else {
+                throw UIRouteError(.staleState, "native_toc_query_original_reader_changed")
+            }
+            try same()
+            guard studyChatPresentationID == nil, !hasOriginalWorkspacePresentation else {
+                throw UIRouteError(.unavailable, "native_toc_query_foreign_workspace_presented")
+            }
+            try same()
+            guard !hasOriginalSefariaSurface else {
+                throw UIRouteError(.unavailable, "native_toc_query_foreign_sefaria_presented")
+            }
+            try same()
+            guard savedResultsBinding?.isRequestedOrMounted != true else {
+                throw UIRouteError(.unavailable, "native_toc_query_foreign_saved_results_presented")
+            }
+            try same()
+            guard bookInfoPresentation?.isRequestedOrMounted != true else {
+                throw UIRouteError(.unavailable, "native_toc_query_foreign_book_information_presented")
+            }
+            try same()
+            guard manager.selectedBookForInfo == nil, !manager.showingTabsList,
+                  manager.alertMessage == nil, !DonationManager.shared.showDonationSheet,
+                  source.reader?.isPopoverPresented != true,
+                  source.reader?.readerInspectorVisible != true else {
+                throw UIRouteError(.unavailable, "native_toc_query_foreign_reader_presentation")
+            }
+            try same()
+            guard owner?.current == nil, owner?.presentationActive != true else {
+                throw UIRouteError(.unavailable, "native_toc_query_original_notes_presented")
+            }
+            try same()
+            _ = try window.validate(); try same()
+            // Full wrapper validations include their original backend checks.
+            // The SAME underlying latches are read again after those getters.
+            try observation.validate(); try same()
+            try readerObservation.validate(); try same()
+            try same()
+            try requireTOCQueryCommonLatches(source)
+            try Task.checkCancellation()
+            try requireTOCQueryCommonMetadata(source, notesOwner: owner,
+                hadNotesOwner: hadOwner, notesRevision: revision, attachment: attachment)
+        } catch { source.retire(); throw error }
+    }
+
+    func retainTOCQueryCommonSource() throws -> @MainActor () throws -> Void {
+        if let current = tocQueryCommonSource {
+            current.retire()
+            throw UIRouteError(.staleState, "native_toc_query_common_capture_reentered")
+        }
+        guard mounted, !tocQueryCommonUnmounting, command == nil, submissionID == nil,
+              tocQueryNoteAttachmentTransitions.isEmpty,
+              let requestID = tocQueryCaptureRequestID, let lease,
+              let query = tocQueryFocusBinding, query.sceneID == sceneID,
+              let parent = tocQueryParentPublication, parent.requestID == requestID,
+              let notesRevision = readerToolEditorPublicationRevision,
+              let searchRevision = searchPresentationPublicationRevision,
+              let annotationRevision = annotationPresentationPublicationRevision,
+              workspacePresentation == nil || workspacePresentation?.originalStateRevision != nil,
+              noteDraftBinding == nil else {
+            throw UIRouteError(.unavailable, "native_toc_query_common_capture_unavailable")
+        }
+        completedTOCQueryCommonSource?.retire(); completedTOCQueryCommonSource = nil
+        // Capture the ignored histories before ANY original callback getter.
+        let source = TOCQueryCommonSource(requestID: requestID, lease: lease,
+            isPhone: !MaktabahApp.isIpad, query: query, manager: bindings.manager,
+            workspace: workspacePresentation, workspaceRevision: workspacePresentation?.originalStateRevision,
+            annotationList: annotationSelectionBinding, annotationOwner: annotationPresentationOwner,
+            annotationRevision: annotationRevision, searchOwner: searchPresentationOwner,
+            searchRevision: searchRevision, notesOwner: noteEditorOwner, notesRevision: notesRevision)
+        source.parentPublication = parent
+        if source.isPhone { source.phone = phoneTOCPresentation }
+        tocQueryCommonSource = source
+        func sameCapture() throws {
+            guard tocQueryCaptureRequestID == requestID, source.phase == .capturing,
+                  !source.validating else {
+                throw UIRouteError(.staleState, "native_toc_query_common_capture_changed")
+            }
+            source.validating = true
+            defer { source.validating = false }
+            func same() throws {
+                try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+                    hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+            }
+            try same()
+            if source.parentValuesCaptured { try parent.validate(); try same() }
+            // Only already-retained proofs are used here. A later callback may
+            // invalidate an earlier one; finish with both latches and pure joins.
+            if let window = source.window { _ = try window.validate(); try same() }
+            if let observation = source.foreignObservation { try observation.validate(); try same() }
+            if let observation = source.readerObservation { try observation.validate(); try same() }
+            if let observation = source.foreignObservation { try observation.retainedClaimObservation.validate() }
+            if let observation = source.readerObservation { try observation.retainedClaimObservation.validate() }
+            try same()
+        }
+        do {
+            try sameCapture()
+            let manager = bindings.manager
+            // Install non-Reader foreign history BEFORE phone/model/window/
+            // blocker callbacks can open and close an unrelated presentation.
+            source.foreignObservation = MaktabahNativeComponentSourceObservation(
+                publications: [manager.nativeBookInfoSetterPublication.publication]
+            ) { [weak self, weak manager] in
+                guard let self, let manager else { return }
+                _ = manager.activeTabId; _ = manager.openTabs; _ = manager.selectedContentId
+                _ = manager.selectedBookForInfo; _ = manager.showingTabsList; _ = manager.alertMessage
+                _ = DonationManager.shared.showDonationSheet
+                _ = self.studyChatPresentationID
+                _ = self.hasOriginalSefariaSurface
+                _ = self.savedResultsBinding?.isRequestedOrMounted
+            }
+            try sameCapture()
+            // Both root/mode fixed registrations already exist. Only now, after
+            // the foreign latch, read their original values and retain Phone.
+            try parent.captureOriginalValues()
+            source.parentValuesCaptured = true
+            try sameCapture()
+            if source.isPhone {
+                guard let phone = source.phone, phoneTOCPresentation === phone else {
+                    throw UIRouteError(.staleState, "native_toc_query_phone_capture_owner_changed")
+                }
+                try phone.retainSource(requestID: requestID)
+                try sameCapture()
+            }
+            source.window = try retainOriginalWindowObservation(); try sameCapture()
+            if source.isPhone {
+                guard let phone = source.phone else {
+                    throw UIRouteError(.unavailable, "native_toc_query_phone_owner_missing")
+                }
+                source.phoneWasMounted = phone.isMounted
+                source.reader = try phone.retainedReader()
+                try sameCapture()
+            } else {
+                source.reader = manager.activeReaderViewModel
+                try sameCapture()
+            }
+            guard let reader = source.reader else {
+                throw UIRouteError(.unavailable, "native_toc_query_original_reader_missing")
+            }
+            // The original Reader is now known. Its own facet is installed
+            // before the remaining original source/blocker getters.
+            source.readerObservation = MaktabahNativeComponentSourceObservation { [weak reader] in
+                _ = reader?.isPopoverPresented
+                _ = reader?.readerInspectorVisible
+            }
+            try sameCapture()
+            if let phone = source.phone {
+                source.phoneSource = try phone.captureComponentSource()
+                try sameCapture()
+            }
+            source.search = try retainHistorySearchPresentationObservation(); try sameCapture()
+            source.annotations = try retainOriginalAnnotationPresentationObservation(); try sameCapture()
+            source.phase = .retained
+            try validateTOCQueryCommonSource(source)
+            return { [weak self, source] in
+                guard let self else {
+                    source.retire()
+                    throw UIRouteError(.staleState, "native_toc_query_common_session_released")
+                }
+                try self.validateTOCQueryCommonSource(source)
+            }
+        } catch {
+            source.retire()
+            if tocQueryCommonSource === source { tocQueryCommonSource = nil }
+            throw error
+        }
+    }
+
+    func bindTOCQueryCommonCommand(_ value: UISceneCommand) throws {
+        guard let source = tocQueryCommonSource else {
+            throw UIRouteError(.staleState, "native_toc_query_common_source_missing")
+        }
+        guard source.phase == .retained, !source.validating, source.command == nil,
+              command == value, submissionID == source.requestID,
+              value.invocation.requestId == source.requestID,
+              value.route.route.requestId == source.requestID, value.scene.sceneID == sceneID,
+              value.route.route.destination.rawValue == "native.reader.toc",
+              value.route.route.focus?.kind == .component,
+              value.route.route.focus?.anchor?.rawValue == "native.reader.toc.query",
+              value.route.route.focus?.locator == nil, value.route.route.focus?.range == nil else {
+            source.retire()
+            throw UIRouteError(.staleState, "native_toc_query_common_bind_rejected")
+        }
+        // Consume the bind before any live callback. Failed validation is final.
+        source.command = value; source.phase = .bound
+        try validateTOCQueryCommonSource(source)
+    }
+
+    func applyOriginalTOCQueryPhoneParent(requestID: UUID,
+        originalParent: @MainActor () throws -> Void) throws {
+        guard let source = tocQueryCommonSource, source.requestID == requestID,
+              source.isPhone, source.phase == .bound, !source.parentStarted else {
+            tocQueryCommonSource?.retire()
+            throw UIRouteError(.staleState, "native_toc_query_phone_parent_not_bound")
+        }
+        // This flag is metadata, not another effect grant. Canonical Core apply
+        // is the only permitted caller; Root supplies its unchanged phone.apply.
+        source.parentStarted = true
+        do {
+            try validateTOCQueryCommonSource(source)
+            if !source.initiallyHadNotesOwner && !source.phoneWasMounted {
+                guard source.notesRevision < UInt64.max, source.hadNotesOwner == false else {
+                    throw UIRouteError(.unavailable, "native_toc_query_idle_note_revision_unavailable")
+                }
+                source.idleRegistration = .eligible
+            }
+            try originalParent()
+            try validateTOCQueryCommonSource(source)
+            // Eligible may remain only for this actual command's deferred
+            // original Reader appearance, and never after finish/release.
+        } catch { source.retire(); throw error }
+    }
+
+    private func beginTOCQueryIdleNoteRegistration(id: UUID, reader: ReaderViewModel,
+        annotation: Binding<Annotation?>) -> TOCQueryNoteRegistration {
+        let transition = TOCQueryNoteRegistration(id: id, reader: reader)
+        tocQueryNoteAttachmentTransitions.insert(ObjectIdentifier(transition))
+        guard let source = tocQueryCommonSource else {
+            completedTOCQueryCommonSource?.retire()
+            return transition
+        }
+        guard tocQueryNoteAttachmentTransitions.count == 1,
+              source.phase == .bound, !source.validating,
+              source.idleRegistration == .eligible, source.parentStarted,
+              !source.initiallyHadNotesOwner, !source.hadNotesOwner,
+              !source.phoneWasMounted, source.reader === reader,
+              noteEditorOwner == nil, source.notesRevision < UInt64.max else {
+            source.retire()
+            return transition
+        }
+        // Claim BEFORE incoming annotation.get or any original validator.
+        source.idleRegistration = .claimed; source.attachment = transition
+        transition.source = source; transition.nextRevision = source.notesRevision + 1
+        do {
+            try validateTOCQueryCommonSource(source, attachment: transition)
+            guard let phone = source.phone,
+                  phone.isContinuingOriginalReaderPresentation(requestID: source.requestID) else {
+                throw UIRouteError(.staleState, "native_toc_query_idle_note_parent_not_presented")
+            }
+            try requireTOCQueryCommonLatches(source)
+            try requireTOCQueryCommonMetadata(source, notesOwner: nil, hadNotesOwner: false,
+                notesRevision: source.notesRevision, attachment: transition)
+            guard annotation.wrappedValue == nil else {
+                throw UIRouteError(.unavailable, "native_toc_query_incoming_note_not_idle")
+            }
+            try validateTOCQueryCommonSource(source, attachment: transition)
+        } catch { source.retire() }
+        return transition
+    }
+
+    private func endTOCQueryIdleNoteRegistration(_ transition: TOCQueryNoteRegistration) {
+        defer { tocQueryNoteAttachmentTransitions.remove(ObjectIdentifier(transition)) }
+        guard let source = transition.source else { return }
+        guard source.phase == .bound, source.idleRegistration == .claimed,
+              source.attachment === transition, !source.validating,
+              let reader = transition.reader, source.reader === reader,
+              let owner = noteEditorOwner, owner.id == transition.id, owner.reader === reader,
+              let next = transition.nextRevision,
+              readerToolEditorPublicationRevision == next else {
+            source.retire()
+            return
+        }
+        do {
+            try validateTOCQueryCommonSource(source, notesOwner: owner, notesOverride: true,
+                notesRevision: next, attachment: transition)
+            guard let phone = source.phone,
+                  phone.isContinuingOriginalReaderPresentation(requestID: source.requestID) else {
+                throw UIRouteError(.staleState, "native_toc_query_idle_note_parent_changed")
+            }
+            try requireTOCQueryCommonMetadata(source, notesOwner: owner, hadNotesOwner: true,
+                notesRevision: next, attachment: transition)
+            guard owner.current == nil, !owner.presentationActive, owner.textView == nil else {
+                throw UIRouteError(.staleState, "native_toc_query_registered_note_not_idle")
+            }
+            try requireTOCQueryCommonLatches(source)
+            try requireTOCQueryCommonMetadata(source, notesOwner: owner, hadNotesOwner: true,
+                notesRevision: next, attachment: transition)
+            // No callback follows this exact one-use publication. The defer then
+            // removes only this transition; no nested call can rearm the source.
+            source.notesOwner = owner; source.hadNotesOwner = true; source.notesRevision = next
+            source.idleRegistration = .joined; source.attachment = nil
+        } catch { source.retire() }
+    }
+
+    func finishTOCQueryCommonSource(requestID: UUID, completed: Bool) {
+        guard let source = tocQueryCommonSource, source.requestID == requestID else { return }
+        // Close BEFORE any callback-bearing original owner.finish invocation.
+        if source.idleRegistration == .eligible { source.idleRegistration = .closed }
+        guard completed, source.phase == .bound, !source.validating,
+              source.idleRegistration != .claimed, source.command != nil else {
+            source.retire(); return
+        }
+        do {
+            try requireTOCQueryCommonLatches(source)
+            try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+                hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+            source.phase = .finished
+        } catch { source.retire() }
+    }
+
+    func releaseTOCQueryCommonSource(requestID: UUID) {
+        guard let source = tocQueryCommonSource, source.requestID == requestID else { return }
+        if source.idleRegistration == .eligible { source.idleRegistration = .closed }
+        if source.phase == .finished, !source.validating {
+            completedTOCQueryCommonSource?.retire()
+            completedTOCQueryCommonSource = source
+        } else { source.retire() }
+        if tocQueryCommonSource === source { tocQueryCommonSource = nil }
+    }
+
+    func unmountTOCQueryCommonSource() {
+        // This permanent metadata flag closes capture while the original unmount
+        // body still has mounted=true and publishes its foreign callbacks.
+        tocQueryCommonUnmounting = true
+        tocQueryCommonSource?.retire(); tocQueryCommonSource = nil
+        completedTOCQueryCommonSource?.retire(); completedTOCQueryCommonSource = nil
+        // Do not clear attachment identities here: each actual attach defer
+        // removes its own token, including when unmount reenters that call.
+    }
+
+
+    // MARK: Finite original TOC query wiring (isolated proposal)
+
+    private static func isTOCQuery(_ route: RouteSpec) -> Bool {
+        route.destination == MaktabahNativeTOCQueryFocusBinding.destination
+            && route.focus == .init(kind: .component, anchor: MaktabahNativeTOCQueryFocusBinding.anchor)
+            && route.content == nil && route.presentation == .init(kind: .currentTab)
+    }
+
+    /// Registration only; no original State getter precedes the common foreign
+    /// observation. Called by the existing public-v2 branch before its first await.
+    func prepareTOCQueryParent(invocation: ActionPortInvocation) throws {
+        guard mounted, foreground, lease != nil, command == nil, submissionID == nil,
+              tocQueryCaptureRequestID == nil, let query = tocQueryFocusBinding else {
+            throw UIRouteError(.unavailable, "native_toc_query_parent_capture_unavailable")
+        }
+        if let old = tocQueryParentPublication {
+            guard old.isCompleted else {
+                old.retire()
+                throw UIRouteError(.staleState, "native_toc_query_parent_capture_reentered")
+            }
+            old.retire(); tocQueryParentPublication = nil
+        }
+        tocQueryParentPublication = try MaktabahNativeTOCQueryParentPublication(
+            invocation: invocation, query: query, bindings: bindings)
+    }
+
+    func bindTOCQueryAdmission(requestID: UUID,
+        validate: @escaping @MainActor () throws -> Void,
+        validateIdentity: @escaping @MainActor () throws -> Void) throws {
+        guard let parent = tocQueryParentPublication, parent.requestID == requestID,
+              let query = tocQueryFocusBinding else {
+            throw UIRouteError(.staleState, "native_toc_query_admission_source_missing")
+        }
+        do {
+            try parent.bindAdmission(validate, validateIdentity: validateIdentity)
+            try query.validateSource(requestID: requestID)
+            try parent.validate()
+            try validateIdentity()
+            guard tocQueryParentPublication === parent, tocQueryFocusBinding === query,
+                  let source = tocQueryCommonSource, source.requestID == requestID else {
+                throw UIRouteError(.staleState, "native_toc_query_admission_source_changed")
+            }
+            try requireTOCQueryCommonLatches(source)
+            try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+                hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+        } catch { parent.retire(); throw error }
+    }
+
+    func releaseTOCQueryCapture(requestID: UUID) {
+        releaseTOCQueryCommonSource(requestID: requestID)
+        guard let parent = tocQueryParentPublication, parent.requestID == requestID else { return }
+        if !parent.isCompleted {
+            parent.retire()
+            if tocQueryParentPublication === parent { tocQueryParentPublication = nil }
+        }
+    }
+
+    /// Returns the exact window proof already retained by common capture.
+    private func retainedTOCQueryWindow() throws -> MaktabahNativeWindowObservation {
+        guard let source = tocQueryCommonSource, let window = source.window,
+              source.requestID == tocQueryCaptureRequestID, source.phase == .retained else {
+            throw UIRouteError(.staleState, "native_toc_query_common_window_missing")
+        }
+        try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+            hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+        return window
+    }
+
+    /// The SAME common source, split into full reads and a final callback-free
+    /// latch join. No source, observation or permission is recaptured here.
+    private func retainTOCQueryOriginalParentSource() throws
+        -> MaktabahNativeTOCQueryFocusBinding.OriginalParentCommonSource {
+        guard let source = tocQueryCommonSource, source.phase == .retained,
+              source.requestID == tocQueryCaptureRequestID else {
+            throw UIRouteError(.staleState, "native_toc_query_parent_common_missing")
+        }
+        try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+            hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+        return .init(validate: { [weak self, source] callsite in
+            guard let self, let query = source.query, let command = source.command else {
+                source.retire()
+                throw UIRouteError(.staleState, "native_toc_query_parent_common_released")
+            }
+            try callsite.validate(query: query, command: command)
+            try self.validateTOCQueryCommonSource(source, originalParent: callsite)
+            try callsite.validate(query: query, command: command)
+        }, validateFinalLatches: { [weak self, source] callsite in
+            guard let self, let query = source.query, let command = source.command,
+                  !source.validating else {
+                source.retire()
+                throw UIRouteError(.staleState, "native_toc_query_parent_final_common_changed")
+            }
+            do {
+                try callsite.validate(query: query, command: command)
+                try self.requireTOCQueryCommonLatches(source)
+                try self.requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+                    hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+                try callsite.validate(query: query, command: command)
+            } catch { source.retire(); throw error }
+        })
+    }
+
+    /// Original unrelated gates, independent of the query's phase/read lease.
+    /// There is no query validator or generic component readiness recursion.
+    private var isOriginalTOCQueryRootReady: Bool {
+        mounted && foreground && readerBinding == nil && readerTabBinding == nil
+            && workspaceSelectionBinding == nil && searchResultsBinding == nil
+            && searchContinuationOwner == nil
+            && bindings.selectedTab.wrappedValue == .viewer && bindings.manager.currentMode == .viewer
+            && !bindings.showSettings.wrappedValue && bindings.isPresentationReady
+            && !hasOriginalAnnotationPresentation && !hasOriginalWorkspacePresentation
+            && !hasOriginalSefariaSurface && savedResultsBinding?.isRequestedOrMounted != true
+            && bookInfoPresentation?.isRequestedOrMounted != true
+            && studyChatPresentationID == nil && searchPresentationBlocked?() != true
+            && noteEditorOwner?.current == nil && noteEditorOwner?.presentationActive != true
+            && noteDraftBinding == nil
+    }
+
+    /// Discovery metadata can use the settled ORIGINAL field. A retained route
+    /// instead uses its exact common window and source, never a replacement.
+    private func originalTOCQueryWindowReady(requestID: UUID?) throws -> Bool {
+        guard isOriginalTOCQueryRootReady, let query = tocQueryFocusBinding else { return false }
+        let original: MaktabahNativeWindowObservation
+        if let requestID {
+            guard let source = tocQueryCommonSource ?? completedTOCQueryCommonSource,
+                  source.requestID == requestID, let window = source.window else { return false }
+            original = window
+        } else { original = try retainOriginalWindowObservation() }
+        let actual = try original.validate()
+        let rootReady = windowSource?.isPresentationReady(in: sceneID) == true
+        let ownField = query.isSettledOriginalField(in: actual)
+        let continuingPhone: Bool
+        if let requestID, !MaktabahApp.isIpad, submissionID == requestID,
+           command.map({ Self.isTOCQuery($0.route.route) }) == true {
+            continuingPhone = phoneTOCPresentation?.isContinuingOriginalReaderPresentation(requestID: requestID) == true
+        } else { continuingPhone = false }
+        guard rootReady || ownField || continuingPhone else { return false }
+        guard try original.validate() === actual, isOriginalTOCQueryRootReady,
+              tocQueryFocusBinding === query else { return false }
+        if let requestID {
+            guard let source = tocQueryCommonSource ?? completedTOCQueryCommonSource,
+                  source.requestID == requestID else { return false }
+            try requireTOCQueryCommonLatches(source)
+            try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+                hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+        }
+        return true
+    }
+
+    private var tocQueryAvailableForDiscovery: Bool {
+        guard let query = tocQueryFocusBinding, (try? originalTOCQueryWindowReady(requestID: nil)) == true else { return false }
+        return query.owner.isAvailable(MaktabahNativeTOCQueryFocusBinding.anchor)
+    }
+
+    private func validateTOCQueryReady(requestID: UUID, completed: Bool = false) throws {
+        guard let query = tocQueryFocusBinding, let parent = tocQueryParentPublication,
+              parent.requestID == requestID, originalTOCQueryReadInProgress == false else {
+            tocQueryParentPublication?.retire()
+            throw UIRouteError(.staleState, "native_toc_query_root_read_reentered")
+        }
+        originalTOCQueryReadInProgress = true
+        defer { originalTOCQueryReadInProgress = false }
+        do {
+            try parent.validate()
+            if completed { try query.validateSource(requestID: requestID) }
+            else { try query.validateOriginalParentReadiness(requestID: requestID) }
+            guard try originalTOCQueryWindowReady(requestID: requestID) else {
+                throw UIRouteError(.unavailable, "native_toc_query_original_window_not_ready")
+            }
+            try parent.validate()
+            guard tocQueryFocusBinding === query, tocQueryParentPublication === parent,
+                  let source = tocQueryCommonSource ?? completedTOCQueryCommonSource,
+                  source.requestID == requestID else {
+                throw UIRouteError(.staleState, "native_toc_query_ready_source_changed")
+            }
+            try requireTOCQueryCommonLatches(source)
+            try requireTOCQueryCommonMetadata(source, notesOwner: source.notesOwner,
+                hadNotesOwner: source.hadNotesOwner, notesRevision: source.notesRevision)
+        } catch { parent.retire(); throw error }
+    }
+
+    private func isPresentationReady(for value: UISceneCommand) -> Bool {
+        guard Self.isTOCQuery(value.route.route) else {
+            return isPresentationReady(for: value.route.route.destination)
+        }
+        return (try? validateTOCQueryReady(requestID: value.invocation.requestId)) != nil
+    }
+
+    private func isPresentationReady(for route: RouteSpec) -> Bool {
+        guard Self.isTOCQuery(route) else { return isPresentationReady(for: route.destination) }
+        return (try? validateTOCQueryReady(requestID: route.requestId, completed: command == nil)) != nil
+    }
+
+    private func boundedTOCQueryRenderValidation(for value: UISceneCommand) throws -> @MainActor () throws -> Void {
+        guard Self.isTOCQuery(value.route.route), let query = tocQueryFocusBinding,
+              let parent = tocQueryParentPublication, parent.requestID == value.invocation.requestId,
+              let componentValidation else {
+            throw UIRouteError(.staleState, "native_toc_query_render_source_missing")
+        }
+        let originalLifetime = try componentValidation(value)
+        return { [weak self, weak query, weak parent] in
+            try originalLifetime()
+            guard let self, let query, let parent, self.tocQueryFocusBinding === query,
+                  self.tocQueryParentPublication === parent, self.mounted, self.foreground else {
+                throw UIRouteError(.staleState, "native_toc_query_render_source_changed")
+            }
+            try self.validateTOCQueryReady(requestID: value.invocation.requestId)
+            let identity = try self.project().identity(workspacePresentation: self.workspacePresentation,
+                sefariaSurface: self.sefariaSurfaceBinding, savedResults: self.savedResultsBinding,
+                annotationEditor: self.annotationEditorControls)
+            guard value.route.route.state.workspaceID == identity.state.workspaceID,
+                  value.route.route.state.profileID == identity.state.profileID else {
+                throw UIRouteError(.staleState, "native_toc_query_workspace_changed")
+            }
+            // Close the last projection callback with the SAME original source.
+            try self.validateTOCQueryReady(requestID: value.invocation.requestId)
+        }
+    }
+
+    private func presentOriginalTOCQueryPhoneReader(_ tab: iOSNavigationManager.ReaderTab) throws {
+        guard let command, Self.isTOCQuery(command.route.route) else {
+            try bindings.presentOriginalPhoneTOCReader(tab)
+            return
+        }
+        guard retainedTOCQuery, let parent = tocQueryParentPublication,
+              parent.requestID == command.invocation.requestId else {
+            throw UIRouteError(.staleState, "native_toc_query_original_phone_call_missing")
+        }
+        try bindings.presentOriginalPhoneTOCReader(tab, tocQueryParent: parent)
+    }
+
+    private func componentOwner(for destination: UIDestinationID, anchor: UIDestinationID) -> MaktabahNativeComponentOwner? {
+        if destination == MaktabahNativeTOCQueryFocusBinding.destination,
+           anchor == MaktabahNativeTOCQueryFocusBinding.anchor { return tocQueryFocusBinding?.owner }
+        return componentOwners[destination]
+    }
+
+    private func addingTOCQueryComponent(to original: [UIDestinationID: Set<UIDestinationID>])
+        -> [UIDestinationID: Set<UIDestinationID>] {
+        var result = original
+        if tocQueryAvailableForDiscovery {
+            result[MaktabahNativeTOCQueryFocusBinding.destination, default: []]
+                .insert(MaktabahNativeTOCQueryFocusBinding.anchor)
+        }
+        return result
+    }
 
     func componentOwner(for destination: UIDestinationID) -> MaktabahNativeComponentOwner? { componentOwners[destination] }
 
@@ -340,10 +1157,40 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             try original.validateSource(requestID: requestID)
             return
         }
+        if destination == MaktabahNativeTOCQueryFocusBinding.destination,
+           let parent = tocQueryParentPublication, parent.requestID == requestID,
+           let query = tocQueryFocusBinding {
+            try parent.validate()
+            try query.validateSource(requestID: requestID)
+            try parent.validate()
+            return
+        }
+        if destination == MaktabahNativeBookInfoPresentation.destination {
+            guard let original = bookInfoPresentation else {
+                throw UIRouteError(.staleState, "native_book_information_owner_detached")
+            }
+            try original.validateSource(requestID: requestID)
+            guard bookInfoPresentation === original else {
+                throw UIRouteError(.staleState, "native_book_information_owner_changed")
+            }
+            return
+        }
         if destination == MaktabahNativeAnnotationEditorOpening.destination {
             guard let original = annotationEditorOpening else {
                 throw UIRouteError(.staleState, "original_annotation_editor_opening_detached")
             }
+            try original.validateSource(requestID: requestID)
+            return
+        }
+        if destination == MaktabahNativeLibrarySelectionBinding.destination {
+            guard let original = librarySelectionBinding else {
+                throw UIRouteError(.staleState, "native_library_owner_detached")
+            }
+            try original.validateSource(requestID: requestID)
+            return
+        }
+        if destination == MaktabahNativeInspectorSelection.destination,
+           let original = inspectorSelection, original.hasRetainedSource(requestID: requestID) {
             try original.validateSource(requestID: requestID)
             return
         }
@@ -413,6 +1260,23 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         workspacePresentation?.releaseSource(requestID: requestID)
     }
     func retainComponentSource(destination: UIDestinationID, anchor: UIDestinationID, requestID: UUID) throws -> MaktabahNativeComponentOwner {
+        if destination == MaktabahNativeTOCQueryFocusBinding.destination,
+           anchor == MaktabahNativeTOCQueryFocusBinding.anchor {
+            guard tocQueryCaptureRequestID == nil, let query = tocQueryFocusBinding,
+                  tocQueryParentPublication?.requestID == requestID else {
+                tocQueryParentPublication?.retire()
+                throw UIRouteError(.staleState, "native_toc_query_capture_slot_changed")
+            }
+            tocQueryCaptureRequestID = requestID
+            defer { if tocQueryCaptureRequestID == requestID { tocQueryCaptureRequestID = nil } }
+            do { try query.retainSource(requestID: requestID) }
+            catch { tocQueryParentPublication?.retire(); throw error }
+            guard tocQueryCaptureRequestID == requestID, tocQueryFocusBinding === query else {
+                tocQueryParentPublication?.retire()
+                throw UIRouteError(.staleState, "native_toc_query_capture_replaced")
+            }
+            return query.owner
+        }
         guard let owner = componentOwners[destination] else { throw UIRouteError(.notSupported, "native_component_not_installed") }
         let searchEntry = destination == MaktabahNativeSearchEntryBinding.destination
             && anchor == MaktabahNativeSearchEntryBinding.anchor
@@ -430,10 +1294,25 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         return owner
     }
     func releaseComponentSource(_ owner: MaktabahNativeComponentOwner, requestID: UUID) {
+        if let query = tocQueryFocusBinding, query.owner === owner {
+            releaseTOCQueryCommonSource(requestID: requestID)
+            query.releaseSource(requestID: requestID)
+            return
+        }
         owner.releaseSource(requestID: requestID)
         if searchEntryBinding?.owner === owner { searchEntryBinding?.releaseSource(requestID: requestID) }
     }
     func validateComponentSource(destination: UIDestinationID, anchor: UIDestinationID, requestID: UUID) throws {
+        if destination == MaktabahNativeTOCQueryFocusBinding.destination,
+           anchor == MaktabahNativeTOCQueryFocusBinding.anchor {
+            guard let query = tocQueryFocusBinding, let parent = tocQueryParentPublication,
+                  parent.requestID == requestID else {
+                throw UIRouteError(.staleState, "native_toc_query_component_source_missing")
+            }
+            try query.owner.validateSource(requestID: requestID, anchor: anchor)
+            try parent.validate()
+            return
+        }
         if destination == NativeSearchFieldVisibility.destination, anchor == NativeSearchFieldVisibility.focus.anchor { return }
         guard let owner = componentOwners[destination] else { throw UIRouteError(.notSupported, "native_component_not_installed") }
         try owner.validateSource(requestID: requestID, anchor: anchor)
@@ -478,6 +1357,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             // the queued native-to-JS handoff cannot borrow the old window.
             sefariaRootSources.values.forEach { $0.invalidate() }
             completedSefariaRootSource?.invalidate()
+            bookInfoPresentation?.retire()
             if let revision = windowSourceRevision, revision < .max { windowSourceRevision = revision + 1 }
             else { windowSourceRevision = nil }
         }
@@ -505,6 +1385,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         annotationSelectionBinding?.retire()
         annotationEditorControls?.retire()
         annotationEditorOpening?.retire()
+        librarySelectionBinding?.retire()
+        bookInfoPresentation?.retire()
         inspectorSelection?.retire()
         sefariaRootSources.values.forEach { $0.invalidate() }
         completedSefariaRootSource?.invalidate()
@@ -544,7 +1426,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         // Fixed weak one-way latches only. No user/State callback runs under a
         // source lock; RN claims can be refused before the original setter.
         originalAnnotationPresentationPublication.invalidateRetainedSources()
-        defer { annotationEditorControls?.retire(); inspectorSelection?.retire() }
+        defer { annotationEditorControls?.retire(); librarySelectionBinding?.retire(); inspectorSelection?.retire(); bookInfoPresentation?.retire() }
         guard let revision = annotationPresentationPublicationRevision, revision < .max else {
             annotationPresentationPublicationRevision = nil
             return
@@ -693,7 +1575,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     private func advanceOriginalSearchPresentationPublication() {
         // This original foreign State publication cannot rearm an annotation source.
-        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); inspectorSelection?.retire() }
+        defer { annotationSelectionBinding?.retire(); annotationEditorControls?.retire(); annotationEditorOpening?.retire(); librarySelectionBinding?.retire(); inspectorSelection?.retire(); bookInfoPresentation?.retire() }
         guard let revision = searchPresentationPublicationRevision, revision < .max else {
             searchPresentationPublicationRevision = nil
             return
@@ -810,6 +1692,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     var isPresentationReady: Bool {
         readerTabBinding == nil && workspaceSelectionBinding == nil && bindings.isPresentationReady && !hasOriginalAnnotationPresentation && !hasOriginalWorkspacePresentation && !hasOriginalSefariaSurface
+            && bookInfoPresentation?.isRequestedOrMounted != true
             && savedResultsBinding?.isRequestedOrMounted != true
             && studyChatPresentationID == nil
             && ((noteEditorOwner?.current == nil && noteEditorOwner?.presentationActive != true)
@@ -835,7 +1718,34 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             && noteEditorOwner?.current == nil && noteEditorOwner?.presentationActive != true
     }
 
+    /// Only the already-applied exact command may wait for its own sheet.
+    /// After the original observer ends, the SAME completed proof remains
+    /// readable for the service's final validation; neither branch grants an effect.
+    private func isBookInformationPresentationReady() -> Bool {
+        guard mounted, foreground, let original = bookInfoPresentation else { return false }
+        if let requestID = submissionID, command?.invocation.requestId == requestID,
+           command?.route.route.destination == MaktabahNativeBookInfoPresentation.destination,
+           original.isContinuingAppliedRequest(requestID: requestID) {
+            return bookInfoPresentation === original
+        }
+        if command == nil, submissionID == nil, let completed = lastCompletedSurface,
+           completed.route.destination == MaktabahNativeBookInfoPresentation.destination {
+            let requestID = completed.route.requestId
+            guard (try? original.validateCompletedSurface(requestID: requestID)) != nil,
+                  bookInfoPresentation === original, command == nil, submissionID == nil,
+                  lastCompletedSurface?.route == completed.route else { return false }
+            return true
+        }
+        let available = original.isAvailable
+        let ready = windowSource?.isPresentationReady(in: sceneID) == true
+        return available && ready && mounted && foreground && bookInfoPresentation === original
+    }
+
     func isPresentationReady(for destination: UIDestinationID) -> Bool {
+        if destination == MaktabahNativeBookInfoPresentation.destination {
+            return isBookInformationPresentationReady()
+        }
+        guard bookInfoPresentation?.isRequestedOrMounted != true else { return false }
         if destination == MaktabahNativeAnnotationEditorOpening.destination {
             guard foreground, isOriginalAnnotationEditorRootReady, let original = annotationEditorOpening else { return false }
             if let requestID = submissionID, command?.invocation.requestId == requestID,
@@ -850,6 +1760,10 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 && annotationEditorControls?.isAvailable() == true
         }
         guard !hasOriginalAnnotationPresentation else { return false }
+        if destination == MaktabahNativeLibrarySelectionBinding.destination {
+            return mounted && foreground && librarySelectionBinding?.isAvailable == true
+                && windowSource?.isPresentationReady(in: sceneID) == true
+        }
         if destination == MaktabahNativeAnnotationSelectionBinding.destination {
             return mounted && foreground && annotationSelectionBinding?.isAvailable == true
                 && windowSource?.isPresentationReady(in: sceneID) == true
@@ -951,6 +1865,13 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     private func boundedRenderValidation(for value: UISceneCommand,
                                          owner: MaktabahNativeComponentOwner? = nil,
                                          anchor: UIDestinationID? = nil) throws -> @MainActor () throws -> Void {
+        if Self.isTOCQuery(value.route.route) {
+            guard let query = tocQueryFocusBinding, owner === query.owner,
+                  anchor == MaktabahNativeTOCQueryFocusBinding.anchor else {
+                throw UIRouteError(.staleState, "native_toc_query_render_owner_changed")
+            }
+            return try boundedTOCQueryRenderValidation(for: value)
+        }
         guard let componentValidation else { throw UIRouteError(.unavailable, "native_render_lifetime_missing") }
         let originalLifetime = try componentValidation(value)
         return { [weak self, weak owner] in
@@ -973,6 +1894,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
 
     private func advanceReaderToolEditorPublication() {
+        defer { librarySelectionBinding?.retire(); bookInfoPresentation?.retire() }
         guard let revision = readerToolEditorPublicationRevision else { return }
         let (next, overflow) = revision.addingReportingOverflow(1)
         readerToolEditorPublicationRevision = overflow ? nil : next
@@ -981,6 +1903,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     func attachNoteEditor(id: UUID, reader: ReaderViewModel, annotation: Binding<Annotation?>,
                           presentationID: @escaping @MainActor () -> UUID) {
         if noteEditorOwner?.id == id, noteEditorOwner?.reader === reader { return }
+        let tocQueryRegistration = beginTOCQueryIdleNoteRegistration(id: id, reader: reader, annotation: annotation)
+        defer { endTOCQueryIdleNoteRegistration(tocQueryRegistration) }
         advanceReaderToolEditorPublication()
         if noteDraftBinding != nil { presentation.revoke() }
         noteEditorOwner = .init(id: id, reader: reader, annotation: annotation, presentationID: presentationID)
@@ -1440,6 +2364,60 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 guard let self, retainedHistoryRecord else { return }
                 presentation.revoke()
             })
+            let library = MaktabahNativeLibrarySelectionBinding(sceneID: sceneID, bindings: bindings,
+                workspaceSource: workspaceSource, workspacePresentation: original,
+                commonReady: { [weak self] in
+                    guard let self else { return false }
+                    return mounted && isPresentationReady && !bindings.showSettings.wrappedValue
+                        && readerBinding == nil && readerTabBinding == nil && workspaceSelectionBinding == nil
+                        && searchResultsBinding == nil && searchContinuationOwner == nil
+                        && searchPresentationBlocked?() != true
+                }, windowReady: { [weak self] in
+                    guard let self else { return false }
+                    return foreground && windowSource?.isPresentationReady(in: sceneID) == true
+                }, originalLibrarySurfaceReady: { [weak self] in
+                    guard let self else { return false }
+                    // Call the unchanged original projection WITHOUT a record
+                    // owner: actual Viewer/sidebar/compact state, no recursion.
+                    return (try? project().surface(.library)) != nil
+                }, retainWindow: { [weak self] in
+                    guard let self else { throw UIRouteError(.staleState, "native_library_window_detached") }
+                    return try retainOriginalWindowObservation()
+                }, readForeignPresentations: { [weak self] in
+                    guard let self else { return }
+                    _ = mounted; _ = studyChatPresentationID; _ = workspacePresentation?.originalStateRevision
+                    // Original Search, Annotations and Notes State publications
+                    // synchronously retire this owner through their existing hooks.
+                })
+            librarySelectionBinding = library
+            library.install(changed: { [weak self, weak library] in
+                guard let self, let library, librarySelectionBinding === library else { return }
+                originalPresentationStateDidChange()
+            }, invalidated: { [weak self] in
+                guard let self, retainedLibrarySelection else { return }
+                presentation.revoke()
+            })
+            let bookInformation = MaktabahNativeBookInfoPresentation(sceneID: sceneID,
+                manager: bindings.manager, library: library,
+                retainWindow: { [weak self] in
+                    guard let self else { throw UIRouteError(.staleState, "native_book_information_window_detached") }
+                    return try retainOriginalWindowObservation()
+                }, retainForeign: { [weak self] setter, window in
+                    guard let self else { throw UIRouteError(.staleState, "native_book_information_root_detached") }
+                    return try captureBookInfoForeignSource(setter: setter, window: window)
+                }, windowReady: { [weak self] in
+                    guard let self else { return false }
+                    return foreground && windowSource?.isPresentationReady(in: sceneID) == true
+                })
+            bookInfoPresentation = bookInformation
+            bookInformation.install(changed: { [weak self, weak bookInformation] in
+                guard let self, let bookInformation, bookInfoPresentation === bookInformation else { return }
+                originalPresentationStateDidChange()
+            }, invalidated: { [weak self, weak bookInformation] in
+                guard let self, let bookInformation, bookInfoPresentation === bookInformation,
+                      retainedBookInformation else { return }
+                presentation.revoke()
+            })
             let inspector = MaktabahNativeInspectorSelection(sceneID: sceneID, bindings: bindings,
                 workspaceSource: workspaceSource,
                 commonReady: { [weak self] in
@@ -1570,7 +2548,10 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             if !MaktabahApp.isIpad {
                 let phone = MaktabahNativePhoneTOCPresentationBinding(sceneID: sceneID,
                     manager: bindings.manager, workspaceSource: workspaceSource,
-                    presentReader: { try bindings.presentOriginalPhoneTOCReader($0) })
+                    presentReader: { [weak self] tab in
+                    guard let self else { throw UIRouteError(.staleState, "native_phone_toc_session_released") }
+                    try self.presentOriginalTOCQueryPhoneReader(tab)
+                })
                 phoneTOCPresentation = phone
                 phone.install(changed: { [weak self, weak phone] in
                     guard let self, let phone, phoneTOCPresentation === phone else { return }
@@ -1581,6 +2562,35 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         attachComponentOwner(MaktabahNativeSettingsComponents.makeOwner())
         attachComponentOwner(MaktabahNativeTOCComponents.makeOwner(manager: bindings.manager,
                                                                   phonePresentation: phoneTOCPresentation))
+
+        let query = MaktabahNativeTOCQueryFocusBinding(sceneID: sceneID, manager: bindings.manager,
+            sidebar: bindings.sidebar, phone: phoneTOCPresentation,
+            captureCommonSource: { [weak self] in
+                guard let self else { throw UIRouteError(.staleState, "native_toc_query_session_released") }
+                return try self.retainTOCQueryCommonSource()
+            }, captureWindow: { [weak self] in
+                guard let self else { throw UIRouteError(.staleState, "native_toc_query_session_released") }
+                return try self.retainedTOCQueryWindow()
+            }, isViewerRoot: { [weak self] in
+                guard let self else { return false }
+                return self.bindings.selectedTab.wrappedValue == .viewer
+                    && self.bindings.manager.currentMode == .viewer
+            }, captureOriginalParentCommonSource: { [weak self] in
+                guard let self else { throw UIRouteError(.staleState, "native_toc_query_session_released") }
+                return try self.retainTOCQueryOriginalParentSource()
+            })
+        tocQueryFocusBinding = query
+        query.install(changed: { [weak self, weak query] in
+            guard let self, let query, self.tocQueryFocusBinding === query else { return }
+            self.originalPresentationStateDidChange()
+        }, invalidated: { [weak self, weak query] in
+            guard let self, let query, self.tocQueryFocusBinding === query else { return }
+            self.tocQueryCommonSource?.retire()
+            self.completedTOCQueryCommonSource?.retire()
+            self.tocQueryParentPublication?.retire()
+            if self.retainedTOCQuery { self.presentation.revoke() }
+            try? self.nativeStateChanged()
+        })
         attachComponentOwner(MaktabahNativeLibraryComponents.makeOwner(manager: bindings.manager))
     }
 
@@ -1591,7 +2601,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             let projection = try project()
             var route: RouteSpec?
             var surface: NativeSurfaceState?
-            if let command, isPresentationReady(for: command.route.route.destination),
+            if let command, isPresentationReady(for: command),
                let evidence = visible[command.route.route.destination], evidence.isVisible,
                let currentEvidence = visibilityChecks[command.route.route.destination]?(), currentEvidence == evidence,
                evidence.sceneID == sceneID, evidence.submissionID == command.invocation.requestId,
@@ -1600,6 +2610,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                (kind != .reader || projection.hasRenderedReaderEvidence(sceneID: sceneID,
                     includingContainingSection: command.route.route.destination == MaktabahNativeReaderTabBinding.destination)),
                (kind != .noteDraft || (try? noteDraftBinding?.validateVisible()) != nil),
+               (kind != .bookInformation || bookInfoPresentation?.hasVisibleSurface(requestID: command.invocation.requestId) == true),
                (kind != .annotationEditor || (command.route.route.destination == MaktabahNativeAnnotationEditorOpening.destination
                     ? annotationEditorOpening?.hasVisibleSurface(requestID: command.invocation.requestId) == true
                     : (try? annotationEditorControls?.validateVisible(requestID: command.invocation.requestId)) != nil)) {
@@ -1628,7 +2639,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let renderValidation: (@MainActor () throws -> Void)?
         if let focus = value.route.route.focus, field == nil {
             guard focus.kind == .component, focus.locator == nil, focus.range == nil,
-                  let anchor = focus.anchor, let owner = componentOwners[value.route.route.destination],
+                  let anchor = focus.anchor, let owner = componentOwner(for: value.route.route.destination, anchor: anchor),
                   owner.isAvailable(anchor) else {
                 throw UIRouteError(.unavailable, "native_component_unavailable")
             }
@@ -1637,10 +2648,13 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         } else { component = nil; renderValidation = nil }
         let workspaceParent = MaktabahNativeWorkspacePresentationBinding.Parent(rawValue: value.route.route.destination.rawValue)
         let phoneTOC = usesOriginalPhoneTOC(value.route.route.destination)
+        let tocQuery = Self.isTOCQuery(value.route.route)
         let sefaria = MaktabahNativeSefariaSurfaceBinding.accepts(value.route.route.destination)
         let historyRecord = value.route.route.destination == MaktabahNativeHistoryRecords.destination
             && value.route.route.state.selectedItemID != nil
         let workspaceSelection = value.route.route.destination == MaktabahNativeWorkspaceSelectionBinding.destination
+        let librarySelection = value.route.route.destination == MaktabahNativeLibrarySelectionBinding.destination
+        let bookInformation = value.route.route.destination == MaktabahNativeBookInfoPresentation.destination
         let inspectorSelection = value.route.route.destination == MaktabahNativeInspectorSelection.destination
             && value.route.route.state.selectedItemID != nil
         let annotationSelection = value.route.route.destination == MaktabahNativeAnnotationSelectionBinding.destination
@@ -1648,7 +2662,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let annotationOpening = value.route.route.destination == MaktabahNativeAnnotationEditorOpening.destination
         let savedResults = value.route.route.destination == MaktabahNativeSavedResultsBinding.destination
         let parentValidation: (@MainActor () throws -> Void)?
-        if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || inspectorSelection {
+        if workspaceParent != nil || phoneTOC || sefaria || historyRecord || savedResults || annotationSelection || annotationEditor || annotationOpening || librarySelection || inspectorSelection || bookInformation {
             parentValidation = try renderValidation ?? boundedRenderValidation(for: value)
         } else { parentValidation = nil }
         let inspector: MaktabahNativeInspectorBinding?
@@ -1688,11 +2702,26 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 try workspacePresentation.begin(parent: workspaceParent, requestID: value.invocation.requestId,
                                                 validate: parentValidation)
             }
+            if tocQuery {
+                guard let query = tocQueryFocusBinding, component === query.owner, let renderValidation else {
+                    throw UIRouteError(.staleState, "native_toc_query_begin_owner_changed")
+                }
+                try query.begin(value, validate: renderValidation)
+            }
             if phoneTOC {
                 guard let phoneTOCPresentation, let parentValidation else {
                     throw UIRouteError(.unavailable, "native_phone_toc_parent_detached")
                 }
-                try phoneTOCPresentation.begin(requestID: value.invocation.requestId, validate: parentValidation)
+                if tocQuery {
+                    guard let query = tocQueryFocusBinding else { throw UIRouteError(.staleState, "native_toc_query_owner_missing") }
+                    try phoneTOCPresentation.begin(requestID: value.invocation.requestId) { [weak query] in
+                        guard let query else { throw UIRouteError(.staleState, "native_toc_query_owner_released") }
+                        try query.withOriginalPhoneParentValidation(requestID: value.invocation.requestId, parentValidation)
+                    }
+                    try query.prepareOriginalPhoneParentReadiness(requestID: value.invocation.requestId)
+                } else {
+                    try phoneTOCPresentation.begin(requestID: value.invocation.requestId, validate: parentValidation)
+                }
             }
             if sefaria {
                 guard let sefariaSurfaceBinding, let parentValidation else {
@@ -1713,6 +2742,18 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                     throw UIRouteError(.staleState, "original_annotation_editor_parent_not_retained")
                 }
                 try annotationEditorControls.begin(requestID: value.invocation.requestId, validate: parentValidation)
+            }
+            if bookInformation {
+                guard let original = bookInfoPresentation, let parentValidation else {
+                    throw UIRouteError(.staleState, "native_book_information_parent_not_retained")
+                }
+                try original.begin(requestID: value.invocation.requestId, validate: parentValidation)
+            }
+            if librarySelection {
+                guard let librarySelectionBinding, let parentValidation else {
+                    throw UIRouteError(.staleState, "native_library_parent_not_retained")
+                }
+                try librarySelectionBinding.begin(requestID: value.invocation.requestId, validate: parentValidation)
             }
             if inspectorSelection {
                 guard let original = self.inspectorSelection, let parentValidation else {
@@ -1738,13 +2779,25 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 }
                 try historyRecordBinding.begin(requestID: value.invocation.requestId, validate: parentValidation)
             }
-            if let component, let anchor = value.route.route.focus?.anchor, let renderValidation {
+            if tocQuery {
+                guard let query = tocQueryFocusBinding, let parent = tocQueryParentPublication else {
+                    throw UIRouteError(.staleState, "native_toc_query_parent_missing")
+                }
+                let access = try query.captureOriginalParentPublicationAccess(requestID: value.invocation.requestId)
+                let phoneRead = try phoneTOC ? phoneTOCPresentation?.captureOriginalParentPublicationRead(requestID: value.invocation.requestId) : nil
+                try parent.bind(value, sourceAccess: access, phoneRead: phoneRead)
+            }
+            if !tocQuery, let component, let anchor = value.route.route.focus?.anchor, let renderValidation {
                 if component === searchEntryBinding?.owner {
                     try searchEntryBinding?.begin(requestID: value.invocation.requestId, validate: renderValidation)
                 }
                 try component.begin(requestID: value.invocation.requestId, anchor: anchor, validate: renderValidation)
             }
         } catch {
+            if tocQuery {
+                tocQueryCommonSource?.retire(); tocQueryParentPublication?.retire()
+                tocQueryFocusBinding?.finish(requestID: value.invocation.requestId, completed: false)
+            }
             if workspaceSelection { workspaceSelectionBinding?.invalidate() }
             workspacePresentation?.finish(requestID: value.invocation.requestId, completed: false)
             phoneTOCPresentation?.finish(requestID: value.invocation.requestId, completed: false)
@@ -1752,6 +2805,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             sefariaSurfaceBinding?.finish(requestID: value.invocation.requestId, completed: false)
             historyRecordBinding?.finish(requestID: value.invocation.requestId, completed: false)
             savedResultsBinding?.finish(requestID: value.invocation.requestId, completed: false)
+            librarySelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)
+            bookInfoPresentation?.finish(requestID: value.invocation.requestId, completed: false)
             self.inspectorSelection?.finish(requestID: value.invocation.requestId, completed: false)
             annotationSelectionBinding?.finish(requestID: value.invocation.requestId, completed: false)
             annotationEditorControls?.finish(requestID: value.invocation.requestId, completed: false)
@@ -1761,15 +2816,19 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         retainedWorkspaceParent = workspaceParent
         retainedPhoneTOC = phoneTOC
+        retainedTOCQuery = tocQuery
         retainedSefariaSurface = sefaria
         retainedHistoryRecord = historyRecord
         retainedSavedResults = savedResults
+        retainedLibrarySelection = librarySelection
+        retainedBookInformation = bookInformation
         retainedInspectorSelection = inspectorSelection
         if !inspectorSelection { self.inspectorSelection?.clearCompletedProof() }
         retainedAnnotationSelection = annotationSelection
         retainedAnnotationEditor = annotationEditor
         retainedAnnotationEditorOpening = annotationOpening
         if !annotationOpening { annotationEditorOpening?.clearCompletedProof() }
+        if !librarySelection { librarySelectionBinding?.clearCompletedProof() }
         if !annotationSelection { annotationSelectionBinding?.clearCompletedProof() }
         if !savedResults { savedResultsBinding?.clearCompletedProof() }
         if !historyRecord { historyRecordBinding?.clearCompletedProof() }
@@ -1908,6 +2967,174 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         return validate
     }
 
+    /// Same original generic binding predicates, with precisely one typed
+    /// own-property exception. The retained original setter is checked around
+    /// the remaining getters; no numeric revision predicate grants authority.
+    private func isOriginalBookInformationBindingsReady(
+        _ setter: MaktabahNativeBookInfoSetterPublication.Retained
+    ) -> Bool {
+        guard (try? setter.validate()) != nil else { return false }
+        let actual = !DonationManager.shared.showDonationSheet
+            && !bindings.manager.showingTabsList
+            && bindings.manager.activeReaderViewModel?.isPopoverPresented != true
+            && bindings.sidebar?.overview.blocksRouting != true
+        return actual && (try? setter.validate()) != nil
+    }
+
+    /// A separate typed overload preserves the ordinary/default overload above
+    /// byte-for-byte. It uses the SAME pre-await window object and Retained
+    /// setter, never a second window capture or an inferred +1 exemption.
+    private func captureHistoryReaderWindow(
+        bookInfoSetter: MaktabahNativeBookInfoSetterPublication.Retained,
+        originalWindow: MaktabahNativeWindowObservation
+    ) throws -> @MainActor () throws -> Void {
+        try bookInfoSetter.validate()
+        let searchPresentation = try retainHistorySearchPresentationObservation()
+        let annotationPresentation = try retainOriginalAnnotationPresentationObservation()
+        _ = try originalWindow.validate()
+        let manager = bindings.manager
+        guard mounted, !bindings.showSettings.wrappedValue, isOriginalBookInformationBindingsReady(bookInfoSetter),
+              let root = bindings.rootPublications,
+              let rootRevision = root.selectionRevision, let settingsRevision = root.settingsRevision,
+              let modeRevision = manager.nativeModePresentationRevision,
+              let bookRevision = manager.selectedBookPresentationRevision,
+              let source = workspaceProjectionSource, source.isAuthoritative,
+              let workspace = try source.read(), workspace.attached, !workspace.isSwitching,
+              let mapping = workspace.mappingOwnershipObservation(),
+              mapping.coverage == .liveNativeSetters, mapping.scene == sceneID.rawValue,
+              mapping.owner == ObjectIdentifier(manager), mapping.source.event.phase == .available,
+              mapping.source.event.epoch == mapping.epoch else {
+            throw UIRouteError(.unavailable, "history_reader_window_owner_unavailable")
+        }
+        let selected = bindings.selectedTab.wrappedValue
+        guard selected == selected.canonical, manager.currentMode == selected.appMode else {
+            throw UIRouteError(.unavailable, "history_reader_window_not_committed")
+        }
+        let observation = MaktabahNativeComponentSourceObservation {
+            _ = manager.openTabs; _ = manager.activeTabId; _ = manager.selectedBook
+            _ = manager.selectedContentId; _ = manager.currentMode
+            // Only the SAME typed setter proof replaces this own-property
+            // Observation. Every other original read remains unchanged.
+            _ = manager.showingTabsList; _ = manager.alertMessage
+            _ = manager.activeReaderViewModel?.isPopoverPresented
+            _ = manager.activeReaderViewModel?.readerInspectorVisible
+            _ = DonationManager.shared.showDonationSheet
+            _ = workspace.attached; _ = workspace.isSwitching
+            _ = workspace.mappingOwnershipSource.event
+        }
+        let validate: @MainActor () throws -> Void = { [weak self, weak manager, weak workspace] in
+            try bookInfoSetter.validate()
+            try searchPresentation()
+            try annotationPresentation()
+            _ = try originalWindow.validate()
+            try observation.validate()
+            guard let self, let manager, let workspace, self.mounted,
+                  self.bindings.manager === manager, self.bindings.rootPublications === root,
+                  root.selectionRevision == rootRevision, root.settingsRevision == settingsRevision,
+                  self.bindings.selectedTab.wrappedValue == selected,
+                  manager.currentMode == selected.appMode,
+                  manager.nativeModePresentationRevision == modeRevision,
+                  manager.selectedBookPresentationRevision == bookRevision,
+                  !self.bindings.showSettings.wrappedValue, self.isOriginalBookInformationBindingsReady(bookInfoSetter),
+                  self.workspaceProjectionSource === source, source.isAuthoritative,
+                  let current = try source.read(), current === workspace,
+                  workspace.attached, !workspace.isSwitching,
+                  let actual = workspace.mappingOwnershipObservation(),
+                  actual.coverage == .liveNativeSetters, actual.source === mapping.source,
+                  actual.owner == mapping.owner, actual.scene == mapping.scene,
+                  actual.epoch == mapping.epoch, actual.projection == mapping.projection,
+                  actual.source.event.phase == .available, actual.source.event.epoch == actual.epoch else {
+                throw UIRouteError(.staleState, "history_reader_window_owner_changed")
+            }
+            try observation.validate()
+            _ = try originalWindow.validate()
+            try searchPresentation()
+            try annotationPresentation()
+            try bookInfoSetter.validate()
+        }
+        try validate()
+        return validate
+    }
+
+    /// Complete original foreign/root/Reader/Workspace fence for the Library
+    /// book sheet. Its only permitted mutation is represented by the SAME
+    /// private setter object; current values cannot replace an expired source.
+    private func captureBookInfoForeignSource(
+        setter: MaktabahNativeBookInfoSetterPublication.Retained,
+        window: MaktabahNativeWindowObservation
+    ) throws -> @MainActor () throws -> Void {
+        guard let original = bookInfoPresentation,
+              original.ownsOriginalSource(setter: setter, window: window),
+              let workspace = workspacePresentation,
+              let workspaceRevision = workspace.originalStateRevision,
+              let noteRevision = readerToolEditorPublicationRevision,
+              isOriginalBookInformationRootReady(setter: setter) else {
+            throw UIRouteError(.unavailable, "native_book_information_root_unavailable")
+        }
+        let noteOwner = noteEditorOwner
+        let observation = MaktabahNativeComponentSourceObservation {
+            _ = mounted; _ = studyChatPresentationID
+            _ = workspace.originalStateRevision
+            _ = sefariaSurfaceBinding?.presentationFacets
+            _ = savedResultsBinding?.isRequestedOrMounted
+            // Search/Annotations have the original monotonic retained helpers
+            // below; non-Observable Notes uses its existing setter revision.
+            // Do not read our own selectedBookForInfo or setter inside this
+            // one-shot Observation: that would reject its legitimate write.
+        }
+        try observation.validate()
+        let root = try captureHistoryReaderWindow(bookInfoSetter: setter, originalWindow: window)
+        let validate: @MainActor () throws -> Void = { [weak self, weak original, weak workspace, weak noteOwner] in
+            try setter.validate(); _ = try window.validate(); try observation.validate()
+            guard let self, let original, let workspace,
+                  self.bookInfoPresentation === original,
+                  original.ownsOriginalSource(setter: setter, window: window),
+                  self.workspacePresentation === workspace,
+                  workspace.originalStateRevision == workspaceRevision,
+                  self.readerToolEditorPublicationRevision == noteRevision,
+                  self.noteEditorOwner === noteOwner,
+                  self.isOriginalBookInformationRootReady(setter: setter) else {
+                throw UIRouteError(.staleState, "native_book_information_root_changed")
+            }
+            try root(); try observation.validate()
+            guard self.bookInfoPresentation === original,
+                  original.ownsOriginalSource(setter: setter, window: window),
+                  self.workspacePresentation === workspace,
+                  workspace.originalStateRevision == workspaceRevision,
+                  self.readerToolEditorPublicationRevision == noteRevision,
+                  self.noteEditorOwner === noteOwner,
+                  self.isOriginalBookInformationRootReady(setter: setter) else {
+                throw UIRouteError(.staleState, "native_book_information_root_changed")
+            }
+            try root(); try observation.validate(); _ = try window.validate(); try setter.validate()
+            // The original blocker/window/getter callbacks above can publish
+            // non-Observable Notes or replace an owner. This FINAL identity
+            // fence invokes no RootReady/blocker callback and cannot rearm.
+            guard self.bookInfoPresentation === original,
+                  original.ownsOriginalSource(setter: setter, window: window),
+                  self.workspacePresentation === workspace,
+                  workspace.originalStateRevision == workspaceRevision,
+                  self.readerToolEditorPublicationRevision == noteRevision,
+                  self.noteEditorOwner === noteOwner else {
+                throw UIRouteError(.staleState, "native_book_information_root_changed")
+            }
+        }
+        try validate()
+        return validate
+    }
+
+    private func isOriginalBookInformationRootReady(
+        setter: MaktabahNativeBookInfoSetterPublication.Retained
+    ) -> Bool {
+        mounted && readerBinding == nil && readerTabBinding == nil && workspaceSelectionBinding == nil
+            && searchResultsBinding == nil && searchContinuationOwner == nil
+            && !bindings.showSettings.wrappedValue && isOriginalBookInformationBindingsReady(setter)
+            && !hasOriginalAnnotationPresentation && !hasOriginalWorkspacePresentation && !hasOriginalSefariaSurface
+            && savedResultsBinding?.isRequestedOrMounted != true && studyChatPresentationID == nil
+            && searchPresentationBlocked?() != true
+            && noteEditorOwner?.current == nil && noteEditorOwner?.presentationActive != true
+    }
+
     private func captureAnnotationOpeningWindow(owner: UUID, annotation: Annotation, requestID: UUID) throws
         -> @MainActor () throws -> Void {
         guard isOriginalAnnotationEditorRootReady, let original = annotationEditorOpening else {
@@ -1967,6 +3194,93 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try validateCompletedJourneySurface(receipt)
         try original.validateSource(requestID: receipt.requestId)
     }
+
+    func retainBookInformation(_ record: NativeBookInfoIntentService.Record, requestID: UUID) throws
+        -> MaktabahNativeBookInfoPresentation {
+        guard mounted, let original = bookInfoPresentation else {
+            throw UIRouteError(.unavailable, "native_book_information_owner_missing")
+        }
+        do {
+            try original.retain(record: record, requestID: requestID)
+            guard mounted, bookInfoPresentation === original else {
+                throw UIRouteError(.staleState, "native_book_information_owner_changed")
+            }
+            try original.validateSource(requestID: requestID)
+            guard mounted, bookInfoPresentation === original else {
+                throw UIRouteError(.staleState, "native_book_information_owner_changed")
+            }
+            return original
+        } catch { original.releaseSource(requestID: requestID); throw error }
+    }
+    func prepareBookInformation(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
+        guard mounted, foreground, scene.sceneID == sceneID, let original = bookInfoPresentation else {
+            throw UIRouteError(.staleState, "native_book_information_window_changed")
+        }
+        let selected = try original.selectedItem(requestID: invocation.requestId)
+        let identity = try project().identity(workspacePresentation: workspacePresentation,
+            sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding,
+            annotationEditor: annotationEditorControls)
+        try original.validateSource(requestID: invocation.requestId)
+        guard mounted, foreground, bookInfoPresentation === original else {
+            throw UIRouteError(.staleState, "native_book_information_owner_changed")
+        }
+        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeBookInfoPresentation.destination,
+            backend: invocation.snapshot.backend, presentation: .init(kind: .sheet),
+            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID, selectedItemID: selected),
+            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
+            expectedBackendSnapshot: invocation.snapshot)
+    }
+    func validateCompletedBookInformation(_ receipt: UISceneReceipt,
+        original: MaktabahNativeBookInfoPresentation) throws {
+        guard bookInfoPresentation === original,
+              receipt.route.destination == MaktabahNativeBookInfoPresentation.destination,
+              original.hasVisibleSurface(requestID: receipt.requestId),
+              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
+            throw UIRouteError(.staleState, "native_book_information_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateSource(requestID: receipt.requestId)
+        guard bookInfoPresentation === original else {
+            throw UIRouteError(.staleState, "native_book_information_completion_changed")
+        }
+        // The service still validates its same request after navigate returns.
+        // Only the next capture or actual source retirement clears this proof.
+    }
+
+    func retainLibraryItem(_ record: NativeLibrarySelectionIntentService.Record, requestID: UUID) throws
+        -> MaktabahNativeLibrarySelectionBinding {
+        guard mounted, let original = librarySelectionBinding else {
+            throw UIRouteError(.unavailable, "native_library_owner_missing")
+        }
+        try original.retain(record: record, requestID: requestID)
+        return original
+    }
+    func prepareLibraryItem(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
+        guard mounted, foreground, scene.sceneID == sceneID, let original = librarySelectionBinding else {
+            throw UIRouteError(.staleState, "native_library_window_changed")
+        }
+        let selected = try original.selectedItem(requestID: invocation.requestId)
+        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
+        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeLibrarySelectionBinding.destination,
+            backend: invocation.snapshot.backend, presentation: .init(kind: .currentTab),
+            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID, selectedItemID: selected),
+            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
+            expectedBackendSnapshot: invocation.snapshot)
+    }
+    func validateCompletedLibraryItem(_ receipt: UISceneReceipt,
+                                     original: MaktabahNativeLibrarySelectionBinding) throws {
+        guard librarySelectionBinding === original,
+              receipt.route.destination == MaktabahNativeLibrarySelectionBinding.destination,
+              original.hasVisibleSurface(requestID: receipt.requestId),
+              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
+            throw UIRouteError(.staleState, "native_library_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateSource(requestID: receipt.requestId)
+    }
+
 
     /// Original non-Inspector presentations are retained separately from the
     /// one declared Inspector visibility write. The Reader/mapping/window and
@@ -2188,7 +3502,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     func validateSurface(_ command: UISceneCommand) throws {
         guard mounted, foreground else { throw UIRouteError(.requiresForeground, "exact_foreground_scene_required") }
-        guard isPresentationReady(for: command.route.route.destination) else {
+        guard isPresentationReady(for: command) else {
             throw UIRouteError(.unavailable, "native_presentation_in_progress")
         }
         let route = command.route.route, projection = try project()
@@ -2213,12 +3527,32 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         guard command.scene.sceneID == sceneID, route.state.workspaceID == identity.state.workspaceID,
               route.state.profileID == identity.state.profileID else { throw UIRouteError(.staleState, "native_workspace_changed") }
+        if route.destination == MaktabahNativeBookInfoPresentation.destination {
+            guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .sheet),
+                  let original = bookInfoPresentation,
+                  route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,
+                    selectedItemID: try original.selectedItem(requestID: command.invocation.requestId)),
+                  bookInfoPresentation === original else {
+                throw UIRouteError(.staleState, "native_book_information_route_changed")
+            }
+            try original.validateSource(requestID: command.invocation.requestId)
+            return
+        }
         if route.destination == MaktabahNativeAnnotationEditorOpening.destination {
             guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .sheet),
                   let original = annotationEditorOpening,
                   route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,
                     selectedItemID: try original.selectedItem(requestID: command.invocation.requestId)) else {
                 throw UIRouteError(.staleState, "original_annotation_opening_route_changed")
+            }
+            return
+        }
+        if route.destination == MaktabahNativeLibrarySelectionBinding.destination {
+            guard route.content == nil, route.focus == nil, route.presentation == .init(kind: .currentTab),
+                  let librarySelectionBinding,
+                  route.state == UIStateSpec(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID,
+                      selectedItemID: try librarySelectionBinding.selectedItem(requestID: command.invocation.requestId)) else {
+                throw UIRouteError(.staleState, "native_library_route_changed")
             }
             return
         }
@@ -2325,7 +3659,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                 }
             } else {
                 guard focus.kind == .component, focus.locator == nil, focus.range == nil,
-                      let anchor = focus.anchor, let owner = componentOwners[route.destination],
+                      let anchor = focus.anchor, let owner = componentOwner(for: route.destination, anchor: anchor),
                       owner.presentation == route.presentation.kind, owner.isAvailable(anchor),
                       retainedComponentOwner == nil || retainedComponentOwner === owner else {
                     throw UIRouteError(.unavailable, "native_component_unavailable")
@@ -2502,6 +3836,38 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
 
     func apply(_ command: UISceneCommand) throws {
+        if Self.isTOCQuery(command.route.route) {
+            try validateSurface(command)
+            guard retainedTOCQuery, let query = tocQueryFocusBinding,
+                  retainedComponentOwner === query.owner, let parent = tocQueryParentPublication,
+                  parent.requestID == command.invocation.requestId else {
+                throw UIRouteError(.staleState, "native_toc_query_apply_owner_changed")
+            }
+            try bindTOCQueryCommonCommand(command)
+            try query.apply(requestID: command.invocation.requestId) {
+                if MaktabahApp.isIpad {
+                    try bindings.apply(command, tocQueryParent: parent)
+                } else {
+                    guard retainedPhoneTOC, let phoneTOCPresentation else {
+                        throw UIRouteError(.staleState, "native_toc_query_phone_parent_missing")
+                    }
+                    try applyOriginalTOCQueryPhoneParent(requestID: command.invocation.requestId) {
+                        try phoneTOCPresentation.apply(requestID: command.invocation.requestId)
+                    }
+                }
+            }
+            try query.validateSource(requestID: command.invocation.requestId)
+            try parent.validate()
+            return
+        }
+        if command.route.route.destination == MaktabahNativeBookInfoPresentation.destination {
+            try validateSurface(command)
+            guard retainedBookInformation, let original = bookInfoPresentation else {
+                throw UIRouteError(.staleState, "native_book_information_owner_missing")
+            }
+            try original.apply(requestID: command.invocation.requestId)
+            return
+        }
         if command.route.route.destination == MaktabahNativeAnnotationEditorOpening.destination {
             try validateSurface(command)
             guard retainedAnnotationEditorOpening, let original = annotationEditorOpening else {
@@ -2527,6 +3893,14 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             }
             try bound.apply()
             originalPresentationStateDidChange()
+            return
+        }
+        if command.route.route.destination == MaktabahNativeLibrarySelectionBinding.destination {
+            try validateSurface(command)
+            guard retainedLibrarySelection, let librarySelectionBinding else {
+                throw UIRouteError(.staleState, "native_library_owner_missing")
+            }
+            try librarySelectionBinding.apply(requestID: command.invocation.requestId)
             return
         }
         if command.route.route.destination == MaktabahNativeInspectorSelection.destination,
@@ -2693,7 +4067,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         // or TextKit paint/scroll restoration. Observe the same live UIKit
         // witness only while its original request is waiting; never echo the route.
         let readerObservation: Task<Void, Never>?
-        if retainedComponentOwner != nil || retainedHistoryRecord || retainedSavedResults || retainedAnnotationSelection || retainedAnnotationEditor || retainedAnnotationEditorOpening || ["native.reader", "native.reader.tab", "native.workspace.selection", "native.reader.noteDraft", "native.library", "native.reader.toc", "native.annotations",
+        if retainedComponentOwner != nil || retainedHistoryRecord || retainedSavedResults || retainedAnnotationSelection || retainedAnnotationEditor || retainedAnnotationEditorOpening || retainedBookInformation || ["native.reader", "native.reader.tab", "native.workspace.selection", "native.reader.noteDraft", "native.library", "native.reader.toc", "native.annotations",
                                              "native.workspace.profiles", "native.workspace.overview", "native.sefariaEmbedded"].contains(command.route.route.destination.rawValue) {
             readerObservation = Task { @MainActor [weak self] in
                 while !Task.isCancelled {
@@ -2750,9 +4124,15 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         let historySource = kind == .history && (retainedHistoryRecord
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeHistoryRecords.destination
                 && lastCompletedSurface?.route.state.selectedItemID != nil)) ? historyRecordBinding : nil
+        let bookInformation = kind == .bookInformation && (retainedBookInformation
+            || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeBookInfoPresentation.destination))
+            ? bookInfoPresentation : nil
         let annotationOpening = kind == .annotationEditor && (retainedAnnotationEditorOpening
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeAnnotationEditorOpening.destination))
             ? annotationEditorOpening : nil
+        let librarySource = kind == .library && (retainedLibrarySelection
+            || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeLibrarySelectionBinding.destination))
+            ? librarySelectionBinding : nil
         let inspectorSource = kind == .inspector && (retainedInspectorSelection
             || (command == nil && lastCompletedSurface?.route.destination == MaktabahNativeInspectorSelection.destination
                 && lastCompletedSurface?.route.state.selectedItemID != nil)) ? inspectorSelection : nil
@@ -2763,6 +4143,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                                                phoneTOCPresentation: phoneTOCPresentation,
                                                sefariaSurface: sefariaSurfaceBinding,
                                                historyRecord: historySource,
+                                               bookInformation: bookInformation,
+                                               bookInformationRequestID: bookInformation != nil
+                                                   ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
+                                               librarySelection: librarySource,
+                                               libraryRequestID: librarySource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                inspectorSelection: inspectorSource,
                                                inspectorRequestID: inspectorSource != nil ? submissionID ?? lastCompletedSurface?.route.requestId : nil,
                                                annotationSelection: annotationSource,
@@ -2781,6 +4166,14 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         if kind == .reader, let bound = readerTabBinding {
             return try bound.selectionSurface(from: state)
+        }
+        if kind == .tableOfContents, command == nil,
+           let route = lastCompletedSurface?.route, Self.isTOCQuery(route),
+           let query = tocQueryFocusBinding, let parent = tocQueryParentPublication,
+           parent.requestID == route.requestId {
+            try query.validateSource(requestID: route.requestId); try parent.validate()
+            return .init(destination: state.destination, presentation: state.presentation,
+                         content: state.content, state: state.state, focus: query.owner.actualFocus(in: sceneID))
         }
         if command?.route.route.focus != nil, let owner = retainedComponentOwner, owner.destination == state.destination {
             _ = componentRevision
@@ -2804,7 +4197,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     /// Recheck the original UIKit surface after the navigation request has been retired.
     func guidePresentationIdentity(for route: RouteSpec) throws -> NativeSceneIdentity? {
-        guard mounted, foreground, isPresentationReady(for: route.destination), let kind = surfaceKind(route.destination),
+        guard mounted, foreground, isPresentationReady(for: route), let kind = surfaceKind(route.destination),
               let evidence = visibilityChecks[route.destination]?(), evidence.isVisible, evidence.sceneID == sceneID,
               let actual = try surface(kind), actual == evidence.surface,
               actual.destination == route.destination, actual.presentation == route.presentation,
@@ -2818,7 +4211,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             let searchFocus = route.destination == NativeSearchFieldVisibility.destination
                 && route.focus == NativeSearchFieldVisibility.focus
                 && nativeSearchField?.isFirstResponder == true && searchFieldAvailable
-            let componentFocus = route.focus != nil && componentOwners[route.destination]?.actualFocus(in: sceneID) == route.focus
+            let componentFocus = route.focus?.anchor.map { componentOwner(for: route.destination, anchor: $0)?.actualFocus(in: sceneID) == route.focus } ?? false
             guard searchFocus || componentFocus else { return nil }
         }
         return try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
@@ -2846,18 +4239,19 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             tableOfContentsAvailable: isRootAvailable(MaktabahNativeTOCComponents.destination), witnessedReader: reader,
             searchFieldAvailable: searchFieldAvailable,
             readyTableOfContents: mounted && foreground && isPresentationReady(for: MaktabahNativeTOCComponents.destination),
+            readyTableOfContentsQuery: tocQueryAvailableForDiscovery,
             readySefariaSurface: mounted && foreground && isPresentationReady(for: MaktabahNativeSefariaSurfaceBinding.destination),
             readySavedResults: mounted && foreground && isPresentationReady(for: MaktabahNativeSavedResultsBinding.destination),
             readyAnnotationEditor: mounted && foreground && isPresentationReady(for: MaktabahNativeAnnotationEditorControls.destination),
             readyWorkspaceParents: Set(MaktabahNativeWorkspacePresentationBinding.Parent.allCases
                 .filter { mounted && foreground && isPresentationReady(for: $0.destination) }.map(\.destination)),
-            availableComponents: Dictionary(uniqueKeysWithValues: componentOwners.map { destination, owner in
+            availableComponents: addingTOCQueryComponent(to: Dictionary(uniqueKeysWithValues: componentOwners.map { destination, owner in
                 // A pushed Settings child is not the original Form. Do not
                 // pretend setting its existing sheet flag can pop that stack.
                 let presentable = destination != MaktabahNativeSettingsComponents.destination
                     || !bindings.showSettings.wrappedValue || owner.isMounted
                 return (destination, Set(owner.descriptors.filter { presentable && owner.isAvailable($0.anchor) }.map(\.anchor)))
-            }), inspectorAvailable: inspectorAvailable,
+            })), inspectorAvailable: inspectorAvailable,
             witnessedInspectorVisible: inspectorWitnessed ? true : reader?.state.inspectorVisible)
     }
     /// Independent source identity for the explicit current-work consent offer;
@@ -3097,6 +4491,55 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     func observe(_ evidence: NativeSurfaceWitness.Evidence) {
         guard mounted, evidence.sceneID == sceneID else { return }
+        if evidence.isVisible, evidence.surface.destination == MaktabahNativeTOCQueryFocusBinding.destination,
+           let command, Self.isTOCQuery(command.route.route) {
+            // A real parent may appear before its field has focus. That is not
+            // an ACK and does not consume or renew the existing render wait.
+            guard evidence.surface.focus == .init(kind: .component, anchor: MaktabahNativeTOCQueryFocusBinding.anchor) else {
+                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }
+                return
+            }
+            do {
+                guard retainedTOCQuery, let query = tocQueryFocusBinding,
+                      evidence.submissionID == submissionID, submissionID == command.invocation.requestId else {
+                    throw UIRouteError(.staleState, "native_toc_query_report_not_owned")
+                }
+                try query.withValidatedSurface(requestID: command.invocation.requestId) {
+                    guard isPresentationReady(for: command),
+                          let actual = try surface(.tableOfContents), actual == evidence.surface else {
+                        throw UIRouteError(.staleState, "native_toc_query_actual_field_changed")
+                    }
+                    recordNativeObservation(evidence)
+                }
+            } catch {
+                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }
+                presentation.revoke()
+            }
+            return
+        }
+        if evidence.isVisible, evidence.surface.destination == MaktabahNativeBookInfoPresentation.destination {
+            do {
+                guard retainedBookInformation, let original = bookInfoPresentation,
+                      let requestID = evidence.submissionID, submissionID == requestID,
+                      command?.invocation.requestId == requestID,
+                      command?.route.route.destination == evidence.surface.destination else {
+                    throw UIRouteError(.staleState, "native_book_information_report_not_owned")
+                }
+                try original.withValidatedSurface(requestID: requestID) {
+                    guard bookInfoPresentation === original,
+                          isPresentationReady(for: evidence.surface.destination),
+                          let actual = try surface(.bookInformation), actual == evidence.surface,
+                          bookInfoPresentation === original else {
+                        throw UIRouteError(.staleState, "native_book_information_report_changed")
+                    }
+                    recordNativeObservation(evidence)
+                }
+            } catch {
+                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }
+                presentation.revoke()
+            }
+            return
+        }
         if evidence.isVisible, evidence.surface.destination == MaktabahNativeAnnotationEditorOpening.destination {
             do {
                 guard retainedAnnotationEditorOpening, let original = annotationEditorOpening,
@@ -3128,6 +4571,26 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                     guard isPresentationReady(for: evidence.surface.destination),
                           let actual = try surface(.annotationEditor), actual == evidence.surface else {
                         throw UIRouteError(.staleState, "original_annotation_editor_report_changed")
+                    }
+                    recordNativeObservation(evidence)
+                }
+            } catch {
+                if visible.removeValue(forKey: evidence.surface.destination) != nil { try? nativeStateChanged() }
+                presentation.revoke()
+            }
+            return
+        }
+        if evidence.isVisible, evidence.surface.destination == MaktabahNativeLibrarySelectionBinding.destination {
+            do {
+                guard retainedLibrarySelection, let original = librarySelectionBinding,
+                      let requestID = evidence.submissionID, submissionID == requestID,
+                      command?.invocation.requestId == requestID else {
+                    throw UIRouteError(.staleState, "native_library_report_not_owned")
+                }
+                try original.withValidatedSurface(requestID: requestID) {
+                    guard isPresentationReady(for: evidence.surface.destination),
+                          let actual = try surface(.library), actual == evidence.surface else {
+                        throw UIRouteError(.staleState, "native_library_report_changed")
                     }
                     recordNativeObservation(evidence)
                 }
@@ -3322,12 +4785,18 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             lastCompletedSurface = (command.route.route, observed)
         }
         let completed = lastCompletedSurface?.route.requestId == requestID
-        retainedComponentOwner?.finish(requestID: requestID, completed: completed)
+        finishTOCQueryCommonSource(requestID: requestID, completed: completed)
+        if retainedTOCQuery {
+            tocQueryFocusBinding?.finish(requestID: requestID, completed: completed)
+            tocQueryParentPublication?.finish(requestID: requestID, completed: completed)
+        } else { retainedComponentOwner?.finish(requestID: requestID, completed: completed) }
         workspacePresentation?.finish(requestID: requestID, completed: completed)
         phoneTOCPresentation?.finish(requestID: requestID, completed: completed)
         searchEntryBinding?.finish(requestID: requestID, completed: completed)
         historyRecordBinding?.finish(requestID: requestID, completed: completed && retainedHistoryRecord)
         savedResultsBinding?.finish(requestID: requestID, completed: completed && retainedSavedResults)
+        librarySelectionBinding?.finish(requestID: requestID, completed: completed && retainedLibrarySelection)
+        bookInfoPresentation?.finish(requestID: requestID, completed: completed && retainedBookInformation)
         inspectorSelection?.finish(requestID: requestID, completed: completed && retainedInspectorSelection)
         annotationSelectionBinding?.finish(requestID: requestID, completed: completed && retainedAnnotationSelection)
         annotationEditorControls?.finish(requestID: requestID, completed: completed && retainedAnnotationEditor)
@@ -3338,9 +4807,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         sefariaSurfaceBinding?.finish(requestID: requestID, completed: completedSefariaRootSource != nil)
         retainedComponentOwner = nil; retainedWorkspaceParent = nil; retainedPhoneTOC = false
+        retainedTOCQuery = false
         retainedSefariaSurface = false
         retainedHistoryRecord = false
         retainedSavedResults = false
+        retainedLibrarySelection = false
+        retainedBookInformation = false
         retainedInspectorSelection = false
         retainedAnnotationSelection = false
         retainedAnnotationEditor = false
@@ -3355,7 +4827,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     func validateCompletedJourneySurface(_ receipt: UISceneReceipt) throws {
         let projection = try project()
-        guard mounted, foreground, isPresentationReady(for: receipt.route.destination), receipt.sceneID == sceneID,
+        guard mounted, foreground, isPresentationReady(for: receipt.route), receipt.sceneID == sceneID,
               let completed = lastCompletedSurface, completed.route == receipt.route,
               completed.evidence.submissionID == receipt.requestId,
               let visible = visibilityChecks[receipt.route.destination]?(),
@@ -3383,7 +4855,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     func unmount() {
         guard mounted else { return }
+        unmountTOCQueryCommonSource()
         annotationEditorOpening?.originalSessionWillUnmount()
+        bookInfoPresentation?.originalSessionWillUnmount()
+        tocQueryParentPublication?.retire(); tocQueryParentPublication = nil
+        tocQueryFocusBinding?.unmount(); tocQueryFocusBinding = nil; retainedTOCQuery = false
         advanceOriginalAnnotationPresentationPublication()
         advanceOriginalSearchPresentationPublication()
         lastCompletedSurface = nil
@@ -3398,6 +4874,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         searchEntryBinding?.unmount(); searchEntryBinding = nil
         historyRecordBinding?.unmount(); historyRecordBinding = nil; retainedHistoryRecord = false
         savedResultsBinding?.unmount(); savedResultsBinding = nil; retainedSavedResults = false
+        bookInfoPresentation?.unmount(); bookInfoPresentation = nil; retainedBookInformation = false
+        librarySelectionBinding?.unmount(); librarySelectionBinding = nil; retainedLibrarySelection = false
         inspectorSelection?.unmount(); inspectorSelection = nil; retainedInspectorSelection = false
         annotationSelectionBinding?.unmount(); annotationSelectionBinding = nil; retainedAnnotationSelection = false
         annotationEditorControls?.unmount(); annotationEditorControls = nil; retainedAnnotationEditor = false
@@ -3419,7 +4897,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     private func surfaceKind(_ destination: UIDestinationID) -> MaktabahNativeSceneProjection.Surface? {
         switch destination.rawValue {
-        case "native.library": .library
+        case "native.library", "native.library.selection": .library
+        case "native.library.book-information": .bookInformation
         case "native.reader.toc": .tableOfContents
         case "native.reader", "native.reader.tab": .reader
         case "native.workspace.selection": workspaceSelectionBinding?.observedSurface

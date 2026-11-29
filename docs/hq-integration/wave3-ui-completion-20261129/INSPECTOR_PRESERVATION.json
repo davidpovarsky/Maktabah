@@ -1,0 +1,72 @@
+[
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "functions": [
+      {
+        "declaration": "private func retainInspectorForeignPresentations() throws -> @MainActor () throws -> Void {",
+        "sha256": "ccf25361cf4f6fd189d4deac531c4a4dae997ec46c74de166e936df2e73079bb",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "private func inspectorOriginalStateDidChange() {",
+        "sha256": "0714ba165b80ae096c5c5f474296649ba76f9d59b69d4417bb894a03565ef9c1",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "func retainInspectorSelection(_ record: NativeInspectorSelectionIntentService.Record,",
+        "sha256": "7edb29b4f8dd7ecfcc0037a1cbdf78785760fa076b88e71e7c2c39772ae2979e",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "func prepareInspectorSelection(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {",
+        "sha256": "fde1c58b0ddbfe98070dc405f94f0135a2367dfe73d08782283039ef7efee673",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "func validateCompletedInspectorSelection(_ receipt: UISceneReceipt,",
+        "sha256": "41b635253057a34ed69a1ed0c7d16f2a9f0cddfc7c3cd1b02037857caae1ed3d",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "func validateReleasedInspectorSelectionCompletion(_ receipt: UISceneReceipt,",
+        "sha256": "c9758ba0c8ce14ef185663eecbb57356b617d0f648b29c1f8695aadbeff036a9",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "func ownsInspectorReader(_ reader: ReaderViewModel) -> Bool {",
+        "sha256": "f1fe513c3795799b34a8c7cb33e72d846e3ad59b14c5f705f03f155d41f8c36f",
+        "preserved_exactly": true
+      }
+    ]
+  },
+  {
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "functions": [
+      {
+        "declaration": "private func inspectorSelectionCatalog() throws -> NativeInspectorSelectionIntentService.Catalog {",
+        "sha256": "71c9a3b493e2322a7bb9c081d292036c0d5f387932219420854cb46365f439f2",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "private func inspectorSelectionWindows() throws -> [NativeIntentService.Destination] {",
+        "sha256": "f4391414ba6dcb2e45cd6ac5301e66ff83c1f1a5c13c20554c40e36114190ebe",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "private func revealInspectorSelection(_ request: NativeInspectorSelectionIntentService.Request) async throws",
+        "sha256": "06f2775acf82eebfe905a426956ee64c285862eb358eec6f2eade518aac14a08",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "private func makeInspectorSelectionExecution(",
+        "sha256": "ee9ca5ec970c7f2f8b3c8bb7fdab461fa3ff917a5667bbdbd6b9d7eb16ea7b74",
+        "preserved_exactly": true
+      },
+      {
+        "declaration": "private func validateInspectorSelectionCompletion(",
+        "sha256": "58d85cf40820f8087e79f92d19879b0d9f5a456d7ce0f4fd3bbca60f5f9f36fc",
+        "preserved_exactly": true
+      }
+    ]
+  }
+]

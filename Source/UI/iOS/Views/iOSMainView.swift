@@ -109,6 +109,9 @@ struct iOSMainView: View {
     private var originalSettingsPresentation: Binding<Bool> {
         nativeRootPublications.settingsBinding($showSettings)
     }
+    private var originalColumnVisibility: Binding<NavigationSplitViewVisibility> {
+        nativeRootPublications.columnVisibilityBinding($columnVisibility)
+    }
 
     var body: some View {
         @Bindable var bManager = navigationManager
@@ -118,7 +121,7 @@ struct iOSMainView: View {
                 iPadLayout(
                     bManager: bManager,
                     selectedTab: originalSelectedTab,
-                    columnVisibility: $columnVisibility,
+                    columnVisibility: originalColumnVisibility,
                     showSettings: originalSettingsPresentation,
                     sidebar: sidebar
                 )
@@ -163,6 +166,7 @@ struct iOSMainView: View {
         }
         .sheet(item: $bManager.selectedBookForInfo) { book in
             iOSBookInfoView(book: book)
+                .modifier(MaktabahNativeBookInfoSheet(book: book))
         }
         .sheet(isPresented: CompactStudyWorkspaceHostModifier.legacyTabsPresentation($bManager.showingTabsList)) {
             iOSReaderTabsPopoverView(bManager: bManager, isPresented: $bManager.showingTabsList)
@@ -201,7 +205,7 @@ struct iOSMainView: View {
                 .allowsHitTesting(false)
         }
         .modifier(MaktabahNativeRoutingHost(manager: navigationManager, selectedTab: originalSelectedTab,
-            columnVisibility: $columnVisibility, showSettings: originalSettingsPresentation,
+            columnVisibility: originalColumnVisibility, showSettings: originalSettingsPresentation,
             sidebar: MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil,
             rootPublications: nativeRootPublications))
         .modifier(CompactStudyWorkspaceHostModifier(manager: navigationManager))

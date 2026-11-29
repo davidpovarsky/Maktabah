@@ -3,6 +3,7 @@ import OSLog
 import SwiftUI
 import UIKit
 import ChavrusaUIRoutingHost
+import OtzariaUIRouting
 
 /// Manages the navigation and current mode for the iOS application.
 @MainActor
@@ -28,6 +29,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
     @ObservationIgnored let nativeModePresentationPublication = NativeComponentSourcePublication()
     var currentMode: AppMode = .viewer {
         willSet {
+            nativeTOCModeWillPublish(newValue)
             nativeModePresentationPublication.invalidateRetainedSources()
             // Observe every original mode publication, including equal writes.
             // This metadata neither selects a mode nor replaces TabView's owner.
@@ -37,8 +39,48 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 nativeModePresentationRevision = nil
             }
         }
+        didSet { nativeTOCModeDidPublish() }
     }
     @ObservationIgnored private(set) var nativeModePresentationRevision: UInt64? = 0
+
+    // The exact original mode setter remains the sole publisher. These fixed
+    // weak hooks cannot call UI, a renderer, admission, or an arbitrary observer.
+    @ObservationIgnored private(set) weak var nativeTOCQueryParent: MaktabahNativeTOCQueryParentPublication?
+    @ObservationIgnored private(set) var nativeTOCModeWriteDepth: UInt64? = 0
+    @ObservationIgnored private weak var nativeTOCModeWriteOwner: MaktabahNativeTOCQueryParentPublication?
+
+    func attachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) throws {
+        guard nativeTOCModeWriteDepth == 0, nativeTOCQueryParent == nil else {
+            nativeTOCQueryParent?.retire(); original.retire()
+            throw UIRouteError(.staleState, "native_toc_mode_publication_busy")
+        }
+        nativeTOCQueryParent = original
+    }
+    func detachNativeTOCQueryParent(_ original: MaktabahNativeTOCQueryParentPublication) {
+        guard nativeTOCQueryParent === original else { return }
+        nativeTOCQueryParent = nil
+    }
+    private func nativeTOCModeWillPublish(_ value: AppMode) {
+        guard let depth = nativeTOCModeWriteDepth, depth < .max else {
+            nativeTOCModeWriteDepth = nil; nativeTOCQueryParent?.retire(); return
+        }
+        if depth == 0 { nativeTOCModeWriteOwner = nativeTOCQueryParent }
+        nativeTOCModeWriteDepth = depth + 1
+        if depth != 0 {
+            nativeTOCModeWriteOwner?.retire(); nativeTOCQueryParent?.retire()
+        }
+        nativeTOCModeWriteOwner?.originalModeWillChange(manager: self, to: value)
+    }
+    private func nativeTOCModeDidPublish() {
+        guard let depth = nativeTOCModeWriteDepth, depth > 0 else {
+            nativeTOCModeWriteDepth = nil; nativeTOCModeWriteOwner?.retire(); return
+        }
+        if depth == 1 {
+            nativeTOCModeWriteOwner?.originalModeDidChange(manager: self, actual: currentMode)
+        }
+        nativeTOCModeWriteDepth = depth - 1
+        if depth == 1 { nativeTOCModeWriteOwner = nil }
+    }
     var selectedBook: BooksData? {
         willSet {
             activeReaderTabPresentation?.bookWillChange(to: newValue)
@@ -60,7 +102,11 @@ class iOSNavigationManager: BackendSwitchParticipant {
     @ObservationIgnored private weak var activeReaderTabPresentation: ActiveReaderTabPresentation?
     private(set) var selectedBookPresentationRevision: UInt64? = 0
     private(set) var selectedBookPresentationMode: AppMode?
-    var selectedBookForInfo: BooksData?
+    @ObservationIgnored let nativeBookInfoSetterPublication = MaktabahNativeBookInfoSetterPublication()
+    var selectedBookForInfo: BooksData? {
+        willSet { nativeBookInfoSetterPublication.originalWillSet(newValue) }
+        didSet { nativeBookInfoSetterPublication.originalDidSet(selectedBookForInfo) }
+    }
     var selectedContentId: Int?
     var searchText: String = ""
     var showViewOptions: Bool = false
