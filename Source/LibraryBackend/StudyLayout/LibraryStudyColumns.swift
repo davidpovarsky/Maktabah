@@ -5,7 +5,6 @@ import SwiftUI
 /// column is at the reading-leading edge; Hebrew thus flows right-to-left.
 struct LibraryStudyColumns: Layout {
     var count: Int
-    var direction: LayoutDirection
     var spacing: CGFloat = 20
 
     struct Cache {
@@ -28,9 +27,9 @@ struct LibraryStudyColumns: Layout {
             measure(width: bounds.width, subviews: subviews, cache: &cache)
         }
         for (column, range) in cache.ranges.enumerated() {
-            let physical = LibraryStudyColumnPlan.physicalColumnIndex(logicalIndex: column,
-                count: cache.ranges.count, rightToLeft: direction == .rightToLeft)
-            let x = bounds.minX + CGFloat(physical) * (cache.columnWidth + spacing)
+            // SwiftUI mirrors a custom Layout's child x positions in RTL.
+            // Keep these coordinates logical so Hebrew is mirrored once.
+            let x = bounds.minX + CGFloat(column) * (cache.columnWidth + spacing)
             var y = bounds.minY
             for index in range {
                 subviews[index].place(at: CGPoint(x: x, y: y), anchor: .topLeading,

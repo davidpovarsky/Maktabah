@@ -7,7 +7,6 @@ struct LibraryStudyLinkedTexts: View {
     let reader: ReaderViewModel
     let columns: Int
     let onOpen: (TextLocator) -> Void
-    @Environment(\.layoutDirection) private var direction
     @State private var loaded: [String: [LibraryTextSegment]] = [:]
     @State private var failures: [String: String] = [:]
     @State private var retry = 0
@@ -47,7 +46,7 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     var body: some View {
-        LibraryStudyColumns(count: columns, direction: direction) {
+        LibraryStudyColumns(count: columns) {
             ForEach(links) { link in
                 if let failure = failures[link.id] {
                     VStack(alignment: .leading, spacing: 8) {

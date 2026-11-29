@@ -160,13 +160,25 @@ does not overwrite stored segment coordinates with whole-reader coordinates.
   under Windows Swift 6.3.3. Their compile/run receipts are in
   `Tests/HQ/study-layout/receipts`. Exact data semantics are reused, not rerun as
   duplicate validation when only composition changes.
-- 29 actual preferences/session controls passed. A later title-only change in
-  the same preference source replaces an iOS-only localization helper with
-  Foundation locale selection so the model belongs to existing macOS targets.
-  This does not change Codable, bounds, isolation, copies or defaults behavior.
+- 29 actual preferences/session controls passed again on the exact `dd12809e`
+  production model, including the Foundation locale selection used by the
+  existing macOS targets. The controls cover Codable, bounds, isolation, copies
+  and defaults behavior; they do not execute the native settings interface.
 - 1,447 planner/paragraph/RTL/geometry controls passed on production source hash
   `dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8`.
-  Native scrolling, rendering and app lifecycle are not inferred from that result.
+  Those controls check Foundation arithmetic only. A later independent review
+  found that the SwiftUI Layout also inherited the platform RTL transformation,
+  so its own manual column reversal would mirror twice. The Layout now places
+  logical column coordinates and relies on SwiftUI for one RTL transformation;
+  the outer physical-side HStack remains explicitly LTR. Actual 2/3-column
+  rendered-frame regression is a separate native check. Native scrolling,
+  rendering and app lifecycle are not inferred from the Foundation result.
+  Apple contract: https://developer.apple.com/documentation/swiftui/layoutsubviews/layoutdirection.md
+- Thirteen native UI cases are authored, including original source and
+  commentary annotation/editor persistence for all three backends. The Embedded
+  observer records the original runtime replies rather than deriving its
+  expected values from the new study adapter. Authorship and syntax checks do
+  not establish a native runtime pass.
 - Native candidate build, real backend UI checks, annotation/action round-trip,
   lifecycle, accessibility, archive/export/upload and Apple processing remain
   separate recorded gates. Only genuine execution can change their status.
