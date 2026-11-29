@@ -24,6 +24,21 @@ struct LibraryStudyGraph: Hashable, Sendable {
     /// Available section relationships whose provider supplied no usable anchor.
     /// Keep these visible as section context; never attach them to an invented verse.
     let unanchoredSources: [LibraryRelatedSource]
+
+    /// Reorder selected works without changing the provider's order inside a
+    /// work. Relationship IDs are opaque identities, not textual positions.
+    func orderedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
+        let selected = Set(groups)
+        var byGroup: [String: [LibraryStudyLink]] = [:]
+        for link in links where selected.contains(link.groupID) && link.sourceLocators.contains(locator) {
+            byGroup[link.groupID, default: []].append(link)
+        }
+        var emitted = Set<String>()
+        return groups.flatMap { group -> [LibraryStudyLink] in
+            guard emitted.insert(group).inserted else { return [] }
+            return byGroup[group] ?? []
+        }
+    }
 }
 
 /// Opt-in batch path. A single section lookup retains every source anchor and

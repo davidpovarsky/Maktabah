@@ -25,6 +25,52 @@ enum StudyTestError: Error { case failed(String) }
               previous: nil, next: nil, versions: [], links: [], origin: .offline)
     }
 
+    static func originalProviderOrder() throws {
+        let anchor = TextLocator(backend: .otzaria, workKey: "book:28", position: .legacyLine(2188))
+        func link(_ id: Int, book: Int, index: Int, lineID: Int, anchors: [TextLocator]) -> LibraryStudyLink {
+            let target = TextLocator(backend: .otzaria, workKey: "book:\(book)", position: .legacyLine(index))
+            let source = LibraryRelatedSource(locator: target, displayRef: "original target", heRef: nil,
+                category: "Other", type: "OTHER", collectiveTitle: nil, heCollectiveTitle: nil,
+                primaryText: nil, translation: nil, versionTitle: nil, heVersionTitle: nil, license: nil)
+            return .init(id: "otzaria|\(id)|1|\(book)|\(lineID)", sourceLocators: anchors,
+                         targetLocators: [target], source: source)
+        }
+        // Independently observed official miniTest10 DB rows for Psalms119:46.
+        // Evidence: otzaria-extended-selected-source-proof.json SHA256
+        // 2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824.
+        // The original SQL order is target lineIndex, not opaque relationship ID.
+        let rows = [(9150740, 220, 2634880), (9151167, 230, 2634890),
+                    (9150895, 235, 2634895), (9147908, 781, 2635441),
+                    (9148445, 797, 2635457), (9148494, 799, 2635459)]
+        let mesilat = rows.map { link($0.0, book: 3764, index: $0.1, lineID: $0.2, anchors: [anchor]) }
+        let berakhot = link(6154953, book: 103, index: 95, lineID: 6200365, anchors: [anchor])
+        let neighbour = TextLocator(backend: .otzaria, workKey: "book:28", position: .legacyLine(2189))
+        let excluded = link(-1, book: 3764, index: 221, lineID: -1, anchors: [neighbour])
+        let graph = LibraryStudyGraph(sectionLocator: anchor, links: [berakhot, excluded] + mesilat,
+                                      unanchoredSources: [])
+        let primary = "otzaria|book:3764", second = "otzaria|book:103"
+        let observed = graph.orderedLinks(for: anchor, groups: [primary])
+        try expect(observed.flatMap(\.targetLocators).map(\.position) ==
+                   [220, 230, 235, 781, 797, 799].map(TextPosition.legacyLine),
+                   "the six real Mesilat targets retain original textual order despite nonmonotonic link IDs")
+        try expect(observed == mesilat, "original relationship identities and exact target/source spans are unchanged")
+        try expect(graph.orderedLinks(for: anchor, groups: [primary, second]) == mesilat + [berakhot]
+                   && graph.orderedLinks(for: anchor, groups: [second, primary]) == [berakhot] + mesilat,
+                   "user work order changes only work placement, preserving original order within each work")
+        try expect(graph.orderedLinks(for: anchor, groups: [primary, second, primary, second]) == mesilat + [berakhot],
+                   "duplicate selected work IDs cannot duplicate real relationships")
+        try expect(graph.orderedLinks(for: neighbour, groups: [primary]) == [excluded]
+                   && graph.orderedLinks(for: anchor, groups: ["sefaria|book:3764"]).isEmpty,
+                   "selection uses exact canonical anchor and provider-qualified work identities")
+        for other in [locator(.sefaria, "Psalms 119:46", work: "Psalms"),
+                      locator(.sefariaEmbedded, "Psalms 119:46", work: "Psalms"),
+                      TextLocator(backend: .otzaria, workKey: "book:29", position: .legacyLine(2188))] {
+            try expect(graph.orderedLinks(for: other, groups: [primary, second]).isEmpty,
+                       "equal-looking references or line numbers from another backend/work never match")
+        }
+        try expect(graph.orderedLinks(for: anchor, groups: []).isEmpty, "clearing selected works yields no linked text")
+    }
+
     @MainActor static func failuresAndEmptyResults(section: LibraryTextSection,
         link: LibraryStudyLink, segment: LibraryTextSegment) async throws {
         let state = State()
@@ -75,6 +121,7 @@ enum StudyTestError: Error { case failed(String) }
     }
 
     @MainActor static func main() async throws {
+        try originalProviderOrder()
         let cases: [(String, String, Bool)] = [
             ("Genesis 1:1", "Genesis 1:1", true), ("Genesis 1:1", "Genesis 1:10", false),
             ("Genesis 1:1-3", "Genesis 1:2", true), ("Genesis 1:1-3", "Genesis 1:4", false),
@@ -154,6 +201,6 @@ enum StudyTestError: Error { case failed(String) }
         cancelled.cancel()
         do { _ = try await cancelled.value; throw StudyTestError.failed("cancelled graph published") }
         catch is CancellationError {}
-        print("PASS 16 reference ranges; both Sefaria providers; exact anchors and targets; provider/edition/cache isolation; failure versus valid empty metadata; graph/text retry; missing-target recovery; stale completion; cancellation")
+        print("PASS original six-target SQL witness order; selected-work reorder/deduplication; canonical anchor/backend isolation; 16 reference ranges; both Sefaria providers; exact anchors and targets; provider/edition/cache isolation; failure versus valid empty metadata; graph/text retry; missing-target recovery; stale completion; cancellation")
     }
 }

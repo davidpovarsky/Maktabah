@@ -168,13 +168,7 @@ final class LibraryStudyLayoutController {
     }
 
     func links(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
-        let order = Dictionary(uniqueKeysWithValues: groups.enumerated().map { ($1, $0) })
-        return (graph?.links ?? []).filter {
-            order[$0.groupID] != nil && $0.sourceLocators.contains(locator)
-        }.sorted {
-            let lhs = order[$0.groupID] ?? 0, rhs = order[$1.groupID] ?? 0
-            return lhs == rhs ? $0.id < $1.id : lhs < rhs
-        }
+        graph?.orderedLinks(for: locator, groups: groups) ?? []
     }
 
     /// A range relationship is printed once, at its first real source anchor.
