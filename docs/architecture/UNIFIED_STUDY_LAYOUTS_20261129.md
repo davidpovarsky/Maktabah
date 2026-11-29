@@ -160,6 +160,10 @@ does not overwrite stored segment coordinates with whole-reader coordinates.
   under Windows Swift 6.3.3. Their compile/run receipts are in
   `Tests/HQ/study-layout/receipts`. Exact data semantics are reused, not rerun as
   duplicate validation when only composition changes.
+- The neutral repository suite was extended and passed again for transient
+  graph/text failures, genuine empty metadata, retry/cache recovery and a
+  dangling link's empty target. This verifies data-contract failure semantics,
+  not the native retry interface.
 - 29 actual preferences/session controls passed again on the exact `dd12809e`
   production model, including the Foundation locale selection used by the
   existing macOS targets. The controls cover Codable, bounds, isolation, copies
@@ -174,6 +178,14 @@ does not overwrite stored segment coordinates with whole-reader coordinates.
   rendered-frame regression is a separate native check. Native scrolling,
   rendering and app lifecycle are not inferred from the Foundation result.
   Apple contract: https://developer.apple.com/documentation/swiftui/layoutsubviews/layoutdirection.md
+- The actual corrected column Layout and unchanged Foundation plan passed one
+  hosted XCTest on an iOS 27 simulator with four measured configurations:
+  two/three columns in LTR/RTL. Actual UIKit frames, gaps, ordering, nonoverlap,
+  inherited direction and unchanged Hebrew text were checked. The component
+  target uses the exact Layout prefix and only changes the test's module import;
+  it does not build the complete application. The receipt retains source hashes,
+  native frame attachments, toolchain, warnings and the earlier failed test
+  oracle. See `Tests/HQ/study-layout/native-columns-component-receipt.json`.
 - Thirteen native UI cases are authored, including original source and
   commentary annotation/editor persistence for all three backends. The Embedded
   observer records the original runtime replies rather than deriving its
