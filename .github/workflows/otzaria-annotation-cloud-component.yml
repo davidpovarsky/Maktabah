@@ -35,11 +35,11 @@ jobs:
           python3 - <<'PY'
           import pathlib, hashlib, json, tarfile
           root = pathlib.Path('.')
-          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/component-1.inputs.json'
-          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == '293596edd38df0606592d629700aff3c2c235ffa5b03fa8154439994b2dc0de5'
+          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/component-2.inputs.json'
+          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == 'a32756e1024bb65d0feb3c056595bbee8f4a5c3b0e5ff06e5f2167989f3dcf81'
           manifest = json.loads(manifest_path.read_text())
           packet = root / manifest['archive']
-          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '7a4b620a013c59ed9d210eeb25dd4f3ed2e738db0ab7435eb0af15a076df3746'
+          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '392466610752bf58e64d835c3a79e638dd3d04227f37051c96ffda01493132b7'
           destination = root / 'build/annotation-cloud/source'
           destination.mkdir(parents=True, exist_ok=False)
           with tarfile.open(packet) as archive:
@@ -63,13 +63,13 @@ jobs:
           python3 build/annotation-cloud/source/Tests/HQ/annotation-cloud-envelope/run.py
           --source-root build/annotation-cloud/source
           --evidence build/annotation-cloud/evidence
-      - name: Require all 17 controls and actual distinct-process reopen
+      - name: Require all 22 controls and actual distinct-process reopen
         run: |
           python3 - <<'PY'
           import pathlib,json
           result=json.loads(pathlib.Path('build/annotation-cloud/evidence/RESULT.json').read_text())
           assert result['status']=='PASS_SQLITE_IMPORT_AND_DURABLE_QUEUE_COMPONENT'
-          assert len(result['cases'])==17 and all(c['status']=='PASS' for c in result['cases'])
+          assert len(result['cases'])==22 and all(c['status']=='PASS' for c in result['cases'])
           assert len(result['cold_processes'])==2 and result['cold_processes'][0]['pid']!=result['cold_processes'][1]['pid']
           assert result['source_unchanged'] is True
           for key in ['native_ui','cloudkit_transport','anytype_runtime','app_relaunch']:
