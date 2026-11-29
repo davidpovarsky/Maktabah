@@ -51,7 +51,7 @@ import OtzariaUIRouting
         guard case .acknowledged(let receipt) = result else { return XCTFail("Original receipt required") }
         XCTAssertNil(receipt.route.state.privateState)
         XCTAssertNil(receipt.route.state.selectedItemID)
-        let encoded = String(decoding: try JSONEncoder().encode(receipt), as: UTF8.self)
+        let encoded = String(decoding: try JSONEncoder().encode(receipt.route), as: UTF8.self)
         XCTAssertFalse(encoded.contains("בְּרֵאשִׁית"))
         XCTAssertFalse(encoded.contains("privateQuery"))
     }
@@ -224,9 +224,9 @@ import OtzariaUIRouting
             destination: mutation == .destination ? UIDestinationID(rawValue: "native.library")! : NativeLibraryQueryIntentService.destination,
             backend: snapshot.backend,
             presentation: .init(kind: mutation == .sheet ? .sheet : .currentTab),
+            state: .init(selectedItemID: mutation == .selectedItem ? UIStableID(rawValue: "row.foreign")! : nil),
             scene: .init(kind: .specific, sceneID: mutation == .routeScene ? foreign : scene,
                 expectedRevision: mutation == .revision ? 2 : 1),
-            state: .init(selectedItemID: mutation == .selectedItem ? UIStableID(rawValue: "row.foreign")! : nil),
             expectedBackendSnapshot: snapshot)
         return .acknowledged(.init(requestId: mutation == .receiptRequest ? UUID() : request.requestID,
             route: route,

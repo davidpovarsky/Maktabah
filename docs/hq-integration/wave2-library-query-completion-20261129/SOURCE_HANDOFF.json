@@ -70,7 +70,7 @@
   "targetedTestSwiftFiles": [
     {
       "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryIntentServiceTests.swift",
-      "sha256": "7fa1b31858c105bd6c3b6eff7ebabf2098f144781e6d0eca8e9f64a08bac1bdb"
+      "sha256": "0b7989fd869ab1f12030ba4bdc43cba1da27482cd6e036b91d9a267f71000737"
     },
     {
       "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryPublicationTests.swift",
@@ -94,5 +94,10 @@
     "Original child publications are paired, and scope evidence is unavailable during writes.",
     "Private query and category payloads remain absent from public routes and acknowledgement receipts.",
     "Execution revalidates the original completed proof after service rediscovery."
-  ]
+  ],
+  "targetedTestCorrection": {
+    "failureRun": 46260699051,
+    "productionSwiftChanged": false,
+    "reason": "Encode the actual Codable public route (UISceneReceipt is not Codable) and use the actual RouteSpec initializer argument order. No assertion removed."
+  }
 }
