@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria.final-owner-helper-preparation/1",
+  "status": "INDEPENDENT_CODE_REVIEW_COMPLETE_FINAL_MANIFEST_PENDING",
+  "observed_utc": "2026-11-29T13:57:27.086375+00:00",
+  "original_helper": {
+    "name": "sign-reviewed-delta.py",
+    "bytes": 8305,
+    "sha256": "0a451b2af190a2aa72e212d9e529601189adb8fecd83fbc74d7417da2cb68f29"
+  },
+  "derived_helper": {
+    "path": "sign-reviewed-final.py",
+    "bytes": 11051,
+    "sha256": "961461987f2e0974b8956862c297680df4fd888e53089579fd03c27dba0281fa"
+  },
+  "canonical_signer_sha256": "07e94cbb190d28d1a0f086f77d47bd8d921cea69bc87a130bd36829cfc0d0006",
+  "canonical_verifier_sha256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676",
+  "original_baseline": "157729471b649a023a81f923be33fb7bfa6e41c9",
+  "original_upstream": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "existing_public_key_fingerprint": "b0f0fa39ad1b59595699cd7eaef340a17567c9ff8dbe1408c2372c2a5866818b",
+  "reviewed_changes": [
+    "Pin exact final manifest and old registry plus full changed path/blob/diff/approval-ID set before key access",
+    "Check both canonical executable hashes before importing either module",
+    "Require schema1.3.0 full Git-index diffs and original upstream",
+    "Retain actual DPAPI identity/public-key matching, old-signature verification, new-signature self-verification and exclusive output creation"
+  ],
+  "independent_review": "wave2_library: final helper hash and pre-import ordering reread; no remaining concrete implementation finding",
+  "final_manifest_generated": false,
+  "review_delta_generated": false,
+  "signer_executed": false,
+  "private_key_accessed": false,
+  "signatures_created": 0,
+  "canonical_tools_modified": false,
+  "owner_register_modified": false,
+  "next_step": "Freeze exact product and SDK source, generate full canonical patches with stable existing55 approval IDs, review concrete final delta, then invoke genuine existing owner identity and original release verifier."
+}
