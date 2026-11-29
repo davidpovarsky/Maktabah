@@ -1,0 +1,23 @@
+{
+  "additional_keys": 129,
+  "after_bytes": 413501,
+  "after_sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d",
+  "approved_blob": "e504d083d7f54b03f253592e83ad42d0cea07079",
+  "approved_entries_preserved_byte_for_byte": 668,
+  "before_blob": "e74c861a71f36d77d17a189a0749d3ef1255c530",
+  "before_bytes": 413502,
+  "before_sha256": "fbaa08a7bbcfb57e43bc62e842a135ca5dbce60d8e2fe9dcc7ada11a2657ddf6",
+  "current_json_keys": 800,
+  "existing_keys_with_only_additive_hebrew": [
+    "بطاقة الكتاب",
+    "عن الكتاب",
+    "عن المصنف"
+  ],
+  "historical_byte_exact_catalog_receipts_rebound": false,
+  "json_semantics_identical": true,
+  "native_compilation": "NOT_RUN_FOR_THIS_ORDERING",
+  "removed_keys": 0,
+  "schema": "otzaria.catalog-additive-text-review/1",
+  "status": "EXACT_CURRENT_JSON_WITH_APPROVED_TEXT_PRESERVED",
+  "swift_source_changes": 0
+}

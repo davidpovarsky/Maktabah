@@ -1,1378 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "Library category": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Library category"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קטגוריה בספרייה"
-          }
-        }
-      }
-    },
-    "Category scope": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Category scope"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קטגוריה לסינון"
-          }
-        }
-      }
-    },
-    "Filter the library": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filter the library"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סינון הספרייה"
-          }
-        }
-      }
-    },
-    "Filter the original Library catalog in a selected visible window.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filter the original Library catalog in a selected visible window."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סינון קטלוג הספרייה המקורי בחלון הגלוי שנבחר."
-          }
-        }
-      }
-    },
-    "Library query": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Library query"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חיפוש בספרייה"
-          }
-        }
-      }
-    },
-    "Search Table of Contents": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search Table of Contents"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חיפוש בתוכן העניינים"
-          }
-        }
-      }
-    },
-    "Study Tools": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Study Tools"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "כלי לימוד"
-          }
-        }
-      }
-    },
-    "Search results": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search results"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תוצאות חיפוש"
-          }
-        }
-      }
-    },
-    "Note Draft": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Note Draft"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טיוטת הערה"
-          }
-        }
-      }
-    },
-    "Open book information": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open book information"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת פרטי ספר"
-          }
-        }
-      }
-    },
-    "Show the original information sheet for a book in the Library.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show the original information sheet for a book in the Library."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת חלון המידע המקורי של ספר בספרייה."
-          }
-        }
-      }
-    },
-    "Library item": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Library item"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פריט בספרייה"
-          }
-        }
-      }
-    },
-    "Library window": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Library window"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חלון הספרייה"
-          }
-        }
-      }
-    },
-    "Reveal a library item": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reveal a library item"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת פריט בספרייה"
-          }
-        }
-      }
-    },
-    "Reveal a category or book row in its original Library list.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reveal a category or book row in its original Library list."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת קטגוריה או שורת ספר ברשימת הספרייה המקורית."
-          }
-        }
-      }
-    },
-    "Inspector selection": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inspector selection"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פריט בכלי הלימוד"
-          }
-        }
-      }
-    },
-    "Show Inspector selection": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show Inspector selection"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצג פריט בכלי הלימוד"
-          }
-        }
-      }
-    },
-    "Inspector window": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inspector window"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חלון כלי הלימוד"
-          }
-        }
-      }
-    },
-    "Reveal an existing Inspector tool or loaded row in its original Reader.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reveal an existing Inspector tool or loaded row in its original Reader."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת כלי לימוד קיים או שורה שנטענה בקורא המקורי."
-          }
-        }
-      }
-    },
-    "Unable to open link": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unable to open link"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לא ניתן לפתוח את הקישור"
-          }
-        }
-      }
-    },
-    "This link could not be displayed in the selected library and window.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This link could not be displayed in the selected library and window."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לא ניתן להציג את הקישור בספרייה ובחלון שנבחרו."
-          }
-        }
-      }
-    },
-    "Open annotation editor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open annotation editor"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת עורך ההערות"
-          }
-        }
-      }
-    },
-    "Open an existing annotation in its original editor.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open an existing annotation in its original editor."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת הערה קיימת בעורך המקורי שלה."
-          }
-        }
-      }
-    },
-    "Annotation record": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annotation record"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "רשומת הערה"
-          }
-        }
-      }
-    },
-    "Show an annotation": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show an annotation"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת הערה"
-          }
-        }
-      }
-    },
-    "Annotations window": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annotations window"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חלון הערות"
-          }
-        }
-      }
-    },
-    "Select an existing annotation in its original list.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select an existing annotation in its original list."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחירת הערה קיימת ברשימה המקורית שלה."
-          }
-        }
-      }
-    },
-    "Open commentary at a passage": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open commentary at a passage"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת פירוש על קטע"
-          }
-        }
-      }
-    },
-    "Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחרו קטע מקור, ספר פירוש וחלון קיים של אוצריא. הפירוש ייפתח בקורא המקורי בטאב חדש."
-          }
-        }
-      }
-    },
-    "Commentary book": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commentary book"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ספר פירוש"
-          }
-        }
-      }
-    },
-    "Prepare an unsaved note for a selected passage": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prepare an unsaved note for a selected passage"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הכנת טיוטת הערה לקטע שנבחר"
-          }
-        }
-      }
-    },
-    "Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחרו את הקטע המדויק שכבר מסומן בקורא המקורי ואת החלון שלו באוצריא. טיוטה שלא נשמרה תיפתח לעיון בעורך ההערות המקורי."
-          }
-        }
-      }
-    },
-    "Selected passage": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selected passage"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הקטע שנבחר"
-          }
-        }
-      }
-    },
-    "Unsaved note proposal": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unsaved note proposal"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצעה לטיוטת הערה"
-          }
-        }
-      }
-    },
-    "Saved results folder": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved results folder"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תיקיית תוצאות שמורות"
-          }
-        }
-      }
-    },
-    "Saved search result": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved search result"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תוצאת חיפוש שמורה"
-          }
-        }
-      }
-    },
-    "Saved results window": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved results window"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חלון תוצאות שמורות"
-          }
-        }
-      }
-    },
-    "Show a saved results folder": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a saved results folder"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תיקיית תוצאות שמורות"
-          }
-        }
-      }
-    },
-    "Show a saved search result": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a saved search result"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תוצאת חיפוש שמורה"
-          }
-        }
-      }
-    },
-    "Show an existing folder in Saved Results.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show an existing folder in Saved Results."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תיקייה קיימת בתוצאות השמורות."
-          }
-        }
-      }
-    },
-    "Show a saved result without running its search.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a saved result without running its search."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תוצאה שמורה בלי להריץ את החיפוש שלה."
-          }
-        }
-      }
-    },
-    "Saved reading position": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved reading position"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "מיקום קריאה שמור"
-          }
-        }
-      }
-    },
-    "Resume reading from history": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resume reading from history"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "המשך קריאה מההיסטוריה"
-          }
-        }
-      }
-    },
-    "Resume reading": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resume reading"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "המשך קריאה"
-          }
-        }
-      }
-    },
-    "Reader window": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reader window"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "חלון הקריאה"
-          }
-        }
-      }
-    },
-    "Open the original Reader at an existing saved history position in the selected Maktabah window.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the original Reader at an existing saved history position in the selected Maktabah window."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת הקורא במיקום הקריאה השמור בהיסטוריה, בחלון אוצריא שנבחר."
-          }
-        }
-      }
-    },
-    "Search target": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search target"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יעד בחיפוש"
-          }
-        }
-      }
-    },
-    "Show a loaded search result": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show a loaded search result"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תוצאת חיפוש שנטענה"
-          }
-        }
-      }
-    },
-    "Show search result": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show search result"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תוצאת חיפוש"
-          }
-        }
-      }
-    },
-    "Loaded search result": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Loaded search result"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תוצאת חיפוש שנטענה"
-          }
-        }
-      }
-    },
-    "Reveal an existing result in its original search window. The current query and filters are preserved.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reveal an existing result in its original search window. The current query and filters are preserved."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת תוצאה קיימת בחלון החיפוש שלה, תוך שמירת השאילתה והסינון הנוכחיים."
-          }
-        }
-      }
-    },
-    "Search result": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search result"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תוצאת חיפוש"
-          }
-        }
-      }
-    },
-    "Show ${result}": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show ${result}"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הצגת ${result}"
-          }
-        }
-      }
-    },
-    "Load the next search page": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Load the next search page"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טעינת עמוד החיפוש הבא"
-          }
-        }
-      }
-    },
-    "Next search page": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next search page"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "עמוד החיפוש הבא"
-          }
-        }
-      }
-    },
-    "Load the next page of the selected existing search. The original search determines the next page.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Load the next page of the selected existing search. The original search determines the next page."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טעינת העמוד הבא בחיפוש הקיים שנבחר. העמוד נקבע לפי מצב החיפוש הנוכחי."
-          }
-        }
-      }
-    },
-    "Search page": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search page"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "עמוד חיפוש"
-          }
-        }
-      }
-    },
-    "Load ${page}": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Load ${page}"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "טעינת ${page}"
-          }
-        }
-      }
-    },
-    "Get a search link": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get a search link"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קבלת קישור לחיפוש"
-          }
-        }
-      }
-    },
-    "Create a link to a current search result or next page. The link contains no query text and expires when the original search changes.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a link to a current search result or next page. The link contains no query text and expires when the original search changes."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יצירת קישור לתוצאת חיפוש קיימת או לעמוד הבא. הקישור אינו מכיל את השאילתה ותוקפו פג כאשר החיפוש משתנה."
-          }
-        }
-      }
-    },
-    "Get a link to ${target}": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get a link to ${target}"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קבלת קישור אל ${target}"
-          }
-        }
-      }
-    },
-    "Study profile": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Study profile"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פרופיל לימוד"
-          }
-        }
-      }
-    },
-    "Tab group": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tab group"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קבוצת טאבים"
-          }
-        }
-      }
-    },
-    "Open a study profile": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open a study profile"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת פרופיל לימוד"
-          }
-        }
-      }
-    },
-    "Open study profile": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open study profile"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת פרופיל לימוד"
-          }
-        }
-      }
-    },
-    "Open a tab group": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open a tab group"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת קבוצת טאבים"
-          }
-        }
-      }
-    },
-    "Open tab group": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open tab group"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת קבוצת טאבים"
-          }
-        }
-      }
-    },
-    "Open ${selection}": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open ${selection}"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת ${selection}"
-          }
-        }
-      }
-    },
-    "Select the first tab group of an original study profile in the current library of the selected Maktabah window.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select the first tab group of an original study profile in the current library of the selected Maktabah window."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחירת קבוצת הטאבים הראשונה בפרופיל לימוד קיים, בספרייה הנוכחית של חלון אוצריא שנבחר."
-          }
-        }
-      }
-    },
-    "Select an original tab group in the current study profile and library of the selected Maktabah window.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select an original tab group in the current study profile and library of the selected Maktabah window."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחירת קבוצת טאבים קיימת בפרופיל הלימוד ובספרייה הנוכחיים בחלון אוצריא שנבחר."
-          }
-        }
-      }
-    },
-    "Capabilities": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יכולות"
-          }
-        }
-      }
-    },
-    "Tools and skills": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "כלים ומיומנויות"
-          }
-        }
-      }
-    },
-    "MCP servers for this chat": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שרתי MCP לשיחה זו"
-          }
-        }
-      }
-    },
-    "Assistant settings": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הגדרות העוזר"
-          }
-        }
-      }
-    },
-    "Choose capability": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "בחירת יכולת"
-          }
-        }
-      }
-    },
-    "Capabilities are unavailable for the current conversation.": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "היכולות אינן זמינות בשיחה הנוכחית."
-          }
-        }
-      }
-    },
-    "This capability changed or could not be added. Open the picker again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יכולת זו השתנתה או שלא ניתן היה להוסיף אותה. יש לפתוח שוב את רשימת היכולות."
-          }
-        }
-      }
-    },
-    "The capability could not be updated in this conversation.": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לא ניתן היה לעדכן את היכולת בשיחה זו."
-          }
-        }
-      }
-    },
-    "This conversation uses your messages and permitted catalog metadata. Book search is off unless you allow the displayed book. Book selections are not shared.": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שיחה זו משתמשת בהודעות שלך ובנתוני הקטלוג המורשים. החיפוש בספר כבוי עד לאישור גישה לספר המוצג. טקסט שסומן בספר אינו משותף."
-          }
-        }
-      }
-    },
-    "Current Table of Contents Entry": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הפרק הנוכחי בתוכן העניינים"
-          }
-        }
-      }
-    },
-    "Library contents": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תוכן הספרייה"
-          }
-        }
-      }
-    },
-    "Table of contents list": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "רשימת תוכן העניינים"
-          }
-        }
-      }
-    },
-    "Maktabah is waiting for the destination to become visible.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אוצריא ממתינה להצגת היעד."
-          }
-        }
-      }
-    },
-    "Open Maktabah to continue navigation.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יש לפתוח את אוצריא כדי להמשיך בניווט."
-          }
-        }
-      }
-    },
-    "Select the requested library in Maktabah before continuing.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יש לבחור את הספרייה המבוקשת באוצריא לפני ההמשך."
-          }
-        }
-      }
-    },
-    "Choose the destination window in Maktabah.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יש לבחור את חלון היעד באוצריא."
-          }
-        }
-      }
-    },
-    "Confirm this request in Maktabah.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "יש לאשר את הבקשה באוצריא."
-          }
-        }
-      }
-    },
-    "The destination changed. Choose it again.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "היעד השתנה. יש לבחור אותו שוב."
-          }
-        }
-      }
-    },
-    "This destination is not available in the selected library.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "היעד אינו זמין בספרייה שנבחרה."
-          }
-        }
-      }
-    },
-    "The destination is not ready. Try again in Maktabah.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "היעד עדיין אינו מוכן. יש לנסות שוב באוצריא."
-          }
-        }
-      }
-    },
-    "Navigation was cancelled.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הניווט בוטל."
-          }
-        }
-      }
-    },
-    "Maktabah could not display this destination.": {
-      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אוצריא לא הצליחה להציג את היעד."
-          }
-        }
-      }
-    },
     "Books": {
       "localizations": {
         "he": {
@@ -15750,6 +14378,1378 @@
           "stringUnit": {
             "state": "translated",
             "value": "לא ניתן לפתוח מחדש את הספר הזה בספרייה המעודכנת. הלשונית והמיקום השמור שלך נשמרו."
+          }
+        }
+      }
+    },
+    "Library category": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library category"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה בספרייה"
+          }
+        }
+      }
+    },
+    "Category scope": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category scope"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטגוריה לסינון"
+          }
+        }
+      }
+    },
+    "Filter the library": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter the library"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סינון הספרייה"
+          }
+        }
+      }
+    },
+    "Filter the original Library catalog in a selected visible window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter the original Library catalog in a selected visible window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סינון קטלוג הספרייה המקורי בחלון הגלוי שנבחר."
+          }
+        }
+      }
+    },
+    "Library query": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library query"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש בספרייה"
+          }
+        }
+      }
+    },
+    "Search Table of Contents": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Table of Contents"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש בתוכן העניינים"
+          }
+        }
+      }
+    },
+    "Study Tools": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study Tools"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלי לימוד"
+          }
+        }
+      }
+    },
+    "Search results": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search results"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאות חיפוש"
+          }
+        }
+      }
+    },
+    "Note Draft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note Draft"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טיוטת הערה"
+          }
+        }
+      }
+    },
+    "Open book information": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open book information"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת פרטי ספר"
+          }
+        }
+      }
+    },
+    "Show the original information sheet for a book in the Library.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the original information sheet for a book in the Library."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת חלון המידע המקורי של ספר בספרייה."
+          }
+        }
+      }
+    },
+    "Library item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library item"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריט בספרייה"
+          }
+        }
+      }
+    },
+    "Library window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library window"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון הספרייה"
+          }
+        }
+      }
+    },
+    "Reveal a library item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal a library item"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת פריט בספרייה"
+          }
+        }
+      }
+    },
+    "Reveal a category or book row in its original Library list.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal a category or book row in its original Library list."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת קטגוריה או שורת ספר ברשימת הספרייה המקורית."
+          }
+        }
+      }
+    },
+    "Inspector selection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector selection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פריט בכלי הלימוד"
+          }
+        }
+      }
+    },
+    "Show Inspector selection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Inspector selection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצג פריט בכלי הלימוד"
+          }
+        }
+      }
+    },
+    "Inspector window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector window"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון כלי הלימוד"
+          }
+        }
+      }
+    },
+    "Reveal an existing Inspector tool or loaded row in its original Reader.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal an existing Inspector tool or loaded row in its original Reader."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת כלי לימוד קיים או שורה שנטענה בקורא המקורי."
+          }
+        }
+      }
+    },
+    "Unable to open link": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open link"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את הקישור"
+          }
+        }
+      }
+    },
+    "This link could not be displayed in the selected library and window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link could not be displayed in the selected library and window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להציג את הקישור בספרייה ובחלון שנבחרו."
+          }
+        }
+      }
+    },
+    "Open annotation editor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open annotation editor"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת עורך ההערות"
+          }
+        }
+      }
+    },
+    "Open an existing annotation in its original editor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open an existing annotation in its original editor."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת הערה קיימת בעורך המקורי שלה."
+          }
+        }
+      }
+    },
+    "Annotation record": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annotation record"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשומת הערה"
+          }
+        }
+      }
+    },
+    "Show an annotation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show an annotation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת הערה"
+          }
+        }
+      }
+    },
+    "Annotations window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annotations window"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון הערות"
+          }
+        }
+      }
+    },
+    "Select an existing annotation in its original list.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an existing annotation in its original list."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת הערה קיימת ברשימה המקורית שלה."
+          }
+        }
+      }
+    },
+    "Open commentary at a passage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open commentary at a passage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת פירוש על קטע"
+          }
+        }
+      }
+    },
+    "Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a source passage, a commentary book and an existing Maktabah window. Open the original commentary reader in a new tab."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו קטע מקור, ספר פירוש וחלון קיים של אוצריא. הפירוש ייפתח בקורא המקורי בטאב חדש."
+          }
+        }
+      }
+    },
+    "Commentary book": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commentary book"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספר פירוש"
+          }
+        }
+      }
+    },
+    "Prepare an unsaved note for a selected passage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare an unsaved note for a selected passage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנת טיוטת הערה לקטע שנבחר"
+          }
+        }
+      }
+    },
+    "Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the exact passage already selected in the original reader and its Maktabah window. Open an unsaved draft in the original note editor for review."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו את הקטע המדויק שכבר מסומן בקורא המקורי ואת החלון שלו באוצריא. טיוטה שלא נשמרה תיפתח לעיון בעורך ההערות המקורי."
+          }
+        }
+      }
+    },
+    "Selected passage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected passage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקטע שנבחר"
+          }
+        }
+      }
+    },
+    "Unsaved note proposal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsaved note proposal"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצעה לטיוטת הערה"
+          }
+        }
+      }
+    },
+    "Saved results folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved results folder"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיקיית תוצאות שמורות"
+          }
+        }
+      }
+    },
+    "Saved search result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved search result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת חיפוש שמורה"
+          }
+        }
+      }
+    },
+    "Saved results window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved results window"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון תוצאות שמורות"
+          }
+        }
+      }
+    },
+    "Show a saved results folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a saved results folder"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תיקיית תוצאות שמורות"
+          }
+        }
+      }
+    },
+    "Show a saved search result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a saved search result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תוצאת חיפוש שמורה"
+          }
+        }
+      }
+    },
+    "Show an existing folder in Saved Results.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show an existing folder in Saved Results."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תיקייה קיימת בתוצאות השמורות."
+          }
+        }
+      }
+    },
+    "Show a saved result without running its search.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a saved result without running its search."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תוצאה שמורה בלי להריץ את החיפוש שלה."
+          }
+        }
+      }
+    },
+    "Saved reading position": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved reading position"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיקום קריאה שמור"
+          }
+        }
+      }
+    },
+    "Resume reading from history": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume reading from history"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המשך קריאה מההיסטוריה"
+          }
+        }
+      }
+    },
+    "Resume reading": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume reading"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המשך קריאה"
+          }
+        }
+      }
+    },
+    "Reader window": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reader window"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלון הקריאה"
+          }
+        }
+      }
+    },
+    "Open the original Reader at an existing saved history position in the selected Maktabah window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the original Reader at an existing saved history position in the selected Maktabah window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת הקורא במיקום הקריאה השמור בהיסטוריה, בחלון אוצריא שנבחר."
+          }
+        }
+      }
+    },
+    "Search target": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search target"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יעד בחיפוש"
+          }
+        }
+      }
+    },
+    "Show a loaded search result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show a loaded search result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תוצאת חיפוש שנטענה"
+          }
+        }
+      }
+    },
+    "Show search result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show search result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תוצאת חיפוש"
+          }
+        }
+      }
+    },
+    "Loaded search result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loaded search result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת חיפוש שנטענה"
+          }
+        }
+      }
+    },
+    "Reveal an existing result in its original search window. The current query and filters are preserved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal an existing result in its original search window. The current query and filters are preserved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת תוצאה קיימת בחלון החיפוש שלה, תוך שמירת השאילתה והסינון הנוכחיים."
+          }
+        }
+      }
+    },
+    "Search result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search result"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת חיפוש"
+          }
+        }
+      }
+    },
+    "Show ${result}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show ${result}"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת ${result}"
+          }
+        }
+      }
+    },
+    "Load the next search page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load the next search page"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת עמוד החיפוש הבא"
+          }
+        }
+      }
+    },
+    "Next search page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next search page"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמוד החיפוש הבא"
+          }
+        }
+      }
+    },
+    "Load the next page of the selected existing search. The original search determines the next page.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load the next page of the selected existing search. The original search determines the next page."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת העמוד הבא בחיפוש הקיים שנבחר. העמוד נקבע לפי מצב החיפוש הנוכחי."
+          }
+        }
+      }
+    },
+    "Search page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search page"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמוד חיפוש"
+          }
+        }
+      }
+    },
+    "Load ${page}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load ${page}"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת ${page}"
+          }
+        }
+      }
+    },
+    "Get a search link": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a search link"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלת קישור לחיפוש"
+          }
+        }
+      }
+    },
+    "Create a link to a current search result or next page. The link contains no query text and expires when the original search changes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a link to a current search result or next page. The link contains no query text and expires when the original search changes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת קישור לתוצאת חיפוש קיימת או לעמוד הבא. הקישור אינו מכיל את השאילתה ותוקפו פג כאשר החיפוש משתנה."
+          }
+        }
+      }
+    },
+    "Get a link to ${target}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a link to ${target}"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבלת קישור אל ${target}"
+          }
+        }
+      }
+    },
+    "Study profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study profile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פרופיל לימוד"
+          }
+        }
+      }
+    },
+    "Tab group": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tab group"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבוצת טאבים"
+          }
+        }
+      }
+    },
+    "Open a study profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a study profile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת פרופיל לימוד"
+          }
+        }
+      }
+    },
+    "Open study profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open study profile"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת פרופיל לימוד"
+          }
+        }
+      }
+    },
+    "Open a tab group": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a tab group"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת קבוצת טאבים"
+          }
+        }
+      }
+    },
+    "Open tab group": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open tab group"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת קבוצת טאבים"
+          }
+        }
+      }
+    },
+    "Open ${selection}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open ${selection}"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת ${selection}"
+          }
+        }
+      }
+    },
+    "Select the first tab group of an original study profile in the current library of the selected Maktabah window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select the first tab group of an original study profile in the current library of the selected Maktabah window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קבוצת הטאבים הראשונה בפרופיל לימוד קיים, בספרייה הנוכחית של חלון אוצריא שנבחר."
+          }
+        }
+      }
+    },
+    "Select an original tab group in the current study profile and library of the selected Maktabah window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an original tab group in the current study profile and library of the selected Maktabah window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת קבוצת טאבים קיימת בפרופיל הלימוד ובספרייה הנוכחיים בחלון אוצריא שנבחר."
+          }
+        }
+      }
+    },
+    "Capabilities": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולות"
+          }
+        }
+      }
+    },
+    "Tools and skills": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כלים ומיומנויות"
+          }
+        }
+      }
+    },
+    "MCP servers for this chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שרתי MCP לשיחה זו"
+          }
+        }
+      }
+    },
+    "Assistant settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות העוזר"
+          }
+        }
+      }
+    },
+    "Choose capability": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת יכולת"
+          }
+        }
+      }
+    },
+    "Capabilities are unavailable for the current conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היכולות אינן זמינות בשיחה הנוכחית."
+          }
+        }
+      }
+    },
+    "This capability changed or could not be added. Open the picker again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכולת זו השתנתה או שלא ניתן היה להוסיף אותה. יש לפתוח שוב את רשימת היכולות."
+          }
+        }
+      }
+    },
+    "The capability could not be updated in this conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לעדכן את היכולת בשיחה זו."
+          }
+        }
+      }
+    },
+    "This conversation uses your messages and permitted catalog metadata. Book search is off unless you allow the displayed book. Book selections are not shared.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיחה זו משתמשת בהודעות שלך ובנתוני הקטלוג המורשים. החיפוש בספר כבוי עד לאישור גישה לספר המוצג. טקסט שסומן בספר אינו משותף."
+          }
+        }
+      }
+    },
+    "Current Table of Contents Entry": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפרק הנוכחי בתוכן העניינים"
+          }
+        }
+      }
+    },
+    "Library contents": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכן הספרייה"
+          }
+        }
+      }
+    },
+    "Table of contents list": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רשימת תוכן העניינים"
+          }
+        }
+      }
+    },
+    "Maktabah is waiting for the destination to become visible.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוצריא ממתינה להצגת היעד."
+          }
+        }
+      }
+    },
+    "Open Maktabah to continue navigation.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לפתוח את אוצריא כדי להמשיך בניווט."
+          }
+        }
+      }
+    },
+    "Select the requested library in Maktabah before continuing.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את הספרייה המבוקשת באוצריא לפני ההמשך."
+          }
+        }
+      }
+    },
+    "Choose the destination window in Maktabah.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור את חלון היעד באוצריא."
+          }
+        }
+      }
+    },
+    "Confirm this request in Maktabah.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לאשר את הבקשה באוצריא."
+          }
+        }
+      }
+    },
+    "The destination changed. Choose it again.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היעד השתנה. יש לבחור אותו שוב."
+          }
+        }
+      }
+    },
+    "This destination is not available in the selected library.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היעד אינו זמין בספרייה שנבחרה."
+          }
+        }
+      }
+    },
+    "The destination is not ready. Try again in Maktabah.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היעד עדיין אינו מוכן. יש לנסות שוב באוצריא."
+          }
+        }
+      }
+    },
+    "Navigation was cancelled.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הניווט בוטל."
+          }
+        }
+      }
+    },
+    "Maktabah could not display this destination.": {
+      "comment": "System App Intent navigation outcome. Noncompletion must stay explicit.",
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוצריא לא הצליחה להציג את היעד."
           }
         }
       }
