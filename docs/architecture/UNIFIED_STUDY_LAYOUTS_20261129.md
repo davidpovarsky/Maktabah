@@ -143,6 +143,7 @@ Existing divergence outside these new hunks is not declared reviewed by this tas
 | `Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift` | DOWNSTREAM_OWNED | Register local-scope alias in original transactional insert path. | Atomic note/alias persistence and original receipt semantics. |
 | `Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift` | DOWNSTREAM_OWNED | Seed the existing reviewable composer with quote and canonical reference. | No automatic send or expanded read-consent scope. |
 | `Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift` | DOWNSTREAM_OWNED, new | Native real-provider cases through the existing original bootstrap/harness. | Source-sealed oracles, four modes, identity, tabs/restore, adaptive/RTL, sync and stale work. |
+| `Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift` | DOWNSTREAM_OWNED, existing | Pass the original SQL loop column and use the existing async XCTest waiter API at two inherited call sites. | Actual Apple compiler diagnostics; original predicates, inverted expectation and 15/5-second bounds preserved. |
 | `.github/workflows/ios-testflight.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Set only process-scoped canonical Git attributes for exact source verification. | Parsed workflow equality after removing the single environment entry; original jobs, signatures and acceptance gates retained. |
 | `.github/workflows/sefaria-embedded-validation.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Propagate the same canonical Git context through existing native validation. | Original full Mac source/dependency preflight passes in that context. |
 | `Tests/HQ/study-layout/*` | DOWNSTREAM_OWNED, new | Focused production-code checks and source-bound receipts. | Executed results report their own limited scope. |
@@ -156,12 +157,28 @@ match; there is no occurrence search. Unknown scopes or changed editions keep
 their durable note but do not become a false highlight. Editing a projected copy
 does not overwrite stored segment coordinates with whole-reader coordinates.
 
+Relationship IDs remain opaque identities. `LibraryStudyGraph.orderedLinks`
+preserves the provider's original order within each selected commentary work,
+while applying the user's order between works. Duplicate selected work IDs do
+not duplicate content. An independent read-only observation of Psalms 119:46
+found six Mesilat Yesharim targets whose original line order is
+220, 230, 235, 781, 797, 799; sorting their relationship IDs would change that
+order. The controller now delegates to the shared Foundation selection method.
+The exact original SQL witness and a regression with fixed expected target
+positions are retained under `Tests/HQ/study-layout`.
+
 ## Evidence and remaining gates
 
 - Data contract, actual Otzaria SQLite and actual embedded decoder suites passed
   under Windows Swift 6.3.3. Their compile/run receipts are in
   `Tests/HQ/study-layout/receipts`. Exact data semantics are reused, not rerun as
   duplicate validation when only composition changes.
+- After the provider-order correction, all four suites whose compiled inputs
+  actually include the changed model were executed again on clean candidate
+  `1372dd51dcd86e87ca2cbbae2b49ede0f26e520d`: data, SQL, embedded decoder and
+  annotation actions. All passed. Their 44 actual input bindings match that
+  candidate with only recorded LF/CRLF normalization. Exact results, compressed
+  logs and the audit are in `Tests/HQ/study-layout/receipts-order-1372`.
 - The neutral repository suite was extended and passed again for transient
   graph/text failures, genuine empty metadata, retry/cache recovery and a
   dangling link's empty target. This verifies data-contract failure semantics,
@@ -188,11 +205,19 @@ does not overwrite stored segment coordinates with whole-reader coordinates.
   it does not build the complete application. The receipt retains source hashes,
   native frame attachments, toolchain, warnings and the earlier failed test
   oracle. See `Tests/HQ/study-layout/native-columns-component-receipt.json`.
-- Thirteen native UI cases are authored, including original source and
+- Sixteen native UI cases are authored, including original source and
   commentary annotation/editor persistence for all three backends. The Embedded
   observer records the original runtime replies rather than deriving its
   expected values from the new study adapter. Authorship and syntax checks do
   not establish a native runtime pass.
+- Authentic source approval was signed using the existing guarded Windows
+  DPAPI identity: 23 unchanged attestations were verified and 56 exact reviewed
+  patches were signed. The original immutable owner gate then verified all
+  79 protected paths on `a11dff58cb36254bb52cfdd95338b23f377ed23d`. Its receipt
+  records the actual local Python 3.12.5/cryptography 46.0.7 runtime separately
+  from the canonical hosted CI dependency pins. Source approval is not native
+  feature or release acceptance; the exact original gate evidence is retained
+  in `Tests/HQ/study-layout/owner-gate-a11dff58`.
 - Native candidate build, real backend UI checks, annotation/action round-trip,
   lifecycle, accessibility, archive/export/upload and Apple processing remain
   separate recorded gates. Only genuine execution can change their status.

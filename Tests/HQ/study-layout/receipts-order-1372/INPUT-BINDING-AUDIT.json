@@ -1,0 +1,360 @@
+{
+  "source": "1372dd51dcd86e87ca2cbbae2b49ede0f26e520d",
+  "sourceBindingCount": 44,
+  "mismatches": [],
+  "bindings": [
+    {
+      "suite": "data",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "receiptSHA256": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+      "gitBlobSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "data",
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "receiptSHA256": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
+      "gitBlobSHA256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "data",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "receiptSHA256": "9e7a9caa5f1aea50cfa878eaeb5940376dcb23a71811f34c31858c1db44cc358",
+      "gitBlobSHA256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "data",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "gitBlobSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "data",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "receiptSHA256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
+      "gitBlobSHA256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "data",
+      "path": "Tests/HQ/study-layout/StudyDataAcceptance.swift",
+      "receiptSHA256": "949436934cf88184fe202562816a105a8cfb00023396fb40731f6048a7aa784c",
+      "gitBlobSHA256": "d45958bf2a8aebd68623a3f4bb79dd7792364e07194c14442129fdbc231333e7",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "receiptSHA256": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+      "gitBlobSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "receiptSHA256": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
+      "gitBlobSHA256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "receiptSHA256": "9e7a9caa5f1aea50cfa878eaeb5940376dcb23a71811f34c31858c1db44cc358",
+      "gitBlobSHA256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "gitBlobSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "receiptSHA256": "aade4829b5c1f1f1a7ee4150572723671678d39f5b1cc58bd8f431485772954c",
+      "gitBlobSHA256": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "receiptSHA256": "371ae8bf15c4e8dd07a4123895f7069e9decb8977696136c003db593fc7df5df",
+      "gitBlobSHA256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "receiptSHA256": "6bd3e09a0530a95d5e73f2da8282438a4512a5df18c376a5f6db328b9e1167d7",
+      "gitBlobSHA256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "receiptSHA256": "59f7f6ddae0b16c7da14de60b7c2661906d57d716c8a095ef5d6f2a32f09044d",
+      "gitBlobSHA256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "receiptSHA256": "3cf84f8e8a96529e6b2f630a7ca4813b24c7a4aa7e38f398aaefbff5876d67fe",
+      "gitBlobSHA256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+      "receiptSHA256": "12794224860af9fa965b60cf837bb6d57b0d416cc7e91f3eca402691634cb92a",
+      "gitBlobSHA256": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "receiptSHA256": "f2216f5e7c59921ca2cba4496fffdf7500f3ca661fc8c41bf5a385608766c6a4",
+      "gitBlobSHA256": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "receiptSHA256": "1a653a83de0df5c00c55ad74006b3cb76b810c2a3369bcc161e5f4a1960d03de",
+      "gitBlobSHA256": "a7468b783f530958641918c23e3d654a31938446f9de0bdbb7211dfc5ab39cfb",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "receiptSHA256": "51b928839fb9cc9edbf6ad5a00da7fe02aa28d3d31d7ce07d9d3cb86f40da9d9",
+      "gitBlobSHA256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "receiptSHA256": "02086e3eb5fd605f041ab801270c6ff3adcf2bf118aa167517ce5f805741a049",
+      "gitBlobSHA256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+      "receiptSHA256": "a5d4aae7cd852cec28043507ac9f59a7aed5a0e5ab9285046efaf43af2820c84",
+      "gitBlobSHA256": "ba469fd3bda902397b4170ffe79d341591354e737bae3b6845ce1e8d099d759f",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+      "receiptSHA256": "2561d4a4c22b685f35e21959c26b8c27d958071259c4ee6e7425ab9e4af62033",
+      "gitBlobSHA256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "receiptSHA256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+      "gitBlobSHA256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "receiptSHA256": "ebf7f601b0b81f55111e56742e6521fac11b986554c35b275d0a6d3fe1d06853",
+      "gitBlobSHA256": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "receiptSHA256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361",
+      "gitBlobSHA256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "sql",
+      "path": "Tests/HQ/study-layout/StudySQLiteAcceptance.swift",
+      "receiptSHA256": "a810d260a3fcede9de8a9ec42ebb008ac106b2d095446db3a2d51a5066c76428",
+      "gitBlobSHA256": "a810d260a3fcede9de8a9ec42ebb008ac106b2d095446db3a2d51a5066c76428",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "receiptSHA256": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+      "gitBlobSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "receiptSHA256": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
+      "gitBlobSHA256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "receiptSHA256": "9e7a9caa5f1aea50cfa878eaeb5940376dcb23a71811f34c31858c1db44cc358",
+      "gitBlobSHA256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "gitBlobSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "receiptSHA256": "d3db8a15f38040009ebfc17500a09fab9a77278afb3e759548ea22dc60e1682a",
+      "gitBlobSHA256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift",
+      "receiptSHA256": "e0d508225147e802191148e071937790dd714b637b9e48008e99a78a0e8b2aad",
+      "gitBlobSHA256": "e0d508225147e802191148e071937790dd714b637b9e48008e99a78a0e8b2aad",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "embedded",
+      "path": "Tests/HQ/study-layout/StudyEmbeddedDecoderAcceptance.swift",
+      "receiptSHA256": "77e17fd45510bfe2deb618d7aeecc9397738a95c10bd95b13606e80d68647ffb",
+      "gitBlobSHA256": "77e17fd45510bfe2deb618d7aeecc9397738a95c10bd95b13606e80d68647ffb",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "receiptSHA256": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+      "gitBlobSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "receiptSHA256": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
+      "gitBlobSHA256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "receiptSHA256": "9e7a9caa5f1aea50cfa878eaeb5940376dcb23a71811f34c31858c1db44cc358",
+      "gitBlobSHA256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "receiptSHA256": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+      "gitBlobSHA256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "receiptSHA256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+      "gitBlobSHA256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "receiptSHA256": "aade4829b5c1f1f1a7ee4150572723671678d39f5b1cc58bd8f431485772954c",
+      "gitBlobSHA256": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "receiptSHA256": "371ae8bf15c4e8dd07a4123895f7069e9decb8977696136c003db593fc7df5df",
+      "gitBlobSHA256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "receiptSHA256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "gitBlobSHA256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "receiptSHA256": "d3db8a15f38040009ebfc17500a09fab9a77278afb3e759548ea22dc60e1682a",
+      "gitBlobSHA256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+      "receiptSHA256": "748336326fe2aed95e894b4a910164450d773fad2620b1925c494ce32cab290e",
+      "gitBlobSHA256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    },
+    {
+      "suite": "actions",
+      "path": "Tests/HQ/study-layout/StudyActionsAcceptance.swift",
+      "receiptSHA256": "85c8b73bb0695640d1e2261a6c162ba3417b4077b4a3ad2d2770cb29aa88025d",
+      "gitBlobSHA256": "85c8b73bb0695640d1e2261a6c162ba3417b4077b4a3ad2d2770cb29aa88025d",
+      "exactPhysicalInput": true,
+      "gitBytesEqualAfterLFNormalization": true
+    }
+  ],
+  "nativeUIExecuted": false
+}
