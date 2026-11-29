@@ -4,8 +4,9 @@ enum LibraryStudyLayoutMode: String, Codable, CaseIterable, Identifiable, Sendab
     case book, integrated, page, parallel
 
     var id: String { rawValue }
-    var title: String {
-        let hebrew = Locale.current.language.languageCode?.identifier == "he"
+    var title: String { title(locale: .current) }
+    func title(locale: Locale) -> String {
+        let hebrew = locale.language.languageCode?.identifier == "he"
         switch self {
         case .book: return hebrew ? "ספר" : "Book"
         case .integrated: return hebrew ? "מקראות גדולות" : "Text and Commentaries"

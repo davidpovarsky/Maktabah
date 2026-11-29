@@ -60,7 +60,7 @@ struct LibraryStudyLayoutMenu: View {
                     Button {
                         viewModel.setStudyLayoutMode(mode)
                     } label: {
-                        Label(mode.title, systemImage: viewModel.studyLayoutPreferences.mode == mode ? "checkmark" : mode.symbol)
+                        Label(mode.title(locale: locale), systemImage: viewModel.studyLayoutPreferences.mode == mode ? "checkmark" : mode.symbol)
                     }
                     .disabled(mode != .book && !viewModel.studyLayoutAvailable)
                     .accessibilityIdentifier("reader-study-layout-\(mode.rawValue)")
@@ -96,7 +96,7 @@ struct LibraryStudyLayoutOptions: View {
                 set: { viewModel.setStudyLayoutMode($0) }
             )) {
                 ForEach(LibraryStudyLayoutMode.allCases) { mode in
-                    Label(mode.title, systemImage: mode.symbol).tag(mode)
+                    Label(mode.title(locale: locale), systemImage: mode.symbol).tag(mode)
                 }
             }
             .accessibilityIdentifier("reader-study-layout-picker")
