@@ -1,0 +1,34 @@
+{
+  "scope": "Syntax parse only; final lifecycle/native-text consistency refinements",
+  "exit": 0,
+  "seconds": 0.19985651969909668,
+  "bundleSHA256": "615ae347c5831e599d21b8c5c4b23617030fc94f0aa5fcc792b87e7d72420054",
+  "files": [
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "sha256": "53d4143621e8255eb55b20f6f71b833d279a9926ea15146a9895570657ef0516",
+      "bytes": 37909,
+      "previous": "d7a448715224c3e9574b8c6307805c32eb4088b662555538f0246e1b1b9cf935"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "sha256": "89f737b7acdb59ba3133fa0aba82b9941779184f5da1b822293dbf6b95b652fd",
+      "bytes": 10988,
+      "previous": "d0d69908ea8167ca2d45ebd0fafb9979b37b2616569736f862a0bbdc7d9dfefb"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+      "bytes": 17632,
+      "previous": null
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "sha256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9",
+      "bytes": 61208,
+      "previous": "ef251964e5cbba4ff3e8db54f3db55e7a5b52d196e5f6737bdf1dbc41e6787b7"
+    }
+  ],
+  "stdout": "",
+  "stderr": ""
+}

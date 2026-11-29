@@ -149,6 +149,10 @@ enum AnnotationExchangeIdentity {
     /// domain separation. The exact CloudKit name, never a local row/profile ID,
     /// is the input, so independently migrated devices retain the same identity.
     private static func legacyUUID(_ record: String) throws -> UUID {
+        // Study annotations retain a strict document-scope witness in their
+        // original record name. Creation explicitly registers this UUID alias
+        // through the same uniqueness-checked transaction as legacy aliases.
+        if let study = LibraryStudyAnnotationScope(recordID: record) { return study.uuid }
         let fields = record.split(separator: "_", omittingEmptySubsequences: false)
         guard fields.count == 5, fields[0] == "legacy",
               fields.dropFirst().allSatisfy({ field in
@@ -298,5 +302,36 @@ enum AnnotationExchangeIdentity {
             throw AnnotationExchangeError.schemaMismatch
         }
         return true
+    }
+}
+
+/// A durable range-scope witness within the original opaque record-name field.
+/// The original exchange store separately registers the UUID alias on creation.
+/// Unknown or malformed names are never treated as segment-local coordinates.
+struct LibraryStudyAnnotationScope: Equatable, Sendable {
+    static let prefix = "study.segment.v1."
+    let digest: String
+    let uuid: UUID
+
+    init?(recordID: String) {
+        guard recordID.hasPrefix(Self.prefix) else { return nil }
+        let suffix = recordID.dropFirst(Self.prefix.count)
+        let pieces = suffix.split(separator: ".", omittingEmptySubsequences: false)
+        guard pieces.count == 2, Self.validDigest(String(pieces[0])),
+              let uuid = UUID(uuidString: String(pieces[1])),
+              uuid.uuidString == pieces[1] else { return nil }
+        digest = String(pieces[0]); self.uuid = uuid
+    }
+
+    init?(digest: String, uuid: UUID = UUID()) {
+        guard Self.validDigest(digest) else { return nil }
+        self.digest = digest; self.uuid = uuid
+    }
+
+    var recordID: String { Self.prefix + digest + "." + uuid.uuidString }
+    static func isStudyRecord(_ recordID: String?) -> Bool { recordID?.hasPrefix("study.") == true }
+
+    private static func validDigest(_ value: String) -> Bool {
+        value.utf8.count == 64 && value.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
     }
 }

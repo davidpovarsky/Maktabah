@@ -1,0 +1,397 @@
+#if os(iOS)
+import SwiftUI
+import UIKit
+
+/// A measured paragraph in a study layout. Text processing, Unicode mappings,
+/// native selection and annotation drawing belong to the original reader.
+/// The caller owns the document and translates block-local ranges when needed.
+@MainActor
+struct LibraryStudyTextBlock: UIViewRepresentable {
+    let text: String
+    let locator: TextLocator
+    var fontSize: CGFloat? = nil
+    var annotations: [Annotation] = []
+    var selectedSourceRange: NSRange? = nil
+    var highlightTerms: [String] = []
+    var direction: LibraryTextDirection = .natural
+    var accessibilityIdentifier: String? = nil
+    var onSelection: ((TextLocator, NSRange, String) -> Void)? = nil
+    var onAddAnnotation: ((TextLocator, NSRange, AnnotationMode, String, UIColor) -> Void)? = nil
+    var onTapAnnotation: ((TextLocator, Int64) -> Void)? = nil
+    var onDeleteAnnotation: ((TextLocator, Int64) -> Void)? = nil
+    /// Adds the real application's contextual tools without a reader model per
+    /// paragraph. Actions receive the exact document identity and source range.
+    var selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil
+    var onTapCharacter: ((TextLocator, Int) -> Void)? = nil
+
+    @Environment(\.sizeCategory) private var sizeCategory
+    private var state = TextViewState.shared
+
+    init(
+        text: String,
+        locator: TextLocator,
+        fontSize: CGFloat? = nil,
+        annotations: [Annotation] = [],
+        selectedSourceRange: NSRange? = nil,
+        highlightTerms: [String] = [],
+        direction: LibraryTextDirection = .natural,
+        accessibilityIdentifier: String? = nil,
+        onSelection: ((TextLocator, NSRange, String) -> Void)? = nil,
+        onAddAnnotation: ((TextLocator, NSRange, AnnotationMode, String, UIColor) -> Void)? = nil,
+        onTapAnnotation: ((TextLocator, Int64) -> Void)? = nil,
+        onDeleteAnnotation: ((TextLocator, Int64) -> Void)? = nil,
+        onTapCharacter: ((TextLocator, Int) -> Void)? = nil,
+        selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil
+    ) {
+        self.text = text
+        self.locator = locator
+        self.fontSize = fontSize
+        self.annotations = annotations
+        self.selectedSourceRange = selectedSourceRange
+        self.highlightTerms = highlightTerms
+        self.direction = direction
+        self.accessibilityIdentifier = accessibilityIdentifier
+        self.onSelection = onSelection
+        self.onAddAnnotation = onAddAnnotation
+        self.onTapAnnotation = onTapAnnotation
+        self.onDeleteAnnotation = onDeleteAnnotation
+        self.onTapCharacter = onTapCharacter
+        self.selectionActions = selectionActions
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> iOSCustomIbarotTextView {
+        let view = LibraryStudyBlockUIKitTextView()
+        view.isScrollEnabled = false
+        view.alwaysBounceVertical = false
+        view.contentInsetAdjustmentBehavior = .never
+        view.textContainerInset = UIEdgeInsets(top: 5, left: 0, bottom: 5, right: 0)
+        view.textContainer.lineFragmentPadding = 0
+        view.textContainer.widthTracksTextView = true
+        view.delegate = context.coordinator
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        view.backgroundColor = .clear
+        view.linkTextAttributes = [:]
+
+        let coordinator = context.coordinator
+        view.onHighlight = { [weak coordinator] range, source in
+            coordinator?.addAnnotation(range: range, source: source, mode: .highlight,
+                color: UserDefaults.standard.recentHighlightColors.first ?? .yellow)
+        }
+        view.onUnderline = { [weak coordinator] range, source in
+            coordinator?.addAnnotation(range: range, source: source, mode: .underline,
+                color: UserDefaults.standard.recentUnderlineColors.first ?? .label)
+        }
+
+        let tap = UITapGestureRecognizer(target: coordinator, action: #selector(Coordinator.didTap(_:)))
+        tap.cancelsTouchesInView = false
+        tap.delaysTouchesBegan = false
+        tap.delaysTouchesEnded = false
+        tap.delegate = coordinator
+        view.addGestureRecognizer(tap)
+        for recognizer in view.gestureRecognizers ?? [] where recognizer is UILongPressGestureRecognizer {
+            tap.require(toFail: recognizer)
+        }
+        return view
+    }
+
+    func updateUIView(_ view: iOSCustomIbarotTextView, context: Context) {
+        let coordinator = context.coordinator
+        coordinator.parent = self
+        view.accessibilityIdentifier = accessibilityIdentifier ?? "reader-study-text-\(locator.persistenceKey)"
+
+        let key = RenderKey(
+            locator: locator, text: text, fontName: state.fontName,
+            sourceFontSize: state.fontSize, requestedFontSize: fontSize,
+            lineHeight: state.lineHeight, showHarakat: state.showHarakat,
+            clickableAnnotations: state.clickableAnnotation,
+            enhancedUnderline: state.enhancedUnderline,
+            annotations: annotations, selectedRange: selectedSourceRange,
+            highlightTerms: highlightTerms, direction: direction,
+            sizeCategory: String(describing: sizeCategory)
+        )
+        guard coordinator.lastKey != key else { return }
+
+        let sameDocument = coordinator.lastKey?.locator == locator && coordinator.lastKey?.text == text
+        let previousSelection = sameDocument ? coordinator.mappedSelection(in: view)?.sourceRange : nil
+        coordinator.isApplyingContent = true
+        defer { coordinator.isApplyingContent = false }
+
+        // A block deliberately has no synthetic book/content ID: its prepared
+        // text must never pollute the original whole-page cache under that ID.
+        let renderer = ArabicTextRenderer()
+        let result = renderer.render(text: text, highlightColor: UIColor.header,
+            showHarakat: state.showHarakat, isMultiLanguage: true)
+        let attributed = NSMutableAttributedString(attributedString: result.attributedString)
+        applyTypography(to: attributed, traits: view.traitCollection)
+        let boundedAnnotations = annotations.filter {
+            Self.valid(state.showHarakat ? $0.rangeDiacritics : $0.range, length: (text as NSString).length)
+        }
+        renderer.applyAnnotations(boundedAnnotations, to: attributed, showHarakat: state.showHarakat,
+            replacementEvents: result.replacementEvents, harakatEvents: result.harakatEvents,
+            cleaningEvents: result.cleaningEvents)
+
+        if state.clickableAnnotation {
+            attributed.enumerateAttribute(NSAttributedString.Key("annotationID"),
+                in: NSRange(location: 0, length: attributed.length)) { value, range, _ in
+                if let id = value as? Int64, let url = URL(string: "annotation://\(id)") {
+                    attributed.addAttribute(.link, value: url, range: range)
+                }
+            }
+        }
+        if !highlightTerms.isEmpty {
+            _ = attributed.highlightSearchText(searchText: "", mode: nil,
+                baseColor: .highlightText, nearDistance: 10, highlightTerms: highlightTerms)
+        }
+        if let selectedSourceRange, Self.valid(selectedSourceRange, length: (text as NSString).length) {
+            let displayed = result.displayedRange(forSourceRange: selectedSourceRange)
+            if Self.valid(displayed, length: attributed.length) {
+                ReaderSelectionBackground.apply(to: attributed, range: displayed,
+                    attribute: .backgroundColor, color: UIColor.systemBlue.withAlphaComponent(0.14))
+            }
+        }
+
+        let styledResult = ArabicRenderResult(sourceText: result.sourceText,
+            attributedString: attributed, replacementEvents: result.replacementEvents,
+            footnoteRanges: result.footnoteRanges, harakatEvents: result.harakatEvents,
+            cleaningEvents: result.cleaningEvents)
+        coordinator.renderResult = styledResult
+        coordinator.lastKey = key
+        view.currentRenderResult = styledResult
+        // Set paragraph semantics before attributedText so UIKit cannot replace
+        // the original renderer's line-height attributes afterwards.
+        switch direction {
+        case .leftToRight:
+            view.semanticContentAttribute = .forceLeftToRight
+        case .rightToLeft:
+            view.semanticContentAttribute = .forceRightToLeft
+        case .natural:
+            view.semanticContentAttribute = .unspecified
+        }
+        view.attributedText = attributed
+        if let previousSelection {
+            let displayed = styledResult.displayedRange(forSourceRange: previousSelection)
+            if Self.valid(displayed, length: attributed.length) { view.selectedRange = displayed }
+        } else if !sameDocument {
+            view.selectedRange = NSRange(location: 0, length: 0)
+        }
+        view.invalidateIntrinsicContentSize()
+        view.setNeedsLayout()
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: iOSCustomIbarotTextView,
+                     context: Context) -> CGSize? {
+        guard let width = proposal.width, width.isFinite, width > 0 else { return nil }
+        let size = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+        guard size.height.isFinite else { return nil }
+        return CGSize(width: width, height: ceil(max(1, size.height)))
+    }
+
+    static func dismantleUIView(_ uiView: iOSCustomIbarotTextView, coordinator: Coordinator) {
+        uiView.delegate = nil
+        uiView.onHighlight = nil
+        uiView.onUnderline = nil
+        coordinator.renderResult = nil
+        coordinator.lastKey = nil
+    }
+
+    /// Derive an immutable style from the original attributed output. This
+    /// retains imported font faces, ligature fallbacks and smaller footnotes;
+    /// changing a commentary size never changes TextViewState.shared.
+    private func applyTypography(to text: NSMutableAttributedString, traits: UITraitCollection) {
+        let baseSize = max(1, state.fontSize)
+        let requested = fontSize.map { min(64, max(12, $0)) } ?? baseSize
+        let scaled = UIFontMetrics(forTextStyle: .body).scaledValue(for: requested, compatibleWith: traits)
+        let scale = scaled / baseSize
+        let full = NSRange(location: 0, length: text.length)
+        text.enumerateAttribute(.font, in: full) { value, range, _ in
+            guard let font = value as? UIFont else { return }
+            text.addAttribute(.font, value: font.withSize(max(1, font.pointSize * scale)), range: range)
+        }
+        text.enumerateAttribute(.paragraphStyle, in: full) { value, range, _ in
+            guard let paragraph = ((value as? NSParagraphStyle) ?? state.paragraphStyle)
+                .mutableCopy() as? NSMutableParagraphStyle else { return }
+            switch direction {
+            case .leftToRight:
+                paragraph.alignment = .left
+                paragraph.baseWritingDirection = .leftToRight
+            case .rightToLeft:
+                paragraph.alignment = .right
+                paragraph.baseWritingDirection = .rightToLeft
+            case .natural:
+                paragraph.alignment = .natural
+                paragraph.baseWritingDirection = .natural
+            }
+            text.addAttribute(.paragraphStyle, value: paragraph, range: range)
+        }
+    }
+
+    private static func valid(_ range: NSRange, length: Int) -> Bool {
+        range.location != NSNotFound && range.location >= 0 && range.length > 0 &&
+            range.location <= length && range.length <= length - range.location
+    }
+
+    fileprivate struct RenderKey: Equatable {
+        let locator: TextLocator
+        let text: String
+        let fontName: String
+        let sourceFontSize: CGFloat
+        let requestedFontSize: CGFloat?
+        let lineHeight: Double
+        let showHarakat: Bool
+        let clickableAnnotations: Bool
+        let enhancedUnderline: Bool
+        let annotations: [Annotation]
+        let selectedRange: NSRange?
+        let highlightTerms: [String]
+        let direction: LibraryTextDirection
+        let sizeCategory: String
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
+        var parent: LibraryStudyTextBlock
+        fileprivate var lastKey: RenderKey?
+        var renderResult: ArabicRenderResult?
+        var isApplyingContent = false
+        private var lastSelectionChange: Date?
+
+        init(_ parent: LibraryStudyTextBlock) { self.parent = parent }
+
+        func mappedSelection(in view: UITextView, range: NSRange? = nil) -> MappedSelection? {
+            guard let result = renderResult, result.sourceText == parent.text else { return nil }
+            let mapping = ClosureRangeMappingProvider { result.remapSourceRange($0) }
+            let mapped = ReaderSelectionRangeMapper().mapSelection(
+                displayedRange: range ?? view.selectedRange, sourceText: result.sourceText,
+                displayedText: view.text, segmentIdentifier: parent.locator.persistenceKey,
+                mappingProvider: mapping)
+            guard case .success(let value) = mapped else { return nil }
+            return value
+        }
+
+        func textViewDidChangeSelection(_ textView: UITextView) {
+            guard !isApplyingContent else { return }
+            if textView.selectedRange.length > 0 {
+                lastSelectionChange = Date()
+                if let selection = mappedSelection(in: textView) {
+                    parent.onSelection?(parent.locator, selection.sourceRange, selection.fullSourceText)
+                }
+            }
+        }
+
+        @objc func didTap(_ recognizer: UITapGestureRecognizer) {
+            guard recognizer.state == .ended, recognizer.numberOfTouches == 1,
+                  let view = recognizer.view as? UITextView,
+                  view.selectedRange.length == 0, !view.isDragging, !view.isDecelerating,
+                  let result = renderResult, result.sourceText == parent.text else { return }
+            let point = recognizer.location(in: view)
+            guard view.bounds.contains(point), let position = view.closestPosition(to: point) else { return }
+            let displayedIndex = view.offset(from: view.beginningOfDocument, to: position)
+            guard displayedIndex >= 0, displayedIndex < view.textStorage.length,
+                  view.textStorage.attribute(.link, at: displayedIndex, effectiveRange: nil) == nil else { return }
+            parent.onTapCharacter?(parent.locator, result.sourceCharacterIndex(forDisplayedIndex: displayedIndex))
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let view = gestureRecognizer.view as? UITextView else { return false }
+            return view.selectedRange.length == 0 && !view.isDragging && !view.isDecelerating &&
+                (lastSelectionChange.map { Date().timeIntervalSince($0) >= 0.35 } ?? true)
+        }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            true
+        }
+
+        func textView(_ textView: UITextView, primaryActionFor textItem: UITextItem,
+                      defaultAction: UIAction) -> UIAction? {
+            guard case .link(let url) = textItem.content,
+                  url.scheme == "annotation", let raw = url.host, let id = Int64(raw) else {
+                return defaultAction
+            }
+            let expectedLocator = parent.locator
+            let expectedText = parent.text
+            return UIAction { [weak self] _ in
+                guard let self, self.isCurrent(expectedLocator, text: expectedText) else { return }
+                self.parent.onTapAnnotation?(expectedLocator, id)
+            }
+        }
+
+        func textView(_ textView: UITextView, editMenuForTextIn range: NSRange,
+                      suggestedActions: [UIMenuElement]) -> UIMenu? {
+            guard let selection = mappedSelection(in: textView, range: range) else { return nil }
+            let locator = parent.locator
+            let source = selection.fullSourceText
+            let sourceRange = selection.sourceRange
+            var actions = suggestedActions
+            let existing = parent.annotations.first { annotation in
+                let stored = TextViewState.shared.showHarakat ? annotation.rangeDiacritics : annotation.range
+                return LibraryStudyTextBlock.valid(stored, length: (source as NSString).length) &&
+                    NSIntersectionRange(stored, sourceRange).length > 0
+            }
+            var annotationActions: [UIMenuElement] = []
+            if let id = existing?.id {
+                if parent.onTapAnnotation != nil {
+                    annotationActions.append(UIAction(title: String(localized: .Annotation.editNote),
+                        image: UIImage(systemName: "square.and.pencil")) { [weak self] _ in
+                        guard let self, self.isCurrent(locator, text: source) else { return }
+                        self.parent.onTapAnnotation?(locator, id)
+                    })
+                }
+                if parent.onDeleteAnnotation != nil {
+                    annotationActions.append(UIAction(title: String(localized: .Annotation.deleteHighlightNote),
+                        image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in
+                        guard let self, self.isCurrent(locator, text: source) else { return }
+                        self.parent.onDeleteAnnotation?(locator, id)
+                    })
+                }
+            } else if parent.onAddAnnotation != nil {
+                let recent = Array(UserDefaults.standard.recentHighlightColors.prefix(UserDefaults.maxRecentColors))
+                let colors: [UIColor] = recent.isEmpty ? [.yellow] : recent
+                let highlights = colors.map { color in
+                    UIAction(title: color.accessibilityName.capitalized,
+                        image: UIImage(systemName: "circle.fill")?.withTintColor(color, renderingMode: .alwaysOriginal)) { [weak self] _ in
+                        guard let self, self.isCurrent(locator, text: source) else { return }
+                        self.addAnnotation(range: sourceRange, source: source, mode: .highlight, color: color)
+                    }
+                }
+                annotationActions.append(UIMenu(title: String(localized: .Annotation.highlight),
+                    options: .displayInline, children: highlights))
+                let color = UserDefaults.standard.recentUnderlineColors.first ?? .label
+                annotationActions.append(UIAction(title: String(localized: "Underline"),
+                    image: UIImage(systemName: "underline")) { [weak self] _ in
+                    guard let self, self.isCurrent(locator, text: source) else { return }
+                    self.addAnnotation(range: sourceRange, source: source, mode: .underline, color: color)
+                })
+            }
+            if !annotationActions.isEmpty {
+                actions.insert(UIMenu(title: String(localized: .annotation),
+                    image: UIImage(systemName: "highlighter"), children: annotationActions), at: min(1, actions.count))
+            }
+            if let custom = parent.selectionActions?(locator, sourceRange, source, textView), !custom.isEmpty {
+                actions.insert(contentsOf: custom, at: min(1, actions.count))
+            }
+            return UIMenu(children: actions)
+        }
+
+        fileprivate func addAnnotation(range: NSRange, source: String, mode: AnnotationMode, color: UIColor) {
+            guard source == parent.text, renderResult?.sourceText == source,
+                  LibraryStudyTextBlock.valid(range, length: (source as NSString).length),
+                  Range(range, in: source) != nil else { return }
+            parent.onAddAnnotation?(parent.locator, range, mode, source, color)
+        }
+
+        private func isCurrent(_ locator: TextLocator, text: String) -> Bool {
+            parent.locator == locator && parent.text == text && renderResult?.sourceText == text
+        }
+    }
+}
+
+/// Paragraphs are measured by their enclosing study surface. The original
+/// whole-page viewport receipt must not be overwritten by a paragraph reflow.
+@MainActor
+private final class LibraryStudyBlockUIKitTextView: iOSCustomIbarotTextView {
+    override func updateViewportAccessibilityMetadata() { }
+}
+#endif

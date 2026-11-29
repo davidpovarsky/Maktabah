@@ -1,0 +1,19 @@
+{
+  "compile_exit": 0,
+  "compile_stderr": "   Creating library C:\\Users\\DAVID\\AppData\\Local\\Temp\\study-column-checks-cif7uj4x\\checks.lib and object C:\\Users\\DAVID\\AppData\\Local\\Temp\\study-column-checks-cif7uj4x\\checks.exp\n\n",
+  "compile_stdout": "",
+  "compiler": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "passed": true,
+  "run_exit": 0,
+  "run_stderr": "",
+  "run_stdout": "{\"assertions\":1447,\"failures\":[],\"passed\":true,\"scope\":\"Actual Foundation partition\\/paragraph\\/adaptive-column code; no SwiftUI or device acceptance claim\",\"suite\":\"StudyColumnChecks\"}\n",
+  "scope": "Production Foundation source; not native app or provider acceptance",
+  "sources": {
+    "Source\\LibraryBackend\\StudyLayout\\LibraryStudyColumnPlan.swift": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+    "Tests\\HQ\\study-layout\\StudyColumnChecks.swift": "c710b39654e29d4d376f2c0e71de693a9a7fbf118237fc6c672c940d1b35621e"
+  },
+  "suite": "StudyColumnChecks",
+  "recorded_at_utc": "2026-11-29T19:56:17.560Z",
+  "runner_exit": 0,
+  "runner_source_sha256": "50c2223e8144b20dcd1b403f1ead42867ba670d63f0707af953d2e17f669ec0a"
+}

@@ -1,0 +1,159 @@
+#if os(iOS)
+import SwiftUI
+
+@MainActor
+extension ReaderViewModel {
+    var studyLayoutPreferences: LibraryStudyLayoutPreferences {
+        get {
+            LibraryStudyLayoutDefaults.shared.resolve(tab: readerState.studyLayout,
+                work: studyLayoutWorkIdentity, categoryID: currentBook?.catId)
+        }
+        set {
+            let previous = studyLayoutPreferences
+            var value = newValue.normalized(for: studyLayoutWorkIdentity)
+            if previous.mode == .book && value.mode != .book {
+                // Read a snapshot; saveCurrentState also clears pending search
+                // and annotation events and is not a layout mutation API.
+                readerState.scrollPosition = fetchScrollPosition?() ?? readerState.scrollPosition
+                readerState.selectedRange = fetchSelectedRange?() ?? readerState.selectedRange
+                value.entrySourceCharacterIndex = fetchVisibleSourceCharacterIndex?()
+            }
+            readerState.studyLayout = value
+        }
+    }
+
+    var studyLayoutAvailable: Bool {
+        let backend = BackendCoordinator.shared
+        guard currentBook != nil, let work = studyLayoutWorkIdentity,
+              work.backend == backend.activeBackendID, !backend.isTransitioning else { return false }
+        return backend.activeCapabilities.contains(.reading) && backend.activeCapabilities.contains(.links)
+    }
+
+    var studyLayoutWorkIdentity: TextLocator? {
+        if let locator = currentBook?.backendLocator ?? currentLocator ?? backendSection?.locator { return locator }
+        // The original Otzaria reading-unit path deliberately keeps native book
+        // and line IDs rather than creating backend surrogate content records.
+        guard BackendCoordinator.shared.activeBackendID == .otzaria, let book = currentBook else { return nil }
+        return TextLocator(backend: .otzaria, workKey: "book:\(book.id)", position: .legacyLine(currentContentId))
+    }
+
+    func setStudyLayoutMode(_ mode: LibraryStudyLayoutMode) {
+        guard mode == .book || studyLayoutAvailable else { return }
+        var preferences = studyLayoutPreferences
+        guard preferences.mode != mode else { return }
+        preferences.mode = mode
+        // The study surface owns semantic restoration into the current section.
+        // Do not navigate to a stale saved source merely by changing a mode.
+        studyLayoutPreferences = preferences
+    }
+}
+
+/// An additive native menu inside the original reader's existing More menu.
+struct LibraryStudyLayoutMenu: View {
+    var viewModel: ReaderViewModel
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        if viewModel.studyLayoutAvailable || viewModel.studyLayoutPreferences.mode != .book {
+            Menu {
+                ForEach(LibraryStudyLayoutMode.allCases) { mode in
+                    Button {
+                        viewModel.setStudyLayoutMode(mode)
+                    } label: {
+                        Label(mode.title, systemImage: viewModel.studyLayoutPreferences.mode == mode ? "checkmark" : mode.symbol)
+                    }
+                    .disabled(mode != .book && !viewModel.studyLayoutAvailable)
+                    .accessibilityIdentifier("reader-study-layout-\(mode.rawValue)")
+                }
+            } label: {
+                Label(StudyWorkspaceText(locale: locale)("Study Layout", "פריסת הלימוד"), systemImage: "rectangle.split.3x1")
+            }
+            .accessibilityIdentifier("reader-study-layout-menu")
+        }
+    }
+}
+
+/// Uses the existing ThemeForm/ThemeSection presentation. Source typography
+/// remains in its original controls; only commentary typography is added here.
+struct LibraryStudyLayoutOptions: View {
+    var viewModel: ReaderViewModel
+    @Environment(\.locale) private var locale
+    @State private var savedMessage: String?
+
+    private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
+    private func binding<Value>(_ keyPath: WritableKeyPath<LibraryStudyLayoutPreferences, Value>) -> Binding<Value> {
+        Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
+            var preferences = viewModel.studyLayoutPreferences
+            preferences[keyPath: keyPath] = value
+            viewModel.studyLayoutPreferences = preferences
+        })
+    }
+
+    var body: some View {
+        ThemeSection(text("Study Layout", "פריסת הלימוד")) {
+            Picker(text("Layout", "פריסה"), selection: Binding(
+                get: { viewModel.studyLayoutPreferences.mode },
+                set: { viewModel.setStudyLayoutMode($0) }
+            )) {
+                ForEach(LibraryStudyLayoutMode.allCases) { mode in
+                    Label(mode.title, systemImage: mode.symbol).tag(mode)
+                }
+            }
+            .accessibilityIdentifier("reader-study-layout-picker")
+
+            Picker(text("Commentary Columns", "עמודות מפרשים"), selection: binding(\.columns)) {
+                Text(text("Automatic", "אוטומטי")).tag(0)
+                ForEach(1...3, id: \.self) { count in Text(count.formatted()).tag(count) }
+            }
+            .accessibilityIdentifier("reader-study-columns")
+
+            Stepper(value: binding(\.commentaryFontSize), in: 12...48, step: 1) {
+                Text(text("Commentary Size", "גודל המפרשים") + ": " + Int(viewModel.studyLayoutPreferences.commentaryFontSize).formatted())
+            }
+            .accessibilityIdentifier("reader-study-commentary-font")
+
+            Toggle(text("Follow the Source", "סנכרון למקור"), isOn: binding(\.syncEnabled))
+                .accessibilityIdentifier("reader-study-sync")
+
+            LabeledContent(text("Side Column Width", "רוחב עמודת צד")) {
+                Slider(value: binding(\.sideFraction), in: 0.16...0.34, step: 0.01)
+                    .accessibilityLabel(text("Side Column Width", "רוחב עמודת צד"))
+                    .accessibilityValue(Int(viewModel.studyLayoutPreferences.sideFraction * 100).formatted() + "%")
+                    .accessibilityIdentifier("reader-study-side-width")
+            }
+
+            Menu(text("Save Defaults", "שמירת ברירות מחדל")) {
+                if let work = viewModel.studyLayoutWorkIdentity {
+                    Button(text("For This Book", "לספר הזה")) {
+                        LibraryStudyLayoutDefaults.shared.saveWork(viewModel.studyLayoutPreferences, work: work)
+                        savedMessage = text("Defaults saved for this book.", "ברירות המחדל נשמרו לספר הזה.")
+                    }
+                    if let category = viewModel.currentBook?.catId {
+                        Button(text("Layout and Size for This Category", "פריסה וגודל לקטגוריה הזאת")) {
+                            LibraryStudyLayoutDefaults.shared.saveCategory(viewModel.studyLayoutPreferences,
+                                backend: work.backend, categoryID: category)
+                            savedMessage = text("Layout defaults saved for this category.", "ברירות המחדל של הפריסה נשמרו לקטגוריה הזאת.")
+                        }
+                    }
+                }
+                Button(text("Layout and Size for All Books", "פריסה וגודל לכל הספרים")) {
+                    LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
+                    savedMessage = text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
+                }
+            }
+            .accessibilityIdentifier("reader-study-save-defaults")
+
+            Button(text("Restore Saved Defaults", "שחזור ברירות המחדל השמורות")) {
+                viewModel.studyLayoutPreferences = LibraryStudyLayoutDefaults.shared.resolve(
+                    work: viewModel.studyLayoutWorkIdentity, categoryID: viewModel.currentBook?.catId)
+                savedMessage = nil
+            }
+            .accessibilityIdentifier("reader-study-restore-defaults")
+
+            if let savedMessage {
+                Text(savedMessage).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+#endif

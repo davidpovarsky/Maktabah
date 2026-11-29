@@ -440,5 +440,6 @@ struct StudyWorkspaceCheckpointObserver: View {
             .onChange(of: manager.activeReaderViewModel?.currentID) { _, _ in workspace.scheduleCheckpoint(manager) }
             .onChange(of: manager.activeReaderViewModel?.readerState.scrollPosition) { _, _ in workspace.scheduleCheckpoint(manager) }
             .onChange(of: manager.activeReaderViewModel?.readerState.selectedRange) { _, _ in workspace.scheduleCheckpoint(manager) }
+            .onChange(of: manager.activeReaderViewModel?.readerState.studyLayout) { _, _ in workspace.scheduleCheckpoint(manager) }
     }
 }

@@ -1,0 +1,41 @@
+{
+  "base_sha": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+  "upstream_sha": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "recorded_at_utc": "2026-11-29T19:41:17.258354+00:00",
+  "owner": "study_renderer preferences lane",
+  "toolchain": "Windows Swift 6.3.3",
+  "check_command": "python Tests/HQ/study-layout/run-preferences-checks.py",
+  "exit_code": 0,
+  "stdout": "PASS 29 study layout preference/session checks",
+  "identity_sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+  "apple_validation": "NOT_RUN; owned by release_runner on integrated candidate",
+  "sources": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": "94f1d329d0b21b2a0adb02a6b735652f5269ef8349b0683cb422c95cdd93fb9d",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": "5c28645032b6ecd47d41098c3371b7c439cb9f0d07f4c589e8e4b4bc68ca9d5d",
+    "Source/Features/Reader/Models/ReaderState.swift": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63",
+    "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f",
+    "Source/Features/Reader/iOS/ViewOptionsView.swift": "d202beb466c7c4c1b0a9e663881613dd78da5222203f732e024afb9fed4e155d",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift": "7b7d18cdb4875046e6c49323b202b9c2f9c3f759a6f3b03eeab880337a28e3ec",
+    "Source/UI/iOS/Managers/iOSReaderSessionManager.swift": "88a8e02baec46ba2468ca8c80858baf68317b5cb2daf722c2298b41739326025",
+    "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift": "300469794340f2bb0a1fe75dd9124951441799e47b63e2a19a63ff1d4612680b",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift": "66c8a3c517c04aab9ec9f0b3bf171c67f01177c0fef7e9f5e89956b6c3bfa6ff",
+    "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd",
+    "Tests/HQ/study-layout/StudyLayoutPreferencesChecks.swift": "e55be9ceeb5a9a62a47416ce709f7f61572a60630ad889d7897a0bb1607c5119",
+    "Tests/HQ/study-layout/run-preferences-checks.py": "d749da8fae22701faeda4c26b6515c40271cfa1d5bff2ccc6961535a934b228e"
+  },
+  "test_scope": [
+    "Foundation preferences normalization/Codable",
+    "actual iOSReaderTabSession backward decoding and roundtrip",
+    "actual ReaderDocumentTab.reidentified",
+    "backend repair preservation",
+    "preset precedence, backend isolation and bounds"
+  ],
+  "additional_syntax_check": {
+    "toolchain": "Windows Swift 6.3.3",
+    "command": "swiftc -frontend -parse LibraryStudyLayoutControls.swift ReaderState.swift",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  "source_hash_scope": "All owned integration files; executed Foundation test inputs are the four production/test files listed by run-preferences-checks.py plus exact extracted canonical identity declarations. UI hook hashes do not assert Apple typecheck."
+}

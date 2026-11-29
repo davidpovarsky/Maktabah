@@ -1,6 +1,11 @@
 import Foundation
 
 enum OtzariaInspectorDocumentMapper {
+    static func studySegment(bookID: Int, lineIndex: Int, heRef: String?, content: String) -> LibraryTextSegment {
+        LibraryTextSegment(locator: lineLocator(bookID: bookID, lineIndex: lineIndex), heRef: heRef,
+                           primaryText: content.otsariaPlainText, translation: nil)
+    }
+
     static func section(
         from unit: OtzariaReadingUnit,
         previousStartLineIndex: Int?,
@@ -106,9 +111,8 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             let bridge = OtzariaMaktabahBridge.shared
             let generation = bridge.generationSnapshot()
             let result = try bridge.fetchStudyText(bookID: bookID, lineIndices: indexes).map { row in
-                LibraryTextSegment(locator: .init(backend: .otzaria, workKey: "book:\(bookID)",
-                    position: .legacyLine(row.lineIndex)), heRef: row.heRef,
-                    primaryText: row.content, translation: nil)
+                OtzariaInspectorDocumentMapper.studySegment(bookID: bookID, lineIndex: row.lineIndex,
+                    heRef: row.heRef, content: row.content)
             }
             try Task.checkCancellation()
             guard bridge.generationSnapshot() == generation else { throw LibraryBackendError.staleRequest }

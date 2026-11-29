@@ -43,6 +43,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
         let searchModeRaw: Int?
         let nearDistance: Int?
         let highlightTerms: [String]?
+        let studyLayout: LibraryStudyLayoutPreferences?
         let retainedBook: (any AnyObject & Sendable)?
 
         init(
@@ -63,6 +64,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             searchModeRaw: Int? = nil,
             nearDistance: Int? = nil,
             highlightTerms: [String]? = nil,
+            studyLayout: LibraryStudyLayoutPreferences? = nil,
             retainedBook: (any AnyObject & Sendable)? = nil
         ) {
             self.id = id
@@ -82,6 +84,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             self.searchModeRaw = searchModeRaw
             self.nearDistance = nearDistance
             self.highlightTerms = highlightTerms
+            self.studyLayout = studyLayout
             self.retainedBook = retainedBook
         }
 
@@ -103,6 +106,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             lhs.searchModeRaw == rhs.searchModeRaw &&
             lhs.nearDistance == rhs.nearDistance &&
             lhs.highlightTerms == rhs.highlightTerms &&
+            lhs.studyLayout == rhs.studyLayout &&
             lhs.retainedBook === rhs.retainedBook
         }
     }

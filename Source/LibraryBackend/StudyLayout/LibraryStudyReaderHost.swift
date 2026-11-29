@@ -1,0 +1,196 @@
+#if os(iOS)
+import SwiftUI
+
+/// Additive content composition inside the original iOSReaderView. Navigation,
+/// Inspector, toolbars, search and ordinary Book mode keep their existing owner.
+struct LibraryStudyReaderHost<Original: View>: View {
+    let viewModel: ReaderViewModel
+    @ViewBuilder let original: () -> Original
+    @Environment(iOSNavigationManager.self) private var navigation
+    @Environment(\.dynamicTypeSize) private var dynamicType
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.locale) private var locale
+    @State private var model = LibraryStudyLayoutController()
+    @State private var retry = 0
+
+    private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
+    private var preferences: LibraryStudyLayoutPreferences { viewModel.studyLayoutPreferences }
+    private var selected: [String] { model.selectedGroupIDs(preferences) }
+    private var belowSourceGroups: [String] {
+        let right = preferences.rightGroupID.flatMap { selected.contains($0) ? $0 : nil } ?? selected.first
+        let left = preferences.leftGroupID.flatMap { selected.contains($0) ? $0 : nil }
+            ?? selected.first(where: { $0 != right })
+        return selected.filter { $0 != right && $0 != left }
+    }
+    private var loadKey: String {
+        "\(preferences.mode == .book)|\(LibraryStudyLayoutController.key(for: viewModel))|\(retry)"
+    }
+
+    var body: some View {
+        Group {
+            if preferences.mode == .book || !viewModel.studyLayoutAvailable {
+                original()
+            } else {
+                GeometryReader { geometry in
+                    let effective = effectiveMode(width: geometry.size.width)
+                    VStack(spacing: 0) {
+                        contextBar(effective: effective)
+                        Divider()
+                        if model.isLoading && model.blocks.isEmpty {
+                            ProgressView(text("Loading text…", "טעינת הטקסט…"))
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        } else if let error = model.error {
+                            ContentUnavailableView {
+                                Label(text("Text unavailable", "הטקסט אינו זמין"), systemImage: "book.closed")
+                            } description: { Text(error) } actions: {
+                                Button(text("Retry", "ניסיון נוסף")) { reload() }
+                                Button(text("Return to Book", "חזרה לספר")) { viewModel.setStudyLayoutMode(.book) }
+                            }
+                        } else {
+                            layout(effective, width: geometry.size.width)
+                        }
+                    }
+                }
+                .background(TextViewState.shared.backgroundColor.color)
+                .accessibilityIdentifier("reader-study-surface-\(preferences.mode.rawValue)")
+            }
+        }
+        .task(id: loadKey) {
+            guard preferences.mode != .book, viewModel.studyLayoutAvailable else { return }
+            await model.load(viewModel)
+        }
+        .onChange(of: preferences.mode) { old, new in
+            if old != .book, new == .book { model.restoreOriginalReader(viewModel) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .libraryBackendDataDidReload)) { _ in reload() }
+        .onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) { _ in reload() }
+    }
+
+    private func effectiveMode(width: CGFloat) -> LibraryStudyLayoutMode {
+        if dynamicType.isAccessibilitySize { return .integrated }
+        let minimumSide = max(210, preferences.commentaryFontSize * 11)
+        if preferences.mode == .page, width < minimumSide * 2 + 362 { return .integrated }
+        if preferences.mode == .parallel, width < minimumSide + 326 { return .integrated }
+        return preferences.mode
+    }
+
+    @ViewBuilder
+    private func layout(_ mode: LibraryStudyLayoutMode, width: CGFloat) -> some View {
+        switch mode {
+        case .book: original()
+        case .integrated:
+            sourcePane(integrated: true, width: width)
+        case .page:
+            let minimumSide = max(210, preferences.commentaryFontSize * 11)
+            let sideWidth = min((width - 362) / 2, max(minimumSide, width * preferences.sideFraction))
+            HStack(spacing: 0) {
+                commentaryPane(side: .left, width: sideWidth)
+                    .frame(width: sideWidth).environment(\.layoutDirection, direction)
+                    .accessibilitySortPriority(1)
+                LibraryStudyPaneDivider(totalWidth: width, sign: 1, fraction: sideFraction)
+                sourcePane(integrated: true, width: width - sideWidth * 2 - 32, groups: belowSourceGroups)
+                    .frame(maxWidth: .infinity).environment(\.layoutDirection, direction)
+                    .accessibilitySortPriority(3)
+                LibraryStudyPaneDivider(totalWidth: width, sign: -1, fraction: sideFraction)
+                commentaryPane(side: .right, width: sideWidth)
+                    .frame(width: sideWidth).environment(\.layoutDirection, direction)
+                    .accessibilitySortPriority(2)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+        case .parallel:
+            let minimumSide = max(210, preferences.commentaryFontSize * 11)
+            let commentaryWidth = min(width - 326, max(minimumSide, width * preferences.sideFraction * 2))
+            HStack(spacing: 0) {
+                commentaryPane(side: .all, width: commentaryWidth)
+                    .frame(width: commentaryWidth).environment(\.layoutDirection, direction)
+                    .accessibilitySortPriority(1)
+                LibraryStudyPaneDivider(totalWidth: width * 2, sign: 1, fraction: sideFraction)
+                sourcePane(integrated: false, width: width - commentaryWidth - 16)
+                    .frame(maxWidth: .infinity).environment(\.layoutDirection, direction)
+                    .accessibilitySortPriority(2)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+        }
+    }
+
+    private func sourcePane(integrated: Bool, width: CGFloat, groups: [String]? = nil) -> some View {
+        LibraryStudySourcePane(model: model, reader: viewModel, integrated: integrated,
+            width: width, selectedGroups: groups ?? selected, onOpen: open)
+    }
+
+    private func commentaryPane(side: LibraryStudyCommentaryPane.Side, width: CGFloat) -> some View {
+        LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side,
+            selectedGroups: selected, onOpen: open)
+    }
+
+    private var sideFraction: Binding<Double> {
+        Binding(get: { preferences.sideFraction }, set: { value in
+            var next = preferences; next.sideFraction = value; viewModel.studyLayoutPreferences = next
+        })
+    }
+
+    private func contextBar(effective: LibraryStudyLayoutMode) -> some View {
+        HStack(spacing: 12) {
+            Menu {
+                ForEach(model.groups) { group in
+                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { enabled in
+                        var next = preferences
+                        var ids = selected.filter { $0 != group.id }
+                        if enabled { ids.append(group.id) }
+                        next.selectedGroupIDs = ids
+                        viewModel.studyLayoutPreferences = next
+                    })) {
+                        Text(group.title + " (\(group.count))")
+                    }
+                    .accessibilityIdentifier("study-commentary-choice-\(group.id)")
+                }
+                if !model.groups.isEmpty {
+                    Divider()
+                    if selected.count > 1 {
+                        Menu(text("Commentary Order", "סדר המפרשים")) {
+                            ForEach(Array(selected.enumerated()), id: \.element) { index, id in
+                                Menu(model.groups.first(where: { $0.id == id })?.title ?? id) {
+                                    Button(text("Move Earlier", "הקדמה בסדר")) { moveGroup(at: index, by: -1) }
+                                        .disabled(index == 0)
+                                    Button(text("Move Later", "דחייה בסדר")) { moveGroup(at: index, by: 1) }
+                                        .disabled(index == selected.count - 1)
+                                }
+                            }
+                        }
+                    }
+                    Button(text("Default Commentaries", "מפרשי ברירת המחדל")) {
+                        var next = preferences; next.selectedGroupIDs = nil; viewModel.studyLayoutPreferences = next
+                    }
+                    Button(text("Clear Selection", "ניקוי הבחירה")) {
+                        var next = preferences; next.selectedGroupIDs = []; viewModel.studyLayoutPreferences = next
+                    }
+                }
+            } label: {
+                Label(text("Commentaries", "מפרשים") + " (\(selected.count))", systemImage: "text.book.closed")
+            }
+            .accessibilityIdentifier("study-commentary-selection")
+            .disabled(model.groups.isEmpty)
+            if model.isLoadingLinks { ProgressView().controlSize(.mini) }
+            Spacer(minLength: 0)
+            if effective != preferences.mode {
+                Text(text("Adapted to available width", "פריסה מותאמת לרוחב המסך"))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if model.linksError != nil {
+                Button { reload() } label: { Label(text("Retry", "ניסיון נוסף"), systemImage: "arrow.clockwise") }
+            }
+        }
+        .font(.callout)
+        .padding(.horizontal, 16).padding(.vertical, 8)
+    }
+
+    private func reload() { model.retry(); retry += 1 }
+    private func moveGroup(at index: Int, by delta: Int) {
+        var groups = selected
+        guard groups.indices.contains(index), groups.indices.contains(index + delta) else { return }
+        groups.swapAt(index, index + delta)
+        var next = preferences; next.selectedGroupIDs = groups; viewModel.studyLayoutPreferences = next
+    }
+    private func open(_ locator: TextLocator) { navigation.openTorahInspectorLocationInNewTab(locator) }
+}
+#endif

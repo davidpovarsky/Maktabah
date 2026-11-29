@@ -127,7 +127,8 @@ final class iOSReaderSessionManager: @unchecked Sendable {
             searchText: legacyState.searchQuery,
             searchModeRaw: legacyState.searchModeRaw,
             nearDistance: legacyState.searchNearDistance,
-            highlightTerms: nil
+            highlightTerms: nil,
+            studyLayout: legacyState.studyLayout
         )
 
         return iOSReaderSession(

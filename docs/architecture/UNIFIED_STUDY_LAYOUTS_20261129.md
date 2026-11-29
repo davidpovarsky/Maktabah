@@ -1,0 +1,186 @@
+# Unified source and commentary layouts
+
+## Source and scope
+
+Owner task: implement and release one reading interface for `.otzaria`, `.sefaria`
+and `.sefariaEmbedded`, using Maktabah's existing controls and real engines.
+The owner explicitly authorized implementation, parallel built-in agents, safe
+cleanup, Asana updates and TestFlight delivery on 2026-11-29. This is a feature
+branch, not an upstream synchronization or a replacement reader engine.
+
+- Integration branch: `codex/unified-study-layouts-20261129`.
+- Verified feature base: `df87ef96b941864829ce3d00084e7d0c974ff7fb`.
+- Verified maintained upstream: `bismillah-100/Maktabah` at
+  `4203de5fd77beb119e5826e039be1a61325f7be0`.
+- Merge base: `a0ed0df908a6cb38bc459d4baaeb400f447b2fc4`.
+- Data integration: `48f6e11f617e2abca10af3e0c5a8d8602de78970`, preserving
+  the reviewed data lane commit `5bdacc16be47e88d994c219bc9cc6b50bfbaeadf`.
+- Git tree provenance is recorded in `unified-study-source-provenance.json`.
+
+## Architecture
+
+`LibraryStudyReaderHost` composes new content inside the original `iOSReaderView`.
+Book mode invokes the original content view. The existing navigation manager,
+reader state, toolbars, search, Inspector, annotation editor and workspace remain
+the owners of their original behavior. There is no reader ViewModel per paragraph.
+
+The three providers implement one anchored graph contract. `LibraryStudyLink`
+retains all actual source and target locators, provider/work identity, relationship
+classification and provenance. Unknown anchors are retained as explicit section
+sources; they are never attached to an invented verse. Range relationships are
+drawn once at the first covered source segment but keep their full coverage for
+semantic synchronization. Related text is hydrated only when its selected row is
+materialized. Source text appears before link metadata completes.
+
+`LibraryStudyRepository` scopes bounded caches to the actual resource clock,
+including backend generation, Otzaria database/mode and embedded runtime state.
+It checks cancellation and generation before publishing results. The controller
+also binds source blocks and pending UI requests to the current reader identity
+and content. Errors are visible and retryable; no sample text is a product fallback.
+
+The original `ArabicTextRenderer` and `iOSCustomIbarotTextView` render selectable
+source and commentary text. A downstream wrapper measures native text at the
+available width, preserves source/display UTF-16 mapping and applies commentary
+font size without mutating global source typography. Only verified ranges into
+the original render model or the original Otzaria reading unit are used for
+source actions. Target actions retain their own canonical text identity.
+
+## User behavior
+
+The original More menu and ThemeForm expose four modes:
+
+| Mode | Content and behavior |
+| --- | --- |
+| Book | Original reader content and existing interactions. |
+| Text and Commentaries | Each real source segment followed by selected commentaries; optional collapse and measured ordered columns. |
+| Page Layout | Source in the center, chosen right and left commentaries; other selected commentaries below their source in the central stream. |
+| Parallel | Source and selected commentary stream side by side, with independent manual scrolling and explicit resume synchronization. |
+
+Menus select and reorder commentary groups by stable provider/work IDs. Page
+layout selects the first two groups for its side panes by default. Explicit pane
+choices override that default; remaining groups stay in the central stream.
+The parallel commentary pane shares the persisted left-pane selection. Empty
+selection is intentional and differs from automatic default selection.
+
+Dragging or accessibility adjustment changes pane widths within readable bounds.
+The source retains a minimum width. A narrow window or an accessibility text size
+uses the integrated presentation while preserving the requested mode for wider
+space. Physical column placement follows RTL/LTR reading order. Source has the
+first accessibility traversal priority, followed by commentary panes. Native
+VoiceOver speech acceptance is a separate requirement, not established by these
+declarations or static checks.
+
+Source movement drives commentary by exact canonical coverage. A commentary
+gesture detaches only that pane; its resume control restores following. No pane
+drives the source and no scroll-percent feedback loop is used. Pull-to-navigate
+uses actual excess beyond the scrollable extent, including short chapters; one
+release produces at most one original reader navigation call.
+
+## State and identity
+
+Optional Codable state preserves layout, group order, pane choices, commentary
+font, columns, widths, sync, canonical active source and collapsed paragraphs.
+Missing legacy fields retain Book mode and existing session behavior. The same
+state travels through tabs, workspace snapshots, backend staging and session
+repair. Session repair never substitutes a provider from a matching display title.
+
+Defaults resolve in this order: tab, book, category, global, built-in. Book/category
+keys include backend identity. General presets omit source positions and specific
+commentary identities. Per-book and category stores are bounded. A captured native
+source character index is transient and never survives a text revision on disk.
+
+Changing layout reads original viewport/selection snapshots without calling
+`saveCurrentState()`, whose existing event-clearing semantics are unsuitable for
+layout metadata. Entering a layout prefers the actual captured source viewport.
+Returning to Book requests semantic restoration through the original reader.
+Native Otzaria book/line IDs are converted to its established canonical locator
+form only at the downstream study boundary; no surrogate book record is invented.
+
+## Ownership and minimal upstream seams
+
+Upstream origin for every `UPSTREAM_OWNED` row below is the pinned maintained
+upstream above. The exact original tree/blob records are in the provenance JSON.
+Existing divergence outside these new hunks is not declared reviewed by this task.
+
+| Path | Ownership | Necessary delta; alternative considered | Verification scope |
+| --- | --- | --- | --- |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift` | DOWNSTREAM_OWNED, new | Neutral anchored graph, exact coverage and provider isolation. | Data contract/decoder checks. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift` | DOWNSTREAM_OWNED, new | Bounded resource-aware metadata/text cache. | Cancellation, generation, version and cache controls. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift` | DOWNSTREAM_OWNED, new | Existing provider adaptation, no second engine. | Actual Otzaria SQL and embedded decoder checks. |
+| `Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift` | DOWNSTREAM_OWNED, new | Native renderer adapter and local typography/range mapping. | Native compile/selection/annotations pending candidate. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift` | DOWNSTREAM_OWNED, new | Additive Codable model and bounded defaults. | 29 Foundation persistence controls. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift` | DOWNSTREAM_OWNED, new | Original ThemeSection/Menu controls, read-only entry snapshot. | Original reader integration/restore. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift` | DOWNSTREAM_OWNED, new | Current source fencing, exact native ranges, canonical follow. | Real-provider app and stale-completion controls. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift` | DOWNSTREAM_OWNED, new | Measured contiguous partition, paragraph ranges, adaptive/RTL/pull math. | 1,447 independent portable assertions. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift` | DOWNSTREAM_OWNED, new | Native Layout and ScrollView geometry plus divider. | Native measured frames and actual gestures. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift` | DOWNSTREAM_OWNED, new | Four-mode composition inside current reader. | Modes, adaptive layout, theme, original Book regression. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift` | DOWNSTREAM_OWNED, new | Canonical source list, collapse, source events. | Exact locator/selection/search/restore. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift` | DOWNSTREAM_OWNED, new | Side selection and detachable one-way follow. | Native detach/resume and persisted selection. |
+| `Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift` | DOWNSTREAM_OWNED, new | Visible-row text hydration with bounded concurrent requests. | Cancellation, exact text/provider and source opening. |
+| `Source/LibraryBackend/BackendCoordinator.swift` | DOWNSTREAM_OWNED | Register shared study capabilities and preserve optional staged tab state. | Existing backend transition plus shared data tests. |
+| `Source/Otzaria/Reading/OtzariaLineSourcesService.swift` | DOWNSTREAM_OWNED | Anchored batched SQL in the existing service; retain aggregated API. | Actual SQL: forward/inverse/suppression/noncontiguous coverage/401 rows. |
+| `Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift` | DOWNSTREAM_OWNED | Expose anchored results through existing provider. | Same actual service/graph controls. |
+| `Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift` | DOWNSTREAM_OWNED | Preserve genuine expanded anchors in the current decoder. | Actual embedded decoder fixtures. |
+| `Source/Features/Reader/Models/ReaderState.swift` | UPSTREAM_OWNED | Optional study state in original Codable/equality; a side store alone would lose tab/session identity. | Old JSON, copy, equality, session repair and persistence. |
+| `Source/Features/Reader/ViewModel/ReaderViewModel.swift` | UPSTREAM_OWNED | One observation-ignored viewport source-index closure; a guessed text/pixel ratio would lose the actual anchor. | Native viewport and entry/return restoration. |
+| `Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift` | UPSTREAM_OWNED | Insert downstream native layout menu in original More menu. | Existing toolbar and all four mode entries. |
+| `Source/Features/Reader/iOS/ViewOptionsView.swift` | UPSTREAM_OWNED | Insert downstream options section in original form. | Original typography and new commentary options remain independent. |
+| `Source/Features/Reader/iOS/iOSReaderView.swift` | UPSTREAM_OWNED | Wrap original content in additive host; keep original tap-hiding in Book and controls visible in study. | Book-mode parity plus all study modes. |
+| `Source/UI/iOS/Managers/iOSNavigationManager.swift` | UPSTREAM_OWNED | Preserve optional state through existing tab/session copies. | Duplicate/restore and backend isolation. |
+| `Source/UI/iOS/Wrappers/iOSIbarotTextView.swift` | UPSTREAM_OWNED | Supply viewport-to-source closure from existing TextKit mapper, guarded for current render/window. | Real native range mapping and restoration. |
+| `Source/UI/iOS/Managers/iOSReaderSessionManager.swift` | DOWNSTREAM_OWNED, legacy co-location | Optional session capture/hydration field. | 29 actual model persistence controls; native relaunch pending. |
+| `Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift` | DOWNSTREAM_OWNED | Preserve qualified state through repair/copy. | Backend mismatch/quarantine controls. |
+| `Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift` | DOWNSTREAM_OWNED | Preserve state in actual workspace model. | Actual workspace round-trip. |
+| `Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift` | DOWNSTREAM_OWNED | Include state when adapting original sessions. | Actual adapter/restore integration. |
+| `Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift` | DOWNSTREAM_OWNED | Checkpoint on optional layout state changes. | Per-scene original session restoration. |
+| `Maktabah.xcodeproj/project.pbxproj` | SHARED_INTEGRATION_SEAM, upstream origin | Register additive source files in correct iOS/shared targets; no SDK/build setting change. | Xcode project validation and actual target compile. |
+| `Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift` | DOWNSTREAM_OWNED, new | Exact document/fragment coordinates, selection draft and strict persisted local scope witness. | Unicode/range and real Exchange identity controls. |
+| `Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift` | DOWNSTREAM_OWNED, new | Original annotation storage/editor with verified global or canonical segment coordinates. | Actual alias transaction and native notes round-trip. |
+| `Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift` | DOWNSTREAM_OWNED, new | Existing annotation editor, MiniApps, Hanlin composer and reference sharing for the exact selected text. | Stale callback guards and native actions. |
+| `Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift` | UPSTREAM_OWNED | Merge verified segment notes into existing read projection; translate edits back to stored local coordinates. | Whole-document digest and exact selected range; original/source notes unchanged. |
+| `Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift` | DOWNSTREAM_OWNED | Strict study record scope resolves through the existing uniqueness-checked alias registry. | Actual SQLite alias, collision, rollback, idempotency, UUID controls. |
+| `Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift` | DOWNSTREAM_OWNED | Existing picker accepts an exact canonical study selection draft. | Selection document offsets remain distinct from saved annotation offsets. |
+| `Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift` | DOWNSTREAM_OWNED | Register local-scope alias in original transactional insert path. | Atomic note/alias persistence and original receipt semantics. |
+| `Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift` | DOWNSTREAM_OWNED | Seed the existing reviewable composer with quote and canonical reference. | No automatic send or expanded read-consent scope. |
+| `Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift` | DOWNSTREAM_OWNED, new | Native real-provider cases through the existing original bootstrap/harness. | Source-sealed oracles, four modes, identity, tabs/restore, adaptive/RTL, sync and stale work. |
+| `Tests/HQ/study-layout/*` | DOWNSTREAM_OWNED, new | Focused production-code checks and source-bound receipts. | Executed results report their own limited scope. |
+
+Canonical segment notes retain the original opaque CloudKit record-name field,
+with a strict versioned text-digest/UUID scope witness. Creation registers its
+UUID in the existing transactional Exchange alias registry, so the original
+editor remains compatible. A note is projected into the normal reader only
+when its provider/work/segment, complete text representation and selected bytes
+match; there is no occurrence search. Unknown scopes or changed editions keep
+their durable note but do not become a false highlight. Editing a projected copy
+does not overwrite stored segment coordinates with whole-reader coordinates.
+
+## Evidence and remaining gates
+
+- Data contract, actual Otzaria SQLite and actual embedded decoder suites passed
+  under Windows Swift 6.3.3. Their compile/run receipts are in
+  `Tests/HQ/study-layout/receipts`. Exact data semantics are reused, not rerun as
+  duplicate validation when only composition changes.
+- 29 actual preferences/session controls passed. A later title-only change in
+  the same preference source replaces an iOS-only localization helper with
+  Foundation locale selection so the model belongs to existing macOS targets.
+  This does not change Codable, bounds, isolation, copies or defaults behavior.
+- 1,447 planner/paragraph/RTL/geometry controls passed on production source hash
+  `dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8`.
+  Native scrolling, rendering and app lifecycle are not inferred from that result.
+- Native candidate build, real backend UI checks, annotation/action round-trip,
+  lifecycle, accessibility, archive/export/upload and Apple processing remain
+  separate recorded gates. Only genuine execution can change their status.
+- Physical iPad/VoiceOver requirements cannot be marked passed by a simulator.
+
+## Rollback and merge risk
+
+Book mode remains the direct original-reader path. Reverting feature commits
+removes the downstream composition plus the listed small upstream hooks. Old
+session files ignore an absent optional study field; no destructive migration
+is part of the feature. Keep saved user annotations and existing database data.
+
+The largest future merge seams are the original reader content host, Codable
+state, navigation/session copies, native TextKit closure setup and Xcode source
+membership. Resolve those hunks against upstream behavior, not by taking a whole
+file from either branch. New graph, layout, typography and synchronization logic
+remain downstream and can be reviewed independently of those seams.

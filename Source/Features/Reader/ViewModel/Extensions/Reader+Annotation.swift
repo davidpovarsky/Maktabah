@@ -19,7 +19,7 @@ extension ReaderViewModel {
             repository: annotationStore.repository
         )
 
-        currentAnnotations = anns
+        currentAnnotations = LibraryStudyAnnotationActions.mergedReaderAnnotations(anns, reader: self)
         #endif
     }
 
@@ -115,6 +115,12 @@ extension ReaderViewModel {
     }
 
     func updateAnnotation(_ annotation: Annotation) throws {
+        #if os(iOS)
+        if try LibraryStudyAnnotationActions.updateProjected(annotation, reader: self) {
+            loadAnnotations()
+            return
+        }
+        #endif
         try validateAnnotationTarget(annotation)
         try annotationStore.updateAnnotation(annotation)
         loadAnnotations()

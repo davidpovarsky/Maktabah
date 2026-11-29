@@ -85,6 +85,10 @@ struct ViewOptionsView: View {
     var body: some View {
         NavigationStack {
             ThemeForm {
+                if let readerViewModel, readerViewModel.studyLayoutAvailable {
+                    LibraryStudyLayoutOptions(viewModel: readerViewModel)
+                }
+
                 ThemeSection("Typography") {
                     Picker("Font", selection: fontNameBinding) {
                         ForEach(fontOptions, id: \.self) { font in

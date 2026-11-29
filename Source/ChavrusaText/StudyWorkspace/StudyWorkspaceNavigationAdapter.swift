@@ -1139,7 +1139,7 @@ final class StudyWorkspaceNavigationAdapter {
                 scrollPosition: state.scrollPosition, selectedRange: state.selectedRange, expandedNodeIDs: state.expandedNodeIDs,
                 sidebarScrollPosition: state.sidebarScrollPosition, isSidebarCollapsed: state.isSidebarCollapsed,
                 searchText: vm.searchText, searchModeRaw: vm.searchMode?.rawValue, nearDistance: vm.nearDistance,
-                highlightTerms: vm.highlightTerms))
+                highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout))
         }
     }
 
@@ -1164,6 +1164,7 @@ final class StudyWorkspaceNavigationAdapter {
         vm.readerState.currentLocator = state.locator
         vm.readerState.currentPage = state.page
         vm.readerState.currentPart = state.part
+        vm.readerState.studyLayout = state.studyLayout?.normalized(for: book.backendLocator ?? state.locator)
         vm.searchText = state.searchText ?? ""
         vm.searchMode = state.searchModeRaw.flatMap(SearchMode.init(rawValue:))
         vm.nearDistance = state.nearDistance ?? 10
