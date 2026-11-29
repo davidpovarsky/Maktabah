@@ -1,0 +1,21 @@
+{
+  "kind": "ORIGINAL_GUARDED_LOCAL_DPAPI_OWNER_SIGNING",
+  "candidate": "233073f80b5bc4434cc03a99de7999fd279d305d",
+  "helper_sha256": "961461987f2e0974b8956862c297680df4fd888e53089579fd03c27dba0281fa",
+  "manifest_sha256": "3494e2899a1bba01a841ce0efb7b453e9853e4cbe9fe43ec9df901f22427d4e0",
+  "delta_sha256": "4d11fd1eb8cff9d026a322a4fe84fa02208a1e5e52b2d88c84740d96e670cf09",
+  "scope_ledger_sha256": "83f22bce3ff041cdf74905408750889a69eb958f334525d5b30b333f71986a19",
+  "public_key_fingerprint": "b0f0fa39ad1b59595699cd7eaef340a17567c9ff8dbe1408c2372c2a5866818b",
+  "exit_code": 0,
+  "stdout": "Verified 23 unchanged attestations and signed 56 updated patches locally",
+  "stderr": "",
+  "elapsed_seconds": 66.15305876731873,
+  "private_key_exported": false,
+  "key_or_trust_changed": false,
+  "native_acceptance_inferred": false,
+  "output": {
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-owner-reviewed-233073f80b5b.signed.json",
+    "bytes": 115709,
+    "sha256": "362ab6cc7fe422f50bd0b9072ec2164e0cbf12a08c54e0f5d8137ccee83b8733"
+  }
+}

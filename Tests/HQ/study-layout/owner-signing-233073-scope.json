@@ -1,0 +1,1146 @@
+{
+  "authentic_unchanged_attestations_verified_by_original_script": 23,
+  "candidate": "233073f80b5bc4434cc03a99de7999fd279d305d",
+  "candidate_refresh_required_if_applicable_guards_change": true,
+  "canonical_classifications_by_task_group": {
+    "CHANGED_DURING_TASK": {
+      "CHANGED_EXISTING_APPROVED_PATH": 7,
+      "NEW_PROTECTED_PATH": 3
+    },
+    "INHERITED_UNCHANGED_FROM_TASK_BASE": {
+      "CHANGED_EXISTING_APPROVED_PATH": 25,
+      "NEW_PROTECTED_PATH": 21
+    }
+  },
+  "canonical_guards_modified": false,
+  "canonical_manifest_sha256": "3494e2899a1bba01a841ce0efb7b453e9853e4cbe9fe43ec9df901f22427d4e0",
+  "canonical_review_delta_sha256": "4d11fd1eb8cff9d026a322a4fe84fa02208a1e5e52b2d88c84740d96e670cf09",
+  "canonical_review_inputs_modified": false,
+  "changed_during_task": 10,
+  "changed_paths": [
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a12f4d03a029eca61d4dd67aed4dbc782841ad32"
+      },
+      "canonical_patch_digest_sha256": "ebc17f451a76f0f18c7bb6a7913e727a23b158ab68871829ad7be9d216442227",
+      "canonical_patch_file": "003-protected.patch",
+      "patch_id": "OWNER_PATCH_003",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "805141949c93d201a6b2679da4355740978b2504"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 14734,
+        "sha256": "7b5f39fe23c1ac83512a59642d4d5679f878db4481ead3991d7989703e8c9954"
+      },
+      "task_scope": "Register the downstream study data, layout, renderer and action files in the existing app targets, including required shared model memberships."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "df8ac7f92f7a4cd79bf33b9196c302dc89f71c3f"
+      },
+      "canonical_patch_digest_sha256": "41d7544d95dbedf358ca5887dd71a0babcbbded4f636c0d95ae3c9c2541b86b9",
+      "canonical_patch_file": "037-protected.patch",
+      "patch_id": "OWNER_PATCH_074",
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d479ce82e470a3e98dc04899718eafb3e1e93f28"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 2370,
+        "sha256": "41d7544d95dbedf358ca5887dd71a0babcbbded4f636c0d95ae3c9c2541b86b9"
+      },
+      "task_scope": "Persist optional study-layout preferences with decodeIfPresent compatibility and equality tracking for original reader snapshots."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d"
+      },
+      "canonical_patch_digest_sha256": "0b36d5baf75b29bb408adfacb42336b57c96e0de3fb05156dfde928cd3a9a696",
+      "canonical_patch_file": "039-protected.patch",
+      "patch_id": "OWNER_PATCH_075",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fa7fb390fa4931445d785a4b24b8f91da021fb55"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 1114,
+        "sha256": "0b36d5baf75b29bb408adfacb42336b57c96e0de3fb05156dfde928cd3a9a696"
+      },
+      "task_scope": "Load verified projections of canonical segment annotations into the original reader and route edits back to original stored local ranges."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1d7a9d8ca2c4a835ad4af684c7e2eb133450a891"
+      },
+      "canonical_patch_digest_sha256": "53060a7ab91042c15a853d44fd9a081507058c7ba41eea749bb1f0fe425f30f6",
+      "canonical_patch_file": "043-protected.patch",
+      "patch_id": "OWNER_PATCH_021",
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9234fc460a2d206e373db9747077b312121940db"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 871,
+        "sha256": "086f63cccd97af23a4828fc6025411358d6f01c799678f2d10e099bfa255ce20"
+      },
+      "task_scope": "Expose a weak native TextKit viewport callback for the actual visible source character index."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "875b36bd84ca95ec7525961eb0d12082b7902937"
+      },
+      "canonical_patch_digest_sha256": "d3b8c6ad4f188adacb43d4f183c83416e310da98ec06acd1979038e0391bf939",
+      "canonical_patch_file": "048-protected.patch",
+      "patch_id": "OWNER_PATCH_026",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f96646f4b645aaa6e9a2312b3347ba80f162272f"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 762,
+        "sha256": "3d24bea39daf81c2cbd13e661ed17b8920d2690651b72a4642b248d2a9f03a19"
+      },
+      "task_scope": "Add the study-layout menu to the existing reader toolbar."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8c2588b5e415e6e1540370ed0edc62fc2623a09f"
+      },
+      "canonical_patch_digest_sha256": "fb314de4c56355ae0fc081186ab67a1c987d3a0b44472afa25f1468b8bf00449",
+      "canonical_patch_file": "051-protected.patch",
+      "patch_id": "OWNER_PATCH_076",
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2e1f2118885db8df17d8aaa95e0c5dde6d690ea8"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 804,
+        "sha256": "18517bb249200803487339caf103279833e559d27bf8b597a7c6b0b7180388d1"
+      },
+      "task_scope": "Add supported study-layout options inside the existing themed reader settings."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5b83efc38d16b7aa4418a6c5bceec680887e4b1a"
+      },
+      "canonical_patch_digest_sha256": "910f3a7842531c4c7616a6dc0cfa39ce60253b052641e882a5f59bb04b0b1324",
+      "canonical_patch_file": "056-protected.patch",
+      "patch_id": "OWNER_PATCH_030",
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d7df4a7e272ec2d48d2b6b1089410af4c9025fd2"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 1904,
+        "sha256": "76e4a20a40994df6800c2dc131c44d6bfeaffc266c78dacc768ca761b3c65ee1"
+      },
+      "task_scope": "Host optional study layouts around the existing original reader content and keep reading-mode gestures appropriate to the active layout."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "120516355b2de96c2ba36a533bc566405db44b44"
+      },
+      "canonical_patch_digest_sha256": "6612dee2202e098a4a61540fa203cf9b3c3547b1a6ca67d63b42f3b9e8a17429",
+      "canonical_patch_file": "069-protected.patch",
+      "patch_id": "OWNER_PATCH_043",
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "180e135b861fec2e6ed71e88c6120503c46d5e65"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 2250,
+        "sha256": "d76dbcd3b580e400d27021fa5c19ce495728a72d84954f443eac144cfb38d429"
+      },
+      "task_scope": "Carry and normalize optional per-tab study preferences during original tab persistence and backend switching."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4f4bd2003ec8237995198eba6bf4eb078af9d21c"
+      },
+      "canonical_patch_digest_sha256": "ae2eeba441eaee6b093442553bf613fe329a3d542653600756f75147acb61921",
+      "canonical_patch_file": "070-protected.patch",
+      "patch_id": "OWNER_PATCH_044",
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "41b29a581f9e76bd127359db94f6a804f324efdf"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 742,
+        "sha256": "7692f621dd2346734bde998daeed89a8848fc6c92158d1c8b3bb672186e68763"
+      },
+      "task_scope": "Carry optional study preferences through the existing legacy reader-session migration."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "273d47c792eef5150c64a9342ef6d18786f36741"
+      },
+      "canonical_patch_digest_sha256": "5be27fe3c7eb877a784968e377dc7028cf515605263b32339faf68d0e3476828",
+      "canonical_patch_file": "077-protected.patch",
+      "patch_id": "OWNER_PATCH_050",
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2e88624b715c3ef9e6fc8d65fbbbb77877ea1a7e"
+      },
+      "task_class": "CHANGED_DURING_TASK",
+      "task_patch": {
+        "bytes": 1896,
+        "sha256": "9bf944e590f0c4f41d32adcc64120f91401a86ebe0640cecf25d84a90f5078c5"
+      },
+      "task_scope": "Map the original live TextKit viewport to a verified source index using current book/content/render identity and weak captures; no text-occurrence matching."
+    }
+  ],
+  "classification_note": "NEW_PROTECTED_PATH is the unchanged canonical term for a path absent from the older approval register; it does not imply that this task created the source file. All 10 task-modified protected paths existed at df87.",
+  "historical_attestations_modified": false,
+  "inherited_paths": [
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001"
+      },
+      "canonical_patch_digest_sha256": "5b9af8e3df559639b1dd3d362d3ba7baeaf454f8378f4b8836fffdec33c63ded",
+      "canonical_patch_file": "004-protected.patch",
+      "patch_id": "OWNER_PATCH_004",
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9d974a33241242504c27285086c4d78b9fc00695"
+      },
+      "canonical_patch_digest_sha256": "a2cfc30f7758734c54bdd99072140bb3edb08471f4deabf92e166b543d53f150",
+      "canonical_patch_file": "005-protected.patch",
+      "patch_id": "OWNER_PATCH_005",
+      "path": "Source/Core/CloudKit/CloudKitCoreManager.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9d974a33241242504c27285086c4d78b9fc00695"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4b9a9625334bd7bbacb3cc75f37d1a2cd0d22d05"
+      },
+      "canonical_patch_digest_sha256": "6e8fed62bf82bb7f66476a178cde57751588c7d7cb78e868ffa3397ba4b8321b",
+      "canonical_patch_file": "006-protected.patch",
+      "patch_id": "OWNER_PATCH_056",
+      "path": "Source/Core/Configuration/NetworkMonitor.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4b9a9625334bd7bbacb3cc75f37d1a2cd0d22d05"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d82a88ca88915d484a3f4d8c2e5d3c3d42c627dc"
+      },
+      "canonical_patch_digest_sha256": "a1160a716218393428a26e3b5cee398b1bd0e770308216fcedee93e6e526cf82",
+      "canonical_patch_file": "007-protected.patch",
+      "patch_id": "OWNER_PATCH_057",
+      "path": "Source/Core/Database/CloudKitSyncManager.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d82a88ca88915d484a3f4d8c2e5d3c3d42c627dc"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "78b84bd9f41177a4a4139cd7f7ff3d46269b548c"
+      },
+      "canonical_patch_digest_sha256": "e96ec955516eacb6e604b859a7a50d1352f94c273e59f1111ea1977e595115e0",
+      "canonical_patch_file": "008-protected.patch",
+      "patch_id": "OWNER_PATCH_006",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "78b84bd9f41177a4a4139cd7f7ff3d46269b548c"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bc315c39c35c6ff834a8e1abf550f72a343484c6"
+      },
+      "canonical_patch_digest_sha256": "b22842a0bf13512678a0207d560d117b24615c6c66e6aa66869b9e9ce6013448",
+      "canonical_patch_file": "009-protected.patch",
+      "patch_id": "OWNER_PATCH_007",
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bc315c39c35c6ff834a8e1abf550f72a343484c6"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aed9c2ab87eaa5360a19f76693b66172a34c8a86"
+      },
+      "canonical_patch_digest_sha256": "957a3ebe599f435cdbd4f4c1cf85feb16c44b8c0cf5f36305ec74263b1a55ead",
+      "canonical_patch_file": "010-protected.patch",
+      "patch_id": "OWNER_PATCH_058",
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aed9c2ab87eaa5360a19f76693b66172a34c8a86"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a003acaf45da207adb9bf51bbd7101b58cd5747b"
+      },
+      "canonical_patch_digest_sha256": "ed00d9e634c74c6e9eb0e9095d5fd76ed0b612c6236f1f5bb49f01d25aa2b295",
+      "canonical_patch_file": "013-protected.patch",
+      "patch_id": "OWNER_PATCH_059",
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a003acaf45da207adb9bf51bbd7101b58cd5747b"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884"
+      },
+      "canonical_patch_digest_sha256": "5df8079db0acd9d67b69d42c89a2499d33035b5271aad9eb762d880eba4eef38",
+      "canonical_patch_file": "014-protected.patch",
+      "patch_id": "OWNER_PATCH_008",
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a91d3eda570711e634f9c4a72eb8f44ae4d06ddd"
+      },
+      "canonical_patch_digest_sha256": "cb26cac68d155216ab2ebc256824c1d51f190fcb3ae2ee98939487c5d2d15f3c",
+      "canonical_patch_file": "015-protected.patch",
+      "patch_id": "OWNER_PATCH_060",
+      "path": "Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a91d3eda570711e634f9c4a72eb8f44ae4d06ddd"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5487934892c060bcf36b747150bb03685e1f71fa"
+      },
+      "canonical_patch_digest_sha256": "7be64003f3e7cd6a8639cf8fd2a0d8c9f99e5e9fc5f544f8ed030abe28336b69",
+      "canonical_patch_file": "016-protected.patch",
+      "patch_id": "OWNER_PATCH_061",
+      "path": "Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5487934892c060bcf36b747150bb03685e1f71fa"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dd42b8078d2f3ddb946b9c093ee059d18de90aa4"
+      },
+      "canonical_patch_digest_sha256": "78ed2f9ff73541d7fa4cf1c5995484024ab9ff9701dfdca48ec40e1f49232cd6",
+      "canonical_patch_file": "017-protected.patch",
+      "patch_id": "OWNER_PATCH_062",
+      "path": "Source/Features/Annotations/iOS/iOSAnnotationViewController.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dd42b8078d2f3ddb946b9c093ee059d18de90aa4"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6f1ec0c856fffb1455591df982aee894b5f3aeed"
+      },
+      "canonical_patch_digest_sha256": "bfbdf845d70dbb5588f3f280a7f9267d06ec0fee43c06f72234ccd6a91f6be01",
+      "canonical_patch_file": "018-protected.patch",
+      "patch_id": "OWNER_PATCH_063",
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+Load.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6f1ec0c856fffb1455591df982aee894b5f3aeed"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8f8d6587531cd7880b7e74377bc7bdd693a5aefa"
+      },
+      "canonical_patch_digest_sha256": "e071374694072c865e0b8b7ae46df69a40f90d2be64b90060166b4253610e20e",
+      "canonical_patch_file": "019-protected.patch",
+      "patch_id": "OWNER_PATCH_064",
+      "path": "Source/Features/Bookmarks/ViewModel/ResultsViewModel.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8f8d6587531cd7880b7e74377bc7bdd693a5aefa"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "377563d924b9e4f30f3c97c8e676fad34344f13a"
+      },
+      "canonical_patch_digest_sha256": "371430c47aa57b5a0ed529c5904c96dba0417c6fd1c89abdc9d52b93527087af",
+      "canonical_patch_file": "020-protected.patch",
+      "patch_id": "OWNER_PATCH_065",
+      "path": "Source/Features/Bookmarks/iOS/iOSSavedResultsView.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "377563d924b9e4f30f3c97c8e676fad34344f13a"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a85c5ce333dd72a81a42ba93c7c9e54928591557"
+      },
+      "canonical_patch_digest_sha256": "95f25c62b6fd088745e4bfdfc59b06c3d21ab995a417d057942a6cd93f357bc1",
+      "canonical_patch_file": "021-protected.patch",
+      "patch_id": "OWNER_PATCH_066",
+      "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a85c5ce333dd72a81a42ba93c7c9e54928591557"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5c0d31feaeff2f89427fcf0decddd767f693f854"
+      },
+      "canonical_patch_digest_sha256": "72e8d61d343072d4869227ec4c6a5b8fb123b5477925effb49830f0acadd4d45",
+      "canonical_patch_file": "022-protected.patch",
+      "patch_id": "OWNER_PATCH_067",
+      "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5c0d31feaeff2f89427fcf0decddd767f693f854"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ae21646a1c95af7d1fe90010d2df3574d48191c9"
+      },
+      "canonical_patch_digest_sha256": "6e2a66a6cf7e37ff3a957a44c2fa2ac10c3f830095cfe84f8fc40e98f9ea9249",
+      "canonical_patch_file": "023-protected.patch",
+      "patch_id": "OWNER_PATCH_068",
+      "path": "Source/Features/History/iOS/HistoryComponents.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ae21646a1c95af7d1fe90010d2df3574d48191c9"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40ede7f1d15673a3caec5ef6668a194e86b49166"
+      },
+      "canonical_patch_digest_sha256": "fdec9a7108437ef8d43880e9c4ae5e4e742897ed4efe74e8113d5b03a7afc48a",
+      "canonical_patch_file": "024-protected.patch",
+      "patch_id": "OWNER_PATCH_069",
+      "path": "Source/Features/History/iOS/iOSHistoryView.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40ede7f1d15673a3caec5ef6668a194e86b49166"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8d279dd7dec755cbc28016d2a141f70840b1613b"
+      },
+      "canonical_patch_digest_sha256": "7c7d2d59186571fa994badd7756af03ae82cfe1452051d0d45e0f7e46b4642c4",
+      "canonical_patch_file": "029-protected.patch",
+      "patch_id": "OWNER_PATCH_070",
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8d279dd7dec755cbc28016d2a141f70840b1613b"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db9810c8b084f020be07fa042fb945f422e9752f"
+      },
+      "canonical_patch_digest_sha256": "d35e5bbc40cda26095615e47f0cdfd893c38cc373273a14c0e20c87adc5d3ac7",
+      "canonical_patch_file": "032-protected.patch",
+      "patch_id": "OWNER_PATCH_071",
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db9810c8b084f020be07fa042fb945f422e9752f"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "98325f7c01a0130bac9f116890220bc12a33a24a"
+      },
+      "canonical_patch_digest_sha256": "feef0b724f1b93ef32b842b78b8085c1b454be354de854059cfea8b6ae9db9fe",
+      "canonical_patch_file": "033-protected.patch",
+      "patch_id": "OWNER_PATCH_072",
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "98325f7c01a0130bac9f116890220bc12a33a24a"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1cd6b105253a4b15126937a8f7db07ce02fd7df7"
+      },
+      "canonical_patch_digest_sha256": "c91ed205bec28b0a584b004e00fc895c0de784ed25e75ecc1ab625837892afca",
+      "canonical_patch_file": "034-protected.patch",
+      "patch_id": "OWNER_PATCH_015",
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1cd6b105253a4b15126937a8f7db07ce02fd7df7"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d9f8e6f22b142de7caa055cdf44c09a82776b943"
+      },
+      "canonical_patch_digest_sha256": "e9269df8ce06e7c0b35d8f3f6f7c6beec2a11e4bab25714935ea8fc31600542d",
+      "canonical_patch_file": "035-protected.patch",
+      "patch_id": "OWNER_PATCH_073",
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d9f8e6f22b142de7caa055cdf44c09a82776b943"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cefdba7518894946196c7678a8f108e9e3bc19ae"
+      },
+      "canonical_patch_digest_sha256": "56ce55811f160d8712d37fa6adcca0cd8ced8c04f3851d13fbb7d8ef49493f84",
+      "canonical_patch_file": "038-protected.patch",
+      "patch_id": "OWNER_PATCH_017",
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cefdba7518894946196c7678a8f108e9e3bc19ae"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14"
+      },
+      "canonical_patch_digest_sha256": "4aea8552bebdb514648bb5a37421ca0f433effd1fc68ee6d0a037f1337155d8e",
+      "canonical_patch_file": "040-protected.patch",
+      "patch_id": "OWNER_PATCH_018",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1d17cd321a97758bbb3ef5c2aef7f66bbf2ebec4"
+      },
+      "canonical_patch_digest_sha256": "88b8796573c90027fd888fe3dbf48cd354f7bae389d7351ea6dfb05b82f02215",
+      "canonical_patch_file": "045-protected.patch",
+      "patch_id": "OWNER_PATCH_023",
+      "path": "Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1d17cd321a97758bbb3ef5c2aef7f66bbf2ebec4"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5fec784c52e0e94ef42786c62ffc8e903bd0afcb"
+      },
+      "canonical_patch_digest_sha256": "b554ba8cd8f5b8474816b03db9822b4bedd3e8b272e92e8a8c218f43ba00b467",
+      "canonical_patch_file": "050-protected.patch",
+      "patch_id": "OWNER_PATCH_028",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5fec784c52e0e94ef42786c62ffc8e903bd0afcb"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "17253985fea692d4fcd6ea217cb2377b458de3e3"
+      },
+      "canonical_patch_digest_sha256": "906397427ae0ecb29fb2bb8f86cb99de014fe51c90a1064aac9c19f3d9ec72d7",
+      "canonical_patch_file": "052-protected.patch",
+      "patch_id": "OWNER_PATCH_029",
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "17253985fea692d4fcd6ea217cb2377b458de3e3"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "90653771bc8652f3257fa0bd2a962a59aac9b740"
+      },
+      "canonical_patch_digest_sha256": "741000fd64a1c57741ff6765e418d87a1eb86a64f6ed60c8ee3035798558112c",
+      "canonical_patch_file": "053-protected.patch",
+      "patch_id": "OWNER_PATCH_077",
+      "path": "Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "90653771bc8652f3257fa0bd2a962a59aac9b740"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a6860056568b7396a877b270965873a93fa2b5b7"
+      },
+      "canonical_patch_digest_sha256": "633b91418b52e092b8401adf534af778ecc3261c0df8a8fed57b53ae3601ef80",
+      "canonical_patch_file": "054-protected.patch",
+      "patch_id": "OWNER_PATCH_078",
+      "path": "Source/Features/Reader/iOS/iOSBookInfoView.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a6860056568b7396a877b270965873a93fa2b5b7"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f5bb1c2f0e4f98927cf977d5d575aabe2a9ec9ac"
+      },
+      "canonical_patch_digest_sha256": "d6204b7565bf31e0cc5da8fdd66148fe661413cdf1a0277bd447117609efef97",
+      "canonical_patch_file": "055-protected.patch",
+      "patch_id": "OWNER_PATCH_055",
+      "path": "Source/Features/Reader/iOS/iOSReaderTabView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f5bb1c2f0e4f98927cf977d5d575aabe2a9ec9ac"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e"
+      },
+      "canonical_patch_digest_sha256": "b324e71fbc5aafdcc7fa90560591697f681bcfdda53d1a61fdcb62244c175851",
+      "canonical_patch_file": "057-protected.patch",
+      "patch_id": "OWNER_PATCH_031",
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e73621623ecf79e2166a9020677e2cef64ef15db"
+      },
+      "canonical_patch_digest_sha256": "6b39d83e7cefd16fcf34569c1cb1f5312765a462c8c380006ef941d1615f7239",
+      "canonical_patch_file": "059-protected.patch",
+      "patch_id": "OWNER_PATCH_033",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e73621623ecf79e2166a9020677e2cef64ef15db"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1"
+      },
+      "canonical_patch_digest_sha256": "bc1b166c68caceee4102ea32cf22bb6bc5c33aff2aede9829ec2c521984bc85d",
+      "canonical_patch_file": "060-protected.patch",
+      "patch_id": "OWNER_PATCH_034",
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0c8653f393e249350ad4908b1626a2b20a14ae37"
+      },
+      "canonical_patch_digest_sha256": "08779a3673c6b832f9444cc34b27c51779f8db5bfbf23c33b1e8deccea2d2828",
+      "canonical_patch_file": "062-protected.patch",
+      "patch_id": "OWNER_PATCH_036",
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0c8653f393e249350ad4908b1626a2b20a14ae37"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb"
+      },
+      "canonical_patch_digest_sha256": "8473487ababd2dabc70d630bba6f0ea840c53f4e393b0d4b1a983acc5839cce7",
+      "canonical_patch_file": "063-protected.patch",
+      "patch_id": "OWNER_PATCH_037",
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88159e1ce914ed5b081e72223d3fe85b4896c11c"
+      },
+      "canonical_patch_digest_sha256": "3c37334ba416305536dd8eb5684397bbaa2b66f2fe4545aae35c8572ab2722ad",
+      "canonical_patch_file": "064-protected.patch",
+      "patch_id": "OWNER_PATCH_038",
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88159e1ce914ed5b081e72223d3fe85b4896c11c"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6de6dc461eb148525e001c7e2ddcf9ba3581b14c"
+      },
+      "canonical_patch_digest_sha256": "8b86c34a7b986f42d1755b5f30337cc09fd035b31275d5a3928ea48fd15f4aee",
+      "canonical_patch_file": "065-protected.patch",
+      "patch_id": "OWNER_PATCH_039",
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6de6dc461eb148525e001c7e2ddcf9ba3581b14c"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "61fe4e5f53a2c019dca6050e46f442399d241048"
+      },
+      "canonical_patch_digest_sha256": "7bda1bf0044580fd2802e597898433a74f2771aacd59ae7de5e35f74033a12de",
+      "canonical_patch_file": "066-protected.patch",
+      "patch_id": "OWNER_PATCH_040",
+      "path": "Source/Localizable.xcstrings",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "61fe4e5f53a2c019dca6050e46f442399d241048"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3c5fc8c64b9a715adfdc5d03af203e2706fee5d3"
+      },
+      "canonical_patch_digest_sha256": "a6ac313bf8d6cfa78b60ebeffb872e61cfdd73c31ee2770aa462278bfbe5cfda",
+      "canonical_patch_file": "067-protected.patch",
+      "patch_id": "OWNER_PATCH_041",
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3c5fc8c64b9a715adfdc5d03af203e2706fee5d3"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8353ec080aa9352c26356da787d39f5d00108966"
+      },
+      "canonical_patch_digest_sha256": "cdb8eb0c0203abbacbe812bd29784e2ea430fc1785937ffe3c5e5969a95d2413",
+      "canonical_patch_file": "071-protected.patch",
+      "patch_id": "OWNER_PATCH_079",
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "preview_classification": "NEW_PROTECTED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8353ec080aa9352c26356da787d39f5d00108966"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "807c719d796b5f6cbbae67bc0021e449bf539197"
+      },
+      "canonical_patch_digest_sha256": "566ea26509b385b7f3f266d1af27ea81444e46eefe8f57cc5d87b5ef8e8cae2e",
+      "canonical_patch_file": "073-protected.patch",
+      "patch_id": "OWNER_PATCH_046",
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "807c719d796b5f6cbbae67bc0021e449bf539197"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f024fc12cafd2e9fd5f8ec81a0c43176f5abb73c"
+      },
+      "canonical_patch_digest_sha256": "bed0aac6f410803ac33fb160b20030ec4724db6ef6feedca5e310a287737364d",
+      "canonical_patch_file": "074-protected.patch",
+      "patch_id": "OWNER_PATCH_047",
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f024fc12cafd2e9fd5f8ec81a0c43176f5abb73c"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c8dfca5f276c595974048001876b16ec08c7657a"
+      },
+      "canonical_patch_digest_sha256": "e22a5fae1c0156672741ba01fd2cdfd0dab0800c62510c097bd7f19cde374136",
+      "canonical_patch_file": "075-protected.patch",
+      "patch_id": "OWNER_PATCH_048",
+      "path": "Source/UI/iOS/Views/iPadLayout.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c8dfca5f276c595974048001876b16ec08c7657a"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    },
+    {
+      "candidate": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "737d991d089e6663b71e2150953da7a46a0d7b4c"
+      },
+      "canonical_patch_digest_sha256": "44870ed420c564a2565bec5979414789071211cd1eb7163617b7d252269cd0ce",
+      "canonical_patch_file": "076-protected.patch",
+      "patch_id": "OWNER_PATCH_049",
+      "path": "Source/UI/iOS/Views/iPhoneLayout.swift",
+      "preview_classification": "CHANGED_EXISTING_APPROVED_PATH",
+      "task_base": {
+        "kind": "blob",
+        "mode": "100644",
+        "object": "737d991d089e6663b71e2150953da7a46a0d7b4c"
+      },
+      "task_class": "INHERITED_UNCHANGED_FROM_TASK_BASE",
+      "task_scope": "Inherited release-base content; exact mode, type and Git blob unchanged by this task. The canonical preview still requires a fresh attestation because its older approval is stale or absent."
+    }
+  ],
+  "inherited_unchanged_from_task_base": 46,
+  "native_qualification_claimed": false,
+  "paths_requiring_new_signatures": 56,
+  "private_key_accessed": false,
+  "schema": "otzaria.owner-review-task-scope-ledger/1",
+  "scope": "SOURCE_APPROVAL_SCOPE_ONLY_NOT_FUNCTIONAL_ACCEPTANCE",
+  "signatures_created": 0,
+  "source_review_summary": "The task changed only the documented project registration and reader layout, preferences, viewport and canonical annotation projection hooks among the 56 required-signature paths. All other 46 paths are byte/object-identical to the inherited release base. No unexpected protected production path was changed by this task.",
+  "task_base": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+  "task_delta_bundle": {
+    "bytes": 27447,
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-owner-review-preview-233073f80b5b.TASK-DELTA.patch",
+    "sha256": "4ba706a95a255ee5fb982d6d484e6ea83278208759c484669dc823acbe5e25b8"
+  },
+  "total_protected_paths": 79,
+  "unexpected_outside_task_scope_paths": []
+}
