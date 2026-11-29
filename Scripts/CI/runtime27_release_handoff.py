@@ -348,8 +348,8 @@ def original_xctestrun(root, receipt):
     return path
 
 
-def validate_artifact_metadata(metadata, run, jobs, expected_context, kind, artifact_id):
-    require(kind in KINDS and positive_integer(artifact_id), "Invalid handoff artifact request")
+def validate_workflow_run(run, expected_context):
+    """The original same-source/run/attempt authority, independent of transport."""
     if "push_authority" in expected_context or expected_context.get("workflow") == final_push.ROUTES["release"]["workflow"]:
         final_push.validate_release_run(run, expected_context)
     else:
@@ -358,6 +358,25 @@ def validate_artifact_metadata(metadata, run, jobs, expected_context, kind, arti
                 and run.get("head_sha") == expected_context["checkout_sha"]
                 and run.get("event") == "workflow_dispatch" and run.get("path", "").split("@")[0] == WORKFLOW,
                 "Handoff workflow source/attempt mismatch")
+
+
+def validate_producer_job(run, jobs, expected_context, kind):
+    """Require the real successful predecessor; never synthesize artifact metadata."""
+    require(kind in KINDS, "Invalid handoff producer stage")
+    validate_workflow_run(run, expected_context)
+    producers = [job for job in jobs if job.get("name") == KINDS[kind][1]]
+    require(len(producers) == 1 and producers[0].get("status") == "completed"
+            and producers[0].get("conclusion") == "success", "Producer job did not finish successfully")
+    producer = producers[0]
+    require(producer.get("run_id") == expected_context["run_id"]
+            and producer.get("run_attempt") == expected_context["run_attempt"]
+            and producer.get("head_sha") == expected_context["checkout_sha"], "Producer job source/attempt mismatch")
+    return producer
+
+
+def validate_artifact_metadata(metadata, run, jobs, expected_context, kind, artifact_id):
+    require(kind in KINDS and positive_integer(artifact_id), "Invalid handoff artifact request")
+    validate_workflow_run(run, expected_context)
     origin = metadata.get("workflow_run", {})
     require(metadata.get("id") == artifact_id and metadata.get("name") == KINDS[kind][0]
             and metadata.get("expired") is False and origin.get("id") == expected_context["run_id"]
@@ -366,13 +385,7 @@ def validate_artifact_metadata(metadata, run, jobs, expected_context, kind, arti
             "Handoff artifact provenance mismatch")
     require(positive_integer(metadata.get("size_in_bytes")) and metadata["size_in_bytes"] <= MAX_TRANSFER_BYTES
             and re.fullmatch(r"sha256:[a-f0-9]{64}", metadata.get("digest", "")), "Invalid artifact digest/size")
-    producers = [job for job in jobs if job.get("name") == KINDS[kind][1]]
-    require(len(producers) == 1 and producers[0].get("status") == "completed"
-            and producers[0].get("conclusion") == "success", "Producer job did not finish successfully")
-    producer = producers[0]
-    require(producer.get("run_id") == expected_context["run_id"]
-            and producer.get("run_attempt") == expected_context["run_attempt"]
-            and producer.get("head_sha") == expected_context["checkout_sha"], "Producer job source/attempt mismatch")
+    producer = validate_producer_job(run, jobs, expected_context, kind)
     created = datetime.fromisoformat(metadata["created_at"].replace("Z", "+00:00"))
     require(datetime.fromisoformat(producer["started_at"].replace("Z", "+00:00")) <= created
             <= datetime.fromisoformat(producer["completed_at"].replace("Z", "+00:00")),

@@ -15,6 +15,7 @@ import sys
 
 import runtime27_interruption
 import runtime27_release_handoff as transfer
+import runtime27_release_private_handoff as private_transfer
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/artifacts/runtime27"
@@ -116,7 +117,7 @@ def strict_native_configurations(report, manifest):
 
 
 def native_stage(args, run_logged, controller):
-    import_handoff("build", args.build_artifact, args.build_archive_sha, "native", run_logged, controller)
+    selected_import("build", args, "native", run_logged, controller)
     build_receipt = transfer.read_json(ROOT / "build/runtime27-handoff/imported-build.json")
     report, build = expected_build_report()
     report = copy.deepcopy(report)
@@ -214,8 +215,8 @@ def verify_restored_input_context(build, restored, original_sources, restored_so
 
 
 def production_stage(args, run_logged, controller):
-    import_handoff("build", args.build_artifact, args.build_archive_sha, "production", run_logged, controller)
-    import_handoff("native", args.native_artifact, args.native_archive_sha, "production", run_logged, controller)
+    selected_import("build", args, "production", run_logged, controller)
+    selected_import("native", args, "production", run_logged, controller)
     build_receipt = transfer.read_json(ROOT / "build/runtime27-handoff/imported-build.json")
     report, build = expected_build_report()
     native = transfer.read_json(OUT / "release-native-result.json")
@@ -287,9 +288,30 @@ def production_stage(args, run_logged, controller):
         transfer.write_json(OUT / "result.json", report)
 
 
-def import_handoff(kind, artifact, archive_sha, consumer, run_logged, controller):
-    require(artifact and archive_sha, "Missing successful predecessor outputs")
-    code = run_logged([sys.executable, str(SELF), "import", "--kind", kind, "--artifact", str(artifact),
+def selected_import(kind, args, consumer, run_logged, controller):
+    private = {name: getattr(args, kind + "_" + name, None)
+               for name in ("private_release", "private_index", "private_index_sha")}
+    arguments = (kind, getattr(args, kind + "_artifact", None), getattr(args, kind + "_archive_sha", None),
+                 consumer, run_logged, controller)
+    if any(value is not None for value in private.values()):
+        return import_handoff(*arguments, **private)
+    return import_handoff(*arguments)
+
+
+def import_handoff(kind, artifact, archive_sha, consumer, run_logged, controller,
+                   *, private_release=None, private_index=None, private_index_sha=None):
+    require(archive_sha, "Missing successful predecessor outputs")
+    private = private_transfer.transport_selected()
+    if private:
+        require(artifact is None and all(value is not None for value in
+                (private_release, private_index, private_index_sha)), "Private handoff needs explicit private predecessor identities")
+        transport = ["--private-release", str(private_release), "--private-index", str(private_index),
+                     "--private-index-sha", private_index_sha]
+    else:
+        require(artifact and all(value is None for value in (private_release, private_index, private_index_sha)),
+                "Legacy Actions artifacts cannot contain private release-asset identities")
+        transport = ["--artifact", str(artifact)]
+    code = run_logged([sys.executable, str(SELF), "import", "--kind", kind, *transport,
                        "--archive-sha", archive_sha, "--consumer", consumer],
                       f"release-{kind}-handoff-import-{consumer}.log", 1200, interrupt_controller=controller)
     require(code == 0, "Authenticated predecessor handoff failed")
@@ -303,7 +325,8 @@ def github_output(key, value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["pack-build", "import", "native", "pack-native", "production"])
+    parser.add_argument("stage", choices=["pack-build", "import", "native", "pack-native", "production",
+                                          "publish-build", "publish-native", "stage-gate-evidence"])
     parser.add_argument("--kind", choices=sorted(transfer.KINDS))
     parser.add_argument("--artifact", type=int)
     parser.add_argument("--archive-sha")
@@ -312,10 +335,30 @@ def main():
     parser.add_argument("--build-archive-sha")
     parser.add_argument("--native-artifact", type=int)
     parser.add_argument("--native-archive-sha")
+    for prefix in ("", "build-", "native-"):
+        parser.add_argument("--" + prefix + "private-release", type=int)
+        parser.add_argument("--" + prefix + "private-index", type=int)
+        parser.add_argument("--" + prefix + "private-index-sha")
     args = parser.parse_args()
+    selected_private = private_transfer.transport_selected()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.stage == "import":
-        transfer.fetch(ROOT, args.kind, args.artifact, args.archive_sha, args.consumer)
+        if selected_private:
+            require(args.artifact is None, "A private release asset is never an Actions artifact")
+            private_transfer.fetch(ROOT, args.kind, args.private_release, args.private_index,
+                                   args.private_index_sha, args.archive_sha, args.consumer)
+        else:
+            require(all(value is None for value in (args.private_release, args.private_index, args.private_index_sha)),
+                    "Legacy Actions artifacts cannot contain private release-asset identities")
+            transfer.fetch(ROOT, args.kind, args.artifact, args.archive_sha, args.consumer)
+        return 0
+    if args.stage in ("publish-build", "publish-native"):
+        proof = private_transfer.publish(ROOT, args.stage.removeprefix("publish-"))
+        for key in ("release_id", "index_asset_id", "index_sha256", "archive_sha256"):
+            github_output(key, str(proof[key]))
+        return 0
+    if args.stage == "stage-gate-evidence":
+        private_transfer.stage_public_gate(ROOT)
         return 0
     if args.stage == "pack-build":
         pack_build()

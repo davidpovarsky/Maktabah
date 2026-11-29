@@ -1,0 +1,135 @@
+{
+  "schema": "otzaria.runtime27-private-handoff-controls/1",
+  "status": "PASS_PORTABLE_MECHANICAL",
+  "base_commit": "d414058336cd24e490a808c38ab2b2f3fdfcd2dc",
+  "created_at": "2026-11-29T15:18:59.402523+00:00",
+  "inputs": {
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "sha256": "f8f6c77b7c294c1334a72a742ea6e318dd74305ba3000caaa80db16ee2bfddf9",
+      "bytes": 24216,
+      "mode": "0o644"
+    },
+    "Scripts/CI/runtime27-release-stages.py": {
+      "sha256": "869d49ca1fe53d30ce95251a99b966490996a07ba3de0c91ee7c176e85bb1c67",
+      "bytes": 23170,
+      "mode": "0o644"
+    },
+    "Scripts/CI/runtime27_release_private_handoff.py": {
+      "sha256": "b4d957b007c1688e6fd841ec8463350779d04f7814417744e35a8e449497bd96",
+      "bytes": 24463,
+      "mode": "0o644"
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py": {
+      "sha256": "901844e45f5990156a2f7964cafb4b52692d1a8d4cd2e6f604fa23e3ead8531d",
+      "bytes": 22433,
+      "mode": "0o755"
+    }
+  },
+  "byte_identical_original_inputs": {
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "sha256": "c181a9ddf92685e61dd5fb1ea79c82a7111f40dc55527ea740dbf79cd1348b0a",
+      "git_blob": "13617d11b819fc768c373650bb1deb78dbde567e"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f",
+      "git_blob": "448c4d6d88d215653d7320b469e7bc5ce6a6c2db"
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py": {
+      "sha256": "81df1415c68ce53d0b94e65756e82322e3168d976329df2db376c768f82538e4",
+      "git_blob": "d94cd67e4ae134624e6ae4580538b5347463b4d2"
+    },
+    "Scripts/CI/test-runtime27-release-stages.py": {
+      "sha256": "66ea6285ea864bfa936064273eaebe8240dea7f1b5eae1ac8e47337f9acd429f",
+      "git_blob": "63edb9758c3aa966f11bf5e57e68b4abc19c79ca"
+    },
+    "Scripts/CI/test-runtime27-release-gate.py": {
+      "sha256": "eea971e4ca0672377f4063b19950ad483c5d6ab4e4830a35851b72bafdbfff49",
+      "git_blob": "2bcc9b28e4ad9324a9cc0fc82b84793e8377080d"
+    }
+  },
+  "original_handoff_functions_unchanged": [
+    "require",
+    "digest",
+    "write_json",
+    "read_json",
+    "capture",
+    "positive_integer",
+    "safe_relative",
+    "member_record",
+    "inventory",
+    "product_inventory",
+    "reviewed_driver_inputs",
+    "_manual_context",
+    "context",
+    "resolve_carried_link",
+    "validate_receipt",
+    "pack",
+    "extract",
+    "verify_products",
+    "original_xctestrun",
+    "fetch"
+  ],
+  "original_workflow_and_successful_job_predicates": "AST_IDENTICAL_EXTRACTION",
+  "original_stage_functions_unchanged": [
+    "require",
+    "module",
+    "set_release_environment",
+    "expected_build_report",
+    "build_evidence_paths",
+    "pack_build",
+    "strict_native_configurations",
+    "native_evidence_paths",
+    "pack_native",
+    "verify_restored_input_context",
+    "github_output"
+  ],
+  "original_native_and_production_acceptance_after_transport": "AST_IDENTICAL",
+  "final_controls": {
+    "private_transport": 20,
+    "unchanged_original_handoff": 29,
+    "unchanged_original_stages": 26,
+    "distinct_total": 75,
+    "failed": 0,
+    "skipped": 0
+  },
+  "retained_failure": {
+    "attempt": "attempt-2",
+    "cause": "Test-only binary-log fixture appended bytes after the original final-success marker; the original validator rejected it before the intended binary guard. The fixture now prepends the binary marker and retains the original final-success ending. No product source changed."
+  },
+  "scope": {
+    "actual_git_tar_filesystem_pipe": true,
+    "network": "EXPLICIT_GITHUB_API_DOUBLE",
+    "live_release_asset_upload": false,
+    "apple_build": false,
+    "native_acceptance": false,
+    "cloudkit_service": false,
+    "full_release_acceptance": false,
+    "testflight": false
+  },
+  "cli": {
+    "transport_env": "RUNTIME27_HANDOFF_TRANSPORT=private-release-assets",
+    "producer_stages": [
+      "publish-build",
+      "publish-native"
+    ],
+    "outputs": [
+      "release_id",
+      "index_asset_id",
+      "index_sha256",
+      "archive_sha256"
+    ],
+    "consumer_flags": [
+      "--build-private-release",
+      "--build-private-index",
+      "--build-private-index-sha",
+      "--build-archive-sha",
+      "--native-private-release",
+      "--native-private-index",
+      "--native-private-index-sha",
+      "--native-archive-sha"
+    ],
+    "public_stage": "stage-gate-evidence",
+    "public_root": "build/runtime27-public-gate",
+    "public_artifact_name": "runtime27-evidence"
+  }
+}
