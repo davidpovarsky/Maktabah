@@ -1,0 +1,51 @@
+{
+  "apple_native_execution": false,
+  "at_utc": "2026-11-29T14:37:25.406169+00:00",
+  "baseline_app_commit": "6f205a6b9f5975ea7e9b1c3811ea28fc3c82322f",
+  "cases_failed": 0,
+  "cases_passed": 11,
+  "cases_skipped": 0,
+  "command": [
+    "python3",
+    "Scripts/CI/test-retain-current-miniapps-evidence.py"
+  ],
+  "elapsed_seconds": 0.252,
+  "execution": "Actual Oracle Python, temporary filesystem and real Git; explicit in-memory GitHub service double",
+  "files": {
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/test-retain-current-miniapps-evidence.py": {
+      "bytes": 14671,
+      "sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1"
+    },
+    "docs/hq-integration/private-miniapps-retention-20261129/README.md": {
+      "bytes": 3929,
+      "sha256": "b29d7f93832e19e300547472712ef0563edd9be9a4f65fc7593e47d026c9185c"
+    }
+  },
+  "independent_review_followup": {
+    "allowed_events": [
+      "workflow_dispatch",
+      "push only on refs/heads/codex/otzaria-current-miniapps-native-20261129"
+    ],
+    "authenticated_event_branch_must_match": true,
+    "initial_log_retained_as": "initial-controls.log",
+    "initial_receipt_sha256": "9bd109f488189226fd5a0dd9097ca7855bc8184f5b879ed241a608f6c344f94f",
+    "reason": "Root exact discovery-push workflow binding",
+    "workflow_path": ".github/workflows/otzaria-current-miniapps-native.yml"
+  },
+  "live_github_upload_executed": false,
+  "native_acceptance_inferred": false,
+  "original_product_or_native_validators_changed": false,
+  "private_retention_observed": false,
+  "raw_log": {
+    "bytes": 1878,
+    "path": "docs/hq-integration/private-miniapps-retention-20261129/controls.log",
+    "sha256": "5810e3f66541977a0d7caa0212ab4f240b9405194bb624e307d9b054425078d3"
+  },
+  "returncode": 0,
+  "schema": "otzaria.private-native-retention-controls/1",
+  "status": "PASS_MECHANICAL_CONTROLS_LIVE_RETENTION_NOT_RUN"
+}

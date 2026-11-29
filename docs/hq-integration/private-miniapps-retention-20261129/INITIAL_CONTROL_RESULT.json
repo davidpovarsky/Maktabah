@@ -1,0 +1,40 @@
+{
+  "apple_native_execution": false,
+  "at_utc": "2026-11-29T14:35:20.650474+00:00",
+  "baseline_app_commit": "6f205a6b9f5975ea7e9b1c3811ea28fc3c82322f",
+  "cases_failed": 0,
+  "cases_passed": 10,
+  "cases_skipped": 0,
+  "command": [
+    "python3",
+    "Scripts/CI/test-retain-current-miniapps-evidence.py"
+  ],
+  "elapsed_seconds": 0.213,
+  "execution": "Actual Oracle Python, temporary filesystem and real Git; explicit in-memory GitHub service double",
+  "files": {
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 20786,
+      "sha256": "ca0b22899f21bd36cf47b7e36b2127a0e49eba03457e588969760ea6391dbd2f"
+    },
+    "Scripts/CI/test-retain-current-miniapps-evidence.py": {
+      "bytes": 13480,
+      "sha256": "33dbf21618629478d14eec4eda2430c2601418d04b578b1561115ed558f3fbec"
+    },
+    "docs/hq-integration/private-miniapps-retention-20261129/README.md": {
+      "bytes": 3708,
+      "sha256": "92472e49067f1f24b6bfdc0bad2bf52234162e994219f0247c53333e88a88c08"
+    }
+  },
+  "live_github_upload_executed": false,
+  "native_acceptance_inferred": false,
+  "original_product_or_native_validators_changed": false,
+  "private_retention_observed": false,
+  "raw_log": {
+    "bytes": 1709,
+    "path": "docs/hq-integration/private-miniapps-retention-20261129/controls.log",
+    "sha256": "0c4903fb4cd3b8c50fd2e21fe3bf56df2ab4f1844b336d433c14d9b8932eca52"
+  },
+  "returncode": 0,
+  "schema": "otzaria.private-native-retention-controls/1",
+  "status": "PASS_MECHANICAL_CONTROLS_LIVE_RETENTION_NOT_RUN"
+}
