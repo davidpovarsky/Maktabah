@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
+  "application_source_sha": "735b0606724e3564483fc697e77e149c54176371",
   "application_trees": {
-    "Maktabah.xcodeproj": "a43b59065016f8bf63c2fdb13588ce8c565f006e",
-    "Source": "238ecfdbd44a4c57f1bbcf69329b900779510e2f",
-    "Vendor": "206715dd2022ff73184860bec183578c8799d812"
+    "Maktabah.xcodeproj": "4c529b2ef7f637c4cf53fdf56ac2d060629b2c53",
+    "Source": "00d248c051bd4668b85dbb43c5f9abfe0ed6ccb7",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "artifacts": [
     {
@@ -61,6 +61,10 @@
     }
   ],
   "embedded_js_overlay_paths": [
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
     "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
   ],
   "engine_producer_sha": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
@@ -72,9 +76,9 @@
   },
   "final_product_source": {
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
-    "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+    "sha256": "881b992a0478b2c277082bf78c1f1b5a513886efe34c3e1914b8a5cfdb3a61e9"
   },
-  "hanlin_gitlink": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "hanlin_gitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
   "mac_shared_composition": {
     "historic_receipts_preserved": true,
     "manifest": "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json",
@@ -82,7 +86,7 @@
     "new_runtime_acceptance_required": true,
     "previous_application_source_sha": "7d5510dd29af2b66d740de136352916868c341ed"
   },
-  "otzaria_test_additions_sha256": "c8a74947f04d8308835d27eed3fb562c517bbe8365a13ca902ae0be8d33627cf",
+  "otzaria_test_additions_sha256": "d985d030a9b4fbd0115b9f2a5306d9ecda2d9067550191909c3756682a223da3",
   "rebuild_zayit_framework": false,
   "resource_bundle_sha256": "9094dbbfd97292abc5329213c5c3476476bff4afe63bcf798a06b1fb77eb9530",
   "resource_producer_sha": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
