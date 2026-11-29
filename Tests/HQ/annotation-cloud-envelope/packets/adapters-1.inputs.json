@@ -1,0 +1,757 @@
+{
+  "schema": 1,
+  "scope": "EXACT_ORIGINAL_SQLITE_CLOUDKIT_ADAPTERS_REPLAY_COMPONENTS",
+  "source_root_base": "95718e261b4472120e70bc1c68fd9117980bbed1",
+  "archive": "Tests/HQ/annotation-cloud-envelope/packets/adapters-1.tar.gz",
+  "sha256": "59daab09594c6f939e492b1d18713bafb81a8ff8a1d6b34b3fbcc03adf64a108",
+  "inputs": {
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "bytes": 663276,
+      "sha256": "a87b523840725bf02f7c77ed4f018ce168239af09ff3efcddf2a63e2220ef760"
+    },
+    "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": {
+      "bytes": 854,
+      "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787"
+    },
+    "Source/ChavrusaText/Annotations/BackendAnnotationBridge.swift": {
+      "bytes": 5535,
+      "sha256": "b48e702ae0af4b1027052fd3b6269359dbb919cd86ba5ce710b3bed48e97dc56"
+    },
+    "Source/ChavrusaText/Annotations/Backfill/AnnotationBackfill.xcstrings": {
+      "bytes": 19009,
+      "sha256": "f271278ed1db96af1ec79d7e5c1d364d055e2565338db921c08184bc7ebd1a03"
+    },
+    "Source/ChavrusaText/Annotations/Backfill/AnnotationBackfillPlanner.swift": {
+      "bytes": 13239,
+      "sha256": "e062dab9c5f18ea76f6417fe65b8d48c2df9efc49b1d4f38d2f89b81f081914f"
+    },
+    "Source/ChavrusaText/Annotations/Backfill/AnnotationBackfillView.swift": {
+      "bytes": 7228,
+      "sha256": "ed1c099cf1f83d7f13ecf98b2ce0880c1aa75fb7d0366d9eccc55329407783d4"
+    },
+    "Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillCatalog.swift": {
+      "bytes": 13677,
+      "sha256": "8c0f9789e9f7b66309497898d2578d71844d057f6552a8da3e4a60a32aef70d9"
+    },
+    "Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillModel.swift": {
+      "bytes": 19463,
+      "sha256": "d3c7d41bbd1f33277a58c5a3ff8bc67a85688c20a6b56dac3ef40891f2706b22"
+    },
+    "Source/ChavrusaText/Annotations/Backfill/AnnotationNativeBackfillSection.swift": {
+      "bytes": 8194,
+      "sha256": "d064a7393841a4fd1d3ee0540ac34902c786cfb7fdb55fa54fab824c9278b922"
+    },
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift": {
+      "bytes": 15697,
+      "sha256": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270"
+    },
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": {
+      "bytes": 109246,
+      "sha256": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0"
+    },
+    "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift": {
+      "bytes": 10075,
+      "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift": {
+      "bytes": 14350,
+      "sha256": "63d0d4ed704bee8d66b38afa154b6965c8f7b0d2eea2aa3f40d218c2528a287a"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift": {
+      "bytes": 16615,
+      "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": {
+      "bytes": 26893,
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": {
+      "bytes": 70569,
+      "sha256": "018cc34bb7776d729c5bbb7d682d509ab4d30850f973124bed6a1a7e4a6c41ee"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift": {
+      "bytes": 3520,
+      "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift": {
+      "bytes": 17494,
+      "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+      "bytes": 9699,
+      "sha256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift": {
+      "bytes": 94272,
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift": {
+      "bytes": 25291,
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorImport.swift": {
+      "bytes": 25692,
+      "sha256": "b0d5569e408bc46d6459eb6d02f50c88c987a27c8cae3fec507c1eed4d2ed97a"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycle.swift": {
+      "bytes": 35988,
+      "sha256": "75f79b73ac0a5a794db4ccf7b5a8ba2423930f1798c0b906844ff235abb3d4be"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift": {
+      "bytes": 27911,
+      "sha256": "1f785bfb5137cd40b74cc178d15e7de5211d95a2ca216e889a50eaa83179e63f"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift": {
+      "bytes": 21971,
+      "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "bytes": 52721,
+      "sha256": "43e42db030516164002edc1981ee53bd9280409db4fd2f336fd6dc21b871cd4d"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorQualification.swift": {
+      "bytes": 13433,
+      "sha256": "b7168a50da9f0d400b1cd83aa58bfc3eb1b13d3eb369fae5277be70667b66344"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorQualificationUI.swift": {
+      "bytes": 28504,
+      "sha256": "7a5df8c948a554d85369980a8fba686fedc010787209bc17808646df6bca5fa8"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+      "bytes": 45438,
+      "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift": {
+      "bytes": 19721,
+      "sha256": "13d158f6377516468f6bf7ee57f3644507ce8a82e5d590f0538b4dc345b36f57"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift": {
+      "bytes": 2155,
+      "sha256": "7d588fc3b21f94e8c19c8a41cc64ad365985511175aff9f9ff216dd6e2da8518"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift": {
+      "bytes": 9615,
+      "sha256": "5df38e8312470e397f3bad3bae5def6ed8db84eee01827360a02125584d0ba92"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+      "bytes": 31156,
+      "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift": {
+      "bytes": 12757,
+      "sha256": "e0a36120496bbca80ab93ea1881b238cb9eae4f73fc7f6b58561735446ca6fe9"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings": {
+      "bytes": 86205,
+      "sha256": "58529960a12deae53f8f47b46d2c800706b4bbab8efc9f301e82d08e0fc87c50"
+    },
+    "Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift": {
+      "bytes": 1595,
+      "sha256": "4af1daa03c7ff1c5c573d205c12b800ea2dc37dcbdae9713fc4b494da7b86048"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift": {
+      "bytes": 21336,
+      "sha256": "53ef35c683f1790d2cc0d9d5acab825fd5c70d947793f345e1d0ebac5316cd75"
+    },
+    "Source/Core/CloudKit/AnnotationSyncHandler.swift": {
+      "bytes": 3504,
+      "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a"
+    },
+    "Source/Core/CloudKit/CloudKitCoreManager.swift": {
+      "bytes": 14982,
+      "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12"
+    },
+    "Source/Core/CloudKit/CloudKitSyncable.swift": {
+      "bytes": 1329,
+      "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d"
+    },
+    "Source/Core/CloudKit/CloudKitUploadDebouncer.swift": {
+      "bytes": 1979,
+      "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2"
+    },
+    "Source/Core/CloudKit/HistorySyncHandler.swift": {
+      "bytes": 1673,
+      "sha256": "179488aadafc192883b764af649d237fac4551392c7e63837b35fb5db7ddb481"
+    },
+    "Source/Core/CloudKit/PendingSyncCoordinator.swift": {
+      "bytes": 5833,
+      "sha256": "8a29992a131ba2665a37572c7389b5ec55f69b877fa0e9861b0a995fdb259e7a"
+    },
+    "Source/Core/CloudKit/ResultSyncHandler.swift": {
+      "bytes": 2863,
+      "sha256": "a4293447d9e02afe46a662c12340a69dee4e0ca0d9c1b8829d708413781bdef2"
+    },
+    "Source/Core/CloudKit/SyncPendingStore.swift": {
+      "bytes": 3534,
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+    },
+    "Source/Core/Configuration/NetworkMonitor.swift": {
+      "bytes": 2582,
+      "sha256": "7ce4955bcec42281528c1f1038bb43f44bbc0351a48c3ca6dc986ab40fdf945f"
+    },
+    "Source/Core/Database/CloudKitSyncManager.swift": {
+      "bytes": 42246,
+      "sha256": "55bfad0452d8c7a8b86cbb76abb46694790090802cf04a001a830281c5d891b1"
+    },
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 28139,
+      "sha256": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661"
+    },
+    "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift": {
+      "bytes": 11440,
+      "sha256": "2bea43119da00e1eacae886634b9b9cb41f640874a9a210bb67339506b4791df"
+    },
+    "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+      "bytes": 46867,
+      "sha256": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2"
+    },
+    "Source/Features/Annotations/Database/AnnotationStore.swift": {
+      "bytes": 15464,
+      "sha256": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea"
+    },
+    "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift": {
+      "bytes": 36680,
+      "sha256": "a7d64c575cc7e1ec6c59e81dc2ad7e8aca7dd10e2c7c52aa587146cbefa3e14e"
+    },
+    "Source/Features/Annotations/Models/Annotation.swift": {
+      "bytes": 6351,
+      "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
+    },
+    "Source/Features/Annotations/Models/Annotation.xcstrings": {
+      "bytes": 17370,
+      "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba"
+    },
+    "Source/Features/Annotations/Models/AnnotationChangeTypes.swift": {
+      "bytes": 1589,
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+    },
+    "Source/Features/Annotations/Models/AnnotationEvent.swift": {
+      "bytes": 317,
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+    },
+    "Source/Features/Annotations/Models/AnnotationJsonDocument.swift": {
+      "bytes": 844,
+      "sha256": "632081d26c00720c16d16e1389f377dfcd304ef5bb0c50086dd46ffa03d0e52f"
+    },
+    "Source/Features/Annotations/Models/AnnotationJsonSerializer.swift": {
+      "bytes": 6201,
+      "sha256": "e0201e81a2d6d976a5662cba95d1efb8d460ef66f992f99917d3dc5380637a97"
+    },
+    "Source/Features/Annotations/Models/AnnotationNode.swift": {
+      "bytes": 4413,
+      "sha256": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392"
+    },
+    "Source/Features/Annotations/Models/AnnotationSortOption.swift": {
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453"
+    },
+    "Source/Features/Annotations/Protocols/AnnotationDelegate.swift": {
+      "bytes": 398,
+      "sha256": "ae7e65faaa19ea11a5cb480cef8a8fad86c2d51a90799aa4d5fb5fb0470242a3"
+    },
+    "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift": {
+      "bytes": 7202,
+      "sha256": "b85adf944409aa06570eab972f029c73034574462c41206f9cc6aeca917e8200"
+    },
+    "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift": {
+      "bytes": 12050,
+      "sha256": "b6d403789ac4a27846e40f53b014813a0c37999d6228705d73ecbd99a718fdbe"
+    },
+    "Source/Features/Annotations/iOS/AnnotationContentView.swift": {
+      "bytes": 8334,
+      "sha256": "6a495476ea1de42d304b4d5ccddc10a41f5eb73ca255bdccd69c7fe0fca634f9"
+    },
+    "Source/Features/Annotations/iOS/AnnotationListView.swift": {
+      "bytes": 17385,
+      "sha256": "cc234714d18265d9e950ccef11e265b4fd3c604298dedb385b5ef17f4314bd28"
+    },
+    "Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift": {
+      "bytes": 6232,
+      "sha256": "477e75601faabe57f348061514eed524f8abfb96a13cd21de577b6511c271eb2"
+    },
+    "Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift": {
+      "bytes": 2511,
+      "sha256": "426dce20033baf8ccff56cf6d546faf341adc6b7f846500b4580a0b37bbc5d0f"
+    },
+    "Source/Features/Annotations/iOS/iOSAnnotationViewController.swift": {
+      "bytes": 32718,
+      "sha256": "9a6e6246e7dc89d0f2b36c377c81e83ea4ff08104aefbebc49d99ed0daa65c7c"
+    },
+    "Source/Features/Annotations/iOS/iOSTagFilterHeaderView.swift": {
+      "bytes": 8118,
+      "sha256": "03ae3e9d7dc9f5b05311d7cfbc64d0316d8ff6302a30e9f575a3eefef6bb01ea"
+    },
+    "Source/Features/Annotations/macOS/AnVC+LineMenu.swift": {
+      "bytes": 1719,
+      "sha256": "b02373ec6872ff7b70df426de96455d4d2e66bb25ce74d094306a4644df9a05f"
+    },
+    "Source/Features/Annotations/macOS/AnVC+Panel.swift": {
+      "bytes": 1667,
+      "sha256": "0edac136ce327f162591bfb5c9623db33c03f375dcace7c8822128d3aab25108"
+    },
+    "Source/Features/Annotations/macOS/AnVC+Search.swift": {
+      "bytes": 2343,
+      "sha256": "f825e774f8eb903020174aa6cda3110c5bb7dbedba2892901b2572f13c5b5f3d"
+    },
+    "Source/Features/Annotations/macOS/AnVC+Share.swift": {
+      "bytes": 7187,
+      "sha256": "4c22f79d40d06e7ba0aa902541c47527eb6d93d0859a17d4bf0077495d320a01"
+    },
+    "Source/Features/Annotations/macOS/AnVC+Sort.swift": {
+      "bytes": 4075,
+      "sha256": "a342ff74df86f98490b2dbc0b71c2cfa488caf9d9c1ad951ceae843e4d88480c"
+    },
+    "Source/Features/Annotations/macOS/AnVC+TagFilter.swift": {
+      "bytes": 10233,
+      "sha256": "93dea499f45f6644eb29789f397a9f0e2008b98ff989af0ab8b870c63bfa6cff"
+    },
+    "Source/Features/Annotations/macOS/AnVC+TagPopover.swift": {
+      "bytes": 3218,
+      "sha256": "3ba39833e4bb810cd026771774569b745c8b92d387a9752d3d25d4e71705aba1"
+    },
+    "Source/Features/Annotations/macOS/AnnotationsVC.swift": {
+      "bytes": 9992,
+      "sha256": "3e9af65e057ef476d45bb09dbb846107387b62cf7369480703dd538b9a1000bb"
+    },
+    "Source/Features/Annotations/macOS/CellViews/AnnotationCellView.swift": {
+      "bytes": 8453,
+      "sha256": "9d7ed667237e1ead533bced965997049b22bc495426d86f48504a07849628f9a"
+    },
+    "Source/Features/Annotations/macOS/CellViews/TimelineOutlineViews.swift": {
+      "bytes": 4436,
+      "sha256": "952033112536097f2b94d44a9f893c5cf5bbf6a98b9a6c6b1e3e46f963df4902"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationColorMenuView.swift": {
+      "bytes": 6368,
+      "sha256": "123c8c26c3bf33e2bc1d73b4e3d51b048ef893724d1c9da20fb224a9de7f9fcc"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationEditorVC.swift": {
+      "bytes": 7049,
+      "sha256": "874a983fa134b3956684d67625db3c77967a55a8ea9ac401fe9100d930d34635"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift": {
+      "bytes": 12612,
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift": {
+      "bytes": 5223,
+      "sha256": "96802c192a8416aed4c31b1c980bd5e0562c9f73d41362c10c36c001c2722531"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift": {
+      "bytes": 3509,
+      "sha256": "43d996eaf87957826b369cad11247c651133d97695ec2a1e32aba5e68347d3cc"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift": {
+      "bytes": 14449,
+      "sha256": "a9561e6585a1c17f25956d3850904e8d699447c7702aaf4589d4b70470179e72"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift": {
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift": {
+      "bytes": 6758,
+      "sha256": "1638fb0ad954525c8b8007f7765fc2158db97f229633101be4c4c069f56f5046"
+    },
+    "Source/Features/Annotations/macOS/OutlineView/TagMergePopoverVC.swift": {
+      "bytes": 4545,
+      "sha256": "be8f42b4464062eafcd44d90da60cdf2489cc3a5d83ae11df2fcdb593290b4ed"
+    },
+    "Source/Features/Annotations/macOS/TagFilterSelectionView.swift": {
+      "bytes": 5978,
+      "sha256": "98c97351be8739141ade3cf98a6a946c05d10e4e2a9537d3c41101d259edf04a"
+    },
+    "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift": {
+      "bytes": 28458,
+      "sha256": "a66a98a65601cbc779d9dbfd42887c0e2adf3457bdfdcd4cc4c3bf6c5dd2f528"
+    },
+    "Source/Localizable.xcstrings": {
+      "bytes": 413502,
+      "sha256": "fbaa08a7bbcfb57e43bc62e842a135ca5dbce60d8e2fe9dcc7ada11a2657ddf6"
+    },
+    "Source/Otzaria/Actions/.gitignore": {
+      "bytes": 35,
+      "sha256": "fbd5357ebfae65e60bc6a2a35c8c2a1b66215080e1b42aaafe2b43c233d18c3c"
+    },
+    "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": {
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08"
+    },
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": {
+      "bytes": 45688,
+      "sha256": "2df9c81e6058235ff8d8c4b41bf9424905fb45e13c4e18d877d0c8ac02fbd144"
+    },
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": {
+      "bytes": 28870,
+      "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9"
+    },
+    "Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift": {
+      "bytes": 12257,
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312"
+    },
+    "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift": {
+      "bytes": 4779,
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43"
+    },
+    "Source/Otzaria/Actions/Package.swift": {
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944"
+    },
+    "Source/Otzaria/Actions/README.md": {
+      "bytes": 3456,
+      "sha256": "c710336818740b4d2980e5b13ef6ed20b75a75955c3a72548a1f3bfc799dbd6d"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": {
+      "bytes": 1618,
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": {
+      "bytes": 1747,
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": {
+      "bytes": 4725,
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": {
+      "bytes": 12045,
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": {
+      "bytes": 9437,
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": {
+      "bytes": 3725,
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": {
+      "bytes": 1275,
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+      "bytes": 5097,
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": {
+      "bytes": 7473,
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": {
+      "bytes": 1862,
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": {
+      "bytes": 4589,
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": {
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": {
+      "bytes": 10506,
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": {
+      "bytes": 5278,
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": {
+      "bytes": 9216,
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": {
+      "bytes": 3154,
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+      "bytes": 71880,
+      "sha256": "65285328fcb28406f6211c593a83a9dcb88493c6aa3f68ee16f4d20697592507"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": {
+      "bytes": 14414,
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": {
+      "bytes": 1673,
+      "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": {
+      "bytes": 4844,
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": {
+      "bytes": 7952,
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": {
+      "bytes": 12181,
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": {
+      "bytes": 1327,
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": {
+      "bytes": 8189,
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": {
+      "bytes": 5039,
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": {
+      "bytes": 2110,
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": {
+      "bytes": 2922,
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": {
+      "bytes": 28048,
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": {
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": {
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": {
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": {
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": {
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": {
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift": {
+      "bytes": 15913,
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift": {
+      "bytes": 1000,
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift": {
+      "bytes": 9807,
+      "sha256": "6652f126c99367dd477c2d86d1e0d8d64368d343c32a42daa54a44c0822c0f6e"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift": {
+      "bytes": 2434,
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift": {
+      "bytes": 19796,
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift": {
+      "bytes": 19429,
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift": {
+      "bytes": 16954,
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift": {
+      "bytes": 3353,
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift": {
+      "bytes": 3147,
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift": {
+      "bytes": 15263,
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift": {
+      "bytes": 18193,
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift": {
+      "bytes": 3069,
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift": {
+      "bytes": 4582,
+      "sha256": "f1dd79dfea5b2cddc92c8f0bff603d8cf522b4516e3418e773f69ac4453e9663"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift": {
+      "bytes": 3964,
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift": {
+      "bytes": 3372,
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift": {
+      "bytes": 30792,
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift": {
+      "bytes": 4274,
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift": {
+      "bytes": 4609,
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift": {
+      "bytes": 7735,
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift": {
+      "bytes": 28159,
+      "sha256": "3d6b0bfd026fe77110476df60096ef8a98970757b7a68efff26e20b3bf4d4114"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift": {
+      "bytes": 5342,
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift": {
+      "bytes": 21162,
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift": {
+      "bytes": 14564,
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9"
+    },
+    "Source/UI/iOS/MaktabahApp.swift": {
+      "bytes": 14743,
+      "sha256": "4a5fc20b0f4529c04ef5290564a7d9d12c2a53be9ec43008ff0da8f223cd4a65"
+    },
+    "Source/UI/iOS/Views/iOSMainView.swift": {
+      "bytes": 34994,
+      "sha256": "91bfeb4ea4e961c268916cf79ecf197165a19dc98ba0bc6279728feb423d8ae8"
+    },
+    "Tests/HQ/annotation-cloud-envelope/Acceptance.swift": {
+      "bytes": 57164,
+      "sha256": "ffd33d281cbbc7615360dabdb2fe8189bd9038f236761725c9187174280e8820"
+    },
+    "Tests/HQ/annotation-cloud-envelope/CloudKitObjectAcceptance.swift": {
+      "bytes": 7936,
+      "sha256": "4c6453c23ebdcf791d359bab7e2956a05bd8f1b52a85d82cc49e0ba2329b7d9b"
+    },
+    "Tests/HQ/annotation-cloud-envelope/CloudKitTransportAcceptance.swift": {
+      "bytes": 19674,
+      "sha256": "412f66cb60351788a6389c8f74640ab6514f6c2f7ed7cda7cfc7ff25bdbed9d1"
+    },
+    "Tests/HQ/annotation-cloud-envelope/ComponentBoundary.swift": {
+      "bytes": 2262,
+      "sha256": "cb017d6928d9e687868c5d739b4fdef881d317879681669b0422e2ff5fda4794"
+    },
+    "Tests/HQ/annotation-cloud-envelope/LoggingBoundary.swift": {
+      "bytes": 977,
+      "sha256": "d13659da1b17e9ea9c525df60e75a1af286f7df586c438eb370272c1028dfc26"
+    },
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Acceptance.swift": {
+      "bytes": 18285,
+      "sha256": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d"
+    },
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Boundary.swift.in": {
+      "bytes": 8057,
+      "sha256": "7cb33e8825b804b6f54d23ea841ad7fcd1a46a4d62f1624032d3da69b7e27c41"
+    },
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/generate.py": {
+      "bytes": 5097,
+      "sha256": "07952a4636afbc4443fdee752a531045a51f67f40d32651c2d20bd871d8b136f"
+    },
+    "Tests/HQ/annotation-cloud-envelope/run-apple-adapters.py": {
+      "bytes": 19812,
+      "sha256": "ad2a0956d4f35a692b83392309b833050d1f6fc4e6a00b0156f130f475c85542"
+    },
+    "Tests/HQ/annotation-cloud-envelope/run.py": {
+      "bytes": 8141,
+      "sha256": "b01702ea4cab89db1cddb919fcf5f6f2cb00eb1d3340d4f2c644d059a819c3f9"
+    },
+    "Tests/HQ/annotation-exchange/AnnotationExchangeAcceptance.swift": {
+      "bytes": 79038,
+      "sha256": "008b07c4ecb2267c2abc2aadf83a9c25e4e87727dd75cf9fd266436c478547df"
+    },
+    "Tests/HQ/annotation-exchange/AnnotationExchangeTestSupport.swift": {
+      "bytes": 15319,
+      "sha256": "ceef8fc5c2b23eccecca09cedf93d4f42f5d2e7030872f2f24070412e59825e9"
+    },
+    "Tests/HQ/annotation-exchange/receive-close-drain/generate.py": {
+      "bytes": 15627,
+      "sha256": "0066456ab5d0f872c4bd445f5137764efa504a5423628824dfa2190cc675a5e9"
+    },
+    "Tests/HQ/annotation-exchange/run-linked-consent-controls.py": {
+      "bytes": 8328,
+      "sha256": "62c88b5ebacda2541686d32f6e796ca35638757d014273c5d399f71c4052a2ea"
+    },
+    "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudAcceptance.swift": {
+      "bytes": 44532,
+      "sha256": "baf7773b0a0fc4d432c3b1c451d161d3021cc6d415add1462f76e6ab441b549a"
+    },
+    "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudBoundary.swift": {
+      "bytes": 599,
+      "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7"
+    },
+    "Tests/HQ/local-annotation-editor/LegacyAnnotationIdentityAcceptance.swift": {
+      "bytes": 28251,
+      "sha256": "e896a70a71a0977de95480a52daabdbcb3d98f9bf6efb7422953264796c26532"
+    },
+    "Tests/HQ/local-annotation-editor/LocalAnnotationEditorAcceptance.swift": {
+      "bytes": 44659,
+      "sha256": "27724d0a0ff9d99caed8423f5d6e219326b51897ec98b91241872f9a3570e83f"
+    },
+    "Tests/HQ/local-annotation-editor/LocalAnnotationEditorBoundary.swift": {
+      "bytes": 3758,
+      "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46"
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "docs/hq-integration/annotation-cloud-transport-source-20261129/SOURCE_REVIEW.json": {
+      "bytes": 2808,
+      "sha256": "3d9b50486b2c00a5ed3fc5a84373ed00a54692857d57550ac8e22e04269eed57"
+    },
+    "tools/hq-local-annotation-cloud-acceptance.py": {
+      "bytes": 15055,
+      "sha256": "ea1b95796d4c22701aa6f20307502acb9d74f874844a0974160ea91922cbb178"
+    },
+    "tools/hq-local-annotation-editor-acceptance.py": {
+      "bytes": 17735,
+      "sha256": "835f30c135f89fcd4b0387fc6c9cd8d0994652c6d467dac1f43c1ed9c43bd21e"
+    }
+  },
+  "expected_cases": {
+    "CoreEnvelope": 38,
+    "CloudOwnership": 48,
+    "CloudKitObjects": 10,
+    "CloudKitTransport": 14,
+    "ReplayCoordinator": 16
+  },
+  "expected_cold_processes": 2,
+  "native_qualified": false,
+  "provider_session_execution": false,
+  "cloudkit_service_execution": false,
+  "app_relaunch_execution": false
+}

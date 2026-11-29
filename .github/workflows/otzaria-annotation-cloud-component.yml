@@ -1,4 +1,4 @@
-name: Annotation rich envelope and durable queue component
+name: Annotation sync, conflict review and persistent replay components
 
 on:
   push:
@@ -35,11 +35,11 @@ jobs:
           python3 - <<'PY'
           import pathlib, hashlib, json, tarfile
           root = pathlib.Path('.')
-          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/component-3.inputs.json'
-          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == 'b5270f0435feab1b82040ea94e0025fffde28d1a8b86167f26bd3faad1c40371'
+          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/adapters-1.inputs.json'
+          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == '27353b499e61bb7a041d8dd6cb3217e6576644fd6b4229ddb407542c989de3b9'
           manifest = json.loads(manifest_path.read_text())
           packet = root / manifest['archive']
-          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '9144b70b2cb780d902a2aeab99dce8f654ce42ab51d382c230b9a34dd513b912'
+          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '59daab09594c6f939e492b1d18713bafb81a8ff8a1d6b34b3fbcc03adf64a108'
           destination = root / 'build/annotation-cloud/source'
           destination.mkdir(parents=True, exist_ok=False)
           with tarfile.open(packet) as archive:
@@ -58,22 +58,29 @@ jobs:
                   target.write_bytes(raw)
           (root / 'build/annotation-cloud/SOURCE_INPUTS.json').write_bytes(manifest_path.read_bytes())
           PY
-      - name: Execute original SQLite import and separate process queue controls
+      - name: Execute exact Apple adapters and original persistent queue controls
         run: >-
-          python3 build/annotation-cloud/source/Tests/HQ/annotation-cloud-envelope/run.py
+          python3 build/annotation-cloud/source/Tests/HQ/annotation-cloud-envelope/run-apple-adapters.py
           --source-root build/annotation-cloud/source
           --evidence build/annotation-cloud/evidence
-      - name: Require all 22 controls and actual distinct-process reopen
+      - name: Require all 126 controls, cold2 and actual iOS source checks
         run: |
           python3 - <<'PY'
           import pathlib,json
           result=json.loads(pathlib.Path('build/annotation-cloud/evidence/RESULT.json').read_text())
-          assert result['status']=='PASS_SQLITE_IMPORT_AND_DURABLE_QUEUE_COMPONENT'
-          assert len(result['cases'])==22 and all(c['status']=='PASS' for c in result['cases'])
+          assert result['status']=='PASS_APPLE_ADAPTERS_CORE38_COLD2_CLOUD48_REPLAY16_OBJECT10_TRANSPORT14'
+          for target,count in {'CoreEnvelope':38,'CloudOwnership':48,'CloudKitObjects':10,'CloudKitTransport':14,'ReplayCoordinator':16}.items():
+              assert result['stages'][target]=='PASS'
+              assert len(result['cases'][target])==count and all(c['status']=='PASS' and not c.get('error') for c in result['cases'][target])
+          assert result['stages']['original_sqlite_cold2']=='PASS'
           assert len(result['cold_processes'])==2 and result['cold_processes'][0]['pid']!=result['cold_processes'][1]['pid']
-          assert result['source_unchanged'] is True
-          for key in ['native_ui','cloudkit_transport','anytype_runtime','app_relaunch']:
-              assert result[key]==0
+          assert result['stages']['actual_ios_conflict_ui_typecheck']=='PASS'
+          assert result['stages']['composed_ios_syntax']['status']=='PASS'
+          assert result['stages']['original_target_membership']=='PASS'
+          assert result['stages']['actual_localization_compiler']=='PASS'
+          assert result['source_unchanged'] is True and not result['errors']
+          for key in ['native_execution','provider_session_execution','cloudkit_service_execution','app_relaunch_execution']:
+              assert result[key] is False
           PY
       - name: Retain source bindings, compiler diagnostics and actual cases
         if: always()
@@ -86,5 +93,8 @@ jobs:
             build/annotation-cloud/SOURCE_INPUTS.json
             build/annotation-cloud/evidence/RESULT.json
             build/annotation-cloud/evidence/*.log
-            build/annotation-cloud/evidence/fixtures/CASES.json
-            build/annotation-cloud/evidence/fixtures/cold-*.json
+            build/annotation-cloud/evidence/*-fixtures/CASES.json
+            build/annotation-cloud/evidence/CoreEnvelope-cold/cold-*.json
+            build/annotation-cloud/evidence/SOURCE_INPUTS.json
+            build/annotation-cloud/evidence/SOURCE_METHODS.json
+            build/annotation-cloud/evidence/project.pbx.json
