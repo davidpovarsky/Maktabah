@@ -1,0 +1,33 @@
+{
+  "consumer_sdk_source_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "local_producer_manifest": {
+    "path": "/Users/runner/otzaria-miniapps-local-origin-9565/producer-manifest.json",
+    "sha256": "c1fea9422bc295b1a23edf3fb34a3e71e390cd6534d1f4a94afe18cb19c958c7"
+  },
+  "local_producer_preparation": {
+    "path": "Scripts/CI/miniapps-producer-preparation-9565a9e4.json",
+    "sha256": "5d55d59324aaa09b91ebe525563418e6eab88c3669f4b722a36c82d4f1a48b7c"
+  },
+  "miniapps_source_equivalence": {
+    "path": "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json",
+    "sha256": "415b927e5ddca90b31e5edf15c1939a77a1455e44f9a980ca549b5ebb789f67f"
+  },
+  "private_producer_transport": {
+    "schema": "otzaria.private-miniapps-input-route/1",
+    "repository": "davidpovarsky/Maktabah",
+    "release_id": 462373913,
+    "release_tag": "otzaria-miniapps-private-inputs-9565-20261129",
+    "manifest_asset": {
+      "id": 808502755,
+      "name": "MINIAPPS_PRIVATE_MIRROR.json",
+      "size": 5283,
+      "digest": "sha256:5ab552f63603babf80d013743144a62b60e7f8c36be8cbf77ce5fae830e7d7e3",
+      "state": "uploaded"
+    }
+  },
+  "producer_artifact_name": null,
+  "producer_origin": "local-mac",
+  "producer_repository": "davidpovarsky/hanlin-ai",
+  "producer_run_id": null,
+  "producer_source_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612"
+}

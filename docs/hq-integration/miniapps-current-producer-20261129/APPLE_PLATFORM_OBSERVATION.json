@@ -1,0 +1,3253 @@
+{
+  "schema": "otzaria.miniapps-original-apple-platform-observation/1",
+  "scope": "Normalized readback of original ZIP; thin Mach-O headers observed. Native runtime execution is separate.",
+  "observation": {
+    "schema": "otzaria.miniapps-original-apple-platform-readback/1",
+    "producer_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+    "archive_sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+    "manifest_platform_fields": {
+      "architecture": "arm64",
+      "sdk": "27.2"
+    },
+    "bundle_info": [
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinMiniAppsPicker.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinMiniAppsPicker.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_ExpoWidgets.bundle/ExpoWidgets.bundle/Info.plist",
+        "CFBundleIdentifier": "org.hanlin.ExpoWidgets.resources"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_ExpoWidgets.bundle/Info.plist",
+        "CFBundleIdentifier": "source.ExpoWidgets.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinExpoNativeAPI.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinExpoNativeAPI.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinLocalization.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptWidgetOriginal.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+        "CFBundleIdentifier": "zipfoundation.ZIPFoundation.resources",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptUI.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinPlatformContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptExtensions.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/Info.plist",
+        "CFBundleIdentifier": "com.itorah.hanlinminiapps.notification-service",
+        "CFBundleExecutable": "HanlinMiniAppsNotificationService",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinLocalization.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinPlatformContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/Info.plist",
+        "CFBundleIdentifier": "com.itorah.hanlinminiapps.share",
+        "CFBundleExecutable": "HanlinMiniAppsShare",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Info.plist",
+        "CFBundleIdentifier": "com.itorah.hanlinminiapps.tests",
+        "CFBundleExecutable": "HanlinMiniAppsTests",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_ExpoWidgets.bundle/ExpoWidgets.bundle/Info.plist",
+        "CFBundleIdentifier": "org.hanlin.ExpoWidgets.resources"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_ExpoWidgets.bundle/Info.plist",
+        "CFBundleIdentifier": "source.ExpoWidgets.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinLocalization.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptWidgetOriginal.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+        "CFBundleIdentifier": "zipfoundation.ZIPFoundation.resources",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptUI.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinPlatformContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptExtensions.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/Info.plist",
+        "CFBundleIdentifier": "com.itorah.hanlinminiapps.widgets",
+        "CFBundleExecutable": "HanlinMiniAppsWidgets",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptWidgetOriginal.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+        "CFBundleIdentifier": "zipfoundation.ZIPFoundation.resources",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/BitByteData_BitByteData.bundle/Info.plist",
+        "CFBundleIdentifier": "bitbytedata.BitByteData.resources",
+        "MinimumOSVersion": "17.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_IOSSystemLite.bundle/Info.plist",
+        "CFBundleIdentifier": "source.IOSSystemLite.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/swift-json-schema_JSONSchema.bundle/Info.plist",
+        "CFBundleIdentifier": "swift-json-schema.JSONSchema.resources",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinSDK_HanlinScriptContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinSDK_HanlinLocalization.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinLocalization.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptWidgetOriginal.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+        "CFBundleIdentifier": "zipfoundation.ZIPFoundation.resources",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptUI.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinPlatformContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptExtensions.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/Info.plist",
+        "CFBundleIdentifier": "com.itorah.hanlinminiapps.translation-provider",
+        "CFBundleExecutable": "HanlinMiniAppsTranslationProvider",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/A2UISwiftCore_BasicCatalog.bundle/Info.plist",
+        "CFBundleIdentifier": "a2ui.BasicCatalog.resources",
+        "MinimumOSVersion": "17.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptUI.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinPlatformContracts.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinPlatformContracts.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinScriptExtensions.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptExtensions.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinScriptCompiler.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptCompiler.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinWidgetCompiler.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_zstd.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--zstd",
+        "CFBundleExecutable": "_zstd",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_socket.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--socket",
+        "CFBundleExecutable": "_socket",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_md5.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--md5",
+        "CFBundleExecutable": "_md5",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ExpoModulesJSI.framework/Info.plist",
+        "CFBundleIdentifier": "apple.ExpoModulesJSI",
+        "CFBundleExecutable": "ExpoModulesJSI",
+        "MinimumOSVersion": "16.4",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/hermesvm.framework/Info.plist",
+        "CFBundleIdentifier": "dev.hermesengine.iphonesimulator",
+        "CFBundleExecutable": "hermesvm",
+        "MinimumOSVersion": "15.1"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinMiniAppsBridge_50B5A68DF2FDAADC_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "source.HanlinMiniAppsBridge",
+        "CFBundleExecutable": "HanlinMiniAppsBridge_50B5A68DF2FDAADC_PackageProduct",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_csv.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--csv",
+        "CFBundleExecutable": "_csv",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/select.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-select",
+        "CFBundleExecutable": "select",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.AnthropicProvider",
+        "CFBundleExecutable": "AnthropicProvider_1131E7754C45D704_PackageProduct",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_kr.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--codecs-kr",
+        "CFBundleExecutable": "_codecs_kr",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/curl_ios.framework/Info.plist",
+        "CFBundleIdentifier": "Nicolas-Holzschuch.curl",
+        "CFBundleExecutable": "curl_ios",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C53",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C53",
+        "DTXcode": "2620",
+        "DTXcodeBuild": "17C52"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_lzma.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--lzma",
+        "CFBundleExecutable": "_lzma",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_iso2022.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--codecs-iso2022",
+        "CFBundleExecutable": "_codecs_iso2022",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/xxlimited.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-xxlimited",
+        "CFBundleExecutable": "xxlimited",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/xxlimited_35.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-xxlimited-35",
+        "CFBundleExecutable": "xxlimited_35",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sqlite3.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--sqlite3",
+        "CFBundleExecutable": "_sqlite3",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/unicodedata.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-unicodedata",
+        "CFBundleExecutable": "unicodedata",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_uuid.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--uuid",
+        "CFBundleExecutable": "_uuid",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_bz2.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--bz2",
+        "CFBundleExecutable": "_bz2",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinScriptExtensions_-467A798637B376EB_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptExtensions",
+        "CFBundleExecutable": "HanlinScriptExtensions_-467A798637B376EB_PackageProduct",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_jp.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--codecs-jp",
+        "CFBundleExecutable": "_codecs_jp",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testclinic_limited.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testclinic-limited",
+        "CFBundleExecutable": "_testclinic_limited",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testmultiphase.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testmultiphase",
+        "CFBundleExecutable": "_testmultiphase",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "zipfoundation.ZIPFoundation",
+        "CFBundleExecutable": "ZIPFoundation_-14A6248D789D2CE9_PackageProduct",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/NodeMobile.framework/Info.plist",
+        "CFBundleIdentifier": "com.janeasystems.NodeMobile",
+        "CFBundleExecutable": "NodeMobile",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.5",
+        "DTSDKBuild": "23F81a",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.5",
+        "DTPlatformBuild": "23F81a",
+        "DTXcode": "2660",
+        "DTXcodeBuild": "17F113"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_xxtestfuzz.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--xxtestfuzz",
+        "CFBundleExecutable": "_xxtestfuzz",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ExpoBrownfield.framework/Info.plist",
+        "CFBundleIdentifier": "expobrownfield.ExpoBrownfield",
+        "CFBundleExecutable": "ExpoBrownfield",
+        "MinimumOSVersion": "16.4",
+        "DTSDKName": "iphonesimulator26.4",
+        "DTSDKBuild": "23E252",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.4",
+        "DTPlatformBuild": "23E252",
+        "DTXcode": "2641",
+        "DTXcodeBuild": "17E202"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/openssl.framework/Info.plist",
+        "CFBundleIdentifier": "org.openssl.OpenSSL",
+        "CFBundleExecutable": "openssl",
+        "MinimumOSVersion": "14.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ExpoUI.framework/Info.plist",
+        "CFBundleIdentifier": "org.cocoapods.ExpoUI",
+        "CFBundleExecutable": "ExpoUI",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_elementtree.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--elementtree",
+        "CFBundleExecutable": "_elementtree",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sha1.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--sha1",
+        "CFBundleExecutable": "_sha1",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/xxsubtype.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-xxsubtype",
+        "CFBundleExecutable": "xxsubtype",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_statistics.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--statistics",
+        "CFBundleExecutable": "_statistics",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/binascii.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-binascii",
+        "CFBundleExecutable": "binascii",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AISDKZodAdapter.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.AISDKZodAdapter",
+        "CFBundleExecutable": "AISDKZodAdapter",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/fcntl.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-fcntl",
+        "CFBundleExecutable": "fcntl",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_tw.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--codecs-tw",
+        "CFBundleExecutable": "_codecs_tw",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ExpoModulesCore.framework/Info.plist",
+        "CFBundleIdentifier": "expomodulescore.ExpoModulesCore",
+        "CFBundleExecutable": "ExpoModulesCore",
+        "MinimumOSVersion": "16.4",
+        "DTSDKName": "iphonesimulator26.4",
+        "DTSDKBuild": "23E252",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.4",
+        "DTPlatformBuild": "23E252",
+        "DTXcode": "2641",
+        "DTXcodeBuild": "17E202"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/React.framework/Info.plist",
+        "CFBundleIdentifier": "react-native.React",
+        "CFBundleExecutable": "React",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator18.5",
+        "DTSDKBuild": "22F76",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "18.5",
+        "DTPlatformBuild": "22F76",
+        "DTXcode": "1640",
+        "DTXcodeBuild": "16F6"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_random.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--random",
+        "CFBundleExecutable": "_random",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/math.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-math",
+        "CFBundleExecutable": "math",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_queue.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--queue",
+        "CFBundleExecutable": "_queue",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testclinic.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testclinic",
+        "CFBundleExecutable": "_testclinic",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_interpqueues.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--interpqueues",
+        "CFBundleExecutable": "_interpqueues",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/array.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-array",
+        "CFBundleExecutable": "array",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ExpoAsset.framework/Info.plist",
+        "CFBundleIdentifier": "org.cocoapods.ExpoAsset",
+        "CFBundleExecutable": "ExpoAsset",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_asyncio.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--asyncio",
+        "CFBundleExecutable": "_asyncio",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_dbm.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--dbm",
+        "CFBundleExecutable": "_dbm",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testimportmultiple.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testimportmultiple",
+        "CFBundleExecutable": "_testimportmultiple",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_hmac.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--hmac",
+        "CFBundleExecutable": "_hmac",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/NativeScript.framework/Info.plist",
+        "CFBundleIdentifier": "org.nativescript.NativeScript",
+        "CFBundleExecutable": "NativeScript",
+        "MinimumOSVersion": "13.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C57",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C57",
+        "DTXcode": "2630",
+        "DTXcodeBuild": "17C529"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/TKLiveSync.framework/Info.plist",
+        "CFBundleIdentifier": "org.nativescript.TKLiveSync",
+        "CFBundleExecutable": "TKLiveSync",
+        "MinimumOSVersion": "13.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C57",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C57",
+        "DTXcode": "2630",
+        "DTXcodeBuild": "17C529"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testsinglephase.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testsinglephase",
+        "CFBundleExecutable": "_testsinglephase",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testinternalcapi.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testinternalcapi",
+        "CFBundleExecutable": "_testinternalcapi",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/libssh2.framework/Info.plist",
+        "CFBundleIdentifier": "org.libssh2",
+        "CFBundleExecutable": "libssh2",
+        "MinimumOSVersion": "ios_simulator_version_min",
+        "DTSDKName": "iphonesimulator16.2",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "16.2"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/termios.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-termios",
+        "CFBundleExecutable": "termios",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_cn.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--codecs-cn",
+        "CFBundleExecutable": "_codecs_cn",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sha2.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--sha2",
+        "CFBundleExecutable": "_sha2",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testcapi.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testcapi",
+        "CFBundleExecutable": "_testcapi",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/resource.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-resource",
+        "CFBundleExecutable": "resource",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.GoogleProvider",
+        "CFBundleExecutable": "GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_decimal.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--decimal",
+        "CFBundleExecutable": "_decimal",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/pyexpat.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-pyexpat",
+        "CFBundleExecutable": "pyexpat",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_heapq.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--heapq",
+        "CFBundleExecutable": "_heapq",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ios_system.framework/Info.plist",
+        "CFBundleIdentifier": "Acube.ios-system",
+        "CFBundleExecutable": "ios_system",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C53",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C53",
+        "DTXcode": "2620",
+        "DTXcodeBuild": "17C52"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ReactNativeDependencies.framework/Info.plist",
+        "CFBundleIdentifier": "third-party.ReactNativeDependencies",
+        "CFBundleExecutable": "ReactNativeDependencies",
+        "MinimumOSVersion": "12.0",
+        "DTSDKName": "iphonesimulator18.5",
+        "DTSDKBuild": "22F76",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "18.5",
+        "DTPlatformBuild": "22F76",
+        "DTXcode": "1640",
+        "DTXcodeBuild": "16F6"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/mmap.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-mmap",
+        "CFBundleExecutable": "mmap",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinProductSplit_4B139CD476598B59_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "source.HanlinProductSplit",
+        "CFBundleExecutable": "HanlinProductSplit_4B139CD476598B59_PackageProduct",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_struct.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--struct",
+        "CFBundleExecutable": "_struct",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/Python.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.python",
+        "CFBundleExecutable": "Python",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "opentelemetry-swift-core.OpenTelemetrySdk",
+        "CFBundleExecutable": "OpenTelemetrySdk_-BB873E213A09381_PackageProduct",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_hk.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--codecs-hk",
+        "CFBundleExecutable": "_codecs_hk",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_interpreters.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--interpreters",
+        "CFBundleExecutable": "_interpreters",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ExpoModulesWorklets.framework/Info.plist",
+        "CFBundleIdentifier": "expomodulesworklets.ExpoModulesWorklets",
+        "CFBundleExecutable": "ExpoModulesWorklets",
+        "MinimumOSVersion": "16.4",
+        "DTSDKName": "iphonesimulator26.4",
+        "DTSDKBuild": "23E252",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.4",
+        "DTPlatformBuild": "23E252",
+        "DTXcode": "2641",
+        "DTXcodeBuild": "17E202"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_pickle.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--pickle",
+        "CFBundleExecutable": "_pickle",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinTextStudioMiniApp_-416D2BC84457CEC4_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "source.HanlinTextStudioMiniApp",
+        "CFBundleExecutable": "HanlinTextStudioMiniApp_-416D2BC84457CEC4_PackageProduct",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "swiftyjson.SwiftyJSON",
+        "CFBundleExecutable": "SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testbuffer.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testbuffer",
+        "CFBundleExecutable": "_testbuffer",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sha3.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--sha3",
+        "CFBundleExecutable": "_sha3",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_remote_debugging.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--remote-debugging",
+        "CFBundleExecutable": "_remote_debugging",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.OpenAIProvider",
+        "CFBundleExecutable": "OpenAIProvider_-2301E57905F4388B_PackageProduct",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/tar.framework/Info.plist",
+        "CFBundleIdentifier": "Nicolas-Holzschuch.tar",
+        "CFBundleExecutable": "tar",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C53",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C53",
+        "DTXcode": "2620",
+        "DTXcodeBuild": "17C52"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_interpchannels.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--interpchannels",
+        "CFBundleExecutable": "_interpchannels",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_json.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--json",
+        "CFBundleExecutable": "_json",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.OpenAICompatibleProvider",
+        "CFBundleExecutable": "OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/awk.framework/Info.plist",
+        "CFBundleIdentifier": "Nicolas-Holzschuch.awk",
+        "CFBundleExecutable": "awk",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C53",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C53",
+        "DTXcode": "2620",
+        "DTXcodeBuild": "17C52"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/files.framework/Info.plist",
+        "CFBundleIdentifier": "Nicolas-Holzschuch.files",
+        "CFBundleExecutable": "files",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C53",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C53",
+        "DTXcode": "2620",
+        "DTXcodeBuild": "17C52"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testlimitedcapi.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--testlimitedcapi",
+        "CFBundleExecutable": "_testlimitedcapi",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/zlib.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-zlib",
+        "CFBundleExecutable": "zlib",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.SwiftAISDK",
+        "CFBundleExecutable": "SwiftAISDK_6FA7094CA5C06683_PackageProduct",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinMiniAppCore.framework/Info.plist",
+        "CFBundleIdentifier": "source.HanlinMiniAppCore",
+        "CFBundleExecutable": "HanlinMiniAppCore",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_multibytecodec.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--multibytecodec",
+        "CFBundleExecutable": "_multibytecodec",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/NSCWinterTC.framework/Info.plist",
+        "CFBundleIdentifier": "org.nativescript.NSCWinterTC",
+        "CFBundleExecutable": "NSCWinterTC",
+        "MinimumOSVersion": "12.0",
+        "DTSDKName": "iphonesimulator18.2",
+        "DTSDKBuild": "22C146",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "18.2",
+        "DTPlatformBuild": "22C146",
+        "DTXcode": "1620",
+        "DTXcodeBuild": "16C5032a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_ctypes.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--ctypes",
+        "CFBundleExecutable": "_ctypes",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_blake2.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--blake2",
+        "CFBundleExecutable": "_blake2",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_ssl.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--ssl",
+        "CFBundleExecutable": "_ssl",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/TNSWidgets.framework/Info.plist",
+        "CFBundleIdentifier": "org.nativescript.TNSWidgets",
+        "CFBundleExecutable": "TNSWidgets",
+        "MinimumOSVersion": "12.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C57",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C57",
+        "DTXcode": "2630",
+        "DTXcodeBuild": "17C529"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/cmath.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module-cmath",
+        "CFBundleExecutable": "cmath",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/text.framework/Info.plist",
+        "CFBundleIdentifier": "Nicolas-Holzschuch.text",
+        "CFBundleExecutable": "text",
+        "MinimumOSVersion": "14.0",
+        "DTSDKName": "iphonesimulator26.2",
+        "DTSDKBuild": "23C53",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "26.2",
+        "DTPlatformBuild": "23C53",
+        "DTXcode": "2620",
+        "DTXcodeBuild": "17C52"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_ctypes_test.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--ctypes-test",
+        "CFBundleExecutable": "_ctypes_test",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_hashlib.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--hashlib",
+        "CFBundleExecutable": "_hashlib",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_lsprof.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--lsprof",
+        "CFBundleExecutable": "_lsprof",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinPlatformContracts.framework/Info.plist",
+        "CFBundleIdentifier": "source.HanlinPlatformContracts",
+        "CFBundleExecutable": "HanlinPlatformContracts",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_bisect.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--bisect",
+        "CFBundleExecutable": "_bisect",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AISDKProviderUtils.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.AISDKProviderUtils",
+        "CFBundleExecutable": "AISDKProviderUtils",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenTelemetryApi.framework/Info.plist",
+        "CFBundleIdentifier": "opentelemetry-swift-core.OpenTelemetryApi",
+        "CFBundleExecutable": "OpenTelemetryApi",
+        "MinimumOSVersion": "15.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_zoneinfo.framework/Info.plist",
+        "CFBundleIdentifier": "org.python.runtime.module--zoneinfo",
+        "CFBundleExecutable": "_zoneinfo",
+        "MinimumOSVersion": "13.0"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AISDKProvider.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.AISDKProvider",
+        "CFBundleExecutable": "AISDKProvider",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/EventSourceParser.framework/Info.plist",
+        "CFBundleIdentifier": "swift-ai-sdk.EventSourceParser",
+        "CFBundleExecutable": "EventSourceParser",
+        "MinimumOSVersion": "16.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinScriptingSDK.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinScriptingSDK.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/Info.plist",
+        "CFBundleIdentifier": "com.itorah.hanlinminiapps",
+        "CFBundleExecutable": "HanlinMiniApps",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinSDK_HanlinNativeScriptRuntime.bundle/Info.plist",
+        "CFBundleIdentifier": "source.HanlinNativeScriptRuntime.resources",
+        "MinimumOSVersion": "27.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      },
+      {
+        "path": "HanlinMiniApps.app/SWCompression_SWCompression.bundle/Info.plist",
+        "CFBundleIdentifier": "swcompression.SWCompression.resources",
+        "MinimumOSVersion": "17.0",
+        "DTSDKName": "iphonesimulator27.0",
+        "DTSDKBuild": "24A430",
+        "DTPlatformName": "iphonesimulator",
+        "DTPlatformVersion": "27.0",
+        "DTPlatformBuild": "24A430",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266a"
+      }
+    ],
+    "mach_o_build_versions": [
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/__preview.dylib",
+        "bytes": 16800,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinMiniAppsNotificationService",
+        "bytes": 37888,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsNotificationService.appex/HanlinMiniAppsNotificationService.debug.dylib",
+        "bytes": 23010064,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/__preview.dylib",
+        "bytes": 16800,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/HanlinMiniAppsShare",
+        "bytes": 37872,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsShare.appex/HanlinMiniAppsShare.debug.dylib",
+        "bytes": 3376656,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/HanlinMiniAppsTests",
+        "bytes": 1066736,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/HanlinMiniAppsBridge_50B5A68DF2FDAADC_PackageProduct.framework/HanlinMiniAppsBridge_50B5A68DF2FDAADC_PackageProduct",
+        "bytes": 648064,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework/AnthropicProvider_1131E7754C45D704_PackageProduct",
+        "bytes": 5011568,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/HanlinScriptExtensions_-467A798637B376EB_PackageProduct.framework/HanlinScriptExtensions_-467A798637B376EB_PackageProduct",
+        "bytes": 22915376,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct",
+        "bytes": 637232,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/AISDKZodAdapter.framework/AISDKZodAdapter",
+        "bytes": 698352,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct",
+        "bytes": 1906656,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/HanlinProductSplit_4B139CD476598B59_PackageProduct.framework/HanlinProductSplit_4B139CD476598B59_PackageProduct",
+        "bytes": 907152,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework/OpenTelemetrySdk_-BB873E213A09381_PackageProduct",
+        "bytes": 3264816,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/HanlinTextStudioMiniApp_-416D2BC84457CEC4_PackageProduct.framework/HanlinTextStudioMiniApp_-416D2BC84457CEC4_PackageProduct",
+        "bytes": 881568,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct.framework/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct",
+        "bytes": 325184,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework/OpenAIProvider_-2301E57905F4388B_PackageProduct",
+        "bytes": 7419360,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct",
+        "bytes": 2340368,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework/SwiftAISDK_6FA7094CA5C06683_PackageProduct",
+        "bytes": 13759344,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/HanlinMiniAppCore.framework/HanlinMiniAppCore",
+        "bytes": 936976,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/HanlinPlatformContracts.framework/HanlinPlatformContracts",
+        "bytes": 6486400,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/AISDKProviderUtils.framework/AISDKProviderUtils",
+        "bytes": 2192720,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/OpenTelemetryApi.framework/OpenTelemetryApi",
+        "bytes": 3927200,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/AISDKProvider.framework/AISDKProvider",
+        "bytes": 5143360,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsTests.xctest/Frameworks/EventSourceParser.framework/EventSourceParser",
+        "bytes": 176528,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinMiniAppsWidgets.debug.dylib",
+        "bytes": 39756912,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/__preview.dylib",
+        "bytes": 16800,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/PlugIns/HanlinMiniAppsWidgets.appex/HanlinMiniAppsWidgets",
+        "bytes": 40512,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/__preview.dylib",
+        "bytes": 16800,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/__preview.dylib",
+        "bytes": 16800,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinMiniAppsTranslationProvider",
+        "bytes": 40528,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Extensions/HanlinMiniAppsTranslationProvider.appex/HanlinMiniAppsTranslationProvider.debug.dylib",
+        "bytes": 31740816,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinMiniApps",
+        "bytes": 40496,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/HanlinMiniApps.debug.dylib",
+        "bytes": 130001120,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_zstd.framework/_zstd",
+        "bytes": 2089904,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_socket.framework/_socket",
+        "bytes": 122064,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_md5.framework/_md5",
+        "bytes": 56320,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinMiniAppsBridge_50B5A68DF2FDAADC_PackageProduct.framework/HanlinMiniAppsBridge_50B5A68DF2FDAADC_PackageProduct",
+        "bytes": 648064,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_csv.framework/_csv",
+        "bytes": 76704,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/select.framework/select",
+        "bytes": 76592,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AnthropicProvider_1131E7754C45D704_PackageProduct.framework/AnthropicProvider_1131E7754C45D704_PackageProduct",
+        "bytes": 5011568,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_kr.framework/_codecs_kr",
+        "bytes": 152240,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_lzma.framework/_lzma",
+        "bytes": 290704,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_iso2022.framework/_codecs_iso2022",
+        "bytes": 57232,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/xxlimited.framework/xxlimited",
+        "bytes": 54160,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/xxlimited_35.framework/xxlimited_35",
+        "bytes": 53216,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sqlite3.framework/_sqlite3",
+        "bytes": 157728,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/unicodedata.framework/unicodedata",
+        "bytes": 780848,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_uuid.framework/_uuid",
+        "bytes": 51008,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_bz2.framework/_bz2",
+        "bytes": 158496,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinScriptExtensions_-467A798637B376EB_PackageProduct.framework/HanlinScriptExtensions_-467A798637B376EB_PackageProduct",
+        "bytes": 22915376,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_jp.framework/_codecs_jp",
+        "bytes": 284816,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testclinic_limited.framework/_testclinic_limited",
+        "bytes": 51920,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testmultiphase.framework/_testmultiphase",
+        "bytes": 63488,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct",
+        "bytes": 637232,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/NodeMobile.framework/NodeMobile",
+        "bytes": 64293392,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "26.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_xxtestfuzz.framework/_xxtestfuzz",
+        "bytes": 57712,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_elementtree.framework/_elementtree",
+        "bytes": 106688,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sha1.framework/_sha1",
+        "bytes": 56352,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/xxsubtype.framework/xxsubtype",
+        "bytes": 52432,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_statistics.framework/_statistics",
+        "bytes": 51152,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/binascii.framework/binascii",
+        "bytes": 56176,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AISDKZodAdapter.framework/AISDKZodAdapter",
+        "bytes": 698352,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/fcntl.framework/fcntl",
+        "bytes": 53664,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_tw.framework/_codecs_tw",
+        "bytes": 151408,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_random.framework/_random",
+        "bytes": 54896,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/math.framework/math",
+        "bytes": 99168,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_queue.framework/_queue",
+        "bytes": 55520,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testclinic.framework/_testclinic",
+        "bytes": 185232,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_interpqueues.framework/_interpqueues",
+        "bytes": 58496,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/array.framework/array",
+        "bytes": 103376,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_asyncio.framework/_asyncio",
+        "bytes": 107344,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_dbm.framework/_dbm",
+        "bytes": 55584,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testimportmultiple.framework/_testimportmultiple",
+        "bytes": 50720,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_hmac.framework/_hmac",
+        "bytes": 182896,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testsinglephase.framework/_testsinglephase",
+        "bytes": 55136,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testinternalcapi.framework/_testinternalcapi",
+        "bytes": 152768,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/termios.framework/termios",
+        "bytes": 55200,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_cn.framework/_codecs_cn",
+        "bytes": 168800,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sha2.framework/_sha2",
+        "bytes": 95216,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testcapi.framework/_testcapi",
+        "bytes": 519088,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/resource.framework/resource",
+        "bytes": 54336,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct.framework/GoogleProvider_-6DD8AE9F9ECCE14A_PackageProduct",
+        "bytes": 1906656,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_decimal.framework/_decimal",
+        "bytes": 351120,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/pyexpat.framework/pyexpat",
+        "bytes": 269024,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_heapq.framework/_heapq",
+        "bytes": 53648,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/mmap.framework/mmap",
+        "bytes": 76496,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinProductSplit_4B139CD476598B59_PackageProduct.framework/HanlinProductSplit_4B139CD476598B59_PackageProduct",
+        "bytes": 907152,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_struct.framework/_struct",
+        "bytes": 85584,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenTelemetrySdk_-BB873E213A09381_PackageProduct.framework/OpenTelemetrySdk_-BB873E213A09381_PackageProduct",
+        "bytes": 3264816,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_codecs_hk.framework/_codecs_hk",
+        "bytes": 168288,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_interpreters.framework/_interpreters",
+        "bytes": 79696,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_pickle.framework/_pickle",
+        "bytes": 158112,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinTextStudioMiniApp_-416D2BC84457CEC4_PackageProduct.framework/HanlinTextStudioMiniApp_-416D2BC84457CEC4_PackageProduct",
+        "bytes": 881568,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct.framework/SwiftyJSON_6FA7ED0ED7CD70CA_PackageProduct",
+        "bytes": 325184,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testbuffer.framework/_testbuffer",
+        "bytes": 77312,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_sha3.framework/_sha3",
+        "bytes": 77392,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_remote_debugging.framework/_remote_debugging",
+        "bytes": 90336,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenAIProvider_-2301E57905F4388B_PackageProduct.framework/OpenAIProvider_-2301E57905F4388B_PackageProduct",
+        "bytes": 7419360,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_interpchannels.framework/_interpchannels",
+        "bytes": 78608,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_json.framework/_json",
+        "bytes": 75104,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct.framework/OpenAICompatibleProvider_-12EEEC9CC3715281_PackageProduct",
+        "bytes": 2340368,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_testlimitedcapi.framework/_testlimitedcapi",
+        "bytes": 239616,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/zlib.framework/zlib",
+        "bytes": 78608,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/SwiftAISDK_6FA7094CA5C06683_PackageProduct.framework/SwiftAISDK_6FA7094CA5C06683_PackageProduct",
+        "bytes": 13759344,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinMiniAppCore.framework/HanlinMiniAppCore",
+        "bytes": 936976,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_multibytecodec.framework/_multibytecodec",
+        "bytes": 82080,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_ctypes.framework/_ctypes",
+        "bytes": 263280,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_blake2.framework/_blake2",
+        "bytes": 78400,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_ssl.framework/_ssl",
+        "bytes": 4626016,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/cmath.framework/cmath",
+        "bytes": 73728,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_ctypes_test.framework/_ctypes_test",
+        "bytes": 130352,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_hashlib.framework/_hashlib",
+        "bytes": 3614976,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_lsprof.framework/_lsprof",
+        "bytes": 58544,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/HanlinPlatformContracts.framework/HanlinPlatformContracts",
+        "bytes": 6486400,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "27.0.0",
+            "sdk": "27.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_bisect.framework/_bisect",
+        "bytes": 53984,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AISDKProviderUtils.framework/AISDKProviderUtils",
+        "bytes": 2192720,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/OpenTelemetryApi.framework/OpenTelemetryApi",
+        "bytes": 3927200,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "15.0.0",
+            "sdk": "15.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/_zoneinfo.framework/_zoneinfo",
+        "bytes": 77232,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "14.0.0",
+            "sdk": "18.5.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/AISDKProvider.framework/AISDKProvider",
+        "bytes": 5143360,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      },
+      {
+        "path": "HanlinMiniApps.app/Frameworks/EventSourceParser.framework/EventSourceParser",
+        "bytes": 176528,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "versions": [
+          {
+            "command": "LC_BUILD_VERSION",
+            "platform": 7,
+            "minimum_os": "16.0.0",
+            "sdk": "16.0.0"
+          }
+        ]
+      }
+    ],
+    "scope": "Read exact immutable original ZIP headers; no runtime compatibility or native acceptance is inferred",
+    "native_cases_executed": 0,
+    "observed_at": 1795959527.242542
+  }
+}

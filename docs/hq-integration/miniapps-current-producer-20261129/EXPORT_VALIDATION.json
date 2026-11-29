@@ -1,0 +1,23 @@
+{
+  "app_inventory_files": 6825,
+  "archive": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip",
+  "archive_bytes": 281861728,
+  "archive_sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+  "build_status": "EXECUTED_PASS",
+  "consumer_controls_sha": "beee9af23a5b1b12ed0a91cdca6b8118ff506a22",
+  "finished_at": 1795958456.585948,
+  "free_after": 3241480192,
+  "free_before": 3254562816,
+  "manifest_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/producer-manifest.json",
+  "manifest_sha256": "c1fea9422bc295b1a23edf3fb34a3e71e390cd6534d1f4a94afe18cb19c958c7",
+  "native_acceptance_executed": false,
+  "original_validator_sha256": "ab0add5c7d80a11a17d625a44da49934cf0653a8250573f6f23ecce084f39cb9",
+  "physical_signing_accepted": false,
+  "prepared_tree": "b3260a080d700cbc16631baf647e4918fff4d418",
+  "producer_native_acceptance_status": "INFRA_ERROR",
+  "producer_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "schema": "otzaria.miniapps-original-export-validation/1",
+  "source_inventory_files": 7693,
+  "started_at": 1795958454.4071932,
+  "status": "PASS_ORIGINAL_UNCHANGED_EXPORT_VALIDATOR"
+}

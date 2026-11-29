@@ -1,0 +1,74 @@
+{
+  "actual_xcresult_exports": {
+    "summary": {
+      "bytes": 1235,
+      "sha256": "36a089f045520366937063194cede5ffb6d2897e95e908ac4c2550677ae5145b"
+    },
+    "tests": {
+      "bytes": 11663,
+      "sha256": "adf5fd5b6ddecbfe26d8a8c3eb45c09bb8474acbbf49a63e605ee623e2852998"
+    }
+  },
+  "new_native_cases_executed": 0,
+  "observed_at": 1795958657.44592,
+  "original_producer_manifest_native_status": "INFRA_ERROR",
+  "original_result_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-original-9565-remaining-verified-selectors/result.json",
+  "original_result_sha256": "ad055152d9bb009b5a111d816378264a8768f0bd18e96e31f7eaf801f2658d59",
+  "original_selector_validator_sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+  "original_xctestrun_currently_present": false,
+  "producer_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "schema": "otzaria.miniapps-historical-selector-readback/1",
+  "scope": "Historical 15-test follow-up readback only; no new native execution and no current Otzaria MiniApps3 credit",
+  "selected_case_groups": [
+    "HanlinMiniAppsTests/CrossAppInvocationTests",
+    "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests",
+    "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents"
+  ],
+  "selector_validator_stdout": "Requested test execution found in actual xcresult nodes.\n",
+  "status": "PASS_EXISTING_XCRESULT_AND_ORIGINAL_SELECTOR_VALIDATOR",
+  "summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "BE4378B3-D265-47C6-B7A1-46CB0ABFF3C3",
+          "deviceName": "HanlinSplit-OtzariaOriginal9565Agent1",
+          "modelName": "iPad Pro 13-inch (M5)",
+          "osBuildNumber": "24B8117",
+          "osVersion": "27.2",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 15,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "HanlinMiniApps \u00b7 Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1795678506.611,
+    "passedTests": 15,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1795678226.281,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - HanlinMiniApps",
+    "topInsights": [
+      {
+        "category": "Longest Test Runs",
+        "impact": "91% of duration",
+        "text": "1 longest test run with outlier durations exceeding 1.55s (three standard deviations)"
+      }
+    ],
+    "totalTestCount": 15
+  }
+}

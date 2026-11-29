@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+  "codesign_verified": false,
+  "directories": 1103,
+  "executable_sha256": "96d8fbecb88c5782f301edbeac30c6fceee3cc65b516b86f18ca480c355a4f42",
+  "extraction_performed": false,
+  "manifest_sha256": "c1fea9422bc295b1a23edf3fb34a3e71e390cd6534d1f4a94afe18cb19c958c7",
+  "members": 6825,
+  "native_cases_executed": 0,
+  "observed_at": 1795958846.776501,
+  "original_native_status": "INFRA_ERROR",
+  "producer_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "regular_files": 5722,
+  "schema": "otzaria.miniapps-archive-member-readback/1",
+  "status": "PASS_ALL_ORIGINAL_BUILT_APP_INVENTORY_MEMBERS",
+  "symlinks": 0,
+  "uncompressed_member_bytes": 824626628
+}

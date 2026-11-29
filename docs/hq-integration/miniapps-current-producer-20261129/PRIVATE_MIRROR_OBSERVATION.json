@@ -1,0 +1,147 @@
+{
+  "schema": "otzaria.miniapps-private-mirror-observation/1",
+  "scope": "Normalized observation; download the pinned original asset for its exact CRLF bytes and SHA256",
+  "publication": {
+    "status": "PASS_PRIVATE_DRAFT_MIRROR_AND_COMPLETE_INDEPENDENT_READBACK",
+    "release_id": 462373913,
+    "release_tag": "otzaria-miniapps-private-inputs-9565-20261129",
+    "draft": true,
+    "repository_visibility": "public",
+    "manifest_asset": {
+      "id": 808502755,
+      "name": "MINIAPPS_PRIVATE_MIRROR.json",
+      "size": 5283,
+      "digest": "sha256:5ab552f63603babf80d013743144a62b60e7f8c36be8cbf77ce5fae830e7d7e3",
+      "state": "uploaded"
+    }
+  },
+  "packet": {
+    "anonymous_access_checks": [
+      {
+        "anonymous_status": 404,
+        "endpoint": "repos/davidpovarsky/Maktabah/releases/462373913",
+        "observed_at": 1795959197.3351328
+      },
+      {
+        "anonymous_status": 404,
+        "endpoint": "repos/davidpovarsky/Maktabah/releases/assets/808499848",
+        "observed_at": 1795959248.5722163
+      },
+      {
+        "anonymous_status": 404,
+        "endpoint": "repos/davidpovarsky/Maktabah/releases/assets/808501984",
+        "observed_at": 1795959252.4043958
+      },
+      {
+        "anonymous_status": 404,
+        "endpoint": "repos/davidpovarsky/Maktabah/releases/assets/808502256",
+        "observed_at": 1795959255.3610637
+      },
+      {
+        "anonymous_status": 404,
+        "endpoint": "repos/davidpovarsky/Maktabah/releases/assets/808502414",
+        "observed_at": 1795959258.231123
+      },
+      {
+        "anonymous_status": 404,
+        "endpoint": "repos/davidpovarsky/Maktabah/releases/assets/808502554",
+        "observed_at": 1795959261.8069472
+      }
+    ],
+    "consumer_sdk_source_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "controls_source_sha": "beee9af23a5b1b12ed0a91cdca6b8118ff506a22",
+    "draft": true,
+    "independent_downloads": {
+      "app_archive": {
+        "asset_id": 808499848,
+        "bytes": 281861728,
+        "sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+        "status": "PASS_AUTHENTICATED_INDEPENDENT_DOWNLOAD"
+      },
+      "build_log": {
+        "asset_id": 808501984,
+        "bytes": 3418891,
+        "sha256": "1e6bf68afcc24d2d4d8f219980252f96d4850557a505195b9a58bce85a91cb08",
+        "status": "PASS_AUTHENTICATED_INDEPENDENT_DOWNLOAD"
+      },
+      "build_receipt": {
+        "asset_id": 808502256,
+        "bytes": 29184,
+        "sha256": "0c21597e00c2de5e3a1bce305421106d23f5d23e29df31329507133ac8a2d4c9",
+        "status": "PASS_AUTHENTICATED_INDEPENDENT_DOWNLOAD"
+      },
+      "preparation_patch": {
+        "asset_id": 808502414,
+        "bytes": 90075,
+        "sha256": "ac331b42670ec5a3c57ab67e4de9f8a7848fad1ef0c44947d7be488f869306e1",
+        "status": "PASS_AUTHENTICATED_INDEPENDENT_DOWNLOAD"
+      },
+      "producer_manifest": {
+        "asset_id": 808502554,
+        "bytes": 2858723,
+        "sha256": "c1fea9422bc295b1a23edf3fb34a3e71e390cd6534d1f4a94afe18cb19c958c7",
+        "status": "PASS_AUTHENTICATED_INDEPENDENT_DOWNLOAD"
+      }
+    },
+    "inputs": {
+      "app_archive": {
+        "digest": "sha256:15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+        "filename": "HanlinMiniApps-simulator.zip",
+        "id": 808499848,
+        "name": "HanlinMiniApps-simulator.zip",
+        "original_local_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip",
+        "size": 281861728,
+        "state": "uploaded"
+      },
+      "build_log": {
+        "digest": "sha256:1e6bf68afcc24d2d4d8f219980252f96d4850557a505195b9a58bce85a91cb08",
+        "filename": "build.log",
+        "id": 808501984,
+        "name": "build.log",
+        "original_local_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/build.log",
+        "size": 3418891,
+        "state": "uploaded"
+      },
+      "build_receipt": {
+        "digest": "sha256:0c21597e00c2de5e3a1bce305421106d23f5d23e29df31329507133ac8a2d4c9",
+        "filename": "producer-build-receipt.json",
+        "id": 808502256,
+        "name": "producer-build-receipt.json",
+        "original_local_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/producer-build-receipt.json",
+        "size": 29184,
+        "state": "uploaded"
+      },
+      "preparation_patch": {
+        "digest": "sha256:ac331b42670ec5a3c57ab67e4de9f8a7848fad1ef0c44947d7be488f869306e1",
+        "filename": "source-preparation.diff",
+        "id": 808502414,
+        "name": "source-preparation.diff",
+        "original_local_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/source-preparation.diff",
+        "size": 90075,
+        "state": "uploaded"
+      },
+      "producer_manifest": {
+        "digest": "sha256:c1fea9422bc295b1a23edf3fb34a3e71e390cd6534d1f4a94afe18cb19c958c7",
+        "filename": "producer-manifest.json",
+        "id": 808502554,
+        "name": "producer-manifest.json",
+        "original_local_path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/producer-manifest.json",
+        "size": 2858723,
+        "state": "uploaded"
+      }
+    },
+    "new_native_cases_executed": 0,
+    "new_signing_acceptance": false,
+    "producer_native_acceptance_status": "INFRA_ERROR",
+    "producer_origin": "local-mac",
+    "producer_repository": "davidpovarsky/hanlin-ai",
+    "producer_run_id": null,
+    "producer_source_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+    "release_id": 462373913,
+    "release_tag": "otzaria-miniapps-private-inputs-9565-20261129",
+    "repository_visibility": "public",
+    "schema": "otzaria.private-miniapps-local-producer/1",
+    "status": "EXACT_ORIGINAL_INPUTS_RETAINED_REQUIRES_ORIGINAL_CONSUMER_ADMISSION",
+    "transport_repository": "davidpovarsky/Maktabah"
+  }
+}
