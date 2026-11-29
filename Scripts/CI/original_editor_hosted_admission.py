@@ -23,6 +23,25 @@ MIRROR_SCHEMA = 'otzaria.private-sdk-mirror/1'
 PUBLIC_CONTRACT = 'e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3'
 NATIVE_SOURCE = '04e0ab2c916542597a40f3a84669cee7fc44d529'
 NATIVE_RUN = '46259857756'
+COMPILER_BASELINE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'
+COMPILER_MANIFEST_BYTES = 1899
+COMPILER_SOURCE_REVIEW = {
+    'schema': 'otzaria.original-sdk-pasteboard-read-options-adoption/1',
+    'status': 'EXACT_PRIVATE_COMPILER_SOURCE_CORRECTION_ONLY',
+    'manifest_path': 'Tools/OriginalEditor/HostedSDK/pasteboard-read-options-source.json',
+    'manifest_sha256': 'dc74f2b80da5dd284da8f5fe10707ab75cd2195f98da8dc4ec9ce9d4f349614b',
+    'path': 'Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift',
+    'before': {'bytes': 6271, 'git_blob': 'e7d115cd681318953bc669a436b72a730114f7ea',
+               'sha256': '0eee42f7036e43d74d82088b2bd21696dc3b248f4430e4c9dfc887bbbc1a60d9'},
+    'after': {'bytes': 6270, 'git_blob': 'fd8185decb9bce1a3662c5ecca19bbbe4e68c467',
+              'sha256': '2a3bae8d19d907dae93550c4573cb1587a7b6c2aa25ae34801d6055f62359d00'},
+    'original_sources_tree': '7916d6987efd2e877b547f965c77d6351dba7f5a',
+    'current_sources_tree': '51f4bc0d1ab6c77c8429d66e805db66d4f656a4a',
+    'public_host_contract_sha256': PUBLIC_CONTRACT,
+    'generated_source_changes': 0, 'native_abi_input_changes': 0,
+    'public_facade_changes': 0, 'native_builds_replayed': 0,
+    'sdk_acceptance': False, 'host_acceptance': False,
+}
 ASSET_FIELDS = ('id', 'name', 'size', 'digest', 'state')
 INPUT_ROLES = {'framework_archive', 'framework_distribution', 'qualification',
                'original_source', 'hanlin_source', 'source_before', 'source_after', 'public_host_contract'}
@@ -326,6 +345,30 @@ def validate_raw_retention(config, packet, retained, observed):
     require(size == retained.get('compressed_bytes'), 'Raw SDK retention size does not equal its exact parts')
 
 
+def validate_private_compiler_source(config, before, heart):
+    """Admit the exact reviewed ReadOptions literal, keeping both real baselines."""
+    source = before.get('generated_import_source', {}).get('compiler_compatibility_source_adoption', {})
+    native = heart.get('reviewed_private_compiler_source_adoption', {})
+    for record, baseline in ((source, COMPILER_BASELINE), (native, NATIVE_SOURCE)):
+        require(isinstance(record, dict)
+                and set(record) == set(COMPILER_SOURCE_REVIEW) | {'original_source', 'current_source', 'verified_source_files'}
+                and all(record.get(key) == value for key, value in COMPILER_SOURCE_REVIEW.items())
+                and record.get('original_source') == baseline and record.get('current_source') == config['source_sha']
+                and positive(record.get('verified_source_files'))
+                and all(type(record.get(key)) is int and record[key] == 0 for key in
+                        ('generated_source_changes', 'native_abi_input_changes', 'public_facade_changes', 'native_builds_replayed'))
+                and record.get('sdk_acceptance') is False and record.get('host_acceptance') is False,
+                'Private compiler correction differs from its exact reviewed source or native baseline')
+    require(source['verified_source_files'] == native['verified_source_files']
+            and before.get('original_trees', {}).get('Anytype/Sources') == COMPILER_SOURCE_REVIEW['current_sources_tree']
+            and config['public_host_contract_sha256'] == PUBLIC_CONTRACT,
+            'Private compiler correction does not bind the complete current original source tree')
+    manifest = before.get('source_inputs', {}).get(COMPILER_SOURCE_REVIEW['manifest_path'], {})
+    require(manifest.get('sha256') == COMPILER_SOURCE_REVIEW['manifest_sha256']
+            and type(manifest.get('bytes')) is int and manifest['bytes'] == COMPILER_MANIFEST_BYTES,
+            'Private compiler review manifest is not an exact actual compiled source input')
+
+
 def validate_source_qualification(config, qualification, before, after, original, api):
     identity = qualification.get('execution_identity', {})
     require(identity.get('producer_kind') == 'github-actions' and identity.get('source_sha') == config['source_sha']
@@ -365,6 +408,7 @@ def validate_source_qualification(config, qualification, before, after, original
     require(hex_digest(heart.get('native_receipt_sha256')) and hex_digest(heart.get('adoption_receipt_sha256'))
             and hex_digest(heart.get('native_manifest_sha256')) and manifest.get('sha256') == heart['native_manifest_sha256'],
             'Native donor manifest is not bound to the actual compiled source observation')
+    validate_private_compiler_source(config, before, heart)
     require(qualification.get('status') == QUALIFIED and qualification.get('phase') == 'COMPLETE'
             and qualification.get('source_sha') == config['source_sha']
             and str(qualification.get('run_id')) == str(config['run_id']) and str(qualification.get('run_attempt')) == '1'

@@ -1,0 +1,81 @@
+{
+  "actual_sdk_compilation_accepted": false,
+  "actual_sdk_source_run_assets_admitted": false,
+  "at_utc": "2026-11-29T14:15:56.179026+00:00",
+  "baseline_app_commit": "d36914aa90f2b2cdcc29d3aff9a1b86c7595ee0a",
+  "cases_failed": 0,
+  "cases_passed": 56,
+  "cases_skipped": 0,
+  "command": [
+    "python3",
+    "Scripts/CI/test-original-editor-hosted-admission.py"
+  ],
+  "elapsed_seconds": 1.243,
+  "execution": "Oracle Linux; real Git and ZIP boundaries; explicitly synthetic producer metadata",
+  "files": {
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45169,
+      "sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+    },
+    "Scripts/CI/test-original-editor-hosted-admission.py": {
+      "bytes": 62234,
+      "sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1"
+    }
+  },
+  "native_app_accepted": false,
+  "new_private_compiler_cases": 7,
+  "original_49_test_bodies_unchanged": true,
+  "original_helper_functions_preserved_except_single_additive_call": [
+    "require",
+    "positive",
+    "hex_digest",
+    "exact_asset",
+    "asset_reference",
+    "relative_path",
+    "input_roles",
+    "transport_roles",
+    "validate_configuration",
+    "committed_json",
+    "timestamp",
+    "validate_producer_metadata",
+    "validate_mirror_metadata",
+    "current_mirror",
+    "read_transported",
+    "validate_raw_retention",
+    "validate_source_qualification",
+    "validate_release_qualification",
+    "validate_provenance",
+    "select_admission",
+    "current_app_source"
+  ],
+  "preserved_gates": [
+    "Exact original native donor run46259857756 and733 generated files; no replay or receipt rewriting",
+    "Same-source actual Debug prerequisite before separate Release jobs",
+    "Original compiled276 public declarations and22 Debug-only declarations; historical270 validator retained",
+    "Original shared-runtime ownership, en/he resources, same toolchain, ZIP/native distribution and current app source predicates",
+    "Distinct authenticated original private-release source assets and Maktabah draft mirror identities"
+  ],
+  "raw_log": {
+    "bytes": 9020,
+    "path": "docs/hq-integration/hosted-original-sdk-consumer-20261129/private-compiler-controls.log",
+    "sha256": "159f8a09690b69d8f2904164ae8689a03197d2108f5cd1adc9cdc1ac3b2e81b1"
+  },
+  "returncode": 0,
+  "reviewed_compiler_source": {
+    "both_observations_bound_to_actual_consumer_source": true,
+    "corrected_sources_tree": "51f4bc0d1ab6c77c8429d66e805db66d4f656a4a",
+    "exact_private_change": "PropertyListSerialization options: [] becomes options: 0; all other original source leaves exact",
+    "manifest_bytes": 1899,
+    "manifest_path": "Tools/OriginalEditor/HostedSDK/pasteboard-read-options-source.json",
+    "manifest_sha256": "dc74f2b80da5dd284da8f5fe10707ab75cd2195f98da8dc4ec9ce9d4f349614b",
+    "original_app_source": "c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a",
+    "original_native_source": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+    "original_sources_tree": "7916d6987efd2e877b547f965c77d6351dba7f5a",
+    "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+    "public_contract_sha256": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+    "source_count_policy": "Positive exact integer and equal between genuine original-source and native-donor observations; synthetic control count is not source evidence"
+  },
+  "schema": "otzaria.hosted-sdk-private-compiler-admission-followup/1",
+  "status": "PASS_MECHANICAL_CONTROLS_ACTUAL_SDK_PENDING",
+  "testflight_uploaded": false
+}

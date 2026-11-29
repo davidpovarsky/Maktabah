@@ -54,7 +54,8 @@ class Fixture:
         self.identity = {'producer_kind': 'github-actions', 'source_sha': self.source,
                          'run_id': '101', 'run_attempt': '1'}
         self.before = {'status': 'SOURCE_BOUND_FRAMEWORK_RUNTIME_NOT_RUN', 'head_sha': self.source,
-            'execution_identity': self.identity, 'original_trees': {'Anytype/Sources': '3' * 40},
+            'execution_identity': self.identity,
+            'original_trees': {'Anytype/Sources': HOSTED['COMPILER_SOURCE_REVIEW']['current_sources_tree']},
             'public_host_contract_sha256': HOSTED['PUBLIC_CONTRACT'],
             'generated_import_source': {'shared_torah_dependency_adoption': {
                 'current_source': self.source, 'after_revision': '414e0d3e95d53509381d233a23fcdd28ef24167a',
@@ -88,6 +89,14 @@ class Fixture:
                 'native_receipt_sha256': '5' * 64, 'adoption_receipt_sha256': sha(encoded(self.native)),
                 'native_manifest_sha256': '4' * 64}}
         self.qualification.update(compiled_surface())
+        compiler = {**copy.deepcopy(HOSTED['COMPILER_SOURCE_REVIEW']),
+            'original_source': HOSTED['COMPILER_BASELINE'], 'current_source': self.source,
+            'verified_source_files': 42}  # Deliberately synthetic; no SDK acceptance.
+        self.before['generated_import_source']['compiler_compatibility_source_adoption'] = compiler
+        self.before['source_inputs'][compiler['manifest_path']] = {
+            'bytes': HOSTED['COMPILER_MANIFEST_BYTES'], 'sha256': compiler['manifest_sha256']}
+        self.qualification['heart']['reviewed_private_compiler_source_adoption'] = {
+            **copy.deepcopy(compiler), 'original_source': HOSTED['NATIVE_SOURCE']}
         self.job = {'id': 102, 'run_id': 101, 'run_attempt': 1, 'head_sha': self.source,
             'head_branch': HOSTED['BRANCH'], 'name': 'original-editor-framework', 'status': 'completed',
             'conclusion': 'success', 'runner_id': 103, 'runner_group_name': 'GitHub Actions', 'labels': ['xcode-27'],
@@ -456,6 +465,75 @@ class HostedAdmissionTests(unittest.TestCase):
         value['generated_import_source']['shared_torah_dependency_adoption']['native_abi_input_changes'] = 1
         with self.assertRaisesRegex(RuntimeError, 'shared Torah dependency transition'):
             self.source(before=value, after=value)
+
+    def test_private_compiler_correction_requires_both_source_observations(self):
+        before, qualification = copy.deepcopy(self.fixture.before), copy.deepcopy(self.fixture.qualification)
+        del before['generated_import_source']['compiler_compatibility_source_adoption']
+        with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+            self.source(before=before, after=before)
+        del qualification['heart']['reviewed_private_compiler_source_adoption']
+        with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+            self.source(qualification=qualification)
+
+    def test_private_compiler_correction_pins_exact_statement_path_and_contract(self):
+        changes = {'path': 'Anytype/Sources/Other.swift', 'manifest_sha256': 'b' * 64,
+                   'before': {'bytes': 6271, 'git_blob': 'b' * 40, 'sha256': 'b' * 64},
+                   'after': {'bytes': 6270, 'git_blob': 'b' * 40, 'sha256': 'b' * 64},
+                   'public_host_contract_sha256': 'b' * 64, 'status': 'PASS'}
+        for key, replacement in changes.items():
+            with self.subTest(key=key):
+                value = copy.deepcopy(self.fixture.before)
+                value['generated_import_source']['compiler_compatibility_source_adoption'][key] = replacement
+                with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+                    self.source(before=value, after=value)
+
+    def test_private_compiler_correction_keeps_actual_baselines_and_current_source(self):
+        for side, key, replacement in [('source', 'original_source', HOSTED['NATIVE_SOURCE']),
+                                        ('native', 'original_source', HOSTED['COMPILER_BASELINE']),
+                                        ('source', 'current_source', 'b' * 40),
+                                        ('native', 'current_source', 'b' * 40)]:
+            with self.subTest(side=side, key=key):
+                before, qualification = copy.deepcopy(self.fixture.before), copy.deepcopy(self.fixture.qualification)
+                record = (before['generated_import_source']['compiler_compatibility_source_adoption']
+                          if side == 'source' else qualification['heart']['reviewed_private_compiler_source_adoption'])
+                record[key] = replacement
+                with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+                    self.source(before=before, after=before, qualification=qualification)
+
+    def test_private_compiler_correction_cannot_admit_another_original_source_tree(self):
+        before, qualification, original = (copy.deepcopy(x) for x in
+                                           (self.fixture.before, self.fixture.qualification, self.fixture.original))
+        before['original_trees']['Anytype/Sources'] = original['original_trees']['Anytype/Sources'] = 'b' * 40
+        before['generated_import_source']['compiler_compatibility_source_adoption']['current_sources_tree'] = 'b' * 40
+        qualification['heart']['reviewed_private_compiler_source_adoption']['current_sources_tree'] = 'b' * 40
+        with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+            self.source(before=before, after=before, original=original, qualification=qualification)
+
+    def test_private_compiler_manifest_must_be_an_actual_exact_source_input(self):
+        for replacement in ({}, {'sha256': 'b' * 64, 'bytes': 1899},
+                            {'sha256': HOSTED['COMPILER_SOURCE_REVIEW']['manifest_sha256'], 'bytes': 1900}):
+            value = copy.deepcopy(self.fixture.before)
+            value['source_inputs'][HOSTED['COMPILER_SOURCE_REVIEW']['manifest_path']] = replacement
+            with self.assertRaisesRegex(RuntimeError, 'Private compiler review manifest'):
+                self.source(before=value, after=value)
+
+    def test_private_compiler_correction_cannot_grant_api_abi_replay_or_acceptance(self):
+        for key, replacement in [('generated_source_changes', 1), ('native_abi_input_changes', 1),
+                                 ('public_facade_changes', 1), ('native_builds_replayed', 1),
+                                 ('sdk_acceptance', True), ('host_acceptance', True),
+                                 ('native_builds_replayed', False)]:
+            with self.subTest(key=key, replacement=replacement):
+                value = copy.deepcopy(self.fixture.qualification)
+                value['heart']['reviewed_private_compiler_source_adoption'][key] = replacement
+                with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+                    self.source(qualification=value)
+
+    def test_private_compiler_source_counts_must_be_positive_exact_and_equal(self):
+        for replacement in (0, True, 43):
+            value = copy.deepcopy(self.fixture.before)
+            value['generated_import_source']['compiler_compatibility_source_adoption']['verified_source_files'] = replacement
+            with self.assertRaisesRegex(RuntimeError, 'Private compiler correction'):
+                self.source(before=value, after=value)
 
     def test_incomplete_framework_shared_owner_or_different_toolchain_fails(self):
         for key, replacement in [('external_consumer_build', 'FAIL'), ('shared_runtime_ownership', {}),
