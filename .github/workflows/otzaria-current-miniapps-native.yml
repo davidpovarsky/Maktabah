@@ -1,0 +1,94 @@
+name: Current Otzaria and original MiniApps native acceptance
+
+on:
+  push:
+    branches:
+      - codex/otzaria-current-miniapps-native-20261129
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact current source to build and exercise with the original MiniApps producer
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: otzaria-current-miniapps-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  original-three-cases:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    permissions:
+      actions: read
+      contents: write
+    env:
+      EXPECTED_CHECKOUT_SHA: ${{ inputs.expected_sha || github.sha }}
+      ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
+      ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
+      OTZARIA_MINIAPPS_PRODUCER_INPUTS: Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json
+    steps:
+      - name: Checkout the immutable current candidate
+        id: checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          clean: false
+      - name: Require the requested source without replacing any existing evidence
+        id: fresh_workspace
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert re.fullmatch(r'[a-f0-9]{40}', head)
+          assert head == os.environ['EXPECTED_CHECKOUT_SHA'] == os.environ['GITHUB_SHA']
+          outputs = ['build/artifacts', 'build/DerivedData', 'build/hq-stage2',
+                     'build/miniapps-producer', 'build/private-miniapps-native-retention']
+          occupied = [name for name in outputs if pathlib.Path(name).exists() or pathlib.Path(name).is_symlink()]
+          if occupied:
+              raise RuntimeError('Preserve earlier output; a fresh job is required: ' + ', '.join(occupied))
+          PY
+      - name: Select the exact qualified original SDK and installed runtime
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --report build/artifacts/miniapps-current-runner/toolchain-selection.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Read the original source-pinned Zayit build mode
+        id: zayit_source_mode
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          value = json.loads(pathlib.Path('Scripts/CI/hq-stage2-focused-apple.inputs.json').read_bytes()).get('rebuild_zayit_framework', False)
+          assert type(value) is bool
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('rebuild=' + str(value).lower() + '\n')
+          PY
+      - name: Use Rust only for the reviewed matching Zayit build
+        if: ${{ steps.zayit_source_mode.outputs.rebuild == 'true' }}
+        uses: dtolnay/rust-toolchain@stable
+      - name: Verify the private original producer and complete source objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/CI/run-current-miniapps-native.py prepare-inputs
+      - name: Build the current app and UI runner once with the original miniTest10 profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --simulator-data-profile miniTest10
+      - name: Execute and collect the unchanged original three native cases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/CI/run-current-miniapps-native.py run-existing-build
+      - name: Retain actual products and raw outcomes in a private unpublished draft
+        if: ${{ always() && steps.fresh_workspace.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/CI/retain-current-miniapps-evidence.py

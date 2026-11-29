@@ -1,0 +1,53 @@
+{
+  "base_source": "f91f80b27d4de0064aacf56ea4b14a90886258a1",
+  "files": {
+    ".github/workflows/ios-testflight.yml": {
+      "bytes": 62219,
+      "sha256": "9fea6557794c16eb80f5d34dc94b4a176d47ac888107b87f72d263acdfd1c14b"
+    },
+    ".github/workflows/otzaria-current-miniapps-native.yml": {
+      "bytes": 4292,
+      "sha256": "8ce1ed69023fbe647e49dfb757e7e04c5b852e45f5b8e1bc3c40c5693fa14597"
+    },
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "bytes": 45227,
+      "sha256": "0c40e0f412c77f9c563dd8e3e2ad5d3bc73ad38091fe1def04c444e6961a1e66"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 12926,
+      "sha256": "4fa011f0fa13a66d9943577bb15b2e164d0dc0dff9fbb57b585d164df18de24c"
+    },
+    "Scripts/CI/select-runtime27-toolchain.py": {
+      "bytes": 11373,
+      "sha256": "70971f7ffa7d9d8ff1e94e82c47e268cef0cd35352740abfc8ae69e4be86d7da"
+    },
+    "Scripts/CI/test_current_miniapps_runner.py": {
+      "bytes": 7147,
+      "sha256": "7727462b5b7cdd306365636aabc188b2a7fb48ec6262046f31bd72d566b0f31d"
+    }
+  },
+  "independent_review": {
+    "agent": "wave3_ui",
+    "result": "CLEAR_AFTER_FRESH_WORKSPACE_AND_ORIGINAL_BUILD_AUDIT_PRESERVATION_FIXES",
+    "reviewed_caller_sha256": "4fa011f0fa13a66d9943577bb15b2e164d0dc0dff9fbb57b585d164df18de24c",
+    "reviewed_native_workflow_sha256": "8ce1ed69023fbe647e49dfb757e7e04c5b852e45f5b8e1bc3c40c5693fa14597",
+    "reviewed_selector_sha256": "70971f7ffa7d9d8ff1e94e82c47e268cef0cd35352740abfc8ae69e4be86d7da"
+  },
+  "native_cases_executed": 0,
+  "new_app_builds_executed": 0,
+  "portable_controls": {
+    "command": "python3 Scripts/CI/test_current_miniapps_runner.py",
+    "evidence_kind": "Observed tool execution; synthetic build records and real temporary filesystem, no native app execution",
+    "executed_fail": 0,
+    "executed_pass": 9,
+    "executed_skip": 0,
+    "runtime": "Linux Python in shared task workspace"
+  },
+  "schema": "otzaria.current-miniapps-workflow-review/1",
+  "status": "PORTABLE_CONTROL_AND_SOURCE_REVIEW_PASS_NATIVE_NOT_RUN",
+  "testflight_uploaded": false,
+  "workflow_checks": [
+    "Three YAML documents parsed with unique mapping keys",
+    "All shell run steps in three workflows passed bash -n"
+  ]
+}

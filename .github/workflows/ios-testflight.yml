@@ -34,6 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
+  ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
   PRODUCT_NAME: Maktabah
@@ -118,6 +120,8 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
+      - name: Select the qualified original SDK toolchain for this job
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --report "$BUILD_DIR/logs/qualified-sdk-toolchain.json"
       - name: Verify existing Xcode 27
         id: xcode
         run: |

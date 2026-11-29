@@ -48,7 +48,13 @@ def original_editor_toolchain(admission, repo):
     if raw != committed:
         raise RuntimeError("Original SDK toolchain input differs from the reviewed checkout")
     config = json.loads(raw)
-    if config.get("schema") == 2:
+    if config.get("hosted_input_schema") is not None or config.get("artifact_kind") == "private-release-asset":
+        import runpy
+        hosted = runpy.run_path(str(Path(__file__).with_name("original_editor_hosted_admission.py")))
+        hosted["validate_configuration"](config)
+        if config.get("variant") != "debug-simulator":
+            raise RuntimeError("Native UI requires the exact hosted Debug Simulator toolchain")
+    elif config.get("schema") == 2:
         import runpy
         continuation = runpy.run_path(str(Path(__file__).with_name("original_editor_continuation_admission.py")))
         framework, _ = continuation["validate_configuration"](config)

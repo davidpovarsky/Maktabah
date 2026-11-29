@@ -70,6 +70,10 @@ permissions:
   actions: read
   contents: read
 
+env:
+  ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
+  ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
+
 concurrency:
   group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}
   cancel-in-progress: true
@@ -120,7 +124,14 @@ jobs:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
       - name: Select an existing SDK-matched runtime for the full device matrix
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env
+        env:
+          CURRENT_RUNTIME_MODE: ${{ inputs.runtime27_mode }}
+        run: |
+          args=()
+          if [[ "$CURRENT_RUNTIME_MODE" == ui || "$CURRENT_RUNTIME_MODE" == release ]]; then
+            args+=(--original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION")
+          fi
+          python3 Scripts/CI/select-runtime27-toolchain.py --github-env "${args[@]}"
       - name: Verify exact-input reuse of the original Apple Foundation55
         if: ${{ inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release' }}
         env:
@@ -275,7 +286,7 @@ jobs:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
       - name: Select the identical installed SDK and runtime
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/artifacts/runtime27/native-toolchain-selection.json
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --report build/artifacts/runtime27/native-toolchain-selection.json
       - name: Execute the complete matrix with the original Debug products
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -334,7 +345,7 @@ jobs:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
       - name: Select the identical installed SDK and runtime
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/artifacts/runtime27/production-toolchain-selection.json
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --report build/artifacts/runtime27/production-toolchain-selection.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22

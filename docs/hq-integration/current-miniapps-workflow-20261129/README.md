@@ -1,0 +1,13 @@
+# Current original MiniApps native caller
+
+This manual/dedicated-branch workflow builds the frozen current app and UI runner exactly once with the original `miniTest10` build-time profile. It then calls the unchanged original MiniApps prepare, product export, producer restore, execute and collect functions. The wrapper never invokes another app or producer build. The original two iPad cases and one Hebrew iPhone picker case, SQLite/callback/file/runtime-image validators, and interruption controller remain authoritative.
+
+The normal runtime27 build has a different default data profile; it cannot be silently reused as a miniTest10 build. A reused build must match the exact requested GitHub source, original application source and all four product trees, unchanged miniTest10 Info.plist bytes, original generated project/workspace, and the current SDK admission. The full original collector remains the final native authority. Execution and collection failures are preserved separately.
+
+Before the original sparse Hanlin preparation can be consumed, this lane fetches complete immutable9565 producer objects with no filter while retaining the current9bc checkout. All producer blobs must be available with lazy fetch disabled. The authenticated private input downloader and original producer source/ZIP/codesign validators retain separate producer and consumer identities and preserve the original producer INFRA_ERROR.
+
+A no-write fresh-workspace guard precedes the original toolchain selector. Old suite output is refused, never deleted or overwritten. The original compiler-time source and Hanlin audit files are copied byte-for-byte into an exclusive evidence folder before the unchanged post-build rechecks. Complete native products and raw artifacts are retained by the separately reviewed private draft retainer; no binary output is published as an Actions artifact.
+
+The hosted SDK input is now accepted by the original installed-toolchain selector through its strict hosted configuration validator. Legacy selectors retain their existing branches, and the entire observed Xcode/Swift/SDK tuple must match. The original runtime27 and TestFlight workflows select the finalized hosted route inputs. Their original native-release and owner-signature gates remain in force.
+
+Nine portable boundary controls and YAML/shell syntax checks passed. These are source/control-flow checks only. This commit contains no current app build, native MiniApps PASS, full Native release acceptance, CloudKit deployment, owner signature or TestFlight upload. Actual hosted input IDs and the final app-source bindings remain required before dispatch.
