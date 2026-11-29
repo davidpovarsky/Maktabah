@@ -1,0 +1,424 @@
+{
+  "development_imported": false,
+  "errors": 0,
+  "failures": 0,
+  "native_qualified": false,
+  "production_deployed": false,
+  "production_exported": false,
+  "production_verified": false,
+  "refusal_observations": [
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: bkId",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: bkId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: contentId",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: contentId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: rangeLocation",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: rangeLocation"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: rangeLength",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: rangeLength"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: rangeDiacLocation",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: rangeDiacLocation"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: rangeDiacLength",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: rangeDiacLength"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: colorHex",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: colorHex"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: type",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: type"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: note",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: note"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: createdAt",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: createdAt"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: context",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: context"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: page",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: page"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: part",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: part"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: lastModified",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: lastModified"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: tags",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: tags"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: backendLocator",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: backendLocator"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: otzariaEnvelope",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: otzariaEnvelope"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "Annotation missing fields: otzariaEnvelopeMetadata",
+        "Annotation custom field count: expected 18, found 17",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "Annotation missing fields: otzariaEnvelopeMetadata"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchFolder missing fields: name",
+        "SearchFolder custom field count: expected 3, found 2",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchFolder missing fields: name"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchFolder missing fields: lastModified",
+        "SearchFolder custom field count: expected 3, found 2",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchFolder missing fields: lastModified"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchFolder missing fields: parentCkRecordId",
+        "SearchFolder custom field count: expected 3, found 2",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchFolder missing fields: parentCkRecordId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: name",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: name"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: query",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: query"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: searchMode",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: searchMode"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: nearDistance",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: nearDistance"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: archive",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: archive"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: bkId",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: bkId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: contentId",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: contentId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: lastModified",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: lastModified"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "SearchResult missing fields: folderCkRecordId",
+        "SearchResult custom field count: expected 9, found 8",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "SearchResult missing fields: folderCkRecordId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: bookId",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: bookId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: lastContentId",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: lastContentId"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: lastOpenedAt",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: lastOpenedAt"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: favoritedAt",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: favoritedAt"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: positionUpdatedAt",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: positionUpdatedAt"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: isFavorite",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: isFavorite"
+    },
+    {
+      "case": "test_every_required_field_remains_required",
+      "failures": [
+        "ReadingEntry missing fields: lastModified",
+        "ReadingEntry custom field count: expected 7, found 6",
+        "total required-record custom field count: expected 37, found 36"
+      ],
+      "required_refusal": "ReadingEntry missing fields: lastModified"
+    },
+    {
+      "case": "test_extra_custom_field_is_rejected_in_each_original_record",
+      "failures": [
+        "Annotation unexpected custom fields: unreviewedField",
+        "Annotation custom field count: expected 18, found 19",
+        "total required-record custom field count: expected 37, found 38"
+      ],
+      "required_refusal": "Annotation unexpected custom fields: unreviewedField"
+    },
+    {
+      "case": "test_extra_custom_field_is_rejected_in_each_original_record",
+      "failures": [
+        "SearchFolder unexpected custom fields: unreviewedField",
+        "SearchFolder custom field count: expected 3, found 4",
+        "total required-record custom field count: expected 37, found 38"
+      ],
+      "required_refusal": "SearchFolder unexpected custom fields: unreviewedField"
+    },
+    {
+      "case": "test_extra_custom_field_is_rejected_in_each_original_record",
+      "failures": [
+        "SearchResult unexpected custom fields: unreviewedField",
+        "SearchResult custom field count: expected 9, found 10",
+        "total required-record custom field count: expected 37, found 38"
+      ],
+      "required_refusal": "SearchResult unexpected custom fields: unreviewedField"
+    },
+    {
+      "case": "test_extra_custom_field_is_rejected_in_each_original_record",
+      "failures": [
+        "ReadingEntry unexpected custom fields: unreviewedField",
+        "ReadingEntry custom field count: expected 7, found 8",
+        "total required-record custom field count: expected 37, found 38"
+      ],
+      "required_refusal": "ReadingEntry unexpected custom fields: unreviewedField"
+    },
+    {
+      "case": "test_old_35_field_schema_cannot_pass_the_production_verifier",
+      "returncode": 1,
+      "stdout": "::error::Production CloudKit schema mismatch\n::error::Annotation missing fields: otzariaEnvelope, otzariaEnvelopeMetadata\n::error::Annotation custom field count: expected 18, found 16\n::error::total required-record custom field count: expected 37, found 35\n"
+    },
+    {
+      "case": "test_original_annotation_record_is_not_replaced",
+      "failures": [
+        "missing record type: Annotation",
+        "total required-record custom field count: expected 37, found 19"
+      ],
+      "required_refusal": "missing record type: Annotation"
+    },
+    {
+      "case": "test_same_total_does_not_allow_metadata_on_another_record",
+      "failures": [
+        "Annotation missing fields: otzariaEnvelopeMetadata",
+        "Annotation custom field count: expected 18, found 17",
+        "SearchResult unexpected custom fields: otzariaEnvelopeMetadata",
+        "SearchResult custom field count: expected 9, found 10"
+      ],
+      "required_refusal": "Annotation missing fields: otzariaEnvelopeMetadata"
+    },
+    {
+      "case": "test_wrong_rich_field_types_are_rejected",
+      "failures": [
+        "Annotation.otzariaEnvelope: expected ASSET, found BYTES"
+      ],
+      "required_refusal": "Annotation.otzariaEnvelope: expected"
+    },
+    {
+      "case": "test_wrong_rich_field_types_are_rejected",
+      "failures": [
+        "Annotation.otzariaEnvelopeMetadata: expected STRING, found ASSET"
+      ],
+      "required_refusal": "Annotation.otzariaEnvelopeMetadata: expected"
+    }
+  ],
+  "schema": "otzaria.rich-envelope-schema-controls/1",
+  "schema_sha256": "ea158f42c47ea859ff013f6dd6b98c662ad9eb865087a816cee5f5947b685695",
+  "scope": "LOCAL_SCHEMA_COMPATIBILITY_AND_REFUSAL_CONTROLS_ONLY",
+  "skipped": 0,
+  "status": "PASS",
+  "tests_run": 8,
+  "verifier_sha256": "b680861074ad084d6541572deaa6e015e5aa15f4064f4fc6f00a5a7dbb75c08f"
+}

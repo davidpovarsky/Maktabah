@@ -1,0 +1,14 @@
+test_every_required_field_remains_required (__main__.SchemaControls.test_every_required_field_remains_required) ... ok
+test_extra_custom_field_is_rejected_in_each_original_record (__main__.SchemaControls.test_extra_custom_field_is_rejected_in_each_original_record) ... ok
+test_old_35_field_schema_cannot_pass_the_production_verifier (__main__.SchemaControls.test_old_35_field_schema_cannot_pass_the_production_verifier) ... ok
+test_original_annotation_record_is_not_replaced (__main__.SchemaControls.test_original_annotation_record_is_not_replaced) ... ok
+test_original_cloudkit_export_system_fields_remain_compatible (__main__.SchemaControls.test_original_cloudkit_export_system_fields_remain_compatible) ... ok
+test_repository_schema_keeps_original_records_and_two_typed_fields (__main__.SchemaControls.test_repository_schema_keeps_original_records_and_two_typed_fields) ... ok
+test_same_total_does_not_allow_metadata_on_another_record (__main__.SchemaControls.test_same_total_does_not_allow_metadata_on_another_record) ... ok
+test_wrong_rich_field_types_are_rejected (__main__.SchemaControls.test_wrong_rich_field_types_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.065s
+
+OK
+{"schema": "otzaria.rich-envelope-schema-controls/1", "scope": "LOCAL_SCHEMA_COMPATIBILITY_AND_REFUSAL_CONTROLS_ONLY", "production_exported": false, "production_verified": false, "development_imported": false, "production_deployed": false, "native_qualified": false, "schema_sha256": "ea158f42c47ea859ff013f6dd6b98c662ad9eb865087a816cee5f5947b685695", "verifier_sha256": "b680861074ad084d6541572deaa6e015e5aa15f4064f4fc6f00a5a7dbb75c08f", "tests_run": 8, "failures": 0, "errors": 0, "skipped": 0, "status": "PASS"}

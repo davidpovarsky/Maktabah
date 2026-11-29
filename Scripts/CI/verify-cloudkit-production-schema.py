@@ -26,6 +26,8 @@ EXPECTED = {
         "lastModified": "INT64",
         "tags": "LIST<STRING>",
         "backendLocator": "STRING",
+        "otzariaEnvelope": "ASSET",
+        "otzariaEnvelopeMetadata": "STRING",
     },
     "SearchFolder": {
         "name": "STRING",
@@ -118,9 +120,9 @@ def find_mismatches(actual: dict[str, dict[str, str]]) -> list[str]:
             )
 
     total = sum(len(actual.get(name, {})) for name in EXPECTED)
-    if total != 35:
+    if total != 37:
         failures.append(
-            f"total required-record custom field count: expected 35, found {total}"
+            f"total required-record custom field count: expected 37, found {total}"
         )
     return failures
 
@@ -141,7 +143,7 @@ def main() -> int:
     print("Production CloudKit schema verified semantically:")
     for name in EXPECTED:
         print(f"  {name}: {len(actual[name])} custom fields")
-    print("  total: 35 custom fields")
+    print("  total: 37 custom fields")
     return 0
 
 

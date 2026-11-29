@@ -1,0 +1,44 @@
+{
+  "baseline_schema_sha256": "f8def9575b067b7df381bca416a1574112c29d6e230038261ad5559913519579",
+  "baseline_source": "85829917c1e1b9e4782176e3e663c039e86dc973",
+  "browser_recovery": "CONNECTED_ORIGINATING_BROWSER_CONTEXT_UNAVAILABLE",
+  "candidate_custom_fields": 37,
+  "candidate_schema_sha256": "ea158f42c47ea859ff013f6dd6b98c662ad9eb865087a816cee5f5947b685695",
+  "changed_existing_fields": [],
+  "container": "iCloud.com.davidpovarsky.chavrusatext",
+  "development_imported": false,
+  "exact_additions": {
+    "Annotation.otzariaEnvelope": {
+      "after": "ASSET",
+      "before": null
+    },
+    "Annotation.otzariaEnvelopeMetadata": {
+      "after": "STRING",
+      "before": null
+    }
+  },
+  "local_controls": {
+    "failures": 0,
+    "refusal_observations": 46,
+    "skipped": 0,
+    "tests": 8
+  },
+  "native_qualified": false,
+  "observed_utc": "2026-11-29T12:23:19.597764+00:00",
+  "original_custom_fields": 35,
+  "production_deployed": false,
+  "production_export_attempt": {
+    "job_id": 141338265142,
+    "observed_error": "Session has expired or is invalid. A new management token may be required.",
+    "outcome": "FAIL_BEFORE_SCHEMA_EXPORT",
+    "run_id": 46260321927,
+    "source": "a6fc23cd6c6e0ac485c08aea43619fdda3ddec3a",
+    "url": "https://github.com/davidpovarsky/Maktabah/actions/runs/46260321927"
+  },
+  "production_exported": false,
+  "production_verified": false,
+  "record_types_unchanged": true,
+  "removed_fields": [],
+  "schema": "otzaria.cloudkit-additive-schema-preparation/1",
+  "verifier_sha256": "b680861074ad084d6541572deaa6e015e5aa15f4064f4fc6f00a5a7dbb75c08f"
+}

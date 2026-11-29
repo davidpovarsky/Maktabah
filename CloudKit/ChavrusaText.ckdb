@@ -20,7 +20,9 @@ RECORD TYPE Annotation (
     part INT64,
     lastModified INT64,
     tags LIST<STRING>,
-    backendLocator STRING
+    backendLocator STRING,
+    otzariaEnvelope ASSET,
+    otzariaEnvelopeMetadata STRING
 );
 
 RECORD TYPE SearchFolder (
