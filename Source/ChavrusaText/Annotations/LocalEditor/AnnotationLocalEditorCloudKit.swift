@@ -3,8 +3,8 @@ import Foundation
 
 extension AnnotationLocalEditorCloudClient {
     /// Uses only the original configured container/private DB/zone and original
-    /// Annotation CKRecord mapping. It grants no Anytype Space, exchange target,
-    /// substitute account, or rich-body transport.
+    /// Annotation CKRecord mapping and the additive complete-envelope fields.
+    /// It grants no Anytype Space, exchange target or substitute account.
     static func original() -> Self? {
         guard AppConfig.useICloud else { return nil }
         let core = CloudKitCoreManager.shared
@@ -39,19 +39,10 @@ extension AnnotationLocalEditorCloudClient {
             // actual instance through completion, without adding a retain cycle.
             withExtendedLifetime(debouncer) {}
             return try result.get()
-        }, upload: { annotation in
-            guard let record = annotation.toCKRecord(zoneID: core.zoneId) else { return .notAttempted(.invalidRecord) }
-            return await withCheckedContinuation { continuation in
-                // Completion precedes notification as in the original Core.
-                // This operation owns its later notification and therefore
-                // suppresses only the default live-settings/global worker path.
-                core.upload(records: [record], completionNotification: {}) { result in
-                    switch result {
-                    case .success: continuation.resume(returning: .succeeded)
-                    case .failure(let error): continuation.resume(returning: .failed(error))
-                    }
-                }
-            }
+        }, uploadDestination: { identity in
+            try AnnotationCloudEnvelopeCloudKit.destination(identity: identity, zone: core.zoneId)
+        }, upload: { value, authorization in
+            await AnnotationCloudEnvelopeCloudKit.upload(value, core: core, authorization: authorization)
         }, workerRequest: {
             core.workerRequestSnapshot()
         }, waitForWorker: {

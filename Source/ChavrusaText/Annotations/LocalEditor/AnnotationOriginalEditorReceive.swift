@@ -128,6 +128,8 @@ final class AnnotationOriginalEditorReceivePresentation: Identifiable {
             }.value
             try observed.requireCurrent(); try requireOpen()
             allMappings = storedMappings
+            try await AnnotationOriginalEditorReplayCoordinator.shared.prepareForOriginalEditor()
+            try observed.requireCurrent(); try requireOpen()
             localStopNeedsRetry = true
             try await AnytypeOriginalEditorModule.suspendLocalAnnotationRuntime(
                 appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier)
@@ -733,7 +735,7 @@ struct AnnotationOriginalEditorReceiveView: View {
     }
 }
 
-private enum AnnotationOriginalEditorReceiveHistory {
+enum AnnotationOriginalEditorReceiveHistory {
     private struct ReadRecord: Encodable {
         let schema = "otzaria.original.annotation.received.v1"
         let remoteDeviceAcknowledgement = false

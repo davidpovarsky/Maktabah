@@ -105,6 +105,14 @@ struct AnnotationOriginalEditorProductionEntry: View {
         } catch { return error.localizedDescription }
     }
 
+    private var cloudReviewError: String? {
+        do {
+            try draft().requireUnchanged(annotation)
+            guard workspace != nil else { throw AnnotationOriginalEditorUIError.unavailable }
+            return nil
+        } catch { return error.localizedDescription }
+    }
+
     var body: some View {
         if !Self.qualificationOwnsEntry {
             ThemeSection {
@@ -128,6 +136,28 @@ struct AnnotationOriginalEditorProductionEntry: View {
                 }
                 .accessibilityIdentifier("annotation-expanded-editor-open")
                 .disabled(entryError != nil)
+
+                if annotation.id != nil {
+                    Button {
+                        do {
+                            try draft().requireUnchanged(annotation)
+                            guard !childPresented, let workspace else { throw AnnotationOriginalEditorUIError.unavailable }
+                            let owner = try AnnotationCloudConflictReviewOwner(annotation: annotation,
+                                store: .shared, workspace: workspace)
+                            presentOwned(.init {
+                                AnnotationCloudConflictReviewView(load: { try await owner.load() },
+                                    resolve: { snapshot, choice in try await owner.resolve(snapshot, choice: choice) })
+                                    .onDisappear { owner.retire() }
+                            })
+                        } catch { entryMessage = error.localizedDescription }
+                    } label: {
+                        Label {
+                            Text("Review iCloud note conflicts", tableName: "OriginalAnnotationEditor")
+                        } icon: { Image(systemName: "exclamationmark.icloud") }
+                    }
+                    .accessibilityIdentifier("annotation-cloud-conflict-review-open")
+                    .disabled(cloudReviewError != nil || childPresented)
+                }
 
                 if availability == .rich {
                     Button {
@@ -328,6 +358,118 @@ struct AnnotationOriginalEditorProductionEntry: View {
             entryMessage = String(localized: "The saved note could not be checked. Close and reopen it before editing.",
                                   table: "OriginalAnnotationEditor")
         }
+    }
+}
+
+/// The visible review owns one original profile connection, scene mapping and
+/// OS-resolved CloudKit account. A displayed CAS token is never reconstructed
+/// from its receipt ID. Plain legacy notes do not need a rich-body head or an
+/// Anytype account to review a saved CloudKit conflict.
+@MainActor
+private final class AnnotationCloudConflictReviewOwner {
+    typealias Snapshot = AnnotationCloudEnvelopeStore.ReviewSnapshot
+    private let annotation: Annotation
+    private let store: AnnotationStore
+    private let connection: AnnotationLocalEditorConnection
+    private let workspace: StudyWorkspaceNavigationAdapter
+    private let mapping: StudyWorkspaceMappingObservation
+    private let lifetime = AnnotationLocalEditorLifetime()
+    private var mappingSubscription: StudyWorkspaceMappingSubscription?
+    private var cloud: AnnotationCloudImportOwner?
+    private var acceptedDeletion = false
+
+    init(annotation: Annotation, store: AnnotationStore, workspace: StudyWorkspaceNavigationAdapter) throws {
+        guard let id = annotation.id, id > 0, let record = annotation.ckRecordId, !record.isEmpty,
+              let mapping = workspace.mappingOwnershipObservation(), mapping.coverage == .liveNativeSetters,
+              mapping.source.event.phase == .available, mapping.source.event.epoch == mapping.epoch else {
+            throw AnnotationOriginalEditorUIError.unavailable
+        }
+        self.annotation = annotation; self.store = store; self.workspace = workspace; self.mapping = mapping
+        connection = try store.repository.captureLocalEditorConnection()
+        mappingSubscription = mapping.source.subscribeInvalidation(owner: self) { owner, _ in owner.retire() }
+        try requireCurrent()
+    }
+
+    private func requireCurrent() throws {
+        try Task.checkCancellation(); try lifetime.requireCurrent(); try connection.lifetime.requireCurrent()
+        guard let current = workspace.mappingOwnershipObservation(), current.coverage == .liveNativeSetters,
+              current.source === mapping.source, current.owner == mapping.owner,
+              current.scene.utf8.elementsEqual(mapping.scene.utf8), current.epoch == mapping.epoch,
+              current.projection == mapping.projection, current.source.event.phase == .available,
+              current.source.event.epoch == mapping.epoch else { throw AnnotationOriginalEditorUIError.changed }
+        // Outside every held DB/account lock. This rejects a new profile; it
+        // never replaces the captured connection with whichever one is current.
+        let actual = try store.repository.captureLocalEditorConnection()
+        guard actual.database === connection.database, actual.lifetime === connection.lifetime,
+              actual.databaseURL == connection.databaseURL else { throw AnnotationOriginalEditorUIError.changed }
+    }
+
+    private func accountOwner() async throws -> AnnotationCloudImportOwner {
+        try requireCurrent()
+        if let cloud {
+            try await cloud.validate()
+            try requireCurrent()
+            return cloud
+        }
+        let captured = try await AnnotationCloudImportOwner.capture(repository: store.repository,
+            zone: CloudKitCoreManager.shared.zoneId)
+        try requireCurrent()
+        guard captured.store.connection.database === connection.database,
+              captured.store.connection.lifetime === connection.lifetime,
+              captured.store.connection.databaseURL == connection.databaseURL else {
+            throw AnnotationOriginalEditorUIError.changed
+        }
+        cloud = captured
+        return captured
+    }
+
+    func load() async throws -> [AnnotationCloudConflictReviewItem<Snapshot>] {
+        let captured = try await accountOwner()
+        if acceptedDeletion { return [] }
+        let rows = try captured.store.reviewSnapshots(annotationID: annotation.id,
+            expectedRecordID: annotation.ckRecordId,
+            destination: captured.destination, account: captured.client.account.lifetime)
+        return rows.map { snapshot in
+            let kind: AnnotationCloudConflictKind
+            switch snapshot.kind {
+            case .rich: kind = .rich
+            case .plain: kind = .plain
+            case .deletion: kind = .deletion
+            case .unsupported: kind = .unsupported
+            }
+            return .init(id: snapshot.id, snapshot: snapshot, kind: kind,
+                currentPreview: snapshot.currentPreview, incomingPreview: snapshot.incomingPreview,
+                canKeepLocal: snapshot.canKeepLocal, canAcceptIncoming: snapshot.canAcceptIncoming)
+        }
+    }
+
+    func resolve(_ snapshot: Snapshot, choice: AnnotationCloudConflictChoice) async throws {
+        guard let captured = cloud else { throw AnnotationOriginalEditorUIError.changed }
+        try requireCurrent()
+        try await captured.validate()
+        try requireCurrent()
+        // No await separates this final original scene/profile check from the
+        // synchronous original SQLite/account CAS and its atomic receipt.
+        let resolved = try captured.store.resolve(snapshot,
+            choice: choice == .keepLocal ? .keepLocal : .acceptIncoming,
+            account: captured.client.account.lifetime, repository: store.repository)
+        acceptedDeletion = choice == .acceptIncoming && snapshot.kind == .deletion
+        // These are post-commit publication effects, never rollback claims.
+        // A later refresh failure cannot turn the saved choice into a retry.
+        store.clearAllCaches()
+        if let resolved {
+            store.events.send(.updated(resolved))
+            if choice == .keepLocal {
+                CloudKitSyncManager.shared.upload(annotations: [resolved], trackPending: false)
+            }
+        } else if let id = annotation.id {
+            store.events.send(.deleted(id: id, annotation: annotation))
+        }
+    }
+
+    func retire() {
+        lifetime.retire()
+        cloud?.client.account.lifetime.retire()
     }
 }
 
@@ -744,6 +886,8 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
                 throw AnnotationOriginalEditorUIError.changed
             }
             self.snapshot = snapshot
+            try await AnnotationOriginalEditorReplayCoordinator.shared.prepareForOriginalEditor()
+            try observation.requireCurrent(); try Task.checkCancellation()
             localStopNeedsRetry = true
             try await AnytypeOriginalEditorModule.suspendLocalAnnotationRuntime(
                 appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier)

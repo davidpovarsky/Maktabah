@@ -392,7 +392,8 @@ extension AnnotationLocalEditorPersistence {
     /// version under DB→editor→connection→account, retaining those lifetimes
     /// through the original COMMIT. Any unrelated/intervening write defers ACK.
     func acknowledgeCloud(_ witness: AnnotationLocalEditorCloudWitness,
-                          account: AnnotationLocalEditorLifetime) throws -> AnnotationLocalEditorCloudWitness? {
+                          account: AnnotationLocalEditorLifetime,
+                          destination: AnnotationExchangeDestination? = nil) throws -> AnnotationLocalEditorCloudWitness? {
         try withCloudLifetimes(account: account) {
             var next: AnnotationLocalEditorCloudWitness?
             try connection.database.transaction {
@@ -408,13 +409,25 @@ extension AnnotationLocalEditorPersistence {
                 guard sqlite3_changes64(connection.database.dbPointer) == 1 else {
                     throw AnnotationLocalEditorCloudDeferral.pendingChanged
                 }
-                let writes = try cloudWritesLocked()
+                var writes = try cloudWritesLocked()
                 guard writes.totalChanges == witness.writes.totalChanges + 1,
                       writes.dataVersion == witness.writes.dataVersion,
                       try cloudPendingLocked(recordID: witness.saved.snapshot.annotation.ckRecordId) == nil else {
                     throw AnnotationLocalEditorCloudDeferral.pendingChanged
                 }
                 try validateCloudSavedLocked(witness.saved)
+                if let destination {
+                    let before = writes
+                    let value = try AnnotationCloudUploadValue.committed(witness.saved, digest: digest)
+                    let changes = try AnnotationCloudEnvelopeStore(connection: connection, digest: digest)
+                        .recordAcknowledgementLocked(value, destination: destination)
+                    writes = try cloudWritesLocked()
+                    guard changes >= 0, changes <= 1, before.totalChanges <= Int64.max - changes,
+                          writes.totalChanges == before.totalChanges + changes,
+                          writes.dataVersion == before.dataVersion else {
+                        throw AnnotationLocalEditorCloudDeferral.pendingChanged
+                    }
+                }
                 next = .init(saved: witness.saved, pending: nil, writes: writes)
             }
             // Reaching here means DELETE really committed. Never add a throwing

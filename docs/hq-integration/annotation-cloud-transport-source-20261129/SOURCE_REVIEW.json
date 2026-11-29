@@ -1,0 +1,46 @@
+{
+  "actual_server_change_tags_fabricated": false,
+  "apple_typecheck_executed": false,
+  "at_utc": "2026-11-29T13:38:52.757049+00:00",
+  "cloudkit_service_execution": false,
+  "component_control_declarations": 14,
+  "component_controls_executed": false,
+  "files": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": {
+      "bytes": 26893,
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift": {
+      "bytes": 3520,
+      "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925"
+    },
+    "Source/Core/CloudKit/CloudKitCoreManager.swift": {
+      "bytes": 14982,
+      "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12"
+    },
+    "Tests/HQ/annotation-cloud-envelope/CloudKitTransportAcceptance.swift": {
+      "bytes": 19674,
+      "sha256": "412f66cb60351788a6389c8f74640ab6514f6c2f7ed7cda7cfc7ff25bdbed9d1"
+    }
+  },
+  "full_app_native_acceptance": false,
+  "integration": "Wave3 single coherent annotation commit and one source-specific hosted Apple job; no standalone dependency-breaking product commit.",
+  "official_api_references": [
+    "https://developer.apple.com/documentation/cloudkit/ckmodifyrecordsoperation/recordsavepolicy/ifserverrecordunchanged",
+    "https://developer.apple.com/documentation/cloudkit/ckdatabase/records(for:desiredkeys:)"
+  ],
+  "owner": "wave2_library",
+  "reviewed_properties": [
+    "Original Core default changedKeys and original unlabeled completion API preserved; only an explicit savePolicy parameter is added.",
+    "Rich adapter uses actual fetched CKRecord objects and explicit ifServerRecordUnchanged; unrelated fields/system state remain on the fetched object.",
+    "Captured original source/account/pending context is validated around fetch and immediately before save; unknownItem alone means missing.",
+    "Unknown/conflicting full envelopes remain in the original owned inbox and sync_pending; actual save failure is preserved without automatic retry.",
+    "Exact destination-scoped uploaded/ancestor/explicit-resolution proofs and both ACK transaction extensions belong to Wave3 and are required coherent dependencies."
+  ],
+  "source_preimages": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": "33191f445be15949681819eda2076d70b52595e84f840ded85e23e3b20bb48eb",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift": "61c169338a0ad75cb220cbc8a588c9de399cd813db234483460a63528cdc857e",
+    "Source/Core/CloudKit/CloudKitCoreManager.swift": "1d0778f9b096983378ebc8d9ce44cb59300792b8beccf50adf46a5ee1a87ece0"
+  },
+  "status": "SOURCE_READY_APPLE_CHECKS_PENDING"
+}

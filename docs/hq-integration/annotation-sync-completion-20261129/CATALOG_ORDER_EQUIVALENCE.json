@@ -1,0 +1,17 @@
+{
+  "schema": "otzaria-string-catalog-order-preservation/1",
+  "prior_actual_apple_run": 46270616041,
+  "scope": "JSON member order only; all177 keys, values, translations and catalog metadata remain identical",
+  "baseline_sha256": "5b6497053a3ec4db16980333201bda89269ea93d89cd4057bff8aa542ee5c365",
+  "qualified_catalog_sha256": "58529960a12deae53f8f47b46d2c800706b4bbab8efc9f301e82d08e0fc87c50",
+  "final_catalog_sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a",
+  "canonical_json_sha256": "892f7b88218d3f0dc63e24f7a99739a69b8629693eca3abeaf17d7c5450b2f0a",
+  "original_keys_preserved": 123,
+  "added_keys": 54,
+  "total_keys": 177,
+  "all_original_entries_unchanged": true,
+  "json_equal_to_apple_compiled_input": true,
+  "current_byte_form_apple_compiled": false,
+  "native_qualified": false,
+  "all_original_source_bytes_preserved_except_required_last_item_comma": true
+}

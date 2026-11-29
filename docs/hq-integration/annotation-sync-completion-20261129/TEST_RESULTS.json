@@ -1,0 +1,109 @@
+{
+  "schema": "otzaria-annotation-sync-qualification/1",
+  "status": "PASS_SCOPED_APPLE_COMPONENTS_NATIVE_APP_PENDING",
+  "verification_commit": "f3bdcde904cc3cc7c1364598e97ca5cfcd296c71",
+  "run_id": 46271799237,
+  "run_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/46271799237",
+  "artifact_id": 15314099448,
+  "artifact_sha256": "44155674892ef8cd812dce722e3d8805c5eea5d9035978249c06ee18d146cbe6",
+  "result_sha256": "92b5f1bebbe225819abe8c8604c83162705f1c9e5e77123d843b5dc082a99604",
+  "effective_case_counts": {
+    "ReplayCoordinator": 16,
+    "CloudOwnership": 48,
+    "CloudKitObjects": 10,
+    "CloudKitTransport": 14,
+    "CoreEnvelope": 39
+  },
+  "total_cases": 127,
+  "fresh_cases": 111,
+  "reused_actual_cases": 16,
+  "cold_processes": [
+    {
+      "native_session_reconstructed": false,
+      "pending": 1,
+      "pid": 10883,
+      "rows": [
+        "D8BFBDF1-B8B0-4D47-9706-4F269379576E"
+      ],
+      "status": "PASS_DURABLE_SQLITE_PROCESS_REOPEN"
+    },
+    {
+      "native_session_reconstructed": false,
+      "pending": 1,
+      "pid": 10896,
+      "rows": [
+        "D8BFBDF1-B8B0-4D47-9706-4F269379576E"
+      ],
+      "status": "PASS_DURABLE_SQLITE_PROCESS_REOPEN"
+    }
+  ],
+  "stages": {
+    "composed_ios_syntax": {
+      "status": "PASS",
+      "files": 23,
+      "typecheck": false
+    },
+    "original_target_membership": "REUSED_PASS",
+    "actual_localization_compiler": "REUSED_PASS",
+    "actual_ios_conflict_ui_typecheck": "REUSED_PASS",
+    "ReplayCoordinator": "REUSED_PASS",
+    "actual_apple_cloudkit_adapter_compile": "PASS",
+    "CloudOwnership": "PASS",
+    "CloudKitObjects": "PASS",
+    "CloudKitTransport": "PASS",
+    "CoreEnvelope": "PASS",
+    "original_sqlite_cold2": "PASS"
+  },
+  "actual_toolchain": {
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "swiftc": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "swiftc_sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "ios_sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+    "ios_sdk_version": "27.2"
+  },
+  "owned_output_bytes": 204840960,
+  "unchanged_inputs_checked": 124,
+  "source_unchanged": true,
+  "prior_partial_run": {
+    "id": 46270616041,
+    "source": "56e21b0d006bffd1e75e1e624f4356823e80d2d9",
+    "artifact_id": 15314186345,
+    "artifact_sha256": "3fcccb807539aeaadf53686d0a77746f4b95342e6f5467b22c9fc97c87286beb",
+    "status": "PARTIAL_PASS_WITH_TEST_IMPORT_COMPILE_FAILURE_RETAINED",
+    "reused_stages": [
+      "Generic conflict UI actual iOS full typecheck",
+      "Seven canonical target memberships",
+      "177-key string catalog compile",
+      "16 exact production-method replay controls"
+    ],
+    "remediation": "Only add missing OtzariaActionCore import to the transport fixture; final Core selected-record guard and39th control are separately compiled/executed by follow-up."
+  },
+  "source_order_only_adjustment": "CATALOG_ORDER_EQUIVALENCE.json: preserve all123 original source entries, append54; JSON content equals the Apple-compiled177-key input, final source-byte form is part of later original app build.",
+  "boundaries": {
+    "original_app_execution": false,
+    "original_app_typecheck": false,
+    "actual_sdk_account_or_renderer_execution": false,
+    "cloudkit_service_execution": false,
+    "original_app_relaunch_execution": false,
+    "physical_ipad_execution": false,
+    "native_qualified": false,
+    "release_qualified": false,
+    "testflight_uploaded": false
+  },
+  "proof_scope": {
+    "CoreEnvelope": "Whole actual original SQLite/Repository/ledger/envelope source, with declared unrelated type boundaries;39 real assertions plus two distinct processes.",
+    "CloudOwnership": "Original48 declarations and strict validator; actual persistence and CloudKit manager compile, explicit account/transport/wait doubles.",
+    "CloudKitObjects": "Actual Apple CKRecord/CKAsset and original mapping;10 controls, no live container or network.",
+    "CloudKitTransport": "Actual Apple CKRecord/CKAsset plus original SQLite;14 controls with explicit network responses and conditional-save policy.",
+    "ReplayCoordinator": "16 actual executions of exact14 retained production methods with explicit SDK session/inventory/admission boundaries; same complete generated Swift files/compiler as retained prior receipt.",
+    "ConflictUI": "Exact standalone genuine SwiftUI/iOS SDK typecheck; no UI interaction or screenshot acceptance."
+  },
+  "remaining_release_dependencies": [
+    "Root final SDK distribution/source and NOTICE adoption",
+    "Final product source admission and authentic protected-hunk signing",
+    "Original app build and full corpus/native/RTL/keyboard/multiwindow/2-account/ACL acceptance",
+    "CloudKit production management authentication/schema deployment and live two-device acceptance",
+    "Original VoiceOver speech gate and authorized archive/TestFlight workflow"
+  ]
+}

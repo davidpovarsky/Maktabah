@@ -568,9 +568,9 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         return result
     }
 
-    func replaceTags(_ tags: [String], for annotationId: Int64) throws {
-        guard let _db else { return }
-        try exec("DELETE FROM \(annotationTagsTable) WHERE \(colAnnotationTagAnnotationId) = ?;", parameters: [annotationId])
+    func replaceTags(_ tags: [String], for annotationId: Int64, database: SQLiteDatabase? = nil) throws {
+        guard let _db = database ?? self._db else { return }
+        try _db.execute(query: "DELETE FROM \(annotationTagsTable) WHERE \(colAnnotationTagAnnotationId) = ?;", parameters: [annotationId])
 
         let sanitized = sanitizeTagNames(tags)
         guard !sanitized.isEmpty else { return }
@@ -579,7 +579,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
             let normalizedNames = chunk.map { normalizedTagName($0) }
             let insertParams = chunk.flatMap { [$0, normalizedTagName($0)] }
             let insertPlaceholders = String(repeating: "(?, ?),", count: chunk.count).dropLast()
-            try exec("INSERT OR IGNORE INTO \(tagsTable) (\(colTagName), \(colTagNormalizedName)) VALUES \(insertPlaceholders);", parameters: insertParams)
+            try _db.execute(query: "INSERT OR IGNORE INTO \(tagsTable) (\(colTagName), \(colTagNormalizedName)) VALUES \(insertPlaceholders);", parameters: insertParams)
 
             let selectPlaceholders = String(repeating: "?,", count: normalizedNames.count).dropLast()
             let selectTagIdSql = "SELECT \(colTagId) FROM \(tagsTable) WHERE \(colTagNormalizedName) IN (\(selectPlaceholders));"
@@ -588,16 +588,17 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
             guard !tagIds.isEmpty else { continue }
             let linkParams = tagIds.flatMap { [annotationId, $0] }
             let linkPlaceholders = String(repeating: "(?, ?),", count: tagIds.count).dropLast()
-            try exec("INSERT OR IGNORE INTO \(annotationTagsTable) (\(colAnnotationTagAnnotationId), \(colAnnotationTagTagId)) VALUES \(linkPlaceholders);", parameters: linkParams)
+            try _db.execute(query: "INSERT OR IGNORE INTO \(annotationTagsTable) (\(colAnnotationTagAnnotationId), \(colAnnotationTagTagId)) VALUES \(linkPlaceholders);", parameters: linkParams)
         }
     }
 
-    func deleteUnusedTags() throws {
+    func deleteUnusedTags(database: SQLiteDatabase? = nil) throws {
         let sql = """
         DELETE FROM \(tagsTable)
         WHERE \(colTagId) NOT IN (SELECT DISTINCT \(colAnnotationTagTagId) FROM \(annotationTagsTable));
         """
-        try exec(sql)
+        guard let db = database ?? self._db else { return }
+        try db.execute(query: sql)
     }
 
     func sanitizeTagNames(_ tags: [String]) -> [String] {
@@ -635,6 +636,10 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
                 try replaceTags(updatedTags, for: id)
             }
             try exec("UPDATE \(annotationsTable) SET \(colAnnLastModified) = ? WHERE \(colAnnId) = ?;", parameters: [modifiedTimestamp, id])
+            if let database = _db {
+                try AnnotationOriginalTagBodyProjection.refresh(database: database,
+                    annotationID: id, recordID: copy.ckRecordId, digest: AnnotationExchangePlatformDigest())
+            }
             if let ckId = copy.ckRecordId {
                 try addPendingSync(ckRecordId: ckId, operation: "upload")
             }
@@ -888,8 +893,8 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         return backfilledAnnotations
     }
 
-    func applyCloudKitDeletions(recordIdsToDelete: [String]) throws -> [Annotation] {
-        guard let _db, !recordIdsToDelete.isEmpty else { return [] }
+    func applyCloudKitDeletions(recordIdsToDelete: [String], database: SQLiteDatabase? = nil) throws -> [Annotation] {
+        guard let _db = database ?? self._db, !recordIdsToDelete.isEmpty else { return [] }
         var deletedAnnotations: [Annotation] = []
 
         for chunk in recordIdsToDelete.chunked(into: 500) {
@@ -903,16 +908,16 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
                 deletedAnnotations.append(contentsOf: anns)
 
                 let idPlaceholders = String(repeating: "?,", count: localIds.count).dropLast()
-                try exec("DELETE FROM \(annotationTagsTable) WHERE \(colAnnotationTagAnnotationId) IN (\(idPlaceholders));", parameters: localIds)
-                try exec("DELETE FROM \(annotationsTable) WHERE \(colAnnId) IN (\(idPlaceholders));", parameters: localIds)
+                try _db.execute(query: "DELETE FROM \(annotationTagsTable) WHERE \(colAnnotationTagAnnotationId) IN (\(idPlaceholders));", parameters: localIds)
+                try _db.execute(query: "DELETE FROM \(annotationsTable) WHERE \(colAnnId) IN (\(idPlaceholders));", parameters: localIds)
             }
         }
 
         return deletedAnnotations
     }
 
-    func applyCloudKitSaves(annotationsToSave: [Annotation]) throws -> (added: [Annotation], updated: [Annotation]) {
-        guard let _db, !annotationsToSave.isEmpty else { return ([], []) }
+    func applyCloudKitSaves(annotationsToSave: [Annotation], database: SQLiteDatabase? = nil) throws -> (added: [Annotation], updated: [Annotation]) {
+        guard let _db = database ?? self._db, !annotationsToSave.isEmpty else { return ([], []) }
 
         var addedAnnotations: [Annotation] = []
         var updatedAnnotations: [Annotation] = []
@@ -987,7 +992,9 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         }
     }
 
-    private func updateCloudKitAnnotation(
+    // Also used by the downstream explicit CloudKit review after its retained
+    // receipt/current-source/head/account compare-and-swap, in the same DB transaction.
+    func updateCloudKitAnnotation(
         db: SQLiteDatabase,
         ann: Annotation,
         existingId: Int64
@@ -1017,7 +1024,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         ]
 
         try db.execute(query: updateSql, parameters: params)
-        try replaceTags(sanitizeTagNames(annCopy.tags), for: existingId)
+        try replaceTags(sanitizeTagNames(annCopy.tags), for: existingId, database: db)
         return annCopy
     }
 
@@ -1029,7 +1036,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         let rowId = try insertAnnotationRow(annCopy, into: db, orReplace: true)
         guard rowId > 0 else { return nil }
         annCopy.id = rowId
-        try replaceTags(sanitizeTagNames(annCopy.tags), for: rowId)
+        try replaceTags(sanitizeTagNames(annCopy.tags), for: rowId, database: db)
         return annCopy
     }
 

@@ -79,6 +79,7 @@ actor NetworkMonitor {
         }
         if shouldNotifyRestored {
             onConnectivityRestored?()
+            NotificationCenter.default.post(name: .otzariaAnnotationNetworkRestored, object: nil)
         }
 
         for continuation in continuationsToResume {

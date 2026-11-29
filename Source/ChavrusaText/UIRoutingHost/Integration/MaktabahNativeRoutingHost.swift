@@ -57,6 +57,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
             .environment(\.maktabahNativeRoutingSession, session)
             .modifier(MaktabahNativeSefariaSurfacePresentation(binding: session?.sefariaSurfaceBinding, session: session))
             .modifier(OtzariaHanlinChatPresentationHost(owner: hanlinChat))
+            .modifier(AnnotationOriginalEditorReplayHost())
             .environment(\.otzariaGuidedTour, guidedTour)
             .environment(\.otzariaGuidedReadingDestination, guideReadingDestination)
             .safeAreaInset(edge: .bottom, spacing: 0) {

@@ -1097,6 +1097,15 @@ struct AnnotationExchangeLinkedDelivery: Sendable, Equatable {
     let attemptID: UUID?
 }
 
+/// Discovery is durable metadata only. An original live account and a fresh
+/// source observation are still required before reading or dispatching a note.
+struct AnnotationExchangeReplayRow: Sendable, Equatable {
+    let link: AnnotationExchangeNativeLink
+    let hasPending: Bool
+    let requiresReview: Bool
+    let notBefore: Int64
+}
+
 extension AnnotationExchangeLedger {
     private enum LinkedTables {
         static let links = "otzaria_annotation_exchange_links"
@@ -1330,6 +1339,48 @@ extension AnnotationExchangeLedger {
         return try ids.map { text in
             guard let id = UUID(uuidString: text), id.uuidString == text, let actual = try linkedDelivery(messageID: id) else { throw AnnotationExchangeError.corruptRecord }
             return actual
+        }
+    }
+
+    /// Enumerate across CLOSED notes on the original ledger. This read never
+    /// creates a schema, resets backoff, acknowledges work, or restores authority.
+    /// The bound is explicit and fails rather than silently dropping excess work.
+    func nativeReplayRows(namespace: String, limit: Int = 10_000) throws -> [AnnotationExchangeReplayRow] {
+        guard AnnotationExchangeValidation.identifier(namespace), (1...10_000).contains(limit) else {
+            throw AnnotationExchangeError.invalidScope
+        }
+        guard try hasLinkedSyncSchema() else { return [] }
+        let predicate = """
+            namespace = ? AND active = 1 AND (
+                EXISTS (SELECT 1 FROM main.\(LinkedTables.deliveries) d
+                    WHERE d.link_id = main.\(LinkedTables.links).link_id
+                    AND d.state IN ('pending', 'dispatch_may_have_occurred', 'needs_review'))
+                OR EXISTS (SELECT 1 FROM main.\(LinkedTables.reconciliations) r
+                    WHERE r.link_id = main.\(LinkedTables.links).link_id
+                    AND r.state = 'dispatch_may_have_occurred'))
+            """
+        let count = try database.fetch(query: "SELECT COUNT(*) FROM main.\(LinkedTables.links) WHERE \(predicate);",
+            parameters: [namespace]) { $0.int64(at: 0) }
+        guard count.count == 1, count[0] >= 0, count[0] <= Int64(limit) else {
+            throw AnnotationExchangeError.invalidScope
+        }
+        let links = try linkedRows(where: predicate, parameters: [namespace])
+        guard Int64(links.count) == count[0] else { throw AnnotationExchangeError.corruptRecord }
+        let reconciliation = try unresolvedLinkedReconciliations(for: links)
+        return try links.map { link in
+            let states = try database.fetch(query: """
+                SELECT state, not_before FROM main.\(LinkedTables.deliveries)
+                WHERE link_id = ? AND state IN ('pending', 'dispatch_may_have_occurred', 'needs_review');
+                """, parameters: [link.id.uuidString]) { row in
+                    guard row.type(at: 1) == SQLITE_INTEGER, row.int64(at: 1) >= 0 else {
+                        throw AnnotationExchangeError.corruptRecord
+                    }
+                    return (try Self.nativeText(row, 0), row.int64(at: 1))
+                }
+            return .init(link: link, hasPending: states.contains { $0.0 == "pending" },
+                requiresReview: reconciliation.contains(link.id)
+                    || states.contains { $0.0 == "dispatch_may_have_occurred" || $0.0 == "needs_review" },
+                notBefore: states.filter { $0.0 == "pending" }.map(\.1).min() ?? 0)
         }
     }
 

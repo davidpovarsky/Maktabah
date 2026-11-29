@@ -302,18 +302,24 @@ final class AnnotationStore: Sendable {
     // MARK: - CloudKit Sync
 
     @discardableResult
-    func applyCloudKitChanges(annotationsToSave: [Annotation], recordIdsToDelete: [String]) -> Bool {
+    func applyCloudKitChanges(annotationsToSave: [Annotation], recordIdsToDelete: [String],
+                             envelopeBatch: AnnotationCloudImportBatch? = nil) -> Bool {
         var deletedAnnotations: [Annotation] = []
         var addedAnnotations: [Annotation] = []
         var updatedAnnotations: [Annotation] = []
 
         do {
-            try repository.transaction {
-                deletedAnnotations = try self.repository.applyCloudKitDeletions(recordIdsToDelete: recordIdsToDelete)
-                let saves = try self.repository.applyCloudKitSaves(annotationsToSave: annotationsToSave)
-                addedAnnotations = saves.added
-                updatedAnnotations = saves.updated
-                try self.repository.deleteUnusedTags()
+            if let envelopeBatch {
+                let changes = try envelopeBatch.apply(repository: repository, annotations: annotationsToSave, deletions: recordIdsToDelete)
+                deletedAnnotations = changes.deleted; addedAnnotations = changes.added; updatedAnnotations = changes.updated
+            } else {
+                try repository.transaction {
+                    deletedAnnotations = try self.repository.applyCloudKitDeletions(recordIdsToDelete: recordIdsToDelete)
+                    let saves = try self.repository.applyCloudKitSaves(annotationsToSave: annotationsToSave)
+                    addedAnnotations = saves.added
+                    updatedAnnotations = saves.updated
+                    try self.repository.deleteUnusedTags()
+                }
             }
 
             let totalChanges = addedAnnotations.count + updatedAnnotations.count + deletedAnnotations.count
