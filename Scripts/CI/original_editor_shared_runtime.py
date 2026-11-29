@@ -13,7 +13,7 @@ import shlex
 
 from original_editor_host_clang_context import bounded_file, digest, host_module_inventory, modules, require
 from original_editor_clang_imports import read_clang_imports
-from original_editor_hanlin_equivalence import read_review, verify_hanlin_sources
+from original_editor_hanlin_source_composition import read_source_review, verify_source_composition
 
 RUNTIME = 'OriginalEditorSharedFirebase'
 EDITOR = 'AnytypeOriginalEditor'
@@ -83,7 +83,7 @@ def validate_provider(root, config, qualification, admitted):
     clang = read_clang_imports(distribution, clang_identity)
     require(clang == shared['clang_roots'], 'Reviewed complete Clang import closure differs')
     equivalence = shared.get('host_source_equivalence')
-    equivalence = read_review(root, equivalence, shared['hanlin_revision']) if equivalence is not None else None
+    equivalence = read_source_review(root, equivalence, shared['hanlin_revision']) if equivalence is not None else None
     return {'schema': 1, 'producer_identity': identity, 'ownership': owner,
             **({'host_source_equivalence': equivalence} if equivalence is not None else {}),
             'host_products': PRODUCTS, 'host_pod_versions': shared['host_pod_versions'],
@@ -95,7 +95,7 @@ def validate_provider(root, config, qualification, admitted):
 def verify_host_sources(root, admitted, report):
     shared = admitted['shared_runtime']
     owner = shared['ownership']
-    host_files, hanlin_identity = verify_hanlin_sources(root, shared, report['hanlin_sdk_source'])
+    host_files, hanlin_identity = verify_source_composition(root, shared, report['hanlin_sdk_source'])
     locks = {}
     for name in [
         'Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved',
