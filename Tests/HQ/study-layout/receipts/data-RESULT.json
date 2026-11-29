@@ -1,14 +1,14 @@
 {
   "suite": "data",
-  "at": "2026-11-29T19:35:44.363593+00:00",
-  "head": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+  "at": "2026-11-29T21:22:14.707531+00:00",
+  "head": "f41deb9dd0307e057297b40c8e4c6dcd0757125a",
   "sources": {
     "Source\\LibraryBackend\\LibraryBackendModels.swift": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
     "Source\\LibraryBackend\\LibraryBackendProtocols.swift": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
     "Source\\Sefaria\\Domain\\SefariaModels.swift": "9e7a9caa5f1aea50cfa878eaeb5940376dcb23a71811f34c31858c1db44cc358",
     "Source\\LibraryBackend\\StudyLayout\\LibraryStudyModels.swift": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd",
     "Source\\LibraryBackend\\StudyLayout\\LibraryStudyRepository.swift": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
-    "Tests\\HQ\\study-layout\\StudyDataAcceptance.swift": "fa21e2cc9474118f34afe32151111da0e465a3fc048c49b3ad73082da9a8184a"
+    "Tests\\HQ\\study-layout\\StudyDataAcceptance.swift": "abd137b9a78dc8f31e105d0e3cf4a0570ab866d6e279f539a63eaee207e94851"
   },
   "command": [
     "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.3.3+Asserts\\usr\\bin\\swiftc.EXE",
@@ -17,14 +17,14 @@
     "-parse-as-library",
     "-Xfrontend",
     "-strict-concurrency=complete",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\LibraryBackendModels.swift",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\LibraryBackendProtocols.swift",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\Sefaria\\Domain\\SefariaModels.swift",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyModels.swift",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyRepository.swift",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Tests\\HQ\\study-layout\\StudyDataAcceptance.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\LibraryBackend\\LibraryBackendModels.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\LibraryBackend\\LibraryBackendProtocols.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\Sefaria\\Domain\\SefariaModels.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyModels.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyRepository.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Tests\\HQ\\study-layout\\StudyDataAcceptance.swift",
     "-o",
-    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\build\\study-layout-tests\\data\\acceptance.exe"
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\build\\study-layout-tests\\data\\acceptance.exe"
   ],
   "native_ui_executed": false,
   "physical_device_executed": false,

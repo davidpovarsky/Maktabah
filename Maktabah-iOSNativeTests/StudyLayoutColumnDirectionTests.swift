@@ -86,7 +86,11 @@ final class StudyLayoutColumnDirectionTests: XCTestCase {
         for (index, probe) in probes.enumerated() {
             XCTAssertEqual(probe.observedDirection, direction, "Layout must preserve each child's original text environment")
             XCTAssertEqual(probe.textAlignment, .natural, "Column placement must not force text alignment")
-            XCTAssertEqual(probe.semanticContentAttribute, .unspecified, "No forced UIKit writing direction")
+            // SwiftUI sets the UIKit semantic attribute while bridging its
+            // environment; verify the resulting direction, not that attribute's default.
+            let expectedDirection: UIUserInterfaceLayoutDirection = direction == .rightToLeft ? .rightToLeft : .leftToRight
+            XCTAssertEqual(probe.effectiveUserInterfaceLayoutDirection, expectedDirection,
+                           "Native text keeps the actual requested reading direction")
             XCTAssertEqual(probe.text, StudyColumnDirectionProbe.text(index), "Hebrew and mixed-direction text remains unchanged")
             XCTAssertEqual(frames[index].width, columnWidth, accuracy: 0.5, "The real measured width reaches the child")
             XCTAssertEqual(frames[index].height, rowHeight, accuracy: 0.5)

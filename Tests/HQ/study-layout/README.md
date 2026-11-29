@@ -44,6 +44,9 @@ python Tests/HQ/study-layout/run.py --suite actions
 cache. It exercises both Sefaria identities, numeric/daf/complex-node ranges,
 unknown anchors, foreign source rejection, exact target selection, edition
 isolation, invalidation, stale replies and deterministic cancellation.
+It also distinguishes a valid empty relationship graph from loader failure,
+checks graph/text recovery after a transient failure, and rejects a dangling
+link's empty target while keeping the next genuine target load retryable.
 
 `sql` compiles the actual SQLite wrapper, schema, content decoder, relationship
 service, classifier and Otzaria neutral graph mapper against a small SQLite
