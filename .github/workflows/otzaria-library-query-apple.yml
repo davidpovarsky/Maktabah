@@ -32,7 +32,7 @@ jobs:
       - name: Select the existing runtime27 toolchain
         run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/artifacts/library-query.toolchain.json
       - name: Qualify final exact Library query sources once
-        run: python3 Scripts/CI/library-query-apple.py
+        run: python3 Scripts/CI/library-query-apple.py --reuse-retained-apple
       - name: Preserve immutable source, compiler and individual behavior evidence
         if: always()
         uses: actions/upload-artifact@v4
