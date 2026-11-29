@@ -26,6 +26,12 @@ import SQLite3
 ///   Keep raw HTML/API evidence as well; raw markup is not the annotation scope.
 ///   Use the owned simulator's ordinary local annotation store with these two
 ///   selections initially unannotated. No account, database, or body is seeded.
+/// - The three extended cases additionally require `extendedCoverage`: complete
+///   original section order and genuine boundary, dense-link, second-group and
+///   long-document observations. Optional navigation uses the ordinary catalog
+///   and TOC if a real dense or long target lives in another section. Its source
+///   order must also be independently retained. The unique selection phrase is
+///   located in the original full document, never in a production graph/splitter.
 ///
 /// Run StudyLayoutPadAcceptanceTests only on a wide iPad, and
 /// StudyLayoutPhoneAcceptanceTests only on an iPhone. A missing provider,
@@ -46,6 +52,53 @@ private struct StudyLayoutOracle: Decodable {
         let sourcePlainText: String?
         let targetPlainText: String?
     }
+    struct SourceWitness: Decodable {
+        let sourceLocator: String
+        let sourceExcerpt: String
+    }
+    struct TargetWitness: Decodable {
+        let targetLocator: String
+        /// For the final dense target, retain its actual final text excerpt.
+        let targetExcerpt: String
+    }
+    struct SectionAnchors: Decodable {
+        let beginning: SourceWitness
+        let middle: SourceWitness
+        let end: SourceWitness
+    }
+    struct ExtendedNavigation: Decodable {
+        let bookTitle: String
+        let workKey: String
+        let sectionLocator: String
+        let tocPath: [String]
+        let groupID: String
+        let groupTitle: String
+        let sectionSourceLocators: [String]
+    }
+    struct DenseCoverage: Decodable {
+        let sourceLocator: String
+        let sourceExcerpt: String
+        let primaryTargets: [TargetWitness]
+        let secondGroupTarget: TargetWitness
+        let navigation: ExtendedNavigation?
+    }
+    struct LongCommentary: Decodable {
+        let sourceLocator: String
+        let sourceExcerpt: String
+        let targetLocator: String
+        let targetText: String
+        let targetPlainText: String
+        let selectionQuote: String
+        let navigation: ExtendedNavigation?
+    }
+    struct ExtendedCoverage: Decodable {
+        let sectionSourceLocators: [String]
+        let sectionAnchors: SectionAnchors
+        let secondGroupID: String
+        let secondGroupTitle: String
+        let dense: DenseCoverage
+        let longCommentary: LongCommentary
+    }
     struct Scenario: Decodable {
         let backend: String
         let bookTitle: String
@@ -59,6 +112,7 @@ private struct StudyLayoutOracle: Decodable {
         let secondBookTitle: String
         let secondWorkKey: String
         let evidence: [Evidence]
+        let extendedCoverage: ExtendedCoverage?
     }
     let schemaVersion: Int
     let kind: String
@@ -996,6 +1050,422 @@ class StudyLayoutNativeBase: R27NativeUIBase {
     }
 
     @MainActor
+    private func extendedNavigation(_ navigation: StudyLayoutOracle.ExtendedNavigation?,
+                                    fixture: StudyLayoutOracle.Scenario,
+                                    originalOrder: [String]) throws -> StudyLayoutOracle.ExtendedNavigation {
+        let destination = navigation ?? .init(bookTitle: fixture.bookTitle, workKey: fixture.workKey,
+            sectionLocator: fixture.sectionLocator, tocPath: fixture.tocPath,
+            groupID: fixture.groupID, groupTitle: fixture.groupTitle, sectionSourceLocators: originalOrder)
+        let prefix = fixture.backend + "|" + destination.workKey + "|"
+        try demand(!destination.bookTitle.isEmpty && !destination.groupTitle.isEmpty
+                   && destination.sectionLocator.hasPrefix(prefix)
+                   && destination.groupID.hasPrefix(fixture.backend + "|")
+                   && destination.groupID != fixture.backend + "|" + destination.workKey
+                   && !destination.sectionSourceLocators.isEmpty
+                   && Set(destination.sectionSourceLocators).count == destination.sectionSourceLocators.count
+                   && destination.sectionSourceLocators.allSatisfy { $0.hasPrefix(prefix) },
+                   "Extended navigation retains a complete, distinct, independently ordered real provider section")
+        if app.staticTexts["reader-current-locator"].label != destination.sectionLocator {
+            try chooseMode("book")
+            try openBook(title: destination.bookTitle, work: destination.workKey, backend: fixture.backend)
+            try chooseMode("book")
+            if fixture.backend == "otzaria" {
+                try openOriginalMoreMenu()
+                tap(try requireControl("reader-display-unit-menu"))
+                tap(try requireControl("reader-display-unit-chapter"))
+            }
+            try chooseTOC(destination.tocPath)
+            hideOriginalSidebarIfPresented()
+            try waitFor("Original UI navigates to the independently retained extended reading section", timeout: 90) {
+                self.app.staticTexts["reader-current-locator"].label == destination.sectionLocator
+            }
+            assertReaderHasText()
+        }
+        return destination
+    }
+
+    @MainActor
+    private func selectExtendedGroups(_ groups: [String]) throws {
+        tap(try requireControl("study-commentary-selection"))
+        let clear = app.buttons.matching(NSPredicate(format: "label IN %@", ["Clear Selection", "ניקוי הבחירה"])).firstMatch
+        try demand(clear.waitForExistence(timeout: 40) && clear.isHittable, "Original menu exposes the actual section relationship groups")
+        tap(clear)
+        for group in groups {
+            tap(try requireControl("study-commentary-selection"))
+            tap(try requireControl("study-commentary-choice-" + group))
+        }
+        try waitFor("All independently retained real groups are durably selected in order") {
+            (try? self.activeDocument().session.studyLayout?.selectedGroupIDs) == groups
+        }
+    }
+
+    @MainActor
+    private func pickExtendedPane(_ side: String, group: String, title: String) throws {
+        tap(try requireControl("study-pane-commentary-" + side))
+        let choices = app.buttons.matching(NSPredicate(format: "label == %@", title))
+        try waitFor("One real selected commentary is available in the original native pane picker") {
+            choices.allElementsBoundByIndex.filter { self.visible($0) && $0.isHittable }.count == 1
+        }
+        tap(try XCTUnwrap(choices.allElementsBoundByIndex.first { visible($0) && $0.isHittable }))
+        try waitFor("The native pane choice persists its provider-qualified identity") {
+            guard let preferences = try? self.activeDocument().session.studyLayout else { return false }
+            return side == "right" ? preferences.rightGroupID == group : preferences.leftGroupID == group
+        }
+    }
+
+    /// The extended cases use the provider's complete independently ordered
+    /// section identities to choose a real gesture direction. Repeated pulls at
+    /// a guessed edge must never stand in for finding the requested paragraph.
+    @MainActor
+    private func focusExtendedSource(locator: String, excerpt: String, ordered: [String], section: String) throws {
+        let destination = try XCTUnwrap(ordered.firstIndex(of: locator))
+        let pane = try requireControl("study-source-scroll")
+        try waitFor("The actual source viewport has materialized its original provider text", timeout: 90) {
+            pane.textViews.allElementsBoundByIndex.contains { element in
+                guard self.visible(element), element.frame.intersects(pane.frame),
+                      element.identifier.hasPrefix("reader-study-text-") else { return false }
+                let identity = String(element.identifier.dropFirst("reader-study-text-".count))
+                    .components(separatedBy: "|fragment:")[0]
+                return ordered.contains(identity)
+            }
+        }
+        var found: XCUIElement?
+        for _ in 0..<max(40, min(400, ordered.count * 2)) {
+            let matches = textElements(locator, in: pane).filter {
+                visible($0) && $0.isHittable && $0.frame.intersects(pane.frame)
+                    && normalized($0.value as? String ?? "").contains(normalized(excerpt))
+            }
+            if !matches.isEmpty {
+                try demand(matches.count == 1, "One visible independently identified source paragraph")
+                found = matches[0]; break
+            }
+            let visiblePositions = pane.textViews.allElementsBoundByIndex.compactMap { element -> Int? in
+                guard visible(element), element.frame.intersects(pane.frame),
+                      element.identifier.hasPrefix("reader-study-text-") else { return nil }
+                let identity = String(element.identifier.dropFirst("reader-study-text-".count))
+                    .components(separatedBy: "|fragment:")[0]
+                return ordered.firstIndex(of: identity)
+            }
+            let current = try XCTUnwrap(visiblePositions.min(), "Actual source viewport exposes a provider-qualified paragraph")
+            let forward = destination >= current
+            let start = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: forward ? 0.72 : 0.28))
+            let end = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: forward ? 0.28 : 0.72))
+            start.press(forDuration: 0.15, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+            try demand(app.staticTexts["reader-current-locator"].label == section,
+                       "Boundary observation stays in the independently named original reading section")
+        }
+        let source = try XCTUnwrap(found, "Real section boundary or dense source must be reachable: " + locator)
+        let shown = source.frame.intersection(pane.frame).intersection(app.windows.firstMatch.frame)
+        try demand(!shown.isNull && shown.height > 8, "The actual source selection is inside its viewport")
+        source.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+            .withOffset(CGVector(dx: shown.midX - source.frame.minX, dy: shown.midY - source.frame.minY)).tap()
+        let inspector = try requireControl("torah-inspector-panel")
+        let selected = inspector.descendants(matching: .any).matching(identifier: "torah-inspector-selected-segment").firstMatch
+        try demand(selected.waitForExistence(timeout: 30), "Original Inspector receives the actual extended source selection")
+        let observed = ([selected.label, selected.value as? String ?? ""]
+            + selected.staticTexts.allElementsBoundByIndex.map(\.label)
+            + selected.textViews.allElementsBoundByIndex.compactMap { $0.value as? String }).joined(separator: " ")
+        try demand(normalized(observed).contains(normalized(excerpt)), "The original Inspector quotes the independent source")
+        tap(try requireControl("torah-inspector-close"))
+        try waitFor("Extended source selection persists its exact canonical anchor") {
+            !self.control("torah-inspector-panel").exists
+                && (try? self.activeDocument().session.studyLayout?.activeSourceLocator?.key) == locator
+        }
+    }
+
+    @MainActor
+    private func seekExtendedTarget(locator: String, excerpt: String, pane: XCUIElement,
+                                    requireBottom: Bool = false, requireLaterFragment: Bool = false) throws -> XCUIElement {
+        var searchForward = true, reversedAtBoundary = false
+        var previousViewport: [String] = []
+        var unchangedViewports = 0
+        for _ in 0..<320 {
+            // Only wait for targets in the materialized viewport. An offscreen
+            // LazyVStack row may not have instantiated its hydration task yet.
+            try waitFor("Visible original commentary hydration finishes before the next real gesture", timeout: 90) {
+                pane.progressIndicators.allElementsBoundByIndex.allSatisfy {
+                    !self.visible($0) || !$0.frame.intersects(pane.frame)
+                }
+            }
+            try demand(!pane.descendants(matching: .any).matching(identifier: "study-commentary-error").exists,
+                       "A genuine target loading error must not be mistaken for an unmaterialized lazy row")
+            let candidates = textElements(locator, in: pane).filter {
+                normalized($0.value as? String ?? "").contains(normalized(excerpt))
+            }
+            if candidates.isEmpty {
+                let rows = pane.descendants(matching: .any).matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@", "study-commentary-row-")).allElementsBoundByIndex
+                let viewport = rows.filter { visible($0) && $0.frame.intersects(pane.frame) }.map {
+                    "\($0.identifier):\(Int($0.frame.minY.rounded())):\(Int($0.frame.maxY.rounded()))"
+                }.sorted()
+                unchangedViewports = !viewport.isEmpty && viewport == previousViewport ? unchangedViewports + 1 : 0
+                previousViewport = viewport
+                if unchangedViewports >= 2 {
+                    try demand(!reversedAtBoundary,
+                               "Both genuine commentary scroll boundaries were reached without the independent target")
+                    searchForward = false; reversedAtBoundary = true
+                    unchangedViewports = 0; previousViewport = []
+                }
+                let start = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: searchForward ? 0.72 : 0.28))
+                let end = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: searchForward ? 0.28 : 0.72))
+                start.press(forDuration: 0.15, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+                continue
+            }
+            try demand(candidates.count == 1, "The independent quotation identifies exactly one native target fragment")
+            let target = try XCTUnwrap(candidates.first)
+            if requireLaterFragment {
+                try demand(try extendedFragmentRange(target, locator: locator).location > 0,
+                           "Long-text selection must execute in a real later fragment")
+            }
+            let shown = target.frame.intersection(pane.frame).intersection(app.windows.firstMatch.frame)
+            if !shown.isNull, shown.height > 8, target.isHittable,
+               !requireBottom || (target.frame.maxY <= pane.frame.maxY - 2 && target.frame.maxY > pane.frame.minY + 8) {
+                return target
+            }
+            let distance = requireBottom ? target.frame.maxY - (pane.frame.maxY - 12)
+                : (target.frame.minY >= pane.frame.maxY ? target.frame.minY - (pane.frame.minY + 12)
+                    : target.frame.maxY <= pane.frame.minY ? target.frame.maxY - (pane.frame.maxY - 12)
+                    : target.frame.midY - pane.frame.midY)
+            let movement = min(pane.frame.height * 0.4, max(-pane.frame.height * 0.4, distance))
+            let start = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            start.press(forDuration: 0.15, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -movement)),
+                        withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        XCTFail("The real final target/fragment did not become physically visible: " + locator)
+        throw Rejected()
+    }
+
+    @MainActor
+    private func extendedFragmentRange(_ text: XCUIElement, locator: String) throws -> NSRange {
+        let prefix = "reader-study-text-" + locator + "|fragment:"
+        try demand(text.identifier.hasPrefix(prefix), "Use the native fragment's canonical provider-qualified identity")
+        let parts = text.identifier.dropFirst(prefix.count).split(separator: ":", omittingEmptySubsequences: false)
+        try demand(parts.count == 2, "Actual fragment identity has exact UTF-16 start and length")
+        let start = try XCTUnwrap(Int(parts[0])), length = try XCTUnwrap(Int(parts[1]))
+        try demand(start >= 0 && length > 0 && start <= Int.max - length, "Native fragment range is bounded")
+        return NSRange(location: start, length: length)
+    }
+
+    @MainActor
+    private func pressExtendedText(_ text: XCUIElement, in pane: XCUIElement) throws {
+        let shown = text.frame.intersection(pane.frame).intersection(app.windows.firstMatch.frame)
+        try demand(!shown.isNull && shown.height > 8 && shown.width > 8 && text.isHittable,
+                   "Native selection uses the visible part of the real long paragraph")
+        text.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+            .withOffset(CGVector(dx: shown.midX - text.frame.minX, dy: shown.midY - text.frame.minY)).press(forDuration: 1)
+    }
+
+    @MainActor
+    private func createExtendedAnnotation(locator: String, document: String, quote: String,
+                                          text: XCUIElement, pane: XCUIElement, note: String) throws -> AnnotationRow {
+        let canonical = document as NSString
+        let quoteRange = canonical.range(of: quote, options: .literal)
+        try demand(quoteRange.location != NSNotFound && quoteRange.length >= 10,
+                   "The selected phrase occurs in the independently retained canonical document")
+        let remainder = NSRange(location: NSMaxRange(quoteRange), length: canonical.length - NSMaxRange(quoteRange))
+        try demand(canonical.range(of: quote, options: .literal, range: remainder).location == NSNotFound,
+                   "The original provider phrase is unique; no guessed occurrence offset")
+        let fragment = try extendedFragmentRange(text, locator: locator)
+        try demand(fragment.location > 0 && NSMaxRange(fragment) <= canonical.length
+                   && NSIntersectionRange(fragment, quoteRange) == quoteRange,
+                   "A genuine nonzero document fragment contains the independently located phrase")
+        try demand(annotationQuotation(text.value as? String ?? "") == annotationQuotation(canonical.substring(with: fragment)),
+                   "The actual later fragment has the exact canonical source bytes after native display normalization")
+        let baseline = try annotationStats()
+        try pressExtendedText(text, in: pane)
+        tap(try originalAnnotationMenu(["Select All", "בחר הכל", "בחר הכול"]))
+        tap(try originalAnnotationMenu(["Annotation", "הערה"]))
+        tap(try originalAnnotationMenu(["Underline", "קו תחתון"]))
+        try waitFor("One original annotation is created from the real later-fragment selection") {
+            (try? self.annotationRows(after: baseline.maximumID).count) == 1
+        }
+        let row = try XCTUnwrap(annotationRows(after: baseline.maximumID).first)
+        let storedLocator = try JSONDecoder().decode(StudyLayoutWorkspace.Locator.self,
+            from: Data(try XCTUnwrap(row.fields["backendLocator"]).utf8))
+        let start = try XCTUnwrap(Int(row.fields["startIndexDiac"] ?? ""))
+        let length = try XCTUnwrap(Int(row.fields["lengthDiac"] ?? ""))
+        try demand(start > 0 && length > 0 && start <= canonical.length && length <= canonical.length - start,
+                   "Native persistence retains a valid nonzero full-document UTF-16 selection")
+        let stored = NSRange(location: start, length: length)
+        let scope = "study.segment.v1." + digest(Data(document.utf8)) + "."
+        let record = try XCTUnwrap(row.fields["ckRecordId"])
+        try demand(storedLocator.key == locator && row.fields["type"] == "1"
+                   && (Int(row.fields["startIndex"] ?? "") ?? -1) > 0
+                   && (Int(row.fields["length"] ?? "") ?? 0) > 0
+                   && NSIntersectionRange(stored, fragment) == stored
+                   && NSIntersectionRange(stored, quoteRange) == quoteRange
+                   && annotationQuotation(row.fields["context"] ?? "") == annotationQuotation(canonical.substring(with: stored))
+                   && record.hasPrefix(scope) && UUID(uuidString: String(record.dropFirst(scope.count))) != nil,
+                   "Original annotation coordinates cover the independent later phrase and bind the entire canonical document digest")
+        try demand(try annotationStats().count == baseline.count + 1, "The long selection creates no duplicate original note")
+        let witness = try JSONSerialization.data(withJSONObject: [
+            "target": locator, "canonicalDocumentSHA256": digest(Data(document.utf8)),
+            "fragmentStartUTF16": fragment.location, "fragmentLengthUTF16": fragment.length,
+            "quoteStartUTF16": quoteRange.location, "quoteLengthUTF16": quoteRange.length,
+            "storedStartUTF16": stored.location, "storedLengthUTF16": stored.length,
+            "sqlite_open_mode": "read-only", "qualification_mode": false
+        ], options: [.sortedKeys])
+        let attachment = XCTAttachment(data: witness, uniformTypeIdentifier: "public.json")
+        attachment.name = "study-later-fragment-original-range-witness"; attachment.lifetime = .keepAlways; add(attachment)
+        try pressExtendedText(text, in: pane)
+        tap(try originalAnnotationMenu(["Annotation", "הערה"]))
+        tap(try originalAnnotationMenu(["Edit Note", "ערוך הערה"]))
+        return try saveOriginalQuickNote(note, row: row)
+    }
+
+    @MainActor
+    private func openExtendedReference(locator: String, pane: XCUIElement) throws {
+        let linked = pane.descendants(matching: .any).matching(identifier: "study-commentary-" + locator).firstMatch
+        try demand(linked.exists, "The original reference belongs to the observed canonical target")
+        let references = linked.buttons.allElementsBoundByIndex
+        try demand(references.count == 1, "One actual reference in the target's first real paragraph")
+        let reference = try XCTUnwrap(references.first)
+        for _ in 0..<160 {
+            if visible(reference), reference.isHittable, reference.frame.intersects(pane.frame) { tap(reference); return }
+            let forward = reference.frame.minY >= pane.frame.maxY
+            let start = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: forward ? 0.72 : 0.28))
+            let end = pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: forward ? 0.28 : 0.72))
+            start.press(forDuration: 0.15, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        XCTFail("The original target reference is not reachable through its actual pane")
+        throw Rejected()
+    }
+
+    @MainActor
+    fileprivate func exerciseExtendedCoverage(_ backend: String) throws {
+        try demand(isPad, "Extended source, two-pane and selection acceptance requires the actual wide iPad")
+        let fixture = try prepare(backend, landscape: true)
+        let extended = try XCTUnwrap(fixture.extendedCoverage,
+            "Retain genuine independent boundary/dense/long observations; missing data is not a skipped provider")
+        let original = try extendedNavigation(nil, fixture: fixture, originalOrder: extended.sectionSourceLocators)
+        let boundary = extended.sectionAnchors
+        let order = original.sectionSourceLocators
+        try demand(order.count >= 3 && boundary.beginning.sourceLocator == order.first
+                   && boundary.middle.sourceLocator == order[order.count / 2]
+                   && boundary.end.sourceLocator == order.last,
+                   "Beginning, middle and end are positions in the complete independent provider order")
+        try chooseMode("page")
+        try selectExtendedGroups([original.groupID])
+        for (name, anchor) in [("beginning", boundary.beginning), ("middle", boundary.middle), ("end", boundary.end)] {
+            try demand(!normalized(anchor.sourceExcerpt).isEmpty, "Each real boundary has independently retained source text")
+            try focusExtendedSource(locator: anchor.sourceLocator, excerpt: anchor.sourceExcerpt,
+                                    ordered: order, section: original.sectionLocator)
+            capture("study-\(backend)-actual-section-\(name)")
+        }
+
+        let dense = extended.dense
+        let denseContext = try extendedNavigation(dense.navigation, fixture: fixture, originalOrder: order)
+        let sourcePrefix = backend + "|" + denseContext.workKey + "|"
+        try demand(dense.sourceLocator.hasPrefix(sourcePrefix)
+                   && denseContext.sectionSourceLocators.contains(dense.sourceLocator)
+                   && normalized(dense.sourceExcerpt).count >= 10
+                   && dense.primaryTargets.count > 3
+                   && Set(dense.primaryTargets.map(\.targetLocator)).count == dense.primaryTargets.count
+                   && dense.primaryTargets.allSatisfy {
+                       $0.targetLocator.hasPrefix(denseContext.groupID + "|") && normalized($0.targetExcerpt).count >= 10
+                   }
+                   && extended.secondGroupID.hasPrefix(backend + "|")
+                   && extended.secondGroupID != denseContext.groupID
+                   && extended.secondGroupID != backend + "|" + denseContext.workKey
+                   && !extended.secondGroupTitle.isEmpty
+                   && dense.secondGroupTarget.targetLocator.hasPrefix(extended.secondGroupID + "|")
+                   && normalized(dense.secondGroupTarget.targetExcerpt).count >= 10,
+                   "A dense real source has the complete original target order and two distinct actual relationship works")
+        try chooseMode("page")
+        try selectExtendedGroups([denseContext.groupID, extended.secondGroupID])
+        try pickExtendedPane("right", group: denseContext.groupID, title: denseContext.groupTitle)
+        try pickExtendedPane("left", group: extended.secondGroupID, title: extended.secondGroupTitle)
+        try focusExtendedSource(locator: dense.sourceLocator, excerpt: dense.sourceExcerpt,
+                                ordered: denseContext.sectionSourceLocators, section: denseContext.sectionLocator)
+        let source = try requireControl("study-source-scroll")
+        let left = try requireControl("study-commentary-scroll-left")
+        let right = try requireControl("study-commentary-scroll-right")
+        let primary = try XCTUnwrap(dense.primaryTargets.first)
+        _ = try seekExtendedTarget(locator: primary.targetLocator, excerpt: primary.targetExcerpt, pane: right)
+        _ = try seekExtendedTarget(locator: dense.secondGroupTarget.targetLocator,
+                                   excerpt: dense.secondGroupTarget.targetExcerpt, pane: left)
+        try demand(left.frame.maxX <= source.frame.minX && source.frame.maxX <= right.frame.minX,
+                   "Two genuine selected works occupy opposite physical panes around the actual source")
+        let documentBeforeDrag = try activeDocument()
+        let sourceAnchor = try XCTUnwrap(documentBeforeDrag.session.studyLayout?.activeSourceLocator?.key)
+        try demand(sourceAnchor == dense.sourceLocator, "Commentary inspection does not drive the source anchor")
+        let leftWidth = left.frame.width, sourceWidth = source.frame.width
+        let roomToGrow = (sourceWidth - 330) / 2
+        let delta: CGFloat = roomToGrow > 12 ? min(40, roomToGrow / 2) : -min(40, leftWidth - 210)
+        try demand(abs(delta) > 4, "This genuine wide-iPad viewport has room for an observable divider adjustment")
+        let dividerX = (left.frame.maxX + source.frame.minX) / 2
+        let dividerY = max(left.frame.minY, source.frame.minY) + min(left.frame.height, source.frame.height) / 2
+        let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+        let divider = origin.withOffset(CGVector(dx: dividerX - app.frame.minX, dy: dividerY - app.frame.minY))
+        divider.press(forDuration: 0.15, thenDragTo: divider.withOffset(CGVector(dx: delta, dy: 0)),
+                      withVelocity: .slow, thenHoldForDuration: 0.15)
+        try waitFor("A genuine divider gesture changes both side panes and retains a readable source") {
+            abs(left.frame.width - leftWidth) > 2 && abs(source.frame.width - sourceWidth) > 2
+                && source.frame.width >= 329 && left.frame.maxX <= source.frame.minX && source.frame.maxX <= right.frame.minX
+        }
+        try demand(try activeDocument().session.id == documentBeforeDrag.session.id
+                   && activeDocument().session.studyLayout?.activeSourceLocator?.key == sourceAnchor
+                   && app.staticTexts["reader-current-locator"].label == denseContext.sectionLocator,
+                   "Actual width reflow preserves the original document, section and semantic source anchor")
+        capture("study-\(backend)-two-real-panes-after-divider-drag")
+        for target in dense.primaryTargets {
+            _ = try seekExtendedTarget(locator: target.targetLocator, excerpt: target.targetExcerpt, pane: right)
+        }
+        let tail = try XCTUnwrap(dense.primaryTargets.last)
+        let lastText = try seekExtendedTarget(locator: tail.targetLocator, excerpt: tail.targetExcerpt, pane: right, requireBottom: true)
+        let targetFragments = textElements(tail.targetLocator, in: right)
+        let tailRange = try extendedFragmentRange(lastText, locator: tail.targetLocator)
+        try demand(try targetFragments.allSatisfy { try extendedFragmentRange($0, locator: tail.targetLocator).location <= tailRange.location },
+                   "The visibly reachable tail belongs to the actual last fragment, not only the first excerpt of a long target")
+        try demand(!control("study-commentary-error").exists
+                   && (try activeDocument().session.studyLayout?.activeSourceLocator?.key) == sourceAnchor,
+                   "Reaching the dense commentary tail does not change the original source or hide a failed target")
+        capture("study-\(backend)-dense-final-target-visible-tail")
+
+        let long = extended.longCommentary
+        let longContext = try extendedNavigation(long.navigation, fixture: fixture, originalOrder: order)
+        try demand(longContext.sectionSourceLocators.contains(long.sourceLocator)
+                   && long.targetLocator.hasPrefix(longContext.groupID + "|")
+                   && long.targetText.utf16.count > 1_200
+                   && annotationQuotation(long.targetText) == annotationQuotation(long.targetPlainText)
+                   && normalized(long.sourceExcerpt).count >= 10 && normalized(long.selectionQuote).count >= 10,
+                   "The long case is a genuine complete canonical target and an independently retained later phrase")
+        try chooseMode("page")
+        try selectExtendedGroups([longContext.groupID])
+        try pickExtendedPane("right", group: longContext.groupID, title: longContext.groupTitle)
+        if control("study-resume-sync-right").exists { tap(try requireControl("study-resume-sync-right")) }
+        try focusExtendedSource(locator: long.sourceLocator, excerpt: long.sourceExcerpt,
+                                ordered: longContext.sectionSourceLocators, section: longContext.sectionLocator)
+        let longPane = try requireControl("study-commentary-scroll-right")
+        let longText = try seekExtendedTarget(locator: long.targetLocator, excerpt: long.selectionQuote,
+                                             pane: longPane, requireLaterFragment: true)
+        let notesBefore = try annotationStats()
+        let token = "study-long-" + backend + "-" + UUID().uuidString
+        var note = try createExtendedAnnotation(locator: long.targetLocator, document: long.targetText,
+                                                quote: long.selectionQuote, text: longText, pane: longPane, note: token)
+        capture("study-\(backend)-later-fragment-original-selection-saved")
+        try openExtendedReference(locator: long.targetLocator, pane: longPane)
+        try waitFor("The real reference opens the long commentary's original provider and work", timeout: 90) {
+            self.app.staticTexts["reader-current-locator"].label.hasPrefix(longContext.groupID + "|")
+        }
+        try chooseMode("book"); assertReaderHasText()
+        try demand(try activeDocument().backend == backend
+                   && note.fields["bkId"] == String(activeDocument().session.bookId)
+                   && annotationQuotation(app.textViews["reader-text"].value as? String ?? "").contains(annotationQuotation(long.selectionQuote)),
+                   "The long-fragment annotation belongs to the actual unchanged original target reader")
+        try openOriginalAnnotations(row: note)
+        try editOriginalAnnotation(note)
+        note = try saveOriginalQuickNote(token + " edited in original reader", row: note)
+        let search = app.searchFields.firstMatch
+        search.tap(); search.typeKey("a", modifierFlags: .command); search.typeText(token)
+        try deleteOriginalAnnotation(note)
+        try closeOriginalAnnotations()
+        try demand(try annotationStats().count == notesBefore.count && annotationRows(after: 0, exactID: note.id).isEmpty,
+                   "Original deletion removes only the long-fragment note created by this native case")
+        capture("study-\(backend)-extended-original-editor-roundtrip-completed")
+    }
+
+    @MainActor
     fileprivate func exerciseCompactAndAccessibility(_ backend: String) throws {
         try demand(!isPad, "Compact acceptance must execute on a real iPhone destination")
         let fixture = try prepare(backend, landscape: false)
@@ -1043,6 +1513,9 @@ final class StudyLayoutPadAcceptanceTests: StudyLayoutNativeBase {
     @MainActor func testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("otzaria") }
     @MainActor func testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("sefaria") }
     @MainActor func testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor() throws { try exerciseAnnotations("sefariaEmbedded") }
+    @MainActor func testOtzariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation() throws { try exerciseExtendedCoverage("otzaria") }
+    @MainActor func testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation() throws { try exerciseExtendedCoverage("sefaria") }
+    @MainActor func testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation() throws { try exerciseExtendedCoverage("sefariaEmbedded") }
 }
 
 final class StudyLayoutPhoneAcceptanceTests: StudyLayoutNativeBase {
