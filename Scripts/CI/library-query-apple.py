@@ -30,6 +30,9 @@ HANDOFF = "docs/hq-integration/wave2-library-query-completion-20261129/SOURCE_HA
 SHARED = "docs/hq-integration/wave3-library-query-completion-20261129/SOURCE_HANDOFF.json"
 CONTROLS = "Scripts/CI/library-query-source-controls"
 TEST_FILES = ["NativeLibraryQueryPublicationTests.swift", "NativeLibraryQueryIntentServiceTests.swift"]
+RETAINED = "docs/hq-integration/wave2-library-query-apple-20261129/apple-attempt-1"
+RETAINED_RESULT_SHA256 = "1d30e3fb76dbed2cb3f4c6290ecb1af09026983414831b9ab639d048f5b11615"
+RETAINED_INPUTS_SHA256 = "750316b2130b5f583807d0017f8439d77ba26c4e7b0b8dad4fe8c04059642005"
 
 
 def utc():
@@ -77,6 +80,8 @@ def prepare(repo, out, result):
                   "Scripts/CI/select-runtime27-toolchain.py", ".github/workflows/otzaria-library-query-apple.yml",
                   HOST + "/Integration/MaktabahNativeComponentBinding.swift"])
     paths.update(str(p.relative_to(repo)) for p in (repo / CONTROLS).iterdir() if p.is_file())
+    if result.get("reuseRetainedApple"):
+        paths.update(RETAINED + "/" + name for name in ["RESULT.json", "SOURCE_INPUTS.json", "PROVENANCE.json"])
     manifest = [{"path": name, "bytes": (repo / name).stat().st_size, "sha256": sha(repo / name)}
                 for name in sorted(paths)]
     write_json(out / "SOURCE_INPUTS.json", manifest)
@@ -126,6 +131,44 @@ let package = Package(
     result["behaviorManifestSHA256"] = sha(package / "Package.swift")
     result["scopeBoundary"] = capsule["notQualified"]
     return manifest, package
+
+
+def retain_unchanged_apple_stages(repo, result, manifest):
+    """Reuse only four actually passed stages with their complete exact inputs."""
+    prior_result, prior_inputs = repo / RETAINED / "RESULT.json", repo / RETAINED / "SOURCE_INPUTS.json"
+    if sha(prior_result) != RETAINED_RESULT_SHA256 or sha(prior_inputs) != RETAINED_INPUTS_SHA256:
+        raise ValueError("The retained original Apple evidence changed")
+    prior = json.loads(prior_result.read_text())
+    if (prior["expectedCheckoutSHA"] != "a41efb347c2902047100159703b9be65a081693a"
+            or prior["sourceManifestSHA256"] != RETAINED_INPUTS_SHA256 or prior["sourceUnchanged"] is not True):
+        raise ValueError("The retained Apple run is not source-bound")
+    for key in ["sdk", "swiftVersion", "xcodeVersion", "originalSwiftCounts", "composedSwiftFiles"]:
+        if result[key] != prior[key]:
+            raise ValueError("Retained Apple toolchain or source scope changed: " + key)
+    prefixes = tuple(path + "/Sources/" for path in [CORE, UI, HOST])
+    exact = set(result["composedSwiftFiles"]) | {path + "/Package.swift" for path in [CORE, UI, HOST]}
+    exact.update(["Maktabah.xcodeproj/project.pbxproj", "Source/Localizable.xcstrings"])
+    def selected(rows):
+        return {row["path"]: {"sha256": row["sha256"], "bytes": row["bytes"]}
+                for row in rows if row["path"] in exact or row["path"].startswith(prefixes)}
+    current = selected(manifest)
+    if current != selected(json.loads(prior_inputs.read_text())) or not exact.issubset(current):
+        raise ValueError("An actual passed Apple-stage input was added, removed or changed")
+    stage_commands = {"originalIOSHost53": "ios-host53", "composedIOSParse": "composed-ios-parse",
+                      "canonicalPBXMembership": "pbx-to-json", "appLocalizationCompiler": "app-localizations"}
+    for stage, command in stage_commands.items():
+        executions = [item for item in prior["commands"] if item["name"] == command]
+        if (prior["qualification"][stage] != "PASS" or len(executions) != 1
+                or executions[0]["exitCode"] != 0 or executions[0].get("timedOut")):
+            raise ValueError("Retained Apple stage did not actually pass: " + stage)
+        result["qualification"][stage] = "PASS"
+    result["pbx"] = prior["pbx"]
+    result["retainedAppleEvidence"] = {
+        "run": 46260699051, "job": 141339460448, "originalCheckoutSHA": prior["expectedCheckoutSHA"],
+        "originalOverallStatus": prior["status"], "receiptSHA256": RETAINED_RESULT_SHA256,
+        "inputManifestSHA256": RETAINED_INPUTS_SHA256, "unchangedStageInputs": len(current),
+        "passedStages": list(stage_commands), "reason": "Only test source/API fixes; product and Apple-stage inputs are byte-identical",
+        "notReused": "The failed behavior compilation and all unexecuted behavior tests"}
 
 
 def run(repo, out, result, name, command, timeout=360):
@@ -200,6 +243,7 @@ def verify_pbx(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare-only", action="store_true", help="Generate exact-source inputs without Apple qualification")
+    parser.add_argument("--reuse-retained-apple", action="store_true", help="Bind the four passed stages from immutable run46260699051; execute behavior controls")
     parser.add_argument("--output", default="build/verification/library-query-apple")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[2]
@@ -208,6 +252,7 @@ def main():
     expected = os.environ.get("EXPECTED_CHECKOUT_SHA", "")
     result = {"schema": "otzaria.library-query-focused-apple.v1", "status": "IN_PROGRESS", "startedAt": utc(),
               "expectedCheckoutSHA": expected, "integratedProductBase": BASE_SOURCE, "commands": [],
+              "reuseRetainedApple": args.reuse_retained_apple,
               "originalSwiftCounts": {}, "fullAppBuilds": 0, "nativeExecutions": 0,
               "corpusCopies": 0, "TestFlightUploads": 0,
               "qualification": {"originalIOSHost53": "NOT_RUN", "focusedMacOSBehavior": "NOT_RUN",
@@ -229,22 +274,25 @@ def main():
         result["sdk"] = {"path": sdk, "version": version}
         result["swiftVersion"] = subprocess.check_output(["xcrun", "swiftc", "--version"], text=True).strip()
         result["xcodeVersion"] = subprocess.check_output(["xcodebuild", "-version"], text=True).strip()
-        run(repo, out, result, "ios-host53", ["xcrun", "swift", "build", "--package-path", str(repo / HOST),
-            "--scratch-path", str(out / "ios-host53-build"), "--triple", "arm64-apple-ios27.0-simulator",
-            "--sdk", sdk, "--target", "ChavrusaUIRoutingHost", "--jobs", "2"], timeout=600)
-        result["qualification"]["originalIOSHost53"] = "PASS"
-        run(repo, out, result, "composed-ios-parse", ["xcrun", "swiftc", "-frontend", "-parse",
-            "-swift-version", "6", "-target", "arm64-apple-ios27.0-simulator", "-sdk", sdk,
-            *[str(repo / path) for path in result["composedSwiftFiles"]]], timeout=120)
-        result["qualification"]["composedIOSParse"] = "PASS"
-        run(repo, out, result, "pbx-to-json", ["plutil", "-convert", "json", "-o", str(out / "project.pbx.json"),
-            str(repo / "Maktabah.xcodeproj/project.pbxproj")], timeout=30)
-        result["pbx"] = verify_pbx(out / "project.pbx.json")
-        result["qualification"]["canonicalPBXMembership"] = "PASS"
-        localization_out = out / "app-localizations"; localization_out.mkdir()
-        run(repo, out, result, "app-localizations", ["xcrun", "xcstringstool", "compile", "--output-directory",
-            str(localization_out), str(repo / "Source/Localizable.xcstrings")], timeout=120)
-        result["qualification"]["appLocalizationCompiler"] = "PASS"
+        if args.reuse_retained_apple:
+            retain_unchanged_apple_stages(repo, result, manifest)
+        else:
+            run(repo, out, result, "ios-host53", ["xcrun", "swift", "build", "--package-path", str(repo / HOST),
+                "--scratch-path", str(out / "ios-host53-build"), "--triple", "arm64-apple-ios27.0-simulator",
+                "--sdk", sdk, "--target", "ChavrusaUIRoutingHost", "--jobs", "2"], timeout=600)
+            result["qualification"]["originalIOSHost53"] = "PASS"
+            run(repo, out, result, "composed-ios-parse", ["xcrun", "swiftc", "-frontend", "-parse",
+                "-swift-version", "6", "-target", "arm64-apple-ios27.0-simulator", "-sdk", sdk,
+                *[str(repo / path) for path in result["composedSwiftFiles"]]], timeout=120)
+            result["qualification"]["composedIOSParse"] = "PASS"
+            run(repo, out, result, "pbx-to-json", ["plutil", "-convert", "json", "-o", str(out / "project.pbx.json"),
+                str(repo / "Maktabah.xcodeproj/project.pbxproj")], timeout=30)
+            result["pbx"] = verify_pbx(out / "project.pbx.json")
+            result["qualification"]["canonicalPBXMembership"] = "PASS"
+            localization_out = out / "app-localizations"; localization_out.mkdir()
+            run(repo, out, result, "app-localizations", ["xcrun", "xcstringstool", "compile", "--output-directory",
+                str(localization_out), str(repo / "Source/Localizable.xcstrings")], timeout=120)
+            result["qualification"]["appLocalizationCompiler"] = "PASS"
         log = run(repo, out, result, "focused-behavior", ["xcrun", "swift", "test", "--package-path", str(package),
             "--scratch-path", str(out / "behavior-build"), "--configuration", "debug", "--disable-index-store",
             "--jobs", "2", "--filter", "NativeLibraryQuery|CanonicalLibraryCategory", "-Xswiftc", "-gnone"], timeout=600)
