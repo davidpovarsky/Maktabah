@@ -1,0 +1,182 @@
+{
+  "schema": "otzaria.private-release-workflow-integration/1",
+  "status": "PASS_PORTABLE_WORKFLOW_CONTROLS",
+  "at_utc": "2026-11-29T15:34:40.629999+00:00",
+  "integration_source_before": "0325b9e075931d23ce15830e73e73c458a6816ec",
+  "workflows": [
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "bytes": 52007,
+      "sha256": "16435488d7262e1abea9673571a76834b75fd7c25806fa3169839550984fc2a7",
+      "unique_key_yaml": "PASS",
+      "bash_syntax_steps": 52,
+      "baseline_sha256": "0c40e0f412c77f9c563dd8e3e2ad5d3bc73ad38091fe1def04c444e6961a1e66"
+    },
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "bytes": 63431,
+      "sha256": "0265a581caa36e78ad71552696742c2aa014cb69f992b9f3a4fb3266306c539f",
+      "unique_key_yaml": "PASS",
+      "bash_syntax_steps": 42,
+      "baseline_sha256": "9fea6557794c16eb80f5d34dc94b4a176d47ac888107b87f72d263acdfd1c14b"
+    }
+  ],
+  "actual_bash_dispatch_controls": [
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "ui",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "ui",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "release",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "release",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "probe",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "probe",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "toc-transport",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27",
+      "mode": "toc-transport",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27-release-native",
+      "mode": "unused",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27-release-native",
+      "mode": "unused",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27-release-production",
+      "mode": "unused",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "sefaria-embedded-validation.yml",
+      "job": "runtime27-release-production",
+      "mode": "unused",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "ios-testflight.yml",
+      "job": "build-sign-and-upload",
+      "mode": "unused",
+      "admission": "empty",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_SELECTOR_ARGV",
+      "workflow": "ios-testflight.yml",
+      "job": "build-sign-and-upload",
+      "mode": "unused",
+      "admission": "configured",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_HANDOFF_ARGV",
+      "job": "runtime27-release-native",
+      "transport": "private-release-assets",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_HANDOFF_ARGV",
+      "job": "runtime27-release-native",
+      "transport": "legacy-actions-artifact",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_HANDOFF_ARGV",
+      "job": "runtime27-release-production",
+      "transport": "private-release-assets",
+      "status": "PASS"
+    },
+    {
+      "kind": "ACTUAL_BASH_HANDOFF_ARGV",
+      "job": "runtime27-release-production",
+      "transport": "legacy-actions-artifact",
+      "status": "PASS"
+    }
+  ],
+  "distinct_dispatch_controls": 18,
+  "owner_approval_job": "YAML_IDENTICAL_TO_PUBLISHED_BASELINE",
+  "original_release_gate_sha256": "c181a9ddf92685e61dd5fb1ea79c82a7111f40dc55527ea740dbf79cd1348b0a",
+  "independent_review": {
+    "agent": "wave3_ui",
+    "status": "REVIEW_CLEAR_AFTER_THREE_FIXES",
+    "findings_resolved": [
+      "Optional admission argument preserves empty legacy selector",
+      "Legacy private-product/broad upload and shared cache paths require both hosted selectors empty",
+      "TestFlight prepare-existing receives actual job GH_TOKEN"
+    ]
+  },
+  "earlier_control_fixture_failure": "The first dispatcher fixture incorrectly selected the unchanged ui-sdk-check-only job too. The actual four modified calls are now enumerated explicitly; no workflow changed in response to this fixture error.",
+  "scope": {
+    "bash_execution": "Actual workflow command strings with output-capturing Python stub only",
+    "apple_build": false,
+    "native_acceptance": false,
+    "live_upload": false,
+    "testflight": false
+  }
+}

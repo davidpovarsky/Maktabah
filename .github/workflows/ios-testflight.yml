@@ -36,6 +36,7 @@ concurrency:
 env:
   ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
   ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
+  TESTFLIGHT_EVIDENCE_TRANSPORT: private-release-assets
   PROJECT_PATH: Maktabah.xcodeproj
   SCHEME: Maktabah-iOS
   PRODUCT_NAME: Maktabah
@@ -84,6 +85,9 @@ jobs:
     needs: [verify-owner-approval]
     name: Build, Sign, and Deliver ChavrusaText (${{ inputs.data_profile }})
     runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]
+    permissions:
+      actions: read
+      contents: write
     timeout-minutes: 210
 
     steps:
@@ -121,7 +125,12 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Select the qualified original SDK toolchain for this job
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --report "$BUILD_DIR/logs/qualified-sdk-toolchain.json"
+        run: |
+          args=()
+          if [[ -n "$ORIGINAL_EDITOR_HOSTED_ADMISSION" ]]; then
+            args+=(--original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION")
+          fi
+          python3 Scripts/CI/select-runtime27-toolchain.py --github-env "${args[@]}" --report "$BUILD_DIR/logs/qualified-sdk-toolchain.json"
       - name: Verify existing Xcode 27
         id: xcode
         run: |
@@ -214,6 +223,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Cache Cargo registry
+        if: ${{ env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}
         uses: actions/cache@v4
         with:
           path: |
@@ -360,6 +370,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Cache Swift package dependencies
+        if: ${{ env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}
         uses: actions/cache@v4
         with:
           path: |
@@ -679,6 +690,7 @@ jobs:
       - name: Prepare reviewed original SDK routes before device builds
         id: original_editor_routes_prepare
         env:
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_CHECKOUT_SHA: ${{ github.sha }}
         run: python3 Scripts/CI/original-editor-build-routes.py prepare-existing --evidence build/original-editor-testflight
 
@@ -1265,7 +1277,7 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Upload signed IPA and build logs
-        if: success() || (failure() && env.IPA_PATH != '')
+        if: ${{ (success() || (failure() && env.IPA_PATH != '')) && env.TESTFLIGHT_EVIDENCE_TRANSPORT != 'private-release-assets' && env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}
         uses: actions/upload-artifact@v4
         with:
           name: ChavrusaText-${{ inputs.data_profile }}-signed-ipa-${{ env.BUILD_NUMBER }}
@@ -1287,12 +1299,19 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Retain original SDK route evidence including failure
-        if: always()
+        if: ${{ always() && env.TESTFLIGHT_EVIDENCE_TRANSPORT != 'private-release-assets' && env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}
         uses: actions/upload-artifact@v4
         with:
           name: original-editor-testflight-routes
           path: build/original-editor-testflight/**/*.json
           if-no-files-found: warn
+
+      - name: Privately retain the signed IPA and exact delivery evidence including failure
+        if: ${{ always() && env.TESTFLIGHT_EVIDENCE_TRANSPORT == 'private-release-assets' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_CHECKOUT_SHA: ${{ inputs.expected_sha || github.sha }}
+        run: python3 Scripts/CI/retain-testflight-private-evidence.py
 
       - name: Remove temporary signing material
         if: always()
