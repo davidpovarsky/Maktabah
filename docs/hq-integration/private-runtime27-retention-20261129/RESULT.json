@@ -1,0 +1,34 @@
+{
+  "schema": "otzaria.private-runtime27-retention-controls/1",
+  "status": "PASS",
+  "recorded_at": "2026-11-29T15:08:07.396386+00:00",
+  "execution_provider": "ChatGPT exec_command, Linux workspace",
+  "execution_output_chunk_id": "27d725",
+  "command": "python hosted-sdk-intake-source/Scripts/CI/test-retain-runtime27-release-evidence.py",
+  "exit_code": 0,
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "inputs": {
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "bytes": 14654,
+      "sha256": "f99577102b8c5228ac1b0c94e4862b9ebf081ddac7cc6656fc3a3e8778799ea4"
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "bytes": 11118,
+      "sha256": "6431697b0714070e083520d1f115b8472abd138b3ccefcf20be4568da4555828"
+    }
+  },
+  "reviewed_unchanged_transport_sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f",
+  "original_transport_control_helper_sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1",
+  "raw_output": {
+    "path": "controls-tool-output.log",
+    "sha256": "506de261c3c02967e3e4119543f1155fce9593cdc698e454c7e9fe41f1bc508e",
+    "capture": "Exact copied original tool output; not a second execution"
+  },
+  "scope": "Real temporary filesystem/Git fixtures; explicit in-memory GitHub API double. No live network, private upload, Apple compile or native acceptance.",
+  "apple_runs": 0,
+  "native_runs": 0,
+  "testflight_uploads": 0
+}
