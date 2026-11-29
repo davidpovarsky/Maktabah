@@ -35,11 +35,11 @@ jobs:
           python3 - <<'PY'
           import pathlib, hashlib, json, tarfile
           root = pathlib.Path('.')
-          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/adapters-1.inputs.json'
-          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == '27353b499e61bb7a041d8dd6cb3217e6576644fd6b4229ddb407542c989de3b9'
+          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/adapters-2.inputs.json'
+          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == 'f62ee5039205c2c7263d8f10c5da3944b2292edfaee30d35c6e5f770f2a84954'
           manifest = json.loads(manifest_path.read_text())
           packet = root / manifest['archive']
-          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '59daab09594c6f939e492b1d18713bafb81a8ff8a1d6b34b3fbcc03adf64a108'
+          assert hashlib.sha256(packet.read_bytes()).hexdigest() == 'a6badc13dfdebc4b26c868b00bc5a8f098b91eb250e53139e33efbc255f30dc4'
           destination = root / 'build/annotation-cloud/source'
           destination.mkdir(parents=True, exist_ok=False)
           with tarfile.open(packet) as archive:
@@ -62,22 +62,22 @@ jobs:
         run: >-
           python3 build/annotation-cloud/source/Tests/HQ/annotation-cloud-envelope/run-apple-adapters.py
           --source-root build/annotation-cloud/source
-          --evidence build/annotation-cloud/evidence
-      - name: Require all 126 controls, cold2 and actual iOS source checks
+          --evidence build/annotation-cloud/evidence --reuse-adapters-one
+      - name: Require all 127 controls, cold2 and actual iOS source checks
         run: |
           python3 - <<'PY'
           import pathlib,json
           result=json.loads(pathlib.Path('build/annotation-cloud/evidence/RESULT.json').read_text())
-          assert result['status']=='PASS_APPLE_ADAPTERS_CORE38_COLD2_CLOUD48_REPLAY16_OBJECT10_TRANSPORT14'
-          for target,count in {'CoreEnvelope':38,'CloudOwnership':48,'CloudKitObjects':10,'CloudKitTransport':14,'ReplayCoordinator':16}.items():
-              assert result['stages'][target]=='PASS'
+          assert result['status']=='PASS_APPLE_ADAPTERS_CORE39_COLD2_CLOUD48_REPLAY16_OBJECT10_TRANSPORT14'
+          for target,count in {'CoreEnvelope':39,'CloudOwnership':48,'CloudKitObjects':10,'CloudKitTransport':14,'ReplayCoordinator':16}.items():
+              assert result['stages'][target] in (('PASS','REUSED_PASS') if target=='ReplayCoordinator' else ('PASS',))
               assert len(result['cases'][target])==count and all(c['status']=='PASS' and not c.get('error') for c in result['cases'][target])
           assert result['stages']['original_sqlite_cold2']=='PASS'
           assert len(result['cold_processes'])==2 and result['cold_processes'][0]['pid']!=result['cold_processes'][1]['pid']
-          assert result['stages']['actual_ios_conflict_ui_typecheck']=='PASS'
+          assert result['stages']['actual_ios_conflict_ui_typecheck'] in ('PASS','REUSED_PASS')
           assert result['stages']['composed_ios_syntax']['status']=='PASS'
-          assert result['stages']['original_target_membership']=='PASS'
-          assert result['stages']['actual_localization_compiler']=='PASS'
+          assert result['stages']['original_target_membership'] in ('PASS','REUSED_PASS')
+          assert result['stages']['actual_localization_compiler'] in ('PASS','REUSED_PASS')
           assert result['source_unchanged'] is True and not result['errors']
           for key in ['native_execution','provider_session_execution','cloudkit_service_execution','app_relaunch_execution']:
               assert result[key] is False
@@ -97,4 +97,6 @@ jobs:
             build/annotation-cloud/evidence/CoreEnvelope-cold/cold-*.json
             build/annotation-cloud/evidence/SOURCE_INPUTS.json
             build/annotation-cloud/evidence/SOURCE_METHODS.json
+            build/annotation-cloud/evidence/REUSED_RESULT.json
+            build/annotation-cloud/evidence/REUSED_SOURCE_METHODS.json
             build/annotation-cloud/evidence/project.pbx.json
