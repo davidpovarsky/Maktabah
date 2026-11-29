@@ -1,0 +1,20 @@
+{
+  "actual_SDK_private_mirror_admission": false,
+  "adapter_parent": "e2c23485c31f6986726b0d5acda8397fca610d3b",
+  "after_sha256": "f474de60511b8dd6447965af03c8b9182868dcb1a8c0f6bb4f7ce5170009d358",
+  "at_utc": "2026-11-29T13:27:00.139292+00:00",
+  "before_sha256": "3f87988beb8cd26f72c5c895740842963e350b58122df16c0b4a9401e6959259",
+  "controls": {
+    "all_non_INPUTS_top_level_AST_unchanged": true,
+    "exact_producer_helper_and_input_clean": true,
+    "explicit_committed_9565_9bc_input": "/home/ubuntu/otzaria-wave1-miniapps-intake-20261129/Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc.inputs.json",
+    "historical_default": "/home/ubuntu/otzaria-wave1-miniapps-intake-20261129/Scripts/CI/otzaria-miniapps-native.inputs.json"
+  },
+  "driver": "Scripts/CI/otzaria-miniapps-native.py",
+  "helper_sha256": "92c194e38f32b650caf1392fc50695cd11af50ef7f1881d010babfd57d0022a7",
+  "input_commit": "beee9af23a5b1b12ed0a91cdca6b8118ff506a22",
+  "native_UI_execution": false,
+  "original_helper_controls": "Seven actual Oracle controls retained under producer commit; not duplicated",
+  "producer_build_acceptance": "Separate original producer validator owned by Wave1; no native acceptance conferred",
+  "status": "PASS_EXACT_MINIAPPS_SELECTOR_INTEGRATION"
+}

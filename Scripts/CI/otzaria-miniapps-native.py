@@ -21,7 +21,8 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/artifacts/miniapps-native"
 PRODUCER_DIR = ROOT / "build/miniapps-producer"
-INPUTS = ROOT / "Scripts/CI/otzaria-miniapps-native.inputs.json"
+INPUTS = runpy.run_path(str(ROOT / "Scripts/CI/miniapps_producer_routes.py"))["resolve_inputs"](
+    ROOT, ROOT / "Scripts/CI/otzaria-miniapps-native.inputs.json")
 BUILD_INPUTS = ROOT / "Scripts/CI/hq-stage2-focused-apple.inputs.json"
 SELECTOR = "MiniAppsAnnotationAcceptanceTests/testOriginalNoteReturnsTextFromActualMiniAppsAndPersistsAfterRelaunch"
 FILE_SELECTOR = "MiniAppsAnnotationAcceptanceTests/testOriginalNativeFilesRoundTripAndReplayAfterColdReopen"
