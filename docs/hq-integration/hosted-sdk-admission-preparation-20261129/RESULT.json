@@ -1,0 +1,42 @@
+{
+  "actual_admission_configs_generated": 0,
+  "actual_network_calls": 0,
+  "errors": 0,
+  "failures": 0,
+  "framework_archives_expanded": 0,
+  "full_original_source_gate_in_notice_test": "ISOLATED_TEST_STAND_IN_ONLY",
+  "input_scope": "SYNTHETIC_METADATA_AND_REAL_GIT_FILESYSTEM_ONLY",
+  "native_builds": 0,
+  "observed_tool_chunk": "e6cf68",
+  "raw_log_sha256": "7651822b3365182d5fd3e49d7443246a86b9df4ae445d1a40945d972f4d63841",
+  "runner": "local Linux ChatGPT workspace Python3",
+  "schema": "otzaria.hosted-config-preparation-mechanical-controls/1",
+  "sdk_or_app_acceptance_granted": false,
+  "seconds": 0.055,
+  "signatures_written": 0,
+  "skipped": 0,
+  "source_files": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+      "bytes": 24462,
+      "sha256": "6610305c9591ef8fd6aa082026ef5a37196c590f54340bbec610085dd415986b"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+      "bytes": 13710,
+      "sha256": "abc66c96b072730c3efcefbd2541b1c153732690d68ce1f270d8103687b8e94e"
+    },
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45169,
+      "sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+    }
+  },
+  "status": "PASS",
+  "tests": 10
+}
