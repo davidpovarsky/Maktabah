@@ -1,0 +1,179 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 240]
+[Planning deferred tasks]
+[42 / 153] LibraryQueryControls-product
+[74 / 153] LibraryQueryExactSourceControls_OtzariaUIRouting
+[82 / 153]
+[87 / 153]
+[88 / 154] OtzariaActionCore
+[91 / 192]
+[95 / 192]
+[98 / 192]
+[100 / 192]
+[103 / 192]
+[105 / 192]
+[106 / 192]
+[107 / 192]
+[110 / 192]
+[111 / 192]
+[113 / 192]
+[114 / 192]
+[116 / 192]
+[119 / 192]
+[120 / 192]
+[121 / 192]
+[122 / 192]
+[125 / 192] OtzariaActionCore
+[126 / 192] OtzariaActionCore
+[128 / 192] OtzariaActionCore
+[133 / 193]
+[135 / 197] OtzariaUIRouting
+[136 / 197] OtzariaUIRouting
+[138 / 197] OtzariaUIRouting
+[143 / 197] OtzariaUIRouting
+[145 / 198]
+[147 / 202] ChavrusaUIRoutingHost
+[148 / 202] ChavrusaUIRoutingHost
+[150 / 202] ChavrusaUIRoutingHost
+[155 / 202] ChavrusaUIRoutingHost
+[157 / 202] LibraryQueryControls-product
+[160 / 202]
+[161 / 203] OtzariaUIRouting
+[163 / 203] ChavrusaUIRoutingHost
+[167 / 204] LibraryQueryControls-product
+[169 / 206] LibraryQueryControls-product
+[172 / 206] CanonicalLibraryCategorySource
+[179 / 243]
+[180 / 243]
+[182 / 243]
+[183 / 243]
+[184 / 243]
+[186 / 243]
+[188 / 243]
+[189 / 243]
+[191 / 243]
+[193 / 243]
+[194 / 243]
+[195 / 243]
+[197 / 243]
+[198 / 243]
+[200 / 243]
+[201 / 243]
+[202 / 243]
+[203 / 243]
+[205 / 243]
+[212 / 244]
+[213 / 247] CanonicalLibraryCategoryControls-product
+[215 / 247]
+[217 / 247]
+[218 / 247]
+[221 / 247] LibraryQueryControls-product
+[223 / 247] LibraryQueryControls-product
+[224 / 247] LibraryQueryControls-product
+[234 / 247] CanonicalLibraryCategoryControls-product
+[235 / 247] CanonicalLibraryCategoryControls-product
+[237 / 247] AllIncludingTests
+[239 / 247] LibraryQueryControls-product
+[241 / 247]
+[243 / 247] CanonicalLibraryCategoryControls-product
+Build complete! (82.93 sec)
+Test Suite 'Selected tests' started at 2026-11-29 12:37:41.366.
+Test Suite 'LibraryQueryControls.xctest' started at 2026-11-29 12:37:41.373.
+Test Suite 'NativeLibraryQueryIntentServiceTests' started at 2026-11-29 12:37:41.373.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testBackendChangeDuringWindowResolutionPreventsEffect]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testBackendChangeDuringWindowResolutionPreventsEffect]' passed (0.013 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testCancellationBeforeDispatchDoesNotWrite]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testCancellationBeforeDispatchDoesNotWrite]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testCanonicalCategoryTokenAndWindowArePreservedExactly]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testCanonicalCategoryTokenAndWindowArePreservedExactly]' passed (0.003 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testEmptyQueryIsARealClearRequest]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testEmptyQueryIsARealClearRequest]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testExactPrivateTextAndChosenWindowReachOneOriginalRequest]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testExactPrivateTextAndChosenWindowReachOneOriginalRequest]' passed (0.002 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testFinalWindowGetterCannotReplaceInvalidatedCompletedOwner]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testFinalWindowGetterCannotReplaceInvalidatedCompletedOwner]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testForegroundRefusalRemainsRefusalWithoutManufacturedReceipt]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testForegroundRefusalRemainsRefusalWithoutManufacturedReceipt]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testForeignSceneAndRetiredCategoryCannotNavigate]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testForeignSceneAndRetiredCategoryCannotNavigate]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testMalformedPresentCategoryIncludingEmptyCannotDispatch]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testMalformedPresentCategoryIncludingEmptyCannotDispatch]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testMalformedReceiptsRetainActualEffectWithoutSuccess]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testMalformedReceiptsRetainActualEffectWithoutSuccess]' passed (0.002 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testMissingDuplicateAndWrongBackendWindowsDoNotSelectFirst]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testMissingDuplicateAndWrongBackendWindowsDoNotSelectFirst]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testNilScopeRemainsExplicitForOriginalBaseRestoration]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testNilScopeRemainsExplicitForOriginalBaseRestoration]' passed (0.002 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testOversizedQueryCannotDispatch]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testOversizedQueryCannotDispatch]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testPostEffectSourceChangePreservesAcknowledgementAsFailure]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryIntentServiceTests testPostEffectSourceChangePreservesAcknowledgementAsFailure]' passed (0.001 seconds).
+Test Suite 'NativeLibraryQueryIntentServiceTests' passed at 2026-11-29 12:37:41.406.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.029 (0.033) seconds
+Test Suite 'NativeLibraryQueryPublicationTests' started at 2026-11-29 12:37:41.406.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testABAAndLateOldCompletionCannotRestoreProof]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testABAAndLateOldCompletionCannotRestoreProof]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testByteDifferentActualQueryCannotUseEquivalentReceipt]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testByteDifferentActualQueryCannotUseEquivalentReceipt]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testCancelledOrWrongOriginalTaskCannotAcknowledge]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testCancelledOrWrongOriginalTaskCannotAcknowledge]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testCategoryChildRevisionTracksEqualWritesAndABA]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testCategoryChildRevisionTracksEqualWritesAndABA]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEmptyTextClearsThroughSameOriginalSearch]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEmptyTextClearsThroughSameOriginalSearch]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEqualAndCanonicallyEqualSettersMatchOriginalDebounceGuard]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEqualAndCanonicallyEqualSettersMatchOriginalDebounceGuard]' passed (0.002 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEqualForeignSetterBeforeOrAfterApplyPermanentlyRetires]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEqualForeignSetterBeforeOrAfterApplyPermanentlyRetires]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEqualQueryWithScopeOrRestoredBaseStillRunsOriginalFilter]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testEqualQueryWithScopeOrRestoredBaseStillRunsOriginalFilter]' passed (0.001 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testForeignBaseOrRootPublicationCannotReviveEqualFinalValues]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testForeignBaseOrRootPublicationCannotReviveEqualFinalValues]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testForeignOrDuplicateCategoriesCannotBorrowOwnSearch]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testForeignOrDuplicateCategoriesCannotBorrowOwnSearch]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testMissingActualSetterAndMissingOriginalSearchFail]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testMissingActualSetterAndMissingOriginalSearchFail]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testMissingWrongAndRepeatedBaseAssignmentNeverSettleScope]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testMissingWrongAndRepeatedBaseAssignmentNeverSettleScope]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testNestedAssignmentPoisonsEvenWhenCallbackCatchesError]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testNestedAssignmentPoisonsEvenWhenCallbackCatchesError]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testNestedChildWritersStayUnavailableUntilAllReturn]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testNestedChildWritersStayUnavailableUntilAllReturn]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testOnlyCompletedOriginalSearchSettlesQuery]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testOnlyCompletedOriginalSearchSettlesQuery]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testRepeatedApplyAndReplacementCannotReuseOldProof]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testRepeatedApplyAndReplacementCannotReuseOldProof]' passed (0.000 seconds).
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testScopedChangedQueryUsesExactBaseThenOriginalDebounce]' started.
+Test Case '-[LibraryQueryControls.NativeLibraryQueryPublicationTests testScopedChangedQueryUsesExactBaseThenOriginalDebounce]' passed (0.000 seconds).
+Test Suite 'NativeLibraryQueryPublicationTests' passed at 2026-11-29 12:37:41.419.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.009 (0.013) seconds
+Test Suite 'LibraryQueryControls.xctest' passed at 2026-11-29 12:37:41.419.
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.038 (0.046) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 12:37:41.419.
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.038 (0.053) seconds
+Test Suite 'Selected tests' started at 2026-11-29 12:37:41.623.
+Test Suite 'CanonicalLibraryCategoryControls.xctest' started at 2026-11-29 12:37:41.624.
+Test Suite 'CanonicalLibraryCategoryTests' started at 2026-11-29 12:37:41.624.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testChildWriteInProgressCannotBeCapturedAsStableCategory]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testChildWriteInProgressCannotBeCapturedAsStableCategory]' passed (0.006 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testDuplicateSiblingScopeUsesOriginalOccurrenceAfterDisplayPruning]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testDuplicateSiblingScopeUsesOriginalOccurrenceAfterDisplayPruning]' passed (0.002 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testEqualAndABAChildPublicationsRetirePreviouslyIssuedScope]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testEqualAndABAChildPublicationsRetirePreviouslyIssuedScope]' passed (0.003 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testForeignEqualBaseOrRootPublicationRetiresRestorationEvidence]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testForeignEqualBaseOrRootPublicationRetiresRestorationEvidence]' passed (0.000 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testNilScopeRestoresOriginalBaseThroughOriginalSetter]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testNilScopeRestoresOriginalBaseThroughOriginalSetter]' passed (0.001 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testOriginalDataNotificationRetiresScopeWithoutChangingVisibleMetadata]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testOriginalDataNotificationRetiresScopeWithoutChangingVisibleMetadata]' passed (0.001 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testOriginalRootBackendAndGroupingChangesCannotReuseScope]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testOriginalRootBackendAndGroupingChangesCannotReuseScope]' passed (0.001 seconds).
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testScopeRetainsCompleteCanonicalCategoryInsteadOfFilteredCopy]' started.
+Test Case '-[CanonicalLibraryCategoryControls.CanonicalLibraryCategoryTests testScopeRetainsCompleteCanonicalCategoryInsteadOfFilteredCopy]' passed (0.001 seconds).
+Test Suite 'CanonicalLibraryCategoryTests' passed at 2026-11-29 12:37:41.642.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.018) seconds
+Test Suite 'CanonicalLibraryCategoryControls.xctest' passed at 2026-11-29 12:37:41.642.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.018) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 12:37:41.642.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.019) seconds

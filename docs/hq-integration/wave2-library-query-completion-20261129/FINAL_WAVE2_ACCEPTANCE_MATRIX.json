@@ -200,7 +200,8 @@
       "requirement": "inventory.v1.library.query(privateQuery,categoryScope?)",
       "nativeStatus": "NOT_RUN",
       "selectorOrOwner": "NativeLibraryQueryPublicationTests; NativeLibraryQueryIntentServiceTests; CanonicalLibraryCategoryTests",
-      "boundary": "Required category scope is implemented and adopted. Four actual Apple stages passed in run46260699051; test-only API fixes and 39-control behavior follow-up are pending."
+      "boundary": "Required category scope is implemented and adopted. All39 focused Apple behavior controls passed in run46262220149; four prior actual Apple product stages retain their exact121 input proof. Original app/UIKit and production-corpus acceptance remain NOT_RUN.",
+      "focusedSourceAndBehaviorStatus": "PASS"
     }
   ],
   "preservedHistoricalEvidence": {
@@ -519,5 +520,33 @@
     "Explicit offline/cold phases with real denial evidence",
     "Original Settings update last and independent post-update cold R08",
     "Unchanged separate full-v32 scenarios, IPA corpus-exclusion and applicable physical-device gates"
-  ]
+  ],
+  "focusedAppleFollowup": {
+    "run": 46262220149,
+    "head": "4ba8fabb0131d8b1db2335ef05d2c1efc61c1ee4",
+    "status": "PASS_FOCUSED_APPLE_QUERY_NO_NATIVE_ACCEPTANCE",
+    "passedTests": 39,
+    "expectedTests": 39,
+    "sourceUnchanged": true,
+    "retainedAppleEvidence": {
+      "run": 46260699051,
+      "job": 141339460448,
+      "originalCheckoutSHA": "a41efb347c2902047100159703b9be65a081693a",
+      "originalOverallStatus": "FAIL_FOCUSED_APPLE_QUERY",
+      "receiptSHA256": "1d30e3fb76dbed2cb3f4c6290ecb1af09026983414831b9ab639d048f5b11615",
+      "inputManifestSHA256": "750316b2130b5f583807d0017f8439d77ba26c4e7b0b8dad4fe8c04059642005",
+      "unchangedStageInputs": 121,
+      "passedStages": [
+        "originalIOSHost53",
+        "composedIOSParse",
+        "canonicalPBXMembership",
+        "appLocalizationCompiler"
+      ],
+      "reason": "Only test source/API fixes; product and Apple-stage inputs are byte-identical",
+      "notReused": "The failed behavior compilation and all unexecuted behavior tests"
+    },
+    "receiptPath": "docs/hq-integration/wave2-library-query-completion-20261129/apple-attempt-2/RESULT.json",
+    "receiptSHA256": "ce0662b1315242056d813ab9882bc5d1a7d60952f20bb287d5f0f5b238478252",
+    "fullAppNativeAcceptance": false
+  }
 }
