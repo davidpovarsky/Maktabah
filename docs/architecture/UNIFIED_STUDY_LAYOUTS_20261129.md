@@ -234,6 +234,88 @@ the genuine pinned engine frameworks and rebuilt the current Metro bundle.
 The independent reproduction is retained in
 `Tests/HQ/study-layout/git-diff-driver-diagnosis.json`.
 
+### Final source identity and actual Apple UI compiler evidence
+
+The unchanged full source verifier and `reviewed_vendor_source_plan` passed
+on metadata commit `394bf069865ee358b54b8b9e7445d61e3e895842` in an actual
+432.89-second Windows job. This commit changes only the three existing source
+binding JSON files. All 90 historical component pins remain intact; the final
+UI test attribution is the 91st. The production Source tree remains
+`fb2029be363196850e524c50c686245ce74eac01`, identical to the four-suite candidate
+`1372dd51`. `native_qualified` remains false. The exact verifier output and
+job result are `source-binding-46ff-verification.json` and
+`source-binding-46ff-job.json` under `Tests/HQ/study-layout`.
+
+Apple Swift 6.4 typechecked all 37 actual original UI-target Swift files against
+the real iOS 27 arm64 simulator frameworks on candidate
+`46ff01884809489a7f046f8c2c6ee712da23431b`: exit 0 in 15.978 seconds,
+zero errors and 1,599 retained warnings. No host/API stubs were substituted.
+The earlier checks found three inherited NativeRouting errors and then three
+Study UI errors. The fixes preserve the existing assertions and timeouts:
+the SQL column argument, the original asynchronous XCTest waiter API, an
+explicit local MainActor annotation, and two concrete-element existence checks.
+The source hashes, actual target settings, command, previous failed result,
+and full log digest are retained in `apple-ui-typecheck-46ff0188.json`.
+This is UI module typechecking only; it does not compile/link the complete
+application, execute UI tests, or admit an SDK.
+
+### Genuine provider cases and capacity limits
+
+The final UI schema contains 16 authored cases. The prepared Otzaria and legacy
+Sefaria inputs use independently observed original relationships, complete
+canonical text, source ordering, beginning/middle/end positions, two actual
+commentary works, and literal long-text tails. All 21 original evidence files
+were copied byte-for-byte into a flat input directory to satisfy the original
+loader's adjacent-basename contract. The packaging audit is retained in
+`Tests/HQ/study-layout/original-provider-pack-46ff`. The package intentionally
+contains only those two independently observed providers. Embedded Sefaria
+requires its own original Expo/Hermes RPC observations before three-provider
+runtime acceptance can execute.
+
+Otzaria's genuine long commentary case uses the existing source-only whole
+document representation. The available corpus has no original segment that
+both exceeds the production paragraph threshold and contains the required
+paragraph boundaries. Its native later-fragment scenario is therefore not
+exercised by this source shape. Legacy Sefaria's case uses the existing `both`
+representation of the source and translation of the same real segment, with
+the original presentation newline. Its nonzero fragment offset is independently
+fixed by those original bytes. Embedded Sefaria must establish its own bytes
+and relationships; legacy evidence cannot qualify that engine.
+
+A bounded read-only aggregate of the immutable miniTest10 database examined
+10 original books, 18,879 rows and 4,096 original TOC units across paragraph
+and chapter modes, following the original unit and usable-relationship rules.
+It completed in 0.155 seconds without text decoding or new downloads. The
+largest genuine readable unit is Psalms 119, book 28 / TOC 718: 177 source
+lines, 80 distinct usable relationships and eight target works. The previous
+77-entry witness deliberately covered cross-work relationships; exactly three
+genuine same-book forward relationships reconcile that subset to the complete
+80-entry result. Both observations and the explicit identity reconciliation
+are retained. No available original unit reaches 100, 500 or 2,000 relationships;
+those stress levels are not qualified by this corpus. Metadata aggregate time
+is not native rendering performance evidence.
+
+### SDK producer diagnostics
+
+The original hosted SDK producer has not yet qualified this release. Run
+`46315565457` was cancelled on source `1023bc665e2f5810e472adb424bcf73eebce813d`.
+Its log observes cancellation at 22:45:41 UTC on 29 November 2026; the job
+completed at 22:46:47, and the separate watcher observed the terminal result
+later. The actual cancellation cause remains unresolved. No inferred user
+action, watcher timeout, or successful SDK acceptance is recorded.
+
+Reviewed source `a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803` adds bounded live
+phase diagnostics and failure-artifact retention around the original producer.
+The original controllers, all 19 inverse-control files / 72 edits, workflow
+conditions, timeouts and acceptance rules remain intact. Seven actual Mac
+process/signal/disclosure controls passed with no failures, errors or skips.
+The preliminary failing controls are retained separately; the production
+wrapper was not changed to hide their result. These tests qualify only the
+diagnostic wrapper, not the SDK. Original first-attempt run `46322771839`
+was dispatched once from that reviewed source. Its eventual Debug and both
+Release results remain required. Exact local evidence and scope are retained
+under `Tests/HQ/study-layout/sdk-observability-20261129`.
+
 ## Rollback and merge risk
 
 Book mode remains the direct original-reader path. Reverting feature commits

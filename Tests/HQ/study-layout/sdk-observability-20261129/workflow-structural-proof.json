@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_ORIGINAL_WORKFLOW_AFTER_ONLY_OBSERVABILITY_INVERSE",
+  "original_semantics_preserved": true,
+  "added_diagnostic_steps": 4,
+  "unchanged_job_timeout_minutes": 240,
+  "unchanged_original_workflow_sha256": "cc84c5cbf5584f106b8cfd247c65f649ff08268813ed782dc2fc168cc9fd9992",
+  "proposed_workflow_sha256": "8098bff955e7f56cdf49cef83d8aa60fe9748d72a4fdf835e0759df0d78a0347",
+  "native_qualification_granted": false
+}
