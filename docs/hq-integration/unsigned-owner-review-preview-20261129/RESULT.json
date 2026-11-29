@@ -1,0 +1,67 @@
+{
+  "schema": "otzaria.unsigned-owner-review-controls/1",
+  "status": "PASS_PREVIEW_ONLY",
+  "at_utc": "2026-11-29T15:54:55.362348+00:00",
+  "source_sha": "b1e3cc800af281747d0655cafee2a1a495934548",
+  "source_checkout": "/home/ubuntu/otzaria-owner-preview-source-b1e3cc80-20261129",
+  "external_preview_directory": "/home/ubuntu/otzaria-owner-preview-b1e3cc80-wave2-20261129",
+  "command": [
+    "python3",
+    "Scripts/CI/test-prepare-final-owner-review.py",
+    "--repo",
+    "/home/ubuntu/otzaria-owner-preview-source-b1e3cc80-20261129",
+    "--preview",
+    "/home/ubuntu/otzaria-owner-preview-b1e3cc80-wave2-20261129"
+  ],
+  "controls_passed": 12,
+  "controls_failed": 0,
+  "controls_skipped": 0,
+  "actual_existing_public_signatures_verified": 26,
+  "total_protected_paths": 77,
+  "existing_path_ids_preserved": 55,
+  "changed_existing_approved_paths": 29,
+  "new_protected_paths": 22,
+  "informational_entries_preserved": 5,
+  "historical_proposals_preserved": 19,
+  "review_schema_signed_count_is_future_planned_only": true,
+  "scope": "Actual immutable Git source and existing public attestations, original canonical full-index generation and preconditions; metadata mapping controls and genuine public negative verification. No native compilation, private-key access, signatures, registry writes or release authorization.",
+  "signatures_created": 0,
+  "private_key_accessed": false,
+  "release_authorized": false,
+  "source_files": {
+    "Scripts/CI/prepare-final-owner-review.py": {
+      "bytes": 17856,
+      "sha256": "9e650f0f7e2d6924ab3db9b14c8db71ed5059d644d4db8629da7abd7d68cbb62"
+    },
+    "Scripts/CI/test-prepare-final-owner-review.py": {
+      "bytes": 10103,
+      "sha256": "8b82b02cfd3010ae56a17401e5f8f43ec20819951abb4eb2b13e5e895b34680b"
+    }
+  },
+  "evidence_files": {
+    "CONTROLS.log": {
+      "bytes": 1925,
+      "sha256": "33c19dcdcd1ae7ac437d6ec5a9d7e9dd23df75116b3b4d09b55ebe50351a363a"
+    },
+    "MANIFEST_PREVIEW.json": {
+      "bytes": 32640,
+      "sha256": "c825f86345a20b526f4e4b9cd06f61da7a8171138f774ccd8be38621c0fde841"
+    },
+    "PREVIEW.json": {
+      "bytes": 15331,
+      "sha256": "53c3baec6013f5ea8a31a7b07d806aa35e0f95d101eefea128d339d6f200cad9"
+    },
+    "REVIEWED_DELTA_PREVIEW.json": {
+      "bytes": 14888,
+      "sha256": "9ef86932edfe88fd2b145eac1543acfa996b09300fbdd7264ac3d625e30c05e2"
+    },
+    "REVIEW_SCOPE_PREVIEW.json": {
+      "bytes": 29036,
+      "sha256": "bb7f52130ec92214bf7adfac9dd642882ef382d736323be81d23bcd4f31cb8d5"
+    },
+    "REVIEW_SCOPE_PREVIEW.md": {
+      "bytes": 5281,
+      "sha256": "2ecd86d8beb5d306257d02f2eded3d01ee73bf3ce9d786d578f06181b14fffce"
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "schema": "otzaria.owner-reviewed-final-delta/1",
+  "source_sha": "b1e3cc800af281747d0655cafee2a1a495934548",
+  "manifest_sha256": "c825f86345a20b526f4e4b9cd06f61da7a8171138f774ccd8be38621c0fde841",
+  "registry_sha256": "5bd809034fa0c97cc05655ae216af4201543a6754ea3408013ed48d4eab85a1a",
+  "total_patches": 77,
+  "reuse_count": 26,
+  "signed_count": 51,
+  "changed": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "patch_id": "OWNER_PATCH_003",
+      "head_blob_sha": "805141949c93d201a6b2679da4355740978b2504",
+      "patch_digest_sha256": "1d995967be4bc344980b0916c831bde3c22cb950e389a5f6f8e1ac9d156a20d5"
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "patch_id": "OWNER_PATCH_004",
+      "head_blob_sha": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+      "patch_digest_sha256": "5b9af8e3df559639b1dd3d362d3ba7baeaf454f8378f4b8836fffdec33c63ded"
+    },
+    {
+      "path": "Source/Core/CloudKit/CloudKitCoreManager.swift",
+      "patch_id": "OWNER_PATCH_005",
+      "head_blob_sha": "9d974a33241242504c27285086c4d78b9fc00695",
+      "patch_digest_sha256": "a2cfc30f7758734c54bdd99072140bb3edb08471f4deabf92e166b543d53f150"
+    },
+    {
+      "path": "Source/Core/Configuration/NetworkMonitor.swift",
+      "patch_id": "OWNER_PATCH_056",
+      "head_blob_sha": "4b9a9625334bd7bbacb3cc75f37d1a2cd0d22d05",
+      "patch_digest_sha256": "6e8fed62bf82bb7f66476a178cde57751588c7d7cb78e868ffa3397ba4b8321b"
+    },
+    {
+      "path": "Source/Core/Database/CloudKitSyncManager.swift",
+      "patch_id": "OWNER_PATCH_057",
+      "head_blob_sha": "d82a88ca88915d484a3f4d8c2e5d3c3d42c627dc",
+      "patch_digest_sha256": "a1160a716218393428a26e3b5cee398b1bd0e770308216fcedee93e6e526cf82"
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "patch_id": "OWNER_PATCH_006",
+      "head_blob_sha": "78b84bd9f41177a4a4139cd7f7ff3d46269b548c",
+      "patch_digest_sha256": "e96ec955516eacb6e604b859a7a50d1352f94c273e59f1111ea1977e595115e0"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "patch_id": "OWNER_PATCH_007",
+      "head_blob_sha": "bc315c39c35c6ff834a8e1abf550f72a343484c6",
+      "patch_digest_sha256": "b22842a0bf13512678a0207d560d117b24615c6c66e6aa66869b9e9ce6013448"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "patch_id": "OWNER_PATCH_058",
+      "head_blob_sha": "aed9c2ab87eaa5360a19f76693b66172a34c8a86",
+      "patch_digest_sha256": "957a3ebe599f435cdbd4f4c1cf85feb16c44b8c0cf5f36305ec74263b1a55ead"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "patch_id": "OWNER_PATCH_059",
+      "head_blob_sha": "a003acaf45da207adb9bf51bbd7101b58cd5747b",
+      "patch_digest_sha256": "ed00d9e634c74c6e9eb0e9095d5fd76ed0b612c6236f1f5bb49f01d25aa2b295"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "patch_id": "OWNER_PATCH_008",
+      "head_blob_sha": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884",
+      "patch_digest_sha256": "5df8079db0acd9d67b69d42c89a2499d33035b5271aad9eb762d880eba4eef38"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift",
+      "patch_id": "OWNER_PATCH_060",
+      "head_blob_sha": "a91d3eda570711e634f9c4a72eb8f44ae4d06ddd",
+      "patch_digest_sha256": "cb26cac68d155216ab2ebc256824c1d51f190fcb3ae2ee98939487c5d2d15f3c"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift",
+      "patch_id": "OWNER_PATCH_061",
+      "head_blob_sha": "5487934892c060bcf36b747150bb03685e1f71fa",
+      "patch_digest_sha256": "7be64003f3e7cd6a8639cf8fd2a0d8c9f99e5e9fc5f544f8ed030abe28336b69"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/iOSAnnotationViewController.swift",
+      "patch_id": "OWNER_PATCH_062",
+      "head_blob_sha": "dd42b8078d2f3ddb946b9c093ee059d18de90aa4",
+      "patch_digest_sha256": "78ed2f9ff73541d7fa4cf1c5995484024ab9ff9701dfdca48ec40e1f49232cd6"
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+Load.swift",
+      "patch_id": "OWNER_PATCH_063",
+      "head_blob_sha": "6f1ec0c856fffb1455591df982aee894b5f3aeed",
+      "patch_digest_sha256": "bfbdf845d70dbb5588f3f280a7f9267d06ec0fee43c06f72234ccd6a91f6be01"
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/ResultsViewModel.swift",
+      "patch_id": "OWNER_PATCH_064",
+      "head_blob_sha": "8f8d6587531cd7880b7e74377bc7bdd693a5aefa",
+      "patch_digest_sha256": "e071374694072c865e0b8b7ae46df69a40f90d2be64b90060166b4253610e20e"
+    },
+    {
+      "path": "Source/Features/Bookmarks/iOS/iOSSavedResultsView.swift",
+      "patch_id": "OWNER_PATCH_065",
+      "head_blob_sha": "377563d924b9e4f30f3c97c8e676fad34344f13a",
+      "patch_digest_sha256": "371430c47aa57b5a0ed529c5904c96dba0417c6fd1c89abdc9d52b93527087af"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+      "patch_id": "OWNER_PATCH_066",
+      "head_blob_sha": "a85c5ce333dd72a81a42ba93c7c9e54928591557",
+      "patch_digest_sha256": "95f25c62b6fd088745e4bfdfc59b06c3d21ab995a417d057942a6cd93f357bc1"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+      "patch_id": "OWNER_PATCH_067",
+      "head_blob_sha": "5c0d31feaeff2f89427fcf0decddd767f693f854",
+      "patch_digest_sha256": "72e8d61d343072d4869227ec4c6a5b8fb123b5477925effb49830f0acadd4d45"
+    },
+    {
+      "path": "Source/Features/History/iOS/HistoryComponents.swift",
+      "patch_id": "OWNER_PATCH_068",
+      "head_blob_sha": "ae21646a1c95af7d1fe90010d2df3574d48191c9",
+      "patch_digest_sha256": "6e2a66a6cf7e37ff3a957a44c2fa2ac10c3f830095cfe84f8fc40e98f9ea9249"
+    },
+    {
+      "path": "Source/Features/History/iOS/iOSHistoryView.swift",
+      "patch_id": "OWNER_PATCH_069",
+      "head_blob_sha": "40ede7f1d15673a3caec5ef6668a194e86b49166",
+      "patch_digest_sha256": "fdec9a7108437ef8d43880e9c4ae5e4e742897ed4efe74e8113d5b03a7afc48a"
+    },
+    {
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "patch_id": "OWNER_PATCH_070",
+      "head_blob_sha": "8d279dd7dec755cbc28016d2a141f70840b1613b",
+      "patch_digest_sha256": "7c7d2d59186571fa994badd7756af03ae82cfe1452051d0d45e0f7e46b4642c4"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "patch_id": "OWNER_PATCH_071",
+      "head_blob_sha": "db9810c8b084f020be07fa042fb945f422e9752f",
+      "patch_digest_sha256": "d35e5bbc40cda26095615e47f0cdfd893c38cc373273a14c0e20c87adc5d3ac7"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "patch_id": "OWNER_PATCH_072",
+      "head_blob_sha": "98325f7c01a0130bac9f116890220bc12a33a24a",
+      "patch_digest_sha256": "feef0b724f1b93ef32b842b78b8085c1b454be354de854059cfea8b6ae9db9fe"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "patch_id": "OWNER_PATCH_015",
+      "head_blob_sha": "1cd6b105253a4b15126937a8f7db07ce02fd7df7",
+      "patch_digest_sha256": "c91ed205bec28b0a584b004e00fc895c0de784ed25e75ecc1ab625837892afca"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "patch_id": "OWNER_PATCH_073",
+      "head_blob_sha": "d9f8e6f22b142de7caa055cdf44c09a82776b943",
+      "patch_digest_sha256": "e9269df8ce06e7c0b35d8f3f6f7c6beec2a11e4bab25714935ea8fc31600542d"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "patch_id": "OWNER_PATCH_017",
+      "head_blob_sha": "cefdba7518894946196c7678a8f108e9e3bc19ae",
+      "patch_digest_sha256": "56ce55811f160d8712d37fa6adcca0cd8ced8c04f3851d13fbb7d8ef49493f84"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "patch_id": "OWNER_PATCH_018",
+      "head_blob_sha": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
+      "patch_digest_sha256": "4aea8552bebdb514648bb5a37421ca0f433effd1fc68ee6d0a037f1337155d8e"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "patch_id": "OWNER_PATCH_021",
+      "head_blob_sha": "9234fc460a2d206e373db9747077b312121940db",
+      "patch_digest_sha256": "0a050583935b7b87bd0130cd2ed7b16ec7a6a3365afbc63d4b2f09a60c0e3466"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift",
+      "patch_id": "OWNER_PATCH_023",
+      "head_blob_sha": "1d17cd321a97758bbb3ef5c2aef7f66bbf2ebec4",
+      "patch_digest_sha256": "88b8796573c90027fd888fe3dbf48cd354f7bae389d7351ea6dfb05b82f02215"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "patch_id": "OWNER_PATCH_026",
+      "head_blob_sha": "f96646f4b645aaa6e9a2312b3347ba80f162272f",
+      "patch_digest_sha256": "216232253ab6db7a1adb93829379c2fc2620d54773e61a587e12ae07f930a814"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "patch_id": "OWNER_PATCH_028",
+      "head_blob_sha": "5fec784c52e0e94ef42786c62ffc8e903bd0afcb",
+      "patch_digest_sha256": "b554ba8cd8f5b8474816b03db9822b4bedd3e8b272e92e8a8c218f43ba00b467"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "patch_id": "OWNER_PATCH_074",
+      "head_blob_sha": "2e1f2118885db8df17d8aaa95e0c5dde6d690ea8",
+      "patch_digest_sha256": "14bf67df802ff3411402fa558b8279b633f865f439e4faa4b7affa19e62a4f4a"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "patch_id": "OWNER_PATCH_029",
+      "head_blob_sha": "17253985fea692d4fcd6ea217cb2377b458de3e3",
+      "patch_digest_sha256": "906397427ae0ecb29fb2bb8f86cb99de014fe51c90a1064aac9c19f3d9ec72d7"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift",
+      "patch_id": "OWNER_PATCH_075",
+      "head_blob_sha": "90653771bc8652f3257fa0bd2a962a59aac9b740",
+      "patch_digest_sha256": "741000fd64a1c57741ff6765e418d87a1eb86a64f6ed60c8ee3035798558112c"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSBookInfoView.swift",
+      "patch_id": "OWNER_PATCH_076",
+      "head_blob_sha": "a6860056568b7396a877b270965873a93fa2b5b7",
+      "patch_digest_sha256": "633b91418b52e092b8401adf534af778ecc3261c0df8a8fed57b53ae3601ef80"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderTabView.swift",
+      "patch_id": "OWNER_PATCH_055",
+      "head_blob_sha": "f5bb1c2f0e4f98927cf977d5d575aabe2a9ec9ac",
+      "patch_digest_sha256": "d6204b7565bf31e0cc5da8fdd66148fe661413cdf1a0277bd447117609efef97"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "patch_id": "OWNER_PATCH_031",
+      "head_blob_sha": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e",
+      "patch_digest_sha256": "b324e71fbc5aafdcc7fa90560591697f681bcfdda53d1a61fdcb62244c175851"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "patch_id": "OWNER_PATCH_033",
+      "head_blob_sha": "e73621623ecf79e2166a9020677e2cef64ef15db",
+      "patch_digest_sha256": "6b39d83e7cefd16fcf34569c1cb1f5312765a462c8c380006ef941d1615f7239"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "patch_id": "OWNER_PATCH_034",
+      "head_blob_sha": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1",
+      "patch_digest_sha256": "bc1b166c68caceee4102ea32cf22bb6bc5c33aff2aede9829ec2c521984bc85d"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "patch_id": "OWNER_PATCH_036",
+      "head_blob_sha": "0c8653f393e249350ad4908b1626a2b20a14ae37",
+      "patch_digest_sha256": "08779a3673c6b832f9444cc34b27c51779f8db5bfbf23c33b1e8deccea2d2828"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "patch_id": "OWNER_PATCH_037",
+      "head_blob_sha": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
+      "patch_digest_sha256": "8473487ababd2dabc70d630bba6f0ea840c53f4e393b0d4b1a983acc5839cce7"
+    },
+    {
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "patch_id": "OWNER_PATCH_038",
+      "head_blob_sha": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+      "patch_digest_sha256": "3c37334ba416305536dd8eb5684397bbaa2b66f2fe4545aae35c8572ab2722ad"
+    },
+    {
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "patch_id": "OWNER_PATCH_039",
+      "head_blob_sha": "6de6dc461eb148525e001c7e2ddcf9ba3581b14c",
+      "patch_digest_sha256": "8b86c34a7b986f42d1755b5f30337cc09fd035b31275d5a3928ea48fd15f4aee"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "patch_id": "OWNER_PATCH_040",
+      "head_blob_sha": "61fe4e5f53a2c019dca6050e46f442399d241048",
+      "patch_digest_sha256": "7bda1bf0044580fd2802e597898433a74f2771aacd59ae7de5e35f74033a12de"
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "patch_id": "OWNER_PATCH_041",
+      "head_blob_sha": "3c5fc8c64b9a715adfdc5d03af203e2706fee5d3",
+      "patch_digest_sha256": "a6ac313bf8d6cfa78b60ebeffb872e61cfdd73c31ee2770aa462278bfbe5cfda"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "patch_id": "OWNER_PATCH_043",
+      "head_blob_sha": "180e135b861fec2e6ed71e88c6120503c46d5e65",
+      "patch_digest_sha256": "0a3b73b32f0999021433849e691ec5f662524dbb2194fcd804891c933ff9fd62"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "patch_id": "OWNER_PATCH_077",
+      "head_blob_sha": "8353ec080aa9352c26356da787d39f5d00108966",
+      "patch_digest_sha256": "cdb8eb0c0203abbacbe812bd29784e2ea430fc1785937ffe3c5e5969a95d2413"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "patch_id": "OWNER_PATCH_046",
+      "head_blob_sha": "807c719d796b5f6cbbae67bc0021e449bf539197",
+      "patch_digest_sha256": "566ea26509b385b7f3f266d1af27ea81444e46eefe8f57cc5d87b5ef8e8cae2e"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "patch_id": "OWNER_PATCH_047",
+      "head_blob_sha": "f024fc12cafd2e9fd5f8ec81a0c43176f5abb73c",
+      "patch_digest_sha256": "bed0aac6f410803ac33fb160b20030ec4724db6ef6feedca5e310a287737364d"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPadLayout.swift",
+      "patch_id": "OWNER_PATCH_048",
+      "head_blob_sha": "c8dfca5f276c595974048001876b16ec08c7657a",
+      "patch_digest_sha256": "e22a5fae1c0156672741ba01fd2cdfd0dab0800c62510c097bd7f19cde374136"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPhoneLayout.swift",
+      "patch_id": "OWNER_PATCH_049",
+      "head_blob_sha": "737d991d089e6663b71e2150953da7a46a0d7b4c",
+      "patch_digest_sha256": "44870ed420c564a2565bec5979414789071211cd1eb7163617b7d252269cd0ce"
+    }
+  ]
+}

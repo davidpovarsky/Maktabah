@@ -1,0 +1,17 @@
+test_actual_manifest_changes_only_stable_ids (__main__.OwnerPreviewControls.test_actual_manifest_changes_only_stable_ids) ... ok
+test_actual_original_registry_and_information_remain_exact (__main__.OwnerPreviewControls.test_actual_original_registry_and_information_remain_exact) ... ok
+test_actual_signed_blob_and_alias_mutations_are_refused (__main__.OwnerPreviewControls.test_actual_signed_blob_and_alias_mutations_are_refused) ... ok
+test_all_reuse_signatures_verify_with_the_original_public_verifier (__main__.OwnerPreviewControls.test_all_reuse_signatures_verify_with_the_original_public_verifier) ... ok
+test_ambiguous_original_ids_paths_and_aliases_refused (__main__.OwnerPreviewControls.test_ambiguous_original_ids_paths_and_aliases_refused) ... ok
+test_canonical_scope_contract_is_not_widened_or_relabelled (__main__.OwnerPreviewControls.test_canonical_scope_contract_is_not_widened_or_relabelled) ... ok
+test_changed_signature_is_refused_by_real_ed25519_verification (__main__.OwnerPreviewControls.test_changed_signature_is_refused_by_real_ed25519_verification) ... ok
+test_expired_reuse_is_refused_before_crypto_acceptance (__main__.OwnerPreviewControls.test_expired_reuse_is_refused_before_crypto_acceptance) ... ok
+test_new_ids_ignore_generator_order_and_reserve_historical_ids (__main__.OwnerPreviewControls.test_new_ids_ignore_generator_order_and_reserve_historical_ids) ... ok
+test_noncanonical_or_duplicate_manifest_paths_refused (__main__.OwnerPreviewControls.test_noncanonical_or_duplicate_manifest_paths_refused) ... ok
+test_public_identity_and_attestation_source_are_pinned (__main__.OwnerPreviewControls.test_public_identity_and_attestation_source_are_pinned) ... ok
+test_strict_review_and_full_classified_inventory (__main__.OwnerPreviewControls.test_strict_review_and_full_classified_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.096s
+
+OK
