@@ -98,6 +98,20 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
                 title = try optionalString(value, "collectiveTitle"); heTitle = nil
             }
             let anchor = try optionalString(value, "anchorRef")
+            let expandedAnchors: [String]
+            if let expanded = value["anchorRefExpanded"], expanded != .null {
+                if let array = expanded.array {
+                    guard array.count <= 10_000 else { throw LibraryBackendError.invalidResponse("Too many expanded anchors") }
+                    expandedAnchors = try array.map { item in
+                        guard let ref = item.string, !ref.isEmpty, ref.utf8.count <= 4_096 else {
+                            throw LibraryBackendError.invalidResponse("Malformed expanded anchor")
+                        }
+                        return ref
+                    }
+                } else if let ref = expanded.string, !ref.isEmpty, ref.utf8.count <= 4_096 {
+                    expandedAnchors = [ref]
+                } else { throw LibraryBackendError.invalidResponse("Malformed expanded anchors") }
+            } else { expandedAnchors = [] }
             return try LibraryRelatedSource(
                 locator: .init(backend: .sefariaEmbedded, workKey: work, position: .canonicalRef(source)),
                 displayRef: source,
@@ -105,7 +119,8 @@ final class SefariaEmbeddedRelationshipsAdapter: LibraryRelationshipsProviding, 
                 category: category, type: type, collectiveTitle: title, heCollectiveTitle: heTitle,
                 primaryText: optionalString(value, "he"), translation: optionalString(value, "text"),
                 versionTitle: optionalString(value, "versionTitle"), heVersionTitle: optionalString(value, "heVersionTitle"),
-                license: optionalString(value, "license"), anchorRefs: anchor.map { [$0] } ?? [])
+                license: optionalString(value, "license"),
+                anchorRefs: expandedAnchors.isEmpty ? (anchor.map { [$0] } ?? []) : expandedAnchors)
         }
     }
 
