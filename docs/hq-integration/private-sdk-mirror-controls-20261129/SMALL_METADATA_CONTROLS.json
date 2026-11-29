@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria.sdk-mirror-small-metadata-controls/1",
+  "status": "PASS_LOCAL_SYNTHETIC_METADATA_AND_ZIP_CONTROLS_ONLY",
+  "at_utc": "2026-11-29T16:00:10.908431+00:00",
+  "command": "python3 -m unittest -v test_mirror_variant_binding.py test_mirror_small_metadata.py",
+  "observed_exec_chunk_id": "1931c6",
+  "exit_code": 0,
+  "controls_passed": 16,
+  "existing_variant_controls": 9,
+  "new_small_member_controls": 7,
+  "failed": 0,
+  "skipped": 0,
+  "source_files": {
+    "mirror_qualified_sdk.py": {
+      "bytes": 25523,
+      "sha256": "324007629bbce7f5d4f5552b5295324404ae4a9f300dd61782e5e6cbe93a25b1"
+    },
+    "test_mirror_variant_binding.py": {
+      "bytes": 8816,
+      "sha256": "29cd1390a378442037c7633c144f9b32ca8f008f733e40ebfb455bab74ea1872"
+    },
+    "test_mirror_small_metadata.py": {
+      "bytes": 6092,
+      "sha256": "aee325bdfa719f6c2fea5a533d9d87c4a3acddedd10d555a217bdda354d2009f"
+    }
+  },
+  "actual_network_operations": 0,
+  "mirror_executed": false,
+  "sdk_acceptance_granted": false,
+  "archive_member_scope": [
+    "SourceProvenance/ClangImportContext.json",
+    "SourceProvenance/Original-Package.resolved"
+  ],
+  "note": "Actual local ZIP reads with synthetic bytes. Immutable original private Publisher/Parts is unchanged; complete original distribution/native admission remains mandatory."
+}

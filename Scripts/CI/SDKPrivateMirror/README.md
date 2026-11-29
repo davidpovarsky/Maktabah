@@ -1,0 +1,11 @@
+# Qualified SDK private mirror
+
+This one-time Windows controller mirrors only a genuinely completed three-job original SDK run. It preserves original Anytype private release asset IDs and records distinct Maktabah draft asset IDs, server digests, authenticated streamed readbacks, exact source/run/job/variant maps, and final closure metadata. It never generates app admission configurations or treats retention as native or TestFlight acceptance.
+
+The reviewed immutable Publisher/Parts implementation must have SHA256 `5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f`. The controller checks all three genuine successful jobs before creating a new draft. Framework archives are handled sequentially and only the owned, closed, verified temporary archive is retired after both private source and mirror checks. Original raw multi-gigabyte retention parts remain at their original private producer; only their exact JSON retention sidecar and authenticated part metadata are mirrored.
+
+During that existing framework ZIP read, two small exact JSON members are retained locally: `SourceProvenance/ClangImportContext.json` and `SourceProvenance/Original-Package.resolved`. Each has an exact byte count and SHA256 from its own variant's distribution manifest, and the Clang member also matches the qualification digest. Missing/duplicate members, symbolic links, encrypted or unbounded members, byte drift and mismatched variant/archive references are refused. No binary is extracted or copied a second time. The original consumer must still validate the complete restored source, header/module, platform, binary, API, resource and runtime ownership closure.
+
+`SMALL_METADATA_CONTROLS.json` records 16 local controls: nine synthetic producer/variant metadata controls and seven actual local ZIP controls using synthetic contents. No network calls, mirror upload, genuine SDK qualification, app admission or release acceptance were performed by those controls. The earlier `VARIANT_BINDING_CONTROLS.json` remains historical evidence for its exact earlier source.
+
+Run only after a genuine complete source handoff, with a fresh output directory and an independently reviewed already-published Maktabah target SHA. Partial work is retained for exact inspection and cannot be silently replaced or restarted into the same directory.
