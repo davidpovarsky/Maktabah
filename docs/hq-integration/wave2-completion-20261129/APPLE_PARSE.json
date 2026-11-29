@@ -1,0 +1,91 @@
+{
+  "status": "APPLE_SYNTAX_PARSE_PASS",
+  "exit": 0,
+  "scope": "Whole11 files; iOS Simulator target; syntax only, not typecheck or native execution",
+  "base": "f6156008f1095986fefe3b619dd5936df0d72aa5",
+  "sourceState": "explicit11filemanifest before commit",
+  "source": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "bytes": 10668,
+      "sha256": "839c4da8ddd9f7795b02046da7c5f778d5f85f744da14ace7819e24d2633558f"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibrarySelectionBinding.swift",
+      "bytes": 42675,
+      "sha256": "7b55055b317fbca5974b961d897cfc64abca85e38b30ca3444c553440557a60e"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntentService.swift",
+      "bytes": 11825,
+      "sha256": "da597e5eb1b35685e66829c754c36ab592e29693057e6ded42c4645c40c38871"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+      "bytes": 3033,
+      "sha256": "bb67d75f6279c0438d888623aeb5a8133817fce141e70c7a1eabe466928671e1"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "bytes": 11021,
+      "sha256": "6119ff390d993a902409c10a25d8996803c6a41d4f5c0de1bf6139fb8035fcdf"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "bytes": 6137,
+      "sha256": "3c0691b77ff01b137db908f6c02a63d3d1114161e73b43f4f91a3d0063f2a542"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "bytes": 9161,
+      "sha256": "a772f366df8320d605aab7966f4fa0298486c1cc8ca8a62462440a56eac9da2b"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "bytes": 7583,
+      "sha256": "0d73daa9abb29ede02e892741412162a5fe0aee885fe960b924abb8e0feed2c6"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "bytes": 8425,
+      "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "bytes": 22154,
+      "sha256": "4dcee0d7a513d3adf72b6914eecd8eb28ad6e95ea76fcce808d68844cc903038"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "bytes": 13076,
+      "sha256": "fe2f7ba995e8829f4c3d8609b6403dd767ce42b662b9319bdba0b37c1c40beed"
+    }
+  ],
+  "argv": [
+    "xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios18.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibrarySelectionBinding.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntentService.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/Features/Library/ViewModel/LibraryViewModel.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/Features/Library/iOS/iOSLibraryView.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/Features/Library/iOS/iOSLibraryViewController.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+    "/Users/m1/builds/otzaria-wave2-library-20261129-0038161/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift"
+  ],
+  "version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target": "/Users/m1/builds/otzaria-wave2-library-20261129-0038161",
+  "freeBefore": 4024680448,
+  "freeAfter": 4024504320,
+  "timeUTC": "2026-11-29T10:54:35.185226+00:00",
+  "stderr": ""
+}

@@ -8,6 +8,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
     var onDeleteSingleBook: ((BooksData) -> Void)?
     var onDownloadSingleBook: ((BooksData) -> Void)?
     var onShowBookInfo: ((BooksData) -> Void)?
+    var nativeSelection: MaktabahNativeLibrarySelectionBinding? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator(navigationManager: navigationManager, viewModel: viewModel)
@@ -32,6 +33,11 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
         vc.loadMoreCount = viewModel.totalAuthorCount - viewModel.displayedCategories.count
 
         let coordinator = context.coordinator
+        vc.nativeRoutingAttach(binding: nativeSelection, owner: coordinator.nativeOwnerID,
+            blocked: { [weak viewModel] in
+                guard let viewModel else { return true }
+                return MaktabahNativeLibraryComponents.hasBlockingPresentation(viewModel)
+            })
         let backendID = BackendCoordinator.shared.activeBackendID
         let backendGeneration = BackendCoordinator.shared.generation
         coordinator.loadTask?.cancel()
@@ -50,7 +56,8 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
             coordinator.lastUpdateTrigger = coordinator.viewModel.updateTrigger
             coordinator.lastSelectionMode = coordinator.viewModel.isSelectionMode
             coordinator.lastShowLoadMore = showLoadMore
-            vc.applyCategories(categories)
+            vc.applyCategories(categories,
+                nativeSource: coordinator.viewModel.nativeRoutingPublication.categoriesStamp(categories))
         }
 
         return vc
@@ -61,6 +68,11 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
         uiViewController.onDeleteBook = onDeleteSingleBook
         uiViewController.onDownloadBook = onDownloadSingleBook
         uiViewController.onShowBookInfo = onShowBookInfo
+        uiViewController.nativeRoutingAttach(binding: nativeSelection, owner: context.coordinator.nativeOwnerID,
+            blocked: { [weak originalModel = context.coordinator.viewModel] in
+                guard let originalModel else { return true }
+                return MaktabahNativeLibraryComponents.hasBlockingPresentation(originalModel)
+            })
 
         let showLoadMore = context.coordinator.viewModel.hasMoreAuthors
         let loadMoreCount = context.coordinator.viewModel.totalAuthorCount - context.coordinator.viewModel.displayedCategories.count
@@ -79,7 +91,8 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
             context.coordinator.lastUpdateTrigger = currentTrigger
             context.coordinator.lastSelectionMode = currentSelectionMode
             context.coordinator.lastShowLoadMore = showLoadMore
-            uiViewController.applyCategories(categories)
+            uiViewController.applyCategories(categories,
+                nativeSource: context.coordinator.viewModel.nativeRoutingPublication.categoriesStamp(categories))
         } else if currentSelectionMode != context.coordinator.lastSelectionMode {
             context.coordinator.lastSelectionMode = currentSelectionMode
             uiViewController.reloadVisibleItems()
@@ -87,6 +100,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
     }
 
     static func dismantleUIViewController(_ uiViewController: iOSLibraryViewController, coordinator: Coordinator) {
+        uiViewController.nativeRoutingDetach()
         coordinator.loadTask?.cancel()
         coordinator.loadTask = nil
     }
@@ -98,6 +112,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
         var lastSelectionMode: Bool = false
         var lastShowLoadMore: Bool = false
         var loadTask: Task<Void, Never>?
+        let nativeOwnerID = UUID()
 
         init(navigationManager: iOSNavigationManager, viewModel: LibraryViewModel) {
             self.navigationManager = navigationManager

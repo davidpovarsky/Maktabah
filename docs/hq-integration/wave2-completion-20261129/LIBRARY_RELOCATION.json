@@ -1,0 +1,12 @@
+{
+  "base": "f6156008f1095986fefe3b619dd5936df0d72aa5",
+  "sourceControllerSHA256": "f5840f2254b9887dc68ec2c053bfd266a027341dae1b0baff48eb80d26005251",
+  "controllerPath": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+  "downstreamPath": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+  "extensionBeforeSHA256": "f31477bf868ce8ec660e6a097c29755b771e899860088aeb8da98565854ea346",
+  "extensionAfterSHA256": "53b0eedb714740e10c73397dbc71c318291831bfcc589f41089f1614a3687234",
+  "normalizedBodiesByteEqual": true,
+  "accessChange": "Five newly introduced nativeRouting storage fields private to internal, plus nativeRoutingPublishLayout fileprivate to internal, for same-module downstream extension. No original field access widened.",
+  "upstreamLinesRemovedFromProposal": 240,
+  "timeUTC": "2026-11-29T10:53:28.379601+00:00"
+}

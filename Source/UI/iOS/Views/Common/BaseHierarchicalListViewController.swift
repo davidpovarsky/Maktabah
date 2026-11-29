@@ -131,8 +131,11 @@ class BaseHierarchicalListViewController<ItemType: Hashable & Sendable>: UIViewC
     }
 
     /// Toggle expand/collapse dan jalankan animasi chevron otomatis
-    func toggleExpansion(for item: ItemType, isExpanding: Bool, in section: Int = 0) {
+    func toggleExpansion(for item: ItemType, isExpanding: Bool, in section: Int = 0,
+                         animated: Bool = true, validating isCurrent: (@MainActor () -> Bool)? = nil) {
+        guard isCurrent?() ?? true else { return }
         var sectionSnapshot = dataSource.snapshot(for: section)
+        guard isCurrent?() ?? true else { return }
 
         // Update state tracker utama Anda terlebih dahulu
         if isExpanding {
@@ -141,13 +144,18 @@ class BaseHierarchicalListViewController<ItemType: Hashable & Sendable>: UIViewC
             sectionSnapshot.collapse([item])
         }
 
-        dataSource.apply(sectionSnapshot, to: section, animatingDifferences: true)
+        guard isCurrent?() ?? true else { return }
+        dataSource.apply(sectionSnapshot, to: section, animatingDifferences: animated)
+        guard isCurrent?() ?? true else { return }
 
         if let indexPath = dataSource.indexPath(for: item),
            let cell = collectionView.cellForItem(at: indexPath)
         {
-            UIView.animate(withDuration: 0.25, delay: 0, options: .curveEaseInOut) {
+            guard isCurrent?() ?? true else { return }
+            UIView.animate(withDuration: animated ? 0.25 : 0, delay: 0, options: .curveEaseInOut) {
+                guard isCurrent?() ?? true else { return }
                 if var config = cell.contentConfiguration as? ListContentConfiguration {
+                    guard isCurrent?() ?? true else { return }
                     config.isExpanded = isExpanding
                     cell.contentConfiguration = config
                 }

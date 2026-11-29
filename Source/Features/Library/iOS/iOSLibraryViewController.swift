@@ -5,7 +5,16 @@ import UIKit
 
 @MainActor
 class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
-    var viewModel: LibraryViewModel?
+    var viewModel: LibraryViewModel? {
+        willSet { if viewModel !== newValue { libraryNativePublication.retireSnapshot() } }
+    }
+    let libraryNativePublication = MaktabahNativeLibraryListPublication()
+    override var nativeRoutingPublication: MaktabahNativeLibraryListPublication? { libraryNativePublication }
+    weak var nativeRoutingBinding: MaktabahNativeLibrarySelectionBinding?
+    var nativeRoutingOwner: UUID?
+    var nativeRoutingLastLayout: String?
+    var nativeRoutingRevealID: UUID?
+    weak var nativeRoutingBookInfoCoverage: MaktabahNativeOriginalBookInformationCoverage?
     var onBookSelected: ((BooksData) -> Void)?
     var onSelectionChanged: (() -> Void)?
     var onDeleteBook: ((BooksData) -> Void)?
@@ -14,6 +23,24 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.delegate = self
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        nativeRoutingPublishLayout()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        nativeRoutingPublishLayout()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        let coverage = nativeRoutingBookInfoCoverage
+        nativeRoutingBookInfoCoverage = nil
+        libraryNativePublication.originalViewWillDisappear(
+            controller: self, owner: nativeRoutingOwner, coverage: coverage)
+        super.viewWillDisappear(animated)
     }
 
     // MARK: - Cell Registrations

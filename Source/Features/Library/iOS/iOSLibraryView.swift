@@ -5,6 +5,7 @@ import UIKit
 
 struct iOSLibraryView: View {
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
+    @Environment(\.maktabahNativeRoutingSession) private var nativeSession
 
     var body: some View {
         @Bindable var viewModel = navigationManager.libraryViewModel
@@ -93,7 +94,8 @@ struct iOSLibraryView: View {
             },
             onShowBookInfo: { book in
                 navigationManager.selectedBookForInfo = book
-            }
+            },
+            nativeSelection: nativeSession?.librarySelectionBinding
         )
         .themeTint()
         .ignoresSafeArea(edges: [.vertical])

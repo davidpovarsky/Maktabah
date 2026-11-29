@@ -19,7 +19,17 @@ final class LibraryViewModel: ViewModelBase {
 
     // MARK: - State Properties
 
-    var displayedCategories: [CategoryData] = []
+    #if os(iOS)
+    @ObservationIgnored let nativeRoutingPublication = MaktabahNativeLibraryListPublication()
+    #endif
+
+    var displayedCategories: [CategoryData] = [] {
+        willSet {
+            #if os(iOS)
+            nativeRoutingPublication.categoriesWillPublish()
+            #endif
+        }
+    }
     var filterMode: LibraryFilterMode = .all
     var isFlatMode: Bool = false
     var selectedBookName: String?
@@ -54,10 +64,21 @@ final class LibraryViewModel: ViewModelBase {
     }
 
     var searchQuery: String = "" {
+        willSet {
+            #if os(iOS)
+            nativeRoutingPublication.willPublish()
+            #endif
+        }
         didSet {
             guard searchQuery != oldValue else { return }
+            #if os(iOS)
+            let nativeSearch = nativeRoutingPublication.beginOriginalSearch()
+            #endif
             searchTask?.cancel()
             searchTask = Task { [weak self] in
+                #if os(iOS)
+                defer { self?.nativeRoutingPublication.finishOriginalSearch(nativeSearch) }
+                #endif
                 try? await Task.sleep(for: .seconds(0.3))
                 guard !Task.isCancelled else { return }
                 self?.performSearch(self?.searchQuery ?? "")

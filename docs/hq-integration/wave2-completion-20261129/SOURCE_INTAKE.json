@@ -1,0 +1,118 @@
+{
+  "base": "f6156008f1095986fefe3b619dd5936df0d72aa5",
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "mergeBase": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "timeUTC": "2026-11-29T10:55:26.265203+00:00",
+  "source": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "bytes": 10668,
+      "sha256": "839c4da8ddd9f7795b02046da7c5f778d5f85f744da14ace7819e24d2633558f",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "Isolated native Library routing and original Book Info coverage"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibrarySelectionBinding.swift",
+      "bytes": 42675,
+      "sha256": "7b55055b317fbca5974b961d897cfc64abca85e38b30ca3444c553440557a60e",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "Isolated native Library routing and original Book Info coverage"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntentService.swift",
+      "bytes": 11825,
+      "sha256": "da597e5eb1b35685e66829c754c36ab592e29693057e6ded42c4645c40c38871",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "Isolated native Library routing and original Book Info coverage"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+      "bytes": 3033,
+      "sha256": "bb67d75f6279c0438d888623aeb5a8133817fce141e70c7a1eabe466928671e1",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "Isolated native Library routing and original Book Info coverage"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "bytes": 11021,
+      "sha256": "6119ff390d993a902409c10a25d8996803c6a41d4f5c0de1bf6139fb8035fcdf",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Existing model/controller lifecycle and original render callbacks only"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "bytes": 6137,
+      "sha256": "3c0691b77ff01b137db908f6c02a63d3d1114161e73b43f4f91a3d0063f2a542",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Existing model/controller lifecycle and original render callbacks only"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "bytes": 9161,
+      "sha256": "a772f366df8320d605aab7966f4fa0298486c1cc8ca8a62462440a56eac9da2b",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Existing model/controller lifecycle and original render callbacks only"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "bytes": 7583,
+      "sha256": "0d73daa9abb29ede02e892741412162a5fe0aee885fe960b924abb8e0feed2c6",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Existing model/controller lifecycle and original render callbacks only"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "bytes": 8425,
+      "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Existing model/controller lifecycle and original render callbacks only"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "bytes": 22154,
+      "sha256": "4dcee0d7a513d3adf72b6914eecd8eb28ad6e95ea76fcce808d68844cc903038",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Existing model/controller lifecycle and original render callbacks only"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "bytes": 13076,
+      "sha256": "fe2f7ba995e8829f4c3d8609b6403dd767ce42b662b9319bdba0b37c1c40beed",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "Isolated native Library routing and original Book Info coverage"
+    }
+  ],
+  "reusedEvidence": [
+    {
+      "path": "/home/ubuntu/otzaria-wave3-library-controls-rootfs-20261127/owner-attempt-3/RESULT.json",
+      "retained": "LIBRARY35_PRIOR_RESULT.json",
+      "sha256": "909c6dab027a61f70157547dd155f1b1833613df9390f4a6c2ead389bc447713",
+      "status": "PASS_SOURCE_ONLY",
+      "passed": 35,
+      "failed": 0,
+      "meaning": "Historical exact original-body controls over explicit domain/UIKit boundaries; not a new native execution or composed app qualification"
+    },
+    {
+      "path": "/home/ubuntu/otzaria-wave3-bookinfo-library-controls-20261128/attempt-2/RESULT.json",
+      "retained": "BOOK_LIBRARY26_PRIOR_RESULT.json",
+      "sha256": "4385b24b264bb85bbf8d9dd8410098fb6b9ccc7ded6d3a08c25051b2bc95c434",
+      "status": "PASS_SOURCE_ONLY",
+      "passed": 26,
+      "failed": 0,
+      "meaning": "Historical exact original-body controls over explicit domain/UIKit boundaries; not a new native execution or composed app qualification"
+    }
+  ],
+  "newCheck": "APPLE_PARSE.json whole11files syntax pass; no typechecking",
+  "requiredIntegration": [
+    "Wave3 shared SceneSession/Composition/Projection/Adapter",
+    "PBX iOS Sources membership for MaktabahNativeLibraryController.swift, MaktabahNativeLibraryListPublication.swift, MaktabahNativeLibrarySelectionBinding.swift",
+    "NativeLibrarySelectionIntentService.swift and NativeLibrarySelectionIntents.swift existing Swift package inclusion",
+    "Actual same-candidate full app and native acceptance"
+  ],
+  "openWave2Acceptance": [
+    "privateQuery and optional categoryScope Library operation distinct from cached row entity discovery",
+    "Production v40 installation resume/cancel/retry/recovery and cold settings",
+    "Two original search packages UI stableID metadata50/100/150/offline",
+    "Current native Reader/search F/R and PERF before/after"
+  ]
+}

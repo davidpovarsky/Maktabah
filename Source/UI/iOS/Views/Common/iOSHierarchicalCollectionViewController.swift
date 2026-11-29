@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import OtzariaUIRouting
 
 // MARK: - Shared Types
 
@@ -74,6 +75,8 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
     private(set) var expandedCategories: Set<LibraryTreeItemIdentifier> = []
     private var previousExpandedCategories: Set<LibraryTreeItemIdentifier> = []
     private var pendingCategories: [CategoryData]?
+    private var pendingNativeSource: MaktabahNativeLibraryListPublication.CategoriesStamp?
+    var nativeRoutingPublication: MaktabahNativeLibraryListPublication? { nil }
     private(set) var lastSnapshotError: Error?
     private(set) var lastAppliedItemCount = 0
     var onSnapshotError: ((Error) -> Void)?
@@ -97,8 +100,9 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
         super.viewDidLoad()
         collectionView.delegate = self
         if let pending = pendingCategories {
-            applyCategories(pending)
+            applyCategories(pending, nativeSource: pendingNativeSource)
             pendingCategories = nil
+            pendingNativeSource = nil
         }
     }
 
@@ -176,9 +180,13 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
 
     // MARK: - Data Loading
 
-    func applyCategories(_ categories: [CategoryData]) {
+    func applyCategories(_ categories: [CategoryData],
+                         nativeSource: MaktabahNativeLibraryListPublication.CategoriesStamp? = nil) {
+        let nativePublication = nativeRoutingPublication
+        let nativeApplication = nativePublication?.beginSnapshot(nativeSource)
         guard isViewLoaded else {
             pendingCategories = categories
+            pendingNativeSource = nativeSource
             return
         }
 
@@ -224,6 +232,7 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
             // Sync chevrons and update item UI states for all visible items.
             // Needed when applyCategories is called after sorting/filter changes or integration state updates.
             syncVisibleItems()
+            if let nativeApplication { nativePublication?.snapshotDidApply(nativeApplication) }
             NotificationCenter.default.post(
                 name: .librarySnapshotDidApply,
                 object: self,
@@ -246,9 +255,16 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
 
     /// Toggles the expanded state of a CategoryData and animates the chevron.
     func toggleCategory(_ item: LibraryItem) {
+        nativeRoutingPublication?.willPublish()
         guard case let .category(identifier, _) = item else { return }
         let willBeExpanded = !expandedCategories.contains(identifier)
+        setOriginalCategoryExpanded(item, willBeExpanded: willBeExpanded)
+    }
 
+    private func setOriginalCategoryExpanded(_ item: LibraryItem, willBeExpanded: Bool,
+                                            animated: Bool = true,
+                                            validating isCurrent: (@MainActor () -> Bool)? = nil) {
+        guard isCurrent?() ?? true, case let .category(identifier, _) = item else { return }
         if willBeExpanded {
             expandedCategories.insert(identifier)
             previousExpandedCategories.insert(identifier)
@@ -256,8 +272,24 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
             expandedCategories.remove(identifier)
             previousExpandedCategories.remove(identifier)
         }
+        guard isCurrent?() ?? true else { return }
+        toggleExpansion(for: item, isExpanding: willBeExpanded, animated: animated, validating: isCurrent)
+    }
 
-        toggleExpansion(for: item, isExpanding: willBeExpanded)
+    /// Only a consumed exact permit from the original controller's canonical
+    /// reveal can enter this branch; ordinary taps keep the original toggle.
+    func nativeRoutingExpandCategory(_ item: LibraryItem,
+                                     permit: MaktabahNativeLibraryExpansionPermit) throws {
+        guard case let .category(identifier, _) = item, !expandedCategories.contains(identifier) else {
+            throw UIRouteError(.staleState, "native_library_category_changed")
+        }
+        try permit.consume(controller: self, item: identifier)
+        guard !expandedCategories.contains(identifier) else {
+            throw UIRouteError(.staleState, "native_library_category_changed")
+        }
+        setOriginalCategoryExpanded(item, willBeExpanded: true, animated: false,
+            validating: { (try? permit.validate()) != nil })
+        try permit.validate()
     }
 
     func isCategoryExpanded(at indexPath: IndexPath) -> Bool {
@@ -455,6 +487,7 @@ private struct LibrarySnapshotPlan {
 
 extension iOSHierarchicalCollectionViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        nativeRoutingPublication?.willPublish()
         guard let item = dataSource.itemIdentifier(for: indexPath) else { return }
 
         switch item {
