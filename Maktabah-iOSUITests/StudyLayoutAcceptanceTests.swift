@@ -755,7 +755,7 @@ class StudyLayoutNativeBase: R27NativeUIBase {
                 let step = sqlite3_step(query)
                 if step == SQLITE_DONE { break }
                 try demand(step == SQLITE_ROW, "Complete actual annotation observation")
-                func column(_ index: Int32) throws -> String {
+                @MainActor func column(_ index: Int32) throws -> String {
                     try demand(sqlite3_column_type(query, index) != SQLITE_NULL && sqlite3_column_bytes(query, index) <= 2_200_000,
                                "New annotation columns must be present and bounded")
                     return String(cString: try XCTUnwrap(sqlite3_column_text(query, index)))
@@ -1067,7 +1067,7 @@ class StudyLayoutNativeBase: R27NativeUIBase {
             if !modes.isEmpty { return modes }
         }
         return labels.keys.filter { key in
-            picker.descendants(matching: .any).matching(identifier: "reader-text-mode-" + key).exists
+            picker.descendants(matching: .any).matching(identifier: "reader-text-mode-" + key).firstMatch.exists
         }
     }
 
@@ -1253,7 +1253,7 @@ class StudyLayoutNativeBase: R27NativeUIBase {
                     !self.visible($0) || !$0.frame.intersects(pane.frame)
                 }
             }
-            try demand(!pane.descendants(matching: .any).matching(identifier: "study-commentary-error").exists,
+            try demand(!pane.descendants(matching: .any).matching(identifier: "study-commentary-error").firstMatch.exists,
                        "A genuine target loading error must not be mistaken for an unmaterialized lazy row")
             let candidates = textElements(locator, in: pane).filter {
                 normalized($0.value as? String ?? "").contains(normalized(excerpt))
