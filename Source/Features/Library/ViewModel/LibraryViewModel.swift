@@ -33,7 +33,13 @@ final class LibraryViewModel: ViewModelBase {
     var filterMode: LibraryFilterMode = .all
     var isFlatMode: Bool = false
     var selectedBookName: String?
-    var rootCategories: [CategoryData] = []
+    var rootCategories: [CategoryData] = [] {
+        willSet {
+            #if os(iOS)
+            nativeRoutingPublication.originalRootsWillPublish()
+            #endif
+        }
+    }
     var selectedBookIds: Set<Int> = []
     var isSelectionMode = false
     var isBulkDownloading = false
@@ -66,10 +72,14 @@ final class LibraryViewModel: ViewModelBase {
     var searchQuery: String = "" {
         willSet {
             #if os(iOS)
+            nativeRoutingPublication.query.queryWillSet(newValue)
             nativeRoutingPublication.willPublish()
             #endif
         }
         didSet {
+            #if os(iOS)
+            defer { nativeRoutingPublication.query.queryDidSet(searchQuery) }
+            #endif
             guard searchQuery != oldValue else { return }
             #if os(iOS)
             let nativeSearch = nativeRoutingPublication.beginOriginalSearch()
@@ -81,7 +91,13 @@ final class LibraryViewModel: ViewModelBase {
                 #endif
                 try? await Task.sleep(for: .seconds(0.3))
                 guard !Task.isCancelled else { return }
+                #if os(iOS)
+                self?.nativeRoutingPublication.query.searchWillApply(nativeSearch)
+                #endif
                 self?.performSearch(self?.searchQuery ?? "")
+                #if os(iOS)
+                self?.nativeRoutingPublication.query.searchDidApply(nativeSearch)
+                #endif
             }
         }
     }
@@ -125,7 +141,18 @@ final class LibraryViewModel: ViewModelBase {
         }
     }
 
-    var baseCategories: [CategoryData] = []
+    var baseCategories: [CategoryData] = [] {
+        willSet {
+            #if os(iOS)
+            nativeRoutingPublication.originalBaseWillPublish(newValue)
+            #endif
+        }
+        didSet {
+            #if os(iOS)
+            nativeRoutingPublication.originalBaseDidPublish(baseCategories)
+            #endif
+        }
+    }
     var bookLookup: [String: (category: CategoryData, book: BooksData)] = [:]
     let lookupQueue = SerialTaskQueue()
 

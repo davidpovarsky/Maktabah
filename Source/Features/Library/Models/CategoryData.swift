@@ -4,6 +4,9 @@
 //
 
 import Foundation
+#if os(iOS)
+import ChavrusaUIRoutingHost
+#endif
 
 class CategoryData: @unchecked Sendable {
     let id: Int
@@ -13,7 +16,21 @@ class CategoryData: @unchecked Sendable {
     let order: Int
     let parentId: Int?
     var isChecked: Bool = true
-    var children: [Any] = [] // Bisa berisi CategoryData atau BooksData
+    #if os(iOS)
+    let nativeQueryChildrenRevision = NativeLibraryCategoryRevision()
+    #endif
+    var children: [Any] = [] { // Bisa berisi CategoryData atau BooksData
+        willSet {
+            #if os(iOS)
+            nativeQueryChildrenRevision.willPublish()
+            #endif
+        }
+        didSet {
+            #if os(iOS)
+            nativeQueryChildrenRevision.didPublish()
+            #endif
+        }
+    }
 
     init(id: Int, name: String, level: Int, order: Int, parentId: Int? = nil) {
         self.id = id

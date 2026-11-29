@@ -95,7 +95,8 @@ struct iOSLibraryView: View {
             onShowBookInfo: { book in
                 navigationManager.selectedBookForInfo = book
             },
-            nativeSelection: nativeSession?.librarySelectionBinding
+            nativeSelection: nativeSession?.librarySelectionBinding,
+            nativeQuery: nativeSession?.libraryQueryBinding
         )
         .themeTint()
         .ignoresSafeArea(edges: [.vertical])

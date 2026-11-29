@@ -362,6 +362,20 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
 
 
 
+    /// Read-only metadata from the SAME original planner, before display/query
+    /// pruning. Canonical category scopes must never use filtered row copies.
+    static func nativeRoutingCanonicalCategories(_ roots: [CategoryData]) throws
+        -> [(identity: LibraryTreeItemIdentifier, category: CategoryData)] {
+        let plan = try LibrarySnapshotPlan(categories: roots, expandedCategories: [])
+        guard plan.appendOperations.count <= 100_000 else {
+            throw UIRouteError(.unavailable, "native_library_category_catalog_limit")
+        }
+        return plan.appendOperations.compactMap {
+            guard case let .category(identity, category) = $0.item else { return nil }
+            return (identity, category)
+        }
+    }
+
     // MARK: - Selection Hooks
 
     open func didSelectBook(_ book: BooksData) {}

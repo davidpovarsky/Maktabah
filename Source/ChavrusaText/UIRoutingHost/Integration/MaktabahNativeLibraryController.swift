@@ -15,27 +15,33 @@ extension iOSLibraryViewController {
         let title: String
     }
 
-    func nativeRoutingAttach(binding: MaktabahNativeLibrarySelectionBinding?, owner: UUID,
+    func nativeRoutingAttach(binding: MaktabahNativeLibrarySelectionBinding?,
+                             queryBinding: MaktabahNativeLibraryQueryBinding? = nil, owner: UUID,
                              blocked: @escaping @MainActor () -> Bool) {
         guard let binding, let model = viewModel else { nativeRoutingDetach(); return }
-        if nativeRoutingBinding !== binding || nativeRoutingOwner != owner {
+        if nativeRoutingBinding !== binding || nativeRoutingQueryBinding !== queryBinding || nativeRoutingOwner != owner {
             nativeRoutingDetach()
-            nativeRoutingBinding = binding; nativeRoutingOwner = owner
+            nativeRoutingBinding = binding; nativeRoutingQueryBinding = queryBinding; nativeRoutingOwner = owner
         }
         binding.attach(controller: self, model: model, owner: owner, blocked: blocked)
-        guard nativeRoutingBinding === binding, nativeRoutingOwner == owner else { return }
+        guard nativeRoutingBinding === binding, nativeRoutingQueryBinding === queryBinding, nativeRoutingOwner == owner else { return }
+        queryBinding?.attach(controller: self, model: model, owner: owner, blocked: blocked)
         nativeRoutingPublishLayout()
     }
 
     func nativeRoutingDetach() {
         let previous = nativeRoutingBinding, owner = nativeRoutingOwner
+        let previousQuery = nativeRoutingQueryBinding
         let coverage = nativeRoutingBookInfoCoverage
         nativeRoutingBookInfoCoverage = nil
         coverage?.retire()
         libraryNativePublication.willPublish()
-        nativeRoutingBinding = nil; nativeRoutingOwner = nil
+        nativeRoutingBinding = nil; nativeRoutingQueryBinding = nil; nativeRoutingOwner = nil
         nativeRoutingLastLayout = nil; nativeRoutingRevealID = nil
-        if let owner { previous?.detach(controller: self, owner: owner) }
+        if let owner {
+            previous?.detach(controller: self, owner: owner)
+            previousQuery?.detach(controller: self, owner: owner)
+        }
     }
 
     func nativeRoutingArmOriginalBookInformationCoverage(
@@ -215,6 +221,7 @@ extension iOSLibraryViewController {
         guard signature != nativeRoutingLastLayout else { return }
         nativeRoutingLastLayout = signature
         binding.hostLayoutChanged(controller: self, owner: owner)
+        nativeRoutingQueryBinding?.hostLayoutChanged(controller: self, owner: owner)
     }
 
     private static func nativeRoutingIdentity(_ item: LibraryItem) -> LibraryTreeItemIdentifier? {

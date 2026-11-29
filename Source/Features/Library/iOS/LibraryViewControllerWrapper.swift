@@ -9,6 +9,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
     var onDownloadSingleBook: ((BooksData) -> Void)?
     var onShowBookInfo: ((BooksData) -> Void)?
     var nativeSelection: MaktabahNativeLibrarySelectionBinding? = nil
+    var nativeQuery: MaktabahNativeLibraryQueryBinding? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator(navigationManager: navigationManager, viewModel: viewModel)
@@ -33,7 +34,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
         vc.loadMoreCount = viewModel.totalAuthorCount - viewModel.displayedCategories.count
 
         let coordinator = context.coordinator
-        vc.nativeRoutingAttach(binding: nativeSelection, owner: coordinator.nativeOwnerID,
+        vc.nativeRoutingAttach(binding: nativeSelection, queryBinding: nativeQuery, owner: coordinator.nativeOwnerID,
             blocked: { [weak viewModel] in
                 guard let viewModel else { return true }
                 return MaktabahNativeLibraryComponents.hasBlockingPresentation(viewModel)
@@ -68,7 +69,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
         uiViewController.onDeleteBook = onDeleteSingleBook
         uiViewController.onDownloadBook = onDownloadSingleBook
         uiViewController.onShowBookInfo = onShowBookInfo
-        uiViewController.nativeRoutingAttach(binding: nativeSelection, owner: context.coordinator.nativeOwnerID,
+        uiViewController.nativeRoutingAttach(binding: nativeSelection, queryBinding: nativeQuery, owner: context.coordinator.nativeOwnerID,
             blocked: { [weak originalModel = context.coordinator.viewModel] in
                 guard let originalModel else { return true }
                 return MaktabahNativeLibraryComponents.hasBlockingPresentation(originalModel)

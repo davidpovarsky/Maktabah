@@ -6,6 +6,39 @@ import ChavrusaUIRoutingHost
 /// Passive metadata of an ORIGINAL Library model or collection publication.
 /// It owns no catalog data, query, task, navigation grant or replacement UI.
 @MainActor final class MaktabahNativeLibraryListPublication {
+    let query = NativeLibraryQueryPublication()
+    private struct QueryBase {
+        let categories: [CategoryData]
+        let baseRevision: UInt64
+        let rootRevision: UInt64
+    }
+    private var queryBase: QueryBase?
+
+    func originalUnscopedQueryBase() -> [CategoryData]? {
+        guard let original = queryBase else { return nil }
+        guard query.baseRevision == original.baseRevision, query.rootRevision == original.rootRevision else {
+            queryBase = nil; return nil
+        }
+        return original.categories
+    }
+    func rememberOriginalQueryBase(_ categories: [CategoryData]) throws {
+        guard let base = query.baseRevision, let roots = query.rootRevision else {
+            throw UIRouteError(.staleState, "native_library_query_base_revision_unavailable")
+        }
+        queryBase = QueryBase(categories: categories, baseRevision: base, rootRevision: roots)
+    }
+    func originalBaseWillPublish(_ categories: [CategoryData]) {
+        queryBase = nil
+        query.baseWillSet(categories.map(ObjectIdentifier.init))
+    }
+    func originalBaseDidPublish(_ categories: [CategoryData]) {
+        query.baseDidSet(categories.map(ObjectIdentifier.init))
+    }
+    func originalRootsWillPublish() {
+        queryBase = nil
+        query.rootsWillSet()
+    }
+
     @MainActor final class Witness {
         nonisolated let invalidation: NativeComponentSourceObservation
         private weak var owner: MaktabahNativeLibraryListPublication?
@@ -104,6 +137,7 @@ import ChavrusaUIRoutingHost
     /// and then revived, and a nested ordinary publication still closes it.
     func originalViewWillDisappear(controller: iOSLibraryViewController, owner: UUID?,
                                    coverage: MaktabahNativeOriginalBookInformationCoverage?) {
+        if let owner { controller.nativeRoutingQueryBinding?.originalModalWillChange(owner: owner) }
         publishOriginalRevealWitnesses()
         guard controller.libraryNativePublication === self else {
             retireBookSources(); coverage?.retire(); return
@@ -147,6 +181,7 @@ import ChavrusaUIRoutingHost
     }
 
     func categoriesWillPublish() {
+        query.categoriesWillPublish()
         willPublish()
         Self.advance(&categoriesRevision)
     }
@@ -154,12 +189,14 @@ import ChavrusaUIRoutingHost
     func beginOriginalSearch() -> UUID {
         willPublish()
         let token = UUID(); search = token
+        query.searchStarted(token)
         return token
     }
 
     func finishOriginalSearch(_ token: UUID) {
         guard search == token else { return }
         willPublish(); search = nil
+        query.searchFinished(token)
     }
 
     func categoriesStamp(_ categories: [CategoryData]) -> CategoriesStamp? {

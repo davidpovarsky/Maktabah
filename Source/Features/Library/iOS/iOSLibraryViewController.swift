@@ -11,6 +11,7 @@ class iOSLibraryViewController: iOSHierarchicalCollectionViewController {
     let libraryNativePublication = MaktabahNativeLibraryListPublication()
     override var nativeRoutingPublication: MaktabahNativeLibraryListPublication? { libraryNativePublication }
     weak var nativeRoutingBinding: MaktabahNativeLibrarySelectionBinding?
+    weak var nativeRoutingQueryBinding: MaktabahNativeLibraryQueryBinding?
     var nativeRoutingOwner: UUID?
     var nativeRoutingLastLayout: String?
     var nativeRoutingRevealID: UUID?

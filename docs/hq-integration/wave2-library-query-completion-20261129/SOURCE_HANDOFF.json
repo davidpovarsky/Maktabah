@@ -1,0 +1,98 @@
+{
+  "schema": "otzaria.library-query-source.v1",
+  "createdAt": "2026-11-29T11:53:06.003663+00:00",
+  "baseCommit": "2d35e79e70cc84a8c64a9a53013dcb76249f8432",
+  "scope": "Original Library private query and optional canonical category scope. Source-ready; final Apple scoped qualification pending.",
+  "contract": {
+    "task": "1220939536336523",
+    "comment": "1220966325363026",
+    "inventory": "inventory.v1.library.query",
+    "inputs": [
+      "privateQuery",
+      "categoryScope?"
+    ],
+    "categoryScopeRequired": true
+  },
+  "productSwiftFiles": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryController.swift",
+      "sha256": "00bafe9b7437554b8f58d40bfbe971f04473de0544e7d04eb899159fb45b1ec5"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift",
+      "sha256": "bd4d35c49f2d31099bc5e5d40c31592f00681c43dd58d3e5aaacccdbf271225b"
+    },
+    {
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "sha256": "20773b80e20c44e7b010f0f18e17f7d1318fdcbfaf455543c0d18213172025b6"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "sha256": "d109277f600a10f8ee9ad761e971dd98b75a34791a35d4b4c757f2d5bba05699"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "sha256": "10b783eae925bffd1cf289f2a9ec2997d7687343b908c2687545d251befb2367"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "sha256": "76c959dfa42060e08701c78f943e610257299add3a0684f06929578db04d16b8"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "sha256": "ea3453a340599eed3a864a90ae453ea33ff42df0de244311eb0957e1d4646390"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryCategoryRevision.swift",
+      "sha256": "ce9cc30562cb0885e2e135b9bf1f3cd43f220c30990f28853d91fda65bb9a52b"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+      "sha256": "450ba155ac52752be59fcc1d45b6dbaa70f6ab58e6a3ff984a847ff052e23e8d"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+      "sha256": "12aabe17f4e87f37fc7793f5e14ad2c719c85d12432c4faf4833c6681d45fcc2"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryPublication.swift",
+      "sha256": "e45d5550a63a05cf5b59dbd34c037ffda900f57599ab2ffbc5e289c27edf20da"
+    }
+  ],
+  "targetedTestSwiftFiles": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryIntentServiceTests.swift",
+      "sha256": "7fa1b31858c105bd6c3b6eff7ebabf2098f144781e6d0eca8e9f64a08bac1bdb"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeLibraryQueryPublicationTests.swift",
+      "sha256": "7bb53fd3132a70dcd2e417173ce9ff180f4a3a796aed141d2f11d0a9d0ee6e68"
+    }
+  ],
+  "sharedIntegrationCommit": "88d4034d49b1080bbfc8d0dbd35318dfc9dbb5f4",
+  "qualification": {
+    "sourceWhitespace": "PASS",
+    "finalScopedAppleCompile": "NOT_RUN",
+    "finalScopedBehaviorTests": "NOT_RUN",
+    "finalComposedAppleParse": "NOT_RUN",
+    "originalFullAppAcceptance": "NOT_RUN",
+    "reason": "Mac ENOSPC during final archive extraction, before compiler invocation. One hosted existing xcode-27 exact-source job is being prepared. Prior nil-only Host52 and syntax results are historical."
+  },
+  "semantics": [
+    "Category entities bind the same original unfiltered LibrarySnapshotPlan occurrence and exact CategoryData object. Filtered copies and duplicate titles never resolve authority.",
+    "Original category grouping exposes scopes. A cached scope rejects stale backend, scene, model, root, child publication, grouping or source.",
+    "A nil category after a private scoped query restores the original unscoped base for the current original filter.",
+    "The original setBaseCategories and searchQuery setters own effects. An equal query with a changed base invokes the original performSearch exactly once.",
+    "Original child publications are paired, and scope evidence is unavailable during writes.",
+    "Private query and category payloads remain absent from public routes and acknowledgement receipts.",
+    "Execution revalidates the original completed proof after service rediscovery."
+  ]
+}
