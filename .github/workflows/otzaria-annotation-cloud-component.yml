@@ -35,11 +35,11 @@ jobs:
           python3 - <<'PY'
           import pathlib, hashlib, json, tarfile
           root = pathlib.Path('.')
-          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/component-2.inputs.json'
-          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == 'a32756e1024bb65d0feb3c056595bbee8f4a5c3b0e5ff06e5f2167989f3dcf81'
+          manifest_path = root / 'Tests/HQ/annotation-cloud-envelope/packets/component-3.inputs.json'
+          assert hashlib.sha256(manifest_path.read_bytes()).hexdigest() == 'b5270f0435feab1b82040ea94e0025fffde28d1a8b86167f26bd3faad1c40371'
           manifest = json.loads(manifest_path.read_text())
           packet = root / manifest['archive']
-          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '392466610752bf58e64d835c3a79e638dd3d04227f37051c96ffda01493132b7'
+          assert hashlib.sha256(packet.read_bytes()).hexdigest() == '9144b70b2cb780d902a2aeab99dce8f654ce42ab51d382c230b9a34dd513b912'
           destination = root / 'build/annotation-cloud/source'
           destination.mkdir(parents=True, exist_ok=False)
           with tarfile.open(packet) as archive:
