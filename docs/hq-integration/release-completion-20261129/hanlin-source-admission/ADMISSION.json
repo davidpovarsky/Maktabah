@@ -1,0 +1,29 @@
+{
+  "attempts": [
+    {
+      "job": "job_a24e1b95c2f4",
+      "known_fixture_failure": "Historical product snapshot predated its immutable manifests; the fixture omitted the metadata descendant. No complete result was claimed.",
+      "seconds": 15,
+      "status": "TIMEOUT"
+    },
+    {
+      "fixture_correction": "Exact historical contracts added to fixture-only descendant; original historical Vendor tree and all gate checks preserved.",
+      "job": "job_46998703e8f5",
+      "seconds": 25.07,
+      "skipped": 0,
+      "status": "PASS",
+      "tests": 15
+    }
+  ],
+  "consumer_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "files": {
+    "Scripts/CI/final_integration_source.py": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+    "Scripts/CI/reviewed-hanlin-consumer.inputs.json": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34",
+    "Scripts/CI/test-reviewed-hanlin-consumer.py": "27e4181b31e04eb92fdc66623119a6236288d9ebe159e9969101b5b36ae06911"
+  },
+  "native_qualified": false,
+  "observed_utc": "2026-11-29T12:06:50.059654+00:00",
+  "product_source": "d200024721ec390d8e1657546ce94bce1094e504",
+  "schema": "otzaria.hanlin-consumer-admission/1",
+  "vendor_adoption": "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4"
+}

@@ -1,0 +1,75 @@
+{
+  "contract_sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34",
+  "errors": 0,
+  "failures": 0,
+  "fixture_commit": "b5b2c89d2a467136df7837563150101736616656",
+  "native_qualified": false,
+  "refusals": [
+    {
+      "case": "test_added_vendor_file_is_rejected",
+      "reason": "Current Vendor tree differs from the exact Hanlin source",
+      "refused": true
+    },
+    {
+      "case": "test_another_hanlin_revision_is_rejected",
+      "reason": "Current Vendor tree differs from the exact Hanlin source",
+      "refused": true
+    },
+    {
+      "case": "test_contract_mutation_with_recomputed_digest_is_rejected",
+      "reason": "Missing exact Hanlin transition; historical declarations cannot admit this checkout",
+      "refused": true
+    },
+    {
+      "case": "test_dirty_vendor_mode_is_rejected",
+      "reason": "Semantic source content or executable mode changed",
+      "refused": true
+    },
+    {
+      "case": "test_dirty_vendor_source_is_rejected",
+      "reason": "Working semantic source differs: Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+      "refused": true
+    },
+    {
+      "case": "test_gitlink_replaced_by_regular_file_is_rejected",
+      "reason": "Current Vendor tree differs from the exact Hanlin source",
+      "refused": true
+    },
+    {
+      "case": "test_historical_contract_changes_are_rejected",
+      "reason": "Semantic Vendor contract changed or is uncommitted",
+      "refused": true
+    },
+    {
+      "case": "test_new_reference_does_not_authorize_an_old_source",
+      "reason": "Hanlin source intake ancestry differs",
+      "refused": true
+    },
+    {
+      "case": "test_old_declaration_cannot_downgrade_current_checkout",
+      "reason": "Missing exact Hanlin transition; historical declarations cannot admit this checkout",
+      "refused": true
+    },
+    {
+      "case": "test_other_vendor_source_change_is_rejected",
+      "reason": "Current Vendor tree differs from the exact Hanlin source",
+      "refused": true
+    },
+    {
+      "case": "test_reviewed_miniapps_proof_cannot_be_relabelled",
+      "reason": "Reviewed Hanlin source evidence changed",
+      "refused": true
+    },
+    {
+      "case": "test_symlink_cannot_substitute_a_working_source",
+      "reason": "Missing or aliased source admission file: Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+      "refused": true
+    }
+  ],
+  "repository_source": "d200024721ec390d8e1657546ce94bce1094e504",
+  "scope": "REAL_GIT_SOURCE_CONTROLS_ONLY",
+  "skipped": 0,
+  "status": "PASS",
+  "tested_module_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "tests_run": 15
+}

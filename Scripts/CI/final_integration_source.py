@@ -200,6 +200,8 @@ def verify_vendor_scope(root, source, scope):
 
 def verify_reviewed_vendor(root, source, reference):
     root = Path(root).resolve(strict=True)
+    if requires_hanlin_vendor(root, source) or reference == {"manifest": HANLIN_REVIEW_PATH, "sha256": HANLIN_REVIEW_SHA256}:
+        return verify_hanlin_vendor(root, source, reference)
     if requires_semantic_vendor(root, source) or reference == {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256}:
         return verify_semantic_vendor(root, source, reference)
     head = text(root, "rev-parse", "HEAD")
@@ -265,6 +267,8 @@ def verify_reviewed_vendor(root, source, reference):
 
 
 def verify_reviewed_build_inputs(before, after, review):
+    if review.get("manifest") == HANLIN_REVIEW_PATH:
+        return verify_hanlin_build_inputs(before, after, review)
     if review.get("manifest") == SEMANTIC_REVIEW_PATH:
         return verify_semantic_build_inputs(before, after, review)
     common = lambda value: {key: item for key, item in value.items() if key not in BINDING_FIELDS}
@@ -552,6 +556,16 @@ def load_semantic_vendor_review(root, reference):
 
 
 def verify_semantic_vendor(root, source, reference):
+    return _verify_semantic_vendor_snapshot(root, source, reference, SEMANTIC_REVIEW_TREE)
+
+
+def _verify_semantic_vendor_snapshot(root, source, reference, checkout_vendor_tree):
+    # The public semantic route keeps its original checkout predicate. The only
+    # other caller verifies this exact historical snapshot as the predecessor
+    # of the separately pinned, one-gitlink Hanlin transition below.
+    require(checkout_vendor_tree == SEMANTIC_REVIEW_TREE
+            or (checkout_vendor_tree == HANLIN_REVIEW_TREE and source == SEMANTIC_REVIEW_SOURCE),
+            "Unreviewed semantic snapshot context")
     root = Path(root).resolve(strict=True)
     head = text(root, "rev-parse", "HEAD")
     old = load_vendor_review(root, {"manifest": VENDOR_REVIEW_PATH, "sha256": VENDOR_REVIEW_SHA256})
@@ -560,7 +574,7 @@ def verify_semantic_vendor(root, source, reference):
             and source_is_ancestor(root, SEMANTIC_REVIEW_SOURCE, source)
             and source_is_ancestor(root, source, head), "Semantic source intake ancestry differs")
     require(text(root, "rev-parse", source + ":Vendor") == SEMANTIC_REVIEW_TREE
-            and text(root, "rev-parse", head + ":Vendor") == SEMANTIC_REVIEW_TREE,
+            and text(root, "rev-parse", head + ":Vendor") == checkout_vendor_tree,
             "Current Vendor tree differs from the exact semantic source")
     require(review["previous_review"] == {"manifest": VENDOR_REVIEW_PATH, "sha256": VENDOR_REVIEW_SHA256,
         "source": VENDOR_REVIEW_SOURCE, "vendor_tree": VENDOR_REVIEW_TREE,
@@ -647,6 +661,10 @@ def verify_semantic_build_inputs(before, after, review):
     require(review.get("manifest") == SEMANTIC_REVIEW_PATH
             and review.get("manifest_sha256") == SEMANTIC_REVIEW_SHA256,
             "Unpinned semantic build-input contract")
+    return _verify_semantic_build_inputs(before, after, review)
+
+
+def _verify_semantic_build_inputs(before, after, review):
     common = lambda value: {key: item for key, item in value.items() if key not in BINDING_FIELDS}
     baseline = common(before)
     binding = review["build_inputs"]
@@ -664,8 +682,138 @@ def verify_semantic_build_inputs(before, after, review):
 
 
 def reviewed_vendor_consumer_paths(review):
+    if review["manifest"] == HANLIN_REVIEW_PATH and review["manifest_sha256"] == HANLIN_REVIEW_SHA256:
+        return SEMANTIC_JS_PATHS, SEMANTIC_NATIVE_PATHS
     if review["manifest"] == SEMANTIC_REVIEW_PATH and review["manifest_sha256"] == SEMANTIC_REVIEW_SHA256:
         return SEMANTIC_JS_PATHS, SEMANTIC_NATIVE_PATHS
     require(review["manifest"] == VENDOR_REVIEW_PATH and review["manifest_sha256"] == VENDOR_REVIEW_SHA256,
             "Unknown reviewed Vendor consumer source plan")
     return VENDOR_JS_PATHS, [VENDOR_NATIVE_PATH]
+
+
+# Exact adoption of the already reviewed MiniApps picker source. This adds no
+# Vendor path, engine change, resource change, or native acceptance. Historical
+# source/semantic contracts remain immutable and are checked in full.
+HANLIN_REVIEW_SOURCE = "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4"
+HANLIN_REVIEW_PATH = "Scripts/CI/reviewed-hanlin-consumer.inputs.json"
+HANLIN_REVIEW_SHA256 = "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34"
+HANLIN_REVIEW_TREE = "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+HANLIN_GITLINK = "Vendor/HanlinSDK"
+HANLIN_PREVIOUS_PIN = "9565a9e4775901a4cee6f0402d7fd2978fab6612"
+HANLIN_CONSUMER_PIN = "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+
+
+def requires_hanlin_vendor(root, source):
+    return (source_is_ancestor(root, HANLIN_REVIEW_SOURCE, source)
+            or source_is_ancestor(root, HANLIN_REVIEW_SOURCE, text(root, "rev-parse", "HEAD")))
+
+
+def load_hanlin_vendor_review(root, reference):
+    require(reference == {"manifest": HANLIN_REVIEW_PATH, "sha256": HANLIN_REVIEW_SHA256},
+            "Missing exact Hanlin transition; historical declarations cannot admit this checkout")
+    raw = regular_source_bytes(root, HANLIN_REVIEW_PATH)
+    require(sha(raw) == HANLIN_REVIEW_SHA256
+            and raw == git(root, "show", "HEAD:" + HANLIN_REVIEW_PATH),
+            "Hanlin source contract changed or is uncommitted")
+    value = strict_json(raw)
+    require(set(value) == {"schema", "scope", "native_qualified", "reviewed_product_source",
+        "historical_source", "integration_base", "vendor_tree", "previous_review", "transition",
+        "entries", "preserved_inventory", "producer_scopes", "build_inputs", "legacy_input_fixture",
+        "evidence", "hanlin_review"}, "Unexpected Hanlin source contract field")
+    require(value["schema"] == "otzaria.reviewed-hanlin-consumer-source/1"
+            and value["scope"] == "EXACT_DOWNSTREAM_SOURCE_IDENTITY_AND_PRODUCER_ATTRIBUTION_ONLY"
+            and value["native_qualified"] is False
+            and value["reviewed_product_source"] == HANLIN_REVIEW_SOURCE
+            and value["historical_source"] == HISTORICAL_SOURCE
+            and value["integration_base"] == INTEGRATION_BASE
+            and value["vendor_tree"] == HANLIN_REVIEW_TREE,
+            "Unexpected Hanlin source snapshot")
+    return value
+
+
+def verify_hanlin_vendor(root, source, reference):
+    root = Path(root).resolve(strict=True)
+    head = text(root, "rev-parse", "HEAD")
+    review = load_hanlin_vendor_review(root, reference)
+    old = load_semantic_vendor_review(root,
+        {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256})
+    require(source_is_ancestor(root, SEMANTIC_REVIEW_SOURCE, HANLIN_REVIEW_SOURCE)
+            and source_is_ancestor(root, HANLIN_REVIEW_SOURCE, source)
+            and source_is_ancestor(root, source, head), "Hanlin source intake ancestry differs")
+    require(text(root, "rev-parse", source + ":Vendor") == HANLIN_REVIEW_TREE
+            and text(root, "rev-parse", head + ":Vendor") == HANLIN_REVIEW_TREE,
+            "Current Vendor tree differs from the exact Hanlin source")
+    predecessor = _verify_semantic_vendor_snapshot(root, SEMANTIC_REVIEW_SOURCE,
+        {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256}, HANLIN_REVIEW_TREE)
+    require(review["previous_review"] == {"manifest": SEMANTIC_REVIEW_PATH,
+        "sha256": SEMANTIC_REVIEW_SHA256, "source": SEMANTIC_REVIEW_SOURCE,
+        "vendor_tree": SEMANTIC_REVIEW_TREE, "object": source_object(root, head, SEMANTIC_REVIEW_PATH)},
+        "Historical semantic review was replaced")
+    before = vendor_entries(root, SEMANTIC_REVIEW_SOURCE)
+    after = verify_vendor_snapshot(root, source, review, SEMANTIC_REVIEW_PATHS, 194)
+    changed = sorted(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
+    transition = review["transition"]
+    require(set(transition) == {"path", "before", "after", "patch", "component_step",
+        "unchanged_previous_entries", "unchanged_previous_entries_sha256"}
+        and changed == [HANLIN_GITLINK] and transition["path"] == HANLIN_GITLINK,
+        "Hanlin transition changed another Vendor path, mode or input")
+    preserved = {path: entry for path, entry in before.items() if path != HANLIN_GITLINK}
+    require(len(preserved) == transition["unchanged_previous_entries"] == 202
+            and canonical(preserved) == transition["unchanged_previous_entries_sha256"]
+            and all(after.get(path) == entry for path, entry in preserved.items()),
+            "A preserved Vendor leaf changed outside the Hanlin gitlink")
+    for snapshot, expected in ((before, HANLIN_PREVIOUS_PIN), (after, HANLIN_CONSUMER_PIN)):
+        require(snapshot[HANLIN_GITLINK] == {"mode": "160000", "kind": "commit", "object": expected},
+                "Unreviewed Hanlin revision or gitlink mode")
+    old_rows = {row["path"]: row for row in old["entries"]}
+    current_rows = {row["path"]: row for row in review["entries"]}
+    for path, row in old_rows.items():
+        if path != HANLIN_GITLINK:
+            require(current_rows[path] == row, "Unchanged semantic component metadata was relabelled")
+    step = transition["component_step"]
+    require(transition["before"] == source_object(root, SEMANTIC_REVIEW_SOURCE, HANLIN_GITLINK)
+            and transition["after"] == source_object(root, source, HANLIN_GITLINK)
+            and transition["patch"] == vendor_patch(root, SEMANTIC_REVIEW_SOURCE, source, HANLIN_GITLINK)
+            and step["source"] == HANLIN_REVIEW_SOURCE
+            and step["parent"] == text(root, "rev-parse", HANLIN_REVIEW_SOURCE + "^")
+            and step["before"] == transition["before"] and step["after"] == transition["after"]
+            and current_rows[HANLIN_GITLINK]["component"] == HANLIN_REVIEW_SOURCE
+            and current_rows[HANLIN_GITLINK]["component_steps"] == old_rows[HANLIN_GITLINK]["component_steps"] + [step],
+            "Exact Hanlin intake lineage or patch changed")
+    for field in ("preserved_inventory", "producer_scopes", "build_inputs", "legacy_input_fixture", "evidence"):
+        require(review[field] == old[field], "Hanlin transition relabelled semantic input: " + field)
+    require([row["path"] for row in review["hanlin_review"]] == [
+        "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json",
+        "docs/hq-integration/release-completion-20261129/HANLIN_CONSUMER_SOURCE_ADOPTION.json"],
+        "Wrong reviewed Hanlin evidence scope")
+    for row in review["hanlin_review"]:
+        require(row["source"] == HANLIN_REVIEW_SOURCE
+                and source_object(root, row["source"], row["path"]) == row["object"]
+                and source_object(root, head, row["path"]) == row["object"],
+                "Reviewed Hanlin source evidence changed")
+    proof = strict_json(git(root, "show", head + ":" + review["hanlin_review"][0]["path"]))
+    require(proof["consumer"]["revision"] == HANLIN_CONSUMER_PIN
+            and proof["producer"]["revision"] == HANLIN_PREVIOUS_PIN
+            and proof["reviewed_picker_change"]["operation"] == "ADD_NATIVE_ROW_CONTENT_SHAPE",
+            "The exact MiniApps producer/consumer distinction was lost")
+    scopes = {name: verify_vendor_scope(root, source, scope)
+              for name, scope in review["producer_scopes"].items()}
+    require(scopes == predecessor["producer_scopes"], "Hanlin transition changed an original engine scope")
+    require(text(root, "rev-parse", "HEAD") == head, "Checkout changed during Hanlin admission")
+    return {"scope": review["scope"], "manifest": HANLIN_REVIEW_PATH,
+        "manifest_sha256": HANLIN_REVIEW_SHA256, "reviewed_product_source": HANLIN_REVIEW_SOURCE,
+        "application_source_sha": source, "vendor_tree": HANLIN_REVIEW_TREE,
+        "reviewed_vendor_changes": len(SEMANTIC_REVIEW_PATHS), "preserved_historical_vendor_entries": 194,
+        "physical_source_sha256": predecessor["physical_source_sha256"], "producer_scopes": scopes,
+        "build_inputs": review["build_inputs"], "previous_review": review["previous_review"],
+        "source_transition": transition, "hanlin_consumer_revision": HANLIN_CONSUMER_PIN,
+        "native_qualified": False, "new_app_build_required": True, "new_metro_bundle_required": True}
+
+
+def verify_hanlin_build_inputs(before, after, review):
+    require(review.get("manifest") == HANLIN_REVIEW_PATH
+            and review.get("manifest_sha256") == HANLIN_REVIEW_SHA256,
+            "Unpinned Hanlin build-input contract")
+    # The Hanlin binding is validated against the real gitlink by verify().
+    # All engine/resource/artifact inputs and all five JS paths are unchanged.
+    return _verify_semantic_build_inputs(before, after, review)
