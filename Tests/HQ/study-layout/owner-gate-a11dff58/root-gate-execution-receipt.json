@@ -1,0 +1,55 @@
+{
+  "candidate": "a11dff58cb36254bb52cfdd95338b23f377ed23d",
+  "command": [
+    "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-I",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Scripts\\CI\\verify-owner-release-approval.py",
+    "--repo",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129",
+    "--expected-sha",
+    "a11dff58cb36254bb52cfdd95338b23f377ed23d",
+    "--repository",
+    "davidpovarsky/Maktabah",
+    "--out-dir",
+    "C:\\Users\\DAVID\\Code\\Maktabah-owner-gate-a11dff58cb36"
+  ],
+  "gateSHA256": "ab0da734ad6328da65da410e4d09d4e2911e423c82d7808df452fe8dae90aaaa",
+  "runtime": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "cryptography": "46.0.7"
+  },
+  "canonicalCIRuntime": {
+    "python": "3.11",
+    "cryptography": "43.0.3",
+    "executedHere": false
+  },
+  "originalPublicKeyFingerprint": "b0f0fa39ad1b59595699cd7eaef340a17567c9ff8dbe1408c2372c2a5866818b",
+  "processEnvironment": {
+    "GIT_ATTR_NOSYSTEM": "1"
+  },
+  "exitCode": 0,
+  "durationSeconds": 19.889999999999418,
+  "observedAtUTC": "2026-11-29T22:11:01.920720+00:00",
+  "files": [
+    {
+      "name": "boundary-guard-report.json",
+      "bytes": 86891,
+      "sha256": "96223f2e03ea09976b8ea28da27ceb58c900bc66e436465061c1786ce3293abe"
+    },
+    {
+      "name": "owner-approval-gate.json",
+      "bytes": 6203,
+      "sha256": "52f6e2ed4ec9e9605f2ea0ef3387405823d4e98de092a6b5bc53a355f9ad3e4b"
+    },
+    {
+      "name": "root-wrapper.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "root-wrapper.stdout.txt",
+      "bytes": 6203,
+      "sha256": "52f6e2ed4ec9e9605f2ea0ef3387405823d4e98de092a6b5bc53a355f9ad3e4b"
+    }
+  ]
+}
