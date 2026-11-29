@@ -1,0 +1,38 @@
+{
+  "errors": 0,
+  "failed_sdk_donor_promoted": false,
+  "failures": 0,
+  "native_build_count": 0,
+  "schema": "otzaria.hanlin-source-composition-controls/1",
+  "seconds": 4.113,
+  "skipped": 0,
+  "source_gate_fixture_only": true,
+  "source_observation": {
+    "actual_miniapps_producer_revision": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+    "failed_sdk_asset_id": 808918167,
+    "failed_sdk_run_attempt": 1,
+    "failed_sdk_run_id": 46277782420,
+    "failed_sdk_source_sha": "65d60dfdcf876f0bdc529fcfdb19708d9b1e3f44",
+    "full_failed_sdk_snapshot_files": 5162,
+    "host_files": 959,
+    "native_acceptance": false,
+    "producer_qualification": false,
+    "sdk_and_host_hanlin_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "shared_files": 943,
+    "shared_sha256_inventory": {
+      "canonical_sha256": "3e90741135c5f24361528f728e6b7e1b007ae4252a19aae09ed92a583033134f",
+      "files": 943
+    },
+    "snapshot_sha256": "1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+    "source_only_host_fixture_commit": "d374a6f36e0ece977b2688904cd8d312a71a67df"
+  },
+  "status": "PASS",
+  "tested_files": {
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5",
+    "Scripts/CI/original_editor_hanlin_equivalence.py": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca",
+    "Scripts/CI/original_editor_hanlin_source_composition.py": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3",
+    "Scripts/CI/original_editor_shared_runtime.py": "34403e169ff0dcff9b08cf28a85ad0013e99ce8d89e617f64aed4d20a8ea309c",
+    "Scripts/CI/test-original-editor-hanlin-source-composition.py": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8"
+  },
+  "tests": 18
+}

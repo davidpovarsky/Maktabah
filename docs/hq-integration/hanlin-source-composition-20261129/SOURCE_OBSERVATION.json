@@ -1,0 +1,19 @@
+{
+  "actual_miniapps_producer_revision": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "failed_sdk_asset_id": 808918167,
+  "failed_sdk_run_attempt": 1,
+  "failed_sdk_run_id": 46277782420,
+  "failed_sdk_source_sha": "65d60dfdcf876f0bdc529fcfdb19708d9b1e3f44",
+  "full_failed_sdk_snapshot_files": 5162,
+  "host_files": 959,
+  "native_acceptance": false,
+  "producer_qualification": false,
+  "sdk_and_host_hanlin_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "shared_files": 943,
+  "shared_sha256_inventory": {
+    "canonical_sha256": "3e90741135c5f24361528f728e6b7e1b007ae4252a19aae09ed92a583033134f",
+    "files": 943
+  },
+  "snapshot_sha256": "1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+  "source_only_host_fixture_commit": "d374a6f36e0ece977b2688904cd8d312a71a67df"
+}
