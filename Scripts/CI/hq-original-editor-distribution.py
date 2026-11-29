@@ -23,10 +23,12 @@ LOCAL_ANNOTATION_CONTRACT_SHA256 = "33594f50c825c490edf5502add640fd478d324990935
 MINIAPPS_PUBLIC_CONTRACT_SHA256 = "de3d98d7c4db45a184bc40ac7d2d9ca2cb1aa534a6e917d945ca67f3cb583b0c"
 LIFECYCLE_MINIAPPS_PUBLIC_CONTRACT_SHA256 = "b8a02497aeabab316d85daf2dab5045b1d94dac98a14b7ccc89a3b7c9a6509c0"
 FILES_MINIAPPS_PUBLIC_CONTRACT_SHA256 = "6ba6e80fad98cbcf967df2866134369df3310b0b231dd462cb0a4c2e71f44141"
+HOSTED_FILES_MINIAPPS_PUBLIC_CONTRACT_SHA256 = "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3"
 MINIAPPS_PUBLIC_CONTRACT_FILES = {
     MINIAPPS_PUBLIC_CONTRACT_SHA256: ("original-editor-miniapps-public-contract.json", 176),
     LIFECYCLE_MINIAPPS_PUBLIC_CONTRACT_SHA256: ("original-editor-lifecycle-miniapps-public-contract.json", 260),
     FILES_MINIAPPS_PUBLIC_CONTRACT_SHA256: ("original-editor-files-miniapps-public-contract.json", 270),
+    HOSTED_FILES_MINIAPPS_PUBLIC_CONTRACT_SHA256: ("original-editor-hosted-files-miniapps-public-contract.json", 276),
 }
 REVIEWED_PUBLIC_HOST_CONTRACTS = (LOCAL_ANNOTATION_CONTRACT_SHA256, *MINIAPPS_PUBLIC_CONTRACT_FILES)
 LOCAL_ANNOTATION_REQUIREMENTS = (('AnytypeOriginalEditorLocalAnnotationSource',),
@@ -531,16 +533,20 @@ def admit(root, admission_path, evidence, *, swift=None, sdk=None):
             "Wrong original SDK admission schema/repository")
     continuation = None
     local = None
+    hosted = None
     if config.get("producer_kind") == "local-mac":
         helper = "original_editor_production_admission.py" if production else "original_editor_local_admission.py"
         local = runpy.run_path(str(owned_path(root, "Scripts/CI/" + helper)))
         local["validate_configuration"](config)
+    if config.get("hosted_input_schema") is not None or config.get("artifact_kind") == "private-release-asset":
+        hosted = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_hosted_admission.py")))
+        hosted["validate_configuration"](config)
     if config["schema"] == 2:
         continuation = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_continuation_admission.py")))
         continuation["validate_configuration"](config)
         continuation["validate_paths"](root, config, globals())
     require(re.fullmatch(r"[a-f0-9]{40}", config.get("source_sha", "")), "Unfinalized original SDK source")
-    if local is None:
+    if local is None and hosted is None:
         require(all(type(config.get(k)) is int and config[k] > 0 for k in ["run_id", "run_attempt", "artifact_id", "archive_bytes"]),
                 "Missing immutable original SDK run/artifact identity")
     for key in ["archive_sha256", "distribution_manifest_sha256", "qualification_sha256", "original_source_sha256", "hanlin_source_sha256"]:
@@ -559,8 +565,12 @@ def admit(root, admission_path, evidence, *, swift=None, sdk=None):
             and digest(source_path) == config["original_source_sha256"], "SDK qualification/source receipt differs")
     qualification, provenance, exported = read_json(qualification_path), read_json(source_path), read_json(manifest_path)
     local_provenance = local["validate_provenance"](root, config, qualification, globals()) if local else None
-    require(config.get("public_host_contract_sha256") is None or local_provenance is not None,
-            "Reviewed local lifecycle requires its authenticated source-before/after observations")
+    hosted_provenance = hosted["validate_provenance"](root, config, qualification, globals()) if hosted else None
+    if hosted:
+        hosted_provenance["hosted_source_composition"] = hosted["current_app_source"](root, config, globals())
+        hosted_provenance["current_private_mirror"] = hosted["current_mirror"](root, config, evidence, globals())
+    require(config.get("public_host_contract_sha256") is None or local_provenance is not None or hosted_provenance is not None,
+             "Reviewed lifecycle requires authenticated original producer source-before/after observations")
     if continuation:
         continuation_receipt = continuation["validate_qualification"](config, qualification)
     elif not production:
@@ -642,6 +652,8 @@ def admit(root, admission_path, evidence, *, swift=None, sdk=None):
               "native_editor_ui_tests": 0, "scope": "ORIGINAL_DISTRIBUTION_PREREQUISITES_ONLY"}
     if local:
         result.update(local_provenance)
+    elif hosted:
+        result.update(hosted_provenance)
     else:
         result["artifact_id"] = config["artifact_id"]
     if continuation:
@@ -676,6 +688,14 @@ def require_unchanged(root, admitted):
         local = runpy.run_path(str(owned_path(root, "Scripts/CI/" + helper)))
         qualification = read_json(root / admitted["distribution_root"] / "QUALIFICATION.json")
         local["validate_provenance"](root, config, qualification, globals())
+    if admitted.get("artifact_kind") == "private-release-asset":
+        config = read_json(root / admitted["admission_path"])
+        hosted = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_hosted_admission.py")))
+        qualification = read_json(root / admitted["distribution_root"] / "QUALIFICATION.json")
+        proof = hosted["validate_provenance"](root, config, qualification, globals())
+        require(all(admitted.get(key) == proof[key] for key in
+                    ("producer_kind", "artifact_kind", "hosted_producer", "hosted_transport", "native_abi_provenance")),
+                "Hosted original SDK producer binding changed during build")
     if admitted.get("schema") == 2:
         sidecar = owned_path(root, admitted["qualification_path"], build=True)
         require(not sidecar.is_relative_to(owned_path(root, admitted["distribution_root"], build=True))

@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria.hosted-original-sdk-consumer-handoff/1",
+  "base_sha": "b394a5811d835e82f904a1e9b2afc5d50f595a79",
+  "source_status": "READY_FOR_AUTHENTICATED_QUALIFIED_INPUTS",
+  "source_hashes": {
+    "Scripts/CI/original_editor_hosted_admission.py": "ea6cc0a357e2c9de5e47193ef05b004efa9b8ccafc84a34f4463e60fd5e7d368",
+    "Scripts/CI/restore-original-editor-hosted-distribution.py": "9a092926d6a42648b8b63df491b3a7d2d0f66d91d1be2a09ea984ec7523a5cce",
+    "Scripts/CI/original_editor_hosted_routes.py": "67281976e82b7c3a17e3fbba595b3488ae7b8a7917bf7ee648752a32125e05b4",
+    "Scripts/CI/original_editor_sdk_routes.py": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+    "Scripts/CI/hq-original-editor-distribution.py": "a2c15d2ef356d95a408dcbee2334a1e6ddd0e851429d48e32878ee9dad74dc4a",
+    "Scripts/CI/runtime27-original-editor-native.py": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8",
+    "Scripts/CI/otzaria-miniapps-native.py": "3f87988beb8cd26f72c5c895740842963e350b58122df16c0b4a9401e6959259",
+    "Scripts/CI/test-original-editor-hosted-admission.py": "9d72f4912373b7a0fc98673cfd8d3aa35053392c781abe8258e118900a563d29",
+    "Scripts/CI/original-editor-hosted-files-miniapps-public-contract.json": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3"
+  },
+  "mechanical_controls": {
+    "status": "PASS",
+    "tests": 49,
+    "synthetic_metadata": true,
+    "real_git_and_zip_boundaries": true
+  },
+  "staged_repository_preflight": "PASS_EXACT_ORACLE_SOURCE_PREFLIGHT",
+  "preserved_original_gate_functions": 93,
+  "preserved_original_input_files": 11,
+  "actual_sdk_admission": "NOT_RUN_PENDING_ACTUAL_PRODUCER_PACKETS",
+  "native_app_acceptance": "NOT_RUN",
+  "physical_device_acceptance": "NOT_RUN",
+  "TestFlight": "NOT_RUN",
+  "selectors": {
+    "single_debug": "ORIGINAL_EDITOR_HOSTED_ADMISSION",
+    "three_variants": "ORIGINAL_EDITOR_HOSTED_ROUTES"
+  },
+  "historical_inputs_modified": false,
+  "known_followup": "W1-owned separate MiniApps producer input selector helper may be integrated through a separate coordinated top-level driver delta; current SDK dispatch is independently importable."
+}

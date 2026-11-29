@@ -61,6 +61,11 @@ def committed_json(root, relative):
 
 def load(root, manifest=MANIFEST):
     root = Path(root).resolve(strict=True)
+    hosted_manifest = os.environ.get('ORIGINAL_EDITOR_HOSTED_ROUTES')
+    if hosted_manifest:
+        require(manifest in (MANIFEST, hosted_manifest), 'Conflicting explicit hosted SDK route selectors')
+        hosted = runpy.run_path(str(root / 'Scripts/CI/original_editor_hosted_routes.py'))
+        return hosted['load'](root, hosted_manifest, globals())
     value, manifest_sha = committed_json(root, manifest)
     require(value.get('schema') == 'otzaria.original-editor.build-routes/1'
             and value.get('status') == 'QUALIFIED',
@@ -129,6 +134,9 @@ def stage(root, routes, *, cache_root=None):
     The cache is only transport. Nothing here creates or rewrites a producer
     qualification, archive, source receipt, run identifier or signing approval.
     """
+    if routes.get('transport_kind') == 'github-actions-private-release-assets':
+        hosted = runpy.run_path(str(Path(root) / 'Scripts/CI/original_editor_hosted_routes.py'))
+        return hosted['stage'](root, routes, globals(), cache_root=cache_root)
     root = Path(root).resolve(strict=True)
     cache_root = Path(cache_root or Path.home() / 'caches/otzaria-sdk-distributions').resolve(strict=True)
     result = {}
@@ -195,6 +203,9 @@ def sdk_api(root):
 
 
 def restore(root, routes, evidence):
+    if routes.get('transport_kind') == 'github-actions-private-release-assets':
+        hosted = runpy.run_path(str(Path(root) / 'Scripts/CI/original_editor_hosted_routes.py'))
+        return hosted['restore'](root, routes, evidence, globals())
     restorer = runpy.run_path(str(Path(root) / 'Scripts/CI/restore-original-editor-distribution.py'))
     for name, route in routes['routes'].items():
         directory = Path(evidence) / ('transport-' + name)

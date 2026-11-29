@@ -35,7 +35,8 @@ BUNDLE = "com.davidpovarsky.chavrusatext"
 OUT = ROOT / "build/original-editor-native-evidence"
 ARTIFACTS = ROOT / "build/artifacts"
 SELECTION = OUT / "selection.json"
-ADMISSION = ROOT / "Scripts/CI/runtime27-original-editor.inputs.json"
+HOSTED_ADMISSION = os.environ.get("ORIGINAL_EDITOR_HOSTED_ADMISSION")
+ADMISSION = ROOT / (HOSTED_ADMISSION or "Scripts/CI/runtime27-original-editor.inputs.json")
 FULL = ROOT / "docs/hq-integration/runtime27/R27_CASES.json"
 RELEASE = ROOT / "Scripts/CI/runtime27-release-manifest.json"
 GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_ids": [SELECTOR]}]
@@ -179,15 +180,24 @@ def require_composed_sdk_input(config):
             "Composed full SDK requires actual schema3 producer admission; preserved legacy pins are UNQUALIFIED")
 
 
+def selected_sdk_input():
+    if HOSTED_ADMISSION:
+        api = runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))
+        runpy.run_path(str(ROOT / "Scripts/CI/original_editor_hosted_admission.py"))["select_admission"](
+            ROOT, HOSTED_ADMISSION, api)
+    return json.loads(ADMISSION.read_bytes())
+
+
 def source_context(*, projection_output=None, require_current_build=False):
     require(re.fullmatch(r"[a-f0-9]{40}", SOURCE), "Reviewed process-resume application source is not frozen")
     head = git("rev-parse", "HEAD")
     require(head == os.environ["EXPECTED_CHECKOUT_SHA"], "Wrong immutable qualification checkout")
     subprocess.run(["git", "merge-base", "--is-ancestor", SOURCE, head], cwd=ROOT, check=True, timeout=90)
     dependency_adoption = qualified_dependency_source()
-    sdk_input = json.loads(ADMISSION.read_bytes())
+    sdk_input = selected_sdk_input()
     local = sdk_input.get("producer_kind") == "local-mac"
-    mac_source, projection = None, None
+    hosted = sdk_input.get("hosted_input_schema") is not None
+    mac_source, hosted_source, projection = None, None, None
     if local:
         runpy.run_path(str(ROOT / "Scripts/CI/original_editor_local_admission.py"))["validate_configuration"](sdk_input)
         composition = composed_product_source(historical_control_source=HISTORICAL_CONTROL_SOURCE)
@@ -206,6 +216,16 @@ def source_context(*, projection_output=None, require_current_build=False):
             ROOT, mac_source, ADMISSION, require_current_build=require_current_build)
         if projection_output:
             write(OUT / projection_output, projection)
+    elif hosted:
+        api = runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))
+        helper = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_hosted_admission.py"))
+        composition = composed_product_source(historical_control_source=HISTORICAL_CONTROL_SOURCE)
+        hosted_source = helper["current_app_source"](ROOT, sdk_input, api)
+        product_source, hanlin = hosted_source["application_source_sha"], hosted_source["hanlin_source"]
+        projection = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_mac_projection.py"))["verify"](
+            ROOT, hosted_source, ADMISSION, require_current_build=require_current_build)
+        if projection_output:
+            write(OUT / projection_output, projection)
     else:
         composition = composed_product_source()
         product_source, hanlin = SOURCE, QUALIFIED_HANLIN
@@ -222,6 +242,7 @@ def source_context(*, projection_output=None, require_current_build=False):
     return {"checkout_sha": head, "application_source_sha": product_source, "application_trees": trees,
             "qualified_dependency_adoption": dependency_adoption, "source_composition": composition,
             "mac_source_composition": mac_source,
+            **({"hosted_source_composition": hosted_source} if hosted else {}),
             "generated_projection_contract": projection["binding"] if projection else None,
             "execution_inputs": execution_inputs, "sdk_admission_sha256": digest(ADMISSION),
             "native116_catalog_sha256": digest(FULL), "release114_manifest_sha256": digest(RELEASE)}
@@ -239,7 +260,7 @@ def runtime_dependency_preflight():
     pending = [ci / name for name in ["runtime27.py", "run-faithful-ipad-matrix.py",
                "prepare-faithful-ipad-fixtures.py", "runtime27-fixture-oracle.py", "verify-faithful-xctest.py",
                "hq-original-editor-distribution.py", "restore-original-editor-distribution.py"]]
-    sdk_input = json.loads(ADMISSION.read_bytes())
+    sdk_input = selected_sdk_input()
     if sdk_input.get("schema") == 2:
         pending.append(ci / "original_editor_continuation_admission.py")
         pending.append(ci / "original_editor_clang_imports.py")
@@ -253,6 +274,10 @@ def runtime_dependency_preflight():
         pending.append(ci / "original_editor_mac_source.py")
         pending.append(ci / "final_integration_source.py")
         pending.append(ci / "original_editor_mac_projection.py")
+    if sdk_input.get("hosted_input_schema") is not None:
+        pending.extend(ci / name for name in ["original_editor_hosted_admission.py",
+            "restore-original-editor-hosted-distribution.py", "original_editor_local_admission.py",
+            "final_integration_source.py", "original_editor_mac_projection.py"])
     checked, imported = {}, set()
     while pending:
         path = pending.pop()
@@ -286,14 +311,15 @@ def prepare():
             "Refusing stale native qualification evidence")
     context = source_context(projection_output="projection-before.json")
     runtime_dependency_preflight()
-    sdk_input = json.loads(ADMISSION.read_text())
+    sdk_input = selected_sdk_input()
     require_composed_sdk_input(sdk_input)
     local = sdk_input.get("producer_kind") == "local-mac"
+    hosted = sdk_input.get("hosted_input_schema") is not None
     if local:
         runpy.run_path(str(ROOT / "Scripts/CI/original_editor_local_admission.py"))["validate_configuration"](sdk_input)
     require(re.fullmatch(r"[a-f0-9]{40}", sdk_input.get("source_sha", ""))
             and re.fullmatch(r"[a-f0-9]{64}", sdk_input.get("archive_sha256", ""))
-            and (local or (type(sdk_input.get("artifact_id")) is int and sdk_input["artifact_id"] > 0)),
+            and (local or hosted or (type(sdk_input.get("artifact_id")) is int and sdk_input["artifact_id"] > 0)),
             "Original editable SDK artifact pins are not finalized")
     contract = json.loads(FULL.read_text())
     existing = {row["case_id"] for row in contract["cases"] + contract.get("supplemental_cases", [])}
@@ -336,7 +362,7 @@ def execute():
             and build.get("checkout_sha") == os.environ["EXPECTED_CHECKOUT_SHA"]
             and build.get("original_editor_distribution", {}).get("admission_sha256") == digest(ADMISSION),
             "No current-source actual app build with admitted original SDK")
-    sdk_input = json.loads(ADMISSION.read_bytes())
+    sdk_input = selected_sdk_input()
     if sdk_input.get("producer_kind") == "local-mac":
         admitted = build["original_editor_distribution"]
         require(admitted.get("producer_kind") == "local-mac" and admitted.get("schema") == 3
@@ -344,6 +370,16 @@ def execute():
                 and admitted.get("source_sha") == sdk_input["source_sha"]
                 and admitted.get("local_execution_sha256") == sdk_input["local_execution_sha256"],
                 "Actual StageB build lost its local SDK producer binding")
+        runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))["require_unchanged"](ROOT, admitted)
+    if sdk_input.get("hosted_input_schema") is not None:
+        admitted = build["original_editor_distribution"]
+        require(admitted.get("producer_kind") == "github-actions" and admitted.get("schema") == 3
+                and admitted.get("artifact_kind") == "private-release-asset"
+                and admitted.get("run_id") == sdk_input["run_id"]
+                and admitted.get("source_sha") == sdk_input["source_sha"]
+                and admitted.get("hosted_transport") == sdk_input["hosted_transport"]
+                and admitted.get("hosted_producer", {}).get("source_observation") == sdk_input["producer_observation"],
+                "Actual StageB build lost its exact hosted SDK producer and separate private transport")
         runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))["require_unchanged"](ROOT, admitted)
     if sdk_input.get("schema") == 2:
         admitted = build["original_editor_distribution"]

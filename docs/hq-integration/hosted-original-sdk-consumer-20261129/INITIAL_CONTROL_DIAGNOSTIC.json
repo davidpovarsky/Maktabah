@@ -1,0 +1,11 @@
+{
+  "status": "CONTROL_ASSERTION_TEXT_MISMATCH",
+  "scope": "MECHANICAL_SYNTHETIC_CONTROLS_NO_NATIVE_ACCEPTANCE",
+  "test_file_sha256": "f3448b61d0af2f49020b93d9931e8d4edbc593886fbb3d21dcb936a0fb12f876",
+  "testsRun": 27,
+  "failures": 1,
+  "errors": 0,
+  "observed_runtime_rejection": "Existing local SDK distribution differs",
+  "expected_test_regex": "overwrite a different SDK distribution",
+  "meaning": "Original ZIP restore rejected changed restored bytes correctly; only the new test matched the wrong historical diagnostic text."
+}

@@ -92,6 +92,12 @@ def configuration():
 def original_editor_admission(config):
     """Pin the existing strict Debug route without claiming Release qualification."""
     debug = config.get("original_editor_debug_admission")
+    hosted_path = os.environ.get("ORIGINAL_EDITOR_HOSTED_ADMISSION")
+    if hosted_path:
+        api = runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))
+        helper = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_hosted_admission.py"))
+        selected = helper["select_admission"](ROOT, hosted_path, api)
+        debug = {"path": selected.relative_to(ROOT).as_posix(), "sha256": digest(selected)}
     if debug is None:
         routes = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))["load"](ROOT)
         return {"mode": "all-configurations", **{
@@ -111,10 +117,20 @@ def original_editor_admission(config):
     committed = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT, timeout=90)
     require(committed == target.read_bytes(), "Debug native SDK configuration is not committed exactly")
     admission = json.loads(committed)
-    runpy.run_path(str(ROOT / "Scripts/CI/original_editor_local_admission.py"))["validate_configuration"](admission)
+    hosted = admission.get("hosted_input_schema") is not None or admission.get("artifact_kind") == "private-release-asset"
+    if hosted:
+        api = runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))
+        helper = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_hosted_admission.py"))
+        helper["validate_configuration"](admission)
+        require(admission.get("variant") == "debug-simulator", "MiniApps UI requires the exact hosted Debug SDK")
+        helper["current_app_source"](ROOT, admission, api)
+    else:
+        runpy.run_path(str(ROOT / "Scripts/CI/original_editor_local_admission.py"))["validate_configuration"](admission)
     return {"mode": "debug-simulator", "configuration_path": path,
             "configuration_sha256": debug["sha256"], "sdk_source_sha": admission["source_sha"],
             "configuration_status": "PINNED_CONFIGURATION_REQUIRES_ORIGINAL_BINARY_ADMISSION",
+            **({"sdk_producer_kind": "github-actions", "sdk_artifact_kind": "private-release-asset",
+                "app_source_binding": admission["app_source_binding"]} if hosted else {}),
             "release_qualification": "NOT_CLAIMED"}
 
 

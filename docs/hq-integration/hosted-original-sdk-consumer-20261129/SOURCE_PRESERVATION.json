@@ -1,0 +1,195 @@
+{
+  "status": "EXACT_ORIGINAL_GATE_FUNCTIONS_AND_HISTORICAL_INPUTS_PRESERVED",
+  "base_sha": "b394a5811d835e82f904a1e9b2afc5d50f595a79",
+  "changed_callers": {
+    "hq-original-editor-distribution.py": {
+      "before_sha256": "3aacab5fc36a523929a3646b4a6ffc9e7c4d13638a999c302dde89a6babeafa5",
+      "after_sha256": "a2c15d2ef356d95a408dcbee2334a1e6ddd0e851429d48e32878ee9dad74dc4a",
+      "changed_functions": [
+        "admit",
+        "require_unchanged"
+      ],
+      "new_functions": [],
+      "preserved_functions": [
+        "admit_pod_ruby_context",
+        "app_bundle",
+        "binary_command",
+        "code_images",
+        "command",
+        "compare_or_copy",
+        "configure",
+        "digest",
+        "embed",
+        "has_dyld_symbol_tables",
+        "inventory",
+        "miniapps_public_contract",
+        "original_editor_ruby_launch",
+        "owned_path",
+        "prepare",
+        "prepare_pod_ruby_context",
+        "read_json",
+        "require",
+        "require_compiled_host_api",
+        "require_device_dynamic_platform",
+        "require_no_syntax_names",
+        "require_production_host_api",
+        "require_simulator_dynamic_architectures",
+        "ruby_context_file",
+        "runtime_absence_proof",
+        "scan_binary_output",
+        "shared_package_policy",
+        "validate_pod_ruby_receipt",
+        "verify_absence_receipt",
+        "verify_built_app",
+        "verify_symbol_free_xcode_preview",
+        "write"
+      ]
+    },
+    "runtime27-original-editor-native.py": {
+      "before_sha256": "9f5a9e43adaa2f5c9b8ad0c5969a59d276add15c71853495234144f2393da7c3",
+      "after_sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8",
+      "changed_functions": [
+        "execute",
+        "prepare",
+        "runtime_dependency_preflight",
+        "source_context"
+      ],
+      "new_functions": [
+        "selected_sdk_input"
+      ],
+      "preserved_functions": [
+        "built_binaries",
+        "collect",
+        "composed_product_source",
+        "digest",
+        "git",
+        "matrix",
+        "native_digest",
+        "native_identity",
+        "native_integer",
+        "native_uuid",
+        "qualified_dependency_source",
+        "read_regular",
+        "require",
+        "require_composed_sdk_input",
+        "retain_file",
+        "retain_visual_evidence",
+        "strict_native_json",
+        "verify_composed_build_inputs",
+        "verify_native_receipts",
+        "verify_qualified_dependency_delta",
+        "write"
+      ]
+    },
+    "otzaria-miniapps-native.py": {
+      "before_sha256": "a1f84e7118d18192026eb7acea4f7e725cf2a77ccda4ae9f28005cfdd1cdb382",
+      "after_sha256": "3f87988beb8cd26f72c5c895740842963e350b58122df16c0b4a9401e6959259",
+      "changed_functions": [
+        "original_editor_admission"
+      ],
+      "new_functions": [],
+      "preserved_functions": [
+        "actual_shared_file",
+        "binaries",
+        "capture",
+        "collect",
+        "configuration",
+        "digest",
+        "execute",
+        "expected_native_insert",
+        "export_built_products",
+        "git",
+        "matrix",
+        "miniapps_source_admission",
+        "native_context",
+        "original_editor_build_arguments",
+        "original_launch_revision",
+        "prepare",
+        "require",
+        "restore_producer",
+        "reuse_ui_compile",
+        "run_from_existing_native_workflow",
+        "source_context",
+        "stage_file_workshop",
+        "verify_file_returns",
+        "verify_miniapps_source_ownership",
+        "verify_plain_file_return",
+        "verify_rich_returns",
+        "write"
+      ]
+    },
+    "original_editor_sdk_routes.py": {
+      "before_sha256": "c86095fd316426f00f3320768121c3779db04de6a9fb774e8aced3843b3ee263",
+      "after_sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+      "changed_functions": [
+        "load",
+        "restore",
+        "stage"
+      ],
+      "new_functions": [],
+      "preserved_functions": [
+        "admitted_route",
+        "committed_json",
+        "digest",
+        "embed",
+        "owned",
+        "packet_members",
+        "prepare",
+        "record",
+        "require",
+        "sdk_api",
+        "select",
+        "verify",
+        "verify_rehydrated_context"
+      ]
+    }
+  },
+  "unchanged_inputs": {
+    "Scripts/CI/original_editor_local_admission.py": {
+      "sha256": "525a593692a16fe8c58b85220d1ca2a05811092ca8214d04f9c7bdd13e6920be",
+      "working_file_present": true
+    },
+    "Scripts/CI/original_editor_production_admission.py": {
+      "sha256": "8daaefe83af0591a9ca08925d6d52fd470d5bdc653dcca192020c9cae5436ffa",
+      "working_file_present": true
+    },
+    "Scripts/CI/restore-original-editor-distribution.py": {
+      "sha256": "5c20c9f7f44dadd7ea1f19abb53bad21de563c10d4443e55730ba4f293a1cd90",
+      "working_file_present": true
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "sha256": "2055d7087b8b46aa9203d3e1539948fb3e9e22099bba1c3da09841401b65b903",
+      "working_file_present": true
+    },
+    "Scripts/CI/original_editor_mac_projection.py": {
+      "sha256": "0e6080141d07fa91ba5f2b014443c6bd865971ec778ff0dd46c2fa11fc40978c",
+      "working_file_present": true
+    },
+    "Scripts/CI/original_editor_device_signature.py": {
+      "sha256": "20b271e820ee0d0c7652b776756cc814201929636d3bcbd644703b7f5ed9b831",
+      "working_file_present": true
+    },
+    "Scripts/CI/original-editor-files-miniapps-public-contract.json": {
+      "sha256": "6ba6e80fad98cbcf967df2866134369df3310b0b231dd462cb0a4c2e71f44141",
+      "working_file_present": true
+    },
+    "Scripts/CI/runtime27-original-editor.inputs.json": {
+      "sha256": "2940ae140f7c4b1521d454d3e9b246f85c75b473c806d8ea68190b793601a731",
+      "working_file_present": true
+    },
+    "Scripts/CI/runtime27-original-editor-routes.inputs.json": {
+      "sha256": "d158eb9e35a5f54ea19950eb1cbcf15af1b4fca723ae6d987e047e68f5030db5",
+      "working_file_present": true
+    },
+    "Scripts/CI/otzaria-miniapps-native.inputs.json": {
+      "sha256": "11da7f7f32b99fbcbd1c423925d6b4fc7cb6997c3d0125585dd664fd631c3292",
+      "working_file_present": false
+    },
+    "Scripts/CI/original-editor-miniapps-debug-collections13-86a6dde3.inputs.json": {
+      "sha256": "1908fe6eaa9572857ea23f0d5cf7f5dc7ffd3cc636cfb6779cdcb00fe3281a79",
+      "working_file_present": true
+    }
+  },
+  "application_and_original_ui_test_delta": [],
+  "native_acceptance_granted": false
+}
