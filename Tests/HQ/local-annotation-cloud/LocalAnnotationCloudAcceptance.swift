@@ -113,9 +113,12 @@ final class CloudDouble: Sendable {
             if captured.0 { try await self.debounceGate.pause() }
             if captured.1 { var other = annotation; other.note = "changed by explicit double"; return other }
             return annotation
-        }, upload: { annotation in
+        }, uploadDestination: { identity in
+            try AnnotationExchangeDestination(destination: "cloudkit",
+                account: identity.receiptScope(digest: AnnotationExchangePlatformDigest()), space: "fixture-original-zone")
+        }, upload: { packet, _ in
             let captured = self.state.withLock { value in
-                value.observations.uploaded.append(annotation)
+                value.observations.uploaded.append(packet.annotation)
                 return (value.pauseUpload, value.remoteFailure)
             }
             if captured.0 {

@@ -1,0 +1,1497 @@
+{
+  "status": "PASS_APPLE_ADAPTERS_CORE39_COLD2_CLOUD48_REPLAY16_OBJECT10_TRANSPORT14",
+  "scope": "APPLE_CLOUDKIT_OBJECTS_AND_EXACT_REPLAY_CLOUD_OWNERSHIP_COMPONENTS",
+  "started": "2026-11-29T14:16:49.294779+00:00",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "native_execution": false,
+  "provider_session_execution": false,
+  "cloudkit_service_execution": false,
+  "app_relaunch_execution": false,
+  "commands": [
+    {
+      "name": "composed-ios-syntax",
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-swift-version",
+        "6",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/Features/Annotations/Database/AnnotationRepository.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/Features/Annotations/Database/AnnotationStore.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/Core/Database/CloudKitSyncManager.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/Core/CloudKit/CloudKitCoreManager.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/Core/Configuration/NetworkMonitor.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/UI/iOS/MaktabahApp.swift",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/source/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ],
+      "exit": 0,
+      "seconds": 1.0192952499999706
+    },
+    {
+      "name": "apple-component-compile",
+      "command": [
+        "xcrun",
+        "swift",
+        "build",
+        "--package-path",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/package",
+        "--scratch-path",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build",
+        "--jobs",
+        "2",
+        "-Xswiftc",
+        "-gnone",
+        "-Xswiftc",
+        "-module-cache-path",
+        "-Xswiftc",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/module-cache"
+      ],
+      "exit": 0,
+      "seconds": 102.11959316600002
+    },
+    {
+      "name": "CloudOwnership-cases",
+      "command": [
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build/out/Products/Debug/CloudOwnership",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/CloudOwnership-fixtures"
+      ],
+      "exit": 0,
+      "seconds": 6.227616791000003
+    },
+    {
+      "name": "CloudKitObjects-cases",
+      "command": [
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build/out/Products/Debug/CloudKitObjects",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/CloudKitObjects-fixtures"
+      ],
+      "exit": 0,
+      "seconds": 1.1710788330000241
+    },
+    {
+      "name": "CloudKitTransport-cases",
+      "command": [
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build/out/Products/Debug/CloudKitTransport",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/CloudKitTransport-fixtures"
+      ],
+      "exit": 0,
+      "seconds": 1.144818750000013
+    },
+    {
+      "name": "CoreEnvelope-cases",
+      "command": [
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build/out/Products/Debug/CoreEnvelope",
+        "cases",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/CoreEnvelope-fixtures"
+      ],
+      "exit": 0,
+      "seconds": 2.4202272910000033
+    },
+    {
+      "name": "cold-write",
+      "command": [
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build/out/Products/Debug/CoreEnvelope",
+        "cold-write",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/CoreEnvelope-cold"
+      ],
+      "exit": 0,
+      "seconds": 1.1709785830000214
+    },
+    {
+      "name": "cold-read",
+      "command": [
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/build/out/Products/Debug/CoreEnvelope",
+        "cold-read",
+        "/Users/runner/work/Maktabah/Maktabah/build/annotation-cloud/evidence/CoreEnvelope-cold"
+      ],
+      "exit": 0,
+      "seconds": 1.267816417000006
+    }
+  ],
+  "stages": {
+    "composed_ios_syntax": {
+      "status": "PASS",
+      "files": 23,
+      "typecheck": false
+    },
+    "original_target_membership": "REUSED_PASS",
+    "actual_localization_compiler": "REUSED_PASS",
+    "actual_ios_conflict_ui_typecheck": "REUSED_PASS",
+    "ReplayCoordinator": "REUSED_PASS",
+    "actual_apple_cloudkit_adapter_compile": "PASS",
+    "CloudOwnership": "PASS",
+    "CloudKitObjects": "PASS",
+    "CloudKitTransport": "PASS",
+    "CoreEnvelope": "PASS",
+    "original_sqlite_cold2": "PASS"
+  },
+  "errors": [],
+  "cases": {
+    "ReplayCoordinator": [
+      {
+        "name": "fresh_process_without_onready_authority_does_not_read_or_dispatch",
+        "status": "PASS"
+      },
+      {
+        "name": "genuine_selected_session_survives_picker_disappearance",
+        "status": "PASS"
+      },
+      {
+        "name": "unfinished_authentication_closes_when_picker_disappears",
+        "status": "PASS"
+      },
+      {
+        "name": "account_space_review_and_original_pending_eligibility_remain_required",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrent_triggers_coalesce_and_rescan_without_overlapping_operations",
+        "status": "PASS"
+      },
+      {
+        "name": "publication_during_final_scan_requests_another_fresh_scan",
+        "status": "PASS"
+      },
+      {
+        "name": "foreground_transition_resumes_the_same_retained_authority",
+        "status": "PASS"
+      },
+      {
+        "name": "original_network_notification_resumes_offline_pending_work",
+        "status": "PASS"
+      },
+      {
+        "name": "original_notbefore_reschedules_without_early_dispatch",
+        "status": "PASS"
+      },
+      {
+        "name": "closing_cancels_scheduled_wake_and_late_resume",
+        "status": "PASS"
+      },
+      {
+        "name": "incompatible_editor_joins_startup_operation_and_durable_drain_before_sdk_stop",
+        "status": "PASS"
+      },
+      {
+        "name": "failed_original_stop_retains_authority_until_explicit_retry",
+        "status": "PASS"
+      },
+      {
+        "name": "cancelled_editor_waiter_does_not_cancel_owned_close_drain",
+        "status": "PASS"
+      },
+      {
+        "name": "invalidated_real_session_is_closed_without_reconstructing_authority",
+        "status": "PASS"
+      },
+      {
+        "name": "unadmitted_attempt_does_not_wait_for_a_callback_that_will_never_exist",
+        "status": "PASS"
+      },
+      {
+        "name": "failed_admitted_durable_write_retains_account_and_blocks_automatic_redispatch",
+        "status": "PASS"
+      }
+    ],
+    "CloudOwnership": [
+      {
+        "name": "disabled_original_client_has_no_container_or_transport",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_client_saves_locally_and_retains_original_pending",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_precommit_identity_never_adopts_later_account",
+        "status": "PASS"
+      },
+      {
+        "name": "failed_precommit_identity_never_retries_after_commit",
+        "status": "PASS"
+      },
+      {
+        "name": "account_notification_during_preparation_rejects_old_lookup_result",
+        "status": "PASS"
+      },
+      {
+        "name": "source_write_during_preparation_refuses_before_local_commit",
+        "status": "PASS"
+      },
+      {
+        "name": "owner_retirement_during_preparation_is_one_way",
+        "status": "PASS"
+      },
+      {
+        "name": "exact_success_acknowledges_once_without_legacy_upload_or_metadata_loss",
+        "status": "PASS"
+      },
+      {
+        "name": "original_annotation_cloud_record_mapping_preserves_uuid_zone_and_plain_note",
+        "status": "PASS"
+      },
+      {
+        "name": "original_two_second_debouncer_delivers_one_retained_instance",
+        "status": "PASS"
+      },
+      {
+        "name": "retirement_during_debounce_prevents_upload",
+        "status": "PASS"
+      },
+      {
+        "name": "profile_disconnect_reopen_during_debounce_never_revives_connection",
+        "status": "PASS"
+      },
+      {
+        "name": "account_aba_during_debounce_keeps_old_epoch_retired",
+        "status": "PASS"
+      },
+      {
+        "name": "permission_loss_during_debounce_prevents_upload",
+        "status": "PASS"
+      },
+      {
+        "name": "debounced_different_record_never_reaches_transport",
+        "status": "PASS"
+      },
+      {
+        "name": "admitted_remote_success_after_editor_retirement_is_retained_without_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "admitted_remote_success_after_profile_aba_cannot_ack_captured_db",
+        "status": "PASS"
+      },
+      {
+        "name": "admitted_remote_success_after_account_aba_cannot_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "admitted_remote_success_after_permission_loss_cannot_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "new_same_uuid_revision_during_upload_preserves_newer_pending",
+        "status": "PASS"
+      },
+      {
+        "name": "same_connection_same_second_replacement_refuses_old_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign_original_pending_replacement_refuses_old_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign_pending_aba_with_identical_values_refuses_old_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "unrelated_same_connection_write_conservatively_defers_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "original_tag_write_during_upload_defers_ack_and_keeps_tags",
+        "status": "PASS"
+      },
+      {
+        "name": "remote_error_preserves_actual_error_and_original_pending_without_retry",
+        "status": "PASS"
+      },
+      {
+        "name": "remote_error_after_retirement_preserves_error_and_refuses_delivery",
+        "status": "PASS"
+      },
+      {
+        "name": "no_precommit_worker_request_never_adopts_later_destination",
+        "status": "PASS"
+      },
+      {
+        "name": "changed_worker_after_ack_keeps_actual_ack_but_refuses_new_destination",
+        "status": "PASS"
+      },
+      {
+        "name": "permission_loss_after_ack_defers_worker_without_rollback_claim",
+        "status": "PASS"
+      },
+      {
+        "name": "account_notification_after_ack_defers_worker_without_rollback_claim",
+        "status": "PASS"
+      },
+      {
+        "name": "editor_retirement_after_ack_defers_worker_without_rollback_claim",
+        "status": "PASS"
+      },
+      {
+        "name": "worker_uses_exact_captured_request_and_retains_actual_outcome",
+        "status": "PASS"
+      },
+      {
+        "name": "worker_failure_does_not_rewrite_remote_success_or_committed_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "retirement_after_worker_admission_retains_actual_worker_effect",
+        "status": "PASS"
+      },
+      {
+        "name": "prepared_operation_is_consumed_once_with_no_duplicate_commit_or_upload",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign_session_cannot_consume_preparation_or_steal_original_owner",
+        "status": "PASS"
+      },
+      {
+        "name": "retired_before_owned_save_does_not_commit_local_or_remote",
+        "status": "PASS"
+      },
+      {
+        "name": "durable_replay_retains_receipt_without_new_publication_witness",
+        "status": "PASS"
+      },
+      {
+        "name": "outer_transaction_cannot_masquerade_as_owned_durable_commit",
+        "status": "PASS"
+      },
+      {
+        "name": "aliased_account_lifetime_refused_without_recursive_lock_or_delete",
+        "status": "PASS"
+      },
+      {
+        "name": "account_retired_at_locked_entry_preserves_account_changed_category",
+        "status": "PASS"
+      },
+      {
+        "name": "new_pending_after_ack_prevents_late_worker_and_delivery",
+        "status": "PASS"
+      },
+      {
+        "name": "later_original_delete_is_never_erased_by_successful_old_upload",
+        "status": "PASS"
+      },
+      {
+        "name": "ambiguous_case_variant_pending_is_not_deleted_by_first_match",
+        "status": "PASS"
+      },
+      {
+        "name": "account_observation_is_synchronous_one_way_and_owner_scoped",
+        "status": "PASS"
+      },
+      {
+        "name": "source_change_during_post_upload_account_lookup_refuses_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "busy_preparation_rejects_second_operation_without_shared_state_change",
+        "status": "PASS"
+      }
+    ],
+    "CloudKitObjects": [
+      {
+        "name": "actual_ckrecord_ckasset_roundtrip_preserves_full_envelope_and_original_fields",
+        "status": "PASS"
+      },
+      {
+        "name": "legacy_plain_record_retains_original_mapping_without_rich_fields",
+        "status": "PASS"
+      },
+      {
+        "name": "operation_owned_private_asset_survives_preparation_and_is_released_with_owner",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_asset_or_metadata_half_is_rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign_zone_cannot_enter_the_captured_original_zone",
+        "status": "PASS"
+      },
+      {
+        "name": "changed_actual_asset_bytes_are_rejected_by_the_envelope_digest",
+        "status": "PASS"
+      },
+      {
+        "name": "symlink_asset_is_rejected_before_import",
+        "status": "PASS"
+      },
+      {
+        "name": "oversized_asset_is_rejected_before_reading_full_bytes",
+        "status": "PASS"
+      },
+      {
+        "name": "duplicate_original_record_in_one_asset_batch_is_rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "outgoing_envelope_cannot_be_paired_with_a_different_plain_note",
+        "status": "PASS"
+      }
+    ],
+    "CloudKitTransport": [
+      {
+        "name": "new_remote_record_uses_conditional_policy_and_preserves_pending_until_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "existing_current_record_keeps_actual_object_and_unrelated_fields",
+        "status": "PASS"
+      },
+      {
+        "name": "source_write_during_fetch_refuses_save_and_keeps_pending",
+        "status": "PASS"
+      },
+      {
+        "name": "account_retirement_during_fetch_refuses_save",
+        "status": "PASS"
+      },
+      {
+        "name": "retired_original_connection_refuses_before_fetch",
+        "status": "PASS"
+      },
+      {
+        "name": "different_zone_destination_refuses_before_fetch",
+        "status": "PASS"
+      },
+      {
+        "name": "incomplete_fetch_result_cannot_be_reinterpreted_as_missing",
+        "status": "PASS"
+      },
+      {
+        "name": "network_error_cannot_be_reinterpreted_as_missing",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign_record_returned_under_requested_key_refuses_save",
+        "status": "PASS"
+      },
+      {
+        "name": "unknown_rich_head_retains_complete_conflict_and_pending_without_save",
+        "status": "PASS"
+      },
+      {
+        "name": "server_change_after_fetch_retains_conflict_and_never_retries",
+        "status": "PASS"
+      },
+      {
+        "name": "partial_server_conflict_preserves_actual_failed_result_and_full_pending",
+        "status": "PASS"
+      },
+      {
+        "name": "known_uploaded_record_disappearing_requires_explicit_review",
+        "status": "PASS"
+      },
+      {
+        "name": "duplicate_outgoing_identity_is_refused_before_network",
+        "status": "PASS"
+      }
+    ],
+    "CoreEnvelope": [
+      {
+        "name": "rich_import_preserves_body_unknown_keys_and_rebinds_original_row",
+        "status": "PASS"
+      },
+      {
+        "name": "repeated_rich_import_is_idempotent",
+        "status": "PASS"
+      },
+      {
+        "name": "two_device_projection_reupload_preserves_immutable_ids_without_echo_conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "pending_local_edit_retains_exact_remote_payload_as_conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "unsupported_remote_version_stays_exact_and_inert",
+        "status": "PASS"
+      },
+      {
+        "name": "metadata_and_payload_tampering_refused_before_import",
+        "status": "PASS"
+      },
+      {
+        "name": "plain_record_envelope_mismatch_is_retained_conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "legacy_plain_save_and_remote_delete_cannot_flatten_rich_note",
+        "status": "PASS"
+      },
+      {
+        "name": "captured_upload_contains_full_current_envelope",
+        "status": "PASS"
+      },
+      {
+        "name": "tag_fingerprint_ignores_only_order_preserving_duplicates_and_utf8",
+        "status": "PASS"
+      },
+      {
+        "name": "original_tag_update_rebinds_body_without_changing_immutable_version",
+        "status": "PASS"
+      },
+      {
+        "name": "metadata_rebinding_refuses_a_changed_note_and_rolls_back_tag_transaction",
+        "status": "PASS"
+      },
+      {
+        "name": "metadata_rebinding_refuses_a_changed_original_locator",
+        "status": "PASS"
+      },
+      {
+        "name": "metadata_rebinding_proves_full_long_note_without_preview_truncation",
+        "status": "PASS"
+      },
+      {
+        "name": "equal_pending_replacement_cannot_acknowledge_new_work",
+        "status": "PASS"
+      },
+      {
+        "name": "retired_account_and_profile_cannot_ack_or_import",
+        "status": "PASS"
+      },
+      {
+        "name": "plain_source_change_cannot_upload_stale_rich_body",
+        "status": "PASS"
+      },
+      {
+        "name": "external_database_write_invalidates_pending_ack",
+        "status": "PASS"
+      },
+      {
+        "name": "closed_note_inventory_retains_backoff_and_uncertainty",
+        "status": "PASS"
+      },
+      {
+        "name": "revoked_consent_removed_from_replay_without_erasing_history",
+        "status": "PASS"
+      },
+      {
+        "name": "inventory_bound_refuses_incomplete_catalog",
+        "status": "PASS"
+      },
+      {
+        "name": "receipt_schema_shadow_rejected_without_note_change",
+        "status": "PASS"
+      },
+      {
+        "name": "portable_original_record_witness_decodes_without_local_row_identity",
+        "status": "PASS"
+      },
+      {
+        "name": "acked_local_rich_head_is_not_replaced_by_newer_remote_timestamp",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit_keep_local_authorizes_only_the_exact_displayed_server_version",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit_accept_incoming_preserves_both_immutable_versions_and_raw_inbox",
+        "status": "PASS"
+      },
+      {
+        "name": "stale_review_cannot_adopt_equal_pending_replacement_or_foreign_account",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit_rich_review_cannot_discard_pending_or_uncertain_native_delivery",
+        "status": "PASS"
+      },
+      {
+        "name": "known_remote_deletion_requires_explicit_current_local_review",
+        "status": "PASS"
+      },
+      {
+        "name": "known_immutable_ancestor_requires_exact_retained_original_plain_witness",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit_deletion_retains_rich_history_unlinks_native_copy_and_emits_no_echo",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit_plain_legacy_deletion_preserves_full_receipt_and_original_identity",
+        "status": "PASS"
+      },
+      {
+        "name": "deletion_refuses_uncertain_native_work_even_after_explicit_unlink",
+        "status": "PASS"
+      },
+      {
+        "name": "legacy_keep_local_reopen_binds_real_source_and_refuses_recreated_row",
+        "status": "PASS"
+      },
+      {
+        "name": "same_mutation_inbound_echo_requires_exact_current_plain_and_source",
+        "status": "PASS"
+      },
+      {
+        "name": "retained_origin_inbound_echo_requires_exact_accepted_remote_plain_witness",
+        "status": "PASS"
+      },
+      {
+        "name": "unknown_remote_rich_format_remains_saved_but_cannot_be_accepted",
+        "status": "PASS"
+      },
+      {
+        "name": "selected_note_row_id_reuse_cannot_adopt_another_original_record_conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "account_retirement_and_profile_retirement_refuse_displayed_conflict_resolution",
+        "status": "PASS"
+      }
+    ]
+  },
+  "inputs": {
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "sha256": "a87b523840725bf02f7c77ed4f018ce168239af09ff3efcddf2a63e2220ef760",
+      "bytes": 663276
+    },
+    "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": {
+      "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "bytes": 854
+    },
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift": {
+      "sha256": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270",
+      "bytes": 15697
+    },
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": {
+      "sha256": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0",
+      "bytes": 109246
+    },
+    "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift": {
+      "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "bytes": 10075
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift": {
+      "sha256": "63d0d4ed704bee8d66b38afa154b6965c8f7b0d2eea2aa3f40d218c2528a287a",
+      "bytes": 14350
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift": {
+      "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "bytes": 16615
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": {
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "bytes": 26893
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": {
+      "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "bytes": 70817
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift": {
+      "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "bytes": 3520
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift": {
+      "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "bytes": 17494
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+      "sha256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "bytes": 9699
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift": {
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "bytes": 94272
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift": {
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "bytes": 25291
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift": {
+      "sha256": "1f785bfb5137cd40b74cc178d15e7de5211d95a2ca216e889a50eaa83179e63f",
+      "bytes": 27911
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift": {
+      "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0",
+      "bytes": 21971
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba",
+      "bytes": 52774
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+      "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e",
+      "bytes": 45438
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift": {
+      "sha256": "13d158f6377516468f6bf7ee57f3644507ce8a82e5d590f0538b4dc345b36f57",
+      "bytes": 19721
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift": {
+      "sha256": "dec8c91e4f0d94aa996d2d138af7fdde00a05756349f8c6016c39e82dc5683ea",
+      "bytes": 2154
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift": {
+      "sha256": "5df38e8312470e397f3bad3bae5def6ed8db84eee01827360a02125584d0ba92",
+      "bytes": 9615
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+      "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82",
+      "bytes": 31156
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings": {
+      "sha256": "58529960a12deae53f8f47b46d2c800706b4bbab8efc9f301e82d08e0fc87c50",
+      "bytes": 86205
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift": {
+      "sha256": "53ef35c683f1790d2cc0d9d5acab825fd5c70d947793f345e1d0ebac5316cd75",
+      "bytes": 21336
+    },
+    "Source/Core/CloudKit/AnnotationSyncHandler.swift": {
+      "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "bytes": 3504
+    },
+    "Source/Core/CloudKit/CloudKitCoreManager.swift": {
+      "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "bytes": 14982
+    },
+    "Source/Core/CloudKit/CloudKitSyncable.swift": {
+      "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "bytes": 1329
+    },
+    "Source/Core/CloudKit/CloudKitUploadDebouncer.swift": {
+      "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "bytes": 1979
+    },
+    "Source/Core/CloudKit/SyncPendingStore.swift": {
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "bytes": 3534
+    },
+    "Source/Core/Configuration/NetworkMonitor.swift": {
+      "sha256": "7ce4955bcec42281528c1f1038bb43f44bbc0351a48c3ca6dc986ab40fdf945f",
+      "bytes": 2582
+    },
+    "Source/Core/Database/CloudKitSyncManager.swift": {
+      "sha256": "55bfad0452d8c7a8b86cbb76abb46694790090802cf04a001a830281c5d891b1",
+      "bytes": 42246
+    },
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "sha256": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "bytes": 28139
+    },
+    "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+      "sha256": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2",
+      "bytes": 46867
+    },
+    "Source/Features/Annotations/Database/AnnotationStore.swift": {
+      "sha256": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea",
+      "bytes": 15464
+    },
+    "Source/Features/Annotations/Models/Annotation.swift": {
+      "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d",
+      "bytes": 6351
+    },
+    "Source/Features/Annotations/Models/AnnotationChangeTypes.swift": {
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "bytes": 1589
+    },
+    "Source/Features/Annotations/Models/AnnotationEvent.swift": {
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "bytes": 317
+    },
+    "Source/Features/Annotations/Models/AnnotationNode.swift": {
+      "sha256": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+      "bytes": 4413
+    },
+    "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift": {
+      "sha256": "a66a98a65601cbc779d9dbfd42887c0e2adf3457bdfdcd4cc4c3bf6c5dd2f528",
+      "bytes": 28458
+    },
+    "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": {
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "bytes": 9314
+    },
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": {
+      "sha256": "2df9c81e6058235ff8d8c4b41bf9424905fb45e13c4e18d877d0c8ac02fbd144",
+      "bytes": 45688
+    },
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": {
+      "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9",
+      "bytes": 28870
+    },
+    "Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift": {
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312",
+      "bytes": 12257
+    },
+    "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift": {
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43",
+      "bytes": 4779
+    },
+    "Source/Otzaria/Actions/Package.swift": {
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "bytes": 446
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": {
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "bytes": 1618
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": {
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "bytes": 1747
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": {
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "bytes": 4725
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": {
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+      "bytes": 12045
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": {
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "bytes": 9437
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": {
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "bytes": 3725
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "bytes": 2619
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": {
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "bytes": 1275
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "bytes": 5097
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": {
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "bytes": 7473
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": {
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+      "bytes": 1862
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "bytes": 8009
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "bytes": 5919
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": {
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "bytes": 4589
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": {
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "bytes": 2353
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": {
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "bytes": 10506
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": {
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "bytes": 5278
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": {
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "bytes": 9216
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": {
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "bytes": 3154
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+      "sha256": "65285328fcb28406f6211c593a83a9dcb88493c6aa3f68ee16f4d20697592507",
+      "bytes": 71880
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": {
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "bytes": 14414
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": {
+      "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+      "bytes": 1673
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": {
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "bytes": 4844
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": {
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "bytes": 7952
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": {
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "bytes": 12181
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": {
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "bytes": 1327
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": {
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "bytes": 8189
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": {
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "bytes": 5039
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": {
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+      "bytes": 2110
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": {
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "bytes": 2922
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": {
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "bytes": 28048
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": {
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "bytes": 43332
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": {
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "bytes": 1510
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": {
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "bytes": 3669
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": {
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "bytes": 95749
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": {
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "bytes": 36033
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": {
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "bytes": 10140
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift": {
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2",
+      "bytes": 15913
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift": {
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df",
+      "bytes": 1000
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift": {
+      "sha256": "6652f126c99367dd477c2d86d1e0d8d64368d343c32a42daa54a44c0822c0f6e",
+      "bytes": 9807
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift": {
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f",
+      "bytes": 2434
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift": {
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22",
+      "bytes": 19796
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift": {
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84",
+      "bytes": 19429
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift": {
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a",
+      "bytes": 16954
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift": {
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47",
+      "bytes": 3353
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift": {
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b",
+      "bytes": 3147
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift": {
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852",
+      "bytes": 15263
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift": {
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608",
+      "bytes": 18193
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift": {
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d",
+      "bytes": 3069
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift": {
+      "sha256": "f1dd79dfea5b2cddc92c8f0bff603d8cf522b4516e3418e773f69ac4453e9663",
+      "bytes": 4582
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift": {
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07",
+      "bytes": 3964
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift": {
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2",
+      "bytes": 3372
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift": {
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943",
+      "bytes": 30792
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift": {
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c",
+      "bytes": 4274
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift": {
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa",
+      "bytes": 4609
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift": {
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c",
+      "bytes": 7735
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift": {
+      "sha256": "3d6b0bfd026fe77110476df60096ef8a98970757b7a68efff26e20b3bf4d4114",
+      "bytes": 28159
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift": {
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254",
+      "bytes": 5342
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift": {
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a",
+      "bytes": 21162
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift": {
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9",
+      "bytes": 14564
+    },
+    "Source/UI/iOS/MaktabahApp.swift": {
+      "sha256": "4a5fc20b0f4529c04ef5290564a7d9d12c2a53be9ec43008ff0da8f223cd4a65",
+      "bytes": 14743
+    },
+    "Tests/HQ/annotation-cloud-envelope/Acceptance.swift": {
+      "sha256": "b00a365c9628d5c7434850eefa9dd92d3223e1979358b4b87b09c9086f955039",
+      "bytes": 60219
+    },
+    "Tests/HQ/annotation-cloud-envelope/CloudKitObjectAcceptance.swift": {
+      "sha256": "4c6453c23ebdcf791d359bab7e2956a05bd8f1b52a85d82cc49e0ba2329b7d9b",
+      "bytes": 7936
+    },
+    "Tests/HQ/annotation-cloud-envelope/CloudKitTransportAcceptance.swift": {
+      "sha256": "c53a76379da17f388728377e64d01f343456ed9e775c320a231bb1565e639cc7",
+      "bytes": 19699
+    },
+    "Tests/HQ/annotation-cloud-envelope/ComponentBoundary.swift": {
+      "sha256": "cb017d6928d9e687868c5d739b4fdef881d317879681669b0422e2ff5fda4794",
+      "bytes": 2262
+    },
+    "Tests/HQ/annotation-cloud-envelope/receipts/adapters-1-methods.json": {
+      "sha256": "6b62e13c871d6d44a52d226c6bf85fb2068c34e77b47c4748d8563cc9ce0e250",
+      "bytes": 3355
+    },
+    "Tests/HQ/annotation-cloud-envelope/receipts/adapters-1-result.json": {
+      "sha256": "b694497348201bdf0aacfa3174a7c3f7850a152cd92fc6a09e2953e81265ef84",
+      "bytes": 51752
+    },
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Acceptance.swift": {
+      "sha256": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d",
+      "bytes": 18285
+    },
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Boundary.swift.in": {
+      "sha256": "7cb33e8825b804b6f54d23ea841ad7fcd1a46a4d62f1624032d3da69b7e27c41",
+      "bytes": 8057
+    },
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/generate.py": {
+      "sha256": "07952a4636afbc4443fdee752a531045a51f67f40d32651c2d20bd871d8b136f",
+      "bytes": 5097
+    },
+    "Tests/HQ/annotation-cloud-envelope/run-apple-adapters.py": {
+      "sha256": "f148bc7b37e35be152032695eeff74b113674f40ba87ff54fdd188d19fe05590",
+      "bytes": 24028
+    },
+    "Tests/HQ/annotation-cloud-envelope/run.py": {
+      "sha256": "b01702ea4cab89db1cddb919fcf5f6f2cb00eb1d3340d4f2c644d059a819c3f9",
+      "bytes": 8141
+    },
+    "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudAcceptance.swift": {
+      "sha256": "baf7773b0a0fc4d432c3b1c451d161d3021cc6d415add1462f76e6ab441b549a",
+      "bytes": 44532
+    },
+    "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudBoundary.swift": {
+      "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "bytes": 599
+    },
+    "Tests/HQ/local-annotation-editor/LocalAnnotationEditorAcceptance.swift": {
+      "sha256": "27724d0a0ff9d99caed8423f5d6e219326b51897ec98b91241872f9a3570e83f",
+      "bytes": 44659
+    },
+    "Tests/HQ/local-annotation-editor/LocalAnnotationEditorBoundary.swift": {
+      "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "bytes": 3758
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "bytes": 443
+    },
+    "tools/hq-local-annotation-cloud-acceptance.py": {
+      "sha256": "ea1b95796d4c22701aa6f20307502acb9d74f874844a0974160ea91922cbb178",
+      "bytes": 15055
+    },
+    "tools/hq-local-annotation-editor-acceptance.py": {
+      "sha256": "835f30c135f89fcd4b0387fc6c9cd8d0994652c6d467dac1f43c1ed9c43bd21e",
+      "bytes": 17735
+    }
+  },
+  "toolchain": {
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "swiftc": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "swiftc_sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "ios_sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+    "ios_sdk_version": "27.2"
+  },
+  "reused_evidence": {
+    "run_id": 46270616041,
+    "source": "56e21b0d006bffd1e75e1e624f4356823e80d2d9",
+    "result_sha256": "b694497348201bdf0aacfa3174a7c3f7850a152cd92fc6a09e2953e81265ef84",
+    "methods_sha256": "6b62e13c871d6d44a52d226c6bf85fb2068c34e77b47c4748d8563cc9ce0e250",
+    "artifact_id": 15314186345,
+    "artifact_zip_sha256": "3fcccb807539aeaadf53686d0a77746f4b95342e6f5467b22c9fc97c87286beb",
+    "same_actual_apple_toolchain": true,
+    "stage_bindings": {
+      "original_target_membership": {
+        "Maktabah.xcodeproj/project.pbxproj": {
+          "sha256": "a87b523840725bf02f7c77ed4f018ce168239af09ff3efcddf2a63e2220ef760",
+          "bytes": 663276
+        }
+      },
+      "actual_localization_compiler": {
+        "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings": {
+          "sha256": "58529960a12deae53f8f47b46d2c800706b4bbab8efc9f301e82d08e0fc87c50",
+          "bytes": 86205
+        }
+      },
+      "actual_ios_conflict_ui_typecheck": {
+        "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift": {
+          "sha256": "63d0d4ed704bee8d66b38afa154b6965c8f7b0d2eea2aa3f40d218c2528a287a",
+          "bytes": 14350
+        }
+      },
+      "ReplayCoordinator": {
+        "exact_whole_compiled_files": {
+          "Acceptance.swift": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d",
+          "Boundary.swift": "f7545355ef634922e9d7a9311345f2506009947a577ae2f28d72162b2e039d1b"
+        },
+        "exact_production_methods": {
+          "replay": {
+            "private func selected(": "9996f878779652086140e0405255da8b72af3825e994137aa7c4a673bc38ae9f",
+            "func setForeground(": "fa3c8940aac059f3910b6d28a832eed96772caa4d736c3608cac06684f6ebde8",
+            "func resume()": "8ac878a3861d05e993fccc548ba5a9c14f6a3df35a1c301c8acc2761bb73fd9b",
+            "private func scheduleBackoff(": "81b7cf5d07031dab794ecf5f877541ed4c056e48d9a0a5a256663a7a21072ff2",
+            "func pickerDisappeared()": "c11603247bf61f51fcc368dd8e255a61612b8b1188804ea5b628f5e6bcabeff1",
+            "func closeAndWait()": "d379f39a279e9e41e6760d0cb2d5dd1d4a8ffbd328c400df7ba91f2e8a9a737f",
+            "private func retireNote()": "cb9c001fe949be01c00fa8e3d96cab61c30df3fdc6b664b1142203bb40f657b1",
+            "func close(": "b2cb17da7891cafa7c6edd2b8e5dc9575e3fda7915e30195a521daf191b4c194"
+          },
+          "coordinator": {
+            "private init()": "23843a2e7fbcc1d257df502c777406e1c8260f3ded8b7dc2c601e6709978b504",
+            "func refresh(": "d4545ab2b49d8094f03eee6f1f12fffd987b406f3be56e9fb4e60e5afeb7029e",
+            "func prepareForOriginalEditor()": "601ecaf0324a7eb3730bb7663b2175b8bf62709409e55df2123ee332bd7b2d5b"
+          },
+          "history": {
+            "func durableOutcome()": "d71719cf66a7ac8920ccc0b813e15418af2efca7f86bdde7ceac32dddd0e4261",
+            "func recordedOutcomeIfDrained()": "6fe28800afecbb30ca2835578fd25322ad4578fd7d8fd876ce177f0d99a2736d"
+          },
+          "attempt": {
+            "func drainAdmittedOutcome()": "043dabe924e6708763ee4f6d720e2d210ba562853e8240ec2415c185d9e10ac4"
+          }
+        },
+        "original_inventory_execution": false
+      }
+    }
+  },
+  "pbx_membership": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift": {
+      "file_ref": "583FE7ADA2F2B724DF42432B",
+      "targets": [
+        "4B3202272EDAFE85003B95D1",
+        "4B7C90A02F83494200454BE1",
+        "F30576DD2FA46222005732C6"
+      ]
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": {
+      "file_ref": "2A8E266DE321635A9E70C0E8",
+      "targets": [
+        "4B3202272EDAFE85003B95D1",
+        "4B7C90A02F83494200454BE1",
+        "F30576DD2FA46222005732C6"
+      ]
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": {
+      "file_ref": "AC4BCD3CF8E2EC2D4E36BA6B",
+      "targets": [
+        "4B3202272EDAFE85003B95D1",
+        "4B7C90A02F83494200454BE1",
+        "F30576DD2FA46222005732C6"
+      ]
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift": {
+      "file_ref": "10444D99D5B74A4DDFEC0ECC",
+      "targets": [
+        "4B3202272EDAFE85003B95D1",
+        "4B7C90A02F83494200454BE1",
+        "F30576DD2FA46222005732C6"
+      ]
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift": {
+      "file_ref": "8B6F1E1128D7DC65E0935ADF",
+      "targets": [
+        "F30576DD2FA46222005732C6"
+      ]
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift": {
+      "file_ref": "9BFDD020A9357A4615F1C8F9",
+      "targets": [
+        "F30576DD2FA46222005732C6"
+      ]
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift": {
+      "file_ref": "D49C8CBCEF8E8F2B544773D8",
+      "targets": [
+        "F30576DD2FA46222005732C6"
+      ]
+    }
+  },
+  "extraction": {
+    "scope": "EXACT_PRODUCTION_REPLAY_METHODS_EXPLICIT_SDK_DATABASE_BOUNDARIES",
+    "native_execution": false,
+    "provider_execution": false,
+    "sqlite_inventory_execution": false,
+    "cloudkit_service_execution": false,
+    "source_inputs": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift": "13d158f6377516468f6bf7ee57f3644507ce8a82e5d590f0538b4dc345b36f57",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift": "dec8c91e4f0d94aa996d2d138af7fdde00a05756349f8c6016c39e82dc5683ea",
+      "Tests/HQ/annotation-cloud-envelope/replay-coordinator/generate.py": "07952a4636afbc4443fdee752a531045a51f67f40d32651c2d20bd871d8b136f",
+      "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Boundary.swift.in": "7cb33e8825b804b6f54d23ea841ad7fcd1a46a4d62f1624032d3da69b7e27c41",
+      "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Acceptance.swift": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d"
+    },
+    "methods": {
+      "replay": {
+        "private func selected(": "9996f878779652086140e0405255da8b72af3825e994137aa7c4a673bc38ae9f",
+        "func setForeground(": "fa3c8940aac059f3910b6d28a832eed96772caa4d736c3608cac06684f6ebde8",
+        "func resume()": "8ac878a3861d05e993fccc548ba5a9c14f6a3df35a1c301c8acc2761bb73fd9b",
+        "private func scheduleBackoff(": "81b7cf5d07031dab794ecf5f877541ed4c056e48d9a0a5a256663a7a21072ff2",
+        "func pickerDisappeared()": "c11603247bf61f51fcc368dd8e255a61612b8b1188804ea5b628f5e6bcabeff1",
+        "func closeAndWait()": "d379f39a279e9e41e6760d0cb2d5dd1d4a8ffbd328c400df7ba91f2e8a9a737f",
+        "private func retireNote()": "cb9c001fe949be01c00fa8e3d96cab61c30df3fdc6b664b1142203bb40f657b1",
+        "func close(": "b2cb17da7891cafa7c6edd2b8e5dc9575e3fda7915e30195a521daf191b4c194"
+      },
+      "coordinator": {
+        "private init()": "23843a2e7fbcc1d257df502c777406e1c8260f3ded8b7dc2c601e6709978b504",
+        "func refresh(": "d4545ab2b49d8094f03eee6f1f12fffd987b406f3be56e9fb4e60e5afeb7029e",
+        "func prepareForOriginalEditor()": "601ecaf0324a7eb3730bb7663b2175b8bf62709409e55df2123ee332bd7b2d5b"
+      },
+      "history": {
+        "func durableOutcome()": "d71719cf66a7ac8920ccc0b813e15418af2efca7f86bdde7ceac32dddd0e4261",
+        "func recordedOutcomeIfDrained()": "6fe28800afecbb30ca2835578fd25322ad4578fd7d8fd876ce177f0d99a2736d"
+      },
+      "attempt": {
+        "func drainAdmittedOutcome()": "043dabe924e6708763ee4f6d720e2d210ba562853e8240ec2415c185d9e10ac4"
+      }
+    },
+    "output": {
+      "Acceptance.swift": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d",
+      "Boundary.swift": "f7545355ef634922e9d7a9311345f2506009947a577ae2f28d72162b2e039d1b"
+    },
+    "boundaries": [
+      "Genuine SDK account and Presentation are explicit test doubles",
+      "Original row inventory is a controlled immutable-row observation double",
+      "Per-note operation is an explicit asynchronous admission boundary",
+      "Actual consumer durableOutcome and drainAdmittedOutcome methods are unchanged",
+      "Source/profile validation is an explicit retirement boundary",
+      "Actual original network NotificationCenter observer and scheduler methods are unchanged"
+    ]
+  },
+  "compiled_copies": {
+    "CloudOwnership": {
+      "Annotation.swift": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d",
+      "AnnotationChangeTypes.swift": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "AnnotationCloudEnvelope.swift": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "AnnotationCloudEnvelopeCloudKit.swift": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "AnnotationCloudEnvelopeStore.swift": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "AnnotationEvent.swift": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "AnnotationExchangeIdentity.swift": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270",
+      "AnnotationExchangeLedger.swift": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0",
+      "AnnotationLocalEditorCloudKit.swift": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "AnnotationLocalEditorCloudOwnership.swift": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "AnnotationLocalEditorModels.swift": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "AnnotationLocalEditorPersistence.swift": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "AnnotationLocalEditorSession.swift": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "AnnotationNode.swift": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+      "AnnotationRepository.swift": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2",
+      "AnnotationStore.swift": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea",
+      "AnnotationSyncHandler.swift": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "CloudKitCoreManager.swift": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "CloudKitSyncable.swift": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "CloudKitUploadDebouncer.swift": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "LocalAnnotationCloudAcceptance.swift": "baf7773b0a0fc4d432c3b1c451d161d3021cc6d415add1462f76e6ab441b549a",
+      "LocalAnnotationCloudBoundary.swift": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "LocalAnnotationEditorBoundary.swift": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "OriginalLocalFixture.swift": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037",
+      "SQLiteDatabase.swift": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "SyncPendingStore.swift": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "TorahAnnotationEnvelope.swift": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "CloudKitObjects": {
+      "Annotation.swift": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d",
+      "AnnotationChangeTypes.swift": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "AnnotationCloudEnvelope.swift": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "AnnotationCloudEnvelopeCloudKit.swift": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "AnnotationCloudEnvelopeStore.swift": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "AnnotationEvent.swift": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "AnnotationExchangeIdentity.swift": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270",
+      "AnnotationExchangeLedger.swift": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0",
+      "AnnotationLocalEditorCloudKit.swift": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "AnnotationLocalEditorCloudOwnership.swift": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "AnnotationLocalEditorModels.swift": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "AnnotationLocalEditorPersistence.swift": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "AnnotationLocalEditorSession.swift": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "AnnotationNode.swift": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+      "AnnotationRepository.swift": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2",
+      "AnnotationStore.swift": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea",
+      "AnnotationSyncHandler.swift": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "CloudKitCoreManager.swift": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "CloudKitObjectAcceptance.swift": "4c6453c23ebdcf791d359bab7e2956a05bd8f1b52a85d82cc49e0ba2329b7d9b",
+      "CloudKitSyncable.swift": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "CloudKitUploadDebouncer.swift": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "LocalAnnotationCloudBoundary.swift": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "LocalAnnotationEditorBoundary.swift": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "OriginalLocalFixture.swift": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037",
+      "SQLiteDatabase.swift": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "SyncPendingStore.swift": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "TorahAnnotationEnvelope.swift": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "CloudKitTransport": {
+      "Annotation.swift": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d",
+      "AnnotationChangeTypes.swift": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "AnnotationCloudEnvelope.swift": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "AnnotationCloudEnvelopeCloudKit.swift": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "AnnotationCloudEnvelopeStore.swift": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "AnnotationEvent.swift": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "AnnotationExchangeIdentity.swift": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270",
+      "AnnotationExchangeLedger.swift": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0",
+      "AnnotationLocalEditorCloudKit.swift": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "AnnotationLocalEditorCloudOwnership.swift": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "AnnotationLocalEditorModels.swift": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "AnnotationLocalEditorPersistence.swift": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "AnnotationLocalEditorSession.swift": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "AnnotationNode.swift": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+      "AnnotationRepository.swift": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2",
+      "AnnotationStore.swift": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea",
+      "AnnotationSyncHandler.swift": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "CloudKitCoreManager.swift": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "CloudKitSyncable.swift": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "CloudKitTransportAcceptance.swift": "c53a76379da17f388728377e64d01f343456ed9e775c320a231bb1565e639cc7",
+      "CloudKitUploadDebouncer.swift": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "LocalAnnotationCloudBoundary.swift": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "LocalAnnotationEditorBoundary.swift": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "OriginalLocalFixture.swift": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037",
+      "SQLiteDatabase.swift": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "SyncPendingStore.swift": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "TorahAnnotationEnvelope.swift": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "CoreEnvelope": {
+      "Acceptance.swift": "b00a365c9628d5c7434850eefa9dd92d3223e1979358b4b87b09c9086f955039",
+      "Annotation.swift": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d",
+      "AnnotationCloudEnvelope.swift": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "AnnotationCloudEnvelopeStore.swift": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "AnnotationExchangeIdentity.swift": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270",
+      "AnnotationExchangeLedger.swift": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0",
+      "AnnotationLocalEditorCloudOwnership.swift": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "AnnotationLocalEditorModels.swift": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "AnnotationLocalEditorPersistence.swift": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "AnnotationOriginalEditorReplayInventory.swift": "dec8c91e4f0d94aa996d2d138af7fdde00a05756349f8c6016c39e82dc5683ea",
+      "AnnotationRepository.swift": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2",
+      "ComponentBoundary.swift": "cb017d6928d9e687868c5d739b4fdef881d317879681669b0422e2ff5fda4794",
+      "SQLiteDatabase.swift": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+      "SyncPendingStore.swift": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "TorahAnnotationEnvelope.swift": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "ReplayCoordinator": {
+      "Acceptance.swift": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d",
+      "Boundary.swift": "f7545355ef634922e9d7a9311345f2506009947a577ae2f28d72162b2e039d1b"
+    }
+  },
+  "executables": {
+    "CloudOwnership": {
+      "sha256": "ebb94d4524560a46b71c31905db763b343ee4ce1a64214c31ce435602b25ef77",
+      "bytes": 7945392
+    },
+    "CloudKitObjects": {
+      "sha256": "72143b511fe8cb009ef03283a967a7d177e6e3def62ba8c67abc2379a6cef350",
+      "bytes": 7472816
+    },
+    "CloudKitTransport": {
+      "sha256": "6f99363f7d9485145410bb0836929c9c6afddc236053ae00e8b34576ec0f5339",
+      "bytes": 7652704
+    },
+    "CoreEnvelope": {
+      "sha256": "8ef3956a48d2ddf4434176f347624f6f40182566d735ca954f5b23060c06fabe",
+      "bytes": 6867728
+    }
+  },
+  "cold_processes": [
+    {
+      "native_session_reconstructed": false,
+      "pending": 1,
+      "pid": 10883,
+      "rows": [
+        "D8BFBDF1-B8B0-4D47-9706-4F269379576E"
+      ],
+      "status": "PASS_DURABLE_SQLITE_PROCESS_REOPEN"
+    },
+    {
+      "native_session_reconstructed": false,
+      "pending": 1,
+      "pid": 10896,
+      "rows": [
+        "D8BFBDF1-B8B0-4D47-9706-4F269379576E"
+      ],
+      "status": "PASS_DURABLE_SQLITE_PROCESS_REOPEN"
+    }
+  ],
+  "source_unchanged": true,
+  "owned_bytes": 204840960,
+  "finished": "2026-11-29T14:19:06.890096+00:00"
+}

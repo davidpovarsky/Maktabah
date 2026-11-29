@@ -1,0 +1,225 @@
+import Foundation
+import Synchronization
+
+enum ProbeError: Error { case originalStop, invalidAccount, scanTimeout, durableWrite }
+enum AnnotationLocalEditorError: Error { case retired, busy }
+enum AnnotationOriginalEditorRevisionError: Error { case unobservedDrain }
+
+__NOTIFICATION__
+
+actor Latch {
+    private var opened = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    func wait() async {
+        if opened { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+    func open() {
+        opened = true
+        let pending = waiters; waiters.removeAll()
+        for waiter in pending { waiter.resume() }
+    }
+}
+
+// Only the synchronous inventory observation is held. The actual coordinator
+// suspends on its original Task.detached await, so the MainActor remains free.
+final class ScanGate: @unchecked Sendable {
+    private let condition = NSCondition()
+    private var entered = false
+    private var released = false
+    var isEntered: Bool {
+        condition.lock(); defer { condition.unlock() }
+        return entered
+    }
+    func pause() throws {
+        condition.lock(); defer { condition.unlock() }
+        entered = true
+        let deadline = Date().addingTimeInterval(8)
+        while !released {
+            if !condition.wait(until: deadline) { throw ProbeError.scanTimeout }
+        }
+    }
+    func open() {
+        condition.lock(); released = true; condition.broadcast(); condition.unlock()
+    }
+}
+
+struct AnnotationExchangeReplayRow: Sendable {
+    struct Destination: Sendable { let account: String; let space: String }
+    struct Link: Sendable { let id: UUID; let destination: Destination }
+    let link: Link
+    let hasPending: Bool
+    let requiresReview: Bool
+    let notBefore: Int64
+    init(account: String = "fixture-account", space: String = "fixture-space",
+         hasPending: Bool = true, requiresReview: Bool = false, notBefore: Int64 = 0) {
+        link = .init(id: UUID(), destination: .init(account: account, space: space))
+        self.hasPending = hasPending; self.requiresReview = requiresReview; self.notBefore = notBefore
+    }
+}
+
+final class AnnotationLocalEditorConnection: Sendable {
+    struct State {
+        var rows: [AnnotationExchangeReplayRow] = []
+        var scans = 0
+        var holdScan: Int?
+        var gate: ScanGate?
+    }
+    private let state = Mutex(State())
+    var scans: Int { state.withLock { $0.scans } }
+    func replace(_ rows: [AnnotationExchangeReplayRow]) { state.withLock { $0.rows = rows } }
+    func remove(_ id: UUID) { state.withLock { $0.rows.removeAll { $0.link.id == id } } }
+    func hold(scan: Int, gate: ScanGate) { state.withLock { $0.holdScan = scan; $0.gate = gate } }
+    func snapshot() throws -> [AnnotationExchangeReplayRow] {
+        let captured = state.withLock { value in
+            value.scans += 1
+            return (value.rows, value.scans == value.holdScan ? value.gate : nil)
+        }
+        try captured.1?.pause()
+        return captured.0
+    }
+}
+
+struct AnnotationExchangePlatformDigest: Sendable {}
+enum AnnotationOriginalEditorReplayInventory {
+    static func rows(connection: AnnotationLocalEditorConnection,
+                     digest: AnnotationExchangePlatformDigest) throws -> [AnnotationExchangeReplayRow] {
+        try connection.snapshot()
+    }
+}
+
+actor NetworkMonitor {
+    static let shared = NetworkMonitor()
+    private(set) var isConnected = true
+    func setConnected(_ value: Bool) { isConnected = value }
+}
+
+@MainActor final class Lifetime {
+    private(set) var isCurrent = true
+    func retire() { isCurrent = false }
+}
+
+@MainActor final class AnytypeOriginalEditorAccountSession {
+    struct Identity: Sendable { let accountID = "fixture-account"; let spaceID = "fixture-space" }
+    @MainActor final class Presentation {
+        var closes = 0
+        var retries = 0
+        var failFirst = false
+        var closeObserved: (() -> Void)?
+        func close() async throws {
+            closes += 1; closeObserved?()
+            if failFirst { throw ProbeError.originalStop }
+        }
+        func retryClose() async throws { retries += 1; closeObserved?() }
+    }
+    let identity = Identity()
+    var current = true
+    var validations = 0
+    func validateCurrent() throws {
+        validations += 1
+        guard current else { throw ProbeError.invalidAccount }
+    }
+}
+
+struct AnnotationOriginalEditorRevisionOutcome: Sendable {
+    enum Kind: Sendable { case verified, conflict, unverified }
+    let kind: Kind
+    let url: URL
+}
+
+@MainActor final class History {
+    var native: Bool?
+    var durableWrite: Task<AnnotationOriginalEditorRevisionOutcome, Error>?
+    var waiters: [CheckedContinuation<Void, Never>] = []
+    let writeGate = Latch()
+    var writeStarted = false
+    var writeFinished = false
+    var failWrite = false
+    func publishNative() {
+        guard native == nil else { return }
+        native = true
+        durableWrite = Task { [self] in
+            writeStarted = true
+            await writeGate.wait()
+            if failWrite { throw ProbeError.durableWrite }
+            writeFinished = true
+            return .init(kind: .unverified, url: URL(fileURLWithPath: "/explicit-boundary/durable.json"))
+        }
+        let pending = waiters; waiters.removeAll()
+        for waiter in pending { waiter.resume() }
+    }
+__HISTORY__
+}
+
+@MainActor final class Attempt {
+    let history = History()
+    var nativeInvocationStarted = false
+    var cancellations = 0
+    var retires = 0
+    func requestCancellation() { cancellations += 1 }
+    func retire() { retires += 1 }
+__ATTEMPT__
+}
+
+@MainActor final class AnnotationOriginalEditorReplayPresentation {
+__STAGE__
+    let connection = AnnotationLocalEditorConnection()
+    var account: AnytypeOriginalEditorAccountSession?
+    var presentation: AnytypeOriginalEditorAccountSession.Presentation? = .init()
+    var startup: Task<Void, Never>?
+    var operation: Task<Void, Never>?
+    var closeTask: Task<Void, Never>?
+    var wakeTask: Task<Void, Never>?
+    var foreground = true
+    var drainRequested = false
+    var closeRequested = false
+    let lifetime = Lifetime()
+    var observation: Lifetime? = Lifetime()
+    var local: Lifetime? = Lifetime()
+    var source: Lifetime? = Lifetime()
+    var attempt: Attempt?
+    var stage = Stage.authenticating
+    var verifiedCount = 0
+    var reviewCount = 0
+    var retainedCount = 0
+    var actualOperations: [UUID] = []
+    var concurrentOperations = 0
+    var maximumConcurrentOperations = 0
+    var operationGate: Latch?
+    var operationEntered = false
+    var operationReturned = false
+    var installAttempt: Attempt?
+    var owned = true
+
+    private func requireCurrent() throws {
+        try Task.checkCancellation()
+        guard owned, lifetime.isCurrent, !closeRequested else { throw AnnotationLocalEditorError.retired }
+    }
+
+    func choose(_ session: AnytypeOriginalEditorAccountSession) { selected(session) }
+
+    // Explicit native admission boundary: all scheduling/eligibility/retirement
+    // around this call is extracted unchanged from the product source.
+    private func replay(_ row: AnnotationExchangeReplayRow,
+                        account: AnytypeOriginalEditorAccountSession) async {
+        concurrentOperations += 1
+        maximumConcurrentOperations = max(maximumConcurrentOperations, concurrentOperations)
+        operationEntered = true
+        if let operationGate { await operationGate.wait() }
+        actualOperations.append(row.link.id)
+        connection.remove(row.link.id)
+        if let installAttempt { attempt = installAttempt }
+        operationReturned = true
+        concurrentOperations -= 1
+    }
+
+__REPLAY__
+}
+
+@MainActor final class AnnotationOriginalEditorReplayCoordinator {
+    var owner: AnnotationOriginalEditorReplayPresentation?
+    private var networkEvents: Task<Void, Never>?
+    static func makeForTest() -> AnnotationOriginalEditorReplayCoordinator { .init() }
+    func stopTestObservation() { networkEvents?.cancel(); networkEvents = nil }
+__COORDINATOR__
+}

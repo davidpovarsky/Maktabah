@@ -2062,6 +2062,924 @@
           }
         }
       }
+    },
+    "Any new conflict will remain saved until you review it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any new conflict will remain saved until you review it."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כל התנגשות חדשה תישמר עד לבדיקתך."
+          }
+        }
+      }
+    },
+    "Apply received deletion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply received deletion"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להחיל את המחיקה שהתקבלה"
+          }
+        }
+      }
+    },
+    "Choose the original Anytype account to continue syncing saved notes, including closed notes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the original Anytype account to continue syncing saved notes, including closed notes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו בחשבון Anytype המקורי כדי להמשיך בסנכרון ההערות השמורות, כולל הערות סגורות."
+          }
+        }
+      }
+    },
+    "Continue in background": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue in background"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המשך ברקע"
+          }
+        }
+      }
+    },
+    "Continue note sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue note sync"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המשך סנכרון ההערות"
+          }
+        }
+      }
+    },
+    "Delete this note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this note"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למחוק את ההערה"
+          }
+        }
+      }
+    },
+    "Delete this note on this device?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this note on this device?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "למחוק את ההערה מהמכשיר הזה?"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סיום"
+          }
+        }
+      }
+    },
+    "Keep the version on this device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the version on this device"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשאיר את הגרסה שבמכשיר הזה"
+          }
+        }
+      }
+    },
+    "Keep the version on this device?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the version on this device?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשאיר את הגרסה שבמכשיר הזה?"
+          }
+        }
+      }
+    },
+    "Keep this version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this version"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשאיר גרסה זו"
+          }
+        }
+      }
+    },
+    "Linked note sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked note sync"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סנכרון הערות מקושרות"
+          }
+        }
+      }
+    },
+    "Linked note sync is active": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked note sync is active"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סנכרון ההערות המקושרות פעיל"
+          }
+        }
+      }
+    },
+    "Linked notes are waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked notes are waiting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערות מקושרות ממתינות לסנכרון"
+          }
+        }
+      }
+    },
+    "Loading saved versions…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading saved versions…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טוען גרסאות שמורות…"
+          }
+        }
+      }
+    },
+    "No current note is saved on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No current note is saved on this device."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין הערה נוכחית שמורה במכשיר הזה."
+          }
+        }
+      }
+    },
+    "No iCloud conflicts to review": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No iCloud conflicts to review"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין התנגשויות iCloud לבדיקה"
+          }
+        }
+      }
+    },
+    "No text in this preview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text in this preview"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין טקסט בתצוגה המקדימה"
+          }
+        }
+      }
+    },
+    "Notes requiring review": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes requiring review"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערות הדורשות בדיקה"
+          }
+        }
+      }
+    },
+    "Notes still waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes still waiting"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערות שעדיין ממתינות"
+          }
+        }
+      }
+    },
+    "On this device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this device"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "במכשיר הזה"
+          }
+        }
+      }
+    },
+    "Pause sync and close account": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause sync and close account"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השהה סנכרון וסגור את החשבון"
+          }
+        }
+      }
+    },
+    "Pending notes remain saved. Open a note to review conflicting versions, or continue with its linked account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pending notes remain saved. Open a note to review conflicting versions, or continue with its linked account."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההערות הממתינות נשארות שמורות. פתחו הערה כדי לבדוק גרסאות מתנגשות, או המשיכו עם החשבון המקושר שלה."
+          }
+        }
+      }
+    },
+    "Received from iCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received from iCloud"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התקבל מ־iCloud"
+          }
+        }
+      }
+    },
+    "Reload saved versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload saved versions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת הגרסאות השמורות מחדש"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסה שוב"
+          }
+        }
+      }
+    },
+    "Retry closing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry closing"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נסה שוב לסגור"
+          }
+        }
+      }
+    },
+    "Review iCloud note conflicts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review iCloud note conflicts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת התנגשויות בהערות iCloud"
+          }
+        }
+      }
+    },
+    "Review the saved versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the saved versions"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת הגרסאות השמורות"
+          }
+        }
+      }
+    },
+    "Review your choice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review your choice"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדיקת הבחירה"
+          }
+        }
+      }
+    },
+    "Saved linked notes resume when the app is active and the connection returns.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved linked notes resume when the app is active and the connection returns."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סנכרון ההערות המקושרות מתחדש כשהיישום פעיל והחיבור חוזר."
+          }
+        }
+      }
+    },
+    "Saving your choice…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving your choice…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שומר את הבחירה…"
+          }
+        }
+      }
+    },
+    "Some linked notes need review in their note editor. Other notes can continue syncing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some linked notes need review in their note editor. Other notes can continue syncing."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מההערות המקושרות דורשות בדיקה בעורך ההערות. אפשר להמשיך לסנכרן את שאר ההערות."
+          }
+        }
+      }
+    },
+    "Sync could not finish. Pending notes and uncertain operations remain saved for review.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync could not finish. Pending notes and uncertain operations remain saved for review."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסנכרון לא הושלם. ההערות הממתינות והפעולות שתוצאתן אינה ודאית נשארות שמורות לבדיקה."
+          }
+        }
+      }
+    },
+    "Syncing saved linked notes…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncing saved linked notes…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מסנכרן את ההערות המקושרות…"
+          }
+        }
+      }
+    },
+    "The note was deleted. Its saved history and Anytype copies were kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note was deleted. Its saved history and Anytype copies were kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההערה נמחקה. ההיסטוריה השמורה והעותקים ב־Anytype נשמרו."
+          }
+        }
+      }
+    },
+    "The original account could not finish closing. Retry before opening another editor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original account could not finish closing. Retry before opening another editor."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סגירת החשבון המקורי לא הושלמה. יש לנסות שוב לפני פתיחת עורך נוסף."
+          }
+        }
+      }
+    },
+    "The received version was applied.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The received version was applied."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגרסה שהתקבלה הוחלה על ההערה."
+          }
+        }
+      }
+    },
+    "The received version you reviewed will become the current note. The previous version stays in the saved history.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The received version you reviewed will become the current note. The previous version stays in the saved history."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגרסה שהתקבלה ובדקת תהפוך להערה הנוכחית. הגרסה הקודמת תישמר בהיסטוריה."
+          }
+        }
+      }
+    },
+    "The saved queue could not be read. Your notes remain saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved queue could not be read. Your notes remain saved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לקרוא את תור הסנכרון. ההערות נשארות שמורות."
+          }
+        }
+      }
+    },
+    "The saved versions could not be loaded. Try again, or reopen the note if you changed accounts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved versions could not be loaded. Try again, or reopen the note if you changed accounts."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לטעון את הגרסאות השמורות. אפשר לנסות שוב, או לפתוח את ההערה מחדש אם החלפת חשבון."
+          }
+        }
+      }
+    },
+    "The version on this device was kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The version on this device was kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגרסה שבמכשיר הזה נשמרה כגרסה הנוכחית."
+          }
+        }
+      }
+    },
+    "The version you reviewed on this device will remain the current note. The received version stays in the saved history.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The version you reviewed on this device will remain the current note. The received version stays in the saved history."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגרסה שבדקת במכשיר הזה תישאר ההערה הנוכחית. הגרסה שהתקבלה תישמר בהיסטוריה."
+          }
+        }
+      }
+    },
+    "These are text previews. The original saved content is preserved when you choose a version.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are text previews. The original saved content is preserved when you choose a version."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אלו תצוגות טקסט מקדימות. התוכן המקורי השמור נשמר גם לאחר בחירת גרסה."
+          }
+        }
+      }
+    },
+    "This choice could not be confirmed. Reload the saved versions before choosing again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This choice could not be confirmed. Reload the saved versions before choosing again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאמת שהבחירה נשמרה. יש לטעון את הגרסאות השמורות מחדש לפני בחירה נוספת."
+          }
+        }
+      }
+    },
+    "This note was deleted on another device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This note was deleted on another device."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערה זו נמחקה במכשיר אחר."
+          }
+        }
+      }
+    },
+    "This received change cannot be applied yet. Both saved versions remain available for review.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This received change cannot be applied yet. Both saved versions remain available for review."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדיין לא ניתן להחיל את השינוי שהתקבל. שתי הגרסאות השמורות זמינות לבדיקה."
+          }
+        }
+      }
+    },
+    "This received version has no text preview.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This received version has no text preview."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לגרסה שהתקבלה אין תצוגת טקסט מקדימה."
+          }
+        }
+      }
+    },
+    "This removes the note from this device and keeps its saved content in history. Copies already saved in Anytype are kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This removes the note from this device and keeps its saved content in history. Copies already saved in Anytype are kept."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פעולה זו מוחקת את ההערה מהמכשיר הזה ושומרת את תוכנה בהיסטוריה. עותקים שכבר נשמרו ב־Anytype נשמרים."
+          }
+        }
+      }
+    },
+    "This version uses a format this app cannot open. Its original content remains saved for review.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This version uses a format this app cannot open. Its original content remains saved for review."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גרסה זו משתמשת בפורמט שהיישום אינו יכול לפתוח. התוכן המקורי נשמר לבדיקה."
+          }
+        }
+      }
+    },
+    "Use received version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use received version"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשתמש בגרסה שהתקבלה"
+          }
+        }
+      }
+    },
+    "Use the received version?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the received version?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשתמש בגרסה שהתקבלה?"
+          }
+        }
+      }
+    },
+    "Verified updates": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verified updates"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכונים שאומתו"
+          }
+        }
+      }
+    },
+    "iCloud note conflicts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud note conflicts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התנגשויות בהערות iCloud"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

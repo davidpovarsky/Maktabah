@@ -396,15 +396,8 @@ final class CloudKitSyncManager: Sendable {
         trackPending: Bool = true,
         completion: SyncProgress = nil
     ) {
-        uploadGeneric(
-            items: annotations,
-            debouncer: annotationDebouncer,
-            target: .annotation,
-            debounce: debounce,
-            retryCount: retryCount,
-            trackPending: trackPending,
-            completion: completion
-        )
+        AnnotationCloudUploadPipeline.upload(annotations: annotations, repository: .shared,
+            debounce: debounce, trackPending: trackPending, completion: completion)
     }
 
     func uploadResultsData(
@@ -704,6 +697,8 @@ final class CloudKitSyncManager: Sendable {
         guard beginSyncing() else { return }
         defer { core.setSyncing(false) }
 
+        let annotationOwner = try? await AnnotationCloudImportOwner.capture(repository: .shared, zone: core.zoneId)
+
         var currentToken = core.loadToken()
         var hasMore = true
 
@@ -730,13 +725,16 @@ final class CloudKitSyncManager: Sendable {
                 var applySuccess = true
 
                 if !records.isEmpty || !deletes.isEmpty {
-                    applySuccess = await applyChangesLocally(recordsToSave: records, recordIDsToDelete: deletes)
+                    applySuccess = await applyChangesLocally(recordsToSave: records, recordIDsToDelete: deletes,
+                                                             annotationOwner: annotationOwner)
                 }
 
                 if let token = finalToken, applySuccess {
                     core.saveToken(token)
                     currentToken = token
                 }
+
+                if !applySuccess { break }
 
                 hasMore = moreComing
             } catch {
@@ -779,16 +777,25 @@ final class CloudKitSyncManager: Sendable {
 
     @discardableResult private func applyChangesLocally(
         recordsToSave: [CKRecord],
-        recordIDsToDelete: [CKRecord.ID]
+        recordIDsToDelete: [CKRecord.ID],
+        annotationOwner: AnnotationCloudImportOwner? = nil
     ) async -> Bool {
         let parsed = parseRecordsToSave(recordsToSave)
         let idsToDelete = recordIDsToDelete.map(\.recordName)
         var success = true
 
-        if !parsed.annotations.isEmpty || !idsToDelete.isEmpty {
+        if recordsToSave.contains(where: { $0.recordType == AnnotationSyncHandler.recordType }) || !idsToDelete.isEmpty {
+            guard let annotationOwner else { return false }
+            let envelopeBatch: AnnotationCloudImportBatch
+            do {
+                try await annotationOwner.validate()
+                envelopeBatch = .init(owner: annotationOwner,
+                    incoming: try AnnotationCloudEnvelopeCloudKit.incoming(recordsToSave, zone: core.zoneId))
+            } catch { return false }
             let annSuccess = AnnotationStore.shared.applyCloudKitChanges(
                 annotationsToSave: parsed.annotations,
-                recordIdsToDelete: idsToDelete
+                recordIdsToDelete: idsToDelete,
+                envelopeBatch: envelopeBatch
             )
             success = success && annSuccess
         }

@@ -113,6 +113,7 @@ struct MaktabahApp: App {
                         case .active:
                             HistoryViewModel.shared.reloadFromDatabase()
                             CloudKitSyncManager.shared.fetchChanges()
+                            CloudKitSyncManager.shared.retryAllPendingOperations()
                         case .background, .inactive:
                             WidgetUpdateCoordinator.shared.flushPendingUpdatesTask(
                                 forceCloudKit: true

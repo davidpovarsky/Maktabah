@@ -1,0 +1,51 @@
+{
+  "scope": "EXACT_PRODUCTION_REPLAY_METHODS_EXPLICIT_SDK_DATABASE_BOUNDARIES",
+  "native_execution": false,
+  "provider_execution": false,
+  "sqlite_inventory_execution": false,
+  "cloudkit_service_execution": false,
+  "source_inputs": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift": "13d158f6377516468f6bf7ee57f3644507ce8a82e5d590f0538b4dc345b36f57",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift": "7d588fc3b21f94e8c19c8a41cc64ad365985511175aff9f9ff216dd6e2da8518",
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/generate.py": "07952a4636afbc4443fdee752a531045a51f67f40d32651c2d20bd871d8b136f",
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Boundary.swift.in": "7cb33e8825b804b6f54d23ea841ad7fcd1a46a4d62f1624032d3da69b7e27c41",
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Acceptance.swift": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d"
+  },
+  "methods": {
+    "replay": {
+      "private func selected(": "9996f878779652086140e0405255da8b72af3825e994137aa7c4a673bc38ae9f",
+      "func setForeground(": "fa3c8940aac059f3910b6d28a832eed96772caa4d736c3608cac06684f6ebde8",
+      "func resume()": "8ac878a3861d05e993fccc548ba5a9c14f6a3df35a1c301c8acc2761bb73fd9b",
+      "private func scheduleBackoff(": "81b7cf5d07031dab794ecf5f877541ed4c056e48d9a0a5a256663a7a21072ff2",
+      "func pickerDisappeared()": "c11603247bf61f51fcc368dd8e255a61612b8b1188804ea5b628f5e6bcabeff1",
+      "func closeAndWait()": "d379f39a279e9e41e6760d0cb2d5dd1d4a8ffbd328c400df7ba91f2e8a9a737f",
+      "private func retireNote()": "cb9c001fe949be01c00fa8e3d96cab61c30df3fdc6b664b1142203bb40f657b1",
+      "func close(": "b2cb17da7891cafa7c6edd2b8e5dc9575e3fda7915e30195a521daf191b4c194"
+    },
+    "coordinator": {
+      "private init()": "23843a2e7fbcc1d257df502c777406e1c8260f3ded8b7dc2c601e6709978b504",
+      "func refresh(": "d4545ab2b49d8094f03eee6f1f12fffd987b406f3be56e9fb4e60e5afeb7029e",
+      "func prepareForOriginalEditor()": "601ecaf0324a7eb3730bb7663b2175b8bf62709409e55df2123ee332bd7b2d5b"
+    },
+    "history": {
+      "func durableOutcome()": "d71719cf66a7ac8920ccc0b813e15418af2efca7f86bdde7ceac32dddd0e4261",
+      "func recordedOutcomeIfDrained()": "6fe28800afecbb30ca2835578fd25322ad4578fd7d8fd876ce177f0d99a2736d"
+    },
+    "attempt": {
+      "func drainAdmittedOutcome()": "043dabe924e6708763ee4f6d720e2d210ba562853e8240ec2415c185d9e10ac4"
+    }
+  },
+  "output": {
+    "Acceptance.swift": "c45d08f9da6c93741e767a4fb6b5aff9d017c81b73d3057f917eabfada1a6a6d",
+    "Boundary.swift": "f7545355ef634922e9d7a9311345f2506009947a577ae2f28d72162b2e039d1b"
+  },
+  "boundaries": [
+    "Genuine SDK account and Presentation are explicit test doubles",
+    "Original row inventory is a controlled immutable-row observation double",
+    "Per-note operation is an explicit asynchronous admission boundary",
+    "Actual consumer durableOutcome and drainAdmittedOutcome methods are unchanged",
+    "Source/profile validation is an explicit retirement boundary",
+    "Actual original network NotificationCenter observer and scheduler methods are unchanged"
+  ]
+}

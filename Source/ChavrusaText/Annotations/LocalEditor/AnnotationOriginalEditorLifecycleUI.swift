@@ -152,6 +152,8 @@ final class AnnotationOriginalEditorLifecyclePresentation: Identifiable {
             }.value
             try observed.requireCurrent()
             guard !allMappings.isEmpty else { stage = .noMapping; return }
+            try await AnnotationOriginalEditorReplayCoordinator.shared.prepareForOriginalEditor()
+            try observed.requireCurrent(); try Task.checkCancellation()
             localStopNeedsRetry = true
             try await AnytypeOriginalEditorModule.suspendLocalAnnotationRuntime(
                 appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier)

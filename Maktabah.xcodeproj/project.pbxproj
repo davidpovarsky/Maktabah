@@ -7,6 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		14296584B93E52C049E96B04 /* AnnotationOriginalEditorReplayInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */; };
+		3CC3A520BC834AA68386E892 /* AnnotationOriginalEditorReplayInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */; };
+		5432EDF2C9CADB6E8E491F73 /* AnnotationOriginalEditorReplayInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */; };
+		F7E55B6F185A35FE2B6CC92F /* AnnotationOriginalEditorReplayUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BFDD020A9357A4615F1C8F9 /* AnnotationOriginalEditorReplayUI.swift */; };
+		D567DC2A6C830CC879007F55 /* AnnotationOriginalEditorReplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6F1E1128D7DC65E0935ADF /* AnnotationOriginalEditorReplay.swift */; };
+		093BA5364E18928D9B4DEBA3 /* AnnotationCloudConflictReviewUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D49C8CBCEF8E8F2B544773D8 /* AnnotationCloudConflictReviewUI.swift */; };
+		AB86648CA80C9F8AEA0EE609 /* AnnotationCloudEnvelopeCloudKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4BCD3CF8E2EC2D4E36BA6B /* AnnotationCloudEnvelopeCloudKit.swift */; };
+		E30D14384AEB7A7C86CA83A4 /* AnnotationCloudEnvelopeCloudKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4BCD3CF8E2EC2D4E36BA6B /* AnnotationCloudEnvelopeCloudKit.swift */; };
+		B0FD1E892188E8FDB87F8815 /* AnnotationCloudEnvelopeCloudKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC4BCD3CF8E2EC2D4E36BA6B /* AnnotationCloudEnvelopeCloudKit.swift */; };
+		F8DDD48808D2C43C6BB64B86 /* AnnotationCloudEnvelopeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8E266DE321635A9E70C0E8 /* AnnotationCloudEnvelopeStore.swift */; };
+		45AA86DC5BFBF5E3FCB62D13 /* AnnotationCloudEnvelopeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8E266DE321635A9E70C0E8 /* AnnotationCloudEnvelopeStore.swift */; };
+		EDB8EB7CF484C1996C65D457 /* AnnotationCloudEnvelopeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8E266DE321635A9E70C0E8 /* AnnotationCloudEnvelopeStore.swift */; };
+		EC425FB9C2A3EB33A760F727 /* AnnotationCloudEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 583FE7ADA2F2B724DF42432B /* AnnotationCloudEnvelope.swift */; };
+		0AF5C7E77063FB7FDAEFC254 /* AnnotationCloudEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 583FE7ADA2F2B724DF42432B /* AnnotationCloudEnvelope.swift */; };
+		593054A7A4AF421C1E0731C0 /* AnnotationCloudEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 583FE7ADA2F2B724DF42432B /* AnnotationCloudEnvelope.swift */; };
 		8D1A9D5FD552552489C1F551 /* AnnotationOriginalEditorReceive.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7117E78E62BEB44CF259B84 /* AnnotationOriginalEditorReceive.swift */; };
 		24DD71FD56C255F6E1ECDB6B /* AnnotationOriginalEditorRevision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0275BE1B7E407A2BF86459A8 /* AnnotationOriginalEditorRevision.swift */; };
 		EC5D1D474E6FAF12EA1BBEF9 /* AnnotationOriginalEditorLifecycleUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45EE1A20CB21DCE3C8E3DDCB /* AnnotationOriginalEditorLifecycleUI.swift */; };
@@ -2314,6 +2329,13 @@
 		60BCDFAFF80B303F5EAA4126 /* AnnotationLocalEditorPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift"; sourceTree = "<group>"; };
 		5835D2C31D3517A99B534126 /* AnnotationLocalEditorSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationLocalEditorSession.swift"; sourceTree = "<group>"; };
 		5A359700A2506E3711CC0577 /* AnnotationLocalEditorCloudKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift"; sourceTree = "<group>"; };
+		10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift"; sourceTree = "<group>"; };
+		583FE7ADA2F2B724DF42432B /* AnnotationCloudEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationCloudEnvelope.swift"; sourceTree = "<group>"; };
+		2A8E266DE321635A9E70C0E8 /* AnnotationCloudEnvelopeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift"; sourceTree = "<group>"; };
+		AC4BCD3CF8E2EC2D4E36BA6B /* AnnotationCloudEnvelopeCloudKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift"; sourceTree = "<group>"; };
+		8B6F1E1128D7DC65E0935ADF /* AnnotationOriginalEditorReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift"; sourceTree = "<group>"; };
+		9BFDD020A9357A4615F1C8F9 /* AnnotationOriginalEditorReplayUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift"; sourceTree = "<group>"; };
+		D49C8CBCEF8E8F2B544773D8 /* AnnotationCloudConflictReviewUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift"; sourceTree = "<group>"; };
 		6C3BED4CF01EECC5A846C415 /* AnnotationLocalEditorCloudOwnership.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift"; sourceTree = "<group>"; };
 		7582DC05D9E1950BEEE7D085 /* AnnotationOriginalEditorMount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorMount.swift"; sourceTree = "<group>"; };
 		E859C54909759C046AAFE93F /* AnnotationOriginalEditorQualification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorQualification.swift"; sourceTree = "<group>"; };
@@ -2537,6 +2559,13 @@
 				60BCDFAFF80B303F5EAA4126 /* AnnotationLocalEditorPersistence.swift */,
 				5835D2C31D3517A99B534126 /* AnnotationLocalEditorSession.swift */,
 				5A359700A2506E3711CC0577 /* AnnotationLocalEditorCloudKit.swift */,
+				10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */,
+				583FE7ADA2F2B724DF42432B /* AnnotationCloudEnvelope.swift */,
+				2A8E266DE321635A9E70C0E8 /* AnnotationCloudEnvelopeStore.swift */,
+				AC4BCD3CF8E2EC2D4E36BA6B /* AnnotationCloudEnvelopeCloudKit.swift */,
+				8B6F1E1128D7DC65E0935ADF /* AnnotationOriginalEditorReplay.swift */,
+				9BFDD020A9357A4615F1C8F9 /* AnnotationOriginalEditorReplayUI.swift */,
+				D49C8CBCEF8E8F2B544773D8 /* AnnotationCloudConflictReviewUI.swift */,
 				6C3BED4CF01EECC5A846C415 /* AnnotationLocalEditorCloudOwnership.swift */,
 				74A7EA042320763A3F4B6F56 /* AnnotationCloudImportIdentity.swift */,
 				9F5BEF33F7E721EEC8281795 /* Global Search UI */,
@@ -4635,6 +4664,10 @@
 				339269F3BD193BCD1D8B9A27 /* AnnotationLocalEditorPersistence.swift in Sources */,
 				387C03A49E4420CA3ECF3308 /* AnnotationLocalEditorSession.swift in Sources */,
 				748C74D5CF6846864D4BB910 /* AnnotationLocalEditorCloudKit.swift in Sources */,
+				5432EDF2C9CADB6E8E491F73 /* AnnotationOriginalEditorReplayInventory.swift in Sources */,
+				B0FD1E892188E8FDB87F8815 /* AnnotationCloudEnvelopeCloudKit.swift in Sources */,
+				EDB8EB7CF484C1996C65D457 /* AnnotationCloudEnvelopeStore.swift in Sources */,
+				593054A7A4AF421C1E0731C0 /* AnnotationCloudEnvelope.swift in Sources */,
 				AA0B2A425A2CDC8BAD52AF7C /* AnnotationLocalEditorCloudOwnership.swift in Sources */,
 				D53431901967F0A4306B12C9 /* AnnotationCloudImportIdentity.swift in Sources */,
 				E87B9F1B268D74CCA1A03D7E /* TorahAnnotationEnvelope.swift in Sources */,
@@ -5002,6 +5035,10 @@
 				9D6C002E3485E64BCFCAB334 /* AnnotationLocalEditorPersistence.swift in Sources */,
 				2636D2D8F62C8C21A825A12A /* AnnotationLocalEditorSession.swift in Sources */,
 				FEB4253270577A8B5205C105 /* AnnotationLocalEditorCloudKit.swift in Sources */,
+				3CC3A520BC834AA68386E892 /* AnnotationOriginalEditorReplayInventory.swift in Sources */,
+				E30D14384AEB7A7C86CA83A4 /* AnnotationCloudEnvelopeCloudKit.swift in Sources */,
+				45AA86DC5BFBF5E3FCB62D13 /* AnnotationCloudEnvelopeStore.swift in Sources */,
+				0AF5C7E77063FB7FDAEFC254 /* AnnotationCloudEnvelope.swift in Sources */,
 				3D61193ECD8DA163968A5427 /* AnnotationLocalEditorCloudOwnership.swift in Sources */,
 				C343FB0FE023FF926FAB63EC /* AnnotationCloudImportIdentity.swift in Sources */,
 				D063CFCD71B1E5C5250AE920 /* TorahAnnotationEnvelope.swift in Sources */,
@@ -5432,6 +5469,13 @@
 				2A81EE6B3B2514B9F4773658 /* AnnotationLocalEditorPersistence.swift in Sources */,
 				D627561A0D3655B435E380A6 /* AnnotationLocalEditorSession.swift in Sources */,
 				9D3E374BD59EC6A061949F0F /* AnnotationLocalEditorCloudKit.swift in Sources */,
+				14296584B93E52C049E96B04 /* AnnotationOriginalEditorReplayInventory.swift in Sources */,
+				F7E55B6F185A35FE2B6CC92F /* AnnotationOriginalEditorReplayUI.swift in Sources */,
+				D567DC2A6C830CC879007F55 /* AnnotationOriginalEditorReplay.swift in Sources */,
+				093BA5364E18928D9B4DEBA3 /* AnnotationCloudConflictReviewUI.swift in Sources */,
+				AB86648CA80C9F8AEA0EE609 /* AnnotationCloudEnvelopeCloudKit.swift in Sources */,
+				F8DDD48808D2C43C6BB64B86 /* AnnotationCloudEnvelopeStore.swift in Sources */,
+				EC425FB9C2A3EB33A760F727 /* AnnotationCloudEnvelope.swift in Sources */,
 				D3E72B183F56A898BFD45419 /* AnnotationLocalEditorCloudOwnership.swift in Sources */,
 				FAE8ADCCCB37B5DCEDA18660 /* AnnotationCloudImportIdentity.swift in Sources */,
 				EA8CD1F296E0EA146F79764C /* TorahAnnotationEnvelope.swift in Sources */,

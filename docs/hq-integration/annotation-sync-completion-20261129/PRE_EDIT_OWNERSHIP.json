@@ -1,0 +1,145 @@
+{
+  "schema": "otzaria-annotation-sync-preedit-ownership/1",
+  "base": "d200024721ec390d8e1657546ce94bce1094e504",
+  "branch": "codex/otzaria-annotation-sync-completion-20261129",
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "mergeBase": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "cleanBeforeEdits": true,
+  "scope": "Anytype StageD original CloudKit rich-body import and persistent linked replay; original pipeline and authentic accounts",
+  "files": [
+    {
+      "path": "Source/Core/Database/CloudKitSyncManager.swift",
+      "classification": "UPSTREAM_OWNED",
+      "presentAtPinnedUpstream": true,
+      "firstPathCommit": "69a76f7c8f5195983d5bb86076ad747701ff0ba2",
+      "plannedDelta": "Narrow annotation upload/import adapter calls; existing other-record paths stay original.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "classification": "UPSTREAM_OWNED",
+      "presentAtPinnedUpstream": true,
+      "firstPathCommit": "c49f0d8cf563b8c8380f43cfef04c1595c1b0fac",
+      "plannedDelta": "Original row/tags SQL reused by downstream envelope import inside the same original transaction.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "classification": "UPSTREAM_OWNED",
+      "presentAtPinnedUpstream": true,
+      "firstPathCommit": "c49f0d8cf563b8c8380f43cfef04c1595c1b0fac",
+      "plannedDelta": "Accept captured rich import batch and preserve original cache/event publication after commit.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "classification": "UPSTREAM_OWNED",
+      "presentAtPinnedUpstream": true,
+      "firstPathCommit": "1d4f4a283bf34d62b3c7ec95e5da3c50f75cf625",
+      "plannedDelta": "Original foreground hook also resumes the original pending CloudKit queue.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "d337c60896c6ef24af277697e6012ae1595c0335",
+      "plannedDelta": "Register downstream linked-note replay host in the existing authoritative workspace environment.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "f070f218c28611d93146b276a1ff77d75b7a693f",
+      "plannedDelta": "Read global active linked work and existing inbox; reuse original immutable versions/receipts.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "d0bc03f9a3767e4c14e50324a29ceb3cff38a874",
+      "plannedDelta": "Expose read-only expected identity for authenticated original-record import; retain explicit alias transaction.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "09214fff31c236a23671b7b5ba2eeb0fa25c8be0",
+      "plannedDelta": "Pass full immutable saved envelope in the already-owned upload; preserve exact pending/account checks.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "09214fff31c236a23671b7b5ba2eeb0fa25c8be0",
+      "plannedDelta": "Original configured CloudKit transport consumes full immutable bundle.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "1daaa2990bfd2670ee4d7ea3fcfa81a9790453b9",
+      "plannedDelta": "Reuse existing durable genuine native-read history writer from background replay.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
+      "classification": "SHARED_INTEGRATION_SEAM",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "c7d7af56b6c8fc4dd8a48814e6a8f082f9008d4c",
+      "plannedDelta": "Visible replay/account/conflict state English/Hebrew labels.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "CloudKit/ChavrusaText.ckdb",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "592df7a277ffed52b3d30853213a662a4d6e04ce",
+      "plannedDelta": "Two typed fields on the original Annotation record.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Scripts/CI/verify-cloudkit-production-schema.py",
+      "classification": "DOWNSTREAM_OWNED",
+      "presentAtPinnedUpstream": false,
+      "firstPathCommit": "284aa02be28c3631130395ac3062b3d821b048bb",
+      "plannedDelta": "Require exact new two-field schema, preserve all original field/type predicates.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "classification": "SHARED_INTEGRATION_SEAM",
+      "presentAtPinnedUpstream": true,
+      "firstPathCommit": "c7b9a869db49eb38e69cd93737ec9617a76faef0",
+      "plannedDelta": "Exact source membership for downstream files only.",
+      "downstreamAlternative": "All custom transport, identity, queue and UI behavior lives in new Annotation LocalEditor files; original files expose only the required entry/transaction/lifecycle hooks.",
+      "tests": "Exact-source portable import/queue controls, hosted Apple typecheck and app/native integration remain separate."
+    }
+  ],
+  "newDownstreamSources": [
+    "AnnotationCloudEnvelope.swift",
+    "AnnotationCloudEnvelopeStore.swift",
+    "AnnotationCloudEnvelopeCloudKit.swift",
+    "AnnotationOriginalEditorReplay.swift",
+    "AnnotationOriginalEditorReplayUI.swift"
+  ],
+  "nativeQualified": false
+}

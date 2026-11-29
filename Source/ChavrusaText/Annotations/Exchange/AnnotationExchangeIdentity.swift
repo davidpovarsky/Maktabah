@@ -7,6 +7,13 @@ import SQLite3
 enum AnnotationExchangeIdentity {
     static let migrationNamespace = "otzaria.annotation.backfill.v1"
 
+    /// Pure identity comparison for an authenticated original CloudKit record.
+    /// It does not create a local alias or acquire a database/account owner.
+    static func expectedIdentity(originalRecordID: String) throws -> UUID {
+        if let original = originalUUID(originalRecordID) { return original }
+        return try legacyUUID(originalRecordID)
+    }
+
     private static let table = "otzaria_annotation_exchange_legacy_identities"
     private static let createSQL = """
         CREATE TABLE otzaria_annotation_exchange_legacy_identities (

@@ -92,6 +92,7 @@ final class AnnotationOriginalEditorMount {
         var opened: AnytypeOriginalEditorLocalAnnotationSession?
         var nativeLifetime: AnytypeOriginalEditorLocalAnnotationSourceLifetime?
         do {
+            try await AnnotationOriginalEditorReplayCoordinator.shared.prepareForOriginalEditor()
             try source.bindLocal(local)
             try source.requireCurrent()
             guard local.isCurrent,

@@ -179,6 +179,7 @@ final class CloudKitCoreManager: Sendable {
     func upload(
         records: [CKRecord],
         completionNotification: (@Sendable () -> Void)?,
+        savePolicy: CKModifyRecordsOperation.RecordSavePolicy = .changedKeys,
         completion: (@Sendable (Result<Void, any Error>) -> Void)? = nil
     ) {
         guard let privateDatabase else {
@@ -191,7 +192,7 @@ final class CloudKitCoreManager: Sendable {
         }
 
         let operation = CKModifyRecordsOperation(recordsToSave: records, recordIDsToDelete: nil)
-        operation.savePolicy = .changedKeys
+        operation.savePolicy = savePolicy
 
         operation.modifyRecordsResultBlock = { [weak self] result in
             completion?(result)

@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import Synchronization
 
 /// Fixed categories only. Private account identities and configured request
@@ -19,6 +22,15 @@ struct AnnotationLocalEditorCloudAccount: Sendable, Equatable {
             throw AnnotationLocalEditorCloudDeferral.accountUnavailable
         }
         record = Data(recordName.utf8); zone = Data(zoneName.utf8); owner = Data(ownerName.utf8)
+    }
+
+    /// Private durable receipt scope, derived only from the OS-resolved account.
+    /// Neither raw identity nor this hash is emitted in progress diagnostics.
+    func receiptScope(digest: any AnnotationExchangeDigesting) throws -> String {
+        try digest.sha256(AnnotationExchangeValidation.canonical(.array([
+            .string("otzaria.cloud-account.v1"), .string(record.base64EncodedString()),
+            .string(zone.base64EncodedString()), .string(owner.base64EncodedString()),
+        ])))
     }
 }
 
@@ -85,10 +97,22 @@ struct AnnotationLocalEditorCloudClient: Sendable {
     let isPermitted: @Sendable () -> Bool
     let resolveAccount: @Sendable () async throws -> AnnotationLocalEditorCloudAccount?
     let debounce: @Sendable (Annotation) async throws -> Annotation
-    let upload: @Sendable (Annotation) async -> AnnotationLocalEditorCloudRemoteResult
+    let uploadDestination: @Sendable (AnnotationLocalEditorCloudAccount) throws -> AnnotationExchangeDestination
+    let upload: @Sendable (AnnotationCloudUploadValue, AnnotationLocalEditorCloudUploadAuthorization) async -> AnnotationLocalEditorCloudRemoteResult
     let workerRequest: @Sendable () -> URLRequest?
     let waitForWorker: @Sendable () async throws -> Void
     let sendWorker: @Sendable (URLRequest) async -> Result<Void, any Error>
+}
+
+/// In-process authority captured by the original pending owner. The provider
+/// invokes the exact validation closure around each asynchronous server lookup;
+/// this value cannot be reconstructed from a persisted account identifier.
+struct AnnotationLocalEditorCloudUploadAuthorization: Sendable {
+    let connection: AnnotationLocalEditorConnection
+    let account: AnnotationLocalEditorLifetime
+    let identity: AnnotationLocalEditorCloudAccount
+    let destination: AnnotationExchangeDestination
+    let validate: @Sendable () async throws -> Void
 }
 
 /// Immutable local intent and original account proof, captured before commit.
@@ -235,7 +259,26 @@ final class AnnotationLocalEditorCloudPublication: Sendable {
         // The original operation is admitted now. The checks above do not claim
         // an atomic OS account/remote transaction. Keep its actual outcome even
         // if a later notification, source write or retirement refuses local ACK.
-        let remote = await client.upload(saved.snapshot.annotation)
+        let payload: AnnotationCloudUploadValue
+        do { payload = try .committed(saved, digest: AnnotationExchangePlatformDigest()) }
+        catch {
+            return .init(remote: .notAttempted(.invalidRecord), pending: .retained(.invalidRecord),
+                worker: .notAttempted(.invalidRecord), mayDeliverToOriginalOwner: false)
+        }
+        let authorization: AnnotationLocalEditorCloudUploadAuthorization
+        do {
+            guard let identity = preparation.identity else { throw AnnotationLocalEditorCloudDeferral.accountUnavailable }
+            authorization = .init(connection: storage.connection, account: client.account.lifetime,
+                identity: identity, destination: try client.uploadDestination(identity), validate: {
+                    try storage.requireCloudWitness(witness, account: client.account.lifetime)
+                    _ = try await preparation.requireAccount()
+                    try storage.requireCloudWitness(witness, account: client.account.lifetime)
+                })
+        } catch {
+            return .init(remote: .notAttempted(.invalidPublication), pending: .retained(.invalidPublication),
+                worker: .notAttempted(.invalidPublication), mayDeliverToOriginalOwner: false)
+        }
+        let remote = await client.upload(payload, authorization)
         var pending: AnnotationLocalEditorCloudPendingResult = .retained(.sourceChanged)
         var continuationWitness: AnnotationLocalEditorCloudWitness? = witness
         switch remote {
@@ -245,7 +288,8 @@ final class AnnotationLocalEditorCloudPublication: Sendable {
         case .succeeded:
             do {
                 _ = try await preparation.requireAccount()
-                continuationWitness = try storage.acknowledgeCloud(witness, account: client.account.lifetime)
+                continuationWitness = try storage.acknowledgeCloud(witness, account: client.account.lifetime,
+                    destination: authorization.destination)
                 // Returning from acknowledgeCloud proves its real COMMIT; no
                 // post-COMMIT refusal can turn this acknowledgement into rollback.
                 pending = .acknowledged

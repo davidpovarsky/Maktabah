@@ -1,0 +1,59 @@
+{
+  "actual_apple_diagnostic": {
+    "component_compile": "FAILED",
+    "component_execution_claimed": false,
+    "diagnostic": "AnnotationEnvelopeJSONCodec not in scope in transport test; contextual .string follow-on",
+    "run_id": 46270616041,
+    "source_sha": "56e21b0d006bffd1e75e1e624f4356823e80d2d9"
+  },
+  "at_utc": "2026-11-29T14:13:08.460042+00:00",
+  "checks_executed_in_this_followup": {
+    "apple_compile": false,
+    "cloudkit_service": false,
+    "component_behavior": false,
+    "full_native_app": false,
+    "source_hashes_and_test_inverse": true
+  },
+  "historical_review_sha256": "3d9b50486b2c00a5ed3fc5a84373ed00a54692857d57550ac8e22e04269eed57",
+  "next_owner": "wave3_ui single composed Apple follow-up and coherent product commit",
+  "owner": "wave2_library",
+  "schema": "otzaria.annotation-transport-review-followup/1",
+  "selected_note_review": {
+    "files": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": {
+        "bytes": 70817,
+        "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+        "bytes": 52774,
+        "sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba"
+      },
+      "Tests/HQ/annotation-cloud-envelope/Acceptance.swift": {
+        "bytes": 60219,
+        "sha256": "b00a365c9628d5c7434850eefa9dd92d3223e1979358b4b87b09c9086f955039"
+      },
+      "Tests/HQ/annotation-cloud-envelope/run-apple-adapters.py": {
+        "bytes": 24028,
+        "sha256": "f148bc7b37e35be152032695eeff74b113674f40ba87ff54fdd188d19fe05590"
+      }
+    },
+    "findings": [],
+    "properties": [
+      "The selected original row ID and expected CloudKit record ID are checked together with exact UTF-8 equality inside the owned transaction before receipt lookup.",
+      "Only explicit nil/nil allows global enumeration; stale, missing or mixed identity fails closed.",
+      "The existing UI owner passes its captured original annotation record ID after validating original connection/account context.",
+      "The new control performs actual original deletion and SQLite row-ID reuse, then verifies stale refusal and exact/global inert discovery.",
+      "Prior UI/PBX/catalog proof is reusable only with identical stage inputs and Apple compiler/Xcode/SDK; Replay16 also requires exact generated whole compiled files, production methods and all sixteen original passing case identities. Changed core/adapter/transport inputs are rerun."
+    ]
+  },
+  "status": "SOURCE_DELTA_REVIEW_CLEAR_APPLE_FOLLOWUP_PENDING",
+  "test_correction": {
+    "after_bytes": 19699,
+    "after_sha256": "c53a76379da17f388728377e64d01f343456ed9e775c320a231bb1565e639cc7",
+    "before_sha256": "412f66cb60351788a6389c8f74640ab6514f6c2f7ed7cda7cfc7ff25bdbed9d1",
+    "exact_inverse_verified": true,
+    "only_change": "import OtzariaActionCore",
+    "path": "Tests/HQ/annotation-cloud-envelope/CloudKitTransportAcceptance.swift"
+  },
+  "three_transport_product_files_unchanged": true
+}

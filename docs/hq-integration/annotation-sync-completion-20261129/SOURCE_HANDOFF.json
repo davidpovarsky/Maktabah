@@ -1,0 +1,301 @@
+{
+  "schema": "otzaria-annotation-sync-source-handoff/1",
+  "base": "d200024721ec390d8e1657546ce94bce1094e504",
+  "branch": "codex/otzaria-annotation-sync-completion-20261129",
+  "root_compared": "6508f16ffb5105a112798d3d8ee1ac6903051fec",
+  "source_status": "READY_FOR_ROOT_INTEGRATION_WITH_NATIVE_APP_GATES_OPEN",
+  "verification_commit": "f3bdcde904cc3cc7c1364598e97ca5cfcd296c71",
+  "verification_run": 46271799237,
+  "actual_result_sha256": "92b5f1bebbe225819abe8c8604c83162705f1c9e5e77123d843b5dc082a99604",
+  "product_paths": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "classification": "SHARED_INTEGRATION_SEAM",
+      "before_blob": "33f129f52b4915841273e686b3f1203e1a31abce",
+      "before_sha256": "578fb632e5a572405b0dad45e33b57d0e2cf64f85713f7e9d6035b92f79260f2",
+      "after_sha256": "a87b523840725bf02f7c77ed4f018ce168239af09ff3efcddf2a63e2220ef760",
+      "bytes": 663276,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "cf5bfd0062da1dcbf413bed5ed036c403aa12289",
+      "before_sha256": "e847f6836a01685f4a8f13f58811975da37ea029c4bb0f2c116a5f96bf4a1eb9",
+      "after_sha256": "1e186762b68a250783d0fbdbcbe92b0c954167c2f2f15cfb0973a127b3555270",
+      "bytes": 15697,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "dbc6bbfe13f1ec744054e406ef4133684535fb71",
+      "before_sha256": "418b6e85d0dd9f8359f27d9f689c65b7ff63df37830dcffe62d75c54c2e824ec",
+      "after_sha256": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0",
+      "bytes": 109246,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "63d0d4ed704bee8d66b38afa154b6965c8f7b0d2eea2aa3f40d218c2528a287a",
+      "bytes": 14350,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "bytes": 16615,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "bytes": 26893,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "bytes": 70817,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "b6b56190831e0178e36bc9acc543d858a063349e",
+      "before_sha256": "2b0c7f737f39118dd07622d4199bac25285fd51b017af886d45d2aee013da99c",
+      "after_sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "bytes": 3520,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "a1ddaf0ff4a243d9cef5850c144941728927f650",
+      "before_sha256": "f118f576851026d43cafbb0f6efb1595e76f9ab950dc0c0c95c6d61c5d641e17",
+      "after_sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "bytes": 17494,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "a5cfd6b8b948207c0b238e38977e179f9bfa3033",
+      "before_sha256": "3936c2f6664daf6013e38e0daf52a2c3a28a27780f171b27948af907e09f4dc7",
+      "after_sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "bytes": 94272,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "96de5b1d4513d531451032a6c9f18287826adb1a",
+      "before_sha256": "4a413a4823005f5b2e3a1aec80666910b075c2074c58c4e4dd9445415df6251c",
+      "after_sha256": "1f785bfb5137cd40b74cc178d15e7de5211d95a2ca216e889a50eaa83179e63f",
+      "bytes": 27911,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "6707ce8c6c6907698ade66192d2edd82ea57b7e7",
+      "before_sha256": "cae0446fcac749d9cab5fef3e627c0b5a59e54953cace627e01eeaa9972d5a69",
+      "after_sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0",
+      "bytes": 21971,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "cd328aa9e29cd02f7ffebbc883f3ebce5300688a",
+      "before_sha256": "551fabe0cbc3f75e787eb69f18eaa03e50805e8de2d55f01145796838af84b62",
+      "after_sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba",
+      "bytes": 52774,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "ed3b404165e39944321f81788b37bb0f63118543",
+      "before_sha256": "632b55eb5e39dac79b58c946d430f331695aa3dda657dba9b39afa42586208c6",
+      "after_sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e",
+      "bytes": 45438,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "13d158f6377516468f6bf7ee57f3644507ce8a82e5d590f0538b4dc345b36f57",
+      "bytes": 19721,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "dec8c91e4f0d94aa996d2d138af7fdde00a05756349f8c6016c39e82dc5683ea",
+      "bytes": 2154,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": null,
+      "before_sha256": null,
+      "after_sha256": "5df38e8312470e397f3bad3bae5def6ed8db84eee01827360a02125584d0ba92",
+      "bytes": 9615,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
+      "classification": "SHARED_INTEGRATION_SEAM",
+      "before_blob": "b69beff60286d77cb8591e92bb1d1f254283c5dd",
+      "before_sha256": "5b6497053a3ec4db16980333201bda89269ea93d89cd4057bff8aa542ee5c365",
+      "after_sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a",
+      "bytes": 86337,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "before_blob": "f41dd5e97604e54322aad4cbef3a37906e30cb6b",
+      "before_sha256": "9511ae34354914d1637c524c1a75d0479831bb4ade430e51fbf81ff5b5d98239",
+      "after_sha256": "53ef35c683f1790d2cc0d9d5acab825fd5c70d947793f345e1d0ebac5316cd75",
+      "bytes": 21336,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/Core/CloudKit/CloudKitCoreManager.swift",
+      "classification": "UPSTREAM_OWNED",
+      "before_blob": "970f67f278ecf9f38070eae88fc1d5d46a6b370b",
+      "before_sha256": "1d0778f9b096983378ebc8d9ce44cb59300792b8beccf50adf46a5ee1a87ece0",
+      "after_sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "bytes": 14982,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/Core/Configuration/NetworkMonitor.swift",
+      "classification": "UPSTREAM_OWNED",
+      "before_blob": "cff5c809b4a258555fbb869a75728e6a5562f0e2",
+      "before_sha256": "eb3ea4c3da4433eef6773d40b606e478d33ffdef1214e0cda6c4896d1a94ef4c",
+      "after_sha256": "7ce4955bcec42281528c1f1038bb43f44bbc0351a48c3ca6dc986ab40fdf945f",
+      "bytes": 2582,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/Core/Database/CloudKitSyncManager.swift",
+      "classification": "UPSTREAM_OWNED",
+      "before_blob": "cb400f59c5154688532524622544e135634d5cca",
+      "before_sha256": "f5bbfde7f1c2c3e10bba5cbb7ea7066db321b1ecdd80ee5e15a27c7f556763ad",
+      "after_sha256": "55bfad0452d8c7a8b86cbb76abb46694790090802cf04a001a830281c5d891b1",
+      "bytes": 42246,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "classification": "UPSTREAM_OWNED",
+      "before_blob": "96fb9890aab0804090247c9b9f8f8700c56de892",
+      "before_sha256": "0e5f39c024d79eda212650cdc22b44209aa7d323966dc38106b77e8604739f6f",
+      "after_sha256": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2",
+      "bytes": 46867,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "classification": "UPSTREAM_OWNED",
+      "before_blob": "aed5ca06c5839a1169ac0e41b02967d028047df6",
+      "before_sha256": "9199ee115f394f89a2b70f2d4a224d817b7fd5def7645f7487f0598fbc143e37",
+      "after_sha256": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea",
+      "bytes": 15464,
+      "mode": "100644"
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "classification": "UPSTREAM_OWNED",
+      "before_blob": "465c81c9af7c75136898e0afe92fb80b35178d7c",
+      "before_sha256": "1954ba44e312863a2a9c82641eb295365c8294ce86330e5c9e9a862780eb2647",
+      "after_sha256": "4a5fc20b0f4529c04ef5290564a7d9d12c2a53be9ec43008ff0da8f223cd4a65",
+      "bytes": 14743,
+      "mode": "100644"
+    }
+  ],
+  "exact_current_compiled_or_parsed_paths": [
+    "Maktabah.xcodeproj/project.pbxproj",
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+    "Source/Core/CloudKit/CloudKitCoreManager.swift",
+    "Source/Core/Configuration/NetworkMonitor.swift",
+    "Source/Core/Database/CloudKitSyncManager.swift",
+    "Source/Features/Annotations/Database/AnnotationRepository.swift",
+    "Source/Features/Annotations/Database/AnnotationStore.swift",
+    "Source/UI/iOS/MaktabahApp.swift",
+    "Tests/HQ/annotation-cloud-envelope/Acceptance.swift",
+    "Tests/HQ/annotation-cloud-envelope/CloudKitObjectAcceptance.swift",
+    "Tests/HQ/annotation-cloud-envelope/CloudKitTransportAcceptance.swift",
+    "Tests/HQ/annotation-cloud-envelope/ComponentBoundary.swift",
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Acceptance.swift",
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/Boundary.swift.in",
+    "Tests/HQ/annotation-cloud-envelope/replay-coordinator/generate.py",
+    "Tests/HQ/annotation-cloud-envelope/run-apple-adapters.py",
+    "Tests/HQ/annotation-cloud-envelope/run.py",
+    "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudAcceptance.swift",
+    "tools/hq-local-annotation-editor-acceptance.py",
+    "Tests/HQ/annotation-cloud-envelope/receipts/adapters-1-result.json",
+    "Tests/HQ/annotation-cloud-envelope/receipts/adapters-1-methods.json"
+  ],
+  "catalog_source_equivalence": "CATALOG_ORDER_EQUIVALENCE.json",
+  "new_source_files": [
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudConflictReviewUI.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplay.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayInventory.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReplayUI.swift"
+  ],
+  "native_qualified": false,
+  "provider_qualified": false,
+  "release_qualified": false,
+  "root_ownership": [
+    "Final integration/cherry-pick",
+    "SDK intake and NOTICE",
+    "Authentic release signing",
+    "CloudKit production auth/schema deployment",
+    "Original native/performance/VoiceOver and TestFlight"
+  ],
+  "agent_ownership_retained": [
+    "Final-integration-source.inputs.json binding after root final product freeze",
+    "hq-stage2-focused-apple.inputs.json binding fields",
+    "hq-stage2-otzaria-test-additions.json binding fields"
+  ]
+}
