@@ -89,6 +89,7 @@ private enum MaktabahBackgroundPickerSource {
 }
 
 struct MaktabahBackgroundBookQuery: EntityStringQuery {
+    static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundBookEntity] {
         guard identifiers.count <= 100 else { throw BackgroundActionFailure.invalidArgument("identifiers") }
         var result: [MaktabahBackgroundBookEntity] = []
@@ -111,6 +112,7 @@ struct MaktabahBackgroundBookQuery: EntityStringQuery {
 }
 
 struct MaktabahBackgroundLocationQuery: EntityStringQuery {
+    static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @MainActor func entities(for identifiers: [String]) async throws -> [MaktabahBackgroundLocationEntity] {
         guard identifiers.count <= 25 else { throw BackgroundActionFailure.invalidArgument("identifiers") }
         var result: [MaktabahBackgroundLocationEntity] = []
