@@ -1,0 +1,51 @@
+{
+  "added_exact_sdk_records": [
+    "Tools/OriginalEditor/HostedRelease/run_release.py",
+    "Tools/OriginalEditor/HostedSDK/apple_device_export_fixture.py",
+    "Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py",
+    "Tools/OriginalEditor/HostedSDK/native-device-exports.json",
+    "Tools/OriginalEditor/HostedSDK/native-python-device-export.json",
+    "Tools/OriginalEditor/HostedSDK/test_consumer_cancellation.py",
+    "Tools/OriginalEditor/hosted_consumer_install.py",
+    "Tools/OriginalEditor/hosted_device_export_preflight.py",
+    "Tools/OriginalEditor/hosted_libssh2_bitcode.py",
+    "Tools/OriginalEditor/hosted_native_device_export.py",
+    "Tools/OriginalEditor/hosted_python_device_export.py",
+    "Tools/OriginalEditor/hosted_python_device_preflight.py"
+  ],
+  "all_acceptance_flags_false": true,
+  "changed_existing_sdk_records": [
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json",
+    "Tools/OriginalEditor/hosted_sdk_job.py"
+  ],
+  "current_dependency_owners": {
+    "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+  },
+  "current_review_sha256": "0e631fac24de6479e8c4ed0000b166ac3e29d7a664dd38764b6ae3801743d08c",
+  "direct_link_products": 12,
+  "files": {
+    "Scripts/CI/current-hosted-sdk-ownership-review.json": {
+      "after_bytes": 7829,
+      "after_sha256": "0e631fac24de6479e8c4ed0000b166ac3e29d7a664dd38764b6ae3801743d08c",
+      "before_sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d"
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "after_bytes": 19235,
+      "after_sha256": "c46725280dad9365c499e813ac0817a84c28a3f47bbd25f9f92ebb12f3abdb03",
+      "before_sha256": "2f14469f4b26439508e4c49230398f9cdc52bde02b2f2259c6a1f10debf9e752"
+    }
+  },
+  "helper_single_literal_inverse_exact": true,
+  "historical_owner": {
+    "Logging": "Logger"
+  },
+  "host_base": "54365005d203732bbb3d92d309cdb4ad2ba61e6b",
+  "implementation_modules": 13,
+  "other_review_fields_identical": true,
+  "previous_review_sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d",
+  "schema": "otzaria.host-sdk65bc-source-pin-inverse/1",
+  "sdk_source_sha": "65bc46aa427e2b82852205678425ee80911728ec",
+  "sdk_source_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+  "test_and_fixture_source_changes": 0,
+  "total_required_sdk_source_inputs": 25
+}

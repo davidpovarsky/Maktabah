@@ -12,7 +12,7 @@ import re
 import struct
 
 
-REVIEW_SHA256 = 'd606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d'
+REVIEW_SHA256 = '0e631fac24de6479e8c4ed0000b166ac3e29d7a664dd38764b6ae3801743d08c'
 FIELD = 'current_hosted_ownership'
 PROFILE_FIELD = 'current_hosted_logging_profile'
 DYLIB_COMMANDS = {0xC, 0xD, 0x80000018, 0x8000001F, 0x80000023, 0x20}
