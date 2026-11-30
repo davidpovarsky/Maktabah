@@ -1,0 +1,280 @@
+{
+  "actualExecutableSHA256": "85bbe3e84c60ce2f911fb5a68948c3b7b1251f862e57e285ee09529791664294",
+  "baseSHA": "1a555712e5a8c204ea6c7bc1edd3f2046bc39159",
+  "checks": [
+    {
+      "name": "original_numeric_search_key_reproduces_catalog_rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "stable_path_and_numeric_alias_keep_original_line",
+      "status": "PASS"
+    },
+    {
+      "name": "empty_file_path_retains_original_numeric_fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical_scoped_hit_preserves_cursor_and_snippet",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_book_unknown_key_and_missing_record_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign_backend_wrong_line_and_invalid_numbers_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical_collision_is_rejected_by_original_resolver",
+      "status": "PASS"
+    },
+    {
+      "name": "strict_catalog_and_scope_checks_are_unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "original_generation_retirement_prevents_result_publication",
+      "status": "PASS"
+    }
+  ],
+  "coreGitTree": "23637e542a99fd6631aa2bf49c26a8587d3148ee",
+  "files": [
+    {
+      "bytes": 22449,
+      "path": "prior-harness-layout/RESULT.json",
+      "sha256": "498f8a347789cc677a1a6c38cc243f03c3192f9784edf514aba290b1a6216b41"
+    },
+    {
+      "bytes": 0,
+      "path": "prior-harness-layout/actual-layout-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2840,
+      "path": "prior-harness-layout/actual-layout-diagnostic.json",
+      "sha256": "25ec93fcf8564bb74e4a76411d09c121077e7cd14bd17bc15fdeef8abfbc4558"
+    },
+    {
+      "bytes": 551,
+      "path": "prior-harness-layout/original-core-build.log",
+      "sha256": "925ce1c2c96828fb84e9cb08209c4027531c8f2f0c06953610dc1b46f993573d"
+    },
+    {
+      "bytes": 1201,
+      "path": "successful/CHECKS.json",
+      "sha256": "3a2566465b7f883b1b54f00de78617c34e592678f606c1d6a05ac158312e42ee"
+    },
+    {
+      "bytes": 28863,
+      "path": "successful/RESULT.json",
+      "sha256": "e5860f8d71ba2994cdc9bdc8a72e5ab615d9c12d5a48e7d79b20ac880e68492b"
+    },
+    {
+      "bytes": 460,
+      "path": "successful/admission.json",
+      "sha256": "44a3612db2af988cd69d44c49ff244fe58a82bd38e8baec009b07d3030f88853"
+    },
+    {
+      "bytes": 0,
+      "path": "successful/component-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524,
+      "path": "successful/component-run.log",
+      "sha256": "6a44b8dc1b47e76cecfd124ee6a44a3f2538b879845e344fd54ce6c6f9957ba6"
+    },
+    {
+      "bytes": 9314,
+      "path": "successful/generated/ActionAppIdentityBridge.swift",
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08"
+    },
+    {
+      "bytes": 1899,
+      "path": "successful/generated/BooksData.swift",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "bytes": 32419,
+      "path": "successful/generated/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "bytes": 3052,
+      "path": "successful/generated/OriginalBookSchema.swift",
+      "sha256": "96378c5ba760084848f1906065f9431aecbc35b99cec01874c19741ab1ee7491"
+    },
+    {
+      "bytes": 6112,
+      "path": "successful/generated/OriginalRecordBoundary.swift",
+      "sha256": "248d0e6d796cbbae25a171a50a9fed81abe8db1d6a5f2dee4bca836605c44a37"
+    },
+    {
+      "bytes": 10936,
+      "path": "successful/generated/OriginalRecordIdentityChecks.swift",
+      "sha256": "7497439ca489d5123e78b8c326e589a6f0106091ac91f690780b79bff54613de"
+    },
+    {
+      "bytes": 142,
+      "path": "successful/generated/OriginalRemoveHarakat.swift",
+      "sha256": "28d63e2aab167b248e6d8dfcc6ed21ea97fb5a8819293f96afd38026fadb15ca"
+    },
+    {
+      "bytes": 1516,
+      "path": "successful/generated/OriginalSearchIdentity.swift",
+      "sha256": "9c02c4df9f8547dea0454bf92151eeeb546a41f02313fe56fa6d7b0a6bb32462"
+    },
+    {
+      "bytes": 28375,
+      "path": "successful/generated/SQLiteDatabase.swift",
+      "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138"
+    },
+    {
+      "bytes": 14329,
+      "path": "successful/generated/String+Arabic.swift",
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+    },
+    {
+      "bytes": 1386,
+      "path": "successful/generated/StringInterner.swift",
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "bytes": 443,
+      "path": "successful/generated/UnusedZstdBoundary.swift",
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    {
+      "bytes": 583,
+      "path": "successful/original-core-build.log",
+      "sha256": "fda1a9aaef92cda4a09695f770d863912ddeee90eb128084cdc65d380803043f"
+    },
+    {
+      "bytes": 157,
+      "path": "successful/owner.log",
+      "sha256": "c35550b7e87d45017f5c266a2930a25344e0a803a9767ad5144b24f6930c04c4"
+    },
+    {
+      "bytes": 21041,
+      "path": "successful/source-inputs.json",
+      "sha256": "64994681aed210f72d9b73c6efc4afd32f6e6ad453c32d0b2d32a437dcc410e7"
+    }
+  ],
+  "limits": {
+    "actualOriginalSQLite": true,
+    "actualTantivyOrRPC": false,
+    "appOrExtensionBuild": false,
+    "fullAppBootstrap": false,
+    "iOSSystemDispatch": false,
+    "originalBooksData": true,
+    "originalReadMethods": true,
+    "signingOrTestFlight": false,
+    "unchangedActionProjection": true
+  },
+  "nativeStagePreserved": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "priorAttempt": {
+    "cause": "Harness assumed older SwiftPM native intermediate path. Installed Swift6.4 reports out/Products/Debug and supplies original Core.o with its module directory.",
+    "componentTestsExecuted": 0,
+    "correction": "Use original SwiftPM --show-bin-path, verify its module/object product, record exact product hashes.",
+    "correctionCommit": "b01e5d425b15edc30bd9a6197654b79a33dfc729",
+    "originalCoreBuildSucceeded": true,
+    "productSourceChangedByCorrection": false,
+    "sourceSHA": "f914ae7f832541b5d7143f49e516d90f67321024",
+    "status": "HARNESS_PRODUCT_DISCOVERY_FAILURE"
+  },
+  "productFileSHA256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c",
+  "productSourceSHA": "14e7d349ae7792e0825cfa55d57b312fc801cc28",
+  "productionChangedPaths": [
+    "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift"
+  ],
+  "retainedActualExecutable": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/OriginalRecordIdentityChecks",
+  "schemaVersion": 1,
+  "sourceReview": {
+    "peer": "apple_surface_research reviewed exact14e7 original resolver, independent raw-key authority, canonical round-trip, backend/line and original generation ownership; no concrete blocker.",
+    "reviewIsRuntimeAcceptance": false,
+    "root": "Reviewed exact14e7 original adapter diff and complete method; no concrete blocker."
+  },
+  "sourceSHA": "b01e5d425b15edc30bd9a6197654b79a33dfc729",
+  "stages": {
+    "componentCompile": {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-module-cache-path",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/module-cache",
+        "-j",
+        "1",
+        "-I",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/action-core-build/out/Products/Debug",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/ActionAppIdentityBridge.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/BooksData.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/LibraryBackendModels.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/OriginalBookSchema.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/OriginalRecordBoundary.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/OriginalRecordIdentityChecks.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/OriginalRemoveHarakat.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/OriginalSearchIdentity.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/SQLiteDatabase.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/String+Arabic.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/StringInterner.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/generated/UnusedZstdBoundary.swift",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/action-core-build/out/Products/Debug/OtzariaActionCore.o",
+        "-lsqlite3",
+        "-o",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/OriginalRecordIdentityChecks"
+      ],
+      "exitCode": 0,
+      "log": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/component-compile.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.279
+    },
+    "componentRun": {
+      "argv": [
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/OriginalRecordIdentityChecks",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/owned-records",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/CHECKS.json"
+      ],
+      "exitCode": 0,
+      "log": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/component-run.log",
+      "logSHA256": "6a44b8dc1b47e76cecfd124ee6a44a3f2538b879845e344fd54ce6c6f9957ba6",
+      "seconds": 0.347
+    },
+    "originalCore": {
+      "argv": [
+        "xcrun",
+        "swift",
+        "build",
+        "--package-path",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/original-action-core",
+        "--scratch-path",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/action-core-build",
+        "--configuration",
+        "debug",
+        "--target",
+        "OtzariaActionCore",
+        "--jobs",
+        "2"
+      ],
+      "exitCode": 0,
+      "log": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b/controls/original-core-build.log",
+      "logSHA256": "fda1a9aaef92cda4a09695f770d863912ddeee90eb128084cdc65d380803043f",
+      "seconds": 14.393
+    }
+  },
+  "status": "PASS_9_ORIGINAL_RECORD_IDENTITY_CONTROLS",
+  "successfulMacEvidence": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b",
+  "toolchain": {
+    "macOSSDK": "27.0",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0"
+}
