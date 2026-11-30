@@ -1,0 +1,248 @@
+{
+  "status": "UNSIGNED_DEVICE_QUICKLOOK_BUILD_PRODUCT_AND_SOURCE_CUSTODY_PASS",
+  "sourceSHA": "68a9d3d79755b263b61c5ba8565098ef98694959",
+  "target": "MaktabahSpotlightPreview",
+  "nativeBuild": {
+    "source_sha": "68a9d3d79755b263b61c5ba8565098ef98694959",
+    "command": [
+      "xcodebuild",
+      "-workspace",
+      "Maktabah.xcworkspace",
+      "-scheme",
+      "MaktabahSpotlightPreview",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "generic/platform=iOS",
+      "-sdk",
+      "iphoneos",
+      "-derivedDataPath",
+      "/Users/m1/caches/DerivedData/maktabah-system-integration-20261130",
+      "-clonedSourcePackagesDirPath",
+      "/Users/m1/caches/SourcePackages/maktabah-system-integration-20261130",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-disableAutomaticPackageResolution",
+      "-jobs",
+      "2",
+      "-resultBundlePath",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/native-spotlight-preview-68a9d3d79-attempt1.xcresult",
+      "CODE_SIGNING_ALLOWED=NO",
+      "COMPILER_INDEX_STORE_ENABLE=NO",
+      "build"
+    ],
+    "stage": "/Users/m1/builds/otzaria-system-integration-20261130/native-r3",
+    "log": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/native-spotlight-preview-68a9d3d79-attempt1.log",
+    "result_bundle": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/native-spotlight-preview-68a9d3d79-attempt1.xcresult",
+    "started_at": "2026-11-30T08:25:06.215651+00:00",
+    "exit_code": 0,
+    "duration_seconds": 120.15,
+    "finished_at": "2026-11-30T08:27:06.369629+00:00",
+    "log_sha256": "3d2127ce9c7b15a99396d0056488d1bbc13cc92eeb1588d4926bd872cd8cee50",
+    "signed": false,
+    "runtime_executed": false,
+    "df_after": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 428811096   3808272   100% 6880176 38082720   15%   /System/Volumes/Data\n"
+  },
+  "productAudit": {
+    "status": "UNSIGNED_DEVICE_QUICKLOOK_BUILD_PRODUCT_AND_EXACT_SOURCE_AUDIT_PASS",
+    "sourceSHA": "68a9d3d79755b263b61c5ba8565098ef98694959",
+    "recordedAt": "2026-11-30T08:28:41.009276+00:00",
+    "buildLogSHA256": "3d2127ce9c7b15a99396d0056488d1bbc13cc92eeb1588d4926bd872cd8cee50",
+    "product": "/Users/m1/caches/DerivedData/maktabah-system-integration-20261130/Build/Products/Debug-iphoneos/MaktabahSpotlightPreview.appex",
+    "retainedProduct": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/product/MaktabahSpotlightPreview.appex",
+    "info": {
+      "BuildMachineOSBuild": "26A428",
+      "CFBundleDevelopmentRegion": "en",
+      "CFBundleDisplayName": "Otzaria Preview",
+      "CFBundleExecutable": "MaktabahSpotlightPreview",
+      "CFBundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "CFBundleInfoDictionaryVersion": "6.0",
+      "CFBundleName": "MaktabahSpotlightPreview",
+      "CFBundlePackageType": "XPC!",
+      "CFBundleShortVersionString": "1.0.0",
+      "CFBundleSupportedPlatforms": [
+        "iPhoneOS"
+      ],
+      "CFBundleVersion": "195",
+      "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+      "DTPlatformBuild": "24A430",
+      "DTPlatformName": "iphoneos",
+      "DTPlatformVersion": "27.0",
+      "DTSDKBuild": "24A430",
+      "DTSDKName": "iphoneos27.0",
+      "DTXcode": "2700",
+      "DTXcodeBuild": "27A266a",
+      "MinimumOSVersion": "27.0",
+      "NSExtension": {
+        "NSExtensionAttributes": {
+          "QLIsDataBasedPreview": false,
+          "QLSupportedContentTypes": [
+            "com.davidpovarsky.chavrusatext.library-item"
+          ],
+          "QLSupportsSearchableItems": true
+        },
+        "NSExtensionPointIdentifier": "com.apple.quicklook.preview",
+        "NSExtensionPrincipalClass": "MaktabahSpotlightPreview.MaktabahSpotlightPreviewController"
+      },
+      "UIDeviceFamily": [
+        1,
+        2
+      ],
+      "UIRequiredDeviceCapabilities": [
+        "arm64"
+      ]
+    },
+    "productFileCount": 399,
+    "productBytes": 116929881,
+    "originalMetroArtifactCount": 258,
+    "originalMetroArtifactsMatch": true,
+    "mainJSBundleSHA256": "32a8c40efd1ec11e39b74315d67aa2636229641f6c5c0dcbffd12085ab02cc00",
+    "noDuplicateAppIntentActions": true,
+    "compiledLocaleTables": {
+      "en": {
+        "SystemIntegration": {
+          "keyCount": 108,
+          "sha256": "32260f48bafbefb0e689e473f2e2e3d9e6853b907b3bc7c5b2c3dc496c461529"
+        },
+        "InfoPlist": {
+          "keyCount": 1,
+          "sha256": "4533ad9415e5539785c5f2f50ea0b090244c865ec5606cee2e6f228b25a1f326"
+        },
+        "Annotation": {
+          "keyCount": 37,
+          "sha256": "a2f39a8d89cae77166cc5657da52a4a4beffb64f03727d7068d6c0438e2cc6fd"
+        }
+      },
+      "he": {
+        "SystemIntegration": {
+          "keyCount": 108,
+          "sha256": "89eaab5ef8ccad808a70d735879be3bebe560afca738fa09eee66b1dcd1e3da5"
+        },
+        "InfoPlist": {
+          "keyCount": 1,
+          "sha256": "f7acfd5aa3d7772bd4c06d3436d16595889363175cc7d82eb7c0a9c3e3c73065"
+        }
+      },
+      "ar": {
+        "SystemIntegration": {
+          "keyCount": 108,
+          "sha256": "f469a99bca5a2a888fc6e83b15cfd8d51902827e9c55ec052518bdf18e459b9a"
+        },
+        "InfoPlist": {
+          "keyCount": 1,
+          "sha256": "a33de493a2d4b813a2195a451dc639457d6367c90af67369e026a02c16c383a5"
+        },
+        "Annotation": {
+          "keyCount": 37,
+          "sha256": "544af2e1fcec62a7a8235e63970de5d953edb834a8e6f7a502a9f69f91d50917"
+        }
+      },
+      "id": {
+        "SystemIntegration": {
+          "keyCount": 108,
+          "sha256": "49cdd961d15d4205ead431f182c4786fa69a46b34634646b4b6a434358c20dda"
+        },
+        "InfoPlist": {
+          "keyCount": 1,
+          "sha256": "d5a69d59fbbba2aaf3d09e7131f830bb4c64d6aaca08743dbbd17e0682a16edc"
+        },
+        "Annotation": {
+          "keyCount": 37,
+          "sha256": "80d9421a46493e5b8909cf41c1bbcd64fc001f29fb61ef980c5229368c7cf2b4"
+        }
+      }
+    },
+    "annotationLocaleNote": "Original Annotation catalog has en/ar/id compiled tables; he falls back to the original source language. Read-only Quick Look supplies no annotation write callbacks.",
+    "originalUIAndProviderSymbolsPresent": {
+      "MaktabahSpotlightPreviewController": true,
+      "SpotlightProjectionStore": true,
+      "LibraryStudyTextBlock": true,
+      "MaktabahBackgroundLibraryService": true,
+      "SefariaRuntimeManager": true,
+      "SefariaExpoLifecycleAdapter": true,
+      "OtzariaAppContainer": true
+    },
+    "exactSourceExport": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/exact-target-source.zip",
+      "sha256": "3f817f88a5b9fcf58c6269419d27f41b211f52f557c97fb7b0e986c1f6445e19",
+      "bytes": 14623876,
+      "sourceSHA": "68a9d3d79755b263b61c5ba8565098ef98694959",
+      "sourceFileCount": 2418,
+      "superprojectScope": [
+        "Source",
+        "Scripts",
+        "Podfile",
+        "Podfile.lock",
+        "Maktabah.xcodeproj",
+        "Maktabah.xcworkspace",
+        "Vendor"
+      ],
+      "usedUpstreamPin": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+      "omittedUnconsumedSDKGitlinks": [
+        {
+          "path": "Vendor/HanlinSDK",
+          "mode": "160000",
+          "kind": "commit",
+          "object": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+          "bytes": null
+        }
+      ],
+      "allExportedFileBytes": "Exact canonical Git blob bytes; generated post-build diff and Pod inputs retained separately."
+    },
+    "remainingRuntimeBoundary": "Unsigned arm64 device extension only. Containing app, Hermes embedding, actual Spotlight/Quick Look presentation, input handling and original provider execution remain separate runtime acceptance.",
+    "signingClaim": false,
+    "runtimeClaim": false,
+    "testFlightClaim": false
+  },
+  "productAuditSHA256": "df24273204fa903577b1f9613f4c1c7f90629f269140f079ea4fcb13af28b228",
+  "exactSource": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/exact-target-source.zip",
+    "sha256": "3f817f88a5b9fcf58c6269419d27f41b211f52f557c97fb7b0e986c1f6445e19",
+    "bytes": 14623876,
+    "sourceSHA": "68a9d3d79755b263b61c5ba8565098ef98694959",
+    "sourceFileCount": 2418,
+    "superprojectScope": [
+      "Source",
+      "Scripts",
+      "Podfile",
+      "Podfile.lock",
+      "Maktabah.xcodeproj",
+      "Maktabah.xcworkspace",
+      "Vendor"
+    ],
+    "usedUpstreamPin": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+    "omittedUnconsumedSDKGitlinks": [
+      {
+        "path": "Vendor/HanlinSDK",
+        "mode": "160000",
+        "kind": "commit",
+        "object": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+        "bytes": null
+      }
+    ],
+    "allExportedFileBytes": "Exact canonical Git blob bytes; generated post-build diff and Pod inputs retained separately."
+  },
+  "actualSwiftInputs": {
+    "total": 167,
+    "generated": 6,
+    "original": 161,
+    "fullManifest": "generated-inputs/compiled-swift-inputs.json inside custody archive"
+  },
+  "custody": {
+    "sourceSHA": "68a9d3d79755b263b61c5ba8565098ef98694959",
+    "verifiedAt": "2026-11-30T08:30:09.996528+00:00",
+    "archiveWindows": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r4-68a9d3d79-native-proof.zip",
+    "archiveBytes": 15521442,
+    "archiveSHA256": "11a00ef715cddd41a5938e2c0bc93ee23e72296b107f353bde279fe1f51b3b4d",
+    "verifiedMemberCount": 42,
+    "allProofMembersVerified": true,
+    "productRetainedOnMac": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r4-68a9d3d79/product/MaktabahSpotlightPreview.appex",
+    "nativeBuildClaim": "Unsigned arm64 device Quick Look extension only",
+    "runtimeClaim": false,
+    "testFlightClaim": false
+  },
+  "claimScope": "Exact unsigned iOS 27 arm64 Quick Look extension compilation and linking with original providers/UI. Actual Spotlight/Quick Look invocation, containing app/Hermes embedding, signing and TestFlight are separate.",
+  "hebrewAnnotationAcceptance": false,
+  "signingClaim": false,
+  "runtimeClaim": false,
+  "testFlightClaim": false
+}
