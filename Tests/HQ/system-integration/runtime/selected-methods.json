@@ -122,6 +122,56 @@
         "sefaria",
         "sefariaEmbedded"
       ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinCompletesThroughOriginalSDKWhileAppRemainsTerminated",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinRejectsIncompleteLimitedAndExpiredResponsesWithoutPartialAnswer",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinUnavailableAndDisabledConnectionsMakeNoModelRequest",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testNativeHanlinActionAboveSafariUsesSelectedOriginalTextAndStopsTransport",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testNativeHanlinSnippetToggleRendersRetainedAnswerWithoutAnotherRequest",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testNativeHanlinUserCancelStopsOriginalTransportWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
     }
   ],
   "language": "he",

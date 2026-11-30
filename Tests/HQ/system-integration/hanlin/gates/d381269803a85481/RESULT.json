@@ -1,0 +1,42 @@
+{
+  "affectedGroupsPassed": 12,
+  "files": {
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/CONTROLS.json": {
+      "bytes": 7389,
+      "sha256": "9e618deafc5081663660356888429a8afbf9024224f9d67fe9a8bce05317db8b"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/CONTROLS.log": {
+      "bytes": 2245,
+      "sha256": "debe0ce5b0ae2b635d51dde9c57d504483cfa7d9ad5ba2271f468e488b07f137"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/README.md": {
+      "bytes": 1630,
+      "sha256": "ae0023bfcb87d89472114f2d5ca6027380da314ab8827107c4dd6897e182b94f"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/SOURCE.delta.diff": {
+      "bytes": 11305,
+      "sha256": "4a828bffd3805a7392de4527a085b38c13f0386a617f994427bc21b72c40fc60"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/SOURCE_MANIFEST.json": {
+      "bytes": 5763,
+      "sha256": "d381269803a8548198028bab1bbd13a312887331f2a667f9c291bf4f8faf2ecc"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/r6-openssl-readonly-20261130.json": {
+      "bytes": 4803,
+      "sha256": "6a8a6d2119de05b7dc44bbf59f3a35d939b2849b09c1b0a7b9292ee206b51890"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/r6-system-ui-readonly-20261130.json": {
+      "bytes": 4925,
+      "sha256": "d5c518b2d4121f81d6598ec0b3cd48e69e8c2ec04824e5f1f5b608ba7eccd8d2"
+    }
+  },
+  "nativeExecutions": 0,
+  "priorFullControlGroups": 25,
+  "priorFullControlsSHA256": "ef27590175d2f7a0c4240700b4f99cb4b9ff513125f8a4af09287186b47ffa53",
+  "releaseAcceptance": false,
+  "schema": "otzaria.r6-gate-deadline-proof/1",
+  "simulatorExecutions": 0,
+  "sourceArchiveSHA256": "d90d10620a6e516c547afa2f2c88b556a607d8d5dcb201244d397c1adb5c7555",
+  "sourceManifestSHA256": "d381269803a8548198028bab1bbd13a312887331f2a667f9c291bf4f8faf2ecc",
+  "status": "PASS_AFFECTED_COMPONENT_CONTROLS"
+}

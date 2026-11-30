@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "45622786c57526d9707d80385bcb8a325f70c369",
+  "kind": "R6_TARGET_GENERATOR_ADDITIVE_REVIEW",
+  "state": "PREPARED_NOT_NATIVE_QUALIFIED",
+  "packageReferences": {
+    "HanlinChatCore": "8B664D33DF7899B0EDCAB128",
+    "HanlinScriptExtensions": "8B664D33DF7899B0EDCAB128",
+    "HanlinHostContracts": "029CD78E719D2D8F539F1C85",
+    "HanlinChatUI": "7E52A289619B444249DD5758",
+    "HanlinPresentationKit": "7E52A289619B444249DD5758"
+  },
+  "preserved": [
+    "original engine-sources",
+    "four extension target identities",
+    "SpotlightPreview target source and package lists",
+    "entitlements",
+    "existing package paths and pins",
+    "all original source and resource memberships"
+  ],
+  "generatorDelta": [
+    "existing package product ID mappings",
+    "optional appPackages membership loop; absent in R1-R5"
+  ],
+  "nativeBuild": "NOT_RUN"
+}

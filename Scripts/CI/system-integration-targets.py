@@ -226,8 +226,14 @@ def main():
     p.append(project_id,"packageReferences",background + " /* MaktabahBackgroundCore */,")
     packages={"MaktabahBackgroundCore":background,"OtzariaActionCore":"44E970B960139E9AA64F4E71",
               "TorahInspectorCore":"A10000000000000000000001","ZIPFoundation":"CEF000000000000000000001",
-              "libzstd":"F30576E12FA46222005732C6"}
+              "libzstd":"F30576E12FA46222005732C6",
+              "HanlinChatCore":"8B664D33DF7899B0EDCAB128",
+              "HanlinScriptExtensions":"8B664D33DF7899B0EDCAB128",
+              "HanlinHostContracts":"029CD78E719D2D8F539F1C85",
+              "HanlinChatUI":"7E52A289619B444249DD5758",
+              "HanlinPresentationKit":"7E52A289619B444249DD5758"}
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
+    for name in manifest.get("appPackages", []): package(p,"Maktabah-iOS",name,packages[name])
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
     retired_resources = manifest.get("retiredAppResources", [])
     if set(retired_resources) & set(manifest["appResources"]):

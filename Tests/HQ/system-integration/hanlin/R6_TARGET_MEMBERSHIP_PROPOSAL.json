@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "REVIEW_PROPOSAL_NOT_APPLIED",
+  "base": "b83924d8b7e59eb35e400f58e8e15a3e218cc8ba",
+  "sdkRevision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "requiredPhaseNumber": 6,
+  "engineSourcesAdd": [],
+  "appSourcesAdd": [
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+    "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift"
+  ],
+  "appPackagesAdd": [
+    "HanlinScriptExtensions"
+  ],
+  "packageIDs": {
+    "HanlinChatCore": "8B664D33DF7899B0EDCAB128",
+    "HanlinScriptExtensions": "8B664D33DF7899B0EDCAB128",
+    "HanlinHostContracts": "029CD78E719D2D8F539F1C85",
+    "HanlinChatUI": "7E52A289619B444249DD5758",
+    "HanlinPresentationKit": "7E52A289619B444249DD5758"
+  },
+  "targets": {
+    "MaktabahSystemIntents": {
+      "sourcesAdd": [
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+        "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift"
+      ],
+      "packagesAdd": [
+        "HanlinChatCore",
+        "HanlinHostContracts",
+        "HanlinScriptExtensions"
+      ],
+      "resourcesAdd": []
+    },
+    "MaktabahAction": {
+      "sourcesAdd": [
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift"
+      ],
+      "packagesAdd": [
+        "HanlinChatCore",
+        "HanlinHostContracts",
+        "HanlinScriptExtensions",
+        "HanlinChatUI",
+        "HanlinPresentationKit"
+      ],
+      "resourcesAdd": []
+    },
+    "MaktabahShare": {
+      "sourcesAdd": [
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift"
+      ],
+      "packagesAdd": [
+        "HanlinChatCore",
+        "HanlinHostContracts",
+        "HanlinScriptExtensions",
+        "HanlinChatUI",
+        "HanlinPresentationKit"
+      ],
+      "resourcesAdd": []
+    },
+    "MaktabahSpotlightPreview": {
+      "sourcesAdd": [],
+      "packagesAdd": [],
+      "resourcesAdd": []
+    }
+  },
+  "appOnlyHook": {
+    "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+    "method": "attach(_ manager: iOSNavigationManager) async",
+    "position": "Immediately after successful original store.attach and before the first await",
+    "proposal": "R6_WORKSPACE_REGISTRATION.patch"
+  },
+  "resourceOwner": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+  "appShortcutsChange": false,
+  "extensionSetChange": false,
+  "entitlementsChange": false,
+  "nativeBuild": "NOT_RUN",
+  "osInvocation": "NOT_RUN"
+}

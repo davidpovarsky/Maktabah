@@ -1,0 +1,86 @@
+{
+  "scope": "READ_ONLY_INSTALLED_IOS27_RUNTIME_LOCALIZATION_NO_NATIVE_EXECUTION",
+  "job": {
+    "id": "job_51258d0dee02",
+    "startedAt": "2026-11-30T14:31:11.913364+00:00",
+    "finishedAt": "2026-11-30T14:31:15.868539+00:00",
+    "exitCode": 0
+  },
+  "observations": [
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app/he.lproj/AppIntents.strings",
+      "sha256": "d2d182b1351e5f0f1db2b0cbbafbed242b2ea780c500c79f20ec7c6c9eb657ed",
+      "values": {
+        "Run Shortcut": "הפעלת קיצור",
+        "Stop Shortcut": "עצירת הקיצור"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app/he.lproj/Localizable.strings",
+      "sha256": "4210eb8c73d8009098fcc191d72c8ba1720be539b81e22d63549ee954d9b3c76",
+      "values": {
+        "Run Shortcut": "הפעלת קיצור",
+        "Continue": "המשך",
+        "Stop Shortcut": "עצירת הקיצור"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/VoiceShortcuts.framework/he.lproj/Localizable.strings",
+      "sha256": "c3a3f9725c23938d0e0287df841abdf04c606e9a43cdcac662306823c928324e",
+      "values": {
+        "Continue": "המשך"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WorkflowUI.framework/he.lproj/Localizable.strings",
+      "sha256": "5c46ac9b9f5d21c69987ba27027415cdb175bf09d5632a256399c16811715671",
+      "values": {
+        "Stop Shortcut": "עצירת הקיצור",
+        "Next": "הבא",
+        "Done": "סיום",
+        "Run Shortcut": "הפעלת הקיצור"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WorkflowUICore.framework/he.lproj/Localizable.strings",
+      "sha256": "55722b652e5f7bd327c66592f3c00d061e97b02f39a8e016de04c037bcf69c43",
+      "values": {
+        "Show More": "הצגת עוד"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WorkflowUIServices.framework/he.lproj/WidgetConfiguration.strings",
+      "sha256": "c724d83297e1cd5d95171db201c3b81ef4e224090d2f238b53b9a1bf88bf9e00",
+      "values": {
+        "Done": "סיום"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AdaptiveVoiceShortcuts.framework/he.lproj/Localizable.strings",
+      "sha256": "7a072165132a520a48c658b8533c450833994410d446c5ecd9252eb6a52b7a58",
+      "values": {
+        "CONTINUE": "המשך",
+        "DONE": "סיום",
+        "NEXT": "הבא"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WorkflowEditor.framework/he.lproj/Localizable.strings",
+      "sha256": "ff63d1709d52668c6799a6a9b8e54b1830229e5b741a56456db029a909438eda",
+      "values": {
+        "Run Shortcut": "הפעלת הקיצור",
+        "Continue": "המשך",
+        "Stop Shortcut": "עצירת הקיצור",
+        "Done": "סיום"
+      }
+    },
+    {
+      "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/WorkflowKit.framework/he.lproj/Localizable.strings",
+      "sha256": "c6c0a5dbbf21a4082d4a25e580f6e2802ececbd04fe6e830946c6c34d416d7fb",
+      "values": {
+        "Done": "סיום",
+        "Run shortcut": "הפעלת קיצור"
+      }
+    }
+  ]
+}

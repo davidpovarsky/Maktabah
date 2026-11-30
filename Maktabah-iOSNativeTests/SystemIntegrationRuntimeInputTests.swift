@@ -19,7 +19,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         let backend = try XCTUnwrap(environment["SYSTEM_SURFACE_INPUT_BACKEND"].flatMap(BackendID.init(rawValue:)))
         let revision = try XCTUnwrap(environment["SYSTEM_SURFACE_SOURCE_REVISION"])
         let phase = try XCTUnwrap(environment["SYSTEM_SURFACE_PHASE"])
-        try require(["R2", "R3", "R4", "R5"].contains(phase), "Missing exact shipping phase")
+        try require(["R2", "R3", "R4", "R5", "R6"].contains(phase), "Missing exact shipping phase")
         try require(revision.count == 40 && UIDevice.current.userInterfaceIdiom == .pad,
                     "Require the exact original source on the owned native iPad")
         try require(OtzariaDataProfileRegistry.activeIdentity.id == "production",
@@ -138,7 +138,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             result["generation"] = generation
             // Only original catalog/planner identities are used. No CSSearchableItem
             // or Spotlight projection is consulted to manufacture expected output.
-            if phase == "R4" || phase == "R5" {
+            if phase == "R4" || phase == "R5" || phase == "R6" {
                 result["spotlight"] = try await categoryAndBookInput(roots: roots, work: work,
                     first: first, firstSection: firstSection, backend: backend)
             }

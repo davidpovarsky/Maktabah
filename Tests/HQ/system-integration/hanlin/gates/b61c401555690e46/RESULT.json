@@ -1,0 +1,32 @@
+{
+  "files": {
+    "Tests/HQ/system-integration/hanlin/gates/b61c401555690e46/CONTROLS.json": {
+      "bytes": 7174,
+      "sha256": "ef27590175d2f7a0c4240700b4f99cb4b9ff513125f8a4af09287186b47ffa53"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/b61c401555690e46/CONTROLS.log": {
+      "bytes": 4348,
+      "sha256": "c74842f6007856ba5125497cd58341ddabaf86bd65b495004c78bcd3f9fc879c"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/b61c401555690e46/README.md": {
+      "bytes": 1268,
+      "sha256": "b6c34c13e81a6ae7222537f5814bfe554dabcddd219323bf813f904d078bcb45"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/b61c401555690e46/SOURCE_MANIFEST.json": {
+      "bytes": 5257,
+      "sha256": "b61c401555690e46542541fbfc14552c40e789237fdeca141a3614a0d1b5e1a4"
+    }
+  },
+  "nativeExecutions": 0,
+  "originalGroups": 14,
+  "originalInvocationsPreserved": 29,
+  "passedGroups": 25,
+  "r6Groups": 11,
+  "r6Invocations": 8,
+  "releaseAcceptance": false,
+  "schema": "otzaria.r6-gate-proof/1",
+  "simulatorExecutions": 0,
+  "sourceArchiveSHA256": "1d606e8f92470f859715f4357d354fc7f5d57036548aa7ef290851ba651f38a9",
+  "sourceManifestSHA256": "b61c401555690e46542541fbfc14552c40e789237fdeca141a3614a0d1b5e1a4",
+  "status": "PASS_COMPONENT_CONTROLS"
+}

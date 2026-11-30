@@ -1,0 +1,11 @@
+{
+  "actualGitBaseAuditJob": "job_411491717931",
+  "exitCode": 1,
+  "job": "job_4337e151a726",
+  "output": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 40, in <module>\r\nValueError: Reviewed Git base differs: Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+  "precedingPacketSHA256": "a30df82f56f44ed6fe0609c4e590bec29ae864f8b8345954dfb5abeceb89f900",
+  "resolvedBy": "Exact Git-before binding correction e942b1bb384e6121, without bypassing the source guard.",
+  "schema": "otzaria.r6-source-transfer-refusal/1",
+  "sourceOverlayPerformed": false,
+  "status": "failed"
+}

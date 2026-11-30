@@ -1,0 +1,178 @@
+--- b61c401555690e46/Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift
++++ d381269803a85481/Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift
+@@ -22,7 +22,7 @@
+     }
+ 
+     @MainActor
+-    func testBackgroundHanlinRejectsEOFLengthAndOversizeWithoutPartialAnswer() async throws {
++    func testBackgroundHanlinRejectsIncompleteLimitedAndExpiredResponsesWithoutPartialAnswer() async throws {
+         let (input, fixture) = try prepareHanlinRuntime()
+         let connection = try await saveOriginalHanlinConnection(fixture)
+         let passage = try await originalPassage(input)
+@@ -35,7 +35,26 @@
+             // exercises admission retirement; busy is not credited as refusal
+             // unless the next exact request really reached the original peer.
+         }
+-        captureSystemState("actual-incomplete-hanlin-requests-refused")
++        _ = try await hanlinControl(fixture, ["scenario": "stall"])
++        _ = try await hanlinControl(fixture, ["event": "before-deadline-expiration"])
++        let started = ContinuousClock.now
++        // Let the product's central 25-second deadline fire naturally. This
++        // path never sends native Stop, Task.cancel(), or a transport cancel.
++        try await requireHanlinFailure(fixture, passage: passage, connection: connection, reason: "deadline")
++        let elapsed = started.duration(to: ContinuousClock.now)
++        XCTAssertGreaterThanOrEqual(elapsed, .seconds(24),
++            "An early unrelated refusal cannot qualify automatic expiration")
++        XCTAssertLessThanOrEqual(elapsed, .seconds(35),
++            "The caller must return within the product deadline plus bounded OS dispatch time")
++        let parts = elapsed.components
++        let seconds = Double(parts.seconds) + Double(parts.attoseconds) / 1e18
++        _ = try await hanlinControl(fixture, ["event": "after-deadline-expiration",
++            "callerElapsedSeconds": String(seconds)])
++        let expired = try await waitForHanlinPeer(fixture, requestCount: 4, active: 0)
++        XCTAssertEqual(expired.requests.last?.scenario, "stall")
++        XCTAssertEqual(expired.requests.last?.status, "CLIENT_DISCONNECTED",
++            "Automatic expiration must cancel the actual original transport, not wait for server EOF")
++        captureSystemState("actual-incomplete-limited-and-expired-hanlin-requests-refused")
+     }
+ 
+     @MainActor
+--- b61c401555690e46/Tests/HQ/system-integration/runtime/hanlin_https_fixture.py
++++ d381269803a85481/Tests/HQ/system-integration/runtime/hanlin_https_fixture.py
+@@ -178,14 +178,23 @@
+                 require(document["scenario"] in SCENARIOS and value["activeRequests"] == 0,
+                         "Cannot rearm an active or unknown original request")
+                 value["scenario"] = document["scenario"]
+-            elif set(document) == {"event"}:
++            elif set(document) in ({"event"}, {"event", "callerElapsedSeconds"}):
+                 require(document["event"] in {"before-run", "after-run", "before-native-cancel",
+                     "after-native-cancel", "before-snippet-toggle", "after-snippet-toggle",
+-                    "before-disable", "after-disabled-invocation", "after-unavailable-invocation"},
++                    "before-disable", "after-disabled-invocation", "after-unavailable-invocation",
++                    "before-deadline-expiration", "after-deadline-expiration"},
+                     "Unknown native evidence marker")
++                expiration = document["event"] == "after-deadline-expiration"
++                require(("callerElapsedSeconds" in document) == expiration,
++                        "Only actual deadline return records its caller interval")
++                interval = {}
++                if expiration:
++                    seconds = float(document["callerElapsedSeconds"])
++                    require(0 <= seconds <= 300, "Invalid native caller interval")
++                    interval["callerElapsedSeconds"] = seconds
+                 require(len(value["events"]) < MAX_EVENTS, "R6 evidence marker bound exceeded")
+                 value["events"].append({"name": document["event"], "monotonicSeconds": time.monotonic(),
+-                    "requestCount": len(value["requests"]), "activeRequests": value["activeRequests"]})
++                    "requestCount": len(value["requests"]), "activeRequests": value["activeRequests"], **interval})
+             else:
+                 raise ValueError("Unsupported fixture control")
+             self._retain(value)
+--- b61c401555690e46/Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py
++++ d381269803a85481/Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py
+@@ -5,6 +5,7 @@
+ """
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import plistlib
+@@ -29,7 +30,7 @@
+ }
+ CASES = {
+     "testBackgroundHanlinCompletesThroughOriginalSDKWhileAppRemainsTerminated": ("otzaria", "sefaria", "sefariaEmbedded"),
+-    "testBackgroundHanlinRejectsEOFLengthAndOversizeWithoutPartialAnswer": ("otzaria",),
++    "testBackgroundHanlinRejectsIncompleteLimitedAndExpiredResponsesWithoutPartialAnswer": ("otzaria",),
+     "testBackgroundHanlinUnavailableAndDisabledConnectionsMakeNoModelRequest": ("otzaria",),
+     "testNativeHanlinActionAboveSafariUsesSelectedOriginalTextAndStopsTransport": ("otzaria",),
+     "testNativeHanlinSnippetToggleRendersRetainedAnswerWithoutAnotherRequest": ("otzaria",),
+@@ -230,6 +231,30 @@
+     return receipt
+ 
+ 
++def verify_deadline_expiration(requests, events):
++    """Bind natural deadline return to the original peer's actual disconnect."""
++    before = [row for row in events if row["name"] == "before-deadline-expiration"]
++    after = [row for row in events if row["name"] == "after-deadline-expiration"]
++    require(len(before) == len(after) == 1 and not any(
++        row["name"] in {"before-native-cancel", "after-native-cancel"} for row in events),
++        "Automatic expiration must have exact markers and no explicit native cancellation")
++    caller = after[0].get("callerElapsedSeconds")
++    require(isinstance(caller, (int, float)) and not isinstance(caller, bool)
++            and math.isfinite(caller) and 24 <= caller <= 35,
++            "Automatic expiration did not return within the bounded actual caller interval")
++    require(before[0]["requestCount"] == 3 and before[0]["activeRequests"] == 0
++            and after[0]["requestCount"] == 4,
++            "Automatic expiration did not follow the three actual incomplete/limited requests")
++    started, returned = before[0]["monotonicSeconds"], after[0]["monotonicSeconds"]
++    require(caller <= returned - started <= caller + 10,
++            "Caller interval does not match the peer's before/after expiration observations")
++    expired = requests[-1]
++    require(expired["scenario"] == "stall" and expired["status"] == "CLIENT_DISCONNECTED"
++            and started <= expired["startedMonotonic"] <= returned
++            and max(started + 24, expired["startedMonotonic"]) <= expired["endedMonotonic"] <= returned + 10,
++            "Automatic expiration did not cause a bounded real peer disconnect")
++
++
+ def verify_case(root, case, required, incoming, transport, read_record):
+     value = incoming.get("hanlin", {})
+     require(value.get("version") == 1 and value.get("fixtureID") == transport["fixtureID"]
+@@ -258,8 +283,10 @@
+                 "Missing complete exact original HTTPS request evidence")
+     name = required["selector"].removeprefix(CASE_PREFIX)
+     scenarios = [row["scenario"] for row in requests]
+-    if name == "testBackgroundHanlinRejectsEOFLengthAndOversizeWithoutPartialAnswer":
+-        require(scenarios == ["eof", "length", "oversize"], "R6 must exercise every incomplete/limited finish")
++    if name == "testBackgroundHanlinRejectsIncompleteLimitedAndExpiredResponsesWithoutPartialAnswer":
++        require(scenarios == ["eof", "length", "oversize", "stall"],
++                "R6 must exercise every incomplete/limited finish and automatic expiration")
++        verify_deadline_expiration(requests, events)
+     elif name == "testBackgroundHanlinUnavailableAndDisabledConnectionsMakeNoModelRequest":
+         require(not requests and {row["name"] for row in events} >=
+                 {"after-unavailable-invocation", "after-disabled-invocation"},
+--- b61c401555690e46/Tests/HQ/system-integration/runtime/selected-methods.json
++++ d381269803a85481/Tests/HQ/system-integration/runtime/selected-methods.json
+@@ -135,7 +135,7 @@
+     },
+     {
+       "phase": "R6",
+-      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinRejectsEOFLengthAndOversizeWithoutPartialAnswer",
++      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinRejectsIncompleteLimitedAndExpiredResponsesWithoutPartialAnswer",
+       "allowanceSeconds": 300,
+       "backends": [
+         "otzaria"
+--- b61c401555690e46/Tests/HQ/system-integration/runtime/test_hanlin_runtime.py
++++ d381269803a85481/Tests/HQ/system-integration/runtime/test_hanlin_runtime.py
+@@ -100,6 +100,33 @@
+             bad = copy.deepcopy(value); mutate(bad)
+             with self.assertRaises(ValueError):
+                 evidence.validate_owner(bad, self.repo, REVISION, DEVICE, parent_pid=123, now=110)
++
++    def test_deadline_requires_bounded_caller_and_real_disconnect_without_explicit_cancel(self):
++        # Pure negative-control fixture; it is never native execution evidence.
++        requests = [{"scenario": "stall", "status": "CLIENT_DISCONNECTED",
++                     "startedMonotonic": 101.0, "endedMonotonic": 125.1}]
++        events = [
++            {"name": "before-deadline-expiration", "requestCount": 3,
++             "activeRequests": 0, "monotonicSeconds": 100.0},
++            {"name": "after-deadline-expiration", "requestCount": 4,
++             "activeRequests": 0, "monotonicSeconds": 125.3, "callerElapsedSeconds": 25.2},
++        ]
++        evidence.verify_deadline_expiration(requests, events)
++        for mutate in [lambda r, e: r[-1].update(status="SERVER_BOUND_REACHED"),
++                       lambda r, e: r[-1].update(endedMonotonic=136.0),
++                       lambda r, e: r[-1].update(endedMonotonic=102.0),
++                       lambda r, e: r[-1].update(startedMonotonic=99.0),
++                       lambda r, e: e.pop(),
++                       lambda r, e: e[-1].update(callerElapsedSeconds=1.0),
++                       lambda r, e: e[-1].update(callerElapsedSeconds=35.1),
++                       lambda r, e: e[-1].update(callerElapsedSeconds=float("nan")),
++                       lambda r, e: e[-1].update(requestCount=3),
++                       lambda r, e: e[-1].update(monotonicSeconds=101.0),
++                       lambda r, e: e.append({"name": "before-native-cancel"})]:
++            bad_requests, bad_events = copy.deepcopy(requests), copy.deepcopy(events)
++            mutate(bad_requests, bad_events)
++            with self.assertRaises(ValueError):
++                evidence.verify_deadline_expiration(bad_requests, bad_events)
+ 
+     def test_private_packet_retains_all_new_transitive_records_and_refuses_missing_bytes(self):
+         build = self.repo / "build"; root = build / policy.OUTPUT; root.mkdir(parents=True)

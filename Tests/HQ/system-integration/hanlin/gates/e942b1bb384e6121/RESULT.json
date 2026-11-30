@@ -1,0 +1,32 @@
+{
+  "files": {
+    "Tests/HQ/system-integration/hanlin/gates/e942b1bb384e6121/BASE_BINDING_CORRECTION.json": {
+      "bytes": 7803,
+      "sha256": "e310efc6d57eab288774d2574d4a7cff3435c2af360aba4e7e34ebe14e9bc674"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/e942b1bb384e6121/README.md": {
+      "bytes": 924,
+      "sha256": "47a119062d696096f9d60e097ec12690b7429b2fb10bd41735998a6274aaa1ad"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/e942b1bb384e6121/SOURCE_MANIFEST.json": {
+      "bytes": 5932,
+      "sha256": "e942b1bb384e6121826614c4d8596f2018f17e5c1cedaed4cabc35391b00dc89"
+    },
+    "Tests/HQ/system-integration/hanlin/gates/e942b1bb384e6121/r6-gates-base-git-audit-20261130.json": {
+      "bytes": 6495,
+      "sha256": "571dc1a332edf81d4bcd8098fdf81ae14874a2e7e9bb329c0f4a5fbe2e495605"
+    }
+  },
+  "nativeExecutions": 0,
+  "newControlExecutions": 0,
+  "previousControlledSourceManifestSHA256": "d381269803a8548198028bab1bbd13a312887331f2a667f9c291bf4f8faf2ecc",
+  "retainedControlReceiptsSHA256": [
+    "ef27590175d2f7a0c4240700b4f99cb4b9ff513125f8a4af09287186b47ffa53",
+    "9e618deafc5081663660356888429a8afbf9024224f9d67fe9a8bce05317db8b"
+  ],
+  "schema": "otzaria.r6-git-base-binding-proof/1",
+  "sourceAfterBytesChanged": 0,
+  "sourceArchiveSHA256": "d90d10620a6e516c547afa2f2c88b556a607d8d5dcb201244d397c1adb5c7555",
+  "sourceManifestSHA256": "e942b1bb384e6121826614c4d8596f2018f17e5c1cedaed4cabc35391b00dc89",
+  "status": "EXACT_GIT_BASE_METADATA_CORRECTED"
+}

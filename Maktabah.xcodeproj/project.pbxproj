@@ -5020,6 +5020,270 @@
 			isa = PBXBuildFile;
 			fileRef = 603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */;
 		};
+		FC875883631E2B2B47C42D42 /* HanlinScriptExtensions in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = FFA649AC70277EA756A19416 /* HanlinScriptExtensions */;
+		};
+		1BB64D3B514DBAF0AEA6D5D7 /* MaktabahHanlinRequestPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9FC66D7EEC3401DFE1F0CE2E /* MaktabahHanlinRequestPolicy.swift */;
+		};
+		94518ADAC049AE9860141FCF /* MaktabahHanlinRequestResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2D35166B3A12403F921B3D63 /* MaktabahHanlinRequestResult.swift */;
+		};
+		51FE0615EA6F25C6DAE522EB /* MaktabahHanlinConnectionScope.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5F85BC439523D4909EF00D4C /* MaktabahHanlinConnectionScope.swift */;
+		};
+		3FC6442CE3DD5D2EEB513F6B /* MaktabahHanlinConnections.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0B196A3866D1D980211FE73F /* MaktabahHanlinConnections.swift */;
+		};
+		6A681F230D2E213D9F0B8FC5 /* MaktabahHanlinRequestControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D920DF1CC892032FB0E3E11D /* MaktabahHanlinRequestControl.swift */;
+		};
+		7641DC7C5868F50E43A80D05 /* MaktabahHanlinTransportAdmission.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2678BE4417B44BC27B4A8F4 /* MaktabahHanlinTransportAdmission.swift */;
+		};
+		11AB85452FDEBF24226B4380 /* MaktabahHanlinPassageSelection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F637A893E6EC61A70D90A54E /* MaktabahHanlinPassageSelection.swift */;
+		};
+		8755B7032859CDA8BCE7C0C5 /* MaktabahHanlinResponder.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2D0AE051D1FCC323FE9AFE0 /* MaktabahHanlinResponder.swift */;
+		};
+		69E8EE5BA7B50C0299359D0D /* OtzariaHanlinModelConnectionPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 19D79FC783B975064873EBDC /* OtzariaHanlinModelConnectionPolicy.swift */;
+		};
+		A6FD75BEC8F0A7FC994CD5A3 /* AskMaktabahPassageIntent.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9B178B45A04D326EFC4095E3 /* AskMaktabahPassageIntent.swift */;
+		};
+		8CEE669DFC598712C26A44EF /* MaktabahHanlinConnectionEntity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8EBFD3811746DCF69953999D /* MaktabahHanlinConnectionEntity.swift */;
+		};
+		9672055F81DF8CB534818564 /* MaktabahPassageAnswerSnippet.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 112DE20C117468108DEEA2E7 /* MaktabahPassageAnswerSnippet.swift */;
+		};
+		005546DEFA1ECE85D1DEE7F9 /* MaktabahHanlinConnectionLifecycle.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 302A4906D10C0A2C8989B261 /* MaktabahHanlinConnectionLifecycle.swift */;
+		};
+		DCFE1402464A26F941EB769E /* HanlinChatCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 076F8096D0C373D742347F10 /* HanlinChatCore */;
+		};
+		C898575027670E1180E2DCAE /* HanlinHostContracts in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = CA599F9C2955DDC8CCBB14F5 /* HanlinHostContracts */;
+		};
+		87D33111CF01B028ED37E437 /* HanlinScriptExtensions in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 2E5A1F9125CA156BF4E7178B /* HanlinScriptExtensions */;
+		};
+		4890A7491B85A3E5B76E8FD9 /* OtzariaHanlinModelConnectionPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 19D79FC783B975064873EBDC /* OtzariaHanlinModelConnectionPolicy.swift */;
+		};
+		C80CAE15E0AC42F4677D72CC /* MaktabahHanlinConnectionScope.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5F85BC439523D4909EF00D4C /* MaktabahHanlinConnectionScope.swift */;
+		};
+		DC95A19224E30E68E21BBCAB /* MaktabahHanlinConnections.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0B196A3866D1D980211FE73F /* MaktabahHanlinConnections.swift */;
+		};
+		C6094D50BE6E1124FB1B3397 /* MaktabahHanlinRequestPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9FC66D7EEC3401DFE1F0CE2E /* MaktabahHanlinRequestPolicy.swift */;
+		};
+		2B06E1705A407277B6E2B41B /* MaktabahHanlinRequestResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2D35166B3A12403F921B3D63 /* MaktabahHanlinRequestResult.swift */;
+		};
+		1A8BA9EF9828C3748E94E23E /* MaktabahHanlinPassageSelection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F637A893E6EC61A70D90A54E /* MaktabahHanlinPassageSelection.swift */;
+		};
+		6C92DB55717342A36BD31974 /* MaktabahHanlinRequestControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D920DF1CC892032FB0E3E11D /* MaktabahHanlinRequestControl.swift */;
+		};
+		2F81563D721A6F9339BE5330 /* MaktabahHanlinResponder.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2D0AE051D1FCC323FE9AFE0 /* MaktabahHanlinResponder.swift */;
+		};
+		014EB24E6FF0ED99FA517855 /* MaktabahHanlinTransportAdmission.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2678BE4417B44BC27B4A8F4 /* MaktabahHanlinTransportAdmission.swift */;
+		};
+		0192A55ECE22866F907048DF /* AskMaktabahPassageIntent.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9B178B45A04D326EFC4095E3 /* AskMaktabahPassageIntent.swift */;
+		};
+		6BA0D1ECDE9752EC08177F1A /* MaktabahHanlinConnectionEntity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8EBFD3811746DCF69953999D /* MaktabahHanlinConnectionEntity.swift */;
+		};
+		CC671FA18B5300857EB2D213 /* MaktabahPassageAnswerSnippet.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 112DE20C117468108DEEA2E7 /* MaktabahPassageAnswerSnippet.swift */;
+		};
+		49420596A93DECAA5806CFFF /* HanlinChatCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = D770FB75317EBF8B61337ACA /* HanlinChatCore */;
+		};
+		12BF99E9B2080C8DFF9231BB /* HanlinHostContracts in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 3F46C977DDD1A36C060804A3 /* HanlinHostContracts */;
+		};
+		A484316262F2490ECDE8AF9D /* HanlinScriptExtensions in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 13BDC341FAE20042F536BFE5 /* HanlinScriptExtensions */;
+		};
+		8A3AC18880A509FE3BD71155 /* HanlinChatUI in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = F2F46D51E31664311782BB11 /* HanlinChatUI */;
+		};
+		FDA842E8323169170A399660 /* HanlinPresentationKit in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 98195D2650647DF6F5479C4C /* HanlinPresentationKit */;
+		};
+		F53368152320F8A6FBCF955F /* OtzariaHanlinModelConnectionPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 19D79FC783B975064873EBDC /* OtzariaHanlinModelConnectionPolicy.swift */;
+		};
+		699F71CE626D87C6594B677D /* MaktabahHanlinConnectionScope.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5F85BC439523D4909EF00D4C /* MaktabahHanlinConnectionScope.swift */;
+		};
+		B38FFC5207E743B7EAAAF9E7 /* MaktabahHanlinConnections.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0B196A3866D1D980211FE73F /* MaktabahHanlinConnections.swift */;
+		};
+		1456F22F11DE98AFDF66E86A /* MaktabahHanlinRequestPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9FC66D7EEC3401DFE1F0CE2E /* MaktabahHanlinRequestPolicy.swift */;
+		};
+		CA319190321502A2E484DFF7 /* MaktabahHanlinRequestResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2D35166B3A12403F921B3D63 /* MaktabahHanlinRequestResult.swift */;
+		};
+		59CD8F28107D3706D366A4CF /* MaktabahHanlinPassageSelection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F637A893E6EC61A70D90A54E /* MaktabahHanlinPassageSelection.swift */;
+		};
+		958BB4E3C35D8935A5AB4901 /* MaktabahHanlinRequestControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D920DF1CC892032FB0E3E11D /* MaktabahHanlinRequestControl.swift */;
+		};
+		ECBDADAC3A3179806B27B1D2 /* MaktabahHanlinResponder.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2D0AE051D1FCC323FE9AFE0 /* MaktabahHanlinResponder.swift */;
+		};
+		3FA8BC1E030DD7A9CD3F4DDE /* MaktabahHanlinTransportAdmission.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2678BE4417B44BC27B4A8F4 /* MaktabahHanlinTransportAdmission.swift */;
+		};
+		C1D0E34C37F635A5B2C0F720 /* MaktabahCompactHanlinModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0A3E3C0E055EE1DF908697EC /* MaktabahCompactHanlinModel.swift */;
+		};
+		80795783F5B2AFB672DB07F0 /* MaktabahCompactHanlinView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BCD6930DF5CF4B95CD3568AF /* MaktabahCompactHanlinView.swift */;
+		};
+		19D3D4A85E762BA753E7E6B4 /* MaktabahHanlinSharePresentation.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6F2A6F06B2E1DFAE40D2FE18 /* MaktabahHanlinSharePresentation.swift */;
+		};
+		5E510F6485FFD7AD80528A64 /* HanlinChatCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 65AE6B78AC505F5432FB8BB6 /* HanlinChatCore */;
+		};
+		03EC3E3C0C7AC4BEAF0EC1DC /* HanlinHostContracts in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 2EE1AB26DEF31AB616330BBB /* HanlinHostContracts */;
+		};
+		DAD982A128E3A4C95B5C430C /* HanlinScriptExtensions in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = E2475D8A6D1C3B357260F7ED /* HanlinScriptExtensions */;
+		};
+		ACDE624DC378CBF056EEE36C /* HanlinChatUI in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 10A7EC2AEAF3C4E637A5465B /* HanlinChatUI */;
+		};
+		33561C2D6E9041BF6E86CEF9 /* HanlinPresentationKit in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 33E54208628A41FCCFBD6A1F /* HanlinPresentationKit */;
+		};
+		812A7258B7D46879FDF49A2B /* OtzariaHanlinModelConnectionPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 19D79FC783B975064873EBDC /* OtzariaHanlinModelConnectionPolicy.swift */;
+		};
+		FC25EA3FAB65985BB07A729D /* MaktabahHanlinConnectionScope.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5F85BC439523D4909EF00D4C /* MaktabahHanlinConnectionScope.swift */;
+		};
+		1654CEED710671E04E762CA4 /* MaktabahHanlinConnections.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0B196A3866D1D980211FE73F /* MaktabahHanlinConnections.swift */;
+		};
+		FA9CE2DE9F8B0B31A59CEDB1 /* MaktabahHanlinRequestPolicy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9FC66D7EEC3401DFE1F0CE2E /* MaktabahHanlinRequestPolicy.swift */;
+		};
+		4A8150374DCE5EC63ADD49E7 /* MaktabahHanlinRequestResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 2D35166B3A12403F921B3D63 /* MaktabahHanlinRequestResult.swift */;
+		};
+		B7894506DF8D8AD4A5685A58 /* MaktabahHanlinPassageSelection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F637A893E6EC61A70D90A54E /* MaktabahHanlinPassageSelection.swift */;
+		};
+		E5425BBD3692ED52E6E02DED /* MaktabahHanlinRequestControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D920DF1CC892032FB0E3E11D /* MaktabahHanlinRequestControl.swift */;
+		};
+		81A1E6DF10A9431BAC29ABE7 /* MaktabahHanlinResponder.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2D0AE051D1FCC323FE9AFE0 /* MaktabahHanlinResponder.swift */;
+		};
+		2D244D32BB6851F75D840E67 /* MaktabahHanlinTransportAdmission.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B2678BE4417B44BC27B4A8F4 /* MaktabahHanlinTransportAdmission.swift */;
+		};
+		26FABAF93A85B51BFA3FF24D /* MaktabahCompactHanlinModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0A3E3C0E055EE1DF908697EC /* MaktabahCompactHanlinModel.swift */;
+		};
+		8F38F172EC45F955D9CCEDEF /* MaktabahCompactHanlinView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BCD6930DF5CF4B95CD3568AF /* MaktabahCompactHanlinView.swift */;
+		};
+		A78D512EDC26FC47410EA0F8 /* MaktabahHanlinSharePresentation.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6F2A6F06B2E1DFAE40D2FE18 /* MaktabahHanlinSharePresentation.swift */;
+		};
+		9F65B44E90CCEDEC7D2D0ED4 /* SystemIntegrationHanlinAcceptanceTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4377B34D1AE632B0D145F595 /* SystemIntegrationHanlinAcceptanceTests.swift */;
+		};
+		A4E7EFD054096F7433BB2275 /* SystemIntegrationHanlinSupport.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D1815662DE9F474DE393667C /* SystemIntegrationHanlinSupport.swift */;
+		};
+		B4D34E48BF3FBE6B649D5F90 /* SystemIntegrationHanlinShortcuts.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CBF601539689F601DFD9884E /* SystemIntegrationHanlinShortcuts.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7397,6 +7661,120 @@
 			path = "Source/Features/Narrator/Models/TabaqaGroup.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		9FC66D7EEC3401DFE1F0CE2E /* MaktabahHanlinRequestPolicy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		2D35166B3A12403F921B3D63 /* MaktabahHanlinRequestResult.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		5F85BC439523D4909EF00D4C /* MaktabahHanlinConnectionScope.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0B196A3866D1D980211FE73F /* MaktabahHanlinConnections.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D920DF1CC892032FB0E3E11D /* MaktabahHanlinRequestControl.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B2678BE4417B44BC27B4A8F4 /* MaktabahHanlinTransportAdmission.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F637A893E6EC61A70D90A54E /* MaktabahHanlinPassageSelection.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B2D0AE051D1FCC323FE9AFE0 /* MaktabahHanlinResponder.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		19D79FC783B975064873EBDC /* OtzariaHanlinModelConnectionPolicy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		9B178B45A04D326EFC4095E3 /* AskMaktabahPassageIntent.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8EBFD3811746DCF69953999D /* MaktabahHanlinConnectionEntity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		112DE20C117468108DEEA2E7 /* MaktabahPassageAnswerSnippet.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		302A4906D10C0A2C8989B261 /* MaktabahHanlinConnectionLifecycle.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0A3E3C0E055EE1DF908697EC /* MaktabahCompactHanlinModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		BCD6930DF5CF4B95CD3568AF /* MaktabahCompactHanlinView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6F2A6F06B2E1DFAE40D2FE18 /* MaktabahHanlinSharePresentation.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		4377B34D1AE632B0D145F595 /* SystemIntegrationHanlinAcceptanceTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D1815662DE9F474DE393667C /* SystemIntegrationHanlinSupport.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		CBF601539689F601DFD9884E /* SystemIntegrationHanlinShortcuts.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -7481,6 +7859,7 @@
 				0F6DD92722DC911905F3771D /* OtzariaActionCore in Frameworks */,
 				DCACB3D4B595024586832F5F /* OtzariaUIRouting in Frameworks */,
 				8B778B8EE15322205B3FDE1B /* MaktabahBackgroundCore in Frameworks */,
+				FC875883631E2B2B47C42D42 /* HanlinScriptExtensions in Frameworks */,
 			);
 		};
 		091DEDAE2623080B2ECBDAC7 /* Frameworks */ = {
@@ -7499,6 +7878,9 @@
 				81960066E3DE9DB5693E61C3 /* TorahInspectorCore in Frameworks */,
 				634A6252445AF195EA61F85B /* ZIPFoundation in Frameworks */,
 				3C3A7B63E41FE38C23419335 /* libzstd in Frameworks */,
+				DCFE1402464A26F941EB769E /* HanlinChatCore in Frameworks */,
+				C898575027670E1180E2DCAE /* HanlinHostContracts in Frameworks */,
+				87D33111CF01B028ED37E437 /* HanlinScriptExtensions in Frameworks */,
 				0371E6FA861A8D066F30D0C9 /* OtzariaSearchEngine.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -7512,6 +7894,11 @@
 				9FDB8EE6549171F5A4D056ED /* TorahInspectorCore in Frameworks */,
 				10C0D7119F3D5E420F67E79D /* ZIPFoundation in Frameworks */,
 				F93B79DF7AECFC6438107E91 /* libzstd in Frameworks */,
+				49420596A93DECAA5806CFFF /* HanlinChatCore in Frameworks */,
+				12BF99E9B2080C8DFF9231BB /* HanlinHostContracts in Frameworks */,
+				A484316262F2490ECDE8AF9D /* HanlinScriptExtensions in Frameworks */,
+				8A3AC18880A509FE3BD71155 /* HanlinChatUI in Frameworks */,
+				FDA842E8323169170A399660 /* HanlinPresentationKit in Frameworks */,
 				2FD51BEC2F73D12A7CB4B534 /* OtzariaSearchEngine.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -7538,6 +7925,11 @@
 				93F9A45041EDE7F965F00794 /* TorahInspectorCore in Frameworks */,
 				48AD58AE67E91583AABC9F96 /* ZIPFoundation in Frameworks */,
 				542C608F26185130CE7828EA /* libzstd in Frameworks */,
+				5E510F6485FFD7AD80528A64 /* HanlinChatCore in Frameworks */,
+				03EC3E3C0C7AC4BEAF0EC1DC /* HanlinHostContracts in Frameworks */,
+				DAD982A128E3A4C95B5C430C /* HanlinScriptExtensions in Frameworks */,
+				ACDE624DC378CBF056EEE36C /* HanlinChatUI in Frameworks */,
+				33561C2D6E9041BF6E86CEF9 /* HanlinPresentationKit in Frameworks */,
 				3D851852623876894425762E /* OtzariaSearchEngine.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -9523,6 +9915,25 @@
 				10CE34693FC7F73285DD500A /* ZstdShim.swift */,
 				C3A83923CAD26D986E401236 /* Rowi.swift */,
 				8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */,
+				9FC66D7EEC3401DFE1F0CE2E /* MaktabahHanlinRequestPolicy.swift */,
+				2D35166B3A12403F921B3D63 /* MaktabahHanlinRequestResult.swift */,
+				5F85BC439523D4909EF00D4C /* MaktabahHanlinConnectionScope.swift */,
+				0B196A3866D1D980211FE73F /* MaktabahHanlinConnections.swift */,
+				D920DF1CC892032FB0E3E11D /* MaktabahHanlinRequestControl.swift */,
+				B2678BE4417B44BC27B4A8F4 /* MaktabahHanlinTransportAdmission.swift */,
+				F637A893E6EC61A70D90A54E /* MaktabahHanlinPassageSelection.swift */,
+				B2D0AE051D1FCC323FE9AFE0 /* MaktabahHanlinResponder.swift */,
+				19D79FC783B975064873EBDC /* OtzariaHanlinModelConnectionPolicy.swift */,
+				9B178B45A04D326EFC4095E3 /* AskMaktabahPassageIntent.swift */,
+				8EBFD3811746DCF69953999D /* MaktabahHanlinConnectionEntity.swift */,
+				112DE20C117468108DEEA2E7 /* MaktabahPassageAnswerSnippet.swift */,
+				302A4906D10C0A2C8989B261 /* MaktabahHanlinConnectionLifecycle.swift */,
+				0A3E3C0E055EE1DF908697EC /* MaktabahCompactHanlinModel.swift */,
+				BCD6930DF5CF4B95CD3568AF /* MaktabahCompactHanlinView.swift */,
+				6F2A6F06B2E1DFAE40D2FE18 /* MaktabahHanlinSharePresentation.swift */,
+				4377B34D1AE632B0D145F595 /* SystemIntegrationHanlinAcceptanceTests.swift */,
+				D1815662DE9F474DE393667C /* SystemIntegrationHanlinSupport.swift */,
+				CBF601539689F601DFD9884E /* SystemIntegrationHanlinShortcuts.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -9681,6 +10092,7 @@
 				582B5506A83D2F6132847CA7 /* OtzariaActionCore */,
 				BC588C1940F9011A8FBA04C1 /* OtzariaUIRouting */,
 				679D5ACF7130DDA41BE13DF2 /* MaktabahBackgroundCore */,
+				FFA649AC70277EA756A19416 /* HanlinScriptExtensions */,
 			);
 			productName = maktab;
 			productReference = F305776F2FA46222005732C6 /* Maktabah.app */;
@@ -9727,6 +10139,9 @@
 				74191494B94900FD13885B3E /* TorahInspectorCore */,
 				119C80803102DB93D6A6583D /* ZIPFoundation */,
 				FCA87AEC8280CF5599ABFBF3 /* libzstd */,
+				076F8096D0C373D742347F10 /* HanlinChatCore */,
+				CA599F9C2955DDC8CCBB14F5 /* HanlinHostContracts */,
+				2E5A1F9125CA156BF4E7178B /* HanlinScriptExtensions */,
 			);
 			productName = "MaktabahSystemIntents";
 			productReference = 1D181E66ACE2440378405681;
@@ -9752,6 +10167,11 @@
 				BE20A2D18BB2823F963BE03B /* TorahInspectorCore */,
 				314BA92923A56BD67867EBC6 /* ZIPFoundation */,
 				B16C6E69E6BD7462FA362729 /* libzstd */,
+				D770FB75317EBF8B61337ACA /* HanlinChatCore */,
+				3F46C977DDD1A36C060804A3 /* HanlinHostContracts */,
+				13BDC341FAE20042F536BFE5 /* HanlinScriptExtensions */,
+				F2F46D51E31664311782BB11 /* HanlinChatUI */,
+				98195D2650647DF6F5479C4C /* HanlinPresentationKit */,
 			);
 			productName = "MaktabahAction";
 			productReference = 4AE28A8895E70981BBF9A597;
@@ -9802,6 +10222,11 @@
 				F13970BF466790644ABA5DCB /* TorahInspectorCore */,
 				5D2E334C9619FF59F0387BB0 /* ZIPFoundation */,
 				EB14173A8F59A765E5A032E1 /* libzstd */,
+				65AE6B78AC505F5432FB8BB6 /* HanlinChatCore */,
+				2EE1AB26DEF31AB616330BBB /* HanlinHostContracts */,
+				E2475D8A6D1C3B357260F7ED /* HanlinScriptExtensions */,
+				10A7EC2AEAF3C4E637A5465B /* HanlinChatUI */,
+				33E54208628A41FCCFBD6A1F /* HanlinPresentationKit */,
 			);
 			productName = "MaktabahShare";
 			productReference = 6F517BF5DD2D94B51AC8A9FB;
@@ -10199,6 +10624,9 @@
 			files = (
 				C4A8DB401E51468BAD4D09D7 /* LibraryBackendModels.swift in Sources */,
 				5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */,
+				9F65B44E90CCEDEC7D2D0ED4 /* SystemIntegrationHanlinAcceptanceTests.swift in Sources */,
+				A4E7EFD054096F7433BB2275 /* SystemIntegrationHanlinSupport.swift in Sources */,
+				B4D34E48BF3FBE6B649D5F90 /* SystemIntegrationHanlinShortcuts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -11714,6 +12142,19 @@
 				AAF093308365507F4020DFBC /* SefariaOriginalTextReadControl.swift in Sources */,
 				6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */,
 				0D09E2E0843AD616F4ABDFD8 /* OtzariaDatabaseStorage.swift in Sources */,
+				1BB64D3B514DBAF0AEA6D5D7 /* MaktabahHanlinRequestPolicy.swift in Sources */,
+				94518ADAC049AE9860141FCF /* MaktabahHanlinRequestResult.swift in Sources */,
+				51FE0615EA6F25C6DAE522EB /* MaktabahHanlinConnectionScope.swift in Sources */,
+				3FC6442CE3DD5D2EEB513F6B /* MaktabahHanlinConnections.swift in Sources */,
+				6A681F230D2E213D9F0B8FC5 /* MaktabahHanlinRequestControl.swift in Sources */,
+				7641DC7C5868F50E43A80D05 /* MaktabahHanlinTransportAdmission.swift in Sources */,
+				11AB85452FDEBF24226B4380 /* MaktabahHanlinPassageSelection.swift in Sources */,
+				8755B7032859CDA8BCE7C0C5 /* MaktabahHanlinResponder.swift in Sources */,
+				69E8EE5BA7B50C0299359D0D /* OtzariaHanlinModelConnectionPolicy.swift in Sources */,
+				A6FD75BEC8F0A7FC994CD5A3 /* AskMaktabahPassageIntent.swift in Sources */,
+				8CEE669DFC598712C26A44EF /* MaktabahHanlinConnectionEntity.swift in Sources */,
+				9672055F81DF8CB534818564 /* MaktabahPassageAnswerSnippet.swift in Sources */,
+				005546DEFA1ECE85D1DEE7F9 /* MaktabahHanlinConnectionLifecycle.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -11734,6 +12175,7 @@
 				A01027368F9D7F6FA3781A75 /* AnnotationLocalEditorModels.swift in Sources */,
 				62BA2EB6E942D2715CF58C42 /* AnnotationLocalEditorStoragePolicy.swift in Sources */,
 				A800D841A711A0B78BA70E23 /* AnnotationOriginalTagBodyProjection.swift in Sources */,
+				4890A7491B85A3E5B76E8FD9 /* OtzariaHanlinModelConnectionPolicy.swift in Sources */,
 				2361142AA86ABA9CC6810E79 /* ChavrusaTextLocalizationResolver.swift in Sources */,
 				F9C6ECDD01965E8A815E1130 /* TalmudHebrewAddressFormatter.swift in Sources */,
 				B6FD2F966F0D25352F0C8FF4 /* ReaderDestinationResolver.swift in Sources */,
@@ -11741,6 +12183,17 @@
 				723DEFA0A60B11E35E153D23 /* MaktabahBackgroundEntities.swift in Sources */,
 				820E420BD2050C369C3187DA /* MaktabahBackgroundIntents.swift in Sources */,
 				E4DFD0C471384621396F76F8 /* MaktabahSystemDefaults.swift in Sources */,
+				C80CAE15E0AC42F4677D72CC /* MaktabahHanlinConnectionScope.swift in Sources */,
+				DC95A19224E30E68E21BBCAB /* MaktabahHanlinConnections.swift in Sources */,
+				C6094D50BE6E1124FB1B3397 /* MaktabahHanlinRequestPolicy.swift in Sources */,
+				2B06E1705A407277B6E2B41B /* MaktabahHanlinRequestResult.swift in Sources */,
+				1A8BA9EF9828C3748E94E23E /* MaktabahHanlinPassageSelection.swift in Sources */,
+				6C92DB55717342A36BD31974 /* MaktabahHanlinRequestControl.swift in Sources */,
+				2F81563D721A6F9339BE5330 /* MaktabahHanlinResponder.swift in Sources */,
+				014EB24E6FF0ED99FA517855 /* MaktabahHanlinTransportAdmission.swift in Sources */,
+				0192A55ECE22866F907048DF /* AskMaktabahPassageIntent.swift in Sources */,
+				6BA0D1ECDE9752EC08177F1A /* MaktabahHanlinConnectionEntity.swift in Sources */,
+				CC671FA18B5300857EB2D213 /* MaktabahPassageAnswerSnippet.swift in Sources */,
 				BA7A53C71F89D09C920EAFDF /* MaktabahIntentsExtension.swift in Sources */,
 				5FA941DB9FC60CC33B44E549 /* MaktabahBackgroundNoteDraft.swift in Sources */,
 				AE93BFBED7B3BA77BA262F91 /* MaktabahBackgroundUserDataService.swift in Sources */,
@@ -11907,6 +12360,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F53368152320F8A6FBCF955F /* OtzariaHanlinModelConnectionPolicy.swift in Sources */,
 				D82D84C0C21BD664F244A657 /* ChavrusaTextLocalizationResolver.swift in Sources */,
 				E3CE9916330E15121224B490 /* TalmudHebrewAddressFormatter.swift in Sources */,
 				4873CCF625B2990BB15EDB92 /* ReaderDestinationResolver.swift in Sources */,
@@ -11916,6 +12370,17 @@
 				2D8681AF91259254AE5F8481 /* MaktabahExtensionViewHost.swift in Sources */,
 				FE5339FC31F922F1715FEF93 /* MaktabahSystemAppearance.swift in Sources */,
 				E653E61CE5FCE5845D69845E /* MaktabahSystemDefaults.swift in Sources */,
+				699F71CE626D87C6594B677D /* MaktabahHanlinConnectionScope.swift in Sources */,
+				B38FFC5207E743B7EAAAF9E7 /* MaktabahHanlinConnections.swift in Sources */,
+				1456F22F11DE98AFDF66E86A /* MaktabahHanlinRequestPolicy.swift in Sources */,
+				CA319190321502A2E484DFF7 /* MaktabahHanlinRequestResult.swift in Sources */,
+				59CD8F28107D3706D366A4CF /* MaktabahHanlinPassageSelection.swift in Sources */,
+				958BB4E3C35D8935A5AB4901 /* MaktabahHanlinRequestControl.swift in Sources */,
+				ECBDADAC3A3179806B27B1D2 /* MaktabahHanlinResponder.swift in Sources */,
+				3FA8BC1E030DD7A9CD3F4DDE /* MaktabahHanlinTransportAdmission.swift in Sources */,
+				C1D0E34C37F635A5B2C0F720 /* MaktabahCompactHanlinModel.swift in Sources */,
+				80795783F5B2AFB672DB07F0 /* MaktabahCompactHanlinView.swift in Sources */,
+				19D3D4A85E762BA753E7E6B4 /* MaktabahHanlinSharePresentation.swift in Sources */,
 				C3B366D685869F314D562143 /* LibraryCompactTextView.swift in Sources */,
 				B10E42045BB660E9D9FD4933 /* MaktabahSharedInput.swift in Sources */,
 				478E98C81514880F0BE90D1E /* MaktabahExtensionInputLoader.swift in Sources */,
@@ -12259,6 +12724,7 @@
 				073D52A09C1E541A1F22DBD4 /* AnnotationLocalEditorModels.swift in Sources */,
 				C0A10E89E01AC966453CF615 /* AnnotationLocalEditorStoragePolicy.swift in Sources */,
 				B707F6BBD1EF13166A639D3B /* AnnotationOriginalTagBodyProjection.swift in Sources */,
+				812A7258B7D46879FDF49A2B /* OtzariaHanlinModelConnectionPolicy.swift in Sources */,
 				951CA992BEFB8810AA522E8B /* ChavrusaTextLocalizationResolver.swift in Sources */,
 				9B7B032067F9102AB0640092 /* TalmudHebrewAddressFormatter.swift in Sources */,
 				0F39F8D8A5049A484D61AB8A /* ReaderDestinationResolver.swift in Sources */,
@@ -12268,6 +12734,17 @@
 				2878498741624D6FD7B660BC /* MaktabahExtensionViewHost.swift in Sources */,
 				0B17662282B14E831D6785C5 /* MaktabahSystemAppearance.swift in Sources */,
 				BD744D89E26C8E055836562C /* MaktabahSystemDefaults.swift in Sources */,
+				FC25EA3FAB65985BB07A729D /* MaktabahHanlinConnectionScope.swift in Sources */,
+				1654CEED710671E04E762CA4 /* MaktabahHanlinConnections.swift in Sources */,
+				FA9CE2DE9F8B0B31A59CEDB1 /* MaktabahHanlinRequestPolicy.swift in Sources */,
+				4A8150374DCE5EC63ADD49E7 /* MaktabahHanlinRequestResult.swift in Sources */,
+				B7894506DF8D8AD4A5685A58 /* MaktabahHanlinPassageSelection.swift in Sources */,
+				E5425BBD3692ED52E6E02DED /* MaktabahHanlinRequestControl.swift in Sources */,
+				81A1E6DF10A9431BAC29ABE7 /* MaktabahHanlinResponder.swift in Sources */,
+				2D244D32BB6851F75D840E67 /* MaktabahHanlinTransportAdmission.swift in Sources */,
+				26FABAF93A85B51BFA3FF24D /* MaktabahCompactHanlinModel.swift in Sources */,
+				8F38F172EC45F955D9CCEDEF /* MaktabahCompactHanlinView.swift in Sources */,
+				A78D512EDC26FC47410EA0F8 /* MaktabahHanlinSharePresentation.swift in Sources */,
 				E871212D9D08ADB649C2E622 /* LibraryCompactTextView.swift in Sources */,
 				3F1C4D9ECF4BDAEC6106BA2D /* MaktabahSharedInput.swift in Sources */,
 				B49072477EECA77C6F1DA022 /* MaktabahExtensionInputLoader.swift in Sources */,
@@ -14080,6 +14557,76 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F30576E12FA46222005732C6;
 			productName = "libzstd";
+		};
+		FFA649AC70277EA756A19416 /* HanlinScriptExtensions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinScriptExtensions";
+		};
+		076F8096D0C373D742347F10 /* HanlinChatCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinChatCore";
+		};
+		CA599F9C2955DDC8CCBB14F5 /* HanlinHostContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 029CD78E719D2D8F539F1C85;
+			productName = "HanlinHostContracts";
+		};
+		2E5A1F9125CA156BF4E7178B /* HanlinScriptExtensions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinScriptExtensions";
+		};
+		D770FB75317EBF8B61337ACA /* HanlinChatCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinChatCore";
+		};
+		3F46C977DDD1A36C060804A3 /* HanlinHostContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 029CD78E719D2D8F539F1C85;
+			productName = "HanlinHostContracts";
+		};
+		13BDC341FAE20042F536BFE5 /* HanlinScriptExtensions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinScriptExtensions";
+		};
+		F2F46D51E31664311782BB11 /* HanlinChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7E52A289619B444249DD5758;
+			productName = "HanlinChatUI";
+		};
+		98195D2650647DF6F5479C4C /* HanlinPresentationKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7E52A289619B444249DD5758;
+			productName = "HanlinPresentationKit";
+		};
+		65AE6B78AC505F5432FB8BB6 /* HanlinChatCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinChatCore";
+		};
+		2EE1AB26DEF31AB616330BBB /* HanlinHostContracts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 029CD78E719D2D8F539F1C85;
+			productName = "HanlinHostContracts";
+		};
+		E2475D8A6D1C3B357260F7ED /* HanlinScriptExtensions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinScriptExtensions";
+		};
+		10A7EC2AEAF3C4E637A5465B /* HanlinChatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7E52A289619B444249DD5758;
+			productName = "HanlinChatUI";
+		};
+		33E54208628A41FCCFBD6A1F /* HanlinPresentationKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7E52A289619B444249DD5758;
+			productName = "HanlinPresentationKit";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

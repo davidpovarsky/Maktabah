@@ -10,6 +10,7 @@ struct MaktabahCompactShareView: View {
     var finish: ((String) -> Void)? = nil
     var saveNote: (() -> Void)? = nil
     var addFavorite: (() -> Void)? = nil
+    @State private var showsPassageQuestion = false
 
     var body: some View {
         NavigationStack {
@@ -190,6 +191,10 @@ struct MaktabahCompactShareView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    Button(String(localized: "Ask about this passage", table: "SystemIntegration"), systemImage: "sparkles") {
+                        showsPassageQuestion = true
+                    }
+                    .accessibilityIdentifier("system-share-ask-passage")
                     if let addFavorite {
                         Button(MaktabahShareCopy.addFavorite, systemImage: "star", action: addFavorite)
                             .accessibilityIdentifier("system-share-add-favorite")
@@ -221,6 +226,9 @@ struct MaktabahCompactShareView: View {
             }
         }
         .accessibilityIdentifier("system-share-reader")
+        .sheet(isPresented: $showsPassageQuestion) {
+            MaktabahHanlinSharePresentation(reader: model)
+        }
     }
 }
 

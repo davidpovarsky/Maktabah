@@ -1,0 +1,17 @@
+test_actual_r6_target_plan_preserves_29_and_adds_all_eight (test_hanlin_runtime.HanlinPhaseControls.test_actual_r6_target_plan_preserves_29_and_adds_all_eight) ... ok
+test_deadline_requires_bounded_caller_and_real_disconnect_without_explicit_cancel (test_hanlin_runtime.HanlinPhaseControls.test_deadline_requires_bounded_caller_and_real_disconnect_without_explicit_cancel) ... ok
+test_fresh_owner_rejects_wrong_source_parent_golden_stale_or_failed_create (test_hanlin_runtime.HanlinPhaseControls.test_fresh_owner_rejects_wrong_source_parent_golden_stale_or_failed_create) ... ok
+test_missing_or_changed_original_or_r6_case_fails_closed (test_hanlin_runtime.HanlinPhaseControls.test_missing_or_changed_original_or_r6_case_fails_closed) ... ok
+test_private_packet_retains_all_new_transitive_records_and_refuses_missing_bytes (test_hanlin_runtime.HanlinPhaseControls.test_private_packet_retains_all_new_transitive_records_and_refuses_missing_bytes) ... ok
+test_shipped_hanlin_or_snippet_cannot_downgrade_or_infer_r5 (test_hanlin_runtime.HanlinPhaseControls.test_shipped_hanlin_or_snippet_cannot_downgrade_or_infer_r5) ... ok
+test_actual_peer_disconnect_is_not_a_server_timeout (test_hanlin_runtime.RealHTTPSPeerControls.test_actual_peer_disconnect_is_not_a_server_timeout) ... ok
+test_eof_length_and_oversize_are_distinct_actual_wire_outcomes (test_hanlin_runtime.RealHTTPSPeerControls.test_eof_length_and_oversize_are_distinct_actual_wire_outcomes) ... ok
+test_retained_request_parser_rejects_changed_source_model_history_tools_and_limit (test_hanlin_runtime.RealHTTPSPeerControls.test_retained_request_parser_rejects_changed_source_model_history_tools_and_limit) ... ok
+test_trusted_tls_retains_exact_request_and_complete_sse (test_hanlin_runtime.RealHTTPSPeerControls.test_trusted_tls_retains_exact_request_and_complete_sse) ... ok
+test_untrusted_ca_fails_without_http_admission (test_hanlin_runtime.RealHTTPSPeerControls.test_untrusted_ca_fails_without_http_admission) ... ok
+test_wrong_source_bytes_are_refused_and_counted_not_hidden (test_hanlin_runtime.RealHTTPSPeerControls.test_wrong_source_bytes_are_refused_and_counted_not_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.748s
+
+OK

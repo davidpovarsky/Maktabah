@@ -1,0 +1,162 @@
+{
+  "actualGitAuditJob": "job_411491717931",
+  "actualGitAuditSHA256": "571dc1a332edf81d4bcd8098fdf81ae14874a2e7e9bb329c0f4a5fbe2e495605",
+  "allExistingBeforeRelations": [
+    {
+      "actualGitBeforeSHA256": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+      "actualGitBytes": 23925,
+      "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+      "relation": "EXACT_GIT_BYTES"
+    },
+    {
+      "actualGitBeforeSHA256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+      "actualGitBytes": 13560,
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    },
+    {
+      "actualGitBeforeSHA256": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f",
+      "actualGitBytes": 23572,
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    },
+    {
+      "actualGitBeforeSHA256": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad",
+      "actualGitBytes": 13771,
+      "path": "Scripts/CI/prepare-system-phase-source.py",
+      "relation": "EXACT_GIT_BYTES"
+    },
+    {
+      "actualGitBeforeSHA256": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+      "actualGitBytes": 13528,
+      "path": "Scripts/CI/run-faithful-production-release.py",
+      "relation": "EXACT_GIT_BYTES"
+    },
+    {
+      "actualGitBeforeSHA256": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895",
+      "actualGitBytes": 12019,
+      "path": "Scripts/CI/system-phase-workflow-deadline.py",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    },
+    {
+      "actualGitBeforeSHA256": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5",
+      "actualGitBytes": 10977,
+      "path": "Scripts/CI/system_phase_evidence_packet.py",
+      "relation": "EXACT_GIT_BYTES"
+    },
+    {
+      "actualGitBeforeSHA256": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d",
+      "actualGitBytes": 25546,
+      "path": "Scripts/CI/system_phase_private_evidence.py",
+      "relation": "EXACT_GIT_BYTES"
+    },
+    {
+      "actualGitBeforeSHA256": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+      "actualGitBytes": 31155,
+      "path": "Tests/HQ/system-integration/runtime/run_phase.py",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    },
+    {
+      "actualGitBeforeSHA256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+      "actualGitBytes": 17729,
+      "path": "Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    },
+    {
+      "actualGitBeforeSHA256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+      "actualGitBytes": 3758,
+      "path": "Tests/HQ/system-integration/runtime/selected-methods.json",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    },
+    {
+      "actualGitBeforeSHA256": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+      "actualGitBytes": 15714,
+      "path": "Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "relation": "EXACT_GIT_BYTES_PLUS_ONE_TRAILING_LF"
+    }
+  ],
+  "corrections": [
+    {
+      "actualGitBeforeSHA256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+      "actualGitBytes": 13560,
+      "afterSHA256Unchanged": "eb447b1d0cb493c7ec357977f06a9b592b91bd49abffcd521c38f92bb8d0c71e",
+      "beforeGitBlob": "a1265edacecc9ff3c2aaa05be570028412bf82fb",
+      "localPreEditBytes": 13561,
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "previousBeforeSHA256": "720ec61a5e28faf75a5fdc69d56e1b4e6ce6b59de25faea052d337fb5efe1fec",
+      "removedSuffixHex": "0a"
+    },
+    {
+      "actualGitBeforeSHA256": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f",
+      "actualGitBytes": 23572,
+      "afterSHA256Unchanged": "bd12367de08865d4bb1bf39c6f544d3d0367cf7f43e2d0307277a2edfdec542d",
+      "beforeGitBlob": "40e701e502621d334fb89e554531d7fea0f8cbec",
+      "localPreEditBytes": 23573,
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "previousBeforeSHA256": "d6ba81e0f56dd370a2ad8e85033ab457aafc2dd154dd1500e47797a9384e6650",
+      "removedSuffixHex": "0a"
+    },
+    {
+      "actualGitBeforeSHA256": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895",
+      "actualGitBytes": 12019,
+      "afterSHA256Unchanged": "62bc6549a91ed7269506c63a0d6a9790bf75c32a352fd308e160aee7c497ad7b",
+      "beforeGitBlob": "df78353828bdb0063b1359d1a6e427fe96c3f6f9",
+      "localPreEditBytes": 12020,
+      "path": "Scripts/CI/system-phase-workflow-deadline.py",
+      "previousBeforeSHA256": "656a5704eed1a57ee70f6923a7e69bb41f2ac4cfadfde61b45aa50da7ab1890b",
+      "removedSuffixHex": "0a"
+    },
+    {
+      "actualGitBeforeSHA256": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+      "actualGitBytes": 31155,
+      "afterSHA256Unchanged": "135fbe6e988b25434b671ea2a77a3570edcebb9f8de0fcfe1152d04a93eac0e0",
+      "beforeGitBlob": "c2144252e16064072051ec4b4452dd18b3fb45f4",
+      "localPreEditBytes": 31156,
+      "path": "Tests/HQ/system-integration/runtime/run_phase.py",
+      "previousBeforeSHA256": "c88feca9cbc43f80fc2e0eccadb17bd7a48e7da8ec9d5f4790be64e03f5aeb47",
+      "removedSuffixHex": "0a"
+    },
+    {
+      "actualGitBeforeSHA256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+      "actualGitBytes": 17729,
+      "afterSHA256Unchanged": "bd64d3639147b1900be5ca9a5b05f7fd14225f1c9735cda5549c8a21f35980b6",
+      "beforeGitBlob": "503fb4b8a7a75610ac2d67727de02b2dbbb73a25",
+      "localPreEditBytes": 17730,
+      "path": "Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "previousBeforeSHA256": "5594cfc57ec6ace1626b2fff3e8c33d1c987a67715d215ca7751ba849fb904ab",
+      "removedSuffixHex": "0a"
+    },
+    {
+      "actualGitBeforeSHA256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+      "actualGitBytes": 3758,
+      "afterSHA256Unchanged": "5a172ded47c4715394bcbd72457fd9ff44788d4764563e03574946c84c91fc74",
+      "beforeGitBlob": "2d38485b8dc5c11e9d2a4e51905095d8a999b2df",
+      "localPreEditBytes": 3759,
+      "path": "Tests/HQ/system-integration/runtime/selected-methods.json",
+      "previousBeforeSHA256": "204bcee638fab41e9327e5be1758b3788c15f928e89c12401ea01dff527dbdf7",
+      "removedSuffixHex": "0a"
+    },
+    {
+      "actualGitBeforeSHA256": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+      "actualGitBytes": 15714,
+      "afterSHA256Unchanged": "d39121ee93190b5fb6302e834d3017633f0e29c13f9cef201bb23475c22421ca",
+      "beforeGitBlob": "dd4891c0f51bac773a5bf6b96be2831edcbc89dc",
+      "localPreEditBytes": 15715,
+      "path": "Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "previousBeforeSHA256": "ef28e5d46dd9529b7e5edecceeefde631dc5ed785ca15536baf3b21ae4f0569c",
+      "removedSuffixHex": "0a"
+    }
+  ],
+  "existingPathsAlreadyExact": 5,
+  "existingPathsChecked": 12,
+  "extraFinalLFPaths": 7,
+  "nativeExecutions": 0,
+  "newControlExecutions": 0,
+  "newPaths": 7,
+  "priorSourceManifestSHA256": "d381269803a8548198028bab1bbd13a312887331f2a667f9c291bf4f8faf2ecc",
+  "schema": "otzaria.r6-exact-git-base-correction/1",
+  "scope": "Correct inaccurate local pre-edit transport hashes to actual immutable Git bytes; preserve prior fail-closed refusal and source/control evidence unchanged.",
+  "source": "45622786c57526d9707d80385bcb8a325f70c369",
+  "sourceAfterBytesChanged": 0,
+  "sourceArchiveSHA256Unchanged": "d90d10620a6e516c547afa2f2c88b556a607d8d5dcb201244d397c1adb5c7555"
+}

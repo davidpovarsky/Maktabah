@@ -1,0 +1,170 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tests/HQ/system-integration/runtime",
+    "-p",
+    "test_*runtime*.py",
+    "-v"
+  ],
+  "elapsedSeconds": 5.205421188002219,
+  "exitCode": 0,
+  "finishedAt": "2026-11-30T14:47:47.564566+00:00",
+  "inputs": {
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": {
+      "bytes": 23948,
+      "sha256": "caa649efb33a872f7f2acffb323d31fa523897128dbb14da9a8e61b94fe2a72a"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift": {
+      "bytes": 10390,
+      "sha256": "c59f4c2c781d86f5601577a8441ecb29ad7596f437d598c9a9c448e8ed32cbf9"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift": {
+      "bytes": 6680,
+      "sha256": "44ae763977a0f2d5fe37a345a73de04695a964ff63a1273f21e8598424e5cce9"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift": {
+      "bytes": 9097,
+      "sha256": "585ca37a0f61ef8d0cc708ff68dc00c716bafc2fd570b119e9e79f840266e458"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": {
+      "bytes": 13553,
+      "sha256": "eb447b1d0cb493c7ec357977f06a9b592b91bd49abffcd521c38f92bb8d0c71e"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": {
+      "bytes": 10168,
+      "sha256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": {
+      "bytes": 23682,
+      "sha256": "bd12367de08865d4bb1bf39c6f544d3d0367cf7f43e2d0307277a2edfdec542d"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": {
+      "bytes": 11047,
+      "sha256": "ee32112ef710ad4cb93348cc6ff11e85b8d8f27c9184f46892cdd11f4315eba5"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": {
+      "bytes": 5997,
+      "sha256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9"
+    },
+    "Scripts/CI/prepare-system-phase-source.py": {
+      "bytes": 13777,
+      "sha256": "241f21573e1c8dadc1b6dc67e5f523b43aa3bc45178dc42af63579f0b46b5676"
+    },
+    "Scripts/CI/run-faithful-production-release.py": {
+      "bytes": 16283,
+      "sha256": "b4f86eeb024941b9b774603f0f2e9ab2a67a077f792b72bb2c3826d09ef8c950"
+    },
+    "Scripts/CI/system-integration-targets.py": {
+      "bytes": 18370,
+      "sha256": "27106ff5643e300b7e9b26432b09389f02b76d2a4f1abd542e6d255746841c25"
+    },
+    "Scripts/CI/system-phase-workflow-deadline.py": {
+      "bytes": 12395,
+      "sha256": "62bc6549a91ed7269506c63a0d6a9790bf75c32a352fd308e160aee7c497ad7b"
+    },
+    "Scripts/CI/system_phase_evidence_packet.py": {
+      "bytes": 11682,
+      "sha256": "f05a2359fe83c23ac3f8d7252c9832c515d326903e94dfdbc3bd623b6e100b43"
+    },
+    "Scripts/CI/system_phase_private_evidence.py": {
+      "bytes": 25558,
+      "sha256": "ce9aad47bd426c086c145f54b84962004e28453fdb88141e594ec56945992afc"
+    },
+    "Scripts/CI/verify-hosted-native-xctest.py": {
+      "bytes": 8589,
+      "sha256": "e8c7fbc5180058fc31f5e99c6b47a015bdea6b2d102aa0392145c6a49ed14c97"
+    },
+    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings": {
+      "bytes": 145093,
+      "sha256": "51a91243401d266cd89404bf9bbd07defef25147711cd0c1d3e618d7de56e0e8"
+    },
+    "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings": {
+      "bytes": 791,
+      "sha256": "e55c4177cffc2cfe642172d6e3a72d4b4294b6fa75a32d521c9a0e9fec4b8c92"
+    },
+    "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings": {
+      "bytes": 752,
+      "sha256": "21782a25d65e50fbd0b4ade89ca6de42f3a7ade5887ea905f42885df351b7682"
+    },
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings": {
+      "bytes": 769,
+      "sha256": "dfbd13cc12605c550a225b80c48ebba914d08a52f63034710565b466b643ecd1"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": {
+      "bytes": 8347,
+      "sha256": "8374f906a7f4c8c18db672c8a5cf6ace13825cd7ed4bf2568b914e2bbdc279be"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": {
+      "bytes": 26850,
+      "sha256": "4a5298fc8f03d4c374350f67c743faf02aab2bd32b92571422a5ac30cc2cddfd"
+    },
+    "Source/Features/Annotations/Models/Annotation.xcstrings": {
+      "bytes": 22966,
+      "sha256": "a49364cacbe825f11c125f15d51ed2a5f69a3c863af6558ee2a8d01e0165fd27"
+    },
+    "Source/Localizable.xcstrings": {
+      "bytes": 413502,
+      "sha256": "d1f854973b25aacc6170f1d57b53b8faf5730c87c142c9b07ce2b179afff7667"
+    },
+    "Tests/HQ/system-integration/runtime/fixtures/r5-policy-source.json": {
+      "bytes": 30997,
+      "sha256": "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d"
+    },
+    "Tests/HQ/system-integration/runtime/foreign_host.py": {
+      "bytes": 5762,
+      "sha256": "a558243a3a64f4af4f1ead7be1f609d20a86515e95df68e1f00417ac6cbb33e4"
+    },
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py": {
+      "bytes": 16324,
+      "sha256": "1140af2b765c64b38e05a9685601c66b709cf46e9c22c381c2e2fd7bf04c02fe"
+    },
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": {
+      "bytes": 18304,
+      "sha256": "6b7c48123b87e83f9fc63171f01cdba5cf838a55ab7617da54234c0dfb1fe59e"
+    },
+    "Tests/HQ/system-integration/runtime/run_phase.py": {
+      "bytes": 33138,
+      "sha256": "135fbe6e988b25434b671ea2a77a3570edcebb9f8de0fcfe1152d04a93eac0e0"
+    },
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "bytes": 21092,
+      "sha256": "bd64d3639147b1900be5ca9a5b05f7fd14225f1c9735cda5549c8a21f35980b6"
+    },
+    "Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "bytes": 5256,
+      "sha256": "81a04d3da1a603e2660d076d7897c1366491648643b3d8f087bbcaca396e69f2"
+    },
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": {
+      "bytes": 13833,
+      "sha256": "654566cad9346f974906698387f2bc5e09c001498a484d00849c501040c3a5dd"
+    },
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": {
+      "bytes": 16701,
+      "sha256": "d39121ee93190b5fb6302e834d3017633f0e29c13f9cef201bb23475c22421ca"
+    },
+    "tools/verify_xcresult_zero_skips.py": {
+      "bytes": 10243,
+      "sha256": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6"
+    }
+  },
+  "log": {
+    "bytes": 4348,
+    "path": "CONTROLS.log",
+    "sha256": "c74842f6007856ba5125497cd58341ddabaf86bd65b495004c78bcd3f9fc879c"
+  },
+  "modelQualityAcceptance": false,
+  "nativeExecutions": 0,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "releaseAcceptance": false,
+  "schema": "otzaria.r6-gate-component-controls/1",
+  "scope": "Original 14 policy/HTTP regressions plus R6 guards and genuine local HTTPS peer controls. Synthetic receipts are test inputs only.",
+  "simulatorExecutions": 0,
+  "sourceManifestSHA256": "b61c401555690e46542541fbfc14552c40e789237fdeca141a3614a0d1b5e1a4",
+  "startedAt": "2026-11-30T14:47:42.359186+00:00",
+  "status": "PASS_COMPONENT_CONTROLS"
+}

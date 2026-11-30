@@ -150,11 +150,18 @@ def inventory(build, source, producer_build_root=None):
         record(value["compiled"])
     for value in language["compiledCatalogs"]:
         absolute(value)
+    if result.get("plan", {}).get("phase") == "R6":
+        for value in language["r6SystemUI"].values():
+            record(value)
     for original in result["originalInputs"]:
         record(original["input"])
         record(original["hostedVerification"])
         for key in ("summary", "tests", "log"):
             record(original["hostedRaw"][key])
+    if result.get("plan", {}).get("phase") == "R6":
+        transport = read_json(record(result["hanlinTransport"]))
+        for key in ("freshOwner", "actualDevice", "trustCommand", "ca", "serverCertificate"):
+            record(transport[key])
     for case in result["cases"]:
         incoming = read_json(record(case["runtimeInput"]))
         absolute(incoming["installationReport"])
@@ -165,6 +172,11 @@ def inventory(build, source, producer_build_root=None):
             record(case[key])
         for attachment in case["attachments"]:
             record(attachment)
+        if incoming.get("hanlin") is not None:
+            require(result.get("plan", {}).get("phase") == "R6", "R6 transport records in another phase")
+            observation = read_json(record(case["hanlinObservation"]))
+            for request in observation["requests"]:
+                record(request["retainedRequest"])
     return validate_inventory(dict(sorted(entries.items())))
 
 

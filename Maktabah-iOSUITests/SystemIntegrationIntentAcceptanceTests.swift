@@ -164,7 +164,7 @@ extension SystemIntegrationRuntimeBase {
     }
 
     @MainActor
-    private func runWithTerminatedApp<Value: Sendable>(named operation: String,
+    func runWithTerminatedApp<Value: Sendable>(named operation: String,
         perform: @MainActor () async throws -> Value) async throws -> Value {
         requireHostTerminated("before \(operation)")
         let monitor = Task { @MainActor [app] in

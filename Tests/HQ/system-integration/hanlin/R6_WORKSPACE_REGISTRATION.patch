@@ -1,0 +1,17 @@
+--- a/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift
++++ b/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift
+@@ -753,4 +753,14 @@
+             let backend = BackendCoordinator.shared.activeBackendID
+             try store.attach(scene: sceneID, legacyTabs: capture(manager.openTabs, backend: backend), activeID: manager.activeTabId)
++            #if !MAKTABAH_EXTENSION
++            do { try MaktabahHanlinConnectionLifecycle.shared.start(observing: store) }
++            catch {
++                // The original workspace is already attached/persisted. Keep
++                // its restoration running; the original connection form also
++                // retains this failure and exposes an explicit retry.
++                errorMessage = MaktabahHanlinConnectionLifecycle.shared.errorMessage
++                    ?? MaktabahHanlinFailure.message(error)
++            }
++            #endif
+             attached = true
+             if let selected = group {

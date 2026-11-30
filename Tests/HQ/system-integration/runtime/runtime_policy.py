@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import plistlib
 import re
+import runpy
 
 MANIFEST = "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
 SELECTION = "Tests/HQ/system-integration/runtime/selected-methods.json"
@@ -18,6 +19,7 @@ PHASE_TARGETS = {
     "R3": ("MaktabahSystemIntents", "MaktabahAction"),
     "R4": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview"),
     "R5": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
+    "R6": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
 }
 OUTPUT = "artifacts/system-surfaces"
 NATIVE_CASE = "SystemIntegrationRuntimeInputTests/testExportOriginalBackendInputsForSystemSurfaces"
@@ -34,6 +36,20 @@ ORIGINAL_UI_HOST_OVERHEAD_SECONDS = 600
 ORIGINAL_UI_VERIFICATION_SECONDS = 180
 ORIGINAL_UI_ATTACHMENT_EXPORT_SECONDS = 300
 SHARED_SETUP_CLEANUP_SECONDS = 1_800
+# Only the newly declared phase provisions a disposable HTTPS trust root and
+# fixture. Earlier phases keep their exact reviewed orchestration envelopes.
+R6_TRANSPORT_SETUP_CLEANUP_SECONDS = 600
+R6_SOURCE_PREFIXES = ("Source/ChavrusaText/SystemIntegration/Hanlin/",
+                      "Source/ChavrusaText/SystemIntegration/Snippets/")
+R6_RUNTIME_SOURCES = (
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift",
+    "Scripts/CI/run-faithful-production-release.py",
+)
+R6_RULES = "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py"
 RUNTIME_SOURCES = (
     "Tests/HQ/system-integration/runtime/runtime_policy.py",
     "Tests/HQ/system-integration/runtime/run_phase.py",
@@ -61,18 +77,36 @@ def digest(path):
         return value.hexdigest()
 
 
+def runtime_sources(repo):
+    selected = plan(repo)
+    return RUNTIME_SOURCES + (R6_RUNTIME_SOURCES if selected and selected["phase"] == "R6" else ())
+
+
 def source_bindings(repo):
-    return {path: digest(Path(repo) / path) for path in RUNTIME_SOURCES}
+    return {path: digest(Path(repo) / path) for path in runtime_sources(repo)}
 
 
-def phase_from_manifest(document):
+def phase_from_manifest(document, additional_sources=()):
     if document is None:
         return None  # Original main-only R1 behavior.
     require(document.get("schemaVersion") == 1, "Unsupported system target manifest")
     targets = document.get("targets", [])
     names = [row.get("name") for row in targets]
     require(len(names) == len(set(names)), "Duplicate shipping system target")
-    for phase, expected in PHASE_TARGETS.items():
+    sources = list(document.get("appSources", [])) + list(additional_sources)
+    for row in [*targets, *document.get("inheritMembership", [])]:
+        sources.extend(row.get("sources", []))
+    require(all(isinstance(path, str) for path in sources), "Invalid shipping source membership")
+    features = {prefix for prefix in R6_SOURCE_PREFIXES
+                if any(path.startswith(prefix) for path in sources)}
+    declared = document.get("releasePhase")
+    require(declared is None or declared in PHASE_TARGETS, "Unknown declared system release phase")
+    require(not features or declared == "R6", "Shipping Hanlin/snippets require explicit releasePhase R6")
+    if declared == "R6":
+        require(features == set(R6_SOURCE_PREFIXES), "R6 requires both original Hanlin and native snippet sources")
+    candidates = [(declared, PHASE_TARGETS[declared])] if declared else [
+        (phase, expected) for phase, expected in PHASE_TARGETS.items() if phase != "R6"]
+    for phase, expected in candidates:
         if set(names) == set(expected):
             for row in targets:
                 suffix = {"MaktabahSystemIntents": "SystemIntents", "MaktabahAction": "Action",
@@ -86,13 +120,26 @@ def phase_from_manifest(document):
 def plan(repo):
     repo = Path(repo)
     path = repo / MANIFEST
-    phase = phase_from_manifest(json.loads(path.read_bytes()) if path.exists() else None)
+    document = json.loads(path.read_bytes()) if path.exists() else None
+    shared_sources = []
+    if document is not None and document.get("engineSources"):
+        name = document["engineSources"]
+        require(isinstance(name, str) and not Path(name).is_absolute()
+                and ".." not in Path(name).parts and "\\" not in name, "Unsafe shared engine source manifest")
+        shared = repo / name
+        require(shared.is_file() and not shared.is_symlink()
+                and shared.resolve().is_relative_to(repo.resolve()), "Missing shared engine source manifest")
+        shared_sources = [line.strip() for line in shared.read_text(encoding="utf-8").splitlines()
+                          if line.strip() and not line.lstrip().startswith("#")]
+    phase = phase_from_manifest(document, shared_sources)
     if phase is None:
         return None
     selection = json.loads((repo / SELECTION).read_bytes())
     require(selection.get("version") == 2 and selection.get("target") == "Maktabah-iOSUITests"
             and selection.get("language") == "he" and selection.get("locale") == "he_IL",
             "Require the reviewed Hebrew phase selection")
+    if phase == "R6":
+        runpy.run_path(str(repo / R6_RULES))["validate_selection"](selection)
     seen, cases = set(), []
     for row in selection["cases"]:
         require(row.get("phase") in PHASE_TARGETS and re.fullmatch(r"SystemIntegration\w+/test\w+", row.get("selector", "")),
@@ -126,10 +173,12 @@ def orchestration_budget(repo):
              + ORIGINAL_UI_VERIFICATION_SECONDS + ORIGINAL_UI_ATTACHMENT_EXPORT_SECONDS
              for case in selected["cases"])
     hosted = len(BACKENDS) * (HOSTED_INPUT_SECONDS + HOSTED_VERIFICATION_SECONDS)
+    setup = SHARED_SETUP_CLEANUP_SECONDS + (
+        R6_TRANSPORT_SETUP_CLEANUP_SECONDS if selected["phase"] == "R6" else 0)
     return {"phase": selected["phase"], "caseCount": len(selected["cases"]),
             "uiSeconds": ui, "hostedInputSeconds": hosted,
-            "setupCleanupSeconds": SHARED_SETUP_CLEANUP_SECONDS,
-            "additionalSeconds": ui + hosted + SHARED_SETUP_CLEANUP_SECONDS,
+            "setupCleanupSeconds": setup,
+            "additionalSeconds": ui + hosted + setup,
             "scope": "Summed existing native bounds plus shared setup/cleanup; original Release budget is separate"}
 
 
@@ -257,6 +306,10 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
                 and checked["executed_total"] == 1,
                 "Original input producer did not really execute")
         source_inputs[observation["backend"]] = original
+    r6_rules, transport = None, None
+    if expected["phase"] == "R6":
+        r6_rules = runpy.run_path(str(Path(repo) / R6_RULES))
+        transport = r6_rules["verify_transport"](root, repo, expected_sha, udid, result, read_record)
     cases = result.get("cases", [])
     require(len(cases) == len(expected["cases"]) and {c.get("id") for c in cases} == {c["id"] for c in expected["cases"]},
             "An expected phase/backend/locale system case is absent or duplicated")
@@ -288,6 +341,8 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
         require(process.get("version") == 1 and process.get("error") is None and process.get("samples")
                 and ("/CoreSimulator/Devices/" + udid + "/data/") in process.get("actualApplicationPath", ""),
                 "Missing actual matching simulator process observations")
+        if required["phase"] == "R6":
+            r6_rules["verify_case"](root, case, required, incoming, transport, read_record)
     return {"status": "SYSTEM_SURFACES_EXECUTED_PASS", "phase": expected["phase"],
             "additional_ui_executed": len(cases), "backends": list(BACKENDS), "language": "he",
             "original_release_matrix_unchanged": True}

@@ -133,7 +133,9 @@
     "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
     "Scripts/CI/system-phase-workflow-deadline.py",
     "Tests/HQ/system-integration/runtime/prepare_runtime_input.py",
-    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift"
+    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift",
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
@@ -202,7 +204,9 @@
     "docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch02-recovered-v40/DISCOVERY.json": "5ad7a7d05ed0dfce0b8d334f59f80a9dd31ba7ce9ea38cdfbb7cfd4d2b9c548a",
     "docs/hq-integration/wave2-20261127/v40-source-identity/RESULT.json": "e7b68681b47f881f13bd33b3af8ba457c591b2b5b2c18cd418ba073837b80f3b",
     "docs/hq-integration/wave2-20261127/v40-source-identity/query_v40_chapter_identity.py": "ed50a21d76b79e56b649392d0e8974c7c4ff1f51d4b18e229e28a97db9861a38",
-    "tools/verify_xcresult_zero_skips.py": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6"
+    "tools/verify_xcresult_zero_skips.py": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6",
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py": "c3baddf7dbc8ab49beda748b2eb639564b7ef2ce1818d816e2d90568e16551a7",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "985132bbb868cd40523ee543628efee0ec42992cbf0e4431bec9885934418782"
   },
   "installation_policy": "REUSE_EXPLICIT_ROOT_OWNED_VERIFIED_V40_INSTALL",
   "native_ui_executed": 0,
@@ -244,6 +248,6 @@
     "releaseTag": "v40-20261123094345",
     "repository": "Otzaria/SeforimLibrary"
   },
-  "source_status": "R1_CURRENT_SOURCE_FROZEN_NATIVE_SDK_AND_ORIGINAL_INSTALL_ADMISSION_REQUIRED",
+  "source_status": "R6_SOURCE_PENDING_REVIEWED_BINDING_AND_NEW_NATIVE_ACCEPTANCE",
   "torah_inspector_commit": "23db0f84e88d9ee9c7053c49de86903fc7bb5785"
 }

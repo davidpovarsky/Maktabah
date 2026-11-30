@@ -1,0 +1,53 @@
+{
+  "baseBindingCorrection": {
+    "paths": [
+      "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "Scripts/CI/system-phase-workflow-deadline.py",
+      "Tests/HQ/system-integration/runtime/run_phase.py",
+      "Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "Tests/HQ/system-integration/runtime/selected-methods.json",
+      "Tests/HQ/system-integration/runtime/test_runtime_policy.py"
+    ],
+    "reason": "Exactly one extra trailing LF existed only in seven transported pre-edit baselines. Corrected hashes match actual456 Git bytes; all19 reviewed executable after-source files and prior controls are unchanged.",
+    "refusedIntegrationJob": "job_4337e151a726",
+    "sourceOverlayBeforeCorrection": false
+  },
+  "deadlineDeltaReviewed": true,
+  "earlierInvocationsRetained": 29,
+  "gateSourceManifestSHA256": "e942b1bb384e6121826614c4d8596f2018f17e5c1cedaed4cabc35391b00dc89",
+  "nativeExecutions": 0,
+  "notes": [
+    "Natural25s product expiry is observed without explicit cancellation and bound to actual TLS peer disconnect in future native execution.",
+    "Both frozen source-control proof sets remain source-only.",
+    "The existing target generator and all original native/source acceptance gates remain required."
+  ],
+  "profiles": [
+    {
+      "beforeCount": 53,
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "pendingCount": 55
+    },
+    {
+      "beforeCount": 75,
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "pendingCount": 77
+    }
+  ],
+  "r6Invocations": 8,
+  "r6Selectors": 6,
+  "rootProfileInputAdditions": [
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py"
+  ],
+  "rootTargetAdditions": [
+    "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift"
+  ],
+  "schema": "otzaria.r6-gates-root-integration/1",
+  "sourceArchiveSHA256": "d90d10620a6e516c547afa2f2c88b556a607d8d5dcb201244d397c1adb5c7555",
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "testedSourceManifestSHA256": "d381269803a8548198028bab1bbd13a312887331f2a667f9c291bf4f8faf2ecc",
+  "testflightUploaded": false
+}

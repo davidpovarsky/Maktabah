@@ -53,10 +53,26 @@ class PhasePolicyControls(unittest.TestCase):
         self.build = Path(self.temporary.name) / "build"
         self.output = self.build / policy.OUTPUT
         inputs = set(policy.RUNTIME_SOURCES) | {policy.MANIFEST, policy.SELECTION}
+        manifest = json.loads((REPO / policy.MANIFEST).read_bytes())
+        legacy = None
+        if manifest.get("releasePhase") == "R6":
+            # Keep exercising the exact preceding contract after the product
+            # adds R6; none of the original assertions/29 cases is replaced.
+            raw = (Path(__file__).parent / "fixtures/r5-policy-source.json").read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d")
+            legacy = json.loads(raw)
+            self.assertEqual(legacy["source"], "45622786c57526d9707d80385bcb8a325f70c369")
+            manifest = legacy["manifest"]
+        if manifest.get("engineSources"):
+            inputs.add(manifest["engineSources"])
         inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
         for relative in inputs:
             path = self.repo / relative; path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / relative, path)
+        if legacy is not None:
+            write(self.repo / policy.MANIFEST, manifest)
+            (self.repo / manifest["engineSources"]).write_text(legacy["engineSources"], encoding="utf-8")
         self.result = self.fixture()
 
     def retain(self, name, value):

@@ -23,7 +23,7 @@ import uuid
 from runtime_policy import (BACKENDS, BUNDLE, MANIFEST, NATIVE_CASE, OUTPUT, V40_SHA,
     HOSTED_INPUT_SECONDS, HOSTED_VERIFICATION_SECONDS, RUNTIME_SOURCES, digest,
     localized_value, orchestration_budget, plan, record, require, required_catalogs,
-    source_bindings, verify_result)
+    runtime_sources, source_bindings, verify_result)
 
 
 def write(path, value):
@@ -119,6 +119,7 @@ class Producer:
         self.products = self.build / "DerivedData/Build/Products"
         self.app = self.products / "Debug-iphonesimulator/Maktabah.app"
         self.temporary_tests = {}; self.host = None; self.host_log = None; self.language_before = None
+        self.hanlin = None; self.fresh_simulator_owner = args.fresh_simulator_owner
 
     def run(self, command, label, timeout, environment=None):
         attempt = {"command": command, "status": "RUNNING", "startedAt": time.time(), "timeoutSeconds": timeout}
@@ -157,9 +158,9 @@ class Producer:
         return path
 
     def admission(self):
-        for relative in RUNTIME_SOURCES:
-            expected = self.capture(["git", "rev-parse", "HEAD:" + relative], "source-blob-" + str(RUNTIME_SOURCES.index(relative))).strip()
-            actual = self.capture(["git", "hash-object", "--no-filters", "--", relative], "source-working-" + str(RUNTIME_SOURCES.index(relative))).strip()
+        for index, relative in enumerate(runtime_sources(self.repo)):
+            expected = self.capture(["git", "rev-parse", "HEAD:" + relative], "source-blob-" + str(index)).strip()
+            actual = self.capture(["git", "hash-object", "--no-filters", "--", relative], "source-working-" + str(index)).strip()
             require(actual == expected, "Actual native runtime source differs from its frozen checkout: " + relative)
         self.runtime_sources = source_bindings(self.repo)
         self.handoff = json.loads((self.build / "runtime27-handoff/imported-build.json").read_bytes())
@@ -206,6 +207,7 @@ class Producer:
         runtime_id = next(key for key, rows in devices.items() if any(row.get("udid") == self.udid for row in rows))
         runtimes = json.loads(self.capture(["xcrun", "simctl", "list", "runtimes", "-j"], "actual-runtime"))["runtimes"]
         runtime = next(row for row in runtimes if row["identifier"] == runtime_id)
+        self.admitted_runtime = runtime
         sdk = self.capture(["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], "actual-sdk").strip()
         require(runtime["version"].split(".")[:2] == sdk.split(".")[:2] and sdk.split(".")[0] == "27",
                 "Original runtime must match the actual SDK")
@@ -245,6 +247,11 @@ class Producer:
                           "tagPlaceholder": "tag1, tag2...", "historyTab": "History",
                           "historyTitle": "History & Favorites"}.items():
             label(name, self.installed_app, "Source/Localizable.xcstrings", "Localizable", key)
+        if self.phase["phase"] == "R6":
+            for name, key in {"hanlinAsk": "Ask about a passage", "hanlinQuestion": "Question",
+                              "hanlinPassage": "Passage", "hanlinConnection": "Saved model connection"}.items():
+                label(name, self.installed_app,
+                    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings", "SystemIntegration", key)
         for target in ["MaktabahAction", "MaktabahShare"]:
             if target not in self.extensions:
                 continue
@@ -285,6 +292,11 @@ class Producer:
             "compiledCatalogs": compiled, "resourceEvidence": retained,
             "actualGlobalLanguages": actual["AppleLanguages"],
             "systemLabelContract": "Hebrew iOS27 native controls; actual exact visible controls required, no English fallback"}
+        if self.phase["phase"] == "R6":
+            from hanlin_runtime_evidence import retain_system_ui_labels
+            system_labels, system_evidence = retain_system_ui_labels(self)
+            self.language_value["systemLabels"].update(system_labels)
+            self.language_value["r6SystemUI"] = system_evidence
         write(self.output / "language.json", self.language_value)
         self.report["language"] = record(self.output / "language.json", self.build)
 
@@ -344,6 +356,9 @@ class Producer:
             "language": self.language_value,
             "installationReport": {"path": str(self.installation), "sha256": digest(self.installation)},
             "provenance": {"path": str(original_path), "sha256": digest(original_path)}}
+        if case["phase"] == "R6":
+            require(self.hanlin is not None and self.hanlin.peer is not None, "No admitted real HTTPS peer")
+            value["hanlin"] = self.hanlin.peer.add_case(case, original)
         parent = self.output / ("case-" + str(index).zfill(2)); parent.mkdir()
         incoming = parent / "runtime-input.json"; write(incoming, value)
         env = os.environ.copy(); env["TEST_RUNNER_SYSTEM_INTEGRATION_RUNTIME_INPUT"] = str(incoming)
@@ -370,10 +385,21 @@ class Producer:
             "optionalRecordings": {"artifact": "runtime27-release-production-captures", "files": recordings,
                 "scope": "Supplementary visual custody; not required or credited by the main evidence gate"},
             "processObservation": record(parent / "os-process-observation.json", self.build)})
+        if case["phase"] == "R6":
+            observed = self.hanlin.peer.output / value["hanlin"]["token"] / "observation.json"
+            require(self.hanlin.peer.snapshot(value["hanlin"]["token"])["activeRequests"] == 0,
+                    "The original HTTPS request remains active after its native case")
+            self.report["cases"][-1]["hanlinObservation"] = record(observed, self.build)
         write(self.output / "RESULT.json", self.report)
 
     def finish(self):
         errors = []
+        if self.hanlin is not None:
+            try:
+                self.hanlin.close()
+                self.report["hanlinFixtureCleaned"] = True
+            except Exception as error:
+                errors.append("R6 HTTPS fixture: " + str(error))
         try:
             if self.host is not None:
                 self.host.terminate()
@@ -417,6 +443,9 @@ class Producer:
     def execute(self):
         try:
             self.admission(); self.language()
+            if self.phase["phase"] == "R6":
+                from hanlin_runtime_evidence import RuntimeTransport
+                self.hanlin = RuntimeTransport(self, self.fresh_simulator_owner)
             originals = {}
             for backend in BACKENDS:
                 try: originals[backend] = self.original_input(backend)
@@ -469,6 +498,7 @@ def main():
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--simulator", required=True)
     parser.add_argument("--installation-report", type=Path, required=True)
+    parser.add_argument("--fresh-simulator-owner", type=Path)
     args = parser.parse_args()
     require(sys.platform == "darwin", "Native system execution requires the original Apple worker")
     result = Producer(args).execute()

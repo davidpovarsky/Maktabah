@@ -90,7 +90,9 @@
     "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
     "Scripts/CI/system-phase-workflow-deadline.py",
     "Tests/HQ/system-integration/runtime/prepare_runtime_input.py",
-    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift"
+    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift",
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
@@ -137,7 +139,9 @@
     "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea",
     "docs/hq-integration/reader-full-v32-ui-observation-20261123/FullV32ObservationCatalog.swift": "ba59641e131cc9ee625ecd5b042b516ac5d971333e635edda9b533ea29105e70",
-    "tools/verify_xcresult_zero_skips.py": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6"
+    "tools/verify_xcresult_zero_skips.py": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6",
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py": "c3baddf7dbc8ab49beda748b2eb639564b7ef2ce1818d816e2d90568e16551a7",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "985132bbb868cd40523ee543628efee0ec42992cbf0e4431bec9885934418782"
   },
   "integrated_source_lineage": {
     "actual_sdk_notify_module_source": "a0f9f0547e28ac89a42fce5019888222c21390cd",
@@ -186,6 +190,6 @@
     "releaseTag": "v32-20261010190601",
     "repository": "Otzaria/SeforimLibrary"
   },
-  "source_status": "R1_CURRENT_SOURCE_FROZEN_NATIVE_SDK_AND_ORIGINAL_INSTALL_ADMISSION_REQUIRED",
+  "source_status": "R6_SOURCE_PENDING_REVIEWED_BINDING_AND_NEW_NATIVE_ACCEPTANCE",
   "torah_inspector_commit": "23db0f84e88d9ee9c7053c49de86903fc7bb5785"
 }

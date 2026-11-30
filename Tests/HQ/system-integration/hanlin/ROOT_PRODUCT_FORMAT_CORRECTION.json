@@ -1,0 +1,35 @@
+{
+  "earlierGateFormattingReceipt": "Tests/HQ/system-integration/hanlin/ROOT_FORMAT_CORRECTION.json",
+  "files": [
+    {
+      "afterSHA256": "f53d19a910801defd44ba25af56b90eec056914e63531b3aab05b3684deb457b",
+      "beforeSHA256": "27106ff5643e300b7e9b26432b09389f02b76d2a4f1abd542e6d255746841c25",
+      "path": "Scripts/CI/system-integration-targets.py",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "096d1985d97a276e96291528a1943103c4cceb41d858c17cfeefaa4578c23790",
+      "beforeSHA256": "67eac85a3370971383842bfe3d1949e7a50b1c9de150fa36f0d30004e803a7d4",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "cbab3cce3f9874fbf24cc53bf3e0440ee247dfa8892c9e44fbfd9100dede0398",
+      "beforeSHA256": "752152e1e2591946e0dba71d244eb70f7afcf59823aa8dcf09331074ce765d47",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "8bc923406a91f1ea844ed4360c0a2b60edb953d215329e391808f7f35d9aa5eb",
+      "beforeSHA256": "6f5fda4b12b47abec1ee9006f4e44d2edc7939ce36e9afd495687a6420225a29",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "removedBytes": 1
+    }
+  ],
+  "nativeAcceptance": "NOT_RUN",
+  "rawPatchEvidencePreserved": "Tests/HQ/system-integration/hanlin/gates/d381269803a85481/SOURCE.delta.diff",
+  "rawPatchWhitespacePolicy": "The exact frozen patch is data; its context-line prefixes are retained. Git whitespace checking includes every other staged path.",
+  "reason": "Remove only the extra terminal blank line in four reviewed integrated product/generator files. No executable tokens change.",
+  "schema": "otzaria.r6-product-formatting-only-correction/1",
+  "testflightUploaded": false
+}

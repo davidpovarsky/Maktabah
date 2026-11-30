@@ -1,0 +1,146 @@
+{
+  "source": "45622786c57526d9707d80385bcb8a325f70c369",
+  "job": "job_411491717931",
+  "rows": [
+    {
+      "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+      "expected": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+      "actual": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+      "bytes": 23925,
+      "lfSHA256": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6e74290a202020207d0a7d0a"
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "expected": "720ec61a5e28faf75a5fdc69d56e1b4e6ce6b59de25faea052d337fb5efe1fec",
+      "actual": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+      "bytes": 13560,
+      "lfSHA256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6e74290a202020207d0a7d0a"
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "expected": "d6ba81e0f56dd370a2ad8e85033ab457aafc2dd154dd1500e47797a9384e6650",
+      "actual": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f",
+      "bytes": 23572,
+      "lfSHA256": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6e28537472696e6729207d0a"
+    },
+    {
+      "path": "Scripts/CI/prepare-system-phase-source.py",
+      "expected": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad",
+      "actual": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad",
+      "bytes": 13771,
+      "lfSHA256": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "0a202020206d61696e28290a"
+    },
+    {
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "expected": "f54432d0ecdc72d9f64a10d44e3c815bce1c1869bf4cc5ce4a9d20cbf00ba24a",
+      "actual": "f54432d0ecdc72d9f64a10d44e3c815bce1c1869bf4cc5ce4a9d20cbf00ba24a",
+      "bytes": 13112,
+      "lfSHA256": "f54432d0ecdc72d9f64a10d44e3c815bce1c1869bf4cc5ce4a9d20cbf00ba24a",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6337626235373835220a7d0a"
+    },
+    {
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "expected": "6add679493cb4b105b916bfb5546806dabb83e3ef341aaf930ceb1e667629a35",
+      "actual": "6add679493cb4b105b916bfb5546806dabb83e3ef341aaf930ceb1e667629a35",
+      "bytes": 17558,
+      "lfSHA256": "6add679493cb4b105b916bfb5546806dabb83e3ef341aaf930ceb1e667629a35",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6337626235373835220a7d0a"
+    },
+    {
+      "path": "Scripts/CI/run-faithful-production-release.py",
+      "expected": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+      "actual": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+      "bytes": 13528,
+      "lfSHA256": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "696d656f75743d313230290a"
+    },
+    {
+      "path": "Scripts/CI/system-phase-workflow-deadline.py",
+      "expected": "656a5704eed1a57ee70f6923a7e69bb41f2ac4cfadfde61b45aa50da7ab1890b",
+      "actual": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895",
+      "bytes": 12019,
+      "lfSHA256": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "0a202020206d61696e28290a"
+    },
+    {
+      "path": "Scripts/CI/system_phase_evidence_packet.py",
+      "expected": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5",
+      "actual": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5",
+      "bytes": 10977,
+      "lfSHA256": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6e2c20656e7472696573290a"
+    },
+    {
+      "path": "Scripts/CI/system_phase_private_evidence.py",
+      "expected": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d",
+      "actual": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d",
+      "bytes": 25546,
+      "lfSHA256": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "0a202020206d61696e28290a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/runtime/run_phase.py",
+      "expected": "c88feca9cbc43f80fc2e0eccadb17bd7a48e7da8ec9d5f4790be64e03f5aeb47",
+      "actual": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+      "bytes": 31155,
+      "lfSHA256": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "0a202020206d61696e28290a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "expected": "5594cfc57ec6ace1626b2fff3e8c33d1c987a67715d215ca7751ba849fb904ab",
+      "actual": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+      "bytes": 17729,
+      "lfSHA256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "676564223a20547275657d0a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/runtime/selected-methods.json",
+      "expected": "204bcee638fab41e9327e5be1758b3788c15f928e89c12401ea01dff527dbdf7",
+      "actual": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+      "bytes": 3758,
+      "lfSHA256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "65637574696f6e73220a7d0a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "expected": "ef28e5d46dd9529b7e5edecceeefde631dc5ed785ca15536baf3b21ae4f0569c",
+      "actual": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+      "bytes": 15714,
+      "lfSHA256": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+      "physicalSHA256": null,
+      "crlfCount": 0,
+      "tailHex": "6572626f736974793d32290a"
+    }
+  ]
+}

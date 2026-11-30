@@ -1,0 +1,56 @@
+{
+  "alreadyCanonicalPaths": [
+    "Tests/HQ/system-integration/runtime/selected-methods.json"
+  ],
+  "executableTokensChanged": false,
+  "files": [
+    {
+      "afterSHA256": "b0127d4a6e804d448c5ad5cd516e13d52c86f753c4294ad123efca7ff0f6d22f",
+      "beforeSHA256": "eb447b1d0cb493c7ec357977f06a9b592b91bd49abffcd521c38f92bb8d0c71e",
+      "operation": "Remove only one extra trailing LF inherited from the transported baseline; no token or behavior change.",
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "00b0aaabb73fffb1dd0f9d06dac9bfe23fe06fa998e11e3b366841ac489d2853",
+      "beforeSHA256": "bd12367de08865d4bb1bf39c6f544d3d0367cf7f43e2d0307277a2edfdec542d",
+      "operation": "Remove only one extra trailing LF inherited from the transported baseline; no token or behavior change.",
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "13d68e5b95c02ff4abcccaa18a9ffe6a9ce6b08c82ea0880dd823a8ad40a7e7e",
+      "beforeSHA256": "62bc6549a91ed7269506c63a0d6a9790bf75c32a352fd308e160aee7c497ad7b",
+      "operation": "Remove only one extra trailing LF inherited from the transported baseline; no token or behavior change.",
+      "path": "Scripts/CI/system-phase-workflow-deadline.py",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "7ce18c42ed84a4bfa9bc91ce4ff3289179eb02c1196b9193c5f9dfd464a9850e",
+      "beforeSHA256": "135fbe6e988b25434b671ea2a77a3570edcebb9f8de0fcfe1152d04a93eac0e0",
+      "operation": "Remove only one extra trailing LF inherited from the transported baseline; no token or behavior change.",
+      "path": "Tests/HQ/system-integration/runtime/run_phase.py",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "c28968e254c05ef9f0d190075980526561b3924ff69327e72b5545cdc7c300b6",
+      "beforeSHA256": "bd64d3639147b1900be5ca9a5b05f7fd14225f1c9735cda5549c8a21f35980b6",
+      "operation": "Remove only one extra trailing LF inherited from the transported baseline; no token or behavior change.",
+      "path": "Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "removedBytes": 1
+    },
+    {
+      "afterSHA256": "0910b27fc8d0dbdbc08b1eb31acf927f6438c3533800c4d727fb3be83d3d8c55",
+      "beforeSHA256": "d39121ee93190b5fb6302e834d3017633f0e29c13f9cef201bb23475c22421ca",
+      "operation": "Remove only one extra trailing LF inherited from the transported baseline; no token or behavior change.",
+      "path": "Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "removedBytes": 1
+    }
+  ],
+  "nativeAcceptance": "NOT_RUN",
+  "previousControlReceiptsUnchanged": true,
+  "previousSourceManifestSHA256": "e942b1bb384e6121826614c4d8596f2018f17e5c1cedaed4cabc35391b00dc89",
+  "reason": "Final git diff --check identified newly added blank lines at EOF inherited from transported baseline files. Restore the original single terminal LF; the rewritten JSON already has exactly one terminal LF and remains unchanged.",
+  "schema": "otzaria.r6-formatting-only-source-correction/1",
+  "testflightUploaded": false
+}

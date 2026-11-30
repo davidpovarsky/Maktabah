@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "R6_ROOT_INTEGRATION_PENDING_NATIVE_QUALIFICATION",
+  "productBase": "b83924d8b7e59eb35e400f58e8e15a3e218cc8ba",
+  "integrationBase": "45622786c57526d9707d80385bcb8a325f70c369",
+  "frozenProductArchiveSHA256": "5ab966708fede5e910de990760b0426e87d4a6782b91b50a83cad5be40297345",
+  "frozenSourceManifestSHA256": "9ec103846685bc6163c2d858439d1d4389019330631a687893c3cbf3cf2d69ee",
+  "rootChanges": [
+    "Explicit R6 manifest and original Hanlin package product memberships",
+    "Optional appPackages generator loop; R1-R5 unchanged when absent",
+    "Register per-original-store Hanlin lifecycle after successful StudyWorkspaceNavigationAdapter.attach; locally catch failures",
+    "Simplify three newly added user-facing English strings; matching Arabic/Indonesian progress wording; prior140 catalog entries unchanged"
+  ],
+  "nativeBuild": "NOT_RUN",
+  "nativeRuntime": "NOT_RUN",
+  "signedArchive": "NOT_RUN",
+  "testFlight": "NOT_UPLOADED",
+  "runtimeGateIntegration": "IN_PROGRESS_SEPARATE_OWNER"
+}

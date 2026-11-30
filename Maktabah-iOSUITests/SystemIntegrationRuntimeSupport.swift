@@ -58,6 +58,7 @@ struct SystemIntegrationRuntimeInput: Decodable {
     let language: Language
     let source: Source
     let spotlight: Spotlight?
+    let hanlin: SystemIntegrationHanlinInput?
 
     static func load() throws -> Self {
         let environment = ProcessInfo.processInfo.environment
@@ -66,7 +67,7 @@ struct SystemIntegrationRuntimeInput: Decodable {
         let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
         let input = try JSONDecoder().decode(Self.self, from: bytes)
         XCTAssertEqual(input.version, 2)
-        XCTAssertTrue(["R2", "R3", "R4", "R5"].contains(input.phase))
+        XCTAssertTrue(["R2", "R3", "R4", "R5", "R6"].contains(input.phase))
         XCTAssertEqual(input.sourceRevision.count, 40)
         XCTAssertNotNil(UUID(uuidString: input.simulatorUDID))
         XCTAssertTrue(["otzaria", "sefaria", "sefariaEmbedded"].contains(input.source.backend))
@@ -123,7 +124,7 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
     private(set) var runtimeInput: SystemIntegrationRuntimeInput?
 
     @MainActor
-    func prepareRuntime() throws -> SystemIntegrationRuntimeInput {
+    func prepareRuntime(productionWorkspace: Bool = false) throws -> SystemIntegrationRuntimeInput {
         let input = try SystemIntegrationRuntimeInput.load()
         runtimeInput = input
         // Each selector owns its foreign test page. Terminate a prior failed
@@ -136,8 +137,8 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         // Original bootstrap and canonical migration must run before a cold
         // extension consumes their publication. This is not a smoke scenario.
         launchWithTier(.production, backend: input.source.backend,
-            extraArgs: ["-studyWorkspaceTestingNamespace", namespace,
-                        "-libraryReaderTextMode.v1", "source"],
+            extraArgs: (productionWorkspace ? [] : ["-studyWorkspaceTestingNamespace", namespace])
+                + ["-libraryReaderTextMode.v1", "source"],
             language: input.language.identifier, locale: input.language.locale)
         XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 60),
             "Require the original source-ready library after normal bootstrap.")

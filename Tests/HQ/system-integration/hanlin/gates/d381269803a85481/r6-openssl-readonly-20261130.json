@@ -1,0 +1,136 @@
+{
+  "observedAt": "2026-11-30T14:57:35.275466+00:00",
+  "scope": "read-only installed TLS CLI capabilities; no keys/certificates or simulator actions",
+  "selectedByPATH": "/opt/homebrew/bin/openssl",
+  "candidates": [
+    {
+      "path": "/opt/homebrew/bin/openssl",
+      "realpath": "/opt/homebrew/Cellar/openssl@4/4.1.0/bin/openssl",
+      "bytes": 920352,
+      "sha256": "da101a01999a93ea6eddfe1392752bce2b5a91a41e4b00e1d9656fc682a1dc85",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/bin/openssl",
+            "version"
+          ],
+          "exitCode": 0,
+          "output": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)\n",
+          "outputSHA256": "bdd7122ae3788e889ce96da25f99fe5023a80a88ab0e6db9f93cf3174187301c",
+          "supportsAddext": null,
+          "supportsVerifyIP": null
+        },
+        {
+          "argv": [
+            "/opt/homebrew/bin/openssl",
+            "req",
+            "-help"
+          ],
+          "exitCode": 0,
+          "output": "Usage: req [options]\n -addext val           Additional cert extension key=value pair (may be given more than once)",
+          "outputSHA256": "069e8aa0ffad3dac8a7cd2596f72a89f9cd6b64b008bda94bfa3c7d2b33001d9",
+          "supportsAddext": true,
+          "supportsVerifyIP": null
+        },
+        {
+          "argv": [
+            "/opt/homebrew/bin/openssl",
+            "verify",
+            "-help"
+          ],
+          "exitCode": 0,
+          "output": "Usage: verify [options] [cert...]\n -verify_ip val        expected peer IP address",
+          "outputSHA256": "aedd55f3e92479ea7e93004c05a7738d77e32fbbe7dbd13f51c36d2212bd824f",
+          "supportsAddext": null,
+          "supportsVerifyIP": true
+        }
+      ]
+    },
+    {
+      "path": "/usr/bin/openssl",
+      "realpath": "/usr/bin/openssl",
+      "bytes": 1704416,
+      "sha256": "49db04c17e3a8c169ebc48a1149d78c165a86c04913203f46b2a14ce7f4a14fc",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/openssl",
+            "version"
+          ],
+          "exitCode": 0,
+          "output": "LibreSSL 3.3.6\n",
+          "outputSHA256": "281a9d202102bf647f4daed64b98f57dfc22dcbf8f9b1bde9e39ed8836daa023",
+          "supportsAddext": null,
+          "supportsVerifyIP": null
+        },
+        {
+          "argv": [
+            "/usr/bin/openssl",
+            "req",
+            "-help"
+          ],
+          "exitCode": 1,
+          "output": "usage: req [-addext ext] [-asn1-kludge] [-batch] [-config file]\n -addext key=value  Additional certificate extension (may be repeated)",
+          "outputSHA256": "d1debd5d7739adf5504cef5d584440f8a17991893000ae1a59927bd2100e74b8",
+          "supportsAddext": true,
+          "supportsVerifyIP": null
+        },
+        {
+          "argv": [
+            "/usr/bin/openssl",
+            "verify",
+            "-help"
+          ],
+          "exitCode": 1,
+          "output": "usage: verify [-CAfile file] [-CApath directory] [-check_ss_sig]",
+          "outputSHA256": "b9b842b0fd96403cd5a998b236ed51c886a4c87c9ae14e4acfe122ec9839921d",
+          "supportsAddext": null,
+          "supportsVerifyIP": false
+        }
+      ]
+    },
+    {
+      "path": "/opt/homebrew/opt/openssl@3/bin/openssl",
+      "realpath": "/opt/homebrew/Cellar/openssl@3/3.5.9/bin/openssl",
+      "bytes": 877936,
+      "sha256": "a0ca619bc4a38178f54bf00ac2c4389812fca1d74fef46003dce342e09999d45",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/openssl@3/bin/openssl",
+            "version"
+          ],
+          "exitCode": 0,
+          "output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)\n",
+          "outputSHA256": "ce02e695a9cdef937642d2397d874af20e0dbca21e9f43e0395d6809813a0547",
+          "supportsAddext": null,
+          "supportsVerifyIP": null
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/openssl@3/bin/openssl",
+            "req",
+            "-help"
+          ],
+          "exitCode": 0,
+          "output": "Usage: req [options]\n -addext val           Additional cert extension key=value pair (may be given more than once)",
+          "outputSHA256": "808e369359f5a23e4c4277110d9871ebbfc577410869b6fe7c45fff62645490e",
+          "supportsAddext": true,
+          "supportsVerifyIP": null
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/openssl@3/bin/openssl",
+            "verify",
+            "-help"
+          ],
+          "exitCode": 0,
+          "output": "Usage: verify [options] [cert...]\n -verify_ip val        expected peer IP address",
+          "outputSHA256": "96c0086acbc9a5e2f1ab5c1c454a7a2e26b44403de319845a14b57e7c671d6d5",
+          "supportsAddext": null,
+          "supportsVerifyIP": true
+        }
+      ]
+    }
+  ]
+}

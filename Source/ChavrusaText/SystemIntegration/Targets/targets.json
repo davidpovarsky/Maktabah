@@ -47,7 +47,20 @@
     "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift"
+    "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+    "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
+    "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
@@ -183,14 +196,29 @@
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
         "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
-        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
+        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+        "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
         "OtzariaActionCore",
         "TorahInspectorCore",
         "ZIPFoundation",
-        "libzstd"
+        "libzstd",
+        "HanlinChatCore",
+        "HanlinHostContracts",
+        "HanlinScriptExtensions"
       ],
       "resources": [
         "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -232,14 +260,31 @@
         "Source/UI/iOS/MaktabahAppTheme.swift",
         "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
-        "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift"
+        "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
         "OtzariaActionCore",
         "TorahInspectorCore",
         "ZIPFoundation",
-        "libzstd"
+        "libzstd",
+        "HanlinChatCore",
+        "HanlinHostContracts",
+        "HanlinScriptExtensions",
+        "HanlinChatUI",
+        "HanlinPresentationKit"
       ],
       "resources": [
         "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -355,14 +400,31 @@
         "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
         "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
         "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
-        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
+        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+        "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
         "OtzariaActionCore",
         "TorahInspectorCore",
         "ZIPFoundation",
-        "libzstd"
+        "libzstd",
+        "HanlinChatCore",
+        "HanlinHostContracts",
+        "HanlinScriptExtensions",
+        "HanlinChatUI",
+        "HanlinPresentationKit"
       ],
       "resources": [
         "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -387,10 +449,17 @@
   "existingTargetSources": {
     "Maktabah-iOSUITests": [
       "Source/LibraryBackend/LibraryBackendModels.swift",
-      "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+      "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
+      "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
+      "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift"
     ]
   },
   "retiredAppResources": [
     "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+  ],
+  "releasePhase": "R6",
+  "appPackages": [
+    "HanlinScriptExtensions"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-30T14:40:10.797810+00:00",
+  "status": "R6_PRODUCT_AND_NATIVE_TARGETS_INTEGRATED_UNCOMMITTED",
+  "base": "45622786c57526d9707d80385bcb8a325f70c369",
+  "sourcePacketSHA256": "d2d6cad4052b5d7e4758c5e11473c07d1f80a57ff4049c033fb88e83c4bc006a",
+  "packetFiles": 29,
+  "projectSHA256": "918d163e31d7f06a94d9b9fce997820dae0ac5a16dfb1c394af690cceb001724",
+  "spotlightTargetAndPhasesUnchanged": true,
+  "generatorExitCode": 0,
+  "nativeBuild": "NOT_RUN",
+  "runtimeGates": "IN_PROGRESS_SEPARATE_OWNER",
+  "freeAfter": 921030656,
+  "diffNumstat": "511\t0\tMaktabah.xcodeproj/project.pbxproj\n8\t1\tScripts/CI/system-integration-targets.py\n39\t13\tSource/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift\n41\t2\tSource/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift\n10\t0\tSource/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift\n1276\t0\tSource/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings\n9\t0\tSource/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift\n73\t7\tSource/ChavrusaText/SystemIntegration/Targets/targets.json\n"
+}
