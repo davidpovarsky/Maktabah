@@ -8,7 +8,7 @@ require 'pathname'
 require 'time'
 
 module MaktabahSystemNativeSources
-  MANIFEST = 'Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v1.json'.freeze
+  MANIFEST = 'Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v2.json'.freeze
   OUTPUT = 'Pods/MaktabahSystemSources'.freeze
   PHASE = '[Maktabah] Verify Original Native Sources'.freeze
 
@@ -38,11 +38,20 @@ module MaktabahSystemNativeSources
 
   def transform(original, rule)
     require!(digest(original) == rule.fetch('inputSHA256'), 'Original native source hash changed')
-    before = rule.fetch('before').b
-    after = rule.fetch('after').b
-    require!(!before.empty? && original.scan(Regexp.new(Regexp.escape(before))).length == 1,
-             'Original native connection point is missing or ambiguous')
-    output = original.sub(before, after)
+    replacements = rule.fetch('replacements') do
+      [{ 'before' => rule.fetch('before'), 'after' => rule.fetch('after'), 'occurrences' => 1 }]
+    end
+    require!(replacements.is_a?(Array) && !replacements.empty?, 'No exact native connection points')
+    output = original.dup
+    replacements.each do |step|
+      before = step.fetch('before').b
+      after = step.fetch('after').b
+      count = step.fetch('occurrences')
+      require!(count.is_a?(Integer) && (1..20).cover?(count) && !before.empty? &&
+               output.scan(Regexp.new(Regexp.escape(before))).length == count,
+               'Original native connection point is missing or ambiguous')
+      output = output.gsub(before, after)
+    end
     require!(digest(output) == rule.fetch('outputSHA256'), 'Generated native source hash differs')
     output
   end
@@ -54,37 +63,66 @@ module MaktabahSystemNativeSources
     value
   end
 
-  def admission(root)
+  def resolved_identities(installer)
+    installer.pod_targets.to_h do |target|
+      spec = target.root_spec
+      [spec.name, { 'version' => spec.version.to_s, 'checksum' => spec.checksum }]
+    end
+  end
+
+  def admission(root, identities = nil)
     root = Pathname.new(root).realpath
-    manifest_path = root.join(MANIFEST)
-    manifest_raw = bytes(manifest_path)
+    manifest_raw = bytes(root.join(MANIFEST))
     manifest = JSON.parse(manifest_raw)
-    require!(manifest.fetch('schema') == 'maktabah.native-extension-overlays/1', 'Unknown native overlay schema')
+    require!(manifest.fetch('schema') == 'maktabah.native-extension-overlays/2', 'Unknown native overlay schema')
     upstream = root.join('Vendor/SefariaMobile/Upstream')
     require!(digest(bytes(upstream.join('package-lock.json'))) == manifest.fetch('packageLockSHA256'),
              'Original JavaScript dependency lock changed')
-    package = upstream.join('node_modules', relative_path(manifest.fetch('package'))).realpath
-    package_raw = bytes(package.join('package.json'))
-    require!(digest(package_raw) == manifest.fetch('packageManifestSHA256') &&
-             JSON.parse(package_raw).fetch('version') == manifest.fetch('version'),
-             'Original native dependency package changed')
+    lock = bytes(root.join('Pods/Manifest.lock')) if identities.nil?
+    package_roots = manifest.fetch('packages').to_h do |name, item|
+      relative_path(name)
+      case item.fetch('origin')
+      when 'npm'
+        package = upstream.join('node_modules', relative_path(item.fetch('path'))).realpath
+        raw = bytes(package.join('package.json'))
+        require!(digest(raw) == item.fetch('manifestSHA256') &&
+                 JSON.parse(raw).fetch('version') == item.fetch('version'),
+                 "Original native dependency package changed: #{name}")
+      when 'cocoapods'
+        package = root.join('Pods', relative_path(item.fetch('path'))).realpath
+        if identities
+          actual = identities.fetch(name)
+          versions, checksums = [actual.fetch('version')], [actual.fetch('checksum')]
+        else
+          versions = lock.scan(/^  - #{Regexp.escape(name)} \(([^)\n]+)\)/).flatten
+          checksums = lock.scan(/^  #{Regexp.escape(name)}: ([0-9a-f]{40})$/).flatten
+        end
+        require!(versions == [item.fetch('version')] && checksums == [item.fetch('podspecChecksum')],
+                 "Original CocoaPods dependency identity changed: #{name}")
+      else
+        raise "Unsupported original package owner: #{name}"
+      end
+      [name, package]
+    end
     support = manifest.fetch('supportingFiles').map do |item|
-      path = package.join(relative_path(item.fetch('path')))
+      path = package_roots.fetch(item.fetch('package')).join(relative_path(item.fetch('path')))
       actual = digest(bytes(path))
       require!(actual == item.fetch('sha256'), "Original extension-safe helper changed: #{path}")
       { 'path' => path.to_s, 'sha256' => actual }
     end
     rules = manifest.fetch('files')
     require!(rules.is_a?(Array) && !rules.empty?, 'No original native overlay rules')
-    require!(rules.map { |rule| rule.fetch('path') }.uniq.length == rules.length, 'Duplicate native overlay path')
+    identities = rules.map { |rule| [rule.fetch('package'), rule.fetch('path')] }
+    require!(identities.uniq.length == rules.length, 'Duplicate native overlay path')
     entries = rules.map do |rule|
+      name = rule.fetch('package')
       relative = relative_path(rule.fetch('path'))
-      source = package.join(relative)
-      output = root.join(OUTPUT, manifest.fetch('package'), relative)
+      source = package_roots.fetch(name).join(relative)
+      output = root.join(OUTPUT, name, relative)
       raw = bytes(source)
       { 'target' => rule.fetch('podTarget'), 'source' => source.to_s, 'output' => output.to_s,
         'inputSHA256' => digest(raw), 'outputSHA256' => rule.fetch('outputSHA256'),
-        'content' => transform(raw, rule) }
+        'dependencies' => rule.fetch('buildDependencies', []), 'content' => transform(raw, rule) }
     end
     { 'root' => root, 'manifestSHA256' => digest(manifest_raw), 'supportingFiles' => support, 'entries' => entries }
   end
@@ -138,7 +176,7 @@ module MaktabahSystemNativeSources
   end
 
   def install!(installer, root)
-    data = admission(root)
+    data = admission(root, resolved_identities(installer))
     root = data.fetch('root')
     project = installer.pods_project
     records = data.fetch('entries')
@@ -159,10 +197,16 @@ module MaktabahSystemNativeSources
         reference = project.new(Xcodeproj::Project::Object::PBXFileReference)
         reference.path = relative
         reference.source_tree = 'SOURCE_ROOT'
-        reference.last_known_file_type = output.extname == '.mm' ? 'sourcecode.cpp.objcpp' : 'sourcecode.c.objc'
+        reference.last_known_file_type = { '.m' => 'sourcecode.c.objc', '.mm' => 'sourcecode.cpp.objcpp',
+          '.swift' => 'sourcecode.swift' }.fetch(output.extname)
         group.children << reference
       end
       build_file.file_ref = reference
+      entry.fetch('dependencies').each do |name|
+        dependency = project.native_targets.find { |item| item.name == name }
+        require!(dependency && dependency != target, "Missing original helper product: #{name}")
+        target.add_dependency(dependency) unless target.dependencies.any? { |item| item.target == dependency }
+      end
       phase = target.shell_script_build_phases.find { |item| item.name == PHASE } ||
         target.new_shell_script_build_phase(PHASE)
       phase.shell_path = '/bin/sh'
@@ -183,8 +227,8 @@ module MaktabahSystemNativeSources
     verify_project!(installer, root)
   end
 
-  def verify!(root)
-    data = admission(root)
+  def verify!(root, identities = nil)
+    data = admission(root, identities)
     root = data.fetch('root')
     report = JSON.parse(bytes(root.join(OUTPUT, 'receipt.json')))
     expected_files = data.fetch('entries').map { |entry| entry.reject { |key, _| key == 'content' } }
@@ -204,11 +248,15 @@ module MaktabahSystemNativeSources
   end
 
   def verify_project!(installer, root)
-    data = verify!(root)
+    data = verify!(root, resolved_identities(installer))
     data.fetch('entries').each do |entry|
       target = installer.pods_project.native_targets.find { |item| item.name == entry.fetch('target') }
       require!(target, 'Original native target disappeared')
       build_file = source_build_file(target, entry)
+      entry.fetch('dependencies').each do |name|
+        require!(target.dependencies.any? { |item| item.target && item.target.name == name },
+                 'Original helper product dependency is missing')
+      end
       require!(build_file.file_ref.real_path.expand_path.to_s == entry.fetch('output'),
                'Native target is not bound to the verified source overlay')
       require!(target.shell_script_build_phases.count { |item| item.name == PHASE } == 1,
