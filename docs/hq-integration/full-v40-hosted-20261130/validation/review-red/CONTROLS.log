@@ -1,0 +1,60 @@
+test_many_surviving_groups_cannot_extend_absolute_drain_budget (test_current_full_v40_hosted.ProcessOwnership.test_many_surviving_groups_cannot_extend_absolute_drain_budget) ... FAIL
+test_cleanup_exception_does_not_restart_drain_allowance (test_current_full_v40_hosted.ProcessOwnership.test_cleanup_exception_does_not_restart_drain_allowance) ... FAIL
+test_build_capacity_refusal_happens_before_original_command (test_current_full_v40_hosted.ReviewedBoundaryRegressions.test_build_capacity_refusal_happens_before_original_command) ... FAIL
+test_wrapper_never_sets_broad_ui_acceptance_from_observation_status (test_current_full_v40_hosted.ReviewedBoundaryRegressions.test_wrapper_never_sets_broad_ui_acceptance_from_observation_status) ... FAIL
+
+======================================================================
+FAIL: test_many_surviving_groups_cannot_extend_absolute_drain_budget (test_current_full_v40_hosted.ProcessOwnership.test_many_surviving_groups_cannot_extend_absolute_drain_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave1-full-v40-hosted-20261130/Scripts/CI/test_current_full_v40_hosted.py", line 361, in test_many_surviving_groups_cannot_extend_absolute_drain_budget
+    self.assertLessEqual(clock[0], 300, 'Per-group probes continued after the aggregate deadline')
+AssertionError: 1040.0 not less than or equal to 300 : Per-group probes continued after the aggregate deadline
+
+======================================================================
+FAIL: test_cleanup_exception_does_not_restart_drain_allowance (test_current_full_v40_hosted.ProcessOwnership.test_cleanup_exception_does_not_restart_drain_allowance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave1-full-v40-hosted-20261130/Scripts/CI/test_current_full_v40_hosted.py", line 375, in test_cleanup_exception_does_not_restart_drain_allowance
+    self.assertEqual(len(calls), 1, 'An exception started a fresh cleanup allowance')
+AssertionError: 2 != 1 : An exception started a fresh cleanup allowance
+
+======================================================================
+FAIL: test_build_capacity_refusal_happens_before_original_command (test_current_full_v40_hosted.ReviewedBoundaryRegressions.test_build_capacity_refusal_happens_before_original_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave1-full-v40-hosted-20261130/Scripts/CI/test_current_full_v40_hosted.py", line 393, in test_build_capacity_refusal_happens_before_original_command
+    result = subject.run_phases(self.root, context, Plan(), interruption)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave1-full-v40-hosted-20261130/Scripts/CI/current_full_v40_hosted.py", line 540, in run_phases
+    observed = supervised(root, argv, directory / (phase + '.log'), directory / (phase + '-command.json'),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: Native command started before capacity admission
+
+======================================================================
+FAIL: test_wrapper_never_sets_broad_ui_acceptance_from_observation_status (test_current_full_v40_hosted.ReviewedBoundaryRegressions.test_wrapper_never_sets_broad_ui_acceptance_from_observation_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave1-full-v40-hosted-20261130/Scripts/CI/test_current_full_v40_hosted.py", line 408, in test_wrapper_never_sets_broad_ui_acceptance_from_observation_status
+    self.assertEqual(wider, [], 'Original observations requiring metric review became broader acceptance')
+AssertionError: Lists differ: [574] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+574
+
+- [574]
++ [] : Original observations requiring metric review became broader acceptance
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.141s
+
+FAILED (failures=4)

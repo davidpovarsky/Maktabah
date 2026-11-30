@@ -1,0 +1,123 @@
+{
+  "historical_failures_preserved": true,
+  "native_acceptance": false,
+  "records": {
+    "source-history/initial-controller.py": {
+      "bytes": 34087,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/source-before-followup/Scripts/CI/current_full_v40_hosted.py",
+      "sha256": "360f11f711a07095a58e74bf56e7dd393b7ce5d3513508ae7b86b6cc2454044d"
+    },
+    "source-history/initial-controls.py": {
+      "bytes": 25438,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/source-before-followup/Scripts/CI/test_current_full_v40_hosted.py",
+      "sha256": "7f2f5679360c7ba42b1827f938bf0554a99742a8ccace67fff3a274518f1f6fc"
+    },
+    "source-history/initial-workflow.yml": {
+      "bytes": 2949,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/source-before-green/.github/workflows/otzaria-current-full-v40-native.yml",
+      "sha256": "8613cadf5f123acc53501c77bdd3ae98c7a5db4be3aab738be80c0c8501ed5ae"
+    },
+    "source-history/intermediate-controller.py": {
+      "bytes": 34573,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/controller-before.py",
+      "sha256": "0e160cb11c96a100b1b4bb506f9aef30afb2ecb1471981262e58559becbbdae7"
+    },
+    "source-history/intermediate-controls.py": {
+      "bytes": 26412,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/tests-before.py",
+      "sha256": "2b54c04ab4f6381ff1bc21288b140e35911109ebef31f623e4483072a74d3427"
+    },
+    "source-history/retainer-before-staging-metadata.py": {
+      "bytes": 10561,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/source-before-metadata-followup/Scripts/CI/retain-current-full-v40-evidence.py",
+      "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+    },
+    "source-history/review-counterexamples.py": {
+      "bytes": 30637,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/source-before-green/Scripts/CI/test_current_full_v40_hosted.py",
+      "sha256": "79288ff4c4935d8a5561ccfa0adfe89f27d4df53faa720b0feea2d84744b0483"
+    },
+    "source-history/review-green-controls.py": {
+      "bytes": 36547,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/source-before-metadata-followup/Scripts/CI/test_current_full_v40_hosted.py",
+      "sha256": "553d68951ca3190a87130112d5e9639a8a4eb2014af9e924b761dce89b1de17d"
+    },
+    "validation/attempt1/CONTROLS.log": {
+      "bytes": 4181,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/CONTROLS.log",
+      "sha256": "e9076f947d555ff483967e1419de2c7ba671674eada8c8d9c7c3394d74ca99be"
+    },
+    "validation/attempt1/CONTROLS_RUNNER.py": {
+      "bytes": 1507,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/CONTROLS_RUNNER.py",
+      "sha256": "a715126c31731ee29b3f9406180972ca67dfb320e548ea3b39a825567187fde1"
+    },
+    "validation/attempt1/RESULT.json": {
+      "bytes": 1239,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/RESULT.json",
+      "sha256": "3ab490435c145a3879cb91181ecdd33330557a0e9a9e20ceec3ff8705799963d"
+    },
+    "validation/attempt2-drain-followup/CONTROLS.log": {
+      "bytes": 1004,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt2-drain-followup/CONTROLS.log",
+      "sha256": "d7c65f99aabea616c0e853380bcaa17dc3edcf936dd652505efb2a3e7af354c5"
+    },
+    "validation/attempt2-drain-followup/CONTROLS_RUNNER.py": {
+      "bytes": 1717,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt2-drain-followup/CONTROLS_RUNNER.py",
+      "sha256": "8fbd3222c4a99f7d6e002200adc01146be30ab41e1acfdb0adca676cfe1bd14f"
+    },
+    "validation/attempt2-drain-followup/RESULT.json": {
+      "bytes": 1238,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt2-drain-followup/RESULT.json",
+      "sha256": "6fb028f69400ec06af3e18e8d2493c589389e920f593c3b43c28acbbdc4be391"
+    },
+    "validation/metadata-followup/CONTROLS.log": {
+      "bytes": 1374,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/metadata-followup/CONTROLS.log",
+      "sha256": "85edb41511f98ebcc5cd9e24c34a7214b5dd9fb456fec398eb8f801d57a88000"
+    },
+    "validation/metadata-followup/CONTROLS_RUNNER.py": {
+      "bytes": 1692,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/metadata-followup/CONTROLS_RUNNER.py",
+      "sha256": "3f996e74c0d72c27e839ddc546d3588e871cb08e2e2efaa1fce2574ab35acbe8"
+    },
+    "validation/metadata-followup/RESULT.json": {
+      "bytes": 1238,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/metadata-followup/RESULT.json",
+      "sha256": "cf44b1dae34963e071920b49913a50d2342c7a0d23fcea78262c8d484db50338"
+    },
+    "validation/review-green/CONTROLS.log": {
+      "bytes": 5522,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/CONTROLS.log",
+      "sha256": "82d3cd3f5ffe106d99e5c4ac0976cdd350f8307d74b5707f1e45d58e408d54d5"
+    },
+    "validation/review-green/CONTROLS_RUNNER.py": {
+      "bytes": 1507,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/CONTROLS_RUNNER.py",
+      "sha256": "a715126c31731ee29b3f9406180972ca67dfb320e548ea3b39a825567187fde1"
+    },
+    "validation/review-green/RESULT.json": {
+      "bytes": 1239,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/RESULT.json",
+      "sha256": "6f0554f01bc5113d65d7b9e697893cd7a8ff97d24b8ecceb6f0275a8b4da14a2"
+    },
+    "validation/review-red/CONTROLS.log": {
+      "bytes": 4680,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/CONTROLS.log",
+      "sha256": "f302da85aabc153af01e54744fbe36bfdd0cf8c9befb6500b9333d1babd59b75"
+    },
+    "validation/review-red/CONTROLS_RUNNER.py": {
+      "bytes": 1791,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/CONTROLS_RUNNER.py",
+      "sha256": "b96fa72b3bd81f5bc19ddbd11e21d00320569efde4e35a83c387307b9216dd38"
+    },
+    "validation/review-red/RESULT.json": {
+      "bytes": 1238,
+      "original_path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/RESULT.json",
+      "sha256": "0565d59e5cafe2c5aaea079e9a3e667b729a788d696fb00fb489025ffb13ebe6"
+    }
+  },
+  "schema": "otzaria.full-v40-hosted.validation-history/1",
+  "source_and_results_are_immutable": true
+}

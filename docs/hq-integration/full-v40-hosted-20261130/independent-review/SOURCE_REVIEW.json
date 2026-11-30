@@ -1,0 +1,363 @@
+{
+  "schema": "otzaria.independent-same-job-full-v40-workflow-source-review/1",
+  "status": "CLEAR_AFTER_SCOPED_CORRECTIONS",
+  "reviewer": "/root/wave2_library",
+  "implementation_owner": "/root/wave1_engines",
+  "reviewed_at_utc": "2026-11-30 05:05:48 UTC",
+  "source_directory": "/workspace/scratch/be6ce13610e6/wave1-v40-hosted-work",
+  "final_source": {
+    "Scripts/CI/current_full_v40_hosted.py": {
+      "bytes": 40822,
+      "sha256": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a"
+    },
+    "Scripts/CI/retain-current-full-v40-evidence.py": {
+      "bytes": 11066,
+      "sha256": "4cdd1404c69f1429fc51918de97f39e828caec968ecc52547088f36710a86987"
+    },
+    ".github/workflows/otzaria-current-full-v40-native.yml": {
+      "bytes": 3225,
+      "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62"
+    },
+    "Scripts/CI/test_current_full_v40_hosted.py": {
+      "bytes": 38536,
+      "sha256": "ecb6c4cdd6d328c4931f31caaadd4691089b826d300fe21ea0437267b4e3f3a3"
+    }
+  },
+  "scope": "Independent read-only review of the complete source, original caller contracts and retained actual portable control results. No test duplication, native command, SDK producer action, credential action, corpus request, workflow dispatch or private upload by this reviewer.",
+  "open_findings": [],
+  "historical_review": {
+    "path": "/workspace/scratch/be6ce13610e6/wave2-full-v40-workflow-review-20261130/INITIAL_FINDINGS.json",
+    "bytes": 5106,
+    "sha256": "8adaa9cd88b7d15c869521c1ad379b38ad4978b6894ad3a32dc83367e7fe37d9"
+  },
+  "resolved_findings": [
+    {
+      "id": "W2-V40-01",
+      "boundary": "Aggregate process drain",
+      "resolution": "One cleanup_once invocation supplies a single absolute240-second cleanup deadline. The exception path cannot restart it. ps timeouts and sleep/signal operations use the same deadline, the many-group loop stops adding probes on exhaustion, and final log hashing has a bounded witness deadline. Failure remains OWNED_DRAIN_UNVERIFIED; no stable private closure is claimed from an unverified recorded command.",
+      "source_lines": [
+        262,
+        371,
+        374,
+        445
+      ],
+      "evidence": "The historical RED controls reproduced1040 simulated seconds and two cleanup entries on0e160. The corrected b282 controls passed both cases plus actual portable nested-session/unrelated-process controls."
+    },
+    {
+      "id": "W2-V40-02",
+      "boundary": "Original observation scope",
+      "resolution": "The wrapper leaves full_v40_ui_acceptance, full_row_rendering_acceptance, full_performance_acceptance, native116/release114 and physical-device acceptance false. It records only the original UI observations and natural-workload gate completion after exact original same-source/same-UDID receipts. Original METRICS_REVIEW_REQUIRED and natural gate limitations are preserved.",
+      "source_lines": [
+        596,
+        602,
+        653,
+        665
+      ]
+    },
+    {
+      "id": "W2-V40-03",
+      "boundary": "Build admission before allocation",
+      "resolution": "Every phase now gets a fresh space decision before its original command. Build uses the three admitted source/private-mirror framework-archive sizes and hashes plus a mandatory positive build_workspace_bytes dispatch input, OS margin, private-retention workspace and external reservation. The declared workspace has no default and is explicitly not represented as a measured peak.",
+      "source_lines": [
+        190,
+        193,
+        525,
+        566,
+        606,
+        633
+      ],
+      "capacity_contract_source": "734ee587667b1c80054ce6c0407c303f9463403d:Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py:245-262 and Scripts/CI/original_editor_hosted_routes.py:40-53 were independently read; the field names and full source/mirror archive binding match the actual original route schema."
+    },
+    {
+      "id": "W2-V40-04",
+      "boundary": "Already accepted installer repair and durable control source",
+      "resolution": "Production preparation requires exact reviewed installer fb5944eb and helper4c52fef9. The inverse control preserves the historical efb state only in its isolated donor, accepts the exact reviewed repaired state on integration, and compares the original bounded/metadata/database functions and deadlines. Its repaired-source Git locator is published/adopted ad3c776e, avoiding dependence on an unpublished cherry-pick donor."
+    },
+    {
+      "id": "W2-V40-05",
+      "boundary": "Referenced per-job SDK staging metadata",
+      "resolution": "The original hosted route writes current-private-mirror.json and staging.json under build/original-editor-hosted-metadata/<variant>, while the HQ report retains only a path/hash to staging.json. Final retainer4cdd adds this exact dedicated directory using the same per-root mode, alias and credential-name guards. SDK payload/distribution/cache roots remain excluded.",
+      "original_source": "734ee587667b1c80054ce6c0407c303f9463403d:Scripts/CI/original_editor_hosted_routes.py:66-78; original_editor_sdk_routes.py:216-250; original_editor_hosted_admission.py:307-319.",
+      "source_lines": [
+        19,
+        59,
+        137,
+        151
+      ],
+      "evidence": "The affected follow-up7 controls include actual filesystem alias/credential/privileged-mode refusals and complete private archive/index membership for these two original staging receipts."
+    }
+  ],
+  "identity_assessment": {
+    "workflow_path": ".github/workflows/otzaria-current-full-v40-native.yml",
+    "trigger": "workflow_dispatch only",
+    "job": "original-full-v40",
+    "actual_host": "Darwin arm64; standard github-hosted xcode-27",
+    "checks": "Exact committed source/ref, dispatch expected SHA, GITHUB_SHA, actual repository/head repository, run ID/attempt/event/status, sole wrapped jobs response, job ID/runner ID/name/labels/start time, and both fixed hosted SDK selectors are checked. Real authenticated REST metadata is required; environment claims alone do not admit a job.",
+    "owner_gate": "Unchanged ab0da734 owner-verification wrapper executes before private downloads/build and its exact source/repository/boundary-report digest is retained and rechecked.",
+    "original_transfer_sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f",
+    "original_interruption_sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c"
+  },
+  "infrastructure_assessment": {
+    "job_ceiling_seconds": 21600,
+    "phase_envelopes_seconds": {
+      "build": 7200,
+      "install": 16200,
+      "ui": 9000
+    },
+    "private_retention_reserve_seconds": 1800,
+    "final_margin_seconds": 300,
+    "time_admission": "Actual authenticated job.started_at includes setup time; the derived monotonic deadline does not restart per phase. A phase needs its complete infrastructure envelope plus reserve/margin before it starts and is clamped to the retention cutoff. Original child timeouts remain unchanged.",
+    "opportunistic_limits": "Combined worst-case completion is explicitly not guaranteed. Installer admission requires18300 seconds remaining, so setup/build must consume no more than3300 seconds. UI requires11100 seconds remaining. A refusal preserves earlier original results and starts no next native phase.",
+    "space_admission": "Build = exact three compressed SDK archives + explicitly declared workspace +2,000,000,000-byte OS margin +2GiB retention workspace + external reservation. Installer retains its original24,000,000,000 work +2,000,000,000 OS floor, with the same retention/external reservation passed to the original installer. Retained UI keeps7GiB plus retention/external reservation.",
+    "retention_space": "Original Parts streams bounded512MiB parts, verifies each authenticated uploaded readback, then removes only that closed temporary part. The2GiB reserve is a workspace allowance, not a claim that all raw evidence fits in2GiB.",
+    "cleanup_scope": "Only the actually spawned own group and process births observed beneath it are eligible. Original SIGINT-first cleanup gets grace before surviving recorded groups are closed. Foreign/reused births are refused. Off-group CoreSimulator agents remain explicitly not independently verified."
+  },
+  "original_native_contract": {
+    "build": "Unchanged original hq-stage2 --build-for-testing with production simulator data profile and original hosted SDK routes.",
+    "installer": "Exact accepted source-route repair; unchanged original corpus/database checks and14,500-second native child deadline; one new original installer RESULT must explicitly pass and retain its exact owned UDID.",
+    "retained_ui": "Unchanged reader-full-v40-ui-observation.py execute with that same original RESULT, exact owned UDID and original pinned eight-file TorahInspectorCore source. Original frozen source, binary, database, catalog, after-UI and natural workload predicates remain active.",
+    "profile": "Requires the exact fixed29-path extension50cb6ae2 in the real original frozen profile. The separately reviewed proposal generator preserves67 original paths and appends26 new paths, totaling93. No profile is generated or bypassed by this controller.",
+    "no_acceptance_promotion": true
+  },
+  "private_evidence_assessment": {
+    "retained_roots": [
+      "build/artifacts",
+      "build/hq-stage2",
+      "build/original-editor-hosted-metadata"
+    ],
+    "excluded_roots": [
+      "build/DerivedData",
+      "SDK archive/distribution payload roots",
+      "general caches",
+      "build/current-full-v40-supervisor",
+      "build/private-full-v40-retention"
+    ],
+    "closure": "Source inventory and exact original terminal JSONs are privately published before raw parts. Archive verifies every observed regular-file digest and inventory stability. Source/run/job and unpublished draft identity are rechecked. Final INDEX is uploaded last only after a complete verified closure; no automatic retry or replacement.",
+    "partial_failure": "Incomplete or interrupted retention remains incomplete; existing early assets and completed parts are preserved. No native outcome is rewritten. Unverified owned command drain blocks a purported stable closure.",
+    "public_artifacts_or_cache_uploads_configured": false,
+    "simulator_state_archived": false
+  },
+  "actual_control_evidence": {
+    "historical_initial": {
+      "receipt": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/RESULT.json",
+        "bytes": 1239,
+        "sha256": "3ab490435c145a3879cb91181ecdd33330557a0e9a9e20ceec3ff8705799963d"
+      },
+      "raw_log": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt1/CONTROLS.log",
+        "bytes": 4181,
+        "sha256": "e9076f947d555ff483967e1419de2c7ba671674eada8c8d9c7c3394d74ca99be"
+      },
+      "status": "PASS",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "started_at": "2026-11-30T04:43:46.755481+00:00",
+      "finished_at": "2026-11-30T04:43:48.511861+00:00",
+      "source_inputs": {
+        ".github/workflows/otzaria-current-full-v40-native.yml": {
+          "bytes": 2949,
+          "sha256": "8613cadf5f123acc53501c77bdd3ae98c7a5db4be3aab738be80c0c8501ed5ae"
+        },
+        "Scripts/CI/current_full_v40_hosted.py": {
+          "bytes": 34087,
+          "sha256": "360f11f711a07095a58e74bf56e7dd393b7ce5d3513508ae7b86b6cc2454044d"
+        },
+        "Scripts/CI/retain-current-full-v40-evidence.py": {
+          "bytes": 10561,
+          "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+        },
+        "Scripts/CI/test_current_full_v40_hosted.py": {
+          "bytes": 25438,
+          "sha256": "7f2f5679360c7ba42b1827f938bf0554a99742a8ccace67fff3a274518f1f6fc"
+        }
+      },
+      "scope": "Actual Git/filesystem/portable owned-process controls; synthetic GitHub/phase transport metadata only",
+      "native_cases_executed": 0,
+      "network_calls": 0
+    },
+    "historical_intermediate": {
+      "receipt": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt2-drain-followup/RESULT.json",
+        "bytes": 1238,
+        "sha256": "6fb028f69400ec06af3e18e8d2493c589389e920f593c3b43c28acbbdc4be391"
+      },
+      "raw_log": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/attempt2-drain-followup/CONTROLS.log",
+        "bytes": 1004,
+        "sha256": "d7c65f99aabea616c0e853380bcaa17dc3edcf936dd652505efb2a3e7af354c5"
+      },
+      "status": "PASS",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "started_at": "2026-11-30T04:46:50.867987+00:00",
+      "finished_at": "2026-11-30T04:46:52.252376+00:00",
+      "source_inputs": {
+        ".github/workflows/otzaria-current-full-v40-native.yml": {
+          "bytes": 2949,
+          "sha256": "8613cadf5f123acc53501c77bdd3ae98c7a5db4be3aab738be80c0c8501ed5ae"
+        },
+        "Scripts/CI/current_full_v40_hosted.py": {
+          "bytes": 34573,
+          "sha256": "0e160cb11c96a100b1b4bb506f9aef30afb2ecb1471981262e58559becbbdae7"
+        },
+        "Scripts/CI/retain-current-full-v40-evidence.py": {
+          "bytes": 10561,
+          "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+        },
+        "Scripts/CI/test_current_full_v40_hosted.py": {
+          "bytes": 26412,
+          "sha256": "2b54c04ab4f6381ff1bc21288b140e35911109ebef31f623e4483072a74d3427"
+        }
+      },
+      "scope": "Actual Git/filesystem/portable owned-process controls; synthetic GitHub/phase transport metadata only",
+      "native_cases_executed": 0,
+      "network_calls": 0
+    },
+    "original_review_failures": {
+      "receipt": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/RESULT.json",
+        "bytes": 1238,
+        "sha256": "0565d59e5cafe2c5aaea079e9a3e667b729a788d696fb00fb489025ffb13ebe6"
+      },
+      "raw_log": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-red/CONTROLS.log",
+        "bytes": 4680,
+        "sha256": "f302da85aabc153af01e54744fbe36bfdd0cf8c9befb6500b9333d1babd59b75"
+      },
+      "status": "FAIL",
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "started_at": "2026-11-30T04:51:45.454602+00:00",
+      "finished_at": "2026-11-30T04:51:45.666459+00:00",
+      "source_inputs": {
+        ".github/workflows/otzaria-current-full-v40-native.yml": {
+          "bytes": 2949,
+          "sha256": "8613cadf5f123acc53501c77bdd3ae98c7a5db4be3aab738be80c0c8501ed5ae"
+        },
+        "Scripts/CI/current_full_v40_hosted.py": {
+          "bytes": 34573,
+          "sha256": "0e160cb11c96a100b1b4bb506f9aef30afb2ecb1471981262e58559becbbdae7"
+        },
+        "Scripts/CI/retain-current-full-v40-evidence.py": {
+          "bytes": 10561,
+          "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+        },
+        "Scripts/CI/test_current_full_v40_hosted.py": {
+          "bytes": 30637,
+          "sha256": "79288ff4c4935d8a5561ccfa0adfe89f27d4df53faa720b0feea2d84744b0483"
+        }
+      },
+      "scope": "Actual Git/filesystem/portable owned-process controls; synthetic GitHub/phase transport metadata only",
+      "native_cases_executed": 0,
+      "network_calls": 0
+    },
+    "corrected_full_portable_suite": {
+      "receipt": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/RESULT.json",
+        "bytes": 1239,
+        "sha256": "6f0554f01bc5113d65d7b9e697893cd7a8ff97d24b8ecceb6f0275a8b4da14a2"
+      },
+      "raw_log": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/review-green/CONTROLS.log",
+        "bytes": 5522,
+        "sha256": "82d3cd3f5ffe106d99e5c4ac0976cdd350f8307d74b5707f1e45d58e408d54d5"
+      },
+      "status": "PASS",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "started_at": "2026-11-30T05:00:30.667343+00:00",
+      "finished_at": "2026-11-30T05:00:32.543056+00:00",
+      "source_inputs": {
+        ".github/workflows/otzaria-current-full-v40-native.yml": {
+          "bytes": 3225,
+          "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62"
+        },
+        "Scripts/CI/current_full_v40_hosted.py": {
+          "bytes": 40822,
+          "sha256": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a"
+        },
+        "Scripts/CI/retain-current-full-v40-evidence.py": {
+          "bytes": 10561,
+          "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+        },
+        "Scripts/CI/test_current_full_v40_hosted.py": {
+          "bytes": 36547,
+          "sha256": "553d68951ca3190a87130112d5e9639a8a4eb2014af9e924b761dce89b1de17d"
+        }
+      },
+      "scope": "Actual Git/filesystem/portable owned-process controls; synthetic GitHub/phase transport metadata only",
+      "native_cases_executed": 0,
+      "network_calls": 0
+    },
+    "final_affected_followup": {
+      "receipt": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/metadata-followup/RESULT.json",
+        "bytes": 1238,
+        "sha256": "cf44b1dae34963e071920b49913a50d2342c7a0d23fcea78262c8d484db50338"
+      },
+      "raw_log": {
+        "path": "/home/ubuntu/otzaria-full-v40-hosted-controls-20261130/metadata-followup/CONTROLS.log",
+        "bytes": 1374,
+        "sha256": "85edb41511f98ebcc5cd9e24c34a7214b5dd9fb456fec398eb8f801d57a88000"
+      },
+      "status": "PASS",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "started_at": "2026-11-30T05:03:11.664886+00:00",
+      "finished_at": "2026-11-30T05:03:11.938821+00:00",
+      "source_inputs": {
+        ".github/workflows/otzaria-current-full-v40-native.yml": {
+          "bytes": 3225,
+          "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62"
+        },
+        "Scripts/CI/current_full_v40_hosted.py": {
+          "bytes": 40822,
+          "sha256": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a"
+        },
+        "Scripts/CI/retain-current-full-v40-evidence.py": {
+          "bytes": 11066,
+          "sha256": "4cdd1404c69f1429fc51918de97f39e828caec968ecc52547088f36710a86987"
+        },
+        "Scripts/CI/test_current_full_v40_hosted.py": {
+          "bytes": 38536,
+          "sha256": "ecb6c4cdd6d328c4931f31caaadd4691089b826d300fe21ea0437267b4e3f3a3"
+        }
+      },
+      "scope": "Actual Git/filesystem/portable owned-process controls; synthetic GitHub/phase transport metadata only",
+      "native_cases_executed": 0,
+      "network_calls": 0
+    },
+    "interpretation": "Historical24 and5 runs retain their own exact source pins; RED4 is preserved as FAIL with four expected reproduced findings. Corrected31 passes at b282/642d/553d/56d0. The final metadata and published-source-locator change has a separate7/7 pass at b282/4cdd/ecb6/56d0. The final test file contains32 cases; neither31 nor31+7 is relabelled as a single full final32-case run.",
+    "scope": "Real isolated Git/filesystem and portable process-group controls. GitHub API, native phase results, capacity amounts and private network transport are explicitly synthetic doubles. No Apple command, SDK/corpus transfer, hosted execution or native acceptance is established.",
+    "reviewer_reexecutions": 0
+  },
+  "limitations": [
+    "This review establishes source/control readiness only. Genuine completed three-variant SDK qualification and private mirror/admissions, final product bindings, committed original UI profile and genuine current-source owner approval remain prerequisites for actual execution.",
+    "The six-hour route is opportunistic. A positive reviewed build-workspace declaration is required; this review does not invent a measured build peak, promise available runner disk, or guarantee completion of combined worst-case phases.",
+    "No workflow was registered or dispatched, no runner was provisioned, no native v40 run occurred and no release/TestFlight acceptance was granted by this review. Root must use the normal manual workflow registration/dispatch path when final prerequisites exist.",
+    "Original metrics/performance and full row rendering review remain outside a successful observations-only wrapper outcome.",
+    "The ephemeral simulator database/state is not part of the private archive and cannot be represented as a later reusable installed UDID on another host.",
+    "The separate SDK raw causal stream remains paused; no producer or other owner's diagnostics were duplicated."
+  ],
+  "reviewer_actions": {
+    "source_edits": 0,
+    "tests_executed": 0,
+    "native_commands": 0,
+    "workflow_dispatches": 0,
+    "sdk_downloads": 0,
+    "corpus_downloads": 0,
+    "credentials_read": 0,
+    "private_uploads": 0
+  }
+}

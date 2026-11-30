@@ -1,0 +1,36 @@
+{
+  "apple_commands_executed": 0,
+  "errors": 0,
+  "failures": 0,
+  "finished_at": "2026-11-30T05:00:32.543056+00:00",
+  "host": "Linux",
+  "native_acceptance": false,
+  "native_cases_executed": 0,
+  "network_calls": 0,
+  "schema": "otzaria.full-v40-hosted.portable-controls/1",
+  "scope": "Actual Git/filesystem/portable owned-process controls; synthetic GitHub/phase transport metadata only",
+  "sdk_downloads": 0,
+  "skipped": 0,
+  "source_inputs": {
+    ".github/workflows/otzaria-current-full-v40-native.yml": {
+      "bytes": 3225,
+      "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62"
+    },
+    "Scripts/CI/current_full_v40_hosted.py": {
+      "bytes": 40822,
+      "sha256": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a"
+    },
+    "Scripts/CI/retain-current-full-v40-evidence.py": {
+      "bytes": 10561,
+      "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+    },
+    "Scripts/CI/test_current_full_v40_hosted.py": {
+      "bytes": 36547,
+      "sha256": "553d68951ca3190a87130112d5e9639a8a4eb2014af9e924b761dce89b1de17d"
+    }
+  },
+  "started_at": "2026-11-30T05:00:30.667343+00:00",
+  "status": "PASS",
+  "tests": 31,
+  "workflow_dispatches": 0
+}

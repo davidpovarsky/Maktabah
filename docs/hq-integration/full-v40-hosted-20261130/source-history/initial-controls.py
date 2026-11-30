@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Portable controls: real Git/files/process groups, synthetic GitHub metadata.
+
+No Apple tool, SDK download, corpus, workflow dispatch or native acceptance is
+executed. FakeAPI models only authenticated private transport for byte controls.
+"""
+import ast
+import copy
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import current_full_v40_hosted as subject
+
+
+def load(name, identity):
+    spec = importlib.util.spec_from_file_location(identity, HERE / name)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+retainer = load('retain-current-full-v40-evidence.py', 'test_full_v40_retainer')
+transport = load('retain-current-miniapps-evidence.py', 'test_full_v40_original_transport')
+interruption = load('runtime27_interruption.py', 'test_full_v40_original_interruption')
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='v40-hosted-portable-')
+        self.root = Path(self.temporary.name).resolve()
+        self.addCleanup(self.temporary.cleanup)
+
+    def put(self, name, data):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data if isinstance(data, bytes) else data.encode())
+        return path
+
+    def commit(self):
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(self.root), *args], stderr=subprocess.DEVNULL).decode().strip()
+        if not (self.root / '.git').exists(): git('init', '-q')
+        git('add', '.')
+        git('-c', 'user.name=Portable fixture', '-c', 'user.email=fixture@local.invalid',
+            'commit', '-qm', 'Synthetic metadata with actual committed source')
+        return git('rev-parse', 'HEAD')
+
+    def identity_fixture(self):
+        names = (subject.SCRIPT, subject.RETAINER, subject.WORKFLOW, subject.TRANSPORT, subject.INTERRUPTION)
+        for name in names: self.put(name, (ROOT / name).read_bytes())
+        head = self.commit()
+        environment = {
+            'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'workflow_dispatch',
+            'GITHUB_REPOSITORY': subject.REPOSITORY, 'GITHUB_SHA': head, 'EXPECTED_CHECKOUT_SHA': head,
+            'GITHUB_JOB': subject.JOB, 'RUNNER_OS': 'macOS', 'RUNNER_ARCH': 'ARM64',
+            'RUNNER_ENVIRONMENT': 'github-hosted', 'GITHUB_REF': 'refs/heads/synthetic-control',
+            'GITHUB_WORKFLOW_REF': subject.REPOSITORY + '/' + subject.WORKFLOW + '@refs/heads/synthetic-control',
+            'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'RUNNER_NAME': 'metadata-fixture',
+            'ORIGINAL_EDITOR_HOSTED_ROUTES': subject.ROUTES, 'ORIGINAL_EDITOR_HOSTED_ADMISSION': subject.DEBUG,
+            'V40_RESERVED_OTHER_BYTES': '17',
+        }
+        event = {'inputs': {'expected_sha': head, 'reserved_other_bytes': '17'}}
+        run = {'id': 123, 'run_attempt': 1, 'head_sha': head, 'event': 'workflow_dispatch',
+               'head_branch': 'synthetic-control', 'path': subject.WORKFLOW,
+               'repository': {'full_name': subject.REPOSITORY}, 'head_repository': {'full_name': subject.REPOSITORY},
+               'status': 'in_progress', 'conclusion': None}
+        jobs = [{'id': 456, 'name': subject.JOB, 'run_id': 123, 'run_attempt': 1, 'head_sha': head,
+                 'runner_id': 789, 'runner_name': 'metadata-fixture', 'labels': ['xcode-27'],
+                 'status': 'in_progress', 'conclusion': None, 'started_at': '2026-11-30T00:00:00Z'}]
+        return environment, event, run, jobs
+
+
+class SourceAndIdentity(Fixture):
+    def test_real_committed_source_and_actual_job_metadata_contract(self):
+        e, event, run, jobs = self.identity_fixture()
+        value = subject.identity(self.root, e, event, run, jobs)
+        self.assertEqual(value['source_sha'], e['GITHUB_SHA'])
+        self.assertEqual(value['reserved_other_bytes'], 17)
+        self.assertEqual(value['execution_inputs'][subject.TRANSPORT]['sha256'], subject.TRANSPORT_SHA256)
+
+    def test_wrong_host_source_workflow_and_selector_refused(self):
+        original = self.identity_fixture()
+        for key, value in (
+            ('RUNNER_ENVIRONMENT', 'self-hosted'), ('RUNNER_ARCH', 'X64'),
+            ('GITHUB_SHA', '0' * 40), ('GITHUB_JOB', 'other'),
+            ('GITHUB_EVENT_NAME', 'push'), ('GITHUB_REPOSITORY', 'someone/fork'),
+            ('ORIGINAL_EDITOR_HOSTED_ROUTES', 'legacy.json'),
+            ('ORIGINAL_EDITOR_HOSTED_ADMISSION', 'legacy.json'),
+            ('V40_RESERVED_OTHER_BYTES', '0'),
+        ):
+            with self.subTest(key=key):
+                e, event, run, jobs = copy.deepcopy(original)
+                e[key] = value
+                with self.assertRaises(RuntimeError): subject.identity(self.root, e, event, run, jobs)
+
+    def test_authenticated_job_is_not_replaced_by_environment(self):
+        original = self.identity_fixture()
+        for key, value in (('head_sha', 'f' * 40), ('labels', ['macos-26']), ('runner_name', 'other'),
+                           ('run_attempt', 2), ('status', 'completed')):
+            with self.subTest(key=key):
+                e, event, run, jobs = copy.deepcopy(original)
+                jobs[0][key] = value
+                with self.assertRaises(RuntimeError): subject.identity(self.root, e, event, run, jobs)
+        e, event, run, jobs = original
+        with self.assertRaises(RuntimeError): subject.identity(self.root, e, event, run, jobs * 2)
+
+    def test_dirty_committed_control_and_profile_are_refused(self):
+        e, event, run, jobs = self.identity_fixture()
+        (self.root / subject.RETAINER).write_text('# changed\n')
+        with self.assertRaises(RuntimeError): subject.identity(self.root, e, event, run, jobs)
+        self.put(subject.UI_INPUTS, '{"source":"original"}\n')
+        self.commit()
+        (self.root / subject.UI_INPUTS).write_text('{"source":"changed"}\n')
+        with self.assertRaises(RuntimeError): subject.committed(self.root, subject.UI_INPUTS)
+
+    def test_missing_genuine_admission_is_not_generated(self):
+        self.put('README', 'Portable missing-admission control')
+        self.commit()
+        with self.assertRaises(RuntimeError): subject.committed(self.root, subject.DEBUG)
+        self.assertFalse((self.root / subject.DEBUG).exists())
+
+    def test_required_profile_list_is_literal_and_not_self_referential(self):
+        tree = ast.parse((HERE / 'current_full_v40_hosted.py').read_bytes())
+        node = next(n for n in tree.body if isinstance(n, ast.Assign)
+                    and any(isinstance(t, ast.Name) and t.id == 'REQUIRED_PROFILE_INPUTS' for t in n.targets))
+        values = ast.literal_eval(node.value)
+        self.assertEqual(values, subject.REQUIRED_PROFILE_INPUTS)
+        self.assertEqual(len(values), len(set(values)))
+        self.assertNotIn(subject.UI_INPUTS, values)
+        self.assertFalse(any('EXCEPTION_REGISTER' in value for value in values))
+        self.assertIn(subject.OWNER_APPROVAL, values)
+
+    def test_original_sources_and_deadlines_are_unchanged(self):
+        base = 'efb765baf793dfc3f81b8fc14e19a3623c3c3838'
+        for name in (subject.TRANSPORT, subject.INTERRUPTION, subject.OWNER_APPROVAL,
+                     subject.INSTALLER, subject.UI_DRIVER, 'Scripts/CI/reader-full-v32-ui-observation.py',
+                     'Scripts/CI/hq-stage2-focused-apple.py', 'Scripts/run-otzaria-native-bootstrap-acceptance.sh'):
+            with self.subTest(path=name):
+                original = subprocess.check_output(['git', '-C', str(ROOT), 'show', base + ':' + name])
+                actual = subprocess.check_output(['git', '-C', str(ROOT), 'show', 'HEAD:' + name])
+                self.assertEqual(actual, original)
+        installer = subprocess.check_output(['git', '-C', str(ROOT), 'show', base + ':' + subject.INSTALLER]).decode()
+        self.assertIn('14_500, env, report, out', installer)
+        self.assertIn('WORK_BYTES = 24_000_000_000', installer)
+        core = (HERE / 'reader-full-v32-ui-observation.py').read_text()
+        self.assertIn('2100, environment', core)
+        self.assertIn('timeout=900', core)
+        self.assertIn('timeout=600', core)
+
+    def test_exact_eight_original_core_blobs(self):
+        manifest_path = ROOT / subject.CORE_MANIFEST
+        self.assertEqual(hashlib.sha256(manifest_path.read_bytes()).hexdigest(), subject.CORE_MANIFEST_SHA256)
+        manifest = json.loads(manifest_path.read_bytes())
+        paths = sorted((ROOT / subject.CORE_DIR).glob('*.swift'))
+        self.assertEqual({p.name for p in paths}, {Path(name).name for name in manifest['sources']})
+        self.assertEqual(len(paths), 8)
+        for path in paths:
+            data = path.read_bytes(); row = manifest['sources']['Sources/TorahInspectorCore/' + path.name]
+            self.assertEqual({'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                              'gitBlob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()}, row)
+
+    def test_workflow_is_manual_standard_private_and_keeps_owner_guard(self):
+        text = (ROOT / subject.WORKFLOW).read_text()
+        self.assertRegex(text, r'(?m)^  workflow_dispatch:$')
+        self.assertNotRegex(text, r'(?m)^  (push|pull_request|schedule|workflow_run):')
+        self.assertIn('runs-on: xcode-27', text)
+        self.assertIn('timeout-minutes: 360', text)
+        self.assertNotIn('actions/cache', text)
+        self.assertNotIn('actions/upload-artifact', text)
+        self.assertIn('secrets.MAKTABAH_OWNER_VERIFICATION_KEY || vars.MAKTABAH_OWNER_VERIFICATION_KEY', text)
+        self.assertIn('cryptography==43.0.3', text)
+        self.assertIn('if: ${{ always() }}', text)
+
+
+class BudgetAndFilesystem(Fixture):
+    def budget(self, elapsed):
+        start = datetime(2026, 11, 30, tzinfo=timezone.utc).timestamp()
+        return subject.Budget({'job_started_at': '2026-11-30T00:00:00Z'}, wall=start + elapsed, monotonic=1000)
+
+    def test_setup_time_counts_and_installer_boundary_is_exact(self):
+        on_time = self.budget(3300).decision('install', now=1000)
+        self.assertTrue(on_time['admitted'])
+        self.assertEqual(on_time['required_seconds'], 18300)
+        self.assertFalse(self.budget(3301).decision('install', now=1000)['admitted'])
+        self.assertFalse(on_time['combined_worst_case_completion_guaranteed'])
+
+    def test_ui_refuses_late_phase_without_resetting_clock(self):
+        budget = self.budget(1000)
+        self.assertTrue(budget.decision('ui', now=1000)['admitted'])
+        self.assertFalse(budget.decision('ui', now=10501)['admitted'])
+        self.assertEqual(budget.decision('ui', now=10501)['required_seconds'], 11100)
+
+    def test_invalid_authenticated_start_is_refused(self):
+        with self.assertRaises(RuntimeError): self.budget(-1)
+        with self.assertRaises(RuntimeError): self.budget(21600)
+
+    def test_capacity_preserves_original_floors_and_adds_real_reservations(self):
+        context = {'reserved_other_bytes': 1234}
+        needed = 26000000000 + 1234 + subject.RETENTION_DISK_BYTES
+        with mock.patch.object(subject.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(needed, 0, needed)):
+            row = subject.phase_space(self.root, 'install', context)
+        self.assertTrue(row['admitted']); self.assertEqual(row['required_bytes'], needed)
+        with mock.patch.object(subject.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(needed, 1, needed - 1)):
+            self.assertFalse(subject.phase_space(self.root, 'install', context)['admitted'])
+        ui = subject.UI_WORK_BYTES + subject.RETENTION_DISK_BYTES + 1234
+        with mock.patch.object(subject.shutil, 'disk_usage', return_value=shutil._ntuple_diskusage(ui, 1, ui - 1)):
+            self.assertFalse(subject.phase_space(self.root, 'ui', context)['admitted'])
+
+    def test_receipts_never_overwrite_or_follow_dangling_alias(self):
+        path = self.root / 'RESULT.json'
+        subject.write_new(path, {'status': 'ORIGINAL_FAILURE'})
+        original = path.read_bytes()
+        with self.assertRaises(FileExistsError): subject.write_new(path, {'status': 'PASS'})
+        self.assertEqual(path.read_bytes(), original)
+        alias = self.root / 'alias.json'; alias.symlink_to(self.root / 'absent.json')
+        with self.assertRaises(RuntimeError): subject.write_new(alias, {'status': 'PASS'})
+        self.assertFalse((self.root / 'absent.json').exists())
+
+    def test_source_alias_and_hardlink_are_refused(self):
+        path = self.put('source.py', 'original')
+        alias = self.root / 'alias.py'; alias.symlink_to(path)
+        with self.assertRaises(RuntimeError): subject.record(alias)
+        os.link(path, self.root / 'hard.py')
+        with self.assertRaises(RuntimeError): subject.record(path)
+
+    def test_late_ui_refusal_preserves_completed_prior_receipts_and_starts_no_ui(self):
+        # Deliberately synthetic phase outcomes exercise orchestration only.
+        # No original native verifier is executed or credited by this fixture.
+        context = {'source_sha': 'a' * 40, 'reserved_other_bytes': 0}
+        gate = self.put(subject.OUT + '/owner-approval/owner-approval-gate.json', '{"synthetic":true}')
+        boundary = self.put(subject.OUT + '/owner-approval/boundary-guard-report.json', '{"synthetic":true}')
+        source = {'synthetic_control': True}
+        prior = {'status': 'FROZEN_INPUTS_ADMITTED_NO_NATIVE_EXECUTION', 'context': context, 'source': source,
+                 'original_owner_approval': {'gate': subject.record(gate), 'boundary_report': subject.record(boundary)}}
+        self.put(subject.OUT + '/PREPARE.json', json.dumps(prior))
+        calls, retained = [], {}
+        def command(root, argv, log, receipt, deadline, original):
+            phase = 'install' if subject.INSTALLER in argv else 'build'
+            calls.append(phase)
+            if phase == 'build':
+                self.put('build/hq-stage2/result.json', json.dumps({'status': 'SIMULATOR_BUILD_FOR_REAL_UI_PASS',
+                                                                 'checkout_sha': context['source_sha'], 'synthetic': True}))
+            else:
+                path = self.root / 'build/artifacts/native-v40-integrated-synthetic/RESULT.json'
+                value = {'status': 'ORIGINAL_INTEGRATED_V40_NATIVE_PASS', 'checkout_sha': context['source_sha'],
+                         'output': str(path.parent), 'owned_simulator_cleanup': 'SHUTDOWN_RETAINED_FOR_ADDITIONAL_ACCEPTANCE',
+                         'native_exit': 0, 'evidence_admission_exit': 0,
+                         'created_owned_simulator': '11111111-1111-4111-8111-111111111111', 'synthetic': True}
+                self.put(path.relative_to(self.root).as_posix(), json.dumps(value))
+                retained[path] = path.read_bytes()
+            return {'status': 'ORIGINAL_COMMAND_RETURNED', 'returncode_before_cleanup': 0,
+                    'owned_cleanup': {'status': 'OWNED_GROUPS_DRAINED'}}
+        class Plan:
+            def decision(self, phase): return {'phase': phase, 'admitted': phase != 'ui'}
+        with mock.patch.object(subject, 'frozen_inputs', return_value=source), \
+             mock.patch.object(subject, 'supervised', side_effect=command), \
+             mock.patch.object(subject, 'phase_space', return_value={'admitted': True}), \
+             mock.patch.object(subject.runpy, 'run_path', return_value={'preserve_original_build_audits': lambda *a: None}):
+            result = subject.run_phases(self.root, context, Plan(), interruption)
+        self.assertEqual(calls, ['build', 'install'])
+        self.assertEqual(result['status'], 'INFRASTRUCTURE_BUDGET_EXHAUSTED')
+        self.assertEqual(result['refused_phase'], 'ui')
+        self.assertFalse(result['full_v40_ui_acceptance'])
+        for path, raw in retained.items(): self.assertEqual(path.read_bytes(), raw)
+
+
+class ProcessOwnership(Fixture):
+    def test_actual_portable_nested_child_drained_unrelated_group_untouched(self):
+        unrelated = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True)
+        def clean_unrelated():
+            if unrelated.poll() is None: unrelated.terminate()
+            unrelated.wait(timeout=5)
+        self.addCleanup(clean_unrelated)
+        code = ('import subprocess,sys,time,signal\n'
+                'child=subprocess.Popen([sys.executable,"-c","import time; time.sleep(60)"],start_new_session=True)\n'
+                'def stop(sig,frame):\n'
+                ' child.send_signal(signal.SIGINT)\n'
+                ' child.wait(timeout=5)\n'
+                ' raise SystemExit(0)\n'
+                'signal.signal(signal.SIGINT,stop)\n'
+                'time.sleep(60)\n')
+        observed = subject.supervised(self.root, [sys.executable, '-c', code], self.root / 'owned.log',
+                                      self.root / 'command.json', time.monotonic() + 1.1, interruption)
+        self.assertEqual(observed['status'], 'INFRASTRUCTURE_BUDGET_EXHAUSTED')
+        self.assertEqual(observed['owned_cleanup']['status'], 'OWNED_GROUPS_DRAINED')
+        self.assertGreaterEqual(len(observed['owned_cleanup']['groups']), 2)
+        self.assertNotIn(unrelated.pid, observed['owned_cleanup']['groups'])
+        self.assertIsNone(unrelated.poll())
+
+    def test_actual_nonzero_child_receipt_is_unchanged(self):
+        code = 'from pathlib import Path; Path("original.json").write_text("ORIGINAL_NONZERO\\n"); raise SystemExit(7)'
+        result = subject.supervised(self.root, [sys.executable, '-c', code], self.root / 'child.log',
+                                    self.root / 'command.json', time.monotonic() + 10, interruption)
+        self.assertEqual(result['status'], 'ORIGINAL_COMMAND_RETURNED')
+        self.assertEqual(result['returncode_before_cleanup'], 7)
+        self.assertEqual((self.root / 'original.json').read_bytes(), b'ORIGINAL_NONZERO\n')
+        self.assertFalse(result['native_acceptance_inferred'])
+
+    def test_reused_pid_or_foreign_group_member_never_admitted_for_signal(self):
+        parent = os.getpid(); group = os.getpgrp() + 100000
+        process = type('Process', (), {'pid': group, 'poll': lambda self: None})()
+        rows = {group: {'pid': group, 'parent': parent, 'group': group, 'started': 'original birth'}}
+        owned = subject.OwnedGroups(process, snapshot=lambda: copy.deepcopy(rows))
+        rows[group]['started'] = 'different birth'
+        admitted, refused = owned.admitted_groups()
+        self.assertFalse(admitted); self.assertIn(group, refused)
+        rows[group]['started'] = 'original birth'
+        rows[group + 1] = {'pid': group + 1, 'parent': 1, 'group': group, 'started': 'unrelated birth'}
+        admitted, refused = owned.admitted_groups()
+        self.assertFalse(admitted); self.assertIn(group, refused)
+
+
+class FakeAPI:
+    def __init__(self, context, fail_index=False):
+        self.context, self.release, self.assets, self.payloads = context, None, [], {}
+        self.fail_index, self.calls = fail_index, []
+
+    def request(self, endpoint, method='GET', payload=None):
+        if '/commits/' in endpoint: return {'sha': self.context['source_sha']}
+        if method == 'POST':
+            self.release = {'id': 1234, 'published_at': None, **payload}
+        if '/releases' in endpoint: return dict(self.release)
+        raise AssertionError('Unexpected fixture API call: ' + endpoint)
+
+    def paged(self, endpoint):
+        if endpoint.endswith('/assets'): return copy.deepcopy(self.assets)
+        return [dict(self.release)] if self.release else []
+
+    def upload(self, release_id, path, name):
+        self.calls.append(name)
+        if self.fail_index and name.endswith('-INDEX.json'): raise RuntimeError('Synthetic terminal upload failure')
+        data = path.read_bytes(); ident = 2000 + len(self.assets)
+        row = {'id': ident, 'name': name, 'size': len(data), 'digest': 'sha256:' + hashlib.sha256(data).hexdigest(), 'state': 'uploaded'}
+        self.assets.append(row); self.payloads[ident] = data
+        return row
+
+    def readback(self, asset):
+        data = self.payloads[asset['id']]
+        return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+class PrivateRetention(Fixture):
+    def files(self):
+        self.put('build/artifacts/native-v40-integrated-synthetic/RESULT.json', '{"status":"FAILED","synthetic":true}\n')
+        self.put('build/artifacts/current-full-v40-hosted/RESULT.json', '{"status":"ORIGINAL_COMMAND_NONZERO","synthetic":true}\n')
+        self.put('build/hq-stage2/original-editor/ownership/nm.log', 'private raw symbol witness\n')
+        self.put('build/hq-stage2/original-editor-release-device/distribution-admission.json', '{"synthetic":true}\n')
+        self.put('build/hq-stage2/transport-debug-simulator/raw/readback.json', '{"synthetic":true}\n')
+        self.put('build/hq-stage2/result.json', '{"status":"FAILED","synthetic":true}\n')
+        self.put('build/DerivedData/never-selected.bin', 'unselected compiler cache')
+
+    def test_all_nested_hq_and_original_artifacts_are_retained(self):
+        self.files()
+        rows = retainer.inventory(self.root, transport)
+        self.assertIn('build/hq-stage2/original-editor/ownership/nm.log', rows)
+        self.assertIn('build/hq-stage2/original-editor-release-device/distribution-admission.json', rows)
+        self.assertIn('build/hq-stage2/transport-debug-simulator/raw/readback.json', rows)
+        self.assertTrue(any(name.endswith('/RESULT.json') for name in rows))
+        self.assertFalse(any('DerivedData' in name for name in rows))
+
+    def test_nested_alias_escape_and_credential_path_refused(self):
+        self.files()
+        alias = self.root / 'build/hq-stage2/original-editor/escape'
+        alias.symlink_to(self.root / 'build/DerivedData/never-selected.bin')
+        with self.assertRaises(RuntimeError): retainer.inventory(self.root, transport)
+        alias.unlink()
+        self.put('build/hq-stage2/transport-debug-simulator/private.key', 'forbidden fixture')
+        with self.assertRaises(RuntimeError): retainer.inventory(self.root, transport)
+
+    def retain_fixture(self, *, fail_index=False):
+        self.files()
+        context = {'source_sha': 'a' * 40, 'run_id': 11, 'run_attempt': 1, 'repository': subject.REPOSITORY}
+        api = FakeAPI(context, fail_index)
+        patches = (mock.patch.object(subject, 'observe', return_value=({'synthetic': True}, [])),
+                   mock.patch.object(subject, 'identity', return_value=context))
+        return context, api, patches
+
+    def test_original_transfer_primitives_preserve_failed_receipts_and_private_closure(self):
+        context, api, patches = self.retain_fixture()
+        before = {p: p.read_bytes() for p in (self.root / 'build').rglob('*') if p.is_file()}
+        with patches[0], patches[1]:
+            receipt = retainer.retain(self.root, {}, context, {}, [], {}, transport, api)
+        self.assertEqual(receipt['status'], 'PRIVATE_RETENTION_COMPLETE_NO_ACCEPTANCE_INFERRED')
+        self.assertFalse(receipt['native_acceptance_inferred'])
+        self.assertTrue(api.release['draft']); self.assertIsNone(api.release['published_at'])
+        self.assertTrue(api.calls[0].endswith('-SOURCE_INPUTS.json'))
+        self.assertTrue(api.calls[-1].endswith('-INDEX.json'))
+        self.assertTrue(any(name.endswith('-install.json') for name in api.calls))
+        self.assertTrue(any('.tar.gz.part0001' in name for name in api.calls))
+        for path, raw in before.items(): self.assertEqual(path.read_bytes(), raw)
+        index = json.loads(api.payloads[receipt['index']['asset']['id']])
+        self.assertIn('build/hq-stage2/original-editor/ownership/nm.log', index['files'])
+        self.assertFalse(index['simulator_state_archived'])
+
+    def test_incomplete_private_upload_never_claims_complete_or_retries(self):
+        context, api, patches = self.retain_fixture(fail_index=True)
+        original = (self.root / 'build/artifacts/native-v40-integrated-synthetic/RESULT.json').read_bytes()
+        with patches[0], patches[1], self.assertRaises(RuntimeError):
+            retainer.retain(self.root, {}, context, {}, [], {}, transport, api)
+        base = self.root / 'build/private-full-v40-retention'
+        self.assertFalse(list(base.rglob('RETENTION.json')))
+        failures = list(base.rglob('RETENTION_FAILED.json')); self.assertEqual(len(failures), 1)
+        self.assertEqual(json.loads(failures[0].read_bytes())['status'], 'PRIVATE_RETENTION_INCOMPLETE')
+        self.assertEqual(sum(name.endswith('-INDEX.json') for name in api.calls), 1)
+        self.assertEqual((self.root / 'build/artifacts/native-v40-integrated-synthetic/RESULT.json').read_bytes(), original)
+
+    def test_unverified_owned_process_drain_blocks_inventory_publication(self):
+        self.files()
+        self.put(subject.OUT + '/build-command.json', '{"owned_cleanup":{"status":"OWNED_DRAIN_UNVERIFIED"}}')
+        with self.assertRaises(RuntimeError): retainer.require_drained(self.root)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
