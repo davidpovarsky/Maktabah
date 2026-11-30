@@ -47,6 +47,46 @@ def member(p, root, name, relative, role):
     p.append(p.identifier("group"),"children",ref + " /* " + path.name + " */,")
     p.append(phase,"files",build + " /* " + path.name + " in " + role + " */,")
 
+def retire_resource(p, name, relative):
+    """Retire one explicitly declared resource created by this generator."""
+    path = Path(relative)
+    if path.is_absolute() or ".." in path.parts or path.suffix != ".xcstrings":
+        raise ValueError("Unsafe retired catalog: " + relative)
+    target_id, target = p.target(name)
+    phase = re.search(r"([A-F0-9]{24}) /\* Resources \*/", target).group(1)
+    ref = p.identifier("file:" + path.as_posix())
+    build = p.identifier("build:" + target_id + ":" + path.as_posix())
+    declared = [bool(re.search(r"(?m)^\t\t" + ident + r" /\*", p.text))
+                for ident in (ref, build)]
+    if not any(declared):
+        if re.search(r"\b(?:" + build + "|" + ref + r")\b", p.text):
+            raise ValueError("Incomplete retired resource: " + relative)
+        return
+    if not all(declared):
+        raise ValueError("Incomplete generated resource: " + relative)
+    reference, built = p.block(ref).group(), p.block(build).group()
+    if ("path = " + q(path.as_posix()) + ";" not in reference
+            or "sourceTree = SOURCE_ROOT;" not in reference
+            or not re.search(r"\bfileRef = " + ref + r"\b", built)):
+        raise ValueError("Retired resource ownership changed: " + relative)
+
+    def remove_entry(owner, identifier):
+        block = p.block(owner)
+        value, count = re.subn(r"(?m)^\t{4}" + identifier
+            + r"(?: /\* [^\n]* \*/)?[,]\n", "", block.group())
+        if count != 1:
+            raise ValueError("Retired resource membership changed: " + relative)
+        p.text = p.text[:block.start()] + value + p.text[block.end():]
+
+    remove_entry(phase, build)
+    remove_entry(p.identifier("group"), ref)
+    for identifier in (build, ref):
+        block = p.block(identifier)
+        p.text = p.text[:block.start()] + p.text[block.end():]
+    # Never remove an original reference or a resource shared by another owner.
+    if re.search(r"\b(?:" + build + "|" + ref + r")\b", p.text):
+        raise ValueError("Retired resource still has another owner: " + relative)
+
 def package(p,name,product_name,package_id):
     target_id,target = p.target(name)
     phase = re.search(r"([A-F0-9]{24}) /\* Frameworks \*/",target).group(1)
@@ -189,6 +229,10 @@ def main():
               "libzstd":"F30576E12FA46222005732C6"}
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
+    retired_resources = manifest.get("retiredAppResources", [])
+    if set(retired_resources) & set(manifest["appResources"]):
+        raise ValueError("An app resource cannot be both active and retired")
+    for relative in retired_resources: retire_resource(p,"Maktabah-iOS",relative)
     for relative in manifest["appResources"]: member(p,root,"Maktabah-iOS",relative,"Resources")
     for target_name, relatives in manifest.get("existingTargetSources", {}).items():
         for relative in relatives: member(p,root,target_name,relative,"Sources")
