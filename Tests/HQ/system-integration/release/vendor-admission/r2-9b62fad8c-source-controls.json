@@ -1,0 +1,184 @@
+{
+  "schema": "otzaria.system-vendor-admission-controls/1",
+  "scope": "REAL_GIT_SOURCE_AND_PRODUCER_IDENTITY_ONLY",
+  "status": "PASS",
+  "sourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+  "recordedAt": "2026-11-30T09:28:41.197774+00:00",
+  "run": {
+    "sourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+    "command": [
+      "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-20261130\\Scripts\\CI\\test-reviewed-system-vendor.py",
+      "--repository",
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-20261130",
+      "--output",
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-evidence-20261130\\controls-9b62fad8c"
+    ],
+    "exitCode": 0,
+    "seconds": 588.69,
+    "log": "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-evidence-20261130\\controls-9b62fad8c.log",
+    "logSHA256": "d30a1d8abdd3ea983dc2eaf52176ca83b4c51106300f8e8267dfbcb6b6a17aad"
+  },
+  "result": {
+    "scope": "REAL_GIT_R2_VENDOR_SOURCE_AND_INPUT_CONTROLS_ONLY",
+    "repository_source": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+    "fixture_commit": "453cb31fe7d7c6f8f45bc78e41dd40a0d370c9cd",
+    "source_sha256": {
+      "Scripts/CI/final_integration_source.py": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+      "Scripts/CI/reviewed_system_vendor.py": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00",
+      "Scripts/CI/test-reviewed-system-vendor.py": "a0513c63a6b76d91f8f8a722be5ce7743ad9a03808b4b01b915d7ec6b8d232d0",
+      "Scripts/CI/reviewed-system-vendor.inputs.json": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
+    },
+    "contract_sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07",
+    "tests_run": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "PASS",
+    "refusals": [
+      {
+        "case": "test_altered_original_source_is_rejected",
+        "refused": true,
+        "expectedReason": "Current Vendor tree differs",
+        "reason": "Current Vendor tree differs from the exact R2 intake"
+      },
+      {
+        "case": "test_changed_original_upstream_pin_is_rejected",
+        "refused": true,
+        "expectedReason": "Current Vendor tree differs",
+        "reason": "Current Vendor tree differs from the exact R2 intake"
+      },
+      {
+        "case": "test_dirty_new_helper_bytes_are_rejected",
+        "refused": true,
+        "expectedReason": "Working original or reviewed Vendor bytes differ",
+        "reason": "Working original or reviewed Vendor bytes differ: Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js"
+      },
+      {
+        "case": "test_dirty_original_unmodified_bytes_are_rejected",
+        "refused": true,
+        "expectedReason": "Working original or reviewed Vendor bytes differ",
+        "reason": "Working original or reviewed Vendor bytes differ: Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift"
+      },
+      {
+        "case": "test_extra_committed_vendor_path_is_rejected",
+        "refused": true,
+        "expectedReason": "Current Vendor tree differs",
+        "reason": "Current Vendor tree differs from the exact R2 intake"
+      },
+      {
+        "case": "test_historical_contract_cannot_be_replaced",
+        "refused": true,
+        "expectedReason": "Historical contract object changed",
+        "reason": "Historical contract object changed"
+      },
+      {
+        "case": "test_old_contract_cannot_admit_current_r2",
+        "refused": true,
+        "expectedReason": "Missing exact R2 Vendor contract",
+        "reason": "Missing exact R2 Vendor contract; a historical declaration cannot admit this checkout"
+      },
+      {
+        "case": "test_old_source_declaration_cannot_downgrade_current_r2",
+        "refused": true,
+        "expectedReason": "Missing exact R2 Vendor contract",
+        "reason": "Missing exact R2 Vendor contract; a historical declaration cannot admit this checkout"
+      },
+      {
+        "case": "test_recomputed_manifest_hash_does_not_grant_native_credit",
+        "refused": true,
+        "expectedReason": "Missing exact R2 Vendor contract",
+        "reason": "Missing exact R2 Vendor contract; a historical declaration cannot admit this checkout"
+      },
+      {
+        "case": "test_same_vendor_tree_without_r2_ancestry_is_rejected",
+        "refused": true,
+        "expectedReason": "source ancestry differs",
+        "reason": "Exact prior/R2 product/current source ancestry differs"
+      },
+      {
+        "case": "test_untracked_module_cannot_change_metro_resolution",
+        "refused": true,
+        "expectedReason": "unreviewed input",
+        "reason": "Vendor source has uncommitted content/mode or an unreviewed input"
+      },
+      {
+        "case": "test_wrong_committed_vendor_tree_is_rejected",
+        "refused": true,
+        "expectedReason": "Current Vendor tree differs",
+        "reason": "Current Vendor tree differs from the exact R2 intake"
+      }
+    ],
+    "phase_metadata_preparation_claim": false,
+    "native_qualified": false,
+    "metro_build_executed": false,
+    "runtime_executed": false
+  },
+  "rawResult": {
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-evidence-20261130\\controls-9b62fad8c\\result.json",
+    "bytes": 4094,
+    "sha256": "00e02de1cd94862dc5e1c91df876204e791b9ea8d136c4c928c1498fd428cdbe"
+  },
+  "retainedRawLog": {
+    "path": "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-controls.log.gz",
+    "gzipBytes": 520,
+    "gzipSHA256": "aaaf1670c11ba5c8896a4fbae211b8c90a50281cc2d12f97a25cb8ce08676dcf",
+    "originalBytes": 2310,
+    "originalSHA256": "d30a1d8abdd3ea983dc2eaf52176ca83b4c51106300f8e8267dfbcb6b6a17aad"
+  },
+  "literalHistoricalPredicatePreservation": {
+    "base": "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+    "unchangedFunctionCount": 32,
+    "unchangedFunctionSHA256": {
+      "require": "38ad9d5b50be85439928ad1d2e69734961c31e0ac4840c0eff7f80003b4cebb5",
+      "sha": "166ad903d6d1b4f98706f40c535e6a84f4a6268f81640d32bb1d0f02c6857de1",
+      "canonical": "7680ff3a73490ef7a636f00b5873bd925b58d93259acf36a5ff2d06271092879",
+      "git": "6092d6ba651e7bc8dc36f1828f7e126b13c7d3ef70b8e4fab6d5f027b1cd8d58",
+      "text": "06d7ceba563f5fb96eb12fda3d1a1d378733e62d1e070b10c0e1d6b31ad0c29e",
+      "relative_file": "7393e3fcccab5eff3f126b57be423cd7ab14897cda89288b9a4ddc8d48a84227",
+      "committed_bytes": "9f33300e471f66fca62add4840df370a4c8defa1e4b10f0b1ff4a327c814cc09",
+      "source_object": "bb6ff3af7615fb23390d3c879354ff5e090114d45f8f49172b24b623d6147dec",
+      "strict_json": "27948fcd19cfff7a1af310ee1924fb7115cb31153d657695240518ef5581da35",
+      "source_is_ancestor": "30f5ccc94730f437836ad49dfaad2b58447e21b6621c4f2e97de9dfd3a908072",
+      "requires_reviewed_vendor": "24595c8db8e879dd8b352ed7781e9e8b046b1ccdaba748153049f081c2ecd79e",
+      "vendor_entries": "cdbde7437dc46be52bca52d995a3ed2741de20d8393e07dd8ddb41415c80b627",
+      "vendor_patch": "ef8945d72f75171be68b7521eca7963b944f66fb9eae05f74c74ffed6a7c81c1",
+      "regular_source_bytes": "147d886ca029a346363df1c094e3daaf7d0d352b5bd5a86fc38a2e12bc4a5a46",
+      "load_vendor_review": "3227aea832bd79fdf6d25177281d2688782a19b9ad37ceaf186224eac30baf65",
+      "verify_vendor_scope": "6902b0ece8a97dc9b0eb2a0a699363c431cc3dabc4581f37b6940fa1ff34e607",
+      "verify_shape": "8fdc68cfca4d6c8c5793808e6c17e81544f999404321a9fbdf0ac4b650a4c021",
+      "verify_rows": "11d793fe57fa4b01feb4ef8ed85e46f8d64655fd653d4bacb5d4b3839cb3cdb5",
+      "verify_build_binding": "5e7016f5b52e691a81570dbbcfb18851c73c526e6388f6dafb903e142485d5ce",
+      "verify_additions": "62300ed3904f2b0e9a140bb89d446d1846614bf92519c67aa7f5e04ab0dc20f6",
+      "verify": "0684a7deda746237838cc195d3c3c7c834c066249d0c2636b85c5f28d18ca75e",
+      "requires_semantic_vendor": "2d64257cacdaf63648f87d75ca4877f836c711a924b700d2dfd9b6cd68e2bfac",
+      "verify_vendor_snapshot": "bc099d231390dbc231586d20f2c9364a16aa1f7da9d73120cc4fa216cd5cf970",
+      "load_semantic_vendor_review": "c95c15c682543137f68ec3440f8febbaec9fb2d84855f96171ca49bbf3082923",
+      "verify_semantic_vendor": "1529cdcb2da2ba548e05bcee31c486cde4ccc68f91131e8556f7da88c83de6d5",
+      "_verify_semantic_vendor_snapshot": "ad848c6a9d2c158d9a3963d19ad9008a9ebde1fcd8074c7d1d5e52aee76db6ea",
+      "verify_semantic_build_inputs": "68f5c383cf0b8acb2fcf5fffbd2be6feae80fe8aeeed0c8baac628f578761af1",
+      "_verify_semantic_build_inputs": "bff8fc4f8c49a63bcc63302a9cb1113a497fc477ba5e85e32bb7c50bc317d544",
+      "requires_hanlin_vendor": "c551fbb389703925e56f2ff6297330b7797298291e533d562ca1234b19e2bcee",
+      "load_hanlin_vendor_review": "f9f1f6f3e5ac1bdc8cbe08927a38e1acf5824c512ecaea33895813bc9641f755",
+      "verify_hanlin_vendor": "9be6f35880c896cf8b8c2b819ba06a3074775ddc9e62a79eb957fc6c0e6e39ff",
+      "verify_hanlin_build_inputs": "bd3f263a53b4287ebc4700a52fc0aee58c6d1e224deadb5f68edb1b325402179"
+    },
+    "onlyDispatchAndPlanBodiesChanged": [
+      "verify_reviewed_vendor",
+      "verify_reviewed_build_inputs",
+      "reviewed_vendor_source_plan",
+      "reviewed_vendor_consumer_paths"
+    ]
+  },
+  "originalHistoricalRegression": {
+    "status": "RUNNING_SEPARATELY_NOT_CLAIMED_COMPLETE",
+    "sourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c",
+    "existing24cdPositiveAllThreeRoutesObservedPass": true,
+    "fullSuiteCompletionClaim": false
+  },
+  "nativeQualification": false,
+  "runtimeQualification": false,
+  "phaseBindingPreparationExecuted": false,
+  "testFlightUploaded": false
+}

@@ -28,7 +28,7 @@ def encoded(value):
 
 
 class Fixture:
-    def __init__(self, repository, output):
+    def __init__(self, repository, output, source):
         self.repository, self.output = repository, output
         self.root = output / "control-checkout"
         self.root.mkdir()
@@ -37,17 +37,17 @@ class Fixture:
         self.gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.gate)
         g = self.gate
-        self.source = text(repository, "rev-parse", "HEAD")
+        self.source = text(repository, "rev-parse", source)
         self.reference = {"manifest": g.HANLIN_REVIEW_PATH, "sha256": g.HANLIN_REVIEW_SHA256}
         self.contract = json.loads((repository / g.HANLIN_REVIEW_PATH).read_bytes())
         self.before_inputs = json.loads(git(repository, "show", g.INTEGRATION_BASE + ":" + g.INPUTS))
         names = {g.VENDOR_REVIEW_PATH, g.SEMANTIC_REVIEW_PATH,
                  *(row["path"] for row in self.contract["entries"] if row["path"] != g.HANLIN_GITLINK)}
         self.files = {name: git(repository, "show", self.source + ":" + name) for name in names}
-        self.files[g.HANLIN_REVIEW_PATH] = (repository / g.HANLIN_REVIEW_PATH).read_bytes()
+        self.files[g.HANLIN_REVIEW_PATH] = git(repository, "show", self.source + ":" + g.HANLIN_REVIEW_PATH)
         git(self.root, "init", "-q")
         objects = text(repository, "rev-parse", "--path-format=absolute", "--git-path", "objects")
-        (self.root / ".git/objects/info/alternates").write_text(objects + "\n")
+        (self.root / ".git/objects/info/alternates").write_bytes((objects + "\n").encode("utf-8"))
         git(self.root, "config", "user.name", "Hanlin source admission controls")
         git(self.root, "config", "user.email", "source-controls@example.invalid")
         git(self.root, "config", "core.hooksPath", str(output / "empty-hooks"))
@@ -222,13 +222,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--source", default="5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+                        help="Exact original product snapshot; newer R2 Vendor source is not a Hanlin fixture")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    fixture = Fixture(args.repository.resolve(), args.output.resolve())
+    fixture = Fixture(args.repository.resolve(), args.output.resolve(), args.source)
     HanlinTransitionControls.fixture = fixture
     result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(HanlinTransitionControls))
     report = {"scope": "REAL_GIT_SOURCE_CONTROLS_ONLY", "native_qualified": False,
-        "repository_source": fixture.source, "fixture_commit": fixture.pristine,
+        "repository_source": text(fixture.repository, "rev-parse", "HEAD"),
+        "historical_product_source": fixture.source, "fixture_commit": fixture.pristine,
         "tested_module_sha256": hashlib.sha256((args.repository / "Scripts/CI/final_integration_source.py").read_bytes()).hexdigest(),
         "contract_sha256": fixture.gate.HANLIN_REVIEW_SHA256, "tests_run": result.testsRun,
         "failures": len(result.failures), "errors": len(result.errors), "skipped": len(result.skipped),
