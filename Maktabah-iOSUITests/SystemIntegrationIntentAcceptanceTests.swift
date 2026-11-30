@@ -9,7 +9,7 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
     @MainActor
     func testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated() async throws {
         let input = try prepareRuntime()
-        let passage = try await originalPassage(input)
+        let passage = try await originalPassage(input, resolvingEntityQueries: true)
         let result = try await runWithTerminatedApp(definitions.intents["GetMaktabahPassageTextIntent"]
             .makeIntent(passage: passage, maximumSegments: 1))
         let text: String = try result.value
@@ -102,7 +102,8 @@ extension SystemIntegrationRuntimeBase {
     }
 
     @MainActor
-    func originalPassage(_ input: SystemIntegrationRuntimeInput) async throws -> AnyAppEntity {
+    func originalPassage(_ input: SystemIntegrationRuntimeInput,
+                         resolvingEntityQueries: Bool = false) async throws -> AnyAppEntity {
         let library = definitions.enums["MaktabahLibrarySource"].makeCase(input.source.backend)
         let found = try await runWithTerminatedApp(definitions.intents["FindMaktabahBooksIntent"]
             .makeIntent(library: library, query: input.source.title))
@@ -112,7 +113,11 @@ extension SystemIntegrationRuntimeBase {
             return identity.backend == input.source.backend && identity.workKey == input.source.workKey
         }
         XCTAssertEqual(exactBooks.count, 1, "Real system catalog results must contain one original work identity.")
-        let book = try XCTUnwrap(exactBooks.first)
+        var book = try XCTUnwrap(exactBooks.first)
+        if resolvingEntityQueries {
+            book = try await resolveOriginalEntity(book, type: "MaktabahBackgroundBookEntity",
+                prefix: "maktabah-work-v1.", input: input, expectedLocator: nil)
+        }
         let searched = try await runWithTerminatedApp(definitions.intents["SearchMaktabahLibraryIntent"]
             .makeIntent(library: library, text: input.source.searchQuery,
                 mode: definitions.enums["MaktabahBackgroundSearchMode"].makeCase("phrase"),
@@ -123,12 +128,45 @@ extension SystemIntegrationRuntimeBase {
         }
         XCTAssertEqual(exactPassages.count, 1,
             "Actual original engine must find the independent source row; no fabricated entity reference.")
-        return try XCTUnwrap(exactPassages.first)
+        let passage = try XCTUnwrap(exactPassages.first)
+        guard resolvingEntityQueries else { return passage }
+        return try await resolveOriginalEntity(passage, type: "MaktabahBackgroundLocationEntity",
+            prefix: "maktabah-location-v1.", input: input, expectedLocator: input.source.locator)
+    }
+
+    @MainActor
+    private func resolveOriginalEntity(_ entity: AnyAppEntity, type: String, prefix: String,
+                                       input: SystemIntegrationRuntimeInput,
+                                       expectedLocator: String?) async throws -> AnyAppEntity {
+        // Dispatch the public query itself with an actual returned identifier.
+        // Passing a populated entity between intents alone does not explicitly
+        // exercise successful resolution through both default EntityQueries.
+        let identifier = entity.identifier.instanceIdentifier
+        let definition = definitions.entities[type]
+        let entities = try await runWithTerminatedApp(named: "EntityQuery \(type) / \(identifier)") {
+            try await definition.entities(identifiers: [identifier])
+        }
+        XCTAssertEqual(entities.count, 1, "The actual system query must resolve exactly one original entity.")
+        let resolved = try XCTUnwrap(entities.first)
+        XCTAssertEqual(resolved.identifier.instanceIdentifier, identifier)
+        let identity = try sourceIdentity(resolved, prefix: prefix)
+        XCTAssertEqual(identity.backend, input.source.backend)
+        XCTAssertEqual(identity.workKey, input.source.workKey)
+        XCTAssertEqual(identity.locator, expectedLocator)
+        return resolved
     }
 
     @MainActor
     func runWithTerminatedApp(_ intent: AnyAppIntent) async throws -> ResolvedIntentResult {
-        requireHostTerminated("before \(intent)")
+        try await runWithTerminatedApp(named: String(describing: intent)) {
+            try await intent.run()
+        }
+    }
+
+    @MainActor
+    private func runWithTerminatedApp<Value: Sendable>(named operation: String,
+        perform: @MainActor () async throws -> Value) async throws -> Value {
+        requireHostTerminated("before \(operation)")
         let monitor = Task { @MainActor [app] in
             var observations: [[String: Double]] = []
             repeat {
@@ -142,25 +180,25 @@ extension SystemIntegrationRuntimeBase {
             return observations
         }
         do {
-            let result = try await intent.run()
+            let result = try await perform()
             monitor.cancel()
-            try verifyProcessObservations(await monitor.value, intent: String(describing: intent))
-            requireHostTerminated("after \(intent)")
+            try verifyProcessObservations(await monitor.value, operation: operation)
+            requireHostTerminated("after \(operation)")
             return result
         } catch {
             monitor.cancel()
-            try verifyProcessObservations(await monitor.value, intent: String(describing: intent))
-            requireHostTerminated("failed \(intent)")
+            try verifyProcessObservations(await monitor.value, operation: operation)
+            requireHostTerminated("failed \(operation)")
             throw error
         }
     }
 
-    private func verifyProcessObservations(_ observations: [[String: Double]], intent: String) throws {
+    private func verifyProcessObservations(_ observations: [[String: Double]], operation: String) throws {
         XCTAssertFalse(observations.isEmpty)
         XCTAssertTrue(observations.allSatisfy { $0["state"] == Double(XCUIApplication.State.notRunning.rawValue) },
             "The containing app must remain terminated, including while OS dispatch is in progress.")
-        let evidence: [String: Any] = ["transport": "Apple AppIntentsTesting / actual installed system intent",
-            "intent": intent, "samplingIntervalMilliseconds": 100, "observations": observations,
+        let evidence: [String: Any] = ["transport": "Apple AppIntentsTesting / actual installed intent or entity query",
+            "operation": operation, "samplingIntervalMilliseconds": 100, "observations": observations,
             "scope": "Public XCUIApplication state samples; retain OS process trace alongside xcresult."]
         let attachment = XCTAttachment(data: try JSONSerialization.data(withJSONObject: evidence, options: [.sortedKeys]),
                                        uniformTypeIdentifier: "public.json")
