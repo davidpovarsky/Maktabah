@@ -1,0 +1,37 @@
+{
+  "schema": "otzaria.dedicated-route-alignment-review/1",
+  "sourceCommit": "c9362147900a037390c2526e082bf86423a650b4",
+  "sourceParent": "4f72f06b1123616f90f1e8592db3d7e85885e995",
+  "sourcePatchSHA256": "450e18ee05d80bf2d23317068b07d343aaf42b6ad9d0a1000301358afe8db23c",
+  "reviews": [
+    {
+      "reviewer": "/root",
+      "scope": "Full 2567-byte SOURCE.patch, 1716-byte SOURCE_ALIGNMENT, raw 13+9 logs and complete RESULT",
+      "conclusion": "Source-level approved; commit and isolated create-only publication authorized after original trigger audit"
+    },
+    {
+      "reviewer": "/root/apple_surface_research",
+      "scope": "Exact two-file a93f6f14 / 450e18ee dedicated path boundary",
+      "conclusion": "CLEAR; exact source/run/attempt/toolchain/registration predicates and no-route default preserved; no tests or Mac actions by reviewer"
+    }
+  ],
+  "tests": {
+    "actualNewOriginalFocused": 22,
+    "zeroSkips": true,
+    "inheritedHistorical": 109,
+    "historicalReexecuted": false,
+    "nativeAcceptance": false
+  },
+  "actualSourceCommitLauncher": {
+    "warning": "Nested PowerShell preference assignment expanded in the outer shell; genuine Python commit/controller and post-commit checks completed; raw execution receipt retained. No retry of source commit.",
+    "subsequentLauncher": "Encoded PowerShell with pinned physical Python and script"
+  },
+  "mutationsNotPerformed": [
+    "runner registration",
+    "Mac tool installation",
+    "route variable",
+    "SDK dispatch",
+    "canonical branch update",
+    "TestFlight upload"
+  ]
+}

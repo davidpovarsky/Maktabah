@@ -1,0 +1,81 @@
+{
+  "schema": "otzaria.dedicated-sdk-aligned-bootstrap-plan/1",
+  "status": "SOURCE_PLAN_ONLY_NOT_EXECUTED",
+  "scope": "Reconcile the reviewed SDK mapping, downstream descriptor, authentic tool inputs and original runtime gates; no activation.",
+  "source": {
+    "sdkCanonical": "6f5bf8e2fa70d3d0508bacda43d0c86cffa1e885",
+    "sdkMappingCode": "3e5ac2cfbe84a5bb1eee4f07eba131a8daae978d",
+    "sdkMappingEvidence": "339c05660c4721bc1349ec1389c586e9593e09e9",
+    "appCanonical": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+    "appRoute": "e0745937815bf323ae42497c212afac5cdf555fb",
+    "appRouteEvidence": "4f72f06b1123616f90f1e8592db3d7e85885e995",
+    "appAlignment": "c9362147900a037390c2526e082bf86423a650b4",
+    "historicalBootstrap": "146fad9061cce1f44d57eb63403bf37ed1147b7d"
+  },
+  "dedicated": {
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "defaultHostedDeveloperDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "sdkVersion": "27.0",
+    "repository": "davidpovarsky/anytype-swift",
+    "repositoryID": 1289863025,
+    "route": "scaleway-mac-sdk-20261130",
+    "workflow": ".github/workflows/otzaria-current-original-sdk.yml",
+    "branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+    "event": "push",
+    "attempt": 1
+  },
+  "descriptors": {
+    "sdkPath": "Tools/OriginalEditor/HostedSDK/dedicated-runner-route.json",
+    "appPath": "Scripts/CI/original-sdk-dedicated-runner.inputs.json",
+    "realDescriptorCreated": false,
+    "requiredIndependentConsumerArgument": "--reviewed-runner-descriptor-sha256"
+  },
+  "payload": {
+    "source": "146fad9061cce1f44d57eb63403bf37ed1147b7d",
+    "controllerPath": "Tools/OriginalEditor/HostedSDK/runner-payload-preparation-20261130/prepare_payloads.py",
+    "controllerSHA256": "13cea65a5bdaa16b73439e2bd92cc6247ede7e89c33c75021721538682966789",
+    "planPath": "Tools/OriginalEditor/HostedSDK/runner-payload-preparation-20261130/PLAN.json",
+    "planSHA256": "317a011721a8ebd645c53eae40e137587aba2056702152d1d84c69f4ce0b00f9",
+    "stagedPlanName": "payload-PLAN.json",
+    "archivePath": "/Users/m1/actions-runner-anytype/actions-runner-osx-arm64-2.338.2.tar.gz",
+    "archiveSHA256": "25a065af409ffa317ab4d5a3b614dd15fc9c40f2172bc1b35a1b1258e919a388",
+    "archiveBytes": 128748638,
+    "manifestSHA256": "86406811f27446cb4db56f56acaa5afdd86ad2f6b08e188c07416bf32c0d6706",
+    "initialAdmissionBytes": 3623755776,
+    "rolePayloadCapBytes": 1409163264,
+    "proofCapBytes": 67108864,
+    "osFloorBytes": 2147483648,
+    "executed": false
+  },
+  "planningBudgets": {
+    "codeAndReadOnlyProofCapBytes": 16777216,
+    "pythonFrameworkIncrementalCapBytes": 1073741824,
+    "goActionMissReserveBytes": 1073741824,
+    "pythonActionMissReserveBytes": 1073741824,
+    "coldRoleAfterSetupPlanningBytes": 31138512896,
+    "coldRoleBudgetIsMeasuredPeak": false,
+    "deviceRolePeak": null,
+    "noOriginalThresholdChanged": true
+  },
+  "historicalClaims": {
+    "newFocusedControls": 22,
+    "inheritedOriginalControls": 109,
+    "inheritedControlsReexecuted": false,
+    "sharedPureDefinitionsIdentical": 16,
+    "defaultIdentityFunctionChanged": false,
+    "macRuntimeChecksExecuted": false,
+    "runnerRegistrations": 0,
+    "routeWrites": 0,
+    "nativeRestores": 0,
+    "sdkAccepted": false
+  },
+  "unresolved": [
+    "Fresh Mac ownership/capacity and physical Xcode command results",
+    "Current Python.framework destination and normal installer effective choice admission",
+    "Actual action-cache allocation peaks and cold Release-device peak",
+    "Fresh authentic registration IDs, exact labels and permitted official runner version",
+    "Final descriptor-inclusive SDK and app source binding under original gates",
+    "Pristine per-role native workspace handoff after original private retention"
+  ]
+}

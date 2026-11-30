@@ -1,0 +1,104 @@
+{
+  "archive": {
+    "bytes": 17736,
+    "path": "raw-source-and-control-evidence.tar.gz",
+    "sha256": "bdf453c7e299dc2bc52df556d9a4da285b647eac50fe97c4a9f97503ae5a2fdd"
+  },
+  "members": [
+    {
+      "bytes": 1578,
+      "path": "HEARTBEAT_LINKAGE.json",
+      "sha256": "fe930723c9e02e421ee14a7ff17a2df72e647bb0e3b4325ab23d68468b36355a"
+    },
+    {
+      "bytes": 1753,
+      "path": "PLAN_FROZEN.json",
+      "sha256": "cf703ee1b5fcc1e58dd4343c8e13497dccb1ba0dee1c074ce6af4170f4688860"
+    },
+    {
+      "bytes": 26854,
+      "path": "PLAN_SOURCE_DETAILS.json",
+      "sha256": "22fcaba54e26b40dfcd0d754f4e6e96c8422293997c01f5da4adcf6840c25565"
+    },
+    {
+      "bytes": 7489,
+      "path": "SNAPSHOT_MANIFEST.json",
+      "sha256": "b8f5fdc68ad0a2081c74419aca5a4da7b560862c8901ae17cda524823ac733dc"
+    },
+    {
+      "bytes": 2567,
+      "path": "SOURCE.patch",
+      "sha256": "450e18ee05d80bf2d23317068b07d343aaf42b6ad9d0a1000301358afe8db23c"
+    },
+    {
+      "bytes": 1716,
+      "path": "SOURCE_ALIGNMENT.json",
+      "sha256": "5b5fdf7bcb9bab430453db30fab666be6b875aa6dbafd9a6b358a8c583a6bb51"
+    },
+    {
+      "bytes": 3929,
+      "path": "SOURCE_COMMIT.execution.json",
+      "sha256": "5ee39738f174622e3fa34fe1bc2d13b197005a482b416b8f19ef083f5cc88c4b"
+    },
+    {
+      "bytes": 2522,
+      "path": "WORKTREE.json",
+      "sha256": "5cecc1e107996a62c70bcd63965d071fbda83933f1151083db7b5c85b7f0998f"
+    },
+    {
+      "bytes": 3659,
+      "path": "controls-01/RESULT.json",
+      "sha256": "fda0553c17d80abc6ec742cef1060b6dfba836f05c67609d41f10aa15a01ef54"
+    },
+    {
+      "bytes": 2433,
+      "path": "controls-01/admission.stderr.log",
+      "sha256": "3b4779f54266d0d64bc480f55d0a7d9d142d66e5bd5a6d624b05ee60aa31eb8f"
+    },
+    {
+      "bytes": 0,
+      "path": "controls-01/admission.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2277,
+      "path": "controls-01/preparation.stderr.log",
+      "sha256": "ff2b9f2c1ca00e9318fbb5add03457945c205726daebb56120db706d5d413c81"
+    },
+    {
+      "bytes": 0,
+      "path": "controls-01/preparation.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2999,
+      "path": "official-tools/INITIAL_PACKAGE_INSPECTION.json",
+      "sha256": "0900aec12592d07b0864f96b4cdf235e1cbd390d1b822e96d2df4573b0564f86"
+    },
+    {
+      "bytes": 945,
+      "path": "official-tools/Python_Framework.pkg-PackageInfo.xml",
+      "sha256": "ea25d8c5bdcb828ebaa1b4b01dd2fe607cd4b43f450f0f343309ba51071a80fe"
+    },
+    {
+      "bytes": 1078,
+      "path": "official-tools/RESULT.json",
+      "sha256": "1b85c6f4a5a72e0d4246dbf955fd7d52fafbbecfefccdfc96d20a951fa937005"
+    },
+    {
+      "bytes": 5315,
+      "path": "official-tools/python-Distribution.xml",
+      "sha256": "49cd9945a8b6614c8956b0c239804ccf13356a3aa56cb016243880560092ed50"
+    },
+    {
+      "bytes": 3499,
+      "path": "runner-inventory/RESULT.json",
+      "sha256": "5eb948db7f3932bb9c363fc4e9108ad8dd55fe697706d45a1fa5d6e9d105645d"
+    }
+  ],
+  "nativeAcceptance": false,
+  "nativeFilesystemMetadataClaimed": false,
+  "rawMemberBytesPreserved": true,
+  "schema": "otzaria.dedicated-route-alignment-evidence/1",
+  "sourceCommit": "c9362147900a037390c2526e082bf86423a650b4"
+}
