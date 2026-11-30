@@ -18,11 +18,12 @@ actor CoreSpotlightLibrarySink: SpotlightIndexSink {
         let contentType = UTType(exportedAs: Self.contentTypeIdentifier, conformingTo: .content)
         let searchable = try items.map { item in
             let attributes = CSSearchableItemAttributeSet(contentType: contentType)
-            attributes.title = item.title
-            attributes.displayName = item.title
-            attributes.alternateNames = item.alternateTitle.map { [$0] }
-            attributes.contentDescription = item.summary
-                ?? item.categoryTitles.first?.joined(separator: " › ")
+            attributes.title = item.sourceQualifiedTitle
+            attributes.displayName = item.sourceQualifiedTitle
+            attributes.alternateNames = [item.title, item.alternateTitle].compactMap { $0 }
+            let detail = item.summary ?? item.categoryTitles.first?.joined(separator: " › ")
+            attributes.contentDescription = [item.sourceDisplayName, detail]
+                .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
             attributes.keywords = item.keywords
             attributes.contentType = contentType.identifier
             let result = CSSearchableItem(uniqueIdentifier: item.id, domainIdentifier: item.domain, attributeSet: attributes)
@@ -32,7 +33,7 @@ actor CoreSpotlightLibrarySink: SpotlightIndexSink {
                     backend: ActionAppIdentityBridge.actionBackend(locator.backend),
                     workKey: locator.workKey)
                 let entity = try MaktabahBackgroundBookEntity(reference: reference,
-                    name: item.title, category: item.categoryTitles.first?.joined(separator: " / ") ?? "")
+                    name: item.sourceQualifiedTitle, category: item.categoryTitles.first?.joined(separator: " / ") ?? "")
                 result.associateAppEntity(entity)
             }
             #endif
