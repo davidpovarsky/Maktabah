@@ -1,0 +1,37 @@
+{
+  "source": "c192a99d85ef1cb0d85b596f289271ec834b3130",
+  "archiveSHA256": "a2d71cb58ebc9f5ba6e3c1b23886662ee64d3e8c6009c0c5acc35bfcf7fe3167",
+  "nativeProjectParse": "PASS",
+  "targets": [
+    {
+      "name": "MaktabahSystemIntents",
+      "product": "com.apple.product-type.extensionkit-extension",
+      "sources": 138,
+      "resources": 12,
+      "appEmbedding": true,
+      "appGroups": 3,
+      "applicationExtensionAPIOnly": true
+    },
+    {
+      "name": "MaktabahAction",
+      "product": "com.apple.product-type.app-extension",
+      "sources": 150,
+      "resources": 14,
+      "appEmbedding": true,
+      "appGroups": 3,
+      "applicationExtensionAPIOnly": true
+    },
+    {
+      "name": "MaktabahSpotlightPreview",
+      "product": "com.apple.product-type.app-extension",
+      "sources": 149,
+      "resources": 13,
+      "appEmbedding": true,
+      "appGroups": 3,
+      "applicationExtensionAPIOnly": true
+    }
+  ],
+  "localizedCatalogEncoding": "PASS",
+  "fullNativeBuild": "NOT_RUN",
+  "systemHostedRuntime": "NOT_RUN"
+}

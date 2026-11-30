@@ -1,0 +1,23 @@
+{
+  "authorization": "User explicitly authorized deletion of reconstructible inactive build data across projects",
+  "candidate": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-c1f3941f-derived-data-r1/Build/Intermediates.noindex",
+  "source": "/Users/m1/builds/hanlin-two-wave-root-20261126/current-shortcut-migration-source",
+  "retained_source_head": "c118fe44b112b1dcaeca0457b86902fab1200a6e",
+  "original_cache_pin": "c1f3941f96b20a465b43a5e24b9ac75be2506e6e",
+  "source_clean": true,
+  "active_path_processes": [],
+  "open_files_under_candidate": 0,
+  "allocated_bytes": 2096959488,
+  "mtime_utc": "2026-11-29T21:25:52.641128+00:00",
+  "retained": [
+    "source Git objects",
+    "Build/Products",
+    "Logs",
+    "xcresult and receipts",
+    "all signing and credentials"
+  ],
+  "status": "removed_reconstructible_intermediates",
+  "free_before_bytes": 5276667904,
+  "free_after_bytes": 7267155968,
+  "finished_at_utc": "2026-11-30T03:41:40.660229+00:00"
+}
