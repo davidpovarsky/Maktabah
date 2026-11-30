@@ -1,0 +1,129 @@
+{
+  "schema": "otzaria.system-menu-native-acceptance-preparation/1",
+  "base_source": "a44ea102046efdcf4169a46b037ff996f6ba17d0",
+  "status": "SOURCE_AND_SIGNATURE_CHECKS_ONLY_NATIVE_NOT_RUN",
+  "native_hosted_tests_executed": 0,
+  "visible_menu_ui_tests_executed": 0,
+  "study_ui_tests_executed": 0,
+  "testflight_uploaded": false,
+  "source_files": {
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift": "009c7f0d96ccf71af15a6dcfb2a44eda5fd501d40d89484591ad5e6ab61668a1",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift": "f9fa415a5ff335d3cb41e278da44d2d1cfca7806bc627d6084cf69b3877e66dc",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuPage.swift": "1d1ecc1ab4ab21457e1c05ef10b614de4bcbcba4391ad9ec6c2d4b7ee6e3aca4",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift": "e8796454be14d35fe44a01cce1eb7b5c9476063c8f88926c6b1eecb547c9d95b",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift": "02cf2c4f1474413e1e94df84689c3d27db53211560fb4b8cf45ea1549a2cdf5b",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift": "5181462330e4b113e820c267202923884ff13b5d7e3f5a1e4e97fa0a01215cc9",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuText.swift": "eaea71ce3f7ae313c13309023011c648c81f2bc6bf674dc40af4de4b66bfecaa",
+    "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings": "c0e73173e42e914d5840b92d3ad3febe813e05c65f6001ddd55af8d4d2cd7165",
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift": "966aec6e19908446ecc971ea4f86542c1351f9226a82a39c98a70379b685eb5f",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift": "63379acf72adecf204a351774bd56b20910167f7146c485f6b9c7f85ab0fc941",
+    "Scripts/CI/study-layout-source-oracle.py": "da5ae29f65c34c3f5a4831fc179dfdeccac438d6eedcff75798dcea2604de7c9",
+    "Scripts/CI/study_layout_source_contract.py": "3a720d32d2343276033a429d08ea595dbd4cde1cb8d9f44dc42e5a7f1cdb2a52",
+    "Scripts/CI/study_layout_embedded_oracle.py": "77dc1620a029a9fbef8fb19287e51f427fc5a80a0e9401b806973b0e1756f689",
+    "Scripts/CI/verify-hosted-native-xctest.py": "e8c7fbc5180058fc31f5e99c6b47a015bdea6b2d102aa0392145c6a49ed14c97",
+    "Scripts/CI/test-study-layout-source-inputs.py": "32905f3e55675e91614dc8f214da60d23f4ddad3131cc1633671368bd515cb53",
+    "Scripts/CI/runtime27-release-manifest.json": "b83579a3a7bd446425deddf28c5211a30bfeee63012c9f5079b6a619acaef600",
+    "Scripts/CI/runtime27-fixture-oracle.py": "58fcfb1e0ad0d00dcf91d1e74c162b736d3225580dd440e383fffb76a9afc429",
+    "Scripts/CI/run-faithful-ipad-matrix.py": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6",
+    "Scripts/CI/runtime27-release-stages.py": "b71a49cc5ca9c667c0bc3b73dadf9a4274c86ed70f9360c51499564bf9effc6c"
+  },
+  "selection_preservation": [
+    {
+      "configuration": "ipad11-native",
+      "previous": 63,
+      "current": 80,
+      "added": [
+        "SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+        "SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+        "SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+        "SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs",
+        "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+        "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation"
+      ]
+    },
+    {
+      "configuration": "ipad13-native",
+      "previous": 34,
+      "current": 34,
+      "added": []
+    },
+    {
+      "configuration": "ipad13-largest-text",
+      "previous": 1,
+      "current": 1,
+      "added": []
+    },
+    {
+      "configuration": "iphone-native",
+      "previous": 15,
+      "current": 18,
+      "added": [
+        "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+      ]
+    },
+    {
+      "configuration": "ipad13-production-release",
+      "previous": 1,
+      "current": 1,
+      "added": []
+    }
+  ],
+  "ui_total": 134,
+  "separate_oracles": 2,
+  "actual_two_provider_pack_files_verified": 23,
+  "complete_three_provider_oracle": false,
+  "portable_runs": [
+    {
+      "path": "test-runtime27-release-producer.log",
+      "bytes": 3391,
+      "sha256": "4d9a60b4e2d950d088718b6809091e0d7a02342958ad0938e90bab59085f7c91"
+    },
+    {
+      "path": "test-runtime27-release-stages.log",
+      "bytes": 6035,
+      "sha256": "0808d9abafed17e6463f6286b2170fb717f07f283bf834f9ebf94b5dc005ab90"
+    },
+    {
+      "path": "test-runtime27-release-producer-focused-fix.log",
+      "bytes": 471,
+      "sha256": "6a140a450988c0cca177fa8ac74bb5f74ecaf4528914ac07d8570f7967c398bf"
+    },
+    {
+      "path": "test-runtime27-release-stages-focused-fix.log",
+      "bytes": 676,
+      "sha256": "2b55a7e7b2f3085361b917b489a2521b68c258accc0231c4faba1587e96b25d4"
+    },
+    {
+      "path": "source-input-controls-modular.log",
+      "bytes": 1664,
+      "sha256": "e9ddf4344f2bbe69979339e4812730f706878566c194825adefbd79246eac033"
+    },
+    {
+      "path": "original-two-provider-reuse-modular.log",
+      "bytes": 766,
+      "sha256": "4990576691af2b53fcf29942bff687389f4f77d4a7d1f3b7b12e2c35f4235235"
+    }
+  ],
+  "portable_validation_scope": "10 input/hosted parser controls passed; original producer13/stages26 historical failures retained, affected2+3 controls passed after count and canonical checkout fixes. No runtime acceptance credit.",
+  "pending": [
+    "Real app-hosted menu execution and original Embedded RPC capture",
+    "Actual OS menu bar, focus, two-window and RTL UI acceptance",
+    "All134 real UI cases and2 separate prototype oracles",
+    "Separate original full-v40 phases and production prerequisites including PERF01-03",
+    "Final exact source binding and genuine SDK qualification",
+    "Exact candidate signed archive/upload and Apple TestFlight processing"
+  ]
+}

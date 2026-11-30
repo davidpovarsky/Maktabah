@@ -1,0 +1,24 @@
+{
+  "scope": "SDK_WITH_APP_CONTRACT_DOUBLES_NOT_NATIVE",
+  "steps": [
+    {
+      "name": "native-acceptance-signatures-2",
+      "exit_code": 1,
+      "seconds": 1.19,
+      "source_sha256": {
+        "SystemMenuNativeAcceptanceTests.swift": "84cb894899dad52370dd79c1b8958717830d4209546ef3cad4ca20d8a70e484e"
+      },
+      "diagnostics": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/menu-acceptance-sdk-8oa8b0af/source/Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift:309:63: error: value of optional type 'Selector?' must be unwrapped to a value of type 'Selector'\n307 |         MaktabahSystemMenus.validate(command)\n308 |         XCTAssertFalse(command.attributes.contains(.disabled))\n309 |         XCTAssertTrue(UIApplication.shared.sendAction(command.action, to: nil, from: command, for: nil),\n    |                                                               |- error: value of optional type 'Selector?' must be unwrapped to a value of type 'Selector'\n    |                                                               |- note: coalesce using '??' to provide a default when the optional value contains 'nil'\n    |                                                               `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'\n310 |                       \"The real application responder chain must receive the original menu selector\")\n311 |         try await wait(\"The focused original reader tab must actually close\") {\n"
+    },
+    {
+      "name": "visible-ui-acceptance-signatures-2",
+      "exit_code": 0,
+      "seconds": 0.4,
+      "source_sha256": {
+        "UIBaseContracts.swift": "7ea6bbe2c07c7c6b2a98cfca6446ae32f8b10aca03b4316228a541849a25090b",
+        "SystemMenuBarAcceptanceTests.swift": "63379acf72adecf204a351774bd56b20910167f7146c485f6b9c7f85ab0fc941"
+      },
+      "diagnostics": ""
+    }
+  ]
+}

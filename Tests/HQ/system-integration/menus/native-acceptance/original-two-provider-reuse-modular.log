@@ -1,0 +1,15 @@
+{
+  "status": "ORIGINAL_TWO_PROVIDER_SOURCE_REUSE_VERIFIED",
+  "files": 23,
+  "providerObjects": {
+    "Source/LibraryBackend": "f7f426489489ac1941ae45f0791e1982b0fbf450",
+    "Source/Otzaria": "0ee6decebc6a0ff9b9d17a27f72d6de976038a52",
+    "Source/Sefaria": "99343006ab1377c0f753d1caff2801cea0d34213",
+    "Source/SefariaEmbedded": "2910ee685e45b05f8533968d8b4e08282e84643b",
+    "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0",
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9"
+  },
+  "completeThreeProviderOracle": false,
+  "nativeUIAcceptance": false
+}

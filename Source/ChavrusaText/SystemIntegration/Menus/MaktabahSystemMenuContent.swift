@@ -3,6 +3,21 @@ import UIKit
 
 @MainActor
 enum MaktabahSystemMenuContent {
+    #if DEBUG
+    /// A native-test observer of the exact production deferred closures. It
+    /// cannot replace a provider, its source, its result, or an action. Draining
+    /// these closures proves model completeness, never system-menu presentation.
+    struct NativeDeferredExpansion {
+        let resolve: @MainActor () -> [UIMenuElement]
+    }
+    static var nativeAcceptanceDeferredObserver:
+        ((UIDeferredMenuElement, NativeDeferredExpansion) -> Void)?
+    #endif
+
+    private static func identity(_ kind: String, path: [Int]) -> String {
+        "org.otzaria.system." + kind + "." + path.map(String.init).joined(separator: ".")
+    }
+
     static func unavailable(_ title: String = "This window is not ready") -> [UIMenuElement] {
         [UIAction(title: MaktabahSystemMenuText.string(title), attributes: .disabled) { _ in }]
     }
@@ -32,32 +47,39 @@ enum MaktabahSystemMenuContent {
         guard !bounds.isEmpty else { return unavailable("No books") }
         if bounds.count > MaktabahSystemMenuPage.maximumItems {
             return MaktabahSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaktabahSystemMenuText.range(range), children: [deferred {
+                UIMenu(title: MaktabahSystemMenuText.range(range),
+                       identifier: .init(identity("catalog.page", path: path + [range.lowerBound, range.upperBound])),
+                       children: [deferred {
                     catalog(nodes, bounds: range, path: path, source: source)
                 }])
             }
         }
         return bounds.map { index in
             let node = nodes[index]
+            let location = path + [index]
             let title = LibraryPresentationPolicy.categoryTitle(title: node.title, heTitle: node.heTitle)
             let label = title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title
             let work = node.work.flatMap { $0.locator.backend == source.backend ? $0 : nil }
             let open: UIAction? = work.map { work in
                 UIAction(title: node.children.isEmpty ? label : MaktabahSystemMenuText.string("Open book in new tab"),
                          image: UIImage(systemName: "book"),
+                         identifier: .init(identity("catalog.open", path: location)),
                          attributes: source.isAvailable(destination: "native.library") ? [] : .disabled) { _ in
                     MaktabahSystemMenuActions.open(work, source: source)
                 }
             }
             if node.children.isEmpty {
-                return open ?? UIAction(title: label, attributes: .disabled) { _ in }
+                return open ?? UIAction(title: label,
+                    identifier: .init(identity("catalog.empty", path: location)),
+                    attributes: .disabled) { _ in }
             }
-            return UIMenu(title: label, image: UIImage(systemName: work == nil ? "folder" : "book"), children: [deferred {
+            return UIMenu(title: label, image: UIImage(systemName: work == nil ? "folder" : "book"),
+                          identifier: .init(identity("catalog.node", path: location)), children: [deferred {
                 guard source.owner() != nil else { return unavailable() }
                 var children: [UIMenuElement] = []
                 if let open { children.append(UIMenu(options: .displayInline, children: [open])) }
                 children += catalog(node.children, bounds: node.children.indices,
-                                    path: path + [index], source: source)
+                                    path: location, source: source)
                 return children
             }])
         }
@@ -127,7 +149,9 @@ enum MaktabahSystemMenuContent {
         }
         if bounds.count > MaktabahSystemMenuPage.maximumItems {
             return MaktabahSystemMenuPage.groups(in: bounds).map { range in
-                UIMenu(title: MaktabahSystemMenuText.range(range), children: [deferred {
+                UIMenu(title: MaktabahSystemMenuText.range(range),
+                       identifier: .init(identity("toc.page", path: path + [range.lowerBound, range.upperBound])),
+                       children: [deferred {
                     toc(nodes, bounds: range, path: path, ancestors: ancestors, structure: structure, lease: lease)
                 }])
             }
@@ -143,11 +167,12 @@ enum MaktabahSystemMenuContent {
             if let locator = node.backendLocator { selected = lease.reader()?.currentLocator == locator }
             else { selected = lease.reader()?.currentContentId == node.id }
             let action = UIAction(title: node.children.isEmpty ? label : MaktabahSystemMenuText.string("Open section"),
+                                  identifier: .init(identity("toc.open", path: location)),
                                   state: selected ? .on : .off) { _ in
                 MaktabahSystemMenuActions.selectTOC(node, path: location, structure: structure, reader: lease)
             }
             if node.children.isEmpty { return action }
-            return UIMenu(title: label, children: [deferred {
+            return UIMenu(title: label, identifier: .init(identity("toc.node", path: location)), children: [deferred {
                 guard lease.node(at: location, expected: node, structure: structure) != nil else { return unavailable() }
                 return [UIMenu(options: .displayInline, children: [action])] +
                     toc(node.children, bounds: node.children.indices, path: location,
@@ -177,6 +202,7 @@ enum MaktabahSystemMenuContent {
             let title = tab.book.book.isEmpty ? MaktabahSystemMenuText.string("Untitled") : tab.book.book
             let stillPresent = manager.openTabs.filter { $0.id == tab.id && $0.book === tab.book && $0.viewModel === tab.viewModel }.count == 1
             return UIAction(title: title, image: UIImage(systemName: "book"),
+                            identifier: .init("org.otzaria.system.tab." + tab.id.uuidString),
                             attributes: stillPresent ? [] : .disabled,
                             state: manager.activeTabId == tab.id ? .on : .off) { _ in
                 MaktabahSystemMenuActions.selectTab(tab, source: source)
@@ -185,9 +211,13 @@ enum MaktabahSystemMenuContent {
     }
 
     private static func deferred(_ make: @escaping @MainActor () -> [UIMenuElement]) -> UIDeferredMenuElement {
-        UIDeferredMenuElement.uncached { completion in
+        let element = UIDeferredMenuElement.uncached { completion in
             Task { @MainActor in completion(make()) }
         }
+        #if DEBUG
+        nativeAcceptanceDeferredObserver?(element, NativeDeferredExpansion(resolve: make))
+        #endif
+        return element
     }
 }
 #endif

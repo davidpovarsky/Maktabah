@@ -72,7 +72,24 @@
         "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedHebrewChapterAndComplexTOC",
         "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedEnglishChapterAndComplexTOC",
         "SefariaTOCLocalizationPadAcceptanceTests/testRemoteHebrewLoadingFailureAndOriginalRetry",
-        "SefariaTOCLocalizationPadAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetry"
+        "SefariaTOCLocalizationPadAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetry",
+        "SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+        "SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+        "SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+        "SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs",
+        "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+        "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation"
       ],
       "required_oracle_cases": [
         "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle"
@@ -150,7 +167,10 @@
         "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedHebrewChapterAndComplexTOCOnPhone",
         "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedEnglishChapterAndComplexTOCOnPhone",
         "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteHebrewLoadingFailureAndOriginalRetryOnPhone",
-        "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetryOnPhone"
+        "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetryOnPhone",
+        "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
       ]
     },
     {
@@ -182,6 +202,40 @@
         ],
         "state": "PREPARED_NOT_RUN; needs Q-selected target registration and independently derived fixture category paths before execution"
       }
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+      "sha256": "63379acf72adecf204a351774bd56b20910167f7146c485f6b9c7f85ab0fc941",
+      "required_cases": [
+        "SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+        "SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+        "SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+        "SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs"
+      ],
+      "state": "REGISTERED_ACTUAL_UITEST_TARGET; current source and original provider inputs required; NOT_RUN"
+    },
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283",
+      "required_cases": [
+        "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+        "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+      ],
+      "state": "REGISTERED_ACTUAL_UITEST_TARGET; current source and original provider inputs required; NOT_RUN"
     }
   ],
   "profile_color_continuation_20261120": {
@@ -764,5 +818,39 @@
     "Release114Plus2": "NOT_RUN",
     "scope": "Only the9 new iPad methods are appended to original11inch and9 phone methods to originaliPhone; no duplicate13inch runs. Same exact18 IDs as Native116. Original96rows/2oracles and every prior metadata field preserved.",
     "knownCountSetupCorrection": "Coordinator assigned the two book3891-to-book1 public-reader setup calls to current NativeRouting owner; final source freeze must include the separate original newTab fix. No oracle or count change."
+  },
+  "system_menu_and_study_continuation_20261130": {
+    "base_source": "a44ea102046efdcf4169a46b037ff996f6ba17d0",
+    "native_status": "NOT_RUN",
+    "required_release_ui_cases": 134,
+    "separate_oracle_cases": 2,
+    "previous114_case_order_and_oracles_preserved": true,
+    "new_menu_cases": [
+      "SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+      "SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+      "SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+      "SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs"
+    ],
+    "new_study_cases": [
+      "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+      "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+      "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+      "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+      "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+      "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+      "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+      "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+      "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+      "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+      "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+      "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+    ],
+    "study_source_producer": "Scripts/CI/study-layout-source-oracle.py",
+    "hosted_tests_are_separate_from_ui_acceptance": true,
+    "production_v40_and_perf_prerequisites_remain_separate_required_gates": true
   }
 }
