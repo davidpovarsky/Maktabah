@@ -1,0 +1,136 @@
+{
+  "schema": "otzaria.independent-source-review/1",
+  "reviewer": "root/wave2_library",
+  "reviewed_at": "2026-11-30T02:45:20.328838+00:00",
+  "status": "CLEAR_GENUINE_LOCAL_LIVE_REUSE_WITH_INTACT_ORIGINAL_WORKSPACE",
+  "source_commit": "fe110713d0822994eb594a6e75b08a0e5349a059",
+  "question": "Can a later genuine local Darwin process reuse the same exact checkout and intact prepared original HQ app/UI-runner/SDK evidence under a fresh local UUID, without impersonating a GitHub run or requiring the original build job?",
+  "conclusion": "Yes. These reviewed boundaries impose exact source, artifact, dependency and SDK-provenance equality, but do not require the current Live process to have the original HQ build's job/run identity.",
+  "source_files": {
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 45206,
+      "sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 70942,
+      "sha256": "7b9bdd32b37ec78bf269f43d919bef58702a0af3c73d3618f948203e5ab206b4"
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 29164,
+      "sha256": "7ba85abf4f094e82be6e8f78114c00d2e2b22f64f31bc8d9a872b3c3f880a3e5"
+    },
+    "Scripts/CI/run-faithful-ipad-matrix.py": {
+      "bytes": 52598,
+      "sha256": "35691ad98247eacbeaf3eac2ebbe128e5d60529bf37c86cad79a52e5d3724bd1"
+    },
+    "Scripts/CI/mac-prepared-inputs.py": {
+      "bytes": 16112,
+      "sha256": "38f403c94b4289ec43e13bbb97d7ce9b288a353e710e4a406a50f05dcc08a6c9"
+    }
+  },
+  "source_references": [
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "function": "execution_identity",
+      "line": 58,
+      "finding": "Rejects simultaneous local UUID and GITHUB_RUN_ID; local route requires Darwin and a canonical UUID and records dedicated-mac/local-UUID/actual host, independently of producer identity."
+    },
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "function": "bind_original_build",
+      "line": 164,
+      "finding": "Same HEAD and build.checkout_sha is the direct route and prohibits importing a continuation proof. It does not compare original build run/job IDs to current execution. Different HEAD is a separate strict two-harness-file continuation, outside this same-checkout conclusion."
+    },
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "function": "source_context",
+      "line": 266,
+      "finding": "Requires exact EXPECTED_CHECKOUT_SHA, original successful HQ build receipt, current app/Vendor source, clean exact package checkouts, verified original prepared Hanlin, generated project/workspace hashes, committed execution closure, and all actual app/UI-runner code images. Records the unchanged build receipt digest."
+    },
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "function": "verify_qualified_sdk",
+      "line": 216,
+      "finding": "Revalidates the actual build's Debug Simulator route with after_ui=True before and after the Live journey; producer metadata is retained, not relabeled as local."
+    },
+    {
+      "path": "Scripts/CI/original_editor_sdk_routes.py",
+      "function": "load / admitted_route / verify",
+      "finding": "The same explicit ORIGINAL_EDITOR_HOSTED_ROUTES selector is needed to select the committed actual hosted routes. Generated route receipt, variant admission digest and SDK source must match. No consumer same-job equality is introduced."
+    },
+    {
+      "path": "Scripts/CI/hq-original-editor-distribution.py",
+      "function": "require_unchanged / verify_built_app",
+      "finding": "Rechecks admitted distributions, original producer provenance, exact embedding inventory, real signatures and retained runtime-absence evidence. This requires complete original SDK evidence and distribution directories."
+    },
+    {
+      "path": "Scripts/CI/original_editor_shared_runtime.py",
+      "function": "verify_app_ownership",
+      "line": 378,
+      "finding": "after_ui reuses the original native symbol proof only when original producer, exact selected13-product scope and every app/provider image hash match; no new job ID is required."
+    },
+    {
+      "path": "Scripts/CI/run-faithful-ipad-matrix.py",
+      "function": "main",
+      "line": 42,
+      "finding": "Original Live path invokes test-without-building against the prepared workspace/scheme and DerivedData. Explicit transferred XCTestRun path is reserved for the full Release handoff, which Live rejects."
+    },
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "function": "main / isolate_artifacts / restore_artifacts",
+      "finding": "Requires new private WORK and OUT directories, creates current local execution ownership, preserves prior build/artifacts by exact identity, and restores it afterward. Both source contexts must be equal and original strict actual xcresult/live witness/zero-skip predicates remain."
+    }
+  ],
+  "necessary_intact_inputs": [
+    "Same actual checkout path and exact Git HEAD used by build/hq-stage2/result.json, with EXPECTED_CHECKOUT_SHA set to that actual HEAD.",
+    "Original successful SIMULATOR_BUILD_FOR_REAL_UI_PASS receipt and unchanged generated project/workspace and source/pin receipts.",
+    "Prepared Pods, source/dependency checkouts, generated inputs and original workspace metadata required by the unchanged verify_actual_sources/prepare_original_hanlin and test-without-building route.",
+    "Actual Debug miniTest10 app, UI test runner/test bundle, original generated test-run/build metadata and DerivedData layout.",
+    "Actual admitted SDK distributions and full generated route/admission/embed/runtime/shared-owner evidence, plus the identical explicit committed hosted-route selector.",
+    "Final product source manifest already committed and validated when using --final-product-source.",
+    "Fresh owned build/hanlin-live-private and build/hanlin-live-evidence paths; existing attempts are retained rather than overwritten."
+  ],
+  "not_sufficient": [
+    "A product-only app/XCTestRun tar without prepared source/workspace/SDK proof closure.",
+    "A later checkout with arbitrary CI or product changes, even if someone asserts the app is equivalent.",
+    "A fabricated GITHUB_RUN_ID or rewritten local-mac producer identity.",
+    "A full Release manifest/XCTestRun handoff imported into the Live path."
+  ],
+  "invocation_shape_only": {
+    "argv": [
+      "python3",
+      "Scripts/CI/runtime27-hanlin-live.py",
+      "--api-key-stdin",
+      "--final-product-source"
+    ],
+    "environment_requirements": {
+      "OTZARIA_LOCAL_RUN_ID": "fresh canonical UUID of this actual Darwin execution",
+      "EXPECTED_CHECKOUT_SHA": "exact actual checkout SHA equal to original build.checkout_sha",
+      "ORIGINAL_EDITOR_HOSTED_ROUTES": "same committed qualified route set used by the actual original build",
+      "GITHUB_RUN_ID": "unset"
+    },
+    "credential_value_accessed": false,
+    "executed": false
+  },
+  "scope_limits": [
+    "This review establishes a supported source path; it does not establish that a final qualified app/SDK/workspace presently exists.",
+    "Actual native Live acceptance and provider conversation must still run once on that qualified workspace with original assertions; no acceptance is granted by this review.",
+    "The original raw build and private prior-attempt evidence must be retained. No build or result is relabeled."
+  ],
+  "actions": {
+    "source_mutations": 0,
+    "tests": 0,
+    "native_commands": 0,
+    "github_or_provider_calls": 0,
+    "credential_reads": 0,
+    "read_only_source_hash_authentication": true
+  }
+}

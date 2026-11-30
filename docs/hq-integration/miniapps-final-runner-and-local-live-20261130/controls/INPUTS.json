@@ -1,0 +1,32 @@
+{
+  "environment": {
+    "git": "git version 2.43.0",
+    "platform": "Linux-6.17.0-1020-oracle-aarch64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "files": {
+    ".github/workflows/otzaria-current-miniapps-native.yml": {
+      "bytes": 5213,
+      "sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/retain-current-miniapps-final-evidence.py": {
+      "bytes": 10055,
+      "sha256": "22429480ea6dd5e4ed094bc9572b2777819d5fce72a821e6521f3539254898c7"
+    },
+    "Scripts/CI/test-retain-current-miniapps-evidence.py": {
+      "bytes": 14671,
+      "sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1"
+    },
+    "Scripts/CI/test-retain-current-miniapps-final-evidence.py": {
+      "bytes": 16871,
+      "sha256": "c5eb0aa67c4efae2dbd197b240ba9e4506d64e2de44b8aa4a664db96e439040f"
+    }
+  },
+  "head": "9d7756dd18a57bece5edceba422c04eaf74cd887",
+  "native_execution": false,
+  "service": "EXPLICIT_API_DOUBLE_NO_NETWORK"
+}

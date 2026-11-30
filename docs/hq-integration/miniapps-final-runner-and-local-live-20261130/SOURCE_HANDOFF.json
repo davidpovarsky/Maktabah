@@ -1,0 +1,55 @@
+{
+  "at_utc": "2026-11-30T02:49:04.613966+00:00",
+  "base_commit": "9d7756dd18a57bece5edceba422c04eaf74cd887",
+  "controls": {
+    "boundary": "actual local Git/filesystem/Bash, explicit GitHub API double",
+    "failed": 0,
+    "passed": 10,
+    "path": "controls/RESULT.json",
+    "sha256": "af57bb861d3b98ae4dae856459ca2ae475b8b27a74b1117c9ed3cdbbc38c8261",
+    "skipped": 0
+  },
+  "credential_reads": false,
+  "final_source_bindings_written": false,
+  "independent_reviews": {
+    "LIVE_REUSE_SOURCE_REVIEW.json": "c3e121ee6f6f3658ed9de6118c8f2375afe2049a37c1325d396999a3f9386b87",
+    "MINIAPPS_ROUTE_SOURCE_REVIEW.json": "3b0c5aa856967fa9177bbac4067697dd474b3edce4c8620f3440339dc68d6159"
+  },
+  "live_source_changed": false,
+  "local_live_requires_intact_original_workspace": true,
+  "native_execution": false,
+  "original_tests_changed": false,
+  "provider_calls": false,
+  "raw_hanlin_live_private_retained_by_new_adapter": false,
+  "runner_registration": false,
+  "same_job_required_for_live": false,
+  "schema": "otzaria.miniapps-final-route-source-handoff/1",
+  "sdk_qualification": false,
+  "source_files": {
+    ".github/workflows/otzaria-current-miniapps-native.yml": {
+      "bytes": 5213,
+      "sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99"
+    },
+    "Scripts/CI/retain-current-miniapps-final-evidence.py": {
+      "bytes": 10055,
+      "sha256": "22429480ea6dd5e4ed094bc9572b2777819d5fce72a821e6521f3539254898c7"
+    },
+    "Scripts/CI/test-retain-current-miniapps-final-evidence.py": {
+      "bytes": 16871,
+      "sha256": "c5eb0aa67c4efae2dbd197b240ba9e4506d64e2de44b8aa4a664db96e439040f"
+    }
+  },
+  "status": "SOURCE_ROUTE_READY_PENDING_QUALIFIED_SDK_AND_FINAL_BINDINGS",
+  "unchanged_private_transport": {
+    "path": "Scripts/CI/retain-current-miniapps-evidence.py",
+    "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+  },
+  "unchanged_product_trees": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "workflow_dispatch": false
+}
