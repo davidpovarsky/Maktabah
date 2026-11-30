@@ -1,0 +1,225 @@
+{
+  "acceptance": {
+    "application_native_qualified": false,
+    "diagnostic_finalization_passed": false,
+    "release114_qualified": false,
+    "sdk_qualified": false,
+    "testflight_uploaded": false
+  },
+  "actual_original_attachment": {
+    "bytes": 39,
+    "hex": "50726f626520627574746f6e20427574746f6e0a4e6174697665207370656563682070726f6265",
+    "path": "evidence/voiceover.xcresult/Data/data.0~5npCaQmpw2xM7n4JXBu86XRe5K6OIpEr0R7cx3XXwkbAi3SWo6kLFj-jhn1Gr0coCq6boeJHDCNjnjhhXguUHg==",
+    "session_attachment_name": "Actual system utterances",
+    "sha256": "75d40b8c9c7550497be3b48f965de76fb1d782076b0d73d0db1c26234b81177a",
+    "utf8": "Probe button Button\nNative speech probe"
+  },
+  "additional_original_invocations": 0,
+  "analysis_source_sha256": "08bf011c3dbcdbb8b156064af412f6075e49df73d81ba41671c659d55847e82f",
+  "artifacts": {
+    "driver_result": {
+      "bytes": 32564,
+      "path": "evidence/RESULT.json",
+      "sha256": "7c3ff8d466a8918d721ad9357fd6688a8b8d3e90d793540f70c78da3542b29da"
+    },
+    "session_log": {
+      "bytes": 171779,
+      "path": "evidence/voiceover.xcresult/Staging/1_Test/Diagnostics/VoiceOverHostProbeUITests-1BFE61AC-CA09-4D53-9643-E1DA6857AEF7-Configuration-Test Scheme Action-Iteration-1/VoiceOverHostProbeUITests-DCFC09BA-899E-4859-9BD2-1AAC361846D6/Session-VoiceOverHostProbeUITests-2026-11-30_032535-Lq2q4L.log",
+      "sha256": "2ab9ac1dd0af21dbf56443c12dda5413b13e96eb59e08cf13c08b37bed31a11e"
+    },
+    "supervisor": {
+      "bytes": 1240,
+      "path": "SUPERVISOR_RESULT.json",
+      "sha256": "96d3bb1ea14d5c2d12b044ea28f941ed7f98e6089f5294bdc0b3db7ad1bb1773"
+    },
+    "xcodebuild_stderr": {
+      "bytes": 269,
+      "path": "evidence/xcodebuild-test.stderr.log",
+      "sha256": "d1c9e6bc898e1bd81b6b7beee7ca0b5a0d0099ad5e260f0bde75778399452515"
+    },
+    "xcodebuild_stdout": {
+      "bytes": 146219,
+      "path": "evidence/xcodebuild-test.stdout.log",
+      "sha256": "320efd4ca50130ce128787c05acee4cad00640a66b60bf0d36e291d41d32f0e6"
+    }
+  },
+  "assessment": [
+    "The unchanged original test body reported PASS and its actual attachment contains both genuine system utterances.",
+    "The owned-simulator live stream independently records both VoiceOver navigation transactions and original application speech output.",
+    "The later controller capacity-observation timeout interrupted result-bundle finalization; it is preserved as a diagnostic failure.",
+    "No new environmental repair, original-test modification, skip, fabricated xcresult metadata or second test invocation was performed.",
+    "This is direct evidence that the original VoiceOverAutomation speech assertions can succeed on the observed iOS27 simulator.",
+    "The cause of the earlier Code3 failure remains undetermined; its retained system log begins after that failure.",
+    "A successful app Release114 gate must still execute its own unchanged original app tests against the final qualified app."
+  ],
+  "controller_source": "d505ad1a747a802582bc907a5e7194acdbb1d67a",
+  "diagnostic": {
+    "cleanup": [
+      {
+        "operation": "shutdown",
+        "returncode": 0,
+        "udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+      },
+      {
+        "operation": "delete",
+        "returncode": 0,
+        "udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+      }
+    ],
+    "error": {
+      "message": "Command '['/usr/bin/du', '-sk', '/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4', '/Users/m1/caches/DerivedData/otzaria-voiceover-stream-1510600-20261130-attempt4', '/Users/m1/Library/Developer/CoreSimulator/Devices/D3DF1D7C-0FDC-4686-BAAA-961FBDB16871']' timed out after 20 seconds",
+      "type": "TimeoutExpired"
+    },
+    "original_receipts_unchanged": true,
+    "status": "DIAGNOSTIC_ABORTED_AFTER_TEST_START",
+    "supervisor_returncode": 1,
+    "xcodebuild_returncode": -15,
+    "xcresult_final_metadata_present": false,
+    "xcresulttool_summary_accepted": false
+  },
+  "live_capture": {
+    "bytes": 20362695,
+    "complete_original_speech_window_observed": true,
+    "end_marker_captured": false,
+    "events": [
+      {
+        "category": "all",
+        "line": 8803,
+        "message": "[0x103f109c0] '_XCT_voiceOverMoveForwardWithTimeout:completion:': Transaction created",
+        "processID": 64909,
+        "processImagePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/testmanagerd",
+        "subsystem": "com.apple.xpc.transaction",
+        "timestamp": "2026-11-30 03:26:11.242512+0100"
+      },
+      {
+        "category": "VOTCommon",
+        "line": 8863,
+        "message": "SEND req:[0x10a48e3e0] OutputRequest:\nAction: 'Probe button'\nAction: 'Button'",
+        "processID": 65223,
+        "processImagePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/VoiceOverTouch.app/vot",
+        "subsystem": "com.apple.Accessibility",
+        "timestamp": "2026-11-30 03:26:11.267468+0100"
+      },
+      {
+        "category": "all",
+        "line": 9099,
+        "message": "[0x103f109c0] '_XCT_voiceOverMoveForwardWithTimeout:completion:': Transaction released",
+        "processID": 64909,
+        "processImagePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/testmanagerd",
+        "subsystem": "com.apple.xpc.transaction",
+        "timestamp": "2026-11-30 03:26:11.756449+0100"
+      },
+      {
+        "category": "all",
+        "line": 9101,
+        "message": "[0x103f10980] '_XCT_voiceOverMoveBackwardWithTimeout:completion:': Transaction created",
+        "processID": 64909,
+        "processImagePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/testmanagerd",
+        "subsystem": "com.apple.xpc.transaction",
+        "timestamp": "2026-11-30 03:26:11.757184+0100"
+      },
+      {
+        "category": "VOTCommon",
+        "line": 9172,
+        "message": "SEND req:[0x10a48ebc0] OutputRequest:\nAction: 'Native speech probe'",
+        "processID": 65223,
+        "processImagePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/VoiceOverTouch.app/vot",
+        "subsystem": "com.apple.Accessibility",
+        "timestamp": "2026-11-30 03:26:11.764935+0100"
+      },
+      {
+        "category": "all",
+        "line": 9621,
+        "message": "[0x103f10980] '_XCT_voiceOverMoveBackwardWithTimeout:completion:': Transaction released",
+        "processID": 64909,
+        "processImagePath": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/testmanagerd",
+        "subsystem": "com.apple.xpc.transaction",
+        "timestamp": "2026-11-30 03:26:12.279095+0100"
+      }
+    ],
+    "first_record": "2026-11-30 03:24:14.412225+0100",
+    "last_record": "2026-11-30 03:27:31.852706+0100",
+    "owned_device": {
+      "name": "Otzaria Speech Stream 71c47b0f-dd09-4de0-be97-33caa8ce98c4",
+      "preexisting": false,
+      "udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+    },
+    "path": "evidence/simulator-unified.ndjson",
+    "pre_test_readiness": {
+      "attempt": 3,
+      "emission_finished_at": "2026-11-30T02:24:48.850116+00:00",
+      "label": "stream-ready-marker",
+      "marker": "OTZARIA_SPEECH_READY_0f6bff52d832466a87b9eace8ddd87d0",
+      "observed_at": "2026-11-30T02:24:53.435583+00:00",
+      "original_child_identity": {
+        "marker": "OTZARIA_SPEECH_READY_0f6bff52d832466a87b9eace8ddd87d0",
+        "pid": 64286,
+        "simulator_udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+      },
+      "record": {
+        "activityIdentifier": 0,
+        "backtrace": {
+          "frames": [
+            {
+              "imageOffset": 1952,
+              "imageUUID": "4E2D392A-3CD6-4552-AEB4-C3F0DEA65161"
+            }
+          ]
+        },
+        "bootUUID": "",
+        "category": "marker",
+        "eventMessage": "OTZARIA_SPEECH_READY_0f6bff52d832466a87b9eace8ddd87d0",
+        "eventType": "logEvent",
+        "formatString": "%{public}s",
+        "launchPersonaID": 4294967295,
+        "launchPersonaName": "",
+        "launchPersonaType": 0,
+        "machTimestamp": 11743295600508,
+        "messageType": "Default",
+        "parentActivityIdentifier": 0,
+        "personaID": 4294967295,
+        "personaName": "",
+        "personaType": 0,
+        "processID": 64286,
+        "processImagePath": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4/evidence/voiceover-stream-marker",
+        "processImageUUID": "4E2D392A-3CD6-4552-AEB4-C3F0DEA65161",
+        "senderImagePath": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4/evidence/voiceover-stream-marker",
+        "senderImageUUID": "4E2D392A-3CD6-4552-AEB4-C3F0DEA65161",
+        "senderProgramCounter": 1952,
+        "source": null,
+        "subsystem": "org.otzaria.diagnostics.voiceover-stream",
+        "threadID": 31433840,
+        "timestamp": "2026-11-30 03:24:48.608810+0100",
+        "timezoneName": "",
+        "traceID": 10170516242436,
+        "userID": 501
+      },
+      "started_at": "2026-11-30T02:24:45.441917+00:00",
+      "status": "OBSERVED_IN_OWNED_SIMULATOR_STREAM"
+    },
+    "sha256": "41438bbe27d012ec2bc3c0f979e73ced1f9a2a0d5375df9ead2cb5f2552a8cba",
+    "valid_json_records": 12546
+  },
+  "observed_at": "2026-11-30T02:35:06.242307+00:00",
+  "original_fixture_files": {
+    "Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054",
+    "Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+  },
+  "original_source": "151060023534e3ce81bd3e54566359ceb35c851c",
+  "original_test": {
+    "duration_seconds": 19.41710996627808,
+    "passed_at_utc": "2026-11-30T02:26:17.719Z",
+    "reported_failures": 0,
+    "reported_passed_tests": 1,
+    "result": "PASSED_REPORTED_BY_ORIGINAL_XCTEST",
+    "source": "original XCTest stdout and Session callback",
+    "started_at_utc": "2026-11-30T02:25:58.301Z"
+  },
+  "original_test_invocations": 1,
+  "schema": "otzaria.original-voiceover-observed-result/1",
+  "source_before_after_equal": true,
+  "status": "ORIGINAL_TEST_REPORTED_PASS_DIAGNOSTIC_FINALIZATION_ABORTED"
+}

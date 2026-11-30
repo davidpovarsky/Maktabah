@@ -1,0 +1,24 @@
+{
+  "schema": "otzaria.partial-xcresult-read-only-observation/1",
+  "operation": "xcresulttool get test-results summary",
+  "bundle": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4/evidence/voiceover.xcresult",
+  "source_receipt_sha256": "7c3ff8d466a8918d721ad9357fd6688a8b8d3e90d793540f70c78da3542b29da",
+  "command": [
+    "/usr/bin/xcrun",
+    "xcresulttool",
+    "get",
+    "test-results",
+    "summary",
+    "--path",
+    "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4/evidence/voiceover.xcresult",
+    "--format",
+    "json"
+  ],
+  "returncode": 64,
+  "stdout": "",
+  "stderr": "Error: Failed to create a new result bundle reader, underlying error: Info.plist at /Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4/evidence/voiceover.xcresult/Info.plist does not exist, the result bundle might be corrupted or the provided path is not a result bundle\nUsage: xcresulttool <subcommand>\n  See 'xcresulttool --help' for more information.\n",
+  "bundle_modified": false,
+  "metadata_fabricated": false,
+  "original_test_rerun": false,
+  "scope": "READ_ONLY_AFTER_CONTROLLER_ABORT"
+}
