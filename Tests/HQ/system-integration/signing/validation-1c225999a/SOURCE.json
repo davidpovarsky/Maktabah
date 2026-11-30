@@ -1,0 +1,56 @@
+{
+  "sourceCommit": "1c225999ad91e253ef6f67f61cc2ac9610ccfbb7",
+  "gitBlobBytes": true,
+  "files": [
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "sha256": "19fee761d4bd5cf69497057a69583f02ed6b130e34c075c8dcd306c2fede9651",
+      "gitBlob": "a0f857e9780fc6512e2cecc853a7de5204979df0"
+    },
+    {
+      "path": "Scripts/CI/app-store-connect-provisioning.py",
+      "sha256": "df9cf4d21d049b4f129d65913bd774c43d7d31a7d3dd29cb9d5fd40b8dda067f",
+      "gitBlob": "dbd3420c06813bd15b132c624ca18d779f9ff018"
+    },
+    {
+      "path": "Scripts/CI/system-extension-signing.py",
+      "sha256": "4a8517f6e8f5707095bc40343eea568900cb96083a0ca813993a3d9c1f068c14",
+      "gitBlob": "fe1b4596f629aff05e8a08106f61da637b3ab197"
+    },
+    {
+      "path": "Scripts/CI/system_signing_policy.py",
+      "sha256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5",
+      "gitBlob": "93ded2aafd9b82a87caf21749970fd384ca46a55"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/OWNERSHIP-AND-VALIDATION.md",
+      "sha256": "2353fd62472ebd26227442418fbde4721724e33e1b51f74128726dee13a5b8a0",
+      "gitBlob": "abbc7b578f3d062a21e59626dea94537109e251c"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/README.md",
+      "sha256": "3137aa08d9e6f425639989df3868812e3e85d75d17ebfb43f99acb1b4c852880",
+      "gitBlob": "1ec5fb5537fa5bb4345313306fc3b9e48f17d5e3"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/test_signing_policy.py",
+      "sha256": "630e541d4e63f4b0dccc92528821f543faf1aeb9f30f3199be1b75703eba6a9c",
+      "gitBlob": "dfd3370011fa778cb3e1ef2213d49e9209a660d8"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+      "sha256": "78db84830841b5248e6aa28eb46aee7cb727dbe8c021c6559652d15919792cf2",
+      "gitBlob": "41bf404099a4a8f059539e6ddfb6a19ae82ff9a8"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+      "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+      "gitBlob": "ceffc67b22878e9bab5bbd979b79795bba7a2f81"
+    },
+    {
+      "path": "Scripts/CI/verify-ios-signing-entitlements.py",
+      "sha256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a",
+      "gitBlob": "3fc8309aa5e37e3fbfa4ea691ec11d75aab7c5ad"
+    }
+  ]
+}

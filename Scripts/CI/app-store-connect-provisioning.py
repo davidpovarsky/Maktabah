@@ -131,6 +131,8 @@ def create_profile(
     certificate_serial: str,
     output: Path,
     metadata_output: Path,
+    *,
+    profile_name: str | None = None,
 ) -> None:
     certificate_query = urllib.parse.urlencode(
         {
@@ -170,7 +172,7 @@ def create_profile(
         )
         raise SystemExit(1)
 
-    profile_name = (
+    profile_name = profile_name or (
         f"ChavrusaText_App_Store_Automated_{os.environ.get('GITHUB_RUN_ID', int(time.time()))}_"
         f"{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
     )
