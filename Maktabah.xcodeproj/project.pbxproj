@@ -3125,6 +3125,66 @@
 			isa = PBXBuildFile;
 			fileRef = 2F36051C133C78F96FE6A247 /* OtzariaDatabaseStorage.swift */;
 		};
+		2361142AA86ABA9CC6810E79 /* ChavrusaTextLocalizationResolver.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 811BE6F0B978F078F66D8108 /* ChavrusaTextLocalizationResolver.swift */;
+		};
+		F9C6ECDD01965E8A815E1130 /* TalmudHebrewAddressFormatter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FA4A40E0262B89BBD07D12FB /* TalmudHebrewAddressFormatter.swift */;
+		};
+		C29B7E7623D5420FAA962524 /* ZSTDContextWrapper.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 340F5797CEAE6193F8D6F052 /* ZSTDContextWrapper.swift */;
+		};
+		DAC77EEBE9C87D5F10AC29B0 /* ZstdDecompressor.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0B13171088CA5C353CE59379 /* ZstdDecompressor.swift */;
+		};
+		9F92F42E38E80616004D0F65 /* ZstdShim.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 10CE34693FC7F73285DD500A /* ZstdShim.swift */;
+		};
+		85BC3C0E56BDAB00751B24AE /* TextStorage.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 626CA2643E5C84B53FDF8C5E /* TextStorage.swift */;
+		};
+		D4D1370A869BC015E3EBFD51 /* Rowi.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C3A83923CAD26D986E401236 /* Rowi.swift */;
+		};
+		2A1D19BED4114EEDED06925C /* TabaqaGroup.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */;
+		};
+		D82D84C0C21BD664F244A657 /* ChavrusaTextLocalizationResolver.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 811BE6F0B978F078F66D8108 /* ChavrusaTextLocalizationResolver.swift */;
+		};
+		E3CE9916330E15121224B490 /* TalmudHebrewAddressFormatter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FA4A40E0262B89BBD07D12FB /* TalmudHebrewAddressFormatter.swift */;
+		};
+		07BE96619B337DE278EF8210 /* ZSTDContextWrapper.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 340F5797CEAE6193F8D6F052 /* ZSTDContextWrapper.swift */;
+		};
+		399974932C06F3F5E40CBF30 /* ZstdDecompressor.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0B13171088CA5C353CE59379 /* ZstdDecompressor.swift */;
+		};
+		B1423BE98BB1BE121B87047B /* ZstdShim.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 10CE34693FC7F73285DD500A /* ZstdShim.swift */;
+		};
+		CDABF900DB82C4090CD9641A /* Rowi.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C3A83923CAD26D986E401236 /* Rowi.swift */;
+		};
+		3EED77226C44D4FDBB1C206F /* TabaqaGroup.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -5163,6 +5223,48 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		811BE6F0B978F078F66D8108 /* ChavrusaTextLocalizationResolver.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FA4A40E0262B89BBD07D12FB /* TalmudHebrewAddressFormatter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		340F5797CEAE6193F8D6F052 /* ZSTDContextWrapper.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Core/Database/ZSTDContextWrapper.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0B13171088CA5C353CE59379 /* ZstdDecompressor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Core/Database/ZstdDecompressor.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		10CE34693FC7F73285DD500A /* ZstdShim.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Core/Database/ZstdShim.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C3A83923CAD26D986E401236 /* Rowi.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Narrator/Models/Rowi.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Narrator/Models/TabaqaGroup.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -7212,6 +7314,13 @@
 				FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */,
 				2F36051C133C78F96FE6A247 /* OtzariaDatabaseStorage.swift */,
 				262200D275B93BE95DE11DCF /* ReaderDestinationResolver.swift */,
+				811BE6F0B978F078F66D8108 /* ChavrusaTextLocalizationResolver.swift */,
+				FA4A40E0262B89BBD07D12FB /* TalmudHebrewAddressFormatter.swift */,
+				340F5797CEAE6193F8D6F052 /* ZSTDContextWrapper.swift */,
+				0B13171088CA5C353CE59379 /* ZstdDecompressor.swift */,
+				10CE34693FC7F73285DD500A /* ZstdShim.swift */,
+				C3A83923CAD26D986E401236 /* Rowi.swift */,
+				8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -9254,6 +9363,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2361142AA86ABA9CC6810E79 /* ChavrusaTextLocalizationResolver.swift in Sources */,
+				F9C6ECDD01965E8A815E1130 /* TalmudHebrewAddressFormatter.swift in Sources */,
 				B6FD2F966F0D25352F0C8FF4 /* ReaderDestinationResolver.swift in Sources */,
 				595F491DC58392034DECC014 /* MaktabahBackgroundLibraryService.swift in Sources */,
 				723DEFA0A60B11E35E153D23 /* MaktabahBackgroundEntities.swift in Sources */,
@@ -9270,6 +9381,9 @@
 				96A9BAA377F08C2DFEDC9BA9 /* ArabicFont.swift in Sources */,
 				212397FC8556106B7B51AE25 /* UserDefaults.swift in Sources */,
 				731BDE59E6F46EE218CE18D0 /* SQLiteDatabase.swift in Sources */,
+				C29B7E7623D5420FAA962524 /* ZSTDContextWrapper.swift in Sources */,
+				DAC77EEBE9C87D5F10AC29B0 /* ZstdDecompressor.swift in Sources */,
+				9F92F42E38E80616004D0F65 /* ZstdShim.swift in Sources */,
 				2D1E319357D98BF243828B86 /* NotificationName.swift in Sources */,
 				968C72BF94B6DCE089410723 /* FtsQueryParser.swift in Sources */,
 				F729EE21ADD3E5A99374D39F /* SearchMode.swift in Sources */,
@@ -9279,6 +9393,7 @@
 				D6CD4B79417ACC2178AF7518 /* String+TextCleaning.swift in Sources */,
 				2C014F62D0123C56F932B7DC /* StringExt.swift in Sources */,
 				A8EC8A807AF509AC9146A0FE /* StringInterner.swift in Sources */,
+				85BC3C0E56BDAB00751B24AE /* TextStorage.swift in Sources */,
 				D9156CD2A689AA9104BCBA29 /* TextViewState.swift in Sources */,
 				55D4120B61532BDBB9DAF17F /* Color+Hex.swift in Sources */,
 				A6EC9A8D905D8A10E7FA55B3 /* NSAttributedString+Archiving.swift in Sources */,
@@ -9289,6 +9404,8 @@
 				E99D1316C86C7D9C8E393B83 /* BooksData.swift in Sources */,
 				00878949F498BC0FA4AB57C9 /* CategoryData.swift in Sources */,
 				7C212F87707222C7D88F3634 /* Muallif.swift in Sources */,
+				D4D1370A869BC015E3EBFD51 /* Rowi.swift in Sources */,
+				2A1D19BED4114EEDED06925C /* TabaqaGroup.swift in Sources */,
 				E59375922213F8B5ED6495A6 /* BookPageCache.swift in Sources */,
 				609D36DC1C22358EE5180052 /* BackgroundColor.swift in Sources */,
 				CF1CC8B6F3843936DF2222CD /* BookContent.swift in Sources */,
@@ -9404,6 +9521,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D82D84C0C21BD664F244A657 /* ChavrusaTextLocalizationResolver.swift in Sources */,
+				E3CE9916330E15121224B490 /* TalmudHebrewAddressFormatter.swift in Sources */,
 				4873CCF625B2990BB15EDB92 /* ReaderDestinationResolver.swift in Sources */,
 				CD7EAAABD9DE145ED2EA3167 /* ReaderSelectionRangeMapper.swift in Sources */,
 				FCC93900664AE2EB496D90C9 /* ReaderSearchContextCoordinator.swift in Sources */,
@@ -9429,6 +9548,9 @@
 				B94393892140FF6CBA9B6C11 /* ArabicFont.swift in Sources */,
 				5C0372A02DD2322A423E10B0 /* UserDefaults.swift in Sources */,
 				53E18D942FC6A070316E5C09 /* SQLiteDatabase.swift in Sources */,
+				07BE96619B337DE278EF8210 /* ZSTDContextWrapper.swift in Sources */,
+				399974932C06F3F5E40CBF30 /* ZstdDecompressor.swift in Sources */,
+				B1423BE98BB1BE121B87047B /* ZstdShim.swift in Sources */,
 				1411CEEAC1AD7B48947D189A /* NotificationName.swift in Sources */,
 				1EA82CD083656A95195ADEA1 /* FtsQueryParser.swift in Sources */,
 				AB8246DB18E7A195DEF21526 /* SearchMode.swift in Sources */,
@@ -9449,6 +9571,8 @@
 				856A0B2BDD0871CC2B10CD6F /* BooksData.swift in Sources */,
 				522F7F74F3108C30CB31D369 /* CategoryData.swift in Sources */,
 				1B6094089ABA04F2AB387D7A /* Muallif.swift in Sources */,
+				CDABF900DB82C4090CD9641A /* Rowi.swift in Sources */,
+				3EED77226C44D4FDBB1C206F /* TabaqaGroup.swift in Sources */,
 				BF87982A9778D5D8D39310C5 /* BookPageCache.swift in Sources */,
 				C820D3916CBFD76FE1163023 /* BackgroundColor.swift in Sources */,
 				CF766162A44D63C65DE78D8E /* BookContent.swift in Sources */,
