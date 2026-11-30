@@ -33,6 +33,7 @@ subprocess.run([*common, "-I", str(modules), "-emit-module", "-module-name", "Ma
 own = [
     "Source/Core/Database/SQLiteDatabase.swift", "Source/Core/CloudKit/SyncPendingStore.swift",
     "Source/LibraryBackend/LibraryBackendModels.swift", "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
     "Source/LibraryBackend/QualifiedLocatorStore.swift", "Source/Features/Annotations/Models/Annotation.swift",
     "Source/Features/Annotations/Models/AnnotationValueModels.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
