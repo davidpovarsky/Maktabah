@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "status": "SYNTHETIC_SOURCE_ADMISSION_CONTROLS_FAILED",
+  "tests": 0,
+  "failures": 0,
+  "errors": 1,
+  "skips": 0,
+  "candidate": {
+    "path": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/study-ui-prerequisites.py",
+    "bytes": 49535,
+    "sha256": "7922abf4c56a0729c5dbe6ede6e627ac3644082a2a4f9e75ee212a7bbeedc2a6"
+  },
+  "controlScriptSHA256": "6b28325d10402b36a9bb58c98324ee400acae0aeec45a11a17ccda08200befd4",
+  "producerSources": {},
+  "startedAtUnix": 1796011913.874264,
+  "finishedAtUnix": 1796011914.02009,
+  "nativeExecutions": 0,
+  "simulatorConnections": 0,
+  "productionDatabaseReads": 0,
+  "actualInstallations": 0,
+  "positiveCompleteAdmissionClaimed": false,
+  "scope": "Synthetic producer-shaped files, original file verifier and a temporary local git repository only. No UI/SDK/performance acceptance."
+}

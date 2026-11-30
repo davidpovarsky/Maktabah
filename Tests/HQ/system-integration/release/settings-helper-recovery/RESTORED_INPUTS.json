@@ -1,0 +1,279 @@
+{
+  "schema": "otzaria.original-production-source-recovery/1",
+  "status": "SIX_ORIGINAL_INPUTS_RECOVERED_BYTE_FOR_BYTE",
+  "native_ui_acceptance": false,
+  "testflight_uploaded": false,
+  "candidate_before_recovery": "402a1051171e2a01cd19f73f69876b578a9222ac",
+  "provenance": {
+    "sourceRoot": "/mnt/development/projects/worktrees/Maktabah-wave2-core-20261127",
+    "sourceSHA": "2c23de7138c002cfa4476c40303d4d6973b4b6d5",
+    "files": {
+      "Scripts/CI/study-ui-offline-window.py": {
+        "bytes": 78428,
+        "sha256": "7916b28178d19bad9ad10789510f0bb08cfd116e8c1e65f72c6a2f986fb627c2",
+        "gitBlob": "38227917796876b0cd2287d51cbb7f45f80ffe39"
+      },
+      "Scripts/CI/study-ui-offline-heartbeat.py": {
+        "bytes": 3946,
+        "sha256": "cf2b0ec31c9b21eb88a7ebb76a7658014ee44dfad53b2e35dc0b5c4203d574d9",
+        "gitBlob": "4ae92f896accfcfd802092c44374a3fecd3f8851"
+      },
+      "Scripts/CI/OfflineTransportProbe.swift": {
+        "bytes": 7932,
+        "sha256": "bd955e006469b6053f4d509a9cd3e2018cb80ecc8bcaa9e3e4fbc675d5f793c9",
+        "gitBlob": "8fbba59454bfe4a6fe70de057fb9ed3503cfabde"
+      },
+      "Scripts/CI/build-offline-transport-probe.py": {
+        "bytes": 5129,
+        "sha256": "2915b36a34d79a64c262ccb6e685ea59d2392c365f9a249baad53d9b95dd6667",
+        "gitBlob": "6fb4771a3f0edc8ca4452be5701a44877425528c"
+      },
+      "docs/hq-integration/wave2-20261127/library/settings-receipts/POST_UPDATE_RECEIPT.schema.json": {
+        "bytes": 13154,
+        "sha256": "7405ed55ebf521d8dcaf991003fbe80e0d5ac5ff1e293a0912d8628c7cecfec4",
+        "gitBlob": "2008acbb488b5e4c8da203bc450e158f32f3b8b6"
+      },
+      "Scripts/CI/study-ui-settings-receipts.py": {
+        "bytes": 42922,
+        "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+        "gitBlob": "bacf6ec7b57ebfb71348354471728e005d326b1e",
+        "trackedSnapshot": "docs/hq-integration/wave2-20261127/reader/prerequisites/control-inputs/Scripts/CI/study-ui-settings-receipts.py"
+      }
+    },
+    "archiveBytes": 27844,
+    "archiveSHA256": "8ffbb6b89c1ce35fb7f6b08e74224b92b370a7b23e73a972262b0aafeefcd8ef"
+  },
+  "original_inventory": {
+    "path": "docs/hq-integration/wave2-20261127/reader/study-phase-composition/oracle-integrated-checks/offline-zayit.stdout.json",
+    "sha256": "91a85b1070af55767b709faee66a17d87a49398ea69ca78005750e12c5aaa246"
+  },
+  "controller_source_closure": [
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "bytes": 196969,
+      "sha256": "054a6cdaf282164a0b1995e89b31619def32c026e1537a177895afc201fd86da",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Maktabah-iOSUITests/ProductionOtzariaAcceptanceTests.swift",
+      "bytes": 72871,
+      "sha256": "03f61db1bd4720f3e68fffbdec523b3b8d5a0493f5636ae144fad6626d97c377",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "bytes": 142688,
+      "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "bytes": 55496,
+      "sha256": "e7c993c6b9da1a05640b5791884c0202ad6b6377efa5c9e27bcfcf69da1ea5b7",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Maktabah-iOSUITests/MaktabahUITestBase.swift",
+      "bytes": 9357,
+      "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/prepare-managed-library-update-context.py",
+      "bytes": 6390,
+      "sha256": "3799cbfc76a167a5096fdff9ab6add6023520a5cda70e493a3a54959d29e419c",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/prepare-production-search-preview-oracle.py",
+      "bytes": 38536,
+      "sha256": "df18479cc17098cb15251d664fac5064d036170104aab09cfada0ea94e0bd940",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-settings-receipts.py",
+      "bytes": 42922,
+      "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+      "origin": "recovered_original"
+    },
+    {
+      "path": "Scripts/CI/study-ui-prerequisites.py",
+      "bytes": 49535,
+      "sha256": "7922abf4c56a0729c5dbe6ede6e627ac3644082a2a4f9e75ee212a7bbeedc2a6",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-search-log.py",
+      "bytes": 30960,
+      "sha256": "5f2be3e510e8bd67a8f77a845d2d1fd4d9da78ecc3b9c86c3fc10e887f921ecc",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-offline-execution.py",
+      "bytes": 62459,
+      "sha256": "8b811fc03208001f2cc988fce526f7373ae4cd340adb6594077fd18c26a17202",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-offline-exercises.py",
+      "bytes": 56645,
+      "sha256": "d0431a3a58b9e30cd3195744df8bd745c80ee5622261f650da09d603242ae45b",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-offline-oracle.py",
+      "bytes": 66214,
+      "sha256": "14cdb114a733c698d99b98c290619ec42a8c72beebbad5ab968d105e33e336ee",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-offline-window.py",
+      "bytes": 78428,
+      "sha256": "7916b28178d19bad9ad10789510f0bb08cfd116e8c1e65f72c6a2f986fb627c2",
+      "origin": "recovered_original"
+    },
+    {
+      "path": "Scripts/CI/study-ui-offline-heartbeat.py",
+      "bytes": 3946,
+      "sha256": "cf2b0ec31c9b21eb88a7ebb76a7658014ee44dfad53b2e35dc0b5c4203d574d9",
+      "origin": "recovered_original"
+    },
+    {
+      "path": "Scripts/CI/OfflineTransportProbe.swift",
+      "bytes": 7932,
+      "sha256": "bd955e006469b6053f4d509a9cd3e2018cb80ecc8bcaa9e3e4fbc675d5f793c9",
+      "origin": "recovered_original"
+    },
+    {
+      "path": "Scripts/CI/build-offline-transport-probe.py",
+      "bytes": 5129,
+      "sha256": "2915b36a34d79a64c262ccb6e685ea59d2392c365f9a249baad53d9b95dd6667",
+      "origin": "recovered_original"
+    },
+    {
+      "path": "Scripts/CI/study-ui-pending-sql.py",
+      "bytes": 119300,
+      "sha256": "a8df46b5445d330eecf0e1943b2e95fb7c5aaa7a975204f3c459e466c6303004",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-pending-execution.py",
+      "bytes": 19358,
+      "sha256": "92815771c88138601ba2feed379d7a665c5f00a14c6f27478e14c55319045340",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/study-ui-sqlite-wait.py",
+      "bytes": 58976,
+      "sha256": "4e2421361013659285c67459601bc705c2d89a2b7abe2313a0a4974b0b34dcee",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/runtime27_interruption.py",
+      "bytes": 7650,
+      "sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/runtime27-url-delivery.py",
+      "bytes": 6311,
+      "sha256": "16b506e585ef4a111cae9cc7cb767fc58e70a73fdfbb4598f80214ed298f5a80",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/reader-v40-perbook-mode-performance.py",
+      "bytes": 65732,
+      "sha256": "02aea7270400acfab92f2d474a7367f6412e349d909f9eec3da746e2bb247100",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/FullV40ObservationCatalog.swift",
+      "bytes": 31753,
+      "sha256": "e0ea195c23e0e0ce55069ee2d9fe43cd64afd2f4d1699d8be978f60fa21d369b",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "Scripts/CI/reader-continuous-pull-host.py",
+      "bytes": 33013,
+      "sha256": "e36664701bbb370133d889fb6c370648be240d47330c13edcda021918fac87ca",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/search/production-ui-contract.json",
+      "bytes": 2735,
+      "sha256": "557a8627a14f6c918251b5e53f32bf16e049421d574ed84f31b545bfa0c5cd6c",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/search/native-context/TEST_CONTRACT.md",
+      "bytes": 9024,
+      "sha256": "a39e5e93bf63b212725b9b903c543e6af527d253f35b608db38475dec3910978",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/search/native-context/sefaria-native-source-oracle.json",
+      "bytes": 87140,
+      "sha256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-v40/ORACLE.json",
+      "bytes": 73525,
+      "sha256": "53694dd13202791d02b223a03c88d9c550bd840749884fc576d15928aef4dff6",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/settings-receipts/POST_UPDATE_RECEIPT.schema.json",
+      "bytes": 13154,
+      "sha256": "7405ed55ebf521d8dcaf991003fbe80e0d5ac5ff1e293a0912d8628c7cecfec4",
+      "origin": "recovered_original"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/continuous-pull/TEST_CONTRACT.md",
+      "bytes": 5776,
+      "sha256": "1338243211da7c121cd4de84dd46a9e1e22e4c4dfb6519ca50ee78c57a915053",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/search/post-update-ui/TEST_CONTRACT.md",
+      "bytes": 12631,
+      "sha256": "31314411c5b5679dc36e9a2190229d1e5c275749bbb039398725df374614c1cd",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/sefaria-inspector-default-mode-oracle.json",
+      "bytes": 21902,
+      "sha256": "288876d0fcb903298bc0b4c9bcfe95047f4f520ea0ce9476fe008650baa3e224",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/psalms35-default-response.json",
+      "bytes": 29198,
+      "sha256": "c785026ced58b9af868ce50181463fd0bfafa7d96b7f9f3c1bb710aba5e0ae90",
+      "origin": "existing_tracked"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/psalms35-default-response-receipt.json",
+      "bytes": 1277,
+      "sha256": "a410f359a935622a73de478470e5710f1a2b44418f6c796adf2c112cb7b34f19",
+      "origin": "existing_tracked"
+    }
+  ],
+  "controls": {
+    "canonical_path_attempt": "results-canonical-temp/RESULT.json",
+    "executed_cases": 18,
+    "passing_cases": 16,
+    "remaining_historical_fixture_cases": 2,
+    "cause": "The preserved fixture predates the later mandatory v40-natural-inspector-final-gate.json. The current validator rejects that absent evidence; it was not relaxed.",
+    "first_attempt": "results/RESULT.json",
+    "first_attempt_cause": "macOS /var temporary alias rejected by the original canonical-path guard; canonical TMPDIR used in the subsequent actual run."
+  },
+  "remaining_gates": [
+    "actual hosted and visible native menu acceptance",
+    "StudyLayout 16 original three-provider UI acceptance",
+    "separate original production-v40 phases and original prerequisites",
+    "PERF01-03 original producer qualification",
+    "qualified original SDK",
+    "archive, signing and actual TestFlight upload"
+  ]
+}

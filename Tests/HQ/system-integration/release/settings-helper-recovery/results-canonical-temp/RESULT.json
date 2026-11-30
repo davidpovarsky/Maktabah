@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "SYNTHETIC_SOURCE_ADMISSION_CONTROLS_FAILED",
+  "tests": 18,
+  "failures": 1,
+  "errors": 5,
+  "skips": 0,
+  "candidate": {
+    "path": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/study-ui-prerequisites.py",
+    "bytes": 49535,
+    "sha256": "7922abf4c56a0729c5dbe6ede6e627ac3644082a2a4f9e75ee212a7bbeedc2a6"
+  },
+  "controlScriptSHA256": "6b28325d10402b36a9bb58c98324ee400acae0aeec45a11a17ccda08200befd4",
+  "producerSources": {
+    "Scripts/CI/production-study-v40-ui.py": {
+      "originalPath": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/production-study-v40-ui.py",
+      "bytes": 61274,
+      "sha256": "887196e04b721491e629afba55ed239533d78b1f5e3da7004e9c6cf21a5f3755"
+    },
+    "Scripts/CI/study-ui-settings-receipts.py": {
+      "originalPath": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/study-ui-settings-receipts.py",
+      "bytes": 42922,
+      "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef"
+    },
+    "Scripts/CI/reader-groups100-v40-focused-native.py": {
+      "originalPath": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/reader-groups100-v40-focused-native.py",
+      "bytes": 32422,
+      "sha256": "c6e3b0dc5b8aab6dfbfec3cf3621b58bc8bc91407f8184ac30372dcd421bd5e3"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.py": {
+      "originalPath": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/reader-full-v32-ui-observation.py",
+      "bytes": 84518,
+      "sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.py": {
+      "originalPath": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/Scripts/CI/reader-full-v40-ui-observation.py",
+      "bytes": 33328,
+      "sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317"
+    },
+    "tools/verify_xcresult_zero_skips.py": {
+      "originalPath": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/sources/tools/verify_xcresult_zero_skips.py",
+      "bytes": 10243,
+      "sha256": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6"
+    }
+  },
+  "startedAtUnix": 1796011927.50859,
+  "finishedAtUnix": 1796011955.3642151,
+  "nativeExecutions": 0,
+  "simulatorConnections": 0,
+  "productionDatabaseReads": 0,
+  "actualInstallations": 0,
+  "positiveCompleteAdmissionClaimed": false,
+  "scope": "Synthetic producer-shaped files, original file verifier and a temporary local git repository only. No UI/SDK/performance acceptance."
+}
