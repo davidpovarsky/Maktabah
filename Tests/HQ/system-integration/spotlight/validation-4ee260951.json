@@ -1,0 +1,92 @@
+{
+    "source_commit":  "4ee26095147519fba96e9f4883444bc1c6749693",
+    "upstream_commit":  "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "at":  "2026-11-30T00:55:13.791081+00:00",
+    "xcode":  "Xcode 27.0\nBuild version 27A266a",
+    "swift":  "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "checks":  {
+                   "acceptance":  {
+                                      "exit":  0,
+                                      "output":  "{\"count\":14,\"passed\":[\"deduplicate-work-preserve-paths-and-language\",\"identity-survives-locale-and-reader-position\",\"strict-identifiers-and-unicode\",\"category-full-path-identity\",\"backend-isolation\",\"incomplete-snapshots-cannot-authorize-removal\",\"preview-is-bounded-with-complete-index\",\"bounded-index-and-cold-readonly-preview-cache\",\"incremental-noop-and-metadata-refresh\",\"deletion-reconciles-and-preserves-other-sources\",\"system-purge-force-reindex\",\"system-reindex-survives-unavailable-source\",\"failed-batch-resume-is-idempotent\",\"concurrent-submissions-serialize-os-writes\"],\"scope\":\"Actual source models, projector, SQLite cache and reconciliation; recording OS sink. No system UI claim.\"}\n",
+                                      "command":  [
+                                                      "python3",
+                                                      "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Tests/HQ/system-integration/spotlight/run.py"
+                                                  ]
+                                  },
+                   "sdkAdapters":  {
+                                       "exit":  0,
+                                       "output":  "",
+                                       "command":  [
+                                                       "xcrun",
+                                                       "swiftc",
+                                                       "-typecheck",
+                                                       "-swift-version",
+                                                       "6",
+                                                       "-application-extension",
+                                                       "-sdk",
+                                                       "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+                                                       "-target",
+                                                       "arm64-apple-ios27.0-simulator",
+                                                       "-module-cache-path",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/sdk-cache",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/LibraryBackend/LibraryBackendModels.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/SDKIntegrationBoundary.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+                                                       "/Users/m1/builds/Maktabah-914ac2-system-spotlight-validation/Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift"
+                                                   ]
+                                   }
+               },
+    "source_sha256":  {
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift":  "d3a92a2fe04dade4056da88c9af4677fd88a74fb7f26da61cd2d8f34864d775e",
+                          "Tests/HQ/system-integration/spotlight/SpotlightProjectionAcceptance.swift":  "35b73598f367e7a17194e81bce8eb70e123e90564d2d15633c9ef6482e0aa4b8",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift":  "b453021ca2a772114f3ece9b99cb51aee63d29550578fc041b8a4dc299f5e6aa",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist":  "5a32ed809d425c2bbb216e6c8258f1a938f2be13d46ec749355ecf1a274695c2",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/README.md":  "d179b0df33a06bb6f69ac35d65ff916fca40133e8935139aadb2b6fc77470e0c",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift":  "83605f4fd6c8ead8cb5b1ac7d5b30260db38c991ed397f9e3ee260134a38236b",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift":  "d7a7cb57c4547d9b408eb9e2e857c126e84e91488dde9dbcab803ac4e0f33d74",
+                          "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift":  "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift":  "c259d73843caf0d1a8235fca63573b965506ab238acc36cc330efd8870e1f676",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift":  "f23bdbe3a4f434e0eab4b57a3f696cb800f3195b5987d785812ab0ea5db5826a",
+                          "Source/LibraryBackend/LibraryBackendModels.swift":  "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+                          "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift":  "698470391ac00b7918cba66ae65aa0bffca04d8cb7fe3250f99002450206cc61",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift":  "cc1b7cbe33c51c227fe5ac8bae85925e3130f6cb385bbaa24e94dcca563654c7",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift":  "b68e22ea8c1e040c172bf75ad9811a2348c0008cb45ab55b38ef335453f1a5bd",
+                          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift":  "6ab67e3370da26a49bbec73846eb0e5afd1c000479ba24795be6b1e98ea9d99a",
+                          "Tests/HQ/system-integration/spotlight/run.py":  "13a498a103132914e44a817c0cc651a83dfea60c7e241bcce75fe6d43bb4a63c"
+                      },
+    "source_git_blobs":  {
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift":  "c63adb6eb173d662f995d753ac641e223bc25f28",
+                             "Tests/HQ/system-integration/spotlight/SpotlightProjectionAcceptance.swift":  "33b84e7832ad9e5c546e77b5185b7577b6d1fa5f",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift":  "cf93a1ec84a35e1fb452392f5d60c7ab9819dc96",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist":  "d5033099b78c9f9d1484d4900718ae6bbb4b4667",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/README.md":  "caf576f1ac6d9a8cba48250b1abb2526a7e7b475",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift":  "b1de9717e10d7af108033a0d4395f3fca78d8420",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift":  "883aeb90bbff6f157d1f9e6558d666bf878d64d5",
+                             "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift":  "59173d54ed1be62eb25e6f1100771d8b10fb7547",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift":  "5da02b022ce0183377f48182341cdfb9e5cfacd3",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift":  "280afed1bc364c0326bec1bf8a2df79df43c966e",
+                             "Source/LibraryBackend/LibraryBackendModels.swift":  "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+                             "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift":  "a4cca769342ad972cfd73b98f4a869d5a7614d0b",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift":  "80d64432676255d2effcad6507a8ea6c56bfaa3d",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift":  "f960046a10d83c443f52410ba561d2adf82989d4",
+                             "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift":  "50e9a10f6031158f04e636f714b83a1038f2b191",
+                             "Tests/HQ/system-integration/spotlight/run.py":  "9b85a211940dcbd20f0713da8f0e41c85ba0c2f3"
+                         },
+    "sdk_boundary_sha256":  "7b4d055f91d7ca00c9f8b8b864f3bcb614a072f7474ae13e7554a3fde2bf4fa1",
+    "free_bytes_after":  9449377792,
+    "limitations":  [
+                        "Behavioral tests use actual project models, projector, SQLite and indexer with a recording OS sink.",
+                        "SDK adapter typecheck uses compile-only declarations for original renderer, source service, shared storage identifier and TextViewState.",
+                        "Integrated app/provider/renderer compilation and hosted Spotlight preview: NOT_RUN.",
+                        "No TestFlight or physical iPad claim."
+                    ]
+}
