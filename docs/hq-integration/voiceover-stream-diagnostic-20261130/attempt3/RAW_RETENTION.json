@@ -1,0 +1,269 @@
+{
+  "application_native_qualified": false,
+  "archive": "/home/ubuntu/otzaria-voiceover-stream-evidence-20261130/attempt3/RAW_PACKET.tar.gz",
+  "at": "2026-11-30T02:20:37.895191+00:00",
+  "bytes": 38181,
+  "file_count": 51,
+  "files": [
+    {
+      "bytes": 1606,
+      "path": "LAUNCH.json",
+      "sha256": "16a0b51e4e568765feae526171c3a43be74480f5d57f259a0f55d361cf98241f"
+    },
+    {
+      "bytes": 3390,
+      "path": "SOURCE_PACKET.json",
+      "sha256": "958789657bcac3969bc776f733491dde66c9e0a9eeb2d8cbfca886e436ffeb23"
+    },
+    {
+      "bytes": 996,
+      "path": "SUPERVISOR_RESULT.json",
+      "sha256": "058106b72c9432465ea868c8e066f763c6545630b7647bd14f16829456287b2d"
+    },
+    {
+      "bytes": 124,
+      "path": "SUPERVISOR_RUNNING.json",
+      "sha256": "993d40c82dc76dbcaa0db0b8d3d05f0c9a66ff7b57d2416293e87db89fa99dec"
+    },
+    {
+      "bytes": 26543,
+      "path": "controller-source/Scripts/CI/voiceover-stream-diagnostic.py",
+      "sha256": "51d3af88e5183b37d05db7e5a3fb044024be4a6d21235111dfdc18bb4f8da169"
+    },
+    {
+      "bytes": 1387,
+      "path": "controller-source/Scripts/CI/voiceover-stream-marker.c",
+      "sha256": "cc3176e7f368577c42223f45da50a6317018c02a3735b6f10c098e4f70e5d0ed"
+    },
+    {
+      "bytes": 1836,
+      "path": "controller-source/Scripts/CI/voiceover-stream.inputs.json",
+      "sha256": "bdb7c726761d9020aeed9502acb43ba0cdd7f904e1fa57a1aad343290126dd83"
+    },
+    {
+      "bytes": 1006,
+      "path": "controller-source/docs/hq-integration/voiceover-stream-diagnostic-20261130/BUDGET_OBSERVATIONS.json",
+      "sha256": "160d07a3992675ba997f9bf397729c6f5a22b2cf1fca3e24f684baac428a938f"
+    },
+    {
+      "bytes": 7364,
+      "path": "controller-source/docs/hq-integration/voiceover-stream-diagnostic-20261130/README.md",
+      "sha256": "2ab9a8e4b69cafece4b2ad3ddc02d16e493c2f52a429febfe412d724e73e7a42"
+    },
+    {
+      "bytes": 4113,
+      "path": "controller-source/docs/hq-integration/voiceover-stream-diagnostic-20261130/RETAINED_POSTMORTEM.json",
+      "sha256": "bf32433ee4cd3db0aa26ba0f961cbdf9d5a741badc74fd9da8e5d6e0003a3aaf"
+    },
+    {
+      "bytes": 20360,
+      "path": "evidence/RESULT.json",
+      "sha256": "3eb4817cdf4ea30f820b8a9c29b8365e6e5bcdc7983b8e0f8ed9bed3db8ba6e1"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/boot.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/boot.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/bootstatus.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6082,
+      "path": "evidence/bootstatus.stdout.log",
+      "sha256": "f5117c6d10e3172f3f4b7dd5606af76cf133ef281f7f9dfd40d3988d9b2e2473"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile-diagnostic-marker.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile-diagnostic-marker.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/create-owned-device.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 37,
+      "path": "evidence/create-owned-device.stdout.log",
+      "sha256": "173d2e4c46b5c398dabbf55045e30e3d94cea161ec48f62280b5bb463523a614"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/device-types.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64328,
+      "path": "evidence/device-types.stdout.log",
+      "sha256": "96d335258081671854ac94ea0afb6ae77b8b7efc5892942fc8856d1e6f31be0f"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/devices-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33803,
+      "path": "evidence/devices-before.stdout.log",
+      "sha256": "16da9578199dd78ba7f038270edb513f489a0b2ac10c5eb73c773c061e1ec4a3"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/host-os.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "path": "evidence/host-os.stdout.log",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-delete.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-delete.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-shutdown.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-shutdown.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/runtimes.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 45201,
+      "path": "evidence/runtimes.stdout.log",
+      "sha256": "3a129f04e397b5e03e8d739d0324ae76a9db8f95084cbd06d2f4f397e8722fb4"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/sdk-path.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 117,
+      "path": "evidence/sdk-path.stdout.log",
+      "sha256": "3ba87c09483737cf52e0f24936936ae207e4e5f433bc120069330c02d39a0cec"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/sdk.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "evidence/sdk.stdout.log",
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/simulator-log-platform.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 370,
+      "path": "evidence/simulator-log-platform.stdout.log",
+      "sha256": "1caa8f0f2eb41f8ce815bb75cc12fda1c3144cd58100a582a46d005c4e6b692b"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/simulator-unified.ndjson",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/simulator-unified.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "evidence/swift.stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "path": "evidence/swift.stdout.log",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 33992,
+      "path": "evidence/voiceover-stream-marker",
+      "sha256": "3d5ba852ddc41ddd20830c6d7ac8929fd2e5eb645164aeabd51e4ad4415bb60b"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/xcode.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "path": "evidence/xcode.stdout.log",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 295,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift",
+      "sha256": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054"
+    },
+    {
+      "bytes": 1293,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift",
+      "sha256": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f"
+    },
+    {
+      "bytes": 13548,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj",
+      "sha256": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e"
+    },
+    {
+      "bytes": 135,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4638,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme",
+      "sha256": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+    },
+    {
+      "bytes": 0,
+      "path": "supervisor-driver.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 107,
+      "path": "supervisor-driver.stdout.log",
+      "sha256": "f6bc886cae53138cd666eb6dbd099cfd7ce7ae731f73e5853753d13b4f5fd3bf"
+    }
+  ],
+  "fixture_invocations": 0,
+  "schema": "otzaria.voiceover-private-raw-readback/1",
+  "sdk_qualified": false,
+  "sha256": "0e425d68a813e38a5c278532fea8629b9216972f588ececb690d14fc25096d3c",
+  "status": "PASS_EXACT_PRIVATE_ARCHIVE_AND_ALL_MEMBERS"
+}

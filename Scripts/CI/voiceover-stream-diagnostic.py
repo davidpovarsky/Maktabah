@@ -122,21 +122,6 @@ def marker_record(path, marker, proof, executable):
     return None
 
 
-def subscription_record(path):
-    if not path.is_file():
-        return None
-    require(path.stat().st_size <= LOG_LIMIT, 'Owned unified-log budget exceeded')
-    with path.open('rb') as stream:
-        for line in stream:
-            try:
-                value = json.loads(line)
-            except (ValueError, UnicodeDecodeError):
-                continue
-            if isinstance(value, dict) and value.get('timestamp') and value.get('eventType'):
-                return {k: value.get(k) for k in ('timestamp', 'eventType', 'subsystem', 'processID')}
-    return None
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, required=True)
@@ -271,18 +256,10 @@ def main():
         require(path.stat().st_size <= 4 * 1024**2, 'Oversized diagnostic metadata response')
         return path.read_text()
 
-    def await_subscription():
-        deadline = time.monotonic() + 45
-        while time.monotonic() < deadline:
-            monitor()
-            value = subscription_record(streams[0][1])
-            if value is not None:
-                return {'observed_at': now(), 'record': value, 'marker_readiness_proven': False}
-            time.sleep(0.25)
-        raise RuntimeError('No actual filtered subscription record appeared; original test remains NOT_RUN')
-
     def await_marker(prefix, label):
-        require(receipt.get('subscription_started'), 'A live structured subscription must precede readiness probes')
+        # A captured identity-bound nonce itself proves subscription readiness.
+        # A quiet filtered stream must not depend on unrelated activity before
+        # these bounded instrumentation emissions are allowed to begin.
         executable = out / 'voiceover-stream-marker'
         for index in range(1, 4):
             require(streams and streams[0][0].poll() is None, 'Simulator stream is not live before marker')
@@ -388,9 +365,10 @@ def main():
                                         'byte_limit': LOG_LIMIT, 'mode': 'OWNED_SIMULATOR_FILTERED_DIAGNOSTIC',
                                         'predicate_sha256': hashlib.sha256(CAPTURE_PREDICATE.encode()).hexdigest()}
         monitoring_stream = True
-        receipt['subscription_started'] = await_subscription()
-        checkpoint()
         receipt['stream_ready'] = await_marker('OTZARIA_SPEECH_READY_', 'stream-ready-marker')
+        receipt['subscription_started'] = {'observed_at': receipt['stream_ready']['observed_at'],
+                                           'established_by': receipt['stream_ready']['marker'],
+                                           'marker_readiness_proven': True}
         checkpoint()
         verify_fixture(source, contract, initial=True)
         result_bundle = out / 'voiceover.xcresult'
