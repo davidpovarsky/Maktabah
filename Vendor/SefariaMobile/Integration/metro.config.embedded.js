@@ -1,7 +1,10 @@
 const path = require('path');
+const fs = require('fs');
 const upstreamDir = path.resolve(__dirname, '../Upstream');
 const integrationDir = __dirname;
 const repoRoot = path.resolve(__dirname, '../../..');
+// An admitted read-only dependency installation can live outside this checkout.
+const dependenciesDir = fs.realpathSync(path.resolve(upstreamDir, 'node_modules'));
 
 const { getDefaultConfig } = require(require.resolve('expo/metro-config', { paths: [upstreamDir] }));
 const { mergeConfig } = require(require.resolve('@react-native/metro-config', { paths: [upstreamDir] }));
@@ -23,6 +26,7 @@ const embeddedConfig = {
     upstreamDir,
     integrationDir,
     repoRoot,
+    dependenciesDir,
   ],
   transformer: {
     babelTransformerPath: path.resolve(integrationDir, 'Transformers/embedded-transformer.js'),
