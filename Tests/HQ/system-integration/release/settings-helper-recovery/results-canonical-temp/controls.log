@@ -1,0 +1,164 @@
+test_actual_file_verifier_rejects_skip_even_when_outer_phase_says_pass (__main__.AdmissionControls.test_actual_file_verifier_rejects_skip_even_when_outer_phase_says_pass) ... ok
+test_all_known_producer_shapes_reverify_but_no_offline_or_perf_bypass (__main__.AdmissionControls.test_all_known_producer_shapes_reverify_but_no_offline_or_perf_bypass) ... FAIL
+test_case_record_must_equal_immutable_result_including_directory (__main__.AdmissionControls.test_case_record_must_equal_immutable_result_including_directory) ... ok
+test_changed_file_duplicate_json_and_symlink_witness_rejected (__main__.AdmissionControls.test_changed_file_duplicate_json_and_symlink_witness_rejected) ... ok
+test_current_build_receipt_from_other_source_fails (__main__.AdmissionControls.test_current_build_receipt_from_other_source_fails) ... ok
+test_current_source_tree_and_checkout_mismatch_fail (__main__.AdmissionControls.test_current_source_tree_and_checkout_mismatch_fail) ... ok
+test_dirty_execution_input_fails_without_native_launch (__main__.AdmissionControls.test_dirty_execution_input_fails_without_native_launch) ... ok
+test_full_v40_requires_twenty_distinct_opens_and_ten_new_pid_restores (__main__.AdmissionControls.test_full_v40_requires_twenty_distinct_opens_and_ten_new_pid_restores) ... ok
+test_groups_cold_requires_new_pid_and_original_export_attachment (__main__.AdmissionControls.test_groups_cold_requires_new_pid_and_original_export_attachment) ... ok
+test_groups_hundred_cohort_and_real_nonce_ack_count_required (__main__.AdmissionControls.test_groups_hundred_cohort_and_real_nonce_ack_count_required) ... ok
+test_groups_metrics_cannot_change_retained_step_or_sequence (__main__.AdmissionControls.test_groups_metrics_cannot_change_retained_step_or_sequence) ... ok
+test_groups_original_export_other_device_rejected (__main__.AdmissionControls.test_groups_original_export_other_device_rejected) ... ok
+test_installed_runner_image_and_manifest_owner_rejected (__main__.AdmissionControls.test_installed_runner_image_and_manifest_owner_rejected) ... ok
+test_lowered_phase_map_cannot_waive_required_study (__main__.AdmissionControls.test_lowered_phase_map_cannot_waive_required_study) ... ok
+test_resource_epoch_requires_actual_pid_bound_samples (__main__.AdmissionControls.test_resource_epoch_requires_actual_pid_bound_samples) ... ok
+test_study_owner_runtime_case_set_build_and_postfailure_rejected (__main__.AdmissionControls.test_study_owner_runtime_case_set_build_and_postfailure_rejected) ... ok
+test_v32_at_least_counts_and_own_udid_remain_accepted (__main__.AdmissionControls.test_v32_at_least_counts_and_own_udid_remain_accepted) ... ok
+test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) ... 
+  test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='pending') ... ERROR
+  test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='wrong-count') ... ERROR
+  test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='different-native') ... ERROR
+  test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='different-scale') ... ERROR
+  test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='duplicate-observation') ... ERROR
+
+======================================================================
+ERROR: test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='pending')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 565, in test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness
+    f.reader("full-v40")
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 401, in reader
+    return evidence.reader_suite(record, evidence.read_witness(record), profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 448, in reader_suite
+    natural_record, natural = self.read_path(directory / "v40-natural-inspector-final-gate.json")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 126, in read_path
+    path = self.settings.canonical_path(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-settings-receipts.py", line 71, in canonical_path
+    require(path.is_absolute() and path == path.resolve(strict=exists), "Redirected/noncanonical path: " + str(path))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/build/artifacts/synthetic-admission/full-v40/v40-natural-inspector-final-gate.json'
+
+======================================================================
+ERROR: test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='wrong-count')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 565, in test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness
+    f.reader("full-v40")
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 401, in reader
+    return evidence.reader_suite(record, evidence.read_witness(record), profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 448, in reader_suite
+    natural_record, natural = self.read_path(directory / "v40-natural-inspector-final-gate.json")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 126, in read_path
+    path = self.settings.canonical_path(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-settings-receipts.py", line 71, in canonical_path
+    require(path.is_absolute() and path == path.resolve(strict=exists), "Redirected/noncanonical path: " + str(path))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/build/artifacts/synthetic-admission/full-v40/v40-natural-inspector-final-gate.json'
+
+======================================================================
+ERROR: test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='different-native')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 565, in test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness
+    f.reader("full-v40")
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 401, in reader
+    return evidence.reader_suite(record, evidence.read_witness(record), profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 448, in reader_suite
+    natural_record, natural = self.read_path(directory / "v40-natural-inspector-final-gate.json")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 126, in read_path
+    path = self.settings.canonical_path(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-settings-receipts.py", line 71, in canonical_path
+    require(path.is_absolute() and path == path.resolve(strict=exists), "Redirected/noncanonical path: " + str(path))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/build/artifacts/synthetic-admission/full-v40/v40-natural-inspector-final-gate.json'
+
+======================================================================
+ERROR: test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='different-scale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 565, in test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness
+    f.reader("full-v40")
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 401, in reader
+    return evidence.reader_suite(record, evidence.read_witness(record), profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 448, in reader_suite
+    natural_record, natural = self.read_path(directory / "v40-natural-inspector-final-gate.json")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 126, in read_path
+    path = self.settings.canonical_path(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-settings-receipts.py", line 71, in canonical_path
+    require(path.is_absolute() and path == path.resolve(strict=exists), "Redirected/noncanonical path: " + str(path))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/build/artifacts/synthetic-admission/full-v40/v40-natural-inspector-final-gate.json'
+
+======================================================================
+ERROR: test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness (__main__.AdmissionControls.test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness) (mutation='duplicate-observation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 565, in test_v40_exact_gate_cannot_relabel_at_least_or_foreign_witness
+    f.reader("full-v40")
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 401, in reader
+    return evidence.reader_suite(record, evidence.read_witness(record), profile)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 448, in reader_suite
+    natural_record, natural = self.read_path(directory / "v40-natural-inspector-final-gate.json")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-prerequisites.py", line 126, in read_path
+    path = self.settings.canonical_path(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/Scripts/CI/study-ui-settings-receipts.py", line 71, in canonical_path
+    require(path.is_absolute() and path == path.resolve(strict=exists), "Redirected/noncanonical path: " + str(path))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1240, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 424, in realpath
+  File "<frozen posixpath>", line 468, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/build/artifacts/synthetic-admission/full-v40/v40-natural-inspector-final-gate.json'
+
+======================================================================
+FAIL: test_all_known_producer_shapes_reverify_but_no_offline_or_perf_bypass (__main__.AdmissionControls.test_all_known_producer_shapes_reverify_but_no_offline_or_perf_bypass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 432, in test_all_known_producer_shapes_reverify_but_no_offline_or_perf_bypass
+    self.assertEqual(gate["status"], "VERIFIED_ORIGINAL_RECEIPTS", (key, gate))
+AssertionError: 'NOT_QUALIFIED' != 'VERIFIED_ORIGINAL_RECEIPTS'
+- NOT_QUALIFIED
++ VERIFIED_ORIGINAL_RECEIPTS
+ : ('full-v40', {'status': 'NOT_QUALIFIED', 'errorType': 'FileNotFoundError', 'error': "[Errno 2] No such file or directory: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-9dry24z8/repository/build/artifacts/synthetic-admission/full-v40/v40-natural-inspector-final-gate.json'"})
+
+----------------------------------------------------------------------
+Ran 18 tests in 27.855s
+
+FAILED (failures=1, errors=5)
