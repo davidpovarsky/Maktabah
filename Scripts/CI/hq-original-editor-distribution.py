@@ -924,6 +924,10 @@ def prepare(root, admission_path, report, out, logged, *, variant=None, apply_pr
     admitted["shared_package_policy"] = policy
     distribution = root / admitted["distribution_root"]
     if shared:
+        preparation = runpy.run_path(str(owned_path(root, "Scripts/CI/prepare_hanlin_source_composition.py")))
+        historical = preparation["prepare"](root, admitted["shared_runtime"], report["hanlin_sdk_source"])
+        if historical is not None:
+            write(evidence / "hanlin-historical-object-preparation.json", historical)
         source_proof = shared["verify_host_sources"](root, admitted, report)
         admitted["shared_host_sources"] = source_proof
         composition = shared["project_clang_context"](root, distribution, admitted["clang_import_context"])
