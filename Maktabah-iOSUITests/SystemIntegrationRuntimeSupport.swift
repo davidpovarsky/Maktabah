@@ -119,7 +119,7 @@ struct SystemIntegrationHostCase: Decodable {
 class SystemIntegrationRuntimeBase: MaktabahUITestBase {
     @MainActor var safari: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.mobilesafari") }
     @MainActor var springboard: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.springboard") }
-    let namespace = "system-surfaces-" + UUID().uuidString
+    let namespace = UUID().uuidString
     private(set) var runtimeInput: SystemIntegrationRuntimeInput?
 
     @MainActor
