@@ -1,0 +1,224 @@
+{
+  "environmentCorrection": {
+    "defaultSystemAttributePatchBytes": 861,
+    "defaultSystemAttributePatchSHA256": "0cb2b993414cd654dc271fd002f44f87bf4f72af90f5c41ac11bf109721c0316",
+    "diagnostic": "Mac system diff=objc attributes added 75 bytes of hunk context. The original producer GIT_ATTR_NOSYSTEM=1 restores exact historical patch bytes without changing code.",
+    "expectedAndCorrectedObjCPatchBytes": 786,
+    "expectedAndCorrectedObjCPatchSHA256": "0349452b29bccfa20f35cbe9f0873eafbf6b3055d41952032050acd226229206",
+    "priorSemanticRunStatus": "INVALID_ORIGINAL_ENVIRONMENT_INTERRUPTED_NOT_ACCEPTED",
+    "sourceOrPredicateChanged": false
+  },
+  "files": [
+    {
+      "bytes": 641,
+      "path": "corrected-environment.json",
+      "sha256": "934ae01528d0c3c39230f6292be14ea502ec870e0d0031daf7f1bd76a536838c"
+    },
+    {
+      "bytes": 2176,
+      "path": "corrected-runs.json",
+      "sha256": "948a2971967ac77a954070dd2f15240131def7ace685a4b8bd3e4c936d393581"
+    },
+    {
+      "bytes": 2730,
+      "path": "hanlin.RESULT.json",
+      "sha256": "a3e2a691d0befab0df81e1e64a133a268963fcb49449a7258ca828b9d6a149b2"
+    },
+    {
+      "bytes": 4551,
+      "path": "hanlin.log",
+      "sha256": "8edd127851bcb83b776e1a11fd7fd0acaab11a0e64e16e15f9ff6a10ad67f981"
+    },
+    {
+      "bytes": 797,
+      "path": "initial-runs.json",
+      "sha256": "920d90b82bdca05cc54f0501e7dc894765ccb40699a0cfe9aaa3143420c0c4a0"
+    },
+    {
+      "bytes": 8553,
+      "path": "initial-semantic-partial.log",
+      "sha256": "f60013aa137154fc5cd0a54d510a73694e54c2562ba9b8b9c808036cd9e40a9b"
+    },
+    {
+      "bytes": 344,
+      "path": "initial-semantic-positive-failure.json",
+      "sha256": "65d3f99042331df7e29cbd8e1b10af9a156feecf683129fe85c116937817ad50"
+    },
+    {
+      "bytes": 2962,
+      "path": "initial-semantic-positive-failure.log",
+      "sha256": "d51e6fae88bc99dc38ddf126140661cb4819b5bff2df5fba0b43fb8bd8bf80cb"
+    },
+    {
+      "bytes": 551,
+      "path": "original-git-attribute-environment-proof.json",
+      "sha256": "f019aeefbf4e5c61d9be65be4331cab76939f52bc443bd8dee0c9f04b23cd740"
+    },
+    {
+      "bytes": 28064,
+      "path": "original-semantic-fixture.json",
+      "sha256": "724950ccee505efa393cfb104b7bf7336eef4f00b30e7d31dad10ee553bb8ae7"
+    },
+    {
+      "bytes": 174112,
+      "path": "semantic.RESULT.json",
+      "sha256": "7fc388f62e77aa448684579e6d4966f53715a12a408b478dd30f20fc931fa25a"
+    },
+    {
+      "bytes": 5751,
+      "path": "semantic.log",
+      "sha256": "5424d57d5c278b861c27607a869f6374c7459e5f517cc89d20b650eb275666c8"
+    },
+    {
+      "bytes": 52757,
+      "path": "source/Scripts/CI/final_integration_source.py",
+      "sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55"
+    },
+    {
+      "bytes": 76884,
+      "path": "source/Scripts/CI/reviewed-system-vendor.inputs.json",
+      "sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
+    },
+    {
+      "bytes": 16416,
+      "path": "source/Scripts/CI/reviewed_system_vendor.py",
+      "sha256": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00"
+    },
+    {
+      "bytes": 12129,
+      "path": "source/Scripts/CI/test-reviewed-hanlin-consumer.py",
+      "sha256": "a5015a54340a48806dd0f0431e56b94bbb9fa88914451d3c2c582f6afc30eb0e"
+    },
+    {
+      "bytes": 28858,
+      "path": "source/Scripts/CI/test-reviewed-semantic-vendor-source.py",
+      "sha256": "ae102fb832feb732eadc0c2cc80fbc9d5889897d6e963be7e4a69623cfa85b89"
+    },
+    {
+      "bytes": 25046,
+      "path": "source/Scripts/CI/test-reviewed-vendor-source.py",
+      "sha256": "6a86e849af4a28360025008e3c819843aa13b5a767c1b155c391025b07745eee"
+    },
+    {
+      "bytes": 124594,
+      "path": "vendor.RESULT.json",
+      "sha256": "25637b8e0586f5641d52ba8221c2af8b71337a80e9b98b6f0b6b26cd04c0fcf9"
+    },
+    {
+      "bytes": 4203,
+      "path": "vendor.log",
+      "sha256": "4d1768e4a3c80cfe33fddb316989cdbd5c713cc83dfbbbe7e1699cdf008a93db"
+    }
+  ],
+  "historicalControlsPassed": 104,
+  "intakeSourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+  "limits": [
+    "Real Git/source validators only; no app SDK, Metro or native runtime executed by these suites.",
+    "The original prior product is explicit in the Hanlin suite, not relabelled as the current R2 source."
+  ],
+  "metroExecuted": false,
+  "nativeQualified": false,
+  "nativeRuntimeExecuted": false,
+  "newR2ControlsPreviouslyPassed": 16,
+  "previousR2EvidenceCommit": "28477325349d11dc965467ed215006e6a507b0d2",
+  "schemaVersion": 1,
+  "sourceInputs": {
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 52757,
+      "sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55"
+    },
+    "Scripts/CI/reviewed-system-vendor.inputs.json": {
+      "bytes": 76884,
+      "sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
+    },
+    "Scripts/CI/reviewed_system_vendor.py": {
+      "bytes": 16416,
+      "sha256": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00"
+    },
+    "Scripts/CI/test-reviewed-hanlin-consumer.py": {
+      "bytes": 12129,
+      "sha256": "a5015a54340a48806dd0f0431e56b94bbb9fa88914451d3c2c582f6afc30eb0e"
+    },
+    "Scripts/CI/test-reviewed-semantic-vendor-source.py": {
+      "bytes": 28858,
+      "sha256": "ae102fb832feb732eadc0c2cc80fbc9d5889897d6e963be7e4a69623cfa85b89"
+    },
+    "Scripts/CI/test-reviewed-vendor-source.py": {
+      "bytes": 25046,
+      "sha256": "6a86e849af4a28360025008e3c819843aa13b5a767c1b155c391025b07745eee"
+    }
+  },
+  "status": "PASS_104_HISTORICAL_SOURCE_CONTROLS",
+  "suites": [
+    {
+      "GIT_ATTR_NOSYSTEM": "not set in original invocation; this suite passed with its original source patch bytes",
+      "errors": 0,
+      "failures": 0,
+      "log": {
+        "bytes": 4203,
+        "originalPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c/test-reviewed-vendor-source.py.log",
+        "path": "vendor.log",
+        "sha256": "4d1768e4a3c80cfe33fddb316989cdbd5c713cc83dfbbbe7e1699cdf008a93db"
+      },
+      "nativeQualified": false,
+      "result": {
+        "bytes": 124594,
+        "originalPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c/test-reviewed-vendor-source/RESULT.json",
+        "path": "vendor.RESULT.json",
+        "sha256": "25637b8e0586f5641d52ba8221c2af8b71337a80e9b98b6f0b6b26cd04c0fcf9"
+      },
+      "scope": "ACTUAL_SOURCE_VALIDATORS_AND_REAL_GIT_ONLY",
+      "skips": 0,
+      "sourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+      "suite": "vendor",
+      "tests": 39
+    },
+    {
+      "GIT_ATTR_NOSYSTEM": "1",
+      "errors": 0,
+      "failures": 0,
+      "log": {
+        "bytes": 5751,
+        "originalPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c-original-env/test-reviewed-semantic-vendor-source.py.log",
+        "path": "semantic.log",
+        "sha256": "5424d57d5c278b861c27607a869f6374c7459e5f517cc89d20b650eb275666c8"
+      },
+      "nativeQualified": false,
+      "result": {
+        "bytes": 174112,
+        "originalPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c-original-env/test-reviewed-semantic-vendor-source/RESULT.json",
+        "path": "semantic.RESULT.json",
+        "sha256": "7fc388f62e77aa448684579e6d4966f53715a12a408b478dd30f20fc931fa25a"
+      },
+      "scope": "ACTUAL_SOURCE_VALIDATORS_AND_REAL_GIT_ONLY",
+      "skips": 0,
+      "sourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+      "suite": "semantic",
+      "tests": 50
+    },
+    {
+      "GIT_ATTR_NOSYSTEM": "1",
+      "errors": 0,
+      "failures": 0,
+      "log": {
+        "bytes": 4551,
+        "originalPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c-original-env/test-reviewed-hanlin-consumer.py.log",
+        "path": "hanlin.log",
+        "sha256": "8edd127851bcb83b776e1a11fd7fd0acaab11a0e64e16e15f9ff6a10ad67f981"
+      },
+      "nativeQualified": false,
+      "result": {
+        "bytes": 2730,
+        "originalPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/vendor-gate-controls-9b62fad8c-original-env/test-reviewed-hanlin-consumer/RESULT.json",
+        "path": "hanlin.RESULT.json",
+        "sha256": "a3e2a691d0befab0df81e1e64a133a268963fcb49449a7258ca828b9d6a149b2"
+      },
+      "scope": "REAL_GIT_SOURCE_CONTROLS_ONLY",
+      "skips": 0,
+      "sourceSHA": "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca",
+      "suite": "hanlin",
+      "tests": 15
+    }
+  ],
+  "totalActualSourceControlsPassed": 120
+}
