@@ -9,6 +9,12 @@
 
 import Foundation
 
+#if MAKTABAH_EXTENSION
+#if !canImport(React) || !canImport(Expo) || !canImport(React_RCTAppDelegate) || !canImport(ReactAppDependencyProvider)
+#error("System extension hosts must link the original React, Expo and ReactAppDependencyProvider products.")
+#endif
+#endif
+
 #if canImport(UIKit)
 import UIKit
 #endif
