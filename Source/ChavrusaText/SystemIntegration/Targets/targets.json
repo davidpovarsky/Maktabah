@@ -354,5 +354,11 @@
         "Source/Features/Annotations/Models/Annotation.xcstrings"
       ]
     }
-  ]
+  ],
+  "existingTargetSources": {
+    "Maktabah-iOSUITests": [
+      "Source/LibraryBackend/LibraryBackendModels.swift",
+      "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+    ]
+  }
 }
