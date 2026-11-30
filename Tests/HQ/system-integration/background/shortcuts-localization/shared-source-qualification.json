@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "qualification": "original-project resource retirement and exact extracted localization source",
+  "sourceBase": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+  "upstreamHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "nativeTestsExecuted": 0,
+  "mainAppMetadataBuild": "NOT_RUN",
+  "actualExtensionMetadata": {
+    "sourceCommit": "6ace315b2d33a640e322146fdf275aefb80d0470",
+    "sha256": "bf510f21aee52bbcb48056f7e301557e661a2855084f36700676543b7438e77e",
+    "formatStrings": [
+      "Find ${query} in ${library}",
+      "Get contents of ${book}",
+      "Get text of ${passage}",
+      "Get sources related to ${passage}",
+      "Get books from ${library}",
+      "Find ${reference} in ${library}",
+      "Search ${library} for ${text}"
+    ]
+  },
+  "originalNavigationEntriesPreserved": 10,
+  "backgroundPhraseEntries": 7,
+  "summaryLanguages": [
+    "en",
+    "he",
+    "ar",
+    "id"
+  ],
+  "phaseProjectControls": [
+    {
+      "phase": "R1",
+      "sourceCommit": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "projectBeforeSHA256": "a3065d4bcbd857eedc8880c5b5b43466a43212304779f1fa961fcc283ad8a548",
+      "projectAfterSHA256": "a3065d4bcbd857eedc8880c5b5b43466a43212304779f1fa961fcc283ad8a548",
+      "resourceCatalogsBefore": 1,
+      "resourceCatalogsAfter": 1,
+      "changedObjects": [],
+      "originalResourcePreserved": true,
+      "idempotent": true
+    },
+    {
+      "phase": "R2",
+      "sourceCommit": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+      "projectBeforeSHA256": "04751d20240af0afe171cbf9ef9ef47c8c8a2a1170c8d8345743a483408d7baa",
+      "projectAfterSHA256": "d54388fbc18c1cad31e9660e3f6de5ce22d8717efdbc8caa5e019f12064ed81c",
+      "resourceCatalogsBefore": 2,
+      "resourceCatalogsAfter": 1,
+      "changedObjects": [
+        "65E7C58245DF7E32F7040CB9",
+        "678B56D3FB70AB67CE45DAD4",
+        "9F91FCAA9FB3D9D4DA1C685F",
+        "F305774A2FA46222005732C6"
+      ],
+      "originalResourcePreserved": true,
+      "idempotent": true
+    },
+    {
+      "phase": "R3",
+      "sourceCommit": "596443798b2a54539bf5c9ee55948a78cd8d3403",
+      "projectBeforeSHA256": "c453d09387bea36093a0360b86fefcb5819c1b500f8e81e2f50b69b482086a25",
+      "projectAfterSHA256": "8d29895c60d225ffff9016be4a600763ce07627efada3586130c063ce28e513b",
+      "resourceCatalogsBefore": 2,
+      "resourceCatalogsAfter": 1,
+      "changedObjects": [
+        "65E7C58245DF7E32F7040CB9",
+        "678B56D3FB70AB67CE45DAD4",
+        "9F91FCAA9FB3D9D4DA1C685F",
+        "F305774A2FA46222005732C6"
+      ],
+      "originalResourcePreserved": true,
+      "idempotent": true
+    },
+    {
+      "phase": "R4",
+      "sourceCommit": "290c8a86d97025ccc4504c5e8b92875ea505f569",
+      "projectBeforeSHA256": "12b966abb1eda6cac528bb291621aae5d55dcf98eacf1e0c9449a4cd8fe42971",
+      "projectAfterSHA256": "9c20af8e5fa275b46395bc3c1eaf9712b62a1162f23307d702c3a7aa31855644",
+      "resourceCatalogsBefore": 2,
+      "resourceCatalogsAfter": 1,
+      "changedObjects": [
+        "65E7C58245DF7E32F7040CB9",
+        "678B56D3FB70AB67CE45DAD4",
+        "9F91FCAA9FB3D9D4DA1C685F",
+        "F305774A2FA46222005732C6"
+      ],
+      "originalResourcePreserved": true,
+      "idempotent": true
+    },
+    {
+      "phase": "R5",
+      "sourceCommit": "e56bad52f1d3d8a56f31d69606aa3d447ce0c459",
+      "projectBeforeSHA256": "c874a1007fde868bbadd07a78f951c4806a2d0d6318e5e707ee70a4b6166413a",
+      "projectAfterSHA256": "14defc8f155f070dface0d9e2272f7b91bd5eef6e6125392d2cd955a614bdd54",
+      "resourceCatalogsBefore": 2,
+      "resourceCatalogsAfter": 1,
+      "changedObjects": [
+        "65E7C58245DF7E32F7040CB9",
+        "678B56D3FB70AB67CE45DAD4",
+        "9F91FCAA9FB3D9D4DA1C685F",
+        "F305774A2FA46222005732C6"
+      ],
+      "originalResourcePreserved": true,
+      "idempotent": true
+    }
+  ],
+  "ownershipRefusals": [
+    {
+      "control": "other_owner",
+      "rejected": true,
+      "reason": "Retired resource still has another owner: Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+    },
+    {
+      "control": "path_drift",
+      "rejected": true,
+      "reason": "Retired resource ownership changed: Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+    },
+    {
+      "control": "dangling",
+      "rejected": true,
+      "reason": "Incomplete retired resource: Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+    }
+  ],
+  "sourceSHA256": {
+    "Maktabah.xcodeproj/project.pbxproj": "d54388fbc18c1cad31e9660e3f6de5ce22d8717efdbc8caa5e019f12064ed81c",
+    "Scripts/CI/system-integration-targets.py": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+    "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings": "32942fccbfac5dcbb3798508f5d54f88318ea869b16b6f280168a077ac337f9c",
+    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings": "80edf25a2187bfe9a6e230805cab769c8ec45666d57cb26674eb67e1943be051",
+    "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift": "ad0232295d53c619558f6544a1ab5a7c5cc87f33392fafa0d32afc3c958bc2e7",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "12cac88b8cbe8da94eb4acc52536c4f6fa78527b44dbb1ca46eda13ed54432c8"
+  },
+  "sourceCommit": "b67bff3be02688a4556132b43b6dffce6055450f",
+  "frozenSourceMatchesQualifiedBytes": true,
+  "projectGenerator": {
+    "command": [
+      "python",
+      "Scripts/CI/system-integration-targets.py",
+      "--root",
+      "."
+    ],
+    "durationSeconds": 38.21,
+    "exitCode": 0,
+    "targets": [
+      "MaktabahSystemIntents"
+    ],
+    "engineSourceCount": 150,
+    "nativeBuild": "NOT_RUN_BY_PROJECT_GENERATOR"
+  },
+  "independentReview": {
+    "agent": "release_plan_audit",
+    "scope": "retire_resource and retiredAppResources loop",
+    "result": "no concrete defect found",
+    "nativeTestsExecuted": 0
+  }
+}

@@ -50,8 +50,7 @@
     "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift"
   ],
   "appResources": [
-    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
-    "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
   ],
   "inheritMembership": [
     {
@@ -390,5 +389,8 @@
       "Source/LibraryBackend/LibraryBackendModels.swift",
       "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
     ]
-  }
+  },
+  "retiredAppResources": [
+    "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+  ]
 }

@@ -1627,10 +1627,7 @@
 			isa = PBXBuildFile;
 			fileRef = F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */;
 		};
-		678B56D3FB70AB67CE45DAD4 /* AppShortcuts.xcstrings in Resources */ = {
-			isa = PBXBuildFile;
-			fileRef = 65E7C58245DF7E32F7040CB9 /* AppShortcuts.xcstrings */;
-		};
+
 		8650F4896EFD67A2AB7C1DE2 /* AnnotationValueModels.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
@@ -6093,12 +6090,7 @@
 			path = "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings";
 			sourceTree = SOURCE_ROOT;
 		};
-		65E7C58245DF7E32F7040CB9 /* AppShortcuts.xcstrings */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = text.json.xcstrings;
-			path = "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings";
-			sourceTree = SOURCE_ROOT;
-		};
+
 		1D181E66ACE2440378405681 /* MaktabahSystemIntents.appex */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.extensionkit-extension;
@@ -9318,7 +9310,6 @@
 				EE13F566B5783ABD938095B5 /* SefariaEmbeddedSharedStorage.swift */,
 				13DBEC7223ED5A84B5ADD5A2 /* MaktabahAppTheme.swift */,
 				F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */,
-				65E7C58245DF7E32F7040CB9 /* AppShortcuts.xcstrings */,
 				27CEA163B60EE5AE993483F7 /* MaktabahIntentsExtension.swift */,
 				F39B8E7D03CB5116971611CD /* AppMode.swift */,
 				CBD33EFF00FEC64872A26D61 /* AppConfig.swift */,
@@ -10028,7 +10019,6 @@
 				F3A775592FB2288E00C82F7B /* GoogleService-Info.plist in Resources */,
 				C5530CCD299EC8D9DA2434D7 /* SystemMenus.xcstrings in Resources */,
 				3A476DF49199D9E61AB10361 /* SystemIntegration.xcstrings in Resources */,
-				678B56D3FB70AB67CE45DAD4 /* AppShortcuts.xcstrings in Resources */,
 			);
 		};
 		81351E17F8BFC73A4578F286 /* Resources */ = {
