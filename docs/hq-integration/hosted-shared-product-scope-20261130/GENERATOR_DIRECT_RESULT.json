@@ -1,0 +1,19 @@
+{
+  "after_fixture_sha256": "8ba88633289375d0a0a87de82e8055c3804dbdef91e5ac4635dc731039712692",
+  "before_fixture_sha256": "1768681dd3a1f708b7c8bb5213845371d0a9df888ac708eaba7b253806440b96",
+  "duration_seconds": 0.669,
+  "exact_fixture_inverse": true,
+  "native_commands": 0,
+  "network_operations": 0,
+  "preserved_33_control_receipt_sha256": "84720bbff23b2484d8725122ad810ca2d1ab8dc1521d245bfacf18017724a0b5",
+  "returncode": 0,
+  "schema": "otzaria.generator-fixture-direct-launch-control/1",
+  "scope": "STANDALONE_ORIGINAL_GENERATOR_ASSERTIONS_AFTER_IMPORT_PATH_ONLY_FIX_NO_NATIVE_CREDIT",
+  "sdk_or_native_acceptance": false,
+  "status": "PASS",
+  "stderr_sha256": "2a0592e936fdc225359fbe38079fb0b326d5a6e7111d7e5c6bb1ae142eb7afb8",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests": 10,
+  "unchanged_generator_sha256": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e",
+  "unchanged_runtime_sha256": "7ba85abf4f094e82be6e8f78114c00d2e2b22f64f31bc8d9a872b3c3f880a3e5"
+}
