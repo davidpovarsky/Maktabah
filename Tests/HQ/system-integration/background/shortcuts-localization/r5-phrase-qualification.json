@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "qualification": "R5-only original-catalog write phrase placeholder correction",
+  "sourceCommit": "74578efdd37e6dafea2c43a5d52583b6b34f7a5a",
+  "sharedSourceCommit": "b67bff3be02688a4556132b43b6dffce6055450f",
+  "activeProviderSourceCommit": "e56bad52f1d3d8a56f31d69606aa3d447ce0c459",
+  "activeProviderSHA256": "c0c831041441bda32f50e1a0f20a96e013f43fc53cf0b36f0c6bb829c2b3ae60",
+  "activeProviderEntries": 10,
+  "catalogSHA256": "608a88a8ebbd43575ce650d37e583a3279a4618de99f8059fb31a5c1b56d13f6",
+  "priorCatalogEntriesPreserved": 17,
+  "correctedWritePhraseKeys": [
+    "Add a note in ${applicationName}",
+    "Set a passage favorite in ${applicationName}",
+    "Set a book favorite in ${applicationName}"
+  ],
+  "languages": [
+    "en",
+    "he",
+    "ar",
+    "id"
+  ],
+  "localizedValuesChangedOnlyByPlaceholderReplacement": true,
+  "nativeTestsExecuted": 0,
+  "mainAppMetadataBuild": "NOT_RUN"
+}
