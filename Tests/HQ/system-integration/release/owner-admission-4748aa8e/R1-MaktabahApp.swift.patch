@@ -1,0 +1,50 @@
+diff --git a/Source/UI/iOS/MaktabahApp.swift b/Source/UI/iOS/MaktabahApp.swift
+index 3c5fc8c64b9a715adfdc5d03af203e2706fee5d3..e31beffea5b2f693eada17c631c3223c70fccef7 100644
+--- a/Source/UI/iOS/MaktabahApp.swift
++++ b/Source/UI/iOS/MaktabahApp.swift
+@@ -173,6 +173,21 @@ enum ExpoKVCSupport {
+ #if canImport(Expo)
+ @MainActor
+ class AppDelegate: MaktabahAppDelegateBase {
++    override func buildMenu(with builder: any UIMenuBuilder) {
++        super.buildMenu(with: builder)
++        MaktabahSystemMenus.buildMenu(with: builder)
++    }
++
++    @available(iOS 26.0, *)
++    override func provider(for element: UIDeferredMenuElement) -> UIDeferredMenuElement.Provider? {
++        MaktabahSystemMenus.provider(for: element) ?? super.provider(for: element)
++    }
++
++    override func validate(_ command: UICommand) {
++        super.validate(command)
++        MaktabahSystemMenus.validate(command)
++    }
++
+     override init() {
+         super.init()
+         MaktabahApp.sharedAppDelegate = self
+@@ -288,7 +303,22 @@ class AppDelegate: MaktabahAppDelegateBase {
+ }
+ #else
+ @MainActor
+-class AppDelegate: NSObject, UIApplicationDelegate {
++class AppDelegate: UIResponder, UIApplicationDelegate {
++    override func buildMenu(with builder: any UIMenuBuilder) {
++        super.buildMenu(with: builder)
++        MaktabahSystemMenus.buildMenu(with: builder)
++    }
++
++    @available(iOS 26.0, *)
++    override func provider(for element: UIDeferredMenuElement) -> UIDeferredMenuElement.Provider? {
++        MaktabahSystemMenus.provider(for: element) ?? super.provider(for: element)
++    }
++
++    override func validate(_ command: UICommand) {
++        super.validate(command)
++        MaktabahSystemMenus.validate(command)
++    }
++
+     override init() {
+         super.init()
+         MaktabahApp.sharedAppDelegate = self
