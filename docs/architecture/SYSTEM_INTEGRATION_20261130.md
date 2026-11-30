@@ -75,3 +75,11 @@ Root is the only writer to the integration worktree and shared PBX/hooks/entitle
 ## Current verified limits
 
 At plan creation no stage in this wave is released. Baseline full app/archive acceptance is pending. Existing SDK producer 46322771839 completed with failure and skipped Release; its final console status is FAIL_PACKET_RETENTION. Root is inspecting retained diagnostic evidence and preserving the other release owner's work. This is not a new-feature compile result.
+
+## R3 original row reuse: exact pre-edit ownership
+
+- Source/Features/Search/iOS/SearchResultsListView.swift exists in original upstream merge base a0ed0df9. The unchanged native SearchResultRow presentation is moved into a separate file so extension targets can compile it without the main app's routing/search screen. Its only dependency seam is an optional injected snippet resolver; the main app passes its existing SearchHitResolver cache/async implementation. Already resolved extension hits come from the same original headless engine service.
+- Source/Features/Search/iOS/SearchResultRow.swift is an extraction of that upstream-owned view, not a redesigned or copied alternate row. Its Arabic fonts retain the exact original ArabicFont face and 16/18 point sizes.
+- Source/Otzaria/Search/OtzariaTextSearchView.swift receives only the same original resolver argument at its existing row call.
+- An alternative duplicate compact result row was rejected. Verification must compare the extracted body and exercise the main app's lazy snippet path as well as resolved rows in the extension.
+- Root's R3 implementation uses isolated branch codex/system-share-20261130, leaving R1/R2 release integration free of later feature commits.
