@@ -1,3 +1,5 @@
+require_relative 'Scripts/CI/system-extension-pods'
+
 ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 
 upstream_dir = File.expand_path('Vendor/SefariaMobile/Upstream', __dir__)
@@ -48,6 +50,7 @@ target 'Maktabah-iOS' do
     rescue => e
       Pod::UI.warn e
     end
+    verify_maktabah_system_extension_pods!(installer)
   end
 
   cli_config_command = [
@@ -64,6 +67,8 @@ target 'Maktabah-iOS' do
     :production => production,
     :app_path => upstream_dir
   )
+
+  maktabah_system_extension_targets
 
   target 'Maktabah-iOSNativeTests' do
     inherit! :search_paths

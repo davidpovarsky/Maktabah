@@ -10,11 +10,11 @@ enum MaktabahUserDataStorageError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notPrepared: String(localized: "Open the app once to prepare shared notes and favorites.")
-        case .busy: String(localized: "Notes are currently in use. Close the editor and try again.")
-        case .conflict: String(localized: "Existing notes were preserved in both locations. Choose the data folder in the app.")
-        case .invalidState: String(localized: "The shared notes location could not be verified. Open the app and try again.")
-        case .wrongLocation: String(localized: "The notes folder changed. Open the editor again before saving.")
+        case .notPrepared: String(localized: "Open the app once to prepare shared notes and favorites.", table: "SystemIntegration")
+        case .busy: String(localized: "Notes are currently in use. Close the editor and try again.", table: "SystemIntegration")
+        case .conflict: String(localized: "Existing notes were preserved in both locations. Choose the data folder in the app.", table: "SystemIntegration")
+        case .invalidState: String(localized: "The shared notes location could not be verified. Open the app and try again.", table: "SystemIntegration")
+        case .wrongLocation: String(localized: "The notes folder changed. Open the editor again before saving.", table: "SystemIntegration")
         }
     }
 }

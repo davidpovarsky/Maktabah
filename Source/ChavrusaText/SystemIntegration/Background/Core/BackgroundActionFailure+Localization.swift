@@ -29,3 +29,24 @@ extension BackgroundActionFailure: LocalizedError {
         return NSLocalizedString(key, tableName: "SystemIntegration", bundle: .main, value: key, comment: "")
     }
 }
+
+extension BackgroundSharedStorageError: LocalizedError {
+    public var errorDescription: String? {
+        let key: String
+        switch self {
+        case .ownerPreparationRequired:
+            key = "Open the app once to finish preparing shared library access."
+        case .conflictingDirectories:
+            key = "The library files exist in two locations. Open the app to choose the original data."
+        case .unsafePath:
+            key = "The library folder could not be verified. Open the app and try again."
+        case .differentVolume:
+            key = "The library could not be moved to shared storage. Its original files were preserved."
+        case .invalidRecord:
+            key = "The shared library state could not be read. Open the app and try again."
+        case .operationFailed:
+            key = "Shared library preparation did not finish. Open the app and try again."
+        }
+        return NSLocalizedString(key, tableName: "SystemIntegration", bundle: .main, value: key, comment: "")
+    }
+}

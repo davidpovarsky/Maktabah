@@ -176,6 +176,9 @@ final class MaktabahBackgroundLibraryService {
 
     private func preparedSession(for backend: BackendID, search: Bool = false) async throws -> Session {
         try Task.checkCancellation()
+        #if MAKTABAH_EXTENSION
+        try MaktabahUserDataEnvironment.activateOriginalSharedState(mayMigrate: false)
+        #endif
         switch backend {
         case .otzaria:
             let task = Task.detached(priority: .utility) {

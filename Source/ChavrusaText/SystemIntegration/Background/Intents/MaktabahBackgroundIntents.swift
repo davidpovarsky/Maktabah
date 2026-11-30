@@ -6,7 +6,7 @@ import MaktabahBackgroundCore
 
 struct FindMaktabahBooksIntent: AppIntent {
     static let title = LocalizedStringResource("Find Books", table: "SystemIntegration")
-    static let description = IntentDescription("Find books in a selected library and return them without opening the app.")
+    static let description = IntentDescription(LocalizedStringResource("Find books in a selected library and return them without opening the app.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Library", table: "SystemIntegration"), default: .otzaria) var library: MaktabahLibrarySource
@@ -21,7 +21,7 @@ struct FindMaktabahBooksIntent: AppIntent {
 
 struct ListMaktabahBooksIntent: AppIntent {
     static let title = LocalizedStringResource("Get Library Books", table: "SystemIntegration")
-    static let description = IntentDescription("Return a page of books from the original library catalog.")
+    static let description = IntentDescription(LocalizedStringResource("Return a page of books from the original library catalog.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Library", table: "SystemIntegration"), default: .otzaria) var library: MaktabahLibrarySource
@@ -39,7 +39,7 @@ struct ListMaktabahBooksIntent: AppIntent {
 
 struct ResolveMaktabahReferenceIntent: AppIntent {
     static let title = LocalizedStringResource("Find a Passage", table: "SystemIntegration")
-    static let description = IntentDescription("Resolve a reference using the selected library's original reference resolver.")
+    static let description = IntentDescription(LocalizedStringResource("Resolve a reference using the selected library's original reference resolver.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Library", table: "SystemIntegration"), default: .otzaria) var library: MaktabahLibrarySource
@@ -54,7 +54,7 @@ struct ResolveMaktabahReferenceIntent: AppIntent {
 
 struct GetMaktabahPassageTextIntent: AppIntent {
     static let title = LocalizedStringResource("Get Passage Text", table: "SystemIntegration")
-    static let description = IntentDescription("Return the original source text of a passage without opening a reader.")
+    static let description = IntentDescription(LocalizedStringResource("Return the original source text of a passage without opening a reader.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Passage", table: "SystemIntegration")) var passage: MaktabahBackgroundLocationEntity
@@ -65,15 +65,15 @@ struct GetMaktabahPassageTextIntent: AppIntent {
         let section = try await MaktabahBackgroundLibraryService.shared.sourceText(at: passage.reference, maximumSegments: maximumSegments)
         let text = section.segments.map { $0.sourceText.readerPlainText }.joined(separator: "\n\n")
         let dialog: IntentDialog = section.truncated
-            ? "Returned the requested excerpt. More text is available in this section."
-            : "Returned the passage text."
+            ? IntentDialog(LocalizedStringResource("Returned the requested excerpt. More text is available in this section.", table: "SystemIntegration"))
+            : IntentDialog(LocalizedStringResource("Returned the passage text.", table: "SystemIntegration"))
         return .result(value: text, dialog: dialog)
     }
 }
 
 struct GetMaktabahContentsIntent: AppIntent {
     static let title = LocalizedStringResource("Get Book Contents", table: "SystemIntegration")
-    static let description = IntentDescription("Return chapter and passage references from a book's original table of contents.")
+    static let description = IntentDescription(LocalizedStringResource("Return chapter and passage references from a book's original table of contents.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Book", table: "SystemIntegration")) var book: MaktabahBackgroundBookEntity
@@ -83,14 +83,14 @@ struct GetMaktabahContentsIntent: AppIntent {
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
         let page = try await MaktabahBackgroundLibraryService.shared.tableOfContents(for: book.reference, limit: limit)
         let values = try page.values.map { try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.title) }
-        let dialog: IntentDialog = page.truncated ? "Returned the first entries. More contents are available." : "Returned the book contents."
+        let dialog: IntentDialog = page.truncated ? IntentDialog(LocalizedStringResource("Returned the first entries. More contents are available.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("Returned the book contents.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)
     }
 }
 
 struct SearchMaktabahLibraryIntent: AppIntent {
     static let title = LocalizedStringResource("Search Library Text", table: "SystemIntegration")
-    static let description = IntentDescription("Search the selected library's original engine and return passages and excerpts in the background.")
+    static let description = IntentDescription(LocalizedStringResource("Search the selected library's original engine and return passages and excerpts in the background.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Library", table: "SystemIntegration"), default: .otzaria) var library: MaktabahLibrarySource
@@ -109,14 +109,14 @@ struct SearchMaktabahLibraryIntent: AppIntent {
                                       searchMode: mode.source, wordDistance: wordDistance, limit: limit)
         let page = try await MaktabahBackgroundLibraryService.shared.search(query)
         let values = try page.hits.map { try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.title, excerpt: $0.snippet) }
-        let dialog: IntentDialog = page.nextOffset == nil ? "Returned the search results." : "Returned the first results. More matches are available."
+        let dialog: IntentDialog = page.nextOffset == nil ? IntentDialog(LocalizedStringResource("Returned the search results.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("Returned the first results. More matches are available.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)
     }
 }
 
 struct GetMaktabahRelatedSourcesIntent: AppIntent {
     static let title = LocalizedStringResource("Get Related Sources", table: "SystemIntegration")
-    static let description = IntentDescription("Return related passages and commentaries from the original library relationship provider.")
+    static let description = IntentDescription(LocalizedStringResource("Return related passages and commentaries from the original library relationship provider.", table: "SystemIntegration"))
     static let supportedModes: IntentModes = .background
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Passage", table: "SystemIntegration")) var passage: MaktabahBackgroundLocationEntity
@@ -129,7 +129,7 @@ struct GetMaktabahRelatedSourcesIntent: AppIntent {
             try MaktabahBackgroundLocationEntity(reference: $0.locator, title: $0.displayRef,
                                                    excerpt: $0.category + " · " + $0.relationshipType)
         }
-        let dialog: IntentDialog = page.truncated ? "Returned the first related sources. More are available." : "Returned the related sources."
+        let dialog: IntentDialog = page.truncated ? IntentDialog(LocalizedStringResource("Returned the first related sources. More are available.", table: "SystemIntegration")) : IntentDialog(LocalizedStringResource("Returned the related sources.", table: "SystemIntegration"))
         return .result(value: values, dialog: dialog)
     }
 }

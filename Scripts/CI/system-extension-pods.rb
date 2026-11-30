@@ -1,0 +1,43 @@
+# Downstream target composition. The original app continues to own the shared
+# React/Expo dependency declaration; system hosts inherit the complete closure.
+require 'json'
+
+def maktabah_system_extension_manifest
+  path = File.join(__dir__, '../../Source/ChavrusaText/SystemIntegration/Targets/targets.json')
+  JSON.parse(File.read(path))
+end
+
+def maktabah_system_extension_targets
+  maktabah_system_extension_manifest.fetch('targets').each do |definition|
+    target definition.fetch('name') do
+      inherit! :complete
+    end
+  end
+end
+
+def verify_maktabah_system_extension_pods!(installer)
+  required = %w[Expo ExpoModulesCore React-Core React-RCTAppDelegate ReactAppDependencyProvider hermes-engine]
+  maktabah_system_extension_manifest.fetch('targets').each do |definition|
+    name = definition.fetch('name')
+    aggregate = installer.aggregate_targets.find { |item| item.target_definition.name == name }
+    raise "Missing original engine Pods aggregate for #{name}" unless aggregate
+    raise "Incomplete dependency inheritance for #{name}" unless aggregate.target_definition.inheritance == :complete
+    actual = aggregate.pod_targets.map { |pod| pod.root_spec.name }.uniq
+    missing = required - actual
+    raise "Missing original engine products for #{name}: #{missing.join(', ')}" unless missing.empty?
+    native = aggregate.user_project.native_targets.find { |item| item.name == name }
+    raise "Missing native system host #{name}" unless native
+    native.build_configurations.each do |configuration|
+      unless configuration.build_settings['APPLICATION_EXTENSION_API_ONLY'] == 'YES'
+        raise "Extension API checks must remain enabled for #{name}/#{configuration.name}"
+      end
+      unless configuration.build_settings['CODE_SIGN_ENTITLEMENTS'] == definition.fetch('entitlements')
+        raise "Wrong original App Group entitlement source for #{name}"
+      end
+    end
+    # Expo's normal configure build phase regenerates its provider from this
+    # target's CODE_SIGN_ENTITLEMENTS. Never borrow the app's generated provider.
+    phase = native.shell_script_build_phases.find { |item| item.name == '[Expo] Configure project' }
+    raise "Missing per-host Expo provider generation for #{name}" unless phase
+  end
+end
