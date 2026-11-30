@@ -56,7 +56,7 @@ own = [
 ]
 sources = [root / path for path in own]
 sources += [path for path in (root / "Source/ChavrusaText/SystemIntegration/Writes").rglob("*.swift")
-            if path.name != "MaktabahUserDataBootstrap.swift"]
+            if path.name not in {"MaktabahUserDataBootstrap.swift", "MaktabahSharedUserDataObserver.swift"}]
 original = [
     "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",

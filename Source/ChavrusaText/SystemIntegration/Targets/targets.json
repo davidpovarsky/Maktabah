@@ -43,7 +43,9 @@
     "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
-    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift"
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -167,7 +169,8 @@
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
-        "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift"
+        "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
@@ -334,7 +337,8 @@
         "Source/UI/iOS/Theme/ThemeComponents.swift",
         "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
         "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
-        "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift"
+        "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
