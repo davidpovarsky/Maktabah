@@ -1,3 +1,4 @@
+Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift
 Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift
 Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift
 Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift
@@ -58,6 +59,7 @@ Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift
 Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift
 Source/Otzaria/App/OtzariaAppContainer.swift
 Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift
+Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift
 Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift
 Source/Otzaria/Core/OtzariaDatabaseAccessController.swift
 Source/Otzaria/Core/OtzariaSQLiteConnection.swift

@@ -32,6 +32,7 @@ SOURCE_FILES = [
     "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
     "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
     "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
     "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift",
     "Source/Otzaria/Storage/ITorahSharedContainer.swift",
     "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",

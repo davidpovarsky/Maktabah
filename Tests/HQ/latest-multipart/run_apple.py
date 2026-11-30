@@ -71,7 +71,7 @@ def verify_inputs(manifest):
     return {relative: record(ROOT / relative) for relative in paths}
 
 def capacity_projection():
-    relative = "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift"
+    relative = "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift"
     source = (ROOT / relative).read_text()
     prefix = "    static func requiredDownloadCapacity("
     if source.count(prefix) != 1:
