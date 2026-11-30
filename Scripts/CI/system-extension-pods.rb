@@ -24,6 +24,13 @@ def maktabah_system_extension_targets
 end
 
 def verify_maktabah_system_extension_pods!(installer)
+  # Validate the serialized project as well as CocoaPods' in-memory objects.
+  # A successful post-install hook alone cannot detect a reused object UUID.
+  saved = Xcodeproj::Project.open(installer.pods_project.path)
+  unless saved.root_object.isa == 'PBXProject' &&
+         saved.native_targets.map(&:name).sort == installer.pods_project.native_targets.map(&:name).sort
+    raise 'Serialized original engine Pods graph changed during installation'
+  end
   MaktabahSystemNativeSources.verify_project!(installer, File.expand_path('../..', __dir__))
   MaktabahSystemAuthPods.verify_project!(installer, File.expand_path('../..', __dir__))
   required = %w[Expo ExpoModulesCore React-Core React-RCTAppDelegate ReactAppDependencyProvider hermes-engine]

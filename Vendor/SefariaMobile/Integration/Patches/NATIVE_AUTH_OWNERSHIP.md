@@ -35,3 +35,9 @@ The marker's compile definition identifies only the system variant. It does not 
 After CocoaPods generation, the helper verifies each aggregate's selected wrapper target, each target's source membership and compiler mode, and distinct native product identities. It writes a source-commit-bound receipt under `Pods/MaktabahSystemSources/auth/receipt.json`. Both wrapper targets verify original and generated inputs before compilation.
 
 Pod graph/source admission is not native compilation or runtime acceptance. Those results must be retained separately against the exact source commit; no successful app, cold extension or TestFlight result is claimed by this document.
+
+## Generated project allocation
+
+CocoaPods 1.17's target UUID stabilization preserves sequential IDs for non-target objects while resetting Xcodeproj's allocation bookkeeping. Additional post-install objects can exhaust the remaining pool and collide with existing IDs. The downstream native-source helper selects the original Xcodeproj collision-aware allocator for this one generated project instance. It does not modify either gem, renumber existing objects, or alter native API checking. The post-integrate check reopens the serialized Pods project; a parse failure or changed native-target set fails installation.
+
+The bounded allocator regression uses actual CocoaPods/Xcodeproj objects, adds enough post-install references to cross the allocation pool boundary, saves the project, and reopens it. This validates project integrity, not application compilation or runtime behavior.
