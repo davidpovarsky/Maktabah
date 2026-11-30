@@ -107,9 +107,10 @@ def prepare_objects(root, source, consumer, producer, trees, *, origin=ORIGIN, v
         objects = available_objects(sdk, producer, trees)
         if objects is None:
             require(not verify_only, 'Historical Hanlin objects are absent; verification cannot fetch them')
-            # Same explicit object-only operation as the retained current
-            # MiniApps preparation; neither HEAD, checkout nor FETCH_HEAD moves.
-            git(sdk, 'fetch', '--refetch', '--no-filter', '--no-write-fetch-head',
+            # The retained MiniApps object-only operation, bounded to this one
+            # complete commit tree: no verifier needs producer ancestors.
+            # Neither HEAD, checkout nor FETCH_HEAD moves.
+            git(sdk, 'fetch', '--depth=1', '--refetch', '--no-filter', '--no-write-fetch-head',
                 '--no-auto-maintenance', 'origin', producer, timeout=600)
             fetched = True
             objects = available_objects(sdk, producer, trees)
@@ -122,6 +123,7 @@ def prepare_objects(root, source, consumer, producer, trees, *, origin=ORIGIN, v
     return {'schema': 'otzaria.hanlin-composition-object-preparation/1',
             'status': 'HISTORICAL_GIT_OBJECTS_READY_SOURCE_AND_NATIVE_VALIDATORS_STILL_REQUIRED',
             'origin': origin, 'explicit_fetch_performed': fetched,
+            'fetch_depth': 1,
             'verify_only': verify_only, **objects,
             'consumer_before': before, 'consumer_after': after,
             'checkout_changed': False, 'original_source_receipt_rewritten': False,

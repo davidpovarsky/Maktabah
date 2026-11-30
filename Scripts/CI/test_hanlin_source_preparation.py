@@ -51,13 +51,19 @@ class SourcePreparation(unittest.TestCase):
         self.base = Path(self.temp.name)
         upstream = self.base / 'upstream'
         initialize(upstream)
+        (upstream / 'UnneededHistory.txt').write_text('unique prior history must not be fetched\n')
+        git(upstream, 'add', '.')
+        git(upstream, 'commit', '-qm', 'Unneeded real historical ancestor')
+        self.ancestor = git(upstream, 'rev-parse', 'HEAD').decode().strip()
+        self.ancestor_blob = git(upstream, 'rev-parse', 'HEAD:UnneededHistory.txt').decode().strip()
+        (upstream / 'UnneededHistory.txt').unlink()
         for i, package in enumerate(PACKAGES):
             path = upstream / package
             path.mkdir(parents=True)
             (path / 'Package.swift').write_text('// exact local fixture package ' + str(i) + '\n')
             (path / 'Source.swift').write_text('// original ' + str(i) + '\n')
         (upstream / 'HistoricalOutsidePackages.txt').write_text('historical complete-tree object\n')
-        git(upstream, 'add', '.')
+        git(upstream, 'add', '-A')
         git(upstream, 'commit', '-qm', 'Real local historical source')
         self.producer = git(upstream, 'rev-parse', 'HEAD').decode().strip()
         self.missing_blob = git(upstream, 'rev-parse', 'HEAD:HistoricalOutsidePackages.txt').decode().strip()
@@ -271,6 +277,20 @@ class SourcePreparation(unittest.TestCase):
         self.assertIsNone(API['prepare'](nonexistent,
             {'host_source_equivalence': {'pin': {'path': 'Scripts/CI/old-review.json'}}}, {}))
         self.assertFalse(nonexistent.exists())
+
+    def test_19_complete_producer_tree_does_not_fetch_its_ancestors(self):
+        before = self.witness()
+        for oid in (self.ancestor, self.ancestor_blob):
+            self.assertNotEqual(API['git'](self.sdk, 'cat-file', '-e', oid, check=False).returncode, 0)
+        result = self.prepare()
+        self.assertEqual(result['fetch_depth'], 1)
+        self.assertFalse(self.absent())
+        self.assertIn(('parent ' + self.ancestor + '\n').encode(),
+                      git(self.sdk, 'cat-file', 'commit', self.producer))
+        self.assertEqual(git(self.sdk, 'rev-list', self.producer).decode().splitlines(), [self.producer])
+        for oid in (self.ancestor, self.ancestor_blob):
+            self.assertNotEqual(API['git'](self.sdk, 'cat-file', '-e', oid, check=False).returncode, 0)
+        self.assertEqual(self.witness(), before)
 
 
 class RecordingResult(unittest.TextTestResult):
