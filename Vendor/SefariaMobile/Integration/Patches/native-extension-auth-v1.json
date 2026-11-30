@@ -20,9 +20,9 @@
   "autolinkingSHA256": "e8610d5ddc2cc9ff1e2660a3abd5745d76487436a43eece08780d8c835bf05c0",
   "podspec": {
     "inputSHA256": "50e4c8ec91bb448f4cb5d7dd291b0baea940607a5d3cb6230a96958cb9bb6493",
-    "outputSHA256": "c04b7f5458b0ca0c0993239e097685764d5b7ea53a2f26a3cd801e9a6f6e4538",
+    "outputSHA256": "affe1c2a8655ad3e5773bde767d07a3b738f70aedb696cefa7ae7b7a64b4dbf3",
     "before": "  s.source_files = \"ios/**/*.{h,m,mm}\"\n",
-    "after": "  s.source_files = \"ios/**/*.{h,m,mm}\"\n\n  # Keep the original application wrapper separate from system hosts.\n  s.default_subspecs = \"Application\"\n  s.subspec \"Application\" do |_application|\n  end\n  s.subspec \"SystemExtension\" do |extension|\n    extension.pod_target_xcconfig = {\n      \"GCC_PREPROCESSOR_DEFINITIONS\" => \"$(inherited) MAKTABAH_SYSTEM_AUTH_EXTENSION=1\",\n      \"APPLICATION_EXTENSION_API_ONLY\" => \"YES\"\n    }\n  end\n"
+    "after": "  s.source_files = \"ios/**/*.{h,m,mm}\"\n\n  # Keep the original application wrapper separate from system hosts.\n  s.default_subspecs = \"Application\"\n  s.subspec \"Application\" do |application|\n    application.source_files = \"ios/**/*.{h,m,mm}\"\n  end\n  s.subspec \"SystemExtension\" do |extension|\n    extension.pod_target_xcconfig = {\n      \"GCC_PREPROCESSOR_DEFINITIONS\" => \"$(inherited) MAKTABAH_SYSTEM_AUTH_EXTENSION=1\",\n      \"APPLICATION_EXTENSION_API_ONLY\" => \"YES\"\n    }\n  end\n"
   },
   "source": {
     "inputSHA256": "1cf1c80767673cb506257c060e128aeb275bd194ca2b1b14ae6532bf220992de",

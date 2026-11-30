@@ -1,12 +1,13 @@
 --- a/RNGoogleSignin.podspec
 +++ b/RNGoogleSignin.podspec
-@@ -16,6 +16,17 @@
+@@ -16,6 +16,18 @@
  
    s.source_files = "ios/**/*.{h,m,mm}"
  
 +  # Keep the original application wrapper separate from system hosts.
 +  s.default_subspecs = "Application"
-+  s.subspec "Application" do |_application|
++  s.subspec "Application" do |application|
++    application.source_files = "ios/**/*.{h,m,mm}"
 +  end
 +  s.subspec "SystemExtension" do |extension|
 +    extension.pod_target_xcconfig = {
