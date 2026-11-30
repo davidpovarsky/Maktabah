@@ -1,0 +1,316 @@
+{
+  "schema": "maktabah.original-text-cancellation-controls/1",
+  "receiptDirectory": "/Users/m1/builds/otzaria-system-integration-20261130/verification/text-cancellation-81b5a1d63",
+  "productionCommit": "d6e8cd55b485672324f6655a6e5f874a7d072855",
+  "sourceCommit": "81b5a1d632452c4565c74a8dbe907499252ed7bc",
+  "receipts": {
+    "RESULT.json": {
+      "sourceSHA": "81b5a1d632452c4565c74a8dbe907499252ed7bc",
+      "startedAt": "2026-11-30T05:35:06.899079+00:00",
+      "files": {
+        "Source/LibraryBackend/LibraryBackendModels.swift": {
+          "bytes": 32419,
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+        },
+        "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+          "bytes": 7198,
+          "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
+        },
+        "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": {
+          "bytes": 2067,
+          "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+        },
+        "Source/Sefaria/Domain/SefariaModels.swift": {
+          "bytes": 12572,
+          "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+        },
+        "Source/Sefaria/Domain/SefariaNavigationParser.swift": {
+          "bytes": 34785,
+          "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f"
+        },
+        "Source/Sefaria/Network/SefariaDTOs.swift": {
+          "bytes": 22303,
+          "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+        },
+        "Source/Sefaria/Offline/SefariaExportModels.swift": {
+          "bytes": 16634,
+          "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453"
+        },
+        "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift": {
+          "bytes": 5433,
+          "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17"
+        },
+        "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift": {
+          "bytes": 2831,
+          "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2"
+        },
+        "Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift": {
+          "bytes": 4566,
+          "sha256": "897ffe28dda75bc0c0b12924e5a21c8b417044e48038cdfc0d72d9a5953c88ce"
+        },
+        "Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift": {
+          "bytes": 35277,
+          "sha256": "7983f42f4e0fd66e9c71edb085272a3e1bf4677a82c0250d24184cba1084b0b3"
+        },
+        "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift": {
+          "bytes": 3393,
+          "sha256": "faa29a96a7aa120c18c1c405271a9fe846c09aa41504b53c80f699ccb2474e2e"
+        },
+        "Tests/HQ/system-integration/cancellation/OriginalTextReadControlTests.swift": {
+          "bytes": 14336,
+          "sha256": "093d6566004d8ce2970849ff857a483abe73c65bb71f6c38ac87962d28769400"
+        },
+        "Tests/HQ/system-integration/cancellation/original-text-controls.mjs": {
+          "bytes": 13327,
+          "sha256": "bc2df64512c62b3b3cca10ba3815f79f5df39c58d9e1ca5ca39dd567426261b0"
+        },
+        "Tests/HQ/system-integration/cancellation/run-controls.py": {
+          "bytes": 7097,
+          "sha256": "148ac66a1877b7f8b84eb9337be883bcf60eddae764afa9eadb2f5258177e613"
+        },
+        "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js": {
+          "bytes": 5519,
+          "sha256": "c821d61dc6095b3877375a389287f0db1579eba2ba86edefae486360d205562d"
+        },
+        "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js": {
+          "bytes": 26201,
+          "sha256": "b3f67da13b056e83c61263fcb9c7d288d33788e34d9583dcf5c7cf46cb83e3c0"
+        },
+        "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js": {
+          "bytes": 6040,
+          "sha256": "820c85afc039a3847cad855ab4c630f1acf18978feecc379999bd259c8508a82"
+        },
+        "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift": {
+          "bytes": 9223,
+          "sha256": "7a65c41499eb4dd3d7213ae256f442e7e2ec0ddddf965f29f55b7e6d7e8f4ca0"
+        },
+        "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m": {
+          "bytes": 943,
+          "sha256": "ec1ec2b42cde8e445eeb75d19c1c746a5df738523cb82400a5d5f7b2b748400c"
+        }
+      },
+      "originalAPISHA256": "b834cd3cbac609bcce11cad8d3a98185d36c1a03ff771f39cf5bba2a13356331",
+      "freeBytesBefore": 8023781376,
+      "nativeHostExecuted": false,
+      "providerContentAcceptance": false,
+      "boundary": "Actual original RPC actor and exact upstream text methods; explicit recorded transport, native predicate, cache-miss and local HTTP destination only.",
+      "status": "PASS_CONTROL_TESTS_NOT_HOSTED_ACCEPTANCE",
+      "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "javascript": {
+        "command": [
+          "/opt/homebrew/bin/node",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Tests/HQ/system-integration/cancellation/original-text-controls.mjs",
+          "--root",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63",
+          "--upstream",
+          "/Users/m1/builds/otzaria-system-integration-20261130/native-r2/Vendor/SefariaMobile/Upstream",
+          "--source-sha",
+          "81b5a1d632452c4565c74a8dbe907499252ed7bc",
+          "--output",
+          "/Users/m1/builds/otzaria-system-integration-20261130/verification/text-cancellation-81b5a1d63/javascript-results.json"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 17.63,
+        "logSHA256": "337d12ccfbef69540fe9f20e6e98c6b615e32ee12711985d890af0730ddc5520"
+      },
+      "swiftCompile": {
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-j1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-parse-as-library",
+          "-module-cache-path",
+          "/Users/m1/builds/otzaria-system-integration-20261130/verification/text-cancellation-81b5a1d63/ModuleCache.noindex",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/Sefaria/Domain/SefariaNavigationParser.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/Sefaria/Network/SefariaDTOs.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/Sefaria/Offline/SefariaExportModels.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift",
+          "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63/Tests/HQ/system-integration/cancellation/OriginalTextReadControlTests.swift",
+          "-o",
+          "/Users/m1/builds/otzaria-system-integration-20261130/verification/text-cancellation-81b5a1d63/original-text-rpc-controls"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 41.504,
+        "logSHA256": "73bfa91edebe2eb3c8067a20c93ee9ea0a380a992fa241663e8fd11b47f8fb88"
+      },
+      "swiftRuntime": {
+        "command": [
+          "/Users/m1/builds/otzaria-system-integration-20261130/verification/text-cancellation-81b5a1d63/original-text-rpc-controls"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 0.705,
+        "logSHA256": "2620634d9a1a5b61cd7119952fcbbc5d80c5b39348dac75bdee683b114b1ed64"
+      },
+      "swiftTests": 7,
+      "javascriptTests": 9,
+      "executableSHA256": "a73da45f929d739640c7d0ef5f0dc9ddcff88d8b0255459484616129147237b8",
+      "sourceInputsUnchanged": true,
+      "originalAPIUnchanged": true,
+      "finishedAt": "2026-11-30T05:36:27.093199+00:00",
+      "durationSeconds": 80.191,
+      "freeBytesAfter": 6720102400
+    },
+    "javascript-results.json": {
+      "status": "PASS_CONTROL_TESTS_NOT_NATIVE_ACCEPTANCE",
+      "sourceSHA": "81b5a1d632452c4565c74a8dbe907499252ed7bc",
+      "modulePath": "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js",
+      "moduleSHA256": "c821d61dc6095b3877375a389287f0db1579eba2ba86edefae486360d205562d",
+      "nodeVersion": "v22.23.5",
+      "tests": [
+        {
+          "name": "revoked native admission prevents original provider start",
+          "passed": true,
+          "milliseconds": 8
+        },
+        {
+          "name": "wrong request generation or backend cannot cancel another caller",
+          "passed": true,
+          "milliseconds": 3
+        },
+        {
+          "name": "a cache hit never borrows an existing original controller",
+          "passed": true,
+          "milliseconds": 3
+        },
+        {
+          "name": "late result cannot revive a cancelled text operation",
+          "passed": true,
+          "milliseconds": 1
+        },
+        {
+          "name": "cancelled unfinished source work retains its bounded admission slot",
+          "passed": true,
+          "milliseconds": 1
+        },
+        {
+          "name": "foreground non-silent provider keeps its original network behavior",
+          "passed": true,
+          "milliseconds": 0
+        },
+        {
+          "name": "cancellation during controller attachment drains the original request",
+          "passed": true,
+          "milliseconds": 3
+        },
+        {
+          "name": "malformed controls and duplicate active identities fail closed",
+          "passed": true,
+          "milliseconds": 1
+        },
+        {
+          "name": "exact upstream text request aborts only its own live HTTP fetch",
+          "passed": true,
+          "milliseconds": 317
+        }
+      ],
+      "originalMethodEvidence": {
+        "upstreamGitlink": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+        "sourceFile": "/Users/m1/builds/otzaria-system-integration-20261130/native-r2/Vendor/SefariaMobile/Upstream/api.js",
+        "sourceSHA256": "b834cd3cbac609bcce11cad8d3a98185d36c1a03ff771f39cf5bba2a13356331",
+        "exactOriginalMethodSHA256": {
+          "_request": "adffec0dc304a0b49585a68ebee9ce37f1f3a971303840812f442a764251dffd",
+          "_text": "26054b087a7e7c9716d3b86ede176e2977a2556b48575a7941c3e3e5c203024c",
+          "textApi": "62362adb6902379bb890f2abb76be88063826a5c07f7296c02022b1f36e8ba10"
+        },
+        "originalControllerCount": 2,
+        "originalHTTPRequestsObserved": 2,
+        "firstConnectionClosedOnAbort": true,
+        "concurrentSecondConnectionStayedOpen": true,
+        "contentPayloadSupplied": false
+      },
+      "nativeRuntimeExecuted": false,
+      "providerContentAcceptance": false,
+      "testBoundaries": [
+        "native admission predicate",
+        "local HTTP destination",
+        "original API cache miss"
+      ]
+    },
+    "swift-results.json": {
+      "nativeHostExecuted": false,
+      "originalRPCActorExecuted": true,
+      "providerContentAcceptance": false,
+      "status": "PASS_RPC_CONTROL_TESTS_NOT_HOSTED_ACCEPTANCE",
+      "tests": [
+        {
+          "name": "Cancellation before call admission emits no provider request",
+          "passed": true
+        },
+        {
+          "name": "Exact cancellation revokes queued admission and preserves the concurrent caller",
+          "passed": true
+        },
+        {
+          "name": "Original timeout revokes admission and dispatches exact cancellation",
+          "passed": true
+        },
+        {
+          "name": "Epoch change revokes original admission and keeps cancellation on the original transport",
+          "passed": true
+        },
+        {
+          "name": "Admission rejects malformed identities and mismatched backend or epoch",
+          "passed": true
+        },
+        {
+          "name": "Non-text RPC cancellation retains its original wire contract",
+          "passed": true
+        },
+        {
+          "name": "Late prior-generation revocation cannot remove a newer identity",
+          "passed": true
+        }
+      ],
+      "transportBoundary": "Recorded sendToJS messages only; no substitute provider or text result"
+    }
+  },
+  "artifacts": {
+    "RESULT.json": {
+      "bytes": 8293,
+      "sha256": "85b6a509fe492d98e5743dbb9eaae2f35a44f40e0285739f83aef4ad261e41b8"
+    },
+    "javascript-results.json": {
+      "bytes": 2593,
+      "sha256": "337d12ccfbef69540fe9f20e6e98c6b615e32ee12711985d890af0730ddc5520"
+    },
+    "swift-results.json": {
+      "bytes": 1134,
+      "sha256": "61cbf9b2c01f931c22297bf0ef0dabd4fbafe94d27be9e21126e032c84429008"
+    },
+    "javascript.log": {
+      "bytes": 2593,
+      "sha256": "337d12ccfbef69540fe9f20e6e98c6b615e32ee12711985d890af0730ddc5520"
+    },
+    "swiftCompile.log": {
+      "bytes": 3585,
+      "sha256": "73bfa91edebe2eb3c8067a20c93ee9ea0a380a992fa241663e8fd11b47f8fb88"
+    },
+    "swiftRuntime.log": {
+      "bytes": 1154,
+      "sha256": "2620634d9a1a5b61cd7119952fcbbc5d80c5b39348dac75bdee683b114b1ed64"
+    }
+  },
+  "review": {
+    "productionCommit": "d6e8cd55b485672324f6655a6e5f874a7d072855",
+    "testOnlyFollowup": "81b5a1d632452c4565c74a8dbe907499252ed7bc",
+    "reviewer": "parallel Apple surface agent",
+    "result": "No further concrete blocker found in independent source review",
+    "scope": "Request identity, synchronous native lease revocation, exact instance cleanup, lock ordering, JS slot lifetime, original controller ownership, and pre-processing activity check.",
+    "limits": [
+      "No native extension host execution",
+      "No provider content acceptance",
+      "Cancellation is not atomic with already executing synchronous original JavaScript",
+      "Original unzip has no abort API and may complete its private cache"
+    ]
+  }
+}
