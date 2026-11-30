@@ -17,6 +17,7 @@
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
     "Source/Features/Annotations/Models/AnnotationValueModels.swift",
     "Source/Features/Reader/Models/CleanedTextResult.swift",
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
     "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
     "Source/UI/iOS/MaktabahAppTheme.swift",
@@ -29,6 +30,12 @@
     "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
   ],
   "inheritMembership": [
+    {
+      "anchorFilename": "OtzariaDatabaseInstaller.swift",
+      "sources": [
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift"
+      ]
+    },
     {
       "anchorFilename": "ReaderState.swift",
       "sources": [
