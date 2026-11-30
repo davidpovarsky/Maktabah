@@ -55,7 +55,7 @@
     {
       "name": "Canonical profile preservation",
       "result": "CLEAR",
-      "details": "Only sdk_source_sha, sdk_source_tree and required_source_inputs differ. All other 15 profile fields compare equal. All 13 original required paths remain; 11 records are unchanged, while hosted_sdk_job.py and CONTROL_ADAPTATION.json have explicitly bound updates."
+      "details": "Only sdk_source_sha, sdk_source_tree and required_source_inputs differ. All other 14 profile fields compare equal. All 13 original required paths remain; 11 records are unchanged, while hosted_sdk_job.py and CONTROL_ADAPTATION.json have explicitly bound updates."
     },
     {
       "name": "Complete new source input coverage",
@@ -84,7 +84,7 @@
     "state": "Source integration required separately",
     "details": "The unchanged canonical helper accepts only the bd9 profile. An explicit, independently reviewed two-profile selection must bind the exact 65bc digest/SHA/tree and propagate that chosen digest through source, distribution, app and reuse proofs. Unknown sources or inferred generic profiles must stay refused."
   },
-  "unchanged_profile_field_count": 15,
+  "unchanged_profile_field_count": 14,
   "required_input_count": 26,
   "original_required_input_count": 13,
   "additional_required_input_count": 13,
