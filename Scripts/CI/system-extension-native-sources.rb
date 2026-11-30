@@ -122,7 +122,8 @@ module MaktabahSystemNativeSources
       raw = bytes(source)
       { 'target' => rule.fetch('podTarget'), 'source' => source.to_s, 'output' => output.to_s,
         'inputSHA256' => digest(raw), 'outputSHA256' => rule.fetch('outputSHA256'),
-        'dependencies' => rule.fetch('buildDependencies', []), 'content' => transform(raw, rule) }
+        'dependencies' => rule.fetch('buildDependencies', []),
+        'headerSearchPaths' => rule.fetch('headerSearchPaths', []), 'content' => transform(raw, rule) }
     end
     { 'root' => root, 'manifestSHA256' => digest(manifest_raw), 'supportingFiles' => support, 'entries' => entries }
   end
@@ -207,6 +208,13 @@ module MaktabahSystemNativeSources
         require!(dependency && dependency != target, "Missing original helper product: #{name}")
         target.add_dependency(dependency) unless target.dependencies.any? { |item| item.target == dependency }
       end
+      unless entry.fetch('headerSearchPaths').empty?
+        target.build_configurations.each do |configuration|
+          previous = Array(configuration.build_settings['HEADER_SEARCH_PATHS'])
+          configuration.build_settings['HEADER_SEARCH_PATHS'] =
+            (previous + ['$(inherited)'] + entry.fetch('headerSearchPaths')).uniq
+        end
+      end
       phase = target.shell_script_build_phases.find { |item| item.name == PHASE } ||
         target.new_shell_script_build_phase(PHASE)
       phase.shell_path = '/bin/sh'
@@ -256,6 +264,11 @@ module MaktabahSystemNativeSources
       entry.fetch('dependencies').each do |name|
         require!(target.dependencies.any? { |item| item.target && item.target.name == name },
                  'Original helper product dependency is missing')
+      end
+      target.build_configurations.each do |configuration|
+        actual = Array(configuration.build_settings['HEADER_SEARCH_PATHS'])
+        require!((entry.fetch('headerSearchPaths') - actual).empty?,
+                 'Original helper public header path is missing')
       end
       require!(build_file.file_ref.real_path.expand_path.to_s == entry.fetch('output'),
                'Native target is not bound to the verified source overlay')

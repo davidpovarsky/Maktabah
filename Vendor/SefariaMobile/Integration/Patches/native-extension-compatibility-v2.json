@@ -125,7 +125,10 @@
         }
       ],
       "outputSHA256": "47c71fbeb003dc9d1874579eb54659003d4a9af01a5a24dc00cc35594918d9b1",
-      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation.",
+      "headerSearchPaths": [
+        "$(PODS_ROOT)/Headers/Public/React-Core"
+      ]
     },
     {
       "package": "expo-modules-core",
@@ -238,7 +241,10 @@
         }
       ],
       "outputSHA256": "fcfe7e85c86c43ec1e74e9ff0a4572ffb2f63f204b165dab24bd4285d12bb7c7",
-      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation.",
+      "headerSearchPaths": [
+        "$(PODS_ROOT)/Headers/Public/React-Core"
+      ]
     },
     {
       "package": "react-native-apple-authentication",
