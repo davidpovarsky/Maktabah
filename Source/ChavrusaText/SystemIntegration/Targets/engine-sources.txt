@@ -1,3 +1,5 @@
+Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift
+Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift
 Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift
 Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift
 Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift
@@ -13,6 +15,9 @@ Source/Core/Configuration/AppLogger.swift
 Source/Core/Configuration/Typhography/ArabicFont.swift
 Source/Core/Configuration/UserDefaults.swift
 Source/Core/Database/SQLiteDatabase.swift
+Source/Core/Database/ZSTDContextWrapper.swift
+Source/Core/Database/ZstdDecompressor.swift
+Source/Core/Database/ZstdShim.swift
 Source/Core/Models/NotificationName.swift
 Source/Core/SearchEngine/FtsQueryParser.swift
 Source/Core/SearchEngine/SearchMode.swift
@@ -22,6 +27,7 @@ Source/Core/TextProcessing/String+Search.swift
 Source/Core/TextProcessing/String+TextCleaning.swift
 Source/Core/TextProcessing/StringExt.swift
 Source/Core/TextProcessing/StringInterner.swift
+Source/Core/TextProcessing/TextStorage.swift
 Source/Core/TextProcessing/TextViewState.swift
 Source/Extensions/Color+Hex.swift
 Source/Extensions/NSAttributedString+Archiving.swift
@@ -32,6 +38,8 @@ Source/Features/Annotations/Models/AnnotationValueModels.swift
 Source/Features/Library/Models/BooksData.swift
 Source/Features/Library/Models/CategoryData.swift
 Source/Features/Library/Models/Muallif.swift
+Source/Features/Narrator/Models/Rowi.swift
+Source/Features/Narrator/Models/TabaqaGroup.swift
 Source/Features/Reader/Cache/BookPageCache.swift
 Source/Features/Reader/Models/BackgroundColor.swift
 Source/Features/Reader/Models/BookContent.swift
