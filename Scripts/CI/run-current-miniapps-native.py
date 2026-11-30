@@ -82,7 +82,7 @@ def hydrate_original_source(sdk, producer, consumer):
     environment = dict(os.environ, GIT_TERMINAL_PROMPT='0')
     # The original initializer intentionally fetches only sparse current packages.
     # Fetch complete immutable producer objects without changing its checkout.
-    command(['git', 'fetch', '--refetch', '--no-filter', '--no-write-fetch-head',
+    command(['git', 'fetch', '--depth=1', '--refetch', '--no-filter', '--no-write-fetch-head',
              '--no-auto-maintenance', 'origin', producer], cwd=sdk,
             environment=environment, timeout=600)
     environment['GIT_NO_LAZY_FETCH'] = '1'

@@ -1,0 +1,35 @@
+{
+  "after": {
+    "bytes": 12939,
+    "sha256": "319980298bbbd8493a328450d9068a87e7ec86bd5b08fc46bcaf8144b3a9147b"
+  },
+  "app_or_producer_builds": 0,
+  "base_commit": "c53817b0ea084567dc968d114ef38ee74e19bfde",
+  "before_sha256": "4fa011f0fa13a66d9943577bb15b2e164d0dc0dff9fbb57b585d164df18de24c",
+  "exact_change": "Add --depth=1 to the existing explicit9565 Git fetch. All pre/post checkout, canonical origin, clean source and complete no-lazy-fetch blob predicates remain byte-identical.",
+  "exact_inverse": true,
+  "existing_nine_caller_controls": {
+    "bytes": 7147,
+    "evidence": "docs/hq-integration/current-miniapps-workflow-20261129/REVIEW.json",
+    "inspection": "All nine cover immutable build/profile/generated-project identity, prior evidence, alias refusal, build-audit preservation and execute/collect failure handling. None calls hydrate_original_source or its Git fetch; those source bodies remain unchanged. Existing9 evidence is reused; no redundant rerun.",
+    "sha256": "7727462b5b7cdd306365636aabc188b2a7fb48ec6262046f31bd72d566b0f31d",
+    "source": "Scripts/CI/test_current_miniapps_runner.py"
+  },
+  "final_admission_configs_written": false,
+  "native_tests": 0,
+  "original_native_verifiers_changed": false,
+  "path": "Scripts/CI/run-current-miniapps-native.py",
+  "readiness_snapshot": "READINESS_AND_DEFERRED_EXECUTION.json records observed pre-freeze inputs. This receipt binds the later one-line caller refinement; the final SDK/source inputs are still required.",
+  "reused_git_transport_evidence": {
+    "errors": 0,
+    "failures": 0,
+    "path": "docs/hq-integration/hanlin-composition-source-preparation-20261130/depth-bound-followup/RESULT.json",
+    "scope": "Same real git fetch --depth=1 --refetch --no-filter --no-write-fetch-head --no-auto-maintenance origin producer operation. Actual control retains complete producer objects while excluding its parent and obsolete parent-only blob; no current source mutation. This is Git transport semantics, not a new native caller execution.",
+    "sha256": "513f98faff0200bd3ffa7046b400f7af726e929a8e377213d048082965586344",
+    "skipped": 0,
+    "tests": 19
+  },
+  "source_syntax": "Modified Python file parsed without importing/executing the native caller.",
+  "status": "SOURCE_ONLY_DEPTH_REFINEMENT_READY_NATIVE_INPUTS_PENDING",
+  "workflow_dispatches": 0
+}

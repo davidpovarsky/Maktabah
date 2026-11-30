@@ -1,0 +1,118 @@
+{
+  "app_or_producer_builds": 0,
+  "blocking_inputs": [
+    "Scripts/CI/original-editor-hosted-debug-20261129.inputs.json",
+    "Scripts/CI/original-editor-hosted-sdk-routes-20261129.json"
+  ],
+  "build_reuse_rule": "miniTest10 is the original build-time embedded data profile. One exact matching current app/UI-runner build is required; a normal Runtime27 build with another profile is not reusable. The standalone MiniApps producer is reused without rebuilding. No current matching build was supplied or claimed.",
+  "cases": [
+    {
+      "device": "11-inch iPad",
+      "selector": "MiniAppsAnnotationAcceptanceTests/testOriginalNoteReturnsTextFromActualMiniAppsAndPersistsAfterRelaunch",
+      "status": "NOT_RUN_CURRENT_SOURCE"
+    },
+    {
+      "device": "11-inch iPad",
+      "selector": "MiniAppsAnnotationAcceptanceTests/testOriginalNativeFilesRoundTripAndReplayAfterColdReopen",
+      "status": "NOT_RUN_CURRENT_SOURCE"
+    },
+    {
+      "device": "iPhone Hebrew/RTL",
+      "selector": "MiniAppsAnnotationAcceptanceTests/testSharedPickerHebrewRTLUsesNativeEditingAndPersistsPreferences",
+      "status": "NOT_RUN_CURRENT_SOURCE"
+    }
+  ],
+  "current_stale_binding": {
+    "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
+    "application_trees": {
+      "Maktabah.xcodeproj": "a43b59065016f8bf63c2fdb13588ce8c565f006e",
+      "Source": "238ecfdbd44a4c57f1bbcf69329b900779510e2f",
+      "Vendor": "206715dd2022ff73184860bec183578c8799d812"
+    },
+    "final_product_source": {
+      "manifest": "Scripts/CI/final-integration-source.inputs.json",
+      "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+    },
+    "hanlin_gitlink": "9565a9e4775901a4cee6f0402d7fd2978fab6612"
+  },
+  "deferred_execution": {
+    "branch_observed_absent": true,
+    "capacity": "No capacity is admitted in this source-blocked preflight. Before actual heavy work, measure the chosen real runner and budget final SDK restored bytes, original producer expansion, dependency/source growth, one app/UI build and private raw retention; preserve all protected/foreign data.",
+    "environment": {
+      "EXPECTED_CHECKOUT_SHA": "Must equal actual GITHUB_SHA",
+      "ORIGINAL_EDITOR_HOSTED_ADMISSION": "Scripts/CI/original-editor-hosted-debug-20261129.inputs.json",
+      "ORIGINAL_EDITOR_HOSTED_ROUTES": "Scripts/CI/original-editor-hosted-sdk-routes-20261129.json",
+      "OTZARIA_MINIAPPS_PRODUCER_INPUTS": "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json"
+    },
+    "exact_branch_run_count": 0,
+    "expected_sha": "The exact final approved root checkout SHA after SDK NOTICE, three source bindings, hosted admissions and required source approval are committed; not the observed pre-freeze head.",
+    "first_input_step": "python3 Scripts/CI/run-current-miniapps-native.py prepare-inputs",
+    "host_policy": "This reviewed caller explicitly requires a genuine GitHub Actions Apple arm64 context and its private retainer uses that job identity. Use the existing xcode-27 route, not fabricated Mac CI environment variables.",
+    "monitor": "Resolve the actual run once, then attach one gh run watch RUN_ID --repo davidpovarsky/Maktabah --exit-status --compact --interval 30 watcher.",
+    "native_entry": "python3 Scripts/CI/run-current-miniapps-native.py run-existing-build",
+    "publication_branch": "codex/otzaria-current-miniapps-native-20261129",
+    "retention": "python3 Scripts/CI/retain-current-miniapps-evidence.py",
+    "single_app_build": "python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-admission \"$ORIGINAL_EDITOR_HOSTED_ADMISSION\" --simulator-data-profile miniTest10",
+    "trigger": "Publish the final approved source to the exact existing push-trigger branch once. That push starts the one workflow; do not also dispatch it manually."
+  },
+  "evidence": {
+    "CURRENT_SOURCE_BINDING.json": {
+      "bytes": 1156,
+      "sha256": "8f8bbb4f74dcd6fd852bff7334e49f897255a9822a16ee0606fc15075b1736ec"
+    },
+    "EXACT_BRANCH_RUNS.json": {
+      "bytes": 160,
+      "sha256": "d4f1971cba787cd3d02a976db3e30fba5db04f3b08f268bac48d568fa6c8ff14"
+    },
+    "LIVE_PRIVATE_INPUTS_AND_WORKFLOW.json": {
+      "bytes": 2969,
+      "sha256": "2c294ed784166a6474d4d2280dcf956a5abf58c03b098cad5a1bd1889f1c7bef"
+    },
+    "SOURCE_INPUTS.json": {
+      "bytes": 1852,
+      "sha256": "d28cb52101eef046f4a70ffae8d9946bac7b68dabaa38b2e5d18f7fca8ec96c5"
+    }
+  },
+  "latest_read_head": "c53817b0ea084567dc968d114ef38ee74e19bfde",
+  "native_cases_executed": 0,
+  "no_publication_or_dispatch": true,
+  "observed_at": "2026-11-30T01:27:12.145605+00:00",
+  "overall_app_release_acceptance": false,
+  "producer_reuse": {
+    "archive_asset_id": 808499848,
+    "archive_bytes": 281861728,
+    "archive_sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+    "consumer_source_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "historical_followup_15_tests_credit_for_current_three": false,
+    "metadata_matches_retained_exact_readback": true,
+    "new_archive_download_or_build": false,
+    "original_build_status": "EXECUTED_PASS",
+    "original_producer_native_status": "INFRA_ERROR",
+    "prepared_tree": "b3260a080d700cbc16631baf647e4918fff4d418",
+    "private_draft_id": 462373913,
+    "private_manifest_asset_id": 808502755,
+    "retained_built_app_inventory_entries": 6825,
+    "retained_source_files": 7693,
+    "source_sha": "9565a9e4775901a4cee6f0402d7fd2978fab6612"
+  },
+  "product_trees": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "schema": "otzaria.current-miniapps-deferred-native-readiness/1",
+  "selected_workflow": {
+    "bytes": 4292,
+    "job": "original-three-cases",
+    "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+    "runs_on": "xcode-27",
+    "sha256": "8ce1ed69023fbe647e49dfb757e7e04c5b852e45f5b8e1bc3c40c5693fa14597",
+    "timeout_minutes": 360
+  },
+  "source_binding_reason": "Original source_context requires the final application_source_sha ancestor, exact four product trees, current9bc Hanlin pin and the actual Debug admission. Current source input still records historical64c1/9565 and awaits the already assigned final freeze; no substitute admission is created.",
+  "source_read_at": "8247f4daf97d94a637693102ecf181d7f9da9e77",
+  "status": "BLOCKED_ON_FINAL_QUALIFIED_SDK_AND_PRODUCT_SOURCE_BINDINGS_NO_NATIVE_SPEND",
+  "testflight_upload": false
+}
