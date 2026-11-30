@@ -1,0 +1,55 @@
+{
+  "schema": "otzaria.independent-full-v40-profile-fixture-followup/1",
+  "status": "CLEAR_EXACT_LOADER_ONLY_CHANGE",
+  "reviewed_at_utc": "2026-11-30T04:55:27.045077+00:00",
+  "reviewer": "/root/wave2_library",
+  "historical_source_review": {
+    "path": "/workspace/scratch/be6ce13610e6/wave2-v40-profile-proposal-review-20261130/SOURCE_REVIEW.json",
+    "bytes": 10508,
+    "sha256": "7c19d6d09386a888a4142ea22100744d396fd81ead9596f452db170c111ce9aa"
+  },
+  "current_test_source": {
+    "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/Scripts/CI/test_prepare_reader_full_v40_profile.py",
+    "bytes": 17131,
+    "sha256": "e047ca9736a84f99d86f8679d5f2d5e8c8d5feaad336834dc4b0f07d239842aa"
+  },
+  "historical_test_preimage": {
+    "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/docs/hq-integration/v40-profile-proposal-20261130/attempt1/TEST_SOURCE_PREIMAGE.py",
+    "bytes": 17039,
+    "sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4"
+  },
+  "owner_equivalence_receipt": {
+    "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/docs/hq-integration/v40-profile-proposal-20261130/FIXTURE_TEMPLATE_EQUIVALENCE.json",
+    "bytes": 1717,
+    "sha256": "ca42d204bafceaf4cffd574af5cde28b7acbe11f2b561579c1ea9cb6c80ddf2f"
+  },
+  "generator": {
+    "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/Scripts/CI/prepare-reader-full-v40-profile.py",
+    "bytes": 14132,
+    "sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9"
+  },
+  "independent_read_only_findings": {
+    "complete_inverse_restores_historical_test_bytes": true,
+    "all_12_case_bodies_byte_equal": true,
+    "only_loader_changed": "The test template is read from immutable ad3c776ee6e70a16a6e38eff91a6228008dff5db:Scripts/CI/reader-full-v40-ui-observation.inputs.json, so a later actual profile freeze does not change fixture semantics.",
+    "original_template_bytes": 8410,
+    "original_template_sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41",
+    "original_template_git_blob": "10083766e43ee401f7bc8f203d70792224806ba7",
+    "original12_controls_relabelled": false,
+    "production_generator_changed": false,
+    "actual_profile_modified": false
+  },
+  "existing_control_credit": {
+    "receipt_sha256": "726ebbfda520c15203861e26f1627c1c73a95860145bd7440caf89b8253a51ba",
+    "tests_run": 12,
+    "actual_source_test_sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4",
+    "source_of_loader_import_observation": "Owner equivalence receipt ca42d204; the reviewer did not repeat its module import or execute test cases."
+  },
+  "limitations": [
+    "This source-only loader equivalence does not add new test/native/SDK acceptance.",
+    "The exact Git object must be present; the normal full-history repository already contains the referenced ancestor. No fallback template is invented."
+  ],
+  "reviewer_test_executions": 0,
+  "native_commands": 0,
+  "network_or_sdk_actions": 0
+}
