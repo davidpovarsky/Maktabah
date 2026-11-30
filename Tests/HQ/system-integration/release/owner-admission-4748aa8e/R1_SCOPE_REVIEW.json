@@ -1,0 +1,46 @@
+{
+  "schema": "otzaria.system-r1-owner-source-review/1",
+  "source_sha": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+  "task_base": "86d319e6b42939f0ef00b6462bbd81b1a6703ca0",
+  "reviewer": "ChatGPT subagent /root/release_plan_audit",
+  "authorization": "User requested full implementation and staged TestFlight; root delegated exact frozen R1 admission using the existing trusted signing path.",
+  "total_protected_paths": 79,
+  "unchanged_signatures_verified_for_reuse": 76,
+  "exact_new_signature_scope": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "patch_id": "OWNER_PATCH_003",
+      "task_delta_sha256": "0ce748effd17a1ae5c8620eef2d147f5cb9e5ce37ca38b9f37add2bd205ef571",
+      "task_delta_bytes": 7402,
+      "purpose": "Register seven isolated menu sources and one isolated localized string catalog in Maktabah-iOS.",
+      "alternative_and_boundary": "Unregistered downstream files cannot participate in the real app target; no build setting, dependency or target was replaced."
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "patch_id": "OWNER_PATCH_041",
+      "task_delta_sha256": "1d67259c270050747462c8c0b0740868b8251b28234384ea707c5a0b60121bf9",
+      "task_delta_bytes": 1816,
+      "purpose": "Forward native menu construction, focused providers and validation to the downstream menu module in both original delegate configurations.",
+      "alternative_and_boundary": "The non-Expo delegate needs UIResponder ancestry for public menu overrides; the Expo superclass already has it. Original delegate callbacks remain."
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "patch_id": "OWNER_PATCH_047",
+      "task_delta_sha256": "ebd81cc8c1097819b44e78a8c36d4bf5889fa60a8f276050f8500374f043ea54",
+      "task_delta_bytes": 863,
+      "purpose": "Attach scene-local weak menu registration to the original navigation manager inside the original routing environment.",
+      "alternative_and_boundary": "Global connected-window lookup cannot preserve focus ownership. The added zero-size registration view leaves original app UI and navigation actions intact."
+    }
+  ],
+  "canonical_manifest_sha256": "fd4200a335c54fd9e738513045b405ea87d069739d41cf627e1b3ff86931e5a3",
+  "strict_review_delta_sha256": "d4f51b2f57f599755e2aad33040ab35cd671555812683af118587dd64f1b2310",
+  "original_guarded_helper_sha256": "961461987f2e0974b8956862c297680df4fd888e53089579fd03c27dba0281fa",
+  "validation": [
+    "Original canonical full-scope generator and preconditions PASS",
+    "Original stable registry identities PASS",
+    "76 unchanged signatures publicly verified by original guard",
+    "Actual Apple SDK typecheck and partition controls are separately recorded; real native app acceptance is pending"
+  ],
+  "native_acceptance": false,
+  "signing_scope": "Only the three exact current protected patches; no future feature or runtime approval"
+}

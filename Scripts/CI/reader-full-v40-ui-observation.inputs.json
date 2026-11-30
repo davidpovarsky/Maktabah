@@ -1,33 +1,10 @@
 {
-  "schema": "otzaria.full-v40.original-ui-observation/1",
-  "application_source_sha": "UNFINALIZED",
+  "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
   "application_trees": {
-    "Source": "UNFINALIZED",
-    "Vendor": "UNFINALIZED",
-    "Maktabah.xcodeproj": "UNFINALIZED",
-    "Maktabah-iOSUITests": "UNFINALIZED"
-  },
-  "selected_case_ids": [
-    "FaithfulProductionReleaseTests/testTwentyOriginalFullV40ReaderOpensAndForcedRelaunch",
-    "FaithfulProductionReleaseTests/testOriginalFullV40InspectorRelationshipScalesAndReturn"
-  ],
-  "source_database": {
-    "repository": "Otzaria/SeforimLibrary",
-    "releaseID": 455390662,
-    "releaseTag": "v40-20261123094345",
-    "assetID": 782942035,
-    "assetName": "seforim-schema7.db.zst.manifest.json",
-    "assetBytes": 2129902636,
-    "assetSHA256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
-    "manifestAssetBytes": 589,
-    "manifestSHA256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
-    "databaseBytes": 4355063808,
-    "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
-    "counts": {
-      "book": 8259,
-      "line": 7925185,
-      "link": 7001824
-    }
+    "Maktabah-iOSUITests": "ea58cb4c3bda28cc06eb40685aa9042d5242c7c3",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "catalog_compiled_sources": [
     "Source/Core/Database/SQLiteDatabase.swift",
@@ -44,6 +21,43 @@
     "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
     "Source/LibraryBackend/LibraryBackendModels.swift"
   ],
+  "catalog_targets": {
+    "books": [
+      {
+        "bookID": 103,
+        "lineCount": 2875,
+        "title": "ברכות"
+      },
+      {
+        "bookID": 28,
+        "lineCount": 2678,
+        "title": "תהילים"
+      },
+      {
+        "bookID": 3152,
+        "lineCount": 528,
+        "title": "דרשות הר\"ן"
+      }
+    ],
+    "retainedChapter": {
+      "bookID": 8042,
+      "focusLineIndex": 26166,
+      "sourceUTF16Length": 8307947,
+      "unitEndLineIndex": 52331,
+      "unitID": "toc:1948815",
+      "unitRowCount": 52332,
+      "unitStartLineIndex": 0
+    }
+  },
+  "corpus_identity_provenance": {
+    "fresh_read_only_query": "docs/hq-integration/wave2-20261127/v40-source-identity/RESULT.json",
+    "fresh_read_only_query_sha256": "e7b68681b47f881f13bd33b3af8ba457c591b2b5b2c18cd418ba073837b80f3b",
+    "prior_component_receipt": "docs/hq-integration/core-final-20261126/COMPONENT_ACCEPTANCE.md",
+    "prior_installation_acceptance_attributed_only_to_original_source": true,
+    "query_recipe_sha256": "ed50a21d76b79e56b649392d0e8974c7c4ff1f51d4b18e229e28a97db9861a38",
+    "same_numeric_book_ids_as_v32": "Independently queried on hash-bound v40; no v32 catalog/evidence transfer"
+  },
+  "exact_inspector_count_policy": "Report exact cardinality separately; complete natural workloads must reach at least100/500/2000 and match full SQL/service/native memberships; no truncation",
   "execution_input_paths": [
     ".github/workflows/otzaria-reader-groups-full-v32.yml",
     "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
@@ -113,61 +127,115 @@
     "Scripts/CI/reader-v40-perbook-mode-performance.py",
     "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift"
   ],
-  "input_sha256": {},
-  "torah_inspector_commit": "23db0f84e88d9ee9c7053c49de86903fc7bb5785",
-  "source_status": "UNFINALIZED_INTEGRATION_OWNER_MUST_FREEZE_CURRENT_SOURCE_AND_INPUT_BYTES",
+  "input_sha256": {
+    ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
+    "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5",
+    "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec",
+    "Scripts/CI/hq-original-editor-distribution.py": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "5d04da1e41be4a6fedf792330ed95a2b13e8c58c3a4e9767e918cec070f75c5e",
+    "Scripts/CI/hq-stage2-focused-apple.py": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+    "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
+    "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
+    "Scripts/CI/library-v40-focused-native.py": "6eb5768fe51a5c3339b107c839afd84e70cb02d093176cd166107b71beddaff0",
+    "Scripts/CI/mac-prepared-inputs.py": "38f403c94b4289ec43e13bbb97d7ce9b288a353e710e4a406a50f05dcc08a6c9",
+    "Scripts/CI/native-cohort-artifacts.py": "cf7092191b7058041fe894673380865c9048bab15e224a027b34687123082b03",
+    "Scripts/CI/prepare-faithful-ipad-fixtures.py": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d",
+    "Scripts/CI/prepare-hanlin-sdk.py": "5c4dafad120a3b6b7f9dc21bc7f0687e53fbbaf20ef876efaee939aff1064a1c",
+    "Scripts/CI/prepare-pinned-sharp-libvips.py": "37a279a3ab6e1bf7ece3d92c657a8c4f5e1fcb9e5007564b4aef0408f0eee764",
+    "Scripts/CI/reader-full-v32-ui-observation.py": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49",
+    "Scripts/CI/reader-full-v40-ui-observation.py": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317",
+    "Scripts/CI/reader-groups100-focused-native.inputs.json": "da0298893d193c57cebcf2e798c6a45f494e72aa17c4cc8db677f0ab91989914",
+    "Scripts/CI/reader-groups100-focused-native.py": "6c0402fcd55617d3250adad84290c08c22dacddab7775c7620de8e1b0c363186",
+    "Scripts/CI/reader-v40-natural-inspector-catalog.py": "9d9892ffa03b2d3bc79676607a86de0f229942befd5f37ff1d54828c850487e4",
+    "Scripts/CI/reader-v40-perbook-mode-performance.py": "02aea7270400acfab92f2d474a7367f6412e349d909f9eec3da746e2bb247100",
+    "Scripts/CI/runtime27-final-source-composition.inputs.json": "36d14ddf2b9c7cb594e0cc982acb1f0d8e69b808d3c5868876b9fe79d2c994b0",
+    "Scripts/CI/runtime27-url-delivery.py": "16b506e585ef4a111cae9cc7cb767fc58e70a73fdfbb4598f80214ed298f5a80",
+    "Scripts/CI/runtime27_interruption.py": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c",
+    "Scripts/CI/select-runtime27-toolchain.py": "70971f7ffa7d9d8ff1e94e82c47e268cef0cd35352740abfc8ae69e4be86d7da",
+    "Scripts/CI/shutdown-faithful-simulator.py": "da381cad8763c864fabcf68164504be8ca8ddbc19839e4007347ae9e24f93192",
+    "Scripts/CI/study-ui-pending-execution.py": "92815771c88138601ba2feed379d7a665c5f00a14c6f27478e14c55319045340",
+    "Scripts/CI/study-ui-pending-sql.py": "a8df46b5445d330eecf0e1943b2e95fb7c5aaa7a975204f3c459e466c6303004",
+    "Scripts/CI/study-ui-settings-receipts.py": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+    "Scripts/CI/study-ui-sqlite-wait.py": "4e2421361013659285c67459601bc705c2d89a2b7abe2313a0a4974b0b34dcee",
+    "Scripts/CI/verify-faithful-xctest.py": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+    "Scripts/CI/verify-otzaria-xcode-project.py": "f544feae9af32269c2e68640fbe0ab8f04ee9dba9b801f331a480eb851cb7bf5",
+    "Scripts/CI/verify-xcframework.sh": "6cc8cc2d1a22026e0864c1ddac337460146bc0e0b5da0a2a587dd9f2a1a19782",
+    "Scripts/DataProfiles/miniTest10.seed.json": "1a2ec23062eeaa877af9a43af8ffcdd7a6260232e09757abfecb54b2bdac7f17",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49",
+    "Source/ChavrusaText/Testing/ReaderViewportAcceptanceObserver.swift": "3d85e2a11b80234d28fc0d8423e73030cc424a3aeaaee1bd7be8d78f1d54517b",
+    "Source/Core/Database/SQLiteDatabase.swift": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+    "Source/Otzaria/Domain/OtzariaModels.swift": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+    "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad",
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": "ba469fd3bda902397b4170ffe79d341591354e737bae3b6845ce1e8d099d759f",
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361",
+    "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "a7468b783f530958641918c23e3d654a31938446f9de0bdbb7211dfc5ab39cfb",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea",
+    "docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift": "d8c92dbfe2c5daac1356da1651b82ba3ec2e8338691f2c40f309edf2f2595bb3",
+    "docs/hq-integration/wave2-20261127/reader/FullV40ObservationCatalog.swift": "e0ea195c23e0e0ce55069ee2d9fe43cd64afd2f4d1699d8be978f60fa21d369b",
+    "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/MEMBERSHIP_MATERIALIZATION.json": "c2614ea17cd6f64dbc1a1283a70a40da62bbb1708c40f61d63b17c258671899b",
+    "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/SELECTED_CANDIDATES.json": "6602ef9aaeda19f4c0734aa8858988ab0c91964b1ea304b6b5a12c984ae2053b",
+    "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/TORAH_INSPECTOR_CORE_CANONICAL_BLOBS.json": "970998c728f6096054c0005aa93ef5c23a299c341b48052d47588fdb707f47e4",
+    "docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch01-recovered-v40/DISCOVERY.json": "efd18aad0afa12b31355c5b449bc96cec3c2a0249bfa48e6286935859a73c01e",
+    "docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch02-recovered-v40/DISCOVERY.json": "5ad7a7d05ed0dfce0b8d334f59f80a9dd31ba7ce9ea38cdfbb7cfd4d2b9c548a",
+    "docs/hq-integration/wave2-20261127/v40-source-identity/RESULT.json": "e7b68681b47f881f13bd33b3af8ba457c591b2b5b2c18cd418ba073837b80f3b",
+    "docs/hq-integration/wave2-20261127/v40-source-identity/query_v40_chapter_identity.py": "ed50a21d76b79e56b649392d0e8974c7c4ff1f51d4b18e229e28a97db9861a38",
+    "tools/verify_xcresult_zero_skips.py": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6"
+  },
+  "installation_policy": "REUSE_EXPLICIT_ROOT_OWNED_VERIFIED_V40_INSTALL",
   "native_ui_executed": 0,
-  "physical_device_executed": 0,
+  "natural_inspector_catalog": {
+    "candidates_file": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/SELECTED_CANDIDATES.json",
+    "core_manifest": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/TORAH_INSPECTOR_CORE_CANONICAL_BLOBS.json",
+    "swift_source": "docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift"
+  },
   "perf_candidate_promoted": false,
-  "required_reader_opens": 20,
+  "performance_budgets": "NONE_INVENTED; retain actual observations and missing metrics",
+  "physical_device_executed": 0,
   "required_forced_relaunches": 10,
   "required_inspector_counts": [
     100,
     500,
     2000
   ],
-  "exact_inspector_count_policy": "Report exact cardinality separately; complete natural workloads must reach at least100/500/2000 and match full SQL/service/native memberships; no truncation",
-  "performance_budgets": "NONE_INVENTED; retain actual observations and missing metrics",
-  "installation_policy": "REUSE_EXPLICIT_ROOT_OWNED_VERIFIED_V40_INSTALL",
-  "catalog_targets": {
-    "books": [
-      {
-        "bookID": 103,
-        "lineCount": 2875,
-        "title": "\u05d1\u05e8\u05db\u05d5\u05ea"
-      },
-      {
-        "bookID": 28,
-        "lineCount": 2678,
-        "title": "\u05ea\u05d4\u05d9\u05dc\u05d9\u05dd"
-      },
-      {
-        "bookID": 3152,
-        "lineCount": 528,
-        "title": "\u05d3\u05e8\u05e9\u05d5\u05ea \u05d4\u05e8\"\u05df"
-      }
-    ],
-    "retainedChapter": {
-      "bookID": 8042,
-      "focusLineIndex": 26166,
-      "sourceUTF16Length": 8307947,
-      "unitEndLineIndex": 52331,
-      "unitID": "toc:1948815",
-      "unitRowCount": 52332,
-      "unitStartLineIndex": 0
-    }
+  "required_reader_opens": 20,
+  "schema": "otzaria.full-v40.original-ui-observation/1",
+  "selected_case_ids": [
+    "FaithfulProductionReleaseTests/testTwentyOriginalFullV40ReaderOpensAndForcedRelaunch",
+    "FaithfulProductionReleaseTests/testOriginalFullV40InspectorRelationshipScalesAndReturn"
+  ],
+  "source_database": {
+    "assetBytes": 2129902636,
+    "assetID": 782942035,
+    "assetName": "seforim-schema7.db.zst.manifest.json",
+    "assetSHA256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+    "counts": {
+      "book": 8259,
+      "line": 7925185,
+      "link": 7001824
+    },
+    "databaseBytes": 4355063808,
+    "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "manifestAssetBytes": 589,
+    "manifestSHA256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+    "releaseID": 455390662,
+    "releaseTag": "v40-20261123094345",
+    "repository": "Otzaria/SeforimLibrary"
   },
-  "corpus_identity_provenance": {
-    "prior_component_receipt": "docs/hq-integration/core-final-20261126/COMPONENT_ACCEPTANCE.md",
-    "fresh_read_only_query": "docs/hq-integration/wave2-20261127/v40-source-identity/RESULT.json",
-    "query_recipe_sha256": "ed50a21d76b79e56b649392d0e8974c7c4ff1f51d4b18e229e28a97db9861a38",
-    "same_numeric_book_ids_as_v32": "Independently queried on hash-bound v40; no v32 catalog/evidence transfer",
-    "prior_installation_acceptance_attributed_only_to_original_source": true,
-    "fresh_read_only_query_sha256": "e7b68681b47f881f13bd33b3af8ba457c591b2b5b2c18cd418ba073837b80f3b"
-  },
-  "natural_inspector_catalog": {
-    "candidates_file": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/SELECTED_CANDIDATES.json",
-    "core_manifest": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/TORAH_INSPECTOR_CORE_CANONICAL_BLOBS.json",
-    "swift_source": "docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift"
-  }
+  "source_status": "R1_CURRENT_SOURCE_FROZEN_NATIVE_SDK_AND_ORIGINAL_INSTALL_ADMISSION_REQUIRED",
+  "torah_inspector_commit": "23db0f84e88d9ee9c7053c49de86903fc7bb5785"
 }

@@ -224,7 +224,7 @@ class NativeStageFixture(unittest.TestCase):
 class NativeAcceptanceBoundaryTests(NativeStageFixture):
     def test_original_four_config_gates_count_95_ui_and_two_separate_oracles(self):
         checked = stages["strict_native_configurations"](self.report, self.manifest)
-        self.assertEqual(checked["required_ui_passed"], 113)
+        self.assertEqual(checked["required_ui_passed"], 133)
         self.assertEqual(checked["separate_oracle_executed"], 2)
         self.assertIs(checked["full_release_acceptance"], False)
         self.assertEqual(len(checked["configurations"]), 4)
@@ -273,7 +273,7 @@ class NativeAcceptanceBoundaryTests(NativeStageFixture):
         report = json.loads((self.out / "result.json").read_text())
         self.assertEqual(report["status"], "RELEASE_NATIVE_MATRIX_ONLY_PASS")
         self.assertIs(report["full_release_acceptance"], False)
-        self.assertEqual((report["executed_ui_pass"], report["ui_not_run"]), (113, 1))
+        self.assertEqual((report["executed_ui_pass"], report["ui_not_run"]), (133, 1))
         self.assertEqual([row[0] for row in self.sdk_calls], ["load", "restore", "verify", "verify"])
         self.assertTrue(all(row[2]['route_sha256'] == 'd' * 64
                             for row in self.sdk_calls if row[0] == 'verify'))
@@ -408,10 +408,10 @@ class OutcomePublicationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "scoped diagnostics"):
                     stages["set_release_environment"]()
 
-    def test_complete_manifest_remains_five_configurations_96_ui_and_two_oracles(self):
+    def test_complete_manifest_preserves_five_configurations_with_134_ui_and_two_oracles(self):
         manifest = json.loads((CI / "runtime27-release-manifest.json").read_text())
         self.assertEqual(len(manifest["configurations"]), 5)
-        self.assertEqual(sum(len(row["required_ui_cases"]) for row in manifest["configurations"]), 114)
+        self.assertEqual(sum(len(row["required_ui_cases"]) for row in manifest["configurations"]), 134)
         self.assertEqual(sum(len(row.get("required_oracle_cases", [])) for row in manifest["configurations"]), 2)
         self.assertTrue(manifest["full_release_acceptance_required"])
 

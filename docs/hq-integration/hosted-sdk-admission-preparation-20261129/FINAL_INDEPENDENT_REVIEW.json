@@ -1,0 +1,155 @@
+{
+  "composition_commit": "81559b5c57d7565f9fe1dee0d3df99ef9f2aa5bb",
+  "execution": {
+    "final_source_bindings_generated": 0,
+    "hosted_admission_configs_generated": 0,
+    "reviewer_module_imports_or_validator_execution": 0,
+    "reviewer_native_invocations": 0,
+    "reviewer_test_runs": 0,
+    "sdk_or_app_acceptance_granted": false,
+    "signatures_written": 0,
+    "source_files_modified": 0
+  },
+  "existing_control_evidence": {
+    "composition": {
+      "errors": 0,
+      "failed_sdk_donor_promoted": false,
+      "failures": 0,
+      "receipt": "docs/hq-integration/hanlin-source-composition-20261129/RESULT.json",
+      "sha256": "76e56c7f3c9fda63400bf69e181ccb61cf6a6ccb15666764efcf01c9001d3fd2",
+      "skipped": 0,
+      "source_only_fixture": true,
+      "tests": 18
+    },
+    "generator": {
+      "errors": 0,
+      "failures": 0,
+      "full_source_gate_in_notice_test": "ISOLATED_TEST_STAND_IN_ONLY",
+      "receipt": "docs/hq-integration/hosted-sdk-admission-preparation-20261129/RESULT.json",
+      "scope": "SYNTHETIC_METADATA_AND_REAL_GIT_FILESYSTEM_ONLY",
+      "sha256": "b6825b0cb87e3567a6002cba1a7f95160b9a9136bf32f57ee96fb3c466ed5989",
+      "skipped": 0,
+      "tests": 10
+    },
+    "preserved_initial_test_failure": {
+      "receipt": "docs/hq-integration/hosted-sdk-admission-preparation-20261129/FIRST_ATTEMPT.json",
+      "sha256": "cba0fee88464d4cc0e248dbe03843f34d7576a4e2d6ce7159aed40fda0c0791a",
+      "source_generator_unchanged": true,
+      "status": "FAIL"
+    }
+  },
+  "findings": [],
+  "generator_commit": "783c25436cfcd40c2b4958f901c9cf5fc8e297cd",
+  "input_files": [
+    {
+      "bytes": 24462,
+      "path": "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+      "sha256": "6610305c9591ef8fd6aa082026ef5a37196c590f54340bbec610085dd415986b"
+    },
+    {
+      "bytes": 13710,
+      "path": "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+      "sha256": "abc66c96b072730c3efcefbd2541b1c153732690d68ce1f270d8103687b8e94e"
+    },
+    {
+      "bytes": 10834,
+      "path": "Scripts/CI/original_editor_hanlin_source_composition.py",
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    {
+      "bytes": 2368,
+      "path": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    {
+      "bytes": 26455,
+      "path": "Scripts/CI/original_editor_shared_runtime.py",
+      "sha256": "34403e169ff0dcff9b08cf28a85ad0013e99ce8d89e617f64aed4d20a8ea309c"
+    },
+    {
+      "bytes": 18156,
+      "path": "Scripts/CI/test-original-editor-hanlin-source-composition.py",
+      "sha256": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8"
+    },
+    {
+      "bytes": 1597,
+      "path": "docs/hq-integration/hosted-sdk-admission-preparation-20261129/RESULT.json",
+      "sha256": "b6825b0cb87e3567a6002cba1a7f95160b9a9136bf32f57ee96fb3c466ed5989"
+    },
+    {
+      "bytes": 1647,
+      "path": "docs/hq-integration/hosted-sdk-admission-preparation-20261129/CONTROLS.log",
+      "sha256": "7651822b3365182d5fd3e49d7443246a86b9df4ae445d1a40945d972f4d63841"
+    },
+    {
+      "bytes": 819,
+      "path": "docs/hq-integration/hosted-sdk-admission-preparation-20261129/FIRST_ATTEMPT.json",
+      "sha256": "cba0fee88464d4cc0e248dbe03843f34d7576a4e2d6ce7159aed40fda0c0791a"
+    },
+    {
+      "bytes": 1816,
+      "path": "docs/hq-integration/hanlin-source-composition-20261129/RESULT.json",
+      "sha256": "76e56c7f3c9fda63400bf69e181ccb61cf6a6ccb15666764efcf01c9001d3fd2"
+    },
+    {
+      "bytes": 804,
+      "path": "docs/hq-integration/hanlin-source-composition-20261129/SOURCE_OBSERVATION.json",
+      "sha256": "dd2f8b6552d8d28f0e0641a1867900622bc4d50f1a282577757317ed0b18cd9f"
+    },
+    {
+      "bytes": 2695,
+      "path": "docs/hq-integration/hanlin-source-composition-20261129/INDEPENDENT_REVIEW.json",
+      "sha256": "a48c3c9b470c078e2f4a90e100f12f805ae52bbae49bb018e07995e057282067"
+    },
+    {
+      "bytes": 51638,
+      "path": "Scripts/CI/final_integration_source.py",
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    {
+      "bytes": 15493,
+      "path": "Scripts/CI/original_editor_hanlin_equivalence.py",
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    {
+      "bytes": 45169,
+      "path": "Scripts/CI/original_editor_hosted_admission.py",
+      "sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+    },
+    {
+      "bytes": 25523,
+      "path": "Scripts/CI/SDKPrivateMirror/mirror_qualified_sdk.py",
+      "sha256": "324007629bbce7f5d4f5552b5295324404ae4a9f300dd61782e5e6cbe93a25b1"
+    }
+  ],
+  "next_owner": "Root alone integrates. W3 waits for the final canonical product commit; W2 retains its disjoint device-signature binder task.",
+  "observed_at": "2026-11-30T00:50:08.798045+00:00",
+  "oracle_worktree_observed_clean": true,
+  "reviewed_boundaries": {
+    "final_source_binding": [
+      "Generator calls unchanged final_integration_source.verify51284c1a and binds a committed manifest hash plus the exact qualified SDK source link in the same committed product NOTICE.",
+      "The original gate still validates historical/component ancestry, all four product trees, complete delta objects/patches, historical receipts and permitted input/PBX bindings.",
+      "Order remains qualified SDK plus NOTICE product commit, then W3 three source-binding JSONs committed cleanly, then hosted proposal generation/adoption.",
+      "Generated hosted configs, observations and routes are under Scripts/CI, outside Source/Vendor/Maktabah.xcodeproj/Maktabah-iOSUITests. There is no reverse product-tree dependency or digest cycle.",
+      "The final W3 binding uses actual Hanlin9bc and the operative Swift-AI revision while preserving historical engine/resource/SDK inputs through the existing explicit source-review contract; the hosted SDK uses its separate configuration route."
+    ],
+    "hanlin_composition": [
+      "Explicit source-pinned new contract only; legacy route dispatches to the unchanged original verifier.",
+      "SDK and Host remain9bc; retained MiniApps producer remains9565. All959 Host files and the complete SDK owner receipt remain intact.",
+      "Only new deep-copied943-file shared projections enter the unchanged original shared verifier; actual full Host Git objects/working membership and immutable shared-map digest are checked.",
+      "The original complete MiniApps verifier checks all16 files and admits only its already-reviewed picker hit-area delta. Original owner/source maps are rechecked unchanged afterward.",
+      "Shared-runtime changes are confined to the import and two dispatch calls; binary/module/Clang/Pod/lock/native-ownership predicates remain present."
+    ],
+    "proposal_admission": [
+      "Pinned mirror helper32400762 verifies genuine completed successful three-job source handoff and exact immutable packet/variant asset roles before any proposal output.",
+      "Mirror closure digest, actual private-draft metadata, authenticated closure readback, source/mirror identity mapping and exact small metadata are verified; source IDs remain distinct from mirror IDs.",
+      "Debug configuration uses actual preflight Xcode shape; Release preserves original production facts and receipt paths, adding only transport and explicit Host source review.",
+      "Original hosted source/Release qualification, complete compiled public API, raw retention, current Hanlin/Swift-AI source and three distinct jobs remain required.",
+      "Destination paths are distinct per variant under build/original-editor-hosted-sdk-20261129, outside public evidence scopes; output is a fresh build proposal with PREPARATION.json written last."
+    ]
+  },
+  "reviewer": "/root/wave3_ui",
+  "schema": "otzaria.independent-hosted-admission-source-review/1",
+  "source_root": "/home/ubuntu/otzaria-hosted-sdk-consumer-20261129",
+  "status": "SOURCE_REVIEW_CLEAR_NO_BLOCKING_FINDING"
+}

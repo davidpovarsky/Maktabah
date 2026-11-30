@@ -1,0 +1,6184 @@
+[
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "1001582252096e37c16cc43cd83267151c28164c6b864b96a7f72dc9097fa825",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "720c7b9688e3f352a610438d1f2933754122174c20a71116ec93d7c04ded0f16",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-sdnbh54b/upstream",
+      "/tmp/hanlin-object-control-sdnbh54b/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-sdnbh54b/origin.git",
+      "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "fc5d576a94ceec6a4f2e4600957c32b5e85d5126"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,fc5d576a94ceec6a4f2e4600957c32b5e85d5126,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/upstream",
+    "arguments": [
+      "rev-parse",
+      "c23482f9b85e8a019d8700d29eff2ed695842957:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "--is-shallow-repository"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "720c7b9688e3f352a610438d1f2933754122174c20a71116ec93d7c04ded0f16",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "0a600a32a25d251b9b1e8ebd15c37f7f7648587700534bbc31853cb75020db6c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "87fd8db59cd26473a1f7b1e4721cc83038c731a5f0c751070130e3952671eb5f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "e988a47ce6e82c46b92a3be3d93cb4f7143fbcf9"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "720c7b9688e3f352a610438d1f2933754122174c20a71116ec93d7c04ded0f16",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "0a600a32a25d251b9b1e8ebd15c37f7f7648587700534bbc31853cb75020db6c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "87fd8db59cd26473a1f7b1e4721cc83038c731a5f0c751070130e3952671eb5f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-sdnbh54b/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "1001582252096e37c16cc43cd83267151c28164c6b864b96a7f72dc9097fa825",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "720c7b9688e3f352a610438d1f2933754122174c20a71116ec93d7c04ded0f16",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-l7l341ag/upstream",
+      "/tmp/hanlin-object-control-l7l341ag/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-l7l341ag/origin.git",
+      "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "fc5d576a94ceec6a4f2e4600957c32b5e85d5126"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,fc5d576a94ceec6a4f2e4600957c32b5e85d5126,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/upstream",
+    "arguments": [
+      "rev-parse",
+      "c23482f9b85e8a019d8700d29eff2ed695842957:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "720c7b9688e3f352a610438d1f2933754122174c20a71116ec93d7c04ded0f16",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "0a600a32a25d251b9b1e8ebd15c37f7f7648587700534bbc31853cb75020db6c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "87fd8db59cd26473a1f7b1e4721cc83038c731a5f0c751070130e3952671eb5f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "720c7b9688e3f352a610438d1f2933754122174c20a71116ec93d7c04ded0f16",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "0a600a32a25d251b9b1e8ebd15c37f7f7648587700534bbc31853cb75020db6c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "87fd8db59cd26473a1f7b1e4721cc83038c731a5f0c751070130e3952671eb5f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-l7l341ag/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "11870fb5bf0f1575619c6206b6de9ddba4bbb39529cdedfc566a9a68e999be63",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc0813c2bd7c7c7da4f6870ffcb662e25b23823edbc7d205bb7b4a183d6e57d0",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-3pkfit5u/upstream",
+      "/tmp/hanlin-object-control-3pkfit5u/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-3pkfit5u/origin.git",
+      "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "1654e4fbadbc82a3ed1c64d7815a2e48fe5c4a2f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,1654e4fbadbc82a3ed1c64d7815a2e48fe5c4a2f,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/upstream",
+    "arguments": [
+      "rev-parse",
+      "544d129c85bb29f6a044b2a1c38182d5d9a296c3:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc0813c2bd7c7c7da4f6870ffcb662e25b23823edbc7d205bb7b4a183d6e57d0",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b6f2b66f3c8a59c1a002eb9d280b2ff64856c45de5595095b13e4f0677b48068",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ca1844cec1f1156015bacba7200fdd5842e2642e12a32b5bf07cdce8b3a5bb8d",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc0813c2bd7c7c7da4f6870ffcb662e25b23823edbc7d205bb7b4a183d6e57d0",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b6f2b66f3c8a59c1a002eb9d280b2ff64856c45de5595095b13e4f0677b48068",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ca1844cec1f1156015bacba7200fdd5842e2642e12a32b5bf07cdce8b3a5bb8d",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-3pkfit5u/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "11870fb5bf0f1575619c6206b6de9ddba4bbb39529cdedfc566a9a68e999be63",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc0813c2bd7c7c7da4f6870ffcb662e25b23823edbc7d205bb7b4a183d6e57d0",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-mf9amc6j/upstream",
+      "/tmp/hanlin-object-control-mf9amc6j/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-mf9amc6j/origin.git",
+      "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "1654e4fbadbc82a3ed1c64d7815a2e48fe5c4a2f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,1654e4fbadbc82a3ed1c64d7815a2e48fe5c4a2f,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/upstream",
+    "arguments": [
+      "rev-parse",
+      "544d129c85bb29f6a044b2a1c38182d5d9a296c3:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc0813c2bd7c7c7da4f6870ffcb662e25b23823edbc7d205bb7b4a183d6e57d0",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b6f2b66f3c8a59c1a002eb9d280b2ff64856c45de5595095b13e4f0677b48068",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ca1844cec1f1156015bacba7200fdd5842e2642e12a32b5bf07cdce8b3a5bb8d",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c14ac4ed09f41b3dc0caf9bae792018452bd52a113ee1e26e319e9a97f635eaa",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc0813c2bd7c7c7da4f6870ffcb662e25b23823edbc7d205bb7b4a183d6e57d0",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b6f2b66f3c8a59c1a002eb9d280b2ff64856c45de5595095b13e4f0677b48068",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ca1844cec1f1156015bacba7200fdd5842e2642e12a32b5bf07cdce8b3a5bb8d",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-mf9amc6j/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c14ac4ed09f41b3dc0caf9bae792018452bd52a113ee1e26e319e9a97f635eaa",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "44e060b3f4dabf9f702933737bf1202e86485aaf091c3afe1fabd3d8321de527",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b122e39dbf57513a573955646ef68a2524b41ef90684923bb7956fd511641cf5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-i0_pt90r/upstream",
+      "/tmp/hanlin-object-control-i0_pt90r/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-i0_pt90r/origin.git",
+      "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "1012a121be31ac78f9ebacb043ce31c6392c0340"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,1012a121be31ac78f9ebacb043ce31c6392c0340,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/upstream",
+    "arguments": [
+      "rev-parse",
+      "3577d3d49d8cfb150b2629a0f9c1784ca94492cd:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b122e39dbf57513a573955646ef68a2524b41ef90684923bb7956fd511641cf5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c3d914e03e47cf2bfda5b65b6e647ba25b67ae3a66d9ee6cf43c885448da984a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "23626e3b013ff9c2775844b50ca69816310aa1f58e00b5a49ab188514ded40cf",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "7ae09723c8fbd8ef5b4fe4bf404caf70d73699d4d89c6f03577f0be04d760de2",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b122e39dbf57513a573955646ef68a2524b41ef90684923bb7956fd511641cf5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c3d914e03e47cf2bfda5b65b6e647ba25b67ae3a66d9ee6cf43c885448da984a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "23626e3b013ff9c2775844b50ca69816310aa1f58e00b5a49ab188514ded40cf",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-i0_pt90r/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "7ae09723c8fbd8ef5b4fe4bf404caf70d73699d4d89c6f03577f0be04d760de2",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "44e060b3f4dabf9f702933737bf1202e86485aaf091c3afe1fabd3d8321de527",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b122e39dbf57513a573955646ef68a2524b41ef90684923bb7956fd511641cf5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-uayybhcp/upstream",
+      "/tmp/hanlin-object-control-uayybhcp/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-uayybhcp/origin.git",
+      "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "1012a121be31ac78f9ebacb043ce31c6392c0340"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,1012a121be31ac78f9ebacb043ce31c6392c0340,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/upstream",
+    "arguments": [
+      "rev-parse",
+      "3577d3d49d8cfb150b2629a0f9c1784ca94492cd:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "update-index",
+      "--cacheinfo",
+      "160000,3577d3d49d8cfb150b2629a0f9c1784ca94492cd,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Different real gitlink"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b122e39dbf57513a573955646ef68a2524b41ef90684923bb7956fd511641cf5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b57dfc8f8405d25173ae398a4516db71f407513f3715393990cead749419a123",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "de09fa7ca193c780d51047f8aac97869cc0d1594beaf02e5456ac473667781c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b122e39dbf57513a573955646ef68a2524b41ef90684923bb7956fd511641cf5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b57dfc8f8405d25173ae398a4516db71f407513f3715393990cead749419a123",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "de09fa7ca193c780d51047f8aac97869cc0d1594beaf02e5456ac473667781c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-uayybhcp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "44e060b3f4dabf9f702933737bf1202e86485aaf091c3afe1fabd3d8321de527",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "55a18a99e5457ee8b62a8a11a3909bd3a0379dafb2c7a10c665a52fa76ded3de",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-a833vlxm/upstream",
+      "/tmp/hanlin-object-control-a833vlxm/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-a833vlxm/origin.git",
+      "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "19a17454c95cdabade51476b5c21278d39fef0b9"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,19a17454c95cdabade51476b5c21278d39fef0b9,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/upstream",
+    "arguments": [
+      "rev-parse",
+      "3577d3d49d8cfb150b2629a0f9c1784ca94492cd:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "update-index",
+      "--cacheinfo",
+      "160000,3577d3d49d8cfb150b2629a0f9c1784ca94492cd,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "55a18a99e5457ee8b62a8a11a3909bd3a0379dafb2c7a10c665a52fa76ded3de",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "84adcad10a4bb3dd633646d2316a41d39b42583776cf773a95c6e3f108366a1b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "de09fa7ca193c780d51047f8aac97869cc0d1594beaf02e5456ac473667781c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "55a18a99e5457ee8b62a8a11a3909bd3a0379dafb2c7a10c665a52fa76ded3de",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "84adcad10a4bb3dd633646d2316a41d39b42583776cf773a95c6e3f108366a1b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "de09fa7ca193c780d51047f8aac97869cc0d1594beaf02e5456ac473667781c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-a833vlxm/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "177ce1bd0d2a9de94501d67744e3a4d020224e5eb16d71147764ea5ee610e190",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "096060d70d3c0d601e84310847baa5e65b0d5a99d40daedb8dff9ac5aca3dc9d",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-21weg8oy/upstream",
+      "/tmp/hanlin-object-control-21weg8oy/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-21weg8oy/origin.git",
+      "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "a6d4b886ea346669c24f6d84b1b4c7c05f38a0e1"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,a6d4b886ea346669c24f6d84b1b4c7c05f38a0e1,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/upstream",
+    "arguments": [
+      "rev-parse",
+      "e6282ba711d8e128aee8d1a300c55a6c2a088476:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "fetch",
+      "--quiet",
+      "origin",
+      "e6282ba711d8e128aee8d1a300c55a6c2a088476"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "e6282ba711d8e128aee8d1a300c55a6c2a088476"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "177ce1bd0d2a9de94501d67744e3a4d020224e5eb16d71147764ea5ee610e190",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "d0c8197920a5399839b63f46aee78978351a70b8def339da1529907dde776882",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ea569ea2d50e3edaf945792d41935bd815ea5364bf822f2cf718f186e916a2ac",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "31aa6a410a2d6b95518c85e0ac68ab319b7b3536fc611aade8116da5308d04e4",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "177ce1bd0d2a9de94501d67744e3a4d020224e5eb16d71147764ea5ee610e190",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "d0c8197920a5399839b63f46aee78978351a70b8def339da1529907dde776882",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ea569ea2d50e3edaf945792d41935bd815ea5364bf822f2cf718f186e916a2ac",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "31aa6a410a2d6b95518c85e0ac68ab319b7b3536fc611aade8116da5308d04e4",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-21weg8oy/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "6e7935510ab0efbb4e3dcb195157f20c386dae3eabb7e23971742584bea3d749",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ce40c61400d04b4bb432a723b3eaac550086a257a58ea6639f562cf080c12684",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+      "/tmp/hanlin-object-control-z1hr1r_8/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-z1hr1r_8/origin.git",
+      "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "f53ab9249abd415c97c441dbf33a0bdf38c68330"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,f53ab9249abd415c97c441dbf33a0bdf38c68330,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/upstream",
+    "arguments": [
+      "rev-parse",
+      "240231080a6aab225f97b771a69045fb7095ebc4:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "remote",
+      "set-url",
+      "origin",
+      "file:///tmp/hanlin-object-control-z1hr1r_8/unreviewed.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ce40c61400d04b4bb432a723b3eaac550086a257a58ea6639f562cf080c12684",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "860f2536794986dc245223c16ee1a0cbfb3acf9d01b994a64652270c5f21debe",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c5212c685a61020bf581ee42ec944b105b93522027d73a2cbc4631a4285e9b96",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ce40c61400d04b4bb432a723b3eaac550086a257a58ea6639f562cf080c12684",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "860f2536794986dc245223c16ee1a0cbfb3acf9d01b994a64652270c5f21debe",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c5212c685a61020bf581ee42ec944b105b93522027d73a2cbc4631a4285e9b96",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-z1hr1r_8/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "6e7935510ab0efbb4e3dcb195157f20c386dae3eabb7e23971742584bea3d749",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ce40c61400d04b4bb432a723b3eaac550086a257a58ea6639f562cf080c12684",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+      "/tmp/hanlin-object-control-qk8ddhcg/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-qk8ddhcg/origin.git",
+      "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "f53ab9249abd415c97c441dbf33a0bdf38c68330"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,f53ab9249abd415c97c441dbf33a0bdf38c68330,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "rev-parse",
+      "240231080a6aab225f97b771a69045fb7095ebc4:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "rev-list",
+      "--objects",
+      "240231080a6aab225f97b771a69045fb7095ebc4"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3cb317fe425498eeae3e274320118db27c98b5eba020554874072022b07e9f99",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "240231080a6aab225f97b771a69045fb7095ebc4"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "50836eee574ecff79dea3b4fd40673d7d000f7a5f177d8a6a3000b59c78383b8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "commit",
+      "240231080a6aab225f97b771a69045fb7095ebc4"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "8f85c88ea46163f0316c12970491c5cafde6d0392e22fde6c8bd60b655bcc9fd",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "commit",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "6e7935510ab0efbb4e3dcb195157f20c386dae3eabb7e23971742584bea3d749",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "b079391887a6470a30631caf945fefa22d67659d"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "f27e01fe7624cca3e69811a0bf9a4efd9dca9fd39f7a3a8f939cae0cfe8cdfb8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "tree",
+      "b079391887a6470a30631caf945fefa22d67659d"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "fd73effab48198778dddb7f5fb0fa02d7a946b4ab449fa4d0443718454a270ce",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "tree",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "0e5fd96b9c9c4e775b6dbbd5cbe7b36fb7a1ec8c0066e4ecc5fef3abead8dd94",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "f0f6fe72976187a39f2816ec10dca29fa41a0853"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "f27e01fe7624cca3e69811a0bf9a4efd9dca9fd39f7a3a8f939cae0cfe8cdfb8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "tree",
+      "f0f6fe72976187a39f2816ec10dca29fa41a0853"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "a9f0747d08f87aa42e147642bf5ecc156c5ee4afe0aa15f3811f55ef7fb93b88",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "tree",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "dcd4ef5dfe73dd6e50dd7d58387674cee0d20d4e2128e0e128bbef061427f715",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "05d4bd01fcaa56768f190c70797e3f2309a0898c"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "f27e01fe7624cca3e69811a0bf9a4efd9dca9fd39f7a3a8f939cae0cfe8cdfb8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "tree",
+      "05d4bd01fcaa56768f190c70797e3f2309a0898c"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "96a53972eb7a6b61b42e26dafe5ff0a8e70480178697650fdb2925848e92830e",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "tree",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "93ea32b10f03022046253609bf5cf99d4cffc94d60bae5a3b8b6553927da3f1a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "0fffdeedc560f2aea338d83350bda81d78de32c4"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "0fffdeedc560f2aea338d83350bda81d78de32c4"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bd397fc4a532825e7685607bc3c85b8e0b205bafbff30dea53fd69de1229ff8f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "284a0ec70f87051380177fe62eb74d8603080ee8d54c06407ab2dd6582f64f52",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "8582520937fe395a1b205a3066e4e114ed378e9b"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "8582520937fe395a1b205a3066e4e114ed378e9b"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "a0ae831b230ae31c2c20e93afd2bb089df0b292ed38dd19b299724e4ebb58784",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "65ccbf564b6d145c9ce45a53318810f66545ff046bb2f0511e36d3a8c002e6bd",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "43b565cebdcc900c2ddaa256ddbf597903d80aab"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "f27e01fe7624cca3e69811a0bf9a4efd9dca9fd39f7a3a8f939cae0cfe8cdfb8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "tree",
+      "43b565cebdcc900c2ddaa256ddbf597903d80aab"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "31ab28a5f7ba7fa09238dcc240cd328d29774b7888f362b9eab00aaa13e10010",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "tree",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "0853fad2c5e120a2d2de7601d6acd81ac0c3610d"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "0853fad2c5e120a2d2de7601d6acd81ac0c3610d"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "7de55180aca9b8a7c67e96673ac5f22c0f4569f3cad0b4b59c908754bfe2286d",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c7c0fa51f054f37bd159ac0d4937feba60cf222a6ea6ba2e287c6f1855bf4534",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "679ff254be22ac3545fac0d11e01618fe26e3523"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "679ff254be22ac3545fac0d11e01618fe26e3523"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "7ca7d6d9318645b868badbfec6e6781ba7d1b266438daf6ab6e39d9c3dc1a633",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ba7d304768bdb7ccdea66778620306a896152ede93498fa785ffd0a9b74fd5d7",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "9a76e05e78fe72604ae77326b2b08162187aad33"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "f27e01fe7624cca3e69811a0bf9a4efd9dca9fd39f7a3a8f939cae0cfe8cdfb8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "tree",
+      "9a76e05e78fe72604ae77326b2b08162187aad33"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "2d1a799346466e587e7f55325501da390f4343666a5707628e3ac0a3b8f743dd",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "tree",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "96584e60514d1bcde378d77a877c8d7f93450d0ce0a5019ca8eaa91be9a74800",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "8cd354508a56f8c47cc9424c7bdf88ccfced1db7"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "8cd354508a56f8c47cc9424c7bdf88ccfced1db7"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "5609c310f69ef57d6b37ffefacb938cc611a16b0cd3d51683aac2f392c4c4b5f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "1f1ca1ae5acbd2fa5ce8ed11049027fc865bd2cd5efec9ddbe17023a78a6c66c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "9aad30fb78a4a606bd1db0ea1010c8fd3713f1e6"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "9aad30fb78a4a606bd1db0ea1010c8fd3713f1e6"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "7bb3e2d1b2282e0576c0de49d1331ac1e241e0fc99718d423af370de70dad0e3",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "855c5b133a1292738f898aa12d9e73fce820a6127f73d39605431ccc17a2b6ea",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "e73a333a52adac14af0fdded572b637e8283af7f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "f27e01fe7624cca3e69811a0bf9a4efd9dca9fd39f7a3a8f939cae0cfe8cdfb8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "tree",
+      "e73a333a52adac14af0fdded572b637e8283af7f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "5b8e1e54bea37a244d52314b5973a6c856e329bf45465266aaeefaf3f22ddb0b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "tree",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3e549e272d93087f4048e8404c4ecb312e4446669722687e926916f9a4c5180c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "1de7b5f72b5ac89ea522d919f234230766328ef7"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "1de7b5f72b5ac89ea522d919f234230766328ef7"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c695dcc40e7f418d0c891863ded19bdd1a4e9b390d1f9ef50c57177da3ceb6e3",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "184299b638047e92a708c4e5cb835ea73549bfefb122b7cc5898506b15e6f0dc",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "ff9d2838ca2188f532d52a1bac62b4a0ff27b175"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "bc103b4a84971ef6459b294a2b98568a2bfb72cded09d4acd1e16366a401f95b",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/upstream",
+    "arguments": [
+      "cat-file",
+      "blob",
+      "ff9d2838ca2188f532d52a1bac62b4a0ff27b175"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "b02edfb0615ad6a76a7630937a6cfd4e157b18aea26e82820e9913da00b6c231",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "hash-object",
+      "-w",
+      "-t",
+      "blob",
+      "--stdin"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "47d0dd34f098c8bfd146554bb97438bbcbb0a571ac0f0e5783bde7f538c91d66",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "cat-file",
+      "-t",
+      "240231080a6aab225f97b771a69045fb7095ebc4"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "50836eee574ecff79dea3b4fd40673d7d000f7a5f177d8a6a3000b59c78383b8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ce40c61400d04b4bb432a723b3eaac550086a257a58ea6639f562cf080c12684",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "860f2536794986dc245223c16ee1a0cbfb3acf9d01b994a64652270c5f21debe",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c5212c685a61020bf581ee42ec944b105b93522027d73a2cbc4631a4285e9b96",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "ce40c61400d04b4bb432a723b3eaac550086a257a58ea6639f562cf080c12684",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "860f2536794986dc245223c16ee1a0cbfb3acf9d01b994a64652270c5f21debe",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "c5212c685a61020bf581ee42ec944b105b93522027d73a2cbc4631a4285e9b96",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk8ddhcg/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "a067125fc024faa8c989c5d897ae2f2211ed0fbd2947445c4e765c586097fb92",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "83a985511e955758e73657c5ec9a66bdc5430c71a56b9196875aaeb70dc665d8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+      "/tmp/hanlin-object-control-2t_i9tgx/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-2t_i9tgx/origin.git",
+      "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "edde25e39d12af243dd0f120c419ef1407b01999"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,edde25e39d12af243dd0f120c419ef1407b01999,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/upstream",
+    "arguments": [
+      "rev-parse",
+      "a013ec16f6d5118be76441b2f3de94342f15382c:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "83a985511e955758e73657c5ec9a66bdc5430c71a56b9196875aaeb70dc665d8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3a19f0b6fabedc08e675b09640a4492a7fd1165152ec6301231c60f7faac1f20",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "52f6824b33bfe9eac743c697ab108701ab03ab066cf052f30b97294ce10aab46",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "83a985511e955758e73657c5ec9a66bdc5430c71a56b9196875aaeb70dc665d8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3a19f0b6fabedc08e675b09640a4492a7fd1165152ec6301231c60f7faac1f20",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "52f6824b33bfe9eac743c697ab108701ab03ab066cf052f30b97294ce10aab46",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-2t_i9tgx/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "a067125fc024faa8c989c5d897ae2f2211ed0fbd2947445c4e765c586097fb92",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "83a985511e955758e73657c5ec9a66bdc5430c71a56b9196875aaeb70dc665d8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+      "/tmp/hanlin-object-control-ueq3ms6l/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-ueq3ms6l/origin.git",
+      "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "edde25e39d12af243dd0f120c419ef1407b01999"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,edde25e39d12af243dd0f120c419ef1407b01999,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/upstream",
+    "arguments": [
+      "rev-parse",
+      "a013ec16f6d5118be76441b2f3de94342f15382c:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "83a985511e955758e73657c5ec9a66bdc5430c71a56b9196875aaeb70dc665d8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3a19f0b6fabedc08e675b09640a4492a7fd1165152ec6301231c60f7faac1f20",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "52f6824b33bfe9eac743c697ab108701ab03ab066cf052f30b97294ce10aab46",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "83a985511e955758e73657c5ec9a66bdc5430c71a56b9196875aaeb70dc665d8",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3a19f0b6fabedc08e675b09640a4492a7fd1165152ec6301231c60f7faac1f20",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "52f6824b33bfe9eac743c697ab108701ab03ab066cf052f30b97294ce10aab46",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-ueq3ms6l/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "d8236eb90d1165fa9c11dc5b53c3cc54c14b81b40e6f03b1a49fad30e80ef0e7",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-zfj39wb7/upstream",
+      "/tmp/hanlin-object-control-zfj39wb7/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-zfj39wb7/origin.git",
+      "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "8d6fcf8b5a314913bd213d245205ace5d07d391f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,8d6fcf8b5a314913bd213d245205ace5d07d391f,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/upstream",
+    "arguments": [
+      "rev-parse",
+      "5fbc9cbd5e1ddd1539455c6e0ef59d4d726a5efe:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "8d6fcf8b5a314913bd213d245205ace5d07d391f:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "92a032b94418b8bc7341b8537f7c293c73e11f10763c001ecc38e30082c32d82",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "74abda19a6ed5358b30b40e1e1acde9a37fa09692c7c5aa21b1a4b7175eb2d4f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "48bc3ed90aac03223e8168e9cbc04e86eaf2710fad8d74e084b94f977a9d1626",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "74abda19a6ed5358b30b40e1e1acde9a37fa09692c7c5aa21b1a4b7175eb2d4f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "48bc3ed90aac03223e8168e9cbc04e86eaf2710fad8d74e084b94f977a9d1626",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-zfj39wb7/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "d8236eb90d1165fa9c11dc5b53c3cc54c14b81b40e6f03b1a49fad30e80ef0e7",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-oino1fgz/upstream",
+      "/tmp/hanlin-object-control-oino1fgz/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-oino1fgz/origin.git",
+      "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "8d6fcf8b5a314913bd213d245205ace5d07d391f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,8d6fcf8b5a314913bd213d245205ace5d07d391f,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/upstream",
+    "arguments": [
+      "rev-parse",
+      "5fbc9cbd5e1ddd1539455c6e0ef59d4d726a5efe:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "update-index",
+      "--assume-unchanged",
+      "Packages/HanlinAgentSDK/Source.swift"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "74abda19a6ed5358b30b40e1e1acde9a37fa09692c7c5aa21b1a4b7175eb2d4f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "48bc3ed90aac03223e8168e9cbc04e86eaf2710fad8d74e084b94f977a9d1626",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "74abda19a6ed5358b30b40e1e1acde9a37fa09692c7c5aa21b1a4b7175eb2d4f",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "48bc3ed90aac03223e8168e9cbc04e86eaf2710fad8d74e084b94f977a9d1626",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-oino1fgz/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "d8236eb90d1165fa9c11dc5b53c3cc54c14b81b40e6f03b1a49fad30e80ef0e7",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-85vjh969/upstream",
+      "/tmp/hanlin-object-control-85vjh969/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-85vjh969/origin.git",
+      "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "8d6fcf8b5a314913bd213d245205ace5d07d391f"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,8d6fcf8b5a314913bd213d245205ace5d07d391f,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/upstream",
+    "arguments": [
+      "rev-parse",
+      "5fbc9cbd5e1ddd1539455c6e0ef59d4d726a5efe:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "36e9419eb4e63fd54d13aae69e0dda692a1a07ae34b5652f836856edb2db7328",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "48bc3ed90aac03223e8168e9cbc04e86eaf2710fad8d74e084b94f977a9d1626",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "64da1e410bb9dd7c2cc496ff59896cec92f2d4f496b73581de00f104f3f4db45",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "36e9419eb4e63fd54d13aae69e0dda692a1a07ae34b5652f836856edb2db7328",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "48bc3ed90aac03223e8168e9cbc04e86eaf2710fad8d74e084b94f977a9d1626",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "ls-files",
+      "--stage",
+      "-z"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "53fa3c9b6e18875f8d4c433cd6c443e11abd1e3e4018626f8118bcda2726b8c5",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-85vjh969/app/Vendor/HanlinSDK",
+    "arguments": [
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "eb00ec4555c64564e9464e51873b260604770f99e7e250fbcb378b571e6a5b89",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "98cad26dc65d8446ac01f44cd6442d2a8ef2a8cc04a200a9542faa0dd99c72df",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+      "/tmp/hanlin-object-control-qk_4fjdb/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-qk_4fjdb/origin.git",
+      "/tmp/hanlin-object-control-qk_4fjdb/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "0f08eaf832f40f20a1cbfd83fd2aaa8dbb612c24"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,0f08eaf832f40f20a1cbfd83fd2aaa8dbb612c24,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-qk_4fjdb/upstream",
+    "arguments": [
+      "rev-parse",
+      "192d279d0b675995b073db563c3d410dafbfa46e:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "eb00ec4555c64564e9464e51873b260604770f99e7e250fbcb378b571e6a5b89",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "98cad26dc65d8446ac01f44cd6442d2a8ef2a8cc04a200a9542faa0dd99c72df",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+      "/tmp/hanlin-object-control-gs7y6rrp/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-gs7y6rrp/origin.git",
+      "/tmp/hanlin-object-control-gs7y6rrp/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "0f08eaf832f40f20a1cbfd83fd2aaa8dbb612c24"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,0f08eaf832f40f20a1cbfd83fd2aaa8dbb612c24,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-gs7y6rrp/upstream",
+    "arguments": [
+      "rev-parse",
+      "192d279d0b675995b073db563c3d410dafbfa46e:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "add",
+      "."
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local historical source"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "eb00ec4555c64564e9464e51873b260604770f99e7e250fbcb378b571e6a5b89",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD:HistoricalOutsidePackages.txt"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e496d80f0bdafe541ff9445a5474082c13df251397dcf9bea63e18aa35bd6e4a",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "add",
+      "-A"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local current consumer"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "98cad26dc65d8446ac01f44cd6442d2a8ef2a8cc04a200a9542faa0dd99c72df",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei",
+    "arguments": [
+      "clone",
+      "--bare",
+      "--quiet",
+      "/tmp/hanlin-object-control-s2ji8nei/upstream",
+      "/tmp/hanlin-object-control-s2ji8nei/origin.git"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "init",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "config",
+      "user.name",
+      "Local source preparation control"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "config",
+      "user.email",
+      "local-control@example.invalid"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "clone",
+      "--quiet",
+      "--depth=1",
+      "--no-local",
+      "file:///tmp/hanlin-object-control-s2ji8nei/origin.git",
+      "/tmp/hanlin-object-control-s2ji8nei/app/Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app/Vendor/HanlinSDK",
+    "arguments": [
+      "checkout",
+      "--quiet",
+      "--detach",
+      "0f08eaf832f40f20a1cbfd83fd2aaa8dbb612c24"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "add",
+      "Scripts"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000,0f08eaf832f40f20a1cbfd83fd2aaa8dbb612c24,Vendor/HanlinSDK"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/app",
+    "arguments": [
+      "commit",
+      "-qm",
+      "Real local app gitlink and exact preparation executables"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "cwd": "/tmp/hanlin-object-control-s2ji8nei/upstream",
+    "arguments": [
+      "rev-parse",
+      "192d279d0b675995b073db563c3d410dafbfa46e:Packages/HanlinMiniAppsBridge"
+    ],
+    "returncode": 0,
+    "stdout_sha256": "3f0a326821ee1943de5fe05661da70a524a5669073887fea690aca3d592ea43c",
+    "stderr": ""
+  }
+]

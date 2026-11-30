@@ -1,0 +1,28 @@
+setUpClass (__main__.AdmissionControls) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.AdmissionControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 413, in setUpClass
+    cls.fixture = SyntheticOriginalFiles(Path(cls.temporary.name) / "repository")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/settings-original-controls-402a105/control.py", line 104, in __init__
+    "input_sha256": {key: self.settings.witness(root / key)["sha256"] for key in self.execution_paths}}
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-5iqa_rw0/repository/Scripts/CI/study-ui-settings-receipts.py", line 101, in witness
+    data = read_bytes(path, maximum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-5iqa_rw0/repository/Scripts/CI/study-ui-settings-receipts.py", line 87, in read_bytes
+    path = canonical_path(path)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-5iqa_rw0/repository/Scripts/CI/study-ui-settings-receipts.py", line 71, in canonical_path
+    require(path.is_absolute() and path == path.resolve(strict=exists), "Redirected/noncanonical path: " + str(path))
+  File "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-5iqa_rw0/repository/Scripts/CI/study-ui-settings-receipts.py", line 53, in require
+    raise ValueError(message)
+ValueError: Redirected/noncanonical path: /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/otzaria-prerequisite-source-controls-5iqa_rw0/repository/Scripts/CI/production-study-v40-ui.py
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.145s
+
+FAILED (errors=1)

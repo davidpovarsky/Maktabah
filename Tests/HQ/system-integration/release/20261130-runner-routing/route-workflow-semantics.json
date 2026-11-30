@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "Parsed YAML equality after removing only explicit routing changes",
+  "workflows": [
+    {
+      "workflow": "ios-testflight",
+      "jobs": [
+        "build-sign-and-upload"
+      ],
+      "unchanged_default_route": true,
+      "unchanged_non_routing_semantics": true,
+      "sha256": "12dfaa38516dac23cb2a5282a14dca6d2f8e0e6c6699c5d128c77b39c3925a01"
+    },
+    {
+      "workflow": "sefaria-embedded-validation",
+      "jobs": [
+        "runtime27",
+        "runtime27-release-native",
+        "runtime27-release-production"
+      ],
+      "unchanged_default_route": true,
+      "unchanged_non_routing_semantics": true,
+      "sha256": "4ab057af76cf260c66372c42dcdca0c8f2ed294872883335caa9fd982d28da0e"
+    }
+  ]
+}

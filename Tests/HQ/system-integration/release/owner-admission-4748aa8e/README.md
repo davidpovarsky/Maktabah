@@ -1,0 +1,11 @@
+# R1 exact protected-source admission
+
+This package records source authorization for the frozen R1 candidate `4748aa8e9b54fe721d9b98772d5457a7e0a9546c`. The user requested the system integration implementation and staged TestFlight delivery. The three necessary original connection points were reviewed against the accepted Study baseline `86d319e6b42939f0ef00b6462bbd81b1a6703ca0`.
+
+The unchanged canonical preview generated the complete 79-path manifest and verified 76 reusable attestations. Exactly three protected files changed: the Xcode project registers seven isolated menu source files and their localized catalog; both existing app delegate configurations forward native menu callbacks; the original main scene installs scene-local menu registration within the existing navigation environment. The task diffs and scope ledger describe the necessity and boundaries.
+
+The existing tracked `sign-reviewed-final.py` helper was recovered from blob `b5258100c9b399f62a71739bb3dca8cf301e228f`. Its canonical LF SHA-256 exactly matches the previously used Study signer. Before local DPAPI access, that original helper checked the immutable candidate, clean source, canonical signer/verifier hashes, all manifest and patch hashes, precise three-path change scope, stable patch identities, and the authenticated GitHub public verification key. It then verified 76 unchanged signatures and signed only the three changed source patches. The private identity was retained in memory by the original helper and was not exported; no key or trust setting changed.
+
+`canonical-complete-patches.zip` contains the original complete manifest and all 79 exact canonical patch files. Its digest is in `PACKAGE.json`; individual patch digests are in the manifest. The pre-sign preview is retained with its original unsigned status; the separate signing receipt records the actual successful signing operation. The registry update and this package contain no application code change.
+
+This source-admission result does not establish SDK qualification, native menu behavior, the original full acceptance matrix, archive/export success, TestFlight processing or physical iPad acceptance. The unchanged immutable owner release gate is executed separately on the committed registry, and the final integrated release head must pass it again before signing.

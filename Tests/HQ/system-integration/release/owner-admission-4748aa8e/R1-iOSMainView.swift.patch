@@ -1,0 +1,15 @@
+diff --git a/Source/UI/iOS/Views/iOSMainView.swift b/Source/UI/iOS/Views/iOSMainView.swift
+index f024fc12cafd2e9fd5f8ec81a0c43176f5abb73c..752835667b8e5a7e534e9181412c39c263d0fa36 100644
+--- a/Source/UI/iOS/Views/iOSMainView.swift
++++ b/Source/UI/iOS/Views/iOSMainView.swift
+@@ -204,6 +204,10 @@ struct iOSMainView: View {
+                 .opacity(0.02)
+                 .allowsHitTesting(false)
+         }
++        .background(
++            MaktabahSystemMenuSceneRegistration(manager: navigationManager)
++                .frame(width: 0, height: 0)
++        )
+         .modifier(MaktabahNativeRoutingHost(manager: navigationManager, selectedTab: originalSelectedTab,
+             columnVisibility: originalColumnVisibility, showSettings: originalSettingsPresentation,
+             sidebar: MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil,

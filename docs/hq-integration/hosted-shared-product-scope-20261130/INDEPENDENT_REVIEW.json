@@ -1,0 +1,90 @@
+{
+  "acceptance_boundary": "Source review and reuse of existing focused controls only. SDK, app, native, Release and TestFlight gates remain separately required.",
+  "checked_boundaries": [
+    "Legacy PRODUCTS remains the identical ordered twelve-product list; CURRENT_PRODUCTS adds only AI_Hanlin.",
+    "Thirteen products require the exact committed current9bc/9565 source contract and its digest, current Hanlin revision, GitHub Actions producer and private release transport. Missing/wrong selection, reordered/extra/subset product inventories do not satisfy the original exact provider comparison.",
+    "validate_provider preserves full original ownership, exact producer identity, complete source snapshot equality, original package locks and Clang checks. AI_Hanlin receives the same actual declaration-byte and positive definition-count checks as every existing Host product.",
+    "App ownership now requires the AI_Hanlin namespace in the original editor and applies the existing exact one-provider equality to its required definitions. No duplicate-provider predicate is relaxed.",
+    "After-UI reuse re-reads the committed composition and requires the resolved admission scope/owner products plus prior proof scope to match exactly, in addition to the original producer and complete image hashes. A twelve-product pre-UI proof cannot satisfy a current thirteen-product route.",
+    "Legacy after-UI reuse preserves its historical receipt shape and behavior.",
+    "The generator changes only the exact expected current product list. Complete owner/source equality and all three variant mappings remain. Release production_input.shared_runtime must still equal independently observed original facts before the separate consumer source pin is added.",
+    "Existing live qualification, private mirror, retained metadata, NOTICE and final product-source gates are unchanged. Failed raw symbol observations cannot qualify the SDK or produce final admission configs.",
+    "New host_product_scope is a separate resolved-admission field. host_source_equivalence retains its exact pin/review shape, compatible with the reviewed Hanlin historical-object preparation helper.",
+    "No final-source binding cycle is introduced: generation remains after the final product source and NOTICE; all generated admission files remain outside the four product trees."
+  ],
+  "existing_controls": {
+    "bytes": 2094,
+    "errors": 0,
+    "failures": 0,
+    "log": "/home/ubuntu/otzaria-shared-products-controls-20261130-r1/CONTROL_LOG.txt",
+    "log_bytes": 5592,
+    "log_sha256": "886c667a0552a0654742c51c2452fab320809baec3e92024bc5a6a440c1d54bf",
+    "receipt": "/home/ubuntu/otzaria-shared-products-controls-20261130-r1/RESULT.json",
+    "scope": "Existing execution uses genuine committed review Git data, explicit synthetic distribution/symbol doubles and a retained failed-source observation. This review read and authenticated the receipt/log; no controls were rerun.",
+    "sha256": "84720bbff23b2484d8725122ad810ca2d1ab8dc1521d245bfacf18017724a0b5",
+    "skipped": 0,
+    "tests": 33
+  },
+  "findings": [],
+  "inputs": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+      "bytes": 24470,
+      "sha256": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+      "bytes": 13856,
+      "sha256": "8ba88633289375d0a0a87de82e8055c3804dbdef91e5ac4635dc731039712692"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 29164,
+      "sha256": "7ba85abf4f094e82be6e8f78114c00d2e2b22f64f31bc8d9a872b3c3f880a3e5"
+    },
+    "Scripts/CI/test_shared_host_product_scope.py": {
+      "bytes": 28177,
+      "sha256": "9bfcdd046ade475f62fcbdd5077f9d575c22e31df38722c92fc6af35ce95adc8"
+    }
+  },
+  "retained_observation": {
+    "ai_hanlin_definitions": 7269,
+    "bytes": 57470,
+    "failed_original_receipt_modified": false,
+    "full_sdk_accepted": false,
+    "host_products": [
+      "AI_Hanlin",
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinChatCore",
+      "HanlinScriptUI",
+      "HanlinChatUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinPlatformContracts",
+      "FloatingPanel",
+      "TorahInspectorCore",
+      "TorahInspectorUI",
+      "ZIPFoundation"
+    ],
+    "path": "/workspace/scratch/be6ce13610e6/wave1-sdk/failed-a0e-ownership/actual-ownership-analysis/RESULT.json",
+    "run_id": "46322771839",
+    "sha256": "8e69dba0d0dcfb769161a1f4c2aeb8aa9e970ab9b25cb529cc32b2e643db5c48",
+    "source_sha": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803"
+  },
+  "review_actions": {
+    "final_config_generation": 0,
+    "module_executions": 0,
+    "native_commands": 0,
+    "network_operations": 0,
+    "signature_operations": 0,
+    "source_edits": 0,
+    "test_reruns": 0
+  },
+  "reviewed_at": "2026-11-30T01:19:32.466743+00:00",
+  "reviewed_baseline": {
+    "generator_sha256": "6610305c9591ef8fd6aa082026ef5a37196c590f54340bbec610085dd415986b",
+    "runtime_sha256": "34403e169ff0dcff9b08cf28a85ad0013e99ce8d89e617f64aed4d20a8ea309c"
+  },
+  "reviewer": "wave3_ui",
+  "schema": "otzaria.independent-shared-host-product-source-review/1",
+  "source_owner": "wave2_library",
+  "status": "CLEAR_NO_BLOCKING_FINDINGS"
+}

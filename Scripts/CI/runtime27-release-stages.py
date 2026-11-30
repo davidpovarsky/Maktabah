@@ -72,6 +72,9 @@ def build_evidence_paths():
                  "original-editor-release-simulator", "original-editor-release-device"]:
         if (base / name).exists():
             paths.append(base / name)
+    source_oracle = ROOT / "build/study-layout-source-oracle"
+    if source_oracle.exists():
+        paths.append(source_oracle)
     return paths
 
 

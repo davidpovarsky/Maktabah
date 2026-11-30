@@ -1,0 +1,29 @@
+{
+  "schema": "otzaria.owner-reviewed-final-delta/1",
+  "source_sha": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+  "manifest_sha256": "fd4200a335c54fd9e738513045b405ea87d069739d41cf627e1b3ff86931e5a3",
+  "registry_sha256": "362ab6cc7fe422f50bd0b9072ec2164e0cbf12a08c54e0f5d8137ccee83b8733",
+  "total_patches": 79,
+  "reuse_count": 76,
+  "signed_count": 3,
+  "changed": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "patch_id": "OWNER_PATCH_003",
+      "head_blob_sha": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+      "patch_digest_sha256": "947a3f2319229f2f02563e48eaef8f0bbf5ecb5d7ee66758b3c4ae8cb254fbf8"
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "patch_id": "OWNER_PATCH_041",
+      "head_blob_sha": "e31beffea5b2f693eada17c631c3223c70fccef7",
+      "patch_digest_sha256": "152338d24452c677c2d21bf524744a0b13863d0106ccc640961f3c8edd92dfaf"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "patch_id": "OWNER_PATCH_047",
+      "head_blob_sha": "752835667b8e5a7e534e9181412c39c263d0fa36",
+      "patch_digest_sha256": "b87effed75675eca07a64d0b94a73b59d42ba5aa54db7079b4129446abfa4084"
+    }
+  ]
+}

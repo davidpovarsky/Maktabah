@@ -1,0 +1,58 @@
+{
+  "actual_control_receipt": {
+    "bytes": 1816,
+    "errors": 0,
+    "failures": 0,
+    "host": "Oracle",
+    "independently_read": true,
+    "path": "/home/ubuntu/otzaria-hosted-sdk-consumer-20261129/docs/hq-integration/hanlin-source-composition-20261129/RESULT.json",
+    "sha256": "76e56c7f3c9fda63400bf69e181ccb61cf6a6ccb15666764efcf01c9001d3fd2",
+    "skipped": 0,
+    "tests": 18
+  },
+  "at": "2026-11-29T16:57:25.898483+00:00",
+  "execution_by_reviewer": {
+    "control_reruns": 0,
+    "native_builds": 0,
+    "signatures": 0,
+    "source_review_only": true
+  },
+  "findings": [],
+  "independent_source_observation": "wave1-miniapps/HANLIN_THREE_SOURCE_ROLES_OBSERVATION.json",
+  "preserved_boundaries": [
+    "SDK and Host Hanlin9bc remain distinct from genuine MiniApps9565 producer",
+    "Complete SDK owner remains bound to genuine5162-file snapshot by unchanged validate_provider",
+    "Exact943 shared-package projection uses unchanged original shared-source verifier and real current working bytes",
+    "Complete959-file Host inventory returned unchanged; exact16-file Bridge/Picker compatibility uses unchanged original MiniApps verifier",
+    "All shared and Bridge/Picker trees agree with independently observed actual9bc and9565 Git objects",
+    "Original verifier authenticated before import and against committed source",
+    "Only explicit new committed source-composition selector takes new route; all historical reviews retain v1 path",
+    "No mutable original receipts, skipped native predicates, qualification promotion or new producer identity"
+  ],
+  "reviewed_files": {
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": {
+      "bytes": 2368,
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 26455,
+      "sha256": "34403e169ff0dcff9b08cf28a85ad0013e99ce8d89e617f64aed4d20a8ea309c"
+    },
+    "Scripts/CI/test-original-editor-hanlin-source-composition.py": {
+      "bytes": 18156,
+      "sha256": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8"
+    }
+  },
+  "reviewer": "built-in-wave1-engine-agent",
+  "schema": "otzaria.independent-hanlin-source-composition-review/1",
+  "sdk_or_native_acceptance": false,
+  "status": "READ_ONLY_SOURCE_REVIEW_CLEAR"
+}

@@ -1,0 +1,20 @@
+{
+  "bytes": 7956,
+  "existing_controls": "W3 actual 19/19 follow-up retained; reviewer did not rerun controls.",
+  "native_commands": 0,
+  "network_operations": 0,
+  "new_controls_executed": 0,
+  "reviewed_boundaries": [
+    "Exact admitted current source-composition selection; legacy route returns without module import or additional Git activity.",
+    "Committed original preparer and composition module are checked before importing.",
+    "Current parent gitlink, index gitlink, clean actual SDK HEAD, original full preparation proof and origin are compared before and after the bounded operation.",
+    "Missing objects alone trigger the exact depth-one refetch/no-filter/no-FETCH_HEAD/no-maintenance fetch; no checkout/reset occurs.",
+    "Complete producer tree blobs are checked with lazy fetching disabled, plus exact reviewed package trees.",
+    "Receipt explicitly records source readiness only and grants no SDK or native acceptance."
+  ],
+  "reviewed_source": "/workspace/scratch/be6ce13610e6/wave3-hanlin-hydration-20261130/Scripts/CI/prepare_hanlin_source_composition.py",
+  "schema": "otzaria.hanlin-composition-hydration-source-review/1",
+  "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb",
+  "source_mutations": 0,
+  "status": "CLEAR_NO_CONCRETE_BLOCKING_FINDING"
+}

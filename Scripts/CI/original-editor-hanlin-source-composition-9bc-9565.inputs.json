@@ -1,0 +1,50 @@
+{
+  "consumer_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "full_host_source_inventory_preserved": true,
+  "full_sdk_owner_and_snapshot_preserved": true,
+  "host_file_count": 959,
+  "host_package_roots": [
+    "Packages/HanlinAgentSDK",
+    "Packages/HanlinPlatform",
+    "Packages/HanlinPresentationSDK",
+    "Packages/HanlinMiniAppsBridge"
+  ],
+  "miniapps_consumer_trees": {
+    "Packages/HanlinMiniAppsBridge": "f9e7a3a2324c88bbceaf81484f9bad1db1b740db",
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge": "5334065bd54293b0e9c9a6e05eab166804796e41",
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker": "f0f17afc728387b6bbc6d6868b3bc9d23643018a"
+  },
+  "miniapps_file_count": 16,
+  "miniapps_producer_revision": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "miniapps_producer_trees": {
+    "Packages/HanlinMiniAppsBridge": "98ef5d2b47c03f4ea98319a851abae183f500a40",
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge": "5334065bd54293b0e9c9a6e05eab166804796e41",
+    "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker": "1feabd59239b4ce32b007d1ff252cc30703a8774"
+  },
+  "miniapps_source_review": {
+    "path": "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json",
+    "sha256": "415b927e5ddca90b31e5edf15c1939a77a1455e44f9a980ca549b5ebb789f67f"
+  },
+  "original_validator": {
+    "path": "Scripts/CI/original_editor_hanlin_equivalence.py",
+    "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+  },
+  "repository": "davidpovarsky/hanlin-ai",
+  "schema": "otzaria.shared-hanlin-source-composition/1",
+  "scope": "EXACT_SHARED_PACKAGE_PROJECTION_AND_SEPARATE_ORIGINAL_MINIAPPS_SOURCE_NO_NATIVE_CREDIT",
+  "sdk_or_native_acceptance_granted": false,
+  "sdk_producer_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "shared_file_count": 943,
+  "shared_package_roots": [
+    "Packages/HanlinAgentSDK",
+    "Packages/HanlinPlatform",
+    "Packages/HanlinPresentationSDK"
+  ],
+  "shared_sha256_map_digest": "3e90741135c5f24361528f728e6b7e1b007ae4252a19aae09ed92a583033134f",
+  "shared_trees": {
+    "Packages/HanlinAgentSDK": "498032fa42a1bccbbbfcd0335ee61533af3ad086",
+    "Packages/HanlinPlatform": "ba13838bbc6bf30f271a1d3c366b4a6f4d07a332",
+    "Packages/HanlinPresentationSDK": "b695125356df74b9d31974583d605c381555ad58"
+  },
+  "source_projection_only": true
+}

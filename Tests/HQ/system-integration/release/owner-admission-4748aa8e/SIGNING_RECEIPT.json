@@ -1,0 +1,22 @@
+{
+  "kind": "ORIGINAL_GUARDED_LOCAL_DPAPI_OWNER_SIGNING",
+  "candidate": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+  "helper_path": "C:\\Users\\DAVID\\Code\\Maktabah-study-acceptance-gate-20261130\\docs\\hq-integration\\release-completion-20261129\\owner-approval\\sign-reviewed-final.py",
+  "helper_sha256": "961461987f2e0974b8956862c297680df4fd888e53089579fd03c27dba0281fa",
+  "manifest_sha256": "fd4200a335c54fd9e738513045b405ea87d069739d41cf627e1b3ff86931e5a3",
+  "delta_sha256": "d4f51b2f57f599755e2aad33040ab35cd671555812683af118587dd64f1b2310",
+  "scope_ledger_sha256": "e52020769ed9b40c62a86c34af5fb51571cf34ca4b3dc24861520226f4baf3e2",
+  "public_key_fingerprint": "b0f0fa39ad1b59595699cd7eaef340a17567c9ff8dbe1408c2372c2a5866818b",
+  "exit_code": 0,
+  "stdout": "Verified 76 unchanged attestations and signed 3 updated patches locally\n",
+  "stderr": "",
+  "elapsed_seconds": 30.327999999994063,
+  "private_key_exported": false,
+  "key_or_trust_changed": false,
+  "native_acceptance_inferred": false,
+  "output": {
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-owner-preview-4748aa8e-20261130-attempt2\\R1_SIGNED_REGISTRY.json",
+    "bytes": 115709,
+    "sha256": "0587f480cba49010f09b5cc764074e2403d39985ed676010ccf8d7f988118836"
+  }
+}

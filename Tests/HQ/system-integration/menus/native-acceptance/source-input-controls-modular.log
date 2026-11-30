@@ -1,0 +1,15 @@
+test_canonical_ui_guard_still_rejects_unit_bundle (__main__.HostedContractControls.test_canonical_ui_guard_still_rejects_unit_bundle) ... ok
+test_contract_accepts_explicit_hosted_shape_without_ui_credit (__main__.HostedContractControls.test_contract_accepts_explicit_hosted_shape_without_ui_credit) ... ok
+test_failed_or_skipped_log_cannot_be_relabelled_by_passed_tree (__main__.HostedContractControls.test_failed_or_skipped_log_cannot_be_relabelled_by_passed_tree) ... ok
+test_failure_skip_missing_count_and_wrong_device_fail (__main__.HostedContractControls.test_failure_skip_missing_count_and_wrong_device_fail) ... ok
+test_hosted_guard_rejects_ui_bundle_and_wrong_target (__main__.HostedContractControls.test_hosted_guard_rejects_ui_bundle_and_wrong_target) ... ok
+test_missing_case_duplicate_case_and_build_only_footer_fail (__main__.HostedContractControls.test_missing_case_duplicate_case_and_build_only_footer_fail) ... ok
+test_hash_and_flat_path_rejections (__main__.OriginalSourceControls.test_hash_and_flat_path_rejections) ... ok
+test_legacy_and_partial_results_cannot_establish_embedded_capture (__main__.OriginalSourceControls.test_legacy_and_partial_results_cannot_establish_embedded_capture) ... ok
+test_original_null_and_expanded_anchor_semantics_are_preserved (__main__.OriginalSourceControls.test_original_null_and_expanded_anchor_semantics_are_preserved) ... ok
+test_study_inputs_are_required_for_both_real_device_suites_only (__main__.OriginalSourceControls.test_study_inputs_are_required_for_both_real_device_suites_only) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.039s
+
+OK
