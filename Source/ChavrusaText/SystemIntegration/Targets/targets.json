@@ -381,7 +381,8 @@
         "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings",
         "Source/Features/Annotations/Models/Annotation.xcstrings"
-      ]
+      ],
+      "swiftObjCInteropMode": "objc"
     }
   ],
   "existingTargetSources": {

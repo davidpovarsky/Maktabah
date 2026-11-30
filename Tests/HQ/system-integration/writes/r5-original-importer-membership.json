@@ -1,0 +1,15 @@
+{
+  "scope": "R5_SOURCE_IMPORTER_CONFIGURATION_NATIVE_BUILD_PENDING",
+  "sourceBase": "a0ae3ef88be15e1c377793cb3056f4aba3bf72c4",
+  "target": "MaktabahShare",
+  "change": "Explicit Swift Objective-C importer matches original React host used by the qualified R2/R3 extension targets.",
+  "originalEditor": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+  "originalLifetimeModels": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+  "existingOriginalEditorGuard": "os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION",
+  "originalSourceBodiesChanged": false,
+  "sharedRendererCatalogAlreadyPresent": "Source/Features/Annotations/Models/Annotation.xcstrings",
+  "mainApplicationImporterUnchanged": true,
+  "runtimeClaim": false,
+  "nativeBuildClaim": false,
+  "testFlightClaim": false
+}
