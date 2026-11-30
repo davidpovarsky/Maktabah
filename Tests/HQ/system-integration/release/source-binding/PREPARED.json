@@ -1,0 +1,52 @@
+{
+  "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+  "application_trees": {
+    "Maktabah-iOSUITests": "ea58cb4c3bda28cc06eb40685aa9042d5242c7c3",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "approved_component_sha": "6f8f7500247e3fba240a6e9bb967e14b6547e1c6",
+  "complete_product_delta_count": 372,
+  "manifest_sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd",
+  "native_ui_executed": 0,
+  "new_product_paths": [
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+    "Maktabah.xcodeproj/project.pbxproj",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuPage.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuText.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings",
+    "Source/UI/iOS/MaktabahApp.swift",
+    "Source/UI/iOS/Views/iOSMainView.swift"
+  ],
+  "performance_acceptance": false,
+  "preserved_contracts": [
+    "all previous accepted components and reviewed merges",
+    "original official corpus assets and counts",
+    "all original selected cases and workloads",
+    "engine/resource/SDK artifact inputs",
+    "all original validators"
+  ],
+  "previous_binding_sha256": "d5473bbbcdf9f8762d37572c5f1af25d2d238d368484a2e98feb673bceeb62ad",
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12610,
+      "execution_input_count": 45,
+      "sha256": "9e6abfee1a8e1b295edc631bdfc563f9ef66eadff6ae8bfc59aa527122a9ef72"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17056,
+      "execution_input_count": 67,
+      "sha256": "1e5ddbd3e13d16e30052c48cfea632b8ba4ecd31a91ae644c983ffd8cfb7b9a9"
+    }
+  },
+  "registered_native_test_tree": "a47f5a5b0fbce012fefa87ef32f91ff3e5fd1fe5",
+  "schema": "otzaria.r1.original-source-binding-preparation/1",
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+  "testflight_uploaded": false
+}

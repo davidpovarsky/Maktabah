@@ -57,6 +57,7 @@
     "shared_original_account_exchange_ui": "7f956284abf4c07d00a2db5c91187eaca7bfdcc6",
     "stable_native_group_segments": "816672732d0c96f192a2a2af22f405df67855272",
     "study_workspace_locale": "a30962719873962e18b08fa1ad7a9df6a925fc72",
+    "system_r1_original_native_menus_and_acceptance_6f8f7500": "6f8f7500247e3fba240a6e9bb967e14b6547e1c6",
     "unified_study_anchored_data_48f6e11f": "48f6e11f617e2abca10af3e0c5a8d8602de78970",
     "unified_study_annotation_ui_acceptance_be21d467": "be21d467cbdbb485d32d8dc3733b15e8f1be4a68",
     "unified_study_logical_column_geometry_735b0606": "735b0606724e3564483fc697e77e149c54176371",
@@ -92,11 +93,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "46ff01884809489a7f046f8c2c6ee712da23431b",
+  "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
   "application_trees": {
-    "Maktabah-iOSUITests": "824e8528a236dcf4d5487c8c44932f1ba95ddc4f",
-    "Maktabah.xcodeproj": "4c529b2ef7f637c4cf53fdf56ac2d060629b2c53",
-    "Source": "fb2029be363196850e524c50c686245ce74eac01",
+    "Maktabah-iOSUITests": "ea58cb4c3bda28cc06eb40685aa9042d5242c7c3",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
@@ -111,18 +112,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
+    "application_source_sha": "46ff01884809489a7f046f8c2c6ee712da23431b",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 209079,
+      "bytes": 406718,
       "kind": "blob",
       "mode": "100644",
-      "object": "4790274124f01143caa7a276c5d28782c5867eb8",
-      "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+      "object": "9126c9da69534ea2a318e0b7dac1e62a087a2261",
+      "sha256": "d5473bbbcdf9f8762d37572c5f1af25d2d238d368484a2e98feb673bceeb62ad"
     },
-    "manifest_source": "dd12809e43fe8f972ff33560a326e8e1f9621952",
-    "purpose": "Preserve the complete prior source-only binding, accepted component attribution, and historical merge rationale; it grants no acceptance to the current source.",
-    "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+    "manifest_source": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "purpose": "Preserve the complete prior source-only binding and accepted component/merge provenance; no historical native credit.",
+    "sha256": "d5473bbbcdf9f8762d37572c5f1af25d2d238d368484a2e98feb673bceeb62ad"
   },
   "product_delta": [
     {
@@ -693,6 +694,19 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 16701,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "75a1f50d04240c5007b412328b1cf89d81ec2cf2",
+        "sha256": "63379acf72adecf204a351774bd56b20910167f7146c485f6b9c7f85ab0fc941"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 1737,
         "kind": "blob",
         "mode": "100644",
@@ -706,11 +720,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 674680,
+        "bytes": 679292,
         "kind": "blob",
         "mode": "100644",
-        "object": "a12f4d03a029eca61d4dd67aed4dbc782841ad32",
-        "sha256": "4f8f1119e8ae02b1e10034f6b67af2a2f7fba2386a40c0e96ca0c8bf73775295"
+        "object": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+        "sha256": "a3065d4bcbd857eedc8880c5b5b43466a43212304779f1fa961fcc283ad8a548"
       },
       "before": {
         "bytes": 602975,
@@ -719,27 +733,8 @@
         "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
         "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
       },
-      "component": "unified_study_native_ui_actions_d476c7d6",
-      "path": "Maktabah.xcodeproj/project.pbxproj",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 625580,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "15bdc85bd3ef17b24e9b6a4c07de0e959f78788e",
-          "sha256": "ec801013d0017532b125c55304bc39a31757d18de0509489b125f14fdeab8d45"
-        },
-        "before": {
-          "bytes": 602975,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
-          "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
-        },
-        "component": "wave3_component_target_membership",
-        "path": "Maktabah.xcodeproj/project.pbxproj"
-      }
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Maktabah.xcodeproj/project.pbxproj"
     },
     {
       "adoption": "EXPLICIT_REVIEWED_MERGE",
@@ -1156,6 +1151,13 @@
           "mode": "100644",
           "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
           "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
+        },
+        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 5988,
@@ -2236,6 +2238,13 @@
           "object": "f3958b83b551c6c05b6c34efbf5dc0ddf4b18f85",
           "sha256": "ce8ca34400da1458e51a1356e1f9c3591baef161333131280a51f2c66940bd9f"
         },
+        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 21971,
           "kind": "blob",
@@ -3040,6 +3049,13 @@
           "mode": "100644",
           "object": "74f4fb173e123bc322bb75b8ac746ae049131282",
           "sha256": "517baf0bdb8900127ae5e3bd58a5bed8d8fe4cfc7494890acba431c18685bbce"
+        },
+        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 86337,
@@ -3857,6 +3873,13 @@
           "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
           "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
         },
+        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 38732,
           "kind": "blob",
@@ -4501,6 +4524,13 @@
           "mode": "100644",
           "object": "ed7eaacdd03eca57dbc4ed6019e304c0f217f7c4",
           "sha256": "8ab9c6130fc2ead55d321e1142e5c74e4796b0a3e1b420ea68333dd5211ea998"
+        },
+        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 15325,
@@ -5294,6 +5324,110 @@
         "component": "study_workspace_locale",
         "path": "Source/ChavrusaText/StudyWorkspace/UI/StudyProfileMenu.swift"
       }
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8199,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7f7257ae4215f2e263030b530794f99c165d72e4",
+        "sha256": "009c7f0d96ccf71af15a6dcfb2a44eda5fd501d40d89484591ad5e6ab61668a1"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12578,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "222b9141440755dd26eb43425a154031d31b6aed",
+        "sha256": "f9fa415a5ff335d3cb41e278da44d2d1cfca7806bc627d6084cf69b3877e66dc"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1215,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f2f68deb71c134d3782c579ddb9d18e4ec0338ab",
+        "sha256": "e48ca496205b1d8ce5675c35274e9c6706822a48b71148faa3edde2093d09475"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuPage.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3073,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5ff0acfa05c1f47b20911c3f9d3eb79a802ed370",
+        "sha256": "d0afee77357ff12aad33aaa677bacdc23db38a2ce99fae8b84174e33136063f6"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8606,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "80841f4caa24d90e9c1acb473907b5457e1186c0",
+        "sha256": "e3ca7cf6875aac830e87280bc06e5c6b6700fa4e05fcde5cbba83069d1c64cf9"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 657,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7133b8a6f0b315aca0287cab18dca4f4e4be3278",
+        "sha256": "f9fb48dab575da0c0bfee1a0236e992740eb021b671702a5db1261538992477a"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuText.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7990,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "23c1ca6f5fb44f8a655bd1a8b01794858d2d3b99",
+        "sha256": "02cf2c4f1474413e1e94df84689c3d27db53211560fb4b8cf45ea1549a2cdf5b"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 24297,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "367b635a379c925d28e232f2227222cc36638e5c",
+        "sha256": "c0e73173e42e914d5840b92d3ad3febe813e05c65f6001ddd55af8d4d2cd7165"
+      },
+      "before": null,
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9714,11 +9848,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 14743,
+        "bytes": 15778,
         "kind": "blob",
         "mode": "100644",
-        "object": "3c5fc8c64b9a715adfdc5d03af203e2706fee5d3",
-        "sha256": "4a5fc20b0f4529c04ef5290564a7d9d12c2a53be9ec43008ff0da8f223cd4a65"
+        "object": "e31beffea5b2f693eada17c631c3223c70fccef7",
+        "sha256": "db4d7e40b7e94d00fd2acc2bee43348d9ee2391f19839ce3afa83dca2c2e71e8"
       },
       "before": {
         "bytes": 14660,
@@ -9727,7 +9861,7 @@
         "object": "465c81c9af7c75136898e0afe92fb80b35178d7c",
         "sha256": "1954ba44e312863a2a9c82641eb295365c8294ce86330e5c9e9a862780eb2647"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
       "path": "Source/UI/iOS/MaktabahApp.swift"
     },
     {
@@ -9828,11 +9962,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 34994,
+        "bytes": 35145,
         "kind": "blob",
         "mode": "100644",
-        "object": "f024fc12cafd2e9fd5f8ec81a0c43176f5abb73c",
-        "sha256": "91bfeb4ea4e961c268916cf79ecf197165a19dc98ba0bc6279728feb423d8ae8"
+        "object": "752835667b8e5a7e534e9181412c39c263d0fa36",
+        "sha256": "d05f7ab7e1278988510bb5198aff246038d75e9fd53769f494d82aa82d67c2c3"
       },
       "before": {
         "bytes": 32842,
@@ -9841,27 +9975,8 @@
         "object": "e7dacac1ef5755f921ad697ae54d2d066952b1ba",
         "sha256": "2f4116739648ca5fe7c0efe08888aff3494dcf4cb3405d9c0fff462e1d4fec20"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/UI/iOS/Views/iOSMainView.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 33352,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4a86c5a4e98f8487d8da6eab0b824cc98f13d3b7",
-          "sha256": "124b45b93116c972894662eede46983929855e9049136e3ac91d812a1b1eed49"
-        },
-        "before": {
-          "bytes": 32842,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e7dacac1ef5755f921ad697ae54d2d066952b1ba",
-          "sha256": "2f4116739648ca5fe7c0efe08888aff3494dcf4cb3405d9c0fff462e1d4fec20"
-        },
-        "component": "guided_navigation_native",
-        "path": "Source/UI/iOS/Views/iOSMainView.swift"
-      }
+      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "path": "Source/UI/iOS/Views/iOSMainView.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
