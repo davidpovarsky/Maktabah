@@ -21,7 +21,7 @@ def verify_maktabah_system_extension_pods!(installer)
     name = definition.fetch('name')
     aggregate = installer.aggregate_targets.find { |item| item.target_definition.name == name }
     raise "Missing original engine Pods aggregate for #{name}" unless aggregate
-    raise "Incomplete dependency inheritance for #{name}" unless aggregate.target_definition.inheritance == :complete
+    raise "Incomplete dependency inheritance for #{name}" unless aggregate.target_definition.inheritance.to_s == 'complete'
     actual = aggregate.pod_targets.map { |pod| pod.root_spec.name }.uniq
     missing = required - actual
     raise "Missing original engine products for #{name}: #{missing.join(', ')}" unless missing.empty?
