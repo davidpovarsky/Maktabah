@@ -775,13 +775,6 @@ jobs:
           set -Eeuo pipefail
           mkdir -p "$BUILD_DIR/logs"
           container_id="iCloud.com.davidpovarsky.chavrusatext"
-          automatic_derived="$BUILD_DIR/DerivedDataProvisioningAutomatic"
-          auth_args=(
-            -allowProvisioningUpdates
-            -authenticationKeyPath "$ASC_KEY_PATH"
-            -authenticationKeyID "$ASC_KEY_ID"
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-          )
 
           verify_signed_app() {
             local app="$1"
@@ -804,67 +797,59 @@ jobs:
             CONTAINER_ARGS=(-workspace Maktabah.xcworkspace)
           fi
 
-          automatic_ok=false
-          if xcodebuild build \
-            "${CONTAINER_ARGS[@]}" \
-            -scheme "$SCHEME" \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath "$automatic_derived" \
-            -clonedSourcePackagesDirPath build/SourcePackages \
-            -disableAutomaticPackageResolution \
-            DEVELOPMENT_TEAM="$TEAM_ID" \
-            CHAVRUSATEXT_CODE_SIGN_STYLE=Automatic \
-            CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Development" \
-            CHAVRUSATEXT_PROFILE_SPECIFIER="" \
-            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            OTZARIA_DEFAULT_DATA_PROFILE="$DATA_PROFILE" \
-            ENABLE_USER_SCRIPT_SANDBOXING=NO \
-            CLANG_USE_OPTIMIZATION_PROFILE=NO \
-            RCT_NO_LAUNCH_PACKAGER=1 \
-            SKIP_BUNDLING=1 \
-            PROJECT_ROOT="${PWD}/Vendor/SefariaMobile/Upstream" \
-            "${auth_args[@]}" \
-            | tee "$BUILD_DIR/logs/automatic-provisioning-build.log"; then
-            automatic_app=$(find "$automatic_derived/Build/Products/Release-iphoneos" -maxdepth 1 -type d -name '*.app' -print -quit)
-            if [ -n "$automatic_app" ] && verify_signed_app "$automatic_app" automatic; then
-              automatic_ok=true
-            fi
-          fi
-
-          if [ "$automatic_ok" = true ]; then
-            echo "SIGNING_MODE=Automatic" >> "$GITHUB_ENV"
-            echo "Provisioning method: Xcode automatic signing with App Store Connect API authentication"
-            exit 0
-          fi
-
-          echo "Automatic provisioning did not produce a qualifying App Store profile; using official App Store Connect provisioning API fallback."
-          generated_profile="$RUNNER_TEMP/ChavrusaText_App_Store_Automated.mobileprovision"
-          profile_metadata="$RUNNER_TEMP/generated-profile.json"
-          "$RUNNER_TEMP/asc-venv/bin/python" Scripts/CI/app-store-connect-provisioning.py create-profile \
-            --key-path "$ASC_KEY_PATH" \
-            --key-id "$ASC_KEY_ID" \
-            --issuer-id "$ASC_ISSUER_ID" \
-            --bundle-id "$APP_BUNDLE_ID" \
-            --certificate-serial "$DISTRIBUTION_CERT_SERIAL" \
-            --output "$generated_profile" \
-            --metadata-output "$profile_metadata"
-
-          security cms -D -k "$SIGNING_KEYCHAIN" -i "$generated_profile" > "$RUNNER_TEMP/generated-profile.plist"
-          profile_uuid=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$RUNNER_TEMP/generated-profile.plist")
-          profile_name=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$RUNNER_TEMP/generated-profile.plist")
-          [[ "$profile_uuid" =~ ^[A-Fa-f0-9-]{36}$ ]] || { echo "::error::Invalid provisioning profile UUID"; exit 1; }
-          echo "APP_PROFILE_UUID=$profile_uuid" >> "$GITHUB_ENV"
-          profile_destination="$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
-          test ! -L "$profile_destination"
-          if [ -e "$profile_destination" ]; then
-            cmp "$generated_profile" "$profile_destination"
+          selection=(
+            python3 Scripts/CI/existing_ios_signing.py
+            --keychain "$SIGNING_KEYCHAIN" --team-id "$TEAM_ID"
+            --bundle-id "$APP_BUNDLE_ID" --container-id "$container_id"
+            --certificate-serial "$DISTRIBUTION_CERT_SERIAL"
+            --entitlements Source/ChavrusaText-iOS.entitlements
+          )
+          profile_receipt="$BUILD_DIR/logs/main-existing-profile.json"
+          profile_origin=existing-installed
+          if "${selection[@]}" --out "$profile_receipt"; then
+            echo "Reusing a validated installed App Store profile"
           else
-            cp "$generated_profile" "$profile_destination"
-            echo "OWNED_APP_PROFILE_PATH=$profile_destination" >> "$GITHUB_ENV"
-          fi
+            selection_status=$?
+            if [ "$selection_status" -ne 3 ]; then
+              exit "$selection_status"
+            fi
+            # Only profile absence reaches the original API fallback. This API
+            # binds the already imported Distribution serial; it creates no key.
+            profile_origin=api-generated
+            generated_profile="$RUNNER_TEMP/ChavrusaText_App_Store_Automated.mobileprovision"
+            profile_metadata="$RUNNER_TEMP/generated-profile.json"
+            "$RUNNER_TEMP/asc-venv/bin/python" Scripts/CI/app-store-connect-provisioning.py create-profile \
+              --key-path "$ASC_KEY_PATH" \
+              --key-id "$ASC_KEY_ID" \
+              --issuer-id "$ASC_ISSUER_ID" \
+              --bundle-id "$APP_BUNDLE_ID" \
+              --certificate-serial "$DISTRIBUTION_CERT_SERIAL" \
+              --output "$generated_profile" \
+              --metadata-output "$profile_metadata"
 
-          manual_derived="$BUILD_DIR/DerivedDataProvisioningManual"
+            profile_receipt="$BUILD_DIR/logs/main-generated-profile.json"
+            "${selection[@]}" --profile "$generated_profile" --out "$profile_receipt"
+
+            security cms -D -k "$SIGNING_KEYCHAIN" -i "$generated_profile" > "$RUNNER_TEMP/generated-profile.plist"
+            profile_uuid=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$RUNNER_TEMP/generated-profile.plist")
+            profile_name=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$RUNNER_TEMP/generated-profile.plist")
+            [[ "$profile_uuid" =~ ^[A-Fa-f0-9-]{36}$ ]] || { echo "::error::Invalid provisioning profile UUID"; exit 1; }
+            echo "APP_PROFILE_UUID=$profile_uuid" >> "$GITHUB_ENV"
+            profile_destination="$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
+            test ! -L "$profile_destination"
+            if [ -e "$profile_destination" ]; then
+              cmp "$generated_profile" "$profile_destination"
+            else
+              cp "$generated_profile" "$profile_destination"
+              echo "OWNED_APP_PROFILE_PATH=$profile_destination" >> "$GITHUB_ENV"
+            fi
+
+          fi
+          profile_uuid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["profile"]["uuid"])' "$profile_receipt")
+          distribution_sha1=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["identity"]["sha1"])' "$profile_receipt")
+          # The same exact source, Release configuration, device destination,
+          # identity and profile feed preflight and archive. Xcode owns reuse.
+          manual_derived="$BUILD_DIR/DerivedData"
           xcodebuild build \
             "${CONTAINER_ARGS[@]}" \
             -scheme "$SCHEME" \
@@ -875,8 +860,8 @@ jobs:
             -disableAutomaticPackageResolution \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CHAVRUSATEXT_CODE_SIGN_STYLE=Manual \
-            CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Distribution" \
-            CHAVRUSATEXT_PROFILE_SPECIFIER="$profile_name" \
+            CHAVRUSATEXT_CODE_SIGN_IDENTITY="$distribution_sha1" \
+            CHAVRUSATEXT_PROFILE_SPECIFIER="$profile_uuid" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             OTZARIA_DEFAULT_DATA_PROFILE="$DATA_PROFILE" \
             ENABLE_USER_SCRIPT_SANDBOXING=NO \
@@ -884,13 +869,14 @@ jobs:
             RCT_NO_LAUNCH_PACKAGER=1 \
             SKIP_BUNDLING=1 \
             PROJECT_ROOT="${PWD}/Vendor/SefariaMobile/Upstream" \
-            | tee "$BUILD_DIR/logs/api-profile-build.log"
+            | tee "$BUILD_DIR/logs/profile-preflight-build.log"
           manual_app=$(find "$manual_derived/Build/Products/Release-iphoneos" -maxdepth 1 -type d -name '*.app' -print -quit)
-          verify_signed_app "$manual_app" api-generated
+          verify_signed_app "$manual_app" "$profile_origin"
 
           echo "SIGNING_MODE=Manual" >> "$GITHUB_ENV"
-          echo "APP_PROFILE_SPECIFIER=$profile_name" >> "$GITHUB_ENV"
-          echo "Provisioning method: App Store Connect API-created IOS_APP_STORE profile"
+          echo "APP_PROFILE_SPECIFIER=$profile_uuid" >> "$GITHUB_ENV"
+          echo "DISTRIBUTION_CERT_SHA1=$distribution_sha1" >> "$GITHUB_ENV"
+          echo "Provisioning method: $profile_origin / existing Distribution identity"
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -928,7 +914,7 @@ jobs:
           else
             signing_args+=(
               CHAVRUSATEXT_CODE_SIGN_STYLE=Manual
-              CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Distribution"
+              CHAVRUSATEXT_CODE_SIGN_IDENTITY="$DISTRIBUTION_CERT_SHA1"
               CHAVRUSATEXT_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER"
             )
           fi
@@ -988,7 +974,7 @@ jobs:
           else
             signing_args+=(
               CHAVRUSATEXT_CODE_SIGN_STYLE=Manual
-              CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Distribution"
+              CHAVRUSATEXT_CODE_SIGN_IDENTITY="$DISTRIBUTION_CERT_SHA1"
               CHAVRUSATEXT_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER"
             )
           fi
@@ -1082,7 +1068,7 @@ jobs:
             <key>signingStyle</key>
             <string>$(echo "$SIGNING_MODE" | tr '[:upper:]' '[:lower:]')</string>
             <key>signingCertificate</key>
-            <string>Apple Distribution</string>
+            <string>$DISTRIBUTION_CERT_SHA1</string>
             <key>teamID</key>
             <string>$TEAM_ID</string>
             <key>manageAppVersionAndBuildNumber</key>
