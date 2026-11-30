@@ -405,7 +405,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    timeout-minutes: 783
+    timeout-minutes: 1094
     steps:
       - uses: actions/checkout@v4
         with:
