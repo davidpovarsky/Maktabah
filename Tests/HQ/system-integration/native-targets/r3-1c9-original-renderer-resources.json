@@ -1,0 +1,28 @@
+{
+  "sourceBase": "1c9dfe92631af358adb0ff240647517664224d27",
+  "target": "MaktabahAction",
+  "status": "ORIGINAL_RENDERER_RESOURCE_MEMBERSHIP_CORRECTION_NATIVE_RETRY_PENDING",
+  "nativeLogSHA256": "76ca5a64480e162237a718cfad15527e9801e001c2e357734ff3722d69b5ed34",
+  "fullSourceDiagnostic": {
+    "sourceCount": 169,
+    "seconds": 6.2,
+    "logSHA256": "59d9b5464675b1dbad604d1f658fb04e3542acdff1e6a89049ebffefe983a00e",
+    "allSourceHashesUnchanged": true,
+    "onlyError": "Original generated String.LocalizationValue.Annotation table was not included in Action resources."
+  },
+  "originalCatalog": {
+    "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+    "keyCount": 37,
+    "requiredOriginalKeys": [
+      "Edit Note",
+      "deleteHighlightNote",
+      "Highlight"
+    ]
+  },
+  "sourceChange": "Register original catalog in Action resources so Xcode generates its existing typed localized symbols. Original renderer, strings, callbacks and read-only compact behavior are unchanged.",
+  "productionFlagsChanged": false,
+  "nativeCompilationClaim": false,
+  "runtimeClaim": false,
+  "testFlightClaim": false
+}

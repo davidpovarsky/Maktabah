@@ -1,0 +1,62 @@
+{
+  "sourceBase": "38ea83e3fbc60bc232abd88807f6d35ff959add8",
+  "status": "ORIGINAL_SOURCE_MEMBERSHIP_CORRECTION_NATIVE_BUILD_PENDING",
+  "compiler": {
+    "toolchain": "Xcode 27.0 / Swift 6.4",
+    "nativeLogSHA256": "3c8abde6f4af985b579600ffaedfbbd2611ca1270acba68bfce67254fd304810",
+    "diagnosticLogSHA256": "3ff60aaa64e871b94366ea6e2210c8cf9afacd95462ae7d716364ace1a0fe0bb",
+    "diagnosticSourceCount": 146,
+    "diagnosticSeconds": 4.05,
+    "diagnosticOptions": [
+      "-typecheck",
+      "-continue-building-after-errors",
+      "-show-diagnostics-after-fatal"
+    ],
+    "allDiagnosticSourceHashesUnchanged": true,
+    "productionBuildFlagsChanged": false,
+    "diagnosticProofPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-38ea83e3f/whole-source-diagnostics"
+  },
+  "sourceChanges": "Membership only; every added source is the unchanged original existing Git blob.",
+  "originalSourcesSHA256": {
+    "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+    "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+    "Source/Core/Database/ZSTDContextWrapper.swift": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+    "Source/Core/Database/ZstdDecompressor.swift": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/Core/TextProcessing/TextStorage.swift": "620c71722785d0bbc4ec5ce8fe60a0ba243a64d93ac525560ed5149440dc97d4",
+    "Source/Features/Narrator/Models/Rowi.swift": "2ebde6ddadb2326601c3b9166a999004b0b9539fa7155834d23ddff752fecd95",
+    "Source/Features/Narrator/Models/TabaqaGroup.swift": "049f12cc7edb8c31633a5f68e9026dc33d0f94083157eb67f7683ce417a39696"
+  },
+  "dependencyClosure": {
+    "ZstdDecompressor": [
+      "ZSTDContextWrapper",
+      "ZstdShim",
+      "original libzstd package product",
+      "original Logger.db"
+    ],
+    "TextStorage": [
+      "original String+Search/String+TextCleaning",
+      "original FtsQueryParser/SearchMode",
+      "original PlatformColor and asset symbols"
+    ],
+    "TabaqaGroup": [
+      "original Rowi",
+      "original String.sholawat"
+    ],
+    "Rowi": [
+      "original StringInterner",
+      "original text-cleaning extensions",
+      "original TabaqaGroup"
+    ],
+    "ChavrusaTextLocalizationResolver": [
+      "original BackendID"
+    ],
+    "TalmudHebrewAddressFormatter": [
+      "Foundation"
+    ]
+  },
+  "engineSourceCount": 150,
+  "nativeCompilationClaim": false,
+  "runtimeClaim": false,
+  "testFlightClaim": false
+}
