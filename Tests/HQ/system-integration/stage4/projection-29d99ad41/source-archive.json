@@ -1,0 +1,25 @@
+{
+  "source": "29d99ad414f53a3c5e7a276f6992066d3d2426fa",
+  "exportMethod": "raw git show bytes; independently matched canonical Git blob IDs before and after transfer",
+  "archiveSHA256": "5cd5e8fa7648eee7db5780d51cd5fdfeddcda206e1ed37f08cc7674d21e54dd9",
+  "sourceSHA256": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift": "e841911df7e04c37a949581c9e8d8fcc470f4fb42942840328f94519b4fb30a8",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift": "b68e22ea8c1e040c172bf75ad9811a2348c0008cb45ab55b38ef335453f1a5bd",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift": "6ab67e3370da26a49bbec73846eb0e5afd1c000479ba24795be6b1e98ea9d99a",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift": "c259d73843caf0d1a8235fca63573b965506ab238acc36cc330efd8870e1f676",
+    "Tests/HQ/system-integration/spotlight/SpotlightProjectionAcceptance.swift": "35b73598f367e7a17194e81bce8eb70e123e90564d2d15633c9ef6482e0aa4b8",
+    "Tests/HQ/system-integration/spotlight/run.py": "13a498a103132914e44a817c0cc651a83dfea60c7e241bcce75fe6d43bb4a63c"
+  },
+  "sourceGitBlobs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "59173d54ed1be62eb25e6f1100771d8b10fb7547",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift": "106fd7ba7f59bbc05a20f8590d17341ac4ea61e1",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift": "f960046a10d83c443f52410ba561d2adf82989d4",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift": "50e9a10f6031158f04e636f714b83a1038f2b191",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift": "5da02b022ce0183377f48182341cdfb9e5cfacd3",
+    "Tests/HQ/system-integration/spotlight/SpotlightProjectionAcceptance.swift": "33b84e7832ad9e5c546e77b5185b7577b6d1fa5f",
+    "Tests/HQ/system-integration/spotlight/run.py": "9b85a211940dcbd20f0713da8f0e41c85ba0c2f3"
+  }
+}
