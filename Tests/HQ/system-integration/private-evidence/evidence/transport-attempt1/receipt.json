@@ -1,0 +1,15 @@
+{
+  "sourceHead": "260737fc7dc8f1dc76c01668b5ba29f013fe2a74",
+  "scope": "Transport-only real Git/files/archive with synthetic authenticated service boundary; no native or network acceptance",
+  "exitCode": 1,
+  "durationSeconds": 1.328,
+  "inputs": {
+    "Scripts/CI/system_phase_evidence_packet.py": "a968c55307579886534a38cd2ca8a07c120a0c9210acc532f9840b9e488cc90b",
+    "Scripts/CI/system_phase_private_evidence.py": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d",
+    "Scripts/CI/runtime27-release-stages.py": "2d7e7bd0ea0cab00dc1c943d1d3830f555201572c9f8748ad2656228e6ebc59f",
+    "Scripts/CI/runtime27_release_private_handoff.py": "bfa9df9d086dcef76f5cc440d361bce0e3076430e0f26e7538093cb623949c65",
+    "Scripts/CI/verify-runtime27-release-gate.py": "b75ffc91325d7c789b06243ba37121e1e295566d84c3697c5ca3b53f691c3ba4",
+    "Tests/HQ/system-integration/private-evidence/check_private_phase_evidence.py": "288096fa46f4b23b0e30214029fd0deceb53fe8cb15eca6469f52fd1b664c42b"
+  },
+  "output": "C:\\Users\\DAVID\\Code\\Maktabah-system-private-evidence-20261130\\build\\system-private-evidence-controls-attempt1"
+}

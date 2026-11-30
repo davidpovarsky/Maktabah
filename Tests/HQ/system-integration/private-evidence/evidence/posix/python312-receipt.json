@@ -1,0 +1,14 @@
+{
+  "sourceCheckpoint": "dcf8029573a5bada425942efe18730f001bf3bf3",
+  "mainOnlyBase": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+  "inputArchiveSHA256": "cb3e2ae829e7fc72251f85965b41b78a9afaad77d86cb30d2824fbec62ed90df",
+  "selector": "PrivateTransport.test_actual_pipe_downloader_checks_size_digest_and_exit",
+  "testSHA256": "72eede9cfdaf6878abd9db93d5fc493c31498a20642822922a2e29c0c049caa7",
+  "python": "Python 3.12.16",
+  "pythonPath": "/opt/homebrew/bin/python3.12",
+  "exitCode": 0,
+  "durationSeconds": 0.2,
+  "scope": "Only unchanged original POSIX pipe component; previous default Python3.9 lacked original file_digest API; no source change",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "ed2ab732b008094c2a00f79ea44545155378841b1fb839e9544746e08fbcc8ce"
+}

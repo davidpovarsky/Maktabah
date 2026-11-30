@@ -1,0 +1,189 @@
+{
+  "acceptance": "NONE_NATIVE_OR_RELEASE; component controls do not substitute for authentic run/asset/native evidence",
+  "actualGitHubTransferExecuted": false,
+  "boundsSeconds": {
+    "historicalFetch": 900,
+    "producerReservationWithinOriginal6600Margin": 1920,
+    "publication": 1800,
+    "sameJobCacheRecheck": 120
+  },
+  "files": {
+    "evidence/original-main-only/inputs.json": {
+      "bytes": 913,
+      "sha256": "968ed444b9de2a9c1033dafe08ae3479e18ea981c38bc586d83be6be933b6a1c"
+    },
+    "evidence/original-main-only/posix-source-transfer.json": {
+      "bytes": 561,
+      "sha256": "2abeb0c9ebf2d421d5a2e68411dd5793afffa83bf3e6b597fed601aabaf3799e"
+    },
+    "evidence/original-main-only/receipt.json": {
+      "bytes": 1393,
+      "sha256": "3a0f45579942a4dc0ab3dceb1bb45d56899e9766739a8fec5a3803c074fc28d0"
+    },
+    "evidence/original-main-only/test-runtime27-private-handoff.py.stderr.txt": {
+      "bytes": 5215,
+      "sha256": "edc1ac7e1c37d9a14944949c5d6a3960834e5a738af2cf6f0bad4e9d10b4b9ca"
+    },
+    "evidence/original-main-only/test-runtime27-private-handoff.py.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/original-main-only/test-runtime27-release-gate.py.stderr.txt": {
+      "bytes": 4837,
+      "sha256": "71f89c6268e71db50ce15328a520789cfa7eafd3f9c71c45edac53e65adadb66"
+    },
+    "evidence/original-main-only/test-runtime27-release-gate.py.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/posix/admission.json": {
+      "bytes": 163,
+      "sha256": "9f9c4b4b70ff7212d4bcaf693376f99df759ef655b7a9b4e78f4e7556701f3ea"
+    },
+    "evidence/posix/manifest.json": {
+      "bytes": 1030,
+      "sha256": "de96c9cd4396cb84783e1fb3e85fbaa457e326ac2736ca3c3c5c3efdd3e3d4a4"
+    },
+    "evidence/posix/posix-source-transfer.json": {
+      "bytes": 561,
+      "sha256": "2abeb0c9ebf2d421d5a2e68411dd5793afffa83bf3e6b597fed601aabaf3799e"
+    },
+    "evidence/posix/python312-receipt.json": {
+      "bytes": 827,
+      "sha256": "15f3eadd2fe385447430d89348e07baf92ff2ffdb0d83a58592f8816c16ec159"
+    },
+    "evidence/posix/python312-stderr.txt": {
+      "bytes": 244,
+      "sha256": "ed2ab732b008094c2a00f79ea44545155378841b1fb839e9544746e08fbcc8ce"
+    },
+    "evidence/posix/python312-stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/posix/receipt.json": {
+      "bytes": 828,
+      "sha256": "0ecc1df69ac243633c3032305b020ae577584f0a11926a3d372ec1e0f9c5f8fc"
+    },
+    "evidence/posix/stderr.txt": {
+      "bytes": 1811,
+      "sha256": "9d4bcc6971d53da85e4fe62da7cacc0286bab4a43e10bf081ec0b4a8c7c411c0"
+    },
+    "evidence/posix/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/transport-attempt1/receipt.json": {
+      "bytes": 1148,
+      "sha256": "0930edf5d6565ae2b0af7bcebdd9326c7bc8b958e0e2f3cfc767d88f6ad5f835"
+    },
+    "evidence/transport-attempt1/stderr.txt": {
+      "bytes": 21920,
+      "sha256": "dff2ff469ba39d2964af0a5854d8ba48966f5d15f5702e18bc642c5c9272f0fb"
+    },
+    "evidence/transport-attempt1/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/transport-attempt2/receipt.json": {
+      "bytes": 275,
+      "sha256": "13430fc28314c8b9ba2d59f2be330d07e4767e5336bda05dfa6fc8dc7fe896f2"
+    },
+    "evidence/transport-attempt2/stderr.txt": {
+      "bytes": 20897,
+      "sha256": "67173920f8c5f1fc85926139b525b7bdc9aa773225df3447a14cc4b6b4c58079"
+    },
+    "evidence/transport-attempt2/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/transport-attempt3/exact-original-byte-preparation.json": {
+      "bytes": 678,
+      "sha256": "fc206626fce04695003315640dab9fb4f947d5c3151c9b59e846fe99ee00ed61"
+    },
+    "evidence/transport-attempt3/receipt.json": {
+      "bytes": 358,
+      "sha256": "7e7251760e6ecc85a3a47e37db10e97fdb319b7cda68eb1d254306ec52180e25"
+    },
+    "evidence/transport-attempt3/stderr.txt": {
+      "bytes": 2645,
+      "sha256": "bfc073b7d843814fec1298323b704a77ac23c912028110fc6bdb56fe636ff5bb"
+    },
+    "evidence/transport-attempt3/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "nativeRuntimeExecuted": 0,
+  "outerCallerAudit": {
+    "manual": "Direct CLI receives bounded900-second restore child plus original verification",
+    "ownerHelpers": "No invocation of final-gate CLI; source/approval checks retained",
+    "testflight": "Direct final-gate shell call in unchanged210-minute job; no smaller subprocess or explicit step deadline"
+  },
+  "parent": "260737fc7dc8f1dc76c01668b5ba29f013fe2a74",
+  "results": {
+    "originalPrivateHandoff": {
+      "allTwentyConditionsCovered": true,
+      "posixDurationSeconds": 0.073,
+      "posixPassed": 1,
+      "posixPython": "3.12.16",
+      "posixRequiredCase": "PrivateTransport.test_actual_pipe_downloader_checks_size_digest_and_exit",
+      "windowsEnvironmentErrors": 1,
+      "windowsPassed": 19
+    },
+    "originalReleaseGate": {
+      "durationSeconds": 1.469,
+      "mainOnlyBase": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "passed": 31,
+      "platform": "Windows Python3.12"
+    },
+    "privateTransport": {
+      "durationSeconds": 57.577,
+      "passed": 16,
+      "platform": "Windows Python3.12"
+    }
+  },
+  "retainedPriorFailures": [
+    {
+      "attempt": "transport-attempt1",
+      "reason": "Sparse checkout omitted the required original workflow; no transport case executed"
+    },
+    {
+      "attempt": "transport-attempt2",
+      "reason": "Windows CRLF bytes failed original pinned transport hash; no predicate changed"
+    },
+    {
+      "attempt": "original-main-only",
+      "reason": "Original POSIX pipe selector is unsupported on Windows sockets"
+    },
+    {
+      "attempt": "posix/receipt.json",
+      "reason": "Default macOS Python3.9 lacks original hashlib.file_digest; repeated unchanged with required Python3.12"
+    }
+  ],
+  "schema": "otzaria.private-system-evidence-controls/1",
+  "scope": "Transport and unchanged original release-gate component controls only",
+  "sourceCheckpoint": "dcf8029573a5bada425942efe18730f001bf3bf3",
+  "sourceFiles": {
+    "Scripts/CI/runtime27-release-stages.py": {
+      "gitBlob": "3f7dba830517fcd673780cddfe4b7a93b9b668f8",
+      "sha256": "2d7e7bd0ea0cab00dc1c943d1d3830f555201572c9f8748ad2656228e6ebc59f"
+    },
+    "Scripts/CI/runtime27_release_private_handoff.py": {
+      "gitBlob": "4ddf3be15035f308cd99dfbefb188ba1075c2a10",
+      "sha256": "bfa9df9d086dcef76f5cc440d361bce0e3076430e0f26e7538093cb623949c65"
+    },
+    "Scripts/CI/system_phase_evidence_packet.py": {
+      "gitBlob": "dd7ec53503648e94746bc1acfd78e954c6ca2be4",
+      "sha256": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5"
+    },
+    "Scripts/CI/system_phase_private_evidence.py": {
+      "gitBlob": "14e9ba8973e2e92fb678dcbae5c82e86533d3fa6",
+      "sha256": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d"
+    },
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "gitBlob": "b9292f7e3b3ed8b4ed8322df38ddc4819b15f93f",
+      "sha256": "b75ffc91325d7c789b06243ba37121e1e295566d84c3697c5ca3b53f691c3ba4"
+    }
+  },
+  "testScriptSHA256": "288096fa46f4b23b0e30214029fd0deceb53fe8cb15eca6469f52fd1b664c42b"
+}

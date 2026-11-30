@@ -1,0 +1,21 @@
+test_archive_member_escape_duplicate_link_and_extra_are_refused (__main__.PrivateEvidenceControls.test_archive_member_escape_duplicate_link_and_extra_are_refused) ... ok
+test_asset_timestamps_must_fit_actual_completed_job (__main__.PrivateEvidenceControls.test_asset_timestamps_must_fit_actual_completed_job) ... ok
+test_changed_transitive_reference_fails_closed (__main__.PrivateEvidenceControls.test_changed_transitive_reference_fails_closed) ... ok
+test_corrupt_private_download_is_not_accepted (__main__.PrivateEvidenceControls.test_corrupt_private_download_is_not_accepted) ... ok
+test_each_historical_fetch_reobserves_live_successful_run (__main__.PrivateEvidenceControls.test_each_historical_fetch_reobserves_live_successful_run) ... ok
+test_explicit_transfer_caps_fit_original_job_margin (__main__.PrivateEvidenceControls.test_explicit_transfer_caps_fit_original_job_margin) ... ok
+test_failed_running_wrong_repository_or_worker_producer_refused (__main__.PrivateEvidenceControls.test_failed_running_wrong_repository_or_worker_producer_refused) ... ok
+test_in_progress_same_job_download_does_not_claim_success (__main__.PrivateEvidenceControls.test_in_progress_same_job_download_does_not_claim_success) ... ok
+test_index_cannot_replace_phase_selection_or_add_arbitrary_source (__main__.PrivateEvidenceControls.test_index_cannot_replace_phase_selection_or_add_arbitrary_source) ... ok
+test_main_only_is_noop_and_missing_tracked_manifest_is_refused (__main__.PrivateEvidenceControls.test_main_only_is_noop_and_missing_tracked_manifest_is_refused) ... ok
+test_missing_extra_or_replaced_assets_refused (__main__.PrivateEvidenceControls.test_missing_extra_or_replaced_assets_refused) ... ok
+test_missing_partial_publication_never_produces_a_gate_root (__main__.PrivateEvidenceControls.test_missing_partial_publication_never_produces_a_gate_root) ... ok
+test_new_source_bytes_and_producer_changes_during_fetch_are_refused (__main__.PrivateEvidenceControls.test_new_source_bytes_and_producer_changes_during_fetch_are_refused) ... ok
+test_published_replaced_or_wrong_source_draft_refused (__main__.PrivateEvidenceControls.test_published_replaced_or_wrong_source_draft_refused) ... ok
+test_real_regular_file_roundtrip_keeps_binary_and_nested_receipts (__main__.PrivateEvidenceControls.test_real_regular_file_roundtrip_keeps_binary_and_nested_receipts) ... ok
+test_wrong_source_run_attempt_phase_or_pointer_fields_refused (__main__.PrivateEvidenceControls.test_wrong_source_run_attempt_phase_or_pointer_fields_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 57.577s
+
+OK
