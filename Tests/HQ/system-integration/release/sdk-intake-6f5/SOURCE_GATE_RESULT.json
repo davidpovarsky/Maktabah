@@ -1,0 +1,17 @@
+{
+  "elapsedSeconds": 864.11,
+  "finishedAt": "2026-11-30T23:00:41.398792+00:00",
+  "head": "6ab5c7ea40482ef9261b5f2bc44a6492ca0ce89b",
+  "manifestSHA256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1",
+  "nativeAcceptance": false,
+  "newNativeBuildRequired": true,
+  "newRuntimeAcceptanceRequired": true,
+  "originalResultSHA256": "8a72ff112757755c688ea98dec30bf0cb944f1fecba743b1c7961c386bdaf478",
+  "productObjectsVerified": 372,
+  "schema": "otzaria.r1-unchanged-final-source-verification/1",
+  "sdkAcceptance": false,
+  "startedAt": "2026-11-30T22:46:17.297981+00:00",
+  "status": "PASS_ORIGINAL_SOURCE_GATE_ONLY",
+  "testflightUploaded": false,
+  "validatorSHA256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+}

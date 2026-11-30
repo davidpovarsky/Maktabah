@@ -1,0 +1,18 @@
+{
+  "apiURL": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46522473938",
+  "applicationAdmission": false,
+  "attempt": 1,
+  "branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+  "cause": "Not established by this run metadata; separate authentic job/log review required.",
+  "conclusion": "cancelled",
+  "createdAt": "2026-11-30T21:59:40Z",
+  "event": "push",
+  "fullSDKAcceptance": false,
+  "id": 46522473938,
+  "schema": "otzaria.actual-sdk-run-terminal-observation/1",
+  "source": "6f5bf8e2fa70d3d0508bacda43d0c86cffa1e885",
+  "status": "completed",
+  "updatedAt": "2026-11-30T22:51:59Z",
+  "url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/46522473938",
+  "workflow": ".github/workflows/otzaria-current-original-sdk.yml"
+}

@@ -1,0 +1,45 @@
+{
+  "applicationSource": "9f796999f9f37ac7604865702f5fc51960a3c965",
+  "at": "2026-11-30T23:06:23.565597+00:00",
+  "canonicalRefUpdated": false,
+  "elapsedSeconds": 864.11,
+  "files": [
+    {
+      "bytes": 762,
+      "path": "SOURCE_GATE_RESULT.json",
+      "sha256": "9683df6c2f28297f3bd8a50ab3a2f181edb187f915d81c5dec9bef298afc9fd1"
+    },
+    {
+      "bytes": 42465,
+      "path": "SOURCE_GATE_ORIGINAL_RESULT.json",
+      "sha256": "8a72ff112757755c688ea98dec30bf0cb944f1fecba743b1c7961c386bdaf478"
+    },
+    {
+      "bytes": 2623,
+      "path": "verify_original_source.py",
+      "sha256": "c37f0e2d48116cd3d4207f8ce888e4ee0bdbda6c0c185412a9b0fef568be4320"
+    },
+    {
+      "bytes": 776,
+      "path": "SDK_RUN_TERMINAL.json",
+      "sha256": "c7ecd15ae6295860e07dc37bf1cfd73fd333b0900973579660ac6e7846b19c34"
+    }
+  ],
+  "followup": "A genuine complete three-variant SDK producer and new native/runtime/signing gates remain required.",
+  "nativeAcceptance": false,
+  "originalSourceGate": "PASS_ORIGINAL_SOURCE_GATE_ONLY",
+  "productAndCIObjectsBefore": {
+    "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Podfile": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+    "Scripts/CI": "2f6f325d04ca47f5798fecdbd8df8f8d23d264a7",
+    "Source": "d9d107d2ef1f6d048a252a74d756507eaaac7cf8",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "qualifiedSourceGateHead": "6ab5c7ea40482ef9261b5f2bc44a6492ca0ce89b",
+  "schema": "otzaria.r1-source-gate-custody/1",
+  "sdkAcceptance": false,
+  "sdkRunConclusion": "cancelled",
+  "testflightUploaded": false
+}
