@@ -3799,6 +3799,64 @@
           }
         }
       }
+    },
+    "Unable to Open Library Item": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to Open Library Item"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את הפריט בספרייה"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح عنصر المكتبة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat membuka item perpustakaan"
+          }
+        }
+      }
+    },
+    "This library item could not be opened in this window. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This library item could not be opened in this window. Try again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לפתוח את הפריט מהספרייה בחלון זה. נסו שוב."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح عنصر المكتبة في هذه النافذة. حاول مرة أخرى."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item perpustakaan ini tidak dapat dibuka di jendela ini. Coba lagi."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

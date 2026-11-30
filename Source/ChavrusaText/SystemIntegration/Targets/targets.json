@@ -39,7 +39,11 @@
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
     "Source/Features/Annotations/Models/Annotation+BookTitles.swift",
-    "Source/Extensions/Array+Chunked.swift"
+    "Source/Extensions/Array+Chunked.swift",
+    "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -112,6 +116,18 @@
       "anchorFilename": "ReusableFunc.swift",
       "sources": [
         "Source/Extensions/Array+Chunked.swift"
+      ]
+    },
+    {
+      "anchorFilename": "MaktabahBackendAdapter.swift",
+      "sources": [
+        "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
+      ]
+    },
+    {
+      "anchorFilename": "OtzariaGenericBackendAdapter.swift",
+      "sources": [
+        "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
       ]
     }
   ],

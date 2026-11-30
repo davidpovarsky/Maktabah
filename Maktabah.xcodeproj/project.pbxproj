@@ -4727,6 +4727,46 @@
 			isa = PBXBuildFile;
 			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
 		};
+		753FCB2369CE8ACE08570CEE /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
+		26EA675A38C5F6D63DE0C700 /* MaktabahSpotlightRouter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */;
+		};
+		10AAFFC4B907DD7DF29AF298 /* SpotlightCatalogDestination.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */;
+		};
+		DD550363E2FACD9F25B508A5 /* SpotlightNativeObservationWaiter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */;
+		};
+		8E78E5ABD8A838E741C644C9 /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
+		DF28B277690BE25B7E07818A /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
+		FA1A791472E140017D398F1F /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
+		84DF466B4982CC476B26A1B6 /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
+		594DFA8D6DFA6ED41A297347 /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
+		C5F99421E351BD66CC231F4D /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7001,6 +7041,30 @@
 			path = "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings";
 			sourceTree = SOURCE_ROOT;
 		};
+		34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -9110,6 +9174,10 @@
 				78A5096063F0EAE225A32CAB /* iOSAnnotationEditorSheet.swift */,
 				3A6F53C47C25699D638E9287 /* ThemeComponents.swift */,
 				CAF4BE1830EED136F18D583C /* InfoPlist.xcstrings */,
+				34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */,
+				8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */,
+				FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */,
+				6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -10197,6 +10265,7 @@
 				15A845C76E4E32A07267ABB7 /* AnnotationLocalEditorStoragePolicy.swift in Sources */,
 				B3C8C708D8D250F7E781088F /* AnnotationOriginalTagBodyProjection.swift in Sources */,
 				9AFADECAB1FFCD72BAB6A8C0 /* Array+Chunked.swift in Sources */,
+				8E78E5ABD8A838E741C644C9 /* LibraryCatalogCategoryIdentity.swift in Sources */,
 			);
 		};
 		4B7C90A52F83494200454BE1 /* Sources */ = {
@@ -10585,6 +10654,7 @@
 				9384BECF8111C7F95F76BEC7 /* AnnotationLocalEditorStoragePolicy.swift in Sources */,
 				D2B36AB1CBE342467886355A /* AnnotationOriginalTagBodyProjection.swift in Sources */,
 				71AD6BDF064EF3F4A548F476 /* Array+Chunked.swift in Sources */,
+				DF28B277690BE25B7E07818A /* LibraryCatalogCategoryIdentity.swift in Sources */,
 			);
 		};
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
@@ -11283,6 +11353,10 @@
 				583922FB10E0C94B91A6E6AB /* AnnotationOriginalTagBodyProjection.swift in Sources */,
 				872226737812BE8BE2902490 /* Annotation+BookTitles.swift in Sources */,
 				870BA63E1A249F99085C3537 /* Array+Chunked.swift in Sources */,
+				753FCB2369CE8ACE08570CEE /* LibraryCatalogCategoryIdentity.swift in Sources */,
+				26EA675A38C5F6D63DE0C700 /* MaktabahSpotlightRouter.swift in Sources */,
+				10AAFFC4B907DD7DF29AF298 /* SpotlightCatalogDestination.swift in Sources */,
+				DD550363E2FACD9F25B508A5 /* SpotlightNativeObservationWaiter.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -11363,6 +11437,7 @@
 				07251C00AC7AF53BAA691A3C /* LegacyIdentityRegistry.swift in Sources */,
 				27C5D3E9DB211C0076F756C0 /* LibraryBackendModels.swift in Sources */,
 				7DAF136137A9CB6C40BEC070 /* LibraryBackendProtocols.swift in Sources */,
+				FA1A791472E140017D398F1F /* LibraryCatalogCategoryIdentity.swift in Sources */,
 				DCD17C676A4F482487FE508E /* LibraryPresentationPolicy+Display.swift in Sources */,
 				0627D162A9FAA2D4A91DFF9B /* LibraryTextSectionWindow.swift in Sources */,
 				FCB4B513BBFD814935DD8AE6 /* QualifiedLocatorStore.swift in Sources */,
@@ -11521,6 +11596,7 @@
 				1FBC82CF090436221E1561D9 /* LegacyIdentityRegistry.swift in Sources */,
 				356C98C18AD3A0EFC788D09E /* LibraryBackendModels.swift in Sources */,
 				BFFA4FF48CBDBD730552E80F /* LibraryBackendProtocols.swift in Sources */,
+				84DF466B4982CC476B26A1B6 /* LibraryCatalogCategoryIdentity.swift in Sources */,
 				D5F9EE65B42F0CFF716CF707 /* LibraryPresentationPolicy+Display.swift in Sources */,
 				5E29C28542ABB16EBA89B0C7 /* LibraryTextSectionWindow.swift in Sources */,
 				5A4E196521D7E1F5E4C2E0D4 /* QualifiedLocatorStore.swift in Sources */,
@@ -11679,6 +11755,7 @@
 				261F15AA0B3CE458CD674F91 /* LegacyIdentityRegistry.swift in Sources */,
 				4C7B4E7833201ECD6121A6D5 /* LibraryBackendModels.swift in Sources */,
 				3E61718779CE61B27C2AF2E5 /* LibraryBackendProtocols.swift in Sources */,
+				594DFA8D6DFA6ED41A297347 /* LibraryCatalogCategoryIdentity.swift in Sources */,
 				8A86D5F6013084F2BDE52A3B /* LibraryPresentationPolicy+Display.swift in Sources */,
 				56384A077F07865C6C02D7EB /* LibraryTextSectionWindow.swift in Sources */,
 				00FEB4CD581C55A5A32FB126 /* QualifiedLocatorStore.swift in Sources */,
@@ -11861,6 +11938,7 @@
 				C6DD5585787B88CFC41B52E4 /* LegacyIdentityRegistry.swift in Sources */,
 				EE7CC9480F37DD054015FFB4 /* LibraryBackendModels.swift in Sources */,
 				A537FC624CC6BADC278B4EF0 /* LibraryBackendProtocols.swift in Sources */,
+				C5F99421E351BD66CC231F4D /* LibraryCatalogCategoryIdentity.swift in Sources */,
 				3B72756B9E48B782C2BEDA81 /* LibraryPresentationPolicy+Display.swift in Sources */,
 				7825CC5D796559B6A08C0FBD /* LibraryTextSectionWindow.swift in Sources */,
 				EE4B3C1CAE524D3BC2BD31E0 /* QualifiedLocatorStore.swift in Sources */,
