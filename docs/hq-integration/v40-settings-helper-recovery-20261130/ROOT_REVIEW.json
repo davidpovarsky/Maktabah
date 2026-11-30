@@ -1,0 +1,49 @@
+{
+  "adopted_source": "772d13b86be60fc2226705d11670b1c1921390a7",
+  "before": "de7db96be716e2a65192eba907bd4af2ee4360c7",
+  "bytes": 42922,
+  "donor": "734ee587667b1c80054ce6c0407c303f9463403d",
+  "git_blob": "bacf6ec7b57ebfb71348354471728e005d326b1e",
+  "independent_review_sha256": "1cb9dc881d40d1513fd61d33bbb2ab95020299d54bbd53c0e67e8823b2ee254b",
+  "independently_checked_original_index": {
+    "path": "docs/hq-integration/wave2-20261127/library/pending-sql/ARTIFACT_INDEX.json",
+    "record": {
+      "bytes": 42922,
+      "member": "original-control-inputs/settings-post-update-contract/study-ui-settings-receipts.py",
+      "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+      "sourcePath": "/workspace/scratch/ca3b32b82803/settings-post-update-contract/study-ui-settings-receipts.py"
+    },
+    "sha256": "741828c134f016e759c2b6829a4152f4c59c5fc4f4a7a526c1beef25bbc5d242"
+  },
+  "independently_checked_original_input_receipt": {
+    "path": "docs/hq-integration/wave2-20261127/library/preview-oracle-producer/source-controls-attempt-3/RESULT.json",
+    "record": {
+      "bytes": 42922,
+      "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef"
+    },
+    "sha256": "2cc9ffd57bf390e3e99972b8621d2c260198e7d97a14ecdf50f14aafcf452227"
+  },
+  "native_commands": 0,
+  "network_corpus": 0,
+  "original_recovery_receipt_sha256": "0de2ac0ff252437ab2e0c1c0e1722b99ce396289bf98e912ac632446b54d4d23",
+  "original_required_path_preserved": true,
+  "product_trees_preserved": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "profile_still_unfinalized": true,
+  "retained_source": "docs/hq-integration/wave2-20261127/reader/prerequisites/control-inputs/Scripts/CI/study-ui-settings-receipts.py",
+  "review_method": "Root read the independent byte/closure review, independently matched all recovered bytes against retained Git object and both actual original receipt records, verified exact two-path donor and product trees. Unchanged helper implementation not re-audited or executed.",
+  "reviewed_at": "2026-11-30T04:38:03.045858+00:00",
+  "schema": "otzaria.original-settings-helper-root-recovery-review/1",
+  "sdk_qualification": false,
+  "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+  "status": "EXACT_ORIGINAL_BYTES_RECOVERED_AND_REVIEWED",
+  "target": "Scripts/CI/study-ui-settings-receipts.py",
+  "testflight_upload": false,
+  "tests_executed": 0,
+  "v40_native_acceptance": false
+}

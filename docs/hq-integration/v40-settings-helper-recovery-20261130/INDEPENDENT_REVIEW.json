@@ -1,0 +1,170 @@
+{
+  "schema": "otzaria.independent-original-helper-recovery-review/1",
+  "status": "CLEAR_EXACT_RETAINED_BYTE_RECOVERY_ONLY",
+  "reviewer": "root/wave2_library",
+  "recorded_at": "2026-11-30T04:36:17.854Z",
+  "base_source": "ad3c776ee6e70a16a6e38eff91a6228008dff5db",
+  "scope": "Read-only byte/origin/input-closure review of the missing original settings helper; no implementation replacement or acceptance rerun.",
+  "recovered_source": {
+    "target": "Scripts/CI/study-ui-settings-receipts.py",
+    "retained_path": "docs/hq-integration/wave2-20261127/reader/prerequisites/control-inputs/Scripts/CI/study-ui-settings-receipts.py",
+    "retained_blob": "bacf6ec7b57ebfb71348354471728e005d326b1e",
+    "retained_bytes": 42922,
+    "retained_sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+    "target_bytes": 42922,
+    "target_sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+    "equal": true
+  },
+  "source_recovery_receipt": {
+    "path": "/home/ubuntu/otzaria-wave3-v40-settings-recovery-20261130/docs/hq-integration/v40-settings-helper-recovery-20261130/SOURCE_RECOVERY.json",
+    "bytes": 2129,
+    "sha256": "0de2ac0ff252437ab2e0c1c0e1722b99ce396289bf98e912ac632446b54d4d23"
+  },
+  "original_reference_records": {
+    "docs/hq-integration/wave2-20261127/library/pending-sql/ARTIFACT_INDEX.json": {
+      "bytes": 803750,
+      "sha256": "741828c134f016e759c2b6829a4152f4c59c5fc4f4a7a526c1beef25bbc5d242",
+      "matching_records": [
+        {
+          "json_path": "$.files[1538]",
+          "record": {
+            "bytes": 42922,
+            "member": "original-control-inputs/settings-post-update-contract/study-ui-settings-receipts.py",
+            "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef",
+            "sourcePath": "/workspace/scratch/ca3b32b82803/settings-post-update-contract/study-ui-settings-receipts.py"
+          }
+        }
+      ]
+    },
+    "docs/hq-integration/wave2-20261127/library/preview-oracle-producer/source-controls-attempt-3/RESULT.json": {
+      "bytes": 1056,
+      "sha256": "2cc9ffd57bf390e3e99972b8621d2c260198e7d97a14ecdf50f14aafcf452227",
+      "matching_records": [
+        {
+          "json_path": "$.inputs./workspace/scratch/ca3b32b82803/settings-post-update-contract/study-ui-settings-receipts.py",
+          "record": {
+            "bytes": 42922,
+            "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef"
+          }
+        }
+      ]
+    }
+  },
+  "current_required_references": {
+    "profile": {
+      "bytes": 8410,
+      "sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41",
+      "reference_lines": [
+        {
+          "line": 107,
+          "text": "    \"docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch02-recovered-v40/DISCOVERY.json\","
+        },
+        {
+          "line": 108,
+          "text": "    \"docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/MEMBERSHIP_MATERIALIZATION.json\","
+        },
+        {
+          "line": 109,
+          "text": "    \"Scripts/CI/study-ui-settings-receipts.py\","
+        },
+        {
+          "line": 110,
+          "text": "    \"Scripts/CI/study-ui-sqlite-wait.py\","
+        },
+        {
+          "line": 111,
+          "text": "    \"Scripts/CI/study-ui-pending-sql.py\","
+        }
+      ]
+    },
+    "collector": {
+      "bytes": 58976,
+      "sha256": "4e2421361013659285c67459601bc705c2d89a2b7abe2313a0a4974b0b34dcee",
+      "reference_lines": [
+        {
+          "line": 33,
+          "text": "    \"Scripts/CI/reader-full-v32-ui-observation.py\","
+        },
+        {
+          "line": 34,
+          "text": "    \"Scripts/CI/reader-full-v40-ui-observation.py\","
+        },
+        {
+          "line": 35,
+          "text": "    \"Scripts/CI/study-ui-settings-receipts.py\","
+        },
+        {
+          "line": 36,
+          "text": "    \"Scripts/CI/study-ui-sqlite-wait.py\","
+        },
+        {
+          "line": 37,
+          "text": ")"
+        },
+        {
+          "line": 458,
+          "text": ""
+        },
+        {
+          "line": 459,
+          "text": "def _settings(core):"
+        },
+        {
+          "line": 460,
+          "text": "    path = canonical(Path(core.ROOT) / \"Scripts/CI/study-ui-settings-receipts.py\")"
+        },
+        {
+          "line": 461,
+          "text": "    spec = importlib.util.spec_from_file_location(\"sqlite_wait_original_settings_ownership\", path)"
+        },
+        {
+          "line": 462,
+          "text": "    module = importlib.util.module_from_spec(spec)"
+        }
+      ]
+    }
+  },
+  "target_absent_in_base": {
+    "exit": 128,
+    "stderr": "fatal: path 'Scripts/CI/study-ui-settings-receipts.py' exists on disk, but not in 'ad3c776ee6e70a16a6e38eff91a6228008dff5db'\n"
+  },
+  "product_trees": {
+    "Source": {
+      "git_tree": "228f464233945698e7f36740b00ba35ae9a30b56",
+      "working_delta": []
+    },
+    "Vendor": {
+      "git_tree": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "working_delta": []
+    },
+    "Maktabah.xcodeproj": {
+      "git_tree": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+      "working_delta": []
+    },
+    "Maktabah-iOSUITests": {
+      "git_tree": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+      "working_delta": []
+    },
+    "MiniApps": {
+      "git_tree": "46a3fd8a407f0c7baf078e82314821024e940f63",
+      "working_delta": []
+    }
+  },
+  "observed_working_status": "?? Scripts/CI/study-ui-settings-receipts.py\n?? docs/hq-integration/v40-settings-helper-recovery-20261130/\n",
+  "findings": [],
+  "conclusion": "The new target is byte-identical to the already-committed snapshot and to both independently retained original input hash/size records. The current v40 source profile already requires this exact target path, and the existing SQLite collector imports it. Recovery restores that missing path without removing an input, changing an oracle, editing an existing verifier, or changing any of the five product trees.",
+  "method": "Read exact Oracle Git base objects, compare all42922 target bytes, verify snapshot blob/SHA, inspect exact matching records in the existing artifact index and prior input receipt, and inspect the two existing source references. No recovered module imported or executed.",
+  "limitations": [
+    "Prior input records are used solely to authenticate source provenance; their historical outcomes are not relabelled as current acceptance.",
+    "This review does not re-audit or execute the unchanged42922-byte helper implementation.",
+    "No SDK, native v40, UI, release or TestFlight acceptance is granted by restoring a required source file."
+  ],
+  "reviewer_tests_executed": 0,
+  "native_commands": 0,
+  "downloads": 0,
+  "network_requests": 0,
+  "credential_actions": 0,
+  "source_edits_by_reviewer": 0,
+  "v40_acceptance": false,
+  "sdk_qualification": false
+}
