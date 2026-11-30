@@ -13,13 +13,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "????? ????? ??${applicationName}"
+            "value": "איתור ספרים ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ?? ??? ?? ${applicationName}"
+            "value": "ابحث عن كتب في ${applicationName}"
           }
         },
         "id": {
@@ -42,13 +42,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ???? ??????? ??${applicationName}"
+            "value": "קבלת ספרי הספרייה ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ??? ??????? ?? ${applicationName}"
+            "value": "اجلب كتب المكتبة في ${applicationName}"
           }
         },
         "id": {
@@ -71,13 +71,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "????? ???? ??${applicationName}"
+            "value": "איתור מקור ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ??? ???? ?? ${applicationName}"
+            "value": "اعثر على مقطع في ${applicationName}"
           }
         },
         "id": {
@@ -100,13 +100,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ???? ????? ??${applicationName}"
+            "value": "קבלת טקסט המקור ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ?? ?????? ?? ${applicationName}"
+            "value": "اجلب نص المقطع في ${applicationName}"
           }
         },
         "id": {
@@ -129,13 +129,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ???? ???????? ??${applicationName}"
+            "value": "קבלת תוכן העניינים ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ???? ?????? ?? ${applicationName}"
+            "value": "اجلب فهرس الكتاب في ${applicationName}"
           }
         },
         "id": {
@@ -158,13 +158,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "????? ????? ??????? ??${applicationName}"
+            "value": "חיפוש בתוכן הספרייה ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ?? ???? ??????? ?? ${applicationName}"
+            "value": "ابحث في نصوص المكتبة في ${applicationName}"
           }
         },
         "id": {
@@ -187,13 +187,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ?????? ?????? ??${applicationName}"
+            "value": "קבלת מקורות קשורים ב־${applicationName}"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "???? ????? ??? ??? ?? ${applicationName}"
+            "value": "اجلب مصادر ذات صلة في ${applicationName}"
           }
         },
         "id": {
