@@ -65,6 +65,7 @@
     "unified_study_provider_order_and_native_acceptance_1372dd51": "1372dd51dcd86e87ca2cbbae2b49ede0f26e520d",
     "unified_study_provider_ui_acceptance_16e978d5": "16e978d59d07f969cdd76482cac31e276fda2863",
     "unified_study_reader_locale_dd12809e": "dd12809e43fe8f972ff33560a326e8e1f9621952",
+    "unified_study_same_book_and_native_speech_6859735e": "6859735ed250e20f928c140c4e8cd7f11ce9c855",
     "universal_link_transport": "efb0a7ef58e31fa0b79eb8f7c25a1b7b5abcdef6",
     "wave1_original_guided_journeys": "49bd4faa5391c67e5ad1c2ea7adca6fbe8b6f88f",
     "wave2_debug_release_phase_identity": "38cc5d3381abb9f0330842d75e424e395e49b18d",
@@ -92,9 +93,9 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "46ff01884809489a7f046f8c2c6ee712da23431b",
+  "application_source_sha": "6859735ed250e20f928c140c4e8cd7f11ce9c855",
   "application_trees": {
-    "Maktabah-iOSUITests": "824e8528a236dcf4d5487c8c44932f1ba95ddc4f",
+    "Maktabah-iOSUITests": "863a7448d222e8f4db233d88584800f5cc0a1010",
     "Maktabah.xcodeproj": "4c529b2ef7f637c4cf53fdf56ac2d060629b2c53",
     "Source": "fb2029be363196850e524c50c686245ce74eac01",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
@@ -641,51 +642,64 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 109715,
+        "bytes": 137427,
         "kind": "blob",
         "mode": "100644",
-        "object": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0",
-        "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
+        "object": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+        "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
       },
       "before": null,
-      "component": "unified_study_original_presentation_native_ui_46ff0188",
+      "component": "unified_study_same_book_and_native_speech_6859735e",
       "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
       "previous_source_attribution": {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 99055,
+          "bytes": 109715,
           "kind": "blob",
           "mode": "100644",
-          "object": "9443e5f7a93507ad1a702e8bb6d6948864376afd",
-          "sha256": "c6bfe982aef2a433e7f9741db37069c2dd3067dd004c21b1490097b770533cc2"
+          "object": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0",
+          "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
         },
         "before": null,
-        "component": "unified_study_provider_order_and_native_acceptance_1372dd51",
+        "component": "unified_study_original_presentation_native_ui_46ff0188",
         "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
         "previous_source_attribution": {
           "adoption": "UNCHANGED_COMPONENT_OBJECT",
           "after": {
-            "bytes": 66107,
+            "bytes": 99055,
             "kind": "blob",
             "mode": "100644",
-            "object": "7d808f34eb1769c459e498a7ffb0d18aefd2c281",
-            "sha256": "de7e1c4ff96bcaa4a9cc520a5236e68dd9f5668a4a61fcf38a8fcff230936b6d"
+            "object": "9443e5f7a93507ad1a702e8bb6d6948864376afd",
+            "sha256": "c6bfe982aef2a433e7f9741db37069c2dd3067dd004c21b1490097b770533cc2"
           },
           "before": null,
-          "component": "unified_study_annotation_ui_acceptance_be21d467",
+          "component": "unified_study_provider_order_and_native_acceptance_1372dd51",
           "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
           "previous_source_attribution": {
             "adoption": "UNCHANGED_COMPONENT_OBJECT",
             "after": {
-              "bytes": 39337,
+              "bytes": 66107,
               "kind": "blob",
               "mode": "100644",
-              "object": "f2eb228c995514d40c08156f03b9d3b35cfdba95",
-              "sha256": "65c597eb5c59f88022d64ba9ab96aab532b28dc95b4e8a5c088cd81e545806e4"
+              "object": "7d808f34eb1769c459e498a7ffb0d18aefd2c281",
+              "sha256": "de7e1c4ff96bcaa4a9cc520a5236e68dd9f5668a4a61fcf38a8fcff230936b6d"
             },
             "before": null,
-            "component": "unified_study_provider_ui_acceptance_16e978d5",
-            "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+            "component": "unified_study_annotation_ui_acceptance_be21d467",
+            "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+            "previous_source_attribution": {
+              "adoption": "UNCHANGED_COMPONENT_OBJECT",
+              "after": {
+                "bytes": 39337,
+                "kind": "blob",
+                "mode": "100644",
+                "object": "f2eb228c995514d40c08156f03b9d3b35cfdba95",
+                "sha256": "65c597eb5c59f88022d64ba9ab96aab532b28dc95b4e8a5c088cd81e545806e4"
+              },
+              "before": null,
+              "component": "unified_study_provider_ui_acceptance_16e978d5",
+              "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+            }
           }
         }
       }
@@ -1207,6 +1221,13 @@
           "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
         "unified_study_reader_locale_dd12809e": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "unified_study_same_book_and_native_speech_6859735e": {
           "bytes": 5988,
           "kind": "blob",
           "mode": "100644",
@@ -2292,6 +2313,13 @@
           "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
           "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
+        "unified_study_same_book_and_native_speech_6859735e": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "universal_link_transport": {
           "bytes": 21097,
           "kind": "blob",
@@ -3091,6 +3119,13 @@
           "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
         "unified_study_reader_locale_dd12809e": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "unified_study_same_book_and_native_speech_6859735e": {
           "bytes": 86337,
           "kind": "blob",
           "mode": "100644",
@@ -3913,6 +3948,13 @@
           "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
           "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
         },
+        "unified_study_same_book_and_native_speech_6859735e": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
         "universal_link_transport": {
           "bytes": 30093,
           "kind": "blob",
@@ -4552,6 +4594,13 @@
           "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "unified_study_reader_locale_dd12809e": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "unified_study_same_book_and_native_speech_6859735e": {
           "bytes": 15603,
           "kind": "blob",
           "mode": "100644",
