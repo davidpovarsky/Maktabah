@@ -11,9 +11,9 @@ import runpy
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[5]
-SOURCE = "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4"
-COMPONENT = "6f8f7500247e3fba240a6e9bb967e14b6547e1c6"
-NAME = "system_r1_original_native_menus_and_acceptance_6f8f7500"
+SOURCE = "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f"
+COMPONENT = "de9269774dca13c8219a067975e18e28ebf6adde"
+NAME = "system_r1_exact_toc_acceptance_de926977"
 MANIFEST = "Scripts/CI/final-integration-source.inputs.json"
 BUILD = "Scripts/CI/hq-stage2-focused-apple.inputs.json"
 ADDITIONS = "Scripts/CI/hq-stage2-otzaria-test-additions.json"
@@ -55,7 +55,14 @@ def main():
     previous = copy.deepcopy(value)
     trees = {name: git("rev-parse", SOURCE + ":" + name).decode().strip() for name in value["product_roots"]}
     changed = git("diff", "--name-only", value["application_source_sha"], SOURCE, "--", *value["product_roots"]).decode().splitlines()
-    assert len(changed) == 12, "Review any additional product delta before regenerating"
+    assert changed == ["Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift"], "Review any additional product delta before regenerating"
+    native_changed = git("diff", "--name-only", value["application_source_sha"], SOURCE,
+                         "--", "Maktabah-iOSNativeTests").decode().splitlines()
+    assert native_changed == ["Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift"]
+    for path in native_changed:
+        assert binding["source_object"](ROOT, SOURCE, path) == binding["source_object"](ROOT, COMPONENT, path)
+    for name in ("Source", "Vendor", "Maktabah.xcodeproj"):
+        assert value["application_trees"][name] == trees[name], "R1 product source must remain unchanged"
     value["accepted_components"][NAME] = COMPONENT
     rows = {row["path"]: copy.deepcopy(row) for row in value["product_delta"]}
     for row in rows.values():
@@ -82,13 +89,14 @@ def main():
     project = "Maktabah.xcodeproj/project.pbxproj"
     project_blob = git("rev-parse", SOURCE + ":" + project).decode().strip()
     patch = git("diff", "--binary", "--full-index", "--no-ext-diff", previous["application_source_sha"], SOURCE, "--", project)
+    assert not patch, "R1 project membership must remain unchanged"
     additions["excluded_build_inputs"][project] = project_blob
     additions["final_integrated_project_review"] = {
         "application_source_sha": SOURCE, "reviewed_project_blob": project_blob,
         "native_acceptance": "NOT_CLAIMED", "standalone_engine_tests_not_in_app_target": True,
         "previous_review_preserved": old_project_review,
         "project_delta_from_previous_review": {"bytes": len(patch), "sha256": sha(patch)},
-        "source_review_scope": "Approved R1 app menu membership and synchronized test folders; exact source identity only, with all historical source reviews retained.",
+        "source_review_scope": "Existing R1 menu membership and synchronized test folders remain byte-identical; only the original TOC acceptance tests were strengthened. All historical source reviews are retained; no runtime credit.",
     }
     assert b"Tests/OccurrenceSwift" not in source_bytes(project)
     additions_raw = save(ADDITIONS, additions)
@@ -132,7 +140,13 @@ def main():
         "schema": "otzaria.r1.original-source-binding-preparation/1",
         "status": "SOURCE_BOUND_NATIVE_NOT_RUN", "application_source_sha": SOURCE,
         "application_trees": trees, "registered_native_test_tree": git("rev-parse", SOURCE + ":Maktabah-iOSNativeTests").decode().strip(),
-        "approved_component_sha": COMPONENT, "new_product_paths": changed,
+        "approved_component_sha": COMPONENT, "review_origin_sha": "80801154ea33a89ee02bc05166f4a70ac3f0ae29", "new_product_paths": changed,
+        "reviewed_native_test_paths": native_changed,
+        "build_configuration_source_sha": SOURCE,
+        "original_cli_host_adapter": {
+            path: binding["source_object"](ROOT, SOURCE, path)
+            for path in ("Podfile", "Scripts/Native/react-native-host-config.cjs")
+        },
         "complete_product_delta_count": len(value["product_delta"]), "previous_binding_sha256": sha(source_bytes(MANIFEST)),
         "manifest_sha256": sha(manifest_raw), "profiles": profile_records,
         "preserved_contracts": ["all previous accepted components and reviewed merges", "original official corpus assets and counts", "all original selected cases and workloads", "engine/resource/SDK artifact inputs", "all original validators"],

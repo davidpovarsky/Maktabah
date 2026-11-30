@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 import original_editor_sdk_routes as routes
+from runtime27_hosted_inputs import publish_projection
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_TARGET = "F30576DD2FA46222005732C6"
@@ -158,18 +159,18 @@ def prepare(route_path, route_sha, evidence):
         "tests_executed": 0, "ordinary_ui_credit": False,
         "backup": str(backup.relative_to(ROOT)),
     }
-    require(project.read_bytes() == raw, "Another actor changed the generated project")
-    temporary = project.with_name(".otzaria-hosted-tests-pbx.tmp")
-    require(not temporary.exists(), "A previous project write is still present")
-    temporary.write_bytes(altered)
-    os.replace(temporary, project)
-    write_json(evidence / "projection.json", receipt)
+    publish_projection(project, raw, altered, evidence / "projection.json", receipt)
     return receipt
 
 
 def restore(evidence):
     require(sys.platform == "darwin", "Restore on the original Mac")
     receipt_path = evidence / "projection.json"
+    pending = not receipt_path.exists()
+    if pending:
+        receipt_path = evidence / "projection.pending.json"
+    require(receipt_path.is_file() and not receipt_path.is_symlink(),
+            "Missing the retained hosted projection transaction")
     receipt = json.loads(receipt_path.read_bytes())
     require(receipt["schema"] == "otzaria.original-editor.hosted-test-import-projection/1"
             and receipt["only_changed_object"] == TEST_CONFIG,
@@ -179,6 +180,32 @@ def restore(evidence):
     raw = backup.read_bytes()
     require(sha(raw) == receipt["before_project_sha256"], "Original project backup changed")
     project = project_path()
+    if pending:
+        projected = evidence / "project.projected.pbxproj"
+        rollback = project.with_name(".otzaria-hosted-tests-rollback-pbx.tmp")
+        candidate = project.with_name(".otzaria-hosted-tests-pbx.tmp")
+        require(projected.is_file() and not projected.is_symlink()
+                and sha(projected.read_bytes()) == receipt["after_project_sha256"],
+                "Pending projected project bytes changed")
+        altered = projected.read_bytes()
+        current = project.read_bytes()
+        require(current in (raw, altered), "Refusing to overwrite another actor's project changes")
+        if current != raw or rollback.exists() or rollback.is_symlink():
+            require(rollback.is_file() and not rollback.is_symlink() and rollback.read_bytes() == raw,
+                    "Pending transaction lacks its exact preallocated rollback")
+        if candidate.exists() or candidate.is_symlink():
+            require(candidate.is_file() and not candidate.is_symlink() and candidate.read_bytes() == altered,
+                    "Refusing another actor's pending project candidate")
+        require(project.read_bytes() == current, "Project changed during pending transaction recovery")
+        if rollback.exists():
+            os.replace(rollback, project)
+        if candidate.exists():
+            candidate.unlink()
+        require(project.read_bytes() == raw, "Pending transaction did not restore the original bytes")
+        result = {"status": "EXACT_ORIGINAL_APP_PROJECT_RESTORED_FROM_PENDING_TRANSACTION",
+                  "sha256": sha(raw), "tests_executed": 0, "prepared_projection_accepted": False}
+        write_json(evidence / "restore.json", result)
+        return result
     require(sha(project.read_bytes()) == receipt["after_project_sha256"],
             "Refusing to overwrite another actor's project changes")
     temporary = project.with_name(".otzaria-hosted-tests-pbx.tmp")

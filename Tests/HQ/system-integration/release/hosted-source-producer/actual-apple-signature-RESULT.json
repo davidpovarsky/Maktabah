@@ -1,0 +1,105 @@
+{
+  "status": "REAL_APPLE_SIGNED_MACHO_IDENTITY_CONTROL_PASS",
+  "module_sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757",
+  "source_sha256": "cdd2be6416d8f748caf31448afd527fa372a9aa932ab9a9ae7772badbdee34fe",
+  "source": "actual xcrun clang, Simulator SDK and codesign; no app launch",
+  "before_signed_sha256": "36c79bb40b7118548f2fa295f59e12d9e974ce7063fe24e6447ac750a93394fc",
+  "after_signed_sha256": "a9e86e361814c9e41a3d7dc9e96d4ea174e43c062a44f372a6733c95ac4d200f",
+  "signature_only_change_observed": true,
+  "same_code_identity": {
+    "architecture": "arm64",
+    "container": {
+      "format": "thin",
+      "slice_offset": 0
+    },
+    "platform": 7,
+    "uuid": "5C69EDAF-B69C-357F-BB69-F367254DE8A9",
+    "signature_offset": 16560,
+    "canonical_sha256": "2813b32a640807b7a2987174f6e1c3ceb813fae349598956c41cbca1b6d0b672",
+    "normalization": "signature-size+__LINKEDIT-sizes+single-FAT-slice-size-only"
+  },
+  "default_dylib_rejects_executable": true,
+  "device_platform_rejects_simulator": true,
+  "negative_controls": [
+    {
+      "mutation": "code",
+      "offset": 824,
+      "valid_resigned_signature": true,
+      "canonical_identity_changed": true,
+      "identity": {
+        "architecture": "arm64",
+        "container": {
+          "format": "thin",
+          "slice_offset": 0
+        },
+        "platform": 7,
+        "uuid": "5C69EDAF-B69C-357F-BB69-F367254DE8A9",
+        "signature_offset": 16560,
+        "canonical_sha256": "a91fdc653e2e5fc46117fea0c9220a2a439dd779133e4da6ff083b88787d1d59",
+        "normalization": "signature-size+__LINKEDIT-sizes+single-FAT-slice-size-only"
+      }
+    },
+    {
+      "mutation": "load-command-uuid",
+      "offset": 584,
+      "valid_resigned_signature": true,
+      "canonical_identity_changed": true,
+      "identity": {
+        "architecture": "arm64",
+        "container": {
+          "format": "thin",
+          "slice_offset": 0
+        },
+        "platform": 7,
+        "uuid": "5D69EDAF-B69C-357F-BB69-F367254DE8A9",
+        "signature_offset": 16560,
+        "canonical_sha256": "eaefa5749a85bc89dc1d8cad13291fe74e82dd201d1b7ef84925245255752a4a",
+        "normalization": "signature-size+__LINKEDIT-sizes+single-FAT-slice-size-only"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "label": "sdk",
+      "exit": 0
+    },
+    {
+      "label": "actual-clang",
+      "exit": 0
+    },
+    {
+      "label": "sign-before",
+      "exit": 0
+    },
+    {
+      "label": "verify-before",
+      "exit": 0
+    },
+    {
+      "label": "sign-after-resource",
+      "exit": 0
+    },
+    {
+      "label": "verify-after-resource",
+      "exit": 0
+    },
+    {
+      "label": "sign-code",
+      "exit": 0
+    },
+    {
+      "label": "verify-code",
+      "exit": 0
+    },
+    {
+      "label": "sign-load-command-uuid",
+      "exit": 0
+    },
+    {
+      "label": "verify-load-command-uuid",
+      "exit": 0
+    }
+  ],
+  "Maktabah_native_acceptance": false,
+  "Simulator_execution": false
+}

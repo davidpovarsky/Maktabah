@@ -334,6 +334,12 @@ def main():
         if run_logged([sys.executable, "Scripts/CI/hq-stage2-focused-apple.py", "--build-for-testing", "--derived-data", "build/DerivedData", "--original-editor-routes"],
                       "build-for-testing-driver.log", 4200, interrupt_controller=controller):
             raise RuntimeError("Real app/test build failed; UI cases NOT_RUN")
+        if report["mode"] == "release":
+            # Finish the genuine hosted plug-in/signature before freezing the
+            # original executable fingerprints and exact-products handoff.
+            if run_logged([sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py"],
+                          "original-hosted-source-inputs.log", 7200, interrupt_controller=controller):
+                raise RuntimeError("Original hosted menus/source capture failed; UI matrix NOT_RUN")
         products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
         binaries = {}
         for bundle in [products / "Maktabah.app", products / "Maktabah-iOSUITests-Runner.app"]:
