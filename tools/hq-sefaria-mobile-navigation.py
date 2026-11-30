@@ -32,12 +32,18 @@ def main():
  parser.add_argument("--baseline-ref")
  args=parser.parse_args()
  root=args.root.resolve(); output=args.output.resolve()
+ production=list(PRODUCTION)
+ control="Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift"
+ if args.baseline_ref:
+  exists=subprocess.run(["git","-C",str(root),"cat-file","-e",args.baseline_ref+":"+control],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+ else: exists=(root/control).is_file()
+ if exists: production.append(control)
  if output.exists(): raise RuntimeError("Distinct attempt directory required")
  if not args.module_cache.is_dir(): raise RuntimeError("Existing module cache required")
  output.mkdir(parents=True); inputs=output/"inputs";inputs.mkdir()
  record={"startedAt":utc(),"head":git(root,"rev-parse","HEAD").decode().strip(),
          "baselineRef":args.baseline_ref,"native":"NOT_RUN","appleSDK":"NOT_RUN",
-         "wholeProductionFiles":PRODUCTION,"productionExtraction":"NONE",
+         "wholeProductionFiles":production,"productionExtraction":"NONE",
          "boundary":"Only RuntimeManager UIKit/Expo startup and JS transport are fixture boundaries; original entire RPC bridge, parser, models, adapter execute.",
          "freeBytesBefore":shutil.disk_usage(root).free}
  copied=[]; observed={};start=time.monotonic()
@@ -50,7 +56,7 @@ def main():
   if not baseline: observed[rel]=sha(raw)
   return str(target)
  try:
-  sources=[copy(p,baseline=bool(args.baseline_ref)) for p in PRODUCTION]
+  sources=[copy(p,baseline=bool(args.baseline_ref)) for p in production]
   for name in ["Boundary.swift","MobileNavigationAcceptance.swift"]: sources.append(copy(TEST_ROOT+"/"+name))
   inventory=json.loads((root/TEST_ROOT/"CASES.json").read_bytes())
   copy(TEST_ROOT+"/CASES.json",dest="CASES.json")
