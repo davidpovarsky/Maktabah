@@ -91,6 +91,10 @@ def derive_oracle(udid, size, include_sidebar=False, include_search=False):
     if sidebar:
         environment.update({"TEST_RUNNER_" + key: json.dumps(value["path"], ensure_ascii=False)
                             for key, value in sidebar.items()})
+        # Reuse the same immutable SQL hierarchy for real native menu actions.
+        # A visible title is insufficient to establish the exact opened work.
+        environment.update({"TEST_RUNNER_" + key.replace("_PATH", "_BOOK_KEY"): f"book:{value['book_id']}"
+                            for key, value in sidebar.items()})
     if search:
         environment.update({"TEST_RUNNER_" + key: value["query"]
                             for key, value in search["queries"].items()})

@@ -2,7 +2,7 @@
 import UIKit
 
 enum MaktabahSystemMenuCommand: String, CaseIterable {
-    case library, search, history, annotations, settings, tableOfContents
+    case library, search, history, annotations, settings, tableOfContents, newWindow
     case previousSection, nextSection, previousTab, nextTab, closeTab
 
     var destination: String? {
@@ -19,6 +19,7 @@ enum MaktabahSystemMenuCommand: String, CaseIterable {
 
     var title: String {
         switch self {
+        case .newWindow: "New window"
         case .library: "Open Library"
         case .search: "Search"
         case .history: "History"
@@ -35,6 +36,7 @@ enum MaktabahSystemMenuCommand: String, CaseIterable {
 
     @MainActor var shortcut: (String, UIKeyModifierFlags) {
         switch self {
+        case .newWindow: ("n", [.command])
         case .library: ("l", [.command])
         case .search: ("f", [.command, .shift])
         case .history: ("y", [.command])
@@ -68,7 +70,7 @@ enum MaktabahSystemMenus {
     static func buildMenu(with builder: any UIMenuBuilder) {
         guard #available(iOS 26.0, *), builder.system == UIMenuSystem.main else { return }
         let library = UIMenu(title: MaktabahSystemMenuText.string("Library"), identifier: libraryMenu, children: [
-            UIMenu(options: .displayInline, children: [.library, .search, .history, .annotations].map(keyCommand)),
+            UIMenu(options: .displayInline, children: [.newWindow, .library, .search, .history, .annotations].map(keyCommand)),
             UIMenu(title: MaktabahSystemMenuText.string("Book Tree"), image: UIImage(systemName: "books.vertical"), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.catalog, shouldCacheItems: false)
             ]),
@@ -121,7 +123,8 @@ enum MaktabahSystemMenus {
         let source = MaktabahSystemMenuRegistry.focused()?.source()
         let available: Bool
         if let source, let manager = source.owner() {
-            if let destination = action.destination { available = source.isAvailable(destination: destination) }
+            if action == .newWindow { available = UIApplication.shared.supportsMultipleScenes }
+            else if let destination = action.destination { available = source.isAvailable(destination: destination) }
             else if action == .previousTab || action == .nextTab {
                 available = manager.openTabs.count > 1 && manager.activeTabId != nil
                     && source.isAvailable(destination: "native.library")
@@ -138,7 +141,7 @@ enum MaktabahSystemMenus {
         MaktabahSystemMenuActions.perform(action, source: source)
     }
 
-    private static func keyCommand(_ command: MaktabahSystemMenuCommand) -> UIKeyCommand {
+    static func keyCommand(_ command: MaktabahSystemMenuCommand) -> UIKeyCommand {
         let (input, modifiers) = command.shortcut
         return UIKeyCommand(title: MaktabahSystemMenuText.string(command.title),
             action: #selector(AppDelegate.maktabahPerformSystemMenuCommand(_:)),

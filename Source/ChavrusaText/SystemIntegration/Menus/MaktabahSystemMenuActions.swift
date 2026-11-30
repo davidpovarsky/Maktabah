@@ -69,6 +69,14 @@ enum MaktabahSystemMenuActions {
         guard let manager = source.owner(requireFocus: true) else { return }
         if let destination = command.destination { openRoot(destination, source: source); return }
         switch command {
+        case .newWindow:
+            guard UIApplication.shared.supportsMultipleScenes else { return }
+            if #available(iOS 17.0, *) {
+                UIApplication.shared.activateSceneSession(
+                    for: UISceneSessionActivationRequest(role: .windowApplication)) { error in
+                    Task { @MainActor in report(error, source: source) }
+                }
+            }
         case .previousSection:
             MaktabahSystemMenuReader(source: source)?.reader(requireFocus: true)?.goToPrevPage()
         case .nextSection:

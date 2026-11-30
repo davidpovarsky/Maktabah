@@ -461,6 +461,8 @@ def main(live_provider=None):
                     "NativeStudySheetPadTests/", "NativeStudySheetPhoneFallbackTests/",
                     "Sidebar11201AcceptanceTests/", "StudyProfileNativeAcceptanceTests/",
                     "NativeRoutingAcceptanceTests/", "NativeRoutingPhoneAcceptanceTests/",
+                    "SystemMenuBarAcceptanceTests/", "StudyLayoutPadAcceptanceTests/",
+                    "StudyLayoutPhoneAcceptanceTests/",
                 )
                 needs_focused_fixture = diagnostic_cases and any(
                     case.startswith(focused_fixture_cases) for case in selection
@@ -469,12 +471,16 @@ def main(live_provider=None):
                     (artifacts / "runtime27").mkdir(exist_ok=True)
                     environment.update(runpy.run_path("Scripts/CI/runtime27-fixture-oracle.py")["derive_oracle"](
                         udid, label,
-                        include_sidebar=any(case.startswith("Sidebar11201AcceptanceTests/") for case in selection),
+                        include_sidebar=any(case.startswith(("Sidebar11201AcceptanceTests/", "SystemMenuBarAcceptanceTests/")) for case in selection),
                         include_search=any(case.startswith((
                             "GlobalSearchNativeAcceptanceTests/",
                             "NativeRoutingAcceptanceTests/testCoreSearchOpenResults",
                             "NativeRoutingPhoneAcceptanceTests/testCoreSearchOpenResults"
                         )) for case in selection)))
+                # Actual source observations are inputs to Study UI assertions.
+                # Missing/changed providers fail before the first native case.
+                environment.update(runpy.run_path("Scripts/CI/study-layout-source-oracle.py")["stage_inputs"](
+                    root, container, label, selection, artifacts / "runtime27"))
                 if runtime27_contract or release_manifest:
                     if live_provider is not None:
                         environment.update(live_provider.stage(udid, container, label, selection))
