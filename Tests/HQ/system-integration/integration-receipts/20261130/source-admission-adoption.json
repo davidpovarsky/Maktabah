@@ -1,0 +1,136 @@
+{
+  "status": "SOURCE_TOOLS_ADOPTED_NO_RUNTIME_ACCEPTANCE",
+  "intake": "1a09043c5f9d9b6042315e1b6f029b37e7dee1a8",
+  "reports": [
+    {
+      "phase": "R2",
+      "before": "1a555712e5a8c204ea6c7bc1edd3f2046bc39159",
+      "head": "503a5eebe83da83d070c9e73d53dac674114f4bb",
+      "productTreesUnchanged": {
+        "Source": "56c4c472c188cd4962b1250fa2f2bac3f7cfc613",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "6995539d1443aec4abf3ab75cf4db2c9318a3158",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "changedPaths": [
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/prepare-system-phase-source.py",
+        "Scripts/CI/reviewed-system-vendor.inputs.json",
+        "Scripts/CI/reviewed_system_vendor.py",
+        "Scripts/CI/test-reviewed-hanlin-consumer.py",
+        "Scripts/CI/test-reviewed-semantic-vendor-source.py",
+        "Scripts/CI/test-reviewed-system-vendor.py",
+        "Scripts/CI/test-reviewed-vendor-source.py",
+        "Tests/HQ/system-integration/release/phase-source/control-582e7d8e/committed-source-control.json",
+        "Tests/HQ/system-integration/release/vendor-admission/README.md",
+        "Tests/HQ/system-integration/release/vendor-admission/ownership.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-controls.log.gz",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-controls.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-custody.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-raw.zip",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-source-controls.json"
+      ],
+      "controlOnlyMetadataNotAdopted": true,
+      "nativeAcceptance": false
+    },
+    {
+      "phase": "R3",
+      "before": "8de8bb622cd1d95199be16e14b00a81317f73a5b",
+      "head": "2c3a7232a101bcde390cf3833298f9283a6ec924",
+      "productTreesUnchanged": {
+        "Source": "ab6137d03965ab765327298613567edc4a46f8e1",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "1ea530b067c15f43f113d0c2e31f1e252d7d60e9",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "changedPaths": [
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/prepare-system-phase-source.py",
+        "Scripts/CI/reviewed-system-vendor.inputs.json",
+        "Scripts/CI/reviewed_system_vendor.py",
+        "Scripts/CI/test-reviewed-hanlin-consumer.py",
+        "Scripts/CI/test-reviewed-semantic-vendor-source.py",
+        "Scripts/CI/test-reviewed-system-vendor.py",
+        "Scripts/CI/test-reviewed-vendor-source.py",
+        "Tests/HQ/system-integration/release/phase-source/control-582e7d8e/committed-source-control.json",
+        "Tests/HQ/system-integration/release/vendor-admission/README.md",
+        "Tests/HQ/system-integration/release/vendor-admission/ownership.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-controls.log.gz",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-controls.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-custody.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-raw.zip",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-source-controls.json"
+      ],
+      "controlOnlyMetadataNotAdopted": true,
+      "nativeAcceptance": false
+    },
+    {
+      "phase": "R4",
+      "before": "205cf752d6df783e3edbed062ad64f5b6fb833cc",
+      "head": "c087ead8c05e69acdcdfd4bf778f3c2c90ca971f",
+      "productTreesUnchanged": {
+        "Source": "517170eba323627ac1a8849524243969882ea488",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "2cafcb75fe546511af68ee5a6d34f1631bb55b4e",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "changedPaths": [
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/prepare-system-phase-source.py",
+        "Scripts/CI/reviewed-system-vendor.inputs.json",
+        "Scripts/CI/reviewed_system_vendor.py",
+        "Scripts/CI/test-reviewed-hanlin-consumer.py",
+        "Scripts/CI/test-reviewed-semantic-vendor-source.py",
+        "Scripts/CI/test-reviewed-system-vendor.py",
+        "Scripts/CI/test-reviewed-vendor-source.py",
+        "Tests/HQ/system-integration/release/phase-source/control-582e7d8e/committed-source-control.json",
+        "Tests/HQ/system-integration/release/vendor-admission/README.md",
+        "Tests/HQ/system-integration/release/vendor-admission/ownership.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-controls.log.gz",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-controls.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-custody.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-raw.zip",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-source-controls.json"
+      ],
+      "controlOnlyMetadataNotAdopted": true,
+      "nativeAcceptance": false
+    },
+    {
+      "phase": "R5",
+      "before": "389914446734cd97bfcfef3a543b1bfd83c55e62",
+      "head": "03436d2b859f00b35e729443435b3ae010e9dee2",
+      "productTreesUnchanged": {
+        "Source": "74b643cc6b4b745a5e5e3763853e126be4b385c7",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "e08641552ca03b15a319466691c0ace4038fe805",
+        "Maktabah-iOSUITests": "553a35b4535112af2ea892487619d02eb7988352",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "changedPaths": [
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/prepare-system-phase-source.py",
+        "Scripts/CI/reviewed-system-vendor.inputs.json",
+        "Scripts/CI/reviewed_system_vendor.py",
+        "Scripts/CI/test-reviewed-hanlin-consumer.py",
+        "Scripts/CI/test-reviewed-semantic-vendor-source.py",
+        "Scripts/CI/test-reviewed-system-vendor.py",
+        "Scripts/CI/test-reviewed-vendor-source.py",
+        "Tests/HQ/system-integration/release/phase-source/control-582e7d8e/committed-source-control.json",
+        "Tests/HQ/system-integration/release/vendor-admission/README.md",
+        "Tests/HQ/system-integration/release/vendor-admission/ownership.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-controls.log.gz",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-controls.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-custody.json",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-historical-raw.zip",
+        "Tests/HQ/system-integration/release/vendor-admission/r2-9b62fad8c-source-controls.json"
+      ],
+      "controlOnlyMetadataNotAdopted": true,
+      "nativeAcceptance": false
+    }
+  ],
+  "cumulative": "03436d2b859f00b35e729443435b3ae010e9dee2",
+  "testflightUploaded": false
+}

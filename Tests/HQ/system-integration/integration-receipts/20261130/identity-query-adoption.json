@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_ADOPTED_NATIVE_RUNTIME_PENDING",
+  "heads": {
+    "r2": "ab294766f71ebf13b56d002eb2d39ed22459db55",
+    "r3": "201a2b5563fd54b08293699278c8e326918f59ac",
+    "r4": "d20701fab7585927f4fbeead01f8fe953dd05e29",
+    "r5": "2b0e50610fd2d8533bdcabc34b0895145e473b1f",
+    "cumulative": "2b0e50610fd2d8533bdcabc34b0895145e473b1f",
+    "r1": "f603a97f941b507cc4799ea655eb95bff00fcdf9"
+  },
+  "queryRecords": [
+    {
+      "phase": "r4",
+      "before": "2e789af492caa6333fe376cb43ec6cf5b46bfc4f",
+      "head": "d20701fab7585927f4fbeead01f8fe953dd05e29",
+      "exactChange": "Two extension-only EntityQuery properties; existing IndexedEntity and initializer preserved byte-for-byte.",
+      "preservedTrees": {
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "2cafcb75fe546511af68ee5a6d34f1631bb55b4e",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+        "Source/Otzaria/Actions": "23637e542a99fd6631aa2bf49c26a8587d3148ee"
+      },
+      "nativeExecution": false
+    },
+    {
+      "phase": "r5",
+      "before": "0abe864e447667431caf16592fe613d343829004",
+      "head": "2b0e50610fd2d8533bdcabc34b0895145e473b1f",
+      "exactChange": "Two extension-only EntityQuery properties; existing IndexedEntity and initializer preserved byte-for-byte.",
+      "preservedTrees": {
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "e08641552ca03b15a319466691c0ace4038fe805",
+        "Maktabah-iOSUITests": "553a35b4535112af2ea892487619d02eb7988352",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+        "Source/Otzaria/Actions": "c7bb924d8e64ddef2923c651b1492d16c91820d1"
+      },
+      "nativeExecution": false
+    }
+  ],
+  "identityScope": {
+    "adapterSHA256R4R5": "846c645ac89dfa5517f8de13b82a593b7869f1983191e17517344d317ced514b",
+    "reviewSHA256": "b3e88a6c5594f8711ecc9813589f8013e77d4e633ef50a474c7b7aa5e5c265b1",
+    "existingCategoryOwnerPreserved": true,
+    "existingR5CorePreserved": true,
+    "nativeExecuted": false
+  }
+}

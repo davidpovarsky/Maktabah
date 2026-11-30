@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_CORRECTION_ADOPTED_NATIVE_PENDING",
+  "heads": {
+    "r2": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+    "r3": "596443798b2a54539bf5c9ee55948a78cd8d3403",
+    "r4": "290c8a86d97025ccc4504c5e8b92875ea505f569",
+    "r5": "e56bad52f1d3d8a56f31d69606aa3d447ce0c459",
+    "cumulative": "e56bad52f1d3d8a56f31d69606aa3d447ce0c459",
+    "r1": "f603a97f941b507cc4799ea655eb95bff00fcdf9"
+  },
+  "reports": [
+    {
+      "phase": "r2",
+      "before": "f40b4e7d45155b04d89a284a8eab41d0788c8406",
+      "head": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+      "onlyChangedPath": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "nativeExecuted": false
+    },
+    {
+      "phase": "r3",
+      "before": "e2911b202255353a7435cf344c03e0db44cc5070",
+      "head": "596443798b2a54539bf5c9ee55948a78cd8d3403",
+      "onlyChangedPath": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "nativeExecuted": false
+    },
+    {
+      "phase": "r4",
+      "before": "2388412b023ce26cc0f7312b82472971758db78b",
+      "head": "290c8a86d97025ccc4504c5e8b92875ea505f569",
+      "onlyChangedPath": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "nativeExecuted": false
+    },
+    {
+      "phase": "r5",
+      "before": "6b4c4c7102e417de5138b9719dc40e81172656e2",
+      "head": "e56bad52f1d3d8a56f31d69606aa3d447ce0c459",
+      "onlyChangedPath": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "nativeExecuted": false
+    }
+  ],
+  "historicalSDKProofUnchanged": "5aeeb98b/f5aa6236; this one-line correction was not rerun as a new SDK qualification"
+}

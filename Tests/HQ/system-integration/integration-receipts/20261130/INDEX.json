@@ -1,0 +1,49 @@
+{
+  "schema": "otzaria.system-integration-receipt-custody/1",
+  "status": "EXACT_RECORDED_SOURCE_INTEGRATION_RECEIPTS",
+  "preparedFromSource": {
+    "r2": "84f84913fe018c77c3ca8ec2f15f343f60940b7e",
+    "r3": "fcf6960459efb0139abab386e9fe00d5c45e749a",
+    "r4": "8338162030b877f28063ab996cc4c9b94dc97418",
+    "r5": "37c0f1eb36d5bcc014993ae561ac3c03282642c4",
+    "cumulative": "37c0f1eb36d5bcc014993ae561ac3c03282642c4",
+    "r1": "f603a97f941b507cc4799ea655eb95bff00fcdf9"
+  },
+  "files": {
+    "identity-query-adoption.json": {
+      "bytes": 2225,
+      "sha256": "cfeddaeee97916804651cc6c006ef4408ce57ec1d2b1bb6ca3990cfc67339ea0"
+    },
+    "hosted-producer-phase-adoption.json": {
+      "bytes": 3256,
+      "sha256": "c7d0240a83939ba17777228a8d094a05e1fd87c1b0ec3a4efba2f0ba1d725cd7"
+    },
+    "runtime-gates-phase-adoption.json": {
+      "bytes": 2897,
+      "sha256": "fa674e6c0d66c8c71a0ffb1c4b4694514732ed89151958f88ce29bf9cc8b5c2e"
+    },
+    "runtime-namespace-adoption.json": {
+      "bytes": 1662,
+      "sha256": "e902db42aa38d46f27e22277a177e8f1adb2cb319a7b4686d94033c0ee50bad3"
+    },
+    "source-admission-adoption.json": {
+      "bytes": 7703,
+      "sha256": "95849c398b008ef4fd6da9e005c9deb768e5ae81eb612acaff82c1221ca740c6"
+    },
+    "private-transport-source-adoption.json": {
+      "bytes": 6198,
+      "sha256": "de65b26b4fb8c62b1e4ad4211ede9d58638c13400dc3c2ee3e3b7b7fe2fa7fd5"
+    },
+    "private-transport-proof-adoption.json": {
+      "bytes": 1617,
+      "sha256": "5e8bf3936735808751528dbf098a6b42365d38e77614638f6a6950e1da4c8473"
+    },
+    "shortcuts-localization-adoption.json": {
+      "bytes": 2723,
+      "sha256": "ec230143b59e07509a86af9274bd1e445cb31b5786b00873751d735b1561459e"
+    }
+  },
+  "nativeAcceptance": false,
+  "releaseAcceptance": false,
+  "scope": "Source adoption and project generation receipts; each raw file retains its own actual source/version boundary."
+}

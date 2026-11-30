@@ -1,0 +1,67 @@
+{
+  "schema": "otzaria.system-shortcuts-localization-intake/1",
+  "status": "SOURCE_AND_PHASE_PROJECTS_INTEGRATED",
+  "atUTC": "2026-11-30T12:23:10.957004+00:00",
+  "phases": [
+    {
+      "phase": "r2",
+      "before": "bedc878ae3b5632b67e18d5577d24713d71a6d4c",
+      "after": "84f84913fe018c77c3ca8ec2f15f343f60940b7e",
+      "sharedSource": "b67bff3be02688a4556132b43b6dffce6055450f",
+      "sharedProof": "5ae87000e0ba59a143c6b48882af051aa3d55ee5",
+      "r5Source": null,
+      "projectSHA256": "d54388fbc18c1cad31e9660e3f6de5ce22d8717efdbc8caa5e019f12064ed81c",
+      "originalGeneratorSeconds": 16.078,
+      "sourceSummaryEntriesAdded": 7,
+      "catalogPhraseEntries": 17,
+      "previousPhaseKeysPreserved": 67,
+      "nativeExecution": 0
+    },
+    {
+      "phase": "r3",
+      "before": "a9bbe5a72a1033846668225ca5036b883979340e",
+      "after": "fcf6960459efb0139abab386e9fe00d5c45e749a",
+      "sharedSource": "b67bff3be02688a4556132b43b6dffce6055450f",
+      "sharedProof": "5ae87000e0ba59a143c6b48882af051aa3d55ee5",
+      "r5Source": null,
+      "projectSHA256": "8d29895c60d225ffff9016be4a600763ce07627efada3586130c063ce28e513b",
+      "originalGeneratorSeconds": 32.797,
+      "sourceSummaryEntriesAdded": 7,
+      "catalogPhraseEntries": 17,
+      "previousPhaseKeysPreserved": 102,
+      "nativeExecution": 0
+    },
+    {
+      "phase": "r4",
+      "before": "99559e0a1aa6cc98b5d9261748454e46c0c16001",
+      "after": "8338162030b877f28063ab996cc4c9b94dc97418",
+      "sharedSource": "b67bff3be02688a4556132b43b6dffce6055450f",
+      "sharedProof": "5ae87000e0ba59a143c6b48882af051aa3d55ee5",
+      "r5Source": null,
+      "projectSHA256": "9c20af8e5fa275b46395bc3c1eaf9712b62a1162f23307d702c3a7aa31855644",
+      "originalGeneratorSeconds": 95.547,
+      "sourceSummaryEntriesAdded": 7,
+      "catalogPhraseEntries": 17,
+      "previousPhaseKeysPreserved": 108,
+      "nativeExecution": 0
+    },
+    {
+      "phase": "r5",
+      "before": "c309f6998b48785cf3a7ab8b6514a3705fc0873d",
+      "after": "37c0f1eb36d5bcc014993ae561ac3c03282642c4",
+      "sharedSource": "b67bff3be02688a4556132b43b6dffce6055450f",
+      "sharedProof": "5ae87000e0ba59a143c6b48882af051aa3d55ee5",
+      "r5Source": "74578efdd37e6dafea2c43a5d52583b6b34f7a5a",
+      "projectSHA256": "14defc8f155f070dface0d9e2272f7b91bd5eef6e6125392d2cd955a614bdd54",
+      "originalGeneratorSeconds": 93.421,
+      "sourceSummaryEntriesAdded": 7,
+      "catalogPhraseEntries": 20,
+      "previousPhaseKeysPreserved": 133,
+      "nativeExecution": 0
+    }
+  ],
+  "r1Unchanged": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+  "cumulative": "37c0f1eb36d5bcc014993ae561ac3c03282642c4",
+  "nativeAcceptance": false,
+  "releaseAcceptance": false
+}
