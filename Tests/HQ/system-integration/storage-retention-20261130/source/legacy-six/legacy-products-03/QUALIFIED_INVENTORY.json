@@ -1,0 +1,37 @@
+{
+  "allAdjacentSourceUIEvidencePreserved": true,
+  "errors": [],
+  "historicalMetadataPreserved": [],
+  "inputReceipts": {
+    "layout": {
+      "at": 1796068603.217588,
+      "sha256": "35044162abb9595454b084a5a2ff114aee43da96ef0db840749d488521d36264"
+    },
+    "nativeUnits": {
+      "at": 1796068898.216318,
+      "sha256": "6b578daec1936aa5e9a854af749690893ec2c43f5ef31b3c9b9d90ea7392a5e6"
+    }
+  },
+  "nativeOrSigningAcceptance": false,
+  "qualification": "Derived only from exact retained read-only size/topology observations; full native bytes/metadata manifest remains mandatory in unchanged prepare().",
+  "schema": "maktabah.legacy-products-retained-topology/1",
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-460dcc39-sealed-products/Products",
+  "twoPreservedOriginalFrameworkRootsExcluded": true,
+  "units": [
+    {
+      "logicalBytes": 1648563776,
+      "path": "Debug-iphonesimulator",
+      "symlinks": []
+    },
+    {
+      "logicalBytes": 1,
+      "path": "GeneratedInfoPlistDotEnv.h",
+      "symlinks": []
+    },
+    {
+      "logicalBytes": 4992,
+      "path": "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun",
+      "symlinks": []
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "allAdjacentSourceUIEvidencePreserved": true,
+  "errors": [],
+  "historicalMetadataPreserved": [
+    {
+      "bytes": 1289,
+      "keys": [
+        "scope",
+        "source",
+        "localShippingSource",
+        "app",
+        "xctestrun",
+        "swiftImageSha256",
+        "xctestrunSha256",
+        "appMainImageSha256",
+        "testImageSha256",
+        "embedProofRoot",
+        "embedProofSha256",
+        "sharedAppOwnershipSha256",
+        "dataProfile"
+      ],
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-native-overlay-products/actual-combined-miniapps-debug-products.json",
+      "scalars": {
+        "appMainImageSha256": "d5d5ca51d581f385c366f7dcf444018723ae9b61c4a5d6c980829252c953e6fb",
+        "embedProofSha256": "d94b27ac5e48e6addbc3f8f584f66fa956f6572a7138e0cc46e5322b7059ad5d",
+        "localShippingSource": "4706d7a4a42b7aa84990d80722a3c918f1c84ec9",
+        "sharedAppOwnershipSha256": "4179b8760ed613dc20e6d841a7ba62078024a8458cc98f3b7711857613377d22",
+        "source": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "swiftImageSha256": "4211df27d4dd8781b3f27538171bbd8529d83563c41bd2c0e5b12a793b77e736",
+        "testImageSha256": "f049dd96c672b56203518ac04b0e821b283cc62895df7684be268813cbda47c9",
+        "xctestrun": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/build/DerivedData/Build/Products/Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun",
+        "xctestrunSha256": "e8074d3ac6336b468191ea466f66df6801df09f3c04dfeba3a819d27a0389277"
+      },
+      "sha256": "8ee3d88d3cca174e57211f1ad40ac0c1e4699b8e69ba16f44d8b19c35f6f8555"
+    },
+    {
+      "bytes": 1383,
+      "keys": [
+        "actual_apple_build_xcresult",
+        "exact_app_code_sha256",
+        "heart_source_sha",
+        "original_and_resigned_launcher_signature_free_sha256",
+        "original_launcher_signed_sha256",
+        "replaced_frameworks",
+        "resigned_launcher_signed_sha256",
+        "sdk_source_sha",
+        "status"
+      ],
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-native-overlay-products/actual-saved-editor-overlay.json",
+      "scalars": {
+        "actual_apple_build_xcresult": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-editor-manual-focus-b10eee28/source/build/Native-Saved-Notes-Work/OriginalEditor.xcresult",
+        "exact_app_code_sha256": "4211df27d4dd8781b3f27538171bbd8529d83563c41bd2c0e5b12a793b77e736",
+        "heart_source_sha": "b18e6733605deb4086ee95aa4cf755404746cf51",
+        "original_and_resigned_launcher_signature_free_sha256": "d713580cd3f4e58a26e1db8c1cd7c13104d3219f51ae4e00951fcb63bfe1b72f",
+        "original_launcher_signed_sha256": "d5d5ca51d581f385c366f7dcf444018723ae9b61c4a5d6c980829252c953e6fb",
+        "resigned_launcher_signed_sha256": "e44d355cebe5a069a29a9489076c182dc992a2c28ec86f82a409d8973aeb987c",
+        "sdk_source_sha": "e973cc7432419778f0342624a3b7052055fd270d",
+        "status": "ACTUAL_APP_LINKED_WITH_EXACT_SAVED_EDITOR_AND_ORIGINAL_HEART"
+      },
+      "sha256": "4be9eaa4c748bd7db54722ae9d3c08c85037591fe6c98e14b2b68bd4ca76515e"
+    },
+    {
+      "bytes": 2727,
+      "keys": [
+        "dynamic_frameworks",
+        "native_editor_ui_tests",
+        "production_or_device_qualification",
+        "resource_bundles",
+        "status"
+      ],
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-native-overlay-products/embed-proof.json",
+      "scalars": {
+        "native_editor_ui_tests": 0,
+        "production_or_device_qualification": false,
+        "status": "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED"
+      },
+      "sha256": "d94b27ac5e48e6addbc3f8f584f66fa956f6572a7138e0cc46e5322b7059ad5d"
+    },
+    {
+      "bytes": 1977,
+      "keys": [
+        "checkout",
+        "fixture_launch_timeout_seconds",
+        "runtime_overlay",
+        "status",
+        "test_binary_sha256",
+        "test_changed_files",
+        "test_checkout",
+        "test_source_file_sha256"
+      ],
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-native-overlay-products/test-build-provenance.json",
+      "scalars": {
+        "status": "EXACT_ORIGINAL_APP_CODE_WITH_TEST_AND_SAVED_EDITOR_SDK_OVERLAYS",
+        "test_binary_sha256": "353e24d662caf8d1796867a8146f133554d246447b4e846ebe21ebb8f476f66e",
+        "test_source_file_sha256": "7109644bd9a1f50e167e23a467e9c650230271561e470ee7005a8cfbbfdf30eb"
+      },
+      "sha256": "dfb2608ad3f7598c2032b08b6e3aa5366e258b16fe70c773779f9429652f7fbb"
+    }
+  ],
+  "inputReceipts": {
+    "layout": {
+      "at": 1796068603.217588,
+      "sha256": "35044162abb9595454b084a5a2ff114aee43da96ef0db840749d488521d36264"
+    },
+    "nativeUnits": {
+      "at": 1796068898.216318,
+      "sha256": "6b578daec1936aa5e9a854af749690893ec2c43f5ef31b3c9b9d90ea7392a5e6"
+    }
+  },
+  "nativeOrSigningAcceptance": false,
+  "qualification": "Derived only from exact retained read-only size/topology observations; full native bytes/metadata manifest remains mandatory in unchanged prepare().",
+  "schema": "maktabah.legacy-products-retained-topology/1",
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-native-overlay-products/Products",
+  "twoPreservedOriginalFrameworkRootsExcluded": true,
+  "units": [
+    {
+      "logicalBytes": 734826864,
+      "path": "Debug-iphonesimulator",
+      "symlinks": []
+    },
+    {
+      "logicalBytes": 4992,
+      "path": "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun",
+      "symlinks": []
+    }
+  ]
+}

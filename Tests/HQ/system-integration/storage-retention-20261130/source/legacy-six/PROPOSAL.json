@@ -1,0 +1,162 @@
+{
+  "excluded": [
+    "All original source trees",
+    "All raw UI/evidence roots and adjacent producer receipts",
+    "Both preserved-original-frameworks roots",
+    "All current native-r3/native-r6/golden/probe paths"
+  ],
+  "fullNativeManifestPending": "Original prepare() must freshly hash all exact whole-unit bytes and Darwin metadata, preserve root capsule and pass complete independent restore before any retirement.",
+  "helpers": {
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "limitsUnchanged": {
+    "inFlightFloorBytes": 536870912,
+    "indivisibleOversizeAllowedByOriginalPrepare": true,
+    "maintenanceLockWaitSeconds": 120,
+    "ownershipLsofSeconds": 20,
+    "reserveBytes": 1073741824,
+    "smallBatchBytes": 134217728
+  },
+  "noMacOperation": true,
+  "originalControllerSHA256": "3f8caeebc6f95bae81a08d0f3669fc9421ed1f4cec9d6ac21f4e3b0cab0132dc",
+  "physicalGainClaim": null,
+  "plannedOneWholeDebugDirectoryPerInvocation": true,
+  "schema": "maktabah.legacy-products-source-proposal/1",
+  "scopeReviewRequiredBeforeAnyMacStaging": true,
+  "scopes": [
+    {
+      "allOtherDefinitionsASTIdentical": true,
+      "changedFunctionDefinitions": [
+        "update_index",
+        "maintenance_locks",
+        "authenticated_absence",
+        "archive_and_restore"
+      ],
+      "controllerSHA256": "8c46b6807a8197c7ddcb8f60f58513eb74862e62402de7e9f06d638489ecb472",
+      "diffSHA256": "b5ba56631245b22c9672e1747128a4db52ccce358f8730c1fc6cf04517a3955d",
+      "historicalMetadataRecordCount": 1,
+      "id": 1,
+      "inventorySHA256": "4afc017dfad664f02e59273fd543b76ea7a4dbf96afebca34c92dd300b01ecce",
+      "logicalWholeUnitBytes": 1648563776,
+      "scope": "legacy-products-01",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/original-debug-pre-guide-fix-evidence.Vul2dhoz/Products",
+      "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130",
+      "topDescriptorsPreserved": [
+        "GeneratedInfoPlistDotEnv.h",
+        "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+      ]
+    },
+    {
+      "allOtherDefinitionsASTIdentical": true,
+      "changedFunctionDefinitions": [
+        "update_index",
+        "maintenance_locks",
+        "authenticated_absence",
+        "archive_and_restore"
+      ],
+      "controllerSHA256": "c5cc4cadeda404f6b48b65045cc2e3dc56856c88a5a6d326e65e903896a7f312",
+      "diffSHA256": "9d0af695a00dd9a314493a1ce7b55fe64ca2e45eca1b01c343fca6e4dddac33b",
+      "historicalMetadataRecordCount": 2,
+      "id": 2,
+      "inventorySHA256": "51f148c4c8846aa7349f8944ada3bf07ca543d6d626ed35b3f0f393970f30982",
+      "logicalWholeUnitBytes": 1648641671,
+      "scope": "legacy-products-02",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-sealed-products/Products",
+      "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-02-controller-20261130",
+      "topDescriptorsPreserved": [
+        "GeneratedInfoPlistDotEnv.h",
+        "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+      ]
+    },
+    {
+      "allOtherDefinitionsASTIdentical": true,
+      "changedFunctionDefinitions": [
+        "update_index",
+        "maintenance_locks",
+        "authenticated_absence",
+        "archive_and_restore"
+      ],
+      "controllerSHA256": "1f4c1519ace311fb2307d286116a347ce78eca93b91540f00310b4379f965be9",
+      "diffSHA256": "85cf5e70f96909f3c135aa1a6bd7525f335446a1ebe7696aef606f6923a97332",
+      "historicalMetadataRecordCount": 0,
+      "id": 3,
+      "inventorySHA256": "c65d2473a6708cfa313da8dd14273882a30a96349d78718c71eb0023e73a3985",
+      "logicalWholeUnitBytes": 1648563776,
+      "scope": "legacy-products-03",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-460dcc39-sealed-products/Products",
+      "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130",
+      "topDescriptorsPreserved": [
+        "GeneratedInfoPlistDotEnv.h",
+        "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+      ]
+    },
+    {
+      "allOtherDefinitionsASTIdentical": true,
+      "changedFunctionDefinitions": [
+        "update_index",
+        "maintenance_locks",
+        "authenticated_absence",
+        "archive_and_restore"
+      ],
+      "controllerSHA256": "5044112200fc93ef3145eeb278f94028fe83cf7514bdc784d174d79c18df284a",
+      "diffSHA256": "999159b7dec82dc7a0457a49f300e2df85dce9a2ba4dda81e131d1dd5ea7fe98",
+      "historicalMetadataRecordCount": 2,
+      "id": 4,
+      "inventorySHA256": "99849f01ac7f075c131eef73ed2fb556be59c390268c3c27c39be781608512ed",
+      "logicalWholeUnitBytes": 1648628957,
+      "scope": "legacy-products-04",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/native-guide-passing-baseline.crqZA4Uz/Products",
+      "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-04-controller-20261130",
+      "topDescriptorsPreserved": [
+        "GeneratedInfoPlistDotEnv.h",
+        "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+      ]
+    },
+    {
+      "allOtherDefinitionsASTIdentical": true,
+      "changedFunctionDefinitions": [
+        "update_index",
+        "maintenance_locks",
+        "authenticated_absence",
+        "archive_and_restore"
+      ],
+      "controllerSHA256": "1794d80431fcd33211443a1c433dca61e8e273e031e942ebf747aa2ed2c5eba2",
+      "diffSHA256": "2d1aa84672af994fe21dc16a53e7002449a80c66da7dfd612e039cd0cddb7ee2",
+      "historicalMetadataRecordCount": 4,
+      "id": 5,
+      "inventorySHA256": "14f78298b5eea0260128784f43fd41ca3ac5e6a3917840f2be28534ba03d6fb2",
+      "logicalWholeUnitBytes": 734826864,
+      "scope": "legacy-products-05",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-native-overlay-products/Products",
+      "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130",
+      "topDescriptorsPreserved": [
+        "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+      ]
+    },
+    {
+      "allOtherDefinitionsASTIdentical": true,
+      "changedFunctionDefinitions": [
+        "update_index",
+        "maintenance_locks",
+        "authenticated_absence",
+        "archive_and_restore"
+      ],
+      "controllerSHA256": "f46351f4ab6e76c125999450d903843f7b4e4d7f5b1685728139ba64069b3b44",
+      "diffSHA256": "eb0e00a8a5642cb4b30c20589f44af1232eba2478d3d9a34ed0ae51e5da60502",
+      "historicalMetadataRecordCount": 2,
+      "id": 6,
+      "inventorySHA256": "acd0142f32203b625c8afcb503c1209a0cb4696122d471ba11e6e89d546a0c13",
+      "logicalWholeUnitBytes": 734826864,
+      "scope": "legacy-products-06",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-f4a0f818-e973cc74-signed-launcher-overlay-proof/Products",
+      "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-06-controller-20261130",
+      "topDescriptorsPreserved": [
+        "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+      ]
+    }
+  ],
+  "sourceAssociationPolicy": "The unchanged transaction does not infer source/run identity. Exact historical metadata records and known source SHAs remain preserved in each immutable inventory and original adjacent evidence; no native acceptance is promoted.",
+  "status": "LOCAL_PROPOSAL_ONLY_NOT_AUTHORIZED_STAGED_PREPARED_UPLOADED_OR_DELETED",
+  "totalWholeUnitLogicalBytes": 8064051908
+}

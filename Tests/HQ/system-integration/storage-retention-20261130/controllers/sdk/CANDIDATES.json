@@ -1,0 +1,620 @@
+{
+  "allowedSourceRoot": "/Users/m1/caches/otzaria-sdk-distributions",
+  "controllerHashes": {
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "single_file_archive.py": "dc66e449af82714fe0c93fcbd2f25aac220ebb2da653587736518778efac45ec",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "existingRemoteReceipt": "NONE_FOUND_IN_BOUNDED_KNOWN_ROOTS; authenticated object observation still required at execution",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "objects": [
+    {
+      "bytes": 380657777,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/source",
+        "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah"
+      ],
+      "credentialReview": "Only pinned upstream header declarations/placeholders matched names; no credential containers or scanned secret patterns found. Binary-secret absence not claimed.",
+      "githubRunAssetAssociation": "NOT_ESTABLISHED_LOCAL_MAC_PROVENANCE",
+      "historicalAdmissionReferences": [
+        "Scripts/CI/original-editor-same-owner-debug-8ae85a64.inputs.json"
+      ],
+      "id": 1,
+      "localExecution": "local-28307722-c346-4b89-bb88-b14191b28386",
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 2563,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/PACKET.json",
+          "sha256": "4c0616e60862558ab62ee4bd23e9f41d87dbf3e43e053f2162b314feab166855"
+        },
+        {
+          "bytes": 9230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/abi.json",
+          "sha256": "9986bbdf83fd1dd4b1b24f771f277a2af7f14f131796e95fcde01a0af0866c78"
+        },
+        {
+          "bytes": 3640,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/abi_changed_swift_qualification.json",
+          "sha256": "3a6d39373d645221378b920724554f487864db79d2f13a7b7c02d290eadabec7"
+        },
+        {
+          "bytes": 2010,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/abi_final_native_rpc_union.json",
+          "sha256": "c48e5cc27eb2c18d675ec614ef1f00b91b00c2d54ecab872d5795c2c1d3bf888"
+        },
+        {
+          "bytes": 8160,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/abi_fresh_verification.json",
+          "sha256": "54877d98ff10078f7df1882a96af9ff3879669fc3390a80ac5b11e2b8273c7fb"
+        },
+        {
+          "bytes": 830,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/abi_generation_qualification.json",
+          "sha256": "10318f00832f62a851d90f7735bfc1e562b9ecf923df6f323d9f06416a2b4613"
+        },
+        {
+          "bytes": 29997,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/abi_pinned_wrapper.json",
+          "sha256": "92773dcd12c41ddebfe4b62c81ba91b60002a5d3ad67ded04a556c258c29778f"
+        },
+        {
+          "bytes": 1031,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/execution.json",
+          "sha256": "97bc68946a7403eafc1a1478851a1545cba45a7948a262cb16589cad712a1bb8"
+        },
+        {
+          "bytes": 708916,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/framework-distribution.json",
+          "sha256": "2ad3cc5fad88a248e3148e9b553352dc056b7d1cd3b694bcf48878a637950941"
+        },
+        {
+          "bytes": 167584,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/original-hanlin-snapshot.json",
+          "sha256": "18ef472e8b1c918299146929d89c001872b5383b8f2d842affbfc29e4657e527"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/source_after.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/source_before.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        }
+      ],
+      "record": {
+        "birthtimeObserved": 1795662524.80148,
+        "identity": {
+          "bytes": 380657777,
+          "ctimeNS": "1795662525107312403",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 44927430,
+          "mode": 33188,
+          "mtimeNS": "1795662525107267236",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 380657777,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795662525107267236",
+          "sha256": "45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/8ae85a6490c4fb763fcd01d5f93345f7e071db92/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/framework.zip",
+      "remoteState": "PROPOSED_NOT_UPLOADED_OR_VERIFIED",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7",
+      "source": "/Users/m1/caches/otzaria-sdk-distributions/45bee638457af7bd5f901037f5288512806276931a77765ad62953cb7e6282b7/build/original-editor-local-sdk292-same-owner-8ae85a64/framework.zip",
+      "sourceSHA": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+      "zipInventorySHA256": "fe1b858b0174706587d7cf3608aeda116f87df26600280dc9eab9f505428344f"
+    },
+    {
+      "bytes": 369841877,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-9bc6420f/source",
+        "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah"
+      ],
+      "credentialReview": "Only pinned upstream header declarations/placeholders matched names; no credential containers or scanned secret patterns found. Binary-secret absence not claimed.",
+      "githubRunAssetAssociation": "NOT_ESTABLISHED_LOCAL_MAC_PROVENANCE",
+      "historicalAdmissionReferences": [
+        "Scripts/CI/original-editor-debug-saved-body-75a98ba.inputs.json"
+      ],
+      "id": 2,
+      "localExecution": "local-6906f5e1-01bf-451f-9545-934d8c344274",
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 1457,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/PACKET.json",
+          "sha256": "efdf980055b4a359f3c08adb1721698a6f889954d9c6471faf1fc132a5a64675"
+        },
+        {
+          "bytes": 710565,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/framework-distribution.json",
+          "sha256": "99fc0a4a8649267a1d5fce9a16fd75645b4a91d2456a24045e6955759a69709c"
+        },
+        {
+          "bytes": 1132,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/local-execution.json",
+          "sha256": "2faaf4ee4b4c503048061932555911c564011c9efe49e96524d01e36e352d06e"
+        },
+        {
+          "bytes": 167584,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/original-hanlin-snapshot.json",
+          "sha256": "9e4b8820164a95023efe23ccc2a0bdbfb9aeb24553aba3eb502e1f15a98b95cf"
+        },
+        {
+          "bytes": 502,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/qualified-import-abi.json",
+          "sha256": "36968bdc4dd8340908af203f6f8c377fe9b4a00c0aaba6ccc23329b5385f01b3"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/source-after.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/source-before.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        }
+      ],
+      "record": {
+        "birthtimeObserved": 1795695970.2300453,
+        "identity": {
+          "bytes": 369841877,
+          "ctimeNS": "1796035642557812995",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 92092956,
+          "mode": 33152,
+          "mtimeNS": "1795696011285629736",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 369841877,
+          "flags": 0,
+          "gid": 20,
+          "mode": 384,
+          "mtimeNS": "1795696011285629736",
+          "sha256": "acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/75a98ba98d6455eefc2c98113fa744b0f3c2e7bf/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/framework.zip",
+      "remoteState": "PROPOSED_NOT_UPLOADED_OR_VERIFIED",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6",
+      "source": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/framework.zip",
+      "sourceSHA": "75a98ba98d6455eefc2c98113fa744b0f3c2e7bf",
+      "zipInventorySHA256": "933a24016f044f7fbc8d16f16725a44293ecdd10291b53979f23a8fecab6b05b"
+    },
+    {
+      "bytes": 331084072,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-9bc6420f/source",
+        "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah"
+      ],
+      "credentialReview": "Only pinned upstream header declarations/placeholders matched names; no credential containers or scanned secret patterns found. Binary-secret absence not claimed.",
+      "githubRunAssetAssociation": "NOT_ESTABLISHED_LOCAL_MAC_PROVENANCE",
+      "historicalAdmissionReferences": [
+        "Scripts/CI/original-editor-release-simulator-saved-body-75a98ba.inputs.json"
+      ],
+      "id": 3,
+      "localExecution": "local-03da9ca9-d537-4266-a7e0-f9a0fa097d05",
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 2028,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/PACKET.json",
+          "sha256": "7cba3b6abb3d8d5eb3500c30573335e7ff1b3f4f55d068e2aec0c308cfc49245"
+        },
+        {
+          "bytes": 485641,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-75a98ba-original-release-with-host-provider-abi.zEyhOojG/evidence/framework-distribution.json",
+          "sha256": "6f0b955b1bc67f83fd48d48ff9517d18f41f082bab8209601139d42225c099dd"
+        },
+        {
+          "bytes": 167584,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-75a98ba-original-release-with-host-provider-abi.zEyhOojG/evidence/original-hanlin-snapshot.json",
+          "sha256": "9e4b8820164a95023efe23ccc2a0bdbfb9aeb24553aba3eb502e1f15a98b95cf"
+        },
+        {
+          "bytes": 16891,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-75a98ba-original-release-with-host-provider-abi.zEyhOojG/evidence/release-execution.json",
+          "sha256": "7227b10434f136958d5a7771ef1a9eeb73e8a90a3269277be26a9920488a8240"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-75a98ba-original-release-with-host-provider-abi.zEyhOojG/evidence/source-after.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-75a98ba-original-release-with-host-provider-abi.zEyhOojG/evidence/source-before.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        },
+        {
+          "bytes": 502,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-Page-Lifetime-Debug-Evidence/RETAINED_ABI_INPUT.json",
+          "sha256": "36968bdc4dd8340908af203f6f8c377fe9b4a00c0aaba6ccc23329b5385f01b3"
+        },
+        {
+          "bytes": 1132,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-Page-Lifetime-Debug-Evidence/local-execution.json",
+          "sha256": "2faaf4ee4b4c503048061932555911c564011c9efe49e96524d01e36e352d06e"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-Page-Lifetime-Debug-Evidence/source-before.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        }
+      ],
+      "record": {
+        "birthtimeObserved": 1795719131.3865592,
+        "identity": {
+          "bytes": 331084072,
+          "ctimeNS": "1796035643523273379",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 92092959,
+          "mode": 33188,
+          "mtimeNS": "1795719164852767900",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 331084072,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795719164852767900",
+          "sha256": "afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/75a98ba98d6455eefc2c98113fa744b0f3c2e7bf/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/Release-SDK.zip",
+      "remoteState": "PROPOSED_NOT_UPLOADED_OR_VERIFIED",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0",
+      "source": "/Users/m1/caches/otzaria-sdk-distributions/afc2c2ee0c2d937ef39e60cd934e41666e77c0125e22a67e0a2137abfd3ca3a0/build/SDK-75a98ba-original-release-with-host-provider-abi.zEyhOojG/evidence/Release-SDK.zip",
+      "sourceSHA": "75a98ba98d6455eefc2c98113fa744b0f3c2e7bf",
+      "zipInventorySHA256": "0ca211a2cab9a1acb7772bd56a8d10041dfaf8796b2da50aab8c7c527f2a59ad"
+    },
+    {
+      "bytes": 327283595,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/source",
+        "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah"
+      ],
+      "credentialReview": "Only pinned upstream header declarations/placeholders matched names; no credential containers or scanned secret patterns found. Binary-secret absence not claimed.",
+      "githubRunAssetAssociation": "NOT_ESTABLISHED_LOCAL_MAC_PROVENANCE",
+      "historicalAdmissionReferences": [
+        "Scripts/CI/original-editor-same-owner-release-simulator-8ae85a64.inputs.json"
+      ],
+      "id": 4,
+      "localExecution": "local-2536769a-ad95-447c-bb8f-176a4e266644",
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 1774,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/PACKET.json",
+          "sha256": "d1b014cbf148fc8ef27bd1b2ae5653e42ec6061b1685557b334c1e1548668616"
+        },
+        {
+          "bytes": 9230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/ABI-Evidence/ABI_INPUT.json",
+          "sha256": "9986bbdf83fd1dd4b1b24f771f277a2af7f14f131796e95fcde01a0af0866c78"
+        },
+        {
+          "bytes": 485640,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/framework-distribution.json",
+          "sha256": "97f4fde8cd9479155a5c23ca44043b3ed4cd16a08a5317c3a739b2f2f5a4830c"
+        },
+        {
+          "bytes": 167584,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/original-hanlin-snapshot.json",
+          "sha256": "18ef472e8b1c918299146929d89c001872b5383b8f2d842affbfc29e4657e527"
+        },
+        {
+          "bytes": 16321,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/release-execution.json",
+          "sha256": "3fdffb0d58b6c94b02302b511f14059b914f94b77d88b5e8ef304393aa2e3bc9"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/source-after.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/source-before.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        },
+        {
+          "bytes": 1031,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/SDK-Evidence/local-execution.json",
+          "sha256": "97bc68946a7403eafc1a1478851a1545cba45a7948a262cb16589cad712a1bb8"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/SDK-Evidence/source-before.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        }
+      ],
+      "record": {
+        "birthtimeObserved": 1795662854.5682702,
+        "identity": {
+          "bytes": 327283595,
+          "ctimeNS": "1795662854793958952",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 45108335,
+          "mode": 33188,
+          "mtimeNS": "1795662854793909702",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 327283595,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795662854793909702",
+          "sha256": "1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/8ae85a6490c4fb763fcd01d5f93345f7e071db92/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/Release-SDK.zip",
+      "remoteState": "PROPOSED_NOT_UPLOADED_OR_VERIFIED",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9",
+      "source": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/Release-SDK.zip",
+      "sourceSHA": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+      "zipInventorySHA256": "8e6b5be8c8a94fcb124bf2e7236bd31a9dab442773cb685227febbb21820b70b"
+    },
+    {
+      "bytes": 307568404,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-9bc6420f/source",
+        "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah"
+      ],
+      "credentialReview": "Only pinned upstream header declarations/placeholders matched names; no credential containers or scanned secret patterns found. Binary-secret absence not claimed.",
+      "githubRunAssetAssociation": "NOT_ESTABLISHED_LOCAL_MAC_PROVENANCE",
+      "historicalAdmissionReferences": [
+        "Scripts/CI/original-editor-release-device-saved-body-75a98ba.inputs.json"
+      ],
+      "id": 5,
+      "localExecution": "local-ac179be5-49db-4631-a694-09c20e1aa284",
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 2070,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/PACKET.json",
+          "sha256": "29acc3059fb0848ab650c5f742234d939b14ab453b4c7e575236b27459737234"
+        },
+        {
+          "bytes": 481064,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-75a98ba-original-device-release-with-host-provider-abi.6FwLl5bc/evidence/framework-distribution.json",
+          "sha256": "789236edb35c39b87547585511c24a8a0516218ce9b6f7aa9f9b78663491502f"
+        },
+        {
+          "bytes": 167584,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-75a98ba-original-device-release-with-host-provider-abi.6FwLl5bc/evidence/original-hanlin-snapshot.json",
+          "sha256": "9e4b8820164a95023efe23ccc2a0bdbfb9aeb24553aba3eb502e1f15a98b95cf"
+        },
+        {
+          "bytes": 16948,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-75a98ba-original-device-release-with-host-provider-abi.6FwLl5bc/evidence/release-execution.json",
+          "sha256": "06cd4666e7c852440bcc77645d67d6dc7301dca2f162c95a43e08dc7a4650cbd"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-75a98ba-original-device-release-with-host-provider-abi.6FwLl5bc/evidence/source-after.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-75a98ba-original-device-release-with-host-provider-abi.6FwLl5bc/evidence/source-before.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        },
+        {
+          "bytes": 502,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-Page-Lifetime-Debug-Evidence/RETAINED_ABI_INPUT.json",
+          "sha256": "36968bdc4dd8340908af203f6f8c377fe9b4a00c0aaba6ccc23329b5385f01b3"
+        },
+        {
+          "bytes": 1132,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-Page-Lifetime-Debug-Evidence/local-execution.json",
+          "sha256": "2faaf4ee4b4c503048061932555911c564011c9efe49e96524d01e36e352d06e"
+        },
+        {
+          "bytes": 318230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-Page-Lifetime-Debug-Evidence/source-before.json",
+          "sha256": "80522628253e9d7fdf82c15c70cbc7b1d64a2eaedd31c04f43313040ddf6c2c3"
+        }
+      ],
+      "record": {
+        "birthtimeObserved": 1795720827.402591,
+        "identity": {
+          "bytes": 307568404,
+          "ctimeNS": "1796035645866088123",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 92092971,
+          "mode": 33188,
+          "mtimeNS": "1795720856090017033",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 307568404,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795720856090017033",
+          "sha256": "1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/75a98ba98d6455eefc2c98113fa744b0f3c2e7bf/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/Release-SDK.zip",
+      "remoteState": "PROPOSED_NOT_UPLOADED_OR_VERIFIED",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3",
+      "source": "/Users/m1/caches/otzaria-sdk-distributions/1101545a08df4d6d3de226ac5f4ab49443812fd6851aa032abe74e20da61cbe3/build/SDK-75a98ba-original-device-release-with-host-provider-abi.6FwLl5bc/evidence/Release-SDK.zip",
+      "sourceSHA": "75a98ba98d6455eefc2c98113fa744b0f3c2e7bf",
+      "zipInventorySHA256": "5979f1d02896793c55d876dd97cce2336d088988d275da6c1d7394c6efd8c306"
+    },
+    {
+      "bytes": 303944818,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/source",
+        "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah"
+      ],
+      "credentialReview": "Only pinned upstream header declarations/placeholders matched names; no credential containers or scanned secret patterns found. Binary-secret absence not claimed.",
+      "githubRunAssetAssociation": "NOT_ESTABLISHED_LOCAL_MAC_PROVENANCE",
+      "historicalAdmissionReferences": [],
+      "id": 6,
+      "localExecution": "local-a95b34ea-f810-45bb-ae0c-0c406e6e850a",
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 1817,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/PACKET.json",
+          "sha256": "54a14ac0442397ef442365c9d68d55c76db33bd7cc2f72e79b2081d43d6068da"
+        },
+        {
+          "bytes": 9230,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/ABI-Evidence/ABI_INPUT.json",
+          "sha256": "9986bbdf83fd1dd4b1b24f771f277a2af7f14f131796e95fcde01a0af0866c78"
+        },
+        {
+          "bytes": 16322,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/Release-iphoneos-Owner-Evidence/release-execution.json",
+          "sha256": "b70ed8bd50e25a5edbe903d99aac25d57f27164556c751abd73dfc6b4a7c514b"
+        },
+        {
+          "bytes": 481062,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/Release-iphoneos-Ownership-Continuation-20261126/framework-distribution.json",
+          "sha256": "71af4d03189d214ec138cd0aba338b46ff82fde7e99ded91030a8bff7ce6c2a7"
+        },
+        {
+          "bytes": 167584,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/Release-iphoneos-Ownership-Continuation-20261126/original-hanlin-snapshot.json",
+          "sha256": "18ef472e8b1c918299146929d89c001872b5383b8f2d842affbfc29e4657e527"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/Release-iphoneos-Ownership-Continuation-20261126/source-after.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/Release-iphoneos-Ownership-Continuation-20261126/source-before.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        },
+        {
+          "bytes": 1031,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/SDK-Evidence/local-execution.json",
+          "sha256": "97bc68946a7403eafc1a1478851a1545cba45a7948a262cb16589cad712a1bb8"
+        },
+        {
+          "bytes": 306340,
+          "path": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/SDK-Evidence/source-before.json",
+          "sha256": "66d8c49f451c04dd0937db42daa9f8a24fd515ad3aef720273218e734dfb3b6e"
+        }
+      ],
+      "record": {
+        "birthtimeObserved": 1795665016.699038,
+        "identity": {
+          "bytes": 303944818,
+          "ctimeNS": "1795665016763869521",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 45494227,
+          "mode": 33188,
+          "mtimeNS": "1795665016763820230",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 303944818,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795665016763820230",
+          "sha256": "b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/8ae85a6490c4fb763fcd01d5f93345f7e071db92/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/Release-SDK.zip",
+      "remoteState": "PROPOSED_NOT_UPLOADED_OR_VERIFIED",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7",
+      "source": "/Users/m1/caches/otzaria-sdk-distributions/b1089110b77c197fab18e772434574d139690d11b1a5492ce456759a1fae5ab7/build/Release-iphoneos-Ownership-Continuation-20261126/Release-SDK.zip",
+      "sourceSHA": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+      "zipInventorySHA256": "636b6e58c01cc764b103713c394620eb22c16f5778b38231c08772ccd1502d04"
+    }
+  ],
+  "observationsThrough": "2026-11-30T19:23:17.924640+00:00",
+  "owner": "/root/apple_surface_research",
+  "ownerDeclarations": [
+    {
+      "owner": "/root",
+      "scope": "R1/main-app lane",
+      "statement": "No current or planned direct compressed-ZIP consumer for these six exact files. Future genuine SDK inputs are original donor 04e0ab2c/run46259857756 plus newly produced three-role artifacts; this does not release other projects."
+    },
+    {
+      "owner": "/root/source_audit",
+      "scope": "R6 dependency-only lane",
+      "statement": "No active or planned compressed-ZIP consumer. Original npm/Pods, Otzaria search framework and pinned Hanlin/SourcePackages are separate retained inputs."
+    },
+    {
+      "owner": "/root/apple_surface_research",
+      "scope": "archive/native research lane",
+      "statement": "No active/planned compressed-ZIP consumer or reservation under otzaria-sdk-distributions; Hanlin archive scopes remain separate."
+    }
+  ],
+  "preserve": "All expanded SDKs, all49 original sidecars, all6 PACKET.json files, historical admission/source/receipt files.",
+  "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+  "schema": "maktabah.single-immutable-file-custody/1",
+  "scopeExclusions": [
+    "four additional evidence archives pending separate review",
+    "SDK producer activation",
+    "native app/SDK acceptance",
+    "TestFlight publishing"
+  ],
+  "state": "REVIEW_ONLY_NO_EXECUTION"
+}

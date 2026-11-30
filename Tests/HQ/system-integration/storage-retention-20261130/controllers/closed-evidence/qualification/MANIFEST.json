@@ -1,0 +1,195 @@
+{
+  "schema": "otzaria.closed-compressed-evidence-candidates/1",
+  "status": "READ_ONLY_QUALIFIED_FOR_CONTROLLER_REVIEW_NOT_BACKED_UP_OR_RETIRED",
+  "observedAt": "2026-11-30T19:20:45Z",
+  "helper": {
+    "path": "/Users/m1/.local/bin/archive-object.py",
+    "sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+    "statusObservation": "READY_2026-11-30T19:09:25Z_NOT_BACKUP_PROOF"
+  },
+  "candidates": [
+    {
+      "source": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip",
+      "bytes": 731151654,
+      "sha256": "543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8",
+      "identity": {
+        "allocated": 731152384,
+        "bytes": 731151654,
+        "ctimeNS": "1795537511659713121",
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 3300292,
+        "mode": 420,
+        "mtimeNS": "1795537511658052832",
+        "nlink": 1,
+        "regular": true,
+        "uid": 501
+      },
+      "xattrNames": [],
+      "aclObservation": "-rw-r--r--  1 m1  staff  - 731151654 Nov 24 17:25 /Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip\n",
+      "ancestorSymlinks": [],
+      "ancestorStoragePins": [],
+      "provenance": {
+        "repository": "davidpovarsky/anytype-swift",
+        "source": "a7ff33c7128ff706a0ed25bd4a777e7cc62269bb",
+        "run": "45432237224",
+        "attempt": 1,
+        "artifact": 14940337147,
+        "qualificationStatus": "PASS_ORIGINAL_UPLOADED_ARTIFACT_MEMBER_IDENTITY",
+        "executionStatus": "FAIL",
+        "freshUIAcceptance": "NOT_RUN",
+        "qualificationSHA256": "5bde594a34f5d592180ce1e034ff70ea209f13840d5f20791b34067617d0158c"
+      }
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz",
+      "bytes": 697731089,
+      "sha256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+      "identity": {
+        "allocated": 697733120,
+        "bytes": 697731089,
+        "ctimeNS": "1795656793877795474",
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 43287072,
+        "mode": 384,
+        "mtimeNS": "1795656701159711213",
+        "nlink": 1,
+        "regular": true,
+        "uid": 501
+      },
+      "xattrNames": [],
+      "aclObservation": "-rw-------  1 m1  staff  - 697731089 Nov 26 02:31 /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz\n",
+      "ancestorSymlinks": [],
+      "ancestorStoragePins": [],
+      "provenance": {
+        "repository": "davidpovarsky/anytype-swift",
+        "source": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+        "run": null,
+        "executionOrigin": "local-mac",
+        "ABIReceiptSHA256": "d3dcab8fbeb8da7838b2625e51b8aae3434c402c5a93f685d35eb9a9c141e184",
+        "ABIFinishedAt": "2026-11-26T01:27:11.182794+00:00",
+        "nativeSourceTree": "4b1ce2b7629974eb2bff91155f66b03122548aa6",
+        "fullSDKAccepted": false,
+        "editorUIAccepted": false,
+        "sourceFilenameRiskResolution": "The two name matches are Go source files, byte-identical to retained files and actual Git HEAD blobs; no private-key markers."
+      }
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/maktabah-aface-actual-xctest-evidence.tar.gz",
+      "bytes": 292583055,
+      "sha256": "a4b9651fc51b473fe241a49e59eddd40e9cce51163534d12c3ef6d67c10408c2",
+      "identity": {
+        "allocated": 292585472,
+        "bytes": 292583055,
+        "ctimeNS": "1795658648134716195",
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 43746173,
+        "mode": 384,
+        "mtimeNS": "1795658648134716195",
+        "nlink": 1,
+        "regular": true,
+        "uid": 501
+      },
+      "xattrNames": [],
+      "aclObservation": "-rw-------  1 m1  staff  - 292583055 Nov 26 03:04 /Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/maktabah-aface-actual-xctest-evidence.tar.gz\n",
+      "ancestorSymlinks": [],
+      "ancestorStoragePins": [],
+      "provenance": {
+        "repository": null,
+        "source": null,
+        "run": null,
+        "compositeRetainedEvidence": [
+          {
+            "component": "miniapps",
+            "applicationSource": "abfb936361812a50ba19c60ad7c6ef7f7f90d668",
+            "receiptSHA256": "230485f3d62614127ab98d2711536a0d49c1d9373eb821fd552e18757a7ac90a"
+          },
+          {
+            "component": "original-debug-native",
+            "sdkSource": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+            "status": "FAIL",
+            "xcodebuildExit": 65,
+            "receiptSHA256": "359a104c480c36270a5383988ee2ebc47bdcea54e6169027b936581592503fb6"
+          }
+        ],
+        "identityLimit": "No single GitHub source/run identity inferred from archive filename."
+      }
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip",
+      "bytes": 281861728,
+      "sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+      "identity": {
+        "allocated": 281862144,
+        "bytes": 281861728,
+        "ctimeNS": "1795678040487322110",
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 49302741,
+        "mode": 420,
+        "mtimeNS": "1795678040487322110",
+        "nlink": 1,
+        "regular": true,
+        "uid": 501
+      },
+      "xattrNames": [],
+      "aclObservation": "-rw-r--r--  1 m1  staff  - 281861728 Nov 26 08:27 /Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip\n",
+      "ancestorSymlinks": [],
+      "ancestorStoragePins": [],
+      "provenance": {
+        "repository": null,
+        "source": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+        "run": null,
+        "preparedTree": "b3260a080d700cbc16631baf647e4918fff4d418",
+        "status": "INFRA_ERROR",
+        "build": "EXECUTED_PASS",
+        "ui": "NOT_RUN",
+        "signing": "ORIGINAL_ENTITLEMENTS_VERIFIED_AD_HOC_NOT_DISTRIBUTION_SIGNING",
+        "sourceIdentitySHA256": "aad6c079a77aba9f9c215da0ca9b2e557e1069979e50356cf3b660f0ac3a8129",
+        "acceptanceSHA256": "af1f740bba467445f91ff485d5256a55772ffe7532d13e621a441e1f7b66d45c"
+      }
+    }
+  ],
+  "readOnlyEvidence": {
+    "fileJob": "job_fb32e5452f27",
+    "provenanceJob": "job_99936b918557",
+    "identityJob": "job_b4b96b9ce802",
+    "archiveReceiptSearchJob": "job_b90a0ea09657",
+    "receiptSearch": {
+      "files": 375,
+      "bytes": 23980649,
+      "partial": false,
+      "roots": [
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128",
+        "/Users/m1/builds/otzaria-sdk-expanded-recovery-audit-20261128",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128"
+      ],
+      "matches": []
+    },
+    "initialRefusalJob": "job_ea2c4bf1f11d",
+    "initialRefusal": "Python os.listxattr unavailable; no source mutation; corrected read uses native xattr utility."
+  },
+  "guardrails": {
+    "singleWriter": "apple_surface_research",
+    "sourceOnlyPlanReview": true,
+    "archiveActionsPerformed": false,
+    "localRetirementPerformed": false,
+    "preserveAllSourceAndAdjacentEvidence": true,
+    "preserveHistoricalReferences": true,
+    "restoreExactOriginalFilePathWhenNeeded": true,
+    "fullContainerByteRestoreRequired": true,
+    "restoreOriginalModeUidGidMtimeFlagsXattrsAclRequired": true,
+    "nativeBundleMetadataRestorationClaim": false,
+    "claimLimit": "Relocates exact existing compressed files only. Does not assert native fidelity of an archive's internal format or new build/test acceptance.",
+    "freshBothLocksOwnerOpenFilesPinsIdentityHashAndCapacityRequired": true,
+    "noSdkOrNativeOrSigningAcceptance": true,
+    "noOracleAccess": true
+  }
+}

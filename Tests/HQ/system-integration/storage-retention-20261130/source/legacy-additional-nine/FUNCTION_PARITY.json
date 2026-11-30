@@ -1,0 +1,73 @@
+{
+  "macOperations": 0,
+  "nativeRestoreOrRetirementQualified": false,
+  "proposalSHA256": "95a9a4a149f7787c519ab03d5b6dbcdbca63a25989b0d4dddec9d1afe4fea0b1",
+  "reviewedTemplateControllerSHA256": "8c46b6807a8197c7ddcb8f60f58513eb74862e62402de7e9f06d638489ecb472",
+  "schema": "maktabah.constants-only-native-archive-adapter-parity/1",
+  "scopes": [
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "82ac0a6be9be451fb93e15595212e3f2faf00f2c0fabda8867426ee9884e6322",
+      "scope": "legacy-products-07"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "98a7b7159d56ea67cb01f5c54aebd3a28de000dee7f4f02d59f4ba82c96e37a2",
+      "scope": "legacy-products-08"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "932754f9ef04683ebe23284e415277bda7454ecd74df09e765c8efe4b44f864f",
+      "scope": "legacy-products-09"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "b7d85fcfd13ecd8a410c330747126a256e7fbb1c06504d0c5fee3f3ec767163e",
+      "scope": "legacy-products-10"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "f0d37bf182b68e5f2e5d63e6769505bfc428a96fd02dd81d341ded443ff639f8",
+      "scope": "legacy-products-11"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "28fb26ececbf8ae88d74d92a6b802cb136af7d8df9b3ea274a3c502547b293f1",
+      "scope": "legacy-products-12"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "12d8161074fe70e828d416fb373c6f34e35f6410bd419c1df5f4cf22de241c8a",
+      "scope": "legacy-products-13"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "11e6a3669b44f1f54d6c53c808f94f0bfb7d6c89eb09257950f1a2c5053b8f76",
+      "scope": "legacy-products-14"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "89e323f8721ac1f1a335a61f7e491613b42e1c67cff14a1a4bfbcd1243463803",
+      "scope": "legacy-products-15"
+    }
+  ],
+  "sourceControllerSHA256": "3f8caeebc6f95bae81a08d0f3669fc9421ed1f4cec9d6ac21f4e3b0cab0132dc"
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "Exact reviewed small sources and compact authentic source/proof references only",
+  "baseCommit": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "branch": "codex/system-storage-custody-20261130",
+  "legacyScopesPrepared": 15,
+  "legacyWholeUnitLogicalBytes": 14677156724,
+  "legacyEntries": 28649,
+  "sdkObjectsVerifiedAndRetired": 6,
+  "closedEvidenceObjectsVerifiedAndRetired": 1,
+  "closedEvidenceObject2": "Two original PUT quota failures retained; exact source and four sidecars remain, current remote outcome UNKNOWN",
+  "closedEvidenceObjects3And4": "UNEXECUTED",
+  "legacyProductsRetirements": 0,
+  "apiTraffic": "HELD after second quota failure",
+  "nativeAcceptance": false,
+  "physicalGainClaim": false,
+  "unrecoverableScratchAggregate": {
+    "name": "FINAL_SDK_SCOPE and its local bundle",
+    "finalScopeSHA256": "2af20bce82c3c02117dbe6688109e8627fc15c904776945446c085c1512f02d7",
+    "bundleSHA256": "56237b5a030fe35a159a902c9abb1e21cd5b538ae14ddb9a3762f871f1febc48",
+    "exactBytesRecovered": false,
+    "canonicalMacProofRetained": true,
+    "compactSixObjectCustodyRecovered": true
+  },
+  "manifestCustody": {
+    "fullNativeManifestsRemainProtectedOnMac": true,
+    "bytes": 19273409,
+    "gitContainsPlansAndHashesOnly": true
+  }
+}

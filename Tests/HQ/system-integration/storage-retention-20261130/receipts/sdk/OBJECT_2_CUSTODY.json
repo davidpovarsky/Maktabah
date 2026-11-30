@@ -1,0 +1,123 @@
+{
+  "actualTerminal": {
+    "at": "2026-11-30T19:58:41.483691+00:00",
+    "bytes": 369841877,
+    "finishedAt": "2026-11-30T20:01:41.562368+00:00",
+    "freeAfterBytes": 4514852864,
+    "freeAtStartBytes": 4799922176,
+    "freeBeforeRetirementBytes": 4432932864,
+    "logicalRetiredBytes": 369841877,
+    "manifestSHA256": "669049e7c5713efd3af462d8d59e8f291d0b35670cec3677099e7b1082e76a39",
+    "nativeOrReleaseAcceptance": false,
+    "observedNetFreeDeltaBytes": -285069312,
+    "observedRetirementStageFreeDeltaBytes": 81920000,
+    "originalDeleted": true,
+    "owner": "/root/apple_surface_research",
+    "ownership": {
+      "at": "2026-11-30T19:58:41.901307+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "scope": "R1/main-app lane",
+          "statement": "No current or planned direct compressed-ZIP consumer for these six exact files. Future genuine SDK inputs are original donor 04e0ab2c/run46259857756 plus newly produced three-role artifacts; this does not release other projects."
+        },
+        {
+          "owner": "/root/source_audit",
+          "scope": "R6 dependency-only lane",
+          "statement": "No active or planned compressed-ZIP consumer. Original npm/Pods, Otzaria search framework and pinned Hanlin/SourcePackages are separate retained inputs."
+        },
+        {
+          "owner": "/root/apple_surface_research",
+          "scope": "archive/native research lane",
+          "statement": "No active/planned compressed-ZIP consumer or reservation under otzaria-sdk-distributions; Hanlin archive scopes remain separate."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "ownershipBeforeRetirement": {
+      "at": "2026-11-30T20:01:39.965003+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "scope": "R1/main-app lane",
+          "statement": "No current or planned direct compressed-ZIP consumer for these six exact files. Future genuine SDK inputs are original donor 04e0ab2c/run46259857756 plus newly produced three-role artifacts; this does not release other projects."
+        },
+        {
+          "owner": "/root/source_audit",
+          "scope": "R6 dependency-only lane",
+          "statement": "No active or planned compressed-ZIP consumer. Original npm/Pods, Otzaria search framework and pinned Hanlin/SourcePackages are separate retained inputs."
+        },
+        {
+          "owner": "/root/apple_surface_research",
+          "scope": "archive/native research lane",
+          "statement": "No active/planned compressed-ZIP consumer or reservation under otzaria-sdk-distributions; Hanlin archive scopes remain separate."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/75a98ba98d6455eefc2c98113fa744b0f3c2e7bf/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/framework.zip",
+    "schema": "maktabah.single-immutable-file-custody/1",
+    "sha256": "acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6",
+    "source": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/framework.zip",
+    "sourceAbsent": true,
+    "state": "RETIRED_VERIFIED_ARCHIVE",
+    "verifiedReceipt": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/attempt-1837f93f46334000984f28411a6f7a76/VERIFIED.json",
+    "verifiedSHA256": "1de338c1003d856de9da18f112e39a536deae9e83d2eb2756eab14f3398a58d4"
+  },
+  "allProtectedRecordsVerified": 55,
+  "at": "2026-11-30T20:04:21.185671+00:00",
+  "bothLocksFreeProbe": true,
+  "bytes": 369841877,
+  "freeBytesNow": 5021429760,
+  "latest": {
+    "bytes": 5360,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/LATEST.json",
+    "sha256": "176e658eecdcd5d58d0fba4b41cbf4caba502332b9d22631afd6751ce0334db9"
+  },
+  "nativeAcceptanceClaim": false,
+  "objectID": 2,
+  "objectSHA256": "acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6",
+  "ownedRestoreAndDirectoryAbsent": true,
+  "proofs": {
+    "restoreProof": {
+      "record": {
+        "bytes": 700,
+        "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/attempt-1837f93f46334000984f28411a6f7a76/GET.stdout",
+        "sha256": "7f6c005aa4117c529fa0ed8b378d05edde45e2d12c32e6d9767d8761d4a32546"
+      },
+      "status": "VERIFIED_RESTORE_OK"
+    },
+    "uploadProof": {
+      "record": {
+        "bytes": 622,
+        "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/attempt-1837f93f46334000984f28411a6f7a76/PUT.stdout",
+        "sha256": "3e4fc975ba0153aadff8e1b8fad6cc20ae947cba12128a01dfa9d62e3733c860"
+      },
+      "status": "VERIFIED_OFFLOAD_OK"
+    }
+  },
+  "recoveryPointer": {
+    "bytes": 5360,
+    "path": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/framework.zip.archive-relocation.json",
+    "sha256": "176e658eecdcd5d58d0fba4b41cbf4caba502332b9d22631afd6751ce0334db9"
+  },
+  "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/75a98ba98d6455eefc2c98113fa744b0f3c2e7bf/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/framework.zip",
+  "result": {
+    "bytes": 3751,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/attempt-1837f93f46334000984f28411a6f7a76/RESULT.json",
+    "sha256": "6b13a049e6e1138d8e2b8d06cc09eeb5b2b43752c27145c275447c715b2a143b"
+  },
+  "source": "/Users/m1/caches/otzaria-sdk-distributions/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/build/otzaria-original-sdk-debug-75a98ba/framework.zip",
+  "sourceAbsent": true,
+  "verified": {
+    "bytes": 6041,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/acc7a8cb78e1ba835066b6987d58e6aaf1879a72048adf1fdab5a8d68ff10ec6/attempt-1837f93f46334000984f28411a6f7a76/VERIFIED.json",
+    "sha256": "1de338c1003d856de9da18f112e39a536deae9e83d2eb2756eab14f3398a58d4"
+  }
+}

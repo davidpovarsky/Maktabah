@@ -1,0 +1,41 @@
+{
+  "archiveActions": 0,
+  "at": "2026-11-30T21:21:39.246782+00:00",
+  "bothLocksHeld": true,
+  "exactObjectMatches": [],
+  "exitCode": 0,
+  "finishedAt": "2026-11-30T21:21:41.365266+00:00",
+  "freeBytesAfter": 3926880256,
+  "freeBytesBefore": 3926994944,
+  "listingBase64": "WwpdCg==",
+  "listingEntries": [],
+  "objectSHA256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+  "observedParentListingSHA256": "9eea085663f5f70a8eb300cb7874b1362e6b5efb97fcbaab17ed8eed976ff5c2",
+  "ownership": {
+    "at": "2026-11-30T21:21:38.867537+00:00",
+    "exactOpenFileCheck": "PASS",
+    "owner": "/root/apple_surface_research",
+    "plannedConsumerDeclarations": [
+      {
+        "owner": "/root",
+        "statement": "Exact four closed compressed files qualified read-only in original MANIFEST52d824e3. This source-only preparation authorizes no execution; fresh owner, lease, pin, process and open-file checks remain mandatory."
+      }
+    ],
+    "processConflicts": [],
+    "registeredLeaseConflicts": []
+  },
+  "parent": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+  "queryCount": 1,
+  "querySeconds": 2.1064,
+  "readOnly": true,
+  "remoteOutcome": "AUTHENTICATED_EXACT_OBJECT_ABSENT",
+  "sourceDeletions": 0,
+  "sourceOriginalGuard": "PASS",
+  "stderrBytes": 263,
+  "stderrSHA256": "1614b08a397fc3305c3a65d5ec993716aff7a85f91fe0d2b6547ea8a2ff4ed66",
+  "stdoutBytes": 4,
+  "stdoutSHA256": "3fbbd4c6d76130399b0c79cdf41758669224a91e05b7b216953f0c9728750865",
+  "secondsSinceFirstFailedPUT": 1040.848519,
+  "timingClarification": "The original printed quietSeconds was elapsed since the first failed PUT, not uninterrupted quiet after the separately preserved parent listing.",
+  "scope": "Historical reconciliation only; a later failed PUT makes current remote outcome UNKNOWN."
+}

@@ -1,0 +1,123 @@
+{
+  "actualTerminal": {
+    "at": "2026-11-30T20:29:09.808303+00:00",
+    "bytes": 327283595,
+    "finishedAt": "2026-11-30T20:31:47.615496+00:00",
+    "freeAfterBytes": 3968450560,
+    "freeAtStartBytes": 4078411776,
+    "freeBeforeRetirementBytes": 3638931456,
+    "logicalRetiredBytes": 327283595,
+    "manifestSHA256": "669049e7c5713efd3af462d8d59e8f291d0b35670cec3677099e7b1082e76a39",
+    "nativeOrReleaseAcceptance": false,
+    "observedNetFreeDeltaBytes": -109961216,
+    "observedRetirementStageFreeDeltaBytes": 329519104,
+    "originalDeleted": true,
+    "owner": "/root/apple_surface_research",
+    "ownership": {
+      "at": "2026-11-30T20:29:10.510800+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "scope": "R1/main-app lane",
+          "statement": "No current or planned direct compressed-ZIP consumer for these six exact files. Future genuine SDK inputs are original donor 04e0ab2c/run46259857756 plus newly produced three-role artifacts; this does not release other projects."
+        },
+        {
+          "owner": "/root/source_audit",
+          "scope": "R6 dependency-only lane",
+          "statement": "No active or planned compressed-ZIP consumer. Original npm/Pods, Otzaria search framework and pinned Hanlin/SourcePackages are separate retained inputs."
+        },
+        {
+          "owner": "/root/apple_surface_research",
+          "scope": "archive/native research lane",
+          "statement": "No active/planned compressed-ZIP consumer or reservation under otzaria-sdk-distributions; Hanlin archive scopes remain separate."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "ownershipBeforeRetirement": {
+      "at": "2026-11-30T20:31:45.925302+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "scope": "R1/main-app lane",
+          "statement": "No current or planned direct compressed-ZIP consumer for these six exact files. Future genuine SDK inputs are original donor 04e0ab2c/run46259857756 plus newly produced three-role artifacts; this does not release other projects."
+        },
+        {
+          "owner": "/root/source_audit",
+          "scope": "R6 dependency-only lane",
+          "statement": "No active or planned compressed-ZIP consumer. Original npm/Pods, Otzaria search framework and pinned Hanlin/SourcePackages are separate retained inputs."
+        },
+        {
+          "owner": "/root/apple_surface_research",
+          "scope": "archive/native research lane",
+          "statement": "No active/planned compressed-ZIP consumer or reservation under otzaria-sdk-distributions; Hanlin archive scopes remain separate."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/8ae85a6490c4fb763fcd01d5f93345f7e071db92/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/Release-SDK.zip",
+    "schema": "maktabah.single-immutable-file-custody/1",
+    "sha256": "1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9",
+    "source": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/Release-SDK.zip",
+    "sourceAbsent": true,
+    "state": "RETIRED_VERIFIED_ARCHIVE",
+    "verifiedReceipt": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/attempt-1a89497c7d53435c84597994462574ca/VERIFIED.json",
+    "verifiedSHA256": "60e966d77c19e7e2679ad5c65dfbb43bf50c99ccfdc608d7f43779b9b3ba44d5"
+  },
+  "allProtectedRecordsVerified": 55,
+  "at": "2026-11-30T20:34:10.359054+00:00",
+  "bothLocksFreeProbe": false,
+  "bytes": 327283595,
+  "freeBytesNow": 4884279296,
+  "latest": {
+    "bytes": 5374,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/LATEST.json",
+    "sha256": "f9135d65815d468b8d94c6be30ec5cec4239ba5b43e02dfe4aa1a84fcd2f0020"
+  },
+  "nativeAcceptanceClaim": false,
+  "objectID": 4,
+  "objectSHA256": "1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9",
+  "ownedRestoreAndDirectoryAbsent": true,
+  "proofs": {
+    "restoreProof": {
+      "record": {
+        "bytes": 704,
+        "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/attempt-1a89497c7d53435c84597994462574ca/GET.stdout",
+        "sha256": "a66bb53fda6d716158f36e01d1acea058591fd753d9cdd1e59d155de6762f261"
+      },
+      "status": "VERIFIED_RESTORE_OK"
+    },
+    "uploadProof": {
+      "record": {
+        "bytes": 630,
+        "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/attempt-1a89497c7d53435c84597994462574ca/PUT.stdout",
+        "sha256": "42b195f4e9b8027dd35cead3a51d06b63ce2a0be3a5fd5434d8f6d2642bd34a5"
+      },
+      "status": "VERIFIED_OFFLOAD_OK"
+    }
+  },
+  "recoveryPointer": {
+    "bytes": 5374,
+    "path": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/Release-SDK.zip.archive-relocation.json",
+    "sha256": "f9135d65815d468b8d94c6be30ec5cec4239ba5b43e02dfe4aa1a84fcd2f0020"
+  },
+  "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/local-sdk/8ae85a6490c4fb763fcd01d5f93345f7e071db92/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/Release-SDK.zip",
+  "result": {
+    "bytes": 3760,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/attempt-1a89497c7d53435c84597994462574ca/RESULT.json",
+    "sha256": "11ad9dc17847755be7de4d5b0e740eda3d0fa6115e66338579075a4ad9e4409c"
+  },
+  "source": "/Users/m1/caches/otzaria-sdk-distributions/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/build/Release-iphonesimulator-Owner-Evidence/Release-SDK.zip",
+  "sourceAbsent": true,
+  "verified": {
+    "bytes": 6063,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/sdk-zip-single-file-controller-20261130/1cd38119deb164223e235d7be61089badc719d60ed608e67c3ea1f93ce5d18a9/attempt-1a89497c7d53435c84597994462574ca/VERIFIED.json",
+    "sha256": "60e966d77c19e7e2679ad5c65dfbb43bf50c99ccfdc608d7f43779b9b3ba44d5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "job": {
+    "id": "job_c6d8093d936d",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796074946.6056855,
+    "started_at": "2026-11-30T21:42:26.721853+00:00",
+    "finished_at": "2026-11-30T21:42:26.819786+00:00",
+    "duration_s": 0.1,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 60,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2fff3117c8e2457dadc315b27e0e48cb/script.py\", line 37, in <module>\n    f=open(name,'r+');held.append(f);fcntl.flock(f.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)\nBlockingIOError: [Errno 35] Resource temporarily unavailable"
+  },
+  "classification": "PRE_WRITE_LOCK_REFUSAL; roots verified absent afterward; no archive API call"
+}

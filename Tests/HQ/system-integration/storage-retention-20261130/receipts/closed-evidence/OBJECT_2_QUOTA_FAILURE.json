@@ -1,0 +1,190 @@
+{
+  "allProtectedRecordsVerified": 4,
+  "archiveActions": 0,
+  "at": "2026-11-30T21:07:08.483355+00:00",
+  "attempt": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48",
+  "bothLocksFreeProbe": true,
+  "failureMarkers": {
+    "http403": true,
+    "http429": false,
+    "outOfSpace": false,
+    "quotaLimitValues": [
+      "840000",
+      "840000",
+      "840000",
+      "840000"
+    ],
+    "rateLimitExceeded": true,
+    "retryAfterValues": [],
+    "storageQuotaExceeded": false,
+    "timeout": false
+  },
+  "files": {
+    "PUT.json": {
+      "bytes": 894,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/PUT.json",
+      "sha256": "3c05a390b7ae2b814e474ab93e055675b6a84f25b4aad54ec2a8f0066f43d375"
+    },
+    "PUT.stderr": {
+      "bytes": 4745,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/PUT.stderr",
+      "sha256": "87a8e0c340737ccf4f5adc4d2b468e8c46a386fb36c8e0f19b79f1e9301b418b"
+    },
+    "PUT.stdout": {
+      "bytes": 0,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/PUT.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "REMOTE.json": {
+      "bytes": 284,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/REMOTE.json",
+      "sha256": "c588a10b6b25e8279251229774583b61a63848f8e3c80d0002f016acf3ff69ff"
+    },
+    "RESULT.json": {
+      "bytes": 1506,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/RESULT.json",
+      "sha256": "5e68e133ceda70f4cdded0802a98915a38e18d3ba8b72cad86d7928fc094c13c"
+    },
+    "START.json": {
+      "bytes": 774,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/START.json",
+      "sha256": "d5fb4b703ac0d7bfabae1e4fdbfaa8b1479064dd38a971a14ee8dec6a6851e48"
+    },
+    "remote-0.json": {
+      "bytes": 381,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-0.json",
+      "sha256": "8c20892455e6e0c1aefc3cb565dc58f55aa1a77ce57b65ee7531153946c869f8"
+    },
+    "remote-0.stderr": {
+      "bytes": 263,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-0.stderr",
+      "sha256": "e142b7a8c0c0bec19de767df93ba6cce1f6f3726b6b5bbbd91d35046ca95d13b"
+    },
+    "remote-0.stdout": {
+      "bytes": 827,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-0.stdout",
+      "sha256": "bc804787dbd0fda6a668d258c4b6ef4db9959e16f74edb5aa9d9767242b89616"
+    },
+    "remote-1.json": {
+      "bytes": 389,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-1.json",
+      "sha256": "7d5d5cd3abfb14a09b7659d0b66a2100082154947347921682ba453b6b85c057"
+    },
+    "remote-1.stderr": {
+      "bytes": 263,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-1.stderr",
+      "sha256": "b7549494e82fcd9f6b4049cff7e764ab21f082dce14e2fc4c99917189e86329b"
+    },
+    "remote-1.stdout": {
+      "bytes": 879,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-1.stdout",
+      "sha256": "43feb4b5beb208d388ffff826dae695d078b33e6883b394c5f1c7abb28eccedc"
+    },
+    "remote-2.json": {
+      "bytes": 406,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-2.json",
+      "sha256": "1c1176f2642169be8be5d7fb3b7175d0424cd7c92d62e0a7958ece633e26d479"
+    },
+    "remote-2.stderr": {
+      "bytes": 263,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-2.stderr",
+      "sha256": "f0a788cd3824dc8cb908cf5236390a534b7732240e32171c703c583c40fb2cb9"
+    },
+    "remote-2.stdout": {
+      "bytes": 355,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-2.stdout",
+      "sha256": "923c116241b4cc9c2f06b96856572a2baf8273bc2d3edcee5105f650a0ede03c"
+    },
+    "remote-3.json": {
+      "bytes": 422,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-3.json",
+      "sha256": "c6b8b809a885919142898fd62a9d98748f0122fc4c3ae6dc2295476c4ce42372"
+    },
+    "remote-3.stderr": {
+      "bytes": 263,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-3.stderr",
+      "sha256": "b92044b0b5e280ba56cc6cd3b91e41996371ff9972e3bc61931b4485b814484d"
+    },
+    "remote-3.stdout": {
+      "bytes": 283,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/attempt-fffd63c8197541f9944453793d2c9d48/remote-3.stdout",
+      "sha256": "35adcda1483408ce48c950f6e23d3990512c2f841bff445e1bc18f65c0c69ba9"
+    }
+  },
+  "freeBytesNow": 4538642432,
+  "objectSHA256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+  "putRecord": {
+    "cleanup": {
+      "ownedGroups": [
+        42854
+      ],
+      "remainingGroups": [],
+      "unjoinedChildPIDs": []
+    },
+    "error": {
+      "message": "original tool failed; see retained command logs",
+      "type": "RuntimeError"
+    },
+    "exitCode": 2,
+    "finishedAt": "2026-11-30T21:04:18.383186+00:00",
+    "freeAfterBytes": 4453752832,
+    "freeBeforeBytes": 4526551040,
+    "pid": 42854,
+    "schemaVersion": 1,
+    "seconds": 900,
+    "startedAt": "2026-11-30T21:02:37.626845+00:00",
+    "state": "FAILED"
+  },
+  "putRecordKeys": [
+    "argv",
+    "cleanup",
+    "error",
+    "exitCode",
+    "finishedAt",
+    "freeAfterBytes",
+    "freeBeforeBytes",
+    "pid",
+    "schemaVersion",
+    "seconds",
+    "startedAt",
+    "state"
+  ],
+  "readOnly": true,
+  "remoteOutcome": "UNKNOWN_PENDING_RECONCILIATION",
+  "result": {
+    "at": "2026-11-30T21:02:12.442618+00:00",
+    "bytes": 697731089,
+    "error": {
+      "message": "original tool failed; see retained command logs",
+      "type": "RuntimeError"
+    },
+    "finishedAt": "2026-11-30T21:04:18.398285+00:00",
+    "freeAtStartBytes": 4557975552,
+    "manifestSHA256": "85543b253603ee9d80771c1a43d307ef977930488be0720f66590e730fd34cfc",
+    "nativeOrReleaseAcceptance": false,
+    "originalDeleted": false,
+    "owner": "/root/apple_surface_research",
+    "ownership": {
+      "at": "2026-11-30T21:02:13.075209+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "statement": "Exact four closed compressed files qualified read-only in original MANIFEST52d824e3. This source-only preparation authorizes no execution; fresh owner, lease, pin, process and open-file checks remain mandatory."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/abi-8ae-same-owner-qualified-evidence.tar.gz",
+    "schema": "maktabah.single-closed-evidence-custody/1",
+    "sha256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+    "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz",
+    "sourcePresent": true,
+    "state": "FAILED_OR_INTERRUPTED"
+  },
+  "sourceBytes": 697731089,
+  "sourceExists": true,
+  "sourceSHA256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e"
+}

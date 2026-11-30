@@ -1,0 +1,221 @@
+{
+  "apiCalls": 0,
+  "baseCommit": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "branch": "codex/system-storage-custody-20261130",
+  "canonicalWorktreesModified": false,
+  "commitCreated": false,
+  "fileCount": 41,
+  "files": [
+    {
+      "bytes": 8556,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/STAGE_SIX.json",
+      "sha256": "7305e25acc7e2c61ca036c51ca4af199cb413ac261d772b75b0a61f0f7fe0d8e"
+    },
+    {
+      "bytes": 11823,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/STAGE_NINE.json",
+      "sha256": "bf082d78e91f56ba904bf2b389c301fe96e62e47a026b9085cab1556b64d6dfd"
+    },
+    {
+      "bytes": 3169,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-01/PLAN.json",
+      "sha256": "f2fba0ce4472f34082f9f1b2f88c8a7aa2eb291ab6d89a9587d021470722022e"
+    },
+    {
+      "bytes": 587,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-01/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "c6c9c99b80bbaf293cb79e1bd6ad3a9f063c48e21107e4efa255332d1dfae0ae"
+    },
+    {
+      "bytes": 3156,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-02/PLAN.json",
+      "sha256": "80b9380a832befc6ea47f5fc4f3f5dbae10bce0189d9d38c81c991cf6b300d9f"
+    },
+    {
+      "bytes": 587,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-02/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "9efc89a09679ce0f27b11fff166af28c210a281d614abca8d075db362e971f0d"
+    },
+    {
+      "bytes": 3156,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-03/PLAN.json",
+      "sha256": "c4669fdc8575a3aee4b76dccd96070d9ff2e3571578cbe0c75710e8fcec04ce3"
+    },
+    {
+      "bytes": 587,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-03/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "c195f2e6810c6ed074edc9cefe7c180c8f84a687b726f1f41a79475684d7b9dd"
+    },
+    {
+      "bytes": 3161,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-04/PLAN.json",
+      "sha256": "af54277a78fdfd9e325fe64b242d7db78fb26422553a1b4a3fbe39d0d4fcbb4c"
+    },
+    {
+      "bytes": 588,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-04/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "86d027a87198a8448a3e38bd1378483e15913049bb6ba64027220c02230a383a"
+    },
+    {
+      "bytes": 3171,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-05/PLAN.json",
+      "sha256": "688bdc53a4f0ed930ed0f6741d65c8b5a1ca38ad09855f03e2b77f6c623f8a13"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-05/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "6adb91ab9039078ff2852114687467d19ecb1c64528a2cbebbe450b95928658b"
+    },
+    {
+      "bytes": 3177,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-06/PLAN.json",
+      "sha256": "f9463acb5951e0a706a5f89e41b6462a9ad175149f815eb79ceaffd9d9001b19"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-06/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "cd5cb8ba10054eae9eadde90de5cfd9a81e952777c3bb469d6d80920c12db17b"
+    },
+    {
+      "bytes": 3170,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-07/PLAN.json",
+      "sha256": "1894edc6add6d64a61eb8e536bfcf8aa92189d853a9ad204d07a6e2d67a75781"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-07/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "af05a0743e86bf9390b089493e32c2fd9df6358813d85d9a05dd31ccafca2651"
+    },
+    {
+      "bytes": 3165,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-08/PLAN.json",
+      "sha256": "a17b9ed545018fcdffb964a3f1602c90bd4646f9e0c4ac5c7bfcbddc89e938f1"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-08/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "e7ed37be3fb324c42a94f6409e0c64ec308179079a2b8c35ff95f5b5f39cf71e"
+    },
+    {
+      "bytes": 3170,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-09/PLAN.json",
+      "sha256": "069f85718f2fffc7dce08312094e0f49c439ea72e3f3c4e8b15ca254d5851c52"
+    },
+    {
+      "bytes": 509,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-09/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "7fc86469350a918a15615a4729aad8cb24708daccc8af51a3d8d99f4574a96e2"
+    },
+    {
+      "bytes": 3170,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-10/PLAN.json",
+      "sha256": "910d37a1448823f1870220a578108377c047748e131d597d47da5a2bf6457f2d"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-10/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "0b394616d7effc7dbd3accb33960306e7f3b4425adbb360f3833d0e1083b2e06"
+    },
+    {
+      "bytes": 3167,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-11/PLAN.json",
+      "sha256": "bba5462460c0e70cc7c41ddfbcd4b8f8b71cc1eb2a7691e17c8e771d12ed87dd"
+    },
+    {
+      "bytes": 508,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-11/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "f9156bab16692b21c7fbdc9caa281b4545f652e387705937b8e3fc7a6809f7fd"
+    },
+    {
+      "bytes": 3166,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-12/PLAN.json",
+      "sha256": "ffdeb30bcd164b4fd8921b254d4fdc323d348bbc0b145b493616cde5beeb1a4c"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-12/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "4d86c16a710208425bae73878c92febef4e817514b86b33b9f852bf52a8a1aa3"
+    },
+    {
+      "bytes": 3175,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-13/PLAN.json",
+      "sha256": "8f9304b6879142d2aa4af309bff766e0c23c1ba80a906814df9d722dbab25231"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-13/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "e70dbc4da18fae061afa3bee3ce93a734751c673fac6599ed7dd88b87a415c5b"
+    },
+    {
+      "bytes": 3172,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-14/PLAN.json",
+      "sha256": "b08ba0b07467a08a475f94f5c0a5599a63f96d2bd1e6e0982540ad6b40685af7"
+    },
+    {
+      "bytes": 510,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-14/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "662320ef5bc4a72763f7007f00d69d36fcedb62d4475b7d8fe90409119a0fb76"
+    },
+    {
+      "bytes": 3176,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-15/PLAN.json",
+      "sha256": "a36f10b3b6f65e3178be91cbfea58c6f21459191c05cedc0b5fbd8f821ca11e8"
+    },
+    {
+      "bytes": 509,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/scope-15/ORIGINAL_PARENT_METADATA.json",
+      "sha256": "fbcbd63821d0de42d0a552166ccc7b20862b2b59f067089e914ba55ac5587db5"
+    },
+    {
+      "bytes": 62065,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/PREPARATION_SUMMARY.json",
+      "sha256": "ba4d658d4e691c2682f811b37202edbc3987f13d8ce477d6e788b6ed42d7a7d3"
+    },
+    {
+      "bytes": 1050,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/legacy-products/STAGING_FIRST_REFUSAL.json",
+      "sha256": "d937e5b0e7a5a48b259027ad9f8929204111152110096bd23bda0483abe912ad"
+    },
+    {
+      "bytes": 3902,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/source/staging/prepare-original-products.py",
+      "sha256": "7d5c0a771df4a0977b74d99225b4eed6dceed7f6cd2552f987d5e1e7fd6e168f"
+    },
+    {
+      "bytes": 11661,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/closed-evidence/OBJECT_2_SECOND_QUOTA_FAILURE.json",
+      "sha256": "806a9a094c5e1318d2103fe571bc4f14213ff0f0ee54014bbdfbe379f16e1310"
+    },
+    {
+      "bytes": 1882,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/closed-evidence/OBJECT_2_CHILD_LOOKUP.json",
+      "sha256": "437cff262dec4c961745e42fc6369769a85520d39bd7a36a378eed2fc2f68802"
+    },
+    {
+      "bytes": 1446,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/closed-evidence/OBJECT_2_SECOND_FAILURE_PHASE.json",
+      "sha256": "ab2db5ba42827562dfa44a1476dad01643455e46df537107369205efe588c3bc"
+    },
+    {
+      "bytes": 1267,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/receipts/RECOVERY_FINAL.json",
+      "sha256": "94c8f527ad40c08390cb61b6f451a89e326f2a6a0fbee4c126b83897bdf9712d"
+    },
+    {
+      "bytes": 3974,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/README.md",
+      "sha256": "7542d9cd125eef494d966849017f9f5597013a891365aba516408edd802e4cb6"
+    },
+    {
+      "bytes": 8,
+      "path": "Tests/HQ/system-integration/storage-retention-20261130/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  ],
+  "gitBytePreservation": "Owned .gitattributes sets -text for exact source and receipt bytes",
+  "packetSHA256": "622e4602c6a72d1535284ca2e9e9270b862addd57d54151bae1d5949b346f8d1",
+  "repo": "C:\\Users\\DAVID\\Code\\Maktabah-system-storage-custody-20261130",
+  "schema": "maktabah.prepared-retention-custody-write/1",
+  "scope": "Tests/HQ/system-integration/storage-retention-20261130",
+  "totalBytes": 163110
+}

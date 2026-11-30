@@ -1,0 +1,58 @@
+{
+  "allAdjacentSourceUIEvidencePreserved": true,
+  "errors": [],
+  "historicalMetadataPreserved": [
+    {
+      "bytes": 1360,
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-b0c02f9-e973-original-rich-only-products/actual-combined-miniapps-debug-products.json",
+      "scalars": {
+        "heart_source_sha": "b18e6733605deb4086ee95aa4cf755404746cf51",
+        "sdk_source_sha": "e973cc7432419778f0342624a3b7052055fd270d",
+        "source": "61c7a50753f41add3e37746a7f040fe4d0ac0654"
+      },
+      "sha256": "656a4d2003ed8c8af4ca5af45a945f1a8508c8f0e203d870444b5a2e61511014"
+    },
+    {
+      "bytes": 2727,
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-b0c02f9-e973-original-rich-only-products/embed-proof.json",
+      "scalars": {
+        "native_editor_ui_tests": 0,
+        "production_or_device_qualification": false,
+        "status": "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED"
+      },
+      "sha256": "d94b27ac5e48e6addbc3f8f584f66fa956f6572a7138e0cc46e5322b7059ad5d"
+    },
+    {
+      "bytes": 3686,
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-b0c02f9-e973-original-rich-only-products/test-build-provenance.json",
+      "scalars": {
+        "status": "EXACT_ORIGINAL_APP_CODE_WITH_TEST_AND_SAVED_EDITOR_SDK_OVERLAYS"
+      },
+      "sha256": "ab473f5bef3966104b0206974362e553f205b4406fd3201fc0934d9cb6ad47b4"
+    }
+  ],
+  "inputReceipts": {
+    "additionalProducts": {
+      "at": 1796071388.5024471,
+      "sha256": "000095c6ac868f32c105afdffb1ad745a271868a9b99b525ae9790f3c768f401"
+    }
+  },
+  "nativeOrSigningAcceptance": false,
+  "qualification": "Retained read-only topology only. Original prepare() must freshly hash complete bytes and Darwin metadata; no staging, upload, restore, or retirement is qualified by this proposal.",
+  "schema": "maktabah.legacy-products-retained-topology/1",
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-b0c02f9-e973-original-rich-only-products/Products",
+  "sourceAssociationPolicy": "Receipt scalars are historical declarations, not a verified product-to-source binding. Directory names are not source evidence; no run identity or acceptance is inferred.",
+  "twoPreservedOriginalFrameworkRootsExcluded": true,
+  "units": [
+    {
+      "logicalBytes": 734903728,
+      "path": "Debug-iphonesimulator",
+      "symlinks": []
+    },
+    {
+      "logicalBytes": 4992,
+      "path": "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun",
+      "symlinks": []
+    }
+  ]
+}

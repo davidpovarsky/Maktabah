@@ -1,0 +1,401 @@
+{
+  "controllerHashes": {
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "single_evidence_archive.py": "19f21badf359830affcfb7c20fa2d0c6b82b486c2cf9b19dc3b1615808476414",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "existingRemoteReceipt": "NONE_FOUND_IN_BOUNDED_KNOWN_ROOTS; successful authenticated exact-object observation remains required at execution",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "metadataObservation": "Root recorded regular-file type and permission bits separately. Canonical records retain all observed inode/ctime/content/portable fields. Birth time was not recorded and is not invented.",
+  "objects": [
+    {
+      "bytes": 731151654,
+      "consumerRoots": [
+        "/Users/m1/builds/_preflight/anytapy-20261124-page-retained"
+      ],
+      "historicalProvenance": {
+        "artifact": 14940337147,
+        "attempt": 1,
+        "executionStatus": "FAIL",
+        "freshUIAcceptance": "NOT_RUN",
+        "qualificationSHA256": "5bde594a34f5d592180ce1e034ff70ea209f13840d5f20791b34067617d0158c",
+        "qualificationStatus": "PASS_ORIGINAL_UPLOADED_ARTIFACT_MEMBER_IDENTITY",
+        "repository": "davidpovarsky/anytype-swift",
+        "run": "45432237224",
+        "source": "a7ff33c7128ff706a0ed25bd4a777e7cc62269bb"
+      },
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 3063,
+          "path": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-artifact-qualification.json",
+          "sha256": "5bde594a34f5d592180ce1e034ff70ea209f13840d5f20791b34067617d0158c"
+        }
+      ],
+      "record": {
+        "identity": {
+          "bytes": 731151654,
+          "ctimeNS": "1795537511659713121",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 3300292,
+          "mode": 33188,
+          "mtimeNS": "1795537511658052832",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 731151654,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795537511658052832",
+          "sha256": "543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/original-actions-artifact.zip",
+      "retainedQualificationRecord": {
+        "aclObservation": "-rw-r--r--  1 m1  staff  - 731151654 Nov 24 17:25 /Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip\n",
+        "ancestorStoragePins": [],
+        "ancestorSymlinks": [],
+        "bytes": 731151654,
+        "identity": {
+          "allocated": 731152384,
+          "bytes": 731151654,
+          "ctimeNS": "1795537511659713121",
+          "device": 16777232,
+          "flags": 0,
+          "gid": 20,
+          "inode": 3300292,
+          "mode": 420,
+          "mtimeNS": "1795537511658052832",
+          "nlink": 1,
+          "regular": true,
+          "uid": 501
+        },
+        "provenance": {
+          "artifact": 14940337147,
+          "attempt": 1,
+          "executionStatus": "FAIL",
+          "freshUIAcceptance": "NOT_RUN",
+          "qualificationSHA256": "5bde594a34f5d592180ce1e034ff70ea209f13840d5f20791b34067617d0158c",
+          "qualificationStatus": "PASS_ORIGINAL_UPLOADED_ARTIFACT_MEMBER_IDENTITY",
+          "repository": "davidpovarsky/anytype-swift",
+          "run": "45432237224",
+          "source": "a7ff33c7128ff706a0ed25bd4a777e7cc62269bb"
+        },
+        "sha256": "543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8",
+        "source": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip",
+        "xattrNames": []
+      },
+      "sha256": "543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8",
+      "source": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip"
+    },
+    {
+      "bytes": 697731089,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh"
+      ],
+      "historicalProvenance": {
+        "ABIFinishedAt": "2026-11-26T01:27:11.182794+00:00",
+        "ABIReceiptSHA256": "d3dcab8fbeb8da7838b2625e51b8aae3434c402c5a93f685d35eb9a9c141e184",
+        "editorUIAccepted": false,
+        "executionOrigin": "local-mac",
+        "fullSDKAccepted": false,
+        "nativeSourceTree": "4b1ce2b7629974eb2bff91155f66b03122548aa6",
+        "repository": "davidpovarsky/anytype-swift",
+        "run": null,
+        "source": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+        "sourceFilenameRiskResolution": "The two name matches are Go source files, byte-identical to retained files and actual Git HEAD blobs; no private-key markers."
+      },
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [],
+      "record": {
+        "identity": {
+          "bytes": 697731089,
+          "ctimeNS": "1795656793877795474",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 43287072,
+          "mode": 33152,
+          "mtimeNS": "1795656701159711213",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 697731089,
+          "flags": 0,
+          "gid": 20,
+          "mode": 384,
+          "mtimeNS": "1795656701159711213",
+          "sha256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e/abi-8ae-same-owner-qualified-evidence.tar.gz",
+      "retainedQualificationRecord": {
+        "aclObservation": "-rw-------  1 m1  staff  - 697731089 Nov 26 02:31 /Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz\n",
+        "ancestorStoragePins": [],
+        "ancestorSymlinks": [],
+        "bytes": 697731089,
+        "identity": {
+          "allocated": 697733120,
+          "bytes": 697731089,
+          "ctimeNS": "1795656793877795474",
+          "device": 16777232,
+          "flags": 0,
+          "gid": 20,
+          "inode": 43287072,
+          "mode": 384,
+          "mtimeNS": "1795656701159711213",
+          "nlink": 1,
+          "regular": true,
+          "uid": 501
+        },
+        "provenance": {
+          "ABIFinishedAt": "2026-11-26T01:27:11.182794+00:00",
+          "ABIReceiptSHA256": "d3dcab8fbeb8da7838b2625e51b8aae3434c402c5a93f685d35eb9a9c141e184",
+          "editorUIAccepted": false,
+          "executionOrigin": "local-mac",
+          "fullSDKAccepted": false,
+          "nativeSourceTree": "4b1ce2b7629974eb2bff91155f66b03122548aa6",
+          "repository": "davidpovarsky/anytype-swift",
+          "run": null,
+          "source": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+          "sourceFilenameRiskResolution": "The two name matches are Go source files, byte-identical to retained files and actual Git HEAD blobs; no private-key markers."
+        },
+        "sha256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+        "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz",
+        "xattrNames": []
+      },
+      "sha256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz"
+    },
+    {
+      "bytes": 292583055,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6"
+      ],
+      "historicalProvenance": {
+        "compositeRetainedEvidence": [
+          {
+            "applicationSource": "abfb936361812a50ba19c60ad7c6ef7f7f90d668",
+            "component": "miniapps",
+            "receiptSHA256": "230485f3d62614127ab98d2711536a0d49c1d9373eb821fd552e18757a7ac90a"
+          },
+          {
+            "component": "original-debug-native",
+            "receiptSHA256": "359a104c480c36270a5383988ee2ebc47bdcea54e6169027b936581592503fb6",
+            "sdkSource": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+            "status": "FAIL",
+            "xcodebuildExit": 65
+          }
+        ],
+        "identityLimit": "No single GitHub source/run identity inferred from archive filename.",
+        "repository": null,
+        "run": null,
+        "source": null
+      },
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [],
+      "record": {
+        "identity": {
+          "bytes": 292583055,
+          "ctimeNS": "1795658648134716195",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 43746173,
+          "mode": 33152,
+          "mtimeNS": "1795658648134716195",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 292583055,
+          "flags": 0,
+          "gid": 20,
+          "mode": 384,
+          "mtimeNS": "1795658648134716195",
+          "sha256": "a4b9651fc51b473fe241a49e59eddd40e9cce51163534d12c3ef6d67c10408c2",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/a4b9651fc51b473fe241a49e59eddd40e9cce51163534d12c3ef6d67c10408c2/maktabah-aface-actual-xctest-evidence.tar.gz",
+      "retainedQualificationRecord": {
+        "aclObservation": "-rw-------  1 m1  staff  - 292583055 Nov 26 03:04 /Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/maktabah-aface-actual-xctest-evidence.tar.gz\n",
+        "ancestorStoragePins": [],
+        "ancestorSymlinks": [],
+        "bytes": 292583055,
+        "identity": {
+          "allocated": 292585472,
+          "bytes": 292583055,
+          "ctimeNS": "1795658648134716195",
+          "device": 16777232,
+          "flags": 0,
+          "gid": 20,
+          "inode": 43746173,
+          "mode": 384,
+          "mtimeNS": "1795658648134716195",
+          "nlink": 1,
+          "regular": true,
+          "uid": 501
+        },
+        "provenance": {
+          "compositeRetainedEvidence": [
+            {
+              "applicationSource": "abfb936361812a50ba19c60ad7c6ef7f7f90d668",
+              "component": "miniapps",
+              "receiptSHA256": "230485f3d62614127ab98d2711536a0d49c1d9373eb821fd552e18757a7ac90a"
+            },
+            {
+              "component": "original-debug-native",
+              "receiptSHA256": "359a104c480c36270a5383988ee2ebc47bdcea54e6169027b936581592503fb6",
+              "sdkSource": "8ae85a6490c4fb763fcd01d5f93345f7e071db92",
+              "status": "FAIL",
+              "xcodebuildExit": 65
+            }
+          ],
+          "identityLimit": "No single GitHub source/run identity inferred from archive filename.",
+          "repository": null,
+          "run": null,
+          "source": null
+        },
+        "sha256": "a4b9651fc51b473fe241a49e59eddd40e9cce51163534d12c3ef6d67c10408c2",
+        "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/maktabah-aface-actual-xctest-evidence.tar.gz",
+        "xattrNames": []
+      },
+      "sha256": "a4b9651fc51b473fe241a49e59eddd40e9cce51163534d12c3ef6d67c10408c2",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/maktabah-aface-actual-xctest-evidence.tar.gz"
+    },
+    {
+      "bytes": 281861728,
+      "consumerRoots": [
+        "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript"
+      ],
+      "historicalProvenance": {
+        "acceptanceSHA256": "af1f740bba467445f91ff485d5256a55772ffe7532d13e621a441e1f7b66d45c",
+        "build": "EXECUTED_PASS",
+        "preparedTree": "b3260a080d700cbc16631baf647e4918fff4d418",
+        "repository": null,
+        "run": null,
+        "signing": "ORIGINAL_ENTITLEMENTS_VERIFIED_AD_HOC_NOT_DISTRIBUTION_SIGNING",
+        "source": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+        "sourceIdentitySHA256": "aad6c079a77aba9f9c215da0ca9b2e557e1069979e50356cf3b660f0ac3a8129",
+        "status": "INFRA_ERROR",
+        "ui": "NOT_RUN"
+      },
+      "nativeOrReleaseAcceptance": false,
+      "protectedSidecars": [
+        {
+          "bytes": 29222,
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/acceptance.json",
+          "sha256": "af1f740bba467445f91ff485d5256a55772ffe7532d13e621a441e1f7b66d45c"
+        },
+        {
+          "bytes": 29184,
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/producer-build-receipt.json",
+          "sha256": "0c21597e00c2de5e3a1bce305421106d23f5d23e29df31329507133ac8a2d4c9"
+        },
+        {
+          "bytes": 1270233,
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/source-identity.json",
+          "sha256": "aad6c079a77aba9f9c215da0ca9b2e557e1069979e50356cf3b660f0ac3a8129"
+        }
+      ],
+      "record": {
+        "identity": {
+          "bytes": 281861728,
+          "ctimeNS": "1795678040487322110",
+          "device": 16777232,
+          "gid": 20,
+          "inode": 49302741,
+          "mode": 33188,
+          "mtimeNS": "1795678040487322110",
+          "nlink": 1,
+          "uid": 501
+        },
+        "portable": {
+          "aclBase64": "",
+          "bytes": 281861728,
+          "flags": 0,
+          "gid": 20,
+          "mode": 420,
+          "mtimeNS": "1795678040487322110",
+          "sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+          "type": "file",
+          "uid": 501,
+          "xattrs": {}
+        }
+      },
+      "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de/HanlinMiniApps-simulator.zip",
+      "retainedQualificationRecord": {
+        "aclObservation": "-rw-r--r--  1 m1  staff  - 281861728 Nov 26 08:27 /Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip\n",
+        "ancestorStoragePins": [],
+        "ancestorSymlinks": [],
+        "bytes": 281861728,
+        "identity": {
+          "allocated": 281862144,
+          "bytes": 281861728,
+          "ctimeNS": "1795678040487322110",
+          "device": 16777232,
+          "flags": 0,
+          "gid": 20,
+          "inode": 49302741,
+          "mode": 420,
+          "mtimeNS": "1795678040487322110",
+          "nlink": 1,
+          "regular": true,
+          "uid": 501
+        },
+        "provenance": {
+          "acceptanceSHA256": "af1f740bba467445f91ff485d5256a55772ffe7532d13e621a441e1f7b66d45c",
+          "build": "EXECUTED_PASS",
+          "preparedTree": "b3260a080d700cbc16631baf647e4918fff4d418",
+          "repository": null,
+          "run": null,
+          "signing": "ORIGINAL_ENTITLEMENTS_VERIFIED_AD_HOC_NOT_DISTRIBUTION_SIGNING",
+          "source": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+          "sourceIdentitySHA256": "aad6c079a77aba9f9c215da0ca9b2e557e1069979e50356cf3b660f0ac3a8129",
+          "status": "INFRA_ERROR",
+          "ui": "NOT_RUN"
+        },
+        "sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+        "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip",
+        "xattrNames": []
+      },
+      "sha256": "15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+      "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/miniapps-original-9565/acceptance-with-original-nativescript/HanlinMiniApps-simulator.zip"
+    }
+  ],
+  "owner": "/root/apple_surface_research",
+  "ownerDeclarations": [
+    {
+      "owner": "/root",
+      "statement": "Exact four closed compressed files qualified read-only in original MANIFEST52d824e3. This source-only preparation authorizes no execution; fresh owner, lease, pin, process and open-file checks remain mandatory."
+    }
+  ],
+  "preserve": "Every adjacent source, expanded product, proof, historical reference and unselected archive remains untouched. Four externally observed proof files are pinned for repeated byte verification.",
+  "qualifiedInputManifestSHA256": "52d824e3a2fc339cb7331d8ab828b844a6a02593386c34ead4e8c4baf2c94d06",
+  "qualifiedProvenanceSHA256": "7b3e2f2f603914bebc7ceed6abe044a6d7cf8c6c0ed836b3042485ba65c7de52",
+  "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+  "schema": "maktabah.single-closed-evidence-custody/1",
+  "scope": "FOUR_EXPLICIT_CLOSED_COMPRESSED_EVIDENCE_FILES",
+  "scopeExclusions": [
+    "the separate six SDK ZIPs",
+    "all expanded SDK/product directories",
+    "original SDK private handoff qualification",
+    "native/UI/signing/TestFlight acceptance",
+    "Oracle access"
+  ],
+  "state": "SOURCE_ONLY_REVIEW_NOT_EXECUTED"
+}

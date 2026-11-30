@@ -1,0 +1,101 @@
+{
+  "actualTerminal": {
+    "at": "2026-11-30T20:51:01.677459+00:00",
+    "bytes": 731151654,
+    "finishedAt": "2026-11-30T20:54:47.460354+00:00",
+    "freeAfterBytes": 4254543872,
+    "freeAtStartBytes": 5121392640,
+    "freeBeforeRetirementBytes": 3513241600,
+    "logicalRetiredBytes": 731151654,
+    "manifestSHA256": "85543b253603ee9d80771c1a43d307ef977930488be0720f66590e730fd34cfc",
+    "nativeOrReleaseAcceptance": false,
+    "observedNetFreeDeltaBytes": -866848768,
+    "observedRetirementStageFreeDeltaBytes": 741302272,
+    "originalDeleted": true,
+    "owner": "/root/apple_surface_research",
+    "ownership": {
+      "at": "2026-11-30T20:51:03.411271+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "statement": "Exact four closed compressed files qualified read-only in original MANIFEST52d824e3. This source-only preparation authorizes no execution; fresh owner, lease, pin, process and open-file checks remain mandatory."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "ownershipBeforeRetirement": {
+      "at": "2026-11-30T20:54:45.023774+00:00",
+      "exactOpenFileCheck": "PASS",
+      "owner": "/root/apple_surface_research",
+      "plannedConsumerDeclarations": [
+        {
+          "owner": "/root",
+          "statement": "Exact four closed compressed files qualified read-only in original MANIFEST52d824e3. This source-only preparation authorizes no execution; fresh owner, lease, pin, process and open-file checks remain mandatory."
+        }
+      ],
+      "processConflicts": [],
+      "registeredLeaseConflicts": []
+    },
+    "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/original-actions-artifact.zip",
+    "schema": "maktabah.single-closed-evidence-custody/1",
+    "sha256": "543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8",
+    "source": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip",
+    "sourceAbsent": true,
+    "state": "RETIRED_VERIFIED_ARCHIVE",
+    "verifiedReceipt": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/attempt-ecb55564be39406a9d3a96baa4587f2a/VERIFIED.json",
+    "verifiedSHA256": "825747b19622aaadca3c696aaea56f869b0f2f914ec8ba1418e8e0a2140c6c5e"
+  },
+  "allProtectedRecordsVerified": 4,
+  "at": "2026-11-30T20:55:41.597287+00:00",
+  "bothLocksFreeProbe": true,
+  "bytes": 731151654,
+  "freeBytesNow": 4947136512,
+  "latest": {
+    "bytes": 4067,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/LATEST.json",
+    "sha256": "4da93f0bf3dbc6a2130db170a7046209958ae320081d4367b20ffcea5e30b89b"
+  },
+  "nativeAcceptanceClaim": false,
+  "objectOrdinal": 1,
+  "objectSHA256": "543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8",
+  "ownedRestoreAndDirectoryAbsent": true,
+  "proofs": {
+    "restoreProof": {
+      "record": {
+        "bytes": 698,
+        "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/attempt-ecb55564be39406a9d3a96baa4587f2a/GET.stdout",
+        "sha256": "ec102706cb46a0ed364d2cbbf72ba3a0ed920d9a02341feb2aeaa082c47e4412"
+      },
+      "status": "VERIFIED_RESTORE_OK"
+    },
+    "uploadProof": {
+      "record": {
+        "bytes": 529,
+        "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/attempt-ecb55564be39406a9d3a96baa4587f2a/PUT.stdout",
+        "sha256": "28f9f38946dd4e7ffcd6067fbeab7dddf6bb78a58c4c6ccf0d6415c2aa179d59"
+      },
+      "status": "VERIFIED_OFFLOAD_OK"
+    }
+  },
+  "recoveryPointer": {
+    "bytes": 4067,
+    "path": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip.archive-relocation.json",
+    "sha256": "4da93f0bf3dbc6a2130db170a7046209958ae320081d4367b20ffcea5e30b89b"
+  },
+  "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/original-actions-artifact.zip",
+  "result": {
+    "bytes": 2465,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/attempt-ecb55564be39406a9d3a96baa4587f2a/RESULT.json",
+    "sha256": "6ace55165a57d841639177eafb76ef18ad1f25a09e25dd4634ff863b30f29417"
+  },
+  "source": "/Users/m1/builds/_preflight/anytapy-20261124-page-retained/original-actions-artifact.zip",
+  "sourceAbsent": true,
+  "verified": {
+    "bytes": 4677,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/543a9b4bbed5d4a0a010bb1ad0be46abff17f5d400eeda1cfd6bae5be5d18ff8/attempt-ecb55564be39406a9d3a96baa4587f2a/VERIFIED.json",
+    "sha256": "825747b19622aaadca3c696aaea56f869b0f2f914ec8ba1418e8e0a2140c6c5e"
+  }
+}

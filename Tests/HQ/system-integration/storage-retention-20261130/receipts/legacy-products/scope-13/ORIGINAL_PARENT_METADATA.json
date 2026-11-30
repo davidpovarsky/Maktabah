@@ -1,0 +1,26 @@
+{
+  ".": {
+    "birthtimeObserved": 1795691428.5765944,
+    "identity": {
+      "bytes": 128,
+      "ctimeNS": 1795691429416254262,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 53908391,
+      "mode": 16877,
+      "mtimeNS": 1795691428581538843,
+      "nlink": 4,
+      "uid": 501
+    },
+    "portable": {
+      "aclBase64": "",
+      "flags": 0,
+      "gid": 20,
+      "mode": 493,
+      "mtimeNS": 1795691428581538843,
+      "type": "directory",
+      "uid": 501,
+      "xattrs": {}
+    }
+  }
+}

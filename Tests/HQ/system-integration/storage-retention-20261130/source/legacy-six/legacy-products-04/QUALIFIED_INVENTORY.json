@@ -1,0 +1,92 @@
+{
+  "allAdjacentSourceUIEvidencePreserved": true,
+  "errors": [],
+  "historicalMetadataPreserved": [
+    {
+      "bytes": 753,
+      "keys": [
+        "devicesAndConfigurations",
+        "environmentDescription",
+        "expectedFailures",
+        "failedTests",
+        "finishTime",
+        "passedTests",
+        "result",
+        "runtimeWarnings",
+        "skippedTests",
+        "startTime",
+        "statistics",
+        "testFailures",
+        "title",
+        "topInsights",
+        "totalTestCount"
+      ],
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/native-guide-passing-baseline.crqZA4Uz/AppleGuideXCTestSummary.json",
+      "scalars": {
+        "result": "Passed"
+      },
+      "sha256": "ef3950fb1da98bb28f87b624266d9f7426cbe7032aa4bf17e7cd1582f90cf479"
+    },
+    {
+      "bytes": 1197,
+      "keys": [
+        "scope",
+        "source",
+        "app",
+        "xctestrun",
+        "swiftImageSha256",
+        "xctestrunSha256",
+        "appMainImageSha256",
+        "testImageSha256",
+        "embedEvidenceRoot",
+        "embedProofSha256",
+        "sharedAppOwnershipSha256",
+        "dataProfile"
+      ],
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/native-guide-passing-baseline.crqZA4Uz/real-rebuilt-debug-products.json",
+      "scalars": {
+        "appMainImageSha256": "98f276320824e9dd28c6726685dcfcf0925628a1d41b57f4e6e3884de902e743",
+        "embedProofSha256": "d94b27ac5e48e6addbc3f8f584f66fa956f6572a7138e0cc46e5322b7059ad5d",
+        "sharedAppOwnershipSha256": "5993e3bbb3d4eb0174d4144590d85fca8f5f156e5aaf23fac16a91543b0d1236",
+        "source": "8e5d92e8f738d61e1b0613ff8096f7a1be258292",
+        "swiftImageSha256": "b848f1260b8b2b558dde0e15f1a960640f69148a39dfed72166b53bdb2958dc5",
+        "testImageSha256": "f049dd96c672b56203518ac04b0e821b283cc62895df7684be268813cbda47c9",
+        "xctestrun": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/build/DerivedData/Build/Products/Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun",
+        "xctestrunSha256": "e8074d3ac6336b468191ea466f66df6801df09f3c04dfeba3a819d27a0389277"
+      },
+      "sha256": "c239077cb0f84b35163c5aa9909ae1100226db72aa3a3f0023d24601196ad6e0"
+    }
+  ],
+  "inputReceipts": {
+    "layout": {
+      "at": 1796068603.217588,
+      "sha256": "35044162abb9595454b084a5a2ff114aee43da96ef0db840749d488521d36264"
+    },
+    "nativeUnits": {
+      "at": 1796068898.216318,
+      "sha256": "6b578daec1936aa5e9a854af749690893ec2c43f5ef31b3c9b9d90ea7392a5e6"
+    }
+  },
+  "nativeOrSigningAcceptance": false,
+  "qualification": "Derived only from exact retained read-only size/topology observations; full native bytes/metadata manifest remains mandatory in unchanged prepare().",
+  "schema": "maktabah.legacy-products-retained-topology/1",
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/native-guide-passing-baseline.crqZA4Uz/Products",
+  "twoPreservedOriginalFrameworkRootsExcluded": true,
+  "units": [
+    {
+      "logicalBytes": 1648628957,
+      "path": "Debug-iphonesimulator",
+      "symlinks": []
+    },
+    {
+      "logicalBytes": 1,
+      "path": "GeneratedInfoPlistDotEnv.h",
+      "symlinks": []
+    },
+    {
+      "logicalBytes": 4992,
+      "path": "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun",
+      "symlinks": []
+    }
+  ]
+}

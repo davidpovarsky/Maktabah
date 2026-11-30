@@ -1,0 +1,51 @@
+{
+  "macOperations": 0,
+  "nativeRestoreOrRetirementQualified": false,
+  "proposalSHA256": "9b5ecc85f696870f130d39a8ac55024aa48477a1f17301cbf04fdc18d212a4b8",
+  "schema": "maktabah.constants-only-native-archive-adapter-parity/1",
+  "scopes": [
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "8c46b6807a8197c7ddcb8f60f58513eb74862e62402de7e9f06d638489ecb472",
+      "scope": "legacy-products-01"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "c5cc4cadeda404f6b48b65045cc2e3dc56856c88a5a6d326e65e903896a7f312",
+      "scope": "legacy-products-02"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "1f4c1519ace311fb2307d286116a347ce78eca93b91540f00310b4379f965be9",
+      "scope": "legacy-products-03"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "5044112200fc93ef3145eeb278f94028fe83cf7514bdc784d174d79c18df284a",
+      "scope": "legacy-products-04"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "1794d80431fcd33211443a1c433dca61e8e273e031e942ebf747aa2ed2c5eba2",
+      "scope": "legacy-products-05"
+    },
+    {
+      "allDefinitionsEqualAfterOnlyDisclosedLiteralAndIdentifierNormalization": true,
+      "allFunctionDefinitions": 14,
+      "budgetOrBranchChanges": false,
+      "controllerSHA256": "f46351f4ab6e76c125999450d903843f7b4e4d7f5b1685728139ba64069b3b44",
+      "scope": "legacy-products-06"
+    }
+  ],
+  "sourceControllerSHA256": "3f8caeebc6f95bae81a08d0f3669fc9421ed1f4cec9d6ac21f4e3b0cab0132dc"
+}

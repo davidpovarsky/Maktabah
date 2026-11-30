@@ -1,0 +1,44 @@
+{
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "putRecordSHA256": "85f1525981bbffb931728925545356e31cdad7d9cb040cb1ad3ef026ba598469",
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "archives",
+    "--subpath",
+    "Maktabah-Otzaria/closed-evidence/e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+    "--source",
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-sdk-8ae-fresh/abi-8ae-same-owner-qualified-evidence.tar.gz"
+  ],
+  "exitCode": 2,
+  "startedAt": "2026-11-30T21:31:30.963791+00:00",
+  "finishedAt": "2026-11-30T21:33:13.996860+00:00",
+  "cleanup": {
+    "ownedGroups": [
+      52032
+    ],
+    "remainingGroups": [],
+    "unjoinedChildPIDs": []
+  },
+  "rcloneCommand": "copyto",
+  "rcloneFlags": [
+    "--immutable",
+    "--no-traverse",
+    "--transfers",
+    "1",
+    "--checkers",
+    "2",
+    "--retries",
+    "2",
+    "--low-level-retries",
+    "3"
+  ],
+  "attempt1Failure": "Failed to copy: HTTP403 Queries / Previous quota: Requests per minute / RATE_LIMIT_EXCEEDED",
+  "attempt2Failure": "couldn't list directory: same HTTP403 quota",
+  "quotaLimitValue": 840000,
+  "explicitTransferredByteCounters": [],
+  "dataTransferBegan": "UNPROVEN; retained error output contains no payload byte counter or completed-upload observation",
+  "archiveAPICallsDuringThisInspection": 0
+}

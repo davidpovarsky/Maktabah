@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "state": "INTERMEDIATE_AUTHENTIC_CUSTODY_RECOVERED_AFTER_LOCAL_ENVIRONMENT_OUTAGE",
+  "sdkObjectsVerified": 6,
+  "closedEvidenceObjectsVerified": 1,
+  "closedEvidenceObject2": "QUOTA_FAILURE_SOURCE_RETAINED_REMOTE_FILE_UNRESOLVED",
+  "nativeAcceptance": false,
+  "rawHelperOrAuthenticationLogsIncluded": false,
+  "knownLocalArtifactHashes": {
+    "finalSDKScope": {
+      "bytes": 21187,
+      "sha256": "2af20bce82c3c02117dbe6688109e8627fc15c904776945446c085c1512f02d7"
+    },
+    "finalSDKBundle": {
+      "bytes": 14418,
+      "sha256": "56237b5a030fe35a159a902c9abb1e21cd5b538ae14ddb9a3762f871f1febc48"
+    }
+  },
+  "originalLocalArtifactBytesRecovered": false,
+  "canonicalMacReceiptsRetained": true
+}

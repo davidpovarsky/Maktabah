@@ -1,0 +1,66 @@
+{
+  "admissionReserveBytes": 1073741824,
+  "admittedAtPreparation": true,
+  "archiveLayout": {
+    "capsule": "Products/...; extract into newContainer last",
+    "productBatch": "contents of Products; extract into newContainer/Products"
+  },
+  "at": "2026-11-30T21:47:10.378110+00:00",
+  "birthtime": "Recorded as provenance; no birthtime restoration claim. Inode/ctime qualify source stability only.",
+  "controllerHashes": {
+    "controller.py": "1f4c1519ace311fb2307d286116a347ce78eca93b91540f00310b4379f965be9",
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "directoryMetadata": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130/ORIGINAL_PARENT_METADATA.json",
+  "directoryMetadataSHA256": "c195f2e6810c6ed074edc9cefe7c180c8f84a687b726f1f41a79475684d7b9dd",
+  "entries": 2681,
+  "freeAtPreparationBytes": 3527503872,
+  "inFlightFloorBytes": 536870912,
+  "indivisibleLargeBatch": true,
+  "logicalBytes": 1648563776,
+  "maximumSmallBatchLogicalBytes": 134217728,
+  "metadataContract": [
+    "exact paths",
+    "file SHA256/bytes",
+    "symlink literals",
+    "mode",
+    "uid/gid",
+    "mtimeNS",
+    "flags",
+    "xattrs",
+    "extended ACL"
+  ],
+  "nativeOrSigningAcceptance": false,
+  "preservedDescriptors": [
+    "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+  ],
+  "preservedUnqualifiedUnits": {
+    "GeneratedInfoPlistDotEnv.h": "Original top-level generated header descriptor; retained beside the original xctestrun."
+  },
+  "requestedMaximumLogicalBytes": null,
+  "restorationBudgetBytes": 1711210496,
+  "schemaVersion": 1,
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-460dcc39-sealed-products/Products",
+  "sourceAssociation": {
+    "note": "The directory label is not source/run evidence. This plan establishes exact artifact recovery only.",
+    "revision": null,
+    "run": null,
+    "status": "UNKNOWN"
+  },
+  "sourceGuidanceSHA256": {
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/AGENTS.md": "a746df4023f31a5ec05c8e03f9df3374c6f7ea2bde1f2bbb53805bbbedff4d62",
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/PROJECT_AGENT_GUIDANCE.md": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+  },
+  "sourceInventorySHA256": "c65d2473a6708cfa313da8dd14273882a30a96349d78718c71eb0023e73a3985",
+  "sourceManifest": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130/plan-b957f199e7864baa86583cfa030d3eee/SOURCE_MANIFEST.json",
+  "sourceManifestSHA256": "4d4c13ff66b82d3d2852e04e31d1f6812bd419a8c436b8fb3cb404382aa8b126",
+  "state": "PREPARED_NO_TRANSFER_OR_DELETION",
+  "toolHashes": {
+    "rclone": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+    "tar": "ad4e73ac2e00b3d69969b2e8da466f08c7968a51f424380ecb4d9ff6779b28b9"
+  },
+  "units": [
+    "Debug-iphonesimulator"
+  ]
+}

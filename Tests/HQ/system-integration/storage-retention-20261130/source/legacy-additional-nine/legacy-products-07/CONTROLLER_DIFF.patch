@@ -1,0 +1,25 @@
+--- reviewed-legacy-products-01/controller.py
++++ legacy-products-07/controller.py
+@@ -20,10 +20,10 @@
+ from stream_control import free_bytes, now, run, save_json, stream
+ 
+ MAC_OWNER_ROOT = pathlib.Path('/Users/m1')
+-SOURCE = pathlib.Path('/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/original-debug-pre-guide-fix-evidence.Vul2dhoz/Products')
+-STATE = pathlib.Path('/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130')
++SOURCE = pathlib.Path('/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/miniapps-7f704dd-e973-original-rich-only-products/Products')
++STATE = pathlib.Path('/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-07-controller-20261130')
+ INVENTORY = STATE / 'QUALIFIED_INVENTORY.json'
+-INVENTORY_SHA = '4afc017dfad664f02e59273fd543b76ea7a4dbf96afebca34c92dd300b01ecce'
++INVENTORY_SHA = '288b931a3eae3e8d4bf2f342278d710bae2aedae6af5f8694e68df47a309b291'
+ RCLONE = MAC_OWNER_ROOT / '.local/bin/rclone'
+ TAR = pathlib.Path('/usr/bin/tar')
+ RESERVE = 1024 * 1024 * 1024
+@@ -308,7 +308,7 @@
+     budget = restored_budget(expected)
+     if free_bytes() < budget + RESERVE:
+         raise RuntimeError('whole native restoration cannot fit with the 1GiB reserve')
+-    remote = 'dev_archive_crypt:archives/Maktabah-Otzaria/closed-products/legacy-products-01/' + manifest_sha + '/' + uuid.uuid4().hex + '/' + name + '.tar.gz'
++    remote = 'dev_archive_crypt:archives/Maktabah-Otzaria/closed-products/legacy-products-07/' + manifest_sha + '/' + uuid.uuid4().hex + '/' + name + '.tar.gz'
+     absence = authenticated_absence(output, remote)
+     save_json(output / 'ATTEMPT.json', {'at': now(), 'remote': remote, 'absence': absence,
+         'state': 'UNPUBLISHED_FRESH_OBJECT', 'sourceManifestSHA256': manifest_sha})

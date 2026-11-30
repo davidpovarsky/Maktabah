@@ -1,0 +1,155 @@
+{
+  "at": "2026-11-30T21:43:53.212675+00:00",
+  "bothLocksHeld": true,
+  "deletions": 0,
+  "files": [
+    {
+      "bytes": 7914,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-staging-20261130/PROPOSAL.json",
+      "sha256": "9b5ecc85f696870f130d39a8ac55024aa48477a1f17301cbf04fdc18d212a4b8"
+    },
+    {
+      "bytes": 2163,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-staging-20261130/FUNCTION_PARITY.json",
+      "sha256": "a066d9e66f094a648647e2e207857fd8562aa8a4f6df0550884e6240a2ea2492"
+    },
+    {
+      "bytes": 48956,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-staging-20261130/LAYOUT_AND_PROVENANCE_READONLY.json",
+      "sha256": "35044162abb9595454b084a5a2ff114aee43da96ef0db840749d488521d36264"
+    },
+    {
+      "bytes": 51677,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-staging-20261130/NATIVE_UNITS_READONLY.json",
+      "sha256": "6b578daec1936aa5e9a854af749690893ec2c43f5ef31b3c9b9d90ea7392a5e6"
+    },
+    {
+      "bytes": 27159,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/code-8c46b6807a8197c7/controller.py",
+      "sha256": "8c46b6807a8197c7ddcb8f60f58513eb74862e62402de7e9f06d638489ecb472"
+    },
+    {
+      "bytes": 12982,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/code-8c46b6807a8197c7/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/code-8c46b6807a8197c7/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 2015,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/QUALIFIED_INVENTORY.json",
+      "sha256": "4afc017dfad664f02e59273fd543b76ea7a4dbf96afebca34c92dd300b01ecce"
+    },
+    {
+      "bytes": 27146,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-02-controller-20261130/code-c5cc4cadeda404f6/controller.py",
+      "sha256": "c5cc4cadeda404f6b48b65045cc2e3dc56856c88a5a6d326e65e903896a7f312"
+    },
+    {
+      "bytes": 12982,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-02-controller-20261130/code-c5cc4cadeda404f6/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-02-controller-20261130/code-c5cc4cadeda404f6/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 3415,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-02-controller-20261130/QUALIFIED_INVENTORY.json",
+      "sha256": "51f148c4c8846aa7349f8944ada3bf07ca543d6d626ed35b3f0f393970f30982"
+    },
+    {
+      "bytes": 27146,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130/code-1f4c1519ace311fb/controller.py",
+      "sha256": "1f4c1519ace311fb2307d286116a347ce78eca93b91540f00310b4379f965be9"
+    },
+    {
+      "bytes": 12982,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130/code-1f4c1519ace311fb/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130/code-1f4c1519ace311fb/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 1220,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-03-controller-20261130/QUALIFIED_INVENTORY.json",
+      "sha256": "c65d2473a6708cfa313da8dd14273882a30a96349d78718c71eb0023e73a3985"
+    },
+    {
+      "bytes": 27151,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-04-controller-20261130/code-5044112200fc93ef/controller.py",
+      "sha256": "5044112200fc93ef3145eeb278f94028fe83cf7514bdc784d174d79c18df284a"
+    },
+    {
+      "bytes": 12982,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-04-controller-20261130/code-5044112200fc93ef/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-04-controller-20261130/code-5044112200fc93ef/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 3418,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-04-controller-20261130/QUALIFIED_INVENTORY.json",
+      "sha256": "99849f01ac7f075c131eef73ed2fb556be59c390268c3c27c39be781608512ed"
+    },
+    {
+      "bytes": 27163,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/code-1794d80431fcd332/controller.py",
+      "sha256": "1794d80431fcd33211443a1c433dca61e8e273e031e942ebf747aa2ed2c5eba2"
+    },
+    {
+      "bytes": 12982,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/code-1794d80431fcd332/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/code-1794d80431fcd332/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 5760,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/QUALIFIED_INVENTORY.json",
+      "sha256": "14f78298b5eea0260128784f43fd41ca3ac5e6a3917840f2be28534ba03d6fb2"
+    },
+    {
+      "bytes": 27169,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-06-controller-20261130/code-f46351f4ab6e76c1/controller.py",
+      "sha256": "f46351f4ab6e76c125999450d903843f7b4e4d7f5b1685728139ba64069b3b44"
+    },
+    {
+      "bytes": 12982,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-06-controller-20261130/code-f46351f4ab6e76c1/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-06-controller-20261130/code-f46351f4ab6e76c1/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 3380,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-06-controller-20261130/QUALIFIED_INVENTORY.json",
+      "sha256": "acd0142f32203b625c8afcb503c1209a0cb4696122d471ba11e6e89d546a0c13"
+    }
+  ],
+  "freeBytesAfter": 3529535488,
+  "freeBytesBefore": 3530047488,
+  "packetSHA256": "e532d086ba8eaa0e48e0174a54733c113d8cb26172b423aa4598a3be9c9477ea",
+  "payloadBytes": 431026,
+  "prepareInvocations": 0,
+  "schema": "maktabah.six-native-products-staged/1",
+  "state": "EXACT_SMALL_CONTROLLERS_INVENTORIES_STAGED_ONLY",
+  "uploads": 0
+}

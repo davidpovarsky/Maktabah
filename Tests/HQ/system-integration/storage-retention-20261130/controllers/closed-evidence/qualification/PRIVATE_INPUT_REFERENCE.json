@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "kind": "PRIVATE_QUALIFICATION_REFERENCE_ONLY",
+  "filename": "PROVENANCE.json",
+  "bytes": 74294,
+  "sha256": "7b3e2f2f603914bebc7ceed6abe044a6d7cf8c6c0ed836b3042485ba65c7de52",
+  "retainedPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/evidence-single-file-controller-20261130/qualification/PROVENANCE.json",
+  "includedInGit": false,
+  "replacementQualification": false,
+  "requirement": "Original controller still requires the exact separately retained private qualification; this descriptor cannot satisfy it."
+}

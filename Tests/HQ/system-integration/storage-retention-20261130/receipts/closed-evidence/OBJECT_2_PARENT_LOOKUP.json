@@ -1,0 +1,45 @@
+{
+  "archiveActions": 0,
+  "at": "2026-11-30T21:17:08.852562+00:00",
+  "bothLocksHeld": true,
+  "exactSHAComponentMatches": [
+    {
+      "Name": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+      "Path": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+      "Size": 0,
+      "IsDir": true,
+      "ModTime": "2026-11-30T21:02:41.109Z"
+    }
+  ],
+  "exitCode": 0,
+  "finishedAt": "2026-11-30T21:17:43.281568+00:00",
+  "freeBytesAfter": 3714109440,
+  "freeBytesBefore": 3740930048,
+  "objectSHA256": "e7be8552cd2720a2e589aa626a42a38c68692576962e29e84f3d222b6c4ac45e",
+  "ownership": {
+    "at": "2026-11-30T21:17:08.481099+00:00",
+    "exactOpenFileCheck": "PASS",
+    "owner": "/root/apple_surface_research",
+    "plannedConsumerDeclarations": [
+      {
+        "owner": "/root",
+        "statement": "Exact four closed compressed files qualified read-only in original MANIFEST52d824e3. This source-only preparation authorizes no execution; fresh owner, lease, pin, process and open-file checks remain mandatory."
+      }
+    ],
+    "processConflicts": [],
+    "registeredLeaseConflicts": []
+  },
+  "parent": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-evidence",
+  "queryCount": 1,
+  "querySeconds": 34.4149,
+  "quietSeconds": 770.454296,
+  "readOnly": true,
+  "remoteOutcome": "AUTHENTICATED_SHA_COMPONENT_EXISTS_OBJECT_STILL_UNRESOLVED",
+  "sourceDeletions": 0,
+  "sourceOriginalGuard": "PASS",
+  "stderrBytes": 263,
+  "stderrSHA256": "591691683b9fc1429ddd68c393fc5ef4948ba5d62f092a0012de9bb6fd84699a",
+  "stdoutBytes": 563,
+  "stdoutSHA256": "9eea085663f5f70a8eb300cb7874b1362e6b5efb97fcbaab17ed8eed976ff5c2",
+  "custodyNote": "Compact derived receipt; exact raw authenticated listing retained in Sentinel job_ced332bd3e39, bound by stdoutSHA256. No remote content qualification."
+}
