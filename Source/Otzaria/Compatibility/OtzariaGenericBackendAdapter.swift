@@ -34,7 +34,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                 return .init(id: locator.persistenceKey, kind: .work, title: book.book,
                     heTitle: nil, work: work, children: [])
             }
-            return .init(id: "otzaria-category|\(category.id)", kind: .category,
+            return .init(id: LibraryCatalogCategoryIdentity.otzariaNodeID(category.id), kind: .category,
                 title: category.name, heTitle: nil, work: nil, children: categoryChildren + bookChildren)
         }
         return (children[nil] ?? []).map(node)
