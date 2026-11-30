@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import signal
+import struct
 import subprocess
 import time
 import uuid
@@ -262,6 +263,28 @@ def main():
                     and r.get('identifier') == 'com.apple.CoreSimulator.SimRuntime.iOS-27-0']
         require(len(selected) == 1, 'Exact installed original runtime is unavailable')
         receipt['runtime'] = {k: selected[0][k] for k in ('identifier', 'version', 'buildversion', 'isAvailable')}
+        # simctl spawn treats a leading slash as a literal HOST path. The
+        # installed /usr/bin/log is a macOS executable, so use the actual
+        # Simulator binary from this exact observed runtime instead.
+        runtime_root = Path(selected[0]['runtimeRoot'])
+        require(runtime_root == Path(selected[0]['bundlePath']) / 'Contents/Resources/RuntimeRoot'
+                and runtime_root.is_absolute() and runtime_root.resolve(strict=True) == runtime_root,
+                'The observed Simulator runtime root is missing or aliased')
+        runtime_log = runtime_root / 'usr/bin/log'
+        require(runtime_log.is_file() and not runtime_log.is_symlink() and os.access(runtime_log, os.X_OK),
+                'The exact runtime logging executable is unavailable')
+        with runtime_log.open('rb') as stream:
+            header = stream.read(32)
+        require(len(header) == 32 and struct.unpack('<IIIIIIII', header)[:4]
+                == (0xfeedfacf, 0x0100000c, 0, 2),
+                'The runtime log must be a thin arm64 executable')
+        log_build = text_command(['/usr/bin/xcrun', 'vtool', '-show-build', str(runtime_log)],
+                                 'simulator-log-platform')
+        platforms = re.findall(r'^\s*platform\s+(\S+)\s*$', log_build, re.MULTILINE)
+        require(platforms == ['IOSSIMULATOR'], 'The logging executable has the wrong platform')
+        receipt['runtime_log'] = {'path': str(runtime_log), 'sha256': digest(runtime_log),
+                                  'build_metadata': log_build,
+                                  'resolution': 'LITERAL_HOST_PATH_TO_OBSERVED_SIMULATOR_RUNTIME_BINARY'}
         types = json.loads(text_command(['/usr/bin/xcrun', 'simctl', 'list', 'devicetypes', '-j'], 'device-types'))['devicetypes']
         models = [v for v in types if v.get('name') == 'iPad Pro 11-inch (M5)']
         require(len(models) == 1, 'Exact original iPad model is unavailable')
@@ -279,7 +302,7 @@ def main():
         run(['/usr/bin/xcrun', 'simctl', 'bootstatus', device, '-b'], 'bootstatus', 150)
         measure('before-stream-and-test', admission=True)
         stdout, stderr = out / 'simulator-unified.ndjson', out / 'simulator-unified.stderr.log'
-        stream_argv = ['/usr/bin/xcrun', 'simctl', 'spawn', device, '/usr/bin/log', 'stream',
+        stream_argv = ['/usr/bin/xcrun', 'simctl', 'spawn', device, str(runtime_log), 'stream',
                        '--style', 'ndjson', '--level', 'debug', '--timeout', '15m']
         with stdout.open('xb') as output, stderr.open('xb') as error:
             stream = subprocess.Popen(stream_argv, cwd=source, env=env, stdout=output, stderr=error,

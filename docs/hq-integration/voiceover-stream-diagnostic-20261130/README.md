@@ -25,3 +25,11 @@ The768MiB concurrent-growth allowance exceeds the approximately0.64GB free-space
 ## Source-only preparation
 
 The driver was syntax-parsed locally. Installed log/help output confirms ndjson, debug level and timeout support; runtime log/logger paths were inspected. No fixture/native test ran during preparation. The original five-file hash contract is byte-identical to the prior committed27.0 diagnostic contract. The subsequent real run must provide its own command, source, toolchain, stream-readiness, capacity, cleanup and Apple result receipts.
+
+## First instrumentation attempt and measured correction
+
+Attempt 1 used controller `b69358454477818f24727eb7399aed06c0e19cf7`. It finished as `DIAGNOSTIC_NOT_RUN` with **zero XCTest invocations**. The owned iOS 27.0 simulator booted in 30 seconds and the separate marker executable returned zero, but the log process returned 111 before producing output. Both owned shutdown and deletion returned zero. Exact receipts and the original error are retained in `attempt1/`; the complete 52-file packet is privately retained with its archive digest.
+
+The installed `simctl help spawn` explains that an absolute executable path is interpreted from the **host** root. Actual `vtool` inspection identifies `/usr/bin/log` as a macOS executable; the actual executable beneath the selected Simulator runtime root is thin arm64 with `IOSSIMULATOR` build platform. The continuation changes only this instrumentation path, validates that runtime executable before allocation, and keeps the pre-test marker requirement. It does not rerun a failed speech test: none was invoked in attempt 1. The first instrumentation failure remains its own immutable receipt.
+
+This establishes the instrumentation path defect, not the cause of the historical VoiceOver `moveForward` error. That cause still requires actual failure-window evidence from the one unchanged original test.

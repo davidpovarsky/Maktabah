@@ -1,0 +1,26 @@
+{
+  "schema": "otzaria.voiceover-owned-diagnostic-launch/1",
+  "started_at": "2026-11-30T01:46:59.532411+00:00",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/controller-source/Scripts/CI/voiceover-stream-diagnostic.py",
+    "--source-root",
+    "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/source",
+    "--contract",
+    "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/controller-source/Scripts/CI/voiceover-stream.inputs.json",
+    "--output",
+    "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/evidence",
+    "--derived-data",
+    "/Users/m1/caches/DerivedData/otzaria-voiceover-stream-1510600-20261130-attempt1",
+    "--controller-source",
+    "b69358454477818f24727eb7399aed06c0e19cf7"
+  ],
+  "source_packet_sha256": "d1936def5ccac51407e07be852d19bab0c94c1c3209380264ef6ebb759a553d3",
+  "controller_source": "b69358454477818f24727eb7399aed06c0e19cf7",
+  "available_bytes_before": 28804444160,
+  "maximum_fixture_invocations": 1,
+  "outer_deadline_seconds": 1200,
+  "cleanup_grace_seconds": 120,
+  "application_native_qualified": false,
+  "sdk_qualified": false
+}
