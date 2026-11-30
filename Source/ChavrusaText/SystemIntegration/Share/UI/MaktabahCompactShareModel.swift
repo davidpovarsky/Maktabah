@@ -1,5 +1,8 @@
 #if os(iOS)
 import Foundation
+#if DEBUG
+import CryptoKit
+#endif
 import Observation
 import UIKit
 import OtzariaActionCore
@@ -38,6 +41,7 @@ final class MaktabahCompactShareModel {
     private(set) var selectedText: String?
     private(set) var selectedLocator: TextLocator?
     private(set) var selectedSourceRange: NSRange?
+    private(set) var selectedTextMode: LibraryReaderTextMode?
     var showReader = false
 
     @ObservationIgnored private let service: MaktabahBackgroundLibraryService
@@ -175,6 +179,7 @@ final class MaktabahCompactShareModel {
         selectedText = nil
         selectedLocator = nil
         selectedSourceRange = nil
+        selectedTextMode = nil
         section = nil
         readerError = nil
         isReading = true
@@ -210,24 +215,56 @@ final class MaktabahCompactShareModel {
         selectedText = nil
         selectedLocator = nil
         selectedSourceRange = nil
+        selectedTextMode = nil
     }
 
     func select(sourceText: String, range: NSRange, locator: TextLocator) {
         guard let segment = section?.segments.first(where: { $0.locator == locator }),
-              LibraryPresentationPolicy.text(source: segment.sourceText,
-                translation: segment.translation, mode: TextViewState.shared.readerTextMode) == sourceText,
+              LibraryStudyTextRanges.sameBytes(
+                LibraryPresentationPolicy.text(source: segment.sourceText,
+                    translation: segment.translation, mode: TextViewState.shared.readerTextMode), sourceText),
               case .success(let mapped) = ReaderSelectionRangeMapper().mapSelection(
                 displayedRange: range, sourceText: sourceText, displayedText: sourceText,
                 segmentIdentifier: locator.persistenceKey) else { return }
         selectedText = mapped.selectedText
         selectedLocator = locator
         selectedSourceRange = mapped.sourceRange
+        selectedTextMode = TextViewState.shared.readerTextMode
     }
 
     func clearSelection() {
         selectedText = nil
         selectedLocator = nil
         selectedSourceRange = nil
+        selectedTextMode = nil
+    }
+
+    /// A passive UI witness for real text selection. It never changes the
+    /// renderer, selected range, source, or write operation.
+    var selectionAccessibilityValue: String {
+#if DEBUG
+        guard let locator = selectedLocator, let range = selectedSourceRange,
+              let mode = selectedTextMode, mode == TextViewState.shared.readerTextMode,
+              let selectedText,
+              let segment = section?.segments.first(where: { $0.locator == locator }) else { return "" }
+        let source = LibraryPresentationPolicy.text(source: segment.sourceText,
+                                                    translation: segment.translation, mode: mode)
+        guard let actual = LibraryStudyTextRanges.substring(source, range: range),
+              LibraryStudyTextRanges.sameBytes(actual, selectedText) else { return "" }
+        func digest(_ text: String) -> String {
+            SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
+        }
+        let witness: [String: Any] = [
+            "version": 1, "locator": locator.persistenceKey, "mode": mode.rawValue,
+            "rawRange": ["location": range.location, "length": range.length],
+            "sourceSHA256": digest(source), "selectedTextSHA256": digest(selectedText)
+        ]
+        guard let data = try? JSONSerialization.data(withJSONObject: witness, options: [.sortedKeys]),
+              let value = String(data: data, encoding: .utf8) else { return "" }
+        return value
+#else
+        return selectedText ?? ""
+#endif
     }
 
     var returnedText: String? {

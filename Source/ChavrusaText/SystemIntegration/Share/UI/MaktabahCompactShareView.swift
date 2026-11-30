@@ -153,6 +153,8 @@ struct MaktabahCompactShareView: View {
                     if model.selectedText != nil {
                         HStack {
                             Text(MaktabahShareCopy.selected).font(.caption)
+                                .accessibilityIdentifier("system-share-selection-witness")
+                                .accessibilityValue(model.selectionAccessibilityValue)
                             Spacer()
                             Button(MaktabahShareCopy.clearSelection) { model.clearSelection() }
                                 .font(.caption)

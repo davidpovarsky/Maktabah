@@ -1,0 +1,430 @@
+{
+  "status": "SOURCE_ASSEMBLY_REVIEW_ONLY_NATIVE_BUILD_PENDING",
+  "baseSource": "cb1194b7111e4a64c0f3d44279c61a46e43ddda9",
+  "scope": "R3 original compact read-only Action host plus existing R2 Intents",
+  "originalR3Commits": [
+    "7a3f04d34907a2c14f5332260a79711f63bdefdc",
+    "c235a4c13392a2054a916040b4832352ce5d5c85",
+    "7d9a91a328ae52800c33db5acb70fb584c5b101a"
+  ],
+  "selectiveCumulativeSource": "fe571299f2c16f2a26465f9939ca1df6776700cd",
+  "selectiveChanges": [
+    "9c0e8413b: native hosting containment helper and read-only Action controller",
+    "9c0e8413b: selected text mode bookkeeping only; no preferred write locator or write callbacks",
+    "978ceb7bd: original LibraryStudyTextRanges byte identity for exact selection",
+    "5889261df: passive selection accessibility witness; no Spotlight routing"
+  ],
+  "excludedSpotlightOnlyCommit": "4606ba67465342c0644f4dc1082f6e159526b4c1",
+  "targets": [
+    "MaktabahSystemIntents",
+    "MaktabahAction"
+  ],
+  "appOriginalInterop": "objcxx (unchanged)",
+  "actionInterop": "objc",
+  "actionInteropBasis": "Actual Swift import closure uses original Objective-C/SDK/C APIs; no Hanlin or direct Swift C++ module/product. Native C++ Pod implementation settings remain unchanged.",
+  "actionPackageProducts": [
+    "MaktabahBackgroundCore",
+    "OtzariaActionCore",
+    "TorahInspectorCore",
+    "ZIPFoundation",
+    "libzstd"
+  ],
+  "actionSourceCount": 154,
+  "engineSourceCount": 136,
+  "intentsDeclarationsOwnedOnlyByIntentTarget": [
+    "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+    "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift"
+  ],
+  "preservedR2": [
+    "source-owned engines and shared original storage",
+    "per-request native/JS text cancellation",
+    "physical host CLI sourceDir adapter",
+    "generated native dependency overlays",
+    "distinct Google auth application and extension products",
+    "Intents objc configuration",
+    "original app objcxx configuration",
+    "seven business shortcuts"
+  ],
+  "originalRendererSources": {
+    "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift": "97cfded34af7770f867aee160b321c8feb53ab7990524f0b59328afa7754b4aa",
+    "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift": "fb91ebf78dbe18671b63a0c636741c97922aef230f7a8cd2850777716f575355",
+    "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift": "97f05de4dcb3ce774b3ac6f881ab352501695793f861bb0efdcb42f5b54cf8af",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410"
+  },
+  "nativeCompilationClaim": false,
+  "extensionLaunchClaim": false,
+  "runtimeClaim": false,
+  "testFlightClaim": false,
+  "lexicalImportsIncludingConditionalBranches": {
+    "Foundation": [
+      "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+      "Source/Core/AppCoordinator/AppMode.swift",
+      "Source/Core/Configuration/AppConfig.swift",
+      "Source/Core/Configuration/AppLogger.swift",
+      "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "Source/Core/Database/SQLiteDatabase.swift",
+      "Source/Core/Models/NotificationName.swift",
+      "Source/Core/SearchEngine/FtsQueryParser.swift",
+      "Source/Core/SearchEngine/SearchMode.swift",
+      "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "Source/Core/TextProcessing/String+Arabic.swift",
+      "Source/Core/TextProcessing/StringInterner.swift",
+      "Source/Core/TextProcessing/TextViewState.swift",
+      "Source/Extensions/NSAttributedString+Archiving.swift",
+      "Source/Extensions/RandomAccessCollection+Insertion.swift",
+      "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "Source/Features/Annotations/Models/AnnotationValueModels.swift",
+      "Source/Features/Library/Models/BooksData.swift",
+      "Source/Features/Library/Models/CategoryData.swift",
+      "Source/Features/Library/Models/Muallif.swift",
+      "Source/Features/Reader/Cache/BookPageCache.swift",
+      "Source/Features/Reader/Models/BackgroundColor.swift",
+      "Source/Features/Reader/Models/BookContent.swift",
+      "Source/Features/Reader/Models/CleanedTextKey.swift",
+      "Source/Features/Reader/Models/ProcessedArabicContent.swift",
+      "Source/Features/Reader/Models/TOC.swift",
+      "Source/Features/Reader/Models/TOCNode.swift",
+      "Source/Features/Search/Models/CopyableResult.swift",
+      "Source/Features/Search/Models/SearchResultItem.swift",
+      "Source/LibraryBackend/BackendComposition.swift",
+      "Source/LibraryBackend/BackendCoordinator.swift",
+      "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "Source/LibraryBackend/LibraryBackendModels.swift",
+      "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "Source/LibraryBackend/LibraryTextSectionWindow.swift",
+      "Source/LibraryBackend/QualifiedLocatorStore.swift",
+      "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift",
+      "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+      "Source/Otzaria/Core/String+OtzariaText.swift",
+      "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift",
+      "Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift",
+      "Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift",
+      "Source/Otzaria/Data/OtzariaSchema.swift",
+      "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "Source/Otzaria/Debug/OtzariaFileLogger.swift",
+      "Source/Otzaria/Debug/OtzariaPerformanceTelemetry.swift",
+      "Source/Otzaria/Domain/OtzariaModels.swift",
+      "Source/Otzaria/Domain/OtzariaRepositories.swift",
+      "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+      "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift",
+      "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+      "Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift",
+      "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+      "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+      "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+      "Source/Otzaria/Search/OtzariaExactOccurrenceModels.swift",
+      "Source/Otzaria/Search/OtzariaExactOccurrenceOperation.swift",
+      "Source/Otzaria/Search/OtzariaIndexFileLogger.swift",
+      "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+      "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift",
+      "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+      "Source/Otzaria/Search/OtzariaSearchIndexingPolicy.swift",
+      "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift",
+      "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift",
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "Source/Sefaria/App/SefariaBackend.swift",
+      "Source/Sefaria/Cache/SefariaDiskCache.swift",
+      "Source/Sefaria/Domain/SefariaModels.swift",
+      "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "Source/Sefaria/Downloads/SefariaBundleDownloadService.swift",
+      "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "Source/Sefaria/Downloads/SefariaPackagePolicy.swift",
+      "Source/Sefaria/Downloads/SefariaUpdateManager.swift",
+      "Source/Sefaria/Network/SefariaDTOs.swift",
+      "Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "Source/Sefaria/Offline/SefariaArchiveValidator.swift",
+      "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "Source/Sefaria/Offline/SefariaOfflineNavigationStore.swift",
+      "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+      "Source/Sefaria/Offline/SefariaOfflineStore.swift",
+      "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+      "Source/Sefaria/Reading/SefariaHybridNavigationStore.swift",
+      "Source/Sefaria/Reading/SefariaHybridStore.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedCatalogAdapter.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedDownloadAdapter.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedNavigationAdapter.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift",
+      "Source/SefariaEmbedded/App/SefariaMobileEmbeddedBackend.swift",
+      "Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift",
+      "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift",
+      "Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift",
+      "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+      "Source/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift",
+      "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
+    ],
+    "Dispatch": [
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "Source/Core/Database/SQLiteDatabase.swift"
+    ],
+    "OtzariaActionCore": [
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift",
+      "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift"
+    ],
+    "MaktabahBackgroundCore": [
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+      "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+      "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift"
+    ],
+    "SwiftUI": [
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+      "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+      "Source/Extensions/Color+Hex.swift",
+      "Source/Features/Reader/Models/BackgroundColor.swift",
+      "Source/Features/Search/iOS/SearchResultRow.swift",
+      "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "Source/UI/iOS/MaktabahAppTheme.swift",
+      "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+    ],
+    "UIKit": [
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+      "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "Source/Core/Configuration/AppConfig.swift",
+      "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "Source/Core/Configuration/UserDefaults.swift",
+      "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "Source/Core/TextProcessing/String+Search.swift",
+      "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "Source/Core/TextProcessing/StringExt.swift",
+      "Source/Core/TextProcessing/TextStorage.swift",
+      "Source/Core/TextProcessing/TextViewState.swift",
+      "Source/Extensions/NSAttributedString+Archiving.swift",
+      "Source/Extensions/PlatformColor+Hex.swift",
+      "Source/Features/Reader/Cache/BookPageCache.swift",
+      "Source/Features/Search/Models/CopyableResult.swift",
+      "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift",
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+      "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+    ],
+    "UniformTypeIdentifiers": [
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift"
+    ],
+    "CryptoKit": [
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+      "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift",
+      "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "Source/Sefaria/Offline/SefariaOfflineStore.swift"
+    ],
+    "Observation": [
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/Core/TextProcessing/TextViewState.swift"
+    ],
+    "SQLite3": [
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "Source/Core/Database/SQLiteDatabase.swift",
+      "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift",
+      "Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift",
+      "Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift",
+      "Source/Otzaria/Data/OtzariaSchema.swift",
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+    ],
+    "Darwin": [
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "Source/Core/Database/SQLiteDatabase.swift",
+      "Source/Otzaria/Search/OtzariaIndexFileLogger.swift",
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+    ],
+    "Glibc": [
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift"
+    ],
+    "OSLog": [
+      "Source/Core/Configuration/AppConfig.swift",
+      "Source/Core/Configuration/AppLogger.swift",
+      "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "Source/Features/Reader/Cache/BookPageCache.swift"
+    ],
+    "AppKit": [
+      "Source/Core/Configuration/AppConfig.swift",
+      "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "Source/Core/Configuration/UserDefaults.swift",
+      "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "Source/Core/TextProcessing/String+Search.swift",
+      "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "Source/Core/TextProcessing/StringExt.swift",
+      "Source/Core/TextProcessing/TextStorage.swift",
+      "Source/Core/TextProcessing/TextViewState.swift",
+      "Source/Extensions/NSAttributedString+Archiving.swift",
+      "Source/Extensions/PlatformColor+Hex.swift",
+      "Source/Features/Reader/Models/ProcessedArabicContent.swift",
+      "Source/Features/Search/Models/CopyableResult.swift"
+    ],
+    "Synchronization": [
+      "Source/Core/TextProcessing/StringInterner.swift",
+      "Source/Features/Reader/Cache/BookPageCache.swift"
+    ],
+    "CoreText": [
+      "Source/Core/TextProcessing/TextViewState.swift"
+    ],
+    "CoreGraphics": [
+      "Source/Extensions/PlatformColor+Hex.swift",
+      "Source/LibraryBackend/BackendCoordinator.swift"
+    ],
+    "ChavrusaUIRoutingHost": [
+      "Source/Features/Library/Models/CategoryData.swift"
+    ],
+    "Combine": [
+      "Source/LibraryBackend/BackendCoordinator.swift"
+    ],
+    "Crypto": [
+      "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift"
+    ],
+    "os": [
+      "Source/Otzaria/Debug/OtzariaPerformanceTelemetry.swift"
+    ],
+    "TorahInspectorCore": [
+      "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift"
+    ],
+    "ZIPFoundation": [
+      "Source/Sefaria/Downloads/SefariaBundleDownloadService.swift",
+      "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "Source/Sefaria/Downloads/SefariaUpdateManager.swift",
+      "Source/Sefaria/Offline/SefariaArchiveValidator.swift",
+      "Source/Sefaria/Offline/SefariaOfflineStore.swift"
+    ],
+    "FoundationNetworking": [
+      "Source/Sefaria/Network/SefariaHTTPClient.swift"
+    ],
+    "React": [
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+      "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
+    ],
+    "Expo": [
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
+    ],
+    "React_RCTAppDelegate": [
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
+    ],
+    "ReactAppDependencyProvider": [
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
+    ],
+    "ObjectiveC": [
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
+    ]
+  },
+  "inactiveConditionalImports": {
+    "AppKit": "Excluded by os(iOS)",
+    "ChavrusaUIRoutingHost": "Original UI routing imports excluded by MAKTABAH_EXTENSION",
+    "FoundationNetworking": "Only if canImport(FoundationNetworking)",
+    "Glibc": "Only Linux branch",
+    "Crypto": "Only non-CryptoKit fallback"
+  },
+  "additionalActionSwiftImports": {
+    "Foundation": [
+      "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+      "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+    ],
+    "SwiftUI": [
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+      "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "Source/Features/Search/iOS/SearchResultRow.swift",
+      "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "Source/UI/iOS/MaktabahAppTheme.swift",
+      "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift"
+    ],
+    "UIKit": [
+      "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "Source/Core/TextProcessing/TextStorage.swift",
+      "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift"
+    ],
+    "UniformTypeIdentifiers": [
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift"
+    ],
+    "CryptoKit": [
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift"
+    ],
+    "Observation": [
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift"
+    ],
+    "OtzariaActionCore": [
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift"
+    ],
+    "AppKit": [
+      "Source/Core/TextProcessing/TextStorage.swift"
+    ]
+  },
+  "originalRendererHashEncoding": "Exact Git blob bytes, before platform checkout line-ending conversion"
+}

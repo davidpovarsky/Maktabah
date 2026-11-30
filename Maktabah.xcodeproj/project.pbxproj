@@ -3069,6 +3069,14 @@
 			isa = PBXBuildFile;
 			fileRef = 91C508FDD9DDB510B9BE4091 /* MaktabahCompactSourceLinksView.swift */;
 		};
+		2D8681AF91259254AE5F8481 /* MaktabahExtensionViewHost.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B6EC1ADDB60E65D026427641 /* MaktabahExtensionViewHost.swift */;
+		};
+		0779C6903551E89AC53305DE /* LibraryStudyTextContext.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -5071,6 +5079,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B6EC1ADDB60E65D026427641 /* MaktabahExtensionViewHost.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		03E443B047837C3883245095 /* LibraryStudyTextContext.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -7114,6 +7134,8 @@
 				41125DE0ABCB4AC91EB6D7F0 /* InfoPlist.xcstrings */,
 				595372BBBDD80FEC3FA4E91B /* SharePreprocessing.js */,
 				91C508FDD9DDB510B9BE4091 /* MaktabahCompactSourceLinksView.swift */,
+				B6EC1ADDB60E65D026427641 /* MaktabahExtensionViewHost.swift */,
+				03E443B047837C3883245095 /* LibraryStudyTextContext.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -9301,8 +9323,7 @@
 				CD7EAAABD9DE145ED2EA3167 /* ReaderSelectionRangeMapper.swift in Sources */,
 				FCC93900664AE2EB496D90C9 /* ReaderSearchContextCoordinator.swift in Sources */,
 				2AC4FAE8315FF16D40B019E5 /* MaktabahBackgroundLibraryService.swift in Sources */,
-				A657D8D2E1ED488BF8814C51 /* MaktabahBackgroundEntities.swift in Sources */,
-				90C360619D1696C0A444FC6C /* MaktabahBackgroundIntents.swift in Sources */,
+				2D8681AF91259254AE5F8481 /* MaktabahExtensionViewHost.swift in Sources */,
 				FE5339FC31F922F1715FEF93 /* MaktabahSystemAppearance.swift in Sources */,
 				E653E61CE5FCE5845D69845E /* MaktabahSystemDefaults.swift in Sources */,
 				C3B366D685869F314D562143 /* LibraryCompactTextView.swift in Sources */,
@@ -9361,6 +9382,7 @@
 				D5F9EE65B42F0CFF716CF707 /* LibraryPresentationPolicy+Display.swift in Sources */,
 				5E29C28542ABB16EBA89B0C7 /* LibraryTextSectionWindow.swift in Sources */,
 				5A4E196521D7E1F5E4C2E0D4 /* QualifiedLocatorStore.swift in Sources */,
+				0779C6903551E89AC53305DE /* LibraryStudyTextContext.swift in Sources */,
 				7CCE6DC790A6F660F3977FB1 /* LibraryStudyModels.swift in Sources */,
 				38F6DA0E0ABA0AC46D053194 /* LibraryStudyTextBlock.swift in Sources */,
 				D69023531090AD6C7E9E47AB /* ActionAppIdentityBridge.swift in Sources */,
@@ -10508,7 +10530,7 @@
 				SUPPORTS_MACCATALYST = "NO";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MAKTABAH_EXTENSION";
 				SWIFT_EMIT_LOC_STRINGS = "YES";
-				SWIFT_OBJC_INTEROP_MODE = "objcxx";
+				SWIFT_OBJC_INTEROP_MODE = "objc";
 				SWIFT_VERSION = "6.0";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -10546,7 +10568,7 @@
 				SUPPORTS_MACCATALYST = "NO";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MAKTABAH_EXTENSION";
 				SWIFT_EMIT_LOC_STRINGS = "YES";
-				SWIFT_OBJC_INTEROP_MODE = "objcxx";
+				SWIFT_OBJC_INTEROP_MODE = "objc";
 				SWIFT_VERSION = "6.0";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
