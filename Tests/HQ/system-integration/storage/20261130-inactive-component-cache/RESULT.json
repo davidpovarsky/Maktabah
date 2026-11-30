@@ -1,0 +1,227 @@
+{
+  "afterFreeBytes": 2813075456,
+  "beforeFreeBytes": 2106183680,
+  "candidates": [
+    {
+      "allocatedFileBytes": 78163968,
+      "files": 857,
+      "logicalBytes": 75608407,
+      "newestMtime": 1796009160.592638,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/Intermediates.noindex"
+    },
+    {
+      "allocatedFileBytes": 135032832,
+      "files": 125,
+      "logicalBytes": 134781408,
+      "newestMtime": 1796009160.5927136,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/SDKExplicitPrecompiledModules"
+    },
+    {
+      "allocatedFileBytes": 22085632,
+      "files": 199,
+      "logicalBytes": 21700591,
+      "newestMtime": 1796009134.189886,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/ModuleCache.noindex"
+    },
+    {
+      "allocatedFileBytes": 26812416,
+      "files": 383,
+      "logicalBytes": 24954447,
+      "newestMtime": 1796007184.8295393,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/Intermediates.noindex"
+    },
+    {
+      "allocatedFileBytes": 66899968,
+      "files": 63,
+      "logicalBytes": 66777816,
+      "newestMtime": 1796004883.1794062,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/SDKExplicitPrecompiledModules"
+    },
+    {
+      "allocatedFileBytes": 10715136,
+      "files": 100,
+      "logicalBytes": 10523941,
+      "newestMtime": 1796007151.6775215,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/ModuleCache.noindex"
+    },
+    {
+      "allocatedFileBytes": 185954304,
+      "files": 241,
+      "logicalBytes": 185495739,
+      "newestMtime": 1796007736.4906027,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-lifetime-build/arm64-apple-macosx/debug/ModuleCache"
+    },
+    {
+      "allocatedFileBytes": 101998592,
+      "files": 222,
+      "logicalBytes": 101531300,
+      "newestMtime": 1796008749.4202268,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/ios-cache"
+    },
+    {
+      "allocatedFileBytes": 31129600,
+      "files": 53,
+      "logicalBytes": 31015205,
+      "newestMtime": 1796002970.837299,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/cache"
+    },
+    {
+      "allocatedFileBytes": 11530240,
+      "files": 211,
+      "logicalBytes": 10943951,
+      "newestMtime": 1796033197.6127555,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/Intermediates.noindex"
+    },
+    {
+      "allocatedFileBytes": 30777344,
+      "files": 35,
+      "logicalBytes": 30696288,
+      "newestMtime": 1796033197.6128314,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/SDKExplicitPrecompiledModules"
+    },
+    {
+      "allocatedFileBytes": 4018176,
+      "files": 36,
+      "logicalBytes": 3960355,
+      "newestMtime": 1796033185.5154274,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/ModuleCache.noindex"
+    }
+  ],
+  "finishedAt": 1796034962.058871,
+  "nativeOrRuntimeAcceptance": false,
+  "observedFreeBytesChange": 706891776,
+  "preservedEvidence": [
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/r5-validation-source-snapshot.json",
+      "sha256": "5ad8fa958bba7c8b50314c5e4198b276afdb303d75513855c16db70d2c355018"
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/r5-write-validation-495f23ec9.json",
+      "sha256": "df563b04bef802f0d7ce5ad4871fc48fd0e69827136485cd27871d88b0b9cb72"
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/native-lifetime-validation-a45708750.json",
+      "sha256": "0e11590ae8ad65f136235f8dc941b2b126dbb5aff731071824473397236c5358"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b-proof.zip",
+      "sha256": "dd8c2d3fdabf35ad0ef6a8c157edcbcbaa64072db8aceec4b350c6b635fb8779"
+    }
+  ],
+  "preservedEvidenceAfter": [
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/r5-validation-source-snapshot.json",
+      "sha256": "5ad8fa958bba7c8b50314c5e4198b276afdb303d75513855c16db70d2c355018"
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/r5-write-validation-495f23ec9.json",
+      "sha256": "df563b04bef802f0d7ce5ad4871fc48fd0e69827136485cd27871d88b0b9cb72"
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/native-lifetime-validation-a45708750.json",
+      "sha256": "0e11590ae8ad65f136235f8dc941b2b126dbb5aff731071824473397236c5358"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b-proof.zip",
+      "sha256": "dd8c2d3fdabf35ad0ef6a8c157edcbcbaa64072db8aceec4b350c6b635fb8779"
+    }
+  ],
+  "protected": [
+    "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+    "/Users/m1/builds/otzaria-system-integration-20261130/native-r2",
+    "/Users/m1/builds/otzaria-system-integration-20261130/native-r3",
+    "/Users/m1/caches/DerivedData/maktabah-system-integration-20261130",
+    "/Users/m1/caches/SourcePackages/maktabah-system-integration-20261130",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/runtime-gates-sdk-84c538ea3"
+  ],
+  "removed": [
+    {
+      "allocatedFileBytes": 78163968,
+      "files": 857,
+      "logicalBytes": 75608407,
+      "newestMtime": 1796009160.592638,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/Intermediates.noindex"
+    },
+    {
+      "allocatedFileBytes": 135032832,
+      "files": 125,
+      "logicalBytes": 134781408,
+      "newestMtime": 1796009160.5927136,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/SDKExplicitPrecompiledModules"
+    },
+    {
+      "allocatedFileBytes": 22085632,
+      "files": 199,
+      "logicalBytes": 21700591,
+      "newestMtime": 1796009134.189886,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/ModuleCache.noindex"
+    },
+    {
+      "allocatedFileBytes": 26812416,
+      "files": 383,
+      "logicalBytes": 24954447,
+      "newestMtime": 1796007184.8295393,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/Intermediates.noindex"
+    },
+    {
+      "allocatedFileBytes": 66899968,
+      "files": 63,
+      "logicalBytes": 66777816,
+      "newestMtime": 1796004883.1794062,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/SDKExplicitPrecompiledModules"
+    },
+    {
+      "allocatedFileBytes": 10715136,
+      "files": 100,
+      "logicalBytes": 10523941,
+      "newestMtime": 1796007151.6775215,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/ModuleCache.noindex"
+    },
+    {
+      "allocatedFileBytes": 185954304,
+      "files": 241,
+      "logicalBytes": 185495739,
+      "newestMtime": 1796007736.4906027,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-lifetime-build/arm64-apple-macosx/debug/ModuleCache"
+    },
+    {
+      "allocatedFileBytes": 101998592,
+      "files": 222,
+      "logicalBytes": 101531300,
+      "newestMtime": 1796008749.4202268,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/ios-cache"
+    },
+    {
+      "allocatedFileBytes": 31129600,
+      "files": 53,
+      "logicalBytes": 31015205,
+      "newestMtime": 1796002970.837299,
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/cache"
+    },
+    {
+      "allocatedFileBytes": 11530240,
+      "files": 211,
+      "logicalBytes": 10943951,
+      "newestMtime": 1796033197.6127555,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/Intermediates.noindex"
+    },
+    {
+      "allocatedFileBytes": 30777344,
+      "files": 35,
+      "logicalBytes": 30696288,
+      "newestMtime": 1796033197.6128314,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/SDKExplicitPrecompiledModules"
+    },
+    {
+      "allocatedFileBytes": 4018176,
+      "files": 36,
+      "logicalBytes": 3960355,
+      "newestMtime": 1796033185.5154274,
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/ModuleCache.noindex"
+    }
+  ],
+  "reviewSHA256": "0d0e902780ab28c9fa3e9ac24f615509eb53fbd51ac28d00f4b74e0521587636",
+  "schema": "otzaria.inactive-generated-cache-retirement/1",
+  "status": "PASS_GENERATED_CACHES_RETIRED"
+}
