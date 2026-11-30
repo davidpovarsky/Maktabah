@@ -206,7 +206,7 @@ struct OtzariaTextSearchView: View {
                 ForEach(Array(viewModel.results.enumerated()), id: \.offset) { index, item in
                     Button { openResult(item) } label: {
                         VStack(alignment: .leading, spacing: 5) {
-                            SearchResultRow(item: item)
+                            SearchResultRow(item: item, snippetProvider: .original)
                             if let engineResults = viewModel.enginePage?.results,
                                engineResults.indices.contains(index) {
                                 let engineResult = engineResults[index]
