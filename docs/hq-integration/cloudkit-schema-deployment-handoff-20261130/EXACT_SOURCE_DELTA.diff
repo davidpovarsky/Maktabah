@@ -1,0 +1,7 @@
+--- CloudKit/ChavrusaText.ckdb@85829917c1e1b9e4782176e3e663c039e86dc973
++++ CloudKit/ChavrusaText.ckdb@0e8a4996ffdd6c249c5a5332470a28263b88b867
+@@ -23 +23,3 @@
+-    backendLocator STRING
++    backendLocator STRING,
++    otzariaEnvelope ASSET,
++    otzariaEnvelopeMetadata STRING
