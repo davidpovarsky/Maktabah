@@ -183,6 +183,7 @@ private final class MaktabahPreparedNativeMutation: ActionUserDataPreparedCommit
 
     func commit(authorizing: @MainActor () throws -> Void) throws -> ActionUserDataMutationReceipt {
         defer { withExtendedLifetime(lease) {} }
+        let receipt: ActionUserDataMutationReceipt
         switch value {
         case let .note(annotation, repository, connection, digest):
             let result = try MaktabahOriginalNoteCommit.save(annotation, requestID: request.requestID,
@@ -193,7 +194,7 @@ private final class MaktabahPreparedNativeMutation: ActionUserDataPreparedCommit
             // Publish only after the real transaction committed. Original
             // foreground activation also reloads this same cache/event owner.
             AnnotationStore.shared.reloadAfterExternalChanges()
-            return .init(requestID: request.requestID, operation: request.operation, locator: request.locator,
+            receipt = .init(requestID: request.requestID, operation: request.operation, locator: request.locator,
                 persistentIdentifier: result.recordID, replayed: result.replayed)
         case let .favorite(locator, title, digest):
             guard let favorite = request.favorite else { throw MaktabahUserDataWriteError.changedSource }
@@ -202,9 +203,13 @@ private final class MaktabahPreparedNativeMutation: ActionUserDataPreparedCommit
                     try storage.requireCurrent(publication)
                     try authorizing()
                 }
-            return .init(requestID: request.requestID, operation: request.operation, locator: request.locator,
+            receipt = .init(requestID: request.requestID, operation: request.operation, locator: request.locator,
                 persistentIdentifier: locator.persistenceKey, replayed: replayed)
         }
+        // The original write is already durable. This content-free hint wakes
+        // an app window that stayed active; failure cannot undo that success.
+        SharedUserDataChangeSignal.userData.publish()
+        return receipt
     }
 }
 #endif
