@@ -1,0 +1,119 @@
+{
+  "schema": "otzaria.full-v40.profile-proposal-source-handoff/1",
+  "base_source": "734ee587667b1c80054ce6c0407c303f9463403d",
+  "branch": "codex/otzaria-v40-profile-preparation-20261130",
+  "scope": "Proposal-only preparation of the original v40 UI source profile after real final-product bindings and all three qualified hosted SDK admission inputs are committed.",
+  "source_inputs": {
+    "Scripts/CI/prepare-reader-full-v40-profile.py": {
+      "bytes": 14132,
+      "sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9"
+    },
+    "Scripts/CI/test_prepare_reader_full_v40_profile.py": {
+      "bytes": 17131,
+      "sha256": "e047ca9736a84f99d86f8679d5f2d5e8c8d5feaad336834dc4b0f07d239842aa"
+    }
+  },
+  "controls": {
+    "actual_job": "job_6a19e7a2bef14c569a32dd034db8e03d",
+    "result": "attempt1/RESULT.json",
+    "result_sha256": "726ebbfda520c15203861e26f1627c1c73a95860145bd7440caf89b8253a51ba",
+    "raw_log": "attempt1/CONTROLS.log",
+    "raw_log_sha256": "d8b42b501324f772790c6695b4a830c80447cb9c4012f2ebdd9c6594da175a12",
+    "runner": "attempt1/CONTROLS_RUNNER.py",
+    "runner_sha256": "91a21004f9f10a9317874e882116cb3157b24843349dfc43e33117201b119b0e",
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "Real isolated Git, actual original v40 load_core/source_context(require_frozen=True) and source-file predicates. Prior full-final-source/SDK qualification is an explicit double only in synthetic test repositories. Production has no qualification bypass.",
+    "original_test_source_sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4"
+  },
+  "fixed_contract": {
+    "original_profile": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+    "original_profile_sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41",
+    "original_input_paths": 67,
+    "extension_owner": "wave1_engines",
+    "controller": "Scripts/CI/current_full_v40_hosted.py",
+    "attribute": "REQUIRED_PROFILE_INPUTS",
+    "declaration": "One literal tuple, parsed with ast.literal_eval; no controller import or native side effects.",
+    "extension_json_sha256": "50cb6ae296ceb4f0078f7a0883d52974027a590dba491317f4c933fef7221fd7",
+    "extension_count": 29,
+    "existing_overlaps": 3,
+    "resulting_input_paths": 93,
+    "arbitrary_extensions_accepted": false,
+    "profile_self_pin": false,
+    "signed_owner_registry_self_pin": false
+  },
+  "preparation_contract": {
+    "product": "Exact P from the genuine unchanged final_integration_source.verify result",
+    "execution": "Clean exact committed E; P must be its ancestor; all four original product trees equal at P and E",
+    "sdk": "Both fixed hosted selectors, unchanged original three-variant route loader, exact per-admission committed hashes and identical final-product binding",
+    "proposal": "Fresh unaliased directory outside the checkout; never overwrites or edits the actual profile",
+    "modified_profile_fields": [
+      "application_source_sha",
+      "application_trees",
+      "input_sha256",
+      "source_status",
+      "execution_input_paths"
+    ],
+    "semantics": "All other original values and original 67 ordered paths are preserved. Only the fixed extension's 26 absent paths are appended.",
+    "validation": "Only the loaded original v40 module's INPUTS reference points to the external proposal. Unmodified load_core and source_context(require_frozen=True) execute against the real checkout; actual tracked profile remains byte-identical.",
+    "before_after": "Clean checkout, exact E and every source witness are rechecked; original profile bytes are rechecked.",
+    "source_cycle": "Final P and NOTICE -> three final-source bindings -> genuine hosted SDK admission/routes -> profile proposal and reviewed profile commit -> authentic owner signing -> execution H. The profile does not hash itself or the later signed registry; original source_context records its own profile digest separately."
+  },
+  "invocation": {
+    "env": {
+      "ORIGINAL_EDITOR_HOSTED_ROUTES": "Scripts/CI/original-editor-hosted-sdk-routes-20261129.json",
+      "ORIGINAL_EDITOR_HOSTED_ADMISSION": "Scripts/CI/original-editor-hosted-debug-20261129.inputs.json"
+    },
+    "argv": [
+      "python3",
+      "Scripts/CI/prepare-reader-full-v40-profile.py",
+      "--root",
+      "<absolute real checkout>",
+      "--application-source",
+      "<genuine product P>",
+      "--expected-checkout",
+      "<current immutable committed E>",
+      "--output",
+      "<fresh absolute directory outside checkout>"
+    ],
+    "actual_final_proposal_invoked": false,
+    "followup": "Root reviews and commits only the proposed profile after all real prerequisites; this source delivery authorizes no native execution."
+  },
+  "unchanged": {
+    "full_v40_ui_driver_sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317",
+    "original_core_driver_sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49",
+    "final_source_verifier_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+    "original_sdk_route_loader_sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+    "product_trees": {
+      "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+      "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+      "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+      "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+    }
+  },
+  "actual_profile_generated": false,
+  "native_cases_executed": 0,
+  "sdk_builds": 0,
+  "network_requests": 0,
+  "downloads": 0,
+  "workflow_dispatches": 0,
+  "sdk_qualification": false,
+  "v40_native_acceptance": false,
+  "release114_acceptance": false,
+  "testflight_upload": false,
+  "test_fixture_followup": {
+    "receipt": "FIXTURE_TEMPLATE_EQUIVALENCE.json",
+    "receipt_sha256": "ca42d204bafceaf4cffd574af5cde28b7acbe11f2b561579c1ea9cb6c80ddf2f",
+    "test_source_preimage": "attempt1/TEST_SOURCE_PREIMAGE.py",
+    "preimage_sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4",
+    "change": "Read the identical d513 template from immutable ad3c776e Git source, so the later actual profile freeze cannot invalidate the test fixture.",
+    "exact_loader_only_inverse": true,
+    "all_twelve_case_bodies_and_template_bytes_unchanged": true,
+    "new_loader_executed_by_module_import": true,
+    "tests_rerun": 0,
+    "original_controls_relabelled": false
+  }
+}
