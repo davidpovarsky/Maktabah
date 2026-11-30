@@ -10,8 +10,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import argparse
 import html
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 from urllib.parse import parse_qs, urlsplit
 
 LANGUAGES = {
@@ -95,9 +97,19 @@ def main():
                    language=args.language, labels=LANGUAGES[args.language],
                    scope="Foreign Safari input only; no native acceptance has run")
     args.receipt.parent.mkdir(parents=True, exist_ok=True)
-    with args.receipt.open("x") as output:
-        json.dump(receipt, output, indent=2)
-        output.write("\n")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=args.receipt.parent,
+                prefix=args.receipt.name + ".", suffix=".tmp", delete=False) as output:
+            temporary = Path(output.name)
+            json.dump(receipt, output, indent=2)
+            output.write("\n")
+        # Publish complete bytes atomically while retaining the original
+        # exclusive-create refusal for any existing receipt.
+        os.link(temporary, args.receipt)
+    finally:
+        if temporary is not None:
+            temporary.unlink()
     print(json.dumps(receipt), flush=True)
     try:
         server.serve_forever(poll_interval=0.5)
