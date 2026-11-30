@@ -2356,6 +2356,26 @@
 			isa = PBXBuildFile;
 			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
 		};
+		6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		D476616A990F312F795935C6 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		862B74FF5B754AB74358E6BB /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		485C6DD7A867A6F3A231561D /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		D21A44B0B937EEF7ED9762F9 /* LibraryStudyLayoutPreferences.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4237,6 +4257,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		5FC9AB260388890E8F080516 /* CleanedTextResult.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Reader/Models/CleanedTextResult.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -6250,6 +6282,8 @@
 				3A84E484F01FD8EE307DC74B /* Acronyms.json */,
 				97132EFED155E52894085AE9 /* dictionary.json */,
 				E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */,
+				5FC9AB260388890E8F080516 /* CleanedTextResult.swift */,
+				FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -7146,6 +7180,7 @@
 				6359DED80E3E9DF8D8AA3622 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				53F3F4521A5DE9A94E5D929B /* LibraryTextSectionWindow.swift in Sources */,
 				315CB8E4DC1075256E09BA4D /* SefariaOriginalTextReadControl.swift in Sources */,
+				D476616A990F312F795935C6 /* CleanedTextResult.swift in Sources */,
 			);
 		};
 		4B7C90A52F83494200454BE1 /* Sources */ = {
@@ -7531,6 +7566,7 @@
 				EE91B8EB577A76BF8BB67836 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				110308554AF3F049726A7B58 /* LibraryTextSectionWindow.swift in Sources */,
 				DAE02CBE9D00C637E82D550D /* SefariaOriginalTextReadControl.swift in Sources */,
+				862B74FF5B754AB74358E6BB /* CleanedTextResult.swift in Sources */,
 			);
 		};
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
@@ -8209,6 +8245,7 @@
 				FAF5E4E1C03E6588F67C0414 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				8A297AD1250FE1C102454298 /* MaktabahAppTheme.swift in Sources */,
 				AAF093308365507F4020DFBC /* SefariaOriginalTextReadControl.swift in Sources */,
+				6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -8260,6 +8297,7 @@
 				609D36DC1C22358EE5180052 /* BackgroundColor.swift in Sources */,
 				CF1CC8B6F3843936DF2222CD /* BookContent.swift in Sources */,
 				9DBE675669E23085267FADD1 /* CleanedTextKey.swift in Sources */,
+				485C6DD7A867A6F3A231561D /* CleanedTextResult.swift in Sources */,
 				F8889269A12FB6ABF50A1270 /* ProcessedArabicContent.swift in Sources */,
 				5DE016A79093654392F44CFE /* TOC.swift in Sources */,
 				308E1AE94F8ECAED9AA89B13 /* TOCNode.swift in Sources */,
@@ -8273,6 +8311,7 @@
 				DCD17C676A4F482487FE508E /* LibraryPresentationPolicy+Display.swift in Sources */,
 				0627D162A9FAA2D4A91DFF9B /* LibraryTextSectionWindow.swift in Sources */,
 				FCB4B513BBFD814935DD8AE6 /* QualifiedLocatorStore.swift in Sources */,
+				D21A44B0B937EEF7ED9762F9 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				A926EF8A9EFAFB6D9E35F93A /* LibraryStudyModels.swift in Sources */,
 				29C4E09A24162BFA40942E0D /* ActionAppIdentityBridge.swift in Sources */,
 				F49C9AE026D5127096F119D2 /* ActionBackendCoordinatorFacade.swift in Sources */,

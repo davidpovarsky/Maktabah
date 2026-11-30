@@ -120,7 +120,7 @@ final class SefariaExpoLifecycleAdapter {
         // This original API creates the real React/Hermes host without a view.
         // The embedded entry point registers its RPC bridge directly; mounting
         // a surface would enter ExpoReactDelegate's UIApplication fallback.
-        factory.rootViewFactory.initializeReactHost(withLaunchOptions: nil)
+        factory.rootViewFactory.initializeReactHost(launchOptions: nil)
         isHostActive = true
         #else
         throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
