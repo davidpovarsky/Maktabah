@@ -52,7 +52,7 @@ def synthetic_runner_descriptor():
         'repository_id': 104, 'workflow_path': HOSTED['WORKFLOW'], 'head_branch': HOSTED['BRANCH'],
         'event': 'push', 'run_attempt': 1, 'runner_environment': 'self-hosted',
         'runner_os': 'macOS', 'runner_arch': 'ARM64', 'group_policy': 'observe_authenticated_job',
-        'developer_dir': '/Applications/Xcode_27.app/Contents/Developer',
+        'developer_dir': '/Applications/Xcode.app/Contents/Developer',
         'xcode': 'Xcode 27.0\nBuild version 27A266a', 'sdk_version': '27.0', 'registrations': {}}
     for index, (role, label) in enumerate([
         ('original-editor-framework', 'debug'),
@@ -880,6 +880,8 @@ class DedicatedRunnerAdmissionTests(unittest.TestCase):
         for key, replacement in [('repository_id', 999), ('run_attempt', True), ('run_attempt', 2),
                 ('head_branch', 'other'), ('workflow_path', '.github/workflows/other.yml'),
                 ('runner_environment', 'github-hosted'), ('xcode', 'OTHER'),
+                ('developer_dir', '/Applications/Xcode_27.app/Contents/Developer'),
+                ('developer_dir', '/Applications/Xcode-alias.app/Contents/Developer'),
                 ('group_policy', 'guess_missing_as_null'), ('unexpected', 'field')]:
             with self.subTest(key=key):
                 reference = copy.deepcopy(self.descriptor)

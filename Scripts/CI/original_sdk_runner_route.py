@@ -70,7 +70,7 @@ def validate_runner_descriptor(reference, *, repository_id, source_inputs=None):
             and type(value['run_attempt']) is int and value['run_attempt'] == 1
             and value['runner_environment'] == 'self-hosted'
             and value['runner_os'] == 'macOS' and value['runner_arch'] == 'ARM64'
-            and value['developer_dir'] == '/Applications/Xcode_27.app/Contents/Developer'
+            and value['developer_dir'] == '/Applications/Xcode.app/Contents/Developer'
             and value['xcode'] == 'Xcode 27.0\nBuild version 27A266a'
             and value['sdk_version'] == '27.0'
             and value['group_policy'] == 'observe_authenticated_job',
