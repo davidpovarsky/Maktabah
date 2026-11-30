@@ -64,13 +64,18 @@ module MaktabahSystemAuthPods
     Native.owned_directory(data.fetch('root'), output)
     Native.write_owned_file(output.join('package.json'), data.fetch('packageRaw'))
     Native.write_owned_file(output.join('RNGoogleSignin.podspec'), data.fetch('podspec'))
+    # CocoaPods FileAccessor excludes directory symlinks. Materialize the small,
+    # fully pinned source tree, then bind compiler entries back to originals.
     source = data.fetch('package').join('ios')
-    link = output.join('ios')
-    if link.symlink?
-      Native.require!(link.realpath == source, 'Generated auth source link changed owner')
-    else
-      Native.require!(!link.exist?, 'Generated auth source path is not the owned link')
-      File.symlink(source.to_s, link.to_s)
+    previous_link = output.join('ios')
+    if previous_link.symlink?
+      Native.require!(previous_link.realpath == source, 'Generated auth source link changed owner')
+      File.unlink(previous_link)
+    end
+    data.fetch('originalIOSFiles').each_key do |relative|
+      destination = output.join(Native.relative_path(relative))
+      Native.owned_directory(data.fetch('root'), destination.dirname)
+      Native.write_owned_file(destination, Native.bytes(data.fetch('package').join(relative)))
     end
     output.to_s
   end
@@ -156,6 +161,35 @@ module MaktabahSystemAuthPods
     records
   end
 
+  def bind_original_sources!(installer, data)
+    project = installer.pods_project
+    generated = package_path(data.fetch('root'))
+    group = project.main_group.groups.find { |item| item.display_name == 'Maktabah System Native Sources' } ||
+            project.main_group.new_group('Maktabah System Native Sources')
+    roles(installer).values.each do |pod|
+      native_target(installer, pod).source_build_phase.files.each do |build_file|
+        path = build_file.file_ref&.real_path&.expand_path
+        next unless path && path.to_s.start_with?(generated.to_s + '/')
+        relative = path.relative_path_from(generated).to_s
+        expected = data.fetch('originalIOSFiles').fetch(relative)
+        original = data.fetch('package').join(relative)
+        Native.require!(Native.digest(Native.bytes(path)) == expected &&
+                        Native.digest(Native.bytes(original)) == expected,
+                        'Original auth compiler source copy changed')
+        reference = group.files.find { |item| item.path == original.to_s }
+        unless reference
+          reference = project.new(Xcodeproj::Project::Object::PBXFileReference)
+          reference.path = original.to_s
+          reference.source_tree = '<absolute>'
+          reference.last_known_file_type = { '.m' => 'sourcecode.c.objc',
+            '.mm' => 'sourcecode.cpp.objcpp' }.fetch(original.extname)
+          group.children << reference
+        end
+        build_file.file_ref = reference
+      end
+    end
+  end
+
   def receipt(data, records)
     { 'schema' => 'maktabah.native-extension-auth-receipt/1',
       'sourceSHA' => Native.source_sha(data.fetch('root')), 'manifestSHA256' => data.fetch('manifestSHA256'),
@@ -169,6 +203,7 @@ module MaktabahSystemAuthPods
 
   def install!(installer, root)
     data = admission(root)
+    bind_original_sources!(installer, data)
     check_graph!(installer, data, require_overlay: false)
     owners = roles(installer)
     system = native_target(installer, owners.fetch('systemExtension'))
@@ -210,8 +245,13 @@ module MaktabahSystemAuthPods
     output = package_path(data.fetch('root'))
     Native.require!(Native.bytes(output.join('package.json')) == data.fetch('packageRaw') &&
                     Native.bytes(output.join('RNGoogleSignin.podspec')) == data.fetch('podspec') &&
-                    output.join('ios').symlink? && output.join('ios').realpath == data.fetch('package').join('ios'),
+                    output.join('ios').directory? && !output.join('ios').symlink?,
                     'Generated original auth package ownership changed')
+    generated_files = Dir.glob(output.join('ios/**/*').to_s).select { |path| File.file?(path) }.sort.to_h do |path|
+      [Pathname.new(path).relative_path_from(output).to_s, Native.digest(Native.bytes(path))]
+    end
+    Native.require!(generated_files == data.fetch('originalIOSFiles'),
+                    'Generated original auth source/header copies changed')
     Native.require!(Native.bytes(data.fetch('output')) == data.fetch('overlay'),
                     'Generated original auth compiler input changed')
     report = JSON.parse(Native.bytes(data.fetch('root').join(RECEIPT)))

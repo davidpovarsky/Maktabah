@@ -15,7 +15,7 @@ The ordinary application must retain the original interactive implementation. Ex
 
 - The exact original package metadata.
 - A hash-bound original podspec with an `Application` default subspec and a `SystemExtension` marker subspec.
-- A verified link to the original iOS source directory. Original dependency files are never rewritten.
+- Byte-identical copies of the ten small, fully pinned original iOS files. CocoaPods does not traverse directory symlinks when discovering source files. After target generation, all compiler source entries bind back to the physical originals; generated header copies are verified before compilation. Original dependency files are never rewritten.
 
 The application declares `RNGoogleSignin/Application` before the original autolinker. The pinned original autolinker explicitly skips a root dependency already declared by its caller. Each system host retains complete original Pod inheritance and additionally selects the `SystemExtension` marker.
 
