@@ -1,0 +1,65 @@
+{
+  "preflightSHA256": "a35c88b7d403ec11d63d4ee7e44c81842e9220b408a83335b79429f6cccfa771",
+  "started": 1796015824.193984,
+  "freeBefore": 2671325184,
+  "removed": [
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-9c0e8413b/ios-cache",
+      "bytes": 53473280,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-9c0e8413b/ios-write-modules",
+      "bytes": 1060864,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/ios-cache",
+      "bytes": 53473280,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/ios-write-modules",
+      "bytes": 1060864,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/ios-cache",
+      "bytes": 53473280,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/ios-write-modules",
+      "bytes": 1060864,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/Build/Intermediates.noindex",
+      "bytes": 1758797824,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/SDKExplicitPrecompiledModules",
+      "bytes": 351113216,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/ModuleCache.noindex",
+      "bytes": 153485312,
+      "openHandles": 0,
+      "matchingProcesses": 0
+    }
+  ],
+  "skipped": [],
+  "preserved": "All source, archives, native Products, receipts and logs; active R1/R2 build caches untouched",
+  "freeAfter": 5331841024,
+  "finished": 1796015831.8131351
+}

@@ -1,0 +1,49 @@
+{
+  "time": 1796016560.557148,
+  "freeBefore": 4098494464,
+  "source": "/Users/m1/builds/notebook-hebrew-release-20261127/source",
+  "sourceHead": {
+    "code": 0,
+    "out": "a3d5219a9d4a8abae0a9b34376b3913a07dbe886\n",
+    "err": ""
+  },
+  "trackedStatus": {
+    "code": 0,
+    "out": " M Config/notebookkit-resources.sh\n M Notebook.xcodeproj/project.pbxproj\n M Notebook/NotebookApp.swift\n M Notebook/NotebookShortcuts.swift\n M Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift\n M Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift\n",
+    "err": ""
+  },
+  "removed": [
+    {
+      "path": "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/Build/Intermediates.noindex",
+      "bytes": 299876352,
+      "newestMtime": 1796004911.9839969,
+      "matchingProcesses": 0,
+      "openHandles": 0
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/SDKExplicitPrecompiledModules",
+      "bytes": 324145152,
+      "newestMtime": 1795998614.9130228,
+      "matchingProcesses": 0,
+      "openHandles": 0
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/ModuleCache.noindex",
+      "bytes": 210436096,
+      "newestMtime": 1796004899.1983614,
+      "matchingProcesses": 0,
+      "openHandles": 0
+    },
+    {
+      "path": "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/Index.noindex",
+      "bytes": 101892096,
+      "newestMtime": 1796004131.0489764,
+      "matchingProcesses": 0,
+      "openHandles": 0
+    }
+  ],
+  "skipped": [],
+  "preserved": "source, Products, Logs, SDK/provenance, app data and active build caches",
+  "freeAfter": 4938874880,
+  "finished": 1796016573.3962939
+}

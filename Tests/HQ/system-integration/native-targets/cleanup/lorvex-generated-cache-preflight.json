@@ -1,0 +1,35 @@
+{
+  "time": 1796018964.296565,
+  "candidates": [
+    {
+      "path": "/Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Intermediates.noindex",
+      "bytes": 1537888256,
+      "ageSeconds": 2603.3889286518097,
+      "lsofCode": 1,
+      "lsof": "",
+      "lsofErr": ""
+    },
+    {
+      "path": "/Users/m1/builds/lorvex-rich-native-20261129/DerivedData/ModuleCache.noindex",
+      "bytes": 518684672,
+      "ageSeconds": 2621.1429715156555,
+      "lsofCode": 1,
+      "lsof": "",
+      "lsofErr": ""
+    },
+    {
+      "path": "/Users/m1/builds/lorvex-rich-native-20261129/DerivedData/SDKExplicitPrecompiledModules",
+      "bytes": 406552576,
+      "ageSeconds": 36463.32519316673,
+      "lsofCode": 1,
+      "lsof": "",
+      "lsofErr": ""
+    }
+  ],
+  "origin": {
+    "LastAccessedDate": "2026-11-30 05:21:40",
+    "WorkspacePath": "/Users/m1/builds/lorvex-rich-native-20261129/source/apps/apple/dist/xcode-task-workspace/LorvexAppleNative.xcodeproj"
+  },
+  "processes": [],
+  "freeBytes": 1929080832
+}

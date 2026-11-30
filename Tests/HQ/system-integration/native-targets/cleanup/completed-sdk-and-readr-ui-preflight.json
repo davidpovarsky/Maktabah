@@ -1,0 +1,105 @@
+{
+  "time": 1796015643.574378,
+  "freeBytes": 2655985664,
+  "ownCompleted": [
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-9c0e8413b/ios-cache",
+      "size": "52220\t/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-9c0e8413b/ios-cache\n",
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-9c0e8413b/ios-write-modules",
+      "size": "1036\t/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-9c0e8413b/ios-write-modules\n",
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/ios-cache",
+      "size": "52220\t/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/ios-cache\n",
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/ios-write-modules",
+      "size": "1036\t/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/ios-write-modules\n",
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/ios-cache",
+      "size": "52220\t/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/ios-cache\n",
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/ios-write-modules",
+      "size": "1036\t/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/ios-write-modules\n",
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    }
+  ],
+  "otherCandidates": [
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/Build/Intermediates.noindex",
+      "size": "1717576\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/Build/Intermediates.noindex\n",
+      "newestMtime": 1796009019.7375162,
+      "ageSeconds": 6626.978113889694,
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/SDKExplicitPrecompiledModules",
+      "size": "342884\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/SDKExplicitPrecompiledModules\n",
+      "newestMtime": 1796009019.7377446,
+      "ageSeconds": 6627.766508340836,
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/ModuleCache.noindex",
+      "size": "149888\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrUIDerivedData/ModuleCache.noindex\n",
+      "newestMtime": 1796008740.770365,
+      "ageSeconds": 6907.208238124847,
+      "processReferences": [],
+      "handles": {
+        "code": 1,
+        "out": "",
+        "err": ""
+      }
+    }
+  ],
+  "activeBuilds": []
+}

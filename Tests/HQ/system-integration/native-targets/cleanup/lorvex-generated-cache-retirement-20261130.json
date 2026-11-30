@@ -1,0 +1,37 @@
+{
+  "time": 1796019006.720024,
+  "preflight": "lorvex-generated-cache-preflight.json",
+  "source": "/Users/m1/builds/lorvex-rich-native-20261129/source",
+  "sourceHEAD": "9ead7725401e37fc1b276a089578342778d6027e",
+  "sourcePreserved": true,
+  "productsLogsResultsPreserved": true,
+  "freeBefore": 1926500352,
+  "removed": [
+    {
+      "path": "/Users/m1/builds/lorvex-rich-native-20261129/DerivedData/Build/Intermediates.noindex",
+      "bytes": 1537888256,
+      "newestAgeSeconds": 2650.909333705902,
+      "openHandles": 0
+    },
+    {
+      "path": "/Users/m1/builds/lorvex-rich-native-20261129/DerivedData/ModuleCache.noindex",
+      "bytes": 518684672,
+      "newestAgeSeconds": 2670.33376288414,
+      "openHandles": 0
+    },
+    {
+      "path": "/Users/m1/builds/lorvex-rich-native-20261129/DerivedData/SDKExplicitPrecompiledModules",
+      "bytes": 406552576,
+      "newestAgeSeconds": 36512.661008358,
+      "openHandles": 0
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-sdk-launch-20261130/inputs/consumer-app.zip",
+      "bytes": 270290910,
+      "sha256": "66ff27b964d14ff03c95e2f1da269a330536d68f39a133233ef0965a8f15c5ab",
+      "recovery": "Exact verified original wrapper and Windows retained packet; release agent authorized retiring this derived standalone copy."
+    }
+  ],
+  "freeAfter": 4880809984,
+  "removedBytes": 2733416414
+}
