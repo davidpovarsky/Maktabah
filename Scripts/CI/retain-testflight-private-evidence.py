@@ -24,6 +24,7 @@ WORKFLOW = '.github/workflows/ios-testflight.yml'
 JOB = 'build-sign-and-upload'
 PROFILES = {'production', 'miniTest10'}
 OWNER_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-final-20261124', 'xcode-27'}
+SYSTEM_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-system-integration-20261130'}
 PRIVATE_SUFFIXES = {'.mobileprovision', '.provisionprofile', '.keychain', '.keychain-db', '.cer', '.crt', '.csr', '.der', '.p7b', '.p7c'}
 PRIVATE_COMPONENTS = {'credentials', 'signing', 'certificates', 'profiles', 'provisioning profiles',
                       'private_keys', 'keychains', 'keychain', 'chavrusatext-asc-keys'}
@@ -48,6 +49,8 @@ def load_transport(root):
 def identity(root, environment, run, jobs, event):
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()
     inputs = event.get('inputs', {})
+    runner_route = inputs.get('runner_route') or 'standard'
+    require(runner_route in {'standard', 'system-integration'}, 'Unknown TestFlight runner route')
     profile = environment.get('DATA_PROFILE')
     ref = environment.get('GITHUB_REF', '')
     expected_input = inputs.get('expected_sha') or environment.get('GITHUB_SHA')
@@ -77,11 +80,15 @@ def identity(root, environment, run, jobs, event):
     matches = [job for job in jobs if job.get('name') == job_name]
     require(len(matches) == 1, 'Owner-Mac signing job is missing or ambiguous')
     job = matches[0]
+    labels = {label.casefold() for label in job.get('labels', []) if isinstance(label, str)}
+    # Keep the standard owner predicate intact; the isolated route is exact and opt-in.
+    runner_matches_route = (labels == SYSTEM_LABELS if runner_route == 'system-integration'
+                            else OWNER_LABELS.issubset(labels))
     require(type(job.get('id')) is int and job['id'] > 0 and job.get('run_id') == numbers['GITHUB_RUN_ID']
             and job.get('run_attempt') == numbers['GITHUB_RUN_ATTEMPT'] and job.get('head_sha') == head
             and type(job.get('runner_id')) is int and job['runner_id'] > 0
             and environment.get('RUNNER_NAME') and job.get('runner_name') == environment['RUNNER_NAME']
-            and OWNER_LABELS.issubset({label.casefold() for label in job.get('labels', []) if isinstance(label, str)})
+            and runner_matches_route
             and job.get('status') == 'in_progress' and job.get('conclusion') is None,
             'Private TestFlight evidence must come from its actual owner-Mac job')
     build = root / 'build/signed-ios'
@@ -105,6 +112,7 @@ def identity(root, environment, run, jobs, event):
             'run_attempt': numbers['GITHUB_RUN_ATTEMPT'], 'run_number': numbers['GITHUB_RUN_NUMBER'],
             'job': JOB, 'job_id': job['id'], 'job_name': job_name, 'runner_id': job['runner_id'],
             'runner_name': job['runner_name'], 'runner_kind': 'SELF_HOSTED_OWNER_MAC',
+            'runner_route': runner_route,
             'event': 'workflow_dispatch', 'head_branch': run['head_branch'], 'workflow_path': WORKFLOW,
             'workflow_ref': environment['GITHUB_WORKFLOW_REF'], 'data_profile': profile,
             'build_number': observed_number, 'computed_workflow_build_number': computed_number,

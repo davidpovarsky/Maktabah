@@ -11,6 +11,14 @@ on:
         required: true
         type: boolean
         default: true
+      runner_route:
+        description: Runner routing only; original source, SDK, native, signing and release gates remain required
+        required: false
+        type: choice
+        default: standard
+        options:
+          - standard
+          - system-integration
       validation_runner:
         description: Xcode 27 acceptance, or macOS 26 SDK diagnostics (cannot satisfy iPadOS 27 gate)
         required: true
@@ -78,7 +86,7 @@ env:
   RUNTIME27_HANDOFF_TRANSPORT: private-release-assets
 
 concurrency:
-  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}
+  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}${{ inputs.runner_route == 'system-integration' && '-system-integration' || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -109,7 +117,7 @@ jobs:
   runtime27:
     name: ${{ inputs.runtime27_mode == 'toc-transport' && 'Sefaria Apple Foundation transport55 (no Native UI)' || inputs.runtime27_mode == 'release' && 'Release build and prototype' || 'R27 real UI environment and acceptance' }}
     if: ${{ !inputs.books_updates_check_only && (inputs.runtime27_mode == 'probe' || inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release' || inputs.runtime27_mode == 'toc-transport') }}
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || '"xcode-27"') }}
     permissions:
       actions: read
       contents: write
@@ -298,7 +306,7 @@ jobs:
     name: Release native matrix (partial acceptance)
     needs: runtime27
     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || '"xcode-27"') }}
     permissions:
       actions: read
       contents: write
@@ -393,7 +401,7 @@ jobs:
     name: Release production upgrade and final acceptance
     needs: [runtime27, runtime27-release-native]
     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' && needs.runtime27-release-native.result == 'success' }}
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || '"xcode-27"') }}
     permissions:
       actions: read
       contents: write
