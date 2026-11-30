@@ -116,7 +116,7 @@ private enum OriginalTextReadControlTests {
         }
 
         await run("Cancellation before call admission emits no provider request") {
-            let bridge = SefariaJSRPCBridge()
+            let bridge = SefariaJSRPCBridge.shared
             let transport = RecordingTextTransport()
             await bridge.setTransport(transport)
             let latch = CallStartLatch()
@@ -132,7 +132,7 @@ private enum OriginalTextReadControlTests {
         }
 
         await run("Exact cancellation revokes queued admission and preserves the concurrent caller") {
-            let bridge = SefariaJSRPCBridge()
+            let bridge = SefariaJSRPCBridge.shared
             let transport = RecordingTextTransport()
             await bridge.setTransport(transport)
             let first = Task { try await bridge.call(method: "text.load", paramsJson: "{\"case\":\"first\"}") }
@@ -164,7 +164,7 @@ private enum OriginalTextReadControlTests {
         }
 
         await run("Original timeout revokes admission and dispatches exact cancellation") {
-            let bridge = SefariaJSRPCBridge()
+            let bridge = SefariaJSRPCBridge.shared
             let transport = RecordingTextTransport()
             await bridge.setTransport(transport)
             let task = Task { try await bridge.call(method: "text.load", timeoutMs: 200) }
@@ -183,7 +183,7 @@ private enum OriginalTextReadControlTests {
         }
 
         await run("Epoch change revokes original admission and keeps cancellation on the original transport") {
-            let bridge = SefariaJSRPCBridge()
+            let bridge = SefariaJSRPCBridge.shared
             let original = RecordingTextTransport()
             await bridge.setTransport(original)
             let task = Task { try await bridge.call(method: "text.load") }
@@ -199,7 +199,7 @@ private enum OriginalTextReadControlTests {
         }
 
         await run("Admission rejects malformed identities and mismatched backend or epoch") {
-            let bridge = SefariaJSRPCBridge()
+            let bridge = SefariaJSRPCBridge.shared
             let transport = RecordingTextTransport()
             await bridge.setTransport(transport)
             let task = Task { try await bridge.call(method: "text.load") }
@@ -221,7 +221,7 @@ private enum OriginalTextReadControlTests {
         }
 
         await run("Non-text RPC cancellation retains its original wire contract") {
-            let bridge = SefariaJSRPCBridge()
+            let bridge = SefariaJSRPCBridge.shared
             let transport = RecordingTextTransport()
             await bridge.setTransport(transport)
             let task = Task { try await bridge.call(method: "diagnostic.echo") }
@@ -247,7 +247,7 @@ private enum OriginalTextReadControlTests {
             authority.revoke(old)
             try require(authority.contains(newer.identity), "Late old-generation revocation removed new work")
             authority.revoke(newer)
-            try require(!authority.contains(newer), "Finished identity remained active")
+            try require(!authority.contains(newer.identity), "Finished identity remained active")
         }
 
         let passed = results.allSatisfy(\.passed)
