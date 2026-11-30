@@ -116,5 +116,6 @@ post_install do |installer|
       end
     end
   end
+  MaktabahSystemNativeSources.install!(installer, __dir__)
   installer.pods_project.save
 end
