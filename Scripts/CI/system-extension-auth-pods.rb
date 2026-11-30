@@ -75,6 +75,12 @@ module MaktabahSystemAuthPods
     output.to_s
   end
 
+  def native_target(installer, pod)
+    matches = installer.pods_project.native_targets.select { |target| target.name == pod.label }
+    Native.require!(matches.length == 1, 'Missing or ambiguous original auth compiler target')
+    matches.first
+  end
+
   def roles(installer)
     pods = installer.pod_targets.select { |target| target.root_spec.name == NAME }
     Native.require!(pods.length == 2, 'Auth application and extension products were deduplicated')
@@ -83,7 +89,7 @@ module MaktabahSystemAuthPods
                     'Auth compilation ownership is missing or ambiguous')
     application = applications.first
     system = systems.first
-    Native.require!(application.native_target != system.native_target,
+    Native.require!(native_target(installer, application) != native_target(installer, system),
                     'Auth application and extension share a compiler target')
     { 'application' => application, 'systemExtension' => system }
   end
@@ -122,7 +128,7 @@ module MaktabahSystemAuthPods
                       [owners.fetch('systemExtension')], 'System host has the wrong original auth product')
     end
     records = owners.map do |role, pod|
-      native = pod.native_target
+      native = native_target(installer, pod)
       Native.require!(native && native.product_reference, 'Missing original auth native product')
       native.build_configurations.each do |configuration|
         api_only, marker = target_configuration(native, configuration)
@@ -165,7 +171,7 @@ module MaktabahSystemAuthPods
     data = admission(root)
     check_graph!(installer, data, require_overlay: false)
     owners = roles(installer)
-    system = owners.fetch('systemExtension').native_target
+    system = native_target(installer, owners.fetch('systemExtension'))
     output = Pathname.new(data.fetch('output'))
     Native.owned_directory(data.fetch('root').join('Pods'), output.dirname)
     Native.write_owned_file(output, data.fetch('overlay'))
@@ -183,7 +189,7 @@ module MaktabahSystemAuthPods
     end
     original_build_file(system, data).file_ref = reference
     owners.values.each do |pod|
-      target = pod.native_target
+      target = native_target(installer, pod)
       phase = target.shell_script_build_phases.find { |item| item.name == PHASE } ||
               target.new_shell_script_build_phase(PHASE)
       phase.shell_path = '/bin/sh'
@@ -235,7 +241,7 @@ module MaktabahSystemAuthPods
     Native.require!(check_graph!(installer, data, require_overlay: true) == records,
                     'Generated original auth graph changed after admission')
     roles(installer).values.each do |pod|
-      Native.require!(pod.native_target.shell_script_build_phases.count { |phase| phase.name == PHASE } == 1,
+      Native.require!(native_target(installer, pod).shell_script_build_phases.count { |phase| phase.name == PHASE } == 1,
                       'Original auth verification phase is missing or duplicated')
     end
     true
