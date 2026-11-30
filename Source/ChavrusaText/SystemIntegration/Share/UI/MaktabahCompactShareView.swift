@@ -180,7 +180,24 @@ struct MaktabahCompactShareView: View {
         }
         .navigationTitle(MaktabahShareCopy.source)
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $model.sourcePanel) { panel in
+            MaktabahCompactSourceLinksView(model: model, panel: panel)
+        }
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button(MaktabahShareCopy.contents, systemImage: "list.bullet") {
+                        model.sourcePanel = .contents
+                    }
+                    Button(MaktabahShareCopy.related, systemImage: "link") {
+                        model.sourcePanel = .related
+                    }
+                } label: {
+                    Label(MaktabahShareCopy.sourceActions, systemImage: "ellipsis.circle")
+                }
+                .disabled(model.section == nil || model.isReading)
+                .accessibilityIdentifier("system-share-source-actions")
+            }
             ToolbarItem(placement: .confirmationAction) {
                 Button(MaktabahShareCopy.copySource) {
                     if let text = model.returnedText { finish(text) }

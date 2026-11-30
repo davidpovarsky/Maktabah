@@ -31,4 +31,10 @@ enum MaktabahShareCopy {
     static var mode: String { text("share.mode", "אופן החיפוש") }
     static var sourceUnavailable: String { text("share.sourceUnavailable", "המקור אינו זמין כעת.") }
     static var cancelled: String { text("share.cancelled", "הפעולה בוטלה") }
+    static var contents: String { text("share.contents", "Contents") }
+    static var related: String { text("share.related", "Related Sources") }
+    static var sourceActions: String { text("share.sourceActions", "Source Actions") }
+    static var noContents: String { text("share.noContents", "No contents are available for this book.") }
+    static var noRelated: String { text("share.noRelated", "No related sources were found for this passage.") }
+    static var boundedSources: String { text("share.boundedSources", "Showing the first 100 entries.") }
 }
