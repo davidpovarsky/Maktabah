@@ -176,13 +176,17 @@ def main():
         result["stages"]["originalCore"] = build
         if build["exitCode"] != 0:
             raise ValueError("Original portable Action Core did not compile")
-        module_paths = list(scratch.glob("*/debug/Modules/OtzariaActionCore.swiftmodule"))
-        if len(module_paths) != 1:
-            raise ValueError("Expected one actual original Core module")
-        module_dir = module_paths[0].parent
-        objects = sorted((module_dir.parent / "OtzariaActionCore.build").glob("*.o"))
-        if not objects:
-            raise ValueError("Missing original Core linker objects")
+        # Swift 6.4's original SwiftPM build reports its actual product location;
+        # do not assume the older native-build-system intermediate directory.
+        module_dir = Path(subprocess.check_output(["xcrun", "swift", "build", "--package-path", str(package),
+            "--scratch-path", str(scratch), "--configuration", "debug", "--show-bin-path"], text=True).strip()).resolve()
+        module_dir.relative_to(scratch.resolve())
+        module = module_dir / "OtzariaActionCore.swiftmodule"
+        objects = [module_dir / "OtzariaActionCore.o"]
+        if not module.is_dir() or not all(p.is_file() for p in objects):
+            raise ValueError("Missing original SwiftPM-reported Core module or linker product")
+        result["originalCoreProducts"] = [{"path": str(p), "bytes": p.stat().st_size, "sha256": sha(p.read_bytes())}
+            for p in [*objects, *sorted(module.iterdir())] if p.is_file()]
         executable = output / "OriginalRecordIdentityChecks"
         command = ["xcrun", "swiftc", "-swift-version", "6", "-strict-concurrency=complete", "-parse-as-library",
                    "-target", "arm64-apple-macos15.0", "-module-cache-path", str(output / "module-cache"),
