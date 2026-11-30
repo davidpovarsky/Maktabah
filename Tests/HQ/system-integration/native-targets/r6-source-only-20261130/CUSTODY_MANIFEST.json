@@ -1,0 +1,84 @@
+{
+  "allocationLeaseReturnedTo": "/root/apple_surface_research",
+  "compilerExecutions": 0,
+  "dependencyPreparation": false,
+  "files": [
+    {
+      "bytes": 4077,
+      "path": "PLAN.json",
+      "sha256": "fef035933ab827be9c00032f0beb57e7d5caf46ac1cf1553c0a06fb401e4861d"
+    },
+    {
+      "bytes": 18867,
+      "path": "stage_source.ee02f7f2.py",
+      "sha256": "ee02f7f2c8bc5a4cef823e0fc4f7368f2ff22381c1edd517ada816252d8a1a85"
+    },
+    {
+      "bytes": 20877,
+      "path": "stage_source.517910ed.py",
+      "sha256": "517910ed77e17d2126303c39c7cdb88a57217e13409adae6a799b2b94368f336"
+    },
+    {
+      "bytes": 21190,
+      "path": "stage_source.py",
+      "sha256": "619774187b65ac2ea21713fe5c8b5a27d7c3d56fe892d4a626e008aa2322289f"
+    },
+    {
+      "bytes": 11798,
+      "path": "REVIEW_FIXES.patch",
+      "sha256": "e109dec53e08b9858fe41b97b2e626082c7f57572853b37e9bbe630f8c9e0330"
+    },
+    {
+      "bytes": 1922,
+      "path": "BOUNDED_CLEANUP.patch",
+      "sha256": "2d2902598eefedb365234722b60d622b0fdc88953409c3046d513ac8ab3f21de"
+    },
+    {
+      "bytes": 1630,
+      "path": "PIPE_CONTROLS.json",
+      "sha256": "414054de37234e7d6af50dcff73349f0ec88e48d57581f8c530307dc7d6ecd97"
+    },
+    {
+      "bytes": 347,
+      "path": "PIPE_CONTROLS.log",
+      "sha256": "6203fbd4077c80d2d1b72796e36a78abb0558fdef0dad2bd06ffda3d1b92d675"
+    },
+    {
+      "bytes": 19176,
+      "path": "launch_source_windows.py",
+      "sha256": "9785b4ad5dc7017a7c3f6f2cc3c8af3fbc2f10084b96b7be044578953077f909"
+    },
+    {
+      "bytes": 714,
+      "path": "LAUNCH.json",
+      "sha256": "d717bfe076371483dc0061e4612aeaf700134885bde26e93daf8a76604bea5c2"
+    },
+    {
+      "bytes": 3924,
+      "path": "ACTUAL_TERMINAL.json",
+      "sha256": "f150d4d8447e07252284679cac3eddf547737fde723b6eef7cd5222144e4b617"
+    },
+    {
+      "bytes": 2005,
+      "path": "ACTUAL_MAC_RESULT.json",
+      "sha256": "5c12ad27600c3dad2849334655f4e4e42a50ed811e53bcb118b446067d19e56b"
+    },
+    {
+      "bytes": 3070,
+      "path": "ACTUAL_WINDOWS_RESULT.json",
+      "sha256": "4c8ba3f88cbea997324d8a4a32c4feb079620d6428d4c9314d97cec1bcb0fbfa"
+    },
+    {
+      "bytes": 116278,
+      "path": "SELECTED_SOURCE.json.gz",
+      "sha256": "a989a6ad686645dbc280235957c13262c2f3c80819e3ef33d0b2217d4d3be53e"
+    }
+  ],
+  "job": "job_d2049a12b801",
+  "nativeAcceptance": false,
+  "remoteReceiptsReconstructedOnlyAfterFullSHA256Match": true,
+  "schema": "otzaria.r6-source-only-custody/1",
+  "sdkAcceptance": false,
+  "sourceSHA": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "status": "EXACT_CLEAN_SOURCE_ONLY_STAGE_READY"
+}
