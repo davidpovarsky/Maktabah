@@ -176,10 +176,20 @@ module MaktabahSystemNativeSources
     candidates.first
   end
 
+  # CocoaPods 1.17 stabilizes only target UUIDs but Xcodeproj resets the
+  # allocation bookkeeping. Its fast sequential allocator can then reuse IDs
+  # when post-install additions exhaust the remaining pool. Use the original
+  # Xcodeproj collision-aware allocator for this generated project instance.
+  def prepare_project_allocator!(project)
+    allocator = Xcodeproj::Project.instance_method(:generate_available_uuid_list)
+    project.define_singleton_method(:generate_available_uuid_list, allocator)
+  end
+
   def install!(installer, root)
     data = admission(root, resolved_identities(installer))
     root = data.fetch('root')
     project = installer.pods_project
+    prepare_project_allocator!(project)
     records = data.fetch('entries')
     bindings = records.map do |entry|
       target = project.native_targets.find { |item| item.name == entry.fetch('target') }
