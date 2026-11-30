@@ -1,0 +1,67 @@
+{
+  "D1": {
+    "copySemantics": "Original cp -c -p -R requested a native clone; cp may internally fall back, block sharing is not independently proven; full charged output remained within the cap.",
+    "earlierPreWorkerRefusalRetained": true,
+    "macEvidenceDirectory": "d1-attempt1",
+    "macResultSHA256": "dc1d18c5a439ecc4ff48c3d194d2791ad0b0a068909e706f753700c16c94ccee",
+    "status": "D1_EXACT_NPM_COPY_READY",
+    "windowsInvocation": "d1-attempt2"
+  },
+  "D2": {
+    "consumedSourceFiles": 4543,
+    "firstFailure": "Retained root context caused an exact lock/spec mismatch. Original owned React context was then prepared; all resolved versions stayed pinned.",
+    "fullSourceAndPackageGate": "PENDING_D5_UNCHANGED_ORIGINAL_VERIFIER",
+    "macResultSHA256": "55fbe576d38957e0a5f32d67f3fe6295ffaae92ecb61bd8b9dd2f6ea448af2c7",
+    "previousOriginalInstallerCalls": 2,
+    "previousOriginalInstallerExitCodes": [
+      0,
+      0
+    ],
+    "secondFailure": "The additive observer expected direct aggregate paths; actual extension aggregate provider paths were nested. Original two-target observer was unchanged.",
+    "sourceNpmSeedsAndDonorsUnchanged": true,
+    "status": "D2_ORIGINAL_PODS_VERIFICATION_READY",
+    "verificationOnlyInstallerCalls": 0,
+    "verifiedProviderTargets": 6,
+    "verifiedSeedDirectories": 35,
+    "workerAndProcessGroupSettled": true
+  },
+  "D3": {
+    "firstPartialDownloadRetained": true,
+    "macCopyExecuted": false,
+    "originalArtifact": 14596463166,
+    "producerAttempt": 1,
+    "producerJob": 136041463727,
+    "producerJobConclusion": "success",
+    "producerRun": 44661774024,
+    "producerRunConclusion": "failure",
+    "producerSource": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "regularMembers": 5,
+    "status": "ORIGINAL_ZIP_TO_RETAINED_FIVE_MEMBERS_VERIFIED",
+    "tar": {
+      "bytes": 201330176,
+      "crc32": 2988817285,
+      "name": "OtzariaSearchEngine.xcframework.tar",
+      "sha256": "1bae22fcf311d7bd0671cc84e8b85d55fba86bd67b8de8a8972e41237b528079"
+    },
+    "zip": {
+      "bytes": 201330360,
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-raw-artifact-14596463166-20261130-attempt2\\14596463166.zip",
+      "sha256": "efc73de90d74fdd380ffecfa334fe9dcece38519832b89cf3fb2a5741dcc25ad"
+    }
+  },
+  "D4Metro": "UNEXECUTED",
+  "D5FullOriginalSourceAndPackageGate": "UNEXECUTED",
+  "compilerExecutions": 0,
+  "focusedControls": {
+    "firstHarnessResult": "Windows lacks os.O_NOFOLLOW; failed before any group. Retained unchanged.",
+    "productionSourceUnchangedAfterFixtureIOCorrection": true,
+    "scope": "Actual retained provider/script bytes with synthetic project graph on Windows. No POSIX no-follow or native SDK execution credit.",
+    "windowsGroupsPassed": 4
+  },
+  "nativeAcceptance": false,
+  "runtimeAcceptance": false,
+  "schema": "otzaria.r6-dependency-preparation-stages/1",
+  "sdkAcceptance": false,
+  "sourceSHA": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "testFlightAcceptance": false
+}
