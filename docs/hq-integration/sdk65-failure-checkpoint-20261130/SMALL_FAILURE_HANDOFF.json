@@ -1,0 +1,1121 @@
+{
+  "schema": "otzaria.sdk-failure-small-receipt-review/1",
+  "scope": "Authenticated read-only terminal JSON and exact source review; no native execution or archive readback.",
+  "observation_times": {
+    "release_and_branch": "2026-11-30T03:56:00.713775+00:00",
+    "small_asset_readback": "2026-11-30T03:56:31.051048+00:00",
+    "source_followup": "2026-11-30T03:57:08.129337+00:00"
+  },
+  "source_sha": "65bc46aa427e2b82852205678425ee80911728ec",
+  "repository": "davidpovarsky/anytype-swift",
+  "run_id": 46344236369,
+  "run_attempt": 1,
+  "debug_job_id": 141602713511,
+  "release": {
+    "id": 462283820,
+    "tag_name": "otzaria-hosted-abi-inputs-20261129-70cc7fe2",
+    "target_commitish": "52a62b04817d279ed560396fa5f57a1662372ace",
+    "draft": true,
+    "prerelease": true,
+    "created_at": "2026-11-29T11:03:49Z",
+    "published_at": null,
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/462283820"
+  },
+  "current_shared_sdk_branch": {
+    "ref": "refs/heads/codex/otzaria-wave1-sdk-shared-deps-20261129",
+    "object": {
+      "sha": "65bc46aa427e2b82852205678425ee80911728ec",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/65bc46aa427e2b82852205678425ee80911728ec"
+    }
+  },
+  "result": {
+    "status": "FAIL",
+    "phase": "ACTUAL_EXTERNAL_RESOURCE_RUNTIME",
+    "error_type": "TimeoutExpired",
+    "error": "Command '['xcrun', 'simctl', 'launch', '--stdout=/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/application.stdout.log', '--stderr=/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/application.stderr.log', '--terminate-running-process', 'B49C996A-7124-44D7-8BBF-77E86F34DF98', 'org.otzaria.acceptance.original-editor', '--original-editor-nonce', 'B5AE0959-9B34-4399-B2B4-F7789C575496', '-AppleLanguages', '(en)', '-AppleLocale', 'en_US']' timed out after 30 seconds",
+    "original_framework_build": "PASS",
+    "external_consumer_build": "PASS",
+    "verified_runtime_observations_count": 0,
+    "original_app_runtime": "NOT_RUN",
+    "native_editor_ui_tests": 0,
+    "source_after_error": "Command '['git', '-C', '/Users/runner/work/anytype-swift/anytype-swift/candidate/build/reviewed-sdk-base', 'ls-tree', '-r', '-z', 'HEAD:Anytype/Sources']' timed out after 60 seconds",
+    "terminal_controller_status": "FAIL",
+    "terminal_controller_phase": "ORIGINAL_FULL_FRAMEWORK_AND_EXTERNAL_CONSUMER",
+    "full_sdk_accepted": false,
+    "release_device_accepted": false,
+    "editor_ui_accepted": false,
+    "qualification_asset_present": false,
+    "qualification_input_present": false,
+    "explanation": "The observed original failure is a 30-second English external-consumer launch timeout before any verified English/Hebrew observation. The secondary source-after Git timeout is recorded separately. No deeper app, dyld, simulator, memory, storage or provider cause is inferred."
+  },
+  "small_assets": [
+    {
+      "asset": {
+        "id": 810978138,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-FINAL.json",
+        "size": 8180,
+        "digest": "sha256:a4f41cfe54908c49584f85c147b050de948cce2014313d8967b72c83807c43c5",
+        "state": "uploaded",
+        "created_at": "2026-11-30T03:41:13Z",
+        "updated_at": "2026-11-30T03:41:14Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/810978138"
+      },
+      "local_path": "C:\\Users\\DAVID\\Code\\otzaria-wave1-sdk-shared-deps-20261129\\build\\wave2-failed-sdk65-small-review\\810978138-original-sdk-debug-46344236369-65bc46aa427e-FINAL.json",
+      "readback_sha256": "a4f41cfe54908c49584f85c147b050de948cce2014313d8967b72c83807c43c5",
+      "bytes": 8180,
+      "top_keys": [
+        "configuration",
+        "device_export_preflight",
+        "distribution_packet_assets",
+        "editor_ui_accepted",
+        "error",
+        "error_type",
+        "finished_unix",
+        "full_sdk_accepted",
+        "native_tests_replayed",
+        "phase",
+        "platform",
+        "private_packet_asset",
+        "private_retention_asset",
+        "python_device_export_preflight",
+        "release_device_accepted",
+        "run_attempt",
+        "run_id",
+        "schema",
+        "source_sha",
+        "started_unix",
+        "status",
+        "terminal_assets"
+      ]
+    },
+    {
+      "asset": {
+        "id": 810978037,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-PACKET.json",
+        "size": 6995,
+        "digest": "sha256:1dcf283d715b5cb9c9dc24d46f3f70a98881e5bd07eee918a9c421d43feb7ec1",
+        "state": "uploaded",
+        "created_at": "2026-11-30T03:41:12Z",
+        "updated_at": "2026-11-30T03:41:12Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/810978037"
+      },
+      "local_path": "C:\\Users\\DAVID\\Code\\otzaria-wave1-sdk-shared-deps-20261129\\build\\wave2-failed-sdk65-small-review\\810978037-original-sdk-debug-46344236369-65bc46aa427e-PACKET.json",
+      "readback_sha256": "1dcf283d715b5cb9c9dc24d46f3f70a98881e5bd07eee918a9c421d43feb7ec1",
+      "bytes": 6995,
+      "top_keys": [
+        "archive_format",
+        "archive_root",
+        "artifact_kind",
+        "configuration",
+        "draft",
+        "editor_ui_accepted",
+        "full_sdk_accepted",
+        "head_branch",
+        "inputs",
+        "job",
+        "job_name",
+        "native_run_id",
+        "native_source_sha",
+        "platform",
+        "producer_kind",
+        "raw_output_retention",
+        "release_device_accepted",
+        "release_id",
+        "repository",
+        "run_attempt",
+        "run_id",
+        "schema",
+        "scope",
+        "source_sha",
+        "source_tree",
+        "status",
+        "workflow_path"
+      ]
+    },
+    {
+      "asset": {
+        "id": 810977867,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-RETENTION.json",
+        "size": 747,
+        "digest": "sha256:3a36886b14e921827787288d118ab0fa8110c894d02e8f516bcd07e8201304cf",
+        "state": "uploaded",
+        "created_at": "2026-11-30T03:41:10Z",
+        "updated_at": "2026-11-30T03:41:10Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/810977867"
+      },
+      "local_path": "C:\\Users\\DAVID\\Code\\otzaria-wave1-sdk-shared-deps-20261129\\build\\wave2-failed-sdk65-small-review\\810977867-original-sdk-debug-46344236369-65bc46aa427e-RETENTION.json",
+      "readback_sha256": "3a36886b14e921827787288d118ab0fa8110c894d02e8f516bcd07e8201304cf",
+      "bytes": 747,
+      "top_keys": [
+        "acceptance_inferred",
+        "compressed_bytes",
+        "draft",
+        "file_count",
+        "index_sha256",
+        "parts",
+        "release_id",
+        "run_id",
+        "schema",
+        "scope",
+        "source_sha",
+        "uncompressed_bytes"
+      ]
+    },
+    {
+      "asset": {
+        "id": 810965159,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-terminal-controller-RESULT.json",
+        "size": 5403,
+        "digest": "sha256:1377441033203c95d7bd77ba6c43dd60b33bf73e7a27ecacbce169ea98eb3ad5",
+        "state": "uploaded",
+        "created_at": "2026-11-30T03:37:37Z",
+        "updated_at": "2026-11-30T03:37:37Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/810965159"
+      },
+      "local_path": "C:\\Users\\DAVID\\Code\\otzaria-wave1-sdk-shared-deps-20261129\\build\\wave2-failed-sdk65-small-review\\810965159-original-sdk-debug-46344236369-65bc46aa427e-terminal-controller-RESULT.json",
+      "readback_sha256": "1377441033203c95d7bd77ba6c43dd60b33bf73e7a27ecacbce169ea98eb3ad5",
+      "bytes": 5403,
+      "top_keys": [
+        "configuration",
+        "device_export_preflight",
+        "editor_ui_accepted",
+        "error",
+        "error_type",
+        "finished_unix",
+        "full_sdk_accepted",
+        "native_tests_replayed",
+        "phase",
+        "platform",
+        "python_device_export_preflight",
+        "release_device_accepted",
+        "run_attempt",
+        "run_id",
+        "schema",
+        "source_sha",
+        "started_unix",
+        "status"
+      ]
+    },
+    {
+      "asset": {
+        "id": 810965252,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-terminal-execution.json",
+        "size": 716536,
+        "digest": "sha256:9a39de03248aab72dc68a7abe57ee33d58840fc208fd1ffc59e5e9ed897fdad5",
+        "state": "uploaded",
+        "created_at": "2026-11-30T03:37:39Z",
+        "updated_at": "2026-11-30T03:37:39Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/810965252"
+      },
+      "local_path": "C:\\Users\\DAVID\\Code\\otzaria-wave1-sdk-shared-deps-20261129\\build\\wave2-failed-sdk65-small-review\\810965252-original-sdk-debug-46344236369-65bc46aa427e-terminal-execution.json",
+      "readback_sha256": "9a39de03248aab72dc68a7abe57ee33d58840fc208fd1ffc59e5e9ed897fdad5",
+      "bytes": 716536,
+      "top_keys": [
+        "actual_consumer_install_names",
+        "actual_framework_install_name",
+        "actual_public_surface",
+        "actual_source_closure",
+        "compiled_consumer_api_probe_sha256",
+        "dependencies",
+        "editable_mount",
+        "error",
+        "error_type",
+        "execution_identity",
+        "external_consumer_build",
+        "finished_at",
+        "heart",
+        "native_editor_ui_tests",
+        "original_app_runtime",
+        "original_clang_declarations",
+        "original_framework_build",
+        "phase",
+        "preflight",
+        "public_host_api",
+        "retained_signed_consumer",
+        "run_attempt",
+        "run_id",
+        "schema",
+        "sdk",
+        "source_after_error",
+        "source_sha",
+        "started_at",
+        "status",
+        "strict_dependency_resolution",
+        "swift",
+        "verified_runtime_observations"
+      ]
+    }
+  ],
+  "small_asset_readback_local_path": "C:\\Users\\DAVID\\Code\\otzaria-wave1-sdk-shared-deps-20261129\\build\\wave2-failed-sdk65-small-review\\SMALL_ASSET_READBACK.json",
+  "small_asset_readback_sha256": "93625d8edf2a9b845240cad56e569cc5fe455eb37d56a3650f9a0737b5d6e872",
+  "actual_total_asset_bytes_downloaded": 737861,
+  "packet": {
+    "status": "FAIL",
+    "source_sha": "65bc46aa427e2b82852205678425ee80911728ec",
+    "source_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+    "run_id": 46344236369,
+    "run_attempt": 1,
+    "job_name": "original-editor-framework",
+    "job_id": 141602713511,
+    "job_metadata_scope": "Admission-time snapshot, not terminal job status",
+    "inputs": {
+      "framework_archive": {
+        "digest": "sha256:cf8a73cc2a75365fcec134a2dbd69528690526e37eca44d49474c9a16a1c5d7c",
+        "id": 810970534,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-framework.zip",
+        "size": 492413055,
+        "state": "uploaded"
+      },
+      "framework_distribution": {
+        "digest": "sha256:b018f1f295e7a9a923dd86fd3bfb1ac52a84a52ba0c43b7be5b2e1794e86848a",
+        "id": 810971563,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-framework_distribution.json",
+        "size": 1595863,
+        "state": "uploaded"
+      },
+      "hanlin_source": {
+        "digest": "sha256:1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+        "id": 810971786,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-hanlin_source.json",
+        "size": 843237,
+        "state": "uploaded"
+      },
+      "original_source": {
+        "digest": "sha256:47f8b1aab6be96cb1d2d4beffe9e76c60733764f268b7dfe5284cbf57420ece3",
+        "id": 810971675,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-original_source.json",
+        "size": 16036,
+        "state": "uploaded"
+      },
+      "public_host_contract": {
+        "digest": "sha256:e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+        "id": 810971991,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-public_host_contract.json",
+        "size": 36363,
+        "state": "uploaded"
+      },
+      "source_before": {
+        "digest": "sha256:1e3d3a1704caeab1c8e80c7863d3985520e5efa8f1ff2b170db6da7d060c1498",
+        "id": 810971923,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e-source_before.json",
+        "size": 408319,
+        "state": "uploaded"
+      }
+    },
+    "raw_output_retention": {
+      "digest": "sha256:3a36886b14e921827787288d118ab0fa8110c894d02e8f516bcd07e8201304cf",
+      "id": 810977867,
+      "name": "original-sdk-debug-46344236369-65bc46aa427e-RETENTION.json",
+      "size": 747,
+      "state": "uploaded"
+    }
+  },
+  "raw_evidence_locator": {
+    "acceptance_inferred": false,
+    "compressed_bytes": 920630251,
+    "draft": true,
+    "file_count": 8699,
+    "index_sha256": "152923ea15de6055d8535da5d6afaef32fd8ce9575e1863a306b5920a4223538",
+    "parts": [
+      {
+        "digest": "sha256:0afc587335a889ac404addfdc336a1fa1dc8f46c589a90f7236daee43937fbfe",
+        "id": 810976277,
+        "name": "original-sdk-debug-46344236369-65bc46aa427e.tar.gz.part0001",
+        "size": 920630251,
+        "state": "uploaded"
+      }
+    ],
+    "release_id": 462283820,
+    "run_id": "46344236369",
+    "schema": "otzaria.private-original-sdk-transport/1",
+    "scope": "ACTUAL_ORIGINAL_DEBUG_SDK_OUTPUTS_WITH_SEPARATE_QUALIFICATION",
+    "source_sha": "65bc46aa427e2b82852205678425ee80911728ec",
+    "uncompressed_bytes": 2251423408,
+    "index_member": "FILE_INDEX.json",
+    "index_location": "Final archive member, after all artifact files, per exact source lines164-170.",
+    "archive_downloaded": false,
+    "index_downloaded": false,
+    "complete_raw_readback_verified": false,
+    "requested_owner_existing_files": [
+      "build/hosted-sdk-evidence/consumer-en-launch.command.json",
+      "build/hosted-sdk-evidence/consumer-en-launch.stdout.log",
+      "build/hosted-sdk-evidence/consumer-en-launch.stderr.log",
+      "build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/",
+      "build/hosted-sdk-evidence/consumer-en-failure-capture.command.json",
+      "build/hosted-sdk-evidence/consumer-en-failure-capture-error.json"
+    ],
+    "file_locator_scope": "Source-derived expected locators. Presence/content in the raw archive has not been read; request the existing owner extraction first.",
+    "individual_causal_assets_in_authenticated_release_listing": [],
+    "next_step": "Owner supplies existing extracted bounded launch/capture files or separately approves exact raw readback; no raw retrieval or retry undertaken by this lane."
+  },
+  "retained_consumer": {
+    "status": "SIGNED_CONSUMER_RETAINED_WITHOUT_RUNTIME_QUALIFICATION",
+    "runtime_qualified": false,
+    "restore_as_original_sdk_allowed": false,
+    "signature_command": {
+      "argv": [
+        "codesign",
+        "--verify",
+        "--strict",
+        "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-work/consumer-derived/Build/Products/Debug-iphonesimulator/OriginalEditorConsumer.app"
+      ],
+      "effective_returncode": 0,
+      "label": "external-consumer-signature",
+      "original_command_receipt": "/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-evidence/external-consumer-signature.command.json",
+      "original_command_sha256": "0f9f09a8fb058d8a151e4b9f5394286d7f61b7e744dc4ef53664dda74c51256a",
+      "returncode": 0,
+      "scope": "Exact successful original command receipt; no additional process-group drain claim.",
+      "status": "TERMINAL",
+      "timed_out": false
+    },
+    "archive_name": "consumer-app.zip",
+    "archive_bytes": 270290910,
+    "archive_sha256": "66ff27b964d14ff03c95e2f1da269a330536d68f39a133233ef0965a8f15c5ab"
+  },
+  "source_bindings": {
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 26189,
+      "sha256": "c3326a9771b787f6d349ab21b10a1538cb8107b580f0b9e5d11cc0b453a0d7b4",
+      "functions": [
+        {
+          "name": "run",
+          "line": 29,
+          "end": 72
+        },
+        {
+          "name": "verify_adapters",
+          "line": 75,
+          "end": 94
+        },
+        {
+          "name": "admit",
+          "line": 97,
+          "end": 135
+        },
+        {
+          "name": "prepare_native",
+          "line": 138,
+          "end": 195
+        },
+        {
+          "name": "prepare_hanlin",
+          "line": 198,
+          "end": 208
+        },
+        {
+          "name": "retained_files",
+          "line": 211,
+          "end": 212
+        },
+        {
+          "name": "retain_distribution_packet",
+          "line": 215,
+          "end": 242
+        },
+        {
+          "name": "main",
+          "line": 245,
+          "end": 386
+        }
+      ],
+      "constants": [],
+      "relevant_lines": [
+        {
+          "line": 16,
+          "text": "from hosted_private_transport import (REPOSITORY, api, archive_current, asset_present,"
+        },
+        {
+          "line": 99,
+          "text": "            and os.environ.get('GITHUB_REPOSITORY') == REPOSITORY"
+        },
+        {
+          "line": 101,
+          "text": "            and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH"
+        },
+        {
+          "line": 109,
+          "text": "    value = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'])"
+        },
+        {
+          "line": 113,
+          "text": "    jobs = api('repos/' + REPOSITORY + '/actions/runs/' + os.environ['GITHUB_RUN_ID'] + '/jobs')['jobs']"
+        },
+        {
+          "line": 144,
+          "text": "            and manifest['reviewed_status'] == 'PASS_NATIVE_ABI_COMPLETE_PRIVATE_RETENTION'"
+        },
+        {
+          "line": 147,
+          "text": "    actual = api('repos/' + REPOSITORY + '/actions/runs/' + NATIVE_RUN)"
+        },
+        {
+          "line": 149,
+          "text": "            and actual['head_branch'] == 'codex/otzaria-wave1-hosted-abi-retention-20261129'"
+        },
+        {
+          "line": 159,
+          "text": "    run(['git', '-C', str(native), 'fetch', '--depth=3', 'https://github.com/' + REPOSITORY + '.git', NATIVE_SOURCE],"
+        },
+        {
+          "line": 165,
+          "text": "    final = download(manifest['final'], native_control / 'PINNED_FINAL.json')"
+        },
+        {
+          "line": 166,
+          "text": "    retention_file = download(manifest['retention'], native_control / 'PINNED_RETENTION.json')"
+        },
+        {
+          "line": 168,
+          "text": "    retention = json.loads(retention_file.read_bytes())"
+        },
+        {
+          "line": 170,
+          "text": "            and terminal['private_retention_asset'] == manifest['retention']"
+        },
+        {
+          "line": 171,
+          "text": "            and retention['parts'] == manifest['parts'] and retention['index_sha256'] == manifest['index_sha256'],"
+        },
+        {
+          "line": 172,
+          "text": "            'Pinned private native final/retention/parts binding differs')"
+        },
+        {
+          "line": 173,
+          "text": "    restored = restore_native(retention, native, root, control)"
+        },
+        {
+          "line": 215,
+          "text": "def retain_distribution_packet(root, control, evidence, work, prefix, result):"
+        },
+        {
+          "line": 259,
+          "text": "        run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/test_private_transport.py'),"
+        },
+        {
+          "line": 260,
+          "text": "             '--evidence', str(control / 'PRIVATE_TRANSPORT_GUARD_FIXTURES.json')],"
+        },
+        {
+          "line": 332,
+          "text": "        packet_assets, packet_errors = retain_distribution_packet(root, control, evidence, work, prefix, result)"
+        },
+        {
+          "line": 333,
+          "text": "        result['distribution_packet_assets'] = packet_assets"
+        },
+        {
+          "line": 334,
+          "text": "        if packet_errors:"
+        },
+        {
+          "line": 335,
+          "text": "            result.update(status='FAIL_PACKET_RETENTION', full_sdk_accepted=False, packet_retention_errors=packet_errors)"
+        },
+        {
+          "line": 344,
+          "text": "            write(control / 'RETENTION.json', transport)"
+        },
+        {
+          "line": 345,
+          "text": "            result['private_retention_asset'] = upload(control / 'RETENTION.json', prefix + '-RETENTION.json')"
+        },
+        {
+          "line": 347,
+          "text": "            result.update(status='FAIL_PRIVATE_RETENTION', retention_error=str(error), full_sdk_accepted=False)"
+        },
+        {
+          "line": 351,
+          "text": "            require(result['status'] != 'PASS_ORIGINAL_DEBUG_SDK' or set(packet_assets) == required,"
+        },
+        {
+          "line": 352,
+          "text": "                    'A qualified SDK packet lacks an original admission input')"
+        },
+        {
+          "line": 353,
+          "text": "            packet = {'schema': 'otzaria.private-qualified-original-sdk/1', 'status': result['status'],"
+        },
+        {
+          "line": 356,
+          "text": "                'repository': REPOSITORY, 'source_sha': os.environ['GITHUB_SHA'],"
+        },
+        {
+          "line": 362,
+          "text": "                'release_id': private_release()['id'], 'draft': True,"
+        },
+        {
+          "line": 363,
+          "text": "                'archive_format': 'zip', 'archive_root': '.', 'inputs': packet_assets,"
+        },
+        {
+          "line": 364,
+          "text": "                'raw_output_retention': result.get('private_retention_asset'),"
+        },
+        {
+          "line": 368,
+          "text": "            write(control / 'PACKET.json', packet)"
+        },
+        {
+          "line": 369,
+          "text": "            result['private_packet_asset'] = upload(control / 'PACKET.json', prefix + '-PACKET.json')"
+        },
+        {
+          "line": 371,
+          "text": "            result.update(status='FAIL_PACKET_MANIFEST', packet_error=str(error), full_sdk_accepted=False)"
+        },
+        {
+          "line": 372,
+          "text": "        write(control / 'FINAL.json', result)"
+        },
+        {
+          "line": 374,
+          "text": "            upload(control / 'FINAL.json', prefix + '-FINAL.json')"
+        },
+        {
+          "line": 380,
+          "text": "            packet_asset = result['private_packet_asset']"
+        },
+        {
+          "line": 383,
+          "text": "                output.write('packet_asset_id=' + str(packet_asset['id']) + '\\n')"
+        },
+        {
+          "line": 384,
+          "text": "                output.write('packet_sha256=' + packet_asset['digest'].removeprefix('sha256:') + '\\n')"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/hosted_private_transport.py": {
+      "bytes": 14337,
+      "sha256": "a9ca608e0dd6d8a7b09bd731d11096996286dd13c14cbc72724c1e528341421d",
+      "functions": [
+        {
+          "name": "require",
+          "line": 18,
+          "end": 20
+        },
+        {
+          "name": "sha",
+          "line": 23,
+          "end": 25
+        },
+        {
+          "name": "write",
+          "line": 28,
+          "end": 30
+        },
+        {
+          "name": "api",
+          "line": 33,
+          "end": 36
+        },
+        {
+          "name": "private_release",
+          "line": 39,
+          "end": 43
+        },
+        {
+          "name": "asset_present",
+          "line": 46,
+          "end": 52
+        },
+        {
+          "name": "download",
+          "line": 55,
+          "end": 64
+        },
+        {
+          "name": "upload_error_metadata",
+          "line": 67,
+          "end": 91
+        },
+        {
+          "name": "upload",
+          "line": 94,
+          "end": 111
+        },
+        {
+          "name": "Parts",
+          "line": 114,
+          "end": 148
+        },
+        {
+          "name": "archive_current",
+          "line": 151,
+          "end": 176
+        },
+        {
+          "name": "InputParts",
+          "line": 179,
+          "end": 218
+        },
+        {
+          "name": "restore_native",
+          "line": 221,
+          "end": 284
+        }
+      ],
+      "constants": [
+        "REPOSITORY = 'davidpovarsky/anytype-swift'",
+        "RELEASE = 462283820",
+        "TAG = 'otzaria-hosted-abi-inputs-20261129-70cc7fe2'"
+      ],
+      "relevant_lines": [
+        {
+          "line": 12,
+          "text": "REPOSITORY = 'davidpovarsky/anytype-swift'"
+        },
+        {
+          "line": 40,
+          "text": "    value = api('repos/' + REPOSITORY + '/releases/' + str(RELEASE))"
+        },
+        {
+          "line": 60,
+          "text": "        result = subprocess.run(['gh', 'api', 'repos/' + REPOSITORY + '/releases/assets/' + str(expected['id']),"
+        },
+        {
+          "line": 101,
+          "text": "        'https://uploads.github.com/repos/' + REPOSITORY + '/releases/' + str(RELEASE) + '/assets?name=' + name,"
+        },
+        {
+          "line": 156,
+          "text": "                'Only actual noncredential regular artifacts may enter private retention')"
+        },
+        {
+          "line": 168,
+          "text": "                    'An actual artifact changed before private retention')"
+        },
+        {
+          "line": 174,
+          "text": "        'release_id': RELEASE, 'draft': True, 'parts': parts.parts, 'compressed_bytes': parts.position,"
+        },
+        {
+          "line": 197,
+          "text": "                self.process = subprocess.Popen(['gh', 'api', 'repos/' + REPOSITORY + '/releases/assets/' + str(item['id']),"
+        },
+        {
+          "line": 221,
+          "text": "def restore_native(retention, native_root, sdk_root, evidence):"
+        },
+        {
+          "line": 222,
+          "text": "    require(retention['scope'] == 'ACTUAL_ORIGINAL_NATIVE_COMPLETE_CLOSURE'"
+        },
+        {
+          "line": 223,
+          "text": "            and retention['qualification_status'] == 'PASS', 'Only the complete qualified native closure may be restored')"
+        },
+        {
+          "line": 224,
+          "text": "    stream = InputParts(retention['parts'])"
+        },
+        {
+          "line": 238,
+          "text": "                require(hashlib.sha256(raw).hexdigest() == retention['index_sha256'], 'Native transport index digest differs')"
+        },
+        {
+          "line": 256,
+          "text": "                require(local, 'A pinned installed toolchain file is absent; it cannot be synthesized from retention')"
+        },
+        {
+          "line": 277,
+          "text": "            and index['producer_source_sha'] == retention['source_sha']"
+        },
+        {
+          "line": 279,
+          "text": "            and len(observed) == retention['file_count']"
+        },
+        {
+          "line": 280,
+          "text": "            and sum(row['bytes'] for row in observed.values()) == retention['uncompressed_bytes'],"
+        },
+        {
+          "line": 283,
+          "text": "            'bytes': retention['uncompressed_bytes'], 'parts': stream.completed,"
+        }
+      ]
+    },
+    ".github/workflows/otzaria-current-original-sdk.yml": {
+      "bytes": 5973,
+      "sha256": "f7d6b2d17903190562384d14b0621ae6217e653d915c5300c3fc5b4aeab560c1"
+    }
+  },
+  "source_launch_and_retention_excerpts": {
+    "Tools/OriginalEditor/hosted_private_transport.py": [
+      {
+        "line": 151,
+        "text": "def archive_current(directory, files, prefix, scope):"
+      },
+      {
+        "line": 152,
+        "text": "    rows = []"
+      },
+      {
+        "line": 153,
+        "text": "    for path in sorted(set(Path(p) for p in files)):"
+      },
+      {
+        "line": 154,
+        "text": "        require(path.is_absolute() and path.resolve() == path and path.is_file() and not path.is_symlink()"
+      },
+      {
+        "line": 155,
+        "text": "                and '.git' not in path.parts and '.ssh' not in path.parts,"
+      },
+      {
+        "line": 156,
+        "text": "                'Only actual noncredential regular artifacts may enter private retention')"
+      },
+      {
+        "line": 157,
+        "text": "        rows.append({'original_path': str(path), 'member': 'files/' + str(path).lstrip('/'),"
+      },
+      {
+        "line": 158,
+        "text": "                     'bytes': path.stat().st_size, 'sha256': sha(path)})"
+      },
+      {
+        "line": 159,
+        "text": "    index = directory / (prefix + '-INDEX.json')"
+      },
+      {
+        "line": 160,
+        "text": "    write(index, {'schema': 'otzaria.private-original-sdk-file-closure/1', 'scope': scope,"
+      },
+      {
+        "line": 161,
+        "text": "                  'source_sha': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'],"
+      },
+      {
+        "line": 162,
+        "text": "                  'files': rows, 'acceptance_inferred': False})"
+      },
+      {
+        "line": 163,
+        "text": "    parts = Parts(directory, prefix)"
+      },
+      {
+        "line": 164,
+        "text": "    with tarfile.open(fileobj=parts, mode='w|gz', compresslevel=3) as archive:"
+      },
+      {
+        "line": 165,
+        "text": "        for row in rows:"
+      },
+      {
+        "line": 166,
+        "text": "            path = Path(row['original_path'])"
+      },
+      {
+        "line": 167,
+        "text": "            require(path.stat().st_size == row['bytes'] and sha(path) == row['sha256'],"
+      },
+      {
+        "line": 168,
+        "text": "                    'An actual artifact changed before private retention')"
+      },
+      {
+        "line": 169,
+        "text": "            archive.add(path, arcname=row['member'], recursive=False)"
+      },
+      {
+        "line": 170,
+        "text": "        archive.add(index, arcname='FILE_INDEX.json', recursive=False)"
+      },
+      {
+        "line": 171,
+        "text": "    parts.finish_part()"
+      },
+      {
+        "line": 172,
+        "text": "    return {'schema': 'otzaria.private-original-sdk-transport/1', 'scope': scope,"
+      },
+      {
+        "line": 173,
+        "text": "        'source_sha': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'],"
+      },
+      {
+        "line": 174,
+        "text": "        'release_id': RELEASE, 'draft': True, 'parts': parts.parts, 'compressed_bytes': parts.position,"
+      },
+      {
+        "line": 175,
+        "text": "        'index_sha256': sha(index), 'file_count': len(rows),"
+      },
+      {
+        "line": 176,
+        "text": "        'uncompressed_bytes': sum(x['bytes'] for x in rows), 'acceptance_inferred': False}"
+      }
+    ],
+    "Tools/OriginalEditor/run_hosted_framework_acceptance.py": {
+      "bytes": 50294,
+      "sha256": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
+      "lines": [
+        {
+          "line": 30,
+          "text": "from hosted_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,"
+        },
+        {
+          "line": 31,
+          "text": "                                              prepare_native_simulator_export)"
+        },
+        {
+          "line": 32,
+          "text": "from anycrypto_simulator_signing import (NAME as ANYCRYPTO_NAME, EXECUTABLE as ANYCRYPTO_EXECUTABLE,"
+        },
+        {
+          "line": 33,
+          "text": "                                        diagnose_generated_package_exports, prepare_anycrypto_simulator_export)"
+        },
+        {
+          "line": 34,
+          "text": "from hosted_package_simulator_signing import (PROFILES as OBSERVED_PACKAGE_PROFILES,"
+        },
+        {
+          "line": 35,
+          "text": "                                               prepare_observed_package_simulator_export)"
+        },
+        {
+          "line": 36,
+          "text": "from pbx_source import require"
+        },
+        {
+          "line": 37,
+          "text": "from framework_install_names import verify_framework_install_name, verify_consumer_install_name"
+        },
+        {
+          "line": 38,
+          "text": "from consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular"
+        },
+        {
+          "line": 39,
+          "text": "from hosted_framework_consumer_retention import retain_built_consumer"
+        },
+        {
+          "line": 40,
+          "text": "from local_execution import current_identity"
+        },
+        {
+          "line": 41,
+          "text": ""
+        },
+        {
+          "line": 42,
+          "text": ""
+        },
+        {
+          "line": 43,
+          "text": "def write(path, value):"
+        },
+        {
+          "line": 44,
+          "text": "    Path(path).parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 45,
+          "text": "    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True) + '\\n')"
+        },
+        {
+          "line": 46,
+          "text": ""
+        },
+        {
+          "line": 47,
+          "text": ""
+        },
+        {
+          "line": 48,
+          "text": "def timestamp():"
+        },
+        {
+          "line": 49,
+          "text": "    return datetime.now(timezone.utc).isoformat()"
+        },
+        {
+          "line": 50,
+          "text": ""
+        },
+        {
+          "line": 51,
+          "text": ""
+        },
+        {
+          "line": 621,
+          "text": "    launch_stdout = command(['xcrun', 'simctl', 'help', 'launch'], root, evidence, 'actual-simctl-launch-help', 15)"
+        },
+        {
+          "line": 622,
+          "text": "    launch_stderr, _ = read_regular(evidence / 'actual-simctl-launch-help.stderr.log', 65536)"
+        },
+        {
+          "line": 623,
+          "text": "    launch_help = combine_launch_help(launch_stdout, launch_stderr.decode(errors='replace'))"
+        },
+        {
+          "line": 624,
+          "text": "    for language in ['en', 'he']:"
+        },
+        {
+          "line": 625,
+          "text": "        nonce = str(uuid.uuid4()).upper()"
+        },
+        {
+          "line": 626,
+          "text": "        name = 'consumer-' + language"
+        },
+        {
+          "line": 627,
+          "text": "        output = data / 'Documents' / ('original-editor-' + nonce + '.json')"
+        },
+        {
+          "line": 628,
+          "text": "        require(not output.exists(), 'Stale consumer result')"
+        },
+        {
+          "line": 629,
+          "text": "        original_launch = ['xcrun', 'simctl', 'launch', '--terminate-running-process', udid, bundle_id,"
+        },
+        {
+          "line": 630,
+          "text": "                           '--original-editor-nonce', nonce, '-AppleLanguages', '(' + language + ')',"
+        },
+        {
+          "line": 631,
+          "text": "                           '-AppleLocale', 'he_IL' if language == 'he' else 'en_US']"
+        },
+        {
+          "line": 632,
+          "text": "        launch, capture_request = prepare_launch_capture(evidence, preflight, installed, original_launch, language, launch_help)"
+        },
+        {
+          "line": 633,
+          "text": "        try:"
+        },
+        {
+          "line": 634,
+          "text": "            command(launch, root, evidence, name + '-launch', 30)"
+        },
+        {
+          "line": 635,
+          "text": "            deadline = time.monotonic() + 20"
+        },
+        {
+          "line": 636,
+          "text": "            while not output.exists() and time.monotonic() < deadline:"
+        },
+        {
+          "line": 637,
+          "text": "                time.sleep(0.1)"
+        },
+        {
+          "line": 638,
+          "text": "            require(output.is_file() and not output.is_symlink() and 0 < output.stat().st_size <= 65_536,"
+        },
+        {
+          "line": 639,
+          "text": "                    'No bounded actual external consumer result: ' + language)"
+        },
+        {
+          "line": 640,
+          "text": "            raw = output.read_bytes()"
+        },
+        {
+          "line": 641,
+          "text": "            (evidence / (name + '-observation.json')).write_bytes(raw)"
+        },
+        {
+          "line": 642,
+          "text": "            value = verify_observation(json.loads(raw), nonce, language, installed, oracle)"
+        },
+        {
+          "line": 643,
+          "text": "            require(not derived.exists(), 'Producer fallback was recreated before runtime')"
+        },
+        {
+          "line": 644,
+          "text": "            receipt['verified_runtime_observations'].append(value)"
+        },
+        {
+          "line": 645,
+          "text": "            write(evidence / 'execution.json', receipt)"
+        },
+        {
+          "line": 646,
+          "text": "        except BaseException:"
+        },
+        {
+          "line": 647,
+          "text": "            try:"
+        },
+        {
+          "line": 648,
+          "text": "                command([sys.executable, str(root / 'Tools/OriginalEditor/consumer_failure_capture.py'),"
+        },
+        {
+          "line": 649,
+          "text": "                         '--capture-failure', str(capture_request)], root, evidence, name + '-failure-capture', 15)"
+        },
+        {
+          "line": 650,
+          "text": "            except BaseException as diagnostic_error:"
+        },
+        {
+          "line": 651,
+          "text": "                try:"
+        },
+        {
+          "line": 652,
+          "text": "                    write(evidence / (name + '-failure-capture-error.json'),"
+        },
+        {
+          "line": 653,
+          "text": "                          {'error_type': type(diagnostic_error).__name__, 'error': str(diagnostic_error),"
+        },
+        {
+          "line": 654,
+          "text": "                           'primary_launch_or_observation_error_preserved': True})"
+        },
+        {
+          "line": 655,
+          "text": "                except BaseException:"
+        },
+        {
+          "line": 656,
+          "text": "                    # Unavailable diagnostic storage cannot replace the primary failure."
+        },
+        {
+          "line": 657,
+          "text": "                    pass"
+        },
+        {
+          "line": 658,
+          "text": "            raise"
+        },
+        {
+          "line": 659,
+          "text": "        command(['xcrun', 'simctl', 'terminate', udid, bundle_id], root, evidence, name + '-terminate', 30)"
+        },
+        {
+          "line": 660,
+          "text": "    require(len(receipt['verified_runtime_observations']) == 2, 'Incomplete actual resource-language execution')"
+        },
+        {
+          "line": 661,
+          "text": "    require(source_observation(root) == before, 'Tracked source closure changed during actual framework execution')"
+        }
+      ]
+    }
+  },
+  "exclusions": {
+    "workflow_log_refetched": false,
+    "observer_artifact_downloaded": false,
+    "framework_zip_downloaded": false,
+    "raw_archive_read": false,
+    "code_changed": false,
+    "tests_or_native_commands": 0,
+    "workflow_dispatches": 0,
+    "mirroring_or_qualification": false
+  }
+}
