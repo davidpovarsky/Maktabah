@@ -1,0 +1,147 @@
+{
+  "actual_control_evidence": [
+    {
+      "actual_original_receipts_byte_equal": true,
+      "attempt": "attempt1",
+      "each_raw_case_matched": true,
+      "failures": 0,
+      "raw_log_sha256": "e9076f947d555ff483967e1419de2c7ba671674eada8c8d9c7c3394d74ca99be",
+      "receipt_sha256": "3ab490435c145a3879cb91181ecdd33330557a0e9a9e20ceec3ff8705799963d",
+      "tests": 24
+    },
+    {
+      "actual_original_receipts_byte_equal": true,
+      "attempt": "attempt2-drain-followup",
+      "each_raw_case_matched": true,
+      "failures": 0,
+      "raw_log_sha256": "d7c65f99aabea616c0e853380bcaa17dc3edcf936dd652505efb2a3e7af354c5",
+      "receipt_sha256": "6fb028f69400ec06af3e18e8d2493c589389e920f593c3b43c28acbbdc4be391",
+      "tests": 5
+    },
+    {
+      "actual_original_receipts_byte_equal": true,
+      "attempt": "review-red",
+      "each_raw_case_matched": true,
+      "failures": 4,
+      "raw_log_sha256": "f302da85aabc153af01e54744fbe36bfdd0cf8c9befb6500b9333d1babd59b75",
+      "receipt_sha256": "0565d59e5cafe2c5aaea079e9a3e667b729a788d696fb00fb489025ffb13ebe6",
+      "tests": 4
+    },
+    {
+      "actual_original_receipts_byte_equal": true,
+      "attempt": "review-green",
+      "each_raw_case_matched": true,
+      "failures": 0,
+      "raw_log_sha256": "82d3cd3f5ffe106d99e5c4ac0976cdd350f8307d74b5707f1e45d58e408d54d5",
+      "receipt_sha256": "6f0554f01bc5113d65d7b9e697893cd7a8ff97d24b8ecceb6f0275a8b4da14a2",
+      "tests": 31
+    },
+    {
+      "actual_original_receipts_byte_equal": true,
+      "attempt": "metadata-followup",
+      "each_raw_case_matched": true,
+      "failures": 0,
+      "raw_log_sha256": "85edb41511f98ebcc5cd9e24c34a7214b5dd9fb456fec398eb8f801d57a88000",
+      "receipt_sha256": "cf44b1dae34963e071920b49913a50d2342c7a0d23fcea78262c8d484db50338",
+      "tests": 7
+    }
+  ],
+  "added_files": 42,
+  "adopted_source": "cb7064cc42138c2dbf2a10726d27eeb918f13ee2",
+  "at_utc": "2026-11-30T05:08:46.647403+00:00",
+  "before": "f626d2431aaff244b07f46a12ed5390006e5ee75",
+  "control_lineage": "Historical24 and5 and RED4 remain source-bound. Corrected31 and final affected7 are distinct actual runs; not relabelled as a final32-case run.",
+  "donor": "5c7966b881f0543e4c2dcc804563dbcf8798eb08",
+  "donor_parent": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "eight_canonical_core_blobs_verified": true,
+  "full_v40_ui_acceptance": false,
+  "independent_review_sha256": "e7082ecd7160d22404773e2e05d6418c39ed079322b7e7e21aa06fcd21f476c4",
+  "native_executed": false,
+  "original_and_dependent_sources_preserved": {
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 70942,
+      "sha256": "7b9bdd32b37ec78bf269f43d919bef58702a0af3c73d3618f948203e5ab206b4"
+    },
+    "Scripts/CI/library-v40-focused-native.py": {
+      "bytes": 25687,
+      "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+    },
+    "Scripts/CI/library_v40_hosted_source.py": {
+      "bytes": 7200,
+      "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+    },
+    "Scripts/CI/prepare-reader-full-v40-profile.py": {
+      "bytes": 14132,
+      "sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.py": {
+      "bytes": 84518,
+      "sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 8410,
+      "sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.py": {
+      "bytes": 33328,
+      "sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/runtime27_interruption.py": {
+      "bytes": 7650,
+      "sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c"
+    },
+    "Scripts/CI/study-ui-settings-receipts.py": {
+      "bytes": 42922,
+      "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef"
+    },
+    "Scripts/CI/verify-owner-release-approval.py": {
+      "bytes": 9969,
+      "sha256": "ab0da734ad6328da65da410e4d09d4e2911e423c82d7808df452fe8dae90aaaa"
+    },
+    "Scripts/run-otzaria-native-bootstrap-acceptance.sh": {
+      "bytes": 7614,
+      "sha256": "62d88c5c8c6ad1e2e05a290bb2d6c398db677b3389cd28edf38766ad66ae8f10"
+    }
+  },
+  "private_retention_root_selection": [
+    "build/artifacts",
+    "build/hq-stage2",
+    "build/original-editor-hosted-metadata"
+  ],
+  "private_retention_workspace": "2GiB allowance; unchanged original transport holds at most one512MiB part, authenticated byte readback before deleting only that temp part; originals untouched.",
+  "product_trees_preserved": {
+    "Maktabah-iOSNativeTests": "2e8b47fb335ed5b9d2b64f7e54514b4390b07f05",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "release_acceptance": false,
+  "remaining_prerequisites": [
+    "Genuine three-variant SDK qualification and private mirror",
+    "Final product bindings and exact committed93-input profile",
+    "Actual current-source owner approval through original verifier",
+    "Manual-only workflow registration",
+    "Reviewed positive build workspace declaration derived from actual qualified assets/evidence",
+    "Actual authenticated hosted job and fresh per-phase time/space gates"
+  ],
+  "required_profile_extension_count": 29,
+  "required_profile_extension_sha256": "50cb6ae296ceb4f0078f7a0883d52974027a590dba491317f4c933fef7221fd7",
+  "review_method": "Root read complete final controller, retainer, workflow and controls, independent review, handoff, all actual receipt/log bytes and original streaming transfer primitives. Independently verified donor scope, original Oracle receipts, retained source preimages, source hashes,8 canonical Core bytes/Git blobs, original drivers, current dependent repairs and6 product trees. No test/native/network replay.",
+  "schema": "otzaria.same-job-full-v40-root-review/1",
+  "sdk_qualification": false,
+  "source_pins": {
+    ".github/workflows/otzaria-current-full-v40-native.yml": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62",
+    "Scripts/CI/current_full_v40_hosted.py": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a",
+    "Scripts/CI/retain-current-full-v40-evidence.py": "4cdd1404c69f1429fc51918de97f39e828caec968ecc52547088f36710a86987",
+    "Scripts/CI/test_current_full_v40_hosted.py": "ecb6c4cdd6d328c4931f31caaadd4691089b826d300fe21ea0437267b4e3f3a3"
+  },
+  "status": "SOURCE_INTEGRATION_AND_MANUAL_REGISTRATION_READY_NO_NATIVE_ACCEPTANCE",
+  "testflight_upload": false,
+  "workflow_dispatched": false
+}
