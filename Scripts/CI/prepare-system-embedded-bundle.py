@@ -121,6 +121,11 @@ def source_snapshot(root, source_sha):
         # Native Firebase configuration is provisioned separately and is never
         # a JavaScript module. All other untracked upstream source is rejected.
         allowed = {b"GoogleService-Info.plist", b"ios/GoogleService-Info.plist"} if repository == upstream else set()
+        # Git's node_modules/ ignore rule does not match a directory symlink.
+        # Its exact lock and installed package identities are admitted below.
+        if repository == upstream and (upstream / "node_modules").is_symlink():
+            require((upstream / "node_modules").is_dir(), "Dependency symlink target is unavailable")
+            allowed.add(b"node_modules")
         unexpected = [p.decode() for p in unknown.split(b"\0") if p and p not in allowed]
         require(not unexpected, "Untracked source could change Metro resolution: " + repr(unexpected[:12]))
     return {"application": downstream, "upstream": originals}
