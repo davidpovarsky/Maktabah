@@ -1,0 +1,443 @@
+{
+  "schema": "otzaria.testflight-version-and-delivery-prerequisite-review/1",
+  "status": "READ_ONLY_REVIEW_COMPLETE_WITH_EXPLICIT_DELIVERY_SCOPE",
+  "reviewed_source": "0e8a4996ffdd6c249c5a5332470a28263b88b867",
+  "reviewer": "/root/wave1_engines",
+  "workflow": {
+    "path": ".github/workflows/ios-testflight.yml",
+    "bytes": 63848,
+    "sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc"
+  },
+  "source_helpers": [
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "Scripts/CI/app-store-connect-provisioning.py",
+      "bytes": 8932,
+      "sha256": "506a10aba5061089419b9bd76976490b132e056804c46369a0dd93fc8473953b"
+    },
+    {
+      "path": "Scripts/CI/verify-ios-signing-entitlements.py",
+      "bytes": 5572,
+      "sha256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a"
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "bytes": 20570,
+      "sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1"
+    }
+  ],
+  "processing_helper": {
+    "path": "Scripts/CI/wait-for-testflight-build.py",
+    "bytes": 6542,
+    "sha256": "471af69fd3fbed792e7c4b30781bac01bd471f24c2f7b7a12c501aab961fefe2",
+    "independent_review": {
+      "path": "/workspace/scratch/be6ce13610e6/wave2-testflight-wait-review-20261130/SOURCE_REVIEW.json",
+      "bytes": 4008,
+      "sha256": "0f63a9dd45c1fba01b026eaae1cbe7ddf54c6194be60235517aa661a0d229e56"
+    }
+  },
+  "version_selection": {
+    "marketing_version": "1.0.0",
+    "formula": "GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT",
+    "selection_workflow_lines": [
+      573,
+      578
+    ],
+    "archive_override": {
+      "workflow_line": 968,
+      "build_setting": "CURRENT_PROJECT_VERSION=$BUILD_NUMBER"
+    },
+    "export_auto_renumbering": {
+      "workflow_lines": [
+        1086,
+        1087
+      ],
+      "manageAppVersionAndBuildNumber": false
+    },
+    "exported_ipa_local_identity_checks": {
+      "workflow_lines": [
+        1136,
+        1140
+      ],
+      "fields": [
+        "CFBundleIdentifier equals APP_BUNDLE_ID",
+        "CFBundleShortVersionString equals1.0.0",
+        "CFBundleVersion equals BUILD_NUMBER",
+        "OtzariaDefaultDataProfile equals DATA_PROFILE"
+      ]
+    },
+    "exact_export_artifact_hash": {
+      "workflow_lines": [
+        1113,
+        1116
+      ],
+      "sha256_sidecar": true
+    },
+    "current_workflow_counter": {
+      "observed_at": "2026-11-30T03:18:49.301239+00:00",
+      "workflow": {
+        "id": 352515147,
+        "name": "Build Signed ChavrusaText iOS IPA and Upload to TestFlight",
+        "path": ".github/workflows/ios-testflight.yml",
+        "state": "active",
+        "created_at": "2026-09-07T21:22:39.000+03:00",
+        "updated_at": "2026-09-07T21:22:39.000+03:00"
+      },
+      "total_count": 112,
+      "runs": [
+        {
+          "id": 42736585184,
+          "run_number": 112,
+          "run_attempt": 1,
+          "event": "workflow_dispatch",
+          "head_branch": "experiment/ipad-ui-9401-native-sidebar-toc-fix",
+          "head_sha": "8420392303f3a31535c11020282d3e11dbc4dd26",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-10T01:33:12Z",
+          "updated_at": "2026-11-10T02:42:30Z",
+          "html_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/42736585184"
+        },
+        {
+          "id": 42734945451,
+          "run_number": 111,
+          "run_attempt": 1,
+          "event": "workflow_dispatch",
+          "head_branch": "experiment/ipad-ui-9401-native-sidebar-toc-fix",
+          "head_sha": "a3f26317bf49102d7eb7c630b15101ddb8054ac6",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-10T01:19:20Z",
+          "updated_at": "2026-11-10T01:29:50Z",
+          "html_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/42734945451"
+        },
+        {
+          "id": 42711662307,
+          "run_number": 110,
+          "run_attempt": 1,
+          "event": "workflow_dispatch",
+          "head_branch": "experiment/ipad-ui-exact-9401-restore",
+          "head_sha": "0d2ac9c46fe33d5a650fcf9ee7e66b2aa8bd2a73",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-09T22:24:56Z",
+          "updated_at": "2026-11-09T23:37:03Z",
+          "html_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/42711662307"
+        },
+        {
+          "id": 42684781940,
+          "run_number": 109,
+          "run_attempt": 1,
+          "event": "workflow_dispatch",
+          "head_branch": "experiment/ipad-ui-10601-strict-repair",
+          "head_sha": "905439c9b41144ab34e7071e067ec09bc474d4f3",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-09T19:35:20Z",
+          "updated_at": "2026-11-09T20:36:28Z",
+          "html_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/42684781940"
+        },
+        {
+          "id": 42682926929,
+          "run_number": 108,
+          "run_attempt": 1,
+          "event": "workflow_dispatch",
+          "head_branch": "experiment/ipad-ui-10601-strict-repair",
+          "head_sha": "e1e4064bc6ae7c320ae5b83bee5fb0e0c8a36265",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-11-09T19:23:49Z",
+          "updated_at": "2026-11-09T19:30:28Z",
+          "html_url": "https://github.com/davidpovarsky/Maktabah/actions/runs/42682926929"
+        }
+      ],
+      "apple_requests": 0,
+      "run_watchers": 0
+    },
+    "conditional_next_new_run": {
+      "condition": "A new first-attempt run of the same observed registered workflow with run_number113",
+      "run_number": 113,
+      "run_attempt": 1,
+      "computed_bundle_version": "11301",
+      "greater_than_last_observed_apple_11201": true,
+      "dispatch_or_number_reservation_performed": false
+    },
+    "guarantee_scope": "The observed workflow counter and original formula support11301 for run113/attempt1. Source contains no ASC maximum-build comparison, collision lookup or cross-uploader reservation. The runtime must retain the actual new run number/attempt; this review does not reserve11301 or guarantee that another uploader cannot use it.",
+    "retention_binding": {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "lines": [
+        65,
+        100
+      ],
+      "same_formula_required": true,
+      "manually_overridden_number_not_accepted_by_existing_retainer": true
+    }
+  },
+  "original_delivery_flow": [
+    {
+      "step": "Existing exact owner and full UI acceptance",
+      "workflow_lines": [
+        75,
+        125
+      ],
+      "behavior": "Existing owner approval and exact-source UI release gates precede signing."
+    },
+    {
+      "step": "Archive and export",
+      "workflow_lines": [
+        960,
+        1116
+      ],
+      "behavior": "Original archive uses computed CURRENT_PROJECT_VERSION, verifies original signed app/profile/SDK after archive, and exports app-store-connect IPA with automatic version management disabled."
+    },
+    {
+      "step": "Validate local exported IPA",
+      "workflow_lines": [
+        1126,
+        1209
+      ],
+      "behavior": "Exact app/version/build/data profile, distribution code signature, profile/team/application identifier, required services/groups and embedded resources are checked."
+    },
+    {
+      "step": "Apple validation and upload",
+      "workflow_lines": [
+        1220,
+        1245
+      ],
+      "behavior": "When upload_to_testflight=true, invoke altool validate-app and upload-app on the same IPA_PATH; ordinary step failure prevents downstream success."
+    },
+    {
+      "step": "Apple processing",
+      "workflow_lines": [
+        1256,
+        1276
+      ],
+      "behavior": "Invoke original waiter for exact requested bundle, marketing version1.0.0 and computed build number;5400-second timeout and30-second polling interval; write logs/testflight-processing.json and job summary."
+    },
+    {
+      "step": "Private evidence retention",
+      "workflow_lines": [
+        1317,
+        1322
+      ],
+      "behavior": "Retain actual IPA/hash/dSYM/log/source/run evidence in the original private route, including failures. Retainer explicitly grants no inferred TestFlight acceptance."
+    }
+  ],
+  "processing_readback": {
+    "matching": "Waiter filters app by bundle ID and requires one returned app; filters builds by app and requested build number, then explicitly checks included marketing version and IOS.",
+    "success": "processingState VALID returns0 and writes the original processing receipt.",
+    "failures": "FAILED/INVALID or nontransient HTTP return1; deadline returns2 with PROCESSING_TIMEOUT;429/5xx, OSError and RuntimeError are retried.",
+    "concrete_limits": [
+      {
+        "id": "internal-tester-availability-not-checked",
+        "lines": [
+          85,
+          87,
+          135,
+          139
+        ],
+        "finding": "No beta-group, tester or build availability query exists. VALID supports processing completion only. expired is recorded but not required false."
+      },
+      {
+        "id": "local-identity-checks-rely-on-server-filters",
+        "lines": [
+          50,
+          88
+        ],
+        "finding": "Returned app bundleId and build attributes.version are not locally compared to requested values. Receipt echoes the requested identities. First matching row wins; no pagination or ambiguity check."
+      },
+      {
+        "id": "terminal-receipt-not-universal",
+        "lines": [
+          47,
+          111,
+          147,
+          168
+        ],
+        "finding": "Some key/JWT/JSON/schema/write failures can escape without a new terminal JSON. Final delivery assessment must use the actual exit and exact current receipt, with retained errors if absent."
+      }
+    ]
+  },
+  "existing_apple_receipts": {
+    "app_builds": {
+      "path": "/Users/m1/builds/otzaria-release-resume-20261129/asc-current-builds-20261130.json",
+      "bytes": 1621,
+      "sha256": "096fcc518788e365fbdf2855b192bb6006aae8bf627bf1ce4665c6e941ba62a1",
+      "observation": {
+        "observedAtUTC": "2026-11-30T00:46:19.092261+00:00",
+        "appId": "6809559414",
+        "bundleId": "com.davidpovarsky.chavrusatext",
+        "builds": [
+          {
+            "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+            "version": "11201",
+            "uploadedDate": "2026-11-09T18:40:04-08:00",
+            "expired": false,
+            "processingState": "VALID",
+            "appVersion": "1.0.0",
+            "platform": "IOS"
+          },
+          {
+            "id": "3ad95949-abf0-46d4-afa5-62609dd80dea",
+            "version": "11001",
+            "uploadedDate": "2026-11-09T15:34:25-08:00",
+            "expired": false,
+            "processingState": "VALID",
+            "appVersion": "1.0.0",
+            "platform": "IOS"
+          },
+          {
+            "id": "3e2f77e7-b9e5-452b-b268-84a0908b1e2a",
+            "version": "10901",
+            "uploadedDate": "2026-11-09T12:33:24-08:00",
+            "expired": false,
+            "processingState": "VALID",
+            "appVersion": "1.0.0",
+            "platform": "IOS"
+          },
+          {
+            "id": "00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe",
+            "version": "10701",
+            "uploadedDate": "2026-11-09T07:09:49-08:00",
+            "expired": false,
+            "processingState": "VALID",
+            "appVersion": "1.0.0",
+            "platform": "IOS"
+          },
+          {
+            "id": "97bff7e2-0fe6-457a-9db0-bf32794e88c2",
+            "version": "10601",
+            "uploadedDate": "2026-11-09T00:29:49-08:00",
+            "expired": false,
+            "processingState": "VALID",
+            "appVersion": "1.0.0",
+            "platform": "IOS"
+          }
+        ],
+        "betaGroups": [
+          {
+            "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+            "name": "חברותא",
+            "isInternalGroup": true,
+            "hasAccessToAllBuilds": true
+          }
+        ],
+        "writes_to_apple": 0
+      }
+    },
+    "profiles": {
+      "path": "/Users/m1/builds/otzaria-release-resume-20261129/asc-current-profiles-20261130.json",
+      "bytes": 74776,
+      "sha256": "921933aa7200a6a3e513666ec16619e1c1c5827516fe6047f7a48bea7f86cef4",
+      "observed_at": "2026-11-30T00:49:03.286463+00:00",
+      "selected_profiles": [
+        {
+          "aps_environment": "production",
+          "icloud_containers": [
+            "iCloud.com.davidpovarsky.chavrusatext"
+          ],
+          "hasProvisionedDevices": false,
+          "get_task_allow": false,
+          "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+          "hasProvisionsAllDevices": false,
+          "icloud_services": "*",
+          "createdDate": "2026-11-26T00:27:29",
+          "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+          "name": "ChavrusaText App Store Associated Domains 20261126",
+          "certificate_sha1": [
+            "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+          ],
+          "expirationDate": "2027-09-07T07:25:00.000+00:00",
+          "id": "2498S5G3V2",
+          "team": [
+            "NA6HPWARQ2"
+          ],
+          "groups": [
+            "group.com.davidpovarsky.itorah",
+            "group.com.davidpovarsky.chavrusatext",
+            "group.com.itorah.shared"
+          ],
+          "profileState": "ACTIVE"
+        },
+        {
+          "aps_environment": "production",
+          "icloud_containers": [
+            "iCloud.com.davidpovarsky.chavrusatext"
+          ],
+          "hasProvisionedDevices": false,
+          "get_task_allow": false,
+          "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+          "hasProvisionsAllDevices": false,
+          "icloud_services": "*",
+          "createdDate": "2026-11-25T22:37:28",
+          "uuid": "b8a435ad-bff8-4a9d-b43f-e96a0905d690",
+          "name": "iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3",
+          "certificate_sha1": [
+            "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+          ],
+          "expirationDate": "2027-09-07T07:25:00.000+00:00",
+          "id": "8JG5AL443R",
+          "team": [
+            "NA6HPWARQ2"
+          ],
+          "groups": [
+            "group.com.davidpovarsky.itorah",
+            "group.com.davidpovarsky.chavrusatext",
+            "group.com.itorah.shared"
+          ],
+          "profileState": "INVALID"
+        }
+      ]
+    },
+    "committed_checkpoint": {
+      "path": "docs/hq-integration/delivery-checkpoint-20261130/APPLE_STATE.json",
+      "bytes": 7801,
+      "sha256": "ffe6a8ee46cbc59adbb57122acdac12d361b884921a7477e474074aab0150b79"
+    },
+    "current_group_scope": "The retained00:46 observation shows internal group04958ecd-edac-4820-b277-8cc626e1ff64, nameחברותא, hasAccessToAllBuilds=true. This is existing configuration readiness and is not an observation of availability for a future build.",
+    "signing_material_scope": "Existing metadata shows ACTIVE profile2498S5G3V2, UUID4e665d33-3317-4924-85d5-7e786f6bbd07, teamNA6HPWARQ2, expiry2027-09-07, current distribution certificate and all3 required App Groups. INVALID8JG5AL443R remains unsuitable. No actual certificate/keychain/private-key/profile bytes were opened."
+  },
+  "actual_signing_route": {
+    "workflow_lines": [
+      588,
+      612,
+      712,
+      760,
+      770,
+      891
+    ],
+    "behavior": "Workflow uses existing repository credential inputs to create owned temporary key/keychain material, preserves existing user keychain search entries, tries original automatic provisioning and validates the result; if it does not qualify, the original API fallback creates an IOS_APP_STORE profile for the matching distribution certificate and validates the actual signed app.",
+    "fixed_selection_of_observed_profile2498": false,
+    "current_material_presence_not_a_new_archive_receipt": true
+  },
+  "concrete_next_step_for_delivery_owner": [
+    "At actual dispatch retain the real workflow run_number/attempt and resulting number. Current observed counter supports a new build above11201 without changing the formula.",
+    "At actual ready-to-upload time use a fresh bounded ASC identity/build observation if needed to exclude a duplicate from another uploader; no such query was issued by this review.",
+    "After actual successful processing, independently verify the exact new build ID/version/number, nonexpired state and availability to the intended internal group before declaring delivery complete. Existing group all-builds configuration is encouraging but does not replace that readback.",
+    "Preserve original source, owner, UI, SDK, signature, archive and private-retention gates; no change was proposed or applied to those controls here."
+  ],
+  "actions": {
+    "repository_source_edits": 0,
+    "new_apple_requests": 0,
+    "new_apple_writes": 0,
+    "builds": 0,
+    "archives": 0,
+    "signing_operations": 0,
+    "exports": 0,
+    "uploads": 0,
+    "tests": 0,
+    "watchers": 0,
+    "secret_or_private_material_reads": 0
+  },
+  "actual_new_delivery": {
+    "archive_created": false,
+    "ipa_exported": false,
+    "build_uploaded": false,
+    "processing_valid": false,
+    "internal_tester_availability_verified": false
+  }
+}
