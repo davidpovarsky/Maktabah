@@ -387,7 +387,15 @@ def main():
     try:
         if args.stage == "native":
             return native_stage(args, runtime["run_logged"], controller)
-        return production_stage(args, runtime["run_logged"], controller)
+        result = production_stage(args, runtime["run_logged"], controller)
+        if result == 0 and (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+            phase = module("system_phase_private_evidence.py")
+            require(selected_private, "System phases retain their full evidence privately")
+            code = runtime["run_logged"](
+                [sys.executable, "Scripts/CI/system_phase_private_evidence.py", "publish"],
+                "private-system-publication.log", phase["PUBLICATION_SECONDS"], interrupt_controller=controller)
+            require(code == 0, "Private system evidence publication did not complete")
+        return result
     except BaseException as error:
         if isinstance(error, KeyboardInterrupt):
             controller.mark_interrupted(error)

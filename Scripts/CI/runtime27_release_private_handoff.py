@@ -375,6 +375,10 @@ def stage_public_gate(root):
             names.add(path)
     if os.environ.get("GITHUB_EVENT_NAME") == "push":
         names.update("artifacts/runtime27/final-push-production." + phase + ".json" for phase in ("before", "after"))
+    private_phase = None
+    if (root / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+        private_phase = runpy.run_path(str(root / "Scripts/CI/system_phase_private_evidence.py"))
+        names.add(private_phase["PUBLIC_POINTER"])
     destination = root / "build/runtime27-public-gate"
     destination.mkdir(parents=True, exist_ok=False)
     records = {}
@@ -397,8 +401,9 @@ def stage_public_gate(root):
             output.write(raw)
         require(path.read_bytes() == raw, "Original gate evidence changed while staging")
         records[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    private_system_root = private_phase["stage_root"](root, destination) if private_phase else None
     api["verify_artifact_evidence"](destination, source, manifest, original.digest(manifest_path), trees,
-                                    required_inputs=requirements)
+                                    required_inputs=requirements, private_system_evidence_root=private_system_root)
     require(original.capture(root, "git", "rev-parse", "HEAD") == source, "Source moved while staging gate metadata")
     report = {"status": "ORIGINAL_COMPLETE_RELEASE_GATE_METADATA_STAGED", "checkout_sha": source,
               "files": records, "raw_capture_or_product_files": 0, "original_release_gate_sha256":
