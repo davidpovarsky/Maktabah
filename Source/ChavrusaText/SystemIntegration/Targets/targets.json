@@ -23,7 +23,9 @@
     "Source/UI/iOS/MaktabahAppTheme.swift"
   ],
   "appResources": [
-    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
+  ],
+  "retiredAppResources": [
     "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
   ],
   "inheritMembership": [
