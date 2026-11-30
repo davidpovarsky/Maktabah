@@ -257,7 +257,8 @@
         "Source/PrivacyInfo.xcprivacy",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings"
-      ]
+      ],
+      "swiftObjCInteropMode": "objc"
     },
     {
       "name": "MaktabahSpotlightPreview",
@@ -303,7 +304,8 @@
         "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
         "Source/PrivacyInfo.xcprivacy",
         "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings"
-      ]
+      ],
+      "swiftObjCInteropMode": "objc"
     },
     {
       "name": "MaktabahShare",

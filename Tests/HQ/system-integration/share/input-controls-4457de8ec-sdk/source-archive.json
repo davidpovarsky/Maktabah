@@ -1,0 +1,20 @@
+{
+  "sourceSHA": "4457de8ec012d165d3e855f88fa30901d7df958a",
+  "archive": "maktabah-r3-input-4457de8ec-git-blobs.zip",
+  "archiveSHA256": "13099223218ca36fdd2db1f1e8371423d36d71d04c1d8e682c1735d9b0007041",
+  "archiveBytes": 152595,
+  "files": {
+    "Scripts/CI/system-share-input-check.py": "173dfe2f13a965e2db0d1b22aa1eed27008938d4691102452a5b8e279d63eb58",
+    "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift": "8d57a50c4e5a9d2591cf997355e7dffde8ba1eca6e27199f2fc0e498bfc32071",
+    "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c",
+    "Tests/HQ/system-integration/share/ShareInputContractTests.swift": "db62fa03ad241512c98498003e8964e5d7bff1aedf2d167456f46483b7ccf9ac",
+    "Maktabah.xcodeproj/project.pbxproj": "8011cb6e75719c539931623320d06bbf988ad0356ba0a5871ff370462cc79194",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "95cae73dc0607e2a87878d1c92e9211efd328192fcb23ab96f732cda4a6dc173",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": "add846f88be5401ce7a1d4720dde8a848477ceab6dbd7390a8b1ba0911eed43f",
+    "Tests/HQ/system-integration/share/r3-source-assembly.json": "2ae399aef4350a4e20b653f623962d2b23c9ae1bf1c8501aeb5dc3fbac464f32"
+  },
+  "scope": "Original Foundation input contracts, extension SDK loader and project membership only; no app runtime acceptance",
+  "archiveMode": "Exact Git blobs; no checkout EOL conversion",
+  "priorRejectedArchive": "maktabah-r3-input-4457de8ec.zip",
+  "priorRejection": "Windows git archive applied CRLF conversion; every failed file normalized to the expected blob, but that archive is not used for execution"
+}

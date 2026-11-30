@@ -1,0 +1,9 @@
+/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source/Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift:94:30: warning: 'loadItem(forTypeIdentifier:options:completionHandler:)' was deprecated in iOS 27.0: Use loadObjectOfClass:completionHandler: instead. [#DeprecatedDeclaration]
+ 92 |                     // NSDictionary property list through the coercing interface.
+ 93 |                     // It has no Progress; cancellation ignores its late callback.
+ 94 |                     provider.loadItem(forTypeIdentifier: type, options: nil, completionHandler: completion)
+    |                              `- warning: 'loadItem(forTypeIdentifier:options:completionHandler:)' was deprecated in iOS 27.0: Use loadObjectOfClass:completionHandler: instead. [#DeprecatedDeclaration]
+ 95 |                 }
+ 96 |             }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
