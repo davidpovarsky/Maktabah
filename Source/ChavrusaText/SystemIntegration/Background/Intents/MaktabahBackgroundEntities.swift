@@ -36,7 +36,7 @@ enum MaktabahBackgroundSearchMode: String, AppEnum {
     }
 }
 
-struct MaktabahBackgroundBookEntity: AppEntity {
+struct MaktabahBackgroundBookEntity: IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("Book", table: "SystemIntegration"))
     static let defaultQuery = MaktabahBackgroundBookQuery()
     let id: String
@@ -50,10 +50,18 @@ struct MaktabahBackgroundBookEntity: AppEntity {
     init(work: LibraryWork) throws {
         let reference = ActionWorkRef(backend: ActionAppIdentityBridge.actionBackend(work.locator.backend),
                                       workKey: work.locator.workKey)
+        try self.init(reference: reference,
+            name: LibraryPresentationPolicy.prefersHebrew() ? work.heTitle ?? work.title : work.title,
+            category: work.categories.joined(separator: " › "))
+    }
+
+    /// Metadata-only construction from a validated original catalog projection.
+    /// Uses the same stable identity and query as Shortcuts; no title resolution.
+    init(reference: ActionWorkRef, name: String, category: String) throws {
         id = try BackgroundEntityIdentity.work(reference)
-        name = LibraryPresentationPolicy.prefersHebrew() ? work.heTitle ?? work.title : work.title
+        self.name = name
         library = .init(reference.backend)
-        category = work.categories.joined(separator: " › ")
+        self.category = category
     }
 }
 
