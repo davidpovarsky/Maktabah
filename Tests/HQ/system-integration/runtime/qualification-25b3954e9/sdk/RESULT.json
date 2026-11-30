@@ -1,0 +1,28 @@
+{
+  "status": "SDK_PREPARATION_ONLY",
+  "baseRevision": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "uiSDKExit": 0,
+  "hostedParseExit": 0,
+  "scope": "Actual 8-file original UI SDK closure; new hosted input file syntax only until original Maktabah module is built. No app/extension/native test execution.",
+  "nativeTestsExecuted": 0,
+  "target": "arm64-apple-ios27.0-simulator",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "sourceSHA256": {
+    "Maktabah-iOSUITests/MaktabahUITestBase.swift": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "aa83f68b047c46752545fb89e2f1846f87f12ce0f6f5951a89bae83f1a2c583a",
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf"
+  },
+  "uiSDKLogSHA256": "1d0b0531703512b92eb3ff6e04684fa849b621feebe838011ca49d1459bedf7e",
+  "hostedParseLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "newSourceDiagnostics": [],
+  "originalBaseWarningCount": 56,
+  "uiSDKLog": "ui-sdk-overlay.log",
+  "priorInvocationCorrection": "Added original Xcode platform Developer/usr/lib XCTest Swift overlay search path; original base source unchanged."
+}

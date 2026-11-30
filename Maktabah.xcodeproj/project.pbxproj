@@ -3189,6 +3189,14 @@
 			isa = PBXBuildFile;
 			fileRef = 603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */;
 		};
+		C4A8DB401E51468BAD4D09D7 /* LibraryBackendModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0F53D0AC9EC93F10EB1BCEC6 /* LibraryBackendModels.swift */;
+		};
+		5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7881,6 +7889,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A8DB401E51468BAD4D09D7 /* LibraryBackendModels.swift in Sources */,
+				5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

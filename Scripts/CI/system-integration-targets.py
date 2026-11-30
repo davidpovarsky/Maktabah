@@ -190,6 +190,8 @@ def main():
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
     for relative in manifest["appResources"]: member(p,root,"Maktabah-iOS",relative,"Resources")
+    for target_name, relatives in manifest.get("existingTargetSources", {}).items():
+        for relative in relatives: member(p,root,target_name,relative,"Sources")
     original=(root/manifest["engineSources"]).read_text(encoding="utf-8").splitlines()
     for inherited in manifest.get("inheritMembership",[]):
         for target_name in targets_compiling(p,inherited["anchorFilename"]):

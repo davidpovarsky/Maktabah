@@ -1,0 +1,24 @@
+{
+  "sourceRevision": "25b3954e9965f05b71c70926aed12827270ceddb",
+  "sourceSHA256": {
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "aa83f68b047c46752545fb89e2f1846f87f12ce0f6f5951a89bae83f1a2c583a",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+    "Tests/HQ/system-integration/runtime/foreign_host.py": "2184b4e371864743aa45a8ccf184d44fc027ccd75abc752ae0482f673f4a8f9f",
+    "Tests/HQ/system-integration/runtime/prepare_runtime_input.py": "607d0110a996f376637b6cdfeda302451c237ab3a07d53e58a3f2b7957c57672",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+    "Tests/HQ/system-integration/runtime/README.md": "62940ded85bd6d2d99df8fb47873a1a480e1e08ff34d5143dec31a7cdcf114bc",
+    "Tests/HQ/system-integration/runtime/WORK_LOG.md": "f8f405b277520a1e94f0060755172d08f250b3dac2af1fceed56b94c6b51f33a",
+    "Tests/HQ/system-integration/runtime/PHASE_GATE_OWNERSHIP.md": "e2e174d0e36e7b244b462445b2618a4129d4aa3052b9732b90afa182fff6901f",
+    "Scripts/CI/run-faithful-production-release.py": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+    "Scripts/CI/verify-runtime27-release-gate.py": "ac6b2176aee07c2b1ba0713e9bc590deeb8536c5fb5dbb8e77253912a485008e",
+    "Scripts/CI/runtime27-release-stages.py": "f383022851eeb56d9ca79b473dd0543cd7c7f37f336476649c030c9c85c30110"
+  },
+  "selectedMethods": 13,
+  "nativeTestsExecuted": 0
+}
