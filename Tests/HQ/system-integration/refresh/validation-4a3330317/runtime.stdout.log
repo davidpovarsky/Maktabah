@@ -1,0 +1,13 @@
+PASS child 83953 write
+PASS child 83954 post
+PASS child 83959 post
+PASS child 83967 post
+PASS child 83972 post
+PASS child 83973 write-silent
+PASS actual separate-process note, tags, favorite and original event reload
+PASS fixed-window burst coalescing and later refresh
+PASS explicit cancellation suppresses queued delivery
+PASS observation deallocation before the coalesced callback
+PASS independent subscription registration after retirement
+PASS original activation fallback after deliberately omitted notification
+PASS 6 cross-process refresh groups; actual Darwin/SQLite/cache/events/favorite owner; nativeAppUIExecuted=0
