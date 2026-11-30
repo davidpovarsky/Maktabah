@@ -15,18 +15,32 @@ import * as DownloadControl from '../../Upstream/DownloadControl';
 import { loadTextOffline, textFromRefData } from '../../Upstream/offline';
 import { ERRORS } from '../../Upstream/errors';
 import api from '../../Upstream/api';
+import { OriginalTextReadControls, awaitOriginalTextApi } from './ChavrusaOriginalTextReadControls';
+
+const originalTextReads = new OriginalTextReadControls({
+  isActive: identityJSON => {
+    const nativeAdmission = NativeModules.ChavrusaSefariaBridgeModule?.isOriginalTextRequestActive;
+    if (typeof nativeAdmission !== 'function') {
+      throw new Error('Original native text request admission is unavailable.');
+    }
+    const active = nativeAdmission(identityJSON);
+    return active === true || active === 1;
+  },
+});
 
 /**
  * Loads text while rigorously tracking provenance (offline vs remote).
  * Does not invent an origin from response shape.
  */
-export async function loadTextWithProvenance(ref, context = true, versions, fallbackOnDefaultVersions = true, failSilently = false) {
+export async function loadTextWithProvenance(ref, context = true, versions, fallbackOnDefaultVersions = true, failSilently = false, originalRead = null) {
   if (typeof context === 'undefined') { context = true; }
+  originalRead?.checkActive();
 
   // 1. If debugNoLibrary is active, skip offline loading entirely
   if (!global.Sefaria?.debugNoLibrary) {
     try {
       const offlineResult = await loadTextOffline(ref, versions, fallbackOnDefaultVersions);
+      originalRead?.checkActive();
       const { textContent, links } = offlineResult || {};
       if (textContent?.missingLangs?.length) {
         throw ERRORS.MISSING_OFFLINE_DATA;
@@ -49,6 +63,7 @@ export async function loadTextWithProvenance(ref, context = true, versions, fall
         origin: 'offline',
       };
     } catch (error) {
+      originalRead?.checkActive();
       if (error !== ERRORS.MISSING_OFFLINE_DATA) {
         // Corrupt file or parsing error — do NOT fall back to remote API!
         console.error('[ChavrusaText] Unexpected offline load error (corrupt file or parse error):', error);
@@ -59,8 +74,13 @@ export async function loadTextWithProvenance(ref, context = true, versions, fall
   }
 
   // 2. Remote API fallback
-  const rawApiData = await api.textApi(ref, context, versions, failSilently);
+  if (originalRead && global.Sefaria?.api !== api) {
+    throw new Error('Original text API controller owner changed.');
+  }
+  const rawApiData = await awaitOriginalTextApi(api, originalRead, ref, context, versions, failSilently);
+  originalRead?.checkActive();
   api.processTextApiData(ref, context, versions, rawApiData);
+  originalRead?.checkActive();
 
   let textContent = null;
   let links = [];
@@ -130,6 +150,10 @@ export class ChavrusaRPCFacade {
 
   static setDispatch(d) {
     ChavrusaRPCFacade.dispatch = d;
+  }
+
+  static cancelOriginalTextRead(identity) {
+    return originalTextReads.cancel(identity);
   }
 
   static async handleNativeEnvelope(envelope) {
@@ -265,20 +289,31 @@ export class ChavrusaRPCFacade {
 
         // --- TEXT & VERSIONS ---
         case 'text.load': {
-          const loaded = await loadTextWithProvenance(
-            params.ref,
-            params.context !== false,
-            params.versions,
-            params.fallbackOnDefaultVersions !== false,
-            isExtensionHost || params.failSilently || false
-          );
-          result = {
-            textContent: loaded.textContent,
-            links: loaded.links || [],
-            result: loaded.result,
-            isOffline: loaded.isOffline,
-            origin: loaded.origin,
-          };
+          const failSilently = isExtensionHost || params.failSilently || false;
+          const originalRead = originalTextReads.begin(envelope, { allowNetworkAbort: !!failSilently });
+          try {
+            const loaded = await loadTextWithProvenance(
+              params.ref,
+              params.context !== false,
+              params.versions,
+              params.fallbackOnDefaultVersions !== false,
+              failSilently,
+              originalRead
+            );
+            originalRead.checkActive();
+            result = {
+              textContent: loaded.textContent,
+              links: loaded.links || [],
+              result: loaded.result,
+              isOffline: loaded.isOffline,
+              origin: loaded.origin,
+            };
+          } finally {
+            // A canceled original unzip has no abort API. Keep its admission
+            // slot until it actually settles; its late value cannot revive this
+            // RPC or start a remote fallback. The expansion cache stays private.
+            originalRead.finish();
+          }
           break;
         }
 
@@ -580,7 +615,7 @@ export class ChavrusaRPCFacade {
         status: 'error',
         resultJson: null,
         error: {
-          code: 'EXECUTION_ERROR',
+          code: err?.code === 'CANCELLED' ? 'CANCELLED' : 'EXECUTION_ERROR',
           message: err?.message || String(err),
           retryable: false,
         },

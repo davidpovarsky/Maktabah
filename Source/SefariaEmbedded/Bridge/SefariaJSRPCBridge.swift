@@ -157,12 +157,16 @@ actor SefariaJSRPCBridge {
         let continuation: CheckedContinuation<SefariaRPCResponse, any Error>
         let generation: UInt64
         let timeoutTask: Task<Void, Never>
+        let originalTextLease: SefariaOriginalTextReadLease?
+        let requestTransport: any SefariaJSTransport
+        var dispatchTask: Task<Void, Never>?
     }
 
     private var transport: (any SefariaJSTransport)? {
         didSet { epochAuthority.update { $0.transport = transport != nil } }
     }
     private var inFlightRequests: [String: InFlightRequest] = [:]
+    private nonisolated let originalTextReads = SefariaOriginalTextReadAuthority()
     private var eventListeners: [String: [@Sendable (SefariaRPCEvent) -> Void]] = [:]
 
     private(set) var isReady: Bool {
@@ -179,6 +183,13 @@ actor SefariaJSRPCBridge {
         set { epochAuthority.write(newValue) }
     }
     nonisolated var currentSessionEpoch: UInt64 { epochAuthority.read() }
+
+    /// Lock-only original request admission, callable synchronously from JS.
+    nonisolated func isOriginalTextRequestActive(_ jsonString: String) -> Bool {
+        guard let identity = SefariaOriginalTextReadIdentity.decode(jsonString),
+              identity.sessionGeneration == currentSessionEpoch else { return false }
+        return originalTextReads.contains(identity)
+    }
     private var resourceMutationInProgress: Bool {
         get { epochAuthority.surface().resourceMutation }
         set { epochAuthority.update { $0.resourceMutation = newValue } }
@@ -371,27 +382,39 @@ actor SefariaJSRPCBridge {
             )
         }
 
+        let originalTextLease = method == "text.load" ? SefariaOriginalTextReadLease(
+            identity: .init(requestID: requestID, generation: effectiveGeneration)) : nil
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
-                self.registerInFlight(
+                guard !Task.isCancelled else {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
+                guard self.registerInFlight(
                     requestID: requestID,
                     continuation: continuation,
                     generation: effectiveGeneration,
                     timeoutMs: timeoutMs,
-                    method: method
-                )
+                    method: method,
+                    transport: transport,
+                    textLease: originalTextLease
+                ) else { return }
                 self.observeLateReplyDispatch(envelope)
-                Task {
+                let dispatchTask = Task {
                     do {
+                        try Task.checkCancellation()
                         guard self.inFlightRequests[requestID] != nil,
+                              originalTextLease?.isActive != false,
                               self.sessionEpoch == effectiveGeneration else { return }
                         try await transport.sendToJS(jsonString: jsonString)
                     } catch {
                         self.failInFlight(requestID: requestID, error: error)
                     }
                 }
+                self.inFlightRequests[requestID]?.dispatchTask = dispatchTask
             }
         } onCancel: {
+            originalTextLease?.revoke()
             Task {
                 await self.cancelInFlight(requestID: requestID)
             }
@@ -403,8 +426,19 @@ actor SefariaJSRPCBridge {
         continuation: CheckedContinuation<SefariaRPCResponse, any Error>,
         generation: UInt64,
         timeoutMs: Int,
-        method: String
-    ) {
+        method: String,
+        transport: any SefariaJSTransport,
+        textLease: SefariaOriginalTextReadLease?
+    ) -> Bool {
+        if let textLease, !originalTextReads.register(textLease) {
+            if textLease.isActive {
+                continuation.resume(throwing: SefariaRPCError(
+                    code: "DUPLICATE_REQUEST", message: "Original text request identity is already active"))
+            } else {
+                continuation.resume(throwing: CancellationError())
+            }
+            return false
+        }
         let timeoutTask = Task { [weak self, requestID, method, timeoutMs] in
             try? await Task.sleep(nanoseconds: UInt64(timeoutMs) * 1_000_000)
             await self?.handleTimeout(requestID: requestID, method: method, timeoutMs: timeoutMs)
@@ -412,12 +446,18 @@ actor SefariaJSRPCBridge {
         inFlightRequests[requestID] = InFlightRequest(
             continuation: continuation,
             generation: generation,
-            timeoutTask: timeoutTask
+            timeoutTask: timeoutTask,
+            originalTextLease: textLease,
+            requestTransport: transport,
+            dispatchTask: nil
         )
+        return true
     }
 
     private func handleTimeout(requestID: String, method: String, timeoutMs: Int) {
         guard let req = inFlightRequests.removeValue(forKey: requestID) else { return }
+        req.dispatchTask?.cancel()
+        revokeOriginalTextRead(req, cancelProvider: true)
         req.continuation.resume(throwing: SefariaRPCError(
             code: "TIMEOUT",
             message: "RPC call to '\(method)' timed out after \(timeoutMs)ms",
@@ -438,6 +478,7 @@ actor SefariaJSRPCBridge {
         }
         observeLateReplyResponse(response, wasInFlight: true)
         req.timeoutTask.cancel()
+        revokeOriginalTextRead(req, cancelProvider: false)
 
         // Validate protocol version
         if response.protocolVersion != "1.0" {
@@ -475,12 +516,16 @@ actor SefariaJSRPCBridge {
     private func failInFlight(requestID: String, error: any Error) {
         guard let req = inFlightRequests.removeValue(forKey: requestID) else { return }
         req.timeoutTask.cancel()
+        req.dispatchTask?.cancel()
+        revokeOriginalTextRead(req, cancelProvider: true)
         req.continuation.resume(throwing: error)
     }
 
     private func cancelInFlight(requestID: String) {
         guard let req = inFlightRequests.removeValue(forKey: requestID) else { return }
         req.timeoutTask.cancel()
+        req.dispatchTask?.cancel()
+        revokeOriginalTextRead(req, cancelProvider: true)
         req.continuation.resume(throwing: CancellationError())
     }
 
@@ -489,9 +534,28 @@ actor SefariaJSRPCBridge {
         for (requestID, req) in inFlightRequests {
             observeLateReplyCancellation(requestID: requestID, generation: req.generation, reason: reason)
             req.timeoutTask.cancel()
+            req.dispatchTask?.cancel()
+            revokeOriginalTextRead(req, cancelProvider: true)
             req.continuation.resume(throwing: SefariaRPCError(code: "CANCELLED", message: reason, retryable: false))
         }
         inFlightRequests.removeAll()
+    }
+
+    private func revokeOriginalTextRead(_ request: InFlightRequest, cancelProvider: Bool) {
+        guard let lease = request.originalTextLease else { return }
+        originalTextReads.revoke(lease)
+        let identity = lease.identity
+        guard cancelProvider,
+              let data = try? JSONEncoder().encode(SefariaOriginalTextReadCancellation(identity: identity)),
+              let jsonString = String(data: data, encoding: .utf8) else { return }
+        let transport = request.requestTransport
+        // The original transport instance is retained; a new runtime cannot
+        // receive a cancellation intended for an older request/generation.
+        // The lock-only JS admission check also rejects a queued request when
+        // this control arrives before its original request event.
+        Task {
+            try? await transport.sendToJS(jsonString: jsonString)
+        }
     }
 
     func cancelAllInFlight() {

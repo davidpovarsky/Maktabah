@@ -61,6 +61,12 @@
       "sources": [
         "Source/LibraryBackend/LibraryTextSectionWindow.swift"
       ]
+    },
+    {
+      "anchorFilename": "SefariaJSRPCBridge.swift",
+      "sources": [
+        "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift"
+      ]
     }
   ],
   "targets": [
