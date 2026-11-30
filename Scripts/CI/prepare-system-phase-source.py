@@ -28,6 +28,7 @@ PROFILES = (
 )
 NATIVE = "Maktabah-iOSNativeTests"
 VENDOR_PROVENANCE = (
+    "Scripts/CI/final_integration_source.py",
     "Scripts/CI/reviewed_system_vendor.py",
     "Scripts/CI/reviewed-system-vendor.inputs.json",
 )
@@ -206,7 +207,7 @@ class Preparation:
         self.stage(BUILD, proposed)
         profiles = {}
         require(self.review["profile_input_additions"] == list(VENDOR_PROVENANCE),
-                "Explicitly review the two additional Vendor admission inputs")
+                "Explicitly review the original dispatcher and additional Vendor admission inputs")
         for path in PROFILES:
             profile = self.value(path)
             inputs = list(profile["execution_input_paths"])
