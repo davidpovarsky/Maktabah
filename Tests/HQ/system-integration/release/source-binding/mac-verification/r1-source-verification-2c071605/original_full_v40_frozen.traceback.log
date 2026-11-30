@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_39e453da2f59433a99be190a0bef1740/script.py", line 22, in <module>
+    value=call();report["checks"][name]={"status":"PASS","result":value}
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_39e453da2f59433a99be190a0bef1740/script.py", line 15, in <lambda>
+    ("original_full_v40_frozen",lambda:core.source_context(require_frozen=True)),
+  File "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Scripts/CI/reader-full-v40-ui-observation.py", line 276, in source_context
+    return original(require_frozen)
+  File "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Scripts/CI/reader-full-v32-ui-observation.py", line 138, in source_context
+    "inputs_file_sha256": digest(INPUTS), "execution_inputs": records,
+  File "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Scripts/CI/reader-full-v32-ui-observation.py", line 60, in digest
+    return hashlib.file_digest(stream, "sha256").hexdigest()
+AttributeError: module 'hashlib' has no attribute 'file_digest'

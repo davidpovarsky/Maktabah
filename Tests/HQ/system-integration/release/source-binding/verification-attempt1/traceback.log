@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "C:\Users\DAVID\Code\Maktabah-system-menus-20261130\Scripts\CI\final_integration_source.py", line 448, in verify
+    vendor_review = verify_reviewed_vendor(root, source, value.get("reviewed_vendor_source"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\Maktabah-system-menus-20261130\Scripts\CI\final_integration_source.py", line 204, in verify_reviewed_vendor
+    return verify_hanlin_vendor(root, source, reference)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\Maktabah-system-menus-20261130\Scripts\CI\final_integration_source.py", line 737, in verify_hanlin_vendor
+    review = load_hanlin_vendor_review(root, reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\Maktabah-system-menus-20261130\Scripts\CI\final_integration_source.py", line 715, in load_hanlin_vendor_review
+    require(sha(raw) == HANLIN_REVIEW_SHA256
+  File "C:\Users\DAVID\Code\Maktabah-system-menus-20261130\Scripts\CI\final_integration_source.py", line 36, in require
+    raise RuntimeError(message)
+RuntimeError: Hanlin source contract changed or is uncommitted
