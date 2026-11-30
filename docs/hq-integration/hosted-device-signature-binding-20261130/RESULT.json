@@ -1,0 +1,52 @@
+{
+  "builds": 0,
+  "completed_at": "2026-11-30T00:51:11.917620+00:00",
+  "controls": 13,
+  "duration_seconds": 2.215,
+  "errors": 0,
+  "exact_inverse": {
+    "all_original_local_signature_distribution_and_archive_code_unchanged": true,
+    "original_sha256": "20b271e820ee0d0c7652b776756cc814201929636d3bcbd644703b7f5ed9b831",
+    "status": "PASS"
+  },
+  "failures": 0,
+  "inputs": {
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 73773,
+      "sha256": "a2c15d2ef356d95a408dcbee2334a1e6ddd0e851429d48e32878ee9dad74dc4a"
+    },
+    "Scripts/CI/original_editor_device_signature.py": {
+      "bytes": 36485,
+      "sha256": "7c9b55bd27b93101cc3663fbd7ff0125428588612d16135bae6d27ba50375180"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45169,
+      "sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+    },
+    "Scripts/CI/test-original-editor-hosted-admission.py": {
+      "bytes": 62234,
+      "sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1"
+    },
+    "Scripts/CI/test_original_editor_hosted_device_signature.py": {
+      "bytes": 9989,
+      "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9"
+    }
+  },
+  "mirror_uploads": 0,
+  "native_commands": 0,
+  "network_calls": 0,
+  "original_refusal": {
+    "exception": "Device receipt belongs to a different committed SDK: local_execution_sha256",
+    "native_commands": 0,
+    "status": "EXPECTED_ORIGINAL_HOSTED_REFUSAL"
+  },
+  "prior_setup_failure": "/home/ubuntu/otzaria-hosted-device-binder-controls-20261130/FIRST_ATTEMPT.json",
+  "schema": "otzaria.hosted-device-signature-binding-controls/1",
+  "scope": "SYNTHETIC_METADATA_REAL_GIT_DEVICE_BINDING_ONLY",
+  "sdk_qualified": false,
+  "signed_app_accepted": false,
+  "skipped": 0,
+  "source_base": "783c25436cfcd40c2b4958f901c9cf5fc8e297cd",
+  "started_at": "2026-11-30T00:51:09.702709+00:00",
+  "status": "PASS"
+}
