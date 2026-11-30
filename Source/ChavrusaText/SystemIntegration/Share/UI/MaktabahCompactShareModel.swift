@@ -8,6 +8,13 @@ import OtzariaActionCore
 @MainActor @Observable
 final class MaktabahCompactShareModel {
     enum Surface: String, CaseIterable { case search, library }
+    enum SourcePanel: String, Hashable { case contents, related }
+    var sourcePanel: SourcePanel?
+    private(set) var sourceEntries: [SourceEntry] = []
+    private(set) var isLoadingSourceEntries = false
+    private(set) var sourceEntriesError: String?
+    private(set) var sourceEntriesTruncated = false
+    private(set) var sourceEntryLimit = 25
     var surface: Surface = .search
     var query = "" { didSet { if oldValue != query { searchConfigurationDidChange() } } }
     var backend: BackendID
@@ -41,6 +48,8 @@ final class MaktabahCompactShareModel {
     @ObservationIgnored private var readGeneration = UUID()
     @ObservationIgnored private var catalogGeneration = UUID()
     @ObservationIgnored private var lastLocator: TextLocator?
+    @ObservationIgnored private var sourceEntriesTask: Task<Void, Never>?
+    @ObservationIgnored private var sourceEntriesGeneration = UUID()
 
     init(service: MaktabahBackgroundLibraryService = .shared) {
         self.service = service
@@ -156,6 +165,9 @@ final class MaktabahCompactShareModel {
     }
 
     func open(_ locator: TextLocator) {
+        cancelSourceEntries()
+        sourcePanel = nil
+        sourceEntries = []
         readTask?.cancel()
         let generation = UUID()
         readGeneration = generation
@@ -189,6 +201,9 @@ final class MaktabahCompactShareModel {
     }
 
     func dismissReader() {
+        cancelSourceEntries()
+        sourcePanel = nil
+        sourceEntries = []
         readTask?.cancel()
         readGeneration = UUID()
         isReading = false
@@ -249,6 +264,9 @@ final class MaktabahCompactShareModel {
     }
 
     func cancelAll() {
+        cancelSourceEntries()
+        sourcePanel = nil
+        sourceEntries = []
         searchTask?.cancel()
         readTask?.cancel()
         catalogTask?.cancel()
@@ -258,6 +276,83 @@ final class MaktabahCompactShareModel {
         isSearching = false
         isReading = false
         isLoadingCatalog = false
+    }
+
+
+    struct SourceEntry: Identifiable {
+        let id = UUID()
+        let locator: TextLocator
+        let title: String
+        let subtitle: String?
+    }
+
+    func loadSourceEntries(loadMore: Bool = false) {
+        guard let panel = sourcePanel, let section else { return }
+        sourceEntriesTask?.cancel()
+        let generation = UUID()
+        sourceEntriesGeneration = generation
+        if !loadMore { sourceEntries = []; sourceEntryLimit = 25 }
+        else { sourceEntryLimit = min(100, sourceEntryLimit + 25) }
+        let limit = sourceEntryLimit
+        let source = selectedLocator
+            ?? lastLocator.flatMap { candidate in
+                section.segments.contains(where: { $0.locator == candidate }) ? candidate : nil
+            }
+            ?? section.segments.first?.locator ?? section.locator
+        let expectedSection = section.locator
+        isLoadingSourceEntries = true
+        sourceEntriesError = nil
+        sourceEntriesTruncated = false
+        sourceEntriesTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                let entries: [SourceEntry]
+                let truncated: Bool
+                switch panel {
+                case .contents:
+                    let work = ActionWorkRef(backend: ActionAppIdentityBridge.actionBackend(source.backend),
+                                             workKey: source.workKey)
+                    let page = try await service.tableOfContents(for: work, limit: limit)
+                    entries = try page.values.map {
+                        .init(locator: try ActionAppIdentityBridge.appLocator($0.locator),
+                              title: $0.title, subtitle: nil)
+                    }
+                    truncated = page.truncated
+                case .related:
+                    let page = try await service.related(to: ActionAppIdentityBridge.actionRef(source), limit: limit)
+                    entries = try page.values.map {
+                        .init(locator: try ActionAppIdentityBridge.appLocator($0.locator),
+                              title: $0.displayRef, subtitle: $0.category)
+                    }
+                    truncated = page.truncated
+                }
+                try Task.checkCancellation()
+                guard sourceEntriesGeneration == generation, sourcePanel == panel,
+                      self.section?.locator == expectedSection else { return }
+                sourceEntries = entries
+                sourceEntriesTruncated = truncated
+                isLoadingSourceEntries = false
+            } catch {
+                guard sourceEntriesGeneration == generation else { return }
+                isLoadingSourceEntries = false
+                sourceEntriesError = message(error)
+            }
+        }
+    }
+
+    func openSourceEntry(_ entry: SourceEntry) {
+        guard sourceEntries.contains(where: { $0.id == entry.id }) else { return }
+        let locator = entry.locator
+        sourcePanel = nil
+        cancelSourceEntries()
+        open(locator)
+    }
+
+    func cancelSourceEntries() {
+        sourceEntriesTask?.cancel()
+        sourceEntriesTask = nil
+        sourceEntriesGeneration = UUID()
+        isLoadingSourceEntries = false
     }
 
     private func message(_ error: Error) -> String {

@@ -140,7 +140,8 @@
         "Source/Features/Search/iOS/SearchResultRow.swift",
         "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
         "Source/UI/iOS/MaktabahAppTheme.swift",
-        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+        "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",

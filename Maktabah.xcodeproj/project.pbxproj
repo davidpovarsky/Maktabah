@@ -3065,6 +3065,10 @@
 			isa = PBXBuildFile;
 			fileRef = A66D97DEDCA91106E55F05E3 /* OtzariaSearchEngine.xcframework */;
 		};
+		57191D9B807A74842532EAAD /* MaktabahCompactSourceLinksView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 91C508FDD9DDB510B9BE4091 /* MaktabahCompactSourceLinksView.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -5061,6 +5065,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.javascript;
 			path = "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js";
+			sourceTree = SOURCE_ROOT;
+		};
+		91C508FDD9DDB510B9BE4091 /* MaktabahCompactSourceLinksView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -7103,6 +7113,7 @@
 				FE959F40317BD731C6365ED7 /* LibraryStudyTextBlock.swift */,
 				41125DE0ABCB4AC91EB6D7F0 /* InfoPlist.xcstrings */,
 				595372BBBDD80FEC3FA4E91B /* SharePreprocessing.js */,
+				91C508FDD9DDB510B9BE4091 /* MaktabahCompactSourceLinksView.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -9300,6 +9311,7 @@
 				7AEB687DD2660BAB0BBF6FA1 /* MaktabahShareViewController.swift in Sources */,
 				9C2FDD17FD39DD03627D3BC1 /* MaktabahCompactShareModel.swift in Sources */,
 				9364EAC3617E702CB9A40CED /* MaktabahCompactShareView.swift in Sources */,
+				57191D9B807A74842532EAAD /* MaktabahCompactSourceLinksView.swift in Sources */,
 				9D9BC15E0A718AE85B13FE25 /* MaktabahShareCopy.swift in Sources */,
 				23E813219EBA03EF31C614D3 /* LegacyIdentitySharedDatabase.swift in Sources */,
 				8CCC0141F6ABC5184F1A2A99 /* MaktabahUserDataEnvironment.swift in Sources */,
