@@ -52,9 +52,9 @@ target 'Maktabah-iOS' do
 
   cli_config_command = [
     'node',
-    '--no-warnings',
-    '-e',
-    "process.chdir('#{upstream_dir}');process.argv=['', '', 'config'];require('@react-native-community/cli').run()"
+    File.join(__dir__, 'Scripts/Native/react-native-host-config.cjs'),
+    upstream_dir,
+    __dir__
   ]
   $config = use_native_modules!(cli_config_command)
 
