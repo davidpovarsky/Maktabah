@@ -36,7 +36,7 @@ class Fixture:
             self.gate.INTEGRATION_BASE + ":" + self.gate.INPUTS))
         git(self.root, "init", "-q")
         objects = text(repository, "rev-parse", "--path-format=absolute", "--git-path", "objects")
-        (self.root / ".git/objects/info/alternates").write_text(objects + "\n")
+        (self.root / ".git/objects/info/alternates").write_bytes((objects + "\n").encode("utf-8"))
         git(self.root, "config", "user.name", "R2 source admission controls")
         git(self.root, "config", "user.email", "source-controls@example.invalid")
         git(self.root, "config", "core.autocrlf", "false")

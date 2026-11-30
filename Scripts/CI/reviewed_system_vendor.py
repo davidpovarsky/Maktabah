@@ -134,7 +134,7 @@ def replay_original_predecessor(root, review, gate):
         def run(*args):
             return subprocess.check_output(["git", *args], cwd=snapshot, env=env, timeout=90)
         run("init", "-q")
-        (snapshot / ".git/objects/info/alternates").write_text(objects + "\n", encoding="utf-8")
+        (snapshot / ".git/objects/info/alternates").write_bytes((objects + "\n").encode("utf-8"))
         run("config", "core.autocrlf", "false")
         run("config", "core.hooksPath", str(snapshot / ".empty-hooks"))
         run("read-tree", PREVIOUS_SOURCE)
