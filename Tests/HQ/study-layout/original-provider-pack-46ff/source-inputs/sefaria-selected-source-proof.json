@@ -1,0 +1,58 @@
+{
+  "kind": "INDEPENDENT_ORIGINAL_LEGACY_API_JSON",
+  "selectedLinks": [
+    {
+      "_id": "65def9962e1201bebc22ce3e",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:1:1",
+      "anchorRef": "Genesis 1:1",
+      "anchorRefExpanded": [
+        "Genesis 1:1"
+      ],
+      "sourceRef": "Rashi on Genesis 1:1:1",
+      "sourceHeRef": "רש\"י על בראשית א׳:א׳:א׳",
+      "anchorVerse": 1,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 1.0001,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    },
+    {
+      "_id": "65def9982e1201bebc22ce5d",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:16:1",
+      "anchorRef": "Genesis 1:16",
+      "anchorRefExpanded": [
+        "Genesis 1:16"
+      ],
+      "sourceRef": "Rashi on Genesis 1:16:1",
+      "sourceHeRef": "רש\"י על בראשית א׳:ט״ז:א׳",
+      "anchorVerse": 16,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 16.0001,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    }
+  ],
+  "sourceVersion": "Miqra according to the Masorah",
+  "targetVersion": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+  "normalization": "Independent Python translation of documented original otsariaPlainText then readerPlainText for Otzaria; readerPlainText for original API text_only. Raw input retained; no app UI/state outputs."
+}

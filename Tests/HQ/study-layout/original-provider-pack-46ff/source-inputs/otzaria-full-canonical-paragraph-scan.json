@@ -1,0 +1,403 @@
+{
+  "kind": "INDEPENDENT_ORIGINAL_PROVIDER_SCAN_NOT_NATIVE_EXECUTION",
+  "readOnly": true,
+  "databaseBytes": 15470592,
+  "databaseSHA256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef",
+  "dictionarySHA256": "7b08b7c3534c9f9cd0e8f18414b4326aeeb64cfd574cc0f12d83b6f92bd6a396",
+  "scannedRows": 18879,
+  "canonicalNormalization": "original otsariaPlainText then original readerPlainText; no study splitter used",
+  "multiParagraphRows": [
+    {
+      "id": 2634718,
+      "bookId": 3764,
+      "lineIndex": 58,
+      "charCount": 265,
+      "canonicalUTF16": 266,
+      "paragraphUTF16": [
+        47,
+        218
+      ],
+      "rawTextSHA256": "3ac1760338a308a092cc092627554155297c966a2d8af1e2074d49ca351ec2e9",
+      "canonicalSHA256": "a7314dbbe13edf9d5a82bb38499e101edfa0bb1126c1b39d1fa87839f1ec5178"
+    },
+    {
+      "id": 2634752,
+      "bookId": 3764,
+      "lineIndex": 92,
+      "charCount": 327,
+      "canonicalUTF16": 328,
+      "paragraphUTF16": [
+        33,
+        294
+      ],
+      "rawTextSHA256": "1fd9677aa5bba400a5826c57f82cfb09e3a0630dccfcd6561da202250ba70308",
+      "canonicalSHA256": "bff8d83dd18756f21f1ab6fa221b2ed569cd9d1e9b27a90c261b6fac67694ce1"
+    },
+    {
+      "id": 2634769,
+      "bookId": 3764,
+      "lineIndex": 109,
+      "charCount": 121,
+      "canonicalUTF16": 122,
+      "paragraphUTF16": [
+        34,
+        87
+      ],
+      "rawTextSHA256": "7195198f32b9f35f22a54cdfd08a8a22b69bf22d3837d4758eeca475a1528b6a",
+      "canonicalSHA256": "594995971b72318638c082531b79207bb585a9ba8553c64d572eaa2894a1ce7b"
+    },
+    {
+      "id": 2634801,
+      "bookId": 3764,
+      "lineIndex": 141,
+      "charCount": 208,
+      "canonicalUTF16": 209,
+      "paragraphUTF16": [
+        35,
+        173
+      ],
+      "rawTextSHA256": "a447e2dd8ac1505403b5a0d9c24fd71d46aee1967ecaef47030fa2028e077da2",
+      "canonicalSHA256": "a53027d1fbb7a06697f3eb4e63e8e0e615cb42ec605152cb9a24c8cc9e3ff323"
+    },
+    {
+      "id": 2634852,
+      "bookId": 3764,
+      "lineIndex": 192,
+      "charCount": 122,
+      "canonicalUTF16": 123,
+      "paragraphUTF16": [
+        57,
+        65
+      ],
+      "rawTextSHA256": "f79fa009542e94d4d56575d86021e712272079b99f07599e25b9e371a552784d",
+      "canonicalSHA256": "2d1599413fdc2f0e64ae23ae4090a6f9464ef63442f6b6e028b9b0edb21cf411"
+    },
+    {
+      "id": 2634883,
+      "bookId": 3764,
+      "lineIndex": 223,
+      "charCount": 202,
+      "canonicalUTF16": 203,
+      "paragraphUTF16": [
+        33,
+        169
+      ],
+      "rawTextSHA256": "b2f691c4d96419938b31b3a596e162bf4c558971056cec44d1521ea6e14c7935",
+      "canonicalSHA256": "9fc7b8bcea915fe05b1ececcb8aef73f83887ae3e26e3eb737aa5760300eee6a"
+    },
+    {
+      "id": 2634909,
+      "bookId": 3764,
+      "lineIndex": 249,
+      "charCount": 109,
+      "canonicalUTF16": 110,
+      "paragraphUTF16": [
+        34,
+        75
+      ],
+      "rawTextSHA256": "96f0d37044f4f30710b02e371cb8d24ad96972a106ac3c08de2a4193414aef3f",
+      "canonicalSHA256": "f68963f10b9e6c79ae487065fd9e1751be037ef710fa05ba271a3c6deb7f49b4"
+    },
+    {
+      "id": 2634932,
+      "bookId": 3764,
+      "lineIndex": 272,
+      "charCount": 208,
+      "canonicalUTF16": 209,
+      "paragraphUTF16": [
+        35,
+        173
+      ],
+      "rawTextSHA256": "5dc96a43bbd4b59ca1ac3b8044ccd7f8a6aacff38c4f78750e3761f448584c99",
+      "canonicalSHA256": "01f2e0fa45be27baf874038c01c1728c02250145ff35fbf3502409db6afebb37"
+    },
+    {
+      "id": 2634949,
+      "bookId": 3764,
+      "lineIndex": 289,
+      "charCount": 260,
+      "canonicalUTF16": 261,
+      "paragraphUTF16": [
+        57,
+        203
+      ],
+      "rawTextSHA256": "2220d601f48d7f3b39eac3ec93a896e4b33a0a0b59ac9d186efcc7b5387ea49d",
+      "canonicalSHA256": "51d90cc3dd26a647f19ead6732d2c9e9e5ad34e7b933365c8f4742ca83b414fe"
+    },
+    {
+      "id": 2634982,
+      "bookId": 3764,
+      "lineIndex": 322,
+      "charCount": 483,
+      "canonicalUTF16": 484,
+      "paragraphUTF16": [
+        33,
+        450
+      ],
+      "rawTextSHA256": "5dd96282f34dcd081c39cdbc5c9dc1d866c2914957a51db78e9b6d9de6d506a1",
+      "canonicalSHA256": "78e0a8018d3b07c87ab01f86a04a908984b2489b599a247e848d0ff74343ef2c"
+    },
+    {
+      "id": 2634995,
+      "bookId": 3764,
+      "lineIndex": 335,
+      "charCount": 253,
+      "canonicalUTF16": 254,
+      "paragraphUTF16": [
+        34,
+        219
+      ],
+      "rawTextSHA256": "dd87466d6fee10e67bd5261aec9873bc6416f17d725498f2cf9533dfba317ff2",
+      "canonicalSHA256": "f27f9402f8975b82c886fb8e1617f18a5dd351d4f6fe1bb3e803fb831cee2f06"
+    },
+    {
+      "id": 2635167,
+      "bookId": 3764,
+      "lineIndex": 507,
+      "charCount": 202,
+      "canonicalUTF16": 203,
+      "paragraphUTF16": [
+        36,
+        166
+      ],
+      "rawTextSHA256": "3aa239704e9c4a4fcaee07f18080d6a2f1a960601fb375dd08235448506b6709",
+      "canonicalSHA256": "3a0c219434a00be8ea2ae1af0ef0870dca7131b538c5284a863533d77af3e597"
+    },
+    {
+      "id": 2635175,
+      "bookId": 3764,
+      "lineIndex": 515,
+      "charCount": 230,
+      "canonicalUTF16": 231,
+      "paragraphUTF16": [
+        34,
+        196
+      ],
+      "rawTextSHA256": "d6a53d03ab565bedff2e0758120adb78bdc647aec0484fb4fa8bc66599788dd7",
+      "canonicalSHA256": "3de0b4a9780258a1d8721093304543fec1628e393e7d1d43093c8e1c0821300d"
+    },
+    {
+      "id": 2635219,
+      "bookId": 3764,
+      "lineIndex": 559,
+      "charCount": 169,
+      "canonicalUTF16": 170,
+      "paragraphUTF16": [
+        28,
+        141
+      ],
+      "rawTextSHA256": "0da9237d6457944a7bea9ed396767186245673fe94157c67c730fae6c826ce50",
+      "canonicalSHA256": "7d082fd490c26519347bbfa198c819af04b8ece1c1a04db300b514a8bc6ec6b4"
+    },
+    {
+      "id": 2635228,
+      "bookId": 3764,
+      "lineIndex": 568,
+      "charCount": 248,
+      "canonicalUTF16": 249,
+      "paragraphUTF16": [
+        37,
+        211
+      ],
+      "rawTextSHA256": "c9c0c1d8ec6256b15545a5e5b4d35983e858c6af9eda9eb1bb65f05e796a63d2",
+      "canonicalSHA256": "7007810be6b3b2425c310f50815809fb8f4db797ffa709408d2a6ff04b0e1ec4"
+    },
+    {
+      "id": 2635238,
+      "bookId": 3764,
+      "lineIndex": 578,
+      "charCount": 177,
+      "canonicalUTF16": 178,
+      "paragraphUTF16": [
+        31,
+        146
+      ],
+      "rawTextSHA256": "1e9ce86bd8bcf1113fa62c529efb791e4fc7a64d03e2051fedd933d0cb9f8427",
+      "canonicalSHA256": "5f51aeb20b638bcda3cad0cf6517f3b4f04103fd63f0420c2f35de775cc93c9c"
+    },
+    {
+      "id": 2635258,
+      "bookId": 3764,
+      "lineIndex": 598,
+      "charCount": 520,
+      "canonicalUTF16": 521,
+      "paragraphUTF16": [
+        34,
+        486
+      ],
+      "rawTextSHA256": "0d8d1044d45832398dec0299bdcbc5180117a862c84c80cd7772e1fe4bc47a6b",
+      "canonicalSHA256": "b23dda41a27c4390b9041eefcc2854dabafe07e3131f18dd980773756a0eca0a"
+    },
+    {
+      "id": 2635271,
+      "bookId": 3764,
+      "lineIndex": 611,
+      "charCount": 275,
+      "canonicalUTF16": 276,
+      "paragraphUTF16": [
+        32,
+        243
+      ],
+      "rawTextSHA256": "5cee70efbb0439970e88249456d6e46774490096650f5f60b7ad06f221df9d6d",
+      "canonicalSHA256": "a9e98d42bf255fec5b5ce3abdc3a4f8ff8d3b5c5bf96a66581276e3a70248980"
+    },
+    {
+      "id": 2635287,
+      "bookId": 3764,
+      "lineIndex": 627,
+      "charCount": 162,
+      "canonicalUTF16": 163,
+      "paragraphUTF16": [
+        33,
+        129
+      ],
+      "rawTextSHA256": "6e5a36423cda16b641697bb4289f1d00d111cd452c7e6e89dcbdf499704e0b0f",
+      "canonicalSHA256": "535519f5582e657935959daab20ac92a636c1902231467357665b7ca81db7026"
+    },
+    {
+      "id": 2635425,
+      "bookId": 3764,
+      "lineIndex": 765,
+      "charCount": 91,
+      "canonicalUTF16": 92,
+      "paragraphUTF16": [
+        27,
+        64
+      ],
+      "rawTextSHA256": "d987491c5733c2a2b053bb0e2067f640b85aad5a9895c0235a0904fb37e186fb",
+      "canonicalSHA256": "9002f855fe21bc292f63f834bbf5138efef58099dfc53d35ad8470ef4191779c"
+    },
+    {
+      "id": 2635452,
+      "bookId": 3764,
+      "lineIndex": 792,
+      "charCount": 386,
+      "canonicalUTF16": 387,
+      "paragraphUTF16": [
+        35,
+        351
+      ],
+      "rawTextSHA256": "5d182fb420467e626468d5fef5d8ffa3551394140e068d34e220ef7be6e3a890",
+      "canonicalSHA256": "2343241c69829a844ed65f6c91f69b17ebff348aedac2fafa8384e79b4b2329c"
+    },
+    {
+      "id": 2635464,
+      "bookId": 3764,
+      "lineIndex": 804,
+      "charCount": 231,
+      "canonicalUTF16": 232,
+      "paragraphUTF16": [
+        42,
+        189
+      ],
+      "rawTextSHA256": "398017c6abc93e6fd156821f803a843f7efe702b462591d5fb02db28bde340f3",
+      "canonicalSHA256": "aff01f68933219dbb64ee8e65ee7f117efc8c42ef07d28433dfd14fc8e20c232"
+    },
+    {
+      "id": 2635520,
+      "bookId": 3764,
+      "lineIndex": 860,
+      "charCount": 117,
+      "canonicalUTF16": 118,
+      "paragraphUTF16": [
+        33,
+        84
+      ],
+      "rawTextSHA256": "5a48df39049c06ef6cf7b1c22641d8581beb08ae05926ba558a5229144d7376b",
+      "canonicalSHA256": "9a896dfef1fe6bb8e44cca29b2ee6d45e59802ef36a417262a7050d0c69c9eac"
+    },
+    {
+      "id": 2635544,
+      "bookId": 3764,
+      "lineIndex": 884,
+      "charCount": 370,
+      "canonicalUTF16": 371,
+      "paragraphUTF16": [
+        27,
+        343
+      ],
+      "rawTextSHA256": "d9f78c83d3949ecd21b1ef5645b9687035d6f373e1116d2df8516766c1a76f73",
+      "canonicalSHA256": "5e4336849d9fbecd5400a70e5bd410e472255977f771ba787a272e33ac21db54"
+    },
+    {
+      "id": 2635573,
+      "bookId": 3764,
+      "lineIndex": 913,
+      "charCount": 128,
+      "canonicalUTF16": 129,
+      "paragraphUTF16": [
+        33,
+        95
+      ],
+      "rawTextSHA256": "a8b4fb4df1d15ec2f909406f957fd819123f3c0b91def514e5626600dc4b0b83",
+      "canonicalSHA256": "4a949d626d625710ff058fe5b632925e541376d25b3f8316cc8b0dddcda96c70"
+    },
+    {
+      "id": 2635584,
+      "bookId": 3764,
+      "lineIndex": 924,
+      "charCount": 414,
+      "canonicalUTF16": 415,
+      "paragraphUTF16": [
+        33,
+        381
+      ],
+      "rawTextSHA256": "21790348570936d8d2d55a3a09345a9499677bfac890835e2eeeefbf4fce5aff",
+      "canonicalSHA256": "9cd9a4a9fd6be45e8d55a1c9a639cf91674cbb84b9ec37dd4ee4645d9b56407c"
+    },
+    {
+      "id": 6173911,
+      "bookId": 1,
+      "lineIndex": 1069,
+      "charCount": 206,
+      "canonicalUTF16": 205,
+      "paragraphUTF16": [
+        157,
+        46
+      ],
+      "rawTextSHA256": "c1443db595cb8e62d0061a709f2e53f4fbb54d3a4e4453b11b1ad52480e87f55",
+      "canonicalSHA256": "22424ae0a40457aa6e1f9d1f6f6ccbcae0e71e4df62417bc3bfc18ad276545b5"
+    },
+    {
+      "id": 6334145,
+      "bookId": 382,
+      "lineIndex": 2325,
+      "charCount": 307,
+      "canonicalUTF16": 308,
+      "paragraphUTF16": [
+        191,
+        116
+      ],
+      "rawTextSHA256": "c26d5a2d08e257a7ffad524877318feede6d9d03eb3454062c12f29b5ee7f032",
+      "canonicalSHA256": "5f0934970ba9e1ec420aebf4b1b836cc1e0d1d0f9c971ca2f32d7e1e93f4b050"
+    },
+    {
+      "id": 6349704,
+      "bookId": 3163,
+      "lineIndex": 350,
+      "charCount": 472,
+      "canonicalUTF16": 473,
+      "paragraphUTF16": [
+        10,
+        462
+      ],
+      "rawTextSHA256": "792fb26701d8ee09e394511256159d1983c4edd5b4189cca47fbea452fc28d60",
+      "canonicalSHA256": "8a18ea5b08d84a8529394e964e7d7ff99d422a0f069d5d050c65425551f7e00c"
+    },
+    {
+      "id": 6350222,
+      "bookId": 3152,
+      "lineIndex": 525,
+      "charCount": 36,
+      "canonicalUTF16": 37,
+      "paragraphUTF16": [
+        9,
+        27
+      ],
+      "rawTextSHA256": "bec5c618a95cb4038c79a1f033cac9f48c8a3ae028da10e17f7c75fc711ad073",
+      "canonicalSHA256": "2ead410f57be3912d87f5611e61664a6a8e05a81caae896d072018b390aea48c"
+    }
+  ],
+  "longMultiParagraphRows": [],
+  "qualificationMode": false
+}

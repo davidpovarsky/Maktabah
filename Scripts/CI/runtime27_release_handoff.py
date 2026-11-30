@@ -22,7 +22,7 @@ PRODUCT_ROOTS = (
     "build/DerivedData/Build/Products",
     "build/SafariPrototypeReference/DerivedData/Build/Products/Debug-iphonesimulator/SafariPrototypeReference.app",
 )
-ALLOWED_ROOTS = PRODUCT_ROOTS + ("build/hq-stage2", "build/artifacts")
+ALLOWED_ROOTS = PRODUCT_ROOTS + ("build/hq-stage2", "build/artifacts", "build/study-layout-source-oracle")
 KINDS = {
     "build": ("runtime27-release-build-handoff", "Release build and prototype", "RELEASE_BUILD_ONLY_PASS"),
     "native": ("runtime27-release-native-handoff", "Release native matrix (partial acceptance)",
@@ -117,7 +117,7 @@ def reviewed_driver_inputs(root):
     """
     raw = subprocess.check_output([
         "git", "ls-tree", "-r", "-z", "HEAD", "--", WORKFLOW, "Scripts/CI",
-        "Maktabah-iOSUITests", "docs/hq-integration/runtime27", "tools/verify_xcresult_zero_skips.py"
+        "Maktabah-iOSUITests", "Maktabah-iOSNativeTests", "docs/hq-integration/runtime27", "tools/verify_xcresult_zero_skips.py"
     ], cwd=root, timeout=120)
     expected = {}
     for entry in raw.split(b"\0"):

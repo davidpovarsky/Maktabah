@@ -1,0 +1,123 @@
+{
+  "kind": "INDEPENDENT_READ_ONLY_OFFICIAL_DB_SQL_AND_ZSTD",
+  "native_installed_db_verified": false,
+  "db_sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef",
+  "book_rows": [
+    {
+      "id": 1,
+      "title": "בראשית",
+      "heRef": "בראשית",
+      "dependenceType": null,
+      "collectiveTitleHe": null,
+      "collectiveTitleEn": null
+    },
+    {
+      "id": 28,
+      "title": "תהילים",
+      "heRef": "תהילים",
+      "dependenceType": null,
+      "collectiveTitleHe": null,
+      "collectiveTitleEn": null
+    },
+    {
+      "id": 3276,
+      "title": "חומת אנך על תהלים",
+      "heRef": "חומת אנך על תהלים",
+      "dependenceType": "commentary",
+      "collectiveTitleHe": "חומת אנך",
+      "collectiveTitleEn": "Chomat Anakh"
+    }
+  ],
+  "links": [
+    {
+      "id": 6527399,
+      "sourceBookId": 28,
+      "targetBookId": 3276,
+      "sourceLineId": 6190128,
+      "targetLineId": 6610215,
+      "targetLineIndex": 756,
+      "targetBookOrderIndex": 27,
+      "connectionTypeId": 1,
+      "baseProvenance": 2
+    },
+    {
+      "id": 6527482,
+      "sourceBookId": 28,
+      "targetBookId": 3276,
+      "sourceLineId": 6190168,
+      "targetLineId": 6610224,
+      "targetLineIndex": 774,
+      "targetBookOrderIndex": 27,
+      "connectionTypeId": 1,
+      "baseProvenance": 2
+    }
+  ],
+  "coverage": [],
+  "suppressed": [],
+  "toc": [
+    {
+      "id": 599,
+      "bookId": 28,
+      "parentId": null,
+      "textId": 149,
+      "level": 0,
+      "lineId": 15826,
+      "isLastChild": 1,
+      "hasChildren": 1,
+      "text": "תהילים"
+    },
+    {
+      "id": 718,
+      "bookId": 28,
+      "parentId": 599,
+      "textId": 202,
+      "level": 1,
+      "lineId": 17968,
+      "isLastChild": 0,
+      "hasChildren": 0,
+      "text": "פרק קיט"
+    }
+  ],
+  "lines": [
+    {
+      "id": 17968,
+      "bookId": 28,
+      "lineIndex": 2142,
+      "heRef": null,
+      "tocEntryId": null,
+      "charCount": 7
+    },
+    {
+      "id": 6190128,
+      "bookId": 28,
+      "lineIndex": 2143,
+      "heRef": "תהילים, קיט, א",
+      "tocEntryId": null,
+      "charCount": 65
+    },
+    {
+      "id": 6190168,
+      "bookId": 28,
+      "lineIndex": 2183,
+      "heRef": "תהילים, קיט, מא",
+      "tocEntryId": null,
+      "charCount": 68
+    },
+    {
+      "id": 6610215,
+      "bookId": 3276,
+      "lineIndex": 756,
+      "heRef": "חומת אנך על תהלים, קיט, א, א",
+      "tocEntryId": null,
+      "charCount": 535
+    },
+    {
+      "id": 6610224,
+      "bookId": 3276,
+      "lineIndex": 774,
+      "heRef": "חומת אנך על תהלים, קיט, מא, א",
+      "tocEntryId": null,
+      "charCount": 151
+    }
+  ]
+}
