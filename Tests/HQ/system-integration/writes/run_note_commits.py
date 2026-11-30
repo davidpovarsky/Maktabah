@@ -36,6 +36,9 @@ paths = [
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+    "Source/Extensions/Array+Chunked.swift",
     *["Source/ChavrusaText/SystemIntegration/Writes/Storage/" + name for name in (
         "MaktabahUserDataFileLease.swift", "MaktabahUserDataStorage.swift",
         "LegacyIdentitySharedDatabase.swift")],

@@ -37,4 +37,10 @@ enum MaktabahShareCopy {
     static var noContents: String { text("share.noContents", "No contents are available for this book.") }
     static var noRelated: String { text("share.noRelated", "No related sources were found for this passage.") }
     static var boundedSources: String { text("share.boundedSources", "Showing the first 100 entries.") }
+    static var saveTitle: String { text("share.saveTitle", "Save in Otzaria") }
+    static var addNote: String { text("share.addNote", "Add Note") }
+    static var addFavorite: String { text("share.addFavorite", "Add to Favorites") }
+    static var preparingNote: String { text("share.preparingNote", "Preparing Note") }
+    static var saving: String { text("share.saving", "Saving") }
+    static var close: String { text("share.close", "Close") }
 }

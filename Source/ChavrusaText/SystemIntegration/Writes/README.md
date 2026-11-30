@@ -224,3 +224,46 @@ actor-isolation warning in the original UITextView remains. This gate does not
 establish original provider cold launch, resource packaging, App Intents metadata
 extraction, hosted editor interaction, complete extension linking, device
 behavior, or TestFlight delivery. Those require the integrated original targets.
+
+## Integrated original extension closure
+
+The actual MaktabahShare target uses MaktabahSaveShareViewController, the same
+compact catalog/search/reader views as Action, and MaktabahCompactNoteEditor.
+Its confirmation action prepares an unsaved original note, then the original
+editor owns fields, validation and asynchronous Save. A successful original
+transaction completes the Share request. Adding the current passage to the
+original favorites also completes only after the original store returns.
+The host never activates an application window. External text/URL prefills the
+note intact; the original save limit remains recoverable in the editor.
+
+Raw selection coordinates from LibraryStudyTextBlock are validated against the
+same current source/mode. The original DirectionalProjection is applied to the
+prefix and selected slice, preserving occurrence identity without a text search.
+The resulting UTF16 range and text are passed together to the original draft
+factory. The selected reader mode is captured and cannot silently change.
+
+The app retains the original note title DAO in Annotation+BookTitles.swift.
+The original plain-write policy moves into AnnotationLocalEditorStoragePolicy;
+the rich editor delegates to this same implementation and namespace.
+The original AnnotationOriginalTagBodyProjection and pure Array.chunked
+implementation are extracted with their original bodies. Original target
+memberships are inherited from their original files. The extension does not
+compile an alternate repository, renderer, annotation coordinator or cache.
+
+AnnotationStore remains the original local owner; only application CloudKit
+transport calls are excluded under MAKTABAH_EXTENSION. Its original repository
+still atomically maintains pending sync. Original native rich-editor SDK
+lifetimes remain application-only; the identical SQLite lifetime is used in
+extensions. The integrated SQL and SDK gates compile the actual extracted
+policies, replacing the previous explicit unexecuted policy declarations.
+
+The generator assembles four system targets with API-only checks, original
+provider Pods, exact App Groups and separate distribution profile keys.
+The app exposes ten configured shortcuts. The central catalog and extension
+names include en/he/ar/id. Presentation defaults also mirror the two original
+recent annotation-color preferences without publishing extension settings back.
+
+Project assembly, source checks and previous component receipts are not full
+native acceptance. The integrated Share still requires native linking, actual
+hosted editor interaction, cold process/provider and original app reload checks,
+signed-device behavior, and a processed TestFlight upload.

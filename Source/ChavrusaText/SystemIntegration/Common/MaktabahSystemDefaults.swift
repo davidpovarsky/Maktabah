@@ -8,7 +8,8 @@ enum MaktabahSystemDefaults {
     private static let presentationKeys = [
         "textViewFontSize", "textViewFontName", "textViewBackgroundColorLight",
         "textViewBackgroundColorDark", "textViewShowHarakat", "libraryReaderTextMode.v1",
-        "lineHeight", "enableAnnotationClick", "textViewEnhancedUnderline", "useDefaultTheme"
+        "lineHeight", "enableAnnotationClick", "textViewEnhancedUnderline", "useDefaultTheme",
+        "recentHighlightColors", "recentUnderlineColors"
     ]
     private static var observation: NSObjectProtocol?
 

@@ -3,7 +3,7 @@ import UIKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Principal controller for both the native Share and Action extension targets.
+/// Principal controller for the read-only native Action extension target.
 @MainActor
 final class MaktabahShareViewController: UIViewController {
     private var model: MaktabahCompactShareModel?
@@ -20,18 +20,7 @@ final class MaktabahShareViewController: UIViewController {
         }, finish: { [weak self] text in
             self?.complete(text: text)
         })
-        let host = UIHostingController(rootView: root)
-        addChild(host)
-        host.view.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(host.view)
-        NSLayoutConstraint.activate([
-            host.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            host.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            host.view.topAnchor.constraint(equalTo: view.topAnchor),
-            host.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
-        host.didMove(toParent: self)
-        preferredContentSize = CGSize(width: 520, height: 620)
+        MaktabahExtensionViewHost.install(root, in: self)
 
         inputTask = Task { [weak self, weak model] in
             guard let self, let model, let context = extensionContext else { return }

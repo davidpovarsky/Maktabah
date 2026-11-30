@@ -392,7 +392,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         try transaction(cleanupTags: true) {
             // Recheck the actual current body inside this original transaction.
             // A prior sheet inspection cannot authorize overwriting a rich note.
-            try AnnotationLocalEditorPersistence.requirePlainWrite(
+            try AnnotationLocalEditorStoragePolicy.requirePlainWrite(
                 database: _db, annotationID: id, originalRecordID: annotation.ckRecordId
             )
             let sql = "UPDATE \(annotationsTable) SET \(colAnnColor) = ?, \(colAnnType) = ?, \(colAnnNote) = ?, \(colAnnLastModified) = ? WHERE \(colAnnId) = ?;"

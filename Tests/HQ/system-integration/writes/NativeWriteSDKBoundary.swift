@@ -46,16 +46,6 @@ struct AnnotationCoordinator {
                         page: Int, part: Int, diacriticsText: String?, showHarakat: Bool,
                         mode: AnnotationMode = .highlight, backendLocator: TextLocator? = nil) throws -> Annotation { fatalError() }
 }
-enum AnnotationLocalEditorPersistence {
-    static func requirePlainWrite(database: SQLiteDatabase, annotationID: Int64, originalRecordID: String?) throws { fatalError() }
-}
-enum AnnotationOriginalTagBodyProjection {
-    static func refresh(database: SQLiteDatabase, annotationID: Int64, recordID: String?,
-                        digest: any AnnotationExchangeDigesting) throws { fatalError() }
-}
-extension Array {
-    func chunked(into count: Int) -> [[Element]] { fatalError() }
-}
 extension String {
     func convertToArabicDigits() -> String { fatalError() }
     // Unrelated search helpers called by StringExt, which supplies the original

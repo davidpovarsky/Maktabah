@@ -7,7 +7,9 @@ import OtzariaActionCore
 struct MaktabahCompactShareView: View {
     @Bindable var model: MaktabahCompactShareModel
     let cancel: () -> Void
-    let finish: (String) -> Void
+    var finish: ((String) -> Void)? = nil
+    var saveNote: (() -> Void)? = nil
+    var addFavorite: (() -> Void)? = nil
 
     var body: some View {
         NavigationStack {
@@ -39,7 +41,7 @@ struct MaktabahCompactShareView: View {
                 }
             }
             .background(Color.appBackground)
-            .navigationTitle(MaktabahShareCopy.title)
+            .navigationTitle(saveNote == nil ? MaktabahShareCopy.title : MaktabahShareCopy.saveTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -186,6 +188,10 @@ struct MaktabahCompactShareView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    if let addFavorite {
+                        Button(MaktabahShareCopy.addFavorite, systemImage: "star", action: addFavorite)
+                            .accessibilityIdentifier("system-share-add-favorite")
+                    }
                     Button(MaktabahShareCopy.contents, systemImage: "list.bullet") {
                         model.sourcePanel = .contents
                     }
@@ -199,11 +205,17 @@ struct MaktabahCompactShareView: View {
                 .accessibilityIdentifier("system-share-source-actions")
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(MaktabahShareCopy.copySource) {
-                    if let text = model.returnedText { finish(text) }
+                if let saveNote {
+                    Button(MaktabahShareCopy.addNote, action: saveNote)
+                        .disabled(model.preferredPassageLocator == nil || model.isReading)
+                        .accessibilityIdentifier("system-share-add-note")
+                } else {
+                    Button(MaktabahShareCopy.copySource) {
+                        if let text = model.returnedText { finish?(text) }
+                    }
+                    .disabled(model.returnedText == nil || finish == nil)
+                    .accessibilityIdentifier("system-share-use-source")
                 }
-                .disabled(model.returnedText == nil)
-                .accessibilityIdentifier("system-share-use-source")
             }
         }
         .accessibilityIdentifier("system-share-reader")

@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 import OtzariaActionCore
-#if os(iOS) && canImport(AnytypeOriginalEditor)
+#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
 import AnytypeOriginalEditor
 #endif
 
@@ -19,7 +19,7 @@ enum AnnotationLocalEditorError: Error, Sendable, Equatable {
 final class AnnotationLocalEditorLifetime: Sendable {
     private struct State: Sendable {
         var retired = false
-        #if os(iOS) && canImport(AnytypeOriginalEditor)
+        #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
         struct NativeImportLink: Sendable {
             weak var source: AnytypeOriginalAnnotationImportSourceLifetime?
         }
@@ -37,7 +37,7 @@ final class AnnotationLocalEditorLifetime: Sendable {
     private let state = Mutex(State())
 
     func retire() {
-        #if os(iOS) && canImport(AnytypeOriginalEditor)
+        #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
         let retained = state.withLock { value -> (
             [AnytypeOriginalAnnotationImportSourceLifetime],
             [AnytypeOriginalEditorLocalAnnotationSourceLifetime],
@@ -77,7 +77,7 @@ final class AnnotationLocalEditorLifetime: Sendable {
         }
     }
 
-    #if os(iOS) && canImport(AnytypeOriginalEditor)
+    #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
     /// Called only for a newly prepared exact saved-row owner, outside every
     /// Host transaction/repository lock. There is no arbitrary observer closure.
     /// An already retired parent also retires the incoming SDK token before

@@ -38,6 +38,7 @@ final class MaktabahCompactShareModel {
     private(set) var selectedText: String?
     private(set) var selectedLocator: TextLocator?
     private(set) var selectedSourceRange: NSRange?
+    private(set) var selectedTextMode: LibraryReaderTextMode?
     var showReader = false
 
     @ObservationIgnored private let service: MaktabahBackgroundLibraryService
@@ -175,6 +176,7 @@ final class MaktabahCompactShareModel {
         selectedText = nil
         selectedLocator = nil
         selectedSourceRange = nil
+        selectedTextMode = nil
         section = nil
         readerError = nil
         isReading = true
@@ -210,6 +212,7 @@ final class MaktabahCompactShareModel {
         selectedText = nil
         selectedLocator = nil
         selectedSourceRange = nil
+        selectedTextMode = nil
     }
 
     func select(sourceText: String, range: NSRange, locator: TextLocator) {
@@ -222,12 +225,25 @@ final class MaktabahCompactShareModel {
         selectedText = mapped.selectedText
         selectedLocator = locator
         selectedSourceRange = mapped.sourceRange
+        selectedTextMode = TextViewState.shared.readerTextMode
     }
 
     func clearSelection() {
         selectedText = nil
         selectedLocator = nil
         selectedSourceRange = nil
+        selectedTextMode = nil
+    }
+
+    var preferredPassageLocator: TextLocator? {
+        guard let section, !isReading else { return nil }
+        if let selectedLocator, section.segments.contains(where: { $0.locator == selectedLocator }) {
+            return selectedLocator
+        }
+        if let lastLocator, section.segments.contains(where: { $0.locator == lastLocator }) {
+            return lastLocator
+        }
+        return section.segments.first?.locator
     }
 
     var returnedText: String? {

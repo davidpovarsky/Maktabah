@@ -203,6 +203,93 @@
           }
         }
       }
+    },
+    "Add a note in \\(.applicationName)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a note in \\(.applicationName)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוסף הערה ב־\\(.applicationName)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف ملاحظة في \\(.applicationName)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan catatan di \\(.applicationName)"
+          }
+        }
+      }
+    },
+    "Set a passage favorite in \\(.applicationName)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a passage favorite in \\(.applicationName)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה קטע במועדפים ב־\\(.applicationName)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيّن مقطعًا في المفضلة في \\(.applicationName)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atur favorit bagian teks di \\(.applicationName)"
+          }
+        }
+      }
+    },
+    "Set a book favorite in \\(.applicationName)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a book favorite in \\(.applicationName)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה ספר במועדפים ב־\\(.applicationName)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عيّن كتابًا في المفضلة في \\(.applicationName)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atur favorit buku di \\(.applicationName)"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

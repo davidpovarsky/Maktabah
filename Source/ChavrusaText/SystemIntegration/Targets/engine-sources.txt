@@ -133,3 +133,4 @@ Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift
 Source/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift
 Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m
 Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift
+Source/Extensions/Array+Chunked.swift
