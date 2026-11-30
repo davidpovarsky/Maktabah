@@ -1,0 +1,350 @@
+{
+  "startedAt": "2026-11-30T06:11:11.121345+00:00",
+  "canonical": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+  "candidates": [
+    {
+      "candidate": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/Vendor/SefariaMobile/Upstream/node_modules",
+      "inventory": {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/Vendor/SefariaMobile/Upstream/node_modules",
+        "rootMode": 493,
+        "inventorySHA256": "b713a919b6e6537b8a2ddf17bc19ec6a52e96e2ff1ca20637c7eb23971f5e8e3",
+        "compressedInventorySHA256": "8bcc4b2fb569abbd273f0cc4e331c08e99cc546abda44c65b971eb26ada232de",
+        "records": 78046,
+        "counts": {
+          "file": 66087,
+          "directory": 11843,
+          "symlink": 116
+        },
+        "logicalFileBytes": 573361444,
+        "allocatedBytesByDu": 764747776
+      },
+      "exact": true,
+      "missingCount": 0,
+      "extraCount": 0,
+      "differentCount": 0,
+      "firstDifferences": [],
+      "restorationCanonical": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+      "restorationRequiresExactInventory": "b713a919b6e6537b8a2ddf17bc19ec6a52e96e2ff1ca20637c7eb23971f5e8e3",
+      "openHandleCheck": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "",
+        "outputTruncated": false
+      }
+    },
+    {
+      "candidate": "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/source/Vendor/SefariaMobile/Upstream/node_modules",
+      "inventory": {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/source/Vendor/SefariaMobile/Upstream/node_modules",
+        "rootMode": 448,
+        "inventorySHA256": "c9835f2b13aa126818767b94dcf1027ca2b99b207123fd97e2f4006febbd5dbc",
+        "compressedInventorySHA256": "0bee6762f110e1b6ef0bf588e95f7731079d1c1900cc01db73886f0bdd57821c",
+        "records": 78046,
+        "counts": {
+          "file": 66087,
+          "directory": 11843,
+          "symlink": 116
+        },
+        "logicalFileBytes": 573361444,
+        "allocatedBytesByDu": 764706816
+      },
+      "exact": false,
+      "missingCount": 0,
+      "extraCount": 0,
+      "differentCount": 78046,
+      "firstDifferences": [
+        {
+          "path": ".bin",
+          "canonical": {
+            "mode": 493,
+            "kind": "directory"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "directory"
+          }
+        },
+        {
+          "path": ".bin/acorn",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../acorn/bin/acorn"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../acorn/bin/acorn"
+          }
+        },
+        {
+          "path": ".bin/atob",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../atob/bin/atob.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../atob/bin/atob.js"
+          }
+        },
+        {
+          "path": ".bin/babylon",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../babylon/bin/babylon.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../babylon/bin/babylon.js"
+          }
+        },
+        {
+          "path": ".bin/browserslist",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../browserslist/cli.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../browserslist/cli.js"
+          }
+        },
+        {
+          "path": ".bin/create-jest",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../create-jest/bin/create-jest.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../create-jest/bin/create-jest.js"
+          }
+        },
+        {
+          "path": ".bin/depcheck",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../depcheck/bin/depcheck.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../depcheck/bin/depcheck.js"
+          }
+        },
+        {
+          "path": ".bin/envinfo",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../envinfo/dist/cli.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../envinfo/dist/cli.js"
+          }
+        },
+        {
+          "path": ".bin/eslint",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../eslint/bin/eslint.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../eslint/bin/eslint.js"
+          }
+        },
+        {
+          "path": ".bin/eslint-config-prettier",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../eslint-config-prettier/bin/cli.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../eslint-config-prettier/bin/cli.js"
+          }
+        },
+        {
+          "path": ".bin/esparse",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../esprima/bin/esparse.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../esprima/bin/esparse.js"
+          }
+        },
+        {
+          "path": ".bin/esvalidate",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../esprima/bin/esvalidate.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../esprima/bin/esvalidate.js"
+          }
+        },
+        {
+          "path": ".bin/excpretty",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../@expo/xcpretty/build/cli.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../@expo/xcpretty/build/cli.js"
+          }
+        },
+        {
+          "path": ".bin/expo",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../expo/bin/cli"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../expo/bin/cli"
+          }
+        },
+        {
+          "path": ".bin/expo-internal",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../@expo/cli/build/bin/cli"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../@expo/cli/build/bin/cli"
+          }
+        },
+        {
+          "path": ".bin/expo-modules-autolinking",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../expo/bin/autolinking"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../expo/bin/autolinking"
+          }
+        },
+        {
+          "path": ".bin/fingerprint",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../@expo/fingerprint/bin/cli.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../@expo/fingerprint/bin/cli.js"
+          }
+        },
+        {
+          "path": ".bin/fxparser",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../fast-xml-parser/src/cli/cli.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../fast-xml-parser/src/cli/cli.js"
+          }
+        },
+        {
+          "path": ".bin/he",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../he/bin/he"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../he/bin/he"
+          }
+        },
+        {
+          "path": ".bin/image-size",
+          "canonical": {
+            "mode": 493,
+            "kind": "symlink",
+            "target": "../image-size/bin/image-size.js"
+          },
+          "candidate": {
+            "mode": 448,
+            "kind": "symlink",
+            "target": "../image-size/bin/image-size.js"
+          }
+        }
+      ],
+      "restorationCanonical": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+      "restorationRequiresExactInventory": "b713a919b6e6537b8a2ddf17bc19ec6a52e96e2ff1ca20637c7eb23971f5e8e3",
+      "openHandleCheck": {
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "",
+        "outputTruncated": false
+      }
+    }
+  ],
+  "deleted": false,
+  "sourceModified": false,
+  "freeBytesBefore": 4648136704,
+  "status": "EXACT_DUPLICATES_FOUND",
+  "canonicalInventory": {
+    "root": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+    "rootMode": 493,
+    "inventorySHA256": "b713a919b6e6537b8a2ddf17bc19ec6a52e96e2ff1ca20637c7eb23971f5e8e3",
+    "compressedInventorySHA256": "8bcc4b2fb569abbd273f0cc4e331c08e99cc546abda44c65b971eb26ada232de",
+    "records": 78046,
+    "counts": {
+      "file": 66087,
+      "directory": 11843,
+      "symlink": 116
+    },
+    "logicalFileBytes": 573361444,
+    "allocatedBytesByDu": 764706816
+  },
+  "processCommandMatches": {
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/Vendor/SefariaMobile/Upstream/node_modules": [],
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/source/Vendor/SefariaMobile/Upstream/node_modules": []
+  },
+  "finishedAt": "2026-11-30T06:15:42.099702+00:00",
+  "durationSeconds": 270.979,
+  "freeBytesAfter": 2844364800
+}

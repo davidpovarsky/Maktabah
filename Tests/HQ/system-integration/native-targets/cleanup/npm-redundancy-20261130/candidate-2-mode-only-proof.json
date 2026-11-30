@@ -1,0 +1,15 @@
+{
+  "samePaths": true,
+  "differentPayloadOrKindOrLinkTargetCount": 0,
+  "firstDifferences": [],
+  "allDifferencesOnlyMode": true,
+  "rootMode": 448,
+  "entryModes": {
+    "0o700": 12895,
+    "0o600": 65151
+  },
+  "canonicalInventorySHA256": "b713a919b6e6537b8a2ddf17bc19ec6a52e96e2ff1ca20637c7eb23971f5e8e3",
+  "candidateInventorySHA256": "c9835f2b13aa126818767b94dcf1027ca2b99b207123fd97e2f4006febbd5dbc",
+  "restoration": "Restore the complete retained canonical tree, then apply every entry mode from candidate-2-inventory.json.gz without following symlinks and restore root mode0700; verify candidate inventory digest. No content delta exists only if allDifferencesOnlyMode is true.",
+  "deleted": false
+}
