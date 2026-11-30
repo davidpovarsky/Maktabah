@@ -1,0 +1,52 @@
+{
+  "status": "COMPONENT_CHECKS_PASS",
+  "baseRevision": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "exit": 0,
+  "elapsedSeconds": 6.037090875,
+  "scope": "Actual original Foundation/CryptoKit/SQLite projection and reconciliation; recording OS sink, no system UI execution",
+  "nativeTestsExecuted": 0,
+  "sourceSHA256": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift": "e841911df7e04c37a949581c9e8d8fcc470f4fb42942840328f94519b4fb30a8",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift": "6ab67e3370da26a49bbec73846eb0e5afd1c000479ba24795be6b1e98ea9d99a",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift": "c259d73843caf0d1a8235fca63573b965506ab238acc36cc330efd8870e1f676",
+    "Tests/HQ/system-integration/spotlight/run.py": "13a498a103132914e44a817c0cc651a83dfea60c7e241bcce75fe6d43bb4a63c",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift": "59d54b58b5b25793a15bc8a17252227d0226af679fe8be0afcf8b489b816e909",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift": "2b62356040e135f8e05f19bb1773ba661a3ffa298409163e0b44543c55ba4cbf",
+    "Tests/HQ/system-integration/spotlight/SpotlightProjectionAcceptance.swift": "c327003513099c0d581b77137eb35d805dc9001e1286cd5b65fb84a32777b271"
+  },
+  "logSHA256": "66a7bf5b7a021d2c9fe055bee67bb3d38620054386942f96bc7c979ed3a8f198",
+  "coreSpotlightMacSDK": {
+    "exit": 0,
+    "elapsedSeconds": 1.283595708,
+    "logSHA256": "e964fa6e6c7e8341285c16776916995383dbb1ebec0ccb396569a7a82cd53786",
+    "scope": "Actual CoreSpotlight/Foundation/UTType API typecheck on Apple SDK; iOS AppEntity association branch requires final native target build"
+  },
+  "componentResult": {
+    "count": 16,
+    "passed": [
+      "deduplicate-work-preserve-paths-and-language",
+      "identity-survives-locale-and-reader-position",
+      "same-title-results-expose-original-localized-source",
+      "old-preview-cache-decodes-and-reindexes-source-label",
+      "strict-identifiers-and-unicode",
+      "category-full-path-identity",
+      "backend-isolation",
+      "incomplete-snapshots-cannot-authorize-removal",
+      "preview-is-bounded-with-complete-index",
+      "bounded-index-and-cold-readonly-preview-cache",
+      "incremental-noop-and-metadata-refresh",
+      "deletion-reconciles-and-preserves-other-sources",
+      "system-purge-force-reindex",
+      "system-reindex-survives-unavailable-source",
+      "failed-batch-resume-is-idempotent",
+      "concurrent-submissions-serialize-os-writes"
+    ],
+    "scope": "Actual source models, projector, SQLite cache and reconciliation; recording OS sink. No system UI claim."
+  },
+  "sourceRevision": "f41980750549b9ab5b76e5976ec5bd16cc3509b0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "macStage": "/Users/m1/builds/otzaria-system-integration-20261130/verification/runtime-source-labels-6ace",
+  "runtimeStatus": "NOT_EXECUTED"
+}

@@ -73,6 +73,45 @@ struct SpotlightProjectionAcceptance {
         try require(SpotlightLibraryIdentity.work(moved).searchableIdentifier == one.id, "Position changed work identity")
         passed.append("identity-survives-locale-and-reader-position")
 
+        let sourceItems = try BackendID.allCases.map { backend in
+            let snapshot = try SpotlightCatalogProjection.make(backend: backend,
+                roots: [work("same", backend: backend, title: "Same")], localeIdentifier: "he")
+            return try unwrap(snapshot.items.first)
+        }
+        try require(Set(sourceItems.map(\.title)).count == 1, "Source labels rewrote original book titles")
+        try require(Set(sourceItems.map(\.sourceQualifiedTitle)).count == 3, "Native result titles hide their original source")
+        for item in sourceItems {
+            try require(item.sourceName == item.identity.backend.displayName
+                && item.sourceQualifiedTitle.hasSuffix(" · " + item.identity.backend.displayName),
+                "Hebrew source metadata does not use original BackendID names")
+            try require(item.keywords.contains(item.identity.backend.displayName)
+                && item.keywords.contains(item.identity.backend.englishDisplayName)
+                && item.keywords.contains(item.identity.backend.rawValue), "Source discovery keywords were lost")
+        }
+        try require(english.items.allSatisfy { $0.sourceName == BackendID.otzaria.englishDisplayName },
+                    "English source metadata does not use the original language policy")
+        passed.append("same-title-results-expose-original-localized-source")
+
+        var oldPayload = try unwrap(JSONSerialization.jsonObject(with: one.encoded()) as? [String: Any])
+        oldPayload.removeValue(forKey: "sourceName")
+        oldPayload["keywords"] = one.keywords.filter {
+            ![BackendID.otzaria.displayName, BackendID.otzaria.englishDisplayName, BackendID.otzaria.rawValue].contains($0)
+        }
+        let old = try JSONDecoder().decode(SpotlightLibraryItem.self,
+            from: JSONSerialization.data(withJSONObject: oldPayload, options: [.sortedKeys]))
+        try require(old.sourceName == nil && old.id == one.id && old.locator == one.locator,
+                    "Old derived preview rows must decode with unchanged identity")
+        let oldFingerprint = try old.fingerprint(), newFingerprint = try one.fingerprint()
+        try require(oldFingerprint != newFingerprint, "Source labels did not invalidate old indexed metadata")
+        let migrationStore = try SpotlightProjectionStore(url: root.appendingPathComponent("metadata-update.sqlite"))
+        try await migrationStore.stage([old]); try await migrationStore.acknowledge([old])
+        let migrationSink = RecordingIndex()
+        let migrationIndexer = SpotlightCatalogIndexer(sink: migrationSink, store: migrationStore, batchSize: 2)
+        let metadataUpdate = try await migrationIndexer.reconcile(.init(backend: .otzaria, items: [one]))
+        try require(metadataUpdate.indexed == 1 && metadataUpdate.deleted == 0,
+                    "Previously indexed metadata was not updated under the same item ID")
+        passed.append("old-preview-cache-decodes-and-reindexes-source-label")
+
         for item in initial.items {
             try require(SpotlightLibraryIdentity(searchableIdentifier: item.id) == item.identity, "Identity failed round trip")
         }
