@@ -3185,6 +3185,10 @@
 			isa = PBXBuildFile;
 			fileRef = 8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */;
 		};
+		F5D45F3F5D28E8D29466A5DF /* Annotation.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -5267,6 +5271,12 @@
 			path = "Source/Features/Narrator/Models/TabaqaGroup.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json.xcstrings;
+			path = "Source/Features/Annotations/Models/Annotation.xcstrings";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -7321,6 +7331,7 @@
 				10CE34693FC7F73285DD500A /* ZstdShim.swift */,
 				C3A83923CAD26D986E401236 /* Rowi.swift */,
 				8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */,
+				603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -7804,6 +7815,7 @@
 				352DE7EC5AD0FB510539E240 /* Lateef-Regular.ttf in Resources */,
 				871828FE5DB4C569BDE2AB64 /* ScheherazadeNew-Regular.ttf in Resources */,
 				F8470875B164CCF54444C67C /* UthmanTN1-Ver10.otf in Resources */,
+				F5D45F3F5D28E8D29466A5DF /* Annotation.xcstrings in Resources */,
 				5A5F8CB65B301B2685196FE9 /* NotoNaskhArabic-Medium.ttf in Resources */,
 				8E7261D5DE8E9AE457348BE7 /* Localizable.xcstrings in Resources */,
 				A79BECB90527CF4B81D1055B /* miniTest10.profile.json in Resources */,
