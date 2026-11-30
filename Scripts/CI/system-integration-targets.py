@@ -62,6 +62,9 @@ def package(p,name,product_name,package_id):
 
 def create(p,root,d,app_id,project_id,products):
     name,kind = d["name"],d["kind"]
+    interop = d.get("swiftObjCInteropMode", "objcxx")
+    if interop not in ("objc", "objcxx"):
+        raise ValueError("Unsupported Swift Objective-C interop mode for " + name)
     if kind not in ("app-extension","extensionkit-extension"):
         raise ValueError("Unsupported extension kind")
     ident,product,configs = [p.identifier(k + ":" + name) for k in ("target","product","config-list")]
@@ -100,7 +103,7 @@ def create(p,root,d,app_id,project_id,products):
           "PROVISIONING_PROFILE_SPECIFIER":"$(MAKTABAH_" + d["profileKey"] + "_PROFILE_SPECIFIER)",
           "SDKROOT":"iphoneos","SKIP_INSTALL":"YES","SUPPORTED_PLATFORMS":"iphoneos iphonesimulator",
           "SUPPORTS_MACCATALYST":"NO","SWIFT_ACTIVE_COMPILATION_CONDITIONS":"$(inherited) MAKTABAH_EXTENSION",
-          "SWIFT_EMIT_LOC_STRINGS":"YES","SWIFT_OBJC_INTEROP_MODE":"objcxx",
+          "SWIFT_EMIT_LOC_STRINGS":"YES","SWIFT_OBJC_INTEROP_MODE":interop,
           "SWIFT_VERSION":"6.0","TARGETED_DEVICE_FAMILY":"1,2"}
         put(p,"XCBuildConfiguration",cfg,config,["isa = XCBuildConfiguration;","buildSettings = {"] +
             ["\t" + key + " = " + q(value) + ";" for key,value in sorted(settings.items())] +
