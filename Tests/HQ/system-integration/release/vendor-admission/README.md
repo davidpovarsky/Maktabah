@@ -32,3 +32,24 @@ The complete 16-case real-Git R2 source-control run passed at 9b62fad8ccb20a37e1
 The existing historical source-control suites run separately on POSIX so their real mode and symlink cases retain their original meaning. Their full completion is not claimed by the initial R2 receipt. The existing 24cd positive case has already passed all three original preparation routes.
 
 This admission does not certify the containing app, native runtime, system UI, signing or TestFlight. The separately retained a23, 7ab, 68a9 and 6ace extension build evidence keeps its own exact source and product identity.
+
+
+## Completed original historical routes
+
+The evidence-only historical follow-up retains the actual original Vendor
+39/39, semantic 50/50 and Hanlin 15/15 source controls. Together with the earlier
+R2 16/16 controls, all 120 actual source controls passed with zero failures,
+errors or skips. The exact source remains 9b62fad8c; no verifier predicate,
+production source or historical contract was changed for the rerun.
+
+The initial semantic invocation omitted the original producer's
+GIT_ATTR_NOSYSTEM=1. The Mac system objc diff driver added 75 hunk-context bytes
+to an otherwise identical original patch. That failed invocation and its
+diagnostic are preserved in the raw archive. The corrected semantic and Hanlin
+invocations use the original producer environment; the original patch hash then
+matches exactly. The prior run is not treated as acceptance.
+
+The raw ZIP includes the complete results, logs, input files and environment
+proof. The accompanying custody record verifies every archive member after its
+pinned SSH transfer to Windows. These are source/Git controls only; they do not
+claim Metro, full-app/native runtime, signing or TestFlight acceptance.
