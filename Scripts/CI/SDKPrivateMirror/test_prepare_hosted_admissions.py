@@ -13,11 +13,13 @@ import unittest
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 spec = importlib.util.spec_from_file_location('admission_proposal', HERE / 'prepare_hosted_admissions.py')
 GEN = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(GEN)
 HOSTED = runpy.run_path(str(HERE.parent / 'original_editor_hosted_admission.py'))
 COMPOSITION = runpy.run_path(str(HERE.parent / 'original_editor_hanlin_source_composition.py'))
+SHARED = runpy.run_path(str(HERE.parent / 'original_editor_shared_runtime.py'))
 
 
 class MetadataFixture:
@@ -44,7 +46,7 @@ class MetadataFixture:
         owner_files['AI_HLY/SyntheticPrivateInput.dat'] = 'e' * 64
         self.owner = {'hanlin_package_files': owner_files,
             'hanlin_source_revision': COMPOSITION['SDK_REVISION'],
-            'shared_host_products': ['SYNTHETIC_MODULE_ONLY'], 'shared_swift_ai_sdk_revision': 'f' * 40}
+            'shared_host_products': list(SHARED['CURRENT_PRODUCTS']), 'shared_swift_ai_sdk_revision': 'f' * 40}
         self.values = {'hanlin_source': {'files': copy.deepcopy(owner_files),
                                        'revision': COMPOSITION['SDK_REVISION']},
             'qualification': {'shared_runtime_ownership': self.owner,
@@ -55,7 +57,7 @@ class MetadataFixture:
         self.small = {member: {'module_maps': ['Clang/Maps/synthetic.modulemap'],
                               'header_search_paths': ['Clang/Packages/synthetic']}}
         self.small_ids = {member: {'bytes': 123, 'sha256': '8' * 64}}
-        self.shared = {'PRODUCTS': ['SYNTHETIC_MODULE_ONLY'], 'PODS': {'SyntheticPod': ('synthetic', '1.0')}}
+        self.shared = {'CURRENT_PRODUCTS': list(SHARED['CURRENT_PRODUCTS']), 'PODS': {'SyntheticPod': ('synthetic', '1.0')}}
         self.composition = dict(COMPOSITION)
         subset = COMPOSITION['shared_projection'](owner_files)
         self.composition['source_review'] = {
@@ -75,7 +77,7 @@ class MetadataFixture:
                                                  'bytes': 33, 'sha256': '6' * 64}},
                 'original_preserved_sentinel': {'unmodified': ['exact', 'original', 'facts']},
                 'shared_runtime': {'kind': 'original-shared-implementations/1',
-                    'host_products': ['SYNTHETIC_MODULE_ONLY'], 'host_pod_versions': {'SyntheticPod': '1.0'},
+                    'host_products': list(SHARED['CURRENT_PRODUCTS']), 'host_pod_versions': {'SyntheticPod': '1.0'},
                     'hanlin_revision': COMPOSITION['SDK_REVISION'], 'swift_ai_revision': 'f' * 40,
                     'clang_manifest_sha256': '8' * 64, 'clang_roots': self.small[member]},
             }

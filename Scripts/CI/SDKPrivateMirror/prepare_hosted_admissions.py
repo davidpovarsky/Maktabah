@@ -198,7 +198,7 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
     source = values['hanlin_source']
     require(owner.get('hanlin_package_files') == source['files']
             and owner.get('hanlin_source_revision') == source['revision'] == composition['SDK_REVISION']
-            and owner.get('shared_host_products') == shared['PRODUCTS'],
+            and owner.get('shared_host_products') == shared['CURRENT_PRODUCTS'],
             'Complete original SDK source owner or shared products differ')
     subset = composition['shared_projection'](owner['hanlin_package_files'])
     review = composition['source_review']['review']
