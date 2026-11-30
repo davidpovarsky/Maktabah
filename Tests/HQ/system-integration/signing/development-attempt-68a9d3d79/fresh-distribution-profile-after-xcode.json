@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "observedUnix": 1796028439.326916,
+  "sourceCommit": "68a9d3d79755b263b61c5ba8565098ef98694959",
+  "purpose": "Determine actual group assignment after bounded normal Xcode Development attempt hit certificate quota",
+  "operation": "POST /v1/profiles",
+  "httpStatus": 201,
+  "profileID": "342KTTR3M6",
+  "profileUUID": "8bbe5e88-d3cb-47dc-ac16-6274713f9a89",
+  "profileName": "Maktabah SystemIntents App Store after Xcode 20261130 68a9d3d79",
+  "profileType": "IOS_APP_STORE",
+  "profileState": "ACTIVE",
+  "certificateSHA1": [
+    "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+  ],
+  "groups": [],
+  "requiredGroups": [
+    "group.com.davidpovarsky.chavrusatext",
+    "group.com.davidpovarsky.itorah",
+    "group.com.itorah.shared"
+  ],
+  "missingGroups": [
+    "group.com.davidpovarsky.chavrusatext",
+    "group.com.davidpovarsky.itorah",
+    "group.com.itorah.shared"
+  ],
+  "groupAssociationVerified": false,
+  "profileSHA256": "6fcab87e657188c990cc3c7e6a1e442f83b442134c295d908c2391a43afed79b",
+  "privateProfilePath": "/Users/m1/.config/apple-signing/profiles/system-integration-20261130/8bbe5e88-d3cb-47dc-ac16-6274713f9a89.mobileprovision",
+  "installed": false,
+  "newCertificatesCreatedByThisOperation": 0,
+  "certificateRevocationOrReplacement": false
+}

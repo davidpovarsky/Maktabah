@@ -100,5 +100,33 @@ and 165 Action sources.
 
 The separate exact R2 Intents target built and linked successfully with
 normal extension flags on iOS 27 arm64 in 110.66 seconds. That unsigned
-product is evidence for the R2 target only. The Action target and genuine
-OS extension dispatch still require their own native execution.
+product is evidence for the R2 target only. The separately qualified Action
+build is recorded below; genuine OS extension dispatch remains pending.
+
+
+## Actual Action native qualification
+
+Exact source 7ab9ece0788d85a4cc7fe55f5986be85de1409d7 built and linked
+MaktabahAction successfully with the original providers and paragraph renderer
+in 109.54 seconds. This is an unsigned iOS 27 arm64 device extension build
+using normal production compiler flags, extension API checks and Objective-C
+Swift interop. It consumes 164 original Swift inputs and six generated inputs,
+including the original Expo provider and original Annotation string symbols.
+
+The preceding compile identified three missing original Annotation symbols.
+Registering the existing Annotation catalog in the Action resources resolved
+them; the renderer, catalog values and original callbacks were not rewritten.
+The actual product contains the correct Action extension point and original
+Safari preprocessing script, all 258 original generated Metro artifacts, and
+no duplicate App Intent declarations.
+
+The source export, generated inputs, raw build log and xcresult, full product
+inventory and audit are retained with hash-verified Windows custody. The exact
+400-file product remains immutable on the Mac before sequential R4 staging.
+The linked receipt is ../native-targets/r3-native-qualification-7ab9ece07.json.
+
+The original Annotation table currently compiles English, Arabic and
+Indonesian; its Hebrew fallback is not claimed as Hebrew acceptance.
+SystemIntegration and InfoPlist include English, Hebrew, Arabic and Indonesian.
+Actual Safari presentation, source engine execution, containing app/Hermes
+embedding, signing and TestFlight remain separate acceptance work.

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "observedUnix": 1796026504.310108,
+  "readOnly": true,
+  "certificates": [
+    {
+      "id": "4463XN2M8B",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "7688FA66F3D8EAB5B2C5E8B55D3DCDDC",
+      "expirationDate": "2027-09-08T21:29:47.000+00:00",
+      "activated": null,
+      "sha1": "476B75DE0AAA3537B4E6A33AF770D81B012BC3C0"
+    },
+    {
+      "id": "5GW6H43S3X",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "15A5DAB23E0A8B41F17B4A707EE8101D",
+      "expirationDate": "2027-09-09T06:38:17.000+00:00",
+      "activated": null,
+      "sha1": "0F088B0146636B87686C76D5E31F8D9E0FA43DEC"
+    },
+    {
+      "id": "5KB3B562BF",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "3C8A66F9EEA3C1C58FF1E81DF6C0491E",
+      "expirationDate": "2027-09-09T07:03:22.000+00:00",
+      "activated": null,
+      "sha1": "DEDD8C2576EBE13D5AD332E27B2B1B7CF5E6C465"
+    },
+    {
+      "id": "5NN7H8WKW4",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "DE46BD6006E93B71D5A3254986432A7",
+      "expirationDate": "2027-09-09T18:54:46.000+00:00",
+      "activated": null,
+      "sha1": "F76BA06123AFB726D386D1D40E70C760B3D54BED"
+    },
+    {
+      "id": "677T64NRZW",
+      "type": "IOS_DEVELOPMENT",
+      "name": "david povarsky",
+      "serial": "81FE16E4B726BBDF90A95B49045D873",
+      "expirationDate": "2027-06-09T14:31:07.000+00:00",
+      "activated": null,
+      "sha1": "C73E7709776F4A3601B10B2A7FE05357DF0516E2"
+    },
+    {
+      "id": "B8HSX5CPJ4",
+      "type": "DISTRIBUTION",
+      "name": "David Povarsky",
+      "serial": "45A1A073D2122E727826B624D069DD06",
+      "expirationDate": "2027-09-07T07:25:00.000+00:00",
+      "activated": null,
+      "sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+    },
+    {
+      "id": "H7R943HC42",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "6D704920AF1E1B886DD4031A4912D3EC",
+      "expirationDate": "2027-09-08T21:21:38.000+00:00",
+      "activated": null,
+      "sha1": "CDC2C9EFFD23C85B2D9DCA2D23B34DE8CA178DFE"
+    },
+    {
+      "id": "K8SLGSH78Z",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "3B140890378FCA864220C2F086D1B3CB",
+      "expirationDate": "2027-09-09T06:51:45.000+00:00",
+      "activated": null,
+      "sha1": "EDAD0527B05C36C02293F33B5A1EDDEABA486E1C"
+    },
+    {
+      "id": "SU3BZ54R4A",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "51E59661064D01751B1AE3C228098BE9",
+      "expirationDate": "2027-09-09T08:59:40.000+00:00",
+      "activated": null,
+      "sha1": "AA785901D7FB267771F54D17DADF4A000DB2F0F6"
+    },
+    {
+      "id": "UX9K878SMM",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "5235D0F1296DCFAC6BFE2F744966910D",
+      "expirationDate": "2027-09-10T23:10:34.000+00:00",
+      "activated": null,
+      "sha1": "76C55FBF1E3015F26D6E69D1586EA8DD75086994"
+    },
+    {
+      "id": "VK5UM266KA",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "1434E07F16038E91A9B1D3D790FA947",
+      "expirationDate": "2027-09-09T17:51:24.000+00:00",
+      "activated": null,
+      "sha1": "4BF40474725AF89FF60402407AEB51147281352D"
+    },
+    {
+      "id": "VML26TFJR2",
+      "type": "IOS_DEVELOPMENT",
+      "name": "david povarsky",
+      "serial": "6429F46A5CB79EAC76D9580EAC760C00",
+      "expirationDate": "2027-07-06T16:03:02.000+00:00",
+      "activated": null,
+      "sha1": "6E1E76329F2874D07AC3F0453D9C8B11BE89A3DA"
+    },
+    {
+      "id": "YUKY93WZX6",
+      "type": "DEVELOPMENT",
+      "name": "Created via API",
+      "serial": "7E0BFA76B6C9FA3880A0AF40C7DC330D",
+      "expirationDate": "2027-09-11T12:34:34.000+00:00",
+      "activated": null,
+      "sha1": "CBB55B7F687999AFD6763900F027FD6A82796BE4"
+    }
+  ],
+  "installedCodeSigningIdentities": [
+    {
+      "keychain": "apple-signing.keychain-db",
+      "sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+      "type": "Apple Distribution"
+    }
+  ],
+  "installedDevelopmentIdentities": 0,
+  "identityMutation": false
+}

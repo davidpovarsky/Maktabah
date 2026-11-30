@@ -1,0 +1,113 @@
+{
+  "observedUnix": 1796024837.58401,
+  "scope": "DOCUMENTED_ASC_GET_ONLY",
+  "authMethod": "Existing altool JWT and configured signing key; token retained in memory only",
+  "team": "NA6HPWARQ2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/WCBDK3H87K",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/WCBDK3H87K/bundleIdCapabilities?limit=200",
+      "status": 400,
+      "errors": [
+        {
+          "code": "PARAMETER_ERROR.ILLEGAL",
+          "title": "A given parameter is not allowed for this request"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/WCBDK3H87K/profiles?limit=200",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/AS659RLHH4",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/AS659RLHH4/bundleIdCapabilities?limit=200",
+      "status": 400,
+      "errors": [
+        {
+          "code": "PARAMETER_ERROR.ILLEGAL",
+          "title": "A given parameter is not allowed for this request"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/AS659RLHH4/profiles?limit=200",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/J9V3TWT6T5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/J9V3TWT6T5/bundleIdCapabilities?limit=200",
+      "status": 400,
+      "errors": [
+        {
+          "code": "PARAMETER_ERROR.ILLEGAL",
+          "title": "A given parameter is not allowed for this request"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/J9V3TWT6T5/profiles?limit=200",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/certificates?limit=200",
+      "status": 200
+    }
+  ],
+  "bundleIDs": [
+    {
+      "role": "SystemIntents",
+      "id": "WCBDK3H87K",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SystemIntents",
+      "platform": "UNIVERSAL",
+      "capabilities": [],
+      "profiles": []
+    },
+    {
+      "role": "Action",
+      "id": "AS659RLHH4",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.Action",
+      "platform": "UNIVERSAL",
+      "capabilities": [],
+      "profiles": []
+    },
+    {
+      "role": "SpotlightPreview",
+      "id": "J9V3TWT6T5",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "platform": "UNIVERSAL",
+      "capabilities": [],
+      "profiles": []
+    }
+  ],
+  "selectedExistingCertificate": [
+    {
+      "id": "B8HSX5CPJ4",
+      "certificateType": "DISTRIBUTION",
+      "serialNumber": "45A1A073D2122E727826B624D069DD06",
+      "expirationDate": "2027-09-07T07:25:00.000+00:00",
+      "sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+    }
+  ],
+  "groupMembershipVerified": false,
+  "profilesCreated": false
+}
