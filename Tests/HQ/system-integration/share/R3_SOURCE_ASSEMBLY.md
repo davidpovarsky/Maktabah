@@ -84,7 +84,21 @@ relabeled as a native build of this updated target.
 Shared correction 38ea83e3f includes the original
 ReaderDestinationResolver and moves the unchanged original
 OtzariaDatabaseStorage value into its own Foundation source. The installer
-body and storage behavior are preserved. This source stage now has
+body and storage behavior are preserved. That source checkpoint has
 143 Intents sources and 158 Action sources, with 140 shared engine entries.
 Its original focused input files are unchanged; the historical input and
 project receipts above retain their original exact source bindings.
+
+## Complete original text closure
+
+Shared correction a23a45e8b registers eight existing original source files:
+the Zstd decompressor, context and C symbol owner; TextStorage; Rowi and
+TabaqaGroup; and the two original navigation localization helpers. No Swift
+implementation is changed. TextStorage already belongs to the Action source
+set, so the resulting counts are 148 shared entries, 151 Intents sources
+and 165 Action sources.
+
+The separate exact R2 Intents target built and linked successfully with
+normal extension flags on iOS 27 arm64 in 110.66 seconds. That unsigned
+product is evidence for the R2 target only. The Action target and genuine
+OS extension dispatch still require their own native execution.

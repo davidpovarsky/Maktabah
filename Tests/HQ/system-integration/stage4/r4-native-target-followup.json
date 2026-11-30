@@ -1,0 +1,22 @@
+{
+  "scope": "R4_SOURCE_TARGET_CLOSURE_ONLY_NATIVE_BUILD_PENDING",
+  "priorR4": "7e56c81e0d6a942634400616ff34b919d0ed0eca",
+  "mergedR3": "7ab9ece0788d85a4cc7fe55f5986be85de1409d7",
+  "sourceOwners": "Same eight unchanged original owners qualified in actual R2 a23 native build, inherited through isolated R3.",
+  "catalog": {
+    "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+    "targets": [
+      "MaktabahAction",
+      "MaktabahSpotlightPreview"
+    ]
+  },
+  "targetNames": [
+    "MaktabahSystemIntents",
+    "MaktabahAction",
+    "MaktabahSpotlightPreview"
+  ],
+  "nativeExecutionClaim": false,
+  "runtimeClaim": false,
+  "testFlightClaim": false
+}

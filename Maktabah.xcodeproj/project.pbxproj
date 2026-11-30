@@ -5015,6 +5015,14 @@
 			isa = PBXBuildFile;
 			fileRef = 8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */;
 		};
+		F5D45F3F5D28E8D29466A5DF /* Annotation.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */;
+		};
+		FD6D144AD1F4B9D199AC4919 /* Annotation.xcstrings in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -10062,6 +10070,7 @@
 				352DE7EC5AD0FB510539E240 /* Lateef-Regular.ttf in Resources */,
 				871828FE5DB4C569BDE2AB64 /* ScheherazadeNew-Regular.ttf in Resources */,
 				F8470875B164CCF54444C67C /* UthmanTN1-Ver10.otf in Resources */,
+				F5D45F3F5D28E8D29466A5DF /* Annotation.xcstrings in Resources */,
 				5A5F8CB65B301B2685196FE9 /* NotoNaskhArabic-Medium.ttf in Resources */,
 				8E7261D5DE8E9AE457348BE7 /* Localizable.xcstrings in Resources */,
 				A79BECB90527CF4B81D1055B /* miniTest10.profile.json in Resources */,
@@ -10082,6 +10091,7 @@
 				C10AA70AEC6FCD55C464F7B0 /* Lateef-Regular.ttf in Resources */,
 				FB8B3A572B5A8A6AA53FDDD2 /* ScheherazadeNew-Regular.ttf in Resources */,
 				776786CBE29E296CD13EF3A7 /* UthmanTN1-Ver10.otf in Resources */,
+				FD6D144AD1F4B9D199AC4919 /* Annotation.xcstrings in Resources */,
 				69C274507E366E6FB4142C9B /* NotoNaskhArabic-Medium.ttf in Resources */,
 				BB5CEC5D2287D45633D59BD6 /* Localizable.xcstrings in Resources */,
 				DD55847962E8776AD6BF2966 /* miniTest10.profile.json in Resources */,
