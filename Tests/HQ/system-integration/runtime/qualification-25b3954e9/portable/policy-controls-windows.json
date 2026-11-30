@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tests/HQ/system-integration/runtime",
+    "-p",
+    "test_runtime_policy.py",
+    "-v"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 16.625,
+  "scope": "14 portable phase/evidence adversarial and actual loopback HTTP controls only; no native OS invocation",
+  "nativeTestsExecuted": 0,
+  "logSHA256": "85a5124048e40913fbc74153de5b950405d32eab623551dff4065cd0c177db42"
+}
