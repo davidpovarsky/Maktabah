@@ -1,0 +1,9 @@
+/Users/m1/builds/otzaria-system-integration-20261130/verification/runtime-source-labels-6ace/Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift:19:26: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+17 |     func upsert(_ items: [SpotlightLibraryItem]) async throws {
+18 |         let contentType = UTType(exportedAs: Self.contentTypeIdentifier, conformingTo: .content)
+19 |         let searchable = try items.map { item in
+   |                          `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+20 |             let attributes = CSSearchableItemAttributeSet(contentType: contentType)
+21 |             attributes.title = item.sourceQualifiedTitle
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
