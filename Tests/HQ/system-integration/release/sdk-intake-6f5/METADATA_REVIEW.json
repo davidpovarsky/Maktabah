@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-30T22:44:54.168071+00:00",
+  "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "canonicalRefUpdated": false,
+  "currentComponents": 94,
+  "manifestSHA256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1",
+  "metadata": [
+    {
+      "bytes": 415194,
+      "path": "Scripts/CI/final-integration-source.inputs.json",
+      "sha256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1"
+    },
+    {
+      "bytes": 5171,
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "sha256": "c35e7797ebb7264a08559a710bf7cc499c2550b794cf3d464a12275ddf0cbb38"
+    },
+    {
+      "bytes": 24745,
+      "path": "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+      "sha256": "550b8dd056b3a84cc54eb36b1c97e86f3206e41d78d2a251fd5985bdc6ae64ac"
+    },
+    {
+      "bytes": 12601,
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "sha256": "caa2cab167acbd3a16074a69fe2ae3cdc154ed08fa99067c23c9858e67779c90"
+    },
+    {
+      "bytes": 17047,
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "sha256": "c256dd42fa08884b25e853f0331fa68250d710938b6cfa72f4d6964501910175"
+    }
+  ],
+  "metadataPaths": [
+    "Scripts/CI/final-integration-source.inputs.json",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json"
+  ],
+  "nativeQualified": false,
+  "oldComponents": 93,
+  "originalFinalVerifierSHA256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "preservedExplicitMerges": 5,
+  "preservedOldNoticeRow": true,
+  "productDeltaRows": 372,
+  "schema": "otzaria.r1-sdk-notice-metadata-review/1",
+  "sdkQualified": false,
+  "sdkRun": 46522473938,
+  "sdkSource": "6f5bf8e2fa70d3d0508bacda43d0c86cffa1e885",
+  "source": "9f796999f9f37ac7604865702f5fc51960a3c965",
+  "sourceProductChanges": [
+    "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
+  ],
+  "status": "EXACT_METADATA_DELTA_REVIEWED_ORIGINAL_FULL_VERIFIER_STILL_REQUIRED",
+  "testflightUploaded": false
+}

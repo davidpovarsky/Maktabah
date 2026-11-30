@@ -59,6 +59,7 @@
     "study_workspace_locale": "a30962719873962e18b08fa1ad7a9df6a925fc72",
     "system_r1_exact_toc_acceptance_de926977": "de9269774dca13c8219a067975e18e28ebf6adde",
     "system_r1_original_native_menus_and_acceptance_6f8f7500": "6f8f7500247e3fba240a6e9bb967e14b6547e1c6",
+    "system_r1_sdk_notice_6f5bf8e2": "9f796999f9f37ac7604865702f5fc51960a3c965",
     "unified_study_anchored_data_48f6e11f": "48f6e11f617e2abca10af3e0c5a8d8602de78970",
     "unified_study_annotation_ui_acceptance_be21d467": "be21d467cbdbb485d32d8dc3733b15e8f1be4a68",
     "unified_study_logical_column_geometry_735b0606": "735b0606724e3564483fc697e77e149c54176371",
@@ -94,11 +95,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_source_sha": "9f796999f9f37ac7604865702f5fc51960a3c965",
   "application_trees": {
     "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
     "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+    "Source": "d9d107d2ef1f6d048a252a74d756507eaaac7cf8",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
@@ -113,18 +114,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 411363,
+      "bytes": 412912,
       "kind": "blob",
       "mode": "100644",
-      "object": "faed5da67ed45a9432570b55e811d29ca56e156b",
-      "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+      "object": "26a0533e46ffef61df5e6fc42007058bb66c51e8",
+      "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
     },
-    "manifest_source": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+    "manifest_source": "9f796999f9f37ac7604865702f5fc51960a3c965",
     "purpose": "Preserve the complete prior source-only binding and accepted component/merge provenance; no historical native credit.",
-    "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+    "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
   },
   "product_delta": [
     {
@@ -1161,6 +1162,13 @@
           "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
         "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r1_sdk_notice_6f5bf8e2": {
           "bytes": 5988,
           "kind": "blob",
           "mode": "100644",
@@ -2260,6 +2268,13 @@
           "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
           "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
+        "system_r1_sdk_notice_6f5bf8e2": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 21971,
           "kind": "blob",
@@ -3073,6 +3088,13 @@
           "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
         "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r1_sdk_notice_6f5bf8e2": {
           "bytes": 86337,
           "kind": "blob",
           "mode": "100644",
@@ -3909,6 +3931,13 @@
           "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
           "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
         },
+        "system_r1_sdk_notice_6f5bf8e2": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 38732,
           "kind": "blob",
@@ -4562,6 +4591,13 @@
           "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r1_sdk_notice_6f5bf8e2": {
           "bytes": 15603,
           "kind": "blob",
           "mode": "100644",
@@ -5516,8 +5552,8 @@
         "bytes": 1251,
         "kind": "blob",
         "mode": "100644",
-        "object": "e9e21d7d30a63fdaea5de4a6570afbd65a572790",
-        "sha256": "3393ed66bedc8a74f197c710237af565d802f6b8e71ca3748c96bd47682cff83"
+        "object": "dfb7a8ae49938161b92c7cdf4708fa6812de3002",
+        "sha256": "afc917bd12538ef33fb114f9b303f121259e0c653ffdacb88823cd9ed2956380"
       },
       "before": {
         "bytes": 461,
@@ -5526,7 +5562,7 @@
         "object": "e38aa3324e13cf2f6232b13f229032d777c498eb",
         "sha256": "5cea6e55c53f66fa69e4899d2f41721b3988bcf4f4a3ccb51dfccbe5443534b5"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r1_sdk_notice_6f5bf8e2",
       "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
       "previous_source_attribution": {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -5534,8 +5570,8 @@
           "bytes": 1251,
           "kind": "blob",
           "mode": "100644",
-          "object": "41d320a27cb66c402b6807664e6df56423e8146f",
-          "sha256": "663ab8b92a95e53065d9e27e1a5a60afceb4a6a50cfb484e0195e5e98f6db0e3"
+          "object": "e9e21d7d30a63fdaea5de4a6570afbd65a572790",
+          "sha256": "3393ed66bedc8a74f197c710237af565d802f6b8e71ca3748c96bd47682cff83"
         },
         "before": {
           "bytes": 461,
@@ -5544,8 +5580,27 @@
           "object": "e38aa3324e13cf2f6232b13f229032d777c498eb",
           "sha256": "5cea6e55c53f66fa69e4899d2f41721b3988bcf4f4a3ccb51dfccbe5443534b5"
         },
-        "component": "wave3_retained_user_integration_29a",
-        "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
+        "component": "release_completion_retained_source_df87ef96",
+        "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
+        "previous_source_attribution": {
+          "adoption": "UNCHANGED_COMPONENT_OBJECT",
+          "after": {
+            "bytes": 1251,
+            "kind": "blob",
+            "mode": "100644",
+            "object": "41d320a27cb66c402b6807664e6df56423e8146f",
+            "sha256": "663ab8b92a95e53065d9e27e1a5a60afceb4a6a50cfb484e0195e5e98f6db0e3"
+          },
+          "before": {
+            "bytes": 461,
+            "kind": "blob",
+            "mode": "100644",
+            "object": "e38aa3324e13cf2f6232b13f229032d777c498eb",
+            "sha256": "5cea6e55c53f66fa69e4899d2f41721b3988bcf4f4a3ccb51dfccbe5443534b5"
+          },
+          "component": "wave3_retained_user_integration_29a",
+          "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
+        }
       }
     },
     {
