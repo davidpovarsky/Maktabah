@@ -1,0 +1,35 @@
+{
+  "app_sdk_apple_native_or_github_execution": false,
+  "change": "Add --depth=1 to the explicit complete-tree fetch and record that depth. Keep every complete blob, committed-review, source-proof, checkout/gitlink/index and original acceptance predicate.",
+  "controls": {
+    "bytes": 17496,
+    "path": "Scripts/CI/test_hanlin_source_preparation.py",
+    "sha256": "d82f410c1f39d06bed021605b1d2efdcd170a9b9a11db96b81c4a255ec231303"
+  },
+  "helper": {
+    "bytes": 7956,
+    "path": "Scripts/CI/prepare_hanlin_source_composition.py",
+    "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb"
+  },
+  "new_control": "Real local producer commit has a real parent and a unique obsolete blob. Both remain absent after fetch, while the complete producer tree is available and rev-list stops at that producer. Current source/head/index remain exact.",
+  "original18_control_evidence_preserved": true,
+  "predecessor_commit": "20c0da2b1395770f682fe15f8e2502e4a005b47f",
+  "public_route_selection_and_hook_unchanged": true,
+  "reason": "The initial retained MiniApps fetch arguments did not bound ancestry. The original source verifier consumes exact commit trees and blobs, never producer parents.",
+  "result": {
+    "bytes": 4280,
+    "errors": 0,
+    "failures": 0,
+    "path": "RESULT.json",
+    "sha256": "513f98faff0200bd3ffa7046b400f7af726e929a8e377213d048082965586344",
+    "skipped": 0,
+    "tests": 19
+  },
+  "source_size_observation": {
+    "bytes": 1449,
+    "path": "EXISTING_GIT_OBJECT_SIZE.json",
+    "sha256": "bc621068b6fb31220f1f3fe1cf9812b5681b593ccd73ad288cca0a649a7f1000"
+  },
+  "status": "DEPTH_BOUND_SOURCE_AND_REAL_GIT_CONTROLS_PASS_NATIVE_NOT_RUN",
+  "upstream_verifiers_or_original_initializer_changed": false
+}
