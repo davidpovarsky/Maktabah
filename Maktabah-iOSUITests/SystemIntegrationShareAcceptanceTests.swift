@@ -15,7 +15,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
             !self.safari.descendants(matching: .any)["system-share-root"].exists
         }
         requireHostTerminated("Action completion")
-        let output = safari.textViews["Returned source"]
+        let output = safari.textViews[try label("foreignReturned")]
         XCTAssertTrue(output.waitForExistence(timeout: 10)); output.tap()
         output.typeKey("v", modifierFlags: .command)
         // Only an explicit Copy Source action authorizes this clipboard export.
@@ -44,7 +44,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         XCTAssertTrue(((editor.value as? String) ?? "").utf8.elementsEqual(host.expectedSharedNote.utf8),
             "Safari preprocessing must preserve authored Unicode note bytes.")
         let tags = ["system-" + host.token, "עברית", "عربي"]
-        let tagField = safari.textFields["tag1, tag2..."]
+        let tagField = safari.textFields[try label("tagPlaceholder")]
         XCTAssertTrue(tagField.waitForExistence(timeout: 10))
         replaceText(tagField, with: tags.joined(separator: ", "))
         try element("annotation-save-toolbar").tap()
@@ -76,13 +76,13 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         XCTAssertEqual(try store.counts(), before)
         // Cancel the extension itself after cancelling only the original sheet.
         let back = safari.navigationBars.buttons.matching(NSPredicate(format: "label IN %@",
-            ["Back", "Save in Otzaria", "Otzaria"]))
+            [try label("back", system: true), try label("saveTitle"), try label("title")]))
         if !safari.buttons["system-share-cancel"].isHittable {
             let visible = back.allElementsBoundByIndex.filter { $0.isHittable }
             XCTAssertEqual(visible.count, 1); try XCTUnwrap(visible.first).tap()
         }
         try element("system-share-cancel").tap()
-        XCTAssertTrue(safari.buttons["Select note for sharing"].waitForExistence(timeout: 15))
+        XCTAssertTrue(safari.buttons[try label("foreignSelect")].waitForExistence(timeout: 15))
         XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         XCTAssertEqual(try store.counts(), before)
         requireHostTerminated("both cancellation boundaries")
@@ -99,12 +99,14 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         let editor = try element("annotation-note-text", timeout: 40)
         XCTAssertGreaterThan(((editor.value as? String) ?? "").utf8.count, 65_536)
         try element("annotation-save-toolbar").tap()
-        XCTAssertTrue(safari.alerts.firstMatch.waitForExistence(timeout: 15),
-            "The real original editor must present the failed persisted-write error.")
+        try waitUntil("Exactly one original persisted-write error") {
+            self.safari.alerts.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
+        }
         XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         XCTAssertEqual(try store.counts(), before)
         captureSystemState("original-save-rejected-oversized-note")
-        let close = safari.alerts.firstMatch.buttons
+        let alert = try XCTUnwrap(safari.alerts.allElementsBoundByIndex.first(where: { $0.isHittable }))
+        let close = alert.buttons
         XCTAssertEqual(close.count, 1); close.element(boundBy: 0).tap()
         let retry = "Retry " + host.token + " — שָׁלוֹם / عَرَبِيّ / e\u{301}"
         replaceText(try element("annotation-note-text"), with: retry)
@@ -151,13 +153,13 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         }
         requireHostTerminated("favorite saved")
         app.activate()
-        let history = app.tabBars.buttons["History"]
+        let history = app.tabBars.buttons[try label("historyTab")]
         XCTAssertTrue(history.waitForExistence(timeout: 20)); history.tap()
-        XCTAssertTrue(app.navigationBars["History & Favorites"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.navigationBars[try label("historyTitle")].waitForExistence(timeout: 15))
         let cards = app.buttons.matching(NSPredicate(format:
             "identifier BEGINSWITH %@ AND label CONTAINS %@", "native-history-record-history.favorite.", input.source.title))
         try waitUntil("Original canonical favorite appears after extension write") {
-            cards.allElementsBoundByIndex.contains { $0.isHittable }
+            cards.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
         }
         try XCTUnwrap(cards.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
         let current = app.staticTexts["reader-current-locator"]
@@ -166,6 +168,12 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
             "The original saved card must route the same source-qualified passage.")
         XCTAssertTrue(try store.favorite())
         captureSystemState("original-favorite-card-and-source")
+        // Restore the owned fixture through the same public system action.
+        // Never edit the original JSON/SQLite owner to make another case pass.
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
+        try await restoreOriginalFavorite(input, favorite: false)
+        XCTAssertFalse(try store.favorite())
     }
 
     @MainActor

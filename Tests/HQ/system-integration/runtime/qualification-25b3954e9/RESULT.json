@@ -1,0 +1,125 @@
+{
+  "status": "SOURCE_PREPARATION_PASS",
+  "sourceRevision": "25b3954e9965f05b71c70926aed12827270ceddb",
+  "baseRevision": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "nativeTestsExecuted": 0,
+  "nativeSystemAcceptance": false,
+  "fullReleaseAcceptance": false,
+  "uiSDK": {
+    "exitCode": 0,
+    "sources": 8,
+    "target": "arm64-apple-ios27.0-simulator",
+    "newSourceDiagnostics": [],
+    "originalBaseWarnings": 56,
+    "elapsedSeconds": 22.500430124999998
+  },
+  "hostedInputProducer": {
+    "syntaxExitCode": 0,
+    "realApplicationModuleTypecheck": "NOT_RUN",
+    "hostedExecution": "NOT_RUN"
+  },
+  "portableControls": {
+    "passed": 14,
+    "exitCode": 0,
+    "scope": "Synthetic adversarial policy fixtures plus real loopback HTTP; never native execution proof"
+  },
+  "phaseInvocations": {
+    "R2": 6,
+    "R3": 9,
+    "R4": 15,
+    "R5": 29
+  },
+  "sourceSHA256": {
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "aa83f68b047c46752545fb89e2f1846f87f12ce0f6f5951a89bae83f1a2c583a",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+    "Tests/HQ/system-integration/runtime/foreign_host.py": "2184b4e371864743aa45a8ccf184d44fc027ccd75abc752ae0482f673f4a8f9f",
+    "Tests/HQ/system-integration/runtime/prepare_runtime_input.py": "607d0110a996f376637b6cdfeda302451c237ab3a07d53e58a3f2b7957c57672",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+    "Tests/HQ/system-integration/runtime/README.md": "62940ded85bd6d2d99df8fb47873a1a480e1e08ff34d5143dec31a7cdcf114bc",
+    "Tests/HQ/system-integration/runtime/WORK_LOG.md": "f8f405b277520a1e94f0060755172d08f250b3dac2af1fceed56b94c6b51f33a",
+    "Tests/HQ/system-integration/runtime/PHASE_GATE_OWNERSHIP.md": "e2e174d0e36e7b244b462445b2618a4129d4aa3052b9732b90afa182fff6901f",
+    "Scripts/CI/run-faithful-production-release.py": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+    "Scripts/CI/verify-runtime27-release-gate.py": "ac6b2176aee07c2b1ba0713e9bc590deeb8536c5fb5dbb8e77253912a485008e",
+    "Scripts/CI/runtime27-release-stages.py": "f383022851eeb56d9ca79b473dd0543cd7c7f37f336476649c030c9c85c30110"
+  },
+  "sdkSourceSHA256": {
+    "Maktabah-iOSUITests/MaktabahUITestBase.swift": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "aa83f68b047c46752545fb89e2f1846f87f12ce0f6f5951a89bae83f1a2c583a",
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf"
+  },
+  "files": {
+    "sdk/RESULT.json": {
+      "sha256": "b530a230a209f500a64327d47eb1ebdac63c3ec84219acd18615b7efe06bc4eb",
+      "bytes": 2232
+    },
+    "sdk/RESULT-attempt1.json": {
+      "sha256": "aba09dfee87cd0708c055284c485207cc24c1dbaaba2bac302c24e02ec1deda6",
+      "bytes": 11414
+    },
+    "sdk/ui-sdk-attempt.json": {
+      "sha256": "2cf7aa1c48d726cf0247fa72b8a9641b05ceda061627b705432b7fc8da3bc0a3",
+      "bytes": 1964
+    },
+    "sdk/ui-sdk.log": {
+      "sha256": "cb20de77fcc511ba65dabb1aff3d8509f42ea4cde53dbee8586f3c6359a9f097",
+      "bytes": 85281
+    },
+    "sdk/ui-sdk-overlay-attempt.json": {
+      "sha256": "dc6a1cda0d065093bb9b4f6e0366311ef10827729627a0946675060570c8ec9c",
+      "bytes": 2084
+    },
+    "sdk/ui-sdk-overlay.log": {
+      "sha256": "1d0b0531703512b92eb3ff6e04684fa849b621feebe838011ca49d1459bedf7e",
+      "bytes": 86239
+    },
+    "sdk/hosted-source-parse-attempt.json": {
+      "sha256": "eb383fe3ac873efd5d217ba4af0eb6c6ff69b3735f6d7878b03c66c50a239566",
+      "bytes": 363
+    },
+    "sdk/hosted-source-parse.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "portable/policy-controls-windows.json": {
+      "sha256": "2614fc6f9990b3a618570789423ed052841fe7a7e83893b545fc31bfb7b8e997",
+      "bytes": 558
+    },
+    "portable/policy-controls-windows.log": {
+      "sha256": "85a5124048e40913fbc74153de5b950405d32eab623551dff4065cd0c177db42",
+      "bytes": 2435
+    },
+    "portable/source-freeze.json": {
+      "sha256": "77f90c8acea65d56597ebb1284c731aa946a7cf36f9837d1331859fa0df23f0d",
+      "bytes": 2377
+    }
+  },
+  "review": [
+    "Original R1 hosted receipt/xctestrun and same-device worker path checked by release owner.",
+    "Existing native per-case bounds retained; phase sums added to original production deadline.",
+    "Optional MP4 stays in original separate captures artifact; main-evidence files remain mandatory."
+  ],
+  "prerequisites": [
+    "Root phase workflow job envelope integration.",
+    "Original R1 hosted build producer and exact UI Foundation memberships in each earlier phase.",
+    "Real simulator Maktabah application, hosted/UI runners, all declared extensions and exact full-v40 original corpus.",
+    "Genuine all-three-backend original hosted exports, real OS invocations and retained native results."
+  ],
+  "notClaimed": [
+    "OS Share/Action/AppIntents/Spotlight execution",
+    "Full native hosted exporter compilation",
+    "Two-window Spotlight acceptance",
+    "Provider interruption/cancellation runtime acceptance"
+  ]
+}

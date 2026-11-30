@@ -405,12 +405,19 @@ jobs:
     permissions:
       actions: read
       contents: write
-    timeout-minutes: 300
+    timeout-minutes: 783
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.hq_stage2_expected_sha }}
           fetch-depth: 0
+      - name: Validate source-bound system phase workflow deadline
+        env:
+          SYSTEM_WORKFLOW_SOURCE_SHA: ${{ github.workflow_sha }}
+          SYSTEM_WORKFLOW_REF: ${{ github.workflow_ref }}
+          SYSTEM_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          SYSTEM_RUNNER_ROUTE: ${{ inputs.runner_route }}
+        run: python3 Scripts/CI/system-phase-workflow-deadline.py verify --github --report build/artifacts/runtime27/system-phase-workflow-deadline.json
       - name: Select the identical installed SDK and runtime
         run: |
           args=()

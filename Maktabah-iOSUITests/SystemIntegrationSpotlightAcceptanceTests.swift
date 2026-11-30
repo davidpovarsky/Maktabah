@@ -8,13 +8,15 @@ class SystemIntegrationSpotlightAcceptanceTests: SystemIntegrationRuntimeBase {
     func testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader() throws {
         let input = try prepareRuntime()
         let expectation = try XCTUnwrap(input.spotlight, "Supply original book/category oracle for Spotlight.")
+        XCTAssertTrue(expectation.bookLabel.hasSuffix(" · " + expectation.sourceLabel))
+        XCTAssertEqual(expectation.sourceLabel, BackendID(rawValue: input.source.backend)?.displayName)
         try searchSpotlight(expectation.bookQuery)
         let result = try spotlightResult(label: expectation.bookLabel)
         result.press(forDuration: 1.2)
         let preview = springboard.descendants(matching: .any)["spotlight-library-preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 45),
             "Require the actual OS-hosted Quick Look extension, not a source-only preview view.")
-        let text = springboard.descendants(matching: .any).matching(NSPredicate(format:
+        let text = preview.descendants(matching: .any).matching(NSPredicate(format:
             "value CONTAINS %@ OR label CONTAINS %@", expectation.previewText, expectation.previewText))
         XCTAssertTrue(text.firstMatch.waitForExistence(timeout: 30),
             "Quick Look must load original source text matching the independent source oracle.")
@@ -38,6 +40,8 @@ class SystemIntegrationSpotlightAcceptanceTests: SystemIntegrationRuntimeBase {
     func testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant() throws {
         let input = try prepareRuntime()
         let expectation = try XCTUnwrap(input.spotlight)
+        XCTAssertTrue(expectation.categoryLabel.hasSuffix(" · " + expectation.sourceLabel))
+        XCTAssertEqual(expectation.sourceLabel, BackendID(rawValue: input.source.backend)?.displayName)
         XCTAssertFalse(expectation.excludedRootIdentifiers.isEmpty,
             "The independent tree oracle must distinguish scoped success from the library root.")
         try searchSpotlight(expectation.categoryQuery)
@@ -64,8 +68,10 @@ class SystemIntegrationSpotlightAcceptanceTests: SystemIntegrationRuntimeBase {
         XCUIDevice.shared.press(.home)
         XCTAssertTrue(springboard.wait(for: .runningForeground, timeout: 10))
         springboard.swipeDown()
-        let field = springboard.searchFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 15), "Require SpringBoard's real Spotlight search field.")
+        try waitUntil("Exactly one visible SpringBoard Spotlight search field", timeout: 15) {
+            self.springboard.searchFields.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
+        }
+        let field = try XCTUnwrap(springboard.searchFields.allElementsBoundByIndex.first(where: { $0.isHittable }))
         replaceText(field, with: query)
     }
 

@@ -45,12 +45,17 @@ def main():
     parser.add_argument("--simulator", required=True)
     parser.add_argument("--shared-user-data-root", type=Path, required=True)
     parser.add_argument("--host-receipt", type=Path, required=True)
+    parser.add_argument("--original-owner-input", type=Path, required=True,
+                        help="Genuine original hosted exporter receipt; supplies canonical book identity")
     parser.add_argument("--book-id", type=int, required=True)
     parser.add_argument("--line-index", type=int, required=True)
     parser.add_argument("--search-query", required=True)
     parser.add_argument("--selection-x", type=float)
     parser.add_argument("--selection-y", type=float)
     parser.add_argument("--spotlight-oracle", type=Path)
+    parser.add_argument("--language-contract", type=Path, required=True,
+                        help="Actual compiled Hebrew catalog/owned-simulator receipt from run_phase.py")
+    parser.add_argument("--phase", choices=["R2", "R3", "R4", "R5"], required=True)
     parser.add_argument("--output-directory", type=Path, required=True)
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
@@ -62,12 +67,28 @@ def main():
     uuid.UUID(args.simulator)
     require(args.book_id > 0 and args.line_index > 0, "Select an actual bounded original passage.")
     require(0 < len(args.search_query) <= 512, "Supply a bounded original-source search phrase.")
+    owner_bytes = args.original_owner_input.read_bytes()
+    owner = json.loads(owner_bytes)
+    require(owner.get("status") == "ORIGINAL_OWNER_INPUT_EXPORTED"
+            and owner.get("sourceRevision") == args.source_revision
+            and owner.get("backend") == "otzaria" and owner.get("profile") == "production",
+            "Require the genuine original owner export for this source and backend.")
+    owner_source = owner["source"]
+    require(owner_source.get("bookID") == args.book_id and owner_source.get("lineIndex") == args.line_index
+            and owner_source.get("workKey") and owner_source.get("locator")
+            and owner_source.get("searchQuery") == args.search_query,
+            "The original owner must identify this exact actual book, line and real search phrase.")
     root = args.shared_user_data_root.resolve(strict=True)
     require(f"/CoreSimulator/Devices/{args.simulator}/data/" in str(root)
             and str(root).endswith("/SystemUserData/v1"), "Require the exact owned simulator user-data owner.")
     host = json.loads(args.host_receipt.read_bytes())
     require(host["version"] == 1 and urlsplit(host["hostURL"]).hostname == "127.0.0.1",
             "Use the actual loopback foreign-host receipt.")
+    language = json.loads(args.language_contract.read_bytes())
+    require(language.get("identifier") == host.get("language") == "he" and language.get("locale") == "he_IL"
+            and language.get("direction") == "rightToLeft", "Require the actual Hebrew language contract.")
+    for compiled in language["compiledCatalogs"]:
+        require(sha(Path(compiled["path"]).read_bytes()) == compiled["sha256"], "Compiled Hebrew resource changed.")
 
     original_oracle = repo / "Scripts/CI/prepare-production-inspector-oracle.py"
     original = runpy.run_path(str(original_oracle))
@@ -126,10 +147,13 @@ def main():
     run(command)
     converted = json.loads(run([str(executable)], input=json.dumps(dict(
         backend="otzaria", rawSource=raw, translation=None, mode="source"), ensure_ascii=False).encode()).stdout)
-    source = dict(backend="otzaria", workKey=f"book:{args.book_id}", title=books[0][0],
-                  reference=rows[0][1] or str(args.line_index),
-                  locator=f"otzaria|book:{args.book_id}|line:{args.line_index}",
-                  searchQuery=args.search_query, bookID=args.book_id, lineIndex=args.line_index, **converted)
+    # The original catalog normally uses its stable file path. Numeric book:<id>
+    # is only an accepted alias, so a SQL id must never manufacture a work key.
+    for key, value in converted.items():
+        if key == "rawSourceSHA256":
+            continue  # The original provider already applied otsariaPlainText.
+        require(owner_source.get(key) == value, "Independent SQL/original-owner text mismatch: " + key)
+    source = dict(owner_source)
     require((args.selection_x is None) == (args.selection_y is None), "Provide both observed selection coordinates.")
     if args.selection_x is not None:
         require(0 <= args.selection_x <= 1 and 0 <= args.selection_y <= 1, "Use normalized real UI coordinates.")
@@ -139,6 +163,7 @@ def main():
         sourceRevision=args.source_revision, simulatorUDID=args.simulator, originalSources=sources,
         nativeInstallation=dict(path=str(args.installation_report.resolve()), sha256=sha(install_bytes)),
         databaseIdentity=dict(path=str(args.database_identity.resolve()), sha256=sha(identity_bytes)),
+        originalOwner=dict(path=str(args.original_owner_input.resolve()), sha256=sha(owner_bytes)),
         databaseSHA256=identity["database_sha256"], databaseStat=before,
         exactSQL=dict(bookID=args.book_id, lineIndex=args.line_index, lineRowID=rows[0][0]),
         rawSourceSHA256=sha(raw.encode()), oracleExecutableSHA256=sha(executable.read_bytes()),
@@ -148,7 +173,8 @@ def main():
                                              sha256=sha(args.spotlight_oracle.read_bytes()))
     provenance_path = output / "provenance.json"
     provenance_path.write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n")
-    value = dict(version=1, sourceRevision=args.source_revision, simulatorUDID=args.simulator,
+    value = dict(version=2, phase=args.phase, language=language,
+        sourceRevision=args.source_revision, simulatorUDID=args.simulator,
         hostURL=host["hostURL"], sharedUserDataRoot=str(root), source=source, spotlight=spotlight,
         installationReport=dict(path=str(args.installation_report.resolve()), sha256=sha(install_bytes)),
         provenance=dict(path=str(provenance_path), sha256=sha(provenance_path.read_bytes())))

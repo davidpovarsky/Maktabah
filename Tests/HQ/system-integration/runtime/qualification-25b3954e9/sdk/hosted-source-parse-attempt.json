@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "xcrun",
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/runtime-gates-sdk-84c538ea3/Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
+  ],
+  "status": "FINISHED",
+  "timeoutSeconds": 10,
+  "pid": 56412,
+  "exitCode": 0,
+  "elapsedSeconds": 0.2614885830000002
+}
