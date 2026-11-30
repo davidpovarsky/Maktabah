@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "authorizedScope": "Regenerable inactive generated build intermediates and compiler caches only",
+  "preflightSHA256": "45679d43bf476a17d4406eeb17a98326eaaecc06adbd30eb6c3f335fc6bf2160",
+  "started": 1796014216.2966259,
+  "freeBefore": 2550513664,
+  "removed": [
+    {
+      "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/Build/Intermediates.noindex",
+      "reproducibleBytes": 1328664576,
+      "newestMtime": 1796011488.2083802,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014221.4844139
+    },
+    {
+      "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/SDKExplicitPrecompiledModules",
+      "reproducibleBytes": 730816512,
+      "newestMtime": 1796011470.9000995,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014222.121081
+    },
+    {
+      "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/ModuleCache.noindex",
+      "reproducibleBytes": 322682880,
+      "newestMtime": 1796011465.3317661,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014222.94339
+    },
+    {
+      "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/CompilationCache.noindex",
+      "reproducibleBytes": 28672,
+      "newestMtime": 1796011488.5205734,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014223.3301451
+    },
+    {
+      "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/SDKStatCaches.noindex",
+      "reproducibleBytes": 18010112,
+      "newestMtime": 1796011420.4551005,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014223.727681
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/Build/Intermediates.noindex",
+      "reproducibleBytes": 939970560,
+      "newestMtime": 1796006134.1838703,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014225.0832572
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/SDKExplicitPrecompiledModules",
+      "reproducibleBytes": 303161344,
+      "newestMtime": 1796006134.1839592,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014225.518369
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/ModuleCache.noindex",
+      "reproducibleBytes": 150175744,
+      "newestMtime": 1796006119.946704,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014226.069906
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/CompilationCache.noindex",
+      "reproducibleBytes": 28672,
+      "newestMtime": 1796006134.4423015,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014226.460313
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/SDKStatCaches.noindex",
+      "reproducibleBytes": 16875520,
+      "newestMtime": 1796005758.638785,
+      "openHandles": 0,
+      "matchingProcesses": 0,
+      "removedAt": 1796014226.8332238
+    }
+  ],
+  "skipped": [],
+  "preserved": [
+    "all project source",
+    "Build/Products",
+    "Logs",
+    "test results",
+    "archives",
+    "SDK source and products",
+    "signing and provisioning material",
+    "dependency repositories"
+  ],
+  "sources": [
+    {
+      "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/gsd-source",
+      "head": "0dcddcedaad0f2710b3e09d7a8b2b7e5cebe5c9b",
+      "status": "",
+      "action": "untouched"
+    },
+    {
+      "path": "/Users/m1/builds/vreader-readr-interface-20261127/repo",
+      "head": "70f476f72257b79f617597d1b8ec46669c109248",
+      "status": " M vreader.xcodeproj/project.pbxproj\n M vreader/Services/Backup/WebDAVProviderFactory.swift\n M vreader/Services/TTS/HTTPSpeechSynthesizer.swift\n M vreader/Services/TTS/TTSService.swift\n M vreader/Views/Reader/Bilingual/ReaderAIProvidersFlow.swift\n M vreader/Views/Reader/FoliateHighlightMutator.swift\n M vreader/Views/Reader/HighlightPopoverModifierBody.swift\n M vreader/Views/Settings/Diagnostics/DiagnosticsLogView.swift\n M vreader/Views/Settings/Diagnostics/DiagnosticsLogViewModel.swift\n",
+      "action": "untouched"
+    }
+  ],
+  "freeAfter": 6582046720,
+  "finished": 1796014226.83357
+}

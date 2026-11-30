@@ -1,0 +1,160 @@
+{
+  "time": 1796014128.709205,
+  "freeBytes": 2556751872,
+  "candidates": [
+    {
+      "parent": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData",
+      "source": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/gsd-source",
+      "head": {
+        "code": 0,
+        "out": "0dcddcedaad0f2710b3e09d7a8b2b7e5cebe5c9b\n",
+        "err": ""
+      },
+      "trackedStatus": {
+        "code": 0,
+        "out": "",
+        "err": ""
+      },
+      "processReferences": [],
+      "paths": [
+        {
+          "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/Build/Intermediates.noindex",
+          "size": "1297524\t/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/Build/Intermediates.noindex\n",
+          "newestMtime": 1796011488.2083802,
+          "ageSeconds": 2640.9670898914337,
+          "files": 27929,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/SDKExplicitPrecompiledModules",
+          "size": "713688\t/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/SDKExplicitPrecompiledModules\n",
+          "newestMtime": 1796011470.9000995,
+          "ageSeconds": 2658.96014046669,
+          "files": 833,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/ModuleCache.noindex",
+          "size": "315120\t/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/ModuleCache.noindex\n",
+          "newestMtime": 1796011465.3317661,
+          "ageSeconds": 2664.954526901245,
+          "files": 3285,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/CompilationCache.noindex",
+          "size": "28\t/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/CompilationCache.noindex\n",
+          "newestMtime": 1796011488.5205734,
+          "ageSeconds": 2642.08726978302,
+          "files": 9,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/SDKStatCaches.noindex",
+          "size": "17588\t/Users/m1/builds/gsd-lorvex-rich-release-20261129/GSDDerivedData/SDKStatCaches.noindex\n",
+          "newestMtime": 1796011420.4551005,
+          "ageSeconds": 2710.438865661621,
+          "files": 3,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        }
+      ]
+    },
+    {
+      "parent": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData",
+      "source": "/Users/m1/builds/vreader-readr-interface-20261127/repo",
+      "head": {
+        "code": 0,
+        "out": "70f476f72257b79f617597d1b8ec46669c109248\n",
+        "err": ""
+      },
+      "trackedStatus": {
+        "code": 0,
+        "out": " M vreader.xcodeproj/project.pbxproj\n M vreader/Services/Backup/WebDAVProviderFactory.swift\n M vreader/Services/TTS/HTTPSpeechSynthesizer.swift\n M vreader/Services/TTS/TTSService.swift\n M vreader/Views/Reader/Bilingual/ReaderAIProvidersFlow.swift\n M vreader/Views/Reader/FoliateHighlightMutator.swift\n M vreader/Views/Reader/HighlightPopoverModifierBody.swift\n M vreader/Views/Settings/Diagnostics/DiagnosticsLogView.swift\n M vreader/Views/Settings/Diagnostics/DiagnosticsLogViewModel.swift\n",
+        "err": ""
+      },
+      "processReferences": [],
+      "paths": [
+        {
+          "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/Build/Intermediates.noindex",
+          "size": "917940\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/Build/Intermediates.noindex\n",
+          "newestMtime": 1796006134.1838703,
+          "ageSeconds": 7997.2197115421295,
+          "files": 6120,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/SDKExplicitPrecompiledModules",
+          "size": "296056\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/SDKExplicitPrecompiledModules\n",
+          "newestMtime": 1796006134.1839592,
+          "ageSeconds": 7997.593679666519,
+          "files": 347,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/ModuleCache.noindex",
+          "size": "146656\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/ModuleCache.noindex\n",
+          "newestMtime": 1796006119.946704,
+          "ageSeconds": 8012.147732257843,
+          "files": 1574,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/CompilationCache.noindex",
+          "size": "28\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/CompilationCache.noindex\n",
+          "newestMtime": 1796006134.4423015,
+          "ageSeconds": 7997.964159488678,
+          "files": 9,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        },
+        {
+          "path": "/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/SDKStatCaches.noindex",
+          "size": "16480\t/Users/m1/builds/vreader-readr-interface-20261127/retained-build-cache-20261128/ReadrReleaseDerivedData/SDKStatCaches.noindex\n",
+          "newestMtime": 1796005758.638785,
+          "ageSeconds": 8374.045677185059,
+          "files": 2,
+          "openHandles": {
+            "code": 1,
+            "out": "",
+            "err": ""
+          }
+        }
+      ]
+    }
+  ]
+}

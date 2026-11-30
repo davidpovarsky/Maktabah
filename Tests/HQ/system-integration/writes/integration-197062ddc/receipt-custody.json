@@ -1,0 +1,91 @@
+{
+  "cumulativeSourceCommit": "197062ddc3567d53ca2180b4481b582be2ef9330",
+  "separateNativePodGraphSource": "8ccc5337993e607216d99c910bbfdf3d8b080709",
+  "files": [
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/validation.json",
+      "destination": "writes/integration-197062ddc/validation.json",
+      "rawSHA256": "ac9949ddc95641a4c457b23fe54c635abf94f4902a95d6162dd210cabe881ec8",
+      "storedSHA256": "ac9949ddc95641a4c457b23fe54c635abf94f4902a95d6162dd210cabe881ec8",
+      "bytes": 38134
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/native-write-sdk.stdout.log",
+      "destination": "writes/integration-197062ddc/native-write-sdk.json",
+      "rawSHA256": "b4d2853e78e542b58c03a7d81325fba0b60475b7ea65b5f297135d2fbf4aa7d9",
+      "storedSHA256": "b4d2853e78e542b58c03a7d81325fba0b60475b7ea65b5f297135d2fbf4aa7d9",
+      "bytes": 19120
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-197062ddc/native-write-sdk.stderr.log",
+      "destination": "writes/integration-197062ddc/native-write-sdk.stderr.log.gz",
+      "rawSHA256": "3929211581b064914882e2db5fc85fc3e70cb728074e15a09e8fff4efad7f436",
+      "storedSHA256": "4c1ae16ec759906699630fec122aab25cb035452bbcaa5a3a32efef61d5a0046",
+      "bytes": 592
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/validation.json",
+      "destination": "writes/integration-5889261df/validation.json",
+      "rawSHA256": "af5c7f4cae167a4b2d9139942d27105702682a1645b72806ae216592de18aa58",
+      "storedSHA256": "af5c7f4cae167a4b2d9139942d27105702682a1645b72806ae216592de18aa58",
+      "bytes": 1650
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/native-project-audit.json",
+      "destination": "writes/integration-5889261df/native-project-audit.json",
+      "rawSHA256": "ca364b189750dfa15cadf995b199988e0550e9d2c4ceec6dec315df862e9f4b6",
+      "storedSHA256": "ca364b189750dfa15cadf995b199988e0550e9d2c4ceec6dec315df862e9f4b6",
+      "bytes": 843
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/native-write-sdk.stderr.log",
+      "destination": "writes/integration-5889261df/native-write-sdk.stderr.log.gz",
+      "rawSHA256": "5c5fb67a011d87417cc811a5bc124e75bb36517fb0d01d5e2ca47f35ed8a513e",
+      "storedSHA256": "46444a7402c5ffe039009e42522bd7d2c8087b311e37cb697c8b6111723e128e",
+      "bytes": 1956
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/cleanup/generated-cache-preflight.json",
+      "destination": "native-targets/cleanup/generated-cache-preflight-20261130.json",
+      "rawSHA256": "45679d43bf476a17d4406eeb17a98326eaaecc06adbd30eb6c3f335fc6bf2160",
+      "storedSHA256": "45679d43bf476a17d4406eeb17a98326eaaecc06adbd30eb6c3f335fc6bf2160",
+      "bytes": 6599
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/cleanup/generated-cache-retirement-20261130.json",
+      "destination": "native-targets/cleanup/generated-cache-retirement-20261130.json",
+      "rawSHA256": "27b0dffa40079618c8724d62165458f634604a4bf2c6ee44e8aab1c9c485ae3f",
+      "storedSHA256": "27b0dffa40079618c8724d62165458f634604a4bf2c6ee44e8aab1c9c485ae3f",
+      "bytes": 4577
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-native-closure/auth-native-product-graph-8ccc53379.json",
+      "destination": "background/native-closure-8ccc53379/auth-native-product-graph.json",
+      "rawSHA256": "2547028d9efea5d7c08dc5b59c2b4ddd42b60d6f67ab6b364cdc10534d53eb16",
+      "storedSHA256": "2547028d9efea5d7c08dc5b59c2b4ddd42b60d6f67ab6b364cdc10534d53eb16",
+      "bytes": 7023
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-native-closure/pod-auth-ownership-8ccc53379.json",
+      "destination": "background/native-closure-8ccc53379/pod-auth-ownership.json",
+      "rawSHA256": "50d882f68449f2c957bf54d81d0cd3ff3ec71647cf1837285d68fda4063a6990",
+      "storedSHA256": "50d882f68449f2c957bf54d81d0cd3ff3ec71647cf1837285d68fda4063a6990",
+      "bytes": 386
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-native-closure/pod-auth-ownership-8ccc53379.log",
+      "destination": "background/native-closure-8ccc53379/pod-auth-ownership.log.gz",
+      "rawSHA256": "8299a45a1c5d8807f9f4844111b50f322979bf220962ca3515f224cfa99dd6b0",
+      "storedSHA256": "d2c4d8dc6ed2efc3b5e8c1cd95a2336f46543d819ec49ec08e4e7d491532bb1a",
+      "bytes": 3498
+    },
+    {
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-native-closure/pod-object-allocation-8ccc53379.log",
+      "destination": "background/native-closure-8ccc53379/pod-object-allocation.log.gz",
+      "rawSHA256": "caae751d12834de53cf8bcc01c12e0db83f5704890777b92851bdf163a17c536",
+      "storedSHA256": "152e2ee043c1313e197e3414f8f6ee30f169484b0e9adde3d099d550fcfcef07",
+      "bytes": 213
+    }
+  ],
+  "limits": "Component compile/source/project evidence only. No full build, native UI, App Intents runtime or TestFlight acceptance."
+}

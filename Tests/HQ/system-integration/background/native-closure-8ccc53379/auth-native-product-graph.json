@@ -1,0 +1,126 @@
+{
+  "source_sha": "8ccc5337993e607216d99c910bbfdf3d8b080709",
+  "auth_receipt": {
+    "schema": "maktabah.native-extension-auth-receipt/1",
+    "sourceSHA": "8ccc5337993e607216d99c910bbfdf3d8b080709",
+    "manifestSHA256": "b01de08ee3609c911729a014473a1a86acd2154074e123fef10c516fa184b650",
+    "generatorSHA256": "c109315ecb03b6799ba310c8698084f34dd6bd63d179c36d82f8914de84efd09",
+    "originalIOSFiles": {
+      "ios/GoogleSignin.xcodeproj/project.pbxproj": "e3b5e4fa5465d440b1cb3ded723a34f797f14d5466e29163bf78eed3ab21c09d",
+      "ios/RCTConvert+RNGoogleSignin.h": "5254b88342b93fed2242e84f37b5479a55db4d327df1a8172e4a434a2cac3f66",
+      "ios/RCTConvert+RNGoogleSignin.mm": "8d9c9a93ccc51345d4f91e4a54542a06ff92035709a44bf7234c1ccff7178cc1",
+      "ios/RNGoogleSignInButton.h": "7b71f7b974120bdddc7f3a65de2c504c87363dea912bfbe4bebe8d5f0ad98ded",
+      "ios/RNGoogleSignInButton.mm": "7d006cb44ed29d0bb0e561b8a483bfbceb26382681db5809d442e51bf516e352",
+      "ios/RNGoogleSignInButtonComponentView.h": "3a299721262c585378e124ec50a008e49f84d6e4e96dd93723b06f44ddc52b95",
+      "ios/RNGoogleSignInButtonComponentView.mm": "4d60374733a4b75047ce1f0f1337e15ee375931a1602569fd8ba2b5fc7e5398c",
+      "ios/RNGoogleSignin.h": "a54ca2e724845f49387386db2732e5bce7f7647a0a19009623fbd3a1ae2a36d6",
+      "ios/RNGoogleSignin.mm": "1cf1c80767673cb506257c060e128aeb275bd194ca2b1b14ae6532bf220992de",
+      "ios/RNGoogleSigninButtonManager.mm": "8527bc9c08a9024ea17ee6cbd5613e29d834f2a5419a4b2b42c4db96dcb2e573"
+    },
+    "bindings": [
+      {
+        "role": "application",
+        "target": "RNGoogleSignin-Application",
+        "product": "libRNGoogleSignin-Application.a",
+        "specs": [
+          "RNGoogleSignin/Application"
+        ],
+        "source": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSignin.mm"
+      },
+      {
+        "role": "systemExtension",
+        "target": "RNGoogleSignin-Application-SystemExtension",
+        "product": "libRNGoogleSignin-Application-SystemExtension.a",
+        "specs": [
+          "RNGoogleSignin/Application",
+          "RNGoogleSignin/SystemExtension"
+        ],
+        "source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r2/Pods/MaktabahSystemSources/auth/RNGoogleSignin.mm"
+      }
+    ],
+    "podspecSHA256": "affe1c2a8655ad3e5773bde767d07a3b738f70aedb696cefa7ae7b7a64b4dbf3",
+    "overlaySHA256": "f1fc2998984e9b034288882455f3dc3f3203c377dd76aa832d26d5e139233c73",
+    "applicationSourceUnchanged": true,
+    "originalDependencyEdited": false,
+    "extensionAPIChecksDisabled": false,
+    "nativeRuntimeExecuted": false
+  },
+  "actual_saved_native_graph": {
+    "root_isa": "PBXProject",
+    "object_count": 17817,
+    "targets": [
+      {
+        "name": "RNGoogleSignin-Application",
+        "type": "PBXNativeTarget",
+        "product": "libRNGoogleSignin-Application.a",
+        "sources": [
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RCTConvert+RNGoogleSignin.mm",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSignin.mm",
+          "/Users/m1/builds/otzaria-system-integration-20261130/native-r2/Pods/Target Support Files/RNGoogleSignin-Application/RNGoogleSignin-Application-dummy.m",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSignInButton.mm",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSignInButtonComponentView.mm",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSigninButtonManager.mm"
+        ],
+        "configurations": [
+          {
+            "name": "Debug",
+            "inline_settings": {},
+            "xcconfig": [
+              "GCC_PREPROCESSOR_DEFINITIONS = $(inherited) COCOAPODS=1"
+            ]
+          },
+          {
+            "name": "Release",
+            "inline_settings": {},
+            "xcconfig": [
+              "GCC_PREPROCESSOR_DEFINITIONS = $(inherited) COCOAPODS=1"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "RNGoogleSignin-Application-SystemExtension",
+        "type": "PBXNativeTarget",
+        "product": "libRNGoogleSignin-Application-SystemExtension.a",
+        "sources": [
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RCTConvert+RNGoogleSignin.mm",
+          "/Users/m1/builds/otzaria-system-integration-20261130/native-r2/Pods/MaktabahSystemSources/auth/RNGoogleSignin.mm",
+          "/Users/m1/builds/otzaria-system-integration-20261130/native-r2/Pods/Target Support Files/RNGoogleSignin-Application-SystemExtension/RNGoogleSignin-Application-SystemExtension-dummy.m",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSignInButton.mm",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSignInButtonComponentView.mm",
+          "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/ios/RNGoogleSigninButtonManager.mm"
+        ],
+        "configurations": [
+          {
+            "name": "Debug",
+            "inline_settings": {},
+            "xcconfig": [
+              "APPLICATION_EXTENSION_API_ONLY = YES",
+              "GCC_PREPROCESSOR_DEFINITIONS = $(inherited) COCOAPODS=1 $(inherited) MAKTABAH_SYSTEM_AUTH_EXTENSION=1"
+            ]
+          },
+          {
+            "name": "Release",
+            "inline_settings": {},
+            "xcconfig": [
+              "APPLICATION_EXTENSION_API_ONLY = YES",
+              "GCC_PREPROCESSOR_DEFINITIONS = $(inherited) COCOAPODS=1 $(inherited) MAKTABAH_SYSTEM_AUTH_EXTENSION=1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "linkage": {
+    "Pods-Maktabah-iOS": [
+      "-l\"RNGoogleSignin-Application\""
+    ],
+    "Pods-Maktabah-iOS-MaktabahSystemIntents": [
+      "-l\"RNGoogleSignin-Application-SystemExtension\""
+    ]
+  },
+  "podfile_lock_sha256": "2280dc4a5995f437652da9458251e9005da5c4358e25842212e0ee55675dcc46",
+  "pods_project_sha256": "d92a23ebeaa057abcf492e60a91159f66333e324241ca0607f58e3cb35ee9fbb",
+  "native_compile_executed": false,
+  "native_runtime_executed": false
+}

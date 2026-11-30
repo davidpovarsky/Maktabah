@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "5889261df53233546cafbd2fab01357b4c2becc4",
+  "archiveSHA256": "4fdf0c0feb8b3e93c8bd707621a4fea5c99d687c3c06b9d9c3234567f32d749d",
+  "inputFiles": 244,
+  "inputsUnchanged": true,
+  "seconds": 14.31,
+  "command": [
+    "python3",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df/Tests/HQ/system-integration/writes/run_native_write_sdk.py",
+    "--app-source-root",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/writes-5889261df",
+    "--core-build",
+    "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build"
+  ],
+  "exitCode": 1,
+  "projectAudit": {
+    "status": "PASS_NATIVE_PROJECT_STRUCTURE_ONLY",
+    "sourceCommit": "5889261df53233546cafbd2fab01357b4c2becc4",
+    "archiveSHA256": "4fdf0c0feb8b3e93c8bd707621a4fea5c99d687c3c06b9d9c3234567f32d749d",
+    "targets": [
+      {
+        "name": "MaktabahSystemIntents",
+        "sources": 159,
+        "resources": 13,
+        "APIOnly": true
+      },
+      {
+        "name": "MaktabahAction",
+        "sources": 155,
+        "resources": 14,
+        "APIOnly": true
+      },
+      {
+        "name": "MaktabahSpotlightPreview",
+        "sources": 152,
+        "resources": 13,
+        "APIOnly": true
+      },
+      {
+        "name": "MaktabahShare",
+        "sources": 177,
+        "resources": 15,
+        "APIOnly": true
+      }
+    ],
+    "projectSwiftConditions": {
+      "Debug": "DEBUG $(inherited)",
+      "Release": null
+    },
+    "limits": "No complete app/extension build or runtime acceptance"
+  },
+  "fullNativeBuild": "NOT_RUN",
+  "runtime": "NOT_RUN",
+  "TestFlight": "NOT_UPLOADED"
+}
