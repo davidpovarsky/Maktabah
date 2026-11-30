@@ -204,6 +204,10 @@ struct iOSMainView: View {
                 .opacity(0.02)
                 .allowsHitTesting(false)
         }
+        .background(
+            MaktabahSystemMenuSceneRegistration(manager: navigationManager)
+                .frame(width: 0, height: 0)
+        )
         .modifier(MaktabahNativeRoutingHost(manager: navigationManager, selectedTab: originalSelectedTab,
             columnVisibility: originalColumnVisibility, showSettings: originalSettingsPresentation,
             sidebar: MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil,

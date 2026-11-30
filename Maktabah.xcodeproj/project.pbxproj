@@ -1543,6 +1543,14 @@
 		060ED93EE3005565B9A6231C /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
 		A9DC01113D997D09D34BE012 /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
 		C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
+		05F11D33B211EAE58951B176 /* MaktabahSystemMenuActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA321B9CDAEE26FA405863B /* MaktabahSystemMenuActions.swift */; };
+		5341F7900E83AB9E509C120A /* MaktabahSystemMenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A221E23DD65F15A85EDE06 /* MaktabahSystemMenuContent.swift */; };
+		E625604E7A9A677ED5F8A79A /* MaktabahSystemMenuPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D01DF6C8710B3C2AFEC22E14 /* MaktabahSystemMenuPage.swift */; };
+		E61B0A4C82B57166F3798314 /* MaktabahSystemMenuReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A296E895CF3EF4FB12DEF9FB /* MaktabahSystemMenuReader.swift */; };
+		9944421EB2F7623D8CF46402 /* MaktabahSystemMenuScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0E60F015FF4DBE2FEAB293C /* MaktabahSystemMenuScene.swift */; };
+		AC807A46A3AF5826FC8D5CD7 /* MaktabahSystemMenuText.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA503774D23537A29A38B52C /* MaktabahSystemMenuText.swift */; };
+		0DA8DFBDB17DC1467DA90880 /* MaktabahSystemMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C4486636298A95EDE2E81A /* MaktabahSystemMenus.swift */; };
+		C5530CCD299EC8D9DA2434D7 /* SystemMenus.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A533D2C6F92515283D2E7D0C /* SystemMenus.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2445,6 +2453,14 @@
 		74D7C9BFA900120139FAD5E8 /* LibraryStudyAnnotatedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift"; sourceTree = SOURCE_ROOT; };
 		1EDD4B4BE1B8BFF6160CB910 /* LibraryStudyAnnotationActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift"; sourceTree = SOURCE_ROOT; };
 		0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"; sourceTree = SOURCE_ROOT; };
+		BFA321B9CDAEE26FA405863B /* MaktabahSystemMenuActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift"; sourceTree = SOURCE_ROOT; };
+		90A221E23DD65F15A85EDE06 /* MaktabahSystemMenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift"; sourceTree = SOURCE_ROOT; };
+		D01DF6C8710B3C2AFEC22E14 /* MaktabahSystemMenuPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuPage.swift"; sourceTree = SOURCE_ROOT; };
+		A296E895CF3EF4FB12DEF9FB /* MaktabahSystemMenuReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift"; sourceTree = SOURCE_ROOT; };
+		E0E60F015FF4DBE2FEAB293C /* MaktabahSystemMenuScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift"; sourceTree = SOURCE_ROOT; };
+		DA503774D23537A29A38B52C /* MaktabahSystemMenuText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuText.swift"; sourceTree = SOURCE_ROOT; };
+		B0C4486636298A95EDE2E81A /* MaktabahSystemMenus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift"; sourceTree = SOURCE_ROOT; };
+		A533D2C6F92515283D2E7D0C /* SystemMenus.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -2963,6 +2979,7 @@
 				E5A100000000000000000012 /* Acronyms.json */,
 				D3A3E0C42567F66A756B0105 /* ZayitSearch */,
 				F3E054F33042657000647936 /* Recovered References */,
+				9F91FCAA9FB3D9D4DA1C685F /* SystemIntegration */,
 			);
 			sourceTree = "<group>";
 		};
@@ -4269,6 +4286,21 @@
 			name = "Global Search UI";
 			sourceTree = "<group>";
 		};
+		9F91FCAA9FB3D9D4DA1C685F /* SystemIntegration */ = {
+			isa = PBXGroup;
+			children = (
+				BFA321B9CDAEE26FA405863B /* MaktabahSystemMenuActions.swift */,
+				90A221E23DD65F15A85EDE06 /* MaktabahSystemMenuContent.swift */,
+				D01DF6C8710B3C2AFEC22E14 /* MaktabahSystemMenuPage.swift */,
+				A296E895CF3EF4FB12DEF9FB /* MaktabahSystemMenuReader.swift */,
+				E0E60F015FF4DBE2FEAB293C /* MaktabahSystemMenuScene.swift */,
+				DA503774D23537A29A38B52C /* MaktabahSystemMenuText.swift */,
+				B0C4486636298A95EDE2E81A /* MaktabahSystemMenus.swift */,
+				A533D2C6F92515283D2E7D0C /* SystemMenus.xcstrings */,
+			);
+			name = SystemIntegration;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -4643,6 +4675,7 @@
 				B52F6809C65F440284C8DE34 /* AppShortcuts.xcstrings in Resources */,
 				F30577662FA46222005732C6 /* Localizable.xcstrings in Resources */,
 				F3A775592FB2288E00C82F7B /* GoogleService-Info.plist in Resources */,
+				C5530CCD299EC8D9DA2434D7 /* SystemMenus.xcstrings in Resources */,
 			);
 		};
 		81351E17F8BFC73A4578F286 /* Resources */ = {
@@ -6111,6 +6144,13 @@
 				F904F00CC96FE017113ADD55 /* ActionOccurrenceCoveragePolicy.swift in Sources */,
 				BA9022BBA589D9AB7CB55EF6 /* OtzariaExactOccurrenceOperation.swift in Sources */,
 				0D322D1D9F633A1AFE401074 /* OtzariaExactOccurrenceModels.swift in Sources */,
+				05F11D33B211EAE58951B176 /* MaktabahSystemMenuActions.swift in Sources */,
+				5341F7900E83AB9E509C120A /* MaktabahSystemMenuContent.swift in Sources */,
+				E625604E7A9A677ED5F8A79A /* MaktabahSystemMenuPage.swift in Sources */,
+				E61B0A4C82B57166F3798314 /* MaktabahSystemMenuReader.swift in Sources */,
+				9944421EB2F7623D8CF46402 /* MaktabahSystemMenuScene.swift in Sources */,
+				AC807A46A3AF5826FC8D5CD7 /* MaktabahSystemMenuText.swift in Sources */,
+				0DA8DFBDB17DC1467DA90880 /* MaktabahSystemMenus.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {

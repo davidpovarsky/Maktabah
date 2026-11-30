@@ -173,6 +173,21 @@ enum ExpoKVCSupport {
 #if canImport(Expo)
 @MainActor
 class AppDelegate: MaktabahAppDelegateBase {
+    override func buildMenu(with builder: any UIMenuBuilder) {
+        super.buildMenu(with: builder)
+        MaktabahSystemMenus.buildMenu(with: builder)
+    }
+
+    @available(iOS 26.0, *)
+    override func provider(for element: UIDeferredMenuElement) -> UIDeferredMenuElement.Provider? {
+        MaktabahSystemMenus.provider(for: element) ?? super.provider(for: element)
+    }
+
+    override func validate(_ command: UICommand) {
+        super.validate(command)
+        MaktabahSystemMenus.validate(command)
+    }
+
     override init() {
         super.init()
         MaktabahApp.sharedAppDelegate = self
@@ -288,7 +303,22 @@ class AppDelegate: MaktabahAppDelegateBase {
 }
 #else
 @MainActor
-class AppDelegate: NSObject, UIApplicationDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    override func buildMenu(with builder: any UIMenuBuilder) {
+        super.buildMenu(with: builder)
+        MaktabahSystemMenus.buildMenu(with: builder)
+    }
+
+    @available(iOS 26.0, *)
+    override func provider(for element: UIDeferredMenuElement) -> UIDeferredMenuElement.Provider? {
+        MaktabahSystemMenus.provider(for: element) ?? super.provider(for: element)
+    }
+
+    override func validate(_ command: UICommand) {
+        super.validate(command)
+        MaktabahSystemMenus.validate(command)
+    }
+
     override init() {
         super.init()
         MaktabahApp.sharedAppDelegate = self
