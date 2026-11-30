@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "target": "Maktabah-iOSUITests",
+  "execution": "Existing production-study-v40-ui.py run_original_case; real products required",
+  "cases": [
+    {"phase": "R2", "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated", "allowanceSeconds": 240},
+    {"phase": "R3", "selector": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp", "allowanceSeconds": 240},
+    {"phase": "R4", "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader", "allowanceSeconds": 300},
+    {"phase": "R4", "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant", "allowanceSeconds": 240},
+    {"phase": "R5", "selector": "SystemIntegrationShareAcceptanceTests/testShareSavesOriginalNoteAndTagsThenOriginalAppDisplaysSameRow", "allowanceSeconds": 300},
+    {"phase": "R5", "selector": "SystemIntegrationShareAcceptanceTests/testShareCancelOriginalEditorDoesNotWriteOrDismissForeignHost", "allowanceSeconds": 240},
+    {"phase": "R5", "selector": "SystemIntegrationShareAcceptanceTests/testShareValidationFailureKeepsOriginalEditorAndRetrySavesOnce", "allowanceSeconds": 300},
+    {"phase": "R5", "selector": "SystemIntegrationShareAcceptanceTests/testShareRepeatedBidiSelectionPersistsObservedLaterUTF16Occurrence", "allowanceSeconds": 300},
+    {"phase": "R5", "selector": "SystemIntegrationShareAcceptanceTests/testShareFavoriteUsesOriginalStoreAndOriginalHistoryCard", "allowanceSeconds": 240},
+    {"phase": "R5", "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp", "allowanceSeconds": 240},
+    {"phase": "R5", "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidEntityAndInvalidNoteFailWithoutOriginalStoreMutation", "allowanceSeconds": 240},
+    {"phase": "R5", "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp", "allowanceSeconds": 240}
+  ]
+}
