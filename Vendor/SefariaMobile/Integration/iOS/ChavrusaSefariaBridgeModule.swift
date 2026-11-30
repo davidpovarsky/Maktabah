@@ -138,7 +138,13 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
     /// fixed, already-admitted native ticket under closed one-way source locks.
     /// Never dispatch synchronously to MainActor or execute JS from this method.
     @objc func claimOriginalSemanticNavigation(_ jsonString: String) -> NSNumber {
-        NSNumber(value: SefariaEmbeddedSemanticHandoffs.shared.claim(jsonString))
+        #if MAKTABAH_EXTENSION
+        // Background hosts have no reader surface and cannot consume a UI
+        // handoff. Keep the original exported callback contract fail-closed.
+        return NSNumber(value: false)
+        #else
+        return NSNumber(value: SefariaEmbeddedSemanticHandoffs.shared.claim(jsonString))
+        #endif
     }
 
     @objc func deliverResponse(_ jsonString: String) {
