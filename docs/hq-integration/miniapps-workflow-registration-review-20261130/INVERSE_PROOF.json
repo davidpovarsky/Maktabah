@@ -1,0 +1,25 @@
+{
+  "schema": "otzaria.workflow.manual-registration-inverse/1",
+  "status": "EXACT_TEXT_INVERSE_VERIFIED_NO_WORKFLOW_EXECUTION",
+  "source_sha": "b5aa7a9fc8ac22979f3b57491b99db0a36b437cf",
+  "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+  "original": {
+    "bytes": 5213,
+    "sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99"
+  },
+  "manual_registration": {
+    "bytes": 5136,
+    "sha256": "f09701906f729fa6a325ba87e09ac17c07835dbaacdb18d1773b02c45b9e8931"
+  },
+  "diff": "--- release-ref/e551\n+++ default-registration/manual-only\n@@ -1,9 +1,6 @@\n name: Current Otzaria and original MiniApps native acceptance\n \n on:\n-  push:\n-    branches:\n-      - codex/otzaria-current-miniapps-native-20261129\n   workflow_dispatch:\n     inputs:\n       expected_sha:\n",
+  "removed_bytes": 77,
+  "removed_lines": 3,
+  "inverse_exact": true,
+  "complete_jobs_body_equal": true,
+  "workflow_dispatch_and_following_body_equal": true,
+  "registration_trigger": "workflow_dispatch only",
+  "execution_ref_trigger": "original e551 remains unchanged",
+  "original_tests_executed": 0,
+  "native_executed": 0,
+  "source_mutations": 0
+}
