@@ -1,0 +1,374 @@
+{
+  "schema": "otzaria.protected-simulator.full-v40-capacity-review/1",
+  "status": "READ_ONLY_REVIEW_COMPLETE_NOT_ELIGIBLE_FOR_RETIREMENT",
+  "assessed_at_utc": "2026-11-30 03:01:18 UTC",
+  "reviewer": "ChatGPT /root/wave2_library",
+  "source_checkout": "bcb77efeca0be22c018f7e4c5a4dff8d6e496ccf",
+  "authorization_scope": "Read-only exact project/UUID metadata and current source. No cleanup, archive creation, build, simulator launch, database query or test.",
+  "decision": {
+    "candidate_retirement": "NOT_ELIGIBLE_UNIQUE_STATE_RECOVERY_AND_CURRENT_OWNER_CLOSURE_NOT_ESTABLISHED",
+    "instruction": "Preserve the exact simulator, source, native application state and original evidence.",
+    "protection_task": "1220934194215218",
+    "possible_reclaimed_bytes": null,
+    "reason": "The retained test-evidence archive proves the historical result, but contains no SQLite database or Anytype application state. No authenticated full recovery closure or current original owner release was supplied. A booted simulator's logical data size is not a measured physical reclaim amount."
+  },
+  "simulator": {
+    "udid": "2F225B23-3149-4384-906F-8865483CBE41",
+    "name": "Otzaria Original SQLite Backfill 2bd15940-45af-411f-8121-e3aef6c02bfb",
+    "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41",
+    "observed_state": "Booted",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "os_build": "24A434",
+    "last_used_at": "2026-11-26T14:39:46Z",
+    "observed_data_path_size_bytes": 10835185664,
+    "observations_window_utc": "2026-11-30 02:49–02:58 UTC",
+    "activity": {
+      "launchd_pid": 75594,
+      "launchd_parent_pid": 1,
+      "descendants_in_snapshot": 157,
+      "app_or_xctest_descendants_observed": false,
+      "system_service_activity_observed": true,
+      "sqlite_handles_query": {
+        "command": [
+          "/usr/sbin/lsof",
+          "-Fpcn",
+          "--",
+          "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug/Annotations.sqlite",
+          "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug/Annotations.sqlite-wal",
+          "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug/Annotations.sqlite-shm"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": ""
+      },
+      "limitation": "Bounded process/open-handle snapshots do not prove ownership release or permit stopping a foreign retained simulator."
+    }
+  },
+  "provenance": {
+    "project_scope": "/Users/m1/builds/otzaria-shared-agent1-20261126",
+    "original_owner_or_sentinel_job": "NOT_ESTABLISHED_BY_AVAILABLE_RECEIPTS",
+    "original_failed_attempt": {
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-f3009c4c/real-migration-result.json",
+      "sha256": "800e4fc819247f3344f11c15957bafb9a3b51f9cafbe087505ccd0b674271ec7",
+      "status": "FAIL",
+      "app_checkout": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+      "native_commit": "b18e6733605deb4086ee95aa4cf755404746cf51",
+      "test_source": "f3009c4c72829e0e628b0af20f4372fec55fbdf8",
+      "retained_exact_udid": true
+    },
+    "continuation_previous": {
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-2406/retained-original-result.json",
+      "bytes": 975,
+      "sha256": "c0fdd41fff689ba8fba098555e0695056f3729c932fff27eef539c3a9e6b0fee",
+      "json": {
+        "apple_exit": 65,
+        "apple_summary_sha256": "ba7bcc7de6070e9f1ba6a963ac1a09f3d654583905e2a01500d34572c527e631",
+        "error": "AssertionError: ",
+        "fixture_stage": "rooted_retained_original_2406",
+        "initial": {
+          "distinct": 5000,
+          "max_rev": 1,
+          "min_rev": 1,
+          "native": 2406,
+          "original": 5000,
+          "prepared": 5000,
+          "revisions": 2406
+        },
+        "original_app_sha256": "44389979b9b6d8f07e7eb14b858eeb8c51cd7b0b4abd062a2f329c8fb13a6e28",
+        "original_sdk_sha256": "e11353a446650711d8bd4d6c50705c2c20b9a18ecc4d7708c65fa705619f4515",
+        "status": "FAIL",
+        "terminal": {
+          "distinct": 5000,
+          "max_rev": 1,
+          "min_rev": 1,
+          "native": 4162,
+          "original": 5000,
+          "prepared": 5000,
+          "revisions": 4162
+        },
+        "test_commit": "c15e148ed11bfdc03dea4119ac49672fa86253b2",
+        "test_source_sha256": "ebd7eb6ce028bc40358ff064a15e619805e7fc24ef019a5238290a9cb9ffbb63",
+        "xctest_sha256": "e1c7e28649ac1b35251c5e8452b37cff66ddb3dc6c16de7494e7340d4e4e7134"
+      }
+    },
+    "completion": {
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162",
+      "test_source": "c15e148ed11bfdc03dea4119ac49672fa86253b2",
+      "selector": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests/testOrdinaryPreparationBackfillsFiveThousandSavedSQLiteNotes",
+      "status": "PASS_EXACT_5000_ORIGINAL_APP_SQLITE_ROWS_AND_COLD_REOPEN",
+      "apple_summary": {
+        "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/apple-xctest-summary.json",
+        "bytes": 1069,
+        "sha256": "60573981c99a0aa3148dd0a25607b8458d90b58991b4359ab104a4c3e32cb956",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "start_utc": "2026-11-26T15:42:12.879Z",
+        "finish_utc": "2026-11-26T16:14:54.656Z",
+        "device_id": "2F225B23-3149-4384-906F-8865483CBE41"
+      },
+      "receipts": [
+        {
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/retained-original-result.json",
+          "bytes": 995,
+          "sha256": "e6dc1fbc09115782ded3c39af0971ff6ec73f8760243f312cdf540c842b26ca0",
+          "observed": {
+            "apple_exit": 0,
+            "apple_summary_sha256": "60573981c99a0aa3148dd0a25607b8458d90b58991b4359ab104a4c3e32cb956",
+            "fixture_stage": "rooted_retained_original_4162",
+            "initial": {
+              "distinct": 5000,
+              "max_rev": 1,
+              "min_rev": 1,
+              "native": 4162,
+              "original": 5000,
+              "prepared": 5000,
+              "revisions": 4162
+            },
+            "original_app_sha256": "44389979b9b6d8f07e7eb14b858eeb8c51cd7b0b4abd062a2f329c8fb13a6e28",
+            "original_sdk_sha256": "e11353a446650711d8bd4d6c50705c2c20b9a18ecc4d7708c65fa705619f4515",
+            "status": "PASS_EXACT_5000_ORIGINAL_APP_SQLITE_ROWS_AND_COLD_REOPEN",
+            "terminal": {
+              "distinct": 5000,
+              "max_rev": 1,
+              "min_rev": 1,
+              "native": 5000,
+              "original": 5000,
+              "prepared": 5000,
+              "revisions": 5000
+            },
+            "test_commit": "c15e148ed11bfdc03dea4119ac49672fa86253b2",
+            "test_source_sha256": "ebd7eb6ce028bc40358ff064a15e619805e7fc24ef019a5238290a9cb9ffbb63",
+            "xctest_sha256": "e1c7e28649ac1b35251c5e8452b37cff66ddb3dc6c16de7494e7340d4e4e7134"
+          }
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/completed-migration-artifacts.sha256",
+          "bytes": 464,
+          "sha256": "9c9de05cc0101ae1556a6430d0ee902132779ae9fac62687ec444cc6dd930217"
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/previous-test-provenance-sha256.txt",
+          "bytes": 65,
+          "sha256": "fdc64c35d8697cd89653ac0f1a47d2b6534b0ad9b54197d3020b5600a3ba71d2"
+        }
+      ],
+      "source_and_products_symlinks": [
+        {
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/Products",
+          "target": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-2406/Products",
+          "link_text": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-2406/Products"
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/Maktabah-iOSUITests",
+          "target": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-2406/Maktabah-iOSUITests",
+          "link_text": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-2406/Maktabah-iOSUITests"
+        }
+      ],
+      "scope": "Historical original one-test result and exact 5000-row terminal counters. It is not current SDK, app or release acceptance; current database bytes were not rehashed or queried."
+    }
+  },
+  "preservation": {
+    "existing_archive": {
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-completion-after-4162/anytype-original-app-sqlite-5000-c15e148e-evidence.tar.gz",
+      "bytes": 6953561,
+      "sha256": "b7563a1034766a62e0872905d79d72409cc69c4c96e13f74c0d03b68d669c69f",
+      "files": 52,
+      "file_bytes": 7594484,
+      "inspected_existing_archive_only": true,
+      "contents": "Six receipt/log text files plus the original xcresult. No source checkout, built products, Annotations.sqlite/WAL, or Anytype app-state members.",
+      "database_and_native_store_backup": false
+    },
+    "current_app_container": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25",
+    "current_sqlite_metadata": [
+      {
+        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug/Annotations.sqlite",
+        "bytes": 1101058048,
+        "allocated_bytes": 1101058048,
+        "mtime": "2026-11-26T16:13:14.625506+00:00"
+      },
+      {
+        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug/Annotations.sqlite-wal",
+        "bytes": 3234232,
+        "allocated_bytes": 3235840,
+        "mtime": "2026-11-26T16:13:37.347186+00:00"
+      },
+      {
+        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug/Annotations.sqlite-shm",
+        "bytes": 32768,
+        "allocated_bytes": 32768,
+        "mtime": "2026-11-26T16:22:44.075685+00:00"
+      }
+    ],
+    "application_support_inventory": {
+      "rows": [
+        {
+          "name": "Anytype",
+          "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Anytype",
+          "files": 5160,
+          "directories": 47,
+          "file_bytes": 290311395,
+          "allocated_file_bytes": 308068352,
+          "symlinks": 0,
+          "complete": true
+        },
+        {
+          "name": "AnytypeOriginalEditorRecovery",
+          "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/AnytypeOriginalEditorRecovery",
+          "files": 0,
+          "directories": 5005,
+          "file_bytes": 0,
+          "allocated_file_bytes": 0,
+          "symlinks": 0,
+          "complete": true
+        },
+        {
+          "name": "ChavrusaText",
+          "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/ChavrusaText",
+          "files": 16,
+          "directories": 3,
+          "file_bytes": 30131,
+          "allocated_file_bytes": 65536,
+          "symlinks": 0,
+          "complete": true
+        },
+        {
+          "name": "Maktabah",
+          "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah",
+          "files": 1,
+          "directories": 1,
+          "file_bytes": 972,
+          "allocated_file_bytes": 4096,
+          "symlinks": 0,
+          "complete": true
+        },
+        {
+          "name": "Maktabah-Debug",
+          "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2F225B23-3149-4384-906F-8865483CBE41/data/Containers/Data/Application/B104F101-C10E-4F8B-BC1E-3BE0B1CB8F25/Library/Application Support/Maktabah-Debug",
+          "files": 12,
+          "directories": 1,
+          "file_bytes": 1107582929,
+          "allocated_file_bytes": 1107587072,
+          "symlinks": 0,
+          "complete": true
+        }
+      ],
+      "aggregate_file_bytes": 1397925427,
+      "aggregate_allocated_file_bytes": 1415725056,
+      "entries": 10246,
+      "elapsed_seconds": 1.124813125,
+      "scope": "Metadata only for five exact application-support directories; no file contents or complete simulator inventory."
+    },
+    "required_before_any_retirement": [
+      "An explicit current owner closure for this exact UUID and protected resource task.",
+      "A consistent recoverable closure of Annotations.sqlite and its WAL/SHM state, Anytype local owner/drafts/batches/native store, associated app support state and required simulator preferences/identities; original inputs remain preserved.",
+      "Pinned original source/test/build identities and original raw failed/successful results, including resolved symlink targets rather than links alone.",
+      "Verified private durable recovery locator, complete member/hash/size inventory and actual readback; record what recreating the original runtime would and would not reproduce.",
+      "A separate exact post-preservation eligibility decision. This report authorizes no stop, delete or archive operation."
+    ],
+    "unexamined_recovery_locators": "No broader search was authorized or performed. Absence from the inspected archive is not a claim that no backup exists elsewhere."
+  },
+  "capacity": {
+    "actual_free": {
+      "utc": "2026-11-30T02:57:56.514542+00:00",
+      "bytes": 10623410176,
+      "source": "shutil.disk_usage on the exact Mac simulator filesystem",
+      "attribution": "Point-in-time observation only; unrelated changes in other owners' storage were not attributed."
+    },
+    "fresh_integrated_v40_installer": {
+      "source": {
+        "path": "Scripts/CI/library-v40-focused-native.py",
+        "bytes": 24369,
+        "sha256": "6eb5768fe51a5c3339b107c839afd84e70cb02d093176cd166107b71beddaff0"
+      },
+      "lane_work_bytes": 24000000000,
+      "default_os_margin_bytes": 2000000000,
+      "required_free_bytes_before_other_reservations": 26000000000,
+      "expression": "24,000,000,000 + os_margin_bytes + reserved_other_bytes",
+      "current_default_shortfall_before_other_reservations": 15376589824,
+      "existing_gate_unchanged": true,
+      "scope": "Current driver admission for genuine fresh cancel/install/restore acceptance. It remains a source policy reservation, not a newly measured end-to-end peak."
+    },
+    "product_download_and_extraction": {
+      "source": {
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+        "sha256": "57b459d6f43bd143236a2616dd9f8298ed48387e727e3903077caa178c5315f3"
+      },
+      "compressed_bytes": 2129902636,
+      "extracted_database_bytes": 4355063808,
+      "unknown_output_multiplier": 6,
+      "safety_reserve_bytes": 1073741824,
+      "fresh_multipart_download_required_bytes": 18112962912,
+      "formula": "remaining compressed + 6×compressed output estimate + one compressed assembly + 1GiB; fresh remaining=compressed",
+      "known_data_payload_peak_excluding_app_runtime_evidence_and_reserves": 8614869080,
+      "payload_peak_scope": "Current multipart parts and assembled archive remain until install; staging database is additional. This known payload arithmetic does not replace either capacity guard or measure APFS/other process behavior.",
+      "extraction_formula": "(known output bytes, or 6×compressed) + existing final database bytes + 1GiB safety reserve"
+    },
+    "retained_v40_ui_route": {
+      "source": {
+        "path": "Scripts/CI/reader-full-v40-ui-observation.py",
+        "bytes": 33328,
+        "sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317"
+      },
+      "original_core": {
+        "path": "Scripts/CI/reader-full-v32-ui-observation.py",
+        "bytes": 84518,
+        "sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49"
+      },
+      "inherited_minimum_free_bytes": 7516192768,
+      "requirements": [
+        "Explicit original successful RESULT.json with ORIGINAL_INTEGRATED_V40_NATIVE_PASS on the same UDID",
+        "Shutdown retained simulator matching original runtime/type",
+        "Original native install, full corpus digest/counts, manifest and artifact index",
+        "Current qualified source/build/app/SDK/test image closure; original installer attribution remains historical",
+        "Finalized source/input manifest and additional actual image, trace, artifact and concurrent-owner budget"
+      ],
+      "corpus_copy_required_by_this_reuse_route": false,
+      "historical_installer_is_not_current_install_acceptance": true
+    },
+    "perbook_mode_performance": {
+      "source": {
+        "path": "Scripts/CI/reader-v40-perbook-mode-performance.py",
+        "bytes": 65732,
+        "sha256": "02aea7270400acfab92f2d474a7367f6412e349d909f9eec3da746e2bb247100"
+      },
+      "required_free_expression": "actual Maktabah.app + UITest runner file bytes + catalog_bytes + 9×(trace_bytes_per_cell + artifact_bytes_per_cell) + reserved_other_bytes + os_margin_bytes + finalization_reserve_bytes",
+      "default_os_margin_bytes": 2000000000,
+      "default_finalization_reserve_bytes": 268435456,
+      "required_caller_reservations": [
+        "trace_bytes_per_cell",
+        "artifact_bytes_per_cell",
+        "catalog_bytes"
+      ],
+      "cells": 9,
+      "resource_epochs": 216,
+      "native_opens": 108,
+      "actual_current_build_bytes": null,
+      "conclusion": "Cannot truthfully finalize an allocation budget before the qualified current app and explicit retained-output reservations are known."
+    },
+    "current_other_owner_installation": {
+      "status": "UNKNOWN_NO_AUTHENTICATED_INSTALLED_UDID_OR_RESULT_LOCATOR_SUPPLIED",
+      "root_observation": "Root reported Study13 Asana at 02:55: full-v40 Swift/Core100/500/2006 PASS8bf9242 staged-only, source6859735e adds two original service compilation inputs. b503 retains the full-v40/native-SDK owner lane.",
+      "evidence_class": "Source/Core observation only. It does not establish original app installation or a reusable same-UDID receipt.",
+      "search_scope": "No broader scan or new native job."
+    },
+    "old_staging_retirement_candidate": {
+      "status": "NONE_PROVEN_IN_THIS_BOUNDED_REVIEW",
+      "reason": "No exact closed-owner/raw-durability proof was supplied. No candidate staging was scanned, removed or counted as available capacity."
+    },
+    "conclusion": "Preserve the SQLite fixture. The measured free space is below the unchanged fresh-installer floor. Retained-v40 UI reuse can avoid a second corpus copy only with the required existing installation closure, whose current locator is unknown. Root must reconcile actual concurrent reservations and qualified build sizes before scheduling."
+  },
+  "validation_scope": {
+    "read_only": true,
+    "metadata_and_source_only": true,
+    "tests_executed": 0,
+    "native_jobs_started": 0,
+    "sql_queries": 0,
+    "archives_created": 0,
+    "large_artifact_copies": 0,
+    "processes_stopped": 0,
+    "simulators_changed": 0,
+    "files_deleted": 0,
+    "network_downloads": 0
+  }
+}
