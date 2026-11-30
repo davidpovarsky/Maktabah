@@ -1,0 +1,39 @@
+{
+  "scope": "Additive exact R2 Vendor source admission only; no product source, prior contract, workflow, dependency pin, historical result or native acceptance rewrite",
+  "base": "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+  "branch": "codex/system-vendor-admission-20261130",
+  "priorBoundProductSource": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+  "nativeQualifiedSourceRetainedOnlyAsProvenance": "a23a45e8bf74323b8e7c48824976d65f08faeae5",
+  "standingOwnerTask": "Root task 2026-11-30: add exact eighteen-path Vendor transition and meaningful negative controls",
+  "files": [
+    {
+      "path": "Scripts/CI/final_integration_source.py",
+      "ownership": "DOWNSTREAM_OWNED_SHARED_INTEGRATION_SEAM",
+      "origin": "04b59e07d05b4073d9f879453a7f421bf03a1864",
+      "change": "Narrow new-manifest dispatch and additional consumed source hashing; all existing predecessor bodies remain unchanged",
+      "alternative": "Separate module owns all new transition rules"
+    },
+    {
+      "path": "Scripts/CI/reviewed_system_vendor.py",
+      "ownership": "DOWNSTREAM_OWNED",
+      "change": "New exact R2 admission module and isolated historical source replay"
+    },
+    {
+      "path": "Scripts/CI/reviewed-system-vendor.inputs.json",
+      "ownership": "DOWNSTREAM_OWNED",
+      "change": "Exact immutable prior/current objects, patch identities, ancestry and preserved inventory"
+    },
+    {
+      "path": "Scripts/CI/test-reviewed-system-vendor.py",
+      "ownership": "DOWNSTREAM_OWNED",
+      "change": "Real-Git source controls with no native acceptance claim"
+    },
+    {
+      "path": "Tests/HQ/system-integration/release/vendor-admission",
+      "ownership": "DOWNSTREAM_OWNED",
+      "change": "Ownership and actual focused evidence"
+    }
+  ],
+  "unchanged": "Original app, engines, Pods, Metro producer, old source/semantic/Hanlin review contracts and all existing historical admission predicates",
+  "rollback": "Revert the additive dispatch/module/manifest; R2 remains refused by old Vendor tree gate until explicitly admitted"
+}
