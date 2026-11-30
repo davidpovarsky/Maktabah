@@ -1,0 +1,24 @@
+{
+  "agent_receipt_sha256": "107bf4489c26e959b16e280e67dd540d6b704105d95bef76b876fc239480b0bb",
+  "authorization_remains_open": true,
+  "base_source": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "cancelled_browser_login_reopened": false,
+  "credential_values_accessed": false,
+  "development_export": "NOT_RUN",
+  "existing_source_handoff": "docs/hq-integration/cloudkit-schema-deployment-handoff-20261130",
+  "finding": "No existing local management credential was established in the exact observed stores on m1 at 2026-11-30T04:14:21Z. This is not a claim about every possible custom locator.",
+  "product_trees_preserved": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "production_export": "NOT_RUN",
+  "review_method": "Root read the complete metadata receipt, installed help, exact service identifier scope, all three attributes-only query results and documented path observation; independently verified bytes and digest. No duplicate credential query.",
+  "reviewed_at": "2026-11-30T04:25:19.590546+00:00",
+  "schema": "otzaria.cloudkit-local-credential-root-review/1",
+  "schema_or_credential_mutation": false,
+  "status": "SCOPED_READ_ONLY_FINDING_REVIEWED",
+  "testflight_uploaded": false
+}
