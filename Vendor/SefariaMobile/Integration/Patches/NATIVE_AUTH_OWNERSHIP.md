@@ -14,7 +14,7 @@ The ordinary application must retain the original interactive implementation. Ex
 `Scripts/CI/system-extension-auth-pods.rb` checks the original npm lock, package metadata, all ten files in the package's iOS tree, and the original React Native autolinker's explicit dependency support. It then prepares a generated local Pod package with:
 
 - The exact original package metadata.
-- A hash-bound original podspec with an `Application` default subspec and a `SystemExtension` marker subspec.
+- A hash-bound original podspec with an `Application` default subspec that explicitly owns the original source-file pattern, and a `SystemExtension` marker subspec.
 - Byte-identical copies of the ten small, fully pinned original iOS files. CocoaPods does not traverse directory symlinks when discovering source files. After target generation, all compiler source entries bind back to the physical originals; generated header copies are verified before compilation. Original dependency files are never rewritten.
 
 The application declares `RNGoogleSignin/Application` before the original autolinker. The pinned original autolinker explicitly skips a root dependency already declared by its caller. Each system host retains complete original Pod inheritance and additionally selects the `SystemExtension` marker.
@@ -29,7 +29,7 @@ The marker's compile definition identifies only the system variant. It does not 
 
 | Input | Original SHA256 | Generated SHA256 |
 | --- | --- | --- |
-| RNGoogleSignin.podspec | 50e4c8ec91bb448f4cb5d7dd291b0baea940607a5d3cb6230a96958cb9bb6493 | c04b7f5458b0ca0c0993239e097685764d5b7ea53a2f26a3cd801e9a6f6e4538 |
+| RNGoogleSignin.podspec | 50e4c8ec91bb448f4cb5d7dd291b0baea940607a5d3cb6230a96958cb9bb6493 | affe1c2a8655ad3e5773bde767d07a3b738f70aedb696cefa7ae7b7a64b4dbf3 |
 | ios/RNGoogleSignin.mm | 1cf1c80767673cb506257c060e128aeb275bd194ca2b1b14ae6532bf220992de | f1fc2998984e9b034288882455f3dc3f3203c377dd76aa832d26d5e139233c73 |
 
 After CocoaPods generation, the helper verifies each aggregate's selected wrapper target, each target's source membership and compiler mode, and distinct native product identities. It writes a source-commit-bound receipt under `Pods/MaktabahSystemSources/auth/receipt.json`. Both wrapper targets verify original and generated inputs before compilation.

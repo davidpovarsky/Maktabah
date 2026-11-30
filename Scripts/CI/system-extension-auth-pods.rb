@@ -135,6 +135,15 @@ module MaktabahSystemAuthPods
     records = owners.map do |role, pod|
       native = native_target(installer, pod)
       Native.require!(native && native.product_reference, 'Missing original auth native product')
+      paths = native.source_build_phase.files.map { |item| item.file_ref&.real_path&.expand_path&.to_s }.compact
+      data.fetch('originalIOSFiles').each_key do |relative|
+        next unless ['.m', '.mm'].include?(File.extname(relative))
+        expected = data.fetch('package').join(relative).to_s
+        if role == 'systemExtension' && require_overlay && relative == 'ios/RNGoogleSignin.mm'
+          expected = data.fetch('output')
+        end
+        Native.require!(paths.count(expected) == 1, 'Original auth compiler source closure is incomplete')
+      end
       native.build_configurations.each do |configuration|
         api_only, marker = target_configuration(native, configuration)
         if role == 'systemExtension'
