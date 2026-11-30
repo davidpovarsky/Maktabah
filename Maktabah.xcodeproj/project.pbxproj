@@ -2340,6 +2340,22 @@
 			isa = PBXBuildFile;
 			fileRef = A66D97DEDCA91106E55F05E3 /* OtzariaSearchEngine.xcframework */;
 		};
+		315CB8E4DC1075256E09BA4D /* SefariaOriginalTextReadControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
+		};
+		DAE02CBE9D00C637E82D550D /* SefariaOriginalTextReadControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
+		};
+		AAF093308365507F4020DFBC /* SefariaOriginalTextReadControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
+		};
+		4FE2A8F7B0363F3CF5C30053 /* SefariaOriginalTextReadControl.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4215,6 +4231,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = text.json;
 			path = "Vendor/OtzariaSearchEngine/Resources/dictionary.json";
+			sourceTree = SOURCE_ROOT;
+		};
+		E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -6227,6 +6249,7 @@
 				0EBA2E37157941CCED62A263 /* PrivacyInfo.xcprivacy */,
 				3A84E484F01FD8EE307DC74B /* Acronyms.json */,
 				97132EFED155E52894085AE9 /* dictionary.json */,
+				E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -7122,6 +7145,7 @@
 				139DCC737FE439ABE0AF9D4D /* MaktabahUserDataStorage.swift in Sources */,
 				6359DED80E3E9DF8D8AA3622 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				53F3F4521A5DE9A94E5D929B /* LibraryTextSectionWindow.swift in Sources */,
+				315CB8E4DC1075256E09BA4D /* SefariaOriginalTextReadControl.swift in Sources */,
 			);
 		};
 		4B7C90A52F83494200454BE1 /* Sources */ = {
@@ -7506,6 +7530,7 @@
 				FFC72D96D6D406893616FE52 /* MaktabahUserDataStorage.swift in Sources */,
 				EE91B8EB577A76BF8BB67836 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				110308554AF3F049726A7B58 /* LibraryTextSectionWindow.swift in Sources */,
+				DAE02CBE9D00C637E82D550D /* SefariaOriginalTextReadControl.swift in Sources */,
 			);
 		};
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
@@ -8183,6 +8208,7 @@
 				852591D350CD5816547709AC /* LibraryTextSectionWindow.swift in Sources */,
 				FAF5E4E1C03E6588F67C0414 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				8A297AD1250FE1C102454298 /* MaktabahAppTheme.swift in Sources */,
+				AAF093308365507F4020DFBC /* SefariaOriginalTextReadControl.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -8328,6 +8354,7 @@
 				A6EA150A1EE78880B95B3343 /* SefariaEmbeddedTextAdapter.swift in Sources */,
 				F006A59DABCCD550D9A3BB65 /* SefariaMobileEmbeddedBackend.swift in Sources */,
 				781077ACC664404E2B2CD59A /* SefariaJSRPCBridge.swift in Sources */,
+				4FE2A8F7B0363F3CF5C30053 /* SefariaOriginalTextReadControl.swift in Sources */,
 				7EE39EA73939BA05BD7F7B28 /* SefariaRPCModels.swift in Sources */,
 				97566D4A557B8CC34CAC4D07 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				3DFEB22C7A024BDEC179C3C1 /* SefariaExpoLifecycleAdapter.swift in Sources */,
