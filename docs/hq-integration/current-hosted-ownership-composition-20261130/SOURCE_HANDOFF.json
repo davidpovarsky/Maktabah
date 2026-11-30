@@ -1,0 +1,349 @@
+{
+  "actual_composition_log": {
+    "bytes": 5998,
+    "path": "COMPOSITION_LOG.txt",
+    "sha256": "ab9443be569b12932f1bf5bf3d60886df98aa9c4ae8881d6cd6ed2bced6093e1"
+  },
+  "actual_composition_result": {
+    "bytes": 2967,
+    "errors": 0,
+    "failures": 0,
+    "path": "COMPOSITION_RESULT.json",
+    "sha256": "d3e4107a481b54f189ee1faeee2e1d8d225a4fb2019443280def7495e1fb1936",
+    "skipped": 0,
+    "tests": 35
+  },
+  "app_qualified": false,
+  "base": "bcb77efeca0be22c018f7e4c5a4dff8d6e496ccf",
+  "canonical_129_controls_reexecuted": false,
+  "canonical_additional_dependencies_exact": {
+    "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json": {
+      "bytes": 9905,
+      "sha256": "415b927e5ddca90b31e5edf15c1939a77a1455e44f9a980ca549b5ebb789f67f"
+    },
+    "Scripts/CI/original-editor-hosted-files-miniapps-public-contract.json": {
+      "bytes": 36363,
+      "sha256": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3"
+    },
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    "Scripts/CI/original_editor_local_admission.py": {
+      "bytes": 39173,
+      "sha256": "525a593692a16fe8c58b85220d1ca2a05811092ca8214d04f9c7bdd13e6920be"
+    },
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "bytes": 4150,
+      "sha256": "5c4dafad120a3b6b7f9dc21bc7f0687e53fbbaf20ef876efaee939aff1064a1c"
+    },
+    "Scripts/CI/restore-original-editor-distribution.py": {
+      "bytes": 12957,
+      "sha256": "5c20c9f7f44dadd7ea1f19abb53bad21de563c10d4443e55730ba4f293a1cd90"
+    },
+    "Scripts/CI/test-original-editor-hosted-admission.py": {
+      "bytes": 62234,
+      "sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1"
+    },
+    "Scripts/CI/test_original_editor_shared_runtime.py": {
+      "bytes": 15754,
+      "sha256": "e296c7cfad56f744952ca92c7256c90bc2582cb4e27611efd03bd86a3d2e9578"
+    }
+  },
+  "canonical_control_logs_reused": {
+    "controls/final-original-hosted-admission-controls.log": {
+      "bytes": 7402,
+      "executed_in_this_composition": false,
+      "sha256": "4e8d488628402c19d52ff4199074cad86d35ae92b12c4a307c15108277600d50",
+      "tests": 46
+    },
+    "controls/final-test_original_editor_current_hosted_ownership.py.log": {
+      "bytes": 4816,
+      "executed_in_this_composition": false,
+      "sha256": "f23a651b51b8c99cde2cd789bb63b64f4d040497a1ff2ac690dd2420f2633878",
+      "tests": 27
+    },
+    "controls/final-test_original_editor_shared_runtime.py.log": {
+      "bytes": 3795,
+      "executed_in_this_composition": false,
+      "sha256": "b8bea87aa5464063da9e34be2e67b5421d9bc259a5b8eced31c721e22ea5e210",
+      "tests": 24
+    },
+    "controls/reused-source-composition/CONTROLS.log": {
+      "bytes": 4247,
+      "executed_in_this_composition": false,
+      "sha256": "248af2010eb9ab7a115f3cc9143049e3f4cbab633cd4103fe089110f2b2c8ffa",
+      "tests": 18
+    },
+    "controls/source-preparation/unittest.log": {
+      "bytes": 2837,
+      "executed_in_this_composition": false,
+      "sha256": "86554bd8f96a90b3316aa1b7b04dac136a47b3f998693901f6b9ce328523a64a",
+      "tests": 19
+    },
+    "controls/test_original_editor_hosted_device_signature.py.log": {
+      "bytes": 2368,
+      "executed_in_this_composition": false,
+      "sha256": "ef8d2bdb164293ec11e1176bb6e18bc43d406d3a0b3eb24b56937684175366d0",
+      "tests": 13
+    }
+  },
+  "canonical_evidence_exact": {
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/CANDIDATE-FILES.json": {
+      "bytes": 2722,
+      "sha256": "4e9f1fee051ef5f39838604d11e5806a70025bbaa9f2605dcf52f4bca942dbb6"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/README.md": {
+      "bytes": 9596,
+      "sha256": "10fb37f9f992fd6a56f5c7fb3bd6a6f000dd56cf02f223a9365dfa589cefc933"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/UPSTREAM-ADOPTION-FILES.json": {
+      "bytes": 1699,
+      "sha256": "1545b6999e5db02a3c01f654191ed746b0838e983b7bc628cb39f1e5f23496c8"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/ATTEMPT1-SUMMARY.json": {
+      "bytes": 719,
+      "sha256": "0fd1f52378bc173e6b7330faef5b4e94338ec17a79b5fe33efcc577733334bad"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/EXACT-INVERSES.json": {
+      "bytes": 1455,
+      "sha256": "5f92d84f9f725e3378bb172a3740db9eee43b920e06d05380106e58e8f7b76b0"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/FINAL-CONTROLS.json": {
+      "bytes": 4227,
+      "sha256": "3b18d5c506c67e9914874be5947527fde3b80775c1a414aade7184072e1485a6"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/UPSTREAM-COMPATIBILITY-RESULT.json": {
+      "bytes": 946,
+      "sha256": "5f293b14f9dc5ca2d97c4d93ae7a7e2ce9a50d94cfce78f64f7aecacdb75e517"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/final-original-hosted-admission-controls.log": {
+      "bytes": 7402,
+      "sha256": "4e8d488628402c19d52ff4199074cad86d35ae92b12c4a307c15108277600d50"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/final-test_original_editor_current_hosted_ownership.py.log": {
+      "bytes": 4816,
+      "sha256": "f23a651b51b8c99cde2cd789bb63b64f4d040497a1ff2ac690dd2420f2633878"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/final-test_original_editor_shared_runtime.py.log": {
+      "bytes": 3795,
+      "sha256": "b8bea87aa5464063da9e34be2e67b5421d9bc259a5b8eced31c721e22ea5e210"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/reused-source-composition/CONTROLS.log": {
+      "bytes": 4247,
+      "sha256": "248af2010eb9ab7a115f3cc9143049e3f4cbab633cd4103fe089110f2b2c8ffa"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/reused-source-composition/RESULT.json": {
+      "bytes": 1816,
+      "sha256": "76e56c7f3c9fda63400bf69e181ccb61cf6a6ccb15666764efcf01c9001d3fd2"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/source-preparation/RESULT.json": {
+      "bytes": 4280,
+      "sha256": "5589ab900a84511a8ee17eb95ebb2efb37f7898052c0764f18a75dbfb7bd0044"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/source-preparation/git-commands.json": {
+      "bytes": 196105,
+      "sha256": "f9d51eb330c3c203988e71b51ee77643ba079630caf20079600914d1ea707ad9"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/source-preparation/unittest.log": {
+      "bytes": 2837,
+      "sha256": "86554bd8f96a90b3316aa1b7b04dac136a47b3f998693901f6b9ce328523a64a"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/test_original_editor_hosted_device_signature.py.log": {
+      "bytes": 2368,
+      "sha256": "ef8d2bdb164293ec11e1176bb6e18bc43d406d3a0b3eb24b56937684175366d0"
+    },
+    "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/verify_exact_adaptation.py": {
+      "bytes": 6041,
+      "sha256": "ef0771c942d5f60709cce75df898bcd75caf797d4300924ced46d711d84d5a7c"
+    }
+  },
+  "canonical_four_driver_inverses_reexecuted": false,
+  "canonical_source": "54365005d203732bbb3d92d309cdb4ad2ba61e6b",
+  "canonical_tested_sources_exact": {
+    "Scripts/CI/current-hosted-sdk-ownership-review.json": {
+      "bytes": 4964,
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d"
+    },
+    "Scripts/CI/fixtures/current-hosted-ownership/Original-Package.resolved": {
+      "bytes": 17755,
+      "sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583"
+    },
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": {
+      "bytes": 2368,
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "bytes": 19235,
+      "sha256": "2f14469f4b26439508e4c49230398f9cdc52bde02b2f2259c6a1f10debf9e752"
+    },
+    "Scripts/CI/original_editor_device_signature.py": {
+      "bytes": 36485,
+      "sha256": "7c9b55bd27b93101cc3663fbd7ff0125428588612d16135bae6d27ba50375180"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45784,
+      "sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 27643,
+      "sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e"
+    },
+    "Scripts/CI/prepare_hanlin_source_composition.py": {
+      "bytes": 7956,
+      "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb"
+    },
+    "Scripts/CI/test-original-editor-hanlin-source-composition.py": {
+      "bytes": 18156,
+      "sha256": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8"
+    },
+    "Scripts/CI/test_hanlin_source_preparation.py": {
+      "bytes": 17496,
+      "sha256": "d82f410c1f39d06bed021605b1d2efdcd170a9b9a11db96b81c4a255ec231303"
+    },
+    "Scripts/CI/test_original_editor_current_hosted_ownership.py": {
+      "bytes": 27891,
+      "sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a"
+    },
+    "Scripts/CI/test_original_editor_hosted_device_signature.py": {
+      "bytes": 9989,
+      "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9"
+    }
+  },
+  "composition_sources": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+      "bytes": 24756,
+      "sha256": "f9ab95955b517cf902afad5a4306bd1920e356506b4f0d9e643903e695d0379f"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+      "bytes": 15338,
+      "sha256": "2725136ec5ad6882136523c1a93fbdf2eb61666fca66d49d7f1a7e6ab2d856eb"
+    },
+    "Scripts/CI/test_shared_host_product_scope.py": {
+      "bytes": 33032,
+      "sha256": "fd15908f67ab3f6c521dde2ae6621e75717e89bf7d8b8f528c2575eb64b95f8a"
+    }
+  },
+  "current_source_review_sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d",
+  "final_bindings_generated": false,
+  "future_sdk_profile_obligation": {
+    "canonical_bd9_profile_must_not_admit_it": true,
+    "source": "65bc46aa427e2b82852205678425ee80911728ec",
+    "status": "NOT_ADMITTED_REQUIRES_SEPARATE_EXACT_SOURCE_REVIEW_AND_EXPLICIT_SELECTOR",
+    "tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d"
+  },
+  "historical_18_source_control_scope": {
+    "current_runtime_integration_covered_separately_by_canonical_and_new_controls": true,
+    "current_runtime_original_logic_bound_by_canonical_exact_inverse": true,
+    "receipt_unchanged": true,
+    "reexecuted": false,
+    "runtime_was_original_34403": true,
+    "source_verifier_and_contract_bytes_unchanged": true,
+    "whole_historical_runtime_receipt_relabelled_as_current": false
+  },
+  "native_commands": 0,
+  "native_qualified": false,
+  "new_generator_controls": [
+    "test_current_selector_cannot_be_emitted_for_a_future_source_or_tree",
+    "test_selector_is_a_copy_and_original_release_input_has_no_added_host_fields"
+  ],
+  "new_network_requests": 0,
+  "observed_utc": "2026-11-30T03:10:22.115724+00:00",
+  "original_10_generator_controls_retained": [
+    "test_all_payload_paths_are_private_and_separate_per_variant",
+    "test_all_three_constructed_shapes_match_existing_hosted_consumer",
+    "test_complete_owner_snapshot_mismatch_is_rejected",
+    "test_debug_xcode_comes_from_actual_preflight_shape",
+    "test_failed_live_source_preflight_creates_no_proposal_or_receipt",
+    "test_notice_must_name_the_actual_sdk_in_committed_final_product",
+    "test_release_metadata_cannot_borrow_debug_clang_roots",
+    "test_release_producer_facts_and_original_receipt_paths_preserved",
+    "test_shared_projection_digest_change_is_rejected",
+    "test_small_metadata_reader_refuses_aliases_and_changed_bytes"
+  ],
+  "original_23_scope_controls_retained": [
+    "test_after_ui_cannot_reuse_actual_old_twelve_scope_receipt",
+    "test_after_ui_refuses_changed_scope_even_with_equal_image_bytes",
+    "test_after_ui_reuses_only_equal_thirteen_scope_and_exact_images",
+    "test_changed_ai_declaration_or_zero_definitions_is_refused",
+    "test_current_app_covers_ai_namespace_and_keeps_single_provider_equality",
+    "test_current_contract_cannot_downgrade_to_twelve",
+    "test_current_products_require_exact_pin_and_revision",
+    "test_current_provider_must_retain_actual_thirteen_product_receipt",
+    "test_current_source_review_working_bytes_must_remain_committed_and_exact",
+    "test_exact_current_contract_retains_full_owner_and_thirteen_declarations",
+    "test_exact_failed_actual_observation_exposes_thirteen_products_without_qualification",
+    "test_full_original_runtime_and_generator_inverses",
+    "test_full_owner_source_mismatch_is_still_refused",
+    "test_generator_preserves_all_three_original_thirteen_product_facts",
+    "test_generator_refuses_twelve_or_unreviewed_products_without_rewriting_owner",
+    "test_legacy_after_ui_preserves_original_receipt_shape_and_reuse",
+    "test_legacy_provider_preserves_twelve_product_shape",
+    "test_missing_ai_declaration_is_refused",
+    "test_missing_ai_symbols_in_app_is_refused",
+    "test_real_old_selector_misses_duplicate_ai_new_selector_refuses_it",
+    "test_resolved_admission_cannot_drop_scope_or_original_owner_product",
+    "test_thirteen_products_cannot_borrow_local_or_wrong_transport_identity",
+    "test_unchanged_legacy_module_duplicate_is_still_refused"
+  ],
+  "original_ruby_and_final_source_files_preserved": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 209079,
+      "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+    },
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 51638,
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    "Scripts/CI/hq-original-editor-app-target.rb": {
+      "bytes": 27195,
+      "sha256": "a0ad920b80c118421d0405c9b64b31f13caff012495f4d4e5a789baf6d53b8bc"
+    },
+    "Scripts/CI/hq-original-editor-ruby-context.rb": {
+      "bytes": 9680,
+      "sha256": "7e565a53dce6b54cde0bc097c5081c698ac661b35be57e26809ec8b8b5fae719"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 4889,
+      "sha256": "5a5179f8c819734afd2dafa80d552266c1efb4efb8bbcc6194cab99a4ce0ebb0"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 21851,
+      "sha256": "c8a74947f04d8308835d27eed3fb562c517bbe8365a13ca902ae0be8d33627cf"
+    },
+    "Scripts/CI/original_editor_shared_product_ownership.rb": {
+      "bytes": 3111,
+      "sha256": "247827007abf2049ccc93a08e2bea4aebd687cabe4293b941f66fef52a68410b"
+    },
+    "Scripts/CI/test_original_editor_shared_product_ownership.rb": {
+      "bytes": 4062,
+      "sha256": "1fd9bfc944c5d194661b7fa66f0d5c60560484ed01cfb870fb13cefa6089f516"
+    }
+  },
+  "product_trees_preserved": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "release_qualified": false,
+  "reviewed_sdk_source": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "reviewed_sdk_tree": "e4fbbb1136db3ad0576088124f67cf619bc7ff20",
+  "schema": "otzaria.current-hosted-ownership-composition/1",
+  "sdk_qualified": false,
+  "source_preparation_wrapper_stdout": {
+    "separate_retained_unittest_log_sha256": "86554bd8f96a90b3316aa1b7b04dac136a47b3f998693901f6b9ce328523a64a",
+    "sha256": "0145a8cdac959bdc4f1adb407955b5525713f3e98627e0f49083fc48464429c4",
+    "verification": "Deterministically reproduced only the original printed summary from the retained RESULT and unchanged driver print statement; no test execution or new raw-log claim."
+  },
+  "status": "PASS_SOURCE_COMPOSITION_ONLY"
+}

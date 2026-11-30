@@ -1,0 +1,33 @@
+{
+  "acceptance_granted": false,
+  "rows": [
+    {
+      "candidate_sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8",
+      "exact_reversed_hooks": 1,
+      "path": "Scripts/CI/hq-original-editor-distribution.py",
+      "restored_sha256": "a2c15d2ef356d95a408dcbee2334a1e6ddd0e851429d48e32878ee9dad74dc4a"
+    },
+    {
+      "candidate_sha256": "7c9b55bd27b93101cc3663fbd7ff0125428588612d16135bae6d27ba50375180",
+      "exact_reversed_hooks": 2,
+      "path": "Scripts/CI/original_editor_device_signature.py",
+      "restored_sha256": "20b271e820ee0d0c7652b776756cc814201929636d3bcbd644703b7f5ed9b831"
+    },
+    {
+      "candidate_sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a",
+      "exact_reversed_hooks": 8,
+      "path": "Scripts/CI/original_editor_hosted_admission.py",
+      "restored_sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+    },
+    {
+      "candidate_sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e",
+      "exact_reversed_hooks": 14,
+      "original_97f_sha256_after_three_upstream_hooks": "2055d7087b8b46aa9203d3e1539948fb3e9e22099bba1c3da09841401b65b903",
+      "path": "Scripts/CI/original_editor_shared_runtime.py",
+      "restored_sha256": "34403e169ff0dcff9b08cf28a85ad0013e99ce8d89e617f64aed4d20a8ea309c"
+    }
+  ],
+  "schema": "otzaria.host-adaptation-exact-inverses/1",
+  "source_only": true,
+  "status": "PASS"
+}

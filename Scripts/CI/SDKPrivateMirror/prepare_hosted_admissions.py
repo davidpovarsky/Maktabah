@@ -196,9 +196,10 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
     qualification = values['qualification']
     owner = qualification['shared_runtime_ownership']
     source = values['hanlin_source']
+    current_ownership = shared['current_ownership']
     require(owner.get('hanlin_package_files') == source['files']
             and owner.get('hanlin_source_revision') == source['revision'] == composition['SDK_REVISION']
-            and owner.get('shared_host_products') == shared['CURRENT_PRODUCTS'],
+            and owner.get('shared_host_products') == current_ownership.IMPLEMENTATION_MODULES,
             'Complete original SDK source owner or shared products differ')
     subset = composition['shared_projection'](owner['hanlin_package_files'])
     review = composition['source_review']['review']
@@ -237,6 +238,7 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
         'artifact_kind': 'private-release-asset', 'repository': hosted['REPOSITORY'],
         'repository_id': observation['repository']['id'], 'source_sha': handoff['source_sha'],
         'source_tree': handoff['source_tree'], 'run_id': handoff['run_id'], 'run_attempt': 1,
+        current_ownership.FIELD: copy.deepcopy(current_ownership.SELECTOR),
         'head_branch': hosted['BRANCH'], 'workflow_path': hosted['WORKFLOW'],
         'variant': variant, 'configuration': scope['configuration'], 'platform': scope['platform'],
         'architectures': ['arm64'], 'job_name': scope['job_name'], 'job_id': value['job_id'],
@@ -259,6 +261,8 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
                 'mirror': closure['assets'][str(pin['id'])]['mirror'], 'path': paths[role]}
                 for role, pin in roles.items()}},
     })
+    require(current_ownership.selected(config, owner),
+            'Admission proposal requires the exact reviewed current SDK source profile')
     return config
 
 

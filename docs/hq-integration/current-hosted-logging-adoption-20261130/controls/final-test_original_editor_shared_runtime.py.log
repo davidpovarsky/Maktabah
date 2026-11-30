@@ -1,0 +1,29 @@
+test_complete_fixture_includes_resources_and_locks_but_has_no_native_credit (__main__.CompleteHostSourceControls.test_complete_fixture_includes_resources_and_locks_but_has_no_native_credit) ... ok
+test_consistent_but_older_pod_version_is_rejected (__main__.CompleteHostSourceControls.test_consistent_but_older_pod_version_is_rejected) ... ok
+test_extra_host_package_member_is_rejected (__main__.CompleteHostSourceControls.test_extra_host_package_member_is_rejected) ... ok
+test_installed_pod_lock_drift_is_rejected (__main__.CompleteHostSourceControls.test_installed_pod_lock_drift_is_rejected) ... ok
+test_older_producer_missing_a_resource_is_rejected (__main__.CompleteHostSourceControls.test_older_producer_missing_a_resource_is_rejected) ... ok
+test_package_lock_core_drift_is_rejected_even_with_matching_file_hash (__main__.CompleteHostSourceControls.test_package_lock_core_drift_is_rejected_even_with_matching_file_hash) ... ok
+test_provider_source_revision_drift_is_rejected (__main__.CompleteHostSourceControls.test_provider_source_revision_drift_is_rejected) ... ok
+test_same_revision_with_changed_resource_is_rejected (__main__.CompleteHostSourceControls.test_same_revision_with_changed_resource_is_rejected) ... ok
+test_stale_generated_workspace_core_pin_is_rejected (__main__.CompleteHostSourceControls.test_stale_generated_workspace_core_pin_is_rejected) ... ok
+test_changed_forwarding_target_is_rejected (__main__.ExactClangDeclarationControls.test_changed_forwarding_target_is_rejected) ... ok
+test_changed_host_header_is_rejected (__main__.ExactClangDeclarationControls.test_changed_host_header_is_rejected) ... ok
+test_changed_private_header_is_rejected (__main__.ExactClangDeclarationControls.test_changed_private_header_is_rejected) ... ok
+test_complete_matching_declarations_preserve_full_export_and_no_native_credit (__main__.ExactClangDeclarationControls.test_complete_matching_declarations_preserve_full_export_and_no_native_credit) ... ok
+test_forwarding_header_with_extra_code_or_another_target_is_rejected (__main__.ExactClangDeclarationControls.test_forwarding_header_with_extra_code_or_another_target_is_rejected) ... ok
+test_forwarding_target_may_not_escape_its_original_root (__main__.ExactClangDeclarationControls.test_forwarding_target_may_not_escape_its_original_root) ... ok
+test_missing_host_header_is_rejected (__main__.ExactClangDeclarationControls.test_missing_host_header_is_rejected) ... ok
+test_original_private_and_forwarding_layouts_preserve_all_bytes_and_public_roots (__main__.ExactClangDeclarationControls.test_original_private_and_forwarding_layouts_preserve_all_bytes_and_public_roots) ... ok
+test_private_header_alias_outside_the_original_pod_is_rejected (__main__.ExactClangDeclarationControls.test_private_header_alias_outside_the_original_pod_is_rejected) ... ok
+test_two_host_maps_for_one_module_are_rejected (__main__.ExactClangDeclarationControls.test_two_host_maps_for_one_module_are_rejected) ... ok
+test_unexcluded_private_header_is_rejected (__main__.ExactClangDeclarationControls.test_unexcluded_private_header_is_rejected) ... ok
+test_unreviewed_additional_collision_is_rejected (__main__.ExactClangDeclarationControls.test_unreviewed_additional_collision_is_rejected) ... ok
+test_exact_eight_inputs_are_projected_with_other_tokens_and_inverse_preserved (__main__.ExactPodLinkControls.test_exact_eight_inputs_are_projected_with_other_tokens_and_inverse_preserved) ... ok
+test_missing_shared_library_input_is_rejected (__main__.ExactPodLinkControls.test_missing_shared_library_input_is_rejected) ... ok
+test_repeated_shared_library_input_is_rejected (__main__.ExactPodLinkControls.test_repeated_shared_library_input_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.071s
+
+OK

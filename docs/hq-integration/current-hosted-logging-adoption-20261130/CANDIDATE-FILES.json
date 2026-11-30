@@ -1,0 +1,65 @@
+{
+  "base": "97f5a5dde198db3882a560fdfbe57044e5066f92",
+  "files": {
+    "Scripts/CI/current-hosted-sdk-ownership-review.json": {
+      "bytes": 4964,
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d"
+    },
+    "Scripts/CI/fixtures/current-hosted-ownership/Original-Package.resolved": {
+      "bytes": 17755,
+      "sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583"
+    },
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": {
+      "bytes": 2368,
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "bytes": 19235,
+      "sha256": "2f14469f4b26439508e4c49230398f9cdc52bde02b2f2259c6a1f10debf9e752"
+    },
+    "Scripts/CI/original_editor_device_signature.py": {
+      "bytes": 36485,
+      "sha256": "7c9b55bd27b93101cc3663fbd7ff0125428588612d16135bae6d27ba50375180"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45784,
+      "sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 27643,
+      "sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e"
+    },
+    "Scripts/CI/prepare_hanlin_source_composition.py": {
+      "bytes": 7956,
+      "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb"
+    },
+    "Scripts/CI/test-original-editor-hanlin-source-composition.py": {
+      "bytes": 18156,
+      "sha256": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8"
+    },
+    "Scripts/CI/test_hanlin_source_preparation.py": {
+      "bytes": 17496,
+      "sha256": "d82f410c1f39d06bed021605b1d2efdcd170a9b9a11db96b81c4a255ec231303"
+    },
+    "Scripts/CI/test_original_editor_current_hosted_ownership.py": {
+      "bytes": 27891,
+      "sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a"
+    },
+    "Scripts/CI/test_original_editor_hosted_device_signature.py": {
+      "bytes": 9989,
+      "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9"
+    }
+  },
+  "native_acceptance_granted": false,
+  "scope": "SOURCE_ONLY_CANDIDATE_FOR_INDEPENDENT_REVIEW",
+  "sdk_acceptance_granted": false,
+  "sdk_source": "bd9f405238e466d3a988f104fc18d2098cc29bf2"
+}

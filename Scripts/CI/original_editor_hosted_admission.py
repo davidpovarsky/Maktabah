@@ -12,6 +12,8 @@ import re
 import runpy
 import subprocess
 
+import original_editor_current_hosted_ownership as current_ownership
+
 REPOSITORY = 'davidpovarsky/anytype-swift'
 MIRROR_REPOSITORY = 'davidpovarsky/Maktabah'
 BRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'
@@ -152,6 +154,7 @@ def validate_configuration(config):
     require(isinstance(config.get('shared_runtime'), dict)
             and config['shared_runtime'].get('kind') == 'original-shared-implementations/1',
             'Hosted input omits original shared-runtime admission')
+    current_ownership.selected(config)
     binding = config.get('app_source_binding', {})
     require(set(binding) == {'manifest', 'sha256'}
             and binding['manifest'] == 'Scripts/CI/final-integration-source.inputs.json'
@@ -245,7 +248,7 @@ def validate_producer_metadata(config, packet, observed):
             and job.get('status') == 'completed' and job.get('conclusion') == 'success'
             and positive(job.get('runner_id')) and job.get('runner_group_name') == 'GitHub Actions'
             and 'xcode-27' in job.get('labels', []), 'Original SDK job is not its completed hosted Apple execution')
-    for name in variant['required_steps']:
+    for name in current_ownership.required_steps(config, config['variant'], variant['required_steps']):
         rows = [row for row in job.get('steps', []) if row.get('name') == name]
         require(len(rows) == 1 and rows[0].get('status') == 'completed' and rows[0].get('conclusion') == 'success',
                 'Required original SDK step did not succeed: ' + name)
@@ -423,6 +426,7 @@ def validate_source_qualification(config, qualification, before, after, original
     require(len(observations) == 2 and {row.get('language') for row in observations} == {'en', 'he'}
             and all(row.get('status') == 'ACTUAL_IMPORT_LINK_RESOURCE_RUNTIME_PASS' for row in observations),
             'Hosted original external resource observations did not both execute')
+    current_ownership.validate_source(config, before, qualification['shared_runtime_ownership'])
     return heart
 
 
@@ -450,7 +454,7 @@ def validate_release_qualification(config, qualification, before, after, origina
             and 'xcode-27' in debug_job.get('labels', [])
             and timestamp(debug_job['completed_at']) <= timestamp(observed['job']['started_at']),
             'Release prerequisite is not the same-source completed original Debug job')
-    for name in VARIANTS['debug-simulator']['required_steps']:
+    for name in current_ownership.required_steps(config, 'debug-simulator', VARIANTS['debug-simulator']['required_steps']):
         steps = [row for row in debug_job.get('steps', []) if row.get('name') == name]
         require(len(steps) == 1 and steps[0].get('status') == 'completed' and steps[0].get('conclusion') == 'success',
                 'Actual Debug prerequisite step did not pass: ' + name)
@@ -558,6 +562,7 @@ def validate_release_qualification(config, qualification, before, after, origina
         require(set(row) == {'path', 'bytes', 'sha256'} and relative_path(row['path'], build=True)
                 and row['bytes'] == asset['size'] and row['sha256'] == asset['digest'][7:],
                 'Original Release receipt binding differs: ' + role)
+    current_ownership.validate_source(config, before, qualification['shared_runtime_ownership'])
     return heart
 
 
@@ -577,9 +582,11 @@ def validate_provenance(root, config, qualification, api):
         heart = validate_source_qualification(config, qualification, before, after, original, api)
     retained = read_transported(root, config, 'raw_output_retention', api)
     validate_raw_retention(config, packet, retained, observed)
+    current = current_ownership.validate_source(config, before, qualification['shared_runtime_ownership'])
     return {'producer_kind': 'github-actions', 'artifact_kind': 'private-release-asset',
             'hosted_producer': producer, 'hosted_transport': config['hosted_transport'],
             'native_abi_provenance': heart, 'public_host_contract_sha256': config['public_host_contract_sha256'],
+            **({current_ownership.FIELD: current} if current is not None else {}),
             **({key: config.get(key) for key in ('configuration', 'platform', 'architectures', 'control_sha',
                  'native_source_tree', 'qualification_sha256', 'signing_team_id', 'hosted_execution_sha256', 'hosted_receipts')}
                if config['schema'] == PRODUCTION_SCHEMA else {}),
