@@ -60,3 +60,21 @@ run against the frozen source, with its raw logs retained. Neither that check
 nor project generation proves a real host extension launch, original engine
 runtime, OS dispatch or TestFlight delivery. Those remain separate native
 acceptance and release steps.
+
+## Retained focused execution
+
+The unchanged focused input check passed at exact source
+`4457de8ec012d165d3e855f88fa30901d7df958a` in 5.24 seconds.
+The retained raw logs and source bindings are in
+`input-controls-4457de8ec-sdk/`. It executed the original Foundation
+contracts and typechecked the original loader with the actual iOS 27
+extension SDK. All three component Git blob hashes still match after
+the shared native closure correction.
+
+The subsequent shared correction `4c3aea0f6` moves the existing
+CleanedTextResult declaration verbatim into its own Foundation model,
+includes the unchanged original study-layout preference model, and corrects
+the actual imported React factory argument label. The regenerated stage now
+has 141 Intents sources and 156 Action sources. The earlier plutil receipt
+correctly remains bound to the earlier 139/154 source project; it is not
+relabeled as a native build of this updated target.

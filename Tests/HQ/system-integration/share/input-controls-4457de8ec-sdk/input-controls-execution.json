@@ -1,0 +1,18 @@
+{
+  "sourceSHA": "4457de8ec012d165d3e855f88fa30901d7df958a",
+  "sourceArchiveSHA256": "13099223218ca36fdd2db1f1e8371423d36d71d04c1d8e682c1735d9b0007041",
+  "exit_code": 0,
+  "duration_seconds": 5.24,
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source/Scripts/CI/system-share-input-check.py",
+    "--source",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source",
+    "--output",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-controls"
+  ],
+  "full_native_build": false,
+  "runtime_host_extension": false,
+  "freeAfter": 3275128832,
+  "exact_input_blobs_unchanged_after": true
+}

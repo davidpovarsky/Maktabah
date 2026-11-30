@@ -29,8 +29,8 @@
     "ZIPFoundation",
     "libzstd"
   ],
-  "actionSourceCount": 154,
-  "engineSourceCount": 136,
+  "actionSourceCount": 156,
+  "engineSourceCount": 138,
   "intentsDeclarationsOwnedOnlyByIntentTarget": [
     "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
     "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift"
@@ -92,6 +92,7 @@
       "Source/Features/Reader/Models/BackgroundColor.swift",
       "Source/Features/Reader/Models/BookContent.swift",
       "Source/Features/Reader/Models/CleanedTextKey.swift",
+      "Source/Features/Reader/Models/CleanedTextResult.swift",
       "Source/Features/Reader/Models/ProcessedArabicContent.swift",
       "Source/Features/Reader/Models/TOC.swift",
       "Source/Features/Reader/Models/TOCNode.swift",
@@ -106,6 +107,7 @@
       "Source/LibraryBackend/LibraryTextSectionWindow.swift",
       "Source/LibraryBackend/QualifiedLocatorStore.swift",
       "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
       "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
       "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
       "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
@@ -426,5 +428,15 @@
       "Source/Core/TextProcessing/TextStorage.swift"
     ]
   },
-  "originalRendererHashEncoding": "Exact Git blob bytes, before platform checkout line-ending conversion"
+  "originalRendererHashEncoding": "Exact Git blob bytes, before platform checkout line-ending conversion",
+  "initialR3FrozenSource": "4457de8ec012d165d3e855f88fa30901d7df958a",
+  "sharedNativeClosureCorrection": "4c3aea0f6b6904ce4502976051964a8ee988819d",
+  "focusedInputControls": {
+    "sourceSHA": "4457de8ec012d165d3e855f88fa30901d7df958a",
+    "path": "Tests/HQ/system-integration/share/input-controls-4457de8ec-sdk",
+    "status": "PASS",
+    "durationSeconds": 5.24,
+    "componentGitBlobHashesStillMatch": true,
+    "projectMembershipReceiptScope": "Historical exact4457 project:139 Intents/154 Action; followup adds two original model files per host. Full Action native compilation remains pending."
+  }
 }

@@ -1,0 +1,39 @@
+{
+  "sourceSHA": "4457de8ec012d165d3e855f88fa30901d7df958a",
+  "files": {
+    "project-membership.json": {
+      "bytes": 2603,
+      "sha256": "20579166bad319306c9d019ecb9a730201998c1538e087bed8a861a37d52cf44"
+    },
+    "input-controls-execution.json": {
+      "bytes": 793,
+      "sha256": "f441ac6bc7d35a5812952a1f7707774877fc24a492507cb751f196ccc46a0049"
+    },
+    "input-controls/receipt.json": {
+      "bytes": 2780,
+      "sha256": "eea68b56b76675ab98a066f42eef7b96df3d0ecba99eb4f2169476044cd02600"
+    },
+    "input-controls/foundation-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "input-controls/foundation-run.log": {
+      "bytes": 109,
+      "sha256": "169cada451a1e82152ab290102c05327d8b8b7e28d76b9cd571bed983632ceaf"
+    },
+    "input-controls/ios-sdk-typecheck.log": {
+      "bytes": 1021,
+      "sha256": "b3799a5da342cd2264fd49b527304c72a0f864a0368730b7cb43fbcbb897765b"
+    },
+    "source-archive.json": {
+      "bytes": 1770,
+      "sha256": "48a9e5b3fe0018a89a722d3398032b0502d29aed3e0da4805aacb0711c44f9e1"
+    }
+  },
+  "executedFoundationBinary": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-controls/ShareInputContractTests",
+    "bytes": 113480,
+    "sha256": "c9cf7f6295961897c002ee36bbdee17290b8ada17b2fcf8ccf00f461d52dab10"
+  },
+  "fullAppRuntime": false
+}

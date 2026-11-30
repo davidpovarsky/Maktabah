@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift": "8d57a50c4e5a9d2591cf997355e7dffde8ba1eca6e27199f2fc0e498bfc32071",
+    "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c",
+    "Tests/HQ/system-integration/share/ShareInputContractTests.swift": "db62fa03ad241512c98498003e8964e5d7bff1aedf2d167456f46483b7ccf9ac"
+  },
+  "integrated_app": "NOT_RUN",
+  "host_app_extension_launch": "NOT_RUN",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "foundation-build": {
+    "exit": 0,
+    "command": [
+      "xcrun",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source/Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source/Tests/HQ/system-integration/share/ShareInputContractTests.swift",
+      "-module-cache-path",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-controls/ModuleCache-host",
+      "-o",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-controls/ShareInputContractTests"
+    ]
+  },
+  "foundation-run": {
+    "exit": 0,
+    "command": [
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-controls/ShareInputContractTests"
+    ]
+  },
+  "contracts": "PASS: shared input bounds, supplied-content identity, Safari selection, one-shot completion and cancellation",
+  "ios-sdk-typecheck": {
+    "exit": 0,
+    "command": [
+      "xcrun",
+      "swiftc",
+      "-typecheck",
+      "-application-extension",
+      "-swift-version",
+      "6",
+      "-target",
+      "arm64-apple-ios27.0-simulator",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+      "-module-cache-path",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-controls/ModuleCache-ios",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source/Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r3-4457de8ec-git-blobs/input-source/Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift"
+    ]
+  }
+}
