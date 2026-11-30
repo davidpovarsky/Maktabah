@@ -1,0 +1,19 @@
+{
+  "command": [
+    "runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "python3",
+    "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py",
+    "--source-root",
+    "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130",
+    "--output",
+    "/home/ubuntu/otzaria-current-sdk-profile-65bc-controls-20261130-r3",
+    "--reuse-followup"
+  ],
+  "returncode": 0,
+  "scope": "ONE_REUSE_CASE_ONLY",
+  "native_commands": 0,
+  "network_operations": 0
+}

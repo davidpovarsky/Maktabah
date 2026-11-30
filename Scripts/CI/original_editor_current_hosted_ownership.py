@@ -1,4 +1,4 @@
-"""Admit one reviewed hosted ownership profile; this grants no SDK or app credit.
+"""Admit exact reviewed hosted ownership profiles; this grants no SDK or app credit.
 
 The original app has twelve direct shared package links.  The current SDK owns
 thirteen implementation modules, including the transitive AI_Hanlin module,
@@ -53,17 +53,59 @@ LOGGING_OWNER = REVIEW['dependency_module_owners']['Logging']
 IDENTIFIERS = {LOGGING_OWNER: 'swift-log.Logging', 'Logger': 'logger.Logger',
                'AnytypeOriginalEditor': 'org.otzaria.anytype.original-editor'}
 
+# Preserve the original bd9 review and selector. This second source has a
+# separately reviewed device/cancellation closure, not a new ownership policy.
+REVIEW_65BC_SHA256 = '73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756'
+review_65bc_path = Path(__file__).resolve().with_name('current-hosted-sdk-ownership-review-65bc46aa.json')
+require(review_65bc_path.is_file() and not review_65bc_path.is_symlink()
+        and review_65bc_path.stat().st_size <= 65536,
+        'Additional ownership source review is absent, aliased or oversized')
+review_65bc_bytes = review_65bc_path.read_bytes()
+require(hashlib.sha256(review_65bc_bytes).hexdigest() == REVIEW_65BC_SHA256,
+        'Additional ownership source review changed')
+REVIEW_65BC = json.loads(review_65bc_bytes)
+SOURCE_FIELDS = {'sdk_source_sha', 'sdk_source_tree', 'required_source_inputs'}
+require({key: value for key, value in REVIEW_65BC.items() if key not in SOURCE_FIELDS}
+        == {key: value for key, value in REVIEW.items() if key not in SOURCE_FIELDS}
+        and REVIEW_65BC['required_source_inputs'][
+            'Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json']
+        == REVIEW['required_source_inputs'][
+            'Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json'],
+        'Additional source review changes the original ownership or Logging policy')
+SOURCE_REVIEWS = ((REVIEW_SHA256, REVIEW), (REVIEW_65BC_SHA256, REVIEW_65BC))
+
+
+def _review_for_source(source_sha):
+    matches = [(sha, review) for sha, review in SOURCE_REVIEWS if source_sha == review['sdk_source_sha']]
+    require(len(matches) == 1, 'Unknown current ownership selector or exact SDK source')
+    return matches[0]
+
+
+def _review_for_selector(choice):
+    matches = [(sha, review) for sha, review in SOURCE_REVIEWS
+               if choice == {'schema': SELECTOR['schema'], 'source_review_sha256': sha}]
+    require(len(matches) == 1, 'Unknown current ownership selector or exact SDK source')
+    return matches[0]
+
+
+def selector_for_source(source_sha, source_tree):
+    """Return a copied selector only for an exact reviewed source/tree pair."""
+    sha, review = _review_for_source(source_sha)
+    require(source_tree == review['sdk_source_tree'], 'Unknown current ownership selector or exact SDK source')
+    return {'schema': SELECTOR['schema'], 'source_review_sha256': sha}
+
 
 def selected(config, owner=None):
     """Require an explicit current route; never infer it from a permissive list."""
     choice = config.get(FIELD)
     if choice is None:
-        require(config.get('source_sha') != REVIEW['sdk_source_sha']
+        require(all(config.get('source_sha') != review['sdk_source_sha'] for _, review in SOURCE_REVIEWS)
                 and (owner is None or PROFILE_FIELD not in owner),
                 'Current hosted ownership requires its explicit reviewed selector')
         return False
-    require(choice == SELECTOR and config.get('source_sha') == REVIEW['sdk_source_sha']
-            and config.get('source_tree') == REVIEW['sdk_source_tree']
+    _, review = _review_for_selector(choice)
+    require(config.get('source_sha') == review['sdk_source_sha']
+            and config.get('source_tree') == review['sdk_source_tree']
             and config.get('producer_kind') == 'github-actions'
             and config.get('hosted_input_schema') == 'otzaria.hosted-original-editor-input/1'
             and config.get('repository') == 'davidpovarsky/anytype-swift'
@@ -161,17 +203,19 @@ def validate_profile(owner, identity):
 
 
 def source_binding(identity, profile):
+    review_sha, _ = _review_for_source(identity['source_sha'])
     return {'schema': 'otzaria.current-hosted-ownership-source-binding/1',
-            'source_review_sha256': REVIEW_SHA256, 'producer_identity': identity,
+            'source_review_sha256': review_sha, 'producer_identity': identity,
             'logging_profile_sha256': value_digest(profile), 'acceptance_granted': False}
 
 
 def validate_source(config, before, owner):
     if not selected(config, owner):
         return None
-    require(before.get('head_sha') == REVIEW['sdk_source_sha'], 'Current ownership source observation differs')
+    _, review = _review_for_selector(config[FIELD])
+    require(before.get('head_sha') == review['sdk_source_sha'], 'Current ownership source observation differs')
     actual = before.get('source_inputs', {})
-    for name, expected in REVIEW['required_source_inputs'].items():
+    for name, expected in review['required_source_inputs'].items():
         require(actual.get(name) == expected, 'Current ownership source input differs: ' + name)
     identity = producer_identity(config)
     return source_binding(identity, validate_profile(owner, identity))
@@ -248,7 +292,7 @@ def distribution_proof(config, owner, admitted, distribution):
             'Current swift-log source pin differs')
     require(observe_images(distribution) == profile['binary_identity'],
             'Actual current distribution differs from its original observed Logging profile')
-    return {'schema': 'otzaria.current-hosted-distribution-ownership/1', 'source_review_sha256': REVIEW_SHA256,
+    return {'schema': 'otzaria.current-hosted-distribution-ownership/1', 'source_review_sha256': binding['source_review_sha256'],
             'source_binding_sha256': value_digest(binding), 'logging_profile_sha256': value_digest(profile)}
 
 
@@ -257,20 +301,22 @@ def app_contract(admitted):
     owner = shared['ownership']
     proof = shared.get(FIELD)
     if proof is None:
-        require(admitted.get('source_sha') != REVIEW['sdk_source_sha'] and PROFILE_FIELD not in owner,
+        require(all(admitted.get('source_sha') != review['sdk_source_sha'] for _, review in SOURCE_REVIEWS)
+                and PROFILE_FIELD not in owner,
                 'Current app cannot reuse a historical ownership route')
         return None
-    require(admitted.get('source_sha') == REVIEW['sdk_source_sha'] and admitted.get('producer_kind') == 'github-actions'
+    _review_for_source(admitted.get('source_sha'))
+    require(admitted.get('producer_kind') == 'github-actions'
             and shared.get('host_products') == DIRECT_LINK_PRODUCTS
             and shared.get('implementation_modules') == IMPLEMENTATION_MODULES
             and hex_digest(admitted.get('admission_sha256')), 'Current app link or implementation contract differs')
     identity = producer_identity(admitted)
     profile = validate_profile(owner, identity)
     binding = source_binding(identity, profile)
-    expected = {'schema': 'otzaria.current-hosted-distribution-ownership/1', 'source_review_sha256': REVIEW_SHA256,
+    expected = {'schema': 'otzaria.current-hosted-distribution-ownership/1', 'source_review_sha256': binding['source_review_sha256'],
                 'source_binding_sha256': value_digest(binding), 'logging_profile_sha256': value_digest(profile)}
     require(proof == expected and admitted.get(FIELD) == binding, 'Current app source/profile binding changed')
-    return {'source_review_sha256': REVIEW_SHA256, 'admission_sha256': admitted['admission_sha256'],
+    return {'source_review_sha256': binding['source_review_sha256'], 'admission_sha256': admitted['admission_sha256'],
             'producer_identity': identity, 'source_binding_sha256': value_digest(binding),
             'logging_profile_sha256': value_digest(profile), 'direct_host_link_products': list(DIRECT_LINK_PRODUCTS),
             'implementation_modules': list(IMPLEMENTATION_MODULES),

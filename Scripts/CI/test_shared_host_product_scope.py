@@ -456,7 +456,7 @@ class ProductScopeControls(unittest.TestCase):
             (b"    current_ownership = shared['current_ownership']\n", b''),
             (b"owner.get('shared_host_products') == current_ownership.IMPLEMENTATION_MODULES",
              b"owner.get('shared_host_products') == shared['CURRENT_PRODUCTS']"),
-            (b"        current_ownership.FIELD: copy.deepcopy(current_ownership.SELECTOR),\n", b''),
+            (b"        current_ownership.FIELD: current_ownership.selector_for_source(handoff['source_sha'], handoff['source_tree']),\n", b''),
             (b"    require(current_ownership.selected(config, owner),\n"
              b"            'Admission proposal requires the exact reviewed current SDK source profile')\n", b''),
         ]

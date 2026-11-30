@@ -1,0 +1,23 @@
+test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity (__main__.ProfileSelectionControls.test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity) ... ok
+test_04_both_sources_require_explicit_selector_and_keep_historical_default (__main__.ProfileSelectionControls.test_04_both_sources_require_explicit_selector_and_keep_historical_default) ... ok
+test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence (__main__.ProfileSelectionControls.test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence) ... ok
+test_06_source_distribution_and_app_proofs_cannot_cross_review_digests (__main__.ProfileSelectionControls.test_06_source_distribution_and_app_proofs_cannot_cross_review_digests) ... ok
+test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces (__main__.ProfileSelectionControls.test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces) ... ok
+test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images (__main__.ProfileSelectionControls.test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images) ... FAIL
+
+======================================================================
+FAIL: test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images (__main__.ProfileSelectionControls.test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images)
+----------------------------------------------------------------------
+RuntimeError: Previously verified app/provider image closure changed during UI execution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 199, in test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images
+    with self.assertRaisesRegex(RuntimeError, 'another admission or profile'):
+AssertionError: "another admission or profile" does not match "Previously verified app/provider image closure changed during UI execution"
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.126s
+
+FAILED (failures=1)
