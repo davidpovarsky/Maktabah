@@ -1,0 +1,532 @@
+{
+  "schema": "otzaria.read-only-storage-retirement-candidates/1",
+  "scope": "READ_ONLY_AUDIT_NO_DELETION_OR_BACKUP_EXECUTED",
+  "created_utc": "2026-11-30T12:51:19.578561+00:00",
+  "cleanup_owner": "/root",
+  "git_common_dir": "C:\\Users\\DAVID\\Code\\Maktabah-release-completion-20261129.git",
+  "observations": {
+    "status_and_size_utc": "2026-11-30T12:44:19.191564+00:00",
+    "live_remote_utc": "2026-11-30T12:44:42.363644+00:00",
+    "ignored_inventory_utc": "2026-11-30T12:47:10.575271+00:00",
+    "git_environment": {
+      "GIT_ATTR_NOSYSTEM": "1",
+      "GIT_OPTIONAL_LOCKS": "0"
+    },
+    "physical_scan": "lstat regular-file logical sizes; no reparse-point traversal; all selected scans complete; no hardlinked files observed",
+    "remote_query": "git ls-remote --heads origin refs/heads/codex/system-*",
+    "remote_query_exit": 0,
+    "recovery_is_estimate": "Logical bytes, not guaranteed freed allocation. Root must measure actual free bytes before/after."
+  },
+  "required_fresh_checks": [
+    "Exact listed HEAD and branch unchanged; status has no changes/untracked files.",
+    "Live remote remains the listed exact HEAD; source branch and common Git objects remain retained.",
+    "No active owner/process/open file; root revalidates immediately before deletion.",
+    "Remove only listed generated .pyc files where present, then use normal git worktree remove; no --force and no blanket cleanup.",
+    "Any unexpected path/content/status/lock refuses that candidate."
+  ],
+  "worktrees": [
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-r2-compile-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 33827121,
+      "regular_files": 2122,
+      "head": "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+      "branch": "refs/heads/codex/system-r2-compile-20261130",
+      "live_remote_head": "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-r2-compile-20261130\\Scripts\\CI\\__pycache__\\system-integration-project.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 8847,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        }
+      ],
+      "lease": {
+        "released": true,
+        "owner": "/root/source_audit",
+        "basis": "Own completed source/evidence work; no current source/build/transfer job uses this worktree."
+      },
+      "exact_tip_in_canonical_branches": [
+        "refs/heads/codex/system-stage2-20261130",
+        "refs/heads/codex/system-stage3-20261130",
+        "refs/heads/codex/system-stage4-20261130",
+        "refs/heads/codex/system-stage5-20261130",
+        "refs/heads/codex/system-surfaces-20261130"
+      ]
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 13106767,
+      "regular_files": 595,
+      "head": "1a09043c5f9d9b6042315e1b6f029b37e7dee1a8",
+      "branch": "refs/heads/codex/system-vendor-admission-20261130",
+      "live_remote_head": "1a09043c5f9d9b6042315e1b6f029b37e7dee1a8",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-vendor-admission-20261130\\Scripts\\CI\\__pycache__\\final_integration_source.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 65672,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        }
+      ],
+      "lease": {
+        "released": true,
+        "owner": "/root/source_audit",
+        "basis": "Own completed source/evidence work; no current source/build/transfer job uses this worktree."
+      },
+      "exact_tip_in_canonical_branches": [
+        "refs/heads/codex/system-stage2-20261130",
+        "refs/heads/codex/system-stage3-20261130",
+        "refs/heads/codex/system-stage4-20261130",
+        "refs/heads/codex/system-stage5-20261130",
+        "refs/heads/codex/system-surfaces-20261130"
+      ]
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-search-identity-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 30929956,
+      "regular_files": 2070,
+      "head": "5b7ca14049633d807c0bcdc5b670ed582f217e5a",
+      "branch": "refs/heads/codex/system-search-identity-20261130",
+      "live_remote_head": "5b7ca14049633d807c0bcdc5b670ed582f217e5a",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-search-identity-20261130\\Scripts\\CI\\__pycache__\\system-search-identity-check.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 18079,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        }
+      ],
+      "lease": {
+        "released": true,
+        "owner": "/root/source_audit",
+        "basis": "Own completed source/evidence work; no current source/build/transfer job uses this worktree."
+      },
+      "exact_tip_in_canonical_branches": [
+        "refs/heads/codex/system-stage2-20261130",
+        "refs/heads/codex/system-stage3-20261130",
+        "refs/heads/codex/system-stage4-20261130",
+        "refs/heads/codex/system-stage5-20261130",
+        "refs/heads/codex/system-surfaces-20261130"
+      ]
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-receipt-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 404659,
+      "regular_files": 40,
+      "head": "d3e535798c76539a0ae5d47db2290e7353d4a291",
+      "branch": "refs/heads/codex/system-runtime-receipt-20261130",
+      "live_remote_head": "d3e535798c76539a0ae5d47db2290e7353d4a291",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/source_audit",
+        "basis": "Own completed source/evidence work; no current source/build/transfer job uses this worktree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-native-proof-r4-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 297050,
+      "regular_files": 33,
+      "head": "3bfb9e3bc1f6e6bc6d9a8e94d250e844426ad960",
+      "branch": "refs/heads/codex/system-native-proof-r4-20261130",
+      "live_remote_head": "3bfb9e3bc1f6e6bc6d9a8e94d250e844426ad960",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/source_audit",
+        "basis": "Own completed source/evidence work; no current source/build/transfer job uses this worktree."
+      },
+      "exact_tip_in_canonical_branches": [
+        "refs/heads/codex/system-stage4-20261130",
+        "refs/heads/codex/system-stage5-20261130",
+        "refs/heads/codex/system-surfaces-20261130"
+      ]
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-native-proof-r5-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 9794746,
+      "regular_files": 52,
+      "head": "c5363852b4a1baa13b35aa615f95bf0eaf9df911",
+      "branch": "refs/heads/codex/system-native-proof-r5-20261130",
+      "live_remote_head": "c5363852b4a1baa13b35aa615f95bf0eaf9df911",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/source_audit",
+        "basis": "Own completed source/evidence work; no current source/build/transfer job uses this worktree."
+      },
+      "exact_tip_in_canonical_branches": [
+        "refs/heads/codex/system-stage5-20261130",
+        "refs/heads/codex/system-surfaces-20261130"
+      ]
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-phase-source-binding-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 647892306,
+      "regular_files": 14693,
+      "head": "9a24cc99b9c65f786e6c34264f800c2d2e30960e",
+      "branch": "refs/heads/codex/system-phase-source-binding-20261130",
+      "live_remote_head": "9a24cc99b9c65f786e6c34264f800c2d2e30960e",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root (completed isolated 9a24 control)",
+        "basis": "Root identified completed source-binding control; root owns final inactivity validation."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-notes-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 29454393,
+      "regular_files": 1902,
+      "head": "227a90556304a626aed5b39ec30fc33a4cea1f11",
+      "branch": "refs/heads/codex/system-notes-20261130",
+      "live_remote_head": "227a90556304a626aed5b39ec30fc33a4cea1f11",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-spotlight-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 29303276,
+      "regular_files": 1888,
+      "head": "beeca182279fa7eb068786ca17e04fbf0f4ee24b",
+      "branch": "refs/heads/codex/system-spotlight-20261130",
+      "live_remote_head": "beeca182279fa7eb068786ca17e04fbf0f4ee24b",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-spotlight-routing-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 30569811,
+      "regular_files": 2002,
+      "head": "b00fa97b83b4173bad697d151a48ab30f874f18f",
+      "branch": "refs/heads/codex/system-spotlight-routing-20261130",
+      "live_remote_head": "b00fa97b83b4173bad697d151a48ab30f874f18f",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-query-targets-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 95846,
+      "regular_files": 8,
+      "head": "ab294766f71ebf13b56d002eb2d39ed22459db55",
+      "branch": "refs/heads/codex/system-query-targets-20261130",
+      "live_remote_head": "ab294766f71ebf13b56d002eb2d39ed22459db55",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": [
+        "refs/heads/codex/system-stage2-20261130",
+        "refs/heads/codex/system-stage3-20261130",
+        "refs/heads/codex/system-stage4-20261130",
+        "refs/heads/codex/system-stage5-20261130",
+        "refs/heads/codex/system-surfaces-20261130"
+      ]
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 16109636,
+      "regular_files": 646,
+      "head": "4df21771b3a5c9d59565b1cbb0742d784b2b6862",
+      "branch": "refs/heads/codex/system-runtime-20261130",
+      "live_remote_head": "4df21771b3a5c9d59565b1cbb0742d784b2b6862",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 28592999,
+      "regular_files": 960,
+      "head": "5ab3eec257cc957f8b186061d7028a5e4f924609",
+      "branch": "refs/heads/codex/system-runtime-gates-20261130",
+      "live_remote_head": "5ab3eec257cc957f8b186061d7028a5e4f924609",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Scripts\\CI\\__pycache__\\run-faithful-production-release.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 17546,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Scripts\\CI\\__pycache__\\runtime27-release-stages.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 31076,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Scripts\\CI\\__pycache__\\verify-runtime27-release-gate.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 32742,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Tests\\HQ\\system-integration\\runtime\\__pycache__\\foreign_host.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 7385,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Tests\\HQ\\system-integration\\runtime\\__pycache__\\prepare_runtime_input.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 16911,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Tests\\HQ\\system-integration\\runtime\\__pycache__\\run_phase.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 49195,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Tests\\HQ\\system-integration\\runtime\\__pycache__\\runtime_policy.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 25811,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-runtime-gates-20261130\\Tests\\HQ\\system-integration\\runtime\\__pycache__\\test_runtime_policy.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 28750,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        }
+      ],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-menu-toc-acceptance-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 2714354,
+      "regular_files": 93,
+      "head": "14f4b42a14f2301d22ed827aa8f670f120013839",
+      "branch": "refs/heads/codex/system-menu-toc-acceptance-20261130",
+      "live_remote_head": "14f4b42a14f2301d22ed827aa8f670f120013839",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-user-data-refresh-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 17506179,
+      "regular_files": 1230,
+      "head": "c30d85cd0e0693a1506044abbad4c4caff2ec3b3",
+      "branch": "refs/heads/codex/system-user-data-refresh-20261130",
+      "live_remote_head": "c30d85cd0e0693a1506044abbad4c4caff2ec3b3",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    },
+    {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-shortcuts-localization-20261130",
+      "operation": "normal_git_worktree_remove_after_revalidation",
+      "logical_bytes": 1077100,
+      "regular_files": 35,
+      "head": "6f90a569ef10b76d9ecebd45c21d3a61824552bd",
+      "branch": "refs/heads/codex/system-shortcuts-localization-r5-20261130",
+      "live_remote_head": "6f90a569ef10b76d9ecebd45c21d3a61824552bd",
+      "live_remote_equal": true,
+      "status_entries": [],
+      "ignored_files": [
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-shortcuts-localization-20261130\\Scripts\\CI\\__pycache__\\system-integration-project.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 8859,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        },
+        {
+          "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-shortcuts-localization-20261130\\Scripts\\CI\\__pycache__\\system-integration-targets.cpython-312.pyc",
+          "kind": "generated_python_bytecode",
+          "logical_bytes": 26786,
+          "permitted_preparation": "remove_this_listed_pyc_only_after_fresh_owner_check"
+        }
+      ],
+      "lease": {
+        "released": true,
+        "owner": "/root/apple_surface_research",
+        "basis": "Explicit sibling message: no active lease/compiler/runtime; current R6 uses separate protected tree."
+      },
+      "exact_tip_in_canonical_branches": []
+    }
+  ],
+  "generated_cache_only": {
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-background-20261130\\Source\\ChavrusaText\\SystemIntegration\\Background\\.build",
+    "operation": "delete_only_this_original_swiftpm_generated_cache_after_fresh_owner_process_check",
+    "logical_bytes": 423592692,
+    "regular_files": 1067,
+    "scope": "Original SwiftPM x86_64-unknown-windows-msvc build outputs, build database/manifests, compiler dependencies and bytecode; no source edits.",
+    "parent_worktree": "C:\\Users\\DAVID\\Code\\Maktabah-system-background-20261130",
+    "parent_head": "cb8bce7a56f82c9039b23c3ed75bfeb348458fa9",
+    "parent_branch": "refs/heads/codex/system-background-20261130",
+    "parent_live_remote_head": null,
+    "preserve_parent_worktree_and_branch": true,
+    "lease": {
+      "released": true,
+      "owner": "/root/source_audit",
+      "basis": "Completed original background component validation; current native builds use protected Mac stages/cache, no Windows component build lease."
+    },
+    "aliases": [
+      {
+        "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-background-20261130\\Source\\ChavrusaText\\SystemIntegration\\Background\\.build\\debug",
+        "target": "x86_64-unknown-windows-msvc\\debug",
+        "scope": "relative target inside the same .build tree; do not follow alias outside deletion root"
+      }
+    ],
+    "generated_root_entries": [
+      {
+        "name": ".lock",
+        "kind": "file",
+        "bytes": 5,
+        "target": null
+      },
+      {
+        "name": "artifacts",
+        "kind": "dir",
+        "bytes": null,
+        "target": null
+      },
+      {
+        "name": "build.db",
+        "kind": "file",
+        "bytes": 126976,
+        "target": null
+      },
+      {
+        "name": "checkouts",
+        "kind": "dir",
+        "bytes": null,
+        "target": null
+      },
+      {
+        "name": "debug",
+        "kind": "reparse",
+        "bytes": null,
+        "target": "x86_64-unknown-windows-msvc\\debug"
+      },
+      {
+        "name": "debug.yaml",
+        "kind": "file",
+        "bytes": 101082,
+        "target": null
+      },
+      {
+        "name": "plugin-tools.yaml",
+        "kind": "file",
+        "bytes": 101082,
+        "target": null
+      },
+      {
+        "name": "repositories",
+        "kind": "dir",
+        "bytes": null,
+        "target": null
+      },
+      {
+        "name": "workspace-state.json",
+        "kind": "file",
+        "bytes": 621,
+        "target": null
+      },
+      {
+        "name": "x86_64-unknown-windows-msvc",
+        "kind": "dir",
+        "bytes": null,
+        "target": null
+      }
+    ]
+  },
+  "totals": {
+    "worktree_count": 16,
+    "worktree_logical_bytes": 891676199,
+    "generated_cache_logical_bytes": 423592692,
+    "combined_logical_bytes": 1315268891
+  },
+  "protected_exclusions": [
+    "The common bare Git repository, all source branches/objects/remotes and worktree registration outside the exact list.",
+    "All unlisted paths. In particular current R1 integration/menus, R2/R3/R4/R5 stages, cumulative surfaces and new system-stage6 worktree.",
+    "Both active full-source guard clones, SDK launch/source/package/distribution/proof trees and all signing material.",
+    "Entire background worktree except the one listed generated .build cache; its current source tip has no matching live remote branch.",
+    "Unproven transfer bundles, private-evidence/control exports and all other ignored content outside this exact candidate list.",
+    "All other projects, active Tadazz/temp roots, shared npm/uv caches and other owners' work."
+  ],
+  "evidence_retention": "This manifest is outside every candidate tree. Original source/proof files in each admitted worktree are committed and the exact branch HEAD was verified on origin. Root should retain this manifest with fresh cleanup results."
+}
