@@ -1,0 +1,22 @@
+test_actual_pipe_downloader_checks_size_digest_and_exit (__main__.PrivateTransport) ... ERROR
+
+======================================================================
+ERROR: test_actual_pipe_downloader_checks_size_digest_and_exit (__main__.PrivateTransport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-system-integration-20261130/verification/private-phase-evidence-dcf802957/main-only-r1-fixture/Scripts/CI/test-runtime27-private-handoff.py", line 108, in setUp
+    products=original.product_inventory(self.root))
+  File "/Users/m1/builds/otzaria-system-integration-20261130/verification/private-phase-evidence-dcf802957/main-only-r1-fixture/Scripts/CI/runtime27_release_handoff.py", line 109, in product_inventory
+    return inventory(Path(root), [Path(root) / name for name in PRODUCT_ROOTS])
+  File "/Users/m1/builds/otzaria-system-integration-20261130/verification/private-phase-evidence-dcf802957/main-only-r1-fixture/Scripts/CI/runtime27_release_handoff.py", line 103, in inventory
+    row = member_record(root, entry)
+  File "/Users/m1/builds/otzaria-system-integration-20261130/verification/private-phase-evidence-dcf802957/main-only-r1-fixture/Scripts/CI/runtime27_release_handoff.py", line 92, in member_record
+    row.update(kind="file", bytes=info.st_size, sha256=digest(path))
+  File "/Users/m1/builds/otzaria-system-integration-20261130/verification/private-phase-evidence-dcf802957/main-only-r1-fixture/Scripts/CI/runtime27_release_handoff.py", line 42, in digest
+    return hashlib.file_digest(stream, "sha256").hexdigest()
+AttributeError: module 'hashlib' has no attribute 'file_digest'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (errors=1)
