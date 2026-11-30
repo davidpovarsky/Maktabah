@@ -1,0 +1,7 @@
+{
+  "checkout": "8b01ddef4258993c68c654bc485a81bc4506408e",
+  "application_source": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "scope": "CANONICAL_SOURCE_GATE_NO_NATIVE_ACCEPTANCE",
+  "status": "FAIL",
+  "error": "CalledProcessError: Command '['git', 'merge-base', '--is-ancestor', '80801154ea33a89ee02bc05166f4a70ac3f0ae29', '85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f']' returned non-zero exit status 1."
+}
