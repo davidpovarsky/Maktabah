@@ -1,0 +1,67 @@
+{
+  "commit": "e60f814b18ff074375f214e62df08dcfa163584e",
+  "utc": "2026-11-30T01:53:32.255404+00:00",
+  "sourceGitBlobs": {
+    "Tests/HQ/system-integration/writes/StorageBoundary.swift": "dbfe82dd57dbe9451c269fc168d0bf7c05f6f2df",
+    "Tests/HQ/system-integration/writes/UserDataStorageAcceptance.swift": "912b3d485c8b63ed880c50386442a15568f86dec",
+    "Tests/HQ/system-integration/writes/run_storage.py": "2633a939afeaec73f2437f83b4c3cc8fa7e153b2",
+    "Source/LibraryBackend/LegacyIdentityRegistry.swift": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+    "Source/LibraryBackend/MaktabahBackendAdapter.swift": "4521c32781278ce9216f96d7479056c439b3c845",
+    "Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift": "a8d7b8b89ca4384c1c76cdd8d4c3e51f88dfd152",
+    "Source/LibraryBackend/QualifiedLocatorStore.swift": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+    "Source/ZayitSearch/UnifiedSearchSessionController.swift": "36fce5ef83a1698f2bc1b0ff1c5e8e2444c6c19e",
+    "Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift": "bbb99fbe9da5cbcadb40d9c24755edebb050d350",
+    "Source/Features/Bookmarks/Database/ResultsHandler.swift": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c",
+    "Source/Features/Reader/ViewModel/BookTOCViewModel.swift": "06ded3529656a0ff88c827df811c106245e5de58",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": "61a1b54941481532b35721c9b2d7892faf271cca",
+    "Source/Features/Annotations/Database/AnnotationStore.swift": "b43e6f1e1e32e82ebf1563843618b00a46086e12",
+    "Source/Features/Annotations/Database/AnnotationRepository.swift": "800d1323c9302f5217e00ad42f2ff7353ce5dcf4",
+    "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+    "Source/Features/History/Database/HistoryDatabaseManager.swift": "9a81ee066a5776861bc8e8adef6279c37d638516",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
+    "Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift": "26fed7db27d9e7a2adc884e266111b9835542b31",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift": "154b4ac314614052d4071b294c13e2dbc9104f89",
+    "Source/ChavrusaText/SystemIntegration/Writes/README.md": "c1ee08d6bd07ca19c4cc7eb9ef5137208ef78dd0",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift": "5fb13218c8a3151b6999d19dda6a5b65e8779932",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": "62bbefd60d31d81f26f46dcaf20c1213b9ec9b96",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift": "81ae998521b66d2d235c33ac53494027c918543c",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": "939a3c537bb30131120650beaf8c6ae60c9fd15a",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": "040b9a34b954c50db4f934322650bb69cb3f52d2",
+    "Source/Core/Configuration/SettingsActions.swift": "3ab957d5e76a9075693251318df51369057c37ac",
+    "Source/Core/Configuration/AppConfig.swift": "3b2493803dc08048d06146c9505c164fba23e14a",
+    "Source/Core/Database/SQLiteDatabase.swift": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d"
+  },
+  "storageAcceptance": {
+    "checks": [
+      "Unprepared extension fails before database creation",
+      "All three SQLite/WAL/SHM families preserved; unrelated data retained",
+      "Captured original SQLite handle blocks migration through its real lifetime",
+      "Separate process lease blocks maintenance before any move",
+      "Interrupted staged SQLite-family migration resumes without copies",
+      "Failure after final rename remains pending and retries intact",
+      "Conflicting original and shared databases both preserved",
+      "Original negative IDs, reverse locators and titles imported unchanged",
+      "Two real processes allocate unique, stable original registry identities",
+      "Conflicting legacy identity import rolls back",
+      "Original favorites/history/association file migrates and reloads external changes",
+      "Two real processes preserve each other's favorites and original history",
+      "Favorite replay metadata is atomic and preserves later original user changes",
+      "Final synchronous authorization failure leaves original favorites unchanged",
+      "Corrupt original favorites are preserved; writes fail closed"
+    ],
+    "passed": 15,
+    "suite": "Original user-data storage"
+  },
+  "syntax": "All changed Swift source parsed, including MAKTABAH_EXTENSION",
+  "nativeSDK": "Swift6 arm64 iOS27 simulator -application-extension -D MAKTABAH_EXTENSION; actual storage, SQLite, identity and favorites typecheck PASS",
+  "boundaries": [
+    "StorageBoundary has only unreachable Zstd decoder; entering it fails tests",
+    "NativeStorageBoundary declares only the existing ITorah app-group identifier constant"
+  ],
+  "notEstablished": [
+    "Full app/editor/provider target compilation",
+    "Hosted Share/Shortcuts execution",
+    "Device sandbox custom-folder bookmark sharing",
+    "TestFlight delivery"
+  ]
+}
