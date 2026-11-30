@@ -1,0 +1,27 @@
+# Original VoiceOver diagnostic with pre-test unified logging
+
+## Why one new diagnostic is warranted
+
+The original run46264697965 on iOS27.0/24A434 failed the unchanged Apple speech fixture. The actual test Session log starts enabling VoiceOver at13:00:10.132, finishes enabling at13:00:19.272, calls moveForward at13:00:19.277 and returns from that wait at13:00:22.558. The fixture's original defer then disables VoiceOver; XCTest reports the AXVoiceOverAutomationErrorDomain Code3 error at13:00:28.516.
+
+The retained system.logarchive begins at13:00:53Z. The filtered443 compose-failure messages among545 records are all later. They cannot establish the earlier root cause, and later VoiceOver-off state follows the original cleanup. The original archive and results remain unchanged. Exact hashes and timing are in RETAINED_POSTMORTEM.json.
+
+## New diagnostic boundary
+
+The five original files from151060023534e3ce81bd3e54566359ceb35c851c are preserved by bytes, SHA-256 and Git blob ID. They were independently read from the genuine Oracle Git objects. The new controller accepts only an exact packet of those five files, the unchanged pinned fixture contract, and one freshly created owned iPad Pro11-inch(M5) simulator running the already installed iOS27.0/24A434 with Xcode27.0/27A266a.
+
+Before XCTest, it starts an owned-simulator-only unified-log stream in ndjson/debug mode. The installed runtime has `log` but no `logger`; a separately pinned 852-byte C instrumentation source uses the public `os_log` API to emit a unique public marker from the owned simulator. It is compiled outside the original app/test targets and never changes the five fixture files. The controller emits that unique marker and must observe that marker in an actual structured log record while the stream is alive. Missing instrumentation produces NOT_RUN. The original single-test selector, assertions and test files are unchanged. The stream remains monitored during the one600-second xcodebuild test invocation, with a second marker after completion. No retry or skip is added.
+
+The source packet, evidence and DerivedData are isolated. Initial phase admission budgets6GiB of total owned physical allocation,1GiB OS margin and768MiB concurrent growth; it uses actual df measurements before staging/run phases and during execution, not a global free-space target. The continuous log is capped at256MiB. Only this invocation's process groups and newly created simulator are stopped/deleted. Foreign simulators, caches and builds remain untouched. Source, raw logs and xcresult remain until durable retention is verified.
+
+This is a diagnostic only. Even a passing result grants no app, SDK, Release114, device-size or TestFlight acceptance. The historical failure and any new failure remain their actual outcomes.
+
+## Measured budget basis
+
+Read-only size observations found an existing iOS27.0 QA simulator at3,248,676,864 bytes(3.03GiB); the protected data-heavy SQLite simulator was11,149,557,760 bytes and was excluded as unrepresentative of this empty fixture. The six-GiB ceiling allows that observed3.03GiB device footprint, an explicit conservative2GiB cold-cache estimate for the dependency-free19,909-byte original fixture,256MiB continuous logging and512MiB xcresult/metadata, rounded up. The existing speech DerivedData directories have already been retired, so no historical cache size is claimed.
+
+The768MiB concurrent-growth allowance exceeds the approximately0.64GB free-space decline observed between the preceding preflights while another build was active. The1GiB OS margin and repeated physical-space measurements guard concurrent growth and possible swap. A later read measured23,714,086,912 bytes free; this increase is an observation, not a cleanup credited to this lane. Actual owned allocation replaces the initial estimate at each phase.
+
+## Source-only preparation
+
+The driver was syntax-parsed locally. Installed log/help output confirms ndjson, debug level and timeout support; runtime log/logger paths were inspected. No fixture/native test ran during preparation. The original five-file hash contract is byte-identical to the prior committed27.0 diagnostic contract. The subsequent real run must provide its own command, source, toolchain, stream-readiness, capacity, cleanup and Apple result receipts.
