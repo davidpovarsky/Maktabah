@@ -92,3 +92,10 @@ Background/Intents module and now offers seven actual background operations.
 The original navigation capabilities remain available through their existing
 deep links and intent types. All new tiles use the central localized system
 catalog; spoken phrases use Apple's AppShortcuts table.
+## R3 original row reuse: exact pre-edit ownership
+
+- Source/Features/Search/iOS/SearchResultsListView.swift exists in original upstream merge base a0ed0df9. The unchanged native SearchResultRow presentation is moved into a separate file so extension targets can compile it without the main app's routing/search screen. Its only dependency seam is an optional injected snippet resolver; the main app passes its existing SearchHitResolver cache/async implementation. Already resolved extension hits come from the same original headless engine service.
+- Source/Features/Search/iOS/SearchResultRow.swift is an extraction of that upstream-owned view, not a redesigned or copied alternate row. Its Arabic fonts retain the exact original ArabicFont face and 16/18 point sizes.
+- Source/Otzaria/Search/OtzariaTextSearchView.swift receives only the same original resolver argument at its existing row call.
+- An alternative duplicate compact result row was rejected. Verification must compare the extracted body and exercise the main app's lazy snippet path as well as resolved rows in the extension.
+- Root's R3 implementation uses isolated branch codex/system-share-20261130, leaving R1/R2 release integration free of later feature commits.
