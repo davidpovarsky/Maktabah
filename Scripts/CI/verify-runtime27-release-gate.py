@@ -172,8 +172,14 @@ def verify_artifact_evidence(root, tested_sha, manifest, manifest_sha, applicati
         if required["data_profile"] == "production":
             require(data.get("bookCount", 0) >= 7000 and data.get("extractedBytes", 0) >= 1_500_000_000,
                     "Production UI gate lacks full real corpus evidence")
+    system_surfaces = None
+    if (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+        system_policy = runpy.run_path(str(ROOT / "Tests/HQ/system-integration/runtime/runtime_policy.py"))
+        hosted_guard = runpy.run_path(str(ROOT / "Scripts/CI/verify-hosted-native-xctest.py"))["verify"]
+        system_surfaces = system_policy["verify_result"](root, ROOT, tested_sha, GUARD["verify"], hosted_guard)
     return {"required_ui_passed": passed, "separate_oracle_executed": oracle_executed,
-            "configurations": sorted(required_configs), "release_manifest_sha256": manifest_sha}
+            "configurations": sorted(required_configs), "release_manifest_sha256": manifest_sha,
+            **({"system_surfaces": system_surfaces} if system_surfaces is not None else {})}
 
 
 
