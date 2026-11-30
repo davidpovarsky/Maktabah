@@ -89,7 +89,8 @@ class Fixture:
                  *(row["path"] for row in self.contract["entries"] if row["path"] != "Vendor/HanlinSDK")}
         self.files = {name: git(repository, "show", SOURCE + ":" + name) for name in sorted(names)}
         self.files.update({INPUTS: encoded(self.config), MANIFEST: encoded(self.manifest), ADDITIONS: encoded(self.additions)})
-        for name in ("final_integration_source.py", "hq-stage2-focused-apple.py", "prepare-normal-ios-workspace.py",
+        for name in ("final_integration_source.py", "reviewed_system_vendor.py",
+                     "hq-stage2-focused-apple.py", "prepare-normal-ios-workspace.py",
                      "reviewed-vendor-source.inputs.json"):
             self.files["Scripts/CI/" + name] = (HERE / name).read_bytes()
         # All named blob reads above use the original repository first, so its
@@ -97,7 +98,7 @@ class Fixture:
         # isolated control alternate is used. No moving ref or remote is used.
         git(self.root, "init", "-q")
         objects = Path(text(repository, "rev-parse", "--path-format=absolute", "--git-path", "objects"))
-        (self.root / ".git/objects/info/alternates").write_text(str(objects) + "\n")
+        (self.root / ".git/objects/info/alternates").write_bytes((str(objects) + "\n").encode("utf-8"))
         git(self.root, "config", "user.name", "Source admission controls")
         git(self.root, "config", "user.email", "source-controls@example.invalid")
         git(self.root, "config", "core.hooksPath", str(output / "empty-hooks"))
