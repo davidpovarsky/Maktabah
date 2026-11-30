@@ -60,8 +60,8 @@ enum MaktabahBackendAdapter {
                 if books[id] == nil { books[id] = book }
                 return book
             }
-            let categoryLocator = TextLocator(backend: backendID,
-                workKey: "category:\(node.id)", position: .legacyLine(0))
+            let categoryLocator = LibraryCatalogCategoryIdentity.genericLocator(
+                nodeID: node.id, backend: backendID)
             let id = try LegacyIdentityRegistry.shared.id(for: categoryLocator)
             let category = CategoryData(
                 id: id,

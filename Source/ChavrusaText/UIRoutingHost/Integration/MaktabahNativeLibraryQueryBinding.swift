@@ -97,12 +97,6 @@ import ChavrusaUIRoutingHost
             if case .identifiers(let ids) = lookup {
                 return entries.filter { ids.contains($0.record.id) }.map(\.record)
             }
-            func title(_ identity: LibraryTreeItemIdentifier) -> String {
-                let value = identity.path.map {
-                    $0.title + ($0.siblingOccurrence == 0 ? "" : " [\($0.siblingOccurrence + 1)]")
-                }.joined(separator: " / ")
-                return String(String.UnicodeScalarView(value.unicodeScalars.prefix(256)))
-            }
             let candidates: [(identity: LibraryTreeItemIdentifier, category: CategoryData)]
             switch lookup {
             case .suggested: candidates = Array(rows.prefix(32))
@@ -115,18 +109,52 @@ import ChavrusaUIRoutingHost
             }
             var result: [Record] = []
             for row in candidates {
-                if let entry = entries.first(where: { $0.identity == row.identity && $0.category === row.category }) {
-                    result.append(entry.record)
-                } else {
-                    guard entries.count < 512 else { throw UIRouteError(.unavailable, "native_library_category_catalog_full") }
-                    let record = try Record(reference: .init(backend: backend, token: UUID()),
-                        title: title(row.identity), sceneID: sceneID)
-                    entries.append(.init(record: record, identity: row.identity, category: row.category))
-                    result.append(record)
-                }
+                result.append(try record(for: row))
             }
             try validate()
             return result
+        }
+        func canonicalRecord(backend: BackendID, path: [String], category: CategoryData) throws -> Record {
+            try validate()
+            guard self.backend == ActionAppIdentityBridge.actionBackend(backend) else { throw Self.stale() }
+            let row = try Self.canonicalRow(rows, backend: backend, path: path)
+            guard row.category === category else { throw Self.stale() }
+            let result = try record(for: row)
+            try validate()
+            return result
+        }
+        static func canonicalRow(_ rows: [(identity: LibraryTreeItemIdentifier, category: CategoryData)],
+                                 backend: BackendID, path: [String]) throws
+            -> (identity: LibraryTreeItemIdentifier, category: CategoryData) {
+            guard !path.isEmpty, path.count <= 128, path.allSatisfy({ !$0.isEmpty }) else { throw stale() }
+            let matches = rows.filter { row in
+                let ids = row.identity.path.compactMap { component -> String? in
+                    guard component.kind == .category else { return nil }
+                    return LibraryCatalogCategoryIdentity.nodeID(nativeCategoryID: component.canonicalID,
+                        backend: backend, registeredLocator: LegacyIdentityRegistry.shared.locator(for: component.canonicalID))
+                }
+                return ids.count == row.identity.path.count && LibraryCatalogCategoryIdentity.samePath(ids, path)
+            }
+            guard matches.count == 1, let row = matches.first else {
+                throw UIRouteError(.staleState, "native_library_category_path_missing_or_ambiguous")
+            }
+            return row
+        }
+        private func record(for row: (identity: LibraryTreeItemIdentifier, category: CategoryData)) throws -> Record {
+            if let entry = entries.first(where: { $0.identity == row.identity && $0.category === row.category }) {
+                return entry.record
+            }
+            guard entries.count < 512 else { throw UIRouteError(.unavailable, "native_library_category_catalog_full") }
+            let record = try Record(reference: .init(backend: backend, token: UUID()),
+                title: title(row.identity), sceneID: sceneID)
+            entries.append(.init(record: record, identity: row.identity, category: row.category))
+            return record
+        }
+        private func title(_ identity: LibraryTreeItemIdentifier) -> String {
+            let value = identity.path.map {
+                $0.title + ($0.siblingOccurrence == 0 ? "" : " [\($0.siblingOccurrence + 1)]")
+            }.joined(separator: " / ")
+            return String(String.UnicodeScalarView(value.unicodeScalars.prefix(256)))
         }
         func entry(_ record: Record) throws -> Entry {
             try validate()
@@ -259,6 +287,60 @@ import ChavrusaUIRoutingHost
         guard categoryCatalog === source, self.host === host, mounted else { throw stale() }
         try source.validate()
         return records
+    }
+
+    struct CanonicalScope {
+        let record: NativeLibraryQueryIntentService.ScopeRecord
+        let validate: @MainActor () throws -> Void
+    }
+
+    /// A system item carries durable source node IDs, never a retained UI UUID.
+    /// Resolve them on the SAME original unfiltered planner before changing any
+    /// presentation preference, then retain a fresh original scope for the
+    /// existing guarded Library query route.
+    func prepareCanonicalCategory(backend: BackendID, path: [String],
+                                  validateRequest: @MainActor () throws -> Void) throws -> CanonicalScope {
+        guard !accessing, !retiring, retained == nil, pending == nil,
+              stableReady(), let host, let model = host.model,
+              BackendCoordinator.shared.activeBackendID == backend else { throw stale() }
+        accessing = true; defer { accessing = false }
+        let generation = BackendCoordinator.shared.generation
+        let roots = model.rootCategories.map(ObjectIdentifier.init)
+        let rootRevision = model.nativeRoutingPublication.query.rootRevision
+        let query = model.searchQuery
+        let rows = try iOSHierarchicalCollectionViewController.nativeRoutingCanonicalCategories(model.rootCategories)
+        let selected = try ScopeCatalog.canonicalRow(rows, backend: backend, path: path)
+        let window = try retainWindow()
+        @MainActor func requireSource() throws {
+            try validateRequest(); _ = try window.validate()
+            guard self.host === host, host.model === model, host.controller?.viewModel === model,
+                  BackendCoordinator.shared.activeBackendID == backend,
+                  BackendCoordinator.shared.generation == generation, !BackendCoordinator.shared.isTransitioning,
+                  model.rootCategories.map(ObjectIdentifier.init) == roots,
+                  model.nativeRoutingPublication.query.rootRevision == rootRevision,
+                  model.searchQuery.utf8.elementsEqual(query.utf8), stableReady() else { throw stale() }
+        }
+        try requireSource()
+        clearCompletedProof(); categoryCatalog?.retire(); categoryCatalog = nil
+        // These are the original Library controls' setters and reload owner.
+        // The final category/query effect still goes through the existing route.
+        if model.viewMode != .category { model.viewMode = .category; try requireSource() }
+        if model.filterMode != .all || model.isFlatMode || model.showOnlyDownloaded {
+            model.applyFilter(.all); try requireSource()
+        }
+        if model.selectedAuthorId != nil { model.selectedAuthorId = nil; try requireSource() }
+        let source = try ScopeCatalog(host: host, sceneID: sceneID)
+        let record = try source.canonicalRecord(backend: backend, path: path, category: selected.category)
+        categoryCatalog = source
+        return CanonicalScope(record: record, validate: { [weak self, weak model] in
+            guard let self, let model, self.categoryCatalog === source, self.host === host,
+                  model.searchQuery.utf8.elementsEqual(query.utf8) else { throw Self.scopeChanged() }
+            try source.validate(); _ = try window.validate()
+        })
+    }
+
+    private static func scopeChanged() -> UIRouteError {
+        UIRouteError(.staleState, "native_library_canonical_category_source_changed")
     }
 
     func retainSource(query: String, scope: NativeLibraryQueryIntentService.ScopeRecord? = nil, requestID: UUID) throws {
