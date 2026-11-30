@@ -1,0 +1,128 @@
+{
+  "schema": "otzaria.original-sdk-authoritative-retry-diagnostic/1",
+  "status": "CANCELLED_NO_SDK_QUALIFICATION",
+  "observed_at": "2026-11-30T07:24:21.138568+00:00",
+  "repository": "davidpovarsky/anytype-swift",
+  "run_id": 46365929649,
+  "run_attempt": 1,
+  "event": "push",
+  "head_branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+  "source_sha": "4d9937a4bf9860280bf5ffbf71e93bb1ece3a2d4",
+  "parent": "65bc46aa427e2b82852205678425ee80911728ec",
+  "source_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+  "parent_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+  "changed_paths": [],
+  "conclusion": "cancelled",
+  "created_at": "2026-11-30T06:23:04Z",
+  "updated_at": "2026-11-30T07:05:35Z",
+  "jobs": [
+    {
+      "id": 141671509487,
+      "name": "original-editor-framework",
+      "conclusion": "cancelled",
+      "runner_name": "GitHub Actions 1000027810",
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "xcode-27"
+      ],
+      "started_at": "2026-11-30T06:23:06Z",
+      "completed_at": "2026-11-30T07:05:34Z"
+    },
+    {
+      "id": 141687877083,
+      "name": "original-editor-release-${{ matrix.platform }}",
+      "conclusion": "skipped",
+      "runner_name": null,
+      "runner_group_name": null,
+      "labels": [
+        "xcode-27"
+      ],
+      "started_at": "2026-11-30T07:05:35Z",
+      "completed_at": "2026-11-30T07:05:35Z"
+    }
+  ],
+  "observed_original_command_records": [
+    {
+      "bytes": 538,
+      "path": "hosted-sdk-evidence/boot-status.command.json",
+      "recorded_fields": {
+        "finished_at": "2026-11-30T07:02:32.910755+00:00",
+        "returncode": null,
+        "started_at": "2026-11-30T06:52:10.465643+00:00",
+        "timed_out": true,
+        "timeout_seconds": 600
+      },
+      "sha256": "586e5d25a54ad0d9f8dc149e19fa511a372eed0cb9b493c5f32067fb8ad01d53"
+    },
+    {
+      "bytes": 519,
+      "path": "hosted-sdk-evidence/boot-owned-simulator.command.json",
+      "recorded_fields": {
+        "finished_at": "2026-11-30T06:52:10.053703+00:00",
+        "returncode": 0,
+        "started_at": "2026-11-30T06:51:58.532576+00:00",
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "sha256": "a3a869c8bf5da96810bc2923e6931de1b3734cfdbb3278f6993a1e7ab6438963"
+    },
+    {
+      "bytes": 651,
+      "path": "hosted-sdk-evidence/external-consumer-signature.command.json",
+      "recorded_fields": {
+        "finished_at": "2026-11-30T06:51:18.382303+00:00",
+        "returncode": 0,
+        "started_at": "2026-11-30T06:51:17.209620+00:00",
+        "timed_out": false,
+        "timeout_seconds": 30
+      },
+      "sha256": "6fb2be8847040ddb4404254ca8a13ab44caf155139b23b5ee782748cd06fae39"
+    },
+    {
+      "bytes": 1144,
+      "path": "hosted-sdk-evidence/external-consumer-build.command.json",
+      "recorded_fields": {
+        "finished_at": "2026-11-30T06:51:12.629638+00:00",
+        "returncode": 0,
+        "started_at": "2026-11-30T06:50:21.952934+00:00",
+        "timed_out": false,
+        "timeout_seconds": 600
+      },
+      "sha256": "b9edd33c903bff3ed4c04c5dc8892629cc415b981944539849516f0633a4c449"
+    }
+  ],
+  "observed_free_bytes_final": 17539010560,
+  "original_job_timeout_minutes": 240,
+  "original_cancel_in_progress": false,
+  "matching_private_output_assets": [],
+  "private_source_release_id": 462283820,
+  "artifact_id": 15353813676,
+  "retained_files": {
+    "debug-observations.zip": {
+      "bytes": 15481,
+      "sha256": "f0bad5bc533e877e1188ec96c74d39a4e236e9d6faac9c08612b6da2ccb1bac5"
+    },
+    "debug-observations/FIRST.json": {
+      "bytes": 772,
+      "sha256": "e7210b87ce8f6911b0ba869f835f3cdf7575eda13f6fc1f53acb31729280a9ec"
+    },
+    "debug-observations/LATEST.json": {
+      "bytes": 23832,
+      "sha256": "85ba7ce96c9643e9009eaf939e9636ff544e1aa6468089e5bd18bf7cc58d0b11"
+    },
+    "debug-observations/EVENTS.jsonl": {
+      "bytes": 137890,
+      "sha256": "ee02c16af90db1b875b6f1a1e0289c8672fc6fe88f15a2222264e6c0625dff49"
+    },
+    "debug-job.log": {
+      "bytes": 348055,
+      "sha256": "218270962298aa01ec7a334ef13d18eab670aac7d9612e531f85f5e032a636e4"
+    }
+  },
+  "no_full_sdk_acceptance": true,
+  "no_app_or_testflight_acceptance": true,
+  "cancellation_initiator": "NOT_ESTABLISHED",
+  "root_cause": "NOT_ESTABLISHED",
+  "deadline_or_gate_changes": false,
+  "another_producer_dispatched": false
+}
