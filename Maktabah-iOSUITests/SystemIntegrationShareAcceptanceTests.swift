@@ -36,19 +36,19 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         let input = try prepareRuntime(), store = SystemIntegrationOriginalStore(input: input)
         let before = try store.counts()
         let host = try await openForeignHost(input)
-        XCTAssertNil(try store.note(exactText: host.note))
+        XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         try openShareSurface(.save)
         _ = try openOriginalSource(input)
         try element("system-share-add-note").tap()
         let editor = try element("annotation-note-text", timeout: 40)
-        XCTAssertTrue(((editor.value as? String) ?? "").utf8.elementsEqual(host.note.utf8),
+        XCTAssertTrue(((editor.value as? String) ?? "").utf8.elementsEqual(host.expectedSharedNote.utf8),
             "Safari preprocessing must preserve authored Unicode note bytes.")
         let tags = ["system-" + host.token, "עברית", "عربي"]
         let tagField = safari.textFields["tag1, tag2..."]
         XCTAssertTrue(tagField.waitForExistence(timeout: 10))
         replaceText(tagField, with: tags.joined(separator: ", "))
         try element("annotation-save-toolbar").tap()
-        let row = try waitForSavedNote(host.note, store: store)
+        let row = try waitForSavedNote(host.expectedSharedNote, store: store)
         XCTAssertEqual(Set(row.tags), Set(tags))
         store.assertSelection(row, witness: nil)
         let after = try store.counts()
@@ -72,7 +72,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         _ = try element("annotation-note-text", timeout: 40)
         try element("annotation-cancel-toolbar").tap()
         _ = try element("system-share-add-note")
-        XCTAssertNil(try store.note(exactText: host.note))
+        XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         XCTAssertEqual(try store.counts(), before)
         // Cancel the extension itself after cancelling only the original sheet.
         let back = safari.navigationBars.buttons.matching(NSPredicate(format: "label IN %@",
@@ -83,7 +83,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         }
         try element("system-share-cancel").tap()
         XCTAssertTrue(safari.buttons["Select note for sharing"].waitForExistence(timeout: 15))
-        XCTAssertNil(try store.note(exactText: host.note))
+        XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         XCTAssertEqual(try store.counts(), before)
         requireHostTerminated("both cancellation boundaries")
         captureSystemState("cancelled-original-draft-without-persistence")
@@ -101,7 +101,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         try element("annotation-save-toolbar").tap()
         XCTAssertTrue(safari.alerts.firstMatch.waitForExistence(timeout: 15),
             "The real original editor must present the failed persisted-write error.")
-        XCTAssertNil(try store.note(exactText: host.note))
+        XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         XCTAssertEqual(try store.counts(), before)
         captureSystemState("original-save-rejected-oversized-note")
         let close = safari.alerts.firstMatch.buttons
@@ -111,7 +111,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         try element("annotation-save-toolbar").tap()
         let row = try waitForSavedNote(retry, store: store)
         store.assertSelection(row, witness: nil)
-        XCTAssertNil(try store.note(exactText: host.note))
+        XCTAssertNil(try store.note(exactText: host.expectedSharedNote))
         let after = try store.counts()
         XCTAssertEqual(after.annotations, before.annotations + 1)
         XCTAssertEqual(after.receipts, before.receipts + 1)
@@ -129,7 +129,7 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         try element("system-share-add-note").tap()
         _ = try element("annotation-note-text", timeout: 40)
         try element("annotation-save-toolbar").tap()
-        let row = try waitForSavedNote(host.note, store: store)
+        let row = try waitForSavedNote(host.expectedSharedNote, store: store)
         store.assertSelection(row, witness: witness)
         requireHostTerminated("bidi repeated selection save")
         attach(row, name: "actual-later-occurrence-original-row")

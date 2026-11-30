@@ -92,6 +92,12 @@ struct SystemIntegrationHostCase: Decodable {
     let token: String
     let note: String
     let url: URL
+
+    /// The original Share editor preserves both selected text and its source URL.
+    var expectedSharedNote: String {
+        [note.trimmingCharacters(in: .whitespacesAndNewlines), url.absoluteString]
+            .filter { !$0.isEmpty }.joined(separator: "\n\n")
+    }
 }
 
 class SystemIntegrationRuntimeBase: MaktabahUITestBase {
