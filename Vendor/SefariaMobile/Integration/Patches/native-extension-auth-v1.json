@@ -1,0 +1,43 @@
+{
+  "schema": "maktabah.native-extension-auth/1",
+  "packageName": "@react-native-google-signin/google-signin",
+  "version": "16.1.2",
+  "packagePath": "@react-native-google-signin/google-signin",
+  "packageLockSHA256": "181335ac7cc6aaa5a62cf80744bb73c6df8d384ef06654f54bfecc3e7f4a8ec2",
+  "packageSHA256": "550ee99143b8098cd2ba673a8487fc8b5eca79880f64541d3ddb5393cfd5f2b3",
+  "originalIOSFiles": {
+    "ios/GoogleSignin.xcodeproj/project.pbxproj": "e3b5e4fa5465d440b1cb3ded723a34f797f14d5466e29163bf78eed3ab21c09d",
+    "ios/RCTConvert+RNGoogleSignin.h": "5254b88342b93fed2242e84f37b5479a55db4d327df1a8172e4a434a2cac3f66",
+    "ios/RCTConvert+RNGoogleSignin.mm": "8d9c9a93ccc51345d4f91e4a54542a06ff92035709a44bf7234c1ccff7178cc1",
+    "ios/RNGoogleSignInButton.h": "7b71f7b974120bdddc7f3a65de2c504c87363dea912bfbe4bebe8d5f0ad98ded",
+    "ios/RNGoogleSignInButton.mm": "7d006cb44ed29d0bb0e561b8a483bfbceb26382681db5809d442e51bf516e352",
+    "ios/RNGoogleSignInButtonComponentView.h": "3a299721262c585378e124ec50a008e49f84d6e4e96dd93723b06f44ddc52b95",
+    "ios/RNGoogleSignInButtonComponentView.mm": "4d60374733a4b75047ce1f0f1337e15ee375931a1602569fd8ba2b5fc7e5398c",
+    "ios/RNGoogleSignin.h": "a54ca2e724845f49387386db2732e5bce7f7647a0a19009623fbd3a1ae2a36d6",
+    "ios/RNGoogleSignin.mm": "1cf1c80767673cb506257c060e128aeb275bd194ca2b1b14ae6532bf220992de",
+    "ios/RNGoogleSigninButtonManager.mm": "8527bc9c08a9024ea17ee6cbd5613e29d834f2a5419a4b2b42c4db96dcb2e573"
+  },
+  "autolinkingSHA256": "e8610d5ddc2cc9ff1e2660a3abd5745d76487436a43eece08780d8c835bf05c0",
+  "podspec": {
+    "inputSHA256": "50e4c8ec91bb448f4cb5d7dd291b0baea940607a5d3cb6230a96958cb9bb6493",
+    "outputSHA256": "c04b7f5458b0ca0c0993239e097685764d5b7ea53a2f26a3cd801e9a6f6e4538",
+    "before": "  s.source_files = \"ios/**/*.{h,m,mm}\"\n",
+    "after": "  s.source_files = \"ios/**/*.{h,m,mm}\"\n\n  # Keep the original application wrapper separate from system hosts.\n  s.default_subspecs = \"Application\"\n  s.subspec \"Application\" do |_application|\n  end\n  s.subspec \"SystemExtension\" do |extension|\n    extension.pod_target_xcconfig = {\n      \"GCC_PREPROCESSOR_DEFINITIONS\" => \"$(inherited) MAKTABAH_SYSTEM_AUTH_EXTENSION=1\",\n      \"APPLICATION_EXTENSION_API_ONLY\" => \"YES\"\n    }\n  end\n"
+  },
+  "source": {
+    "inputSHA256": "1cf1c80767673cb506257c060e128aeb275bd194ca2b1b14ae6532bf220992de",
+    "outputSHA256": "f1fc2998984e9b034288882455f3dc3f3203c377dd76aa832d26d5e139233c73",
+    "replacements": [
+      {
+        "before": "RCT_EXPORT_METHOD(signIn:(NSDictionary *)options\n                  resolve:(RCTPromiseResolveBlock)resolve\n                  reject:(RCTPromiseRejectBlock)reject)\n{\n  dispatch_async(dispatch_get_main_queue(), ^{\n      UIViewController *presentingViewController = [self getPresentingViewControllerOrReject:reject];\n      if (presentingViewController == nil) {\n        return;\n      }\n\n      NSString* hint = options[@\"loginHint\"];\n      NSArray* scopes = self.scopes;\n\n#if DEBUG\n    @try {\n#endif\n      [GIDSignIn.sharedInstance signInWithPresentingViewController:presentingViewController hint:hint additionalScopes:scopes completion:^(GIDSignInResult * _Nullable signInResult, NSError * _Nullable error) {\n        [self handleCompletion:signInResult withError:error withResolver:resolve withRejector:reject fromCallsite:@\"signIn\"];\n      }];\n#if DEBUG\n    }\n    @catch (NSException *exception) {\n      NSString *errorMessage = [NSString stringWithFormat:@\"Encountered an error when signing in (see more below). If the error is 'Your app is missing support for the following URL schemes...', follow the troubleshooting guide at https://react-native-google-signin.github.io/docs/troubleshooting#ios\\n\\n%@\", exception.description];\n      reject(@\"SIGN_IN_ERROR\", errorMessage, nil);\n    }\n#endif\n  });\n}\n\n",
+        "after": "RCT_EXPORT_METHOD(signIn:(NSDictionary *)options\n                  resolve:(RCTPromiseResolveBlock)resolve\n                  reject:(RCTPromiseRejectBlock)reject)\n{\n  reject(@\"NULL_PRESENTER\", @\"No presenting view controller found. Cannot present sign-in UI.\", nil);\n}\n\n",
+        "occurrences": 1
+      },
+      {
+        "before": "RCT_EXPORT_METHOD(addScopes:(NSDictionary *)options\n                  resolve:(RCTPromiseResolveBlock)resolve\n                  reject:(RCTPromiseRejectBlock)reject)\n{\n  dispatch_async(dispatch_get_main_queue(), ^{\n      GIDGoogleUser *currentUser = GIDSignIn.sharedInstance.currentUser;\n      if (!currentUser) {\n        resolve([NSNull null]);\n        return;\n      }\n\n      UIViewController *presentingViewController = [self getPresentingViewControllerOrReject:reject];\n      if (presentingViewController == nil) {\n        return;\n      }\n\n      NSArray* scopes = options[@\"scopes\"];\n\n      [currentUser addScopes:scopes presentingViewController:presentingViewController completion:^(GIDSignInResult * _Nullable signInResult, NSError * _Nullable error) {\n          [self handleCompletion:signInResult withError:error withResolver:resolve withRejector:reject fromCallsite:@\"addScopes\"];\n      }];\n  });\n}\n\n",
+        "after": "RCT_EXPORT_METHOD(addScopes:(NSDictionary *)options\n                  resolve:(RCTPromiseResolveBlock)resolve\n                  reject:(RCTPromiseRejectBlock)reject)\n{\n  reject(@\"NULL_PRESENTER\", @\"No presenting view controller found. Cannot present sign-in UI.\", nil);\n}\n\n",
+        "occurrences": 1
+      }
+    ]
+  }
+}

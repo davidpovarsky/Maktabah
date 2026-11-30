@@ -59,6 +59,7 @@ target 'Maktabah-iOS' do
     '-e',
     "process.chdir('#{upstream_dir}');process.argv=['', '', 'config'];require('@react-native-community/cli').run()"
   ]
+  maktabah_original_auth_application_pod
   $config = use_native_modules!(cli_config_command)
 
   rn_rel_path = 'Vendor/SefariaMobile/Upstream/node_modules/react-native'
@@ -117,5 +118,6 @@ post_install do |installer|
     end
   end
   MaktabahSystemNativeSources.install!(installer, __dir__)
+  MaktabahSystemAuthPods.install!(installer, __dir__)
   installer.pods_project.save
 end
