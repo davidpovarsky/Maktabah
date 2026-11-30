@@ -30,6 +30,7 @@ final class MaktabahCompactShareModel {
     private(set) var isTruncated = false
     private(set) var selectedText: String?
     private(set) var selectedLocator: TextLocator?
+    private(set) var selectedSourceRange: NSRange?
     var showReader = false
 
     @ObservationIgnored private let service: MaktabahBackgroundLibraryService
@@ -161,6 +162,7 @@ final class MaktabahCompactShareModel {
         lastLocator = locator
         selectedText = nil
         selectedLocator = nil
+        selectedSourceRange = nil
         section = nil
         readerError = nil
         isReading = true
@@ -192,16 +194,25 @@ final class MaktabahCompactShareModel {
         isReading = false
         selectedText = nil
         selectedLocator = nil
+        selectedSourceRange = nil
     }
 
-    func select(text: String, locator: TextLocator) {
-        selectedText = text
+    func select(sourceText: String, range: NSRange, locator: TextLocator) {
+        guard let segment = section?.segments.first(where: { $0.locator == locator }),
+              LibraryPresentationPolicy.text(source: segment.sourceText,
+                translation: segment.translation, mode: TextViewState.shared.readerTextMode) == sourceText,
+              case .success(let mapped) = ReaderSelectionRangeMapper().mapSelection(
+                displayedRange: range, sourceText: sourceText, displayedText: sourceText,
+                segmentIdentifier: locator.persistenceKey) else { return }
+        selectedText = mapped.selectedText
         selectedLocator = locator
+        selectedSourceRange = mapped.sourceRange
     }
 
     func clearSelection() {
         selectedText = nil
         selectedLocator = nil
+        selectedSourceRange = nil
     }
 
     var returnedText: String? {

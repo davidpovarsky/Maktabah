@@ -18,7 +18,7 @@ enum MaktabahShareCopy {
     static var noResults: String { text("share.noResults", "לא נמצאו תוצאות") }
     static var enterQuery: String { text("share.enterQuery", "הקלידו מילים או בחרו ספר") }
     static var more: String { text("share.more", "תוצאות נוספות") }
-    static var useSource: String { text("share.useSource", "השתמש במקור") }
+    static var copySource: String { text("share.copySource", "Copy Source") }
     static var useSelection: String { text("share.useSelection", "השתמש בטקסט שנבחר") }
     static var selected: String { text("share.selected", "נבחר קטע מהמקור") }
     static var clearSelection: String { text("share.clearSelection", "נקה בחירה") }

@@ -49,6 +49,8 @@ struct MaktabahCompactShareView: View {
             }
             .navigationDestination(isPresented: $model.showReader) { reader }
         }
+        .applyIpadColorScheme(isIpad: UIDevice.current.userInterfaceIdiom == .pad,
+                              isDarkMode: TextViewState.shared.isDarkMode)
         .onChange(of: model.backend) { _, _ in model.backendDidChange() }
         .onChange(of: model.surface) { _, surface in
             if surface == .library { model.loadCatalog() }
@@ -159,10 +161,10 @@ struct MaktabahCompactShareView: View {
                     }
                     LibraryCompactTextView(section: section, maximumSegments: 32,
                         isTruncated: model.isTruncated, mode: TextViewState.shared.readerTextMode,
-                        selectionActions: { locator, _, text, _ in
+                        selectionActions: { locator, range, text, _ in
                             [UIAction(title: MaktabahShareCopy.useSelection,
                                 image: UIImage(systemName: "text.badge.checkmark")) { _ in
-                                model.select(text: text, locator: locator)
+                                model.select(sourceText: text, range: range, locator: locator)
                             }]
                         })
                 }
@@ -180,7 +182,7 @@ struct MaktabahCompactShareView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(MaktabahShareCopy.useSource) {
+                Button(MaktabahShareCopy.copySource) {
                     if let text = model.returnedText { finish(text) }
                 }
                 .disabled(model.returnedText == nil)

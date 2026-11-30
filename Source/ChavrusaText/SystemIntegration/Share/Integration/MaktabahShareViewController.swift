@@ -12,6 +12,7 @@ final class MaktabahShareViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        MaktabahSystemAppearance.prepare()
         let model = MaktabahCompactShareModel()
         self.model = model
         let root = MaktabahCompactShareView(model: model, cancel: { [weak self] in
@@ -67,6 +68,8 @@ final class MaktabahShareViewController: UIViewController {
         didFinish = true
         inputTask?.cancel()
         model?.cancelAll()
+        // The explicit Copy Source button is a user-initiated clipboard write.
+        UIPasteboard.general.string = text
         let item = NSExtensionItem()
         item.attributedTitle = NSAttributedString(string: MaktabahShareCopy.source)
         item.attributedContentText = NSAttributedString(string: text)

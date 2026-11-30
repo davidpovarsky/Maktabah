@@ -37,7 +37,7 @@ struct LibraryCompactTextView: View {
                         selectionActions: selectionActions)
                 }
                 if isTruncated || segments.count < section.segments.count {
-                    Text(String(localized: "Preview — open the book to continue reading."))
+                    Text(String(localized: "preview.truncated", table: "SystemIntegration"))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }

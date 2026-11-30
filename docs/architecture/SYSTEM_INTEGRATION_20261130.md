@@ -99,3 +99,10 @@ catalog; spoken phrases use Apple's AppShortcuts table.
 - Source/Otzaria/Search/OtzariaTextSearchView.swift receives only the same original resolver argument at its existing row call.
 - An alternative duplicate compact result row was rejected. Verification must compare the extracted body and exercise the main app's lazy snippet path as well as resolved rows in the extension.
 - Root's R3 implementation uses isolated branch codex/system-share-20261130, leaving R1/R2 release integration free of later feature commits.
+
+## R3 renderer extraction and host integration ownership
+
+- Source/UI/iOS/Wrappers/iOSIbarotTextView.swift: move only the original iOSCustomIbarotTextView class unchanged into its own adjacent source file. Original scrolling, TextKit mapping, selection and annotation rendering stay identical; the app's view-model wrapper remains in its original file.
+- Original LibraryStudyTextBlock, ReaderSelectionRangeMapper, TextStorage and ReaderSearchContextCoordinator compile directly in compact native targets. No alternate text renderer or replacement theme is introduced.
+- The Share action extracts the exact mapped source range before copying, and rejects stale selections. A user-triggered Copy Source action writes the plain excerpt and its original reference, then completes the extension; returned extension items alone are not assumed to modify the host.
+- R3 exposes one Action extension for search and reading. The later Share extension belongs to the R5 original note-save flow.
