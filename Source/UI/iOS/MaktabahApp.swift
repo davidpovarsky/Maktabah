@@ -72,6 +72,7 @@ struct MaktabahApp: App {
         // CoreDatabaseBootstrap.run()
         setupGlobalAppearances()
         MaktabahSystemDefaults.startPublishing()
+        MaktabahSharedUserDataObserver.shared.start()
     }
 
     private func retryUserDataPreparation() {
@@ -138,6 +139,7 @@ struct MaktabahApp: App {
                     .onChange(of: scenePhase) { _, newPhase in
                         switch newPhase {
                         case .active:
+                            MaktabahSharedUserDataObserver.shared.start()
                             MaktabahSpotlightLifecycle.shared.activate()
                             AnnotationStore.shared.reloadAfterExternalChanges()
                             HistoryViewModel.shared.reloadFromDatabase()
