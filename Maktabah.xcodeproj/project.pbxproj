@@ -4719,6 +4719,14 @@
 			isa = PBXBuildFile;
 			fileRef = A66D97DEDCA91106E55F05E3 /* OtzariaSearchEngine.xcframework */;
 		};
+		0779C6903551E89AC53305DE /* LibraryStudyTextContext.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
+		};
+		9AD000AFD15416205A008431 /* LibraryStudyTextContext.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -11516,6 +11524,7 @@
 				D5F9EE65B42F0CFF716CF707 /* LibraryPresentationPolicy+Display.swift in Sources */,
 				5E29C28542ABB16EBA89B0C7 /* LibraryTextSectionWindow.swift in Sources */,
 				5A4E196521D7E1F5E4C2E0D4 /* QualifiedLocatorStore.swift in Sources */,
+				0779C6903551E89AC53305DE /* LibraryStudyTextContext.swift in Sources */,
 				7CCE6DC790A6F660F3977FB1 /* LibraryStudyModels.swift in Sources */,
 				38F6DA0E0ABA0AC46D053194 /* LibraryStudyTextBlock.swift in Sources */,
 				D69023531090AD6C7E9E47AB /* ActionAppIdentityBridge.swift in Sources */,
@@ -11673,6 +11682,7 @@
 				8A86D5F6013084F2BDE52A3B /* LibraryPresentationPolicy+Display.swift in Sources */,
 				56384A077F07865C6C02D7EB /* LibraryTextSectionWindow.swift in Sources */,
 				00FEB4CD581C55A5A32FB126 /* QualifiedLocatorStore.swift in Sources */,
+				9AD000AFD15416205A008431 /* LibraryStudyTextContext.swift in Sources */,
 				85B83C9600ECF09562086604 /* LibraryStudyModels.swift in Sources */,
 				E6E4DFD412DFC0CF1C6C6836 /* LibraryStudyTextBlock.swift in Sources */,
 				761BDDB0161A497DD57FD6C1 /* ActionAppIdentityBridge.swift in Sources */,

@@ -217,8 +217,9 @@ final class MaktabahCompactShareModel {
 
     func select(sourceText: String, range: NSRange, locator: TextLocator) {
         guard let segment = section?.segments.first(where: { $0.locator == locator }),
-              LibraryPresentationPolicy.text(source: segment.sourceText,
-                translation: segment.translation, mode: TextViewState.shared.readerTextMode) == sourceText,
+              LibraryStudyTextRanges.sameBytes(
+                LibraryPresentationPolicy.text(source: segment.sourceText,
+                    translation: segment.translation, mode: TextViewState.shared.readerTextMode), sourceText),
               case .success(let mapped) = ReaderSelectionRangeMapper().mapSelection(
                 displayedRange: range, sourceText: sourceText, displayedText: sourceText,
                 segmentIdentifier: locator.persistenceKey) else { return }

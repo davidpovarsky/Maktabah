@@ -1,4 +1,5 @@
 #if os(iOS)
+import CryptoKit
 import Foundation
 import Observation
 import OtzariaActionCore
@@ -35,6 +36,9 @@ final class MaktabahShareWriteSession {
                         selectedRange: selection.range, textMode: selection.mode)
                     try Task.checkCancellation()
                     guard preparationGeneration == generation else { return }
+                    guard value.sourceDigest == selection.sourceDigest else {
+                        throw MaktabahUserDataWriteError.changedSource
+                    }
                     draft = value
                     isPreparing = false
                 } catch {
@@ -101,6 +105,7 @@ final class MaktabahShareWriteSession {
         let mode: LibraryReaderTextMode
         let text: String?
         let range: NSRange?
+        let sourceDigest: String
     }
 
     private func noteSelection() throws -> NoteSelection {
@@ -109,14 +114,16 @@ final class MaktabahShareWriteSession {
             throw MaktabahUserDataWriteError.missingSource
         }
         let mode = TextViewState.shared.readerTextMode
+        let source = LibraryPresentationPolicy.text(source: segment.sourceText,
+                                                    translation: segment.translation, mode: mode)
+        let document = LibraryStudyTextRanges.DirectionalProjection(source).text
+        let digest = SHA256.hash(data: Data(document.utf8)).map { String(format: "%02x", $0) }.joined()
         guard let rawRange = reader.selectedSourceRange else {
-            return .init(locator: locator, mode: mode, text: nil, range: nil)
+            return .init(locator: locator, mode: mode, text: nil, range: nil, sourceDigest: digest)
         }
         guard reader.selectedLocator == locator, reader.selectedTextMode == mode else {
             throw MaktabahUserDataWriteError.changedSource
         }
-        let source = LibraryPresentationPolicy.text(source: segment.sourceText,
-                                                    translation: segment.translation, mode: mode)
         guard let selected = LibraryStudyTextRanges.substring(source, range: rawRange),
               let expected = reader.selectedText,
               LibraryStudyTextRanges.sameBytes(selected, expected),
@@ -131,7 +138,7 @@ final class MaktabahShareWriteSession {
         let offset = LibraryStudyTextRanges.DirectionalProjection(prefix).text.utf16.count
         guard !projected.isEmpty else { throw MaktabahUserDataWriteError.missingSource }
         return .init(locator: locator, mode: mode, text: projected,
-            range: NSRange(location: offset, length: projected.utf16.count))
+            range: NSRange(location: offset, length: projected.utf16.count), sourceDigest: digest)
     }
 
     private func message(_ error: Error) -> String {

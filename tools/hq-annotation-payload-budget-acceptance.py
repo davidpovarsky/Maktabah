@@ -16,6 +16,7 @@ product=[
 'Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift',
 'Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift',
 'Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift',
+'Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift',
 'Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift']
 test=repo/'Tests/HQ/annotation-payload-budget'
 paths=product+['Source/Core/Database/SQLiteDatabase.swift','Source/Core/CloudKit/SyncPendingStore.swift',

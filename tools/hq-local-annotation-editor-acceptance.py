@@ -39,6 +39,8 @@ SOURCES = [
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift",

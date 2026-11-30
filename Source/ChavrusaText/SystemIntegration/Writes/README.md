@@ -267,3 +267,12 @@ Project assembly, source checks and previous component receipts are not full
 native acceptance. The integrated Share still requires native linking, actual
 hosted editor interaction, cold process/provider and original app reload checks,
 signed-device behavior, and a processed TestFlight upload.
+
+## Exact display-to-draft identity
+
+The callback source must match the current displayed model byte-for-byte;
+Swift's canonically equivalent String equality is insufficient for UTF16 ranges.
+Preparation captures the SHA256 of the entire original projected document and
+requires the returned draft digest to match before presenting the original
+editor. A provider update cannot silently adopt another occurrence whose
+selected text happens to be equal.

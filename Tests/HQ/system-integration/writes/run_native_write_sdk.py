@@ -45,6 +45,11 @@ own = [
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
     "Source/Extensions/Array+Chunked.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
     "Tests/HQ/system-integration/writes/StorageBoundary.swift",
     "Tests/HQ/system-integration/writes/NativeWriteSDKBoundary.swift",
 ]
