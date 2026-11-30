@@ -147,6 +147,8 @@ Existing divergence outside these new hunks is not declared reviewed by this tas
 | `.github/workflows/ios-testflight.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Set only process-scoped canonical Git attributes for exact source verification. | Parsed workflow equality after removing the single environment entry; original jobs, signatures and acceptance gates retained. |
 | `.github/workflows/sefaria-embedded-validation.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Propagate the same canonical Git context through existing native validation. | Original full Mac source/dependency preflight passes in that context. |
 | `Scripts/CI/hq-stage2-focused-apple.py` | DOWNSTREAM_OWNED, absent from pinned upstream | Copy and filter only the actual xcodebuild child environment, excluding GitHub download credentials and their simulator/test-runner aliases. | Actual child-process controls preserve authenticated preparation, parent state, original arguments and nonzero-exit rejection. |
+| `Scripts/CI/run-faithful-production-release.py` | Existing downstream CI integration | Apply the same compiler environment boundary to the original Release build call. | Exact inverse retains all original arguments, provisioning, complete matrix predicates and nonzero-exit behavior. |
+| `Scripts/CI/build-faithful-prototype-reference.py` | Existing downstream CI integration | Apply the shared environment boundary to the isolated original prototype compiler. | Original prototype source, immutable dependency pin and compiler arguments remain intact. |
 | `Tests/HQ/study-layout/*` | DOWNSTREAM_OWNED, new | Focused production-code checks and source-bound receipts. | Executed results report their own limited scope. |
 
 Canonical segment notes retain the original opaque CloudKit record-name field,
@@ -282,6 +284,22 @@ not Apple compiler or application substitutes. Exact source hashes and logs
 are retained in `compiler-credential-boundary`. No native qualification is
 inferred from these process controls.
 
+The same seven controls also passed on the actual Mac with Python 3.12.16:
+2.343 seconds overall, seven tests and no failures. This ran executable process
+witnesses only, not an Apple compiler. The source-bound Mac result and log are
+retained in `compiler-credential-boundary/mac-914ac2`.
+
+The original production Release helper also runs inside an authenticated
+preparation step. Its actual compiler call and the isolated prototype compiler
+now reuse the same environment boundary. Their command arguments, original
+source/dependency pins, nonzero-exit behavior and all acceptance predicates
+remain byte-identical after the recorded exact inverse. Four additional actual
+process controls passed on Linux; the unchanged two original launch sites fail
+three corresponding credential controls. The exact extracted function and
+prototype statement are tested with artificial credentials only; surrounding
+native pipelines never run in these controls. Evidence is retained in
+`release-compiler-credential-boundary`.
+
 ### Genuine provider cases and capacity limits
 
 The final UI schema contains 16 authored cases. The prepared Otzaria and legacy
@@ -295,8 +313,8 @@ contains only those two independently observed providers. Embedded Sefaria
 requires its own original Expo/Hermes RPC observations before three-provider
 runtime acceptance can execute.
 
-Otzaria's genuine long commentary case uses the existing source-only whole
-document representation. The available corpus has no original segment that
+Otzaria's current miniTest10 long commentary case uses the existing source-only
+whole-document representation. That miniTest corpus has no original segment that
 both exceeds the production paragraph threshold and contains the required
 paragraph boundaries. Its native later-fragment scenario is therefore not
 exercised by this source shape. Legacy Sefaria's case uses the existing `both`
@@ -330,6 +348,51 @@ exact nonempty primary target leaves. The original full-v40 Otzaria performance
 harness requires its own pinned full database and cannot qualify these Sefaria
 inputs. `retained-legacy-performance-applicability.json` records original
 identities, exact candidate membership and these limits; it is not a benchmark.
+
+The complete original full-v40 corpus was subsequently staged on Windows only
+and verified against its original release manifest: the 4,355,063,808-byte
+database has SHA-256
+`8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01`.
+Immutable read-only integrity and original counts passed: 8,259 books,
+7,925,185 source lines and 7,001,824 relationships. The initial staging failure
+was a progress-recording parameter collision; its evidence is retained, and
+the already verified first part was rehashed and reused rather than downloaded
+again. No native installation or benchmark follows from staging success.
+
+Only the original three pinned workloads were then verified, preserving their
+complete SQL/service memberships and order:
+
+| Original full-v40 unit | Complete relationships | Anchored occurrences | Works | Distinct target heads |
+|---|---:|---:|---:|---:|
+| Yoma 3a, book 107 / TOC 2448 | 100 | 104 | 46 | 99 |
+| Joshua 6, book 6 / TOC 199 | 500 | 564 | 171 | 456 |
+| Genesis 38, book 1 / TOC 39 | 2,006 | 2,185 | 307 | 1,860 |
+
+These remain original full-Inspector workloads. With the current 128-work
+Study selection limit, the largest 128 complete works cover only 457 Joshua
+relationships and 1,792 Genesis relationships. Neither the original totals
+nor the metadata counts prove that those complete workloads were selected,
+hydrated or rendered by Study. Real native measurements must report the actual
+selected works, relationship occurrences and distinct hydrated targets.
+
+A bounded inspection of 24 commentary heads already in those memberships
+found seven genuine long targets with paragraph boundaries. One is Pardes
+Yosef, book 3263 / line 1325, linked by original relationship 7899758 to
+Genesis book 1 / line 1182: 10,564 UTF-16 units and ten nonempty paragraphs.
+Its complete original text and provenance are retained. It is an additional
+full-corpus candidate; the existing miniTest UI16 remains unchanged and does
+not gain retroactive later-fragment qualification. Full receipts and the
+compressed exact review capsule are in `full-v40-preparation`.
+
+The original embedded observer now records nine data payloads between its two
+existing resource fences. Labels 01–07 remain intact; additional original RPCs
+capture `catalog.toc`, `navigation.textToc` for Genesis, and `text.load` for
+Sforno on Genesis 1:11. The final fence is label 11. Actual second-work text
+must be nonempty, and the same original Genesis relationship response must
+prove its Genesis 1:11 anchor. Original catalog/navigation fields and target
+references must supply the eventual oracle; missing or inconsistent data cannot
+be replaced with legacy Sefaria values. The observer extension is authored;
+its genuine native execution remains a separate gate.
 
 ### SDK producer diagnostics
 

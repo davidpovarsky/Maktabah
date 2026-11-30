@@ -105,15 +105,32 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
                 "ref": "Ramban on Genesis"], epoch: epoch)
             let pairedLinks = try await capture("07-first-verse-links", method: "relationships.links", parameters: [
                 "ref": "Genesis 1:1", "online": true], epoch: epoch)
-            try await fence("08-resource-after", epoch: epoch)
+            // Observe navigation and second-work content through the original
+            // runtime as well; linked metadata alone does not hydrate its text.
+            _ = try await capture("08-catalog", method: "catalog.toc", parameters: [:], epoch: epoch)
+            _ = try await capture("09-source-toc", method: "navigation.textToc", parameters: [
+                "title": "Genesis"], epoch: epoch)
+            let secondTarget = try await capture("10-second-target", method: "text.load", parameters: [
+                "ref": "Sforno on Genesis 1:11", "context": true,
+                "fallbackOnDefaultVersions": true], epoch: epoch)
+            try await fence("11-resource-after", epoch: epoch)
             let sourceCount = try Self.nonemptySegments(source)
             let targetCount = try Self.nonemptySegments(target)
             try Self.require(sourceCount > 0 && targetCount > 0, "original-text-payload-empty")
+            let secondTargetCount = try Self.nonemptySegments(secondTarget)
+            try Self.require(secondTargetCount > 0, "original-second-work-text-payload-empty")
             let related = try JSONSerialization.jsonObject(with: links)
             let rows = (related as? [[String: Any]]) ?? ((related as? [String: Any])?["links"] as? [[String: Any]]) ?? []
             try Self.require(!rows.isEmpty, "original-relationships-empty")
             try Self.require(rows.contains { ($0["sourceWorkKey"] as? String) == "Rashi on Genesis" },
                              "original-rashi-relationship-unavailable")
+            let anchoredSecondRows = rows.filter { row in
+                let expanded = (row["anchorRefExpanded"] as? [String])
+                    ?? (row["anchorRefExpanded"] as? String).map { [$0] } ?? []
+                return (row["sourceWorkKey"] as? String) == "Sforno on Genesis"
+                    && ((row["anchorRef"] as? String) == "Genesis 1:11" || expanded.contains("Genesis 1:11"))
+            }
+            try Self.require(!anchoredSecondRows.isEmpty, "original-second-work-dense-anchor-relationship-unavailable")
             let pairedSegment = try Self.pairedSegment(pairedText,
                 expectedSectionRef: "Ramban on Genesis 1:1", expectedRef: "Ramban on Genesis 1:1:1")
             let pairedRelated = try JSONSerialization.jsonObject(with: pairedLinks)
@@ -128,6 +145,10 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
             try Self.require(!anchoredRambanRows.isEmpty, "original-ramban-first-verse-relationship-unavailable")
             observation["sourceNonemptySegments"] = sourceCount
             observation["targetNonemptySegments"] = targetCount
+            observation["secondTargetNonemptySegments"] = secondTargetCount
+            observation["secondWorkAnchoredOriginalTargets"] = anchoredSecondRows.compactMap {
+                ($0["sourceRef"] as? String) ?? ($0["ref"] as? String)
+            }
             observation["originalRelationshipCount"] = rows.count
             observation["pairedSegment"] = pairedSegment
             observation["pairedOriginalRelationshipCount"] = pairedRows.count

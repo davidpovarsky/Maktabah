@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "scope": "ACTUAL_CHILD_PROCESS_CONTROLS_FOR_EXACT_EXTRACTED_COMPILER_LAUNCH_SITES_ONLY",
+  "source_base": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "source_bindings": {
+    "run-faithful-production-release.py": {
+      "original_sha256": "2d49b78ca7053a3f68b605ec0768e0cff714952daeebc28baf13b7811d7fbb3c",
+      "candidate_sha256": "62f1701fff5f6c9cca0e4a8c45f8b6d5f128a1bf5b77ef9b6fd65c651d86ca46",
+      "exact_inverse_preserves_all_original_code": true
+    },
+    "build-faithful-prototype-reference.py": {
+      "original_sha256": "dcad707af9db6351bf2fa5b86cdaa81aa41fb5668ee3a4760e55cc3d44126e12",
+      "candidate_sha256": "758ff01dde3da164e5220bb531d9d78e47e46dfb4da70d62bdcdb1807e3da40f",
+      "exact_inverse_preserves_all_original_code": true
+    }
+  },
+  "unchanged_shared_boundary_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+  "controls_sha256": "3ce031a4f8382321b7122167ed6588da9ff8af8f11c3b3bfdba19e5a84a7604b",
+  "actual_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "actual_python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "tests": 4,
+  "candidate_failures": 0,
+  "candidate_errors": 0,
+  "candidate_skips": 0,
+  "original_baseline_failures": 3,
+  "artificial_fixture_credentials_only": true,
+  "credential_values_logged": false,
+  "native_pipeline_executed": false,
+  "sdk_qualification_granted": false,
+  "original_command_arguments_and_acceptance_predicates_preserved": true,
+  "results": {
+    "unchanged-baseline": {
+      "exit_code": 1,
+      "elapsed_seconds": 0.2348308159998851,
+      "log_bytes": 3900,
+      "log_sha256": "dda53361d19ed42662ea7fd32dcd2e1751bfe1216b9a90a9c3254a5ae519a25b",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 0.123s",
+        "",
+        "FAILED (failures=3)"
+      ]
+    },
+    "candidate": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.30328272900078446,
+      "log_bytes": 762,
+      "log_sha256": "e4757bc230c6d778d176184ca63a0cd6c9fc44a6c903dab48f10b32f06c678fa",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 0.178s",
+        "",
+        "OK"
+      ]
+    }
+  }
+}

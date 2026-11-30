@@ -35,6 +35,9 @@ if (matrix.get("appSHA") != report["appSHA"] or matrix.get("baseline")
             hashlib.sha256((root / "Scripts/CI/runtime27-release-manifest.json").read_bytes()).hexdigest())):
     raise SystemExit("Release requires the successful full native matrix on this exact app SHA; diagnostics cannot satisfy it")
 def run(command, **kwargs):
+    if command and Path(command[0]).name == "xcodebuild":
+        boundary = runpy.run_path(str(root / "Scripts/CI/hq-stage2-focused-apple.py"))["xcodebuild_environment"]
+        kwargs["env"] = boundary(command, kwargs.get("env"))
     return subprocess.run(command, check=True, **kwargs)
 def sim_json(*args):
     return json.loads(subprocess.check_output(["xcrun", "simctl", *args, "-j"], text=True))

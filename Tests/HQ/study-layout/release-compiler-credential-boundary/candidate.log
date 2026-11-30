@@ -1,0 +1,9 @@
+test_original_prototype_statement_filters_compiler_credentials (__main__.ReleaseCompilerCredentialBoundaryChecks.test_original_prototype_statement_filters_compiler_credentials) ... ok
+test_release_authenticated_installer_retains_credentials (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_authenticated_installer_retains_credentials) ... ok
+test_release_compiler_filters_only_its_child (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_compiler_filters_only_its_child) ... ok
+test_release_nonzero_compiler_exit_remains_failure (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_nonzero_compiler_exit_remains_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.178s
+
+OK

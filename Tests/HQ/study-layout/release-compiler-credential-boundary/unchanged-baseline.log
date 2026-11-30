@@ -1,0 +1,42 @@
+test_original_prototype_statement_filters_compiler_credentials (__main__.ReleaseCompilerCredentialBoundaryChecks.test_original_prototype_statement_filters_compiler_credentials) ... FAIL
+test_release_authenticated_installer_retains_credentials (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_authenticated_installer_retains_credentials) ... ok
+test_release_compiler_filters_only_its_child (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_compiler_filters_only_its_child) ... FAIL
+test_release_nonzero_compiler_exit_remains_failure (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_nonzero_compiler_exit_remains_failure) ... FAIL
+
+======================================================================
+FAIL: test_original_prototype_statement_filters_compiler_credentials (__main__.ReleaseCompilerCredentialBoundaryChecks.test_original_prototype_statement_filters_compiler_credentials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/ReleaseCompilerCredentialBoundaryChecks.py", line 111, in test_original_prototype_statement_filters_compiler_credentials
+    self.assert_credentials(value, False)
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/ReleaseCompilerCredentialBoundaryChecks.py", line 63, in assert_credentials
+    self.assertEqual(value["credential_present"], {name: present for name in TOKEN_NAMES})
+AssertionError: {'GH_TOKEN': True, 'GITHUB_TOKEN': True, 'SIMCTL_CHILD[111 chars]True} != {'GH_TOKEN': False, 'GITHUB_TOKEN': False, 'SIMCTL_CHI[117 chars]alse}
+Diff is 752 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_release_compiler_filters_only_its_child (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_compiler_filters_only_its_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/ReleaseCompilerCredentialBoundaryChecks.py", line 74, in test_release_compiler_filters_only_its_child
+    self.assert_credentials(value, False)
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/ReleaseCompilerCredentialBoundaryChecks.py", line 63, in assert_credentials
+    self.assertEqual(value["credential_present"], {name: present for name in TOKEN_NAMES})
+AssertionError: {'GH_TOKEN': True, 'GITHUB_TOKEN': True, 'SIMCTL_CHILD[111 chars]True} != {'GH_TOKEN': False, 'GITHUB_TOKEN': False, 'SIMCTL_CHI[117 chars]alse}
+Diff is 752 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_release_nonzero_compiler_exit_remains_failure (__main__.ReleaseCompilerCredentialBoundaryChecks.test_release_nonzero_compiler_exit_remains_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/ReleaseCompilerCredentialBoundaryChecks.py", line 87, in test_release_nonzero_compiler_exit_remains_failure
+    self.assert_credentials(json.loads(raised.exception.stdout), False)
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/ReleaseCompilerCredentialBoundaryChecks.py", line 63, in assert_credentials
+    self.assertEqual(value["credential_present"], {name: present for name in TOKEN_NAMES})
+AssertionError: {'GH_TOKEN': True, 'GITHUB_TOKEN': True, 'SIMCTL_CHILD[111 chars]True} != {'GH_TOKEN': False, 'GITHUB_TOKEN': False, 'SIMCTL_CHI[117 chars]alse}
+Diff is 752 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.123s
+
+FAILED (failures=3)
