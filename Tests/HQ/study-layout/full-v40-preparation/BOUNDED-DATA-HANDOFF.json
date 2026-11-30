@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPLETE_BOUNDED_READ_ONLY_DATA_PREPARATION",
+  "sourceCommit": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "database": {
+    "bytes": 4355063808,
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-full-v40-20261129\\seforim.db",
+    "sha256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
+  },
+  "stagingReceiptSHA256": "c99ad22c0ff69483cfe5ff49fd31b45d43327d2e8398fc99edb85ab56393e720",
+  "scope": "Exactly three original pinned units; complete original SQL and exact current service SQL. No corpus discovery, Swift service execution, app installation, UI execution or performance qualification.",
+  "targets": [
+    {
+      "bookID": 107,
+      "bookTitle": "יומא",
+      "unitID": "toc:2448",
+      "rawUnitTitle": "דף ג.",
+      "workKey": "book:107",
+      "sectionLocator": "otzaria|book:107|line:25",
+      "sourceLineIndices": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "originalTOCPath": [
+        {
+          "id": 2445,
+          "parentID": null,
+          "level": 0,
+          "title": "יומא"
+        },
+        {
+          "id": 2448,
+          "parentID": 2445,
+          "level": 1,
+          "title": "דף ג."
+        }
+      ],
+      "requestedCount": 100,
+      "completeRelationshipCount": 100,
+      "anchoredOccurrenceCount": 104,
+      "selectableWorkCount": 46,
+      "distinctHeadTargetCount": 99,
+      "distinctCompleteSpanTargetCount": 101,
+      "rawMembershipSHA256": "eff5c916c09e3e195c5a10806f4b3085ab13cb19ebc721b0c22f3f19dd14aa2e"
+    },
+    {
+      "bookID": 6,
+      "bookTitle": "יהושע",
+      "unitID": "toc:199",
+      "rawUnitTitle": "פרק ו",
+      "workKey": "book:6",
+      "sectionLocator": "otzaria|book:6|line:104",
+      "sourceLineIndices": [
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "originalTOCPath": [
+        {
+          "id": 193,
+          "parentID": null,
+          "level": 0,
+          "title": "יהושע"
+        },
+        {
+          "id": 199,
+          "parentID": 193,
+          "level": 1,
+          "title": "פרק ו"
+        }
+      ],
+      "requestedCount": 500,
+      "completeRelationshipCount": 500,
+      "anchoredOccurrenceCount": 564,
+      "selectableWorkCount": 171,
+      "distinctHeadTargetCount": 456,
+      "distinctCompleteSpanTargetCount": 458,
+      "rawMembershipSHA256": "16c0e819068590b1f97d9d3d76c8a6c912c2c8dab066e16c9311077df0e0e83d"
+    },
+    {
+      "bookID": 1,
+      "bookTitle": "בראשית",
+      "unitID": "toc:39",
+      "rawUnitTitle": "פרק לח",
+      "workKey": "book:1",
+      "sectionLocator": "otzaria|book:1|line:1158",
+      "sourceLineIndices": [
+        1158,
+        1159,
+        1160,
+        1161,
+        1162,
+        1163,
+        1164,
+        1165,
+        1166,
+        1167,
+        1168,
+        1169,
+        1170,
+        1171,
+        1172,
+        1173,
+        1174,
+        1175,
+        1176,
+        1177,
+        1178,
+        1179,
+        1180,
+        1181,
+        1182,
+        1183,
+        1184,
+        1185,
+        1186,
+        1187,
+        1188
+      ],
+      "originalTOCPath": [
+        {
+          "id": 1,
+          "parentID": null,
+          "level": 0,
+          "title": "בראשית"
+        },
+        {
+          "id": 39,
+          "parentID": 1,
+          "level": 1,
+          "title": "פרק לח"
+        }
+      ],
+      "requestedCount": 2000,
+      "completeRelationshipCount": 2006,
+      "anchoredOccurrenceCount": 2185,
+      "selectableWorkCount": 307,
+      "distinctHeadTargetCount": 1860,
+      "distinctCompleteSpanTargetCount": 1960,
+      "rawMembershipSHA256": "66e81fc0c19a813ae5171dc045206898d2be6393be385f5bb6e62ba9966820c2"
+    }
+  ],
+  "originalMembershipVerifier": "PASS, unchanged original helper on actual immutable staged file",
+  "currentServiceSQL": "PASS, exact extracted SQL literal with actual schema-7 interpolations; entire aggregate and anchored memberships match. Service ordering retained; Swift/Core/native digest not executed.",
+  "longTargetObservation": {
+    "decoded": 24,
+    "qualifying": 7,
+    "rule": "At most 24 highest actual line.charCount>1200 commentary target heads in the three original verified memberships; no corpus search.",
+    "targets": [
+      {
+        "lineID": 2078961,
+        "bookID": 3263,
+        "lineIndex": 1325,
+        "heRef": "פרדס יוסף, בראשית,  לח, כד, ד",
+        "canonicalUTF16": 10564,
+        "nonemptyParagraphCount": 10,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1182",
+            "sourceLineIndex": 1182,
+            "linkID": 7899758,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3263",
+            "groupTitle": "פרדס יוסף",
+            "targetLocator": "otzaria|book:3263|line:1325"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-2078961-canonical.txt",
+          "bytes": 18325,
+          "sha256": "4ce664cbb9b952fc4c68827e4c7f43789853c5898f14304dcbe9188d8baf39f5"
+        }
+      },
+      {
+        "lineID": 6553528,
+        "bookID": 3413,
+        "lineIndex": 1755,
+        "heRef": "גור אריה על בראשית, לח, טו, א",
+        "canonicalUTF16": 7225,
+        "nonemptyParagraphCount": 6,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1173",
+            "sourceLineIndex": 1173,
+            "linkID": 7893814,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3413",
+            "groupTitle": "גור אריה על בראשית",
+            "targetLocator": "otzaria|book:3413|line:1755"
+          },
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1174",
+            "sourceLineIndex": 1174,
+            "linkID": 7894518,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3413",
+            "groupTitle": "גור אריה על בראשית",
+            "targetLocator": "otzaria|book:3413|line:1755"
+          },
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1176",
+            "sourceLineIndex": 1176,
+            "linkID": 7895981,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3413",
+            "groupTitle": "גור אריה על בראשית",
+            "targetLocator": "otzaria|book:3413|line:1755"
+          },
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1181",
+            "sourceLineIndex": 1181,
+            "linkID": 7898898,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3413",
+            "groupTitle": "גור אריה על בראשית",
+            "targetLocator": "otzaria|book:3413|line:1755"
+          },
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1182",
+            "sourceLineIndex": 1182,
+            "linkID": 7900246,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3413",
+            "groupTitle": "גור אריה על בראשית",
+            "targetLocator": "otzaria|book:3413|line:1755"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-6553528-canonical.txt",
+          "bytes": 12674,
+          "sha256": "53ca1a83173120058c73babd62e56d68643a492d25528ac1d97b84d4a6cde1a8"
+        }
+      },
+      {
+        "lineID": 2078945,
+        "bookID": 3263,
+        "lineIndex": 1309,
+        "heRef": "פרדס יוסף, בראשית,  לח, יא, א",
+        "canonicalUTF16": 4309,
+        "nonemptyParagraphCount": 4,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1169",
+            "sourceLineIndex": 1169,
+            "linkID": 7889586,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3263",
+            "groupTitle": "פרדס יוסף",
+            "targetLocator": "otzaria|book:3263|line:1309"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-2078945-canonical.txt",
+          "bytes": 7488,
+          "sha256": "b82812c2930021b200ce09ec5b9d968822d1afe04001f08ef1cf1fb0c1cdc89c"
+        }
+      },
+      {
+        "lineID": 2078963,
+        "bookID": 3263,
+        "lineIndex": 1327,
+        "heRef": "פרדס יוסף, בראשית,  לח, כה, א",
+        "canonicalUTF16": 3948,
+        "nonemptyParagraphCount": 4,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1183",
+            "sourceLineIndex": 1183,
+            "linkID": 7901032,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3263",
+            "groupTitle": "פרדס יוסף",
+            "targetLocator": "otzaria|book:3263|line:1327"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-2078963-canonical.txt",
+          "bytes": 6853,
+          "sha256": "abc788535e477173d8dbbcbbdc1f213b984e3279e35dc70befe1bfec30989daa"
+        }
+      },
+      {
+        "lineID": 2078960,
+        "bookID": 3263,
+        "lineIndex": 1324,
+        "heRef": "פרדס יוסף, בראשית,  לח, כד, ג",
+        "canonicalUTF16": 3409,
+        "nonemptyParagraphCount": 3,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1182",
+            "sourceLineIndex": 1182,
+            "linkID": 7899752,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3263",
+            "groupTitle": "פרדס יוסף",
+            "targetLocator": "otzaria|book:3263|line:1324"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-2078960-canonical.txt",
+          "bytes": 5843,
+          "sha256": "c32ffa0b49425f8b9f4d856ad236634b4d55f81b14a01cfa2aa7358ceb051a91"
+        }
+      },
+      {
+        "lineID": 2078943,
+        "bookID": 3263,
+        "lineIndex": 1307,
+        "heRef": "פרדס יוסף, בראשית,  לח, ח, א",
+        "canonicalUTF16": 3164,
+        "nonemptyParagraphCount": 2,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1166",
+            "sourceLineIndex": 1166,
+            "linkID": 7909054,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3263",
+            "groupTitle": "פרדס יוסף",
+            "targetLocator": "otzaria|book:3263|line:1307"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-2078943-canonical.txt",
+          "bytes": 5505,
+          "sha256": "f771298bd829541c34772ed3621d5d27b063d9d700ae65c3cb497e4982aaa674"
+        }
+      },
+      {
+        "lineID": 2078966,
+        "bookID": 3263,
+        "lineIndex": 1330,
+        "heRef": "פרדס יוסף, בראשית,  לח, כו, א",
+        "canonicalUTF16": 2985,
+        "nonemptyParagraphCount": 3,
+        "sourceWitnesses": [
+          {
+            "sourceBookID": 1,
+            "sourceUnitID": "toc:39",
+            "sourceTOCPath": [
+              {
+                "id": 1,
+                "parentID": null,
+                "level": 0,
+                "title": "בראשית"
+              },
+              {
+                "id": 39,
+                "parentID": 1,
+                "level": 1,
+                "title": "פרק לח"
+              }
+            ],
+            "sourceLocator": "otzaria|book:1|line:1184",
+            "sourceLineIndex": 1184,
+            "linkID": 7902855,
+            "matchedSide": 0,
+            "rawConnectionType": "COMMENTARY",
+            "groupID": "otzaria|book:3263",
+            "groupTitle": "פרדס יוסף",
+            "targetLocator": "otzaria|book:3263|line:1330"
+          }
+        ],
+        "fullCanonicalText": {
+          "relativePath": "line-2078966-canonical.txt",
+          "bytes": 5179,
+          "sha256": "8c601e0840eb41958cd8090f7b2fdf15d58b7d7fdde94fc51a893e7edf9b70c4"
+        }
+      }
+    ]
+  },
+  "studySelectionApplicability": [
+    {
+      "bookID": 107,
+      "unitID": "toc:2448",
+      "wholeUnitRelationships": 100,
+      "wholeSelectableWorks": 46,
+      "largest128WholeWorksRelationships": 100,
+      "scope": "Metadata selection applicability only; original Inspector workload has no Study-selection substitution."
+    },
+    {
+      "bookID": 6,
+      "unitID": "toc:199",
+      "wholeUnitRelationships": 500,
+      "wholeSelectableWorks": 171,
+      "largest128WholeWorksRelationships": 457,
+      "scope": "Metadata selection applicability only; original Inspector workload has no Study-selection substitution."
+    },
+    {
+      "bookID": 1,
+      "unitID": "toc:39",
+      "wholeUnitRelationships": 2006,
+      "wholeSelectableWorks": 307,
+      "largest128WholeWorksRelationships": 1792,
+      "scope": "Metadata selection applicability only; original Inspector workload has no Study-selection substitution."
+    }
+  ],
+  "selectionLimitation": "The original complete Inspector workloads are not proof that all links are selected or rendered in Study. 128 selected works cannot cover the full Joshua or Genesis memberships; no truncation or relabelling is admitted.",
+  "nativeRuntimeExecuted": false,
+  "nativePerformanceClaim": false,
+  "frozenUI16ChangedOrRetroactivelyQualified": false,
+  "attempts": [
+    {
+      "job": "job_304141132fba",
+      "exitCode": 1,
+      "scope": "Original complete SQL verifier finished; auxiliary SQL literal extractor then rejected a nonunique global closing delimiter. Original SQL receipt retained."
+    },
+    {
+      "job": "job_d1b80b917b4f",
+      "exitCode": 0,
+      "scope": "Narrowed extraction to the single original query start/end; reused and revalidated exact completed original SQL receipt against unchanged file identity."
+    },
+    {
+      "job": "job_10320fda6480",
+      "exitCode": 1,
+      "scope": "Service Python lacked zstandard; no database read by this attempted script."
+    },
+    {
+      "job": "job_6724f2d039ad",
+      "exitCode": 0,
+      "scope": "Existing owner Python with preinstalled zstandard decoded the bounded 24 targets; no package installation."
+    }
+  ],
+  "localEvidence": [
+    {
+      "relativePath": "RESULT.json",
+      "bytes": 9603,
+      "sha256": "4edd480e9db137b4068a6f095a11ecdd086b26c09978bea542a5d0943cbbde88"
+    },
+    {
+      "relativePath": "installed-sql-memberships.json",
+      "bytes": 204260,
+      "sha256": "df459bf697c39603e3e0e7e750f217ecf15ed53ae7d5f3e27ab3b12451db170a"
+    },
+    {
+      "relativePath": "complete-pinned-workloads.json",
+      "bytes": 3305286,
+      "sha256": "1eb82b9e8fd1b8d3a16ea274181da4f1331ce7b338557b64d6cec13874471fa1"
+    },
+    {
+      "relativePath": "bounded-long-targets/RESULT.json",
+      "bytes": 56311,
+      "sha256": "217553e0c81fc8e05f2b3fb71f439bf4f8a2e072188783473b36b49e6bb454ec"
+    },
+    {
+      "relativePath": "TRANSFER-AUDIT.json",
+      "bytes": 2905,
+      "sha256": "935c0feaa35885e32c7e8950a7f2fd6ba1388df58666491513d94edefe4af19d"
+    },
+    {
+      "relativePath": "full-v40-pinned-review.tar.gz",
+      "bytes": 326193,
+      "sha256": "01deb2d513fb67fb20eee21d66997559737c01c881ac4f8a4ec8ecc19366aad6"
+    }
+  ],
+  "fullWindowsEvidenceDirectory": "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-full-v40-20261129\\data-preparation-914ac2e3",
+  "fullWindowsCapsule": {
+    "file": "full-v40-pinned-inputs-capsule.tar.gz",
+    "bytes": 2156893,
+    "sha256": "4a274c8b87af4ae3a4436027c898854c2db99e211db2a6e7cb9ee5f3eba2404b"
+  },
+  "originalDictionary": [
+    {
+      "sqlID": 32768,
+      "frameDictionaryID": 32768,
+      "relativePath": "original-dictionary-32768.bin",
+      "bytes": 2097152,
+      "sha256": "7b08b7c3534c9f9cd0e8f18414b4326aeeb64cfd574cc0f12d83b6f92bd6a396"
+    }
+  ],
+  "dictionaryLocationScope": "Exact dictionary and Git-backed input bytes remain in the Windows full capsule. Local review archive intentionally omits them and records their hashes; all other 56 transferred files verified."
+}

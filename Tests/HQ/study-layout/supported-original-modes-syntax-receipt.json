@@ -1,0 +1,72 @@
+{
+  "kind": "SUPPORTED_ORIGINAL_LONG_TEXT_REPRESENTATIONS_SYNTAX_ONLY",
+  "parentCandidate": "9bca799c746dbab6073864f4012d2212647700b8",
+  "inputs": [
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "bytes": 109682,
+      "sha256": "4b26541de33a51ee310a8e1c11c83a9acbdb2ec5373b8666a64f7fa11b66d8d0"
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift",
+      "bytes": 14167,
+      "sha256": "32e9eee750b7d0599fc47f8faf86395a6cd8ce9c9b7a5fe04a432200f072ae44"
+    },
+    {
+      "path": "Tests/HQ/study-layout/component-source-binding.json",
+      "bytes": 16321,
+      "sha256": "e45b6d33fd6f6de1481c7351ecd2fa664b2b0b37cbbaa04ea1e365cc75f330b2"
+    },
+    {
+      "path": "Tests/HQ/study-layout/receipts-order-1372/previous-component-source-binding.json",
+      "bytes": 15656,
+      "sha256": "48c8dc412e3f93829bfe4227be181c2cca488238fef5d6f6b992aa367a53a747"
+    }
+  ],
+  "compilerVersion": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "original13CasesUnchanged": true,
+  "original13SourceLinesPreserved": true,
+  "strictLaterFragmentHelperUnchanged": true,
+  "newCaseCount": 16,
+  "additionalCases": [
+    "testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+    "testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+    "testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation"
+  ],
+  "otzariaRepresentation": "actual source >1200UTF16 whole document with exact fragment0 range; later fragment not exercised",
+  "sefariaRepresentation": "each original provider same-segment source+translation in original both mode; strict nonzero fragment",
+  "embeddedObserver": "actual original RPC captures only; explicit returned identities and resource fences, no legacy substitution",
+  "productionSourceChanged": false,
+  "nativeTypecheckAfterRevision": false,
+  "nativeUIExecuted": false,
+  "embeddedOracleExecuted": false,
+  "checks": [
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "command": [
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Maktabah-iOSUITests\\StudyLayoutAcceptanceTests.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 1.110000000000582
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift",
+      "command": [
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Maktabah-iOSNativeTests\\StudyLayoutEmbeddedOracleTests.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.15600000000267755
+    }
+  ],
+  "observedAtUTC": "2026-11-29T22:56:34.164501+00:00"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_SECOND_HOSTED_CANCELLATION_CAUSE_UNRESOLVED",
+  "run_id": 46315565457,
+  "source_sha": "1023bc665e2f5810e472adb424bcf73eebce813d",
+  "run_attempt": 1,
+  "event": "push",
+  "run_conclusion": "cancelled",
+  "run_url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/46315565457",
+  "job_id": 141511547604,
+  "job_conclusion": "cancelled",
+  "runner": {
+    "runner_id": 1000027593,
+    "runner_name": "GitHub Actions 1000027593",
+    "runner_group_name": "GitHub Actions",
+    "labels": [
+      "xcode-27"
+    ]
+  },
+  "started_at": "2026-11-29T22:03:22Z",
+  "completed_at": "2026-11-29T22:46:47Z",
+  "last_observed_producer_phase": {
+    "time": "2026-11-29T22:07:00.6188690Z",
+    "phase": "ORIGINAL_FULL_FRAMEWORK_AND_EXTERNAL_CONSUMER",
+    "evidence": "Exact native donor and SDK414 source admitted; starting original full framework acceptance."
+  },
+  "cancel_observed_at": "2026-11-29T22:45:41.6321920Z",
+  "inner_last_command": "UNKNOWN: inner controller logs were not retained by the cancelled job",
+  "cleanup_observed_processes": [
+    "simctl",
+    "Python",
+    "Python"
+  ],
+  "workflow_timeout_minutes": 240,
+  "original_framework_command_timeout_seconds": 7800,
+  "workflow_cancel_in_progress": false,
+  "newer_same_workflow_run_observed": false,
+  "run_specific_release_asset_count": 0,
+  "actions_artifact_count": 0,
+  "owned_watcher": {
+    "sha256": "378905645ef38c20335d7c10949fd45debd29cb3a26a037ac4054b9f22585308",
+    "command": [
+      "gh",
+      "run",
+      "watch",
+      "46315565457",
+      "--repo",
+      "davidpovarsky/anytype-swift",
+      "--exit-status",
+      "--compact",
+      "--interval",
+      "30"
+    ],
+    "cancellation_api_calls": 0,
+    "finally_mutations": 0,
+    "sentinel_timeout_seconds": 18000,
+    "actual_terminal_seconds": 2568.13,
+    "watcher_did_not_time_out": true
+  },
+  "all_original_qualification_predicates_preserved": true,
+  "new_retry_dispatched": false,
+  "full_sdk_accepted": false,
+  "full_app_build_executed": false,
+  "testflight_uploaded": false,
+  "evidence_root": "C:\\Users\\DAVID\\Code\\anytype-unified-study-sdk-evidence-20261129\\1023bc6-run46315565457",
+  "evidence_files": {
+    "run.json": {
+      "bytes": 13092,
+      "sha256": "48a03360a6627504adb0fab6e10abef18b02305bf379e17e6a48190321bd8846"
+    },
+    "jobs.json": {
+      "bytes": 3831,
+      "sha256": "d2f2f26956910f94045d1570f74ee23486f41d514c1239318d033af5fda8ca85"
+    },
+    "full.log": {
+      "bytes": 166940,
+      "sha256": "76be3713bbfc37fbe7ad4247cb9d99887623d9d084d820430ca970bd36a5f5c0"
+    },
+    "141511547604-check.json": {
+      "bytes": 3105,
+      "sha256": "e128b3931d29b4d4c1ea7f7d10046eb52cf097b3204ef302af22f2d9d174a077"
+    },
+    "141511547604-annotations.json": {
+      "bytes": 976,
+      "sha256": "c4aa3858a5172d496f1b221642e1dc02ecba517aaeff495fa316a4caf44097e5"
+    },
+    "workflow-runs.json": {
+      "bytes": 117992,
+      "sha256": "621e96e9cb79d320646b8c6fcd82a69bd3586d9d198d04533a68c9ca66993c51"
+    },
+    "workflow.yml": {
+      "bytes": 4081,
+      "sha256": "cc84c5cbf5584f106b8cfd247c65f649ff08268813ed782dc2fc168cc9fd9992"
+    },
+    "actual-run-assets.json": {
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    "artifacts.json": {
+      "bytes": 46,
+      "sha256": "48f3f8e2db6024648ae57ea6301f1ede11b5ee11792f9391b971426f9a2f5c0d"
+    },
+    "hosted_sdk_job.py": {
+      "bytes": 25376,
+      "sha256": "a912bcbfc354ec1df5b9bc4c2c8f408d1b7e2c72326afb72b0f4375cb69aab18"
+    }
+  },
+  "limitation": "GitHub run actor and triggering_actor are not evidence of who cancelled the job. No inferred cancellation cause or manual user stop."
+}

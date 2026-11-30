@@ -43,6 +43,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
         let searchModeRaw: Int?
         let nearDistance: Int?
         let highlightTerms: [String]?
+        let studyLayout: LibraryStudyLayoutPreferences?
         let retainedBook: (any AnyObject & Sendable)?
 
         init(
@@ -63,6 +64,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             searchModeRaw: Int? = nil,
             nearDistance: Int? = nil,
             highlightTerms: [String]? = nil,
+            studyLayout: LibraryStudyLayoutPreferences? = nil,
             retainedBook: (any AnyObject & Sendable)? = nil
         ) {
             self.id = id
@@ -82,6 +84,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             self.searchModeRaw = searchModeRaw
             self.nearDistance = nearDistance
             self.highlightTerms = highlightTerms
+            self.studyLayout = studyLayout
             self.retainedBook = retainedBook
         }
 
@@ -103,6 +106,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             lhs.searchModeRaw == rhs.searchModeRaw &&
             lhs.nearDistance == rhs.nearDistance &&
             lhs.highlightTerms == rhs.highlightTerms &&
+            lhs.studyLayout == rhs.studyLayout &&
             lhs.retainedBook === rhs.retainedBook
         }
     }
@@ -818,6 +822,47 @@ final class BackendCoordinator {
             throw LibraryBackendError.capabilityUnavailable
         }
         return try await perform { try await provider.topics(for: locator) }
+    }
+
+    /// The same registered engines serve all study layouts. Batch-aware
+    /// providers retain database ranges; other providers use their real refs.
+    func studyGraph(for section: LibraryTextSection) async throws -> LibraryStudyGraph {
+        guard section.locator.backend == activeBackendID,
+              let provider = registrations[activeBackendID]?.relationships else {
+            throw LibraryBackendError.capabilityUnavailable
+        }
+        return try await perform {
+            try Task.checkCancellation()
+            if let batch = provider as? any LibraryStudyRelationshipsProviding {
+                return try await batch.studyGraph(for: section)
+            }
+            let sources = try await provider.links(for: section.locator)
+            try Task.checkCancellation()
+            return LibraryStudyGraphMapper.graph(for: section, sources: sources)
+        }
+    }
+
+    func studyText(for link: LibraryStudyLink, version: LibraryTextVersionSelection?) async throws -> [LibraryTextSegment] {
+        guard link.source.locator.backend == activeBackendID,
+              let registration = registrations[activeBackendID],
+              let text = registration.text else { throw LibraryBackendError.capabilityUnavailable }
+        return try await perform {
+            try Task.checkCancellation()
+            if let precise = registration.relationships as? any LibraryStudyTextProviding {
+                return try await precise.studyText(for: link, version: version)
+            }
+            let section: LibraryTextSection
+            if let version {
+                guard let provider = text as? any LibraryVersionedTextProviding else {
+                    throw LibraryBackendError.capabilityUnavailable
+                }
+                section = try await provider.section(at: link.source.locator, version: version)
+            } else {
+                section = try await text.section(at: link.source.locator)
+            }
+            try Task.checkCancellation()
+            return LibraryStudyGraphMapper.targetSegments(in: section, for: link)
+        }
     }
 
     func offlineProvider() -> (any OfflineLibraryProviding)? {

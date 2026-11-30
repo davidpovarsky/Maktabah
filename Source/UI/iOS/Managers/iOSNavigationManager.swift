@@ -968,6 +968,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         searchModeRaw: tabSession.searchModeRaw,
                         nearDistance: tabSession.nearDistance,
                         highlightTerms: tabSession.highlightTerms,
+                        studyLayout: tabSession.studyLayout,
                         retainedBook: resolvedBook
                     ))
                 }
@@ -1023,6 +1024,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 if let raw = staged.searchModeRaw, let mode = SearchMode(rawValue: raw) { viewModel.searchMode = mode }
                 if let near = staged.nearDistance { viewModel.nearDistance = near }
                 if let terms = staged.highlightTerms { viewModel.highlightTerms = terms }
+                viewModel.readerState.studyLayout = staged.studyLayout?.normalized(for: book.backendLocator ?? staged.locator)
 
                 if let locator = staged.locator {
                     viewModel.loadBackendContent(locator)
@@ -1137,7 +1139,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 searchText: vm.searchText.isEmpty ? nil : vm.searchText,
                 searchModeRaw: vm.searchMode?.rawValue,
                 nearDistance: vm.nearDistance,
-                highlightTerms: vm.highlightTerms
+                highlightTerms: vm.highlightTerms,
+                studyLayout: state.studyLayout
             )
         }
     }
@@ -1193,6 +1196,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             if let terms = tabSession.highlightTerms {
                 viewModel.highlightTerms = terms
             }
+            viewModel.readerState.studyLayout = tabSession.studyLayout?.normalized(for: validBook.backendLocator ?? tabSession.locator)
 
             if let locator = tabSession.locator {
                 viewModel.loadBackendContent(locator)

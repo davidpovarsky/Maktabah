@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scope": "VERIFIED_ORIGINAL_DATA_PREPARATION_ONLY_NO_NATIVE_PERFORMANCE",
+  "staging_result_sha256": "c99ad22c0ff69483cfe5ff49fd31b45d43327d2e8398fc99edb85ab56393e720",
+  "exact_raw_archive": {
+    "file": "original-staging-evidence.zip",
+    "bytes": 17806,
+    "sha256": "51a15a5494f01c5b9bcc4493f9db1e8d2e45b0b4aa2df0a663ffbc38eef7dfdf"
+  },
+  "review_capsule": {
+    "file": "full-v40-pinned-review.tar.gz",
+    "sha256": "01deb2d513fb67fb20eee21d66997559737c01c881ac4f8a4ec8ecc19366aad6",
+    "verified_transferred_files": 56,
+    "hash_mismatches": 0
+  },
+  "preserved_full_windows_capsule_sha256": "4a274c8b87af4ae3a4436027c898854c2db99e211db2a6e7cb9ee5f3eba2404b",
+  "native_installation": false,
+  "native_performance_qualified": false,
+  "existing_minitest_ui16_changed": false,
+  "note": "Exact original Windows CRLF bytes and failed staging attempt are retained in the raw archive/capsule. Original data and original Swift service SQL memberships are distinct from executing that service or rendering Study."
+}

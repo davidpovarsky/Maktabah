@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_ORIGINAL_RPC_CONTRACT_ASSESSMENT_NO_RUNTIME_CLAIM",
+  "sourceCommit": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "originalEmbeddedCommit": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+  "finding": "The original six data observations do not establish independent catalog/TOC navigation or a full second-work hydration. Preserve actual returned identities and fail if required evidence is absent.",
+  "preservedLabels": [
+    "01-resource-before",
+    "02-source",
+    "03-target",
+    "04-links",
+    "05-ramban-text",
+    "06-ramban-versions",
+    "07-first-verse-links"
+  ],
+  "minimalAdditions": [
+    {
+      "label": "08-catalog",
+      "method": "catalog.toc",
+      "parameters": {},
+      "purpose": "Actual recursive catalog work keys and displayed titles; same original source consulted by current relationships adapter."
+    },
+    {
+      "label": "09-source-toc",
+      "method": "navigation.textToc",
+      "parameters": {
+        "title": "Genesis"
+      },
+      "purpose": "Actual source TOC schema, labels and canonical chapter navigation."
+    },
+    {
+      "label": "10-second-target",
+      "method": "text.load",
+      "parameters": {
+        "ref": "Sforno on Genesis 1:11",
+        "context": true,
+        "fallbackOnDefaultVersions": true
+      },
+      "purpose": "Complete actual second-work target body for the dense Genesis 1:11 design; admit only if the same embedded relationship response proves its source anchor/work/ref."
+    }
+  ],
+  "finalFence": {
+    "label": "11-resource-after",
+    "method": "runtime.actionContract",
+    "parameters": "Fresh nonce under the unchanged stable epoch/resource fence"
+  },
+  "newObservationCounts": {
+    "originalDataPayloads": 9,
+    "resourceFences": 2,
+    "requestIDs": 11
+  },
+  "whyLinksAreInsufficient": "Facade relationships.links returns original OfflineOnline.loadRelated and adds only the engine-derived sourceWorkKey. Original loadRelated uses its cache or api.related; it does not load complete second-work text. Optional he/text link fields are not an authenticated full text.load document.",
+  "remainingRuntimeRequirements": [
+    "Actual Genesis/Rashi source order and segment refs must be present in their own embedded text.load replies.",
+    "Actual embedded links must prove >3 distinct complete dense targets and a second work on that same anchor.",
+    "Ramban long text must be the same returned segment with both original language fields; derive canonical .both from those bytes only.",
+    "Catalog and TOC identities must agree with returned refs; absent/mismatched data fails.",
+    "No legacy response or expected title/text is relabelled as embedded."
+  ],
+  "sourceBindings": [
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
+      "sha256": "8444dc2ab7fb925cc4718bb1304c632d3a59376d419d94aebf3d3cb0422d8290",
+      "relevantDefinitions": [
+        "catalog.toc",
+        "text.load",
+        "navigation.textToc",
+        "relationships.links"
+      ]
+    },
+    {
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedNavigationAdapter.swift",
+      "sha256": "bb9f06fb97100295f873f3f39cc39e89229569d5550aa2aca7440ace00375594",
+      "relevantDefinitions": [
+        "navigationStructures",
+        "decodeStructures"
+      ]
+    },
+    {
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedCatalogAdapter.swift",
+      "sha256": "11814f843587dd858dc6f94d4770c487ff694c32add20083a732315ad95ac096",
+      "relevantDefinitions": [
+        "rootNodes",
+        "parseCatalogItems"
+      ]
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/offlineOnline.js",
+      "upstreamCommit": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+      "sha256": "cd0d0ecb3578eb63fae1515547a567cf2c4c1ed075a89b901e36292caa7a794e",
+      "relevantDefinitions": [
+        "loadRelated",
+        "textToc"
+      ]
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/api.js",
+      "upstreamCommit": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+      "sha256": "b834cd3cbac609bcce11cad8d3a98185d36c1a03ff771f39cf5bba2a13356331",
+      "relevantDefinitions": [
+        "related",
+        "_toMobileFormat"
+      ]
+    }
+  ],
+  "sourceEdited": false,
+  "nativeExecutionPerformed": false,
+  "gateAuthor": "/root/study_runtime_acceptance_plan",
+  "observerEditOwner": "/root",
+  "nativeExecutionOwner": "/root/release_runner"
+}

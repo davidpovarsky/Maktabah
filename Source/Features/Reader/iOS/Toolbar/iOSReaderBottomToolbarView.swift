@@ -83,6 +83,8 @@ struct iOSReaderBottomToolbarView: View {
             .accessibilityLabel(String(localized: "Text Options"))
             .help(String(localized: "Text Options"))
 
+            LibraryStudyLayoutMenu(viewModel: viewModel)
+
             Button(action: {
                 if let onShowTableOfContents {
                     onShowTableOfContents()

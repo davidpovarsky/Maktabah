@@ -137,6 +137,14 @@ Important unresolved questions or uncertainties.
 
 ## Planned / Todo
 
+- [ ] Complete native and physical acceptance for the unified study layouts
+  (`codex/unified-study-layouts-20261129`). Portable graph/SQL/decoder, session,
+  measured-column/UTF-16/RTL/pull geometry controls are recorded separately from
+  actual app execution. Native Otzaria uses book/line IDs without a backend
+  surrogate: derive its canonical identity at the study boundary. Preserve that
+  original route in the same three-provider acceptance matrix. Implementation
+  and ownership: `docs/architecture/UNIFIED_STUDY_LAYOUTS_20261129.md`.
+
 - [ ] Tighten the existing sidebar viewport UI test's swipe section: require the
   expected physical direction per RTL/LTR instead of retrying the opposite
   swipe. The old retry can conceal reversed paging. Direction-specific prepared

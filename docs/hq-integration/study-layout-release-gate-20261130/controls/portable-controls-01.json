@@ -1,0 +1,44 @@
+{
+  "base": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "elapsed_seconds": 40.289,
+  "exit_code": 0,
+  "log": {
+    "bytes": 4432,
+    "path": "portable-controls-01.log",
+    "sha256": "3855c9e0b95f049f6e9aea79714d08e8b72bcc857303afebd5139b27f74c8d16"
+  },
+  "native_cases_executed": 0,
+  "release_or_testflight_acceptance": false,
+  "result": {
+    "controls_executed": 35,
+    "errors": 0,
+    "failures": 0,
+    "native_cases_executed": 0,
+    "release_or_testflight_acceptance": false,
+    "scope": "TEST_ONLY_SYNTHETIC_CONTROL_DATA_NOT_NATIVE_EVIDENCE",
+    "status": "PASS"
+  },
+  "scope": "TEST_ONLY_SYNTHETIC_CONTROL_DATA_NOT_NATIVE_EVIDENCE",
+  "source_files": [
+    {
+      "bytes": 40296,
+      "path": "Scripts/CI/study_layout_gate.py",
+      "sha256": "15bfbefb5c720a8400317d1c681b6c8ccbf329d3fb3d4b01041fb2e804465457"
+    },
+    {
+      "bytes": 27508,
+      "path": "Scripts/CI/study-layout-native.py",
+      "sha256": "ddc2d681970ba66b5fac7fdcedc45fddb3ad9613cf4d27966d4da9f911f99ede"
+    },
+    {
+      "bytes": 7557,
+      "path": "Scripts/CI/verify-study-layout-release-gate.py",
+      "sha256": "7c5b992625d53728fd1529f581be3514e85994d006d442ed7152710f2fbfaba3"
+    },
+    {
+      "bytes": 29983,
+      "path": "Tests/HQ/study-layout/StudyReleaseGateChecks.py",
+      "sha256": "0487a0aca3dc83ba1f1cc4ce5c7f9061b7a142b395f57b05d90667a4e4951688"
+    }
+  ]
+}

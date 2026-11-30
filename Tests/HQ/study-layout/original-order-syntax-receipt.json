@@ -1,0 +1,66 @@
+{
+  "kind": "SWIFT_SYNTAX_ONLY_ORIGINAL_PROVIDER_ORDER",
+  "parentCandidate": "87f26c56438aa9b3f3dede58e16e7ed081d382d1",
+  "compilerVersion": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "inputs": [
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "bytes": 7367,
+      "sha256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "bytes": 10678,
+      "sha256": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d"
+    },
+    {
+      "path": "Tests/HQ/study-layout/StudyDataAcceptance.swift",
+      "bytes": 13968,
+      "sha256": "d45958bf2a8aebd68623a3f4bb79dd7792364e07194c14442129fdbc231333e7"
+    }
+  ],
+  "checks": [
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "command": [
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyModels.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.46900000001187436
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "command": [
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyLayoutController.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.46899999999732245
+    },
+    {
+      "path": "Tests/HQ/study-layout/StudyDataAcceptance.swift",
+      "command": [
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Tests\\HQ\\study-layout\\StudyDataAcceptance.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.3119999999908032
+    }
+  ],
+  "observedAtUTC": "2026-11-29T22:22:31.491692+00:00",
+  "nativeExecution": false,
+  "componentSuiteExecutedHere": false
+}

@@ -1,0 +1,44 @@
+{
+  "additionalGenuineSameBookRelationships": [
+    [
+      9060977,
+      0,
+      28,
+      6188901
+    ],
+    [
+      9064002,
+      0,
+      28,
+      6190464
+    ],
+    [
+      9071339,
+      0,
+      28,
+      6188356
+    ]
+  ],
+  "completeOriginalServiceAggregate": {
+    "distinctRelationships": 80,
+    "path": "otzaria-original-largest-readable-unit-capacity.json",
+    "sha256": "d615184e5bf04a7bd91c38d67b2b4ac6b87ba38e8d5dd6d2fb44cbd51b0af449"
+  },
+  "identityColumns": [
+    "linkId",
+    "matchedSide",
+    "linkedBookId",
+    "linkedLineId"
+  ],
+  "kind": "EXPLICIT_ORIGINAL_COUNT_SCOPE_RECONCILIATION",
+  "nativeExecution": false,
+  "performanceQualification": false,
+  "previousCrossWorkWitness": {
+    "distinctRelationships": 77,
+    "path": "otzaria-psalms-119-original-relationship-counts.json",
+    "sameBookRelationshipsExcludedByItsSQL": true,
+    "sha256": "5fbb72974cad01e2b06b51ee1867d589ec59a2e48cfac6086708bf01ef663d8a"
+  },
+  "priorEvidencePreservedUnchanged": true,
+  "selectedNativeCaseTextLocatorsOrNavigationChanged": false
+}

@@ -34,6 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # Match frozen Git patch serialization; tracked repository attributes stay active.
+  GIT_ATTR_NOSYSTEM: '1'
   ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
   ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
   TESTFLIGHT_EVIDENCE_TRANSPORT: private-release-assets
@@ -115,6 +117,17 @@ jobs:
           python3 Scripts/CI/verify-runtime27-release-gate.py \
             --run "$ACCEPTANCE_RUN" --expected-sha "$(git rev-parse HEAD)" \
             --out "$BUILD_DIR/logs/runtime27-release-gate.json"
+
+      - name: Require same-run Study16 and original embedded observer before signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACCEPTANCE_RUN: ${{ inputs.ui_acceptance_run }}
+        run: |
+          set -euo pipefail
+          python3 Scripts/CI/verify-study-layout-release-gate.py \
+            --run "$ACCEPTANCE_RUN" --expected-sha "$(git rev-parse HEAD)" \
+            --original-gate "$BUILD_DIR/logs/runtime27-release-gate.json" \
+            --out "$BUILD_DIR/logs/study-layout-release-gate.json"
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main

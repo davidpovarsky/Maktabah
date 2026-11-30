@@ -84,6 +84,10 @@ enum OtzariaMiniAppsPersistence {
                 created.lastModified = Int64(Date().timeIntervalSince1970)
                 created.id = try repository.insertAnnotationRow(created, into: db)
                 guard let id = created.id, id > 0 else { throw OtzariaMiniAppsError.missingDocument }
+                if LibraryStudyAnnotationScope(recordID: document.annotationUUID) != nil {
+                    _ = try AnnotationExchangeIdentity.registerLegacy(database: db, annotationID: id,
+                        originalRecordID: document.annotationUUID)
+                }
                 // The original tag normalizer is reused on the captured handle.
                 created.tags = repository.sanitizeTagNames(created.tags)
                 for tag in created.tags {

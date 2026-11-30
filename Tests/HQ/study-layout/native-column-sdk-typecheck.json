@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_APPLE_SDK_COLUMN_LAYOUT_TYPECHECK_PASS",
+  "source_sha": "d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688",
+  "source_files": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift": "c6e4f43d2da0f1c6ab077c654baeb251c5ad675cb9faee02664cdb8a8a918243",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+  },
+  "extracted_component": "LibraryStudyColumns original exact prefix before LibraryStudyPaneDivider; closing conditional only",
+  "prefix_chars": 2557,
+  "extracted_sha256": "ec6898b86eb71925ce2f9f66ac942891652383dd7e965e14d5b1d85861a052aa",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-typecheck",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/unified-study-native-inputs/LibraryStudyColumns-actual-prefix.swift"
+  ],
+  "returncode": 0,
+  "duration_seconds": 1.4995701313018799,
+  "app_build_executed": false,
+  "runtime_executed": false,
+  "xcode": "Xcode 27.0\nBuild version 27A266a"
+}

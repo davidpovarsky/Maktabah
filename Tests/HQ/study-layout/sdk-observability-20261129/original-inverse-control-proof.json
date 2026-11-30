@@ -1,0 +1,230 @@
+{
+  "status": "ORIGINAL_INVERSE_CONTROLS_PASS_UNCHANGED",
+  "source_base": "1023bc665e2f5810e472adb424bcf73eebce813d",
+  "adapter_file_count": 19,
+  "inverse_edit_count": 72,
+  "original_controllers_unchanged": {
+    "hosted_sdk_job.py": "a912bcbfc354ec1df5b9bc4c2c8f408d1b7e2c72326afb72b0f4375cb69aab18",
+    "hosted_release_job.py": "ebd216b337472c44f89a15e196b379fba1d2b53ec33b76f6f93e16c988d863b1",
+    "run_hosted_framework_acceptance.py": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
+    "HostedSDK/CONTROL_ADAPTATION.json": "e5bf1456885e17f03654dc6843ce5d3a0b88b8f30ef1156d8bfc21841277a9da"
+  },
+  "canonical_git_eol_materialization": [
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/REUSED_ORIGINAL_CONTROLS.json",
+      "before_sha256": "b6d96c2abb828caf1effbc8f9c0c850b0a8cb27348c3d5ee3a66ce339bf1b001",
+      "canonical_sha256": "8e28ff23f42c5cb051969cada48b8c956b740135e3bdbc464a0c54ba9399b8c9"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/collect_release_graphs.py",
+      "before_sha256": "ecfbfb53a3929b5b8fcc773c62aee1860cb583feea67cf9c7f4b34ab1264dea7",
+      "canonical_sha256": "1e907c266f68fa6c03b857b356df34f1acd6a9e08f38682df7d2a2898836ca8f"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_clang.py",
+      "before_sha256": "eaf3ce4247c4eb412599c09736936eb4051e8f8171db87037ee25cb54ef9ed8c",
+      "canonical_sha256": "6a485676150bc9300a071d6da5e524fe36a394753fcb1ff33c267ddd1ee6656b"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_consumer_project.py",
+      "before_sha256": "bd7c394615edb14f2d60bc090d7e1bb88f364fce380b9f218fb49e060193ec2d",
+      "canonical_sha256": "43d3fdb8e93c6cbd3e4daf92ce914133555a72e3a4d88905a10dc68210f0906d"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_contract.py",
+      "before_sha256": "367f27b371e52a67b5b7f6023e1c8d3aecd02554209d6ad228ff47a5ce8b9d8d",
+      "canonical_sha256": "0c951e1725525d347dd7398b7e8f9714c95d16000c762c14bb5f1a030314b884"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_ownership.py",
+      "before_sha256": "3c684225672fbbd2425446e2d4d96f6a9813b1baa18b143cc847e2bfa35253a8",
+      "canonical_sha256": "a843afe2e0715fd3d6be1fbf3c412be9bd8a7b4fd1847aab5e6ba2f562efa996"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_process.py",
+      "before_sha256": "bfcbe34dd57bd16c6a29e49afd05b1d5c48035333e016f54404d70bef2be0993",
+      "canonical_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_signing.py",
+      "before_sha256": "e26060c7cc5aac5366aebd36c2fc48a2b87a0e053c239f7d688ab7c716bbf750",
+      "canonical_sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_surface.py",
+      "before_sha256": "e15b3fca10df562a1854c400a954621b7be139dcb7bd350b7870f6b5332705af",
+      "canonical_sha256": "5ab6234bb51e0e462d5ecebcf20f4a20df0e6ee16798ad73259fc66e17abd6d9"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/release_symbols.py",
+      "before_sha256": "e1bc13846bacbb24115194651ae9347d53b637150877af3c9a28448ec71e2cd2",
+      "canonical_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2"
+    },
+    {
+      "path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
+      "before_sha256": "b23901fd9050c43cb4315e466cca92de083aa964cdfe59fa1b47f80d37c73a6d",
+      "canonical_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/REUSED_ORIGINAL_CONTROLS.json",
+      "before_sha256": "73bc41c176ffff08865dd2c443769900b475055642b5fa85d0adceeed22924a4",
+      "canonical_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/collect_release_graphs.py",
+      "before_sha256": "08249fbc6e9728776cb2d0b5ade9fb4896b2d946ae77975c5a90cdafe0b5e0e7",
+      "canonical_sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_clang.py",
+      "before_sha256": "270e78f0c77d4a66582895bac755b2e165af8920d72dbc12958258d50f0bb814",
+      "canonical_sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_consumer_project.py",
+      "before_sha256": "2acdc5c0b3b3abbfb93586998786aadb9170c24744a6c41ee059c1d65466524e",
+      "canonical_sha256": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_contract.py",
+      "before_sha256": "51ce6a3da0f03873f7a983e8eadf0a3e062876ea30f6ded26e90488bec8d8a1e",
+      "canonical_sha256": "5433584caef568f4d4206cb572fa64aa44923e646fc28eaa708a45c87978e1cc"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_ownership.py",
+      "before_sha256": "fa7896a951f797dd2db99eb864b3e8290e54191d90a6ea6e8a2749a43978a541",
+      "canonical_sha256": "4f6026b3dd621ca5983ae43e1f2ef1b4901d8f2d9aa9bf572666beca0a0620d5"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_process.py",
+      "before_sha256": "bfcbe34dd57bd16c6a29e49afd05b1d5c48035333e016f54404d70bef2be0993",
+      "canonical_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_signing.py",
+      "before_sha256": "e26060c7cc5aac5366aebd36c2fc48a2b87a0e053c239f7d688ab7c716bbf750",
+      "canonical_sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_surface.py",
+      "before_sha256": "8a546c900a9ad6e3b4581f7a16224f3b37c0cee4a6da7bab82b16f8fc30d2484",
+      "canonical_sha256": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_symbols.py",
+      "before_sha256": "e1bc13846bacbb24115194651ae9347d53b637150877af3c9a28448ec71e2cd2",
+      "canonical_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py",
+      "before_sha256": "6c87ca747d715f5a31b27aaae75bca926df8e6ecf91aaa10919c7b010d25f70a",
+      "canonical_sha256": "d3603c153106fe6a0888f9dd3898a50496cc5daf52856346cd73dcd1c46bc15d"
+    },
+    {
+      "path": "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py",
+      "before_sha256": "8966dd986a20135edd4a8033cb36d458b4580491fd3b89a22b3d61f02dac6e2d",
+      "canonical_sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1"
+    },
+    {
+      "path": "Tools/OriginalEditor/clang_product_closure.py",
+      "before_sha256": "5c56eacbf0980ef0b914349d517c9f8e27e1e3fa0faef6a8da023b4c447e9dcf",
+      "canonical_sha256": "059da9673a29e77b8ce281952409dc0e067b1d461401381f2309cab3957641b1"
+    },
+    {
+      "path": "Tools/OriginalEditor/collect_compiler_symbolgraphs.py",
+      "before_sha256": "75a4eb1e449af109300d5a9ed68c60b2d3e9b86142212f5378339da6a55b4ffe",
+      "canonical_sha256": "d66203067d958de3bb27842cc091cb390a0bf50a04a768c640627de860717398"
+    },
+    {
+      "path": "Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py",
+      "before_sha256": "71bf2f4eecd839bc2e248d8886aa3af0f760e4895f5a71a3fca6a00929ac774a",
+      "canonical_sha256": "a52a93e2367ad01c39aa47466578f62711184772962d6b526c9a61323c6d6132"
+    },
+    {
+      "path": "Tools/OriginalEditor/framework_consumer_retention.py",
+      "before_sha256": "98d40bb89d359975ce1d98aa074e941b6a9aa314a04f32f0b68b1b51a0af0c42",
+      "canonical_sha256": "f2da91deab5cec05ff298476fb778150f4b132beb077219dddfb0955b104a937"
+    },
+    {
+      "path": "Tools/OriginalEditor/framework_profile.py",
+      "before_sha256": "052920648e90ffe8e727d8568ea2ceaeb3af58b10aa980739a0d0752058f43e9",
+      "canonical_sha256": "6e95cefb4f88e4e2ca7df1dd0201cad46b7e83069b5966aa535145761e128aff"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_clang_product_closure.py",
+      "before_sha256": "195328bed48970aee874f620f7e7ba5df9959541848bddd24dd2b1a343855264",
+      "canonical_sha256": "7721c199299885f4fa82a7afe84e00d11c521308eac57b8a7abf8e10f207e75d"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_framework_consumer_retention.py",
+      "before_sha256": "cd475f0494c00038c69e975a87696c8f89562e7b8e0c22a84b19ef1d732c3cf4",
+      "canonical_sha256": "939e6786d5aa24c5de1eca4e1ebf9b76ceee9892c328276bf3d1cbfe23cbcd47"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_framework_profile.py",
+      "before_sha256": "c3be22c856dd1badd86cc0ae52d0a9d0096eb0099f1080af8adaff11e4d57081",
+      "canonical_sha256": "efd13658da77b049c55fc990c97150f8239629fa5f4480d09cb6544ce4e7cdf2"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_package_simulator_signing.py",
+      "before_sha256": "ea38c9ff95fb1252b13e639df5ef35505f2cb640f512422cafd6f1cfa5dbd076",
+      "canonical_sha256": "f423365a3e4f3b08d4eb8126d5a70956ee0b5de0b52737c4b891feed1b6c9d50"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_prepare_reviewed_macro.py",
+      "before_sha256": "d06f40e917d8f058cb93cb41b5a73a3acd387beedc96364bd6f9e10b819304ae",
+      "canonical_sha256": "44643fb2a6b3a5fff56123ea0b5e6afc5bb522721c51f8643c24e63f75308493"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_release_job.py",
+      "before_sha256": "e42e22762c2f26ee11c8e377107a1a681a0ccfc47d71c837e406787bf56e1768",
+      "canonical_sha256": "ebd216b337472c44f89a15e196b379fba1d2b53ec33b76f6f93e16c988d863b1"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_sdk_job.py",
+      "before_sha256": "83b140f8f8c1ce153088b38e311fd497f4ff725c257c24e96d5bd15d0337a67e",
+      "canonical_sha256": "a912bcbfc354ec1df5b9bc4c2c8f408d1b7e2c72326afb72b0f4375cb69aab18"
+    },
+    {
+      "path": "Tools/OriginalEditor/observed_package_simulator_signing.py",
+      "before_sha256": "02f6a1dea793709d258f6d1ab3bd4b8b3a9738a84c4c4ea45320629541479ac7",
+      "canonical_sha256": "c0f1e505a0a95c5122706866a4921c3fac6fb8fcf861805fa15810228501e581"
+    },
+    {
+      "path": "Tools/OriginalEditor/prepare_reviewed_macro.py",
+      "before_sha256": "3d0849b4da49a1221632b2c2a1b816bb4565fa66138acde2cec9d80a44833fc4",
+      "canonical_sha256": "e756f385eb130f5de6a679f90f20f4f7644791fb242d0a90be6e1c6c242b5760"
+    },
+    {
+      "path": "Tools/OriginalEditor/run_framework_acceptance.py",
+      "before_sha256": "a33cba46144ad3def5639f3967f2104e99ba62fdd6fc3900db630073a0452bba",
+      "canonical_sha256": "51944452de1d5fa6ca6d6fc9a9f89097ab7c15445763d2b2d7251a198d21b8b4"
+    }
+  ],
+  "changed_paths": [
+    "Tools/OriginalEditor/hosted_sdk_observer.py",
+    "Tools/OriginalEditor/HostedSDK/test_sdk_observer.py",
+    ".github/workflows/otzaria-current-original-sdk.yml"
+  ],
+  "native_qualification_granted": false,
+  "original_working_eol_restored_exactly": true,
+  "actual_git_status": [
+    " M .github/workflows/otzaria-current-original-sdk.yml",
+    "?? Tools/OriginalEditor/HostedSDK/test_sdk_observer.py",
+    "?? Tools/OriginalEditor/hosted_sdk_observer.py"
+  ],
+  "patch_files": {
+    "Tools/OriginalEditor/hosted_sdk_observer.py": {
+      "bytes": 13500,
+      "sha256": "ea0050789565748f975de1298d801a3ac144deb86477691718f11142724a28f8"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_sdk_observer.py": {
+      "bytes": 11604,
+      "sha256": "f13925c9cdb07cd3667bdb1e82527d3f7fd95839fde127653b4861ed3ca6c374"
+    },
+    ".github/workflows/otzaria-current-original-sdk.yml": {
+      "bytes": 5588,
+      "sha256": "8098bff955e7f56cdf49cef83d8aa60fe9748d72a4fdf835e0759df0d78a0347"
+    }
+  }
+}

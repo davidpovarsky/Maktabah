@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "module_sha256": "ea0050789565748f975de1298d801a3ac144deb86477691718f11142724a28f8",
+  "controls_sha256": "f13925c9cdb07cd3667bdb1e82527d3f7fd95839fde127653b4861ed3ca6c374",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "scope": "OBSERVER_PROCESS_SIGNAL_DISCLOSURE_CONTROLS_ONLY",
+  "native_sdk_qualification_granted": false
+}

@@ -1,0 +1,110 @@
+{
+  "source": "1372dd51dcd86e87ca2cbbae2b49ede0f26e520d",
+  "sourceFiles": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d",
+    "Tests/HQ/study-layout/StudyDataAcceptance.swift": "d45958bf2a8aebd68623a3f4bb79dd7792364e07194c14442129fdbc231333e7"
+  },
+  "startedUTC": "20261129T222418Z",
+  "scope": "FOUR_EXISTING_SUITES_WITH_ACTUALLY_CHANGED_COMPILED_INPUT",
+  "nativeUIExecuted": false,
+  "physicalDeviceExecuted": false,
+  "suites": [
+    {
+      "suite": "data",
+      "elapsedSeconds": 24.782,
+      "harnessExit": 0,
+      "status": "PASS",
+      "artifacts": {
+        "data-RESULT.json": {
+          "bytes": 2125,
+          "sha256": "6f9f98ca5a3b5ed2ac91f6b18b15f5a4d3e0ecb55e79bec85157f76777dab421",
+          "uncompressedSHA256": "6f9f98ca5a3b5ed2ac91f6b18b15f5a4d3e0ecb55e79bec85157f76777dab421"
+        },
+        "data-compile.log.gz": {
+          "bytes": 142,
+          "sha256": "4d36526305cbc9f234a74c96586d074f0a8a13b435536d866774e8f939292188",
+          "uncompressedSHA256": "e2830c9df38a4927e6a0b95a8df8eab55df817dfa180eeeccbe28b4481768649"
+        },
+        "data-run.log.gz": {
+          "bytes": 235,
+          "sha256": "077ceeedd09924147255ddd1eda88e7bc8618e5aae2c408e8698822cb32d831b",
+          "uncompressedSHA256": "6548e3dd1f7fb6f9ff69a26b935bceb747a23e6b2217cb8f3c51a2e83ea862fd"
+        }
+      }
+    },
+    {
+      "suite": "sql",
+      "elapsedSeconds": 38.579,
+      "harnessExit": 0,
+      "status": "PASS",
+      "artifacts": {
+        "sql-RESULT.json": {
+          "bytes": 5911,
+          "sha256": "a0cd7e5f3b7d88e4e2a67f10a52ccae07fc5d61115d4b9e9205e23165d93570d",
+          "uncompressedSHA256": "a0cd7e5f3b7d88e4e2a67f10a52ccae07fc5d61115d4b9e9205e23165d93570d"
+        },
+        "sql-compile.log.gz": {
+          "bytes": 141,
+          "sha256": "bd3920f7975b0677548e8c2e6a6cb217b6cea0255f166d147284081e420a6616",
+          "uncompressedSHA256": "b1a1d565a1e59795ca7b66c155d958ecc7bc79051f4d96a5c7ad9418b37c42e0"
+        },
+        "sql-run.log.gz": {
+          "bytes": 173,
+          "sha256": "aedfad48a14e298cd60c14ec295fcb631d20a8620ca017b6bc61739c2b3ffc71",
+          "uncompressedSHA256": "054dd3007fc1e7957a12c98cb7052ddfa95cc7fa599594152146da069917cadc"
+        }
+      }
+    },
+    {
+      "suite": "embedded",
+      "elapsedSeconds": 16.719,
+      "harnessExit": 0,
+      "status": "PASS",
+      "artifacts": {
+        "embedded-RESULT.json": {
+          "bytes": 2461,
+          "sha256": "81eef34a8a0a19270798335fa791244afbb586a4a79aff4848429a7bbbcdb830",
+          "uncompressedSHA256": "81eef34a8a0a19270798335fa791244afbb586a4a79aff4848429a7bbbcdb830"
+        },
+        "embedded-compile.log.gz": {
+          "bytes": 143,
+          "sha256": "0e55fb9240a901444badd5f700ebcf5ccc70ce6e6138cbe62fdb678aa3e9cf3d",
+          "uncompressedSHA256": "7f8e4aaeb12a68577f77f5114d7cb8922f8b3dbd323442b16febd60c6ff35961"
+        },
+        "embedded-run.log.gz": {
+          "bytes": 133,
+          "sha256": "e3c541ebf2956e96436febc2d8a2f496ce16e3644314c1e515e4b279206e4cfe",
+          "uncompressedSHA256": "6c74a6f57d1b7f85812b5fd4b41c4909dc44138f2294cfea22081a515fe457f8"
+        }
+      }
+    },
+    {
+      "suite": "actions",
+      "elapsedSeconds": 22.797,
+      "harnessExit": 0,
+      "status": "PASS",
+      "artifacts": {
+        "actions-RESULT.json": {
+          "bytes": 3880,
+          "sha256": "65fec20f98fd140eb4a876ad7a18ead788daff8ba21d09995c1683503b6efe98",
+          "uncompressedSHA256": "65fec20f98fd140eb4a876ad7a18ead788daff8ba21d09995c1683503b6efe98"
+        },
+        "actions-compile.log.gz": {
+          "bytes": 144,
+          "sha256": "a26ebe8646c6f65177d610df12a24f99f21c28cc16741045413db3773ad29cf3",
+          "uncompressedSHA256": "0ddd19ea5a1dd96fa5f02b13bbb966377e31f5726e35c997da942e1882e4b4a5"
+        },
+        "actions-run.log.gz": {
+          "bytes": 215,
+          "sha256": "662eb65d51b1145941e1899fde92768fa57bc269b2fce195b7c0aa9a1f9558a3",
+          "uncompressedSHA256": "189aea12d5b6300cade7330fea4703bd5269555a64d8c515cf2a0c7546b7a977"
+        }
+      }
+    }
+  ],
+  "status": "PASS",
+  "elapsedSeconds": 103.219,
+  "finishedUTC": "2026-11-29T22:26:02.208125+00:00",
+  "trackedSourceClean": true
+}

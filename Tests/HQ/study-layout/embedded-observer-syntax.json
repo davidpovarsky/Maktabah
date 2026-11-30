@@ -1,0 +1,22 @@
+{
+  "base_sha": "16e978d59d07f969cdd76482cac31e276fda2863",
+  "files": [
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd",
+      "bytes": 10964
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+      "sha256": "2dd908b2bfcac29cfda7d9f606c51f21f84f6cf9cf9c760eef19e1781c62cb85",
+      "bytes": 8363
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift",
+      "sha256": "d567dabc55011e54e8e519d0b71c0f81c9db0c9a473efddf851d49c39a44281f",
+      "bytes": 8867
+    }
+  ],
+  "syntax_exit": 0,
+  "scope": "Original embedded engine observation test authored; native execution NOT_RUN"
+}

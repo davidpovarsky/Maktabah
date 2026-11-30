@@ -1517,6 +1517,32 @@
 		1F444E164631BBB428E025D9 /* MaktabahNativeLibraryListPublication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474B2D0FD4C1870022588665 /* MaktabahNativeLibraryListPublication.swift */; };
 		0B6F881D70AB4DEAB101FF4B /* MaktabahNativeLibrarySelectionBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01965B5DC3B7CB2B97A920AD /* MaktabahNativeLibrarySelectionBinding.swift */; };
 		0D041FFF8B1D2504C236AE6D /* MaktabahNativeLibraryQueryBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D70FFEEE708FE82C7DF3D5 /* MaktabahNativeLibraryQueryBinding.swift */; };
+		3A217372D5344271DA2462F5 /* LibraryStudyColumnPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD32837C33440C4D99CAE2F6 /* LibraryStudyColumnPlan.swift */; };
+		A8A44DCC42E65B58C1E7B62A /* LibraryStudyColumns.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BCDDEB378A7D67D9E8F0AD3 /* LibraryStudyColumns.swift */; };
+		1B2252107EEF68665760FBAC /* LibraryStudyCommentaryPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06E7BC8EC8C974476B114FE0 /* LibraryStudyCommentaryPane.swift */; };
+		AEBA488AA22DC3F33E5CBABB /* LibraryStudyLayoutController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3B1B9DA497695AA584E1EC /* LibraryStudyLayoutController.swift */; };
+		1E6DB250072A603002005846 /* LibraryStudyLayoutControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84857E270B71CA22531E0C48 /* LibraryStudyLayoutControls.swift */; };
+		521AC02510197DF2FC6ADFE0 /* LibraryStudyLayoutPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */; };
+		B46E3BE8332F42A65FACBC84 /* LibraryStudyLayoutPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */; };
+		A1333241FB1019C577DF9959 /* LibraryStudyLayoutPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */; };
+		EA937F3F2BFDB3B195198B49 /* LibraryStudyLinkedTexts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449F3916DECF78E6E1A27555 /* LibraryStudyLinkedTexts.swift */; };
+		4016A917752DF3941DB1FBD4 /* LibraryStudyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70A99E1279859EF907EE229C /* LibraryStudyModels.swift */; };
+		0796EC5FB7DB1F473454B903 /* LibraryStudyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70A99E1279859EF907EE229C /* LibraryStudyModels.swift */; };
+		5870BD37DB874F5A6E4B1D0B /* LibraryStudyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70A99E1279859EF907EE229C /* LibraryStudyModels.swift */; };
+		980CC47E79283AEF118D8BCB /* LibraryStudyReaderHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F84DA7CB1A2059CE01E158 /* LibraryStudyReaderHost.swift */; };
+		1F4C930F7754DFCC64C1A809 /* LibraryStudyRepository+Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2C06024D18C5EA30C574CF /* LibraryStudyRepository+Backend.swift */; };
+		3B6DCBD9256E45FEDF5EF7A7 /* LibraryStudyRepository+Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2C06024D18C5EA30C574CF /* LibraryStudyRepository+Backend.swift */; };
+		CD1987022D181AA29A18189C /* LibraryStudyRepository+Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2C06024D18C5EA30C574CF /* LibraryStudyRepository+Backend.swift */; };
+		BAA21C9A2F82DA26DFD61EB4 /* LibraryStudyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F734A0CF6D3D7C5E267DC1C /* LibraryStudyRepository.swift */; };
+		BC07377FD94194D7BDDF1395 /* LibraryStudyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F734A0CF6D3D7C5E267DC1C /* LibraryStudyRepository.swift */; };
+		3FBF7C853ED5B487C5029870 /* LibraryStudyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F734A0CF6D3D7C5E267DC1C /* LibraryStudyRepository.swift */; };
+		B5AD24B2EB3EB38DCD8F303E /* LibraryStudySourcePane.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01113259BA984CD7AFEFB08 /* LibraryStudySourcePane.swift */; };
+		7F75E6CC743D8C0F5649B473 /* LibraryStudyTextBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0589C22B98EB33E8BE5FD957 /* LibraryStudyTextBlock.swift */; };
+		703D29381F15B4BFF5A04051 /* LibraryStudyAnnotatedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D7C9BFA900120139FAD5E8 /* LibraryStudyAnnotatedText.swift */; };
+		2678990995F203102BA125FE /* LibraryStudyAnnotationActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDD4B4BE1B8BFF6160CB910 /* LibraryStudyAnnotationActions.swift */; };
+		060ED93EE3005565B9A6231C /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
+		A9DC01113D997D09D34BE012 /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
+		C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -2403,6 +2429,22 @@
 		474B2D0FD4C1870022588665 /* MaktabahNativeLibraryListPublication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeLibraryListPublication.swift"; sourceTree = "<group>"; };
 		01965B5DC3B7CB2B97A920AD /* MaktabahNativeLibrarySelectionBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeLibrarySelectionBinding.swift"; sourceTree = "<group>"; };
 		D2D70FFEEE708FE82C7DF3D5 /* MaktabahNativeLibraryQueryBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift; sourceTree = "<group>"; };
+		AD32837C33440C4D99CAE2F6 /* LibraryStudyColumnPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift"; sourceTree = SOURCE_ROOT; };
+		4BCDDEB378A7D67D9E8F0AD3 /* LibraryStudyColumns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift"; sourceTree = SOURCE_ROOT; };
+		06E7BC8EC8C974476B114FE0 /* LibraryStudyCommentaryPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift"; sourceTree = SOURCE_ROOT; };
+		0C3B1B9DA497695AA584E1EC /* LibraryStudyLayoutController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"; sourceTree = SOURCE_ROOT; };
+		84857E270B71CA22531E0C48 /* LibraryStudyLayoutControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift"; sourceTree = SOURCE_ROOT; };
+		2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift"; sourceTree = SOURCE_ROOT; };
+		449F3916DECF78E6E1A27555 /* LibraryStudyLinkedTexts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift"; sourceTree = SOURCE_ROOT; };
+		70A99E1279859EF907EE229C /* LibraryStudyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift"; sourceTree = SOURCE_ROOT; };
+		A9F84DA7CB1A2059CE01E158 /* LibraryStudyReaderHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift"; sourceTree = SOURCE_ROOT; };
+		9B2C06024D18C5EA30C574CF /* LibraryStudyRepository+Backend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift"; sourceTree = SOURCE_ROOT; };
+		1F734A0CF6D3D7C5E267DC1C /* LibraryStudyRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift"; sourceTree = SOURCE_ROOT; };
+		C01113259BA984CD7AFEFB08 /* LibraryStudySourcePane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift"; sourceTree = SOURCE_ROOT; };
+		0589C22B98EB33E8BE5FD957 /* LibraryStudyTextBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift"; sourceTree = SOURCE_ROOT; };
+		74D7C9BFA900120139FAD5E8 /* LibraryStudyAnnotatedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift"; sourceTree = SOURCE_ROOT; };
+		1EDD4B4BE1B8BFF6160CB910 /* LibraryStudyAnnotationActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift"; sourceTree = SOURCE_ROOT; };
+		0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -2634,6 +2676,22 @@
 		CEEE00000000000000000001 /* LibraryBackend */ = {
 			isa = PBXGroup;
 			children = (
+				0387FE587B20970BDEE5E917 /* LibraryStudyTextContext.swift */,
+				1EDD4B4BE1B8BFF6160CB910 /* LibraryStudyAnnotationActions.swift */,
+				74D7C9BFA900120139FAD5E8 /* LibraryStudyAnnotatedText.swift */,
+				0589C22B98EB33E8BE5FD957 /* LibraryStudyTextBlock.swift */,
+				C01113259BA984CD7AFEFB08 /* LibraryStudySourcePane.swift */,
+				1F734A0CF6D3D7C5E267DC1C /* LibraryStudyRepository.swift */,
+				9B2C06024D18C5EA30C574CF /* LibraryStudyRepository+Backend.swift */,
+				A9F84DA7CB1A2059CE01E158 /* LibraryStudyReaderHost.swift */,
+				70A99E1279859EF907EE229C /* LibraryStudyModels.swift */,
+				449F3916DECF78E6E1A27555 /* LibraryStudyLinkedTexts.swift */,
+				2479E63AF4E15F99F0AB7738 /* LibraryStudyLayoutPreferences.swift */,
+				84857E270B71CA22531E0C48 /* LibraryStudyLayoutControls.swift */,
+				0C3B1B9DA497695AA584E1EC /* LibraryStudyLayoutController.swift */,
+				06E7BC8EC8C974476B114FE0 /* LibraryStudyCommentaryPane.swift */,
+				4BCDDEB378A7D67D9E8F0AD3 /* LibraryStudyColumns.swift */,
+				AD32837C33440C4D99CAE2F6 /* LibraryStudyColumnPlan.swift */,
 				CE0000000000000000000001 /* LibraryBackendModels.swift */,
 				CE0000000000000000000002 /* LibraryBackendProtocols.swift */,
 				CE0000000000000000000003 /* BackendCoordinator.swift */,
@@ -4653,6 +4711,11 @@
 		4B3202242EDAFE85003B95D1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				060ED93EE3005565B9A6231C /* LibraryStudyTextContext.swift in Sources */,
+				BAA21C9A2F82DA26DFD61EB4 /* LibraryStudyRepository.swift in Sources */,
+				1F4C930F7754DFCC64C1A809 /* LibraryStudyRepository+Backend.swift in Sources */,
+				4016A917752DF3941DB1FBD4 /* LibraryStudyModels.swift in Sources */,
+				521AC02510197DF2FC6ADFE0 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				627097BD8AB78DEADAC8C319 /* ReaderInitialContentRequest.swift in Sources */,
 				3AF217E9C4FDFAEBFB8D8E24 /* SefariaEmbeddedSemanticNavigation.swift in Sources */,
 				87665F06D696E3919AB2B708 /* OriginalSavedResultsLoadLifetime.swift in Sources */,
@@ -5024,6 +5087,11 @@
 		4B7C90A52F83494200454BE1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				A9DC01113D997D09D34BE012 /* LibraryStudyTextContext.swift in Sources */,
+				BC07377FD94194D7BDDF1395 /* LibraryStudyRepository.swift in Sources */,
+				3B6DCBD9256E45FEDF5EF7A7 /* LibraryStudyRepository+Backend.swift in Sources */,
+				0796EC5FB7DB1F473454B903 /* LibraryStudyModels.swift in Sources */,
+				B46E3BE8332F42A65FACBC84 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				D4032B42A357852D4E98A0E6 /* ReaderInitialContentRequest.swift in Sources */,
 				BAF90592723AA4B89CEB6BEC /* SefariaEmbeddedSemanticNavigation.swift in Sources */,
 				F74DC3696387CBB309D0CAE0 /* OriginalSavedResultsLoadLifetime.swift in Sources */,
@@ -5400,6 +5468,22 @@
 		F30576E22FA46222005732C6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,
+				2678990995F203102BA125FE /* LibraryStudyAnnotationActions.swift in Sources */,
+				703D29381F15B4BFF5A04051 /* LibraryStudyAnnotatedText.swift in Sources */,
+				7F75E6CC743D8C0F5649B473 /* LibraryStudyTextBlock.swift in Sources */,
+				B5AD24B2EB3EB38DCD8F303E /* LibraryStudySourcePane.swift in Sources */,
+				3FBF7C853ED5B487C5029870 /* LibraryStudyRepository.swift in Sources */,
+				CD1987022D181AA29A18189C /* LibraryStudyRepository+Backend.swift in Sources */,
+				980CC47E79283AEF118D8BCB /* LibraryStudyReaderHost.swift in Sources */,
+				5870BD37DB874F5A6E4B1D0B /* LibraryStudyModels.swift in Sources */,
+				EA937F3F2BFDB3B195198B49 /* LibraryStudyLinkedTexts.swift in Sources */,
+				A1333241FB1019C577DF9959 /* LibraryStudyLayoutPreferences.swift in Sources */,
+				1E6DB250072A603002005846 /* LibraryStudyLayoutControls.swift in Sources */,
+				AEBA488AA22DC3F33E5CBABB /* LibraryStudyLayoutController.swift in Sources */,
+				1B2252107EEF68665760FBAC /* LibraryStudyCommentaryPane.swift in Sources */,
+				A8A44DCC42E65B58C1E7B62A /* LibraryStudyColumns.swift in Sources */,
+				3A217372D5344271DA2462F5 /* LibraryStudyColumnPlan.swift in Sources */,
 				829576B5B95B15E3487D7062 /* MaktabahNativeAnnotationEditorViews.swift in Sources */,
 				391EA830625F5FB1A8E1A6BE /* MaktabahNativeAnnotationEditorControls.swift in Sources */,
 				DE465FFA13C4D27CAC102274 /* MaktabahNativeInspectorSelection.swift in Sources */,

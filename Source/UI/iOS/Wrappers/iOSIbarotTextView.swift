@@ -752,6 +752,20 @@ struct iOSIbarotTextView: UIViewRepresentable {
         viewModel.fetchSelectedRange = { [weak textView] in
             textView?.selectedRange
         }
+        viewModel.fetchVisibleSourceCharacterIndex = { [weak textView, weak viewModel, weak coordinator = context.coordinator] in
+            guard let textView, let viewModel, let coordinator, textView.window != nil,
+                  coordinator.parent.viewModel === viewModel,
+                  let key = coordinator.lastRenderKey,
+                  key.bookId == viewModel.currentBook?.id, key.contentId == viewModel.currentContentId,
+                  let rendered = textView.currentRenderResult,
+                  rendered.sourceText.utf8.elementsEqual(viewModel.contentText.utf8),
+                  !textView.isRestoringScroll else { return nil }
+            let top = max(0, textView.contentOffset.y + textView.adjustedContentInset.top)
+            let point = CGPoint(x: textView.bounds.midX, y: top + textView.textContainerInset.top + 1)
+            guard let position = textView.closestPosition(to: point) else { return nil }
+            let displayed = textView.offset(from: textView.beginningOfDocument, to: position)
+            return rendered.sourceCharacterIndex(forDisplayedIndex: displayed)
+        }
         viewModel.isNativeReaderTextVisible = { [weak textView, weak viewModel, weak coordinator = context.coordinator] sceneID, sourceRange in
             guard let textView, let viewModel, let coordinator,
                   coordinator.parent.viewModel === viewModel,

@@ -1,0 +1,46 @@
+{
+  "kind": "SWIFT_SYNTAX_ONLY_UI16",
+  "parentCandidate": "8a071c1054a50319dc5737f5bb2d02c123718b3d",
+  "source": {
+    "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+    "bytes": 99055,
+    "sha256": "c6bfe982aef2a433e7f9741db37069c2dd3067dd004c21b1490097b770533cc2"
+  },
+  "compilerVersion": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "command": [
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Maktabah-iOSUITests\\StudyLayoutAcceptanceTests.swift"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "durationSeconds": 0.3120000000053551,
+  "observedAtUTC": "2026-11-29T22:19:32.846634+00:00",
+  "originalCases": [
+    "testOtzariaFourModesUseActualNativeReaderAndCommentary",
+    "testSefariaFourModesUseActualNativeReaderAndCommentary",
+    "testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+    "testOtzariaPaneSyncBookSwitchAndColdRestore",
+    "testSefariaPaneSyncBookSwitchAndColdRestore",
+    "testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+    "testSefariaSearchManualScrollAndBookReentryPreservePosition",
+    "testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+    "testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+    "testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+    "testOtzariaCompactRotationAndDynamicType",
+    "testSefariaCompactRotationAndDynamicType",
+    "testEmbeddedSefariaCompactRotationAndDynamicType"
+  ],
+  "newCases": [
+    "testOtzariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+    "testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+    "testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation"
+  ],
+  "originalLinesPreserved": true,
+  "insertedLines": 473,
+  "nativeTypecheck": false,
+  "nativeExecution": false,
+  "strictLaterFragmentFixtureAvailableInMiniTest10": false
+}

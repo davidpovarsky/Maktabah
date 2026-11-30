@@ -1,0 +1,391 @@
+{
+  "schema": "otzaria.study-columns-native-component/1",
+  "status": "PASS_ACTUAL_SWIFTUI_UIKIT_FRAME_TEST",
+  "production_source_sha": "735b0606724e3564483fc697e77e149c54176371",
+  "production_source_tree": "00d248c051bd4668b85dbb43c5f9abfe0ed6ccb7",
+  "test_source_sha256": "5ff4cadd303f20451a7a775bc1200cf6a3bd7dda8bcfdd27ad8a20aa24569c85",
+  "source_binding": {
+    "status": "PREPARED_CORRECTED_TEST_ACTUAL_PRODUCTION_COMPONENT_NOT_RUN",
+    "source_sha": "735b0606724e3564483fc697e77e149c54176371",
+    "source_files": [
+      {
+        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift",
+        "bytes": 5140,
+        "sha256": "1e0d8baa80de007cbfbae9b068edb90e0f949bf0b5454c6833348bce036731bb"
+      },
+      {
+        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+        "bytes": 3795,
+        "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+      },
+      {
+        "path": "Maktabah-iOSNativeTests/StudyLayoutColumnDirectionTests.swift",
+        "bytes": 8893,
+        "sha256": "5ff4cadd303f20451a7a775bc1200cf6a3bd7dda8bcfdd27ad8a20aa24569c85"
+      }
+    ],
+    "extraction": {
+      "delimiter": "struct LibraryStudyPaneDivider: View {",
+      "prefix_bytes": 2494,
+      "appended_conditional_terminator": "#endif\\n",
+      "extracted_columns_sha256": "d1b1d90d9a0ce4c8eb5c92426f7754660830237695739b299e564196f688f447",
+      "replacement_implementation": false
+    },
+    "test_import_transform": {
+      "before": "@testable import Maktabah",
+      "after": "@testable import StudyColumnsProbe",
+      "sha256": "0ac9beffdbeda109fd859a4107d3cbce248eae4b774d2578ad9c33643e8a8876"
+    },
+    "scope": "Actual SwiftUI Layout + unchanged Foundation plan + existing UIKit frame XCTest only; no complete app/SDK/UI acceptance",
+    "test_source_status": "Exact authored test bytes; production735b unchanged; final test metadata commit pending",
+    "test_source_sha256": "5ff4cadd303f20451a7a775bc1200cf6a3bd7dda8bcfdd27ad8a20aa24569c85",
+    "retained_prior_failure": "NativeColumns.xcresult and original source-binding.json"
+  },
+  "native_execution": {
+    "status": "NATIVE_COMPONENT_TEST_COMMAND_PASS",
+    "command": [
+      "xcodebuild",
+      "test",
+      "-project",
+      "StudyColumnsProbe.xcodeproj",
+      "-scheme",
+      "StudyColumnsProbe",
+      "-destination",
+      "platform=iOS Simulator,id=7D2B7695-D8A0-4542-B220-C7BCD052854E",
+      "-destination-timeout",
+      "30",
+      "-derivedDataPath",
+      "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/DerivedData",
+      "-resultBundlePath",
+      "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/NativeColumns.xcresult",
+      "-only-testing:StudyColumnsProbeTests/StudyLayoutColumnDirectionTests/testActualColumnsPreserveRTLAndLTROrderWithoutChangingTextDirection",
+      "-collect-test-diagnostics",
+      "never",
+      "-parallel-testing-enabled",
+      "NO",
+      "-maximum-concurrent-test-simulator-destinations",
+      "1",
+      "ARCHS=arm64",
+      "ONLY_ACTIVE_ARCH=YES",
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_REQUIRED=YES"
+    ],
+    "source_sha": "735b0606724e3564483fc697e77e149c54176371",
+    "test_source_sha256": "5ff4cadd303f20451a7a775bc1200cf6a3bd7dda8bcfdd27ad8a20aa24569c85",
+    "udid": "7D2B7695-D8A0-4542-B220-C7BCD052854E",
+    "started_unix": 1795987297.864276,
+    "free_bytes_before": 19613552640,
+    "full_app_qualified": false,
+    "sdk_qualified": false,
+    "exit_code": 0,
+    "finished_unix": 1795987304.033837,
+    "free_bytes_after": 19600748544
+  },
+  "xcresult_summary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "7D2B7695-D8A0-4542-B220-C7BCD052854E",
+          "deviceName": "Maktabah-Study-Boot-Probe-20261129",
+          "modelName": "iPad Pro 13-inch (M5)",
+          "osBuildNumber": "24A434",
+          "osVersion": "27.0",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 1,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "StudyColumnsProbe · Built with macOS 27.0",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1795987303.864,
+    "passedTests": 1,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1795987298.946,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - StudyColumnsProbe",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "native_frame_observations": [
+    {
+      "artifact_path": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/attachments/1A8AD1FC-3B7A-4AE9-B64D-E1304D5585B1.json",
+      "bytes": 894,
+      "sha256": "0fea2f9386e682d50f22a9c08917575de813ed53485660962402be74cfd94561",
+      "observation": {
+        "columns": 2,
+        "direction": "LTR",
+        "measuredSubviews": [
+          {
+            "height": 44,
+            "index": 0,
+            "inheritedDirection": "LTR",
+            "text": "מקור 0 — Source 0",
+            "width": 350,
+            "x": 156,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 1,
+            "inheritedDirection": "LTR",
+            "text": "מקור 1 — Source 1",
+            "width": 350,
+            "x": 156,
+            "y": 704
+          },
+          {
+            "height": 44,
+            "index": 2,
+            "inheritedDirection": "LTR",
+            "text": "מקור 2 — Source 2",
+            "width": 350,
+            "x": 526,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 3,
+            "inheritedDirection": "LTR",
+            "text": "מקור 3 — Source 3",
+            "width": 350,
+            "x": 526,
+            "y": 704
+          }
+        ],
+        "oracle": "actual-native-frames",
+        "productionLayout": "LibraryStudyColumns"
+      }
+    },
+    {
+      "artifact_path": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/attachments/77500A87-630B-4B57-AC89-4D75BC794D94.json",
+      "bytes": 1280,
+      "sha256": "d1aea15602ae55b6b21e9c83ec062e7cbd49e60e541916f827071798e6dc0266",
+      "observation": {
+        "columns": 3,
+        "direction": "LTR",
+        "measuredSubviews": [
+          {
+            "height": 44,
+            "index": 0,
+            "inheritedDirection": "LTR",
+            "text": "מקור 0 — Source 0",
+            "width": 226.5,
+            "x": 156,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 1,
+            "inheritedDirection": "LTR",
+            "text": "מקור 1 — Source 1",
+            "width": 226.5,
+            "x": 156,
+            "y": 704
+          },
+          {
+            "height": 44,
+            "index": 2,
+            "inheritedDirection": "LTR",
+            "text": "מקור 2 — Source 2",
+            "width": 227,
+            "x": 402.5,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 3,
+            "inheritedDirection": "LTR",
+            "text": "מקור 3 — Source 3",
+            "width": 227,
+            "x": 402.5,
+            "y": 704
+          },
+          {
+            "height": 44,
+            "index": 4,
+            "inheritedDirection": "LTR",
+            "text": "מקור 4 — Source 4",
+            "width": 226.5,
+            "x": 649.5,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 5,
+            "inheritedDirection": "LTR",
+            "text": "מקור 5 — Source 5",
+            "width": 226.5,
+            "x": 649.5,
+            "y": 704
+          }
+        ],
+        "oracle": "actual-native-frames",
+        "productionLayout": "LibraryStudyColumns"
+      }
+    },
+    {
+      "artifact_path": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/attachments/908BA6F2-705B-44A8-B939-0FD4301E455D.json",
+      "bytes": 894,
+      "sha256": "afc3e3b010ecb5b9ad8c7bb48ca57a0a826b8781f5ff9fbbcf25bd5b200afa66",
+      "observation": {
+        "columns": 2,
+        "direction": "RTL",
+        "measuredSubviews": [
+          {
+            "height": 44,
+            "index": 0,
+            "inheritedDirection": "RTL",
+            "text": "מקור 0 — Source 0",
+            "width": 350,
+            "x": 526,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 1,
+            "inheritedDirection": "RTL",
+            "text": "מקור 1 — Source 1",
+            "width": 350,
+            "x": 526,
+            "y": 704
+          },
+          {
+            "height": 44,
+            "index": 2,
+            "inheritedDirection": "RTL",
+            "text": "מקור 2 — Source 2",
+            "width": 350,
+            "x": 156,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 3,
+            "inheritedDirection": "RTL",
+            "text": "מקור 3 — Source 3",
+            "width": 350,
+            "x": 156,
+            "y": 704
+          }
+        ],
+        "oracle": "actual-native-frames",
+        "productionLayout": "LibraryStudyColumns"
+      }
+    },
+    {
+      "artifact_path": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/attachments/D17B09FF-FC54-483D-8E49-A3199F6DC3F9.json",
+      "bytes": 1280,
+      "sha256": "c6b31f4c85ecb050d3f648f4fddd3526550da8e71e5aff439c63b1807886a94f",
+      "observation": {
+        "columns": 3,
+        "direction": "RTL",
+        "measuredSubviews": [
+          {
+            "height": 44,
+            "index": 0,
+            "inheritedDirection": "RTL",
+            "text": "מקור 0 — Source 0",
+            "width": 226.5,
+            "x": 649.5,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 1,
+            "inheritedDirection": "RTL",
+            "text": "מקור 1 — Source 1",
+            "width": 226.5,
+            "x": 649.5,
+            "y": 704
+          },
+          {
+            "height": 44,
+            "index": 2,
+            "inheritedDirection": "RTL",
+            "text": "מקור 2 — Source 2",
+            "width": 227,
+            "x": 402.5,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 3,
+            "inheritedDirection": "RTL",
+            "text": "מקור 3 — Source 3",
+            "width": 227,
+            "x": 402.5,
+            "y": 704
+          },
+          {
+            "height": 44,
+            "index": 4,
+            "inheritedDirection": "RTL",
+            "text": "מקור 4 — Source 4",
+            "width": 226.5,
+            "x": 156,
+            "y": 640
+          },
+          {
+            "height": 44,
+            "index": 5,
+            "inheritedDirection": "RTL",
+            "text": "מקור 5 — Source 5",
+            "width": 226.5,
+            "x": 156,
+            "y": 704
+          }
+        ],
+        "oracle": "actual-native-frames",
+        "productionLayout": "LibraryStudyColumns"
+      }
+    }
+  ],
+  "toolchain": {
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk"
+  },
+  "console_warnings": [
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/StudyLayoutColumnDirectionTests.swift:26:36: warning: 'coordinateSpace' was deprecated in iOS 26.0: Use effectiveGeometry.coordinateSpace instead. [#DeprecatedDeclaration]",
+    "    |                                    `- warning: 'coordinateSpace' was deprecated in iOS 26.0: Use effectiveGeometry.coordinateSpace instead. [#DeprecatedDeclaration]",
+    "2026-11-29 22:21:40.837 appintentsmetadataprocessor[27979:30367428] warning: Metadata extraction skipped, no AppIntents.framework dependency found",
+    "2026-11-29 22:21:43.336217+0100 StudyColumnsProbe[27985:30367619] Unbalanced calls to begin/end appearance transitions for <_TtGC7SwiftUI19UIHostingControllerGVS_15ModifiedContentGS1_GVOS_13_VariadicView4Tree_GVS_11_LayoutRootV17StudyColumnsProbe19LibraryStudyColumns_GVS_7ForEachGVs5RangeSi_SiV22StudyColumnsProbeTestsP10$1065f414825StudyColumnDirectionProbe__VS_12_FrameLayout_GVS_30_EnvironmentKeyWritingModifierOS_15LayoutDirection___: 0x107250500>."
+  ],
+  "evidence": {
+    "xcresult": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/NativeColumns.xcresult",
+    "native_log": {
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/attempt2/native-columns-test.log",
+      "bytes": 44302,
+      "sha256": "7b4e517799f0736902eb0eb19300624d08e6f3fb5cc3d7e67285a43c0bb618f8"
+    },
+    "prior_failure": {
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/NativeColumns.xcresult",
+      "tests_failed": 1,
+      "assertion_failures": 20,
+      "cause": "Initial test wrongly required unspecified UIKit semanticContentAttribute; real SwiftUI propagated its direction. Corrected test asserts actual effective direction; production Layout unchanged."
+    },
+    "post_failure_diagnostics_interruption": "/Users/m1/builds/otzaria-unified-study-release-20261129/study-columns-native-probe/diagnostics-interruption.json"
+  },
+  "limits": {
+    "complete_maktabah_app_built": false,
+    "original_sdk_qualified": false,
+    "provider_content_or_ui_acceptance": false,
+    "archive_or_testflight": false,
+    "component_layout_body_replaced": false,
+    "non_apple_stub_declarations": false,
+    "only_test_module_import_changed_for_component_target": true
+  }
+}

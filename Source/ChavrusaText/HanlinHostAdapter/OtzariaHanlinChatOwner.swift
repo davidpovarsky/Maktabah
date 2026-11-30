@@ -66,6 +66,14 @@ final class OtzariaHanlinChatOwner {
         openConversation(conversationID: conversationID, expectedNamespace: expectedNamespace, readReopen: nil)
     }
 
+    /// Explicit quotation goes into the original composer for user review.
+    /// This neither sends a message nor changes the current-work read consent.
+    func openStudySelection(_ selection: LibraryStudySelectionDraft) {
+        guard presentation == nil, selection.composerText.utf8.count <= 32_768 else { return }
+        open()
+        presentation?.updateDraftFromEditor(selection.composerText)
+    }
+
     private func openConversation(conversationID: UUID?, expectedNamespace: HanlinConversationNamespace?, readReopen: ReadReopen?) {
         OtzariaHanlinConnectionDiagnostic.record(.openEntered, flags: [
             .retired: retired, .hasPresentation: presentation != nil,

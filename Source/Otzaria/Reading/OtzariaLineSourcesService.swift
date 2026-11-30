@@ -1,6 +1,15 @@
 import Foundation
 import TorahInspectorCore
 
+/// A relationship occurrence retains the precise side and source row that
+/// matched the displayed unit. The Inspector's historical aggregate is unchanged.
+struct OtzariaAnchoredLinkedSource: Sendable {
+    let anchorLineIndex: Int
+    let linkedLineIndices: [Int]
+    let currentBookIsBaseBook: Bool
+    let source: OtzariaLinkedSource
+}
+
 extension OtzariaMaktabahBridge {
     func fetchLinksForLine(_ line: OtzariaLineAnchor) throws -> [OtzariaLinkedSource] {
         try getLinks(
@@ -52,6 +61,17 @@ extension OtzariaMaktabahBridge {
     /// relationships, range coverage, and per-side suppression, and never opens
     /// one SQLite connection per line.
     private func getLinks(bookID: Int, sourceLineIndices: [Int], includeContent: Bool = false) throws -> [OtzariaLinkedSource] {
+        try getLinkRows(bookID: bookID, sourceLineIndices: sourceLineIndices,
+                        includeContent: includeContent, preserveAnchors: false).map(\.source)
+    }
+
+    func getAnchoredLinksMetadataForLineIndices(bookID: Int, sourceLineIndices: [Int]) throws -> [OtzariaAnchoredLinkedSource] {
+        try getLinkRows(bookID: bookID, sourceLineIndices: sourceLineIndices,
+                        includeContent: false, preserveAnchors: true)
+    }
+
+    private func getLinkRows(bookID: Int, sourceLineIndices: [Int], includeContent: Bool,
+                             preserveAnchors: Bool) throws -> [OtzariaAnchoredLinkedSource] {
         try Task.checkCancellation()
         let uniqueIndexes = Array(Set(sourceLineIndices)).sorted()
         guard !uniqueIndexes.isEmpty else { return [] }
@@ -70,7 +90,7 @@ extension OtzariaMaktabahBridge {
                     contentAlias: "linked_content"
                 ) : nil
                 let decoder = includeContent ? try OtzariaLineContentDecoder(database: db, capabilities: capabilities) : nil
-                var byIdentity: [String: OtzariaLinkedSource] = [:]
+                var byIdentity: [String: OtzariaAnchoredLinkedSource] = [:]
 
                 let currentBookIsBaseBook = try db.fetch(query: "SELECT \(currentBookSchema.isBaseBook) FROM book WHERE id = ?", parameters: [bookID]) { row in
                     row.int(at: 0) == 1
@@ -94,6 +114,20 @@ extension OtzariaMaktabahBridge {
                     let inverseSuppression = capabilities.hasSuppressedLinkSides
                         ? "AND NOT EXISTS (SELECT 1 FROM link_suppressed_side hidden WHERE hidden.linkId = link.id AND hidden.side = 1)"
                         : ""
+
+                    // Metadata only: decode no commentary content until selected.
+                    // The opposite side's real coverage supplies the complete target
+                    // span, including non-contiguous ranges, without inventing indexes.
+                    let targetCoverage = preserveAnchors && capabilities.hasLinkRanges
+                        ? """
+                          (SELECT GROUP_CONCAT(target_line.lineIndex)
+                           FROM link_coverage target_coverage
+                           JOIN line target_line ON target_line.id = target_coverage.lineId
+                           WHERE target_coverage.linkId = resolved.linkId
+                             AND target_coverage.side = 1 - resolved.matchedSide
+                             AND target_line.bookId = resolved.linkedBookId)
+                          """
+                        : "NULL"
 
                     let dependentTypes = Self.sqlList([
                         "COMMENTARY", "SUPER_COMMENTARY", "TARGUM", "MIDRASH",
@@ -150,6 +184,7 @@ extension OtzariaMaktabahBridge {
                                 link.id AS linkId,
                                 COALESCE(connection_type.name, 'OTHER') AS rawConnectionType,
                                 matched.matchedSide AS matchedSide,
+                                \(preserveAnchors ? "matched.anchorLineId" : "NULL") AS anchorLineId,
                                 link.sourceBookId AS sourceBookId,
                                 link.targetBookId AS targetBookId,
                                 CASE matched.matchedSide
@@ -185,11 +220,14 @@ extension OtzariaMaktabahBridge {
                                linked_book.orderIndex,
                                \(schema.isBaseBook),
                                \(schema.dependenceType),
-                               linked_line.heRef\(includeContent ? ", \(content?.expression ?? "")" : "")
+                               linked_line.heRef\(includeContent ? ", \(content?.expression ?? "")" : ""),
+                               anchor_line.lineIndex,
+                               \(targetCoverage)
                         FROM resolved
                         JOIN line linked_line ON linked_line.id = resolved.linkedLineId
                         \(includeContent ? (content?.join ?? "") : "")
                         JOIN book linked_book ON linked_book.id = resolved.linkedBookId
+                        LEFT JOIN line anchor_line ON anchor_line.id = resolved.anchorLineId
                         ORDER BY linked_book.orderIndex, linked_line.lineIndex, resolved.linkId
                     """, parameters: parameters) { row in
                         try Task.checkCancellation()
@@ -223,7 +261,7 @@ extension OtzariaMaktabahBridge {
                             linkedCategoryPath: categoryPath
                         )
 
-                        return OtzariaLinkedSource(
+                        let source = OtzariaLinkedSource(
                             id: linkId,
                             connectionType: classification.displayType,
                             linkedLineId: linkedLineId,
@@ -243,18 +281,29 @@ extension OtzariaMaktabahBridge {
                             linkedBookIsBaseBook: linkedBookIsBaseBook,
                             linkedBookDependenceType: linkedBookDependenceType
                         )
+                        let anchorColumn: Int32 = includeContent ? 16 : 15
+                        let covered = (row.string(at: anchorColumn + 1) ?? "")
+                            .split(separator: ",").compactMap { Int($0) }
+                        return OtzariaAnchoredLinkedSource(
+                            anchorLineIndex: preserveAnchors ? row.int(at: anchorColumn) : -1,
+                            linkedLineIndices: Array(Set(covered + [linkedLineIndex])).sorted(),
+                            currentBookIsBaseBook: currentBookIsBaseBook,
+                            source: source
+                        )
                     }
 
                     for value in values {
-                        let key = "\(value.id):\(value.linkedBookId):\(value.linkedLineId)"
+                        let source = value.source
+                        let base = "\(source.id):\(source.linkedBookId):\(source.linkedLineId)"
+                        let key = preserveAnchors ? "\(base):\(source.matchedSide):\(value.anchorLineIndex)" : base
                         byIdentity[key] = value
                     }
                 }
 
                 try Task.checkCancellation()
                 return byIdentity.values.sorted {
-                    let left = ($0.linkedBookOrderIndex ?? Int.max, $0.linkedLineIndex, $0.id)
-                    let right = ($1.linkedBookOrderIndex ?? Int.max, $1.linkedLineIndex, $1.id)
+                    let left = ($0.source.linkedBookOrderIndex ?? Int.max, $0.source.linkedLineIndex, $0.source.id, $0.anchorLineIndex)
+                    let right = ($1.source.linkedBookOrderIndex ?? Int.max, $1.source.linkedLineIndex, $1.source.id, $1.anchorLineIndex)
                     return left < right
                 }
             }
@@ -300,6 +349,39 @@ extension OtzariaMaktabahBridge {
             OtzariaFileLogger.shared.log("[OtzariaLineSourcesService] batch authorNames error: \(error.localizedDescription)")
         }
         return result
+    }
+
+    /// Selected commentary spans use the existing content decoder in bounded
+    /// batches. Loading a single commentary does not load its whole chapter.
+    func fetchStudyText(bookID: Int, lineIndices: [Int]) throws -> [(lineIndex: Int, content: String, heRef: String?)] {
+        try Task.checkCancellation()
+        let indexes = Array(Set(lineIndices)).sorted()
+        guard !indexes.isEmpty else { return [] }
+        return try withDatabase { db in
+            let capabilities = try OtzariaDatabaseCapabilities(database: db)
+            let projection = OtzariaLineContentCompatibility.projection(capabilities: capabilities,
+                lineAlias: "l", contentAlias: "lc")
+            let decoder = try OtzariaLineContentDecoder(database: db, capabilities: capabilities)
+            var result: [(lineIndex: Int, content: String, heRef: String?)] = []
+            for start in stride(from: 0, to: indexes.count, by: 400) {
+                try Task.checkCancellation()
+                let chunk = Array(indexes[start..<min(start + 400, indexes.count)])
+                let placeholders = Array(repeating: "?", count: chunk.count).joined(separator: ",")
+                var parameters: [Any] = [bookID]
+                parameters.append(contentsOf: chunk)
+                result += try db.fetch(query: """
+                    SELECT l.lineIndex, l.heRef, \(projection.expression)
+                    FROM line l \(projection.join)
+                    WHERE l.bookId = ? AND l.lineIndex IN (\(placeholders))
+                    ORDER BY l.lineIndex
+                    """, parameters: parameters) { row in
+                        try Task.checkCancellation()
+                        return (row.int(at: 0), try decoder.decode(row: row, at: 2), row.string(at: 1))
+                    }
+            }
+            try Task.checkCancellation()
+            return result
+        }
     }
 
     func fetchLineContent(lineId: Int) throws -> String {

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_52e2149c36c8",
+    "type": "job_result",
+    "source": "script_run@host_7ec8382e82747448",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_7ec8382e82747448",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1795993741.0271156,
+    "started_at": "2026-11-29T23:09:01.094093+00:00",
+    "finished_at": "2026-11-29T23:16:13.988126+00:00",
+    "duration_s": 432.89,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 1200,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\r\n  \"status\": \"FINAL_SCOPED_METADATA_COMMITTED_FULL_GATE_RUNNING\",\r\n  \"source\": \"46ff01884809489a7f046f8c2c6ee712da23431b\",\r\n  \"metadata_commit\": \"394bf069865ee358b54b8b9e7445d61e3e895842\",\r\n  \"files\": {\r\n    \"Scripts/CI/final-integration-source.inputs.json\": {\r\n      \"bytes\": 406718,\r\n      \"sha256\": \"d5473bbbcdf9f8762d37572c5f1af25d2d238d368484a2e98feb673bceeb62ad\"\r\n    },\r\n    \"Scripts/CI/hq-stage2-focused-apple.inputs.json\": {\r\n      \"bytes\": 5171,\r\n      \"sha256\": \"a14ef5ebba490aeb7f47b92b8f9567796972182fed156962df9d69170a207e05\"\r\n    },\r\n    \"Scripts/CI/hq-stage2-otzaria-test-additions.json\": {\r\n      \"bytes\": 22551,\r\n      \"sha256\": \"88f9c00008caeef07b2b97694ad4b712f7bcbe6f30e5f7a19f411ce145cf4357\"\r\n    }\r\n  }\r\n}\r\n{\r\n  \"status\": \"SOURCE_IDENTITY_PASS_NATIVE_NOT_CLAIMED\",\r\n  \"source\": \"46ff01884809489a7f046f8c2c6ee712da23431b\",\r\n  \"metadata_commit\": \"394bf069865ee358b54b8b9e7445d61e3e895842\",\r\n  \"report\": \"C:\\\\Users\\\\DAVID\\\\Code\\\\Maktabah-study-source-binding-46ff01884809-FINAL-RESULT.json\",\r\n  \"receipt_sha256\": \"606d71bb428621ea1a5e33589c339db3fe7157a2c9acd9ec74820bb280fac259\"\r\n}\nSwitched to a new branch 'codex/study-source-final-ui-46ff0188'"
+  }
+}

@@ -1,0 +1,17 @@
+test_actual_metadata_is_bounded_and_excludes_log_argv_and_environment (__main__.ObserverControls.test_actual_metadata_is_bounded_and_excludes_log_argv_and_environment) ... SDK_OBSERVATION {"actual_phase_fields": [{"full_sdk_accepted": false, "path": "hosted-sdk-controller/RESULT.json", "phase": "ORIGINAL_FULL_FRAMEWORK_AND_EXTERNAL_CONSUMER"}, {"path": "hosted-sdk-evidence/execution.json", "phase": "ACTUAL_EXTERNAL_RESOURCE_RUNTIME"}], "event": "control", "grants_qualification": false, "kind": "debug", "observed_disk_free_bytes": 2608087040, "observed_unix": 1795993944.190472, "observer_elapsed_seconds": 0.0005796250188723207, "processes": {"observation": "controller_process_not_observed_in_snapshot_step"}, "recent_log_metadata": [{"bytes": 38, "modified_unix": 1795993944.1888788, "path": "hosted-sdk-evidence/boot-status.stderr.log"}, {"bytes": 38, "modified_unix": 1795993944.188784, "path": "hosted-sdk-evidence/boot-status.stdout.log"}, {"bytes": 145, "modified_unix": 1795993944.1885579, "path": "hosted-sdk-controller/outer.command.json"}, {"bytes": 38, "modified_unix": 1.0, "path": "hosted-sdk-controller/outer.stdout.log"}]}
+ok
+test_diagnostic_start_and_finish_failure_do_not_replace_original_exit (__main__.ObserverControls.test_diagnostic_start_and_finish_failure_do_not_replace_original_exit) ... ok
+test_partial_or_missing_phase_remains_unknown (__main__.ObserverControls.test_partial_or_missing_phase_remains_unknown) ... SDK_OBSERVATION {"actual_phase_fields": [], "event": "partial_control", "grants_qualification": false, "kind": "debug", "observed_disk_free_bytes": 2608369664, "observed_unix": 1795993944.196005, "observer_elapsed_seconds": 0.00015237496700137854, "processes": {"observation": "controller_process_not_observed_in_snapshot_step"}, "recent_log_metadata": []}
+ok
+test_process_observer_scrubs_credentials_and_never_requests_arguments (__main__.ObserverControls.test_process_observer_scrubs_credentials_and_never_requests_arguments) ... ok
+test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort (__main__.ObserverControls.test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort) ... ok
+test_same_process_original_argv_import_path_and_systemexit (__main__.ObserverControls.test_same_process_original_argv_import_path_and_systemexit) ... SDK_OBSERVATION {"controller": "original.py", "controller_pid": 66072, "controller_sha256": "6b30a51277aa2dbcfc369c6c3e17a7d375377d19986fa8f0427679675c3614a0", "event": "controller_start", "grants_qualification": false, "observed_unix": 1795993944.579639}
+SDK_OBSERVATION {"event": "controller_exit", "exit_kind": "SystemExit", "grants_qualification": false, "observed_unix": 1795993944.58207, "original_exit_code": 7}
+ok
+test_sigint_and_sigterm_match_unwrapped_original (__main__.ObserverControls.test_sigint_and_sigterm_match_unwrapped_original) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.610s
+
+OK
+{"controls_sha256": "f13925c9cdb07cd3667bdb1e82527d3f7fd95839fde127653b4861ed3ca6c374", "errors": 0, "failures": 0, "module_sha256": "ea0050789565748f975de1298d801a3ac144deb86477691718f11142724a28f8", "native_sdk_qualification_granted": false, "platform": "macOS-27.0-arm64-arm-64bit", "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]", "scope": "OBSERVER_PROCESS_SIGNAL_DISCLOSURE_CONTROLS_ONLY", "skipped": 0, "status": "PASS", "tests_run": 7}

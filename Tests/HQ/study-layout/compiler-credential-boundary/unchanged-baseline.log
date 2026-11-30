@@ -1,0 +1,45 @@
+test_command_classification_does_not_strip_unrelated_helpers (__main__.CompilerCredentialBoundaryChecks.test_command_classification_does_not_strip_unrelated_helpers) ... ok
+test_explicit_compiler_environment_is_copied_and_filtered (__main__.CompilerCredentialBoundaryChecks.test_explicit_compiler_environment_is_copied_and_filtered) ... FAIL
+test_explicit_empty_environment_does_not_inherit_parent (__main__.CompilerCredentialBoundaryChecks.test_explicit_empty_environment_does_not_inherit_parent) ... ok
+test_inherited_compiler_environment_excludes_credentials_preserves_parent (__main__.CompilerCredentialBoundaryChecks.test_inherited_compiler_environment_excludes_credentials_preserves_parent) ... FAIL
+test_original_authenticated_helper_retains_explicit_credentials (__main__.CompilerCredentialBoundaryChecks.test_original_authenticated_helper_retains_explicit_credentials) ... ok
+test_original_authenticated_helper_retains_inherited_credentials (__main__.CompilerCredentialBoundaryChecks.test_original_authenticated_helper_retains_inherited_credentials) ... ok
+test_original_nonzero_command_gate_still_rejects_failure (__main__.CompilerCredentialBoundaryChecks.test_original_nonzero_command_gate_still_rejects_failure) ... FAIL
+
+======================================================================
+FAIL: test_explicit_compiler_environment_is_copied_and_filtered (__main__.CompilerCredentialBoundaryChecks.test_explicit_compiler_environment_is_copied_and_filtered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py", line 91, in test_explicit_compiler_environment_is_copied_and_filtered
+    self.assert_credentials(result, False)
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py", line 74, in assert_credentials
+    self.assertEqual(result["credential_present"], {name: present for name in TOKEN_NAMES})
+AssertionError: {'GH_TOKEN': True, 'GITHUB_TOKEN': True, 'SIMCTL_CHILD[111 chars]True} != {'GH_TOKEN': False, 'GITHUB_TOKEN': False, 'SIMCTL_CHI[117 chars]alse}
+Diff is 752 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_inherited_compiler_environment_excludes_credentials_preserves_parent (__main__.CompilerCredentialBoundaryChecks.test_inherited_compiler_environment_excludes_credentials_preserves_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py", line 82, in test_inherited_compiler_environment_excludes_credentials_preserves_parent
+    self.assert_credentials(result, False)
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py", line 74, in assert_credentials
+    self.assertEqual(result["credential_present"], {name: present for name in TOKEN_NAMES})
+AssertionError: {'GH_TOKEN': True, 'GITHUB_TOKEN': True, 'SIMCTL_CHILD[111 chars]True} != {'GH_TOKEN': False, 'GITHUB_TOKEN': False, 'SIMCTL_CHI[117 chars]alse}
+Diff is 752 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_original_nonzero_command_gate_still_rejects_failure (__main__.CompilerCredentialBoundaryChecks.test_original_nonzero_command_gate_still_rejects_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py", line 125, in test_original_nonzero_command_gate_still_rejects_failure
+    self.assert_credentials(json.loads((self.output / "failure.log").read_text()), False)
+  File "/workspace/scratch/467025f43391/maktabah/Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py", line 74, in assert_credentials
+    self.assertEqual(result["credential_present"], {name: present for name in TOKEN_NAMES})
+AssertionError: {'GH_TOKEN': True, 'GITHUB_TOKEN': True, 'SIMCTL_CHILD[111 chars]True} != {'GH_TOKEN': False, 'GITHUB_TOKEN': False, 'SIMCTL_CHI[117 chars]alse}
+Diff is 752 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.165s
+
+FAILED (failures=3)

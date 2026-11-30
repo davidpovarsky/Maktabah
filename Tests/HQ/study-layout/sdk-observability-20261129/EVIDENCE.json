@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "ORIGINAL_PRODUCER_DIAGNOSTICS_ONLY_NOT_SDK_QUALIFICATION",
+  "sdk_repository": "davidpovarsky/anytype-swift",
+  "source_sha": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803",
+  "source_tree": "e048296b1fd93a5fa4be78d16316895e769aa41f",
+  "original_first_attempt_run": 46322771839,
+  "run_url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/46322771839",
+  "native_sdk_qualified": false,
+  "cancellation_cause": "UNRESOLVED",
+  "evidence_files": {
+    "final-RESULT.json": {
+      "bytes": 505,
+      "sha256": "a42fdba15a84edd9f715efaaf58607d5ac2b29241c89f0e862b7b6ee169b7fda"
+    },
+    "final-controls.log": {
+      "bytes": 3439,
+      "sha256": "06d22f71642a9a6bb43d79eb736ac76124d16a9b3c724dc3f8b4bfd5e47ee9c3"
+    },
+    "original-inverse-control-proof.json": {
+      "bytes": 12140,
+      "sha256": "f78b678395f5c00cb7f645e5b092aadb217f3aac105c22e1107832cc709e5c6d"
+    },
+    "preliminary-RESULT.json": {
+      "bytes": 505,
+      "sha256": "4f96ea9aac433ff5dbed876c6e2bdaa202dbbaef27a3bdcbce0e90c3151b29c0"
+    },
+    "preliminary-controls.log": {
+      "bytes": 6665,
+      "sha256": "75bc48524df8de0870dbcc7781d931aa6db60cc790bd6d3c93512818ae7eac37"
+    },
+    "sdk-46315565457-cancellation-diagnosis.json": {
+      "bytes": 3732,
+      "sha256": "460fd1cc893ddddf271a69fb6fb43255079331807a66138e50f62a0d36d69826"
+    },
+    "workflow-structural-proof.json": {
+      "bytes": 433,
+      "sha256": "23ca69e06526237023a1697ea719edb021fe38751fe727267b1fcc4f8e68405b"
+    }
+  }
+}

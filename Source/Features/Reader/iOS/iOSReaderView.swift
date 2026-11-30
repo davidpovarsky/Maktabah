@@ -111,15 +111,17 @@ struct iOSReaderView: View {
     }
 
     var body: some View {
-        _ReaderTextContentView(
-            book: book,
-            viewModel: viewModel,
-            textViewState: textViewState,
-            annotationRevision: annotationRefreshCoordinator.revision,
-            tappedAnnotationId: $tappedAnnotationId,
-            showingAnnotationActionSheet: $showingAnnotationActionSheet
-        )
-        .equatable()
+        LibraryStudyReaderHost(viewModel: viewModel) {
+            _ReaderTextContentView(
+                book: book,
+                viewModel: viewModel,
+                textViewState: textViewState,
+                annotationRevision: annotationRefreshCoordinator.revision,
+                tappedAnnotationId: $tappedAnnotationId,
+                showingAnnotationActionSheet: $showingAnnotationActionSheet
+            )
+            .equatable()
+        }
         .preferredColorScheme(isDarkMode ? .dark : .light)
         .navigationTitle(resolvedNavigationTitle)
         .navigationBarTitleDisplayMode(.inline)
@@ -131,10 +133,12 @@ struct iOSReaderView: View {
             )
         })
         .onTapGesture {
+            guard viewModel.studyLayoutPreferences.mode == .book else { return }
             withAnimation(.easeInOut) {
                 isReading.toggle()
             }
         }
+        .onChange(of: viewModel.studyLayoutPreferences.mode) { _, _ in isReading = false }
         .toolbar {
             if shouldShowPrimarySidebarButton {
                 ToolbarItem(placement: .topBarLeading) {

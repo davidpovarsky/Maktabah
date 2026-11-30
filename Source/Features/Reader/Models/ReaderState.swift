@@ -42,6 +42,9 @@ struct ReaderState: Codable {
     /// Text selection range (untuk restore)
     var selectedRange: NSRange?
 
+    /// Optional downstream study layout; older reader snapshots remain valid.
+    var studyLayout: LibraryStudyLayoutPreferences?
+
     // MARK: - Search Results Persistence
 
     /// Untuk Author Mode - menyimpan hasil tarjamah
@@ -92,7 +95,7 @@ struct ReaderState: Codable {
     enum CodingKeys: String, CodingKey {
         case currentBook, currentLocator, currentPage, currentID, currentPart, currentRowi
         case isSidebarCollapsed, expandedNodeIDs, sidebarScrollPosition
-        case authorDisplayMode, scrollPosition, selectedRange
+        case authorDisplayMode, scrollPosition, selectedRange, studyLayout
         case authorTarjamahResults, authorRowiMode, authorSearchQuery
         case searchResults, searchQuery, searchModeRaw, searchNearDistance
     }
@@ -111,6 +114,7 @@ struct ReaderState: Codable {
         authorDisplayMode = try container.decodeIfPresent(AuthorDisplayMode.self, forKey: .authorDisplayMode)
         scrollPosition = try container.decodeIfPresent(CGPoint.self, forKey: .scrollPosition)
         selectedRange = try container.decodeIfPresent(NSRange.self, forKey: .selectedRange)
+        studyLayout = try container.decodeIfPresent(LibraryStudyLayoutPreferences.self, forKey: .studyLayout)
         authorTarjamahResults = try container.decodeIfPresent([TarjamahResult].self, forKey: .authorTarjamahResults)
         authorRowiMode = try container.decodeIfPresent(String.self, forKey: .authorRowiMode)
         authorSearchQuery = try container.decodeIfPresent(String.self, forKey: .authorSearchQuery)
@@ -146,6 +150,7 @@ extension ReaderState: Equatable {
             && lhs.searchNearDistance == rhs.searchNearDistance
             && lhs.authorSearchQuery == rhs.authorSearchQuery
             && lhs.scrollPosition == rhs.scrollPosition
+            && lhs.studyLayout == rhs.studyLayout
             && lhs.sidebarScrollPosition == rhs.sidebarScrollPosition
     }
 }

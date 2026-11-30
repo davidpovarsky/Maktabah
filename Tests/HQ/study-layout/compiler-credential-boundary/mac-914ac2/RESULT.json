@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "actual_Mac_child_process_credential_boundary_controls_only",
+  "candidate": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "Python 3.12.16",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py",
+    "-v"
+  ],
+  "inputs": {
+    "Scripts/CI/hq-stage2-focused-apple.py": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+    "Tests/HQ/study-layout/CompilerCredentialBoundaryChecks.py": "a4f6393a08a010189ade7c067195fa23529e19aef51f9b14dd8569cef2cbc8f5"
+  },
+  "returncode": 0,
+  "elapsed_seconds": 2.343028458,
+  "tests_run": 7,
+  "raw_log": {
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/compiler-credential-controls-914ac2/controls.log",
+    "bytes": 1325,
+    "sha256": "78f5b08b0301b4891aa0d1d5c295937c632ee790ada7c2cf7810a67d709c80c9"
+  },
+  "limitations": [
+    "Executable witnesses use artificial credentials and boolean observations only.",
+    "No Apple compiler, app build, SDK acceptance, native UI test, signing or release executed."
+  ]
+}

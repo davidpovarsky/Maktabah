@@ -1,0 +1,52 @@
+{
+  "archive": {
+    "bytes": 8305,
+    "path": "portable-control-evidence.zip",
+    "sha256": "0db818841c4360e47148048843467eb8014a8416820c0556ace3902de95c0d8d"
+  },
+  "files": [
+    {
+      "bytes": 1423,
+      "path": "portable-controls-01.json",
+      "sha256": "41568fcda2706451ac91bf452234aa796d535de304ee1cbbe87750ef597d5c2d"
+    },
+    {
+      "bytes": 4432,
+      "path": "portable-controls-01.log",
+      "sha256": "3855c9e0b95f049f6e9aea79714d08e8b72bcc857303afebd5139b27f74c8d16"
+    },
+    {
+      "bytes": 1421,
+      "path": "portable-controls-02.json",
+      "sha256": "b73c8267cf76c05832a0abd953504b4f6c89eb8dabe43be32c2b24c1fff76743"
+    },
+    {
+      "bytes": 4587,
+      "path": "portable-controls-02.log",
+      "sha256": "df5282342b3372a8590afc9e4491874f14c0f581e69243527ea99db368101699"
+    },
+    {
+      "bytes": 1423,
+      "path": "portable-controls-03.json",
+      "sha256": "06e47e43825f7f3a0f7df41f0e3fb9fb73f8ab298fbf0fb311785b2a8648788c"
+    },
+    {
+      "bytes": 5032,
+      "path": "portable-controls-03.log",
+      "sha256": "dfefcbb68aaffafdca8cde2c18115954390f54c82180368b3f2caa76a822d7cd"
+    },
+    {
+      "bytes": 2956,
+      "path": "rebased-source-audit.json",
+      "sha256": "a80297928cb630ae5da29ab5f1018d5746065675289b7341806187b01a2c52e6"
+    },
+    {
+      "bytes": 2375,
+      "path": "source-audit.json",
+      "sha256": "52edd8be8da9a72b98eade4655079373cd0bfd6c261a25e439cb9976105fd411"
+    }
+  ],
+  "native_cases_executed": 0,
+  "purpose": "Preserve original exact control bytes across Git text checkout filters; no source/provider/XCTest evidence normalization",
+  "scope": "TEST_ONLY_PORTABLE_CONTROL_EVIDENCE_NOT_NATIVE_ACCEPTANCE"
+}

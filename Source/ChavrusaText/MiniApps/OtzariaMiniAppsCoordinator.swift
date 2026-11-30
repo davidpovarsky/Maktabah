@@ -129,6 +129,24 @@ final class OtzariaMiniAppsCoordinator {
         } catch { show(error: error, sourceView: textView) }
     }
 
+    /// A study fragment supplies its real persisted draft and canonical target.
+    /// Selection offsets belong to this document, never to the parent reader.
+    func showStudySelection(annotation: Annotation, sourceText: String, range: NSRange,
+                            title: String, textView: UITextView) {
+        do {
+            guard annotation.id == nil, annotation.backendLocator != nil, textView.window != nil,
+                  let selectedText = LibraryStudyTextRanges.substring(sourceText, range: range),
+                  !selectedText.isEmpty, LibraryStudyTextRanges.sameBytes(selectedText, annotation.context) else {
+                throw MiniAppBridgeError.invalidSelection
+            }
+            let document = try OtzariaMiniAppsDocument(annotation: annotation, draft: "", selection: nil,
+                isReaderSelection: true, editorID: nil, title: title)
+            let selection = MiniAppTextSelection(location: range.location, length: range.length, text: selectedText)
+            present(document: document, inputText: selectedText, sourceText: sourceText,
+                sourceSelection: selection, sourceView: textView)
+        } catch { show(error: error, sourceView: textView) }
+    }
+
     func showEditor(annotation: Annotation, draft: String, selection: NSRange?,
                     editorID: UUID, textView: UITextView?) {
         do {

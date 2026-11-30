@@ -1,6 +1,11 @@
 import Foundation
 
 enum OtzariaInspectorDocumentMapper {
+    static func studySegment(bookID: Int, lineIndex: Int, heRef: String?, content: String) -> LibraryTextSegment {
+        LibraryTextSegment(locator: lineLocator(bookID: bookID, lineIndex: lineIndex), heRef: heRef,
+                           primaryText: content.otsariaPlainText, translation: nil)
+    }
+
     static func section(
         from unit: OtzariaReadingUnit,
         previousStartLineIndex: Int?,
@@ -64,7 +69,92 @@ enum OtzariaInspectorDocumentMapper {
     }
 }
 
-struct OtzariaInspectorRelationshipsProvider: LibraryRelationshipsProviding, @unchecked Sendable {
+struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding, LibraryStudyTextProviding, @unchecked Sendable {
+    func studyGraph(for section: LibraryTextSection) async throws -> LibraryStudyGraph {
+        #if os(iOS)
+        guard section.locator.backend == .otzaria,
+              let bookID = Self.bookID(from: section.locator.workKey) else { throw LibraryBackendError.invalidLocator }
+        let indexes = try section.segments.map { segment -> Int in
+            guard segment.locator.backend == .otzaria, segment.locator.workKey == section.locator.workKey,
+                  case .legacyLine(let index) = segment.locator.position else { throw LibraryBackendError.invalidLocator }
+            return index
+        }
+        let task = Task.detached(priority: .userInitiated) {
+            let bridge = OtzariaMaktabahBridge.shared
+            let generation = bridge.generationSnapshot()
+            let rows = try bridge.getAnchoredLinksMetadataForLineIndices(bookID: bookID, sourceLineIndices: indexes)
+            try Task.checkCancellation()
+            guard bridge.generationSnapshot() == generation else { throw LibraryBackendError.staleRequest }
+            return Self.studyGraph(section: section, rows: rows)
+        }
+        return try await withTaskCancellationHandler {
+            let value = try await task.value
+            try Task.checkCancellation()
+            return value
+        } onCancel: { task.cancel() }
+        #else
+        throw LibraryBackendError.capabilityUnavailable
+        #endif
+    }
+
+    func studyText(for link: LibraryStudyLink, version: LibraryTextVersionSelection?) async throws -> [LibraryTextSegment] {
+        #if os(iOS)
+        guard version == nil else { throw LibraryBackendError.capabilityUnavailable }
+        guard link.source.locator.backend == .otzaria,
+              let bookID = Self.bookID(from: link.source.locator.workKey) else { throw LibraryBackendError.invalidLocator }
+        let indexes = try link.targetLocators.map { target -> Int in
+            guard target.backend == .otzaria, target.workKey == link.source.locator.workKey,
+                  case .legacyLine(let index) = target.position else { throw LibraryBackendError.invalidLocator }
+            return index
+        }
+        let task = Task.detached(priority: .userInitiated) {
+            let bridge = OtzariaMaktabahBridge.shared
+            let generation = bridge.generationSnapshot()
+            let result = try bridge.fetchStudyText(bookID: bookID, lineIndices: indexes).map { row in
+                OtzariaInspectorDocumentMapper.studySegment(bookID: bookID, lineIndex: row.lineIndex,
+                    heRef: row.heRef, content: row.content)
+            }
+            try Task.checkCancellation()
+            guard bridge.generationSnapshot() == generation else { throw LibraryBackendError.staleRequest }
+            return result
+        }
+        return try await withTaskCancellationHandler {
+            let value = try await task.value
+            try Task.checkCancellation()
+            return value
+        } onCancel: { task.cancel() }
+        #else
+        throw LibraryBackendError.capabilityUnavailable
+        #endif
+    }
+
+    static func studyGraph(section: LibraryTextSection, rows: [OtzariaAnchoredLinkedSource]) -> LibraryStudyGraph {
+        let locators = Dictionary(section.segments.map { ($0.locator.position, $0.locator) }, uniquingKeysWith: { first, _ in first })
+        var groups: [String: [OtzariaAnchoredLinkedSource]] = [:]
+        var order: [String] = []
+        for row in rows {
+            let source = row.source
+            let id = "otzaria|\(source.id)|\(source.matchedSide)|\(source.linkedBookId)|\(source.linkedLineId)"
+            if groups[id] == nil { order.append(id) }
+            groups[id, default: []].append(row)
+        }
+        let links = order.compactMap { id -> LibraryStudyLink? in
+            guard let members = groups[id], let first = members.first else { return nil }
+            let selected = Set(members.map(\.anchorLineIndex))
+            let anchors = section.segments.compactMap { segment -> TextLocator? in
+                guard case .legacyLine(let index) = segment.locator.position, selected.contains(index) else { return nil }
+                return locators[.legacyLine(index)]
+            }
+            guard !anchors.isEmpty else { return nil }
+            let source = map(first.source, currentBookIsBaseBook: first.currentBookIsBaseBook)
+            let targets = Array(Set(members.flatMap(\.linkedLineIndices))).sorted().map {
+                TextLocator(backend: .otzaria, workKey: source.locator.workKey, position: .legacyLine($0))
+            }
+            return LibraryStudyLink(id: id, sourceLocators: anchors, targetLocators: targets, source: source)
+        }
+        return .init(sectionLocator: section.locator, links: links, unanchoredSources: [])
+    }
+
     func links(for locator: TextLocator) async throws -> [LibraryRelatedSource] {
         #if os(iOS)
         let backgroundTask = Task.detached(priority: .userInitiated) { () -> [LibraryRelatedSource] in
@@ -108,11 +198,15 @@ struct OtzariaInspectorRelationshipsProvider: LibraryRelationshipsProviding, @un
     }
 
     static func map(_ source: OtzariaLinkedSource) -> LibraryRelatedSource {
+        map(source, currentBookIsBaseBook: true)
+    }
+
+    private static func map(_ source: OtzariaLinkedSource, currentBookIsBaseBook: Bool) -> LibraryRelatedSource {
         let classification = OtzariaRelationshipClassifier.classify(
             rawConnectionType: source.rawConnectionType,
             matchedSide: source.matchedSide,
             currentBookId: source.matchedSide == 0 ? source.sourceBookId : source.targetBookId,
-            currentBookIsBaseBook: true,
+            currentBookIsBaseBook: currentBookIsBaseBook,
             linkedBookId: source.linkedBookId,
             linkedBookTitle: source.bookTitle,
             linkedBookIsBaseBook: source.linkedBookIsBaseBook,

@@ -1,0 +1,53 @@
+test_actual_metadata_is_bounded_and_excludes_log_argv_and_environment (__main__.ObserverControls.test_actual_metadata_is_bounded_and_excludes_log_argv_and_environment) ... SDK_OBSERVATION {"actual_phase_fields": [{"full_sdk_accepted": false, "path": "hosted-sdk-controller/RESULT.json", "phase": "ORIGINAL_FULL_FRAMEWORK_AND_EXTERNAL_CONSUMER"}, {"path": "hosted-sdk-evidence/execution.json", "phase": "ACTUAL_EXTERNAL_RESOURCE_RUNTIME"}], "event": "control", "grants_qualification": false, "kind": "debug", "observed_disk_free_bytes": 5283426304, "observed_unix": 1795993681.595587, "observer_elapsed_seconds": 0.004720708995591849, "processes": {"observation": "controller_process_not_observed_in_snapshot_step"}, "recent_log_metadata": [{"bytes": 38, "modified_unix": 1795993681.5868635, "path": "hosted-sdk-evidence/boot-status.stderr.log"}, {"bytes": 38, "modified_unix": 1795993681.5858073, "path": "hosted-sdk-evidence/boot-status.stdout.log"}, {"bytes": 145, "modified_unix": 1795993681.583031, "path": "hosted-sdk-controller/outer.command.json"}, {"bytes": 38, "modified_unix": 1.0, "path": "hosted-sdk-controller/outer.stdout.log"}]}
+ok
+test_diagnostic_start_and_finish_failure_do_not_replace_original_exit (__main__.ObserverControls.test_diagnostic_start_and_finish_failure_do_not_replace_original_exit) ... ok
+test_partial_or_missing_phase_remains_unknown (__main__.ObserverControls.test_partial_or_missing_phase_remains_unknown) ... SDK_OBSERVATION {"actual_phase_fields": [], "event": "partial_control", "grants_qualification": false, "kind": "debug", "observed_disk_free_bytes": 5283487744, "observed_unix": 1795993681.6211782, "observer_elapsed_seconds": 0.00017212500097230077, "processes": {"observation": "controller_process_not_observed_in_snapshot_step"}, "recent_log_metadata": []}
+ok
+test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort (__main__.ObserverControls.test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort) ... ERROR
+test_same_process_original_argv_import_path_and_systemexit (__main__.ObserverControls.test_same_process_original_argv_import_path_and_systemexit) ... SDK_OBSERVATION {"controller": "original.py", "controller_pid": 64932, "controller_sha256": "fcc4674be23d32df71fbfcee98be6148fdba67e4799a1487edd4f9ee81b5d869", "event": "controller_start", "grants_qualification": false, "observed_unix": 1795993695.194991}
+SDK_OBSERVATION {"event": "controller_exit", "exit_kind": "SystemExit", "grants_qualification": false, "observed_unix": 1795993695.2203012, "original_exit_code": 7}
+FAIL
+test_sigint_and_sigterm_match_unwrapped_original (__main__.ObserverControls.test_sigint_and_sigterm_match_unwrapped_original) ... ok
+
+======================================================================
+ERROR: test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort (__main__.ObserverControls.test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-unified-study-release-20261129/sdk-observer-controls-1023/HostedSDK/test_sdk_observer.py", line 168, in test_rapid_exit_preserves_original_codes_without_daemon_stdout_abort
+    stdout, stderr = process.communicate(timeout=5)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/homebrew/opt/python@3.12/bin/python3.12', '-u', '-c', "import importlib.util,os\nfrom pathlib import Path\ns=importlib.util.spec_from_file_location('observer','/Users/m1/builds/otzaria-unified-study-release-20261129/sdk-observer-controls-1023/hosted_sdk_observer.py')\nm=importlib.util.module_from_spec(s);s.loader.exec_module(m)\no=m.Observer(Path('/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmpdqw_03kv'),'debug',os.getpid())\nm.observed_controller(Path('/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmpdqw_03kv/controllers/original.py'),[],o)\n"]' timed out after 5 seconds
+
+======================================================================
+FAIL: test_same_process_original_argv_import_path_and_systemexit (__main__.ObserverControls.test_same_process_original_argv_import_path_and_systemexit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otzaria-unified-study-release-20261129/sdk-observer-controls-1023/HostedSDK/test_sdk_observer.py", line 97, in test_same_process_original_argv_import_path_and_systemexit
+    self.assertEqual(value, {"pid": os.getpid(), "argv": [str(controller), "--platform", "iphonesimulator"],
+AssertionError: {'pid[16 chars]: ['/private/var/folders/gc/cfct9cdj5y3fydcmx_[246 chars]ort'} != {'pid[16 chars]: ['/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc00[230 chars]ort'}
+- {'argv': ['/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp5hraqdq7/controllers/original.py',
+?            --------
+
++ {'argv': ['/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp5hraqdq7/controllers/original.py',
+            '--platform',
+            'iphonesimulator'],
+-  'file': '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp5hraqdq7/controllers/original.py',
+?           --------
+
++  'file': '/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp5hraqdq7/controllers/original.py',
+   'name': '__main__',
+   'pid': 64932,
+   'sibling': 'original-controller-import'}
+
+----------------------------------------------------------------------
+Ran 6 tests in 24.656s
+
+FAILED (failures=1, errors=1)
+{"controls_sha256": "5f433282c5e05d5de74cf48d36c80103baf17ae91ba5d0c67aa7dc63e9c67061", "errors": 1, "failures": 1, "module_sha256": "ea0050789565748f975de1298d801a3ac144deb86477691718f11142724a28f8", "native_sdk_qualification_granted": false, "platform": "macOS-27.0-arm64-arm-64bit", "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]", "scope": "OBSERVER_PROCESS_SIGNAL_DISCLOSURE_CONTROLS_ONLY", "skipped": 0, "status": "FAIL", "tests_run": 6}

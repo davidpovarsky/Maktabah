@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "scope": "CAPACITY_REVIEW_AND_TWO_LEAF_CLEANUP_ONLY_NOT_APP_OR_RELEASE_ACCEPTANCE",
+  "actual_cleanup": {
+    "schema_version": 1,
+    "action": "remove_only_two_reviewed_regenerable_Notebook_compiler_leaves",
+    "started_at": 1795995657.803676,
+    "review_sha256": "d382a7ed8c0237f765ddfa55113517e1dbae4f307515a7faa6ab633d5141e9a5",
+    "fresh_guard_sha256": "7d9dd8a5479c736ccdf42918e3b547a31084547e04ccc3f2e5c14ead0fb56181",
+    "owner_observation": {
+      "oracle_collected_at": 1795995615,
+      "observed_at": 1795995621.890708,
+      "explicit_state": "stopped",
+      "run": "chat-a75b96c0678a43689307a67deca61be8",
+      "last_owner_at": 1795985055,
+      "new_processes": []
+    },
+    "candidates": [
+      {
+        "path": "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/Build/Intermediates.noindex",
+        "files": 6997,
+        "directories": 311,
+        "symlinks": 17,
+        "allocated_bytes": 727207936,
+        "newest_mtime": 1795982086.5477123
+      },
+      {
+        "path": "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/SDKExplicitPrecompiledModules",
+        "files": 641,
+        "directories": 0,
+        "symlinks": 0,
+        "allocated_bytes": 541687808,
+        "newest_mtime": 1795981026.4497492
+      }
+    ],
+    "before": {
+      "available_bytes": 1067855872,
+      "raw": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 434722688   1042828   100% 6762065 10428280   39%   /System/Volumes/Data\n"
+    },
+    "preserved": "source, Products, logs, xcresults, archives, exports, dSYMs, all devices and data, signing, all other project caches",
+    "finished_at": 1795995659.739383,
+    "deleted": [
+      "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/Build/Intermediates.noindex",
+      "/Users/m1/caches/DerivedData/notebook-hebrew-release-20261127/SDKExplicitPrecompiledModules"
+    ],
+    "after": {
+      "available_bytes": 2245263360,
+      "raw": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk3s5   482797652 433572876   2192640   100% 6754100 21926400   24%   /System/Volumes/Data\n"
+    },
+    "observed_free_byte_change": 1177407488,
+    "scope_completed": true,
+    "reclaim_limitation": "df delta is immediate observed volume change; APFS and concurrent project writes may affect it"
+  },
+  "additional_review_scope": "Read-only six-target optional shortlist; no additional cleanup claimed here. Subsequent free-space improvement from shared-host activity is not attributed to this task.",
+  "archive": {
+    "file": "review-evidence.zip",
+    "bytes": 32720,
+    "sha256": "5b7d04ee7851c6aedaa11f0790358ed2b177f16ec326e39ecaa9b5abfa8d2961",
+    "members": {
+      "REVIEW.json": {
+        "bytes": 49217,
+        "sha256": "d382a7ed8c0237f765ddfa55113517e1dbae4f307515a7faa6ab633d5141e9a5"
+      },
+      "cleanup-result.json": {
+        "bytes": 2207,
+        "sha256": "9dd0cca2eaa218cb902e5ec14c164503cf29ccfd4bedd352bd4309ea4744bf74"
+      },
+      "top-level-inventory.json": {
+        "bytes": 13501,
+        "sha256": "507da3e8067e51a91decb6b9c73cf05ff912b5a682a526110318f8fadc4cb63b"
+      },
+      "REVIEW_SECOND.json": {
+        "bytes": 96840,
+        "sha256": "a15f519d598afd0da577f7dcc362985053ef25f5e9660b48f6df2669d8c65e25"
+      }
+    }
+  }
+}

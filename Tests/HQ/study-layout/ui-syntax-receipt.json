@@ -1,0 +1,159 @@
+{
+  "scope": "Syntax parse only; no Apple framework typecheck or native acceptance",
+  "compiler": "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.3.3+Asserts\\usr\\bin\\swiftc.EXE",
+  "exit": 0,
+  "seconds": 1.420262098312378,
+  "bundleSHA256": "0ad13aed0caec8a578350f4ecbeec617134fad8473d3f938481e34083be036db",
+  "files": [
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "sha256": "d7a448715224c3e9574b8c6307805c32eb4088b662555538f0246e1b1b9cf935"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "sha256": "d70abbc7420774cfa4cdab0811f1364aa2fe64e9f6d06f39398c3c304beb3300"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+      "sha256": "f556bfb86ae0aba27c0894ac7181ebba93ee141a4fcfd2cfd61e8019ce6184da"
+    },
+    {
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+    },
+    {
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+      "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "sha256": "300469794340f2bb0a1fe75dd9124951441799e47b63e2a19a63ff1d4612680b"
+    },
+    {
+      "path": "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "sha256": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "sha256": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "sha256": "66c8a3c517c04aab9ec9f0b3bf171c67f01177c0fef7e9f5e89956b6c3bfa6ff"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "sha256": "2b5a1f9a4c0e2644e1249f7922a41c6af5dbd6b21a64177f27980ca6537ad7b2"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "sha256": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "sha256": "d202beb466c7c4c1b0a9e663881613dd78da5222203f732e024afb9fed4e155d"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "81361a0ef82bee0570ff52a679ccce349fa0e4913aba4d1f07a362f6adbdc118"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
+      "sha256": "cef3a7ea5b4b252c6634ed0f132cdda58cb543c1fca93a8c99ccfd7c17b84ceb"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift",
+      "sha256": "d041435c2c4c8f4adc01eb419a9bce7531e98aa30c6beaa6959b168b39e5142b"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "sha256": "885f93ab32fde14563a7e8758e57ce554c762fbad13e519298b58f3275cbf135"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift",
+      "sha256": "c6e4f43d2da0f1c6ab077c654baeb251c5ad675cb9faee02664cdb8a8a918243"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "sha256": "c6922a83366ba62afe9e7fdc9331a7cc3b19d6ad7f3bd70502bd2997d4cab6c3"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "sha256": "d0d69908ea8167ca2d45ebd0fafb9979b37b2616569736f862a0bbdc7d9dfefb"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+      "sha256": "55f2ddcd63729d1ddf9c7067fff20fdb7a3b8c7e8f999360fd6a6c6ab9066e79"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "sha256": "14d33d20e543186f1c03cbbf3ffc848e95e23b52710c68e7fb7d372579b58e4d"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+      "sha256": "f97fa4ec3ca632d5a6199bc1091b6ca86175555c4877768e8e480960363ef746"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "sha256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+      "sha256": "224cd286e4617367e4d3a12ff5bbcc699ff365007fd84763869b4f56eb0f049c"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift",
+      "sha256": "2971cd56fd3e3897d61d0c7558507bddee9d1d6aeed58ca073cc2a2047125f1b"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "sha256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift",
+      "sha256": "c0252a4669f2c32ea1d910e58a5b0a2dd8b836d7e637256f165d53ad1f042913"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "sha256": "97cfded34af7770f867aee160b321c8feb53ab7990524f0b59328afa7754b4aa"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "sha256": "7b7d18cdb4875046e6c49323b202b9c2f9c3f759a6f3b03eeab880337a28e3ec"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "sha256": "88a8e02baec46ba2468ca8c80858baf68317b5cb2daf722c2298b41739326025"
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "sha256": "ef251964e5cbba4ff3e8db54f3db55e7a5b52d196e5f6737bdf1dbc41e6787b7"
+    },
+    {
+      "path": "Tests/HQ/study-layout/StudyColumnChecks.swift",
+      "sha256": "c710b39654e29d4d376f2c0e71de693a9a7fbf118237fc6c672c940d1b35621e"
+    },
+    {
+      "path": "Tests/HQ/study-layout/StudyLayoutPreferencesChecks.swift",
+      "sha256": "e55be9ceeb5a9a62a47416ce709f7f61572a60630ad889d7897a0bb1607c5119"
+    }
+  ],
+  "stdout": "",
+  "stderr": ""
+}

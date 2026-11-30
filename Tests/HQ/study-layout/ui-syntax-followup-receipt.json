@@ -1,0 +1,40 @@
+{
+  "scope": "Syntax parse only, five integration refinements",
+  "exit": 0,
+  "seconds": 0.800879955291748,
+  "bundleSHA256": "11160eda172012b12937465fbd68377b398153316b0363f3de8b99f170a79eae",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "bytes": 17421,
+      "previous": "d70abbc7420774cfa4cdab0811f1364aa2fe64e9f6d06f39398c3c304beb3300"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift",
+      "sha256": "bacf3a41e8120ab6fd4e8751d121b6ae9d2704278913386b8014634f2f2c3e34",
+      "bytes": 16969,
+      "previous": "d041435c2c4c8f4adc01eb419a9bce7531e98aa30c6beaa6959b168b39e5142b"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "sha256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+      "bytes": 4955,
+      "previous": "885f93ab32fde14563a7e8758e57ce554c762fbad13e519298b58f3275cbf135"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "sha256": "52384a13a18409831478a9d929058c7d5adbce57d92e111ac37453f63b6e8295",
+      "bytes": 5889,
+      "previous": "c6922a83366ba62afe9e7fdc9331a7cc3b19d6ad7f3bd70502bd2997d4cab6c3"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift",
+      "sha256": "c1ad2e2ea13b578857749fee885b45b2136ef446ae995fbde6d863f79bc2a483",
+      "bytes": 7596,
+      "previous": "c0252a4669f2c32ea1d910e58a5b0a2dd8b836d7e637256f165d53ad1f042913"
+    }
+  ],
+  "stdout": "",
+  "stderr": ""
+}

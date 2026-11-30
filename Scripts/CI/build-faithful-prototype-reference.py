@@ -7,6 +7,7 @@ the original CommandPalette dependency uses the owner's immutable source pin.
 """
 import hashlib
 import json
+import runpy
 from pathlib import Path
 import subprocess
 
@@ -59,7 +60,8 @@ pbx += f"}}; rootObject = {identifier('001')}; }}\n"
 subprocess.run(["plutil", "-lint", str(project / "project.pbxproj")], check=True)
 subprocess.run(["xcodebuild", "build", "-project", str(project), "-scheme", "SafariPrototypeReference",
                 "-configuration", "Debug", "-sdk", "iphonesimulator", "-destination", "generic/platform=iOS Simulator",
-                "-derivedDataPath", str(output / "DerivedData"), "CODE_SIGNING_ALLOWED=NO", "ARCHS=arm64"], check=True)
+                "-derivedDataPath", str(output / "DerivedData"), "CODE_SIGNING_ALLOWED=NO", "ARCHS=arm64"], check=True,
+               env=runpy.run_path(str(root / "Scripts/CI/hq-stage2-focused-apple.py"))["xcodebuild_environment"](["xcodebuild"], None))
 app = output / "DerivedData/Build/Products/Debug-iphonesimulator/SafariPrototypeReference.app"
 subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(app)], check=True)
 manifest = {"sourceSHA256": source_hash, "commandPaletteRevision": pin,

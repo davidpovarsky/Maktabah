@@ -1,0 +1,22 @@
+{
+  "scope": "Windows Swift syntax parse only; no Apple framework typecheck, native observer execution or application qualification",
+  "source_parent": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "source_file": "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift",
+  "source_sha256": "2b9f53d3884490244794bd6ab8182c310ee0c7485f7b999af4d73c0d5f4e2402",
+  "source_bytes": 15771,
+  "swift_executable": "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.3.3+Asserts\\usr\\bin\\swiftc.EXE",
+  "swift_version": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "command": [
+    "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.3.3+Asserts\\usr\\bin\\swiftc.EXE",
+    "-frontend",
+    "-parse",
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.24393534660339355,
+  "completed_utc": "2026-11-30T01:04:25.437892+00:00",
+  "log_sha256": "3cadabec897fd961a14ae0f164fbcc2d872da835fd7c259079ac6fab44594c72",
+  "log_bytes": 15,
+  "native_qualified": false,
+  "compiler_patch_inverse": "Both compiler-site inverse edits reproduce exact complete prior Git blobs"
+}

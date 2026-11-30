@@ -59,6 +59,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
     let searchModeRaw: Int?
     let nearDistance: Int?
     let highlightTerms: [String]?
+    let studyLayout: LibraryStudyLayoutPreferences?
 
     init(
         id: UUID = UUID(),
@@ -77,7 +78,8 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
         searchText: String? = nil,
         searchModeRaw: Int? = nil,
         nearDistance: Int? = nil,
-        highlightTerms: [String]? = nil
+        highlightTerms: [String]? = nil,
+        studyLayout: LibraryStudyLayoutPreferences? = nil
     ) {
         self.id = id
         self.bookId = bookId
@@ -96,6 +98,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
         self.searchModeRaw = searchModeRaw
         self.nearDistance = nearDistance
         self.highlightTerms = highlightTerms
+        self.studyLayout = studyLayout?.normalized(for: backendLocator ?? locator)
     }
 }
 

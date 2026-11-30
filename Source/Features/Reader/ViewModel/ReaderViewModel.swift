@@ -175,6 +175,9 @@ class ReaderViewModel: ViewModelBase {
     var fetchScrollPosition: (() -> CGPoint?)?
     @ObservationIgnored
     var fetchSelectedRange: (() -> NSRange?)?
+    /// Semantic handoff from the original TextKit viewport to downstream layouts.
+    @ObservationIgnored
+    var fetchVisibleSourceCharacterIndex: (() -> Int?)?
     /// Supplied only by this model's actual original TextKit view. A model
     /// locator alone cannot attest rendered text or a visible focused segment.
     @ObservationIgnored

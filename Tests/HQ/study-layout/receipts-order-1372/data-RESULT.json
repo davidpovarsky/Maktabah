@@ -1,0 +1,34 @@
+{
+  "suite": "data",
+  "at": "2026-11-29T22:24:19.210748+00:00",
+  "head": "1372dd51dcd86e87ca2cbbae2b49ede0f26e520d",
+  "sources": {
+    "Source\\LibraryBackend\\LibraryBackendModels.swift": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+    "Source\\LibraryBackend\\LibraryBackendProtocols.swift": "933d0db9caa14f3b89e870fe87f1162be54911496429f5881814d9d83704c96d",
+    "Source\\Sefaria\\Domain\\SefariaModels.swift": "9e7a9caa5f1aea50cfa878eaeb5940376dcb23a71811f34c31858c1db44cc358",
+    "Source\\LibraryBackend\\StudyLayout\\LibraryStudyModels.swift": "8243fa81574c663130a6848af2e0ab302014a18c96510439f831d0bb7818acf1",
+    "Source\\LibraryBackend\\StudyLayout\\LibraryStudyRepository.swift": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
+    "Tests\\HQ\\study-layout\\StudyDataAcceptance.swift": "949436934cf88184fe202562816a105a8cfb00023396fb40731f6048a7aa784c"
+  },
+  "command": [
+    "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Swift\\Toolchains\\6.3.3+Asserts\\usr\\bin\\swiftc.EXE",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\LibraryBackendModels.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\LibraryBackendProtocols.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\Sefaria\\Domain\\SefariaModels.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyModels.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Source\\LibraryBackend\\StudyLayout\\LibraryStudyRepository.swift",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\Tests\\HQ\\study-layout\\StudyDataAcceptance.swift",
+    "-o",
+    "C:\\Users\\DAVID\\Code\\Maktabah-study-data-20261129\\build\\study-layout-tests\\data\\acceptance.exe"
+  ],
+  "native_ui_executed": false,
+  "physical_device_executed": false,
+  "compile_exit": 0,
+  "run_exit": 0,
+  "status": "PASS"
+}

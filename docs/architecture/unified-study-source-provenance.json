@@ -1,0 +1,137 @@
+{
+  "base": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "observed_files": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "upstream": "100644 blob 9b3c071035faaddc259200520cde61378b1f278a\tMaktabah.xcodeproj/project.pbxproj",
+      "base": "100644 blob 805141949c93d201a6b2679da4355740978b2504\tMaktabah.xcodeproj/project.pbxproj"
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "upstream": "",
+      "base": "100644 blob d3c3451a79e2d0ded0db3a22d7754ea85747e99c\tSource/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "upstream": "",
+      "base": "100644 blob eec2101e81bc2000900cee55df3a35da6921a99e\tSource/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "upstream": "",
+      "base": "100644 blob 55be705705f492b8ade9513cf8297d1a11066ec7\tSource/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "upstream": "",
+      "base": "100644 blob 024a2adf8911f1e8488611ce78eae882c16bb4a5\tSource/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "upstream": "100644 blob 46d9689481bacfb83718c1c5345522c99d1db9a6\tSource/Features/Reader/Models/ReaderState.swift",
+      "base": "100644 blob d479ce82e470a3e98dc04899718eafb3e1e93f28\tSource/Features/Reader/Models/ReaderState.swift"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "upstream": "100644 blob 089bc66f0207526526ca17a159145c1149818e27\tSource/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "base": "100644 blob 9234fc460a2d206e373db9747077b312121940db\tSource/Features/Reader/ViewModel/ReaderViewModel.swift"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "upstream": "100644 blob 77895eed242e9e83128d83d4551757c00df6f397\tSource/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "base": "100644 blob f96646f4b645aaa6e9a2312b3347ba80f162272f\tSource/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "upstream": "100644 blob bc634525dcd5542a9191f6ea41658de6ddc502b1\tSource/Features/Reader/iOS/ViewOptionsView.swift",
+      "base": "100644 blob 2e1f2118885db8df17d8aaa95e0c5dde6d690ea8\tSource/Features/Reader/iOS/ViewOptionsView.swift"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "upstream": "100644 blob e7c8ddd1fcd9092ac3537afa7b53330631150ed8\tSource/Features/Reader/iOS/iOSReaderView.swift",
+      "base": "100644 blob d7df4a7e272ec2d48d2b6b1089410af4c9025fd2\tSource/Features/Reader/iOS/iOSReaderView.swift"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "upstream": "",
+      "base": "100644 blob 40aaee2fd6ba6c7aac66d228f1facb5877ebd2ad\tSource/LibraryBackend/BackendCoordinator.swift"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "upstream": "",
+      "base": ""
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+      "upstream": "",
+      "base": ""
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift",
+      "upstream": "",
+      "base": ""
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "upstream": "",
+      "base": ""
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "upstream": "",
+      "base": "100644 blob 02b634f50872ae16ee8e6b089954904bf052e2ec\tSource/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "upstream": "",
+      "base": "100644 blob e116f85eb3ab5e7d58a65025301bf4185e4629a1\tSource/Otzaria/Reading/OtzariaLineSourcesService.swift"
+    },
+    {
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift",
+      "upstream": "",
+      "base": "100644 blob 869ee27b3f722e9fcd8bb4fd1567a0a69ab01c23\tSource/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "upstream": "100644 blob 1f18b94eb518e265924d3f8cc2548a35f877a153\tSource/UI/iOS/Managers/iOSNavigationManager.swift",
+      "base": "100644 blob 180e135b861fec2e6ed71e88c6120503c46d5e65\tSource/UI/iOS/Managers/iOSNavigationManager.swift"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "upstream": "",
+      "base": "100644 blob 41b29a581f9e76bd127359db94f6a804f324efdf\tSource/UI/iOS/Managers/iOSReaderSessionManager.swift"
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "upstream": "100644 blob 273c0d145b1b76b1bd506b61d827c4ed8764d6fe\tSource/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "base": "100644 blob 2e88624b715c3ef9e6fc8d65fbbbb77877ea1a7e\tSource/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+    },
+    {
+      "upstream": "100644 blob 060e6204fdb8c0f5bc992b4d109733738d7ac575\tSource/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "base": "100644 blob fa7fb390fa4931445d785a4b24b8f91da021fb55\tSource/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift"
+    },
+    {
+      "upstream": "",
+      "base": "100644 blob 2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3\tSource/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift"
+    },
+    {
+      "upstream": "",
+      "base": "100644 blob d31632706b84525087f044a46642dd9fa7a5dcb4\tSource/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift"
+    },
+    {
+      "upstream": "",
+      "base": "100644 blob 880911a12cdbd6bec23db7f8c75c2857d60dbdbb\tSource/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift"
+    },
+    {
+      "upstream": "",
+      "base": "100644 blob d6156535eac36ef171577b99f91291edfed54960\tSource/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift"
+    }
+  ]
+}

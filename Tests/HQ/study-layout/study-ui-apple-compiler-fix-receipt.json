@@ -1,0 +1,29 @@
+{
+  "kind": "ACTUAL_APPLE_STUDY_UI_COMPILER_FIXES_SYNTAX_ONLY",
+  "parentCandidate": "5d41493305bca679ecdbec5aa006ea8ca90f4765",
+  "source": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+  "beforeSHA256": "4b26541de33a51ee310a8e1c11c83a9acbdb2ec5373b8666a64f7fa11b66d8d0",
+  "afterSHA256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283",
+  "diagnosticLogSHA256": "7ad6daad9d75db15b920dc7bff40a66302da108dd40eaf417a5304658b7f7327",
+  "diagnosticLogBytes": 2495508,
+  "actualAppleTypecheckExitBeforeFix": 1,
+  "actualAppleErrorsBeforeFix": 3,
+  "changes": [
+    "Make original local annotation column reader explicitly MainActor, matching its existing caller and assertion owner",
+    "Use native query firstMatch.exists for original selected-mode lookup",
+    "Use native query firstMatch.exists for actual loading-error absence"
+  ],
+  "assertionsAndTimeoutsChanged": false,
+  "command": [
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-layouts-20261129\\Maktabah-iOSUITests\\StudyLayoutAcceptanceTests.swift"
+  ],
+  "syntaxExitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "nativeTypecheckAfterFix": false,
+  "nativeUIExecuted": false,
+  "observedAtUTC": "2026-11-29T23:03:31.361661+00:00"
+}

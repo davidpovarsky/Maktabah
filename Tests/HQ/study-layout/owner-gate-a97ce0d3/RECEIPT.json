@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "ORIGINAL_OWNER_SOURCE_APPROVAL_GATE_ONLY_NOT_NATIVE_OR_RELEASE_ACCEPTANCE",
+  "candidate_sha": "a97ce0d3d9b16a4c167c5ecc09fa2486564b1021",
+  "status": "OWNER_APPROVAL_VERIFIED",
+  "protected_path_count": 79,
+  "verified_protected_paths": 79,
+  "exit_code": 0,
+  "elapsed_seconds": 20.093999999997322,
+  "actual_runtime": {
+    "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+    "cryptography": "46.0.7"
+  },
+  "immutable_gate_sha256": "ab0da734ad6328da65da410e4d09d4e2911e423c82d7808df452fe8dae90aaaa",
+  "immutable_verifier_commit": "978db8b37256d4dd2d58e91a0ea8d531798221c0",
+  "immutable_verifier_sha256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676",
+  "original_external_public_key_sha256": "b0f0fa39ad1b59595699cd7eaef340a17567c9ff8dbe1408c2372c2a5866818b",
+  "signing_performed": false,
+  "registry_modified": false,
+  "source_tree": "fb2029be363196850e524c50c686245ce74eac01",
+  "ui_test_tree": "824e8528a236dcf4d5487c8c44932f1ba95ddc4f",
+  "clean_after": true,
+  "observed_at": "2026-11-29T23:32:31.044292+00:00",
+  "raw_archive": {
+    "path": "raw-evidence.zip",
+    "bytes": 17900,
+    "sha256": "8a5dcd3058b5516966f11e02ddfe4a0fde0b3aee667356e274d8b69a2ebd5ec3",
+    "files": {
+      "ACTUAL-RUN.json": {
+        "bytes": 1427,
+        "sha256": "d4d0b1c864ce5ceb6d633c664542a1ca663e953df4fffcc5055282214b57cc47"
+      },
+      "owner-approval-gate.json": {
+        "bytes": 6203,
+        "sha256": "3a4247ab15d8f4e4f14b46241eacc9050ff7865bda3eb08eedf0c13f6cb44037"
+      },
+      "boundary-guard-report.json": {
+        "bytes": 86891,
+        "sha256": "6652243013ce2220828b789161b19f4c49506b36415f3eb3fbd05adca74d9338"
+      }
+    }
+  },
+  "retention": "Original bytes, including original CRLF line endings, are retained in the archive; this summary is serialized with LF for review. The ordinary release workflow must verify its exact candidate with its original hosted runtime."
+}
