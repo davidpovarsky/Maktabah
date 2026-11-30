@@ -101,3 +101,65 @@ the original runtime corpus admission, actual system hierarchy observation,
 two-window receiving-scene evidence and additional backend resource runs remain
 with the shared genuine native lane. No result from R1/R2 component tests is
 relabeled as R3/R4/R5 system UI acceptance.
+
+## Phase producer and gate follow-up — 2026-11-30
+
+Root assigned a new isolated branch/worktree `codex/system-runtime-gates-20261130`
+from cumulative `6ace315b2d33a640e322146fdf275aefb80d0470`. The original runtime
+preparation history above remains a historical checkpoint. Current ownership is
+in `PHASE_GATE_OWNERSHIP.md`.
+
+The existing full production release worker now conditionally invokes one
+focused controller after its genuine Debug corpus installation and before its
+original Release upgrade. The controller consumes the original transferred
+app/UI products plus the real R1 hosted-test build; it adds no build or simulator.
+The additive hosted test obtains all three backends through original owners,
+including real search readiness and full production index provenance. It does
+not derive expected content from an Intent, Spotlight or the background facade.
+
+Independent review found and corrected a real identity assumption in preparation:
+Otzaria catalog work keys normally use original file paths, while old search
+results exposed numeric aliases. The producer retains both raw identities and
+proves them through the original resolver with `expectedBookId: 0`, followed by
+an exact ID/line comparison. The source agent separately fixes the production
+adapter. Strict ActionCore catalog/scope validation and exact Intent identities
+remain unchanged. Embedded's structured search-hit ID is derived solely from
+its observed original locator/version/language tuple; its coordinator ID has a
+different delimiter representation.
+
+Read/write negative cases are split. Phase selections are 6/9/15/29 cumulative
+real UI invocations for R2/R3/R4/R5 respectively. Core read/search, Action and
+Spotlight paths require all three engines; later phases cannot satisfy earlier
+missing backend work. Source-qualified Spotlight metadata is a separate reviewed
+product correction (`f41980750`), with exact evidence (`84c538ea3`); all 16 original
+projection/SQLite/reconciliation control groups passed on the Mac. CoreSpotlight
+metadata APIs typecheck on the actual Apple SDK. That proof is not OS preview or
+dispatch acceptance.
+
+The controller admits exact installed images, source, live v40 corpus and actual
+compiled Hebrew resources. UI journeys read exact catalog-derived labels and
+observe native RTL geometry; English fallback is absent. Selection uses bounded
+real gestures and the passive original range witness. The final gate reruns the
+unchanged strict native/UI verifiers and rejects missing/duplicate cases, wrong
+backend/phase/language/source, changed evidence, failed/skipped raw results and
+unrestored simulator language preferences. Original 134+2 release gates remain.
+
+Fourteen portable policy control groups passed locally, including real loopback
+Unicode/oversized/Hebrew HTTP documents. Synthetic verifier fixtures are temporary
+adversarial controls only, never retained as native execution evidence. The
+updated eight-file original UI closure passed actual iOS 27 SDK typechecking
+in 22.50 seconds, with no new diagnostics and 56 pre-existing original-base
+warnings. The first standalone attempt omitted Xcode's XCTest Swift overlay
+search path and failed only on original XCTest assertions; both attempts are
+retained. Original source was not changed to repair that invocation. The new
+hosted producer passes syntax parsing; full qualification requires the genuine
+Maktabah module and hosted native target.
+
+Independent release review confirmed the actual hosted receipt and xctestrun
+handoff shapes. It identified two orchestration defects before execution:
+additional phase work shared the original production deadline, and optional
+MP4 files would be absent from the main final-gate artifact. The fixed policy
+adds the existing native bounds to the untouched original production budget,
+and mandatory evidence excludes optional recordings retained separately. Root
+owns the corresponding later-phase workflow job envelope. Native system
+surface executions at this preparation checkpoint remain **0**.

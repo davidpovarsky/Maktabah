@@ -5,7 +5,6 @@ import XCTest
 /// Apple's public, out-of-process dispatch, already used by the original UI
 /// suite. No app import, direct perform(), provider double or injected result.
 class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
-    private let definitions = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
 
     @MainActor
     func testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated() async throws {
@@ -40,7 +39,7 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
     }
 
     @MainActor
-    func testBackgroundInvalidEntityAndInvalidNoteFailWithoutOriginalStoreMutation() async throws {
+    func testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation() async throws {
         let input = try prepareRuntime(), store = SystemIntegrationOriginalStore(input: input)
         let before = try store.counts()
         let invalid = definitions.entities["MaktabahBackgroundLocationEntity"]
@@ -51,8 +50,16 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
                 .makeIntent(passage: invalid, maximumSegments: 1))
         } catch { refused = true; attachError(error, name: "actual-system-invalid-entity-error") }
         XCTAssertTrue(refused)
+        XCTAssertEqual(try store.counts(), before)
+        requireHostTerminated("invalid read request")
+    }
+
+    @MainActor
+    func testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation() async throws {
+        let input = try prepareRuntime(), store = SystemIntegrationOriginalStore(input: input)
+        let before = try store.counts()
         let passage = try await originalPassage(input)
-        refused = false
+        var refused = false
         do {
             _ = try await runWithTerminatedApp(definitions.intents["AddMaktabahNoteIntent"]
                 .makeIntent(passage: passage, note: "  \n  "))
@@ -77,9 +84,25 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
         XCTAssertFalse(removedValue); XCTAssertFalse(try store.favorite())
         requireHostTerminated("both original favorite transactions")
     }
+}
+
+extension SystemIntegrationRuntimeBase {
+    var definitions: IntentDefinitions {
+        IntentDefinitions(bundleIdentifier: "com.davidpovarsky.chavrusatext")
+    }
 
     @MainActor
-    private func originalPassage(_ input: SystemIntegrationRuntimeInput) async throws -> AnyAppEntity {
+    func restoreOriginalFavorite(_ input: SystemIntegrationRuntimeInput, favorite: Bool) async throws {
+        let passage = try await originalPassage(input)
+        let result = try await runWithTerminatedApp(definitions.intents["SetMaktabahPassageFavoriteIntent"]
+            .makeIntent(passage: passage, favorite: favorite))
+        let actual: Bool = try result.value
+        XCTAssertEqual(actual, favorite)
+        requireHostTerminated("original favorite fixture restoration")
+    }
+
+    @MainActor
+    func originalPassage(_ input: SystemIntegrationRuntimeInput) async throws -> AnyAppEntity {
         let library = definitions.enums["MaktabahLibrarySource"].makeCase(input.source.backend)
         let found = try await runWithTerminatedApp(definitions.intents["FindMaktabahBooksIntent"]
             .makeIntent(library: library, query: input.source.title))
@@ -104,7 +127,7 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
     }
 
     @MainActor
-    private func runWithTerminatedApp(_ intent: AnyAppIntent) async throws -> ResolvedIntentResult {
+    func runWithTerminatedApp(_ intent: AnyAppIntent) async throws -> ResolvedIntentResult {
         requireHostTerminated("before \(intent)")
         let monitor = Task { @MainActor [app] in
             var observations: [[String: Double]] = []
@@ -182,7 +205,7 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
             from: XCTUnwrap(Data(base64Encoded: payload)))
     }
 
-    private func attachError(_ error: Error, name: String) {
+    func attachError(_ error: Error, name: String) {
         let attachment = XCTAttachment(string: String(describing: error))
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }

@@ -1,203 +1,233 @@
-# Genuine native system-surface acceptance
+# Genuine native system surface acceptance
 
-These tests drive the installed system surfaces and the original app owners.
-They add no app bootstrap bypass, provider, renderer, note database, mutable
-selection seam, or direct `AppIntent.perform()` call. Preparation and SDK
-qualification are explicitly separate from actual native acceptance.
+These tests enter installed system surfaces and use the original app owners.
+They add no bootstrap bypass, provider, renderer, note database, mutable selection
+seam or direct `AppIntent.perform()` call. Preparation and SDK qualification are
+separate from actual native acceptance.
 
-## Sources and membership
+## Source and membership
 
-The task branch starts at `9c0e8413b7247cbdc1c3a72adb11c4bb33e7bd40`.
-The passive selection witness required by the repeated-selection case landed
-in product commit `5889261df53233546cafbd2fab01357b4c2becc4`.
+Original test preparation began at `9c0e8413b7247cbdc1c3a72adb11c4bb33e7bd40`.
+The phase producer/gate task starts from cumulative source
+`6ace315b2d33a640e322146fdf275aefb80d0470` in the isolated
+`codex/system-runtime-gates-20261130` branch. See `PHASE_GATE_OWNERSHIP.md`.
 
-The existing `Maktabah-iOSUITests` synchronized source group automatically owns
-the five new `SystemIntegration*.swift` files. The existing explicit UI-test
-Sources phase is empty at the starting revision. Add these two unchanged
-Foundation-only originals to that UI-test target, once each:
+The existing synchronized UI-test group owns the five `SystemIntegration*.swift`
+files. The existing native-test group owns the new
+`SystemIntegrationRuntimeInputTests.swift`, which imports the real application
+module and runs inside its original host. No duplicate explicit memberships
+are needed. The UI target separately includes these unchanged originals once:
 
 - `Source/LibraryBackend/LibraryBackendModels.swift`
 - `Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift`
 
-They provide the actual stable locator and exact directional projection used
-by the reader. The test target does not import the application module. The
-small host oracle additionally compiles unchanged
-`Source/Otzaria/Core/String+OtzariaText.swift`. The SDK qualification checks the
-real original `MaktabahUITestBase.swift`; it does not replace it with a stub.
+They provide the original stable locator and directional projection. The UI
+tests do not import the application module. The standalone SQL oracle also
+compiles unchanged `Source/Otzaria/Core/String+OtzariaText.swift`. SDK preparation
+uses the actual original `MaktabahUITestBase.swift`, never a substitute.
 
-## Registered journeys
+## Phase selection
 
-`selected-methods.json` contains exact source-declared selectors and their
-minimum product phase. Every selected method must run and pass with zero skips.
+`selected-methods.json` names exact declared methods, minimum phase, backend and
+allowance. Every required invocation must run with zero skips.
 
-| Phase | Journey | Required actual observation |
-| --- | --- | --- |
-| R2 | System find → scoped search → read | Actual App Intents metadata dispatch; exact independent original-source output; containing app remains terminated |
-| R3 | Safari → native Action → original source → Copy Source | Actual extension presentation, original renderer, system clipboard paste into the foreign Safari textarea; containing app stays terminated |
-| R4 | SpringBoard result long press → Quick Look → cold book open | Real OS-hosted preview with original source; real searchable-item continuation into the original bounded reader |
-| R4 | SpringBoard category → exact scoped original tree | Original category and its independent descendant; excluded root siblings remain absent |
-| R5 | Safari → native Share → original editor → Save | Authored Unicode note and tags, one durable original row/receipt, same original app annotation editor/tag state |
-| R5 | Original editor cancel, then extension cancel | No annotation/receipt mutation; Safari remains the host |
-| R5 | Oversized note save → original error → edit and retry | Original editor survives the failed transaction; exactly one valid row/receipt on retry |
-| R5 | Real later repeated RTL selection → original editor | Actual passive UTF-16 selection witness, full raw source digest, exact projected range/context in the original SQLite row |
-| R5 | Native Share favorite | Same original qualified store, original favorite card, same source-qualified reader location |
-| R5 | Background note and favorite mutations | Actual OS dispatch, useful durable original result, no containing-app activation |
-| R5 | Invalid system entity and invalid note | Actual OS errors, no original annotation/receipt mutation |
+| Phase | Additional cumulative UI invocations | Actual observation |
+| --- | ---: | --- |
+| R2 | 6 | Find → scoped search → read and invalid read, separately for all three engines, using actual system dispatch with the containing app terminated |
+| R3 | 9 | Adds Safari → native Action → original source → explicit copy → genuine system paste into Safari, for all three engines |
+| R4 | 15 | Adds actual Spotlight long-press preview/book open and exact original category/descendant open for all three engines |
+| R5 | 29 | Adds five Otzaria Share/editor journeys and background note, invalid-note and favorite actions for all three engines |
 
-The repeated-selection case deliberately fails if the chosen word is not
-repeated, or if the selected occurrence is the first one. Choose an actual
-original source paragraph and a normalized long-press point observed on the
-real rendered paragraph. The test reads the native selection; it never supplies
-a range to the product. Record which actual script/backend was exercised.
-Hebrew coverage is not Arabic coverage, and one source is not all three engines.
+The five Share journeys cover durable note/tags and the same original app row,
+editor/extension cancellation, oversized-note error and one successful retry,
+real later repeated RTL selection, and the original favorite/history owner.
+The invalid-read case is independent of later write intents. A missing backend
+stays an explicit failure; passing Otzaria does not qualify embedded Sefaria.
 
-## Required native handoff
+The repeated-selection case tries a bounded set of native long presses inside
+the actual source element, optionally beginning at a previously observed point.
+Every accepted range comes only from the passive DEBUG witness on the existing
+badge (product `5889261df53233546cafbd2fab01357b4c2becc4`). Unhelpful selections
+are cleared through the visible original button. The case fails if it never
+selects a later exact repeated RTL occurrence. It never injects a range.
 
-Use the original native/release workflows and the single owned build lane:
-`otzaria-final-native-push.yml`, `otzaria-final-release-push.yml`, and the
-existing source/product/resource handoff. Before executing, the lane must
-provide the actual complete app, installed extensions, UI test runner,
-source-bound `.xctestrun`, SDK-compatible owned iPad simulator, and original
-runtime source admission. An in-progress `.appex` directory is not a product.
+Hebrew source coverage is not Arabic source coverage. Authored notes additionally
+contain Arabic, combining marks, bidi text and a surrogate-pair/emoji sequence.
+The original SQLite witness verifies exact bytes, source digest, UTF-16 range,
+record, receipt and tags through a read-only transaction over the real WAL.
+Favorites are restored through public system actions, never by editing storage.
 
-For the current input producer, use the genuine full production Otzaria corpus.
-The original native installer report and original retained whole-file v40 hash
-admission must refer to the same actual installed SQLite file in the exact
-simulator. The producer reuses that identity witness; it does not hash a multi-GB
-file again or replace the database. It uses the original production oracle's
-bounded zstd decoder and bound-parameter SQL, then the original Swift text
-policy. It never imports the expected result from the app/extension under test.
+## Genuine build and installation prerequisites
 
-Launch arguments/environment are process-local. Passing `miniTest10` only to
-the containing app does not select it in an OS-launched extension. A future
-mini installation is acceptable only if every genuine product has a matching,
-explicitly admitted original Bundle profile. The current preparation does not
-claim that. Other backend inputs need their original source producer/resource
-receipt; do not relabel an Otzaria oracle for Sefaria or embedded Sefaria.
+Use the original workflows `otzaria-final-native-push.yml` and
+`otzaria-final-release-push.yml`, the original product handoff and the single
+native build lane. Required inputs are a complete simulator app with the phase's
+real extensions, original UI runner and hosted native test bundle, source-bound
+`.xctestrun` files, the SDK-matched owned iPad and original runtime source admission.
+Unsigned arm64 extension builds do not establish simulator or OS execution.
 
-The current UI journeys use the original English resource labels and an
-English system UI on the owned simulator. The real source and authored note
-remain Unicode. Product localization resources are unchanged by these tests.
+The R1 producer `runtime27-hosted-source-inputs.py` supplies the actual hosted
+native build. Its earlier disposable simulator is deleted; its corpus receipt
+cannot stand in for a current installation. This controller instead uses the
+production release worker's already-owned device and actual full-v40 installer
+report. It hashes that live 4,355,063,808-byte database once and requires the
+original SHA and 8,259-book identity. It never builds a second app or replaces
+the database.
 
-## Prepare foreign input and an independent original source
+The hosted test independently exports catalog, work, navigation, first section
+and real global search through the original registered coordinator/providers.
+It does not invoke App Intents, the background facade or Spotlight. Otzaria's
+actual original book record supplies its stable path; numeric aliases are proved
+through the original resolver with the raw source/search identities retained.
+The original lexical/index owners validate or install the matching production
+search artifact. No mini-corpus count is substituted. Its manifest is captured
+under the original read-lock order, with fresh engine validation outside those
+locks. Embedded Sefaria requires original host/catalog readiness, separate
+search readiness, and before/after original RPC resource-epoch fences.
 
-Start `foreign_host.py` on the Mac in an owned small long-running process:
+Only the actual original hit's locator/version/language are used to identify
+the source row in Share. Embedded's documented source tuple differs from the
+coordinator's delimiter-based hit ID; the independent exporter preserves that
+transport distinction. Exact original rendered bytes and receiving locator are
+still required after tapping the source row.
+
+For R4/R5, the hosted test reads the original unfiltered native tree planner for
+category paths and scoped accessibility identities. It never persists ephemeral
+scope UUIDs or reads the Spotlight projection to create expectations. Spotlight
+labels independently combine original title and original localized backend name.
+Exact receiving locators and category paths remain mandatory.
+
+## Hebrew and RTL evidence
+
+The actual owned simulator runs `he` / `he_IL`. Global language preferences are
+captured, set before cold extension launch, read back and restored in cleanup.
+An app launch argument alone does not establish another process's language or
+profile. Cold extensions use the genuine production profile.
+
+Source-derived labels must match compiled Hebrew resources in the actual
+admitted app and extension bundles. The final gate independently checks every
+shipping SystemIntegration, Annotation and InfoPlist table required by the phase,
+plus the original app labels used by the journeys. Share/Action assert actual
+translated controls and right-to-left row geometry. The explicit Hebrew iOS 27
+system-label contract has no English fallback or arbitrary first-match tap.
+
+## Execute in the existing production lane
+
+The original `run-faithful-production-release.py` invokes the following only
+when shipping system targets exist, after its real full-v40 Debug installation
+and before its original same-container Release upgrade:
 
 ```sh
-python3 Tests/HQ/system-integration/runtime/foreign_host.py \
-  --port 0 --receipt /absolute/owned/run/foreign-host.json
+python3 Tests/HQ/system-integration/runtime/run_phase.py \
+  --repo /absolute/frozen/repository --simulator ACTUAL_PRODUCTION_WORKER_UDID \
+  --installation-report /absolute/build/artifacts/production-native-fixture-install.json
 ```
 
-This is an ordinary foreign Safari page with authored note text. The selection
-button uses normal DOM selection. Safari's genuine native Share sheet and the
-product's original preprocessing extension supply the selected input. The page
-contains no replacement source catalog or app renderer. Its returned-source
-textarea receives an actual system paste after the Action extension completes.
+The actual Git revision must equal the original `EXPECTED_CHECKOUT_SHA`.
+The controller admits original transferred products, exact generated native/UI
+test runs, installed images/resources, SDK/runtime, language and corpus before
+executing. It creates no simulator, app build, provider or store. Each temporary
+native test-run projection belongs to the invocation and is removed only when
+its bytes are unchanged; original product custody is rechecked afterward.
 
-After original corpus/owner/product admission, prepare one bounded original
-source row. Use a new output directory and real values from the handoff:
+Each UI selector runs through the unchanged original
+`production-study-v40-ui.py.run_original_case(...)` route. This executes exact
+`xcodebuild test-without-building` / `-only-testing`, uses the existing allowance,
+disables parallel simulator execution, and preserves the current installation.
+It retains the native log and xcresult and applies the original zero-skip,
+declaration/execution and attachment-export checks. Hosted input production
+uses the original native test target and strict hosted verifier separately.
+
+The orchestration cap adds the original focused runner's existing bounds; it
+does not change a test's 240/300-second execution allowance. The shared policy
+counts each original UI host overhead (600 seconds), verifier (180), attachment
+export (300), three original input exports (2100 + 300 each), and 1800 seconds
+for shared setup/cleanup. The resulting additional caps are 16,920 / 20,880 /
+28,980 / 47,640 seconds for R2 / R3 / R4 / R5. These are conservative summed
+maximum bounds, not observed or predicted run times. The existing production
+driver retains its separate 7200 seconds; root must give each later-phase
+workflow a matching job envelope including source restoration and uploads.
+
+Evidence is retained in `build/artifacts/system-surfaces/`: exact admission,
+compiled Hebrew tables, all three original exports and hosted raw results,
+per-case runtime inputs, UI raw results, screenshots/hierarchies and actual OS
+executable-path samples. The independent final phase gate reruns the original
+verifiers and requires every expected phase/backend case. Missing, stale,
+failed, skipped or blocked invocations cannot pass.
+
+Optional MP4 recordings belong to the unchanged
+`runtime27-release-production-captures` artifact. Their metadata is retained
+for review, but the final gate does not require files that the main evidence
+upload deliberately excludes. All nonvideo captures and raw native evidence
+remain required and hash checked.
+
+All original **134 UI cases plus two separate oracle executions** remain
+required. Main-only R1 is unchanged. The additional system result does not claim
+full release acceptance. OS and XCUIApplication samples supplement actual system
+dispatch; they are not a continuous process-lifetime trace.
+
+## Foreign input and optional independent SQL cross-check
+
+The controller owns a small loopback `foreign_host.py` process. Its ordinary
+Hebrew Safari page contains authored notes and normal DOM selection. Safari's
+native activity sheet and original preprocessing extension supply shared input.
+The returned-source textarea receives a real paste after explicit Copy Source.
+It contains no replacement app catalog or renderer.
+
+For an independent bounded SQL cross-check of an already exported Otzaria row,
+`prepare_runtime_input.py` reuses the original zstd decoder and text policy:
 
 ```sh
 python3 Tests/HQ/system-integration/runtime/prepare_runtime_input.py \
-  --repo /absolute/frozen/repository \
-  --source-revision FULL_ACTUAL_COMMIT \
+  --repo /absolute/frozen/repository --source-revision FULL_ACTUAL_COMMIT \
   --database /absolute/owned/simulator/Otzaria/seforim.db \
   --database-identity /absolute/original/whole-file-admission.json \
   --installation-report /absolute/original/production-native-fixture-install.json \
   --simulator ACTUAL_OWNED_UDID \
   --shared-user-data-root /absolute/owned/group/SystemUserData/v1 \
   --host-receipt /absolute/owned/run/foreign-host.json \
+  --original-owner-input /absolute/owned/run/original-otzaria/original-input.json \
+  --language-contract /absolute/owned/run/language.json --phase R5 \
   --book-id ACTUAL_BOOK_ID --line-index ACTUAL_LINE_INDEX \
   --search-query 'An actual original-source phrase' \
   --output-directory /absolute/owned/run/source-input
 ```
 
-The placeholder values above are arguments, not an admitted fixture. The
-preparer validates the current exact Git source and original file identities,
-produces `runtime-input.json` plus provenance, and reports only
-`PREPARED_ORIGINAL_SOURCE_INPUT_ONLY`. It does not build or launch the app.
+These placeholders are not admitted fixtures. The original owner supplies the
+canonical key; the SQL id never manufactures `book:<id>`. Converted SQL text
+must agree with the original provider text. The helper reports preparation only
+and does not launch the app. Optional Spotlight input must come from the genuine
+original category exporter, with `sourceLabel`, original paths, bounded reader
+locator and excluded root identities. It must not be copied from actual system
+results or treat opening the library root as a successful category route.
 
-For the repeated-selection case, `--selection-x`/`--selection-y` record the
-actual observed normalized long-press point. Without those arguments, the
-public native gesture uses the center of the source view; the repeated/later
-occurrence assertions still apply. No private accessibility setter is used.
+## Proof boundaries
 
-For Spotlight, `--spotlight-oracle` accepts a separately source-derived object
-with `bookQuery`, `bookLabel`, `bookOpenedLocator`, `previewText`,
-`categoryQuery`, `categoryLabel`, `categoryScopeIdentifier`,
-`categoryDescendantIdentifier`, and nonempty `excludedRootIdentifiers`.
-Use the original source's bounded first reading unit and original tree
-accessibility paths. Do not fill the expected locator from the actual result,
-persist the native category scope's temporary UUID, or accept opening the
-unscoped library as category success.
+Apple's public `AppIntentsTesting` resolves the actual installed metadata by
+bundle ID, chains returned entities and dispatches `AnyAppIntent.run()` through
+the system. The tests do not call `perform()` or import the app. Public app state
+is sampled before, during and after dispatch; starting the containing app fails.
+This is not a claim that the Shortcuts app's own UI was exercised.
 
-## Execute through the original production UI runner
-
-Do not use the matrix runner's default mini installer on an already admitted
-production installation. The original focused route is
-`Scripts/CI/production-study-v40-ui.py`:
-
-1. Load that original module and call its `load_core()`.
-2. Pass the genuine admitted xctestrun, exact owned simulator, one selector
-   from `selected-methods.json`, its real allowance, a new case directory, and
-   the original environment to `run_original_case(...)`.
-3. Set `TEST_RUNNER_SYSTEM_INTEGRATION_RUNTIME_INPUT` to the generated absolute
-   input path. The original Xcode test-runner propagation removes the
-   `TEST_RUNNER_` prefix, just as it does for existing original oracle inputs.
-
-The original helper executes unchanged `xcodebuild test-without-building`
-with one exact `-only-testing` selector and no parallel simulator jobs. It does
-not install or bootstrap a replacement corpus. It retains `RUN_ATTEMPT.json`,
-the native log and `.xcresult`, then applies the original
-`tools/verify_xcresult_zero_skips.py`, the original
-`verify-faithful-xctest.py` declaration/execution check, and attachment export.
-All are required. Timeouts, absent controls, missing products, skips and failed
-assertions stay failures/incomplete attempts.
-
-Retain the original source/product/resource/installed-image handoff alongside
-the per-case output. This module does not mint a competing release receipt.
-Capture an actual OS process trace during background-intent cases, in addition
-to the public `XCUIApplication` state samples attached by the tests. Samples
-are labeled as samples, not a complete process-lifetime trace.
-
-## App Intents Testing proof boundary
-
-The existing suite already uses Apple's public `AppIntentsTesting` framework.
-It addresses the installed app's real metadata by bundle identifier, chains
-returned system entities, and dispatches `AnyAppIntent.run()` out of process.
-No app source is imported or called directly. Each action is surrounded by
-public app-state observations and a monitor while the async dispatch runs.
-If the framework starts the containing app, the test fails its cold-background
-claim. A real Shortcuts-app run remains useful experience acceptance; this
-suite does not claim that its UI was exercised.
-
-Apple primary references:
+Primary Apple references:
 
 - <https://developer.apple.com/documentation/AppIntentsTesting>
 - <https://developer.apple.com/documentation/appintentstesting/testing-your-app-intents-code>
 - <https://developer.apple.com/documentation/appintentstesting/anyappintent/run()>
 - <https://developer.apple.com/videos/play/wwdc2026/295/>
 
-The actual Xcode 27 SDK declares these APIs at iOS 27.0. Testing older supported
-product versions requires their appropriate actual system UI path; do not turn
-this test framework's availability into a different product minimum OS.
+The actual Xcode 27 SDK marks those testing APIs iOS 27.0. This does not change
+the product's supported minimum OS. Other OS versions need their genuine
+appropriate system entry point.
 
-## Evidence still requiring genuine products
+At this preparation checkpoint native system executions remain **zero**.
+The first real run must observe the native accessibility hierarchy and retain
+failures if the actual OS exposes controls differently. The two Spotlight tests
+cover a genuine receiving single window. Two-window isolation still requires the
+real OS New Window path and original receiving-scene evidence; no synthetic
+scene or result is created here. Real provider interruption/cancellation and
+additional offline failure experiences remain explicit later native observations.
 
-At preparation time no complete R2–R5 app/extension/UI-runner handoff exists.
-SDK qualification of these files is not native UI acceptance. The first actual
-run must confirm the system accessibility hierarchy and adapt a bounded UI
-selector if the genuine system exposes a control differently; a source check
-is not a substitute for that observation.
-
-The two Spotlight methods cover a real receiving single window. Two-window
-isolation still requires the actual OS Window/New Window path and the original
-receiving-scene routing receipt. No additional scene or success receipt is
-manufactured by this preparation. Real Sefaria/embedded resources, original
-offline failures/retry, and interruption during a real active system operation
-likewise remain separate native observations until executed.
-
-Every note is uniquely named in the explicitly owned simulator installation.
-The tests preserve those actual rows and receipts for verification; they do not
-clear a user's database or copy it into an alternate store. Reclaim the owned
-acceptance installation only after retaining its native evidence.
+Notes/receipts stay in the explicitly owned simulator for evidence. The tests
+never clear a user's database or create an alternate store. The original worker
+reclaims its own device only after retaining the native outputs.

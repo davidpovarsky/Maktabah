@@ -123,6 +123,21 @@ try:
     report["nativeInstallation"] = {key: install.get(key) for key in ["passed", "profileID", "shaMatched", "bookCount", "lineCount", "extractedBytes", "searchArtifactsRequested"]}
     if install.get("extractedBytes", 0) < 1_500_000_000:
         raise SystemExit("The full production corpus was not provisioned")
+    # Additional shipping system capabilities use these SAME genuine Debug
+    # products and this SAME native production installation. Their passive
+    # selection witness is DEBUG-only; the original Release upgrade/gates follow.
+    system_targets = root / "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+    if system_targets.is_file():
+        system_budget = runpy.run_path(str(root / "Tests/HQ/system-integration/runtime/runtime_policy.py"))["orchestration_budget"](root)
+        report["systemSurfaceOrchestrationBudget"] = system_budget
+        run([sys.executable, "Tests/HQ/system-integration/runtime/run_phase.py",
+             "--repo", str(root), "--simulator", udid, "--installation-report",
+             str(artifacts / "production-native-fixture-install.json")], timeout=system_budget["additionalSeconds"])
+        system_result = artifacts / "system-surfaces/RESULT.json"
+        report["systemSurfaceAcceptance"] = {
+            "path": str(system_result.relative_to(root / "build")),
+            "sha256": hashlib.sha256(system_result.read_bytes()).hexdigest()
+        }
     run(["xcrun", "simctl", "install", udid, str(release_app)], timeout=600)
     container = subprocess.check_output(["xcrun", "simctl", "get_app_container", udid, "com.davidpovarsky.chavrusatext", "data"], text=True).strip()
     environment = os.environ.copy()

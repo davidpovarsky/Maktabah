@@ -270,8 +270,14 @@ def production_stage(args, run_logged, controller):
         # The original runner still independently requires the complete native
         # matrix, provisions via the exact Debug app, and upgrades its same UDID
         # and ordinary data container to the freshly built Release binary.
+        production_budget = PRODUCTION_BUDGET_SECONDS
+        if (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+            additional = runpy.run_path(str(ROOT / "Tests/HQ/system-integration/runtime/runtime_policy.py"))["orchestration_budget"](ROOT)
+            production_budget += additional["additionalSeconds"]
+            report["system_surface_orchestration_budget"] = additional
+        report["production_driver_budget_seconds"] = production_budget
         code = run_logged([sys.executable, "Scripts/CI/run-faithful-production-release.py"],
-                          "release-production-driver.log", PRODUCTION_BUDGET_SECONDS,
+                          "release-production-driver.log", production_budget,
                           interrupt_controller=controller)
         require(code == 0, "Original full-corpus Release acceptance failed")
         report["original_products_after_production"] = transfer.verify_products(ROOT, build_receipt)
