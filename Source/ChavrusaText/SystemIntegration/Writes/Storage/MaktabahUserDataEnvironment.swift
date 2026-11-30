@@ -44,6 +44,9 @@ enum MaktabahUserDataEnvironment {
 
     static func activateOriginalSharedState(mayMigrate: Bool) throws {
         let storage = try requiredStorage()
+        // A retained process must still observe the current publication. The
+        // app calls this inside its preparing transaction; extensions only
+        // consume a completed publication and never initiate migration.
         if !mayMigrate, try storage.publishedLocation() == nil {
             throw MaktabahUserDataStorageError.notPrepared
         }

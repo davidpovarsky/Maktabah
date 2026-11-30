@@ -60,6 +60,29 @@ public actor ActionExecutor {
         self.navigationAuthority = navigationAuthority
     }
 
+    /// Trusted native user-data operations. This is not a wire-catalog entry:
+    /// generic execute still rejects mutatesUserData and risk tier >= 3. The
+    /// original store port owns persistence and durable request replay.
+    public func executeUserDataMutation(_ request: ActionUserDataMutationRequest,
+                                        context: ActionExecutionContext,
+                                        port: any ActionUserDataMutationPort) async throws -> ActionUserDataMutationReceipt {
+        try ActionUserDataMutationRunner.validate(request, context: context, registry: registry, state: state)
+        let budget = BudgetKey(subject: context.subjectID, correlation: context.correlationID)
+        guard budgets[budget, default: 0] < context.maxActions else { throw ActionEngineFailure(.failed, "action_budget_exceeded") }
+        guard budgets[budget] != nil || budgets.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
+        guard workers < maxWorkers else { throw ActionEngineFailure(.unavailable, "executor_busy") }
+        let nativeInvocation = try beginNativeInvocation(context, budget: budget, isNewBudget: budgets[budget] == nil)
+        defer { endNativeCall(nativeInvocation) }
+        budgets[budget, default: 0] += 1
+        workers += 1
+        beginNativeWorker(nativeInvocation)
+        return try await ActionUserDataMutationRunner.perform(request, context: context,
+            state: state, resolver: resolver, clock: clock, port: port,
+            onPreparationFinished: { [weak self, nativeInvocation] in
+                await self?.workerFinished(nativeInvocation: nativeInvocation)
+            })
+    }
+
     /// All untrusted transport adapters use this entry point and the same DTO.
     public func execute(data: Data, context: ActionExecutionContext) async -> ActionResult {
         do { return await execute(try ActionWireCodec.decodeRequest(data), context: context) }

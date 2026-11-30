@@ -1,7 +1,7 @@
 import Foundation
 
 public enum ActionOrigin: String, Sendable { case inApp, appIntent, deepLink, internalAI, guide, mcp }
-public enum ActionScope: String, Hashable, Sendable { case discovery, contentRead, navigation }
+public enum ActionScope: String, Hashable, Sendable { case discovery, contentRead, navigation, userDataWrite }
 
 /// Trusted adapter-owned data. Intentionally neither Decodable nor Codable.
 public struct ActionExecutionContext: Sendable, Equatable {
