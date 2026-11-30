@@ -112,6 +112,11 @@ def main():
         inputs, package_files = verified_inputs(root, args.source)
         result["inputs"] = inputs
         result["coreGitTree"] = git(root, "rev-parse", args.source + ":" + CORE).decode().strip()
+        result["toolchain"] = {
+            "swift": subprocess.check_output(["xcrun", "swiftc", "--version"], text=True).strip(),
+            "xcode": subprocess.check_output(["xcodebuild", "-version"], text=True).strip(),
+            "macOSSDK": subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-version"], text=True).strip(),
+        }
         result["freeBefore"] = shutil.disk_usage(output).free
         if result["freeBefore"] < 500_000_000:
             raise ValueError("Insufficient bounded component compiler capacity")
@@ -180,7 +185,8 @@ def main():
             raise ValueError("Missing original Core linker objects")
         executable = output / "OriginalRecordIdentityChecks"
         command = ["xcrun", "swiftc", "-swift-version", "6", "-strict-concurrency=complete", "-parse-as-library",
-                   "-target", "arm64-apple-macos15.0", "-j", "1", "-I", str(module_dir),
+                   "-target", "arm64-apple-macos15.0", "-module-cache-path", str(output / "module-cache"),
+                   "-j", "1", "-I", str(module_dir),
                    *map(str, sorted(generated.glob("*.swift"))), *map(str, objects), "-lsqlite3", "-o", str(executable)]
         compiled = run(command, root, output / "component-compile.log", 180)
         result["stages"]["componentCompile"] = compiled
