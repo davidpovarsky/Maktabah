@@ -95,7 +95,7 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
 
         Logger.annotations.debug("AnnotationRepository: setupAnnotationsDatabase at \(url.path, privacy: .public), isNewDatabase: \(isNewDatabase)")
 
-        connect()
+        try connectThrowing()
         try createAnnotationsTableAndSchemaIfNeeded()
         try createTagsTablesIfNeeded()
         try createSyncPendingTableIfNeeded()
@@ -104,20 +104,29 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
     }
 
     func connect() {
-        if let dbURL {
-            do {
-                let db = try SQLiteDatabase(path: dbURL.path)
-                db.enableWALMode()
-                let store = SyncPendingStore(database: db)
-                state.withLock { s in
-                    s.localEditorLifetime.retire()
-                    s.localEditorLifetime = AnnotationLocalEditorLifetime()
-                    s.db = db
-                    s.syncPendingStore = store
-                }
-            } catch {
-                ReusableFunc.showAlert(title: "Error", message: "Failed to open annotations database: \(error.localizedDescription)")
-            }
+        do { try connectThrowing() }
+        catch {
+            #if MAKTABAH_EXTENSION
+            Logger.annotations.error("Failed to open annotations database: \(error.localizedDescription, privacy: .public)")
+            #else
+            ReusableFunc.showAlert(title: "Error", message: "Failed to open annotations database: \(error.localizedDescription)")
+            #endif
+        }
+    }
+
+    /// Extension callers need a real failure, never an apparently connected
+    /// empty store after an alert-only legacy connection failure.
+    func connectThrowing() throws {
+        guard let dbURL else { throw AnnotationLocalEditorError.noConnection }
+        let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: dbURL)
+        let db = try SQLiteDatabase(path: dbURL.path, fileLifetime: lifetime)
+        db.enableWALMode()
+        let store = SyncPendingStore(database: db)
+        state.withLock { s in
+            s.localEditorLifetime.retire()
+            s.localEditorLifetime = AnnotationLocalEditorLifetime()
+            s.db = db
+            s.syncPendingStore = store
         }
     }
 

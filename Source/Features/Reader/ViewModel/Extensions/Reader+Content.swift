@@ -257,7 +257,7 @@ extension ReaderViewModel {
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 self.backendRenderModel = renderModel
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
-                let content = MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
+                let content = try MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 if let bookID = self.currentBook?.id { BookPageCache.shared.set(bookId: bookID, content: content) }
                 guard self.contentRequestIsCurrent(request, book: book) else { return }

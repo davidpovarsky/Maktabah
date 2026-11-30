@@ -329,8 +329,8 @@ enum SharedTorahDataDiagnosticRunner {
                 report: &report
             )
 
-            let targetID = LegacyIdentityRegistry.shared.id(for: hit.locator)
-            let canonicalBookID = canonicalBookID(for: hit.locator)
+            let targetID = try LegacyIdentityRegistry.shared.id(for: hit.locator)
+            let canonicalBookID = try canonicalBookID(for: hit.locator)
             let book = BooksData(
                 id: canonicalBookID,
                 book: hit.displayRef,
@@ -518,8 +518,8 @@ enum SharedTorahDataDiagnosticRunner {
         }
         return AnnotationTarget(
             locator: segment.locator,
-            bookID: canonicalBookID(for: segment.locator),
-            contentID: LegacyIdentityRegistry.shared.id(for: segment.locator),
+            bookID: try canonicalBookID(for: segment.locator),
+            contentID: try LegacyIdentityRegistry.shared.id(for: segment.locator),
             text: text,
             range: range
         )
@@ -630,7 +630,7 @@ enum SharedTorahDataDiagnosticRunner {
         }
     }
 
-    private static func canonicalBookID(for locator: TextLocator) -> Int {
+    private static func canonicalBookID(for locator: TextLocator) throws -> Int {
         if let shared = CrossBackendBookIdentityIndex.shared.canonicalID(for: locator) { return shared }
         if locator.backend == .otzaria,
            let id = Annotation.extractOtzariaBookId(from: locator.workKey) { return id }
@@ -639,7 +639,7 @@ enum SharedTorahDataDiagnosticRunner {
             workKey: locator.workKey,
             position: locator.backend == .sefaria ? .canonicalRef(locator.workKey) : .legacyLine(0)
         )
-        return LegacyIdentityRegistry.shared.id(for: root)
+        return try LegacyIdentityRegistry.shared.id(for: root)
     }
 
     private static func waitForReader(

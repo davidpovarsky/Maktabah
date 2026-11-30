@@ -27,6 +27,8 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
         state.withLock { $0.syncPendingStore }
     }
 
+    // Initialized once; Dispatch only compares this immutable key identity.
+    nonisolated(unsafe) private let writeQueueKey = DispatchSpecificKey<Bool>()
     private let writeQueue = DispatchQueue(label: "org.maktabah.history.writeQueue", qos: .utility)
 
     /// Legacy UserDefaults keys — used only for migration
@@ -36,35 +38,50 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     private let migrationFlag = "HistoryVM_SQLiteMigrated"
 
     private init() {
+        writeQueue.setSpecific(key: writeQueueKey, value: true)
         setupDatabase()
     }
 
-    func setupDatabase() {
-        guard let folderURL = AppConfig.folder(for: AppConfig.annotationsAndResultsFolder) else {
-            Logger.history.error("HistoryDatabaseManager: No folder URL available for History database")
-            return
-        }
+    func setupDatabase(at folder: URL? = nil) {
+        do { try setupDatabaseThrowing(at: folder) }
+        catch { Logger.history.error("HistoryDatabaseManager: Failed to setup database: \(error.localizedDescription, privacy: .public)") }
+    }
 
+    /// Shared-folder publication requires the original setup failure to reach
+    /// its caller; the normal app entry above retains its existing logging.
+    func setupDatabaseThrowing(at folder: URL? = nil) throws {
+        guard let folderURL = folder ?? AppConfig.folder(for: AppConfig.annotationsAndResultsFolder) else {
+            throw MaktabahUserDataStorageError.notPrepared
+        }
         let fm = FileManager.default
         if !fm.fileExists(atPath: folderURL.path) {
-            try? fm.createDirectory(at: folderURL, withIntermediateDirectories: true)
+            try fm.createDirectory(at: folderURL, withIntermediateDirectories: true)
         }
-
         let url = folderURL.appendingPathComponent("History.sqlite")
+        let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: url)
+        let db = try SQLiteDatabase(path: url.path, fileLifetime: lifetime)
+        db.enableWALMode()
+        db.checkpoint()
+        let store = SyncPendingStore(database: db)
+        state.withLock { s in s.db = db; s.syncPendingStore = store }
+        try createTables()
+    }
 
-        do {
-            let db = try SQLiteDatabase(path: url.path)
-            db.enableWALMode()
-            db.checkpoint() // Ensure WAL is committed and truncated
-            let store = SyncPendingStore(database: db)
-            state.withLock { s in
-                s.db = db
-                s.syncPendingStore = store
+    /// Drain queued original writes, then retire this exact handle. The file
+    /// lease remains alive if a previously captured transaction still owns it.
+    func disconnect() {
+        let close = { [self] in
+            guard let captured = _db else { return }
+            captured.withSerializedAccess {
+                state.withLock { s in
+                    guard s.db === captured else { return }
+                    captured.checkpoint()
+                    s.db = nil; s.syncPendingStore = nil
+                }
             }
-            try createTables()
-        } catch {
-            Logger.history.error("HistoryDatabaseManager: Failed to setup database: \(error.localizedDescription, privacy: .public)")
         }
+        if DispatchQueue.getSpecific(key: writeQueueKey) == true { close() }
+        else { writeQueue.sync(execute: close) }
     }
 
     private func createTables() throws {

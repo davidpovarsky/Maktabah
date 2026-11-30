@@ -26,7 +26,12 @@ enum ZayitSearchReaderNavigationAdapter {
         // the content request and its search event identify the same render.
         let locator = TextLocator(backend: .otzaria, workKey: "book:\(bookID)",
                                   position: .legacyLine(hit.lineIndex))
-        let contentID = LegacyIdentityRegistry.shared.id(for: locator)
+        let contentID: Int
+        do { contentID = try LegacyIdentityRegistry.shared.id(for: locator) }
+        catch {
+            navigationManager.alertMessage = .init(title: String(localized: "Error"), message: error.localizedDescription)
+            return false
+        }
         navigationManager.openBook(
             book,
             options: OpenBookOptions(
