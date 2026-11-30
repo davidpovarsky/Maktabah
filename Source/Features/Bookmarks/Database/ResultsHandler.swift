@@ -167,10 +167,13 @@ final class ResultsHandler: SyncPendingManaging, Sendable {
     private init() {}
 
     func disconnect() {
-        state.withLock { s in
-            s.db?.checkpoint()
-            s.db = nil
-            s.syncPendingStore = nil
+        guard let captured = db else { return }
+        captured.withSerializedAccess {
+            state.withLock { s in
+                guard s.db === captured else { return }
+                captured.checkpoint()
+                s.db = nil; s.syncPendingStore = nil
+            }
         }
     }
 
@@ -184,7 +187,8 @@ final class ResultsHandler: SyncPendingManaging, Sendable {
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX
 
         do {
-            let database = try SQLiteDatabase(path: url.path, flags: flags)
+            let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: url)
+            let database = try SQLiteDatabase(path: url.path, flags: flags, fileLifetime: lifetime)
             database.enableWALMode()
             try? database.execute(query: "PRAGMA foreign_keys = ON;")
             database.checkpoint() // Ensure WAL is committed and truncated

@@ -77,6 +77,8 @@ struct SQLiteRow {
 
 class SQLiteDatabase: @unchecked Sendable {
     let dbPointer: OpaquePointer
+    // Retain a shared-folder lease through the actual handle lifetime, including captured connections.
+    private let fileLifetime: (any Sendable)?
     private let lock = NSRecursiveLock()
     private var savepointCounter: Int = 0
     private var statementCache: [String: OpaquePointer] = [:]
@@ -89,8 +91,10 @@ class SQLiteDatabase: @unchecked Sendable {
     init(
         path: String,
         flags: Int32 = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
-        queryOnly: Bool = false
+        queryOnly: Bool = false,
+        fileLifetime: (any Sendable)? = nil
     ) throws {
+        self.fileLifetime = fileLifetime
 
         if flags & SQLITE_OPEN_READWRITE != 0 {
             let fm = FileManager.default

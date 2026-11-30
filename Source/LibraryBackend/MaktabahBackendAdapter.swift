@@ -43,13 +43,13 @@ enum MaktabahBackendAdapter {
         }
         #endif
 
-        func convert(_ node: LibraryCatalogNode, level: Int, parentID: Int?) -> Any {
+        func convert(_ node: LibraryCatalogNode, level: Int, parentID: Int?) throws -> Any {
             if let work = node.work {
                 let title = LibraryPresentationPolicy.workTitle(title: work.title, heTitle: work.heTitle)
-                var id = CrossBackendBookIdentityIndex.shared.canonicalID(for: work)
+                var id = try CrossBackendBookIdentityIndex.shared.canonicalID(for: work)
                     ?? LegacyIdentityRegistry.shared.id(for: work.locator, title: title)
                 if let existing = books[id], !Self.isSameCanonicalWork(existing, work) {
-                    id = LegacyIdentityRegistry.shared.id(for: work.locator, title: title)
+                    id = try LegacyIdentityRegistry.shared.id(for: work.locator, title: title)
                 }
                 CrossBackendBookIdentityIndex.shared.register(work, canonicalID: id)
                 let book = BooksData(id: id, book: title, archive: 0, muallif: 0,
@@ -62,7 +62,7 @@ enum MaktabahBackendAdapter {
             }
             let categoryLocator = TextLocator(backend: backendID,
                 workKey: "category:\(node.id)", position: .legacyLine(0))
-            let id = LegacyIdentityRegistry.shared.id(for: categoryLocator)
+            let id = try LegacyIdentityRegistry.shared.id(for: categoryLocator)
             let category = CategoryData(
                 id: id,
                 name: LibraryPresentationPolicy.categoryTitle(title: node.title, heTitle: node.heTitle),
@@ -70,10 +70,10 @@ enum MaktabahBackendAdapter {
                 order: 0,
                 parentId: parentID
             )
-            category.children = node.children.map { convert($0, level: level + 1, parentID: id) }
+            category.children = try node.children.map { try convert($0, level: level + 1, parentID: id) }
             return category
         }
-        let roots = nodes.compactMap { convert($0, level: 1, parentID: nil) as? CategoryData }
+        let roots = try nodes.compactMap { try convert($0, level: 1, parentID: nil) as? CategoryData }
         return (roots, books)
     }
 
@@ -127,7 +127,7 @@ enum MaktabahBackendAdapter {
                     token: token, currentBookLocator: reader.currentBook?.backendLocator) else { return }
                 reader.backendRenderModel = model
                 reader.selectedSegmentLocator = nil
-                let content = content(from: section, renderModel: model)
+                let content = try content(from: section, renderModel: model)
                 if let bookID = reader.currentBook?.id { BookPageCache.shared.set(bookId: bookID, content: content) }
                 reader.updateContentState(with: content)
             } catch is CancellationError {
@@ -140,8 +140,8 @@ enum MaktabahBackendAdapter {
     }
     #endif
 
-    static func content(from section: LibraryTextSection, renderModel: LibraryReaderRenderModel) -> BookContent {
-        let id = LegacyIdentityRegistry.shared.id(for: section.locator)
+    static func content(from section: LibraryTextSection, renderModel: LibraryReaderRenderModel) throws -> BookContent {
+        let id = try LegacyIdentityRegistry.shared.id(for: section.locator)
         let displayRef = renderModel.mode == .translation
             ? section.displayRef
             : (section.heRef ?? section.displayRef)
@@ -149,16 +149,16 @@ enum MaktabahBackendAdapter {
             heRef: displayRef, backendLocator: section.locator)
     }
 
-    static func searchItem(from hit: LibrarySearchHit) -> SearchResultItem {
+    static func searchItem(from hit: LibrarySearchHit) throws -> SearchResultItem {
         let workPosition: TextPosition = switch hit.locator.position {
         case .canonicalRef: .canonicalRef(hit.locator.workKey)
         case .legacyLine:   .legacyLine(0)
         }
         let workLocator = TextLocator(backend: hit.locator.backend, workKey: hit.locator.workKey,
             position: workPosition)
-        let id = CrossBackendBookIdentityIndex.shared.canonicalID(for: workLocator)
+        let id = try CrossBackendBookIdentityIndex.shared.canonicalID(for: workLocator)
             ?? LegacyIdentityRegistry.shared.id(for: workLocator)
-        let resultID = LegacyIdentityRegistry.shared.id(for: hit.locator)
+        let resultID = try LegacyIdentityRegistry.shared.id(for: hit.locator)
 
         var bookTitle: String
         var locationDisplayText: String? = nil
@@ -278,8 +278,8 @@ enum MaktabahBackendAdapter {
         }
         let workLocator = TextLocator(backend: locator.backend, workKey: locator.workKey,
             position: workPosition)
-        let id = CrossBackendBookIdentityIndex.shared.canonicalID(for: workLocator)
-            ?? LegacyIdentityRegistry.shared.id(for: workLocator)
+        guard let id = CrossBackendBookIdentityIndex.shared.canonicalID(for: workLocator)
+            ?? (try? LegacyIdentityRegistry.shared.id(for: workLocator)) else { return nil }
         if let original = manager.getBook([id]).first {
             let copy = BooksData(id: original.id, book: original.book, archive: original.archive,
                 muallif: original.muallif, bithoqoh: original.bithoqoh, info: original.info,

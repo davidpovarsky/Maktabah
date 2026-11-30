@@ -108,7 +108,7 @@ enum LibraryStudyAnnotationActions {
         let work = TextLocator(backend: context.locator.backend, workKey: context.locator.workKey,
                                position: .canonicalRef(context.locator.workKey))
         return CrossBackendBookIdentityIndex.shared.canonicalID(for: work)
-            ?? LegacyIdentityRegistry.shared.id(for: work, title: context.title)
+            ?? (try? LegacyIdentityRegistry.shared.id(for: work, title: context.title))
     }
 
     static func draft(context: LibraryStudyTextContext, fragmentRange: NSRange,
@@ -131,7 +131,7 @@ enum LibraryStudyAnnotationActions {
                 diacriticsText: reader.contentText, showHarakat: true, mode: mode, backendLocator: context.locator)
         }
         var value = try reader.annotationCoordinator.makeAnnotation(text: context.documentText, range: local,
-            color: color, bkId: bookID, contentId: LegacyIdentityRegistry.shared.id(for: context.locator),
+            color: color, bkId: bookID, contentId: try LegacyIdentityRegistry.shared.id(for: context.locator),
             page: nativeLine(context.locator) ?? 1, part: 1, diacriticsText: context.documentText,
             showHarakat: true, mode: mode, backendLocator: context.locator)
         guard let scope = LibraryStudyAnnotationScope(digest: digest(context.documentText)) else { throw stale(context) }

@@ -11,6 +11,24 @@ actor QualifiedLocatorStore {
     final class PublicationSource: @unchecked Sendable {
         private let lock = NSRecursiveLock()
         private var revision: UInt64? = 0
+        private var fileURL: URL?
+        private var publishedFileWitness: String?
+
+        fileprivate func publish(fileURL: URL) {
+            lock.lock(); defer { lock.unlock() }
+            self.fileURL = fileURL
+            publishedFileWitness = Self.witness(fileURL)
+        }
+        private static func witness(_ url: URL) -> String? {
+            guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+                  let inode = attributes[.systemFileNumber], let size = attributes[.size],
+                  let modified = attributes[.modificationDate] as? Date else { return nil }
+            return "\(inode)|\(size)|\(modified.timeIntervalSince1970)"
+        }
+        private func externalFileIsCurrent() -> Bool {
+            guard let fileURL else { return true }
+            return Self.witness(fileURL) == publishedFileWitness
+        }
 
         struct Observation: Sendable {
             fileprivate let source: PublicationSource
@@ -25,7 +43,7 @@ actor QualifiedLocatorStore {
 
         fileprivate func capture() -> Observation? {
             lock.lock(); defer { lock.unlock() }
-            guard let revision else { return nil }
+            guard let revision, externalFileIsCurrent() else { return nil }
             return Observation(source: self, revision: revision)
         }
         fileprivate func willChange() {
@@ -35,14 +53,20 @@ actor QualifiedLocatorStore {
         }
         private func matches(_ expected: UInt64) -> Bool {
             lock.lock(); defer { lock.unlock() }
-            return revision == expected
+            return revision == expected && externalFileIsCurrent()
         }
         private func withCurrent<Result>(_ expected: UInt64,
                                          _ operation: () throws -> Result) rethrows -> Result? {
             lock.lock(); defer { lock.unlock() }
-            guard revision == expected else { return nil }
+            let lease: MaktabahUserDataFileLease?
+            if let fileURL {
+                guard let acquired = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else { return nil }
+                lease = acquired
+            } else { lease = nil }
+            defer { withExtendedLifetime(lease) {} }
+            guard revision == expected, externalFileIsCurrent() else { return nil }
             let value = try operation()
-            guard revision == expected else { return nil }
+            guard revision == expected, externalFileIsCurrent() else { return nil }
             return value
         }
     }
@@ -51,13 +75,16 @@ actor QualifiedLocatorStore {
         let entries: [HistoryEntry]
         let observation: PublicationSource.Observation?
     }
-    private let publicationSource = PublicationSource()
+    nonisolated private let storage: Storage
 
     private struct State: Codable {
         var schemaVersion = 1
         var locatorsByLegacyKey: [String: TextLocator] = [:]
         var favorites: [String: TextLocator] = [:]
         var history: [HistoryEntry] = []
+        // Optional keeps the original v1 JSON readable without a migration of
+        // history/favorites. This is replay metadata in the same original file.
+        var nativeFavoriteRequests: [String: String]?
     }
 
     struct HistoryEntry: Codable, Hashable, Identifiable, Sendable {
@@ -68,39 +95,75 @@ actor QualifiedLocatorStore {
         var id: String { locator.persistenceKey }
     }
 
-    private let fileURL: URL
-    private var state: State
-
     init(fileURL: URL? = nil) {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        self.fileURL = fileURL ?? base.appendingPathComponent("Maktabah/qualified-locators-v1.json")
-        if let data = try? Data(contentsOf: self.fileURL),
-           let decoded = try? JSONDecoder().decode(State.self, from: data) {
-            state = decoded
-        } else {
-            state = State()
-        }
+        storage = Storage(fileURL: fileURL ?? base.appendingPathComponent("Maktabah/qualified-locators-v1.json"))
+    }
+
+    /// No actor hop is needed during app bootstrap. The same original file
+    /// owner serializes activation with all reads and writes.
+    nonisolated func activateSharedStorage(at fileURL: URL, mayMigrate: Bool) throws {
+        try storage.activateSharedStorage(at: fileURL, mayMigrate: mayMigrate)
     }
 
     func associate(_ locator: TextLocator, withLegacyKey key: String) async throws {
-        publicationSource.willChange()
-        state.locatorsByLegacyKey[key] = locator
-        try persist()
+        try storage.mutate { $0.locatorsByLegacyKey[key] = locator }
     }
 
-    func locator(forLegacyKey key: String) -> TextLocator? { state.locatorsByLegacyKey[key] }
+    func locator(forLegacyKey key: String) -> TextLocator? {
+        storage.read { $0.locatorsByLegacyKey[key] }
+    }
 
     func record(_ locator: TextLocator, title: String) async throws {
-        publicationSource.willChange()
-        let favorite = state.favorites[locator.persistenceKey] != nil
-        state.history.removeAll { $0.id == locator.persistenceKey }
-        state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: favorite), at: 0)
-        state.history = Array(state.history.prefix(500))
-        try persist()
+        try storage.mutate { state in
+            let favorite = state.favorites[locator.persistenceKey] != nil
+            state.history.removeAll { $0.id == locator.persistenceKey }
+            state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: favorite), at: 0)
+            state.history = Array(state.history.prefix(500))
+        }
     }
 
     func setFavorite(_ favorite: Bool, locator: TextLocator, title: String) async throws {
-        publicationSource.willChange()
+        try storage.mutate { Self.applyFavorite(favorite, locator: locator, title: title, state: &$0) }
+    }
+
+    /// Trusted native writes use this synchronous original-store boundary.
+    /// Authorization and replay admission occur inside the same file lock as
+    /// reload, change and atomic persistence. No actor suspension splits them.
+    @MainActor
+    func setFavoriteSynchronously(_ favorite: Bool, locator: TextLocator, title: String,
+                                  requestID: UUID, requestPayload: String,
+                                  authorizing: () throws -> Void) throws -> Bool {
+        try storage.mutate { state in
+            try authorizing()
+            let key = requestID.uuidString.lowercased()
+            if let existing = state.nativeFavoriteRequests?[key] {
+                guard existing == requestPayload else { throw MaktabahUserDataStorageError.conflict }
+                return true
+            }
+            Self.applyFavorite(favorite, locator: locator, title: title, state: &state)
+            if state.nativeFavoriteRequests == nil { state.nativeFavoriteRequests = [:] }
+            state.nativeFavoriteRequests?[key] = requestPayload
+            return false
+        }
+    }
+
+    func entries() -> [HistoryEntry] { storage.read { $0.history } }
+
+    func entriesWithObservation() -> PublishedEntries {
+        storage.readPublishedEntries()
+    }
+
+    func removeHistory(_ locator: TextLocator) async throws {
+        try storage.mutate { state in
+            if let index = state.history.firstIndex(where: { $0.id == locator.persistenceKey }) {
+                if state.history[index].isFavorite { state.history[index].lastOpened = .distantPast }
+                else { state.history.remove(at: index) }
+            }
+        }
+    }
+
+    nonisolated private static func applyFavorite(_ favorite: Bool, locator: TextLocator, title: String, state: inout State) {
         if favorite { state.favorites[locator.persistenceKey] = locator }
         else { state.favorites.removeValue(forKey: locator.persistenceKey) }
         if let index = state.history.firstIndex(where: { $0.id == locator.persistenceKey }) {
@@ -108,39 +171,106 @@ actor QualifiedLocatorStore {
         } else if favorite {
             state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: true), at: 0)
         }
-        try persist()
     }
 
-    func entries() -> [HistoryEntry] { state.history }
+    /// The original actor delegates to this single backing-file owner so a
+    /// synchronous trusted commit can use the same persistence transaction.
+    private final class Storage: @unchecked Sendable {
+        private let lock = NSRecursiveLock()
+        private var fileURL: URL
+        private var state = State()
+        private var lastData: Data?
+        private var shared = false
+        private let publicationSource = PublicationSource()
 
-    /// No suspension separates the original entries and their source token.
-    func entriesWithObservation() -> PublishedEntries {
-        PublishedEntries(entries: state.history, observation: publicationSource.capture())
-    }
-
-    func removeHistory(_ locator: TextLocator) async throws {
-        if let index = state.history.firstIndex(where: { $0.id == locator.persistenceKey }) {
-            publicationSource.willChange()
-            if state.history[index].isFavorite {
-                state.history[index].lastOpened = .distantPast
-            } else {
-                state.history.remove(at: index)
+        init(fileURL: URL) {
+            self.fileURL = fileURL
+            if let data = try? Data(contentsOf: fileURL), let decoded = try? JSONDecoder().decode(State.self, from: data) {
+                state = decoded; lastData = data
             }
-            try persist()
+            publicationSource.publish(fileURL: fileURL)
+        }
+
+        func activateSharedStorage(at destination: URL, mayMigrate: Bool) throws {
+            lock.lock(); defer { lock.unlock() }
+            if shared {
+                guard fileURL.standardizedFileURL == destination.standardizedFileURL else {
+                    throw MaktabahUserDataStorageError.wrongLocation
+                }
+                return
+            }
+            let lease = try MaktabahUserDataFileLease(url: destination.appendingPathExtension("lock"), exclusive: mayMigrate)
+            defer { withExtendedLifetime(lease) {} }
+            let manager = FileManager.default
+            if !manager.fileExists(atPath: destination.path) {
+                guard mayMigrate else { throw MaktabahUserDataStorageError.notPrepared }
+                if manager.fileExists(atPath: fileURL.path) {
+                    _ = try JSONDecoder().decode(State.self, from: Data(contentsOf: fileURL))
+                    try MaktabahUserDataAtomicFile.rename(fileURL, to: destination)
+                } else {
+                    try MaktabahUserDataAtomicFile.write(state, to: destination)
+                }
+            }
+            let data = try Data(contentsOf: destination)
+            let decoded = try JSONDecoder().decode(State.self, from: data)
+            guard decoded.schemaVersion == 1 else { throw MaktabahUserDataStorageError.invalidState }
+            fileURL = destination; shared = true; state = decoded; lastData = data
+            publicationSource.willChange(); publicationSource.publish(fileURL: destination)
+        }
+
+        func read<Value>(_ body: (State) -> Value) -> Value {
+            lock.lock(); defer { lock.unlock() }
+            if let lease = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) {
+                defer { withExtendedLifetime(lease) {} }
+                try? reload()
+                return body(state)
+            }
+            return body(state)
+        }
+
+        func readPublishedEntries() -> PublishedEntries {
+            lock.lock(); defer { lock.unlock() }
+            guard let lease = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else {
+                return .init(entries: state.history, observation: nil)
+            }
+            defer { withExtendedLifetime(lease) {} }
+            do {
+                try reload()
+                return .init(entries: state.history, observation: publicationSource.capture())
+            } catch { return .init(entries: state.history, observation: nil) }
+        }
+
+        func mutate<Value>(_ body: (inout State) throws -> Value) throws -> Value {
+            lock.lock(); defer { lock.unlock() }
+            let lease = try MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: true)
+            defer { withExtendedLifetime(lease) {} }
+            try reload()
+            var next = state
+            let value = try body(&next)
+            let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+            let data = try encoder.encode(next)
+            if data != lastData {
+                publicationSource.willChange()
+                try data.write(to: fileURL, options: .atomic)
+                state = next; lastData = data
+                publicationSource.publish(fileURL: fileURL)
+            }
+            return value
+        }
+
+        private func reload() throws {
+            guard FileManager.default.fileExists(atPath: fileURL.path) else {
+                if shared { throw MaktabahUserDataStorageError.notPrepared }
+                return
+            }
+            let data = try Data(contentsOf: fileURL)
+            guard data != lastData else { return }
+            let decoded = try JSONDecoder().decode(State.self, from: data)
+            guard decoded.schemaVersion == 1 else { throw MaktabahUserDataStorageError.invalidState }
+            publicationSource.willChange()
+            state = decoded; lastData = data
+            publicationSource.publish(fileURL: fileURL)
         }
     }
 
-    private func persist() throws {
-        let manager = FileManager.default
-        let directory = fileURL.deletingLastPathComponent()
-        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
-        let data = try JSONEncoder().encode(state)
-        let temporary = directory.appendingPathComponent(".qualified-locators-\(UUID().uuidString).tmp")
-        try data.write(to: temporary, options: .atomic)
-        if manager.fileExists(atPath: fileURL.path) {
-            _ = try manager.replaceItemAt(fileURL, withItemAt: temporary)
-        } else {
-            try manager.moveItem(at: temporary, to: fileURL)
-        }
-    }
 }
