@@ -1,0 +1,29 @@
+{
+  "actual_direct_control_receipt": {
+    "bytes": 1041,
+    "path": "/home/ubuntu/otzaria-shared-products-generator-direct-20261130/RESULT.json",
+    "returncode": 0,
+    "sha256": "aa1365971df4477527fe218f0476eaec0c99710653bac31660138ba7dad7694c",
+    "status": "PASS",
+    "stderr_sha256": "2a0592e936fdc225359fbe38079fb0b326d5a6e7111d7e5c6bb1ae142eb7afb8",
+    "tests": 10
+  },
+  "after_bytes": 13856,
+  "after_fixture_sha256": "8ba88633289375d0a0a87de82e8055c3804dbdef91e5ac4635dc731039712692",
+  "before_fixture_sha256": "1768681dd3a1f708b7c8bb5213845371d0a9df888ac708eaba7b253806440b96",
+  "exact_addition": "sys.path.insert(0, str(HERE.parent))",
+  "fixture_path": "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+  "independent_inverse_observation": "Removing only the stated import-path line from the actual final fixture reproduces the exact previously reviewed complete fixture hash. No assertion or product code changes.",
+  "native_or_network_operations": 0,
+  "original_review_sha256": "d2ab80d39c56084a410916ef715cce9021008ed1ebef1d97181a60fca992a054",
+  "preserved_33_control_receipt_sha256": "84720bbff23b2484d8725122ad810ca2d1ab8dc1521d245bfacf18017724a0b5",
+  "reviewed_at": "2026-11-30T01:25:41.653134+00:00",
+  "reviewer_control_executions": 0,
+  "sdk_or_native_acceptance": false,
+  "source_commit": "d251fea9860f362b1613284ae84fd3af7ed7fb6d",
+  "status": "CLEAR_TEST_LAUNCH_ONLY_FOLLOWUP",
+  "unchanged_product_hashes": {
+    "original_editor_shared_runtime.py": "7ba85abf4f094e82be6e8f78114c00d2e2b22f64f31bc8d9a872b3c3f880a3e5",
+    "prepare_hosted_admissions.py": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e"
+  }
+}

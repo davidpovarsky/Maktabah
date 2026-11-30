@@ -1,0 +1,50 @@
+{
+  "source_sha": "8247f4daf97d94a637693102ecf181d7f9da9e77",
+  "files": [
+    {
+      "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+      "bytes": 4292,
+      "sha256": "8ce1ed69023fbe647e49dfb757e7e04c5b852e45f5b8e1bc3c40c5693fa14597"
+    },
+    {
+      "path": "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json",
+      "bytes": 1352,
+      "sha256": "f2cdb1b63b5a84eccfebee11e13ee544b30bfe5bdf903a8f449de461011fb328"
+    },
+    {
+      "path": "Scripts/CI/run-current-miniapps-native.py",
+      "bytes": 12926,
+      "sha256": "4fa011f0fa13a66d9943577bb15b2e164d0dc0dff9fbb57b585d164df18de24c"
+    },
+    {
+      "path": "Scripts/CI/otzaria-miniapps-native.py",
+      "bytes": 83205,
+      "sha256": "f474de60511b8dd6447965af03c8b9182868dcb1a8c0f6bb4f7ce5170009d358"
+    },
+    {
+      "path": "docs/hq-integration/current-miniapps-workflow-20261129/README.md",
+      "bytes": 2645,
+      "sha256": "ce0a1e030718f38d02e88cb3a354fc8c7d3673dec520ea2dede5f53267ce80a6"
+    },
+    {
+      "path": "docs/hq-integration/current-miniapps-workflow-20261129/REVIEW.json",
+      "bytes": 2245,
+      "sha256": "28d044b7e16a8bd32a17c5bd3f45aa66af2361254a57de66a1fd7fcf6c9a34c2"
+    },
+    {
+      "path": "docs/hq-integration/miniapps-current-producer-20261129/README.md",
+      "bytes": 5117,
+      "sha256": "bf9c2b5ef5ef008d1dd5f15f3ac3f10f92d897625628934a29f0bcf06820d22d"
+    },
+    {
+      "path": "docs/hq-integration/miniapps-current-producer-20261129/EXPORT_VALIDATION.json",
+      "bytes": 1290,
+      "sha256": "7ce8c712441b91443ceb3dba89f6cc77c8cc28147c64961213851f96b9db5b04"
+    },
+    {
+      "path": "docs/hq-integration/miniapps-current-producer-20261129/PRIVATE_MIRROR_OBSERVATION.json",
+      "bytes": 6088,
+      "sha256": "4d7ef360d65e14806e06ddd949988441246f657c832e29063b1e50b875dfad52"
+    }
+  ]
+}
