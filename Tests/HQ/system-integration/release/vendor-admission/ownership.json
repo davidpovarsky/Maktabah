@@ -32,6 +32,11 @@
       "path": "Tests/HQ/system-integration/release/vendor-admission",
       "ownership": "DOWNSTREAM_OWNED",
       "change": "Ownership and actual focused evidence"
+    },
+    {
+      "path": "Scripts/CI/test-reviewed-{vendor-source,semantic-vendor-source,hanlin-consumer}.py",
+      "ownership": "DOWNSTREAM_OWNED_TEST_FIXTURE",
+      "change": "Only current helper dependency, canonical LF Git alternates and explicit original Hanlin snapshot input; historical verifier predicates and tests preserved"
     }
   ],
   "unchanged": "Original app, engines, Pods, Metro producer, old source/semantic/Hanlin review contracts and all existing historical admission predicates",

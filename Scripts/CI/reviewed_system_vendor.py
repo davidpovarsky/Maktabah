@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 
 REVIEW_PATH = "Scripts/CI/reviewed-system-vendor.inputs.json"
-REVIEW_SHA256 = "ce4b6f6fcc3eb5ad7206d469361ea3d8f30183a07d84436c86bd6bd7e1533fd4"
+REVIEW_SHA256 = "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
 REVIEW_SOURCE = "33f8fdfec4e1a61d828b674881d83f3b7ca16739"
 NATIVE_SOURCE = "a23a45e8bf74323b8e7c48824976d65f08faeae5"
 PREVIOUS_SOURCE = "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4"

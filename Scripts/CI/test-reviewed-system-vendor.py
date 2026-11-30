@@ -109,8 +109,24 @@ class R2VendorControls(unittest.TestCase):
     def refused(self, source=None, reference=None):
         with self.assertRaises((RuntimeError, subprocess.CalledProcessError, FileNotFoundError)) as caught:
             self.f.verify(source, reference)
+        expected = {
+            "test_wrong_committed_vendor_tree_is_rejected": "Current Vendor tree differs",
+            "test_extra_committed_vendor_path_is_rejected": "Current Vendor tree differs",
+            "test_altered_original_source_is_rejected": "Current Vendor tree differs",
+            "test_changed_original_upstream_pin_is_rejected": "Current Vendor tree differs",
+            "test_old_contract_cannot_admit_current_r2": "Missing exact R2 Vendor contract",
+            "test_old_source_declaration_cannot_downgrade_current_r2": "Missing exact R2 Vendor contract",
+            "test_same_vendor_tree_without_r2_ancestry_is_rejected": "source ancestry differs",
+            "test_dirty_new_helper_bytes_are_rejected": "Working original or reviewed Vendor bytes differ",
+            "test_dirty_original_unmodified_bytes_are_rejected": "Working original or reviewed Vendor bytes differ",
+            "test_untracked_module_cannot_change_metro_resolution": "unreviewed input",
+            "test_recomputed_manifest_hash_does_not_grant_native_credit": "Missing exact R2 Vendor contract",
+            "test_historical_contract_cannot_be_replaced": "Historical contract object changed",
+        }[self._testMethodName]
+        self.assertIn(expected, str(caught.exception))
         self.f.records.append({"case": self._testMethodName,
-                               "refused": True, "reason": str(caught.exception)})
+                               "refused": True, "expectedReason": expected,
+                               "reason": str(caught.exception)})
 
     def test_exact_current_source_preserves_original_snapshot_and_all_consumers(self):
         report = self.f.verify()
