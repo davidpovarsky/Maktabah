@@ -1,0 +1,164 @@
+{
+  "additionalExistingProof": "AST-only exact runtime dependency-list insertion",
+  "alreadyExecutedComponentTests": {
+    "admission": 66,
+    "deviceBinding": 26,
+    "preparation": 17,
+    "total": 109
+  },
+  "archive": {
+    "bytes": 107152,
+    "members": 28,
+    "path": "controls-and-review.tar.gz",
+    "sha256": "42487e82ed0686448959c825adb09331af3ff0421c158cb6efe80f13faa980a4"
+  },
+  "controlsReplayedDuringCustody": 0,
+  "files": [
+    {
+      "bytes": 796,
+      "path": "admission/app-runner-route-controls-attempt3.json",
+      "sha256": "31faa54c649f92ebe32a49ead21e9b446aa6e7dcf5fe63c9059740570b151c63"
+    },
+    {
+      "bytes": 10840,
+      "path": "admission/app-runner-route-controls-attempt3.log",
+      "sha256": "a07393fa9e1afc4b96745fe4aa4887ce34aa1dd7a90780c3122d4dbb45882572"
+    },
+    {
+      "bytes": 1819,
+      "path": "closure/dependency-materialization.json",
+      "sha256": "ffa000f4e5cb6c27d2015ff3c8b6c1d2139a2e30f5a898eb76723e562131f72d"
+    },
+    {
+      "bytes": 388,
+      "path": "closure/runtime-closure-control.json",
+      "sha256": "5c52efc321d7ec2741bdbb76f9fd860f4c1d245ddac77392d68c96fcabccfc56"
+    },
+    {
+      "bytes": 17228,
+      "path": "contract/sdk-runner-route-contract.md",
+      "sha256": "70b50204b73a14465a1756d19305aa7d934121f747bb71b7748790e01428d6ab"
+    },
+    {
+      "bytes": 348,
+      "path": "device-binding/app-runner-route-device-controls.json",
+      "sha256": "7c55e9797c1a51a40be01f1beff178120e001d177a12d6a0b181d37c72a319ae"
+    },
+    {
+      "bytes": 4754,
+      "path": "device-binding/app-runner-route-device-controls.log",
+      "sha256": "57fd4633c74cc54d6f2ed4965f587304ffa3458c950c60edb8fea344decc7a5f"
+    },
+    {
+      "bytes": 12874,
+      "path": "diffs/Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py.patch",
+      "sha256": "ea3e356e7d2131af855e5de0715ae9de883eef0c6012a47f6f44e79d9aa142c0"
+    },
+    {
+      "bytes": 11055,
+      "path": "diffs/Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py.patch",
+      "sha256": "d62e5d4eeda697356ea5becfda69327316d04f32eabcf99aa017943f89864458"
+    },
+    {
+      "bytes": 7711,
+      "path": "diffs/Scripts/CI/original_editor_hosted_admission.py.patch",
+      "sha256": "5bde8b7099c32a407bc53c3e8fff242cb0c98a2d1e2052eb847ddb32c81eddb6"
+    },
+    {
+      "bytes": 8917,
+      "path": "diffs/Scripts/CI/original_sdk_runner_route.py.patch",
+      "sha256": "5e2a50ac69d363270e13b9c18415f363b5338c3e982ea232e8427e37b3320693"
+    },
+    {
+      "bytes": 599,
+      "path": "diffs/Scripts/CI/runtime27-original-editor-native.py.patch",
+      "sha256": "90a98f5a734c61932e53f1043843e18d9f0c320b05aaeb8b1e5d3df0ef0880bb"
+    },
+    {
+      "bytes": 21773,
+      "path": "diffs/Scripts/CI/test-original-editor-hosted-admission.py.patch",
+      "sha256": "c3845fb45585972436e6ebec7e4d9ee50fa3d1d75c65f8af65d67692fc263bb6"
+    },
+    {
+      "bytes": 1476,
+      "path": "diffs/Scripts/CI/test_original_editor_hosted_device_signature.py.patch",
+      "sha256": "0c43929120c8a4e9f755423892bb09fd0b0bf76f0edf31a4e2b0f707475414d5"
+    },
+    {
+      "bytes": 7466,
+      "path": "official-runner/toolcache-source-observation-v23382.json",
+      "sha256": "d4c97ecebabe638ab1d115845e77d45c54c99eead1d364b5dd537c6b373eb427"
+    },
+    {
+      "bytes": 775,
+      "path": "peer-review/DISPOSITION.json",
+      "sha256": "15dffda5764244ff894d0e07a90e59c5c728a82764a233644d5d277af3864506"
+    },
+    {
+      "bytes": 2814,
+      "path": "peer-review/REVIEW.json",
+      "sha256": "b975057756cc2dd004d2e43ec625a519de872a5468196cb7d79da9ded879b774"
+    },
+    {
+      "bytes": 24470,
+      "path": "preimages/Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+      "sha256": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e"
+    },
+    {
+      "bytes": 13856,
+      "path": "preimages/Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+      "sha256": "8ba88633289375d0a0a87de82e8055c3804dbdef91e5ac4635dc731039712692"
+    },
+    {
+      "bytes": 45169,
+      "path": "preimages/Scripts/CI/original_editor_hosted_admission.py",
+      "sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+    },
+    {
+      "bytes": 57951,
+      "path": "preimages/Scripts/CI/runtime27-original-editor-native.py",
+      "sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8"
+    },
+    {
+      "bytes": 62234,
+      "path": "preimages/Scripts/CI/test-original-editor-hosted-admission.py",
+      "sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1"
+    },
+    {
+      "bytes": 9989,
+      "path": "preimages/Scripts/CI/test_original_editor_hosted_device_signature.py",
+      "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9"
+    },
+    {
+      "bytes": 6254,
+      "path": "preparation/INPUTS.json",
+      "sha256": "78e013a629f84425126b4394cb5f51e7c6a7bd8969f59fe6a279532ac6205bd2"
+    },
+    {
+      "bytes": 4665,
+      "path": "preparation/README.md",
+      "sha256": "435b0eaa4780e30e0cdcba2b9fb51d9d4482ed1fe831d8f86192c0df9241c4ba"
+    },
+    {
+      "bytes": 699,
+      "path": "preparation/RESULT.json",
+      "sha256": "09c0108cf75b64c0c03bc198d6c65f1fb9e0bcfd004282f460761456c96a91f3"
+    },
+    {
+      "bytes": 3046,
+      "path": "preparation/controls.log",
+      "sha256": "34b71bcd846b573a85d363811e91c0ef1bbe915097bb9e53bf2f732a9731191f"
+    },
+    {
+      "bytes": 24259,
+      "path": "preparation/sdk-runner-preparation-review.tar.gz",
+      "sha256": "77e1292fcb4b6f9ed71d7c1cfed2e0d5797a088560425010a475bf80ef5e1d78"
+    }
+  ],
+  "nativeAcceptance": false,
+  "networkTransportAccepted": false,
+  "releaseAcceptance": false,
+  "schema": "otzaria.sdk-runner-component-custody/1",
+  "sdkAcceptance": false,
+  "sourceManifestSHA256": "60e20302854f8f5969a5785b841dea79ffcdb1e1e09ee8476defbe72c82db099"
+}

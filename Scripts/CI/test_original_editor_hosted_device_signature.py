@@ -16,11 +16,15 @@ encoded = FIXTURES['encoded']
 
 
 class HostedDeviceSignatureBindingControls(unittest.TestCase):
+    dedicated_runner = False
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='otzaria-hosted-device-binding-')
         self.addCleanup(self.temporary.cleanup)
-        self.f = FIXTURES['ReleaseFixture'](Path(self.temporary.name), 'release-device')
+        descriptor = FIXTURES['synthetic_runner_descriptor']() if self.dedicated_runner else None
+        self.f = FIXTURES['ReleaseFixture'](Path(self.temporary.name), 'release-device', dedicated=descriptor)
         for name in ('hq-original-editor-distribution.py', 'original_editor_hosted_admission.py',
+                     'original_sdk_runner_route.py',
                      'original-editor-hosted-files-miniapps-public-contract.json'):
             (self.f.root / 'Scripts/CI' / name).write_bytes((HERE / name).read_bytes())
         original = runpy.run_path(str(HERE / 'restore-original-editor-distribution.py'))
@@ -167,6 +171,11 @@ class HostedDeviceSignatureBindingControls(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'Original device distribution changed'):
             self.context()
         self.assertFalse(self.evidence.exists())
+
+
+class DedicatedRunnerDeviceSignatureBindingControls(HostedDeviceSignatureBindingControls):
+    """The existing device-binding refusals also govern the new runner route."""
+    dedicated_runner = True
 
 
 if __name__ == '__main__':

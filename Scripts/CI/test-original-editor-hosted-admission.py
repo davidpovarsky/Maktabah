@@ -45,9 +45,43 @@ def compiled_surface(*, production=False, contract=None):
                if production else {})}}
 
 
+def synthetic_runner_descriptor():
+    """Unit-test registrations only; these are never installed or admitted."""
+    value = {'schema': 'otzaria.original-sdk-dedicated-runner/1',
+        'route': 'scaleway-mac-sdk-20261130', 'repository': HOSTED['REPOSITORY'],
+        'repository_id': 104, 'workflow_path': HOSTED['WORKFLOW'], 'head_branch': HOSTED['BRANCH'],
+        'event': 'push', 'run_attempt': 1, 'runner_environment': 'self-hosted',
+        'runner_os': 'macOS', 'runner_arch': 'ARM64', 'group_policy': 'observe_authenticated_job',
+        'developer_dir': '/Applications/Xcode_27.app/Contents/Developer',
+        'xcode': 'Xcode 27.0\nBuild version 27A266a', 'sdk_version': '27.0', 'registrations': {}}
+    for index, (role, label) in enumerate([
+        ('original-editor-framework', 'debug'),
+        ('original-editor-release-iphoneos', 'iphoneos'),
+        ('original-editor-release-iphonesimulator', 'iphonesimulator')], 701):
+        value['registrations'][role] = {'runner_id': index,
+            'runner_name': 'SYNTHETIC-NOT-REGISTERED-' + label,
+            'labels': ['self-hosted', 'macOS', 'ARM64', 'otzaria-original-sdk-20261130',
+                       'otzaria-original-sdk-' + label + '-20261130'], 'ephemeral': True}
+    data = encoded(value)
+    return {'path': 'Tools/OriginalEditor/HostedSDK/dedicated-runner-route.json',
+            'bytes': len(data), 'sha256': sha(data), 'value': value}
+
+
+def synthetic_runner_route(descriptor, job):
+    """Attach test-only metadata to the existing original admission fixture."""
+    registration = descriptor['value']['registrations'][job['name']]
+    job.update({key: copy.deepcopy(registration[key]) for key in ('runner_id', 'runner_name', 'labels')})
+    job.update(runner_group_id=0, runner_group_name='SYNTHETIC GROUP')
+    return {'schema': 'otzaria.original-sdk-runner-route/1', 'route': 'scaleway-mac-sdk-20261130',
+        'runner_environment': 'self-hosted', 'descriptor': copy.deepcopy(descriptor), 'job_name': job['name'],
+        **{key: copy.deepcopy(job[key]) for key in
+           ('runner_id', 'runner_name', 'runner_group_id', 'runner_group_name', 'labels')},
+        'runner_os': 'macOS', 'runner_arch': 'ARM64'}
+
+
 class Fixture:
     """Clearly synthetic records exercise admission and real Git/ZIP boundaries."""
-    def __init__(self, root):
+    def __init__(self, root, *, dedicated=None):
         self.root = root
         self.asset_offset = 0
         self.source = '1' * 40
@@ -108,6 +142,10 @@ class Fixture:
             'status': 'completed', 'conclusion': 'success',
             'repository': {'id': 104, 'full_name': HOSTED['REPOSITORY']},
             'head_repository': {'id': 104, 'full_name': HOSTED['REPOSITORY']}}
+        route = synthetic_runner_route(dedicated, self.job) if dedicated is not None else None
+        if dedicated is not None:
+            self.before['source_inputs'][dedicated['path']] = {
+                key: dedicated[key] for key in ('bytes', 'sha256')}
         self.rows, self.raw = {}, {}
         exported_files = {'SourceProvenance/OriginalSource.json': encoded(self.original),
                           'SYNTHETIC_NO_APP_ACCEPTANCE.txt': b'Mechanical ZIP control only.\n'}
@@ -145,6 +183,8 @@ class Fixture:
             'full_sdk_accepted': True, 'release_device_accepted': False, 'editor_ui_accepted': False}
         self.packet['job']['status'] = 'in_progress'
         self.packet['job']['conclusion'] = None
+        if route is not None:
+            self.packet['runner_route'] = copy.deepcopy(route)
         self.asset('packet', encoded(self.packet))
         self.observed = {'schema': HOSTED['OBSERVATION_SCHEMA'], 'observation_kind': 'AUTHENTICATED_GITHUB_API',
             'repository': self.run['repository'], 'run': self.run, 'job': self.job,
@@ -152,6 +192,8 @@ class Fixture:
                 'assets': [{**row['source'], 'created_at': '2026-11-29T01:05:00Z'} for row in self.rows.values()]
                           + [{**raw_part, 'created_at': '2026-11-29T01:05:00Z'}]},
             'packet_asset': self.rows['packet']['source']}
+        if route is not None:
+            self.observed['runner_route'] = copy.deepcopy(route)
         observation_path = root / 'Scripts/CI/synthetic-producer-observation.json'
         observation_path.parent.mkdir(parents=True)
         observation_path.write_bytes(encoded(self.observed))
@@ -176,6 +218,8 @@ class Fixture:
             'hosted_transport': {'schema': HOSTED['MIRROR_SCHEMA'], 'repository': HOSTED['MIRROR_REPOSITORY'],
                 'release_id': 106, 'draft': True, 'tag_name': 'synthetic-private-mirror',
                 'target_commitish': 'a' * 40, 'assets': self.rows}}
+        if route is not None:
+            self.config['runner_route'] = copy.deepcopy(route)
         self.mirror = {key: self.config['hosted_transport'][key] for key in ('release_id', 'draft', 'tag_name', 'target_commitish')}
         self.mirror['id'] = self.mirror.pop('release_id')
         self.mirror['published_at'] = None
@@ -201,8 +245,8 @@ class Fixture:
 
 
 class ReleaseFixture(Fixture):
-    def __init__(self, root, variant):
-        super().__init__(root)
+    def __init__(self, root, variant, *, dedicated=None):
+        super().__init__(root, dedicated=dedicated)
         contract = HOSTED['VARIANTS'][variant]
         debug_packet, debug_qualification = copy.deepcopy(self.packet), copy.deepcopy(self.qualification)
         debug_packet_asset = copy.deepcopy(self.rows['packet']['source'])
@@ -212,6 +256,7 @@ class ReleaseFixture(Fixture):
         self.job = {**copy.deepcopy(self.job), 'id': job_id, 'name': contract['job_name'],
             'started_at': '2026-11-29T01:11:00Z', 'completed_at': '2026-11-29T01:20:00Z',
             'steps': [{'name': name, 'status': 'completed', 'conclusion': 'success'} for name in contract['required_steps']]}
+        route = synthetic_runner_route(dedicated, self.job) if dedicated is not None else None
         execution = {'schema': 'otzaria.original-editor.hosted-release-execution/1', 'repository': HOSTED['REPOSITORY'],
             'execution_id': '101', 'source_sha': self.source, 'control_sha': self.source,
             'source_tree': '2' * 40, 'control_tree': '2' * 40, 'configuration': 'Release-Anytype',
@@ -219,6 +264,8 @@ class ReleaseFixture(Fixture):
             'architectures': ['arm64'], 'host': {'system': 'Darwin', 'architecture': 'arm64', 'hostname': 'SYNTHETIC'},
             'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
             'control_files': {'Tools/OriginalEditor/HostedRelease/run_release.py': {'bytes': 100, 'sha256': 'c' * 64}}}
+        if route is not None:
+            execution['runner_route'] = copy.deepcopy(route)
         self.qualification = {**copy.deepcopy(debug_qualification), **compiled_surface(production=True),
             'status': contract['qualification_status'], 'configuration': 'Release-Anytype', 'platform': contract['platform'],
             'control_sha': self.source, 'architectures': ['arm64'], 'owned_command_groups_drained': True,
@@ -231,6 +278,8 @@ class ReleaseFixture(Fixture):
             'run_id': 101, 'run_attempt': 1, 'packet_status': 'PASS_ORIGINAL_DEBUG_SDK', 'job': debug_job,
             'source_before_sha256': sha(self.raw['source_before']), 'qualification_sha256': sha(encoded(debug_qualification)),
             'raw_retention_sha256': debug_retention_sha, 'native_tests_replayed': 0, 'packet_asset': debug_packet_asset}
+        if route is not None:
+            context['runner_route'] = copy.deepcopy(debug_packet['runner_route'])
         self.asset_offset, self.rows, self.raw = 1000, {}, {}
         exported = {'SourceProvenance/OriginalSource.json': encoded(self.original),
                     'SYNTHETIC_NO_APP_ACCEPTANCE.txt': b'Synthetic Release bytes only.\n'}
@@ -253,6 +302,8 @@ class ReleaseFixture(Fixture):
             native_source_tree='d' * 40, hosted_execution_sha256=sha(encoded(execution)),
             distribution_files={**manifest['files'], 'QUALIFICATION.json': {'bytes': len(encoded(self.qualification)),
                                                                           'sha256': sha(encoded(self.qualification))}})
+        if route is not None:
+            self.config['runner_route'] = copy.deepcopy(route)
         for role, path_key, sha_key in [('framework_archive', 'archive_path', 'archive_sha256'),
                                       ('framework_distribution', 'distribution_manifest_path', 'distribution_manifest_sha256'),
                                       ('hanlin_source', 'hanlin_source_path', 'hanlin_source_sha256')]:
@@ -275,6 +326,8 @@ class ReleaseFixture(Fixture):
             production[key] = 'build/original-producer/' + Path(production[key]).name
         production.update(status='QUALIFIED_HOSTED_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION',
                           native_stageb_qualified=False, physical_device_qualified=False, run_id='101')
+        if route is not None:
+            production['runner_route'] = copy.deepcopy(route)
         if variant == 'release-device':
             production['signing_team_id'] = 'NA6HPWARQ2'
         self.asset('production_input', encoded(production))
@@ -288,8 +341,12 @@ class ReleaseFixture(Fixture):
             'inputs': {role: self.rows[role]['source'] for role in HOSTED['input_roles'](self.config)},
             'raw_output_retention': self.rows['raw_output_retention']['source'],
             'release_device_accepted': variant == 'release-device', 'release_simulator_accepted': variant == 'release-simulator'}
+        if route is not None:
+            self.packet['runner_route'] = copy.deepcopy(route)
         self.asset('packet', encoded(self.packet))
         self.observed.update(job=self.job, debug_job=debug_job, packet_asset=self.rows['packet']['source'])
+        if route is not None:
+            self.observed['runner_route'] = copy.deepcopy(route)
         self.observed['release']['assets'] = debug_assets + [
             {**row['source'], 'created_at': '2026-11-29T01:15:00Z'} for role, row in self.rows.items() if role != 'debug_packet'] + [
             {**raw_part, 'created_at': '2026-11-29T01:15:00Z'}]
@@ -585,6 +642,7 @@ class HostedAdmissionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='otzaria-hosted-recheck-') as directory:
             f = Fixture(Path(directory))
             (f.root / 'Scripts/CI/original_editor_hosted_admission.py').write_bytes((HERE / 'original_editor_hosted_admission.py').read_bytes())
+            (f.root / 'Scripts/CI/original_sdk_runner_route.py').write_bytes((HERE / 'original_sdk_runner_route.py').read_bytes())
             original = runpy.run_path(str(HERE / 'restore-original-editor-distribution.py'))
             generic = runpy.run_path(str(HERE / 'original_editor_local_admission.py'))
             destination, files = generic['restore_archive'](f.root, f.config, SDK, original['zip_members'])
@@ -727,6 +785,183 @@ class HostedReleaseAdmissionTests(unittest.TestCase):
             self.validate(values=values)
 
 
+class DedicatedRunnerAdmissionTests(unittest.TestCase):
+    """Exercise the added runner boundary through the original admission owner."""
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory(prefix='otzaria-synthetic-runner-controls-')
+        cls.descriptor = synthetic_runner_descriptor()
+        cls.fixtures = {}
+        for variant in HOSTED['VARIANTS']:
+            root = Path(cls.temporary.name) / variant
+            root.mkdir()
+            cls.fixtures[variant] = (Fixture(root, dedicated=cls.descriptor) if variant == 'debug-simulator'
+                else ReleaseFixture(root, variant, dedicated=cls.descriptor))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def metadata(self, *, config=None, packet=None, observed=None, variant='debug-simulator'):
+        f = self.fixtures[variant]
+        return HOSTED['validate_producer_metadata'](
+            config if config is not None else f.config,
+            packet if packet is not None else f.packet,
+            observed if observed is not None else f.observed)
+
+    def release(self, *, values=None, observed=None, variant='release-simulator'):
+        f = self.fixtures[variant]
+        return HOSTED['validate_release_qualification'](f.config, f.qualification,
+            f.before, f.before, f.original, values if values is not None else f.values(),
+            observed if observed is not None else f.observed, SDK)
+
+    def test_three_distinct_roles_reach_original_source_and_release_checks(self):
+        for variant, f in self.fixtures.items():
+            with self.subTest(variant=variant):
+                result = self.metadata(variant=variant)
+                self.assertEqual(result['runner_route'], f.config['runner_route'])
+                self.assertFalse(result['native_stageb_qualified'])
+                proof = HOSTED['validate_provenance'](f.root, f.config, f.qualification, SDK)
+                self.assertEqual(proof['runner_route'], f.config['runner_route'])
+                self.assertFalse(proof['physical_device_qualified'])
+                if variant == 'debug-simulator':
+                    HOSTED['validate_source_qualification'](f.config, f.qualification,
+                        f.before, f.before, f.original, SDK)
+                else:
+                    self.release(variant=variant)
+
+    def test_missing_route_cannot_admit_a_self_hosted_job(self):
+        f = self.fixtures['debug-simulator']
+        config, packet, observed = map(copy.deepcopy, (f.config, f.packet, f.observed))
+        for record in (config, packet, observed):
+            record.pop('runner_route')
+        with self.assertRaises(RuntimeError):
+            self.metadata(config=config, packet=packet, observed=observed)
+
+    def test_actual_registration_id_name_labels_and_group_cannot_be_borrowed(self):
+        f = self.fixtures['debug-simulator']
+        for key, replacement in [('runner_id', 999), ('runner_id', True),
+                ('runner_name', 'ANOTHER-RUNNER'), ('runner_group_id', 1),
+                ('runner_group_name', 'ANOTHER-GROUP'),
+                ('labels', f.job['labels'] + ['extra']), ('labels', f.job['labels'] * 2)]:
+            with self.subTest(key=key, replacement=replacement):
+                observed = copy.deepcopy(f.observed)
+                observed['job'][key] = replacement
+                with self.assertRaises(RuntimeError):
+                    self.metadata(observed=observed)
+
+    def test_group_omission_is_not_an_observed_null(self):
+        f = self.fixtures['debug-simulator']
+        for field in ('runner_group_id', 'runner_group_name'):
+            observed = copy.deepcopy(f.observed)
+            del observed['job'][field]
+            with self.subTest(field=field), self.assertRaises(RuntimeError):
+                self.metadata(observed=observed)
+        config, packet, observed = map(copy.deepcopy, (f.config, f.packet, f.observed))
+        for record in (config, packet, observed):
+            record['runner_route'].update(runner_group_id=None, runner_group_name=None)
+        observed['job'].update(runner_group_id=None, runner_group_name=None)
+        self.metadata(config=config, packet=packet, observed=observed)
+
+    def test_producer_cannot_replace_the_committed_route_or_claim_hosted_environment(self):
+        f = self.fixtures['debug-simulator']
+        packet = copy.deepcopy(f.packet)
+        packet['runner_route']['descriptor']['sha256'] = 'a' * 64
+        with self.assertRaises(RuntimeError):
+            self.metadata(packet=packet)
+        config, packet, observed = map(copy.deepcopy, (f.config, f.packet, f.observed))
+        for record in (config, packet, observed):
+            record['runner_route']['runner_environment'] = 'github-hosted'
+        with self.assertRaises(RuntimeError):
+            self.metadata(config=config, packet=packet, observed=observed)
+
+    def test_descriptor_requires_exact_repository_workflow_toolchain_and_registration_set(self):
+        check = HOSTED['runner_route_api']()['validate_runner_descriptor']
+        for key, replacement in [('repository_id', 999), ('run_attempt', True), ('run_attempt', 2),
+                ('head_branch', 'other'), ('workflow_path', '.github/workflows/other.yml'),
+                ('runner_environment', 'github-hosted'), ('xcode', 'OTHER'),
+                ('group_policy', 'guess_missing_as_null'), ('unexpected', 'field')]:
+            with self.subTest(key=key):
+                reference = copy.deepcopy(self.descriptor)
+                reference['value'][key] = replacement
+                raw = encoded(reference['value'])
+                reference.update(bytes=len(raw), sha256=sha(raw))
+                with self.assertRaises(RuntimeError):
+                    check(reference, repository_id=104)
+        reference = copy.deepcopy(self.descriptor)
+        roles = reference['value']['registrations']
+        roles['original-editor-release-iphoneos']['runner_id'] = roles['original-editor-framework']['runner_id']
+        raw = encoded(reference['value'])
+        reference.update(bytes=len(raw), sha256=sha(raw))
+        with self.assertRaises(RuntimeError):
+            check(reference, repository_id=104)
+
+    def test_descriptor_content_and_compiled_source_binding_are_both_required(self):
+        f = self.fixtures['debug-simulator']
+        check = HOSTED['runner_route_api']()['validate_runner_descriptor']
+        changed = copy.deepcopy(self.descriptor)
+        changed['value']['registrations']['original-editor-framework']['runner_name'] = 'OTHER-SYNTHETIC'
+        with self.assertRaises(RuntimeError):
+            check(changed, repository_id=104)
+        for operation in ('missing', 'bytes', 'sha256'):
+            before = copy.deepcopy(f.before)
+            row = before['source_inputs'][self.descriptor['path']]
+            if operation == 'missing':
+                del before['source_inputs'][self.descriptor['path']]
+            elif operation == 'bytes':
+                row['bytes'] += 1
+            else:
+                row['sha256'] = 'a' * 64
+            with self.subTest(operation=operation), self.assertRaises(RuntimeError):
+                HOSTED['validate_source_qualification'](f.config, f.qualification,
+                    before, before, f.original, SDK)
+
+    def test_debug_prerequisite_cannot_switch_role_or_reviewed_descriptor(self):
+        f = self.fixtures['release-simulator']
+        values = f.values()
+        values['debug_producer_context']['runner_route'] = copy.deepcopy(f.config['runner_route'])
+        values['debug_packet']['runner_route'] = copy.deepcopy(f.config['runner_route'])
+        with self.assertRaises(RuntimeError):
+            self.release(values=values)
+        values = f.values()
+        changed = copy.deepcopy(self.descriptor)
+        changed['value']['registrations']['original-editor-release-iphoneos']['runner_name'] = 'OTHER-SYNTHETIC'
+        raw = encoded(changed['value'])
+        changed.update(bytes=len(raw), sha256=sha(raw))
+        for key in ('debug_producer_context', 'debug_packet'):
+            values[key]['runner_route']['descriptor'] = copy.deepcopy(changed)
+        with self.assertRaises(RuntimeError):
+            self.release(values=values)
+
+    def test_release_execution_and_production_keep_the_exact_current_route(self):
+        f = self.fixtures['release-simulator']
+        for key in ('release_execution', 'production_input'):
+            values = f.values()
+            del values[key]['runner_route']
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                self.release(values=values)
+
+    def test_dedicated_route_cannot_rescue_failed_steps_foreign_run_or_native_failure(self):
+        f = self.fixtures['debug-simulator']
+        for operation in ('failed-run', 'attempt', 'source', 'step'):
+            observed = copy.deepcopy(f.observed)
+            if operation == 'failed-run':
+                observed['run']['conclusion'] = 'failure'
+            elif operation == 'attempt':
+                observed['run']['run_attempt'] = 2
+            elif operation == 'source':
+                observed['job']['head_sha'] = 'f' * 40
+            else:
+                observed['job']['steps'][0]['conclusion'] = 'skipped'
+            with self.subTest(operation=operation), self.assertRaises(RuntimeError):
+                self.metadata(observed=observed)
+        qualification = copy.deepcopy(f.qualification)
+        qualification['heart']['native_qualification']['status'] = 'FAIL'
+        with self.assertRaises(RuntimeError):
+            HOSTED['validate_source_qualification'](f.config, qualification,
+                f.before, f.before, f.original, SDK)
+
+
 class CurrentPublicContractTests(unittest.TestCase):
     def test_explicit_six_declaration_delta_preserves_historical_contract(self):
         old = SDK['miniapps_public_contract'](SDK['FILES_MINIAPPS_PUBLIC_CONTRACT_SHA256'])
@@ -864,7 +1099,8 @@ class HostedRoutesTests(unittest.TestCase):
         type(self).serial += 1
         root = Path(self.temporary.name) / ('consumer-' + str(self.serial))
         (root / 'Scripts/CI').mkdir(parents=True)
-        for name in ('original_editor_hosted_routes.py', 'original_editor_hosted_admission.py'):
+        for name in ('original_editor_hosted_routes.py', 'original_editor_hosted_admission.py',
+                     'original_sdk_runner_route.py'):
             (root / 'Scripts/CI' / name).write_bytes((HERE / name).read_bytes())
         manifest = {'schema': 'otzaria.hosted-original-editor.build-routes/1',
             'status': 'QUALIFIED_ORIGINAL_SDK_VARIANTS_NOT_APP_ACCEPTANCE', 'producer_kind': 'github-actions',

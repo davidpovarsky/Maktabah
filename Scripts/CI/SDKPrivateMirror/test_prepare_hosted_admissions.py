@@ -20,6 +20,8 @@ spec.loader.exec_module(GEN)
 HOSTED = runpy.run_path(str(HERE.parent / 'original_editor_hosted_admission.py'))
 COMPOSITION = runpy.run_path(str(HERE.parent / 'original_editor_hanlin_source_composition.py'))
 SHARED = runpy.run_path(str(HERE.parent / 'original_editor_shared_runtime.py'))
+RUNNER = runpy.run_path(str(HERE.parent / 'original_sdk_runner_route.py'))
+RUNNER_FIXTURES = runpy.run_path(str(HERE.parent / 'test-original-editor-hosted-admission.py'))
 
 
 class MetadataFixture:
@@ -222,6 +224,175 @@ class PreparationControls(unittest.TestCase):
             self.assertFalse(output.exists())
             self.assertEqual(sys.path, before_path)
             self.assertEqual(sys.dont_write_bytecode, before_bytecode)
+
+
+class DedicatedMetadataFixture(MetadataFixture):
+    """Original protocol fixture plus synthetic, never-registered runner identities."""
+    def __init__(self, variant):
+        super().__init__(variant)
+        self.reviewed = RUNNER_FIXTURES['synthetic_runner_descriptor']()
+        self.jobs, self.routes = [], {}
+        for name, scope in HOSTED['VARIANTS'].items():
+            job = {'id': {'debug-simulator': 201, 'release-device': 202,
+                          'release-simulator': 203}[name],
+                'name': scope['job_name'], 'run_id': self.handoff['run_id'],
+                'run_attempt': 1, 'head_sha': self.handoff['source_sha'],
+                'head_branch': HOSTED['BRANCH'], 'status': 'completed', 'conclusion': 'success'}
+            self.routes[name] = RUNNER_FIXTURES['synthetic_runner_route'](self.reviewed, job)
+            self.jobs.append(job)
+        repository = {'full_name': HOSTED['REPOSITORY'],
+                      'id': self.reviewed['value']['repository_id']}
+        self.live = {'run': {'repository': repository}, 'jobs': self.jobs}
+        observation = {'repository': copy.deepcopy(repository),
+            'job': copy.deepcopy(next(row for row in self.jobs
+                                      if row['name'] == HOSTED['VARIANTS'][variant]['job_name'])),
+            'synthetic_metadata_control': True}
+        self.values['packet'] = {'runner_route': copy.deepcopy(self.routes[variant])}
+        self.values['source_before'] = {'source_inputs': {
+            self.reviewed['path']: {key: self.reviewed[key] for key in ('bytes', 'sha256')}}}
+        self.values['source_after'] = copy.deepcopy(self.values['source_before'])
+        if variant != 'debug-simulator':
+            observation['debug_job'] = copy.deepcopy(self.jobs[0])
+            self.values['production_input']['runner_route'] = copy.deepcopy(self.routes[variant])
+            self.values['release_execution'] = {'runner_route': copy.deepcopy(self.routes[variant])}
+            self.values['debug_packet'] = {'runner_route': copy.deepcopy(self.routes['debug-simulator'])}
+            self.values['debug_producer_context'] = {
+                'runner_route': copy.deepcopy(self.routes['debug-simulator'])}
+        self.observation = GEN.encoded(observation)
+
+    def bind(self, *, reviewed=True):
+        return GEN.bind_runner_observation(self.variant, self.observation, self.values,
+            self.live, self.reviewed if reviewed else None, HOSTED, RUNNER)
+
+    def prepared(self):
+        raw, route = self.bind()
+        config = GEN.proposal_config(self.variant, self.handoff, self.closure, self.value,
+            raw, self.values, self.small, self.small_ids, self.binding,
+            HOSTED, self.shared, self.composition, runner_route=route)
+        return raw, config
+
+
+class DedicatedRunnerPreparationControls(unittest.TestCase):
+    def commit_descriptor(self, directory, raw):
+        root = Path(directory).resolve()
+        path = root / GEN.REVIEWED_RUNNER_DESCRIPTOR
+        path.parent.mkdir(parents=True)
+        path.write_bytes(raw)
+        subprocess.run(['git', 'init', '-q', str(root)], check=True)
+        subprocess.run(['git', '-C', str(root), 'add', 'Scripts'], check=True)
+        subprocess.run(['git', '-C', str(root), '-c', 'user.name=Metadata controls',
+            '-c', 'user.email=control@example.invalid', 'commit', '-qm',
+            'Synthetic descriptor approval control only'], check=True)
+        return root, path
+
+    def test_descriptor_requires_explicit_digest_and_exact_committed_canonical_bytes(self):
+        descriptor = RUNNER_FIXTURES['synthetic_runner_descriptor']()
+        raw = GEN.encoded(descriptor['value'])
+        with tempfile.TemporaryDirectory() as directory:
+            root, path = self.commit_descriptor(directory, raw)
+            self.assertIsNone(GEN.reviewed_runner_descriptor(root, None, RUNNER))
+            self.assertEqual(GEN.reviewed_runner_descriptor(root, GEN.digest(raw), RUNNER), descriptor)
+            with self.assertRaisesRegex(RuntimeError, 'reviewed digest'):
+                GEN.reviewed_runner_descriptor(root, '0' * 64, RUNNER)
+            with self.assertRaisesRegex(RuntimeError, 'explicit reviewed'):
+                GEN.reviewed_runner_descriptor(root, '', RUNNER)
+            path.write_bytes(raw + b' ')
+            with self.assertRaisesRegex(RuntimeError, 'differs from committed HEAD'):
+                GEN.reviewed_runner_descriptor(root, GEN.digest(raw + b' '), RUNNER)
+        with tempfile.TemporaryDirectory() as directory:
+            root, _ = self.commit_descriptor(directory, raw + b' ')
+            with self.assertRaisesRegex(RuntimeError, 'canonical JSON'):
+                GEN.reviewed_runner_descriptor(root, GEN.digest(raw + b' '), RUNNER)
+
+    def test_default_hosted_wrapper_is_byte_preserved_and_dedicated_metadata_refused(self):
+        original = b'{ "synthetic_metadata_control" : true }\n'
+        actual, route = GEN.bind_runner_observation('debug-simulator', original,
+            {}, {}, None, HOSTED, RUNNER)
+        self.assertEqual(actual, original)
+        self.assertIsNone(route)
+        for variant in HOSTED['VARIANTS']:
+            with self.subTest(variant=variant), self.assertRaisesRegex(RuntimeError, 'runner route'):
+                DedicatedMetadataFixture(variant).bind(reviewed=False)
+
+    def test_all_three_proposals_retain_one_reviewed_descriptor_and_source_facts(self):
+        references = []
+        for variant in HOSTED['VARIANTS']:
+            with self.subTest(variant=variant):
+                fixture = DedicatedMetadataFixture(variant)
+                before = copy.deepcopy(fixture.values)
+                old_observation = fixture.observation
+                raw, config = fixture.prepared()
+                self.assertEqual(HOSTED['validate_configuration'](config), HOSTED['VARIANTS'][variant])
+                self.assertEqual(config['runner_route'], fixture.routes[variant])
+                references.append(config['runner_route']['descriptor'])
+                observed = json.loads(raw)
+                self.assertEqual(observed.pop('runner_route'), config['runner_route'])
+                self.assertEqual(observed, json.loads(old_observation))
+                self.assertEqual(fixture.observation, old_observation)
+                self.assertEqual(fixture.values, before)
+                self.assertEqual(config['producer_observation']['sha256'], GEN.digest(raw))
+                self.assertEqual(set(config['hosted_transport']['assets']), set(fixture.roles))
+        self.assertTrue(all(reference == references[0] for reference in references))
+
+    def test_existing_route_wrapper_preserves_its_exact_transport_bytes(self):
+        fixture = DedicatedMetadataFixture('debug-simulator')
+        observed = json.loads(fixture.observation)
+        observed['runner_route'] = fixture.routes[fixture.variant]
+        fixture.observation = ('  ' + json.dumps(observed) + '\n').encode()
+        raw, route = fixture.bind()
+        self.assertEqual(raw, fixture.observation)
+        self.assertEqual(route, fixture.routes[fixture.variant])
+        observed['runner_route']['runner_name'] = 'SYNTHETIC-ALTERED-RETAINED-OBSERVATION'
+        fixture.observation = GEN.encoded(observed)
+        with self.assertRaisesRegex(RuntimeError, 'runner route'):
+            fixture.bind()
+
+    def test_actual_job_registration_group_and_retained_identity_must_agree(self):
+        for changed in ('runner_id', 'missing_group', 'retained_runner', 'repository'):
+            with self.subTest(changed=changed):
+                fixture = DedicatedMetadataFixture('debug-simulator')
+                if changed == 'runner_id':
+                    fixture.jobs[0]['runner_id'] += 1000
+                elif changed == 'missing_group':
+                    fixture.jobs[0].pop('runner_group_id')
+                elif changed == 'repository':
+                    fixture.live['run']['repository']['id'] += 1000
+                else:
+                    observed = json.loads(fixture.observation)
+                    observed['job']['runner_name'] = 'SYNTHETIC-ALTERED-JOB'
+                    fixture.observation = GEN.encoded(observed)
+                with self.assertRaises(RuntimeError):
+                    fixture.bind()
+
+    def test_producer_descriptor_cannot_replace_independent_approval_or_source_binding(self):
+        for changed in ('producer_policy', 'compiled_source', 'missing_route'):
+            with self.subTest(changed=changed):
+                fixture = DedicatedMetadataFixture('debug-simulator')
+                if changed == 'producer_policy':
+                    fixture.values['packet']['runner_route']['descriptor']['value']['repository_id'] += 1
+                elif changed == 'compiled_source':
+                    fixture.values['source_before']['source_inputs'][fixture.reviewed['path']]['sha256'] = '0' * 64
+                else:
+                    fixture.values['packet'].pop('runner_route')
+                with self.assertRaises(RuntimeError):
+                    fixture.bind()
+
+    def test_release_cannot_switch_debug_registration_or_overwrite_production_route(self):
+        for changed in ('actual_debug', 'debug_descriptor', 'production_route', 'execution_route'):
+            with self.subTest(changed=changed):
+                fixture = DedicatedMetadataFixture('release-device')
+                if changed == 'actual_debug':
+                    fixture.jobs[0]['runner_id'] += 1000
+                elif changed == 'debug_descriptor':
+                    fixture.values['debug_producer_context']['runner_route']['descriptor']['sha256'] = '0' * 64
+                elif changed == 'production_route':
+                    fixture.values['production_input']['runner_route']['runner_name'] = 'SYNTHETIC-ALTERED'
+                else:
+                    fixture.values['release_execution'].pop('runner_route')
+                before = copy.deepcopy(fixture.values)
+                with self.assertRaises(RuntimeError):
+                    fixture.prepared()
+                self.assertEqual(fixture.values, before)
 
 
 if __name__ == '__main__':
