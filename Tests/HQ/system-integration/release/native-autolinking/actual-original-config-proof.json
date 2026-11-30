@@ -1,0 +1,201 @@
+{
+  "status": "PASS_ACTUAL_ORIGINAL_CLI_AND_COCOAPODS_AUTOLINKING_SOURCE_RESOLUTION",
+  "source_sha": "2c0716053186631582226932d81a9e6fcdff42d4",
+  "candidate_helper_sha256": "9161e44709776f7af21a739fdb4cc635675efe10870d6b03a39138e8411cf9ba",
+  "original_cli_sha256": "44567f7e07c1220c7113e4b339e89f95d8dff697ac59ae06b0c3cc4572608b7d",
+  "adapter_cli_sha256": "33bde0a515fb6f150c2c9119849193aff574e67e5cdacf6f23ee041eb4b16803",
+  "changed_configuration_fields": [
+    "project.ios.sourceDir"
+  ],
+  "before_ios_source_dir": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/ios",
+  "after_ios_source_dir": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+  "all_other_configuration_fields_identical": true,
+  "original_dependency_count": 28,
+  "actual_original_autolinking_package_count": 26,
+  "packages": [
+    {
+      "package": "@invertase/react-native-apple-authentication",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication/RNAppleAuthentication.podspec",
+      "podspec_sha256": "65adcab845eb9a3d150be8cce0f1c94428ec591a722c64a6b9184992f3a108f3"
+    },
+    {
+      "package": "@react-native-async-storage/async-storage",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-async-storage/async-storage",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-async-storage/async-storage",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-async-storage/async-storage/RNCAsyncStorage.podspec",
+      "podspec_sha256": "c2f33c853d9a40318299e76c040e0f7d349edc0d6983857ad7dad1506cf56281"
+    },
+    {
+      "package": "@react-native-clipboard/clipboard",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-clipboard/clipboard",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-clipboard/clipboard",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-clipboard/clipboard/RNCClipboard.podspec",
+      "podspec_sha256": "57bb0dabdb499abb48808ff6ef03db85dcc0ebe589fe2ee8407883805ed1c50e"
+    },
+    {
+      "package": "@react-native-community/netinfo",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-community/netinfo",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-community/netinfo",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-community/netinfo/react-native-netinfo.podspec",
+      "podspec_sha256": "e36fe9d00d9afa7e0274466b89ad8f9b155d61f60a79409ff70743fe7ff00ccb"
+    },
+    {
+      "package": "@react-native-firebase/analytics",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/analytics",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/analytics",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/analytics/RNFBAnalytics.podspec",
+      "podspec_sha256": "8e9e51bbfc55ec7e286ec3961a8ca00aba8d19f487f90eb10757ec1af4688598"
+    },
+    {
+      "package": "@react-native-firebase/app",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/app",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/app",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/app/RNFBApp.podspec",
+      "podspec_sha256": "989b26574b17b7cd1d88117f0e0f721e2d78fc734920762bbaf3dbe8081e9c2c"
+    },
+    {
+      "package": "@react-native-firebase/crashlytics",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/crashlytics",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/crashlytics",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/crashlytics/RNFBCrashlytics.podspec",
+      "podspec_sha256": "eebe2fc3cc7213c777e721f0573bf09f3ade491f8024f9d5be4baea6b2c84af3"
+    },
+    {
+      "package": "@react-native-firebase/remote-config",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/remote-config",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/remote-config",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-firebase/remote-config/RNFBRemoteConfig.podspec",
+      "podspec_sha256": "bc4bf85894b4997f43362349eeb3272b132ef17af4ba8dd673295375384e9acb"
+    },
+    {
+      "package": "@react-native-google-signin/google-signin",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/@react-native-google-signin/google-signin/RNGoogleSignin.podspec",
+      "podspec_sha256": "50e4c8ec91bb448f4cb5d7dd291b0baea940607a5d3cb6230a96958cb9bb6493"
+    },
+    {
+      "package": "expo",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/expo",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/expo",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/expo/Expo.podspec",
+      "podspec_sha256": "1af8d19f3f6e89cf367a01ca9b11d61fae89a6192441734680dafd1a2fa06b45"
+    },
+    {
+      "package": "react-native-background-fetch",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-background-fetch",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-background-fetch",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-background-fetch/RNBackgroundFetch.podspec",
+      "podspec_sha256": "42f4371828028dd9d75e08df550376de27114a5f84842679c6aee2c272e74b0d"
+    },
+    {
+      "package": "react-native-bootsplash",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-bootsplash",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-bootsplash",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-bootsplash/RNBootSplash.podspec",
+      "podspec_sha256": "b14aa0caf311d9d9ef9e0b114601f1ed1796e0acf70da592abfd0e79a48f4a1e"
+    },
+    {
+      "package": "react-native-config",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-config",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-config",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-config/react-native-config.podspec",
+      "podspec_sha256": "5ad359fb9b1b5e62f18922bdd1314936b686c73f2341e0090e2070f4b2bb10a1"
+    },
+    {
+      "package": "react-native-gesture-handler",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-gesture-handler",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-gesture-handler",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-gesture-handler/RNGestureHandler.podspec",
+      "podspec_sha256": "44abac528c494783657019b91b0bc13b179b752459a625c7811eecaeda02cd8f"
+    },
+    {
+      "package": "react-native-haptic-feedback",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-haptic-feedback",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-haptic-feedback",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-haptic-feedback/RNReactNativeHapticFeedback.podspec",
+      "podspec_sha256": "dabee84d6f54768021553705bfcc2296cec76807f7014fde6c44205704e8cbf0"
+    },
+    {
+      "package": "react-native-inappbrowser-reborn",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn/RNInAppBrowser.podspec",
+      "podspec_sha256": "30cd98635413e5f1d307d3f45d096a805fc1e14fcadbb3e536438ed67d1bcfe4"
+    },
+    {
+      "package": "react-native-keychain",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-keychain",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-keychain",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-keychain/RNKeychain.podspec",
+      "podspec_sha256": "e3e40062d4695784ba0e7f7ca4e19631f39fc867dc9d50a3a72a6608452409a3"
+    },
+    {
+      "package": "react-native-localization",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-localization",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-localization",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-localization/ReactNativeLocalization.podspec",
+      "podspec_sha256": "2ee18ef43a95e8432f66fe3d8ea112078e66b70eb563a0f6fda2c43704853a30"
+    },
+    {
+      "package": "react-native-render-html",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-render-html",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-render-html",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-render-html/react-native-render-html.podspec",
+      "podspec_sha256": "99ffca0f2a051630e8f54d36d5a48b5f16554714d430ccb9d29721c086d4eefd"
+    },
+    {
+      "package": "react-native-safe-area-context",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-safe-area-context",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-safe-area-context",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-safe-area-context/react-native-safe-area-context.podspec",
+      "podspec_sha256": "0fb3d1f4f44273c9b2ac59f05e5e18220e60cee7152fc0da5bb71be0b29afffa"
+    },
+    {
+      "package": "react-native-shake",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-shake",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-shake",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-shake/react-native-shake.podspec",
+      "podspec_sha256": "c34aa7f6e4923c8487575ed004140a94509290c6e7fbecba3e57f26c9bdc0301"
+    },
+    {
+      "package": "react-native-sound-player",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-sound-player",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-sound-player",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-sound-player/RNSoundPlayer.podspec",
+      "podspec_sha256": "96744dd2f1ce74be9687cfadb2e0e5c477bc66e5743821db6c797cc454f2683a"
+    },
+    {
+      "package": "react-native-svg",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-svg",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-svg",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-svg/RNSVG.podspec",
+      "podspec_sha256": "f022210171c7cc357c0592b22fffcd422a7b884d90bf218c3160be1ed8dcc49b"
+    },
+    {
+      "package": "react-native-version-number",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-version-number",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-version-number",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-version-number/react-native-version-number.podspec",
+      "podspec_sha256": "38ef147890febbae02215079662b62d0934b0acb356a4740c099ff8c3767e49e"
+    },
+    {
+      "package": "react-native-webview",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-webview",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-webview",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-webview/react-native-webview.podspec",
+      "podspec_sha256": "bd4a9e079e77910da726a52df375972719917bfb2e94f452d1b7f0999cae7077"
+    },
+    {
+      "package": "react-native-zip-archive",
+      "generated_relative_path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-zip-archive",
+      "physical_source": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-zip-archive",
+      "podspec_path": "/Users/m1/builds/otzaria-system-integration-20261130/native-r1/Vendor/SefariaMobile/Upstream/node_modules/react-native-zip-archive/RNZipArchive.podspec",
+      "podspec_sha256": "77cad0e55f601b82247c75c5e2cab03c4d9aece5c43bb5412fd5aa9d29d84b1c"
+    }
+  ],
+  "actual_pod_install_with_adapter": "NOT_RUN",
+  "native_app_build": "NOT_RUN"
+}
