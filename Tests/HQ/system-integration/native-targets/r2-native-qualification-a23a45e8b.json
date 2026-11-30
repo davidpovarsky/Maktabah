@@ -1,0 +1,43 @@
+{
+  "status": "UNSIGNED_DEVICE_EXTENSION_NATIVE_BUILD_PRODUCT_AUDIT_AND_PROOF_CUSTODY_PASS",
+  "sourceSHA": "a23a45e8bf74323b8e7c48824976d65f08faeae5",
+  "target": "MaktabahSystemIntents",
+  "sdk": "iphoneos27.0",
+  "architecture": "arm64",
+  "configuration": "Debug",
+  "nativeDurationSeconds": 110.66,
+  "nativeLogSHA256": "7aa6658c5009f2983695d617b55972d8c635163de396a9e6cd9a00d9fe515803",
+  "productAuditSHA256": "ad813f38a6e960d643705c0c6f61b5b6f30dfe9420c28ff6af5bcce956490462",
+  "metadataSHA256": "f6e1b2caab7d878f0b50c5d0c2a37c20d8341f257198d8a484128232592ee88c",
+  "mainJSBundleSHA256": "32a8c40efd1ec11e39b74315d67aa2636229641f6c5c0dcbffd12085ab02cc00",
+  "actionCount": 7,
+  "allActionsRestrictedToAppIntentsExtension": true,
+  "allActionsOpenAppWhenRunFalse": true,
+  "compiledLocales": [
+    "ar",
+    "en",
+    "he",
+    "id"
+  ],
+  "originalMetroArtifactsVerified": 258,
+  "originalProviderSymbolsPresent": {
+    "SefariaRuntimeManager": true,
+    "SefariaExpoLifecycleAdapter": true,
+    "OtzariaAppContainer": true,
+    "MaktabahBackgroundLibraryService": true
+  },
+  "productFileCount": 394,
+  "productBytes": 116480849,
+  "macRetainedProduct": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-a23a45e8b/product/MaktabahSystemIntents.appex",
+  "macArchive": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r2-a23a45e8b-native-proof.zip",
+  "windowsArchive": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r2-a23a45e8b-native-proof.zip",
+  "archiveSHA256": "80f6ab119ded3492df448ef2222f8eb7e70c1940ab7e30969d04bdff9c78dec3",
+  "archiveBytes": 635808,
+  "verifiedArchiveMemberCount": 31,
+  "recordedAt": "2026-11-30T07:45:11.723794+00:00",
+  "runtimeClaim": false,
+  "signingClaim": false,
+  "containingAppClaim": false,
+  "testFlightClaim": false,
+  "remainingBoundary": "Unsigned arm64 device product. Containing app, Hermes embedding, OS extension launch and actual original providers must be exercised separately."
+}
