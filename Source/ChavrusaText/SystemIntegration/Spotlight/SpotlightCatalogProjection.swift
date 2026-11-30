@@ -20,9 +20,17 @@ struct SpotlightLibraryItem: Codable, Hashable, Sendable, Identifiable {
     /// A bounded preview of the category, not a second navigation model.
     let children: [Child]
     let childCount: Int
+    /// Stored in the derived payload so changing source-language metadata also
+    /// changes its fingerprint. Optional decoding preserves older preview rows.
+    let sourceName: String?
 
     var id: String { identity.searchableIdentifier }
     var domain: String { "com.davidpovarsky.chavrusatext.library.\(identity.backend.rawValue)" }
+    var sourceDisplayName: String {
+        sourceName ?? (LibraryPresentationPolicy.prefersHebrew()
+            ? identity.backend.displayName : identity.backend.englishDisplayName)
+    }
+    var sourceQualifiedTitle: String { "\(title) · \(sourceDisplayName)" }
 
     func encoded() throws -> Data {
         let encoder = JSONEncoder()
@@ -58,6 +66,9 @@ enum SpotlightCatalogProjection {
         var works: [SpotlightLibraryIdentity: WorkEntry] = [:]
         var categories: [SpotlightLibraryIdentity: SpotlightLibraryItem] = [:]
         var visited = 0
+        let sourceName = LibraryPresentationPolicy.prefersHebrew(localeIdentifier: localeIdentifier)
+            ? backend.displayName : backend.englishDisplayName
+        let sourceKeywords = [backend.displayName, backend.englishDisplayName, backend.rawValue]
 
         func title(_ node: LibraryCatalogNode) -> String {
             LibraryPresentationPolicy.categoryTitle(title: node.title, heTitle: node.heTitle, localeIdentifier: localeIdentifier)
@@ -96,8 +107,8 @@ enum SpotlightCatalogProjection {
                     let item = SpotlightLibraryItem(identity: identity, title: title(node),
                         alternateTitle: alternate(node.title, node.heTitle, displayed: title(node)),
                         summary: nil, locator: nil, categoryTitles: [titles],
-                        keywords: keywords(names + [node.title, node.heTitle ?? ""]),
-                        children: children, childCount: seen.count)
+                        keywords: keywords(names + [node.title, node.heTitle ?? ""], preserving: sourceKeywords),
+                        children: children, childCount: seen.count, sourceName: sourceName)
                     // Two nodes with exactly the same canonical path must not
                     // silently overwrite different category contents.
                     if let previous = categories[identity], previous != item {
@@ -118,7 +129,8 @@ enum SpotlightCatalogProjection {
                 summary: work.description.map { String($0.readerPlainText.prefix(4_000)) },
                 locator: work.locator,
                 categoryTitles: entry.paths.sorted { $0.lexicographicallyPrecedes($1) },
-                keywords: keywords(Array(entry.keywords)), children: [], childCount: 0)
+                keywords: keywords(Array(entry.keywords), preserving: sourceKeywords),
+                children: [], childCount: 0, sourceName: sourceName)
         }
         return .init(backend: backend, items: (Array(categories.values) + workItems).sorted { $0.id < $1.id })
     }
@@ -127,8 +139,12 @@ enum SpotlightCatalogProjection {
         [title, heTitle].compactMap { $0 }.first { !$0.isEmpty && $0 != displayed }
     }
 
-    private static func keywords(_ values: [String]) -> [String] {
-        Array(Set(values.map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(256)) }
-            .filter { !$0.isEmpty }).sorted().prefix(64))
+    private static func keywords(_ values: [String], preserving sourceNames: [String]) -> [String] {
+        func normalized(_ strings: [String]) -> Set<String> {
+            Set(strings.map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(256)) }
+                .filter { !$0.isEmpty })
+        }
+        let sources = normalized(sourceNames)
+        return Array((sources.sorted() + normalized(values).subtracting(sources).sorted()).prefix(64))
     }
 }
