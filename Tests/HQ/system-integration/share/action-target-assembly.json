@@ -1,0 +1,13 @@
+{
+  "scope": "source assembly only; no full native or hosted runtime claim",
+  "sourceBase": "27bcf71c2fefa16a55143b587b5af85ee005d58b",
+  "unchangedOriginalClassSHA256": "21411c19afeae19293cba2c1b9dd38e07e125f086c5983fbe6cc707c32685d87",
+  "originalClassLines": 424,
+  "projectIdempotentSHA256": "80046ee6af23aff8bcbd4c031dbff0969731465f783f9b996b66bafb855f6c12",
+  "targets": [
+    "MaktabahSystemIntents",
+    "MaktabahAction"
+  ],
+  "nativeBuild": "NOT_RUN",
+  "extractionNote": "Exact original class bytes, excluding only blank separator lines between declarations."
+}
