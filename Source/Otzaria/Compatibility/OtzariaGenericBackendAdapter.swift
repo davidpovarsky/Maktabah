@@ -315,6 +315,8 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
 
     func search(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
         #if os(iOS)
+        let bridge = OtzariaMaktabahBridge.shared
+        let generation = try bridge.withDatabase { _ in bridge.generationSnapshot() }
         let selectedBookIds: Set<Int>?
         if request.filters.isEmpty {
             selectedBookIds = nil
@@ -354,18 +356,20 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                     )
                 )
                 let items = OtzariaTantivySearchRepository.shared.navigationItems(from: page)
-                let hits = items.map { item in
-                    LibrarySearchHit(
-                        locator: TextLocator(
-                            backend: .otzaria,
-                            workKey: "book:\(item.bookId)",
-                            position: .legacyLine(item.page)
-                        ),
-                        displayRef: item.locationDisplayText ?? item.bookTitle,
-                        heRef: item.locationDisplayText,
-                        snippet: item.attributedText.string,
-                        score: nil
-                    )
+                let hits = try bridge.withDatabase { _ in
+                    guard generation == bridge.generationSnapshot() else { throw CancellationError() }
+                    return try items.map { item in
+                        let locator = try OtzariaSearchHitIdentity.locator(
+                            bookID: item.bookId, lineIndex: item.page, rawLocator: item.backendLocator,
+                            resolveBook: { try bridge.resolveBook(stableKey: $0, expectedBookId: 0) })
+                        return LibrarySearchHit(
+                            locator: locator,
+                            displayRef: item.locationDisplayText ?? item.bookTitle,
+                            heRef: item.locationDisplayText,
+                            snippet: item.attributedText.string,
+                            score: nil
+                        )
+                    }
                 }
                 let consumed = request.offset + hits.count
                 let total = Int(page.totalCount)
@@ -395,10 +399,15 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
         )
         let hasMore = results.count > request.limit
         let hitsSlice = hasMore ? Array(results.prefix(request.limit)) : results
-        let hits = hitsSlice.map { item -> LibrarySearchHit in
-            let locator = TextLocator(backend: .otzaria, workKey: "book:\(item.bookId)", position: .legacyLine(item.page))
-            return .init(locator: locator, displayRef: item.bookTitle, heRef: nil,
-                snippet: item.attributedText.string, score: nil)
+        let hits = try bridge.withDatabase { _ in
+            guard generation == bridge.generationSnapshot() else { throw CancellationError() }
+            return try hitsSlice.map { item -> LibrarySearchHit in
+                let locator = try OtzariaSearchHitIdentity.locator(
+                    bookID: item.bookId, lineIndex: item.page, rawLocator: item.backendLocator,
+                    resolveBook: { try bridge.resolveBook(stableKey: $0, expectedBookId: 0) })
+                return .init(locator: locator, displayRef: item.bookTitle, heRef: nil,
+                    snippet: item.attributedText.string, score: nil)
+            }
         }
         let nextOffset = hasMore ? request.offset + hits.count : nil
         let total = hasMore
@@ -428,5 +437,42 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
         #else
         throw LibraryBackendError.capabilityUnavailable
         #endif
+    }
+}
+
+/// Converts the original numeric search identity to the exact catalog identity.
+/// The resolver stays owned by Otzaria; neither titles nor path syntax establish
+/// that two records are the same work.
+enum OtzariaSearchHitIdentity {
+    static func locator(
+        bookID: Int,
+        lineIndex: Int,
+        rawLocator: TextLocator?,
+        resolveBook: (String) throws -> BooksData?
+    ) throws -> TextLocator {
+        try Task.checkCancellation()
+        guard bookID > 0, lineIndex >= 0 else { throw LibraryBackendError.invalidLocator }
+        let sourceKey: String
+        if let rawLocator {
+            guard rawLocator.backend == .otzaria,
+                  rawLocator.position == .legacyLine(lineIndex) else {
+                throw LibraryBackendError.invalidLocator
+            }
+            sourceKey = rawLocator.workKey
+        } else {
+            sourceKey = "book:\(bookID)"
+        }
+        // Resolve the supplied key independently before comparing IDs. Supplying
+        // an expected ID to the legacy resolver can itself select its ID fallback.
+        guard let book = try resolveBook(sourceKey), book.id == bookID,
+              let canonical = book.backendLocator, canonical.backend == .otzaria,
+              canonical.position == .legacyLine(0), !canonical.workKey.isEmpty,
+              let roundTrip = try resolveBook(canonical.workKey),
+              roundTrip.id == bookID, roundTrip.backendLocator == canonical else {
+            throw LibraryBackendError.invalidLocator
+        }
+        try Task.checkCancellation()
+        return TextLocator(backend: .otzaria, workKey: canonical.workKey,
+                           position: .legacyLine(lineIndex))
     }
 }
