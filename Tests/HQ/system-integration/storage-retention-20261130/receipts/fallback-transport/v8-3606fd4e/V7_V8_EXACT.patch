@@ -1,0 +1,28 @@
+--- reviewed-v7
++++ proposed-v8
+@@ -15,7 +15,7 @@
+                             stdout=sys.stdout.buffer, stderr=sys.stderr.buffer, env=environment)
+     raise SystemExit(result.returncode)
+ 
+-ROOT = pathlib.Path(r"C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\root-archive-fallback-roundtrip2")
++ROOT = pathlib.Path(r"C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\root-archive-fallback-roundtrip3")
+ HELPER = pathlib.Path(r"C:\Users\DAVID\.local\bin\archive-object.py")
+ RCLONE = pathlib.Path(r"C:\Users\DAVID\.local\bin\rclone.exe")
+ CONFIG = pathlib.Path(r"C:\Users\DAVID\AppData\Roaming\rclone\rclone.conf")
+@@ -39,6 +39,7 @@
+     "RCLONE_TIMEOUT": "15s",
+     "RCLONE_CONTIMEOUT": "12s",
+     "RCLONE_LOG_LEVEL": "DEBUG",
++    "RCLONE_SFTP_DISABLE_HASHCHECK": "true",
+ }
+ START = time.monotonic()
+ DEADLINE = START + 240
+@@ -371,7 +372,7 @@
+                             ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns"))
+     save("SOURCE.json", encoded({"path":str(source),"bytes":len(payload),"sha256":digest,
+                                 "synthetic":True,"identity":source_identity}))
+-    subpath = "Maktabah-Otzaria/synthetic-fallback-roundtrip2-20261130"
++    subpath = "Maktabah-Otzaria/synthetic-fallback-roundtrip3-20261130"
+     remote = "evidence/" + subpath + "/probe.bin"
+     save("PUBLIC_BACKEND_BINDING.json", encoded({"host":"development-server","sshUser":"d_povarsky",
+                                                "vault":VAULT,"publicOverrides":OVERRIDES,

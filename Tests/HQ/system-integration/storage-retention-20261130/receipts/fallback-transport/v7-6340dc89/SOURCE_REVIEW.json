@@ -1,0 +1,36 @@
+{
+  "schema": "otzaria.synthetic-roundtrip-source-review/1",
+  "source": {
+    "commonDefinitionsUnchanged": [
+      "Accounting",
+      "BasicLimits",
+      "ExtendedLimits",
+      "IOCounters",
+      "active_processes",
+      "encoded",
+      "log_receipt",
+      "need",
+      "original_archive_semantics",
+      "physical",
+      "run",
+      "save",
+      "sha"
+    ],
+    "controllerExecuted": false,
+    "networkCalls": 0,
+    "onlyOverrideAddition": "RCLONE_LOG_LEVEL=DEBUG",
+    "remoteCodeExecuted": false,
+    "sourceBytes": 26294,
+    "sourceSHA256": "6340dc89f444314f2c3e55bede6f14ab00ab1ae078cbdb6dc1565f2bc7ce1f42",
+    "status": "SOURCE_SYNTAX_AND_REVIEWED_REUSE_PASS",
+    "vaultBeforeObservationUnchanged": true,
+    "workerUnchanged": true
+  },
+  "execution": {
+    "host": "david_and_goldy",
+    "returncode": 0,
+    "duration": 6.64,
+    "controllerExecuted": false
+  },
+  "controllerSHA256": "6340dc89f444314f2c3e55bede6f14ab00ab1ae078cbdb6dc1565f2bc7ce1f42"
+}

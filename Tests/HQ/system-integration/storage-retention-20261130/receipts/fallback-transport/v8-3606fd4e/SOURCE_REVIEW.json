@@ -1,0 +1,26 @@
+{
+  "commonDefinitionsUnchanged": [
+    "Accounting",
+    "BasicLimits",
+    "ExtendedLimits",
+    "IOCounters",
+    "active_processes",
+    "encoded",
+    "log_receipt",
+    "need",
+    "original_archive_semantics",
+    "physical",
+    "run",
+    "save",
+    "sha"
+  ],
+  "controllerExecuted": false,
+  "diffSHA256": "d2597a2497c112caac7ad6e554c1ca886d6c4039b1216978a97981184ff5249c",
+  "freshEvidenceAndObjectNames": true,
+  "networkCalls": 0,
+  "onlyBehaviorDelta": "RCLONE_SFTP_DISABLE_HASHCHECK=true",
+  "sourceBytes": 26339,
+  "sourceSHA256": "3606fd4ebf0ddc8abaaa3c64fb91f33cfc12a8d0649df869389fc8b67761ce62",
+  "status": "EXACT_SUPPORTED_ENV_AND_FRESH_PATH_DELTA_SOURCE_PASS",
+  "workerAndBothRemoteObservationsUnchanged": true
+}

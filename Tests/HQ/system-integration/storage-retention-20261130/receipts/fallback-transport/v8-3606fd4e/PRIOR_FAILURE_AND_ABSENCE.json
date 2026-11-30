@@ -1,0 +1,104 @@
+{
+  "schema": "otzaria.synthetic-put-failure-source-diagnosis/1",
+  "job": "job_cd95c96158b9",
+  "result": {
+    "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip2\\RESULT.json",
+    "bytes": 3128,
+    "sha256": "eb9c66830184b15bee49e554b4f9ab5328461b80c1681415cee183d1445f7c1c",
+    "status": "SYNTHETIC_ROUNDTRIP_REFUSED_OR_PARTIAL_RETAINED",
+    "finishedAt": "2026-11-30T22:59:56.070780+00:00",
+    "allocationWindowHandbackAllowed": true
+  },
+  "putTerminal": {
+    "bytes": 784,
+    "sha256": "faa318cfab53c3e876d4293f009cf150bcf93a84153bb7c2ba51a9d10bca9dae",
+    "record": {
+      "activeProcessesAfter": 0,
+      "assignedToJob": true,
+      "elapsedSeconds": 105.046,
+      "failure": {
+        "message": "02-original-helper-put: owned command deadline expired; direct logs retained",
+        "type": "RuntimeError"
+      },
+      "jobHandleClosed": true,
+      "name": "02-original-helper-put",
+      "stderr": {
+        "bytes": 10431,
+        "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip2\\02-original-helper-put.stderr.log",
+        "sha256": "9daea1f1496613a06cf8039dd622ad8a07d81f266ab77ddc91cfc1f1fb45b1ce"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip2\\02-original-helper-put.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "workerExitCode": 124,
+      "workerPID": 21788
+    }
+  },
+  "sanitizedDiagnosis": {
+    "backendSelected": "original crypt over existing SFTP",
+    "lastObservedStage": "default remote MD5 detection: ssh development-server md5sum",
+    "lastTransferObservation": "0 B / 2208 B at 59.7 seconds",
+    "completeUploadProved": false,
+    "remoteAbsenceProvedByLaterPhysicalRead": true,
+    "timeoutCauseBeyondObservedStage": "Not established; stdin/EOF is an inference from command semantics, not a traced server-process result"
+  },
+  "installedHelp": {
+    "installedHelp": "#### --sftp-disable-hashcheck\n\nDisable the execution of SSH commands to determine if remote file hashing is available.\n\nLeave blank or set to false to enable hashing (recommended), set to true to disable hashing.\n\nProperties:\n\n- Config:      disable_hashcheck\n- Env Var:     RCLONE_SFTP_DISABLE_HASHCHECK\n- Type:        bool\n- Default:     false\n\n#### --sftp-ssh",
+    "networkCalls": 0,
+    "rcloneSHA256": "acd80683e23151e93bbe0d6ffa74d26e542ec510332f630beecb9944f8d1a623"
+  },
+  "physicalRead": {
+    "transport": "existing Windows SSH with BatchMode and StrictHostKeyChecking",
+    "exitCode": 0,
+    "durationSeconds": 10.02,
+    "record": {
+      "at": "2026-11-30T23:02:39.563071+00:00",
+      "authenticatedPhysicalCryptRootEmpty": true,
+      "cryptIdentity": {
+        "st_ctime_ns": 1796076178297331500,
+        "st_dev": 2049,
+        "st_gid": 1003,
+        "st_ino": 1643670,
+        "st_mode": 17856,
+        "st_mtime_ns": 1796076178297331500,
+        "st_nlink": 2,
+        "st_size": 4096,
+        "st_uid": 1001
+      },
+      "directoriesVisited": 1,
+      "host": "development-server",
+      "markerIdentity": {
+        "st_ctime_ns": 1796076178298331600,
+        "st_dev": 2049,
+        "st_gid": 1003,
+        "st_ino": 1643671,
+        "st_mode": 33152,
+        "st_mtime_ns": 1796076178298331600,
+        "st_nlink": 1,
+        "st_size": 351,
+        "st_uid": 1001
+      },
+      "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+      "priorResultSHA256": "eb9c66830184b15bee49e554b4f9ab5328461b80c1681415cee183d1445f7c1c",
+      "remoteWritesRequested": 0,
+      "root": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "rows": [],
+      "schema": "otzaria.post-failed-put-physical-vault-read/1",
+      "uid": 1001
+    }
+  },
+  "initialDirectGCRead": {
+    "result": "Refused initial execution-identity assertion before any vault-path read",
+    "retainedToolResult": true
+  },
+  "sourceContracts": {
+    "upstreamVersion": "v1.76.0",
+    "sftpBlob": "7512b815160f1c85dcd0988b252849124392ad77",
+    "externalSSHBlob": "04525b40c6b072a444f333bb09281d3483298462",
+    "url": "https://rclone.org/sftp/#sftp-disable-hashcheck",
+    "scope": "Disable backend optional remote hash commands only. Original immutable helper/full plaintext SHA256 cat and independent GET remain mandatory."
+  },
+  "newTransferAuthorizedByThisReceipt": false
+}

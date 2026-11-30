@@ -1,0 +1,96 @@
+{
+  "schema": "otzaria.fallback-read-only-diagnostic-plan/1",
+  "status": "SOURCE_REVIEW_ONLY_NOT_EXECUTED",
+  "controller": {
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v6-06cda5bf\\fallback_diagnostic_windows_v6.py",
+    "bytes": 20813,
+    "sha256": "06cda5bfb384040193f9c87af99c59508b07c7b6435022609265b5828984dd34"
+  },
+  "original": {
+    "controllerSHA256": "792737038a7cf2ad7d2eb0ae44f73114eed2973f4391d6b28df2df522bb9455a",
+    "resultSHA256": "63e0a7362a0ab05ce080ea479f8a812b2c2a7480c150afe33dc2128f0612e791",
+    "settledTerminalSHA256": "4a4017e72fd472234ea43d41f5a8f3ec7f998535c977e3a64e988e6ac1a38e73",
+    "retainedProbeRoot": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-probe1"
+  },
+  "evidenceRoot": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-diagnostic2",
+  "existingVault": {
+    "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130",
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "reuseOnly": true,
+    "reinitialize": false
+  },
+  "operations": [
+    {
+      "name": "01-existing-vault-read",
+      "owner": "existing pinned Windows SSH",
+      "maxSeconds": 20,
+      "remoteMutation": false
+    },
+    {
+      "name": "02-read-only-crypt-list",
+      "owner": "original pinned rclone1.76",
+      "args": [
+        "lsjson",
+        "dev_archive_crypt:",
+        "--max-depth",
+        "1",
+        "--no-mimetype",
+        "--no-modtime",
+        "--log-level",
+        "DEBUG"
+      ],
+      "maxSeconds": 55,
+      "originalPublicProcessEnvironmentUnchanged": true,
+      "remoteMutation": false
+    },
+    {
+      "name": "03-existing-vault-read",
+      "owner": "existing pinned Windows SSH",
+      "maxSeconds": 20,
+      "remoteMutation": false
+    }
+  ],
+  "bounds": {
+    "overallSeconds": 120,
+    "retainedSettlementSeconds": 15,
+    "windowsFreeAdmissionBytes": 2164260864,
+    "logReviewBoundPerFile": 2097152
+  },
+  "sourceChanges": [
+    "The stale whole-config pin is updated only to actual746dbefd after source review, with the original backup ac0a4adf pinned and original crypt/backend semantics compared in memory before/after. No config is changed.",
+    "Direct durable command stdout/stderr files are opened exclusively before a stdin-blocked worker starts; no buffered command output in a worker JSON reply.",
+    "The original JobObject assignment-before-request and descendant settlement remain; every terminal records the actual remaining process count and closed handle.",
+    "No vault creation, PUT, GET, source upload, deletion, config command or helper mutation exists in this diagnostic.",
+    "Existing exact marker, original tool/config hashes and vault identities are required before and after. Logs remain private and only their hashes are returned."
+  ],
+  "limitations": [
+    "This is a proposed diagnostic, not fallback acceptance.",
+    "Official/installed option contracts confirm override syntax, but the prior lost logs cannot identify its actual hang stage or runtime backend.",
+    "An empty authenticated vault observed22:18 does not prove which backend the failed helper initialized.",
+    "Successful read-only initialization still grants no upload/restore/native or real-payload acceptance."
+  ],
+  "primarySources": [
+    "https://rclone.org/docs/#precedence",
+    "https://rclone.org/docs/#environment-variables",
+    "https://rclone.org/sftp/#sftp-ssh",
+    "https://rclone.org/docs/#max-duration-duration"
+  ],
+  "priorDiagnosticRefusal": {
+    "job": "job_ac90e8496b84",
+    "controllerSHA256": "ad89788c27db0283fcdf7cc295792e86c3ab142459180dd3573ab51b80e06253",
+    "resultSHA256": "a5c64c46cb7ca73900be1e3ac115c29a7b1fc14e2cf1824696d561061d59d658",
+    "remoteOperations": 0,
+    "evidenceDirectoryCreated": false
+  },
+  "reviewedConfiguration": {
+    "currentFullSHA256": "746dbefd0f2ec565147ed3753d92cf0caba98554f7551bf2adddd95a57eff842",
+    "mtimeUTC": "2026-11-30T22:09:21.337475+00:00",
+    "baselinePath": "C:\\Users\\DAVID\\AppData\\Roaming\\rclone\\rclone.conf.bak.pre-hf-20261130",
+    "baselineFullSHA256": "ac0a4adf6eacd47ab486caa736a5cf4ae36dd0a7fda6fcd49c01a32949e816a5",
+    "originalCryptSectionExactlyEqual": true,
+    "originalBackendExcludingTokenExactlyEqual": true,
+    "cryptSectionOpaqueSHA256": "3bc79d29c26d851f0603be7f66ea9f459cc90408bebafed353d8ac3540335be0",
+    "backendNonTokenOpaqueSHA256": "fc3832b1f1684b787613edc7192a4b5f28a3fefe3e3894be9cde545b33f129ef",
+    "comparisonIsToSurvivingBackupNotMissingPriorFullConfig": true
+  }
+}

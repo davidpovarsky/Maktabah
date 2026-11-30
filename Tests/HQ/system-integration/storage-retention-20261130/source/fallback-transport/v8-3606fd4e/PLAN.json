@@ -1,0 +1,121 @@
+{
+  "schema": "otzaria.synthetic-original-helper-roundtrip-plan/1",
+  "status": "SOURCE_REVIEW_ONLY_NOT_EXECUTED",
+  "controller": {
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\fallback_roundtrip_windows_v8.py",
+    "bytes": 26339,
+    "sha256": "3606fd4ebf0ddc8abaaa3c64fb91f33cfc12a8d0649df869389fc8b67761ce62"
+  },
+  "launcher": {
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\LAUNCHER.ps1",
+    "sha256": "4da03dbb153679bbbb207ed12decefbf313d5526c23bfe829b3b07c652b0f003",
+    "invocation": "The exact retained plaintext is passed as PowerShell UTF-16 EncodedCommand; it pins source and emits the real Python exit."
+  },
+  "prerequisite": {
+    "readOnlyDiagnosticJob": "job_f267c147109e",
+    "resultSHA256": "23303c7445effb4db1ec1dda0835ba8ccf848c34a7ccd92af2ef436c2cae2b09",
+    "observedAt": "2026-11-30T22:44:14.213987+00:00",
+    "cryptEmpty": true,
+    "selectedBackend": "original crypt over existing SFTP",
+    "nativeOrRoundtripAcceptance": false
+  },
+  "preservedFailures": [
+    {
+      "kind": "original synthetic PUT timeout",
+      "resultSHA256": "63e0a7362a0ab05ce080ea479f8a812b2c2a7480c150afe33dc2128f0612e791",
+      "ownedJobSettled": true,
+      "internalHangStageKnown": false
+    },
+    {
+      "kind": "first diagnostic refused stale full-config hash before any remote command",
+      "resultSHA256": "a5c64c46cb7ca73900be1e3ac115c29a7b1fc14e2cf1824696d561061d59d658"
+    },
+    {
+      "kind": "roundtrip2 timeout at default SFTP empty-input MD5 detection; actual owned group settled",
+      "resultSHA256": "eb9c66830184b15bee49e554b4f9ab5328461b80c1681415cee183d1445f7c1c",
+      "privateLogSHA256": "9daea1f1496613a06cf8039dd622ad8a07d81f266ab77ddc91cfc1f1fb45b1ce",
+      "physicalEmptyObservationAt": "2026-11-30T23:02:39.563071+00:00",
+      "custody": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\PRIOR_FAILURE_AND_ABSENCE.json",
+      "custodySHA256": "7b499a5f43bd69278094dc873205650f9965662ca3e9555420c2f4e6b55f6a8e"
+    }
+  ],
+  "evidenceRoot": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip3",
+  "existingVault": {
+    "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130",
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "emptyRequiredAtStart": true,
+    "reinitialize": false
+  },
+  "syntheticSource": {
+    "bytes": 2208,
+    "sha256": "7b0305c05670dfe7c817c76364bb059b67c220dc0a80a3fbb2bc37f36317330f",
+    "retained": true
+  },
+  "newUniquePlaintextKey": "evidence/Maktabah-Otzaria/synthetic-fallback-roundtrip3-20261130/probe.bin",
+  "originalImmutableHelperSHA256": "967673363d1514d399983a982d16f3594c43da33bb1d420557d54f59d76a0462",
+  "originalRcloneSHA256": "acd80683e23151e93bbe0d6ffa74d26e542ec510332f630beecb9944f8d1a623",
+  "currentConfigFullSHA256": "746dbefd0f2ec565147ed3753d92cf0caba98554f7551bf2adddd95a57eff842",
+  "originalBackupFullSHA256": "ac0a4adf6eacd47ab486caa736a5cf4ae36dd0a7fda6fcd49c01a32949e816a5",
+  "semantics": "Exact original crypt section including credentials and original Drive section excluding token equal the retained older backup, in memory before and after; only opaque hashes leave that code. This is not comparison to missing f8 bytes.",
+  "operations": [
+    {
+      "name": "01-existing-vault-read",
+      "maxSeconds": 20,
+      "remoteWrites": 0
+    },
+    {
+      "name": "02-original-helper-put",
+      "maxSeconds": 105,
+      "implementation": "Unchanged put: immutable copyto plus complete plaintext rclone cat SHA256/byte readback",
+      "remoteWrites": "one new synthetic ciphertext object only"
+    },
+    {
+      "name": "03-original-helper-get",
+      "maxSeconds": 65,
+      "implementation": "Unchanged get: separate download and exact complete restored bytes compared with original source",
+      "remoteWrites": 0
+    },
+    {
+      "name": "04-cipher-custody",
+      "maxSeconds": 25,
+      "implementation": "Bounded ciphertext-only original marker/file metadata, SHA256, rclone crypt header and file/directory fsync; no plaintext persistence on server",
+      "remoteWrites": "fsync only; no content/config changes"
+    }
+  ],
+  "bounds": {
+    "overallSeconds": 240,
+    "retainedSettlementSeconds": 15,
+    "windowsFreeAdmissionBytes": 2164260864,
+    "logReviewBoundPerFile": 2097152,
+    "cipherFileMaxBytesExclusive": 65536,
+    "cipherFiles": 1,
+    "cipherTraversalDirectories": 16
+  },
+  "logging": "Same durable direct logs and owned JobObject settlement as exact v7. DEBUG remains private. Prior failures and full source inputs are retained; no credentials/config contents are recorded.",
+  "failurePolicy": "No automatic retry or overwrite. Preserve source, restored/source proof, all partial/terminal logs and exact remote outcome classification. A failed PUT grants no absence or backend acceptance.",
+  "limits": [
+    "No real project data is transferred or retired.",
+    "No Mac allocation, native metadata/restore acceptance, model/SDK acceptance or TestFlight credit.",
+    "The retained original source and restored synthetic file stay in place.",
+    "A successful Windows synthetic roundtrip remains only a transport prerequisite for separately reviewed native Products archival/restore.",
+    "No Drive command, credential/config mutation, new account, identity or service."
+  ],
+  "primaryCryptHeader": {
+    "source": "https://github.com/rclone/rclone/blob/v1.76.0/backend/crypt/cipher.go",
+    "blobSHA": "545542cf5f729923feac5cb769de7239d588fedb",
+    "fileMagicHex": "52434c4f4e450000"
+  },
+  "justifiedDelta": {
+    "publicProcessEnvironment": {
+      "RCLONE_SFTP_DISABLE_HASHCHECK": "true"
+    },
+    "officialDocumentation": "https://rclone.org/sftp/#sftp-disable-hashcheck",
+    "installedRcloneHelpVerified": true,
+    "pinnedSource": "v1.76.0 backend/sftp/sftp.go blob7512b815160f1c85dcd0988b252849124392ad77",
+    "semantics": "Optional backend SSH remote hash detection/calculation is disabled for this process. Original helper still performs immutable upload, full decrypted plaintext SHA256+byte readback, then separately downloaded full GET+bytes equality.",
+    "configurationFileChanges": false,
+    "newEvidenceRootAndObjectKey": true,
+    "functionsClassesWorkerVaultAndCipherObservationsUnchanged": true,
+    "permission": "This plan is not execution authorization."
+  }
+}

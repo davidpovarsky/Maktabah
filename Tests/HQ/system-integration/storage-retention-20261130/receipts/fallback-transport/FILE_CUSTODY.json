@@ -1,0 +1,169 @@
+{
+  "base": "652fe1f783665645d2edab8bf7b9c47a796ccb58",
+  "files": [
+    {
+      "bytes": 20813,
+      "destination": "source/fallback-transport/v6-06cda5bf/fallback_diagnostic_windows_v6.py",
+      "sha256": "06cda5bfb384040193f9c87af99c59508b07c7b6435022609265b5828984dd34",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v6-06cda5bf\\fallback_diagnostic_windows_v6.py"
+    },
+    {
+      "bytes": 4669,
+      "destination": "source/fallback-transport/v6-06cda5bf/PLAN.json",
+      "sha256": "f9252d0cbc3800e32ca6a22509bf5679144043b6cce31fa45586c50d7b7c382e",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v6-06cda5bf\\PLAN.json"
+    },
+    {
+      "bytes": 673,
+      "destination": "source/fallback-transport/v6-06cda5bf/LAUNCHER.ps1",
+      "sha256": "633fb590db56432fdbe450739d1a97ee4624d50820183f61495f6725939d9ce7",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v6-06cda5bf\\LAUNCHER.ps1"
+    },
+    {
+      "bytes": 26294,
+      "destination": "source/fallback-transport/v7-6340dc89/fallback_roundtrip_windows_v7.py",
+      "sha256": "6340dc89f444314f2c3e55bede6f14ab00ab1ae078cbdb6dc1565f2bc7ce1f42",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v7-6340dc89\\fallback_roundtrip_windows_v7.py"
+    },
+    {
+      "bytes": 5156,
+      "destination": "source/fallback-transport/v7-6340dc89/PLAN.json",
+      "sha256": "76b70443291c5333d7ab556f510ac472712a531db69715cabf97aacfbe5e7612",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v7-6340dc89\\PLAN.json"
+    },
+    {
+      "bytes": 672,
+      "destination": "source/fallback-transport/v7-6340dc89/LAUNCHER.ps1",
+      "sha256": "d1ef44f3c8cf83d7a80dd555bd413951525f57f18542dc53a336670cbcfa668d",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v7-6340dc89\\LAUNCHER.ps1"
+    },
+    {
+      "bytes": 26339,
+      "destination": "source/fallback-transport/v8-3606fd4e/fallback_roundtrip_windows_v8.py",
+      "sha256": "3606fd4ebf0ddc8abaaa3c64fb91f33cfc12a8d0649df869389fc8b67761ce62",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\fallback_roundtrip_windows_v8.py"
+    },
+    {
+      "bytes": 6532,
+      "destination": "source/fallback-transport/v8-3606fd4e/PLAN.json",
+      "sha256": "3fa3f39cc6b05aca887551a81e6b58d5164c14da5b13aec4cc43a738e21d2748",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\PLAN.json"
+    },
+    {
+      "bytes": 672,
+      "destination": "source/fallback-transport/v8-3606fd4e/LAUNCHER.ps1",
+      "sha256": "4da03dbb153679bbbb207ed12decefbf313d5526c23bfe829b3b07c652b0f003",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\LAUNCHER.ps1"
+    },
+    {
+      "bytes": 4580,
+      "destination": "receipts/fallback-transport/v8-3606fd4e/PRIOR_FAILURE_AND_ABSENCE.json",
+      "sha256": "7b499a5f43bd69278094dc873205650f9965662ca3e9555420c2f4e6b55f6a8e",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\PRIOR_FAILURE_AND_ABSENCE.json"
+    },
+    {
+      "bytes": 738,
+      "destination": "receipts/fallback-transport/v8-3606fd4e/SOURCE_REVIEW.json",
+      "sha256": "a5c0e6b677f29574289bfe94e812f83774be6043aa889e3d461d17b34151fa60",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\SOURCE_REVIEW.json"
+    },
+    {
+      "bytes": 1534,
+      "destination": "receipts/fallback-transport/v8-3606fd4e/V7_V8_EXACT.patch",
+      "sha256": "d2597a2497c112caac7ad6e554c1ca886d6c4039b1216978a97981184ff5249c",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v8-3606fd4e\\V7_V8_EXACT.patch"
+    },
+    {
+      "bytes": 983,
+      "destination": "receipts/fallback-transport/v7-6340dc89/SOURCE_REVIEW.json",
+      "sha256": "3c3ba76b93ecf1132c1fcb029478e4ed52958b9f949ecb731e715ab130d340fa",
+      "source": "C:\\ProgramData\\SentinelX\\uploads\\system-integration-fallback-review-20261130\\v7-6340dc89\\SOURCE_REVIEW.json"
+    },
+    {
+      "bytes": 8231,
+      "destination": "receipts/fallback-transport/roundtrip3/RESULT.json",
+      "sha256": "609d8887c75a6ea2e28e907c470b008d45f3dd043dd7a81bf3e77aca60e3bca9",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip3\\RESULT.json"
+    },
+    {
+      "bytes": 670,
+      "destination": "receipts/fallback-transport/roundtrip3/01-existing-vault-read.TERMINAL.json",
+      "sha256": "7d8c0e949696633d190a002a7899edd54786ac06b2ac5953ef10eb2002d9375c",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip3\\01-existing-vault-read.TERMINAL.json"
+    },
+    {
+      "bytes": 675,
+      "destination": "receipts/fallback-transport/roundtrip3/02-original-helper-put.TERMINAL.json",
+      "sha256": "d0e6577a735da4c0c4c9a0331de765f773a546d49335a147b057bf179ec18fae",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip3\\02-original-helper-put.TERMINAL.json"
+    },
+    {
+      "bytes": 674,
+      "destination": "receipts/fallback-transport/roundtrip3/03-original-helper-get.TERMINAL.json",
+      "sha256": "0eb4ec6042ede0ae7e0d8289a626b09cd8ed86a3055cc05bb02ddec0b5628be1",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip3\\03-original-helper-get.TERMINAL.json"
+    },
+    {
+      "bytes": 655,
+      "destination": "receipts/fallback-transport/roundtrip3/04-cipher-custody.TERMINAL.json",
+      "sha256": "e90c385e8d635ed943be76151e8daf6e236a326dffbf97318e1525669f325ca0",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip3\\04-cipher-custody.TERMINAL.json"
+    },
+    {
+      "bytes": 3128,
+      "destination": "receipts/fallback-transport/roundtrip2/RESULT.json",
+      "sha256": "eb9c66830184b15bee49e554b4f9ab5328461b80c1681415cee183d1445f7c1c",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip2\\RESULT.json"
+    },
+    {
+      "bytes": 784,
+      "destination": "receipts/fallback-transport/roundtrip2/02-original-helper-put.TERMINAL.json",
+      "sha256": "faa318cfab53c3e876d4293f009cf150bcf93a84153bb7c2ba51a9d10bca9dae",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-roundtrip2\\02-original-helper-put.TERMINAL.json"
+    },
+    {
+      "bytes": 672,
+      "destination": "receipts/fallback-transport/diagnostic2/01-existing-vault-read.TERMINAL.json",
+      "sha256": "0e84a533cd69fd7d0891a6a9139f6fac96690b888d34760ada4764eb76704bab",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-diagnostic2\\01-existing-vault-read.TERMINAL.json"
+    },
+    {
+      "bytes": 676,
+      "destination": "receipts/fallback-transport/diagnostic2/02-read-only-crypt-list.TERMINAL.json",
+      "sha256": "dddd30c76d163e3fa12e324127e87222c20ebc4c7c6148a630808b080c0d9040",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-diagnostic2\\02-read-only-crypt-list.TERMINAL.json"
+    },
+    {
+      "bytes": 672,
+      "destination": "receipts/fallback-transport/diagnostic2/03-existing-vault-read.TERMINAL.json",
+      "sha256": "b59058c939005e7ae60e9862a0a855a4b6b6403b11d00f50545702c10a642ed2",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-diagnostic2\\03-existing-vault-read.TERMINAL.json"
+    },
+    {
+      "bytes": 4949,
+      "destination": "receipts/fallback-transport/diagnostic2/RESULT.json",
+      "sha256": "23303c7445effb4db1ec1dda0835ba8ccf848c34a7ccd92af2ef436c2cae2b09",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-archive-fallback-diagnostic2\\RESULT.json"
+    },
+    {
+      "bytes": 1065,
+      "destination": "receipts/fallback-transport/route/MAC_PUBLIC_ROUTE.json",
+      "sha256": "206457264e8a687b49a82c88dad48d465e1861cbbfdab7517047448c18c9ba7e",
+      "source": "Exact retained nonsecret tool stdout"
+    },
+    {
+      "bytes": 511,
+      "destination": "receipts/fallback-transport/route/MAC_AUTHENTICATED_IDENTITY.json",
+      "sha256": "f97e58d236163a5841d8156a356711ad5e582afce363be5ddc7ace122e77ab5c",
+      "source": "Exact retained nonsecret tool stdout"
+    },
+    {
+      "bytes": 1661,
+      "destination": "receipts/fallback-transport/README.md",
+      "sha256": "62c692e37d89b5f4ae27d278aa69b33d29cf5c00d36640b523369ac75d8a06a8"
+    }
+  ],
+  "privateLogsOrCredentialsIncluded": false,
+  "realNativeRestoreAcceptance": false,
+  "schema": "otzaria.fallback-transport-exact-file-custody/1"
+}
