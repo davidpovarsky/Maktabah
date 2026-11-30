@@ -1,0 +1,10 @@
+{
+  "sourceCheckpoint": "dcf8029573a5bada425942efe18730f001bf3bf3",
+  "mainOnlyBase": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+  "archive": "C:\\Users\\DAVID\\Code\\Maktabah-system-private-evidence-20261130\\build\\system-private-evidence-original-controls-attempt1\\original-posix-control-source.tar.gz",
+  "sha256": "cb3e2ae829e7fc72251f85965b41b78a9afaad77d86cb30d2824fbec62ed90df",
+  "archiveBytes": 2063337,
+  "unpackedBytes": 8612299,
+  "files": 453,
+  "selector": "PrivateTransport.test_actual_pipe_downloader_checks_size_digest_and_exit"
+}

@@ -1,0 +1,42 @@
+test_actual_native_evidence_packet_uses_same_original_protocol_without_product_substitution (__main__.PrivateTransport.test_actual_native_evidence_packet_uses_same_original_protocol_without_product_substitution) ... ok
+test_actual_pipe_downloader_checks_size_digest_and_exit (__main__.PrivateTransport.test_actual_pipe_downloader_checks_size_digest_and_exit) ... ERROR
+test_asset_upload_after_successful_job_interval_is_refused (__main__.PrivateTransport.test_asset_upload_after_successful_job_interval_is_refused) ... ok
+test_corrupt_authenticated_bytes_do_not_reach_original_products (__main__.PrivateTransport.test_corrupt_authenticated_bytes_do_not_reach_original_products) ... ok
+test_draft_or_asset_change_during_download_is_rechecked_before_extract (__main__.PrivateTransport.test_draft_or_asset_change_during_download_is_rechecked_before_extract) ... ok
+test_exact_original_packet_roundtrip_has_real_private_identity_and_no_public_artifact_call (__main__.PrivateTransport.test_exact_original_packet_roundtrip_has_real_private_identity_and_no_public_artifact_call) ... ok
+test_existing_conflicting_product_and_prior_publication_are_never_overwritten (__main__.PrivateTransport.test_existing_conflicting_product_and_prior_publication_are_never_overwritten) ... ok
+test_failed_incomplete_or_foreign_predecessor_never_restores (__main__.PrivateTransport.test_failed_incomplete_or_foreign_predecessor_never_restores) ... ok
+test_missing_duplicated_extra_or_replaced_assets_are_refused (__main__.PrivateTransport.test_missing_duplicated_extra_or_replaced_assets_are_refused) ... ok
+test_multiple_authenticated_parts_reassemble_the_unchanged_original_archive (__main__.PrivateTransport.test_multiple_authenticated_parts_reassemble_the_unchanged_original_archive) ... ok
+test_private_index_context_parts_and_acceptance_cannot_be_relabelled (__main__.PrivateTransport.test_private_index_context_parts_and_acceptance_cannot_be_relabelled) ... ok
+test_private_selector_cannot_downgrade_hosted_sdk_or_mix_action_ids (__main__.PrivateTransport.test_private_selector_cannot_downgrade_hosted_sdk_or_mix_action_ids) ... ok
+test_published_or_moved_draft_is_refused_before_any_extraction (__main__.PrivateTransport.test_published_or_moved_draft_is_refused_before_any_extraction) ... ok
+test_real_private_cli_dispatch_preserves_original_archive_sha_and_error (__main__.PrivateTransport.test_real_private_cli_dispatch_preserves_original_archive_sha_and_error) ... ok
+test_binary_log_payload_is_refused_even_if_original_test_results_are_valid (__main__.PublicGateMetadata.test_binary_log_payload_is_refused_even_if_original_test_results_are_valid) ... ok
+test_binary_or_raw_capture_reference_cannot_enter_public_metadata (__main__.PublicGateMetadata.test_binary_or_raw_capture_reference_cannot_enter_public_metadata) ... ok
+test_incomplete_original_report_is_rejected_before_public_staging (__main__.PublicGateMetadata.test_incomplete_original_report_is_rejected_before_public_staging) ... ok
+test_only_original_gate_metadata_is_copied_and_real_original_validator_rechecks_it (__main__.PublicGateMetadata.test_only_original_gate_metadata_is_copied_and_real_original_validator_rechecks_it) ... ok
+test_original_gate_summary_failure_is_not_relabeled_as_transport_success (__main__.PublicGateMetadata.test_original_gate_summary_failure_is_not_relabeled_as_transport_success) ... ok
+test_wrong_original_lock_is_rejected_before_public_staging (__main__.PublicGateMetadata.test_wrong_original_lock_is_rejected_before_public_staging) ... ok
+
+======================================================================
+ERROR: test_actual_pipe_downloader_checks_size_digest_and_exit (__main__.PrivateTransport.test_actual_pipe_downloader_checks_size_digest_and_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\Maktabah-system-private-evidence-20261130\build\system-private-evidence-original-controls-attempt1\main-only-r1-fixture\Scripts\CI\test-runtime27-private-handoff.py", line 293, in test_actual_pipe_downloader_checks_size_digest_and_exit
+    private.GitHub().download(asset, path)
+  File "C:\Users\DAVID\Code\Maktabah-system-private-evidence-20261130\build\system-private-evidence-original-controls-attempt1\main-only-r1-fixture\Scripts\CI\runtime27_release_private_handoff.py", line 72, in download
+    if not selector.select(timeout=min(15, max(0, deadline - time.monotonic()))):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\AppData\Local\Programs\Python\Python312\Lib\selectors.py", line 323, in select
+    r, w, _ = self._select(self._readers, self._writers, [], timeout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\AppData\Local\Programs\Python\Python312\Lib\selectors.py", line 314, in _select
+    r, w, x = select.select(r, w, w, timeout)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 10038] An operation was attempted on something that is not a socket
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.515s
+
+FAILED (errors=1)

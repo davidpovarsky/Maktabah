@@ -1,0 +1,34 @@
+{
+  "admission.json": {
+    "bytes": 163,
+    "sha256": "9f9c4b4b70ff7212d4bcaf693376f99df759ef655b7a9b4e78f4e7556701f3ea"
+  },
+  "posix-source-transfer.json": {
+    "bytes": 561,
+    "sha256": "2abeb0c9ebf2d421d5a2e68411dd5793afffa83bf3e6b597fed601aabaf3799e"
+  },
+  "python312-receipt.json": {
+    "bytes": 827,
+    "sha256": "15f3eadd2fe385447430d89348e07baf92ff2ffdb0d83a58592f8816c16ec159"
+  },
+  "python312-stderr.txt": {
+    "bytes": 244,
+    "sha256": "ed2ab732b008094c2a00f79ea44545155378841b1fb839e9544746e08fbcc8ce"
+  },
+  "python312-stdout.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "receipt.json": {
+    "bytes": 828,
+    "sha256": "0ecc1df69ac243633c3032305b020ae577584f0a11926a3d372ec1e0f9c5f8fc"
+  },
+  "stderr.txt": {
+    "bytes": 1811,
+    "sha256": "9d4bcc6971d53da85e4fe62da7cacc0286bab4a43e10bf081ec0b4a8c7c411c0"
+  },
+  "stdout.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

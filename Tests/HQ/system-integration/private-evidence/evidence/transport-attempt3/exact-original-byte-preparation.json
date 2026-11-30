@@ -1,0 +1,14 @@
+{
+  "Scripts/CI/retain-current-miniapps-evidence.py": {
+    "beforeSHA256": "bf0c8655bb91beced934c1fa1f51c451f6d773eeb7ced98c26436d057f7ae65e",
+    "canonicalSHA256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f",
+    "gitObject": "448c4d6d88d215653d7320b469e7bc5ce6a6c2db",
+    "physicalEqualsGit": true
+  },
+  ".github/workflows/sefaria-embedded-validation.yml": {
+    "beforeSHA256": "aa3dce153334b0240be0fe4196754eee26353f5ed47e9a4918dcc1453eaaee80",
+    "canonicalSHA256": "4ab057af76cf260c66372c42dcdca0c8f2ed294872883335caa9fd982d28da0e",
+    "gitObject": "ba03809c87bab4af61314f06a60d0d563c424514",
+    "physicalEqualsGit": true
+  }
+}
