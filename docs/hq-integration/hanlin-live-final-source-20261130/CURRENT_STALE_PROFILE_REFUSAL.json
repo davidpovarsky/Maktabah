@@ -1,0 +1,14 @@
+{
+  "actual_unchanged_verifier_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "checkout_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f",
+  "credential_values_read": false,
+  "current_final_manifest_sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15",
+  "error": "Current product or XCTest trees differ from the reviewed integrated source",
+  "error_type": "RuntimeError",
+  "final_pin_generation": false,
+  "native_tests": 0,
+  "observed_utc": "2026-11-30T01:58:41.752764+00:00",
+  "provider_requests": 0,
+  "schema": "otzaria.current-live-source-refusal-observation.v1",
+  "status": "ACTUAL_CURRENT_STALE_PROFILE_REFUSED"
+}

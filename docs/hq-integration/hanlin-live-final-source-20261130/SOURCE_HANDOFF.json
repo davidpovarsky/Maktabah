@@ -1,0 +1,103 @@
+{
+  "actual_current_stale_source_refused": true,
+  "base": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f",
+  "branch": "codex/otzaria-hanlin-live-source-binding-20261130",
+  "credential_values_read": false,
+  "docs": {
+    "docs/hq-integration/hanlin-live-final-source-20261130/CONTROL_LOG.txt": {
+      "bytes": 3363,
+      "sha256": "03c844c18e53c10b82254f954c0801c6540badd6423382fcf580edf644540f6b"
+    },
+    "docs/hq-integration/hanlin-live-final-source-20261130/CURRENT_STALE_PROFILE_REFUSAL.json": {
+      "bytes": 682,
+      "sha256": "87893ab534b1c1bf757f7f593f73818bf8f8a4c2f070da5752f83db00b397b92"
+    },
+    "docs/hq-integration/hanlin-live-final-source-20261130/README.md": {
+      "bytes": 4777,
+      "sha256": "161093885595608dd1643d3c898b8d6f80f3a88381164bf10533b823583de593"
+    },
+    "docs/hq-integration/hanlin-live-final-source-20261130/RESULT.json": {
+      "bytes": 1801,
+      "sha256": "e9225280d35b65f5f170d237e157a10135b8dc15c6e25750cc9d65562192d19a"
+    },
+    "docs/hq-integration/hanlin-live-final-source-20261130/RUN_CONTROLS.py": {
+      "bytes": 2166,
+      "sha256": "cb3d35ca9191d8dc4201cfb1c30f6bc500c354e8d3090efcd50e82694e71dcdf"
+    },
+    "docs/hq-integration/hanlin-live-final-source-20261130/SOURCE_PRESERVATION.json": {
+      "bytes": 1309,
+      "sha256": "7ade2467eaa90e391957046beaf7049fe376658da8ac78e32566a38a6f5146cd"
+    },
+    "docs/hq-integration/hanlin-live-final-source-20261130/VERIFY_SOURCE_ONLY.py": {
+      "bytes": 3930,
+      "sha256": "e1a39d40acf6bc2546b7a2343a9117a11d8cef108fc8ee1d09f6559ad5e14f0f"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/HANLIN_CREDENTIAL_NAME_METADATA.json": {
+      "bytes": 457,
+      "sha256": "206f63d0e0f778c3cd3ee1af11af5738dfb63e1c4c15a9ab582f3b1922d76ac2"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/MAC_BOUNDED_RETENTION_LOOKUP.json": {
+      "bytes": 5391,
+      "sha256": "61247879c23927777cf686161bf04b4973f50ee751b9a525f3bba1da65919b8b"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/MAC_NOV25_RETAINED_FIXTURE_PATHS.json": {
+      "bytes": 1304,
+      "sha256": "e749e013cabd8a0e88c33d9464ed55878cf8404e401fd64c00363a1a29eceb08"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/MAC_NOV27_REQUIRED_PEER_INPUTS.json": {
+      "bytes": 1162,
+      "sha256": "5779e46d8c805a3417e4768e6289fc1f52797c495f50eab92fa5991472dd093c"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/MAC_NOV27_STOP_AND_PROVENANCE.json": {
+      "bytes": 2184,
+      "sha256": "792b03a2fc063f666ef44c0a450168f8fe4bfbdf8ca2cf0f4d06b2c8efd153b1"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/METADATA_LOOKUP_FAILURE.json": {
+      "bytes": 1102,
+      "sha256": "a6012058b71837a7e8cd7912db6f360cb449f311e9029f306bf83310ab414676"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/READINESS.json": {
+      "bytes": 5720,
+      "sha256": "56ff5b4a9aabc53e1ac1cffeea8959b349ce54d26879795970332f92036e18f2"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/README.md": {
+      "bytes": 6998,
+      "sha256": "cd0507317819ccc46d722ccc74083a1c0903b419581a456b4d4ad9437787d266"
+    },
+    "docs/hq-integration/network-fixture-readiness-20261130/SOURCE_INPUTS.json": {
+      "bytes": 7331,
+      "sha256": "e1b2e0f5d62869cd9108d2080a0c0d942460e6bc94b5fb561e668157b3404251"
+    }
+  },
+  "final_binding_generation": false,
+  "final_generator_sha256": "52a384319b551df5868f37988bdad234e782e941178727a9bfbe7c70df5c1df3",
+  "native_tests": 0,
+  "new_final_verifier_positive_test_is_explicit_boundary_double": true,
+  "new_private_entrypoint": [
+    "python3",
+    "Scripts/CI/runtime27-hanlin-live.py",
+    "--api-key-stdin",
+    "--final-product-source"
+  ],
+  "product_trees_changed": false,
+  "provider_requests": 0,
+  "schema": "otzaria.hanlin-live-final-source-handoff.v1",
+  "sdk_qualified": false,
+  "source_files": {
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 45206,
+      "sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0"
+    },
+    "Scripts/CI/test_hanlin_live_final_source.py": {
+      "bytes": 13133,
+      "sha256": "f33332109d6ef537264343f55b69f6b14df0a5e3e3e82884f4a11f4a1323234d"
+    }
+  },
+  "test_errors": 0,
+  "test_failures": 0,
+  "test_skips": 0,
+  "testflight_uploaded": false,
+  "tests_run": 20,
+  "unchanged_original_final_verifier_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "worktree": "/home/ubuntu/otzaria-wave3-hanlin-live-binding-20261130"
+}
