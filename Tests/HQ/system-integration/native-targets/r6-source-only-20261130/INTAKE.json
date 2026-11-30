@@ -1,0 +1,39 @@
+{
+  "base": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "inputs": {
+    "Tests/HQ/system-integration/native-targets/r6-source-only-20261130/CUSTODY_MANIFEST.json": {
+      "bytes": 2616,
+      "gitMode": "100644",
+      "sha256": "bcd6bf9f374817bf46cf5a7ff3cf1a2515f98303b3073f1dcc64496db0dc36c4"
+    },
+    "Tests/HQ/system-integration/native-targets/r6-source-only-20261130/README.md": {
+      "bytes": 2701,
+      "gitMode": "100644",
+      "sha256": "31ccfaf6ce67bd41140c90d0451bc3138cd954a550010a03fc89128c8180d540"
+    },
+    "Tests/HQ/system-integration/native-targets/r6-source-only-20261130/SOURCE_ONLY_EVIDENCE.tar.gz": {
+      "bytes": 144044,
+      "gitMode": "100644",
+      "sha256": "33cbc3dc8f9c1312b5a3ac096d0d21d1d45d6e76f0dc1bb612015033a17765a5"
+    }
+  },
+  "nativeAcceptance": false,
+  "precheckSHA256": "f89d28726b2ab9af99dc8aa90b7b44db71e3a86da1d4a8e0a25a3ec042022392",
+  "productObjectsPreserved": {
+    "Maktabah-iOSNativeTests": "12028b4810e0e3e18defd3f637e4d8c9cf689434",
+    "Maktabah-iOSUITests": "5c5af8209285adcb2322411b8f6e30684ca48501",
+    "Maktabah.xcodeproj": "06cae51ef02665c144a395ccea0a7a68c07d6192",
+    "Podfile": "710efa2351ae97cc32d6b7c35201f7395368302d",
+    "Source": "8fc7f3923a56f07f93a1cfdab5d06c994fccb36e",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+  },
+  "recordedAt": "2026-11-30T19:02:17.295048+00:00",
+  "schema": "otzaria.r6-source-only-git-intake/1",
+  "scope": "Tests/HQ/system-integration/native-targets/r6-source-only-20261130",
+  "sdkAcceptance": false,
+  "sourceCommit": "69cdc79c5bcf48d41d95c6ca72a17cb1ed1c1bfa",
+  "sourceOnlyResultSHA256": "5c12ad27600c3dad2849334655f4e4e42a50ed811e53bcb118b446067d19e56b",
+  "testReplays": 0,
+  "testedSourceSHA": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "workflowPushInspection": "No matching push trigger for this new branch and evidence-only path set"
+}
