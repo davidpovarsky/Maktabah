@@ -43,6 +43,7 @@ Source/Features/Search/Models/SearchResultItem.swift
 Source/LibraryBackend/BackendComposition.swift
 Source/LibraryBackend/BackendCoordinator.swift
 Source/LibraryBackend/LegacyIdentityRegistry.swift
+Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift
 Source/LibraryBackend/LibraryBackendModels.swift
 Source/LibraryBackend/LibraryBackendProtocols.swift
 Source/LibraryBackend/LibraryPresentationPolicy+Display.swift

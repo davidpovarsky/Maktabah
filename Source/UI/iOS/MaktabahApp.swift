@@ -55,6 +55,7 @@ struct MaktabahApp: App {
         MaktabahNativeRoutingComposition.shared.installIntentDependency()
         AppConfig.initializeMode()
         MaktabahSystemStartup.prepareLibraryStorage()
+        MaktabahSpotlightLifecycle.shared.start()
         ArabicFont.registerCustomFonts()
         UserFontManager.shared.registerUserFonts()
         let cloudKitRestorationKey = "cloudKitCapabilityRestored.v1"
@@ -137,6 +138,7 @@ struct MaktabahApp: App {
                     .onChange(of: scenePhase) { _, newPhase in
                         switch newPhase {
                         case .active:
+                            MaktabahSpotlightLifecycle.shared.activate()
                             AnnotationStore.shared.reloadAfterExternalChanges()
                             HistoryViewModel.shared.reloadFromDatabase()
                             CloudKitSyncManager.shared.fetchChanges()
@@ -146,6 +148,7 @@ struct MaktabahApp: App {
                                 forceCloudKit: true
                             )
                             if newPhase == .background {
+                                MaktabahSpotlightLifecycle.shared.suspend()
                                 OtzariaTantivySearchRepository.shared.closeAllEngines()
                             }
                         @unknown default:
