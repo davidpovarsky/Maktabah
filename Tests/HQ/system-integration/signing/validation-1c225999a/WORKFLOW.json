@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "sourceCommit": "1c225999ad91e253ef6f67f61cc2ac9610ccfbb7",
+  "workflowSHA256": "19fee761d4bd5cf69497057a69583f02ed6b130e34c075c8dcd306c2fede9651",
+  "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+  "nativeShellSyntaxChecks": [
+    {
+      "name": "Import Apple Distribution certificate",
+      "sha256": "d476cf35b7414140c9c9ded02cb765b92cb0d0b9885716e1f232a60e336e10cb",
+      "returncode": 0
+    },
+    {
+      "name": "Plan profiles for the declared system extension targets",
+      "sha256": "aa69baf3110ee32fd3fdf63f3dac9b422110e826ae17d97ee460c7b580b03695",
+      "returncode": 0
+    },
+    {
+      "name": "Obtain and verify App Store provisioning before archive",
+      "sha256": "3fbe66307858244501b56a75581b4b19b6af47a3b38df543174b2e14166c8173",
+      "returncode": 0
+    },
+    {
+      "name": "Signing preflight check",
+      "sha256": "13c0329cb84b32fb50c596f1e37d8ab87e19b0a50fc4fb0e2fd9bfd875b70839",
+      "returncode": 0
+    },
+    {
+      "name": "Archive signed app",
+      "sha256": "4d34d7e91fa5b3fc02a2365ab08d408ced36523bada45c67a4e6323473ab965b",
+      "returncode": 0
+    },
+    {
+      "name": "Verify archived profile and app entitlements",
+      "sha256": "0f7a166b7514a089b058110313c51856c997b75caa613d20528fd6e514f75fa9",
+      "returncode": 0
+    },
+    {
+      "name": "Export App Store Connect IPA",
+      "sha256": "06f2501f7fa89c2afda1dff3b6934ef1263e2b502c440f2368c7c9764a98024b",
+      "returncode": 0
+    },
+    {
+      "name": "Validate exported IPA",
+      "sha256": "5ac19a95beb6dca789144a281bd447dd639aa9031c61ae88d423322a2ee9dc18",
+      "returncode": 0
+    },
+    {
+      "name": "Remove temporary signing material",
+      "sha256": "d84cd3aaa8fc148a60032de6bd6e260c653b32a6d3a2c956b7f489f4d8e0734b",
+      "returncode": 0
+    }
+  ],
+  "scope": {
+    "unchangedOriginalSteps": 82,
+    "changedSigningSteps": [
+      "Import Apple Distribution certificate",
+      "Obtain and verify App Store provisioning before archive",
+      "Signing preflight check",
+      "Archive signed app",
+      "Verify archived profile and app entitlements",
+      "Export App Store Connect IPA",
+      "Validate exported IPA",
+      "Remove temporary signing material"
+    ],
+    "addedSteps": 1,
+    "originalMainValidatorSHA256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a",
+    "targetAndEntitlementChanges": 0
+  },
+  "nativeBuildsExecuted": 0
+}
