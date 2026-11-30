@@ -19,6 +19,44 @@ The actual Apple SDK signature checks used narrow application contracts and are
 syntax evidence only. The older optional-selector failure is retained beside
 the corrected native signature result.
 
+## Exact original TOC acceptance correction
+
+This test-only correction starts from `ec8a92f5f74d05ce8ac4a17ad8932df66f8e6744`
+on the isolated `codex/system-menu-toc-acceptance-20261130` branch. Both existing
+test files and this scope note are downstream-owned; the test files originate
+in `6f8f7500247e3fba240a6e9bb967e14b6547e1c6`. No application, provider,
+renderer, localization, target membership, or selector list changes are made.
+The live upstream HEAD remains `4203de5fd77beb119e5826e039be1a61325f7be0`;
+the task base's merge base with it is `a0ed0df908a6cb38bc459d4baaeb400f447b2fc4`.
+
+The hosted TOC case now compares every original heading and action, by complete
+index path and original localized title, for **both** real readers. Duplicate,
+missing, stale, or extra elements fail. It retains the existing retired-reader
+lease assertion. A nonempty second TOC is no longer sufficient.
+
+The existing visible TOC case uses an actual original TOC row to observe its
+exact backend/work/position locator, selects a different original section, then
+clicks the genuine system-menu section action and requires the exact observed
+locator. This runs for the first book, second book, and return to the first tab.
+Observed original disclosure controls are expanded when needed to expose two
+real section rows. Native range submenus and observed original parent headings
+may then be browsed to find a section. Matching one shared heading only discovers a candidate;
+it cannot pass navigation acceptance. Ambiguous controls, missing native menus,
+or an inability to establish two distinct original locations fail. Each step
+retains the original row identity, actual menu path, before/expected/actual
+locators, hierarchy, and screenshot. No locator is guessed or injected.
+
+Both complete changed test files passed the actual Xcode 27.0 (27A266a) iOS
+Simulator 27 SDK signature check with Swift 6 and no diagnostics. This reuses
+the already explicit application-contract boundaries from the earlier menu
+signature gate, including its contract Maktabah module; it is **not** a build
+of the original application or native XCTest execution. The source hashes,
+commands, boundaries, and raw logs are retained at
+`/Users/m1/builds/Maktabah-ec8a92f5-menu-toc-acceptance-qualification/RESULT.json`.
+All four hosted and four visible native cases remain **NOT_RUN** pending the
+genuine app/test products and original fixture admission. Existing selectors
+and release gates are unchanged.
+
 ## Required menu behavior
 
 | Lane | Required behavior |

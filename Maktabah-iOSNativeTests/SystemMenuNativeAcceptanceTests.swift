@@ -146,6 +146,47 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
 
+    private func assertCompleteOriginalTOC(_ elements: [UIMenuElement],
+                                          lease: MaktabahSystemMenuReader) throws -> Int {
+        let reader = try XCTUnwrap(lease.reader(), "Compare the exact current original reader owner")
+        let model = reader.tocViewModel
+        try require(!model.isLoading && model.loadFailure == nil && !model.tocNodes.isEmpty,
+                    "The original reader's complete TOC must really load")
+        var expected: [String: String] = [:]
+        var nodeCount = 0
+        func visit(_ nodes: [TOCNode], _ path: [Int]) {
+            for (index, node) in nodes.enumerated() {
+                let location = path + [index], suffix = location.map(String.init).joined(separator: ".")
+                let label = node.bab.isEmpty ? MaktabahSystemMenuText.string("Untitled") : node.bab
+                nodeCount += 1
+                if !node.children.isEmpty { expected["org.otzaria.system.toc.node." + suffix] = label }
+                expected["org.otzaria.system.toc.open." + suffix] = node.children.isEmpty
+                    ? label : MaktabahSystemMenuText.string("Open section")
+                visit(node.children, location)
+            }
+        }
+        visit(model.tocNodes, [])
+        var observed: [String: String] = [:]
+        for element in elements {
+            let identifier: String?
+            if let menu = element as? UIMenu,
+               menu.identifier.rawValue.hasPrefix("org.otzaria.system.toc.node.") {
+                identifier = menu.identifier.rawValue
+            } else if let action = element as? UIAction,
+                      action.identifier.rawValue.hasPrefix("org.otzaria.system.toc.open.") {
+                identifier = action.identifier.rawValue
+            } else { identifier = nil }
+            if let identifier {
+                try require(observed[identifier] == nil, "An original TOC node/action was duplicated")
+                observed[identifier] = element.title
+            }
+        }
+        XCTAssertEqual(observed, expected,
+                       "Every original heading and action must match this reader, including all lazy pages")
+        try require(lease.reader() === reader, "Full TOC comparison must retain the exact original reader owner")
+        return nodeCount
+    }
+
     func testEveryOriginalCatalogNodeSurvivesProductionLazyExpansion() async throws {
         let context = try await readyContext()
         let source = try source(context)
@@ -218,21 +259,7 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
                     && !reader.tocViewModel.tocNodes.isEmpty, "Original reader TOC must really load")
         let oldDeferred = observer.values.values.first
         let rendered = try observer.drain(first)
-        var expected: [String: String] = [:]
-        func visit(_ nodes: [TOCNode], _ path: [Int]) {
-            for (index, node) in nodes.enumerated() {
-                let location = path + [index], suffix = location.map(String.init).joined(separator: ".")
-                let label = node.bab.isEmpty ? MaktabahSystemMenuText.string("Untitled") : node.bab
-                expected["org.otzaria.system.toc.open." + suffix] = node.children.isEmpty
-                    ? label : MaktabahSystemMenuText.string("Open section")
-                visit(node.children, location)
-            }
-        }
-        visit(reader.tocViewModel.tocNodes, [])
-        let actions = rendered.compactMap { $0 as? UIAction }
-            .filter { $0.identifier.rawValue.hasPrefix("org.otzaria.system.toc.open.") }
-        XCTAssertEqual(actions.count, expected.count)
-        XCTAssertEqual(Dictionary(uniqueKeysWithValues: actions.map { ($0.identifier.rawValue, $0.title) }), expected)
+        let firstNodeCount = try assertCompleteOriginalTOC(rendered, lease: lease)
         let originalTab = lease.tabID
         try await open(candidates[1], in: context)
         XCTAssertNil(lease.reader(), "An old menu may not act on the replacement active reader")
@@ -247,11 +274,12 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         XCTAssertNotEqual(current.tabID, originalTab)
         let next = await MaktabahSystemMenuContent.tableOfContents(source: currentSource)
         let nextElements = try observer.drain(next)
-        XCTAssertFalse(nextElements.compactMap { $0 as? UIAction }
-            .filter { $0.identifier.rawValue.hasPrefix("org.otzaria.system.toc.open.") }.isEmpty)
+        let secondNodeCount = try assertCompleteOriginalTOC(nextElements, lease: current)
         try receipt("system-menu-original-reader-toc", [
             "firstTab": originalTab.uuidString, "secondTab": current.tabID.uuidString,
-            "firstTOCNodes": expected.count, "actualDeferredClosuresExpanded": observer.count,
+            "firstWork": candidates[0].locator.persistenceKey, "secondWork": candidates[1].locator.persistenceKey,
+            "firstTOCNodes": firstNodeCount, "secondTOCNodes": secondNodeCount,
+            "bothCompleteTOCsCompared": true, "actualDeferredClosuresExpanded": observer.count,
             "oldLeaseRejected": lease.reader() == nil,
             "source": "original ReaderViewModel.tocViewModel",
             "visibleSystemMenuAcceptance": false
