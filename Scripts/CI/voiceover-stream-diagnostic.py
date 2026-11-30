@@ -21,7 +21,7 @@ import time
 import uuid
 
 CONTRACT_SHA256 = 'bdb7c726761d9020aeed9502acb43ba0cdd7f904e1fa57a1aad343290126dd83'
-MARKER_SHA256 = 'd64b664a2a3d3d4b6c28e01bf99ee0b848d2a8391911ca79e24b0ffb9164c10e'
+MARKER_SHA256 = 'cc3176e7f368577c42223f45da50a6317018c02a3735b6f10c098e4f70e5d0ed'
 ORIGINAL_SOURCE = '151060023534e3ce81bd3e54566359ceb35c851c'
 GIB = 1024**3
 # Observed installed iOS27.0 QA device: 3.03GiB. Allow a cold, dependency-free
@@ -33,6 +33,32 @@ CONCURRENT_GROWTH_ALLOWANCE = 768 * 1024**2
 LOG_LIMIT = 256 * 1024**2
 FIXTURE = 'Tests/Diagnostics/NativeSpeechToolchain'
 TEST = 'VoiceOverHostProbeUITests/VoiceOverHostProbeUITests/testAppleVoiceOverEnablesAndProducesSpeech'
+MARKER_SUBSYSTEM = 'org.otzaria.diagnostics.voiceover-stream'
+# Keep the diagnostic boundary, including relevant XPC/process lifecycle,
+# without the unrelated cold-boot debug traffic observed in attempt 2.
+CAPTURE_PREDICATE = '''subsystem == "org.otzaria.diagnostics.voiceover-stream"
+OR subsystem CONTAINS[c] "accessibility"
+OR subsystem CONTAINS[c] "voiceover"
+OR subsystem CONTAINS[c] "axruntime"
+OR process == "VoiceOverHostProbe" OR process == "VoiceOverHostProbeUITests-Runner"
+OR process == "testmanagerd" OR process == "voiceoverd" OR process == "VoiceOver" OR process == "AccessibilityUIServer"
+OR process == "VoiceOverTouch"
+OR process == "vot"
+OR senderImagePath CONTAINS[c] "/Accessibility"
+OR senderImagePath CONTAINS[c] "/VoiceOver"
+OR senderImagePath CONTAINS[c] "/AXRuntime"
+OR composedMessage CONTAINS[c] "AXVoiceOverAutomation"
+OR composedMessage CONTAINS[c] "com.apple.VoiceOverTouch"
+OR composedMessage CONTAINS[c] "org.otzaria.diagnostics.voiceover-host"
+OR ((subsystem == "com.apple.xpc" OR subsystem == "com.apple.xpc.transaction"
+     OR subsystem == "com.apple.runningboard" OR subsystem == "com.apple.FrontBoard"
+     OR subsystem == "com.apple.launchservices" OR process == "SpringBoard"
+     OR process == "backboardd" OR process == "launchd_sim")
+    AND (composedMessage CONTAINS[c] "VoiceOverHostProbe"
+         OR composedMessage CONTAINS[c] "voiceoverd"
+         OR composedMessage CONTAINS[c] "VoiceOverTouch"
+         OR composedMessage CONTAINS[c] "AccessibilityUIServer"
+         OR composedMessage CONTAINS[c] "com.apple.accessibility"))'''
 
 
 def require(value, message):
@@ -76,7 +102,7 @@ def verify_fixture(source, contract, *, initial=False):
     return actual
 
 
-def marker_record(path, marker):
+def marker_record(path, marker, proof, executable):
     if not path.is_file():
         return None
     require(path.stat().st_size <= LOG_LIMIT, 'Owned unified-log budget exceeded')
@@ -88,8 +114,26 @@ def marker_record(path, marker):
                 value = json.loads(line)
             except (ValueError, UnicodeDecodeError):
                 continue
-            if isinstance(value, dict) and marker in value.get('eventMessage', '') and value.get('timestamp'):
+            if (isinstance(value, dict) and value.get('eventMessage') == marker
+                    and value.get('subsystem') == MARKER_SUBSYSTEM and value.get('timestamp')
+                    and type(value.get('processID')) is int and value['processID'] == proof['pid']
+                    and value.get('processImagePath') == str(executable)):
                 return value
+    return None
+
+
+def subscription_record(path):
+    if not path.is_file():
+        return None
+    require(path.stat().st_size <= LOG_LIMIT, 'Owned unified-log budget exceeded')
+    with path.open('rb') as stream:
+        for line in stream:
+            try:
+                value = json.loads(line)
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if isinstance(value, dict) and value.get('timestamp') and value.get('eventType'):
+                return {k: value.get(k) for k in ('timestamp', 'eventType', 'subsystem', 'processID')}
     return None
 
 
@@ -227,20 +271,51 @@ def main():
         require(path.stat().st_size <= 4 * 1024**2, 'Oversized diagnostic metadata response')
         return path.read_text()
 
-    def await_marker(marker, label):
-        require(streams and streams[0][0].poll() is None, 'Simulator stream is not live before marker')
-        run(['/usr/bin/xcrun', 'simctl', 'spawn', device, str(out / 'voiceover-stream-marker'), marker],
-            label, timeout=20)
-        deadline = time.monotonic() + 20
+    def await_subscription():
+        deadline = time.monotonic() + 45
         while time.monotonic() < deadline:
             monitor()
-            value = marker_record(streams[0][1], marker)
+            value = subscription_record(streams[0][1])
             if value is not None:
-                return {'marker': marker, 'observed_at': now(), 'record': value}
+                return {'observed_at': now(), 'record': value, 'marker_readiness_proven': False}
             time.sleep(0.25)
-        raise RuntimeError('Fresh simulator marker was not observed; no unverified test or identical retry')
+        raise RuntimeError('No actual filtered subscription record appeared; original test remains NOT_RUN')
+
+    def await_marker(prefix, label):
+        require(receipt.get('subscription_started'), 'A live structured subscription must precede readiness probes')
+        executable = out / 'voiceover-stream-marker'
+        for index in range(1, 4):
+            require(streams and streams[0][0].poll() is None, 'Simulator stream is not live before marker')
+            marker = prefix + uuid.uuid4().hex
+            probe = {'marker': marker, 'label': label, 'attempt': index, 'started_at': now(),
+                     'status': 'EMITTING_INSTRUMENTATION_ONLY'}
+            receipt.setdefault('marker_probes', []).append(probe)
+            checkpoint()
+            _, path = run(['/usr/bin/xcrun', 'simctl', 'spawn', device, str(executable), marker],
+                          label + '-' + str(index), timeout=20)
+            require(path.stat().st_size <= 4096, 'Oversized marker identity record')
+            proof = json.loads(path.read_bytes())
+            require(type(proof.get('pid')) is int and proof['pid'] > 0 and proof.get('marker') == marker
+                    and isinstance(proof.get('simulator_udid'), str)
+                    and proof['simulator_udid'].upper() == device.upper(),
+                    'Marker did not report the actual owned Simulator identity and process')
+            probe.update(emission_finished_at=now(), original_child_identity=proof)
+            checkpoint()
+            deadline = time.monotonic() + 15
+            while time.monotonic() < deadline:
+                monitor()
+                value = marker_record(streams[0][1], marker, proof, executable)
+                if value is not None:
+                    probe.update(status='OBSERVED_IN_OWNED_SIMULATOR_STREAM', observed_at=now(), record=value)
+                    checkpoint()
+                    return probe
+                time.sleep(0.25)
+            probe.update(status='EMITTED_NOT_OBSERVED', observation_finished_at=now())
+            checkpoint()
+        raise RuntimeError('No genuine bounded readiness probe was captured; original test remains NOT_RUN')
 
     try:
+        require('SIMCTL_CHILD_SIMULATOR_UDID' not in env, 'Caller-supplied Simulator identity is not accepted')
         measure('before-simulator', admission=True)
         receipt['host_os'] = text_command(['/usr/bin/sw_vers'], 'host-os')
         receipt['xcode'] = text_command(['/usr/bin/xcodebuild', '-version'], 'xcode').strip()
@@ -303,15 +378,19 @@ def main():
         measure('before-stream-and-test', admission=True)
         stdout, stderr = out / 'simulator-unified.ndjson', out / 'simulator-unified.stderr.log'
         stream_argv = ['/usr/bin/xcrun', 'simctl', 'spawn', device, str(runtime_log), 'stream',
-                       '--style', 'ndjson', '--level', 'debug', '--timeout', '15m']
+                       '--style', 'ndjson', '--level', 'debug', '--timeout', '15m',
+                       '--predicate', CAPTURE_PREDICATE]
         with stdout.open('xb') as output, stderr.open('xb') as error:
             stream = subprocess.Popen(stream_argv, cwd=source, env=env, stdout=output, stderr=error,
                                       start_new_session=True)
         streams.append((stream, stdout, stderr))
         receipt['continuous_stream'] = {'argv': stream_argv, 'pid': stream.pid, 'started_at': now(),
-                                        'byte_limit': LOG_LIMIT, 'mode': 'OWNED_SIMULATOR_ONLY'}
+                                        'byte_limit': LOG_LIMIT, 'mode': 'OWNED_SIMULATOR_FILTERED_DIAGNOSTIC',
+                                        'predicate_sha256': hashlib.sha256(CAPTURE_PREDICATE.encode()).hexdigest()}
         monitoring_stream = True
-        receipt['stream_ready'] = await_marker('OTZARIA_SPEECH_READY_' + uuid.uuid4().hex, 'stream-ready-marker')
+        receipt['subscription_started'] = await_subscription()
+        checkpoint()
+        receipt['stream_ready'] = await_marker('OTZARIA_SPEECH_READY_', 'stream-ready-marker')
         checkpoint()
         verify_fixture(source, contract, initial=True)
         result_bundle = out / 'voiceover.xcresult'
@@ -326,7 +405,7 @@ def main():
         code, _ = run(argv, 'xcodebuild-test', 600, allow_failure=True)
         receipt['test_finished_at'] = now()
         receipt['xcodebuild_exit_code'] = code
-        receipt['stream_finished'] = await_marker('OTZARIA_SPEECH_FINISHED_' + uuid.uuid4().hex, 'stream-finished-marker')
+        receipt['stream_finished'] = await_marker('OTZARIA_SPEECH_FINISHED_', 'stream-finished-marker')
         monitoring_stream = False
         stop(stream)
         summary = text_command(['/usr/bin/xcrun', 'xcresulttool', 'get', 'test-results', 'summary',

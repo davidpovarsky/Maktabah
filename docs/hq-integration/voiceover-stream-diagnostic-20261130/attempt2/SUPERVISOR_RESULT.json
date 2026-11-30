@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-11-30T01:54:51.708080+00:00",
+  "status": "COMPLETED",
+  "returncode": 1,
+  "driver_pid": 48266,
+  "finished_at": "2026-11-30T01:56:15.189496+00:00",
+  "diagnostic": {
+    "status": "DIAGNOSTIC_NOT_RUN",
+    "test_invocations": 0,
+    "actual_test_counts": null,
+    "error": {
+      "message": "Fresh simulator marker was not observed; no unverified test or identical retry",
+      "type": "RuntimeError"
+    },
+    "owned_device": {
+      "name": "Otzaria Speech Stream 78e8ef25-73b0-45bf-89ca-ac76697cebeb",
+      "preexisting": false,
+      "udid": "3B0773E2-64AC-45E4-B73B-0D6C3FC908B2"
+    },
+    "cleanup": [
+      {
+        "operation": "shutdown",
+        "returncode": 0,
+        "udid": "3B0773E2-64AC-45E4-B73B-0D6C3FC908B2"
+      },
+      {
+        "operation": "delete",
+        "returncode": 0,
+        "udid": "3B0773E2-64AC-45E4-B73B-0D6C3FC908B2"
+      }
+    ]
+  },
+  "result_sha256": "e4ee30d0ec0431bec73568399c10c5f2379a55aa9d02055c680e9bccc54e3a78"
+}
