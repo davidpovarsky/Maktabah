@@ -43,7 +43,7 @@ def command(arguments, *, cwd=ROOT, environment=None, timeout=180):
                                    text=True, timeout=timeout).strip()
 
 
-def require_context():
+def require_context(route_receipt=None):
     head = command(['git', 'rev-parse', 'HEAD'])
     require(re.fullmatch(r'[a-f0-9]{40}', head)
             and head == os.environ.get('EXPECTED_CHECKOUT_SHA') == os.environ.get('GITHUB_SHA'),
@@ -52,11 +52,17 @@ def require_context():
             and os.environ.get('GITHUB_REPOSITORY') == REPOSITORY
             and os.environ.get('RUNNER_OS') == 'macOS' and os.environ.get('RUNNER_ARCH') == 'ARM64',
             'Current MiniApps execution requires its actual hosted Apple arm64 job')
-    require(all(os.environ.get(key) == path for key, path in SELECTORS.items()),
+    routes = runpy.run_path(str(ROOT / 'Scripts/CI/miniapps_private_input_routes.py'))
+    selectors = dict(SELECTORS)
+    selectors['OTZARIA_MINIAPPS_PRODUCER_INPUTS'] = routes['selected_input'](os.environ)
+    require(all(os.environ.get(key) == path for key, path in selectors.items()),
             'Current MiniApps requires the explicit reviewed producer and Debug SDK inputs')
     require(not os.environ.get('FAITHFUL_RUNTIME27_RELEASE_MANIFEST')
             and not os.environ.get('FAITHFUL_DIAGNOSTIC_CASES'),
             'This original three-case lane cannot combine other native suites')
+    admission = routes['admit'](ROOT, os.environ)
+    if admission is not None and route_receipt is not None:
+        route_receipt['private_input_route'] = admission
     return head
 
 
@@ -113,7 +119,8 @@ def hydrate_original_source(sdk, producer, consumer):
 
 
 def prepare_inputs():
-    head = require_context()
+    route_receipt = {}
+    head = require_context(route_receipt)
     require_fresh_artifacts(ROOT)
     require(not (OUT / 'preparation.json').exists(), 'Existing preparation must not be overwritten')
     OUT.mkdir(parents=True, exist_ok=True)
@@ -137,6 +144,7 @@ def prepare_inputs():
         'original_producer_native_status': manifest['native_acceptance_status'],
         'app_builds_executed': 0, 'native_cases_executed': 0,
         'source_origin_rewritten': False, 'producer_codesign_verified': False,
+        **route_receipt,
     })
     return 0
 
@@ -206,13 +214,15 @@ def preserve_original_build_audits(root, output):
 
 
 def run_existing_build():
-    require_context()
+    route_receipt = {}
+    require_context(route_receipt)
     require_fresh_artifacts(ROOT)
     driver = runpy.run_path(str(ROOT / 'Scripts/CI/otzaria-miniapps-native.py'))
     context = driver['source_context']()
     prepared = json.loads((OUT / 'preparation.json').read_bytes())
     require(prepared.get('status') == 'ORIGINAL_PRODUCER_INPUTS_READY_APP_BUILD_AND_NATIVE_NOT_RUN'
-            and prepared.get('source_context') == context,
+            and prepared.get('source_context') == context
+            and prepared.get('private_input_route') == route_receipt.get('private_input_route'),
             'Current native inputs differ from the exact pre-build preparation')
     build = require_existing_build(ROOT, context)
     preserve_original_build_audits(ROOT, OUT)

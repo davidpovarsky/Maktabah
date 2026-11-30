@@ -134,6 +134,10 @@ def main():
     path = runpy.run_path(str(ROOT / 'Scripts/CI/miniapps_producer_routes.py'))['resolve_inputs'](
         ROOT, ROOT / 'Scripts/CI/otzaria-miniapps-native.inputs.json')
     config = json.loads(path.read_bytes())
+    routes = runpy.run_path(str(ROOT / 'Scripts/CI/miniapps_private_input_routes.py'))
+    routes['selected_input'](os.environ)
+    admission = routes['admit'](ROOT, os.environ)
+    destination = Path(admission['destination']) if admission is not None else DESTINATION
     transport = config.get('private_producer_transport')
     require(isinstance(transport, dict)
             and transport.get('schema') == 'otzaria.private-miniapps-input-route/1'
@@ -141,9 +145,9 @@ def main():
             and type(transport.get('release_id')) is int and transport['release_id'] > 0
             and transport.get('release_tag') == 'otzaria-miniapps-private-inputs-9565-20261129',
             'The exact private MiniApps input transport is not committed')
-    require(Path(config['local_producer_manifest']['path']) == DESTINATION / NAMES['producer_manifest']
-            and Path.home().resolve() == DESTINATION.parent
-            and DESTINATION.resolve(strict=False) == DESTINATION,
+    require(Path(config['local_producer_manifest']['path']) == destination / NAMES['producer_manifest']
+            and Path.home().resolve() == destination.parent
+            and destination.resolve(strict=False) == destination,
             'Private MiniApps destination must be the explicit owned hosted input directory')
     release_path = 'repos/' + REPOSITORY + '/releases/' + str(transport['release_id'])
     release = api(release_path)
@@ -151,13 +155,13 @@ def main():
     assets = api(release_path + '/assets?per_page=100')
     reference = current_asset(assets, transport['manifest_asset'])
     require(reference['name'] == 'MINIAPPS_PRIVATE_MIRROR.json', 'Unexpected MiniApps transport manifest')
-    DESTINATION.mkdir(exist_ok=True)
-    require(not DESTINATION.is_symlink() and DESTINATION.is_dir(), 'Private MiniApps input root is aliased')
-    packet_path = download(reference, DESTINATION / reference['name'])
+    destination.mkdir(exist_ok=True)
+    require(not destination.is_symlink() and destination.is_dir(), 'Private MiniApps input root is aliased')
+    packet_path = download(reference, destination / reference['name'])
     packet = json.loads(packet_path.read_bytes())
     validate_packet(packet, config, transport)
     for role, name in NAMES.items():
-        download(current_asset(assets, packet['inputs'][role]), DESTINATION / name)
+        download(current_asset(assets, packet['inputs'][role]), destination / name)
     require_private_release(api(release_path), transport)
     receipt = {'schema': 'otzaria.private-miniapps-input-download/1',
                'status': 'EXACT_PRIVATE_INPUTS_DOWNLOADED_REQUIRES_ORIGINAL_ADMISSION',
@@ -166,10 +170,12 @@ def main():
                'run_id': os.environ.get('GITHUB_RUN_ID'), 'job': os.environ.get('GITHUB_JOB'),
                'configuration_path': str(path.relative_to(ROOT)),
                'configuration_sha256': digest(path), 'transport_manifest_sha256': digest(packet_path),
-               'destination': str(DESTINATION), 'inputs': packet['inputs'],
+               'destination': str(destination), 'inputs': packet['inputs'],
                'native_cases_executed': 0, 'extraction_performed': False,
                'codesign_verified': False, 'original_producer_native_status': 'INFRA_ERROR'}
-    (DESTINATION / 'CONSUMER_DOWNLOAD.json').write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n')
+    if admission is not None:
+        receipt['private_input_route'] = admission
+    (destination / 'CONSUMER_DOWNLOAD.json').write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n')
     print(json.dumps(receipt))
 
 

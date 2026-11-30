@@ -264,6 +264,9 @@ class FinalMiniAppsTests(unittest.TestCase):
         self.assertEqual(expression, expected)
         job['runs-on'] = 'xcode-27'
         self.assertEqual(job['env'].pop('MINIAPPS_RUNNER_ROUTE'), "${{ inputs.runner_route || 'standard' }}")
+        self.assertEqual(job['env']['OTZARIA_MINIAPPS_PRODUCER_INPUTS'],
+                         "${{ inputs.runner_route == 'final-completion' && 'Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-final-completion.inputs.json' || 'Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json' }}")
+        job['env']['OTZARIA_MINIAPPS_PRODUCER_INPUTS'] = 'Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json'
         suffix = "${{ inputs.runner_route == 'final-completion' && '-final-completion' || '' }}"
         self.assertTrue(current['concurrency']['group'].endswith(suffix))
         current['concurrency']['group'] = current['concurrency']['group'][:-len(suffix)]
