@@ -129,6 +129,7 @@ Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift
 Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift
 Source/SefariaEmbedded/App/SefariaMobileEmbeddedBackend.swift
 Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift
+Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift
 Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift
 Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift
 Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift

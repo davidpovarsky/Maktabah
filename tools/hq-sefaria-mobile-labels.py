@@ -47,6 +47,11 @@ def main():
         output.mkdir(parents=True)
         source = subprocess.check_output(
             ["git", "-C", str(root), "rev-parse", args.source_ref + "^{commit}"], text=True).strip()
+        production=list(PRODUCTION)
+        control="Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift"
+        if subprocess.run(["git","-C",str(root),"cat-file","-e",source+":"+control],
+                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0:
+            production.append(control)
         files = []
         def copy(relative, snapshot, production=False):
             raw = (subprocess.check_output(["git", "-C", str(root), "show", source + ":" + relative])
@@ -56,8 +61,8 @@ def main():
             target.write_bytes(raw)
             files.append({"path": relative, "snapshot": snapshot,
                           "sha256": sha(raw), "bytes": len(raw)})
-        for relative in PRODUCTION + TESTS:
-            copy(relative, Path(relative).name, relative in PRODUCTION)
+        for relative in production + TESTS:
+            copy(relative, Path(relative).name, relative in production)
         copy(TEST_ROOT + "/CASES.json", "CASES.json")
         copy(TEST_ROOT + "/Fixtures/PROVENANCE.json", "Fixtures/PROVENANCE.json")
         provenance = json.loads((output / "Fixtures/PROVENANCE.json").read_text())

@@ -21,6 +21,7 @@ import {
 import ReaderApp from '../../Upstream/ReaderApp';
 import * as DownloadControl from '../../Upstream/DownloadControl';
 import { ChavrusaRPCFacade } from './chavrusaRPCFacade';
+import { CANCEL_ORIGINAL_TEXT_READ } from './ChavrusaOriginalTextReadControls';
 import './ChavrusaVisibleSurface';
 
 const ReaderAppGesturified = gestureHandlerRootHOC(ReaderApp);
@@ -35,6 +36,10 @@ const handleIncomingEnvelope = async (envelopeJSON) => {
   let sessionGen = 0;
   try {
     const envelope = typeof envelopeJSON === 'string' ? JSON.parse(envelopeJSON) : envelopeJSON;
+    if (envelope?.control === CANCEL_ORIGINAL_TEXT_READ) {
+      ChavrusaRPCFacade.cancelOriginalTextRead(envelope.identity);
+      return null;
+    }
     reqID = envelope?.requestID || 'unknown';
     sessionGen = envelope?.sessionGeneration || 0;
 

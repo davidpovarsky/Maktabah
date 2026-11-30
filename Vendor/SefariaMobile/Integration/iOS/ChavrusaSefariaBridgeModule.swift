@@ -114,6 +114,7 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
     // MARK: - SefariaJSTransport (Swift -> JS)
 
     func sendToJS(jsonString: String) async throws {
+        try Task.checkCancellation()
         if let custom = customExecutor {
             try await custom(jsonString)
             return
@@ -127,12 +128,18 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
             )
         }
 
-        await MainActor.run {
+        try await MainActor.run {
+            try Task.checkCancellation()
             self.sendEvent(withName: "onSefariaRPCRequest", body: jsonString)
         }
     }
 
     // MARK: - JS -> Native Callbacks
+
+    /// Called on React's JS thread. Only reads the original RPC admission lock.
+    @objc func isOriginalTextRequestActive(_ jsonString: String) -> NSNumber {
+        NSNumber(value: SefariaJSRPCBridge.shared.isOriginalTextRequestActive(jsonString))
+    }
 
     /// React invokes this blocking method on its JS thread. It only consumes a
     /// fixed, already-admitted native ticket under closed one-way source locks.
@@ -224,6 +231,7 @@ final class ChavrusaSefariaBridgeModule: NSObject, SefariaJSTransport, @unchecke
     }
 
     func sendToJS(jsonString: String) async throws {
+        try Task.checkCancellation()
         if let custom = customExecutor {
             try await custom(jsonString)
             return
