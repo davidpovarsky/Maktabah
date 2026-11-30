@@ -1,7 +1,7 @@
 {
-  "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
   "application_trees": {
-    "Maktabah-iOSUITests": "ea58cb4c3bda28cc06eb40685aa9042d5242c7c3",
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
     "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
     "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
@@ -88,7 +88,7 @@
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
     "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec",
     "Scripts/CI/hq-original-editor-distribution.py": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "5d04da1e41be4a6fedf792330ed95a2b13e8c58c3a4e9767e918cec070f75c5e",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "10b646b1b36ffa9673fc28e0ad17c917cf17ff61512ed577eaa83936298f3805",
     "Scripts/CI/hq-stage2-focused-apple.py": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
