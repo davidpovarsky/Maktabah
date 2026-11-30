@@ -68,6 +68,9 @@ public actor BackgroundActionSession {
             origin: .appIntent, allowedBackends: [backend], contentRights: [backend],
             scopes: [.discovery, .contentRead], maxActions: 1, maxResultBytes: 262_144)
         let result = await executor.execute(request, context: context)
+        // Retire only this trusted invocation. The original executor retains
+        // any timed-out worker and its capacity until the worker actually ends.
+        await executor.finishNativeInvocation(context)
         try Task.checkCancellation()
         guard result.requestId == request.requestId, result.action == action,
               result.backend == nil || result.backend == backend else {

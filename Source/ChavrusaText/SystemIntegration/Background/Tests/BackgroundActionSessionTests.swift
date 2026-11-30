@@ -41,6 +41,18 @@ import OtzariaActionCore
         #expect(toc.truncated)
     }
 
+    @Test func retainedProcessSessionSupportsMoreThanOneLedgerCapacity() async throws {
+        let ports = SourcePorts()
+        let session = try BackgroundActionSession(backend: .otzaria, state: ports, resolver: ports, search: ports)
+        // One long-lived extension may receive many independent Shortcuts or
+        // picker requests. The original executor's capacity is 256, not a
+        // process lifetime cap on completed trusted invocations.
+        for attempt in 0..<300 {
+            let works = try await session.resolveWorks(query: "Fixture \(attempt)")
+            #expect(works.map(\.reference.workKey) == ["fixture"])
+        }
+    }
+
     @Test func navigationAndMutationsNeverReachPorts() async throws {
         let ports = SourcePorts()
         let session = try BackgroundActionSession(backend: .otzaria, state: ports, resolver: ports, search: ports)
