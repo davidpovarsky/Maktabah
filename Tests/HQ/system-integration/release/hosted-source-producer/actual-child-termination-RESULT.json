@@ -1,0 +1,90 @@
+{
+  "status": "ACTUAL_CHILD_TERMINATION_RECOVERY_CONTROLS_PASS",
+  "source_sha256": {
+    "original-editor-hosted-tests.py": "dc0403a72a7edd97a282ae8347ace6d5ec5994c0b96e3e50c5529c0c00a75e72",
+    "runtime27_hosted_inputs.py": "e1ec94d4c076841a1ecf757a78103da8d3b93e4d06d4eb9df874f0a6c0518e35",
+    "original_editor_device_signature.py": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757",
+    "original_editor_sdk_routes.py": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+  },
+  "driver_sha256": "e9d72f1226a554b2f8da732e3cb352f3a58caf3a8a42646bef0b0a497d1b201d",
+  "controls": [
+    {
+      "label": "SIGTERM-recover",
+      "child_returncode": -15,
+      "child_stderr": "",
+      "pending_receipt_sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742",
+      "restore_command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGTERM-recover/Scripts/CI/original-editor-hosted-tests.py",
+        "restore",
+        "--evidence",
+        "build/projection"
+      ],
+      "restore_returncode": 0,
+      "restore_stdout": "{\n  \"prepared_projection_accepted\": false,\n  \"sha256\": \"6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc\",\n  \"status\": \"EXACT_ORIGINAL_APP_PROJECT_RESTORED_FROM_PENDING_TRANSACTION\",\n  \"tests_executed\": 0\n}\n",
+      "restore_stderr": "",
+      "final_project_sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc",
+      "foreign_writer_preserved": false,
+      "original_bytes_restored": true
+    },
+    {
+      "label": "SIGTERM-foreign",
+      "child_returncode": -15,
+      "child_stderr": "",
+      "pending_receipt_sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742",
+      "restore_command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGTERM-foreign/Scripts/CI/original-editor-hosted-tests.py",
+        "restore",
+        "--evidence",
+        "build/projection"
+      ],
+      "restore_returncode": 1,
+      "restore_stdout": "",
+      "restore_stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGTERM-foreign/Scripts/CI/original-editor-hosted-tests.py\", line 235, in <module>\n    result = restore(evidence)\n             ^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGTERM-foreign/Scripts/CI/original-editor-hosted-tests.py\", line 192, in restore\n    require(current in (raw, altered), \"Refusing to overwrite another actor's project changes\")\n  File \"/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGTERM-foreign/Scripts/CI/original-editor-hosted-tests.py\", line 33, in require\n    raise ValueError(message)\nValueError: Refusing to overwrite another actor's project changes\n",
+      "final_project_sha256": "27c7b851635f2a78ed3ba1ef0e0efc15c2e72a2cbed3f3de136678c9024eb5b7",
+      "foreign_writer_preserved": true,
+      "original_bytes_restored": false
+    },
+    {
+      "label": "SIGKILL-recover",
+      "child_returncode": -9,
+      "child_stderr": "",
+      "pending_receipt_sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742",
+      "restore_command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGKILL-recover/Scripts/CI/original-editor-hosted-tests.py",
+        "restore",
+        "--evidence",
+        "build/projection"
+      ],
+      "restore_returncode": 0,
+      "restore_stdout": "{\n  \"prepared_projection_accepted\": false,\n  \"sha256\": \"6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc\",\n  \"status\": \"EXACT_ORIGINAL_APP_PROJECT_RESTORED_FROM_PENDING_TRANSACTION\",\n  \"tests_executed\": 0\n}\n",
+      "restore_stderr": "",
+      "final_project_sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc",
+      "foreign_writer_preserved": false,
+      "original_bytes_restored": true
+    },
+    {
+      "label": "SIGKILL-foreign",
+      "child_returncode": -9,
+      "child_stderr": "",
+      "pending_receipt_sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742",
+      "restore_command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGKILL-foreign/Scripts/CI/original-editor-hosted-tests.py",
+        "restore",
+        "--evidence",
+        "build/projection"
+      ],
+      "restore_returncode": 1,
+      "restore_stdout": "",
+      "restore_stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGKILL-foreign/Scripts/CI/original-editor-hosted-tests.py\", line 235, in <module>\n    result = restore(evidence)\n             ^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGKILL-foreign/Scripts/CI/original-editor-hosted-tests.py\", line 192, in restore\n    require(current in (raw, altered), \"Refusing to overwrite another actor's project changes\")\n  File \"/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-final-controls-lmbpl5li/control-evidence/real-child-termination/SIGKILL-foreign/Scripts/CI/original-editor-hosted-tests.py\", line 33, in require\n    raise ValueError(message)\nValueError: Refusing to overwrite another actor's project changes\n",
+      "final_project_sha256": "27c7b851635f2a78ed3ba1ef0e0efc15c2e72a2cbed3f3de136678c9024eb5b7",
+      "foreign_writer_preserved": true,
+      "original_bytes_restored": false
+    }
+  ],
+  "native_acceptance": false,
+  "simulator_execution": false
+}
