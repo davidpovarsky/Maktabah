@@ -1,0 +1,28 @@
+{
+  "at_utc": "2026-11-30T03:12:14.887515+00:00",
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/Maktabah/blob/2ad6e1d6bf61807e57d8a8133b3c46505d90b40e/.github",
+      "start_line": 34,
+      "start_column": null,
+      "end_line": 34,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Unable to resolve action `bismillah-100/jules-pr-reviewer`, not found",
+      "raw_details": ""
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 1,
+      "started_at": "2026-11-30T03:10:40Z",
+      "completed_at": "2026-11-30T03:10:40Z"
+    }
+  ],
+  "conclusion": "failure"
+}
