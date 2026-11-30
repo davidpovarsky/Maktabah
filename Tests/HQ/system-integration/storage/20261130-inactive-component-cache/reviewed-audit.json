@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "task": "Read-only inactive component cache audit",
+  "observedAtUTC": "2026-11-30T10:30:03.987100+00:00",
+  "freeBytes": 2632523776,
+  "mutationPerformed": false,
+  "totalAllocatedFileBytes": 705118208,
+  "totalLogicalBytes": 697989448,
+  "candidates": [
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/Intermediates.noindex",
+      "exists": true,
+      "files": 857,
+      "logicalBytes": 75608407,
+      "allocatedFileBytes": 78163968,
+      "newestUTC": "2026-11-30T03:26:00.592638+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/SDKExplicitPrecompiledModules",
+      "exists": true,
+      "files": 125,
+      "logicalBytes": 134781408,
+      "allocatedFileBytes": 135032832,
+      "newestUTC": "2026-11-30T03:26:00.592714+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/ModuleCache.noindex",
+      "exists": true,
+      "files": 199,
+      "logicalBytes": 21700591,
+      "allocatedFileBytes": 22085632,
+      "newestUTC": "2026-11-30T03:25:34.189886+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/Intermediates.noindex",
+      "exists": true,
+      "files": 383,
+      "logicalBytes": 24954447,
+      "allocatedFileBytes": 26812416,
+      "newestUTC": "2026-11-30T02:53:04.829539+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/SDKExplicitPrecompiledModules",
+      "exists": true,
+      "files": 63,
+      "logicalBytes": 66777816,
+      "allocatedFileBytes": 66899968,
+      "newestUTC": "2026-11-30T02:14:43.179406+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/ModuleCache.noindex",
+      "exists": true,
+      "files": 100,
+      "logicalBytes": 10523941,
+      "allocatedFileBytes": 10715136,
+      "newestUTC": "2026-11-30T02:52:31.677521+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-lifetime-build/arm64-apple-macosx/debug/ModuleCache",
+      "exists": true,
+      "files": 241,
+      "logicalBytes": 185495739,
+      "allocatedFileBytes": 185954304,
+      "newestUTC": "2026-11-30T03:02:16.490603+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/ios-cache",
+      "exists": true,
+      "files": 222,
+      "logicalBytes": 101531300,
+      "allocatedFileBytes": 101998592,
+      "newestUTC": "2026-11-30T03:19:09.420227+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/cache",
+      "exists": true,
+      "files": 53,
+      "logicalBytes": 31015205,
+      "allocatedFileBytes": 31129600,
+      "newestUTC": "2026-11-30T01:42:50.837299+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/Intermediates.noindex",
+      "exists": true,
+      "files": 211,
+      "logicalBytes": 10943951,
+      "allocatedFileBytes": 11530240,
+      "newestUTC": "2026-11-30T10:06:37.612756+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/SDKExplicitPrecompiledModules",
+      "exists": true,
+      "files": 35,
+      "logicalBytes": 30696288,
+      "allocatedFileBytes": 30777344,
+      "newestUTC": "2026-11-30T10:06:37.612831+00:00",
+      "symlinks": []
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build/out/ModuleCache.noindex",
+      "exists": true,
+      "files": 36,
+      "logicalBytes": 3960355,
+      "allocatedFileBytes": 4018176,
+      "newestUTC": "2026-11-30T10:06:25.515427+00:00",
+      "symlinks": []
+    }
+  ],
+  "checks": [
+    {
+      "scopedRoot": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation",
+      "exitCode": 1,
+      "output": "",
+      "error": ""
+    },
+    {
+      "scopedRoot": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-f914ae7f83/controls/action-core-build",
+      "exitCode": 1,
+      "output": "",
+      "error": ""
+    }
+  ],
+  "ownerLeaseEvidence": {
+    "notes": "apple_surface_research confirmed no active lease; only generated ModuleCache/Intermediates may be retired; preserve sources, Products, logs and receipts",
+    "searchIdentity": "source_audit completed both runs; successful b01 stage and all Products are retained"
+  },
+  "protectionExceptions": [
+    "/Users/m1/builds/otzaria-system-integration-20261130/native-r1",
+    "/Users/m1/builds/otzaria-system-integration-20261130/native-r2",
+    "/Users/m1/builds/otzaria-system-integration-20261130/native-r3",
+    "/Users/m1/caches/DerivedData/maktabah-system-integration-20261130",
+    "/Users/m1/caches/SourcePackages/maktabah-system-integration-20261130",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/runtime-gates-sdk-84c538ea3"
+  ],
+  "sourceAndEvidence": [
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/r5-validation-source-snapshot.json",
+      "bytes": 16148,
+      "sha256": "5ad8fa958bba7c8b50314c5e4198b276afdb303d75513855c16db70d2c355018",
+      "sourceInventoryEntries": 107
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/r5-write-validation-495f23ec9.json",
+      "bytes": 35860,
+      "sha256": "df563b04bef802f0d7ce5ad4871fc48fd0e69827136485cd27871d88b0b9cb72",
+      "sourceCommit": "495f23ec9561dbdb5b945616e359297ce3368bc3"
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/native-lifetime-validation-a45708750.json",
+      "bytes": 529,
+      "sha256": "0e11590ae8ad65f136235f8dc941b2b126dbb5aff731071824473397236c5358",
+      "sourceCommit": "a45708750f0b2790df0390c1f845b8826d7c5a92"
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/search-identity-b01e5d425b-proof.zip",
+      "bytes": 57985,
+      "sha256": "dd8c2d3fdabf35ad0ef6a8c157edcbcbaa64072db8aceec4b350c6b635fb8779"
+    }
+  ],
+  "caveat": "Allocated file blocks are measured, but APFS shared extents and concurrent disk activity mean this is not a guaranteed free-space increase. Root must make the final fresh process/open-handle recheck and is the sole deletion owner.",
+  "retainedOriginalSourceVerification": {
+  "sourceCommit": "495f23ec9561dbdb5b945616e359297ce3368bc3",
+  "matchedSourceFiles": 107,
+  "totalSourceFiles": 107,
+  "missing": [],
+  "mismatch": [],
+  "protectedProducts": [
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/apple/Products",
+      "exists": true
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build/out/Products",
+      "exists": true
+    },
+    {
+      "path": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-lifetime-build/arm64-apple-macosx/debug/OtzariaActionCorePackageTests.xctest",
+      "exists": true
+    }
+  ],
+  "preservedReceiptStatus": "PASS_COMPONENT_GATES_ONLY",
+  "coreSuite": {
+    "passed": 255,
+    "failed": 0,
+    "log": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-combined-test.log",
+    "logSHA256": "84c7cd0064a4fbfe038ff2e6d4580226c49a4a53c02c50626b8cb3a60535173b"
+  }
+}
+}
