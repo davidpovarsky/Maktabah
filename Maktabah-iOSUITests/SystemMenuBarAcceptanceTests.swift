@@ -110,7 +110,9 @@ final class SystemMenuBarAcceptanceTests: R27NativeUIBase {
     }
 
     @MainActor
-    private func originalTOCTitles() throws -> [String] {
+    private func originalTOC() throws -> XCUIElement {
+        let existing = app.descendants(matching: .any)["toc-content-list"]
+        if existing.exists && existing.isHittable { return existing }
         let page = app.buttons["reader-sidebar-page-1"]
         if page.exists && page.isHittable { page.tap() }
         else {
@@ -119,24 +121,159 @@ final class SystemMenuBarAcceptanceTests: R27NativeUIBase {
         }
         let list = app.descendants(matching: .any)["toc-content-list"]
         try require(list.waitForExistence(timeout: 30), "The original TOC screen must load")
-        var labels: [String] = []
-        try wait("The actual original TOC must expose real row titles", timeout: 30) {
-            labels = list.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "toc-row-"))
-                .allElementsBoundByIndex.filter { $0.isHittable && !$0.label.isEmpty }.map(\.label)
-            return !labels.isEmpty
-        }
-        return labels
+        return list
+    }
+
+    private struct OriginalTOCRow {
+        let identifier: String
+        let title: String
+        let hasChildren: Bool
     }
 
     @MainActor
-    private func matchCurrentTOC(_ labels: [String]) throws {
+    private func originalTOCRows() throws -> [OriginalTOCRow] {
+        let list = try originalTOC()
+        func readRows() -> [OriginalTOCRow] {
+            list.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "toc-row-"))
+                .allElementsBoundByIndex.filter { $0.isHittable && !$0.label.isEmpty }.map {
+                    OriginalTOCRow(identifier: $0.identifier, title: $0.label,
+                        hasChildren: list.buttons["toc-expand-" + String($0.identifier.dropFirst("toc-row-".count))].exists)
+                }
+        }
+        try wait("The actual original TOC must expose real row controls", timeout: 30) { !readRows().isEmpty }
+        var parents: [OriginalTOCRow] = []
+        for _ in 0..<64 {
+            let rows = readRows()
+            for row in rows where row.hasChildren && !parents.contains(where: { $0.identifier == row.identifier }) {
+                parents.append(row)
+            }
+            let leaves = rows.filter { !$0.hasChildren }
+            if leaves.count >= 2 { return parents + leaves }
+            // A cold original TOC may expose only collapsed parent controls.
+            // Expand those actual controls, never synthesize a child identity.
+            let expand = rows.filter(\.hasChildren).compactMap { row -> XCUIElement? in
+                let control = list.buttons["toc-expand-" + String(row.identifier.dropFirst("toc-row-".count))]
+                return control.isHittable && control.label.hasPrefix("Expand ") ? control : nil
+            }.first
+            guard let expand else { break }
+            let before = rows.map(\.identifier)
+            expand.tap()
+            try wait("Expanding the original TOC parent must reveal its actual child controls") {
+                readRows().map(\.identifier) != before
+            }
+        }
+        throw Failure.unavailable("The original fixture must expose two real leaf rows through its own TOC controls")
+    }
+
+    @MainActor
+    private func visibleMenuItems() -> [XCUIElement] {
+        for application in [app!, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
+            let rows = application.menuItems.allElementsBoundByIndex.filter {
+                $0.exists && $0.isHittable && !$0.frame.isEmpty
+            }
+            if !rows.isEmpty { return rows }
+        }
+        return []
+    }
+
+    @MainActor
+    private func closeNativeMenus() throws {
+        for _ in 0..<16 {
+            if visibleMenuItems().isEmpty { return }
+            app.typeKey(.escape, modifierFlags: [])
+        }
+        try require(visibleMenuItems().isEmpty, "Dismiss the actual native menus before operating the original TOC")
+    }
+
+    /// Discover only actual displayed range groups and original parent titles.
+    /// A shared heading is a candidate, never the acceptance result: the later
+    /// genuine action must change the reader to the independently observed locator.
+    @MainActor
+    private func nativeTOCTarget(_ rows: [OriginalTOCRow]) throws -> (row: OriginalTOCRow, path: [String]) {
+        var paths: [[String]] = [[]], cursor = 0
+        while cursor < paths.count && cursor < 64 {
+            let path = paths[cursor]; cursor += 1
+            try openMenu("Reader")
+            try item("Table of Contents").click()
+            for title in path { try item(title).click() }
+            func rangeTitles() -> [String] {
+                visibleMenuItems().map(\.label).filter {
+                    $0.range(of: #"^Items [0-9,]+–[0-9,]+$"#, options: .regularExpression) != nil
+                }
+            }
+            try wait("The actual lazy TOC must expose original headings or a real range submenu") {
+                rows.contains { !self.elements($0.title, bar: false).isEmpty } || !rangeTitles().isEmpty
+            }
+            if let row = rows.first(where: { candidate in
+                !candidate.hasChildren && rows.filter { $0.title == candidate.title }.count == 1
+                    && elements(candidate.title, bar: false).count == 1
+                    && elements(candidate.title, bar: false).first?.isEnabled == true
+            }) {
+                captureSystemMenus("original-toc-action-discovered")
+                try closeNativeMenus()
+                return (row, path)
+            }
+            let parents = rows.filter { $0.hasChildren && elements($0.title, bar: false).count == 1 }.map(\.title)
+            for title in rangeTitles() + parents where !path.contains(title) {
+                let next = path + [title]
+                if !paths.contains(next) { paths.append(next) }
+            }
+            try closeNativeMenus()
+        }
+        throw Failure.unavailable("No unambiguous original section action was exposed by the actual system TOC")
+    }
+
+    @MainActor
+    private func selectOriginalTOCRow(_ row: OriginalTOCRow, work: String) throws -> String {
+        _ = try originalTOC()
+        let controls = app.buttons.matching(identifier: row.identifier)
+        try require(controls.count == 1 && controls.element(boundBy: 0).isHittable,
+                    "Use the exact observed original TOC control, without guessing an identity or range")
+        controls.element(boundBy: 0).tap()
+        try wait("The original TOC row must become selected in the exact source-qualified reader", timeout: 60) {
+            let locator = self.app.staticTexts["reader-current-locator"]
+            let parts = locator.label.split(separator: "|", maxSplits: 2).map(String.init)
+            return (self.app.buttons[row.identifier].value as? String) == "selected"
+                && locator.exists && parts.count == 3 && parts[0] == "otzaria" && parts[1] == work
+                && !parts[2].isEmpty
+        }
+        assertReaderHasText()
+        return app.staticTexts["reader-current-locator"].label
+    }
+
+    @MainActor
+    private func assertCurrentTOCSelection(work: String, stage: String) throws {
+        let target = try nativeTOCTarget(originalTOCRows())
+        let expected = try selectOriginalTOCRow(target.row, work: work)
+        var reset: String?
+        for row in try originalTOCRows().filter({ !$0.hasChildren && $0.identifier != target.row.identifier }).prefix(8) {
+            let locator = try selectOriginalTOCRow(row, work: work)
+            if locator != expected { reset = locator; break }
+        }
+        let before = try XCTUnwrap(reset, "A different actual original TOC location is required; a no-op cannot pass")
+        XCTAssertNotEqual(before, expected)
         try openMenu("Reader")
         try item("Table of Contents").click()
-        try wait("The lazy system TOC must expose the current original reader's real titles") {
-            labels.contains { self.elements($0, bar: false).count == 1 }
+        for title in target.path { try item(title).click() }
+        let action = try item(target.row.title)
+        XCTAssertEqual(app.staticTexts["reader-current-locator"].label, before,
+                       "Opening native TOC submenus must preserve the original current location")
+        captureSystemMenus(stage + "-before-exact-toc-action")
+        action.click()
+        try wait("The actual system TOC action must reach the exact locator observed through the original row", timeout: 60) {
+            self.app.staticTexts["reader-current-locator"].label == expected
         }
-        captureSystemMenus("active-reader-toc")
-        app.typeKey(.escape, modifierFlags: [])
+        assertReaderHasText()
+        let data = try JSONSerialization.data(withJSONObject: [
+            "work": work, "originalRow": target.row.identifier, "title": target.row.title,
+            "actualMenuPath": target.path + [target.row.title],
+            "before": before, "expected": expected,
+            "actual": app.staticTexts["reader-current-locator"].label,
+            "oracle": "original TOC Button selection and original reader-current-locator"
+        ], options: [.prettyPrinted, .sortedKeys])
+        let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+        attachment.name = "system-menu-exact-toc-" + stage; attachment.lifetime = .keepAlways; add(attachment)
+        captureSystemMenus(stage + "-exact-toc-selected")
     }
 
     @MainActor
@@ -168,21 +305,19 @@ final class SystemMenuBarAcceptanceTests: R27NativeUIBase {
         let first = firstIsMatch ? match : excluded, second = firstIsMatch ? excluded : match
         let firstKey = try expectedWork(firstIsMatch ? "HQ_SIDEBAR_MATCH_BOOK_KEY" : "HQ_SIDEBAR_EXCLUDED_BOOK_KEY")
         let secondKey = try expectedWork(firstIsMatch ? "HQ_SIDEBAR_EXCLUDED_BOOK_KEY" : "HQ_SIDEBAR_MATCH_BOOK_KEY")
+        XCTAssertNotEqual(firstKey, secondKey, "The independent original fixture must identify two distinct books")
         try openBook(path: first)
         try assertWork(firstKey, title: try XCTUnwrap(first.last))
-        let firstLabels = try originalTOCTitles()
-        try matchCurrentTOC(firstLabels)
+        try assertCurrentTOCSelection(work: firstKey, stage: "first-reader")
         try openBook(path: second)
         try assertWork(secondKey, title: try XCTUnwrap(second.last))
-        let secondLabels = try originalTOCTitles()
-        try require(Set(firstLabels) != Set(secondLabels), "Use two real books with distinguishable original TOCs")
-        try matchCurrentTOC(secondLabels)
+        try assertCurrentTOCSelection(work: secondKey, stage: "second-reader")
         let firstTab = app.descendants(matching: .any)["reader-document-tabs"].buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@", "reader-document-tab-", try XCTUnwrap(first.last)))
         try require(firstTab.count == 1, "The genuine first reader tab must remain identifiable")
         firstTab.element(boundBy: 0).click()
         try assertWork(firstKey, title: try XCTUnwrap(first.last))
-        try matchCurrentTOC(firstLabels)
+        try assertCurrentTOCSelection(work: firstKey, stage: "returned-first-reader")
     }
 
     @MainActor
