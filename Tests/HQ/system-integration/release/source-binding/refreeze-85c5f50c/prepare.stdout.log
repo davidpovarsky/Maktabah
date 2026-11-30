@@ -1,0 +1,62 @@
+{
+  "schema": "otzaria.r1.original-source-binding-preparation/1",
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_trees": {
+    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d"
+  },
+  "registered_native_test_tree": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+  "approved_component_sha": "de9269774dca13c8219a067975e18e28ebf6adde",
+  "review_origin_sha": "80801154ea33a89ee02bc05166f4a70ac3f0ae29",
+  "new_product_paths": [
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift"
+  ],
+  "reviewed_native_test_paths": [
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift"
+  ],
+  "build_configuration_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "original_cli_host_adapter": {
+    "Podfile": {
+      "mode": "100644",
+      "kind": "blob",
+      "object": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+      "bytes": 4043,
+      "sha256": "3612f74206bb7a8b93848da03254e4e3b15e316b76a2d391d208cb8fa9a99194"
+    },
+    "Scripts/Native/react-native-host-config.cjs": {
+      "mode": "100644",
+      "kind": "blob",
+      "object": "195c82eeee368152eeb26c9202e3b89a3b220e12",
+      "bytes": 2473,
+      "sha256": "9161e44709776f7af21a739fdb4cc635675efe10870d6b03a39138e8411cf9ba"
+    }
+  },
+  "complete_product_delta_count": 372,
+  "previous_binding_sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd",
+  "manifest_sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152",
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12610,
+      "sha256": "6b646eae85cd709a40436899058784e90b3e8d514c515e2a24e4b0ecec435215",
+      "execution_input_count": 45
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17056,
+      "sha256": "7e536cf701f9ac4fcadd32be1802db1c0e02ba9dab219393631a538b156ccb82",
+      "execution_input_count": 67
+    }
+  },
+  "preserved_contracts": [
+    "all previous accepted components and reviewed merges",
+    "original official corpus assets and counts",
+    "all original selected cases and workloads",
+    "engine/resource/SDK artifact inputs",
+    "all original validators"
+  ],
+  "native_ui_executed": 0,
+  "performance_acceptance": false,
+  "testflight_uploaded": false
+}
