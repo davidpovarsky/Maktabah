@@ -11,7 +11,7 @@ struct FindMaktabahBooksIntent: AppIntent {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Library", table: "SystemIntegration"), default: .otzaria) var library: MaktabahLibrarySource
     @Parameter(title: LocalizedStringResource("Book Name", table: "SystemIntegration")) var query: String
-    static var parameterSummary: some ParameterSummary { Summary("Find \(\.$query) in \(\.$library)") }
+    static var parameterSummary: some ParameterSummary { Summary("Find \(\.$query) in \(\.$library)", table: "SystemIntegration") }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundBookEntity]> {
         let works = try await MaktabahBackgroundLibraryService.shared.books(matching: query, backend: library.backend)
@@ -28,7 +28,7 @@ struct ListMaktabahBooksIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Maximum Results", table: "SystemIntegration"), default: 25) var limit: Int
     @Parameter(title: LocalizedStringResource("Skip Books", table: "SystemIntegration"), default: 0) var offset: Int
     static var parameterSummary: some ParameterSummary {
-        Summary("Get books from \(\.$library)") { \.$limit; \.$offset }
+        Summary("Get books from \(\.$library)", table: "SystemIntegration") { \.$limit; \.$offset }
     }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundBookEntity]> {
@@ -44,7 +44,7 @@ struct ResolveMaktabahReferenceIntent: AppIntent {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Library", table: "SystemIntegration"), default: .otzaria) var library: MaktabahLibrarySource
     @Parameter(title: LocalizedStringResource("Reference", table: "SystemIntegration")) var reference: String
-    static var parameterSummary: some ParameterSummary { Summary("Find \(\.$reference) in \(\.$library)") }
+    static var parameterSummary: some ParameterSummary { Summary("Find \(\.$reference) in \(\.$library)", table: "SystemIntegration") }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> {
         let values = try await MaktabahBackgroundLibraryService.shared.resolveReference(reference, backend: library.backend)
@@ -59,7 +59,7 @@ struct GetMaktabahPassageTextIntent: AppIntent {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Passage", table: "SystemIntegration")) var passage: MaktabahBackgroundLocationEntity
     @Parameter(title: LocalizedStringResource("Maximum Segments", table: "SystemIntegration"), default: 32) var maximumSegments: Int
-    static var parameterSummary: some ParameterSummary { Summary("Get text of \(\.$passage)") { \.$maximumSegments } }
+    static var parameterSummary: some ParameterSummary { Summary("Get text of \(\.$passage)", table: "SystemIntegration") { \.$maximumSegments } }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         let section = try await MaktabahBackgroundLibraryService.shared.sourceText(at: passage.reference, maximumSegments: maximumSegments)
@@ -78,7 +78,7 @@ struct GetMaktabahContentsIntent: AppIntent {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Book", table: "SystemIntegration")) var book: MaktabahBackgroundBookEntity
     @Parameter(title: LocalizedStringResource("Maximum Results", table: "SystemIntegration"), default: 100) var limit: Int
-    static var parameterSummary: some ParameterSummary { Summary("Get contents of \(\.$book)") { \.$limit } }
+    static var parameterSummary: some ParameterSummary { Summary("Get contents of \(\.$book)", table: "SystemIntegration") { \.$limit } }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
         let page = try await MaktabahBackgroundLibraryService.shared.tableOfContents(for: book.reference, limit: limit)
@@ -100,7 +100,7 @@ struct SearchMaktabahLibraryIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("Word Distance", table: "SystemIntegration"), default: 0) var wordDistance: Int
     @Parameter(title: LocalizedStringResource("Book", table: "SystemIntegration")) var book: MaktabahBackgroundBookEntity?
     static var parameterSummary: some ParameterSummary {
-        Summary("Search \(\.$library) for \(\.$text)") { \.$mode; \.$book; \.$limit; \.$wordDistance }
+        Summary("Search \(\.$library) for \(\.$text)", table: "SystemIntegration") { \.$mode; \.$book; \.$limit; \.$wordDistance }
     }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
@@ -121,7 +121,7 @@ struct GetMaktabahRelatedSourcesIntent: AppIntent {
     static let allowedExecutionTargets: IntentExecutionTargets = .appIntentsExtension
     @Parameter(title: LocalizedStringResource("Passage", table: "SystemIntegration")) var passage: MaktabahBackgroundLocationEntity
     @Parameter(title: LocalizedStringResource("Maximum Results", table: "SystemIntegration"), default: 25) var limit: Int
-    static var parameterSummary: some ParameterSummary { Summary("Get sources related to \(\.$passage)") { \.$limit } }
+    static var parameterSummary: some ParameterSummary { Summary("Get sources related to \(\.$passage)", table: "SystemIntegration") { \.$limit } }
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<[MaktabahBackgroundLocationEntity]> & ProvidesDialog {
         let page = try await MaktabahBackgroundLibraryService.shared.related(to: passage.reference, limit: limit)
