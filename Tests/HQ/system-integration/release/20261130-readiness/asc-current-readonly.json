@@ -1,0 +1,89 @@
+{
+  "observed_unix": 1796001155.180494,
+  "app_id": "6809559414",
+  "bundle_id": "com.davidpovarsky.chavrusatext",
+  "auth_method": "Existing Apple altool JWT from configured signing key",
+  "read_only": true,
+  "builds": [
+    {
+      "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+      "build": "11201",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-09T18:40:04-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "3ad95949-abf0-46d4-afa5-62609dd80dea",
+      "build": "11001",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-09T15:34:25-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "3e2f77e7-b9e5-452b-b268-84a0908b1e2a",
+      "build": "10901",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-09T12:33:24-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe",
+      "build": "10701",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-09T07:09:49-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "97bff7e2-0fe6-457a-9db0-bf32794e88c2",
+      "build": "10601",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-09T00:29:49-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "bb00cef6-216b-4ae2-a660-d4cc1e45728e",
+      "build": "10401",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-08T13:11:45-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855",
+      "build": "10301",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-08T11:17:06-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "c9e541c9-6883-4828-96be-b78060c6287c",
+      "build": "10101",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-07T23:56:13-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "bbb94d8b-a1f7-4e4c-95f0-3ce990280284",
+      "build": "10001",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-04T02:17:48-08:00",
+      "processingState": "VALID",
+      "expired": false
+    },
+    {
+      "id": "2c512159-772f-4644-b4c4-9cb09e7ccdce",
+      "build": "9801",
+      "version": "1.0.0",
+      "uploadedDate": "2026-11-03T18:06:16-08:00",
+      "processingState": "VALID",
+      "expired": false
+    }
+  ]
+}

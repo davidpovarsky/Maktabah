@@ -780,7 +780,7 @@ jobs:
             local prefix="$2"
             test -d "$app"
             test -f "$app/embedded.mobileprovision"
-            security cms -D -i "$app/embedded.mobileprovision" > "$BUILD_DIR/logs/${prefix}-profile.plist"
+            security cms -D -k "$SIGNING_KEYCHAIN" -i "$app/embedded.mobileprovision" > "$BUILD_DIR/logs/${prefix}-profile.plist"
             codesign --verify --deep --strict --verbose=2 "$app"
             codesign --display --entitlements - --xml "$app" > "$BUILD_DIR/logs/${prefix}-app-entitlements.plist"
             python3 Scripts/CI/verify-ios-signing-entitlements.py \
@@ -842,7 +842,7 @@ jobs:
             --output "$generated_profile" \
             --metadata-output "$profile_metadata"
 
-          security cms -D -i "$generated_profile" > "$RUNNER_TEMP/generated-profile.plist"
+          security cms -D -k "$SIGNING_KEYCHAIN" -i "$generated_profile" > "$RUNNER_TEMP/generated-profile.plist"
           profile_uuid=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$RUNNER_TEMP/generated-profile.plist")
           profile_name=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$RUNNER_TEMP/generated-profile.plist")
           [[ "$profile_uuid" =~ ^[A-Fa-f0-9-]{36}$ ]] || { echo "::error::Invalid provisioning profile UUID"; exit 1; }
@@ -1016,7 +1016,7 @@ jobs:
           set -Eeuo pipefail
           app="$BUILD_DIR/Maktabah-iOS.xcarchive/Products/Applications/$PRODUCT_NAME.app"
           test -d "$app"
-          security cms -D -i "$app/embedded.mobileprovision" > "$BUILD_DIR/logs/archive-profile.plist"
+          security cms -D -k "$SIGNING_KEYCHAIN" -i "$app/embedded.mobileprovision" > "$BUILD_DIR/logs/archive-profile.plist"
           codesign --verify --deep --strict --verbose=2 "$app"
           codesign --display --entitlements - --xml "$app" > "$BUILD_DIR/logs/archive-app-entitlements.plist"
           python3 Scripts/CI/verify-ios-signing-entitlements.py \
@@ -1145,7 +1145,7 @@ jobs:
 
           echo "Validating entitlements..."
           codesign --display --entitlements - --xml "$app" > "$BUILD_DIR/logs/app-entitlements.plist"
-          security cms -D -i "$app/embedded.mobileprovision" > "$BUILD_DIR/logs/exported-profile.plist"
+          security cms -D -k "$SIGNING_KEYCHAIN" -i "$app/embedded.mobileprovision" > "$BUILD_DIR/logs/exported-profile.plist"
           cat "$BUILD_DIR/logs/app-entitlements.plist"
           python3 Scripts/CI/verify-ios-signing-entitlements.py \
             --profile-plist "$BUILD_DIR/logs/exported-profile.plist" \

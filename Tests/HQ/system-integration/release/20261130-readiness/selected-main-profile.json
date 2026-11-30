@@ -1,0 +1,14 @@
+{
+  "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+  "name": "ChavrusaText App Store Associated Domains 20261126",
+  "required_entitlements": {
+    "aps-environment": "production",
+    "com.apple.developer.associated-domains": "*",
+    "com.apple.developer.icloud-services": "*",
+    "com.apple.developer.ubiquity-container-identifiers": [
+      "iCloud.com.davidpovarsky.chavrusatext"
+    ],
+    "com.apple.developer.ubiquity-kvstore-identifier": "NA6HPWARQ2.*"
+  },
+  "contains_shared_distribution_identity": true
+}

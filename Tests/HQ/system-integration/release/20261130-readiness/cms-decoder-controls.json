@@ -1,0 +1,22 @@
+{
+  "observed_at": 1796001487.225205,
+  "scope": "Original Apple CMS decoder on existing main profile; no private key reads/exports",
+  "profile": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/4E665D33-3317-4924-85D5-7E786F6BBD07.mobileprovision",
+  "controls": [
+    {
+      "kind": "unchanged_default",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 82,
+      "error": "security: cert import failed: Write permissions error.\nsecurity: problem decoding\n"
+    },
+    {
+      "kind": "explicit_existing_signing_keychain",
+      "exit_code": 0,
+      "stdout_bytes": 10704,
+      "stderr_bytes": 0,
+      "profile_uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "read_only": true,
+  "observed_at": 1796001345.777942,
+  "bundle_ids": [
+    {
+      "identifier": "com.davidpovarsky.chavrusatext",
+      "count": 1,
+      "query_error": null,
+      "id": "7F445975JM",
+      "name": "ChavrusaText",
+      "platform": "UNIVERSAL",
+      "capability_query_error": null,
+      "capabilities": [
+        {
+          "id": "7F445975JM_ICLOUD_EXTENDED_SHARE_ACCESS",
+          "type": "ICLOUD_EXTENDED_SHARE_ACCESS",
+          "settings": null
+        },
+        {
+          "id": "7F445975JM_IN_APP_PURCHASE",
+          "type": "IN_APP_PURCHASE",
+          "settings": null
+        },
+        {
+          "id": "7F445975JM_PUSH_NOTIFICATIONS",
+          "type": "PUSH_NOTIFICATIONS",
+          "settings": null
+        },
+        {
+          "id": "7F445975JM_ASSOCIATED_DOMAINS",
+          "type": "ASSOCIATED_DOMAINS",
+          "settings": null
+        },
+        {
+          "id": "7F445975JM_ICLOUD",
+          "type": "ICLOUD",
+          "settings": [
+            {
+              "key": "ICLOUD_VERSION",
+              "options": [
+                {
+                  "key": "XCODE_6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7F445975JM_APP_GROUPS",
+          "type": "APP_GROUPS",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "identifier": "com.davidpovarsky.chavrusatext.SystemIntents",
+      "count": 0,
+      "query_error": null
+    },
+    {
+      "identifier": "com.davidpovarsky.chavrusatext.Share",
+      "count": 0,
+      "query_error": null
+    },
+    {
+      "identifier": "com.davidpovarsky.chavrusatext.Action",
+      "count": 0,
+      "query_error": null
+    },
+    {
+      "identifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "count": 0,
+      "query_error": null
+    }
+  ]
+}

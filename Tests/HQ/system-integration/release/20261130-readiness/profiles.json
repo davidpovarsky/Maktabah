@@ -1,0 +1,94 @@
+{
+  "read_only": true,
+  "observed_at": 1796001151.0701492,
+  "decoder": "openssl cms; CMS integrity checked, certificate chain trust not assessed in metadata inventory",
+  "scanned_files": 97,
+  "decode_failures": 0,
+  "profiles": [
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/1179f3fe-efaa-4bbc-ae0a-9139b14ced25.mobileprovision",
+      "sha256": "4df4e44a5bca6cb92b64fe262694ff263954190aa66f2052f89be770761d82f6",
+      "name": "ChavrusaText_App_Store",
+      "uuid": "1179f3fe-efaa-4bbc-ae0a-9139b14ced25",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expires": "2027-09-07 07:25:00",
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "icloud_containers": null,
+      "get_task_allow": false,
+      "has_provisioned_devices": false,
+      "all_devices": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/B8A435AD-BFF8-4A9D-B43F-E96A0905D690.mobileprovision",
+      "sha256": "14276755b10f8ee2e27cfcb9ad47bd525e68c752dcdcf93de5e567706c9471f6",
+      "name": "iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3",
+      "uuid": "b8a435ad-bff8-4a9d-b43f-e96a0905d690",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expires": "2027-09-07 07:25:00",
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "icloud_containers": [
+        "iCloud.com.davidpovarsky.chavrusatext"
+      ],
+      "get_task_allow": false,
+      "has_provisioned_devices": false,
+      "all_devices": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/4E665D33-3317-4924-85D5-7E786F6BBD07.mobileprovision",
+      "sha256": "ae8b531d912908973ba8212adf8e0dfad4c5c88c320fe4c9ae59804ffe2b2b7b",
+      "name": "ChavrusaText App Store Associated Domains 20261126",
+      "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expires": "2027-09-07 07:25:00",
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "icloud_containers": [
+        "iCloud.com.davidpovarsky.chavrusatext"
+      ],
+      "get_task_allow": false,
+      "has_provisioned_devices": false,
+      "all_devices": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/10798dc8-7501-4d09-b3d6-fe8876c6f08d.mobileprovision",
+      "sha256": "70d804f3d1d7ed613d8d3076d304f7920e31546c3972dcdc97206aa9fa05a874",
+      "name": "MiniApps owner readback otzaria 45303145908",
+      "uuid": "10798dc8-7501-4d09-b3d6-fe8876c6f08d",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expires": "2027-09-07 07:25:00",
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "icloud_containers": [
+        "iCloud.com.davidpovarsky.chavrusatext"
+      ],
+      "get_task_allow": false,
+      "has_provisioned_devices": false,
+      "all_devices": false
+    }
+  ],
+  "archive_signing_qualification": false
+}
