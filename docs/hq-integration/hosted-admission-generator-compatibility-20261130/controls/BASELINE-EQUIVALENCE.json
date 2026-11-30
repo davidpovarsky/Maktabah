@@ -1,0 +1,22 @@
+{
+  "actual_changed_source": "b1471399a5529a213a7cabb0aedd24aec7f5c7ed",
+  "actual_published_baseline": "8247f4daf97d94a637693102ecf181d7f9da9e77",
+  "hash_assertions_weakened": false,
+  "historical_commit_local_absent": true,
+  "historical_remote_result": "upload-pack: not our ref",
+  "production_source_changed": false,
+  "retained_historical_control_base": "c28c7fd6e3bd06ee8576649d3f035b0b8937f70c",
+  "schema": "otzaria.historical-control-source-pointer/1",
+  "unchanged_expected_source_pins": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+      "bytes": 24462,
+      "git_blob": "ef7f99f6ee905fb7cefac18b3c67969fc0fa3058",
+      "sha256": "6610305c9591ef8fd6aa082026ef5a37196c590f54340bbec610085dd415986b"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 26455,
+      "git_blob": "525399b14e08f689a266ba1de846c3849d4d3b22",
+      "sha256": "34403e169ff0dcff9b08cf28a85ad0013e99ce8d89e617f64aed4d20a8ea309c"
+    }
+  }
+}

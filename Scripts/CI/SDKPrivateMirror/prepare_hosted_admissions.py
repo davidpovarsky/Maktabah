@@ -188,7 +188,7 @@ def private_role_paths(variant, roles):
 
 
 def proposal_config(variant, handoff, closure, value, observation_raw, values,
-                    small, small_identities, binding, hosted, shared, composition):
+                    small, small_identities, binding, hosted, shared, composition, current):
     scope = hosted['VARIANTS'][variant]
     observation = json.loads(observation_raw)
     roles = value['roles']
@@ -198,7 +198,7 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
     source = values['hanlin_source']
     require(owner.get('hanlin_package_files') == source['files']
             and owner.get('hanlin_source_revision') == source['revision'] == composition['SDK_REVISION']
-            and owner.get('shared_host_products') == shared['CURRENT_PRODUCTS'],
+            and owner.get('shared_host_products') == current['IMPLEMENTATION_MODULES'],
             'Complete original SDK source owner or shared products differ')
     subset = composition['shared_projection'](owner['hanlin_package_files'])
     review = composition['source_review']['review']
@@ -233,6 +233,7 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
                 'Retained Release production facts and actual small metadata disagree')
     config['shared_runtime']['host_source_equivalence'] = copy.deepcopy(composition['source_review']['pin'])
     config.update({
+        current['FIELD']: copy.deepcopy(current['SELECTOR']),
         'hosted_input_schema': hosted['INPUT_SCHEMA'], 'producer_kind': 'github-actions',
         'artifact_kind': 'private-release-asset', 'repository': hosted['REPOSITORY'],
         'repository_id': observation['repository']['id'], 'source_sha': handoff['source_sha'],
@@ -259,6 +260,7 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
                 'mirror': closure['assets'][str(pin['id'])]['mirror'], 'path': paths[role]}
                 for role, pin in roles.items()}},
     })
+    current['selected'](config, owner)
     return config
 
 
@@ -292,6 +294,7 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
         hosted = module(root, 'Scripts/CI/original_editor_hosted_admission.py')
         sdk = module(root, 'Scripts/CI/hq-original-editor-distribution.py')
         shared = module(root, 'Scripts/CI/original_editor_shared_runtime.py')
+        current = module(root, 'Scripts/CI/original_editor_current_hosted_ownership.py')
         composition = module(root, 'Scripts/CI/original_editor_hanlin_source_composition.py')
         composition['source_review'] = composition['read_source_review'](root,
             {'path': composition['INPUTS'], 'sha256': composition['INPUT_SHA256']}, composition['SDK_REVISION'])
@@ -324,7 +327,7 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
             observation = json.loads(observation_raw)
             small, small_ids = exact_small_metadata(mirror_directory, closure, variant, values)
             config = proposal_config(variant, handoff, closure, value, observation_raw, values,
-                                     small, small_ids, binding, hosted, shared, composition)
+                                     small, small_ids, binding, hosted, shared, composition, current)
             hosted['validate_producer_metadata'](config, values['packet'], observation)
             hosted['validate_mirror_metadata'](config, live_release, live_assets)
             if variant == 'debug-simulator':

@@ -1,0 +1,66 @@
+{
+  "files": {
+    "ACTUAL-OBSERVATION-COPY.json": {
+      "bytes": 534,
+      "sha256": "33a7aa21079ef006d11f43ee6bb53001e6d0348822956128992eab119680d10e"
+    },
+    "ACTUAL_FAILED_SDK_ANALYSIS.json": {
+      "bytes": 57470,
+      "sha256": "8e69dba0d0dcfb769161a1f4c2aeb8aa9e970ab9b25cb529cc32b2e643db5c48"
+    },
+    "ATTEMPT1-PROCESS.json": {
+      "bytes": 992,
+      "sha256": "c6ce76cb3feee713f074b788dc54e931f6dbfda54ddf87528cf54861e6569629"
+    },
+    "ATTEMPT1-PROCESS.log": {
+      "bytes": 1450,
+      "sha256": "e69afeac89c288b8adf8dcc03e49ab921f6314cd25cfdd359d07b563b80fa8ca"
+    },
+    "ATTEMPT2-PROCESS.json": {
+      "bytes": 994,
+      "sha256": "1b1d7ac0dff5e496e12c27e4aa8ada8e9a5a14a688be0c471083683b1056101c"
+    },
+    "ATTEMPT2-PROCESS.log": {
+      "bytes": 10032,
+      "sha256": "c5f26f6dcb43625bbc2f493fc0875e4fc4c84490c81b43f0acda5572cf544fde"
+    },
+    "ATTEMPT3-PROCESS.json": {
+      "bytes": 993,
+      "sha256": "396a781f59e24bf51c4df8b3951f97253b8ba87ba0d72ea1a73c162f68322d07"
+    },
+    "ATTEMPT3-PROCESS.log": {
+      "bytes": 9322,
+      "sha256": "06d7040e2a950d42e75dd1100ab7fc84ccda775a3f148615447b365dbc244206"
+    },
+    "BASELINE-EQUIVALENCE.json": {
+      "bytes": 975,
+      "sha256": "82d1dfd367b6685767be8f4105a6e7d261385de58e3b6bcb02dc5c76fa7e965b"
+    },
+    "HISTORICAL-COMMIT-FETCH.json": {
+      "bytes": 553,
+      "sha256": "23f87f0d7d11f1ec86a1cc0d5e212190e098fab0648538fa780efe0b1cddd296"
+    },
+    "MATERIALIZATION.json": {
+      "bytes": 4701,
+      "sha256": "f875056262974bd89c15c48703c1bfc8c739508199266406e3fd27380a356d70"
+    },
+    "attempt2/CONTROL_LOG.txt": {
+      "bytes": 6649,
+      "sha256": "e1de36c71f3317d2c7ce03378175fd52fd7e7e42bb012aad65c70ea3f7048466"
+    },
+    "attempt2/RESULT.json": {
+      "bytes": 2968,
+      "sha256": "18a0fce7e4eff6380b74d9673aa3a3dec0039a59a47bb65c8e70735946e41720"
+    },
+    "attempt3/CONTROL_LOG.txt": {
+      "bytes": 5947,
+      "sha256": "1e06b22facd55304ff38405254f7415a650ab096c67cbdf4dee36220beade245"
+    },
+    "attempt3/RESULT.json": {
+      "bytes": 2968,
+      "sha256": "e3fdaae97ee5277178199036963c0bdf8280c4f9c8e80d77383a39cfe7f7f802"
+    }
+  },
+  "zip_bytes": 30233,
+  "zip_sha256": "e00652286f64e3b69b8875282592a8a8bfef5b515aba878b86df5e63e89cdde3"
+}

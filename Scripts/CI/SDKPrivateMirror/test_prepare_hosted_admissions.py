@@ -20,6 +20,7 @@ spec.loader.exec_module(GEN)
 HOSTED = runpy.run_path(str(HERE.parent / 'original_editor_hosted_admission.py'))
 COMPOSITION = runpy.run_path(str(HERE.parent / 'original_editor_hanlin_source_composition.py'))
 SHARED = runpy.run_path(str(HERE.parent / 'original_editor_shared_runtime.py'))
+CURRENT = runpy.run_path(str(HERE.parent / 'original_editor_current_hosted_ownership.py'))
 
 
 class MetadataFixture:
@@ -33,7 +34,9 @@ class MetadataFixture:
         self.roles['public_host_contract']['digest'] = 'sha256:' + HOSTED['PUBLIC_CONTRACT']
         self.value = {'roles': self.roles, 'job_id': {'debug-simulator': 201,
             'release-device': 202, 'release-simulator': 203}[variant]}
-        self.handoff = {'source_sha': 'a' * 40, 'source_tree': 'b' * 40, 'run_id': 204}
+        self.handoff = {'source_sha': CURRENT['REVIEW']['sdk_source_sha'],
+                        'source_tree': CURRENT['REVIEW']['sdk_source_tree'], 'run_id': 204}
+        self.current = {**CURRENT, 'SELECTOR': copy.deepcopy(CURRENT['SELECTOR'])}
         self.closure = {'mirror_release_id': 205, 'mirror_tag_name': 'synthetic-private-metadata-only',
             'mirror_target_commitish': 'c' * 40,
             'assets': {str(pin['id']): {'mirror': {**pin, 'id': pin['id'] + 1000,
@@ -46,7 +49,7 @@ class MetadataFixture:
         owner_files['AI_HLY/SyntheticPrivateInput.dat'] = 'e' * 64
         self.owner = {'hanlin_package_files': owner_files,
             'hanlin_source_revision': COMPOSITION['SDK_REVISION'],
-            'shared_host_products': list(SHARED['CURRENT_PRODUCTS']), 'shared_swift_ai_sdk_revision': 'f' * 40}
+            'shared_host_products': list(CURRENT['IMPLEMENTATION_MODULES']), 'shared_swift_ai_sdk_revision': 'f' * 40}
         self.values = {'hanlin_source': {'files': copy.deepcopy(owner_files),
                                        'revision': COMPOSITION['SDK_REVISION']},
             'qualification': {'shared_runtime_ownership': self.owner,
@@ -57,7 +60,7 @@ class MetadataFixture:
         self.small = {member: {'module_maps': ['Clang/Maps/synthetic.modulemap'],
                               'header_search_paths': ['Clang/Packages/synthetic']}}
         self.small_ids = {member: {'bytes': 123, 'sha256': '8' * 64}}
-        self.shared = {'CURRENT_PRODUCTS': list(SHARED['CURRENT_PRODUCTS']), 'PODS': {'SyntheticPod': ('synthetic', '1.0')}}
+        self.shared = {'PODS': {'SyntheticPod': ('synthetic', '1.0')}}
         self.composition = dict(COMPOSITION)
         subset = COMPOSITION['shared_projection'](owner_files)
         self.composition['source_review'] = {
@@ -66,7 +69,8 @@ class MetadataFixture:
                        'shared_sha256_map_digest': COMPOSITION['map_identity'](subset)['canonical_sha256']}}
         if variant != 'debug-simulator':
             self.values['production_input'] = {
-                'schema': HOSTED['PRODUCTION_SCHEMA'], 'source_sha': 'a' * 40, 'control_sha': 'a' * 40,
+                'schema': HOSTED['PRODUCTION_SCHEMA'], 'source_sha': self.handoff['source_sha'],
+                'control_sha': self.handoff['source_sha'],
                 'native_source_tree': '9' * 40, 'run_id': '204', 'run_attempt': 1,
                 'status': 'SYNTHETIC_PROTOCOL_CONTROL_NO_QUALIFICATION',
                 'toolchain': {'xcode': 'Xcode 27.0\nBuild version 27A266a',
@@ -77,7 +81,7 @@ class MetadataFixture:
                                                  'bytes': 33, 'sha256': '6' * 64}},
                 'original_preserved_sentinel': {'unmodified': ['exact', 'original', 'facts']},
                 'shared_runtime': {'kind': 'original-shared-implementations/1',
-                    'host_products': list(SHARED['CURRENT_PRODUCTS']), 'host_pod_versions': {'SyntheticPod': '1.0'},
+                    'host_products': list(CURRENT['IMPLEMENTATION_MODULES']), 'host_pod_versions': {'SyntheticPod': '1.0'},
                     'hanlin_revision': COMPOSITION['SDK_REVISION'], 'swift_ai_revision': 'f' * 40,
                     'clang_manifest_sha256': '8' * 64, 'clang_roots': self.small[member]},
             }
@@ -87,7 +91,7 @@ class MetadataFixture:
     def proposal(self):
         return GEN.proposal_config(self.variant, self.handoff, self.closure, self.value,
             self.observation, self.values, self.small, self.small_ids, self.binding,
-            HOSTED, self.shared, self.composition)
+            HOSTED, self.shared, self.composition, self.current)
 
 
 class PreparationControls(unittest.TestCase):
@@ -98,6 +102,29 @@ class PreparationControls(unittest.TestCase):
                 config = fixture.proposal()
                 self.assertEqual(HOSTED['validate_configuration'](config), HOSTED['VARIANTS'][variant])
                 self.assertEqual(config['producer_observation']['sha256'], GEN.digest(fixture.observation))
+                self.assertEqual(config[CURRENT['FIELD']], CURRENT['SELECTOR'])
+                self.assertTrue(CURRENT['selected'](config, fixture.owner))
+
+    def test_foreign_sdk_source_or_tree_cannot_receive_current_selector(self):
+        for variant in GEN.FILENAMES:
+            for key in ('source_sha', 'source_tree'):
+                with self.subTest(variant=variant, key=key):
+                    fixture = MetadataFixture(variant)
+                    fixture.handoff[key] = '0' * 40
+                    before = copy.deepcopy(fixture.values)
+                    with self.assertRaisesRegex(RuntimeError, 'exact SDK source'):
+                        fixture.proposal()
+                    self.assertEqual(fixture.values, before)
+
+    def test_foreign_source_review_selector_cannot_be_emitted(self):
+        for variant in GEN.FILENAMES:
+            with self.subTest(variant=variant):
+                fixture = MetadataFixture(variant)
+                fixture.current['SELECTOR']['source_review_sha256'] = '0' * 64
+                before = copy.deepcopy(fixture.values)
+                with self.assertRaisesRegex(RuntimeError, 'ownership selector'):
+                    fixture.proposal()
+                self.assertEqual(fixture.values, before)
 
     def test_debug_xcode_comes_from_actual_preflight_shape(self):
         fixture = MetadataFixture('debug-simulator')
@@ -177,7 +204,7 @@ class PreparationControls(unittest.TestCase):
         manifest.write_bytes(GEN.encoded({'synthetic_source_gate_only': True}))
         notice = root / GEN.NOTICE
         notice.parent.mkdir(parents=True)
-        notice.write_text('Original source is at ' + GEN.NOTICE_PREFIX + sdk_source + '.\n')
+        notice.write_bytes(('Original source is at ' + GEN.NOTICE_PREFIX + sdk_source + '.\n').encode())
         subprocess.run(['git', 'init', '-q', str(root)], check=True)
         subprocess.run(['git', '-C', str(root), 'add', 'Scripts', 'Source'], check=True)
         subprocess.run(['git', '-C', str(root), '-c', 'user.name=Metadata controls',
