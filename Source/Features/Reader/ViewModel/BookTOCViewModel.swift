@@ -103,14 +103,14 @@ class BookTOCViewModel {
                     }
                     try Task.checkCancellation()
                     guard self.loadGeneration == generation else { return }
-                    func convert(_ item: LibraryTOCNode, level: Int) -> TOCNode {
-                        let id = LegacyIdentityRegistry.shared.id(for: item.locator)
+                    func convert(_ item: LibraryTOCNode, level: Int) throws -> TOCNode {
+                        let id = try LegacyIdentityRegistry.shared.id(for: item.locator)
                         let node = TOCNode(backendTitle: item.title, level: level, sub: 0, id: id)
                         node.backendLocator = item.locator
-                        node.children = item.children.map { convert($0, level: level + 1) }
+                        node.children = try item.children.map { try convert($0, level: level + 1) }
                         return node
                     }
-                    let tree = nodes.map { convert($0, level: 1) }
+                    let tree = try nodes.map { try convert($0, level: 1) }
                     self.tocNodes = tree
                     self.loadingStatus = .loaded
                     let allNodes = Self.flattenNodes(tree)
@@ -195,15 +195,21 @@ class BookTOCViewModel {
     func selectStructure(id: String) {
         guard selectedStructureID != id,
               let structure = navigationStructures.first(where: { $0.id == id }) else { return }
-        selectedStructureID = id
-        func convert(_ item: LibraryTOCNode, level: Int) -> TOCNode {
-            let id = LegacyIdentityRegistry.shared.id(for: item.locator)
+        func convert(_ item: LibraryTOCNode, level: Int) throws -> TOCNode {
+            let id = try LegacyIdentityRegistry.shared.id(for: item.locator)
             let node = TOCNode(backendTitle: item.title, level: level, sub: 0, id: id)
             node.backendLocator = item.locator
-            node.children = item.children.map { convert($0, level: level + 1) }
+            node.children = try item.children.map { try convert($0, level: level + 1) }
             return node
         }
-        let tree = structure.nodes.map { convert($0, level: 1) }
+        let tree: [TOCNode]
+        do { tree = try structure.nodes.map { try convert($0, level: 1) } }
+        catch {
+            loadFailure = .backend; loadingStatus = .failed(.backend)
+            Logger.reader.error("Failed to select TOC: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        selectedStructureID = id
         tocNodes = tree
         let allNodes = Self.flattenNodes(tree)
         tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }

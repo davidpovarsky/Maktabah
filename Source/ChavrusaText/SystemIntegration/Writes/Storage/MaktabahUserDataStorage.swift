@@ -1,0 +1,273 @@
+import Foundation
+
+/// Coordinates location only. AnnotationRepository, ResultsHandler and
+/// HistoryDatabaseManager keep their original schemas and transactions.
+final class MaktabahUserDataStorage: @unchecked Sendable {
+    struct Location: Codable, Equatable, Sendable {
+        var version = 1
+        var revision: UUID
+        var phase: Phase
+        var folderPath: String
+        var bookmark: Data?
+        var migration: Migration?
+        enum Phase: String, Codable, Sendable { case preparing, ready }
+    }
+
+    struct Migration: Codable, Equatable, Sendable {
+        let sourcePath: String
+        let stagingPath: String
+        let filenames: [String]
+        var direct = false
+    }
+
+    static let databaseNames = ["Annotations.sqlite", "SearchResults.sqlite", "History.sqlite"]
+    static let databaseFiles = databaseNames.flatMap { name in [name, name + "-wal", name + "-shm"] }
+
+    let root: URL
+    private let lock = NSRecursiveLock()
+    private var maintenanceLease: MaktabahUserDataFileLease?
+    private var maintenanceFolders = Set<String>()
+    var locationURL: URL { root.appendingPathComponent("location-v1.json") }
+    var leaseURL: URL { root.appendingPathComponent("connections.lock") }
+    var defaultFolder: URL { root.appendingPathComponent("Databases", isDirectory: true) }
+
+    init(root: URL) { self.root = root.standardizedFileURL }
+
+    /// A nil location means this installation has not started migration. A
+    /// preparing receipt is an error: callers must not reopen a partial legacy
+    /// directory or invent an empty extension-private database.
+    func publishedLocation() throws -> Location? {
+        lock.lock(); defer { lock.unlock() }
+        let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: false)
+        defer { withExtendedLifetime(lease) {} }
+        guard let location = try readLocation() else { return nil }
+        guard location.phase == .ready else { throw MaktabahUserDataStorageError.notPrepared }
+        return location
+    }
+
+    func publishedFolder() throws -> URL? {
+        guard let location = try publishedLocation() else { return nil }
+        return try resolve(location)
+    }
+
+    /// Original setup may resolve the folder while this same thread holds the
+    /// maintenance lease. Other threads wait until publication is complete.
+    func folderForOriginalOwner() throws -> URL? {
+        lock.lock(); defer { lock.unlock() }
+        if maintenanceLease != nil, let location = try readLocation() { return try resolve(location) }
+        return try publishedFolder()
+    }
+
+    /// Use before opening SQLite, and retain the result on the real connection.
+    /// The app can lease its legacy location before the first migration. An
+    /// extension always requires a ready receipt and the exact published path.
+    func connectionLease(for databaseURL: URL, extensionProcess: Bool) throws -> MaktabahUserDataFileLease {
+        lock.lock(); defer { lock.unlock() }
+        let folder = databaseURL.deletingLastPathComponent().standardizedFileURL
+        guard Self.databaseNames.contains(databaseURL.lastPathComponent) else {
+            throw MaktabahUserDataStorageError.wrongLocation
+        }
+        if let lease = maintenanceLease {
+            guard maintenanceFolders.contains(folder.path) else { throw MaktabahUserDataStorageError.wrongLocation }
+            return lease
+        }
+        let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: false)
+        if let location = try readLocation() {
+            guard location.phase == .ready else { throw MaktabahUserDataStorageError.notPrepared }
+            let canonical = try resolve(location)
+            guard canonical.standardizedFileURL == folder else { throw MaktabahUserDataStorageError.wrongLocation }
+            lease.retainSecurityScope(canonical)
+        } else if extensionProcess {
+            throw MaktabahUserDataStorageError.notPrepared
+        }
+        return lease
+    }
+
+    /// The caller closes all original stores first. An old captured connection
+    /// or another process causes a recoverable busy error before any move.
+    func withMaintenance<Value>(folders: [URL], _ operation: () throws -> Value) throws -> Value {
+        lock.lock(); defer { lock.unlock() }
+        guard maintenanceLease == nil else { throw MaktabahUserDataStorageError.busy }
+        let lease = try MaktabahUserDataFileLease(url: leaseURL, exclusive: true)
+        maintenanceLease = lease
+        maintenanceFolders = Set(folders.map { $0.standardizedFileURL.path })
+        defer {
+            // Connections opened during schema preparation retain this exact
+            // descriptor; releasing the maintenance call cannot unlock them.
+            try? lease.downgradeToReader()
+            maintenanceLease = nil; maintenanceFolders.removeAll()
+        }
+        return try operation()
+    }
+
+    /// First launch migrates only the three original SQLite file families.
+    /// AppSupport also contains unrelated data, so its directory is not moved.
+    /// A durable plan precedes the first rename; interrupted plans are resumed.
+    func prepare(legacyFolder: URL, customFolder: URL? = nil,
+                 openOriginalStores: (URL) throws -> Void) throws -> URL {
+        try withMaintenance(folders: [legacyFolder, customFolder ?? defaultFolder]) {
+            var location = try readLocation()
+            if let existing = location, existing.phase == .ready {
+                let folder = try resolve(existing)
+                maintenanceFolders.insert(folder.standardizedFileURL.path)
+                maintenanceLease?.retainSecurityScope(folder)
+                try openOriginalStores(folder)
+                return folder
+            }
+            if location == nil {
+                let folder = (customFolder ?? defaultFolder).standardizedFileURL
+                var bookmark: Data?
+                var migration: Migration?
+                if customFolder != nil {
+                    bookmark = try Self.bookmark(for: folder)
+                    maintenanceLease?.retainSecurityScope(folder)
+                } else {
+                    guard try !FileManager.default.fileExists(atPath: folder.path) ||
+                            FileManager.default.contentsOfDirectory(atPath: folder.path).isEmpty else {
+                        throw MaktabahUserDataStorageError.conflict
+                    }
+                    let files = Self.databaseFiles.filter {
+                        FileManager.default.fileExists(atPath: legacyFolder.appendingPathComponent($0).path)
+                    }
+                    let staging = root.appendingPathComponent("Migration-\(UUID().uuidString)", isDirectory: true)
+                    migration = .init(sourcePath: legacyFolder.standardizedFileURL.path,
+                        stagingPath: staging.path, filenames: files)
+                }
+                location = .init(revision: UUID(), phase: .preparing, folderPath: folder.path,
+                    bookmark: bookmark, migration: migration)
+                try MaktabahUserDataAtomicFile.write(location!, to: locationURL)
+            }
+            guard var prepared = location, prepared.phase == .preparing else {
+                throw MaktabahUserDataStorageError.invalidState
+            }
+            let folder = try resolve(prepared)
+            maintenanceFolders.insert(folder.standardizedFileURL.path)
+            maintenanceLease?.retainSecurityScope(folder)
+            if let migration = prepared.migration { try resume(migration, destination: folder) }
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try openOriginalStores(folder)
+            prepared.phase = .ready; prepared.migration = nil
+            try MaktabahUserDataAtomicFile.write(prepared, to: locationURL)
+            return folder
+        }
+    }
+
+    /// Existing settings use their original conflict choices and move logic,
+    /// inside this lease. Mark preparing before moving and publish only after
+    /// the original stores successfully reconnect at the new location.
+    func changeFolder(from source: URL, to destination: URL,
+                      validate: () throws -> Void = {},
+                      moveAndOpenOriginalStores: () throws -> Void) throws {
+        try withMaintenance(folders: [source, destination]) {
+            try validate()
+            let canonical = destination.standardizedFileURL
+            let bookmark = canonical == defaultFolder ? nil : try Self.bookmark(for: canonical)
+            let files = Self.databaseFiles.filter {
+                FileManager.default.fileExists(atPath: source.appendingPathComponent($0).path)
+            }
+            let migration = Migration(sourcePath: source.standardizedFileURL.path,
+                stagingPath: canonical.path, filenames: files, direct: true)
+            let preparing = Location(revision: UUID(), phase: .preparing, folderPath: canonical.path,
+                                     bookmark: bookmark, migration: migration)
+            try MaktabahUserDataAtomicFile.write(preparing, to: locationURL)
+            maintenanceLease?.retainSecurityScope(canonical)
+            try moveAndOpenOriginalStores()
+            var ready = preparing; ready.phase = .ready; ready.migration = nil
+            try MaktabahUserDataAtomicFile.write(ready, to: locationURL)
+        }
+    }
+
+    func requireCurrent(_ expected: Location) throws {
+        lock.lock(); defer { lock.unlock() }
+        guard let current = try readLocation(), current.phase == .ready,
+              current.revision == expected.revision, current.folderPath == expected.folderPath else {
+            throw MaktabahUserDataStorageError.wrongLocation
+        }
+    }
+
+    private func readLocation() throws -> Location? {
+        guard FileManager.default.fileExists(atPath: locationURL.path) else { return nil }
+        let location = try JSONDecoder().decode(Location.self, from: Data(contentsOf: locationURL))
+        guard location.version == 1, !location.folderPath.isEmpty,
+              location.folderPath.hasPrefix("/") else { throw MaktabahUserDataStorageError.invalidState }
+        return location
+    }
+
+    private func resolve(_ location: Location) throws -> URL {
+        guard let bookmark = location.bookmark else { return URL(fileURLWithPath: location.folderPath, isDirectory: true) }
+        var stale = false
+        #if os(macOS)
+        let options: URL.BookmarkResolutionOptions = [.withSecurityScope]
+        #else
+        let options: URL.BookmarkResolutionOptions = []
+        #endif
+        let url = try URL(resolvingBookmarkData: bookmark, options: options, relativeTo: nil, bookmarkDataIsStale: &stale)
+        // A stale bookmark can resolve to a renamed location. Do not silently
+        // authorize a different folder during a prepared mutation.
+        guard !stale, url.standardizedFileURL.path == location.folderPath else {
+            throw MaktabahUserDataStorageError.wrongLocation
+        }
+        return url
+    }
+
+    private static func bookmark(for folder: URL) throws -> Data {
+        #if os(macOS)
+        let options: URL.BookmarkCreationOptions = [.withSecurityScope]
+        #else
+        let options: URL.BookmarkCreationOptions = []
+        #endif
+        return try folder.bookmarkData(options: options, includingResourceValuesForKeys: nil, relativeTo: nil)
+    }
+
+    private func resume(_ migration: Migration, destination: URL) throws {
+        let manager = FileManager.default
+        let source = URL(fileURLWithPath: migration.sourcePath, isDirectory: true)
+        let staging = URL(fileURLWithPath: migration.stagingPath, isDirectory: true)
+        guard Set(migration.filenames).isSubset(of: Set(Self.databaseFiles)) else {
+            throw MaktabahUserDataStorageError.invalidState
+        }
+        if migration.direct {
+            guard staging.standardizedFileURL == destination.standardizedFileURL,
+                  source.standardizedFileURL != destination.standardizedFileURL else {
+                throw MaktabahUserDataStorageError.invalidState
+            }
+            try manager.createDirectory(at: destination, withIntermediateDirectories: true)
+            for name in migration.filenames {
+                let from = source.appendingPathComponent(name), to = destination.appendingPathComponent(name)
+                let sourceExists = manager.fileExists(atPath: from.path), moved = manager.fileExists(atPath: to.path)
+                guard sourceExists != moved else { throw MaktabahUserDataStorageError.conflict }
+                if sourceExists { try MaktabahUserDataAtomicFile.rename(from, to: to) }
+            }
+            return
+        }
+        guard staging.deletingLastPathComponent().standardizedFileURL == root,
+              staging.lastPathComponent.hasPrefix("Migration-") else {
+            throw MaktabahUserDataStorageError.invalidState
+        }
+        let stageExists = manager.fileExists(atPath: staging.path)
+        let destinationExists = manager.fileExists(atPath: destination.path)
+        if !stageExists, destinationExists,
+           !(try manager.contentsOfDirectory(atPath: destination.path)).isEmpty {
+            // A crash after the final directory rename, before schema/receipt.
+            guard migration.filenames.allSatisfy({ name in
+                !manager.fileExists(atPath: source.appendingPathComponent(name).path)
+                    && manager.fileExists(atPath: destination.appendingPathComponent(name).path)
+            }) else { throw MaktabahUserDataStorageError.conflict }
+            return
+        }
+        if destinationExists {
+            guard try manager.contentsOfDirectory(atPath: destination.path).isEmpty else {
+                throw MaktabahUserDataStorageError.conflict
+            }
+            try manager.removeItem(at: destination)
+        }
+        try manager.createDirectory(at: staging, withIntermediateDirectories: true)
+        for filename in migration.filenames {
+            let from = source.appendingPathComponent(filename), to = staging.appendingPathComponent(filename)
+            let sourceExists = manager.fileExists(atPath: from.path), moved = manager.fileExists(atPath: to.path)
+            guard sourceExists != moved else { throw MaktabahUserDataStorageError.conflict }
+            if sourceExists { try MaktabahUserDataAtomicFile.rename(from, to: to) }
+        }
+        try MaktabahUserDataAtomicFile.rename(staging, to: destination)
+    }
+}

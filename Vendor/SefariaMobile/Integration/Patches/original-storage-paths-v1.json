@@ -1,0 +1,54 @@
+{
+  "schema": "maktabah.sefaria-original-storage-paths/1",
+  "upstream_gitlink": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+  "scope": "ORIGINAL_LIBRARY_PATH_CONFIGURATION_ONLY",
+  "patch_sha256": "c08762f5186441d3cd4d772bedc6ccb5971891085bfbe8fd58d2ef6caae6542c",
+  "files": [
+    {
+      "path": "DownloadControl.js",
+      "replacements": [
+        {
+          "before": "import * as FileSystem from 'expo-file-system/legacy';",
+          "after": "import * as FileSystem from 'expo-file-system/legacy';\nimport { libraryDirectory } from '../Integration/JS/ChavrusaStoragePaths';"
+        },
+        {
+          "before": "const [FILE_DIRECTORY, TMP_DIRECTORY] = [`${FileSystem.documentDirectory}library`, `${FileSystem.cacheDirectory}tmp`];",
+          "after": "const [FILE_DIRECTORY, TMP_DIRECTORY] = [libraryDirectory, `${FileSystem.cacheDirectory}tmp`];"
+        }
+      ],
+      "input_sha256": "a8bd00739d1e1c39b6aaf510ab39adec1cf82c1b8af7c2579c9896bc8f5d4941",
+      "output_sha256": "9db1d00d376538daab422208ed25b3f29da7291e252c901fdada3e9c9ce5e5de"
+    },
+    {
+      "path": "offline.js",
+      "replacements": [
+        {
+          "before": "import * as FileSystem from 'expo-file-system/legacy';",
+          "after": "import * as FileSystem from 'expo-file-system/legacy';\nimport { libraryDirectory, expansionDirectory } from '../Integration/JS/ChavrusaStoragePaths';"
+        },
+        {
+          "before": "const libPath = `${FileSystem.documentDirectory}/library/${filename}`;",
+          "after": "const libPath = `${libraryDirectory}/${filename}`;"
+        },
+        {
+          "before": "return unzip(zipSourcePath, FileSystem.documentDirectory);",
+          "after": "return unzip(zipSourcePath, expansionDirectory);"
+        },
+        {
+          "before": "return (FileSystem.documentDirectory + \"/\" + fileName + \".json\");",
+          "after": "return (expansionDirectory + \"/\" + fileName + \".json\");"
+        },
+        {
+          "before": "return FileSystem.documentDirectory + \"/\" + fileName + \"_index.json\";",
+          "after": "return expansionDirectory + \"/\" + fileName + \"_index.json\";"
+        },
+        {
+          "before": "return (FileSystem.documentDirectory + \"/library/\" + fileName + \".zip\");",
+          "after": "return (libraryDirectory + \"/\" + fileName + \".zip\");"
+        }
+      ],
+      "input_sha256": "b34f8fd88c62d1e1458401fb59118443f062a4d1aaadff9e62bf45d69027471f",
+      "output_sha256": "636e9275778288691cab7d9cca3f36db0ab50aabad309cea63394ad01441f5a6"
+    }
+  ]
+}

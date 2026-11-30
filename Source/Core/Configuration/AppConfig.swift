@@ -444,6 +444,9 @@ enum AppConfig {
     }
 
     static func folder(for key: String) -> URL? {
+        if key == annotationsAndResultsFolder {
+            return MaktabahUserDataEnvironment.folderForOriginalOwner(legacy: { resolvedPath(for: key) ?? appSupportDir })
+        }
         if let custom = resolvedPath(for: key) {
             return custom
         }
@@ -596,16 +599,26 @@ enum AppConfig {
         return true
     }
 
+    #if !MAKTABAH_EXTENSION
     static func setupAnnotationsAndResults() {
         let activeFolder = AppConfig.folder(for: AppConfig.annotationsAndResultsFolder)
 
         // Migrasi dari iCloud Drive ke folder aktif jika aktif
         if useICloud, let iCloud = iCloudFolderURL, let dest = activeFolder,
-           iCloud.standardized != dest.standardized
+           iCloud.standardized != dest.standardized,
+           MaktabahUserDataStorage.databaseNames.contains(where: {
+               fm.fileExists(atPath: iCloud.appendingPathComponent($0).path)
+                   && !fm.fileExists(atPath: dest.appendingPathComponent($0).path)
+           })
         {
-            AnnotationStore.shared.disconnect()
-            ResultsHandler.shared.disconnect()
-            migrateFiles(from: iCloud, to: dest)
+            do {
+                try MaktabahUserDataBootstrap.changeFolder(from: iCloud, to: dest) {
+                    try migrateFiles(from: iCloud, to: dest)
+                }
+            } catch {
+                ReusableFunc.showAlert(title: String(localized: "errorFolderAnnotations"), message: error.localizedDescription)
+                return
+            }
         }
 
         do {
@@ -631,18 +644,21 @@ enum AppConfig {
         }
     }
 
-    private static func migrateFiles(from sourceURL: URL, to destURL: URL) {
+    private static func migrateFiles(from sourceURL: URL, to destURL: URL) throws {
         let files = ["Annotations.sqlite", "SearchResults.sqlite", "History.sqlite"]
         let exts = ["", "-wal", "-shm"]
 
         for file in files {
+            // A WAL/SHM belongs to its exact database; never graft an old WAL
+            // onto a different database that already exists at the destination.
+            guard !fm.fileExists(atPath: destURL.appendingPathComponent(file).path) else { continue }
             for ext in exts {
                 let fullFile = file + ext
                 let source = sourceURL.appendingPathComponent(fullFile)
                 let destination = destURL.appendingPathComponent(fullFile)
 
                 if fm.fileExists(atPath: source.path), !fm.fileExists(atPath: destination.path) {
-                    try? fm.moveItem(at: source, to: destination)
+                    try fm.moveItem(at: source, to: destination)
                 }
             }
         }
@@ -666,28 +682,28 @@ enum AppConfig {
         completion: @escaping @Sendable (Error?) -> Void
     ) {
         let oldFolder = AppConfig.folder(for: annotationsAndResultsFolder)
-        useICloud = use
-
-        if use {
-            // 1. Move files from CURRENT folder (could be custom or old iCloud Drive) to appSupportDir
-            if let source = oldFolder, let dest = appSupportDir, source.standardized != dest.standardized {
-                migrateFiles(from: source, to: dest)
+        do {
+            if use, let source = oldFolder, let destination = MaktabahUserDataBootstrap.defaultFolder,
+               source.standardizedFileURL != destination.standardizedFileURL {
+                try MaktabahUserDataBootstrap.changeFolder(from: source, to: destination) {
+                    try migrateFiles(from: source, to: destination)
+                    UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
+                }
             }
-
-            // 2. Reset bookmark to default local storage to avoid iCloud Drive conflicts
-            UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
-
-            // 3. Re-initialize databases at the default location
-            setupAnnotationsAndResults()
-
-            CloudKitSyncManager.shared.setupAndInitialSync()
-        } else {
-            // Reset flag agar saat re-enable, uploadAllLocalData jalan kembali
-            // sehingga data yang dibuat saat CloudKit off tidak terlewat
-            UserDefaults.standard.removeObject(forKey: "CloudKitSyncManager_InitialUploadDone")
+            useICloud = use
+            if use {
+                UserDefaults.standard.removeObject(forKey: annotationsAndResultsFolder)
+                setupAnnotationsAndResults()
+                CloudKitSyncManager.shared.setupAndInitialSync()
+            } else {
+                UserDefaults.standard.removeObject(forKey: "CloudKitSyncManager_InitialUploadDone")
+            }
+            Task { @MainActor in completion(nil) }
+        } catch {
+            Task { @MainActor in completion(error) }
         }
-        Task { @MainActor in completion(nil) }
     }
+    #endif
 }
 
 extension Notification.Name {

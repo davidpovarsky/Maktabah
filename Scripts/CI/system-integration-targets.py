@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Register explicit, reviewed native system targets without relaxing runtime or signing gates."""
+import argparse, importlib.util, json, re, subprocess
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+def q(value):
+    return json.dumps(str(value), ensure_ascii=False)
+
+def put(p, section, identifier, name, lines):
+    value = "\t\t" + identifier + " /* " + name + " */ = {\n"
+    value += "\n".join("\t\t\t" + line for line in lines) + "\n\t\t};"
+    pattern = r"(?ms)^\t\t" + re.escape(identifier) + r"(?: /\* [^\n]* \*/)? = \{(?:[^\n]*\};|.*?^\t\t\};)"
+    match = re.search(pattern, p.text)
+    if match:
+        p.text = p.text[:match.start()] + value + p.text[match.end():]
+    else:
+        p.object(section, identifier, value)
+
+def array(key, values):
+    return [key + " = ("] + ["\t" + value + "," for value in values] + [");"]
+
+def member(p, root, name, relative, role):
+    target_id, target = p.target(name)
+    phase = re.search(r"([A-F0-9]{24}) /\* " + role + r" \*/", target).group(1)
+    path = Path(relative)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError("Unsafe path: " + relative)
+    if not (root / path).exists():
+        check = subprocess.run(["git", "-C", str(root), "cat-file", "-e", "HEAD:" + relative],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if check.returncode:
+            raise ValueError("Missing original member: " + relative)
+    types = {".swift":"sourcecode.swift", ".m":"sourcecode.c.objc", ".mm":"sourcecode.cpp.objcpp",
+             ".xcstrings":"text.json.xcstrings", ".json":"text.json", ".ttf":"file", ".otf":"file",
+             ".js":"sourcecode.javascript", ".xcassets":"folder.assetcatalog",
+             ".plist":"text.plist.xml", ".xcprivacy":"text.xml"}
+    if path.suffix.lower() not in types:
+        raise ValueError("Unsupported member: " + relative)
+    ref = p.identifier("file:" + path.as_posix())
+    build = p.identifier("build:" + target_id + ":" + path.as_posix())
+    put(p,"PBXFileReference",ref,path.name,["isa = PBXFileReference;",
+        "lastKnownFileType = " + types[path.suffix.lower()] + ";",
+        "path = " + q(path.as_posix()) + ";","sourceTree = SOURCE_ROOT;"])
+    put(p,"PBXBuildFile",build,path.name + " in " + role,
+        ["isa = PBXBuildFile;","fileRef = " + ref + " /* " + path.name + " */;"])
+    p.append(p.identifier("group"),"children",ref + " /* " + path.name + " */,")
+    p.append(phase,"files",build + " /* " + path.name + " in " + role + " */,")
+
+def package(p,name,product_name,package_id):
+    target_id,target = p.target(name)
+    phase = re.search(r"([A-F0-9]{24}) /\* Frameworks \*/",target).group(1)
+    product = p.identifier("package-product:" + target_id + ":" + product_name)
+    build = p.identifier("package-build:" + target_id + ":" + product_name)
+    put(p,"XCSwiftPackageProductDependency",product,product_name,
+        ["isa = XCSwiftPackageProductDependency;","package = " + package_id + ";",
+         "productName = " + q(product_name) + ";"])
+    put(p,"PBXBuildFile",build,product_name + " in Frameworks",
+        ["isa = PBXBuildFile;","productRef = " + product + " /* " + product_name + " */;"])
+    p.append(target_id,"packageProductDependencies",product + " /* " + product_name + " */,")
+    p.append(phase,"files",build + " /* " + product_name + " in Frameworks */,")
+
+def create(p,root,d,app_id,project_id,products):
+    name,kind = d["name"],d["kind"]
+    if kind not in ("app-extension","extensionkit-extension"):
+        raise ValueError("Unsupported extension kind")
+    ident,product,configs = [p.identifier(k + ":" + name) for k in ("target","product","config-list")]
+    phases = {role:p.identifier("phase:" + name + ":" + role) for role in ("Sources","Frameworks","Resources")}
+    for role,phase in phases.items():
+        put(p,"PBX" + role + "BuildPhase",phase,role,
+            ["isa = PBX" + role + "BuildPhase;","buildActionMask = 2147483647;"] +
+            array("files",[]) + ["runOnlyForDeploymentPostprocessing = 0;"])
+    copy = p.identifier("phase:" + name + ":original-sefaria-resources")
+    put(p,"PBXShellScriptBuildPhase",copy,"Copy Original Sefaria Resources",
+        ["isa = PBXShellScriptBuildPhase;","buildActionMask = 2147483647;"] +
+        array("files",[]) + array("inputPaths",[]) + array("outputPaths",[]) +
+        ['name = "Copy Original Sefaria Resources";',"runOnlyForDeploymentPostprocessing = 0;",
+         "shellPath = /bin/bash;","shellScript = " + q('bash "$' + '{SRCROOT}/Scripts/copy-sefaria-bundle-resources.sh"\n') + ";"])
+    put(p,"PBXFileReference",product,name + ".appex",
+        ["isa = PBXFileReference;","explicitFileType = wrapper." + kind + ";","includeInIndex = 0;",
+         "path = " + q(name + ".appex") + ";","sourceTree = BUILT_PRODUCTS_DIR;"])
+    config_ids = []
+    for config in ("Debug","Release"):
+        cfg = p.identifier("config:" + name + ":" + config)
+        config_ids.append(cfg + " /* " + config + " */")
+        settings = {
+          "APPLICATION_EXTENSION_API_ONLY":"YES","CLANG_CXX_LANGUAGE_STANDARD":"gnu++20",
+          "CLANG_CXX_LIBRARY":"libc++","CLANG_ENABLE_OBJC_ARC":"YES",
+          "CODE_SIGN_ENTITLEMENTS":d["entitlements"],
+          "CODE_SIGN_STYLE":"$(CHAVRUSATEXT_CODE_SIGN_STYLE)" if config=="Release" else "Automatic",
+          "CODE_SIGN_IDENTITY":"$(CHAVRUSATEXT_CODE_SIGN_IDENTITY)" if config=="Release" else "Apple Development",
+          "CHAVRUSATEXT_CODE_SIGN_STYLE":"Automatic","CHAVRUSATEXT_CODE_SIGN_IDENTITY":"Apple Development",
+          "DEVELOPMENT_TEAM":"NA6HPWARQ2","DEAD_CODE_STRIPPING":"YES","ENABLE_USER_SCRIPT_SANDBOXING":"NO",
+          "GENERATE_INFOPLIST_FILE":"YES","INFOPLIST_FILE":d["info"],"IPHONEOS_DEPLOYMENT_TARGET":"27.0",
+          "LD_RUNPATH_SEARCH_PATHS":"$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks",
+          "MARKETING_VERSION":"1.0.0","OTZARIA_DEFAULT_DATA_PROFILE":"production",
+          "OTHER_CFLAGS":"$(inherited) -DRCT_NEW_ARCH_ENABLED=1 -DMAKTABAH_EXTENSION=1",
+          "OTHER_LDFLAGS":"$(inherited) -ObjC -lc++ -lsqlite3 -lz",
+          "PRODUCT_BUNDLE_IDENTIFIER":d["bundleIdentifier"],"PRODUCT_NAME":"$(TARGET_NAME)",
+          "PROVISIONING_PROFILE_SPECIFIER":"$(MAKTABAH_" + d["profileKey"] + "_PROFILE_SPECIFIER)",
+          "SDKROOT":"iphoneos","SKIP_INSTALL":"YES","SUPPORTED_PLATFORMS":"iphoneos iphonesimulator",
+          "SUPPORTS_MACCATALYST":"NO","SWIFT_ACTIVE_COMPILATION_CONDITIONS":"$(inherited) MAKTABAH_EXTENSION",
+          "SWIFT_EMIT_LOC_STRINGS":"YES","SWIFT_OBJC_INTEROP_MODE":"objcxx",
+          "SWIFT_VERSION":"6.0","TARGETED_DEVICE_FAMILY":"1,2"}
+        put(p,"XCBuildConfiguration",cfg,config,["isa = XCBuildConfiguration;","buildSettings = {"] +
+            ["\t" + key + " = " + q(value) + ";" for key,value in sorted(settings.items())] +
+            ["};","name = " + config + ";"])
+    put(p,"XCConfigurationList",configs,"Build configuration list for " + name,
+        ["isa = XCConfigurationList;"] + array("buildConfigurations",config_ids) +
+        ["defaultConfigurationIsVisible = 0;","defaultConfigurationName = Release;"])
+    put(p,"PBXNativeTarget",ident,name,
+        ["isa = PBXNativeTarget;","buildConfigurationList = " + configs + ";"] +
+        array("buildPhases",[phase + " /* " + role + " */" for role,phase in phases.items()] +
+              [copy + " /* Copy Original Sefaria Resources */"]) +
+        array("buildRules",[]) + array("dependencies",[]) + ["name = " + q(name) + ";"] +
+        array("packageProductDependencies",[]) + ["productName = " + q(name) + ";",
+        "productReference = " + product + ";","productType = " + q("com.apple.product-type." + kind) + ";"])
+    p.append(project_id,"targets",ident + " /* " + name + " */,")
+    p.append(products,"children",product + " /* " + name + ".appex */,")
+    proxy,dependency = [p.identifier(k + ":" + name) for k in ("proxy","dependency")]
+    put(p,"PBXContainerItemProxy",proxy,"PBXContainerItemProxy",
+        ["isa = PBXContainerItemProxy;","containerPortal = " + project_id + ";","proxyType = 1;",
+         "remoteGlobalIDString = " + ident + ";","remoteInfo = " + q(name) + ";"])
+    put(p,"PBXTargetDependency",dependency,name,
+        ["isa = PBXTargetDependency;","target = " + ident + ";","targetProxy = " + proxy + ";"])
+    p.append(app_id,"dependencies",dependency + " /* " + name + " */,")
+    embed_name = "Embed ExtensionKit Extensions" if kind=="extensionkit-extension" else "Embed System App Extensions"
+    embed = p.identifier("embed:" + kind)
+    if not re.search(r"(?m)^\t\t" + embed + r"\b",p.text):
+        put(p,"PBXCopyFilesBuildPhase",embed,embed_name,
+            ["isa = PBXCopyFilesBuildPhase;","buildActionMask = 2147483647;",
+             'dstPath = "$(EXTENSIONS_FOLDER_PATH)";' if kind=="extensionkit-extension" else 'dstPath = "";',
+             "dstSubfolderSpec = " + ("16" if kind=="extensionkit-extension" else "13") + ";"] +
+            array("files",[]) + ["name = " + q(embed_name) + ";","runOnlyForDeploymentPostprocessing = 0;"])
+    build = p.identifier("embed-build:" + name)
+    put(p,"PBXBuildFile",build,name + ".appex in " + embed_name,
+        ["isa = PBXBuildFile;","fileRef = " + product + ";",
+         "settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };"])
+    p.append(embed,"files",build + " /* " + name + ".appex */,")
+    p.append(app_id,"buildPhases",embed + " /* " + embed_name + " */,")
+    return ident
+
+
+def targets_compiling(p, filename):
+    refs = re.findall(r"(?m)^\t\t([A-F0-9]{24}) /\* " + re.escape(filename) + r" \*/ = \{", p.text)
+    builds = []
+    for ref in refs:
+        builds += re.findall(r"(?m)^\t\t([A-F0-9]{24}) /\*[^\n]*\*/ = \{[^\n]*fileRef = " + ref + r"\b", p.text)
+        builds += re.findall(r"(?ms)^\t\t([A-F0-9]{24}) /\* " + re.escape(filename) +
+                             r" in Sources \*/ = \{\n\t\t\tisa = PBXBuildFile;\n\t\t\tfileRef = " + ref + r"\b", p.text)
+    section = p.text.split("/* Begin PBXNativeTarget section */",1)[1].split("/* End PBXNativeTarget section */",1)[0]
+    result = []
+    for ident in re.findall(r"(?m)^\t\t([A-F0-9]{24}) /\*", section):
+        target = p.block(ident).group()
+        phase = re.search(r"([A-F0-9]{24}) /\* Sources \*/",target)
+        if not phase:
+            continue
+        source_phase = p.block(phase.group(1)).group()
+        if any(re.search(r"\b" + build + r"\b",source_phase) for build in builds):
+            name = re.search(r'\bname = ("[^"]*"|[^;]+);',target).group(1).strip('"')
+            result.append(name)
+    if not result:
+        raise ValueError("Original source membership not found: " + filename)
+    return result
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--root",type=Path,default=Path("."))
+    ap.add_argument("--manifest",type=Path,default=Path("Source/ChavrusaText/SystemIntegration/Targets/targets.json"))
+    args=ap.parse_args(); root=args.root.resolve()
+    manifest=json.loads((root/args.manifest).read_text(encoding="utf-8"))
+    if manifest.get("schemaVersion") != 1: raise ValueError("Unsupported target manifest schema")
+    spec=importlib.util.spec_from_file_location("system_project",root/"Scripts/CI/system-integration-project.py")
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    p=module.Project(root/"Maktabah.xcodeproj/project.pbxproj")
+    app_id,_=p.target("Maktabah-iOS")
+    project_id=re.search(r"\brootObject = ([A-F0-9]{24})",p.text).group(1)
+    products=re.search(r"\bproductRefGroup = ([A-F0-9]{24})",p.text).group(1)
+    background=p.identifier("package:Background")
+    put(p,"XCLocalSwiftPackageReference",background,"MaktabahBackgroundCore",
+        ["isa = XCLocalSwiftPackageReference;","relativePath = Source/ChavrusaText/SystemIntegration/Background;"])
+    p.append(project_id,"packageReferences",background + " /* MaktabahBackgroundCore */,")
+    packages={"MaktabahBackgroundCore":background,"OtzariaActionCore":"44E970B960139E9AA64F4E71",
+              "TorahInspectorCore":"A10000000000000000000001","ZIPFoundation":"CEF000000000000000000001",
+              "libzstd":"F30576E12FA46222005732C6"}
+    package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
+    for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
+    for relative in manifest["appResources"]: member(p,root,"Maktabah-iOS",relative,"Resources")
+    original=(root/manifest["engineSources"]).read_text(encoding="utf-8").splitlines()
+    for inherited in manifest.get("inheritMembership",[]):
+        for target_name in targets_compiling(p,inherited["anchorFilename"]):
+            if target_name in {definition["name"] for definition in manifest["targets"]}: continue
+            for relative in inherited.get("sources",[]): member(p,root,target_name,relative,"Sources")
+            for relative in inherited.get("resources",[]): member(p,root,target_name,relative,"Resources")
+            for product in inherited.get("packages",[]): package(p,target_name,product,packages[product])
+    for d in manifest["targets"]:
+        ident=create(p,root,d,app_id,project_id,products)
+        for name in d["packages"]: package(p,d["name"],name,packages[name])
+        for relative in sorted(set(original+d["sources"])):
+            if relative.strip() and not relative.startswith("#"): member(p,root,d["name"],relative,"Sources")
+        for relative in sorted(set(d["resources"])): member(p,root,d["name"],relative,"Resources")
+        build=p.identifier("engine-build:" + d["name"])
+        put(p,"PBXBuildFile",build,"OtzariaSearchEngine.xcframework in Frameworks",
+            ["isa = PBXBuildFile;","fileRef = A66D97DEDCA91106E55F05E3 /* OtzariaSearchEngine.xcframework */;"])
+        p.append(p.identifier("phase:" + d["name"] + ":Frameworks"),"files",
+                 build + " /* OtzariaSearchEngine.xcframework in Frameworks */,")
+        scheme=root/"Maktabah.xcodeproj/xcshareddata/xcschemes"/(d["name"]+".xcscheme")
+        scheme.parent.mkdir(parents=True,exist_ok=True)
+        scheme.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<Scheme LastUpgradeVersion="2700" version="1.7">\n'
+          '  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">\n'
+          '    <BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" '
+          'buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">\n'
+          '      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="'+ident+
+          '" BuildableName="'+escape(d["name"])+'.appex" BlueprintName="'+escape(d["name"])+
+          '" ReferencedContainer="container:Maktabah.xcodeproj"/>\n'
+          '    </BuildActionEntry></BuildActionEntries>\n  </BuildAction>\n'
+          '  <AnalyzeAction buildConfiguration="Debug"/>\n'
+          '  <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>\n</Scheme>\n',
+          encoding="utf-8",newline="\n")
+    p.save()
+    print(json.dumps({"targets":[d["name"] for d in manifest["targets"]],
+                      "engineSourceCount":len(original),"nativeBuild":"NOT_RUN_BY_PROJECT_GENERATOR"}))
+
+if __name__=="__main__": main()

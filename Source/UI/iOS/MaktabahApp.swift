@@ -27,22 +27,34 @@ struct MaktabahApp: App {
     }
 
     @AppStorage("useDefaultTheme") private var useDefaultTheme: Bool = false
+    @State private var userDataPreparationError: String?
     @StateObject private var otzariaApp = OtzariaAppContainer()
     @StateObject private var otzariaNavigation = OtzariaIntegratedNavigationState()
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
 
     init() {
-        BackendComposition.registerAll()
-        MaktabahNativeRoutingComposition.shared.installIntentDependency()
-        // Native acceptance launches exercise isolated Otzaria bootstrap/search
-        // paths and must not be blocked by unrelated first-launch setup.
+        // Keep isolated original corpus diagnostics independent of user-data migration.
         if OtzariaNativeBootstrapAcceptanceRunner.isRequested
             || OtzariaCorpusAcceptanceRunner.isRequested
             || SharedTorahDataDiagnosticRunner.isRequested {
+            BackendComposition.registerAll()
+            MaktabahNativeRoutingComposition.shared.installIntentDependency()
             return
         }
+        do {
+            try MaktabahUserDataBootstrap.prepareMainApp()
+        } catch {
+            _userDataPreparationError = State(initialValue: error.localizedDescription)
+            return
+        }
+        finishApplicationSetup()
+    }
 
+    private func finishApplicationSetup() {
+        BackendComposition.registerAll()
+        MaktabahNativeRoutingComposition.shared.installIntentDependency()
         AppConfig.initializeMode()
+        MaktabahSystemStartup.prepareLibraryStorage()
         ArabicFont.registerCustomFonts()
         UserFontManager.shared.registerUserFonts()
         let cloudKitRestorationKey = "cloudKitCapabilityRestored.v1"
@@ -58,6 +70,17 @@ struct MaktabahApp: App {
         _ = WidgetUpdateCoordinator.shared
         // CoreDatabaseBootstrap.run()
         setupGlobalAppearances()
+        MaktabahSystemDefaults.startPublishing()
+    }
+
+    private func retryUserDataPreparation() {
+        do {
+            try MaktabahUserDataBootstrap.prepareMainApp()
+            finishApplicationSetup()
+            userDataPreparationError = nil
+        } catch {
+            userDataPreparationError = error.localizedDescription
+        }
     }
 
     private func setupGlobalAppearances() {
@@ -100,6 +123,9 @@ struct MaktabahApp: App {
                     .task {
                         await OtzariaCorpusAcceptanceRunner.runIfRequested()
                     }
+            } else if let userDataPreparationError {
+                MaktabahUserDataPreparationView(message: userDataPreparationError,
+                                                retry: retryUserDataPreparation)
             } else {
                 iOSBootstrapView()
                     .environmentObject(otzariaApp)
@@ -111,6 +137,7 @@ struct MaktabahApp: App {
                     .onChange(of: scenePhase) { _, newPhase in
                         switch newPhase {
                         case .active:
+                            AnnotationStore.shared.reloadAfterExternalChanges()
                             HistoryViewModel.shared.reloadFromDatabase()
                             CloudKitSyncManager.shared.fetchChanges()
                             CloudKitSyncManager.shared.retryAllPendingOperations()
@@ -337,89 +364,3 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 #endif
-
-extension View {
-    @ViewBuilder
-    func applyIpadColorScheme(isIpad: Bool, isDarkMode: Bool) -> some View {
-        if isIpad {
-            preferredColorScheme(isDarkMode ? .dark : .light)
-        } else {
-            self // Tidak menerapkan modifier apa-apa jika bukan iPad
-        }
-    }
-
-    /// Menerapkan warna latar belakang tema utama aplikasi
-    func themeBackground() -> some View {
-        background(Color.appBackground)
-    }
-
-    /// Menerapkan warna latar belakang tema untuk baris di List
-    func themeListRowBackground() -> some View {
-        listRowBackground(Color.appCellBackground)
-    }
-
-    /// Helper untuk List: menyembunyikan background bawaan List dan menerapkan tema
-    func themeListBackground() -> some View {
-        listRowBackground(Color.appBackground)
-    }
-}
-
-// MARK: - Color Theme Extensions
-
-extension UIColor {
-    static let appBackground = UIColor { traitCollection in
-        if UserDefaults.standard.bool(forKey: "useDefaultTheme") {
-            return .systemGroupedBackground
-        }
-        switch traitCollection.userInterfaceStyle {
-        case .dark:
-            return UIColor.bgSepiaDark.adjustBrightness(to: 0.60)
-        default:
-            return UIColor(red: 237 / 255, green: 217 / 255, blue: 184 / 255, alpha: 1.0)
-        }
-    }
-
-    static let appCellBackground = UIColor { traitCollection in
-        if UserDefaults.standard.bool(forKey: "useDefaultTheme") {
-            return .secondarySystemGroupedBackground
-        }
-        switch traitCollection.userInterfaceStyle {
-        case .dark:
-            return UIColor.bgSepiaDark.adjustBrightness(to: 0.80)
-        default:
-            return UIColor.bgSepia
-        }
-    }
-
-    static let appSecondaryBackground = UIColor { traitCollection in
-        if UserDefaults.standard.bool(forKey: "useDefaultTheme") {
-            return .secondarySystemBackground
-        }
-        switch traitCollection.userInterfaceStyle {
-        case .dark:
-            return UIColor.bgSepiaDark.adjustBrightness(to: 0.85)
-        default:
-            // Mid-tone light sepia for toolbars / headers
-            return UIColor(red: 229 / 255, green: 217 / 255, blue: 194 / 255, alpha: 1.0)
-        }
-    }
-
-    /// Menyesuaikan brightness warna dengan rasio (0.0 - 1.0)
-    func adjustBrightness(to ratio: CGFloat) -> UIColor {
-        var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-        if getHue(&h, saturation: &s, brightness: &b, alpha: &a) {
-            return UIColor(hue: h, saturation: s, brightness: b * ratio, alpha: a)
-        }
-        var white: CGFloat = 0
-        if getWhite(&white, alpha: &a) {
-            return UIColor(white: white * ratio, alpha: a)
-        }
-        return self
-    }
-}
-
-extension Color {
-    static let appBackground = Color(uiColor: .appBackground)
-    static let appCellBackground = Color(uiColor: .appCellBackground)
-    static let appSecondaryBackground = Color(uiColor: .appSecondaryBackground)
-}

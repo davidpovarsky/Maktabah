@@ -4,7 +4,7 @@
 //
 
 import Foundation
-#if os(iOS)
+#if os(iOS) && !MAKTABAH_EXTENSION
 import ChavrusaUIRoutingHost
 #endif
 
@@ -16,17 +16,17 @@ class CategoryData: @unchecked Sendable {
     let order: Int
     let parentId: Int?
     var isChecked: Bool = true
-    #if os(iOS)
+    #if os(iOS) && !MAKTABAH_EXTENSION
     let nativeQueryChildrenRevision = NativeLibraryCategoryRevision()
     #endif
     var children: [Any] = [] { // Bisa berisi CategoryData atau BooksData
         willSet {
-            #if os(iOS)
+            #if os(iOS) && !MAKTABAH_EXTENSION
             nativeQueryChildrenRevision.willPublish()
             #endif
         }
         didSet {
-            #if os(iOS)
+            #if os(iOS) && !MAKTABAH_EXTENSION
             nativeQueryChildrenRevision.didPublish()
             #endif
         }

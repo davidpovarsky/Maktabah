@@ -1,3 +1,5 @@
+require_relative 'Scripts/CI/system-extension-pods'
+
 ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 
 upstream_dir = File.expand_path('Vendor/SefariaMobile/Upstream', __dir__)
@@ -48,6 +50,7 @@ target 'Maktabah-iOS' do
     rescue => e
       Pod::UI.warn e
     end
+    verify_maktabah_system_extension_pods!(installer)
   end
 
   cli_config_command = [
@@ -56,6 +59,7 @@ target 'Maktabah-iOS' do
     '-e',
     "process.chdir('#{upstream_dir}');process.argv=['', '', 'config'];require('@react-native-community/cli').run()"
   ]
+  maktabah_original_auth_application_pod
   $config = use_native_modules!(cli_config_command)
 
   rn_rel_path = 'Vendor/SefariaMobile/Upstream/node_modules/react-native'
@@ -64,6 +68,8 @@ target 'Maktabah-iOS' do
     :production => production,
     :app_path => upstream_dir
   )
+
+  maktabah_system_extension_targets
 
   target 'Maktabah-iOSNativeTests' do
     inherit! :search_paths
@@ -111,5 +117,7 @@ post_install do |installer|
       end
     end
   end
+  MaktabahSystemNativeSources.install!(installer, __dir__)
+  MaktabahSystemAuthPods.install!(installer, __dir__)
   installer.pods_project.save
 end

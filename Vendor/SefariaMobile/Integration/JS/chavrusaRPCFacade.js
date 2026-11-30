@@ -7,6 +7,7 @@
 'use strict';
 
 import { NativeModules } from 'react-native';
+import { libraryDirectory, expansionDirectory, isExtensionHost } from './ChavrusaStoragePaths';
 import { ChavrusaVisibleSurfaces } from './ChavrusaVisibleSurfaceRegistry';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as OfflineOnline from '../../Upstream/offlineOnline';
@@ -171,6 +172,16 @@ export class ChavrusaRPCFacade {
             envelope.timeoutMs, claimJSON => nativeClaim(claimJSON));
           break;
         }
+        case 'runtime.originalLibraryStorage': {
+          result = {
+            contract: 'maktabah.original-library-paths.v1',
+            nonce: typeof params.nonce === 'string' ? params.nonce : null,
+            libraryDirectory,
+            downloadDirectory: DownloadControl.FILE_DIRECTORY,
+            expansionDirectory,
+          };
+          break;
+        }
         case 'runtime.actionContract': {
           // Read-only proof from the actually loaded facade, not Swift's cached
           // capability bits. Never initialize/download anything during discovery.
@@ -259,7 +270,7 @@ export class ChavrusaRPCFacade {
             params.context !== false,
             params.versions,
             params.fallbackOnDefaultVersions !== false,
-            params.failSilently || false
+            isExtensionHost || params.failSilently || false
           );
           result = {
             textContent: loaded.textContent,

@@ -49,7 +49,12 @@ extension iOSNavigationManager {
     }
 
     private func openBookInNewTab(_ book: BooksData, destination: LibraryReaderDestination) {
-        let initialContentId = LegacyIdentityRegistry.shared.id(for: destination.sectionLocator)
+        let initialContentId: Int
+        do { initialContentId = try LegacyIdentityRegistry.shared.id(for: destination.sectionLocator) }
+        catch {
+            alertMessage = .init(title: String(localized: "Error"), message: error.localizedDescription)
+            return
+        }
         let tab = ReaderTab(id: UUID(), book: book, initialContentId: initialContentId,
                             viewModel: ReaderViewModel(book: book))
         _ = presentPreparedNativeReaderTab(tab, destination: destination)

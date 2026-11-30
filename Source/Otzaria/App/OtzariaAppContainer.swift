@@ -70,9 +70,12 @@ final class OtzariaAppContainer: ObservableObject {
     }
 
     func forgetDatabase() {
+        guard accessController.clearSelection() else {
+            databaseError = String(localized: "The library selection could not be saved. Try again.", table: "SystemIntegration")
+            return
+        }
         resetConnection()
         OtzariaMaktabahBridge.shared.resetConnection()
-        accessController.clearSelection()
         repositories = nil
         databaseURL = nil
         databaseError = nil
@@ -180,8 +183,8 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
     }
 
     func forgetDatabase() {
+        guard accessController.clearSelection() else { return }
         resetConnection()
-        accessController.clearSelection()
     }
 
     func close() {

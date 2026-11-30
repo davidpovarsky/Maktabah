@@ -636,7 +636,8 @@ final class UnifiedSearchSessionController {
             let targetContentId: Int
             if let backendLocator = item.backendLocator {
                 let resolved = ReaderDestinationResolver.resolve(locator: backendLocator)
-                targetContentId = LegacyIdentityRegistry.shared.id(for: resolved.sectionLocator)
+                do { targetContentId = try LegacyIdentityRegistry.shared.id(for: resolved.sectionLocator) }
+                catch { errorMessage = error.localizedDescription; return }
             } else {
                 targetContentId = item.page
             }

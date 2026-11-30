@@ -345,20 +345,22 @@ enum SettingsActions {
             newURL.stopAccessingSecurityScopedResource()
         }
 
-        AnnotationStore.shared.disconnect()
-        ResultsHandler.shared.disconnect()
-
-        if let oldURL, fm.fileExists(atPath: oldURL.path) {
-            try migrateDatabaseFiles(from: oldURL, to: newURL, resolution: resolution, fm: fm)
+        if let oldURL, oldURL.standardizedFileURL == newURL.standardizedFileURL { return }
+        try MaktabahUserDataBootstrap.changeFolder(from: oldURL ?? newURL, to: newURL, validate: {
+            if resolution == .ask, let oldURL {
+                for name in MaktabahUserDataStorage.databaseFiles {
+                    if fm.fileExists(atPath: oldURL.appendingPathComponent(name).path),
+                       fm.fileExists(atPath: newURL.appendingPathComponent(name).path) {
+                        throw StorageError.collision(newURL)
+                    }
+                }
+            }
+        }) {
+            if let oldURL, fm.fileExists(atPath: oldURL.path) {
+                try migrateDatabaseFiles(from: oldURL, to: newURL, resolution: resolution, fm: fm)
+            }
+            AppConfig.saveBookmark(url: newURL, key: AppConfig.annotationsAndResultsFolder)
         }
-
-        AppConfig.saveBookmark(
-            url: newURL,
-            key: AppConfig.annotationsAndResultsFolder
-        )
-
-        try AnnotationStore.shared.setup(at: newURL)
-        try ResultsHandler.shared.setupResultDatabase(at: newURL)
     }
 
     private static func validateNewDirectoryURL(_ newURL: URL, fm: FileManager) throws {

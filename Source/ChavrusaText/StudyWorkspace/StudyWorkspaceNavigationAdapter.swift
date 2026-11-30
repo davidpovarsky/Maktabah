@@ -342,7 +342,7 @@ final class StudyWorkspaceNavigationAdapter {
             throw StudyWorkspaceError.invalidMembership
         }
         let tab = iOSNavigationManager.ReaderTab(id: UUID(), book: book,
-            initialContentId: LegacyIdentityRegistry.shared.id(for: destination.sectionLocator),
+            initialContentId: try LegacyIdentityRegistry.shared.id(for: destination.sectionLocator),
             viewModel: ReaderViewModel(book: book))
         // A reservation changes the native mapping contract, so invalidate
         // any prior context before the caller can admit this request.

@@ -6,6 +6,9 @@ actor SefariaOfflineStore: LibraryTextProviding {
     private let paths: SefariaOfflinePaths
     private var archiveByTitle: [String: URL] = [:]
     private var metadataByBook: [String: [SefariaOfflineMetadataDTO]] = [:]
+    #if MAKTABAH_EXTENSION
+    private var expansionRevisionByTitle: [String: String] = [:]
+    #endif
 
     init(paths: SefariaOfflinePaths = SefariaOfflinePaths()) {
         self.paths = paths
@@ -80,10 +83,26 @@ actor SefariaOfflineStore: LibraryTextProviding {
 
     func expandedBook(title: String) throws -> URL {
         let manager = FileManager.default
+        #if MAKTABAH_EXTENSION
+        let archive = try bookArchive(title: title)
+        let attributes = try manager.attributesOfItem(atPath: archive.path)
+        let witness = "\(archive.path)|\(attributes[.systemFileNumber] ?? "")|\(attributes[.size] ?? "")|\(attributes[.modificationDate] ?? "")"
+        let revision = SHA256.hash(data: Data(witness.utf8)).map { String(format: "%02x", $0) }.joined()
+        if expansionRevisionByTitle[title] != revision {
+            metadataByBook.removeValue(forKey: title)
+            expansionRevisionByTitle[title] = revision
+        }
+        let target = paths.expandedBooks
+            .appendingPathComponent(SefariaOfflinePaths.safeComponent(title), isDirectory: true)
+            .appendingPathComponent(revision, isDirectory: true)
+        #else
         let target = paths.expandedBooks.appendingPathComponent(SefariaOfflinePaths.safeComponent(title), isDirectory: true)
+        #endif
         if isValidExpandedBook(target, title: title) { return target }
 
+        #if !MAKTABAH_EXTENSION
         let archive = try bookArchive(title: title)
+        #endif
         let staging = paths.staging.appendingPathComponent("book-\(UUID().uuidString)", isDirectory: true)
         try manager.createDirectory(at: staging, withIntermediateDirectories: true)
         defer { try? manager.removeItem(at: staging) }
@@ -91,7 +110,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
         guard isValidExpandedBook(staging, title: title) else {
             throw LibraryBackendError.corruptData("book archive has no matching index")
         }
-        try manager.createDirectory(at: paths.expandedBooks, withIntermediateDirectories: true)
+        try manager.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
         if manager.fileExists(atPath: target.path) {
             _ = try manager.replaceItemAt(target, withItemAt: staging)
         } else {

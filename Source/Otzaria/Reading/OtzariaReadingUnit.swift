@@ -84,7 +84,7 @@ public enum OtzariaUnitMode: String, Equatable, Codable, Sendable {
     }
 }
 
-#if os(iOS)
+#if os(iOS) && !MAKTABAH_EXTENSION
 extension ReaderViewModel {
     var otzariaAvailableUnitModes: [OtzariaUnitLevelOption] {
         guard OtzariaBackendActivation.isActive,

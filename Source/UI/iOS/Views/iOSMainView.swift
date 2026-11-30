@@ -695,7 +695,7 @@ private extension iOSMainView {
                 position: .canonicalRef("Genesis 1:1")
             )
             let canonicalID = CrossBackendBookIdentityIndex.shared.canonicalID(for: genesisLocator) ?? 1
-            let targetID = LegacyIdentityRegistry.shared.id(for: genesisLocator)
+            guard let targetID = try? LegacyIdentityRegistry.shared.id(for: genesisLocator) else { return }
             let book = BooksData(
                 id: canonicalID,
                 book: "Genesis",

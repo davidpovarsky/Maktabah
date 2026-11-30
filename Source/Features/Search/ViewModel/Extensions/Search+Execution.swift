@@ -62,7 +62,7 @@ extension SearchViewModel {
                 try Task.checkCancellation()
                 guard self.backendSearchGeneration == generation else { return }
 
-                let newResults = page.hits.map(MaktabahBackendAdapter.searchItem)
+                let newResults = try page.hits.map(MaktabahBackendAdapter.searchItem)
                 self.results.append(contentsOf: newResults)
                 self.paginationState.applyNextPage(requestedOffset: offset, pageTotal: page.total, nextOffset: page.nextOffset, count: newResults.count)
                 self.completedTables = self.results.count
@@ -174,7 +174,7 @@ extension SearchViewModel {
                     try Task.checkCancellation()
                     guard self.backendSearchGeneration == generation else { return }
 
-                    results = page.hits.map(MaktabahBackendAdapter.searchItem)
+                    results = try page.hits.map(MaktabahBackendAdapter.searchItem)
                     paginationState.applyInitialPage(pageTotal: page.total, nextOffset: page.nextOffset, count: results.count)
                     totalTables = max(paginationState.totalResults, 1)
                     completedTables = results.count
