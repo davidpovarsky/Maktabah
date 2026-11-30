@@ -1,0 +1,89 @@
+{
+  "adopted_source": "ad3c776ee6e70a16a6e38eff91a6228008dff5db",
+  "base_source": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "current_source_inputs": {
+    "Scripts/CI/library-v40-focused-native.py": {
+      "bytes": 25687,
+      "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+    },
+    "Scripts/CI/library_v40_hosted_source.py": {
+      "bytes": 7200,
+      "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+    },
+    "Scripts/CI/test_library_v40_hosted_source.py": {
+      "bytes": 21258,
+      "sha256": "78b2e115f59097be11fc14f1d0c5ebf2ce36437c30f7f9895527309b03d844f6"
+    }
+  },
+  "distinct_control_cases_observed": 16,
+  "donor": "c443bfb6a0d04f61f2788fb261df233df10d2c57",
+  "hosted_process_metadata_is_authenticated_job_admission": false,
+  "initial_controls_relabelled": false,
+  "legacy_default_preserved": true,
+  "native_v40_acceptance": false,
+  "original_final_projection_after_ui_verifiers_preserved": true,
+  "original_native_flow_deadlines_capacity_preserved": true,
+  "product_trees_preserved": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "remaining": "Qualified SDK, final source/admissions, actual current app build, authenticated same-job wrapper, frozen UI profile and original native/retained-UI execution remain required.",
+  "review_method": "Read full helper/test/handoff, full original driver delta, exact initial and follow-up source changes, actual RESULT/raw log/runner files and complete independent review. Independently verified donor tree, current source and original guards; matched each raw pass to recorded test ID. No duplicate test/native execution.",
+  "reviewed_at": "2026-11-30T04:29:56.653366+00:00",
+  "reviewer_receipt_sha256": "30f5337391457d68858f0bcd7b68963dececefca5d702be81121e45a13dc5dc6",
+  "schema": "otzaria.v40-hosted-source-root-review/1",
+  "sdk_qualification": false,
+  "source_bound_executions": [
+    {
+      "attempt": "attempt1",
+      "raw_log_sha256": "b6e94357a2859057345647b8d0c3aea1e96196ac5d9b723d0758567c78fbacca",
+      "result_sha256": "2f3552f86e38dc61cd73854a9016f0e764fc476c60bc687fc32429bbb23c165d",
+      "source_inputs": {
+        "Scripts/CI/library-v40-focused-native.py": {
+          "bytes": 25687,
+          "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+        },
+        "Scripts/CI/library_v40_hosted_source.py": {
+          "bytes": 7044,
+          "sha256": "a447b0116f1f29bbbccd697255cadfdd4e2423269869797e07b0a166d1c30b47"
+        },
+        "Scripts/CI/test_library_v40_hosted_source.py": {
+          "bytes": 20715,
+          "sha256": "3da464cc2adbaddde5a23435ba5e28586bb2edf45db24f728ec1d78eff7444a1"
+        }
+      },
+      "tests_run": 15
+    },
+    {
+      "attempt": "attempt2",
+      "raw_log_sha256": "92acc6700777cd0993f3bfc5decdbf1d390b5a77b0b010d1842cbdf365431d9c",
+      "result_sha256": "21ea0b9a1d622f7dfa86742a0bca9718e2122e86721bee4ecb28c71fd317d23c",
+      "source_inputs": {
+        "Scripts/CI/library-v40-focused-native.py": {
+          "bytes": 25687,
+          "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+        },
+        "Scripts/CI/library_v40_hosted_source.py": {
+          "bytes": 7200,
+          "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+        },
+        "Scripts/CI/test_library_v40_hosted_source.py": {
+          "bytes": 21258,
+          "sha256": "78b2e115f59097be11fc14f1d0c5ebf2ce36437c30f7f9895527309b03d844f6"
+        }
+      },
+      "tests_run": 2
+    }
+  ],
+  "status": "CLEAR_FOR_NARROW_SOURCE_INTEGRATION",
+  "testflight_upload": false,
+  "unchanged_helper_functions_between_attempts": [
+    "require",
+    "committed",
+    "source_inputs",
+    "selected_admission"
+  ]
+}
