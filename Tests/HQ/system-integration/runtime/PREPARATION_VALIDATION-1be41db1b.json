@@ -1,0 +1,57 @@
+{
+  "scope": "SDK and preparation qualification only; no real app/extension runtime executed",
+  "sdkExit": 0,
+  "newSourceWarnings": [],
+  "baselineOriginalWarningCount": 56,
+  "sourceCount": 8,
+  "target": "arm64-apple-ios27.0-simulator",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "oracleCompileExit": 0,
+  "oracleConversionCasesPassed": 3,
+  "nativeTestsExecuted": 0,
+  "sourceSHA256": {
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "c8792553810377e19bfdcb5816fc2f4b011c4b302cbde6bf3319bae68b44c988",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "42883b80c5e5394599d26186e70dadd9a166f3fefa1fa3dbd3f1f6b2767658b0",
+    "Maktabah-iOSUITests/MaktabahUITestBase.swift": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "70494ed272d3a0fb9e76ff4c5c6a67934d9317e8623703c8a32f624df14ea783",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift": "4f91872e3da9747cd3575539f729ac6a16a94bf2038f9cfab040d03b7375a881",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "e8dcfe9ad06a8bf95daba2ccc179758230d44a95b6a0ef5cdc3babe37ef57c06"
+  },
+  "sdkLogSHA256": "6bf344099dc21f3eafdf3e6affa84b8d669bce7a1f5070433de28fc23e2a04c5",
+  "oracleLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceGitBlobs": {
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "a93f892136d442005824660b35aa45f21dc94ba1",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "62529ab16ed3189a432ed585023ae94fdb271621",
+    "Maktabah-iOSUITests/MaktabahUITestBase.swift": "9d4caa5c64bdb0230e95f5110f7b1a4547d3aa5f",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": "b913b645b8a9492409e9c6c66cc1a14b7d1b559e",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": "78ffa19fe7fb62ae8500d0e92590afee7a80998d",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "1d4aed6e83d42e338ebeec86c6945c489e07282b",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "2306860208660129d6e03337d03e60910a5110ee",
+    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift": "61da604beac1405bb492f53a2009f2e575a6a0cf",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "0c088f9e623d779647f20308c3f23bc8ee0254a6"
+  },
+  "status": "SDK_AND_PREPARATION_QUALIFIED_ONLY",
+  "sourceRevision": "1be41db1b371eddc18e230a37f7eed5cb34aef08",
+  "baseRevision": "9c0e8413b7247cbdc1c3a72adb11c4bb33e7bd40",
+  "productWitnessRevision": "5889261df53233546cafbd2fab01357b4c2becc4",
+  "macStage": "/Users/m1/builds/Maktabah-9c0e8413b-system-runtime-qualification",
+  "preparation": {
+    "pythonSyntaxFiles": 2,
+    "realLoopbackHTTPCases": 2,
+    "normalHostNoteUTF8Bytes": 137,
+    "oversizedHostNoteUTF8Bytes": 72138,
+    "exactDeclaredSelectors": 12
+  },
+  "runtimeStatus": "NOT_EXECUTED_NO_COMPLETE_NATIVE_PRODUCT_HANDOFF",
+  "sourcePolicy": "Only downstream new test paths; unchanged original model/text/test-base Git blobs verified",
+  "requiredUITargetOriginalSources": [
+    "Source/LibraryBackend/LibraryBackendModels.swift",
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+  ]
+}
