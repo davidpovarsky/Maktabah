@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "MAKTABAH_NATIVE_SLOT_RELEASED",
+  "nativeProcesses": [
+    "76098 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "restoredDefault": "/Users/m1/Library/Keychains/login.keychain-db",
+  "sourceUnchanged": true,
+  "generatedInputHashes": {
+    "Maktabah.xcodeproj/project.pbxproj": "439b5411237ab89106ef2d73ca89ad38263ca189c18143ba234a287085b98890",
+    "Maktabah.xcworkspace/contents.xcworkspacedata": "d27bfdb7fb6d0dc873c287f7c4b84c161de200fec99b9a0fb11eec850896eb3f",
+    "Podfile": "46233d34117a2197c7aaa1e5ca3d702b7f3b80af51b6e4d39be3948a6e5bffb4",
+    "Podfile.lock": "4e63e82347c59ff7812b9f0d361e8739818d6bff3d7ec78c2e800fce3f4525ff",
+    "Pods/Manifest.lock": "4e63e82347c59ff7812b9f0d361e8739818d6bff3d7ec78c2e800fce3f4525ff",
+    "Pods/Pods.xcodeproj/project.pbxproj": "cf17d6943a950219f699061b72d3412bd7b2097616699c25bfe1e8282c356184",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "68fbbe8f7082c7b00f5d13a845af2c9a0324918c4e830e96312acb09d36d23a0",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": "426ee2ae36aeca793cb3d2194810d99c46dbceeb9b5d589defdf1693a92abdf1",
+    "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+  },
+  "apiProfilesAfter": [
+    {
+      "id": "5HMN836WC4",
+      "uuid": "61f92f2a-d9c4-4e38-84ff-a5fe1fad314e",
+      "name": "Maktabah SystemIntents App Store 20261130 29d99ad41",
+      "profileType": "IOS_APP_STORE",
+      "profileState": "ACTIVE",
+      "createdDate": null,
+      "expirationDate": "2027-09-07T07:25:00.000+00:00"
+    }
+  ],
+  "attemptReceiptSHA256": "a05e0573bcb3ed7800b0ad1bd00fddee4be9307e48e471bb94593d7c3038e741",
+  "ownedNativeProcessTerminated": true,
+  "otherObservedNativeProcess": "PID76098 uses an independently owned workspace and test-without-building, not this task source or DerivedData; left untouched."
+}
