@@ -1,0 +1,354 @@
+{
+  "schema": "otzaria.system-integration.native-target-qualification/1",
+  "phase": "R5",
+  "status": "TWO_UNSIGNED_ARM64_DEVICE_EXTENSIONS_BUILD_AND_PRODUCT_AUDIT_PASS",
+  "sourceSHA": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "recordedAt": "2026-11-30T09:12:06.269228+00:00",
+  "ownership": "source_audit: original native extension closure and immutable product evidence only",
+  "builds": {
+    "intents": {
+      "exit_code": 0,
+      "duration_seconds": 287.97,
+      "started_at": "2026-11-30T08:54:24.736578+00:00",
+      "finished_at": "2026-11-30T08:59:12.705188+00:00",
+      "log_sha256": "eb003288b7c357279f9a43dc3632a5efd1e908b494411caf3bd4c0e778ce2c5a",
+      "command": [
+        "xcodebuild",
+        "-workspace",
+        "Maktabah.xcworkspace",
+        "-scheme",
+        "MaktabahSystemIntents",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS",
+        "-sdk",
+        "iphoneos",
+        "-derivedDataPath",
+        "/Users/m1/caches/DerivedData/maktabah-system-integration-20261130",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/SourcePackages/maktabah-system-integration-20261130",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-jobs",
+        "2",
+        "-resultBundlePath",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/native-intents-6ace315b2-attempt1.xcresult",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "build"
+      ]
+    },
+    "share": {
+      "exit_code": 0,
+      "duration_seconds": 109.41,
+      "started_at": "2026-11-30T08:59:12.842227+00:00",
+      "finished_at": "2026-11-30T09:01:02.249045+00:00",
+      "log_sha256": "8968050abd45920b2c5938f1a979d5bf17ef60eb816c659f360790d707b56f29",
+      "command": [
+        "xcodebuild",
+        "-workspace",
+        "Maktabah.xcworkspace",
+        "-scheme",
+        "MaktabahShare",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS",
+        "-sdk",
+        "iphoneos",
+        "-derivedDataPath",
+        "/Users/m1/caches/DerivedData/maktabah-system-integration-20261130",
+        "-clonedSourcePackagesDirPath",
+        "/Users/m1/caches/SourcePackages/maktabah-system-integration-20261130",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-jobs",
+        "2",
+        "-resultBundlePath",
+        "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/native-share-6ace315b2-attempt1.xcresult",
+        "CODE_SIGNING_ALLOWED=NO",
+        "COMPILER_INDEX_STORE_ENABLE=NO",
+        "build"
+      ]
+    }
+  },
+  "originalSourceAdmission": {
+    "status": "ACTUAL_SOURCE_PRIVACY_AND_PACKAGE_PINS_PASS",
+    "receiptSHA256": "ddb4c6648304efa185d3aeb3d95487b86103b399befbc1fde51c71b1e518fe46"
+  },
+  "originalMetro": {
+    "source_sha": "6ace315b2d33a640e322146fdf275aefb80d0470",
+    "exit_code": 0,
+    "duration_seconds": 26.74,
+    "log": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/metro-admission-6ace315b2.log",
+    "log_sha256": "12aede211292b860f333d4dd44be06bc78339599c2bab973ef3c6ac42ca28abf",
+    "native_runtime_executed": false
+  },
+  "productAuditSHA256": "8cbc19750cd6eb5fa517b70e84edd54aa161058da6664d3f08e3e73222f68c1e",
+  "targets": {
+    "MaktabahSystemIntents": {
+      "productFileCount": 398,
+      "productBytes": 118439906,
+      "retainedProduct": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/product/MaktabahSystemIntents.appex",
+      "buildLogSHA256": "eb003288b7c357279f9a43dc3632a5efd1e908b494411caf3bd4c0e778ce2c5a",
+      "mainJSBundleSHA256": "32a8c40efd1ec11e39b74315d67aa2636229641f6c5c0dcbffd12085ab02cc00",
+      "originalUIStoreAndProviderSymbolsPresent": {
+        "MaktabahBackgroundLibraryService": true,
+        "SefariaRuntimeManager": true,
+        "SefariaExpoLifecycleAdapter": true,
+        "OtzariaAppContainer": true,
+        "AnnotationStore": true,
+        "QualifiedLocatorStore": true,
+        "AddMaktabahNoteIntent": true,
+        "SetMaktabahBookFavoriteIntent": true,
+        "SetMaktabahPassageFavoriteIntent": true
+      }
+    },
+    "MaktabahShare": {
+      "productFileCount": 401,
+      "productBytes": 120204133,
+      "retainedProduct": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/product/MaktabahShare.appex",
+      "buildLogSHA256": "8968050abd45920b2c5938f1a979d5bf17ef60eb816c659f360790d707b56f29",
+      "mainJSBundleSHA256": "32a8c40efd1ec11e39b74315d67aa2636229641f6c5c0dcbffd12085ab02cc00",
+      "originalUIStoreAndProviderSymbolsPresent": {
+        "MaktabahBackgroundLibraryService": true,
+        "SefariaRuntimeManager": true,
+        "SefariaExpoLifecycleAdapter": true,
+        "OtzariaAppContainer": true,
+        "AnnotationStore": true,
+        "QualifiedLocatorStore": true,
+        "MaktabahSaveShareViewController": true,
+        "iOSAnnotationEditorSheet": true,
+        "LibraryStudyTextBlock": true
+      }
+    }
+  },
+  "exactSourceExport": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/exact-target-source.zip",
+    "sha256": "a71edfd807599e7046d63c20799480315cb791fe31044d2901dd6c016035f722",
+    "bytes": 14674378,
+    "sourceSHA": "6ace315b2d33a640e322146fdf275aefb80d0470",
+    "sourceFileCount": 2438,
+    "superprojectScope": [
+      "Source",
+      "Scripts",
+      "Podfile",
+      "Podfile.lock",
+      "Maktabah.xcodeproj",
+      "Maktabah.xcworkspace",
+      "Vendor"
+    ],
+    "usedUpstreamPin": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+    "omittedUnconsumedSDKGitlinks": [
+      {
+        "path": "Vendor/HanlinSDK",
+        "mode": "160000",
+        "kind": "commit",
+        "object": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+        "bytes": null
+      }
+    ],
+    "allExportedFileBytes": "Exact canonical Git blob bytes; generated post-build diff and Pod inputs retained separately."
+  },
+  "actions": {
+    "AddMaktabahNoteIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Add a Passage Note",
+        "table": "SystemIntegration"
+      }
+    },
+    "FindMaktabahBooksIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Find Books",
+        "table": "SystemIntegration"
+      }
+    },
+    "GetMaktabahContentsIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Get Book Contents",
+        "table": "SystemIntegration"
+      }
+    },
+    "GetMaktabahPassageTextIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Get Passage Text",
+        "table": "SystemIntegration"
+      }
+    },
+    "GetMaktabahRelatedSourcesIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Get Related Sources",
+        "table": "SystemIntegration"
+      }
+    },
+    "ListMaktabahBooksIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Get Library Books",
+        "table": "SystemIntegration"
+      }
+    },
+    "ResolveMaktabahReferenceIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Find a Passage",
+        "table": "SystemIntegration"
+      }
+    },
+    "SearchMaktabahLibraryIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Search Library Text",
+        "table": "SystemIntegration"
+      }
+    },
+    "SetMaktabahBookFavoriteIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Set Book Favorite",
+        "table": "SystemIntegration"
+      }
+    },
+    "SetMaktabahPassageFavoriteIntent": {
+      "allowedTargets": [
+        {
+          "extensionPointIdentifier": "com.apple.appintents-extension",
+          "type": 3
+        }
+      ],
+      "openAppWhenRun": false,
+      "supportedModes": 1,
+      "title": {
+        "alternatives": [],
+        "key": "Set Passage Favorite",
+        "table": "SystemIntegration"
+      }
+    }
+  },
+  "tenBusinessActionsBackgroundExtensionOnly": true,
+  "shareHasNoDuplicateActions": true,
+  "hebrew": {
+    "annotationCatalogSHA256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+    "annotationKeysPerProduct": 37,
+    "systemIntegrationKeysPerProduct": 133,
+    "actualCompiledValuesEqualCanonicalSource": true,
+    "annotationEveryValueHasHebrewGlyphs": true,
+    "intentsAnnotationSHA256": "60a3219374c5ed4658511a28a4cf7860b0353da6776adaeb8456bc502ef46c5c",
+    "shareAnnotationSHA256": "60a3219374c5ed4658511a28a4cf7860b0353da6776adaeb8456bc502ef46c5c",
+    "systemIntegrationSHA256": "aaca162b02c5aed888b2cc12a9cf7e692c8946fa9c48fa12b94a72b791132489"
+  },
+  "custody": {
+    "sourceSHA": "6ace315b2d33a640e322146fdf275aefb80d0470",
+    "verifiedAt": "2026-11-30T09:09:52.863698+00:00",
+    "archiveWindows": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r5-6ace315b2-native-proof.zip",
+    "archiveBytes": 16207896,
+    "archiveSHA256": "8ba7be1baac7ff3c13c731d79d39d3f5d23a70f36e2c3cfc41f68266fe4cff4d",
+    "verifiedMemberCount": 93,
+    "allProofMembersVerified": true,
+    "productsRetainedOnMac": [
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/product/MaktabahSystemIntents.appex",
+      "/Users/m1/builds/otzaria-system-integration-20261130/verification/r5-6ace315b2/product/MaktabahShare.appex"
+    ],
+    "nativeBuildClaim": "Two unsigned arm64 device extensions only: updated Intents and original Share editor",
+    "compiledSwiftInputs": {
+      "MaktabahSystemIntents": {
+        "total": 177,
+        "generated": 5
+      },
+      "MaktabahShare": {
+        "total": 195,
+        "generated": 6
+      }
+    },
+    "runtimeClaim": false,
+    "testFlightClaim": false
+  },
+  "remainingGates": [
+    "Signed containing app and Hermes framework embedding",
+    "Actual OS background intent dispatch and cold original provider access",
+    "Share editor presentation, durable original-store writes and cross-process foreground refresh",
+    "Original full application release acceptance and phased TestFlight delivery"
+  ],
+  "signingClaim": false,
+  "containingAppClaim": false,
+  "runtimeClaim": false,
+  "testFlightClaim": false
+}
