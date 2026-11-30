@@ -1687,3 +1687,408 @@ final class StudyLayoutPhoneAcceptanceTests: StudyLayoutNativeBase {
     @MainActor func testSefariaCompactRotationAndDynamicType() throws { try exerciseCompactAndAccessibility("sefaria") }
     @MainActor func testEmbeddedSefariaCompactRotationAndDynamicType() throws { try exerciseCompactAndAccessibility("sefariaEmbedded") }
 }
+
+// The original sixteen cases above are retained byte-for-byte. These additions
+// exercise real original routes and assistive services; no app model is seeded.
+private struct StudyNativeTabWitness: Codable, Equatable {
+    let id: String
+    let backend: String
+    let workKey: String
+    let mode: String
+    let selectedGroupIDs: [String]
+    let leftGroupID: String
+    let rightGroupID: String
+    let activeSourceLocator: String
+    let collapsedSourceIDs: [String]
+    let syncEnabled: Bool
+}
+
+extension StudyLayoutNativeBase {
+    @MainActor
+    private func studyTabWitness(_ id: UUID) throws -> StudyNativeTabWitness {
+        let document = try XCTUnwrap(try workspace().documents.first { $0.session.id == id })
+        let preferences = try XCTUnwrap(document.session.studyLayout)
+        let work = try XCTUnwrap(document.session.backendLocator?.workKey
+            ?? (document.backend == "otzaria" ? "book:\(document.session.bookId)" : nil))
+        return .init(id: id.uuidString, backend: document.backend, workKey: work,
+            mode: preferences.mode, selectedGroupIDs: try XCTUnwrap(preferences.selectedGroupIDs),
+            leftGroupID: preferences.leftGroupID ?? "", rightGroupID: preferences.rightGroupID ?? "",
+            activeSourceLocator: try XCTUnwrap(preferences.activeSourceLocator?.key),
+            collapsedSourceIDs: preferences.collapsedSourceIDs.sorted(), syncEnabled: preferences.syncEnabled)
+    }
+
+    private func studyJSON<T: Encodable>(_ value: T) throws -> Any {
+        try JSONSerialization.jsonObject(with: JSONEncoder().encode(value))
+    }
+
+    private func attachStudyProof(_ name: String, _ value: [String: Any]) throws {
+        let attachment = XCTAttachment(data: try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]),
+                                       uniformTypeIdentifier: "public.json")
+        attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+    }
+
+    @MainActor
+    private func studyTargetPID() throws -> String {
+        // Same actual process witness as NativeRoutingAcceptanceTests. Reading
+        // the existing AX process header does not start or substitute a process.
+        let first = app.debugDescription.split(separator: "\n").first.map(String.init) ?? ""
+        let marker = try XCTUnwrap(first.range(of: "pid: "))
+        let value = String(first[marker.upperBound...].prefix(while: { $0.isNumber }))
+        try demand(!value.isEmpty, "Actual application PID must be observable")
+        return value
+    }
+
+    @MainActor
+    private func studyRouteLocator(_ key: String, fixture: StudyLayoutOracle.Scenario) throws -> [String: Any] {
+        let parts = key.split(separator: "|", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+        try demand(parts.count == 3 && parts[0] == fixture.backend && parts[1] == fixture.workKey,
+                   "The original URL must use this provider's independent canonical locator")
+        let position: [String: Any]
+        if fixture.backend == "otzaria" {
+            try demand(parts[2].hasPrefix("line:"), "Original Otzaria book/line identity")
+            let line = try XCTUnwrap(Int(parts[2].dropFirst("line:".count)))
+            try demand(line >= 0, "Original source line is nonnegative")
+            position = ["kind": "legacyLine", "value": line]
+        } else {
+            try demand(parts[2].hasPrefix("ref:"), "Original Sefaria canonical reference")
+            let reference = String(parts[2].dropFirst("ref:".count))
+            try demand(!reference.isEmpty, "Original canonical reference is not empty")
+            position = ["kind": "canonicalRef", "value": reference]
+        }
+        return ["backend": fixture.backend, "workKey": fixture.workKey, "position": position]
+    }
+
+    @MainActor
+    private func openStudyDuplicateThroughOriginalRoute(_ fixture: StudyLayoutOracle.Scenario,
+                                                       originalID: UUID) throws -> [String: Any] {
+        let section = try studyRouteLocator(fixture.sectionLocator, fixture: fixture)
+        let focus = try studyRouteLocator(fixture.first.sourceLocator, fixture: fixture)
+        let route: [String: Any] = ["version": 2, "destination": "native.reader", "backend": fixture.backend,
+            "presentation": "newTab", "content": ["sectionLocator": section, "focusLocator": focus,
+                                                   "presentationMode": "newTab"]]
+        let bytes = try JSONSerialization.data(withJSONObject: route, options: [.sortedKeys])
+        let encoded = bytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        let url = "maktabah-debug://action/v2/native.reader?route=" + encoded
+        let environment = ProcessInfo.processInfo.environment
+        let token = try XCTUnwrap(environment["R27_URL_TOKEN"], "Original owned URL delivery service is required")
+        let udid = try XCTUnwrap(environment["R27_URL_UDID"])
+        try demand(UUID(uuidString: udid) != nil && token.count == 32, "Actual owned URL service identity")
+        let originalPID = try studyTargetPID()
+        try demand(app.wait(for: .runningForeground, timeout: 15), "Warm original reader process")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        try demand(springboard.alerts.count == 0, "No unrelated system dialog may be approved")
+        let titles: Set<String> = ["Open in \u{201C}ChavrusaText\u{201D}?", "Open in \"ChavrusaText\"?"]
+        addTeardownBlock {
+            await MainActor.run {
+                let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+                guard system.alerts.count == 1 else { return }
+                let alert = system.alerts.firstMatch
+                guard titles.contains(alert.label) || titles.contains(where: { alert.staticTexts[$0].exists }) else { return }
+                let cancel = alert.buttons.matching(NSPredicate(format: "label == %@", "Cancel"))
+                if cancel.count == 1 && cancel.firstMatch.isHittable { cancel.firstMatch.tap() }
+            }
+        }
+        let sidecar = try workspaceSidecarURL().standardizedFileURL
+        let parent = try workspaceContainerParent().standardizedFileURL
+        try demand(sidecar.pathComponents.starts(with: parent.pathComponents), "Actual owned application container")
+        let container = try XCTUnwrap(sidecar.pathComponents.dropFirst(parent.pathComponents.count).first)
+        let nonce = UUID().uuidString
+        let prefix = parent.appendingPathComponent(container).appendingPathComponent("Documents/r27-url-\(token)-\(nonce)")
+        let request = URL(fileURLWithPath: prefix.path + ".request.json")
+        let acknowledgment = URL(fileURLWithPath: prefix.path + ".ack.json")
+        do {
+            try JSONSerialization.data(withJSONObject: ["token": token, "nonce": nonce, "udid": udid, "url": url])
+                .write(to: request, options: .atomic)
+        } catch {
+            // An NSError can contain the private IPC path. Retain only this
+            // fixed failure; the original host service records sanitized data.
+            try demand(false, "Could not write the owned original URL request")
+        }
+        try waitFor("Original system URL delivery acknowledgment", timeout: 20) {
+            FileManager.default.fileExists(atPath: acknowledgment.path)
+        }
+        let raw: Data
+        do { raw = try Data(contentsOf: acknowledgment) }
+        catch { try demand(false, "Could not read original URL acknowledgment"); throw Rejected() }
+        try demand(String(decoding: raw, as: UTF8.self).range(of: token, options: .caseInsensitive) == nil,
+                   "Original transport evidence must contain no IPC credential")
+        let result = try XCTUnwrap(try JSONSerialization.jsonObject(with: raw) as? [String: Any])
+        try demand(Set(result.keys) == ["udid", "transport", "delivered", "nonce", "time"]
+                   && result["udid"] as? String == udid && result["nonce"] as? String == nonce
+                   && result["transport"] as? String == "simctl-system-openurl" && result["delivered"] as? Bool == true
+                   && (result["time"] as? Double)?.isFinite == true,
+                   "Only the exact successful original system transport is admissible")
+        try attachStudyProof("study-same-book-original-url-transport", result)
+        try waitFor("Original new-tab route or exact system confirmation", timeout: 30) {
+            springboard.alerts.count > 0 || ((try? self.activeDocument().session.id).map { $0 != originalID } ?? false)
+                || self.app.alerts["Unable to open link"].exists
+        }
+        if springboard.alerts.count > 0 {
+            try demand(springboard.alerts.count == 1, "One unambiguous system Open-in confirmation")
+            let alert = springboard.alerts.firstMatch
+            try demand(titles.contains(alert.label) || titles.contains(where: { alert.staticTexts[$0].exists }),
+                       "Only the original ChavrusaText Open-in prompt may be accepted")
+            let buttons = alert.buttons.matching(NSPredicate(format: "label == %@", "Open"))
+            try waitFor("Original system Open action") { buttons.count == 1 && buttons.firstMatch.isHittable }
+            buttons.firstMatch.tap()
+            try waitFor("Original system confirmation dismissed") { springboard.alerts.count == 0 }
+        }
+        try demand(app.wait(for: .runningForeground, timeout: 15), "Original app returned from real system URL")
+        try demand(try studyTargetPID() == originalPID, "Same-book navigation must not restart the application")
+        try demand(!app.alerts["Unable to open link"].exists, "Original route must genuinely admit this provider")
+        return ["nonce": nonce, "beforePID": originalPID, "afterPID": try studyTargetPID()]
+    }
+
+    @MainActor
+    private func selectStudyDocument(_ id: UUID) throws {
+        let strip = try requireControl("reader-document-tabs")
+        let target = control("reader-document-tab-" + id.uuidString)
+        for attempt in 0..<10 {
+            if target.exists && target.isHittable { break }
+            if target.exists && target.frame.maxX <= strip.frame.minX { strip.swipeRight() }
+            else if target.exists && target.frame.minX >= strip.frame.maxX { strip.swipeLeft() }
+            else if !target.exists { if attempt < 5 { strip.swipeRight() } else { strip.swipeLeft() } }
+            else { break } // A visible but occluded control must fail, never coordinate-fallback.
+        }
+        try demand(target.exists && target.isHittable, "Actual tab control for the exact document UUID")
+        tap(target)
+        try waitFor("Original native tab became active") { (try? self.activeDocument().session.id) == id }
+    }
+
+    @MainActor
+    fileprivate func exerciseSameBookStudyIsolation(_ backend: String) throws {
+        try demand(isPad, "Same-book isolation requires its declared wide iPad")
+        let fixture = try prepare(backend, landscape: true)
+        try chooseMode("page"); try selectCommentary(fixture)
+        try pickExtendedPane("right", group: fixture.groupID, title: fixture.groupTitle)
+        try focus(fixture.first, scenario: fixture)
+        let originalID = try activeDocument().session.id
+        let original = try studyTabWitness(originalID)
+        try demand(original.backend == backend && original.workKey == fixture.workKey
+                   && original.mode == "page" && original.activeSourceLocator == fixture.first.sourceLocator,
+                   "First genuine Study tab has the independently selected source")
+        let beforeIDs = Set(try workspace().documents.map { $0.session.id.uuidString })
+        let pane = try requireControl("study-commentary-scroll-right")
+        try requireCommentary(fixture.first, pane: pane)
+        pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+            .press(forDuration: 0.08, thenDragTo: pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        try requireControl("study-resume-sync-right")
+        let transport = try openStudyDuplicateThroughOriginalRoute(fixture, originalID: originalID)
+        try waitFor("Original public route created exactly one distinct document for the SAME real work", timeout: 90) {
+            guard let current = try? self.activeDocument(), let saved = try? self.workspace() else { return false }
+            let ids = Set(saved.documents.map { $0.session.id.uuidString })
+            return current.session.id != originalID && current.backend == backend
+                && ids.count == beforeIDs.count + 1 && ids.isSuperset(of: beforeIDs)
+                && self.app.staticTexts["reader-current-locator"].label == fixture.sectionLocator
+        }
+        let duplicateID = try activeDocument().session.id
+        try demand(duplicateID != originalID, "Duplicate book requires a distinct original document owner")
+        try chooseMode("page"); try selectCommentary(fixture)
+        try pickExtendedPane("right", group: fixture.groupID, title: fixture.groupTitle)
+        try focus(fixture.first, scenario: fixture)
+        try requireCommentary(fixture.first, pane: try requireControl("study-commentary-scroll-right"))
+        try demand(!control("study-resume-sync-right").exists,
+                   "The first tab's detached right pane must not leak into the duplicate's same right pane")
+        try chooseMode("parallel"); try selectCommentary(fixture); try focus(fixture.later, scenario: fixture)
+        try requireCommentary(fixture.later, pane: try requireControl("study-commentary-scroll-all"))
+        try demand(!control("study-resume-sync-all").exists,
+                   "The first tab's manually detached pane must not leak into the duplicate tab")
+        // An intentional empty selection is an existing supported UI state.
+        // Keep it across alternating tabs and restart to distinguish same-work
+        // tab preferences without requiring another synthetic commentary group.
+        tap(try requireControl("study-commentary-selection"))
+        let clear = app.buttons.matching(NSPredicate(format: "label IN %@", ["Clear Selection", "ניקוי הבחירה"])).firstMatch
+        try demand(clear.waitForExistence(timeout: 20) && clear.isHittable, "Original Clear Selection action")
+        tap(clear)
+        try waitFor("Only the duplicate has an intentional empty commentary selection") {
+            (try? self.activeDocument().session.studyLayout?.selectedGroupIDs) == []
+        }
+        let duplicate = try studyTabWitness(duplicateID)
+        try demand(duplicate.backend == backend && duplicate.workKey == fixture.workKey && duplicate.mode == "parallel"
+                   && duplicate.activeSourceLocator == fixture.later.sourceLocator && duplicate.selectedGroupIDs.isEmpty,
+                   "Same book has a distinct second native Study state")
+        let afterIDs = Set(try workspace().documents.map { $0.session.id.uuidString })
+        try demand(afterIDs == beforeIDs.union([duplicateID.uuidString]), "Preserve all original document UUIDs")
+        try demand(try studyTabWitness(originalID) == original, "Editing the duplicate cannot rewrite the first tab")
+        try selectStudyDocument(originalID)
+        try requireControl("reader-study-surface-page")
+        try demand(try studyTabWitness(originalID) == original, "Real tab return restores the first mode/group/anchor")
+        try requireCommentary(fixture.first, pane: try requireControl("study-commentary-scroll-right"))
+        let detachAfterReturn = control("study-resume-sync-right").exists
+        // Manual detach is local live pane state, not a serialized preference.
+        // Record whether the original pane survived; never infer cold detach
+        // restoration from the durable syncEnabled preference.
+        if detachAfterReturn { tap(try requireControl("study-resume-sync-right")) }
+        try selectStudyDocument(duplicateID)
+        try requireControl("reader-study-surface-parallel")
+        try demand(try studyTabWitness(duplicateID) == duplicate, "Alternating tabs retains the duplicate's empty selection")
+        try demand(textElements(fixture.later.targetLocator).isEmpty, "The first tab's selected commentary cannot leak")
+        try attachWorkspaceSnapshot("study-\(backend)-same-book-before-cold-restart")
+        coldRelaunchRemovingScenario()
+        try requireControl("reader-study-surface-parallel", timeout: 90)
+        try waitFor("Cold restore retains both exact same-book document owners and their independent preferences") {
+            (try? self.activeDocument().session.id) == duplicateID
+                && (try? self.studyTabWitness(originalID)) == original
+                && (try? self.studyTabWitness(duplicateID)) == duplicate
+                && Set((try? self.workspace().documents.map { $0.session.id.uuidString }) ?? []) == afterIDs
+        }
+        try selectStudyDocument(originalID)
+        try requireControl("reader-study-surface-page")
+        try requireCommentary(fixture.first, pane: try requireControl("study-commentary-scroll-right"))
+        let restoredOriginal = try studyTabWitness(originalID)
+        try selectStudyDocument(duplicateID)
+        try requireControl("reader-study-surface-parallel")
+        let restoredDuplicate = try studyTabWitness(duplicateID)
+        try demand(restoredOriginal == original && restoredDuplicate == duplicate,
+                   "Both real tab returns after restart preserve independent Study ownership")
+        try attachStudyProof("study-same-book-isolation-proof", ["schema": "otzaria.study-same-book-native/1",
+            "backend": backend, "workKey": fixture.workKey, "sectionLocator": fixture.sectionLocator,
+            "oracleSHA256": try XCTUnwrap(ProcessInfo.processInfo.environment["STUDY_LAYOUT_ORACLE_SHA256"]),
+            "beforeDocumentIDs": beforeIDs.sorted(), "afterDocumentIDs": afterIDs.sorted(),
+            "original": try studyJSON(original), "duplicate": try studyJSON(duplicate),
+            "restoredOriginal": try studyJSON(restoredOriginal), "restoredDuplicate": try studyJSON(restoredDuplicate),
+            "originalWasManuallyDetached": true, "duplicateInheritedDetachment": false,
+            "originalDetachVisibleOnReturn": detachAfterReturn, "transport": transport])
+        try attachWorkspaceSnapshot("study-\(backend)-same-book-cold-restored")
+        capture("study-\(backend)-same-book-isolation")
+    }
+
+    private func studySpeechText(_ value: String) -> String {
+        normalized(value).components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }.joined(separator: " ").lowercased()
+    }
+
+    @MainActor
+    private func studySpeechPhrase(_ value: String) throws -> String {
+        let words = studySpeechText(value).split(separator: " ")
+        var result: [Substring] = []
+        for word in words {
+            result.append(word)
+            if result.count >= 3 && result.joined(separator: " ").count >= 10 { break }
+        }
+        let phrase = result.joined(separator: " ")
+        try demand(phrase.count >= 10, "A meaningful spoken phrase must come from independent original content")
+        return phrase
+    }
+
+    @available(iOS 27.0, *)
+    @MainActor
+    private func requireStudySpeech(_ name: String, expected: [String]) throws -> [String: Any] {
+        app.activate()
+        try demand(app.wait(for: .runningForeground, timeout: 15), "Original Study application is foreground before spoken traversal")
+        let service = XCUIDevice.shared.voiceOverService
+        if !service.isEnabled { try service.enable() }
+        try demand(service.isEnabled, "VoiceOver must actually be running")
+        var speech: [[String: String]] = []
+        func includesEveryPhrase() -> Bool {
+            expected.allSatisfy { phrase in
+                speech.contains { studySpeechText($0["utterance"] ?? "").contains(studySpeechText(phrase)) }
+            }
+        }
+        defer {
+            // Keep the literal outputs even when speech/navigation or the
+            // assertion fails. AX labels and accessibility audits are not speech.
+            try? attachStudyProof("study-voiceover-stage-" + name,
+                                  ["name": name, "expected": expected, "speech": speech])
+        }
+        // A real movement establishes VoiceOver focus and returns its literal
+        // output. currentSpeech alone does not establish an initially focused
+        // element, so it is not used as a readiness assumption.
+        speech.append(["direction": "forward", "utterance": try service.moveForward().utterance])
+        for forward in [true, false] {
+            var previous: String?
+            var repeats = 0
+            for _ in 0..<160 {
+                if includesEveryPhrase() && speech.count > 1 { break }
+                let utterance = try (forward ? service.moveForward() : service.moveBackward()).utterance
+                speech.append(["direction": forward ? "forward" : "backward", "utterance": utterance])
+                repeats = previous == utterance ? repeats + 1 : 0
+                previous = utterance
+                if repeats >= 4 { break }
+            }
+            if includesEveryPhrase() { break }
+        }
+        try demand(includesEveryPhrase(), "Actual VoiceOver must speak every independently expected phrase in " + name)
+        try service.disable() // Native touch operates only between spoken passes.
+        return ["name": name, "expected": expected, "speech": speech]
+    }
+
+    @MainActor
+    fileprivate func exerciseStudyVoiceOverAndKeyboardReturn(_ backend: String) throws {
+        try demand(isPad, "Study spoken traversal requires the declared wide iPad")
+        guard #available(iOS 27.0, *) else {
+            try demand(false, "The required original iOS27 VoiceOver service is unavailable"); return
+        }
+        let service = XCUIDevice.shared.voiceOverService
+        let wasEnabled = service.isEnabled
+        addTeardownBlock {
+            try await MainActor.run {
+                let service = XCUIDevice.shared.voiceOverService
+                if wasEnabled { if !service.isEnabled { XCTAssertNoThrow(try service.enable()) } }
+                else { XCTAssertNoThrow(try service.disable()) }
+            }
+        }
+        if service.isEnabled { try service.disable() }
+        let fixture = try prepare(backend, landscape: true)
+        let id = try activeDocument().session.id
+        var stages: [[String: Any]] = []
+        try openOriginalMoreMenu(); tap(try requireControl("reader-study-layout-menu"))
+        stages.append(try requireStudySpeech("layout-menu", expected: ["ספר", "מקראות גדולות", "צורת הדף", "מקביל"]))
+        tap(try requireControl("reader-study-layout-integrated"))
+        try requireControl("reader-study-surface-integrated"); try selectCommentary(fixture)
+        try focus(fixture.first, scenario: fixture); try requireCommentary(fixture.first)
+        stages.append(try requireStudySpeech("integrated-content", expected: ["מפרשים", "הסתרת המפרשים",
+            try studySpeechPhrase(fixture.first.sourceExcerpt), try studySpeechPhrase(fixture.first.targetExcerpt)]))
+        tap(try requireControl("study-commentary-selection"))
+        stages.append(try requireStudySpeech("commentary-menu", expected: [fixture.groupTitle, "ניקוי הבחירה"]))
+        tap(try requireControl("study-commentary-choice-" + fixture.groupID))
+        try selectCommentary(fixture)
+        try chooseMode("page"); try pickExtendedPane("right", group: fixture.groupID, title: fixture.groupTitle)
+        try focus(fixture.first, scenario: fixture)
+        let pane = try requireControl("study-commentary-scroll-right")
+        try requireCommentary(fixture.first, pane: pane)
+        pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+            .press(forDuration: 0.08, thenDragTo: pane.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        try requireControl("study-resume-sync-right")
+        stages.append(try requireStudySpeech("page-controls", expected: ["רוחב אזור הפירוש", "חזרה לסנכרון עם המקור"]))
+        try focus(fixture.first, scenario: fixture)
+        tap(try requireControl("study-resume-sync-right"))
+        try waitFor("The actual Resume control restores follow mode") { !self.control("study-resume-sync-right").exists }
+        try requireCommentary(fixture.first, pane: try requireControl("study-commentary-scroll-right"))
+        let before = try studyTabWitness(id)
+        let pid = try studyTargetPID()
+        tap(readerLibraryPaletteLauncher())
+        let palette = try requireControl("reader-library-command-palette")
+        let input = palette.textFields.firstMatch
+        try demand(input.waitForExistence(timeout: 20) && input.isHittable, "Original palette over the real Study reader")
+        input.tap(); input.typeKey("a", modifierFlags: .command); input.typeText(fixture.bookTitle)
+        try waitFor("Original keyboard field contains the real book query") { input.value as? String == fixture.bookTitle }
+        try sendNativeHID(.keyboardEscape)
+        try waitFor("Actual hardware Escape dismisses the original overlay") { !palette.exists }
+        try requireControl("reader-study-surface-page")
+        try demand(try studyTargetPID() == pid, "Keyboard return preserves the actual application process")
+        try waitFor("Keyboard return preserves the same Study document and recorded mode/group/anchor/collapse/sync fields") {
+            (try? self.activeDocument().session.id) == id && (try? self.studyTabWitness(id)) == before
+        }
+        let after = try studyTabWitness(id)
+        try requireCommentary(fixture.first, pane: try requireControl("study-commentary-scroll-right"))
+        try attachStudyProof("study-native-voiceover-keyboard-proof", ["schema": "otzaria.study-voiceover-native/1",
+            "backend": backend, "workKey": fixture.workKey,
+            "oracleSHA256": try XCTUnwrap(ProcessInfo.processInfo.environment["STUDY_LAYOUT_ORACLE_SHA256"]),
+            "stages": stages, "keyboardUsage": UIKeyboardHIDUsage.keyboardEscape.rawValue,
+            "keyboardBefore": try studyJSON(before), "keyboardAfter": try studyJSON(after),
+            "beforePID": pid, "afterPID": try studyTargetPID(), "resumeRemoved": true,
+            "scope": "ACTUAL_STUDY_SPEECH_AND_ORIGINAL_HID_ESCAPE_RETURN_NOT_FULL_KEYBOARD_TRAVERSAL"])
+        capture("study-\(backend)-actual-voiceover-keyboard-return")
+    }
+}
+
+extension StudyLayoutPadAcceptanceTests {
+    @MainActor func testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore() throws { try exerciseSameBookStudyIsolation("otzaria") }
+    @MainActor func testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore() throws { try exerciseSameBookStudyIsolation("sefaria") }
+    @MainActor func testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore() throws { try exerciseSameBookStudyIsolation("sefariaEmbedded") }
+    @MainActor func testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn() throws { try exerciseStudyVoiceOverAndKeyboardReturn("otzaria") }
+    @MainActor func testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn() throws { try exerciseStudyVoiceOverAndKeyboardReturn("sefaria") }
+    @MainActor func testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn() throws { try exerciseStudyVoiceOverAndKeyboardReturn("sefariaEmbedded") }
+}

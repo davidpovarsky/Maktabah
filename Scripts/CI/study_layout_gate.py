@@ -1,4 +1,4 @@
-"""Additional Study16 gate. Original Release114/UI verifier remains unchanged.
+"""Additional Study22 gate. Original Release114/UI verifier remains unchanged.
 
 This module validates retained observations. It never creates native observations,
 changes provider text, infers a passed case, or substitutes portable controls for
@@ -13,6 +13,7 @@ import re
 import runpy
 import stat
 import subprocess
+import unicodedata
 import uuid
 import zipfile
 
@@ -37,12 +38,26 @@ PAD = tuple("StudyLayoutPadAcceptanceTests/" + name for name in (
     "testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
     "testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
     "testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+    "testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+    "testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+    "testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+    "testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+    "testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+    "testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
 ))
 PHONE = tuple("StudyLayoutPhoneAcceptanceTests/" + name for name in (
     "testOtzariaCompactRotationAndDynamicType",
     "testSefariaCompactRotationAndDynamicType",
     "testEmbeddedSefariaCompactRotationAndDynamicType",
 ))
+PROVIDER_NAMES = {"Otzaria": "otzaria", "Sefaria": "sefaria", "EmbeddedSefaria": "sefariaEmbedded"}
+TAB_CASES = {"StudyLayoutPadAcceptanceTests/test" + name + "SameBookStudyTabsRemainIndependentAfterColdRestore": backend
+             for name, backend in PROVIDER_NAMES.items()}
+SPEECH_CASES = {"StudyLayoutPadAcceptanceTests/test" + name + "ActualStudyVoiceOverAndHardwareKeyboardReturn": backend
+                for name, backend in PROVIDER_NAMES.items()}
+FEATURE_JOB = "Additional Study22 and original embedded observer"
+INTERACTION_DRIVERS = ("Scripts/CI/runtime27-url-delivery.py", "Scripts/CI/runtime27-hid.py",
+                       "Scripts/CI/runtime27_interruption.py")
 SOURCE_PATHS = ("Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests", "Maktabah-iOSNativeTests")
 DRIVERS = (
     WORKFLOW, ".github/workflows/ios-testflight.yml",
@@ -54,7 +69,7 @@ DRIVERS = (
     "Scripts/CI/prepare-faithful-ipad-fixtures.py", "tools/verify_xcresult_zero_skips.py",
     "Scripts/CI/runtime27-release-stages.py", "Scripts/CI/original_editor_sdk_routes.py",
     "Scripts/CI/miniapps-simulator-containers.py", "Scripts/CI/select-runtime27-toolchain.py",
-)
+) + INTERACTION_DRIVERS
 RPCS = {
     "01-resource-before": ("runtime.actionContract", None),
     "02-source": ("text.load", {"ref": "Genesis 1", "context": True, "fallbackOnDefaultVersions": True}),
@@ -424,6 +439,168 @@ def attachment_bindings(root, selectors, prefix, device, target, guard):
     return selected
 
 
+def spoken_text(value):
+    require(isinstance(value, str), "Missing literal VoiceOver output")
+    text = "".join(c for c in unicodedata.normalize("NFD", value) if not unicodedata.category(c).startswith("M"))
+    return " ".join("".join(c if c.isalnum() else " " for c in text).lower().split())
+
+
+def spoken_phrase(value):
+    words = []
+    for word in spoken_text(value).split():
+        words.append(word)
+        if len(words) >= 3 and len(" ".join(words)) >= 10:
+            break
+    result = " ".join(words)
+    require(len(result) >= 10, "Independent source has no meaningful spoken phrase")
+    return result
+
+
+def native_tab_state(value, backend, scenario):
+    fields = {"id", "backend", "workKey", "mode", "selectedGroupIDs", "leftGroupID", "rightGroupID",
+              "activeSourceLocator", "collapsedSourceIDs", "syncEnabled"}
+    require(isinstance(value, dict) and set(value) == fields, "Missing recorded actual Study tab fields")
+    uuid.UUID(value["id"])
+    require(value["backend"] == backend and value["workKey"] == scenario["workKey"]
+            and value["activeSourceLocator"].startswith(backend + "|" + scenario["workKey"] + "|")
+            and type(value["syncEnabled"]) is bool, "Study tab belongs to another provider/work")
+    for key in ("selectedGroupIDs", "collapsedSourceIDs"):
+        require(isinstance(value[key], list) and all(isinstance(x, str) for x in value[key])
+                and len(set(value[key])) == len(value[key]), "Invalid native Study tab preferences")
+    require(isinstance(value["leftGroupID"], str) and isinstance(value["rightGroupID"], str),
+            "Missing native commentary pane identity")
+
+
+def verify_study_interactions(root, source, result, package, device, guard):
+    """Require six actual case attachments plus the unchanged native transports.
+
+    Raw speech is retained exactly; normalization is confined to comparing a
+    spoken phrase with its independently supplied original source text. It never
+    changes an oracle, RPC, xcresult export or attachment digest.
+    """
+    root = Path(root)
+    folder = root / "ipad/transports"
+    receipt = read(folder, "RESULT.json")
+    require(receipt.get("status") == "ORIGINAL_OWNED_INTERACTIONS_COMPLETED"
+            and receipt.get("udid") == device["udid"] and receipt.get("xcodebuild_exit_code") == 0,
+            "Missing completed original owned interaction services")
+    require(receipt.get("drivers") == {p: source["drivers"][p] for p in INTERACTION_DRIVERS},
+            "Interaction services are not bound to the exact original drivers")
+    require(receipt.get("cleanup") == {"url": "STOPPED", "hid": "STOPPED"},
+            "Original owned interaction service cleanup is unverified")
+    start, end = timestamp(receipt["started_at"]), timestamp(receipt["completed_at"])
+    require(timestamp(result["started_at"]) <= start <= end <= timestamp(result["completed_at"]),
+            "Interaction services are outside the actual native attempt")
+    for name, transport in (("url", "simctl-system-openurl"), ("hid", "idb-real-HID")):
+        ready = read(folder, name + "-ready.json")
+        require(set(ready) == {"udid", "transport"} and ready["udid"] == device["udid"]
+                and ready["transport"] == transport, "Original transport readiness belongs to another device")
+    hid_driver = runpy.run_path(str(Path(__file__).with_name("runtime27-hid.py")))
+    tools = read(folder, "hid-tools.json")
+    require(tools.get("version") == hid_driver["VERSION"] and tools.get("asset_sha256") == hid_driver["ASSETS"]
+            and tools.get("registry") == "NOT_USED_DIRECT_DOMAIN_SOCKET" and tools.get("ui_acceptance") == "NOT_RUN",
+            "Original pinned native HID preparation is missing or changed")
+
+    def events(name, selectors, prefix, transport, extra):
+        actual = [json.loads(line) for line in file_bytes(folder, name + "-events.jsonl").splitlines() if line]
+        require(len(actual) == len(selectors), "Missing/duplicate original " + name + " transport events")
+        nonces = set()
+        for event in actual:
+            require(isinstance(event, dict) and set(event) == {"udid", "transport", "delivered", "nonce", "time"} | extra
+                    and event["udid"] == device["udid"] and event["transport"] == transport
+                    and event["delivered"] is True and type(event["time"]) in (int, float),
+                    "Foreign/failed original " + name + " transport event")
+            nonce = str(uuid.UUID(event["nonce"]))
+            require(nonce not in nonces and start.timestamp() <= event["time"] <= end.timestamp(),
+                    "Replayed/stale original interaction nonce")
+            nonces.add(nonce)
+            if name == "hid":
+                uuid.UUID(event["request_id"])
+                require(type(event["key"]) is int and event["key"] == 41, "Study keyboard scope is original HID Escape only")
+        attachments = attachment_bindings(root / "ipad" / (name + "-attachments"), selectors, prefix,
+                                          device["udid"], "Maktabah-iOSUITests", guard)
+        selected = {case: read(root / "ipad" / (name + "-attachments"), row["path"])
+                    for case, row in attachments.items()}
+        require(sorted(canonical(v) for v in selected.values()) == sorted(canonical(v) for v in actual),
+                "Original transport events differ from the actual per-case acknowledgments")
+        return selected, nonces
+
+    urls, url_nonces = events("url", TAB_CASES, "study-same-book-original-url-transport", "simctl-system-openurl", set())
+    _, hid_nonces = events("hid", SPEECH_CASES, "r27-hid-transport-only-41", "idb-real-HID", {"request_id", "key"})
+    require(url_nonces.isdisjoint(hid_nonces), "Native interaction nonces are reused across services")
+    oracle = read(root / "source", package["oracle"]["path"])
+    scenarios = {row["backend"]: row for row in oracle["cases"]}
+    tabs = attachment_bindings(root / "ipad/same-book-proofs", TAB_CASES, "study-same-book-isolation-proof",
+                               device["udid"], "Maktabah-iOSUITests", guard)
+    for case, backend in TAB_CASES.items():
+        proof = read(root / "ipad/same-book-proofs", tabs[case]["path"])
+        scenario = scenarios[backend]
+        require(proof.get("schema") == "otzaria.study-same-book-native/1" and proof.get("backend") == backend
+                and proof.get("workKey") == scenario["workKey"] and proof.get("sectionLocator") == scenario["sectionLocator"]
+                and proof.get("oracleSHA256") == package["oracle"]["sha256"], "Wrong same-book native source proof")
+        original, duplicate = proof["original"], proof["duplicate"]
+        for value in (original, duplicate, proof["restoredOriginal"], proof["restoredDuplicate"]):
+            native_tab_state(value, backend, scenario)
+        require(uuid.UUID(original["id"]) != uuid.UUID(duplicate["id"]), "Same-book tabs reused one document UUID")
+        require(original["mode"] == "page" and original["selectedGroupIDs"] == [scenario["groupID"]]
+                and original["activeSourceLocator"] == scenario["first"]["sourceLocator"]
+                and duplicate["mode"] == "parallel" and duplicate["selectedGroupIDs"] == []
+                and duplicate["activeSourceLocator"] == scenario["later"]["sourceLocator"],
+                "Same-book mode/group/anchor isolation was not observed")
+        require(proof["restoredOriginal"] == original and proof["restoredDuplicate"] == duplicate,
+                "Same-book cold restore changed actual tab preferences")
+        before = [str(uuid.UUID(value)) for value in proof["beforeDocumentIDs"]]
+        after = [str(uuid.UUID(value)) for value in proof["afterDocumentIDs"]]
+        require(len(set(before)) == len(before) and len(set(after)) == len(after)
+                and str(uuid.UUID(original["id"])) in before and str(uuid.UUID(duplicate["id"])) not in before
+                and set(after) == set(before) | {str(uuid.UUID(duplicate["id"]))},
+                "Original same-book navigation lost, duplicated or replaced documents")
+        transport = proof["transport"]
+        require(transport.get("nonce") == urls[case]["nonce"]
+                and re.fullmatch(r"[1-9][0-9]*", transport.get("beforePID", ""))
+                and transport["beforePID"] == transport.get("afterPID"), "Same-book route restarted/substituted the app")
+        require(proof.get("originalWasManuallyDetached") is True and proof.get("duplicateInheritedDetachment") is False
+                and type(proof.get("originalDetachVisibleOnReturn")) is bool,
+                "Actual first-tab detachment and duplicate independence are missing")
+
+    speech = attachment_bindings(root / "ipad/speech-proofs", SPEECH_CASES, "study-native-voiceover-keyboard-proof",
+                                 device["udid"], "Maktabah-iOSUITests", guard)
+    for case, backend in SPEECH_CASES.items():
+        proof = read(root / "ipad/speech-proofs", speech[case]["path"])
+        scenario = scenarios[backend]
+        require(proof.get("schema") == "otzaria.study-voiceover-native/1" and proof.get("backend") == backend
+                and proof.get("workKey") == scenario["workKey"] and proof.get("oracleSHA256") == package["oracle"]["sha256"],
+                "Wrong native Study speech/source proof")
+        expected = {"layout-menu": ["ספר", "מקראות גדולות", "צורת הדף", "מקביל"],
+                    "integrated-content": ["מפרשים", "הסתרת המפרשים", spoken_phrase(scenario["first"]["sourceExcerpt"]),
+                                           spoken_phrase(scenario["first"]["targetExcerpt"])],
+                    "commentary-menu": [scenario["groupTitle"], "ניקוי הבחירה"],
+                    "page-controls": ["רוחב אזור הפירוש", "חזרה לסנכרון עם המקור"]}
+        stages = proof.get("stages")
+        require(isinstance(stages, list) and [s.get("name") for s in stages] == list(expected),
+                "Missing/duplicate native Study speech stage")
+        for stage in stages:
+            require(stage.get("expected") == expected[stage["name"]], "Speech expectations differ from the original UI/source")
+            outputs = stage.get("speech")
+            require(isinstance(outputs, list) and 2 <= len(outputs) <= 321
+                    and outputs[0].get("direction") == "forward"
+                    and all(set(o) == {"direction", "utterance"} and o["direction"] in {"forward", "backward"}
+                            and isinstance(o["utterance"], str) and o["utterance"] for o in outputs)
+                    and any(o["direction"] in {"forward", "backward"} for o in outputs),
+                    "Actual VoiceOver navigation outputs are missing")
+            require(all(any(spoken_text(phrase) in spoken_text(o["utterance"]) for o in outputs)
+                        for phrase in expected[stage["name"]]), "Actual VoiceOver did not speak required Study content/control")
+        before, after = proof["keyboardBefore"], proof["keyboardAfter"]
+        native_tab_state(before, backend, scenario); native_tab_state(after, backend, scenario)
+        require(before == after and before["mode"] == "page" and before["selectedGroupIDs"] == [scenario["groupID"]]
+                and before["activeSourceLocator"] == scenario["first"]["sourceLocator"]
+                and type(proof.get("keyboardUsage")) is int and proof["keyboardUsage"] == 41
+                and proof.get("resumeRemoved") is True and re.fullmatch(r"[1-9][0-9]*", proof.get("beforePID", ""))
+                and proof["beforePID"] == proof.get("afterPID")
+                and proof.get("scope") == "ACTUAL_STUDY_SPEECH_AND_ORIGINAL_HID_ESCAPE_RETURN_NOT_FULL_KEYBOARD_TRAVERSAL",
+                "Original native keyboard return changed Study state or exceeded its actual scope")
+
+
 def verify_native_case(summary, tree, log, device, guard):
     """Unit-observer verification is separate; never relax the original UI parser."""
     require(summary.get("result") == "Passed" and summary.get("totalTestCount") == 1
@@ -643,11 +820,14 @@ def verify_evidence(root, source, run, *, raw_artifact=None, native_pending=Fals
                 and fixture.get("quickCheck", "").lower() == "ok", "Missing genuine original native fixture")
     require(executions["observer"]["device"]["udid"] == executions["ipad"]["device"]["udid"]
             != executions["iphone"]["device"]["udid"], "Study device ownership aliases")
+    verify_study_interactions(root, source, result, package, executions["ipad"]["device"], guard)
     if not native_pending:
         require(raw_artifact is not None, "Missing actual native raw artifact")
         verify_artifact_metadata(raw_artifact, run, RAW_ARTIFACT, result.get("raw_artifact"))
     return {"status": "STUDY_LAYOUT_RELEASE_GATE_PASS", "checkout_sha": source["checkout_sha"],
-            "acceptance_run": run["id"], "run_attempt": run["run_attempt"], "required_ui_passed": 16,
+            "acceptance_run": run["id"], "run_attempt": run["run_attempt"], "required_ui_passed": len(PAD) + len(PHONE),
+            "same_book_provider_cases_passed": len(TAB_CASES), "actual_study_speech_provider_cases_passed": len(SPEECH_CASES),
+            "keyboard_scope": "ORIGINAL_HID_ESCAPE_RETURN_NOT_FULL_KEYBOARD_TRAVERSAL",
             "separate_original_observer_passed": 1, "failed": 0, "skipped": 0,
             "original_source_asset": descriptor,
             "original_release114_replaced": False, "performance_or_physical_device_claim": False}

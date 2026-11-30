@@ -118,7 +118,7 @@ jobs:
             --run "$ACCEPTANCE_RUN" --expected-sha "$(git rev-parse HEAD)" \
             --out "$BUILD_DIR/logs/runtime27-release-gate.json"
 
-      - name: Require same-run Study16 and original embedded observer before signing
+      - name: Require same-run Study22 and original embedded observer before signing
         env:
           GH_TOKEN: ${{ github.token }}
           ACCEPTANCE_RUN: ${{ inputs.ui_acceptance_run }}

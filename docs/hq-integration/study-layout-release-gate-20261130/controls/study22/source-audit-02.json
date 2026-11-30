@@ -1,0 +1,207 @@
+{
+  "scope": "SOURCE_ONLY_REVIEW_NO_NATIVE_ACCEPTANCE",
+  "base": "97f5a5dde198db3882a560fdfbe57044e5066f92",
+  "source_newline_rule": "TRACKED_SOURCE_GIT_LF_ONLY_RAW_EVIDENCE_UNTOUCHED",
+  "source_files": {
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": {
+      "canonical_sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+      "raw_sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+    },
+    "Scripts/CI/study_layout_gate.py": {
+      "canonical_sha256": "8a8c9552fd232e171b98ae17ee93d8e89571caa90c82b196fe1a89d5191fc342",
+      "raw_sha256": "8a8c9552fd232e171b98ae17ee93d8e89571caa90c82b196fe1a89d5191fc342"
+    },
+    "Scripts/CI/study-layout-native.py": {
+      "canonical_sha256": "8f3b79e5ae1e11957c999ac267bc9327fa00af672f09b60230f2c5e00f5ce769",
+      "raw_sha256": "8f3b79e5ae1e11957c999ac267bc9327fa00af672f09b60230f2c5e00f5ce769"
+    },
+    "Scripts/CI/verify-study-layout-release-gate.py": {
+      "canonical_sha256": "76be583e87a7e97e17a69aec78952795e44c544ee9d617bc0edd5b432f1ee4c5",
+      "raw_sha256": "76be583e87a7e97e17a69aec78952795e44c544ee9d617bc0edd5b432f1ee4c5"
+    },
+    "Tests/HQ/study-layout/StudyReleaseGateChecks.py": {
+      "canonical_sha256": "2599b944c9ce1a8d62997bd60286abe33e57158d9dcf5d88d7544e1cab1e7cd2",
+      "raw_sha256": "2599b944c9ce1a8d62997bd60286abe33e57158d9dcf5d88d7544e1cab1e7cd2"
+    },
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "canonical_sha256": "b5fef514d6cea611ef10880cb253f2bff3e23995b72bed370dc02aa1bf0b5dc5",
+      "raw_sha256": "b5fef514d6cea611ef10880cb253f2bff3e23995b72bed370dc02aa1bf0b5dc5"
+    },
+    ".github/workflows/ios-testflight.yml": {
+      "canonical_sha256": "d4bc6a28f4c90a7584c713db081b0063035ffe54c396d58e31fc05420163572f",
+      "raw_sha256": "d4bc6a28f4c90a7584c713db081b0063035ffe54c396d58e31fc05420163572f"
+    },
+    "docs/hq-integration/study-layout-release-gate-20261130/EXECUTION_HANDOFF.md": {
+      "canonical_sha256": "0c6f69070455e0d4134c31dc639e1396b0a8423797796eb23b7b736a771a519d",
+      "raw_sha256": "0c6f69070455e0d4134c31dc639e1396b0a8423797796eb23b7b736a771a519d"
+    }
+  },
+  "original_16_prefix_bytes": 109715,
+  "original_16_prefix_sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283",
+  "original_16_prefix_equal": true,
+  "original_test_bodies": {
+    "testOtzariaFourModesUseActualNativeReaderAndCommentary": {
+      "original_sha256": "7c22bd3ed7e0df380256c91cac1568d535d7afd4be61c469ad030d218cd056de",
+      "current_sha256": "7c22bd3ed7e0df380256c91cac1568d535d7afd4be61c469ad030d218cd056de",
+      "equal": true
+    },
+    "testSefariaFourModesUseActualNativeReaderAndCommentary": {
+      "original_sha256": "acc57e51244e893e0ab28521455ce3d2792a8af142404691b24817d40f035e13",
+      "current_sha256": "acc57e51244e893e0ab28521455ce3d2792a8af142404691b24817d40f035e13",
+      "equal": true
+    },
+    "testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary": {
+      "original_sha256": "7c8a552c9805d1df1d59f6ea1da2bba925d22a975deec2c650b1b3d04be0bb0e",
+      "current_sha256": "7c8a552c9805d1df1d59f6ea1da2bba925d22a975deec2c650b1b3d04be0bb0e",
+      "equal": true
+    },
+    "testOtzariaPaneSyncBookSwitchAndColdRestore": {
+      "original_sha256": "c2f8ededdf230bbe5aaaec19dfc4db68f645755aa4aed380114a1e29b3c28bb4",
+      "current_sha256": "c2f8ededdf230bbe5aaaec19dfc4db68f645755aa4aed380114a1e29b3c28bb4",
+      "equal": true
+    },
+    "testSefariaPaneSyncBookSwitchAndColdRestore": {
+      "original_sha256": "fda4f60f4b1372293f1b6be9a1c69e191daef67a10fba9c3c6ec3d8a8632b926",
+      "current_sha256": "fda4f60f4b1372293f1b6be9a1c69e191daef67a10fba9c3c6ec3d8a8632b926",
+      "equal": true
+    },
+    "testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore": {
+      "original_sha256": "153e395cbf3a36fceade38641912f804d5b2314bb30c7520b7c5fab4f2387190",
+      "current_sha256": "153e395cbf3a36fceade38641912f804d5b2314bb30c7520b7c5fab4f2387190",
+      "equal": true
+    },
+    "testSefariaSearchManualScrollAndBookReentryPreservePosition": {
+      "original_sha256": "a846bd2e763f569d76ceb4501481cd5ad2dac010627bf72ea3c0a9da4047f006",
+      "current_sha256": "a846bd2e763f569d76ceb4501481cd5ad2dac010627bf72ea3c0a9da4047f006",
+      "equal": true
+    },
+    "testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor": {
+      "original_sha256": "75cfaeea3095f78b5e71cf76741c3657de0a93c24033a659c879a2de98c158f0",
+      "current_sha256": "75cfaeea3095f78b5e71cf76741c3657de0a93c24033a659c879a2de98c158f0",
+      "equal": true
+    },
+    "testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor": {
+      "original_sha256": "c69c4a1efe564e29f2822beb9fed18b48917d8e69d1a39abc1ee27d2c6d0a42d",
+      "current_sha256": "c69c4a1efe564e29f2822beb9fed18b48917d8e69d1a39abc1ee27d2c6d0a42d",
+      "equal": true
+    },
+    "testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor": {
+      "original_sha256": "40044a9b18b8ec9b9b363b5cef7d056b6bb76b5996199cc14bf2a8e777cd92f1",
+      "current_sha256": "40044a9b18b8ec9b9b363b5cef7d056b6bb76b5996199cc14bf2a8e777cd92f1",
+      "equal": true
+    },
+    "testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation": {
+      "original_sha256": "65b73779f5b66c0f4682680af866ee2870bd7c614f06be263e8d1bcd738b6714",
+      "current_sha256": "65b73779f5b66c0f4682680af866ee2870bd7c614f06be263e8d1bcd738b6714",
+      "equal": true
+    },
+    "testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation": {
+      "original_sha256": "671349a646be44ad416929d33c8f219928255c670f0df27f4b9f35374c6b0e78",
+      "current_sha256": "671349a646be44ad416929d33c8f219928255c670f0df27f4b9f35374c6b0e78",
+      "equal": true
+    },
+    "testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation": {
+      "original_sha256": "f1f5b4e97f3f1317dadbe376487c91b75118ebee1bf33bcccca0d47f364d3722",
+      "current_sha256": "f1f5b4e97f3f1317dadbe376487c91b75118ebee1bf33bcccca0d47f364d3722",
+      "equal": true
+    },
+    "testOtzariaCompactRotationAndDynamicType": {
+      "original_sha256": "b7439c11e6ac58b6fc44016b4268a61ebf38fcc02492a5d5f890dab61bc3a021",
+      "current_sha256": "b7439c11e6ac58b6fc44016b4268a61ebf38fcc02492a5d5f890dab61bc3a021",
+      "equal": true
+    },
+    "testSefariaCompactRotationAndDynamicType": {
+      "original_sha256": "52990fbbb6e3711a4fe3d077085a790bb224e285ef39283426ed26a5fec8ca2d",
+      "current_sha256": "52990fbbb6e3711a4fe3d077085a790bb224e285ef39283426ed26a5fec8ca2d",
+      "equal": true
+    },
+    "testEmbeddedSefariaCompactRotationAndDynamicType": {
+      "original_sha256": "014312b24ecbb1bef1303330532be3be5d985799ead1bec5da474a78d26f67af",
+      "current_sha256": "014312b24ecbb1bef1303330532be3be5d985799ead1bec5da474a78d26f67af",
+      "equal": true
+    }
+  },
+  "selector_counts": {
+    "ipad": 19,
+    "iphone": 3,
+    "total": 22
+  },
+  "workflow_inverse": {
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "inverse_equals_original": true,
+      "only_change": "ADDITIVE_STUDY_JOB_OR_STEP_NAME_16_TO_22"
+    },
+    ".github/workflows/ios-testflight.yml": {
+      "inverse_equals_original": true,
+      "only_change": "ADDITIVE_STUDY_JOB_OR_STEP_NAME_16_TO_22"
+    }
+  },
+  "unchanged_original_gates_and_drivers": {
+    "Scripts/CI/runtime27-release-manifest.json": {
+      "original_sha256": "efc17b2c9514f12cd55b787128d6f7c30c0acdbe37335cae87ff11caa4b11a5f",
+      "current_sha256": "efc17b2c9514f12cd55b787128d6f7c30c0acdbe37335cae87ff11caa4b11a5f",
+      "equal": true
+    },
+    "Scripts/CI/runtime27-release-stages.py": {
+      "original_sha256": "869d49ca1fe53d30ce95251a99b966490996a07ba3de0c91ee7c176e85bb1c67",
+      "current_sha256": "869d49ca1fe53d30ce95251a99b966490996a07ba3de0c91ee7c176e85bb1c67",
+      "equal": true
+    },
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "original_sha256": "c181a9ddf92685e61dd5fb1ea79c82a7111f40dc55527ea740dbf79cd1348b0a",
+      "current_sha256": "c181a9ddf92685e61dd5fb1ea79c82a7111f40dc55527ea740dbf79cd1348b0a",
+      "equal": true
+    },
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "original_sha256": "f8f6c77b7c294c1334a72a742ea6e318dd74305ba3000caaa80db16ee2bfddf9",
+      "current_sha256": "f8f6c77b7c294c1334a72a742ea6e318dd74305ba3000caaa80db16ee2bfddf9",
+      "equal": true
+    },
+    "Scripts/CI/runtime27_release_private_handoff.py": {
+      "original_sha256": "b4d957b007c1688e6fd841ec8463350779d04f7814417744e35a8e449497bd96",
+      "current_sha256": "b4d957b007c1688e6fd841ec8463350779d04f7814417744e35a8e449497bd96",
+      "equal": true
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "original_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+      "current_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+      "equal": true
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "original_sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+      "current_sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+      "equal": true
+    },
+    "tools/verify_xcresult_zero_skips.py": {
+      "original_sha256": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6",
+      "current_sha256": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6",
+      "equal": true
+    },
+    "Scripts/CI/runtime27-url-delivery.py": {
+      "original_sha256": "16b506e585ef4a111cae9cc7cb767fc58e70a73fdfbb4598f80214ed298f5a80",
+      "current_sha256": "16b506e585ef4a111cae9cc7cb767fc58e70a73fdfbb4598f80214ed298f5a80",
+      "equal": true
+    },
+    "Scripts/CI/runtime27-hid.py": {
+      "original_sha256": "7488ccd1d101b5ae455815906b06f5671ca820eaabc18c6ef4b92c492e2172b0",
+      "current_sha256": "7488ccd1d101b5ae455815906b06f5671ca820eaabc18c6ef4b92c492e2172b0",
+      "equal": true
+    },
+    "Scripts/CI/runtime27_interruption.py": {
+      "original_sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c",
+      "current_sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c",
+      "equal": true
+    }
+  },
+  "changed_paths": [
+    ".github/workflows/ios-testflight.yml",
+    ".github/workflows/sefaria-embedded-validation.yml",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+    "Scripts/CI/study-layout-native.py",
+    "Scripts/CI/study_layout_gate.py",
+    "Scripts/CI/verify-study-layout-release-gate.py",
+    "Tests/HQ/study-layout/StudyReleaseGateChecks.py",
+    "docs/hq-integration/study-layout-release-gate-20261130/EXECUTION_HANDOFF.md"
+  ],
+  "git_diff_check_exit_code": 0
+}

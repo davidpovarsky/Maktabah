@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require the additive same-run Study16/observer evidence before signing.
+"""Require the additive same-run Study22/observer evidence before signing.
 
 This consumer runs after the original runtime27 release gate. It does not edit,
 replace or relax any original acceptance, SDK, ownership or signing predicate.
@@ -41,7 +41,7 @@ def verify(args):
         gate.require(len(rows) == 1, "Exactly one live " + name + " is required")
         gate.verify_artifact_metadata(rows[0], run, name)
         selected[name] = rows[0]
-    feature_jobs = [job for job in jobs if job.get("name") == "Additional Study16 and original embedded observer"]
+    feature_jobs = [job for job in jobs if job.get("name") == gate.FEATURE_JOB]
     gate.require(len(feature_jobs) == 1, "Missing/ambiguous genuine Study producer job")
     producer = feature_jobs[0]
     gate.require(producer.get("status") == "completed" and producer.get("conclusion") == "success"
@@ -105,7 +105,7 @@ def main():
     parser.add_argument("--original-gate", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
-    report = {"status": "FAIL", "scope": "ADDITIONAL_STUDY16_AND_ORIGINAL_EMBEDDED_OBSERVER",
+    report = {"status": "FAIL", "scope": "ADDITIONAL_STUDY22_AND_ORIGINAL_EMBEDDED_OBSERVER",
               "original_release114_replaced": False}
     try:
         gate.require(args.run > 0, "Missing actual acceptance run")

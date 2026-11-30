@@ -10,6 +10,9 @@ import copy
 from datetime import datetime, timedelta, timezone
 import importlib.util
 import io
+import os
+import re
+import runpy
 import json
 from pathlib import Path
 import plistlib
@@ -17,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import uuid
 import zipfile
 
@@ -110,6 +114,7 @@ class Fixture:
         for role in ("ipad", "iphone"):
             write(root, role + "/fixture.json", {"test_only": SCOPE, "passed": True, "profileID": "miniTest10",
                   "shaMatched": True, "bookCount": 10, "expectedSHA256": "e" * 64, "actualSHA256": "e" * 64, "quickCheck": "ok"})
+        self.make_interactions()
         self.reindex()
 
     def make_source(self):
@@ -120,11 +125,17 @@ class Fixture:
         def evidence(name):
             row = gate.record(source, name)
             return {"relativePath": row["path"], "bytes": row["bytes"], "sha256": row["sha256"]}
+        def scenario(backend, evidence_rows):
+            prefix = backend + "|TEST_ONLY_WORK|ref:"
+            return {"backend": backend, "workKey": "TEST_ONLY_WORK", "sectionLocator": prefix + "TEST_ONLY_SECTION",
+                "groupID": backend + "|TEST_ONLY_COMMENTARY", "groupTitle": "TEST ONLY commentary",
+                "first": {"sourceLocator": prefix + "TEST_ONLY_FIRST", "sourceExcerpt": "TEST ONLY source beginning",
+                          "targetExcerpt": "TEST ONLY commentary beginning"},
+                "later": {"sourceLocator": prefix + "TEST_ONLY_LATER"},
+                "extendedCoverage": {"test_only": SCOPE}, "evidence": evidence_rows}
         oracle = {"schemaVersion": 1, "kind": "ACTUAL_PROVIDER_SOURCE_NOT_UI", "test_only": SCOPE, "cases": [
-            {"backend": "otzaria", "extendedCoverage": {"test_only": SCOPE}, "evidence": [evidence("otzaria.json")]},
-            {"backend": "sefaria", "extendedCoverage": {"test_only": SCOPE}, "evidence": [evidence("legacy.json")]},
-            {"backend": "sefariaEmbedded", "extendedCoverage": {"test_only": SCOPE},
-             "evidence": [evidence(p.name) for p in sorted(source.glob("embedded-original-*"))]}]}
+            scenario("otzaria", [evidence("otzaria.json")]), scenario("sefaria", [evidence("legacy.json")]),
+            scenario("sefariaEmbedded", [evidence(p.name) for p in sorted(source.glob("embedded-original-*"))])]}
         write(source, "study-layout-oracle.json", oracle)
         self.package = {"schema": gate.INPUT_SCHEMA, "kind": "ACTUAL_PROVIDER_SOURCE_NOT_UI", "test_only": SCOPE,
             "source_trees": {p: self.source["trees"][p] for p in ("Source", "Maktabah-iOSUITests", "Maktabah-iOSNativeTests")},
@@ -268,6 +279,86 @@ class Fixture:
                     "timestamp": "2026-11-30T01:00:00+00:00"}]})
         write(directory, "manifest.json", manifest)
 
+    def make_interactions(self):
+        """Synthetic portable controls only; these values are never native inputs."""
+        udid = self.devices["iPad"]["udid"]
+        folder = self.root / "ipad/transports"
+        original = runpy.run_path(str(ROOT / "Scripts/CI/runtime27-hid.py"))
+        write(folder, "hid-tools.json", {"test_only": SCOPE, "version": original["VERSION"],
+            "asset_sha256": original["ASSETS"], "registry": "NOT_USED_DIRECT_DOMAIN_SOCKET", "ui_acceptance": "NOT_RUN"})
+        for name, transport in (("url", "simctl-system-openurl"), ("hid", "idb-real-HID")):
+            write(folder, name + "-ready.json", {"udid": udid, "transport": transport})
+        write(folder, "RESULT.json", {"test_only": SCOPE, "status": "ORIGINAL_OWNED_INTERACTIONS_COMPLETED", "udid": udid,
+            "started_at": "2026-11-30T00:30:00+00:00", "completed_at": "2026-11-30T01:20:00+00:00",
+            "xcodebuild_exit_code": 0, "cleanup": {"url": "STOPPED", "hid": "STOPPED"},
+            "drivers": {p: self.source["drivers"][p] for p in gate.INTERACTION_DRIVERS}})
+        self.interaction_manifests = {}
+        self.interaction_paths = {}
+
+        def attach(directory, case, prefix, value):
+            name = str(uuid.uuid4()) + ".json"
+            destination = self.root / "ipad" / directory
+            write(destination, name, value)
+            self.interaction_paths[(directory, case)] = destination / name
+            self.interaction_manifests.setdefault(directory, []).append({"testIdentifier": case + "()",
+                "testIdentifierURL": "test://com.apple.xcode/Maktabah/Maktabah-iOSUITests/" + case,
+                "attachments": [{"configurationName": "TEST_ONLY", "deviceId": udid, "deviceName": "TEST ONLY iPad",
+                    "exportedFileName": name, "isAssociatedWithFailure": False,
+                    "suggestedHumanReadableName": prefix + "_0_" + name, "timestamp": "2026-11-30T01:00:00+00:00"}]})
+
+        scenarios = {row["backend"]: row for row in gate.read(self.root / "source", self.package["oracle"]["path"])["cases"]}
+
+        def state(backend, duplicate=False):
+            scenario = scenarios[backend]
+            return {"id": str(uuid.uuid4()), "backend": backend, "workKey": scenario["workKey"],
+                "mode": "parallel" if duplicate else "page", "selectedGroupIDs": [] if duplicate else [scenario["groupID"]],
+                "leftGroupID": "", "rightGroupID": scenario["groupID"],
+                "activeSourceLocator": scenario["later" if duplicate else "first"]["sourceLocator"],
+                "collapsedSourceIDs": [], "syncEnabled": True}
+
+        events = []
+        for case, backend in gate.TAB_CASES.items():
+            scenario = scenarios[backend]
+            first, second = state(backend), state(backend, duplicate=True)
+            ack = {"udid": udid, "transport": "simctl-system-openurl", "delivered": True,
+                   "nonce": str(uuid.uuid4()), "time": gate.timestamp("2026-11-30T00:50:00+00:00").timestamp()}
+            events.append(ack)
+            attach("url-attachments", case, "study-same-book-original-url-transport", ack)
+            proof = {"test_only": SCOPE, "schema": "otzaria.study-same-book-native/1", "backend": backend,
+                "workKey": scenario["workKey"], "sectionLocator": scenario["sectionLocator"],
+                "oracleSHA256": self.package["oracle"]["sha256"], "beforeDocumentIDs": [first["id"]],
+                "afterDocumentIDs": [first["id"], second["id"]], "original": first, "duplicate": second,
+                "restoredOriginal": copy.deepcopy(first), "restoredDuplicate": copy.deepcopy(second),
+                "originalWasManuallyDetached": True, "duplicateInheritedDetachment": False,
+                "originalDetachVisibleOnReturn": False, "transport": {"nonce": ack["nonce"], "beforePID": "1234", "afterPID": "1234"}}
+            attach("same-book-proofs", case, "study-same-book-isolation-proof", proof)
+        (folder / "url-events.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events), encoding="utf-8")
+        events = []
+        for case, backend in gate.SPEECH_CASES.items():
+            scenario = scenarios[backend]
+            before = state(backend)
+            expected = {"layout-menu": ["ספר", "מקראות גדולות", "צורת הדף", "מקביל"],
+                        "integrated-content": ["מפרשים", "הסתרת המפרשים", gate.spoken_phrase(scenario["first"]["sourceExcerpt"]),
+                                               gate.spoken_phrase(scenario["first"]["targetExcerpt"])],
+                        "commentary-menu": [scenario["groupTitle"], "ניקוי הבחירה"],
+                        "page-controls": ["רוחב אזור הפירוש", "חזרה לסנכרון עם המקור"]}
+            stages = [{"name": name, "expected": phrases, "speech": [
+                {"direction": "forward", "utterance": "TEST ONLY " + "; ".join(phrases)},
+                {"direction": "forward", "utterance": "TEST ONLY traversed output"}]} for name, phrases in expected.items()]
+            proof = {"test_only": SCOPE, "schema": "otzaria.study-voiceover-native/1", "backend": backend,
+                "workKey": scenario["workKey"], "oracleSHA256": self.package["oracle"]["sha256"],
+                "stages": stages, "keyboardUsage": 41, "keyboardBefore": before, "keyboardAfter": copy.deepcopy(before),
+                "beforePID": "1234", "afterPID": "1234", "resumeRemoved": True,
+                "scope": "ACTUAL_STUDY_SPEECH_AND_ORIGINAL_HID_ESCAPE_RETURN_NOT_FULL_KEYBOARD_TRAVERSAL"}
+            attach("speech-proofs", case, "study-native-voiceover-keyboard-proof", proof)
+            ack = {"request_id": str(uuid.uuid4()), "udid": udid, "transport": "idb-real-HID", "delivered": True,
+                   "nonce": str(uuid.uuid4()), "key": 41, "time": gate.timestamp("2026-11-30T01:00:00+00:00").timestamp()}
+            events.append(ack)
+            attach("hid-attachments", case, "r27-hid-transport-only-41", ack)
+        (folder / "hid-events.jsonl").write_text("".join(json.dumps(row) + "\n" for row in events), encoding="utf-8")
+        for name, rows in self.interaction_manifests.items():
+            write(self.root / "ipad" / name, "manifest.json", rows)
+
     def reindex(self):
         self.result["files"] = gate.inventory(self.root)
         write(self.root, "RESULT.json", self.result)
@@ -288,10 +379,229 @@ class GateControls(unittest.TestCase):
         with self.assertRaisesRegex((ValueError, KeyError), expected):
             self.fixture.verify()
 
-    def test_complete_synthetic_contract_accepts_only_separate16plus1_scope(self):
+    def test_complete_synthetic_contract_accepts_only_separate22plus1_scope(self):
         result = self.fixture.verify()
-        self.assertEqual((result["required_ui_passed"], result["separate_original_observer_passed"]), (16, 1))
+        self.assertEqual((result["required_ui_passed"], result["separate_original_observer_passed"]), (22, 1))
         self.assertFalse(result["original_release114_replaced"])
+        self.assertEqual((result["same_book_provider_cases_passed"], result["actual_study_speech_provider_cases_passed"]), (3, 3))
+        self.assertEqual(result["keyboard_scope"], "ORIGINAL_HID_ESCAPE_RETURN_NOT_FULL_KEYBOARD_TRAVERSAL")
+
+    def interaction(self, directory, case=None):
+        selected = gate.TAB_CASES if directory == "same-book-proofs" else gate.SPEECH_CASES
+        path = self.fixture.interaction_paths[(directory, case or next(iter(selected)))]
+        return path, json.loads(path.read_bytes())
+
+    def test_original_sixteen_bodies_and_new_required_selectors_are_coherent(self):
+        raw = (ROOT / "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(gate.sha(raw[:109715]), "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283")
+        methods = re.findall(rb"func (test\w+)\(", raw)
+        self.assertEqual(len(methods), 22)
+        self.assertEqual(len(set(methods)), 22)
+        self.assertEqual({m.decode() for m in methods}, {c.split("/")[1] for c in gate.PAD + gate.PHONE})
+        self.assertEqual((len(gate.PAD), len(gate.PHONE), len(gate.TAB_CASES), len(gate.SPEECH_CASES)), (19, 3, 3, 3))
+        self.assertEqual(set(gate.PAD[-6:]), set(gate.TAB_CASES) | set(gate.SPEECH_CASES))
+        self.assertIn(gate.FEATURE_JOB, (ROOT / gate.WORKFLOW).read_text(encoding="utf-8"))
+        self.assertTrue(set(gate.INTERACTION_DRIVERS) <= set(gate.DRIVERS))
+
+    def test_old_sixteen_case_receipt_cannot_satisfy_twenty_two(self):
+        self.fixture.result["executions"]["ipad"]["selectors"] = list(gate.PAD[:13])
+        self.reject("Missing/failed/altered native selector set")
+
+    def test_each_new_case_requires_one_actual_passing_outcome(self):
+        path = self.fixture.root / "ipad/execution.log"
+        original = path.read_text(encoding="utf-8")
+        for case in tuple(gate.TAB_CASES) + tuple(gate.SPEECH_CASES):
+            line = "Test Case '-[Maktabah-iOSUITests." + case.replace("/", " ") + "]' passed"
+            self.assertIn(line, original)
+            for outcome in ("missing", "failed", "skipped"):
+                with self.subTest(selector=case, outcome=outcome):
+                    replacement = "" if outcome == "missing" else line.removesuffix("passed") + outcome
+                    path.write_text(original.replace(line, replacement), encoding="utf-8")
+                    self.reject("missing/duplicate/foreign executions|Nonpassing raw XCTest outcome")
+        path.write_text(original, encoding="utf-8")
+
+    def test_same_book_document_uuid_reuse_rejected(self):
+        path, value = self.interaction("same-book-proofs")
+        value["duplicate"]["id"] = value["original"]["id"]
+        write(path.parent, path.name, value)
+        self.reject("Same-book tabs reused one document UUID")
+
+    def test_same_book_cold_restore_anchor_drift_rejected(self):
+        path, value = self.interaction("same-book-proofs")
+        value["restoredDuplicate"]["activeSourceLocator"] = value["original"]["activeSourceLocator"]
+        write(path.parent, path.name, value)
+        self.reject("Same-book cold restore changed actual tab preferences")
+
+    def test_same_book_pane_detachment_leak_rejected(self):
+        path, value = self.interaction("same-book-proofs")
+        value["duplicateInheritedDetachment"] = True
+        write(path.parent, path.name, value)
+        self.reject("Actual first-tab detachment and duplicate independence are missing")
+
+    def test_missing_native_speech_attachment_rejected(self):
+        folder = self.fixture.root / "ipad/speech-proofs"
+        value = gate.read(folder, "manifest.json"); value[0]["attachments"] = []
+        write(folder, "manifest.json", value)
+        self.reject("Missing/duplicate exact native oracle")
+
+    def test_voiceover_current_only_cannot_replace_traversal(self):
+        path, value = self.interaction("speech-proofs")
+        value["stages"][0]["speech"] = value["stages"][0]["speech"][:1]
+        value["stages"][0]["speech"][0]["direction"] = "current"
+        write(path.parent, path.name, value)
+        self.reject("Actual VoiceOver navigation outputs are missing")
+
+    def test_expected_accessibility_labels_cannot_replace_actual_speech(self):
+        path, value = self.interaction("speech-proofs")
+        for output in value["stages"][0]["speech"]:
+            output["utterance"] = "TEST ONLY unrelated literal output"
+        write(path.parent, path.name, value)
+        self.reject("Actual VoiceOver did not speak required Study content/control")
+
+    def test_hardware_escape_cannot_be_replaced_with_another_key(self):
+        folder = self.fixture.root / "ipad/transports"
+        path = folder / "hid-events.jsonl"
+        values = [json.loads(line) for line in path.read_bytes().splitlines()]
+        values[0]["key"] = 42
+        path.write_text("".join(json.dumps(v) + "\n" for v in values), encoding="utf-8")
+        self.reject("Study keyboard scope is original HID Escape only")
+
+    def test_foreign_per_case_hid_acknowledgment_rejected(self):
+        path, value = self.interaction("hid-attachments")
+        value["nonce"] = str(uuid.uuid4())
+        write(path.parent, path.name, value)
+        self.reject("Original transport events differ from the actual per-case acknowledgments")
+
+    def test_original_interaction_driver_substitution_rejected(self):
+        folder = self.fixture.root / "ipad/transports"
+        value = gate.read(folder, "RESULT.json")
+        value["drivers"][gate.INTERACTION_DRIVERS[0]] = "9" * 64
+        write(folder, "RESULT.json", value)
+        self.reject("Interaction services are not bound to the exact original drivers")
+
+    def test_unverified_owned_service_cleanup_rejected(self):
+        folder = self.fixture.root / "ipad/transports"
+        value = gate.read(folder, "RESULT.json"); value["cleanup"]["hid"] = "UNVERIFIED_TEST_ONLY"
+        write(folder, "RESULT.json", value)
+        self.reject("Original owned interaction service cleanup is unverified")
+
+    def test_real_portable_child_redacts_test_tokens_before_log_and_keeps_exit_status(self):
+        # Exercise the actual new log pump with the original redactor methods.
+        # No service constructor/start, Apple command or credential is used.
+        producer = runpy.run_path(str(ROOT / "Scripts/CI/study-layout-native.py"))
+        url_class = runpy.run_path(str(ROOT / "Scripts/CI/runtime27-url-delivery.py"))["NativeURLDelivery"]
+        hid_class = runpy.run_path(str(ROOT / "Scripts/CI/runtime27-hid.py"))["HIDComparison"]
+        url, hid = object.__new__(url_class), object.__new__(hid_class)
+        url.token, hid.token = "TEST_ONLY_URL_SECRET_CONTROL", "TEST_ONLY_HID_SECRET_CONTROL"
+        environment = {k: v for k, v in os.environ.items() if k in {"SystemRoot", "SYSTEMROOT", "SYSTEMDRIVE", "PATH"}}
+        environment.update(TEST_ONLY_URL=url.token, TEST_ONLY_HID=hid.token)
+        path = self.fixture.root / "test-only-child.log"
+        command = [sys.executable, "-c", "import os,sys; print(os.environ['TEST_ONLY_URL']); "
+                   "print(os.environ['TEST_ONLY_HID'].lower(), file=sys.stderr); print('TEST_ONLY_SAFE_OUTPUT'); sys.exit(7)"]
+        code = producer["run_redacted_interaction_command"](command, path, environment,
+            [url.redact_evidence, hid.redact_evidence], timeout=30)
+        retained = path.read_text(encoding="utf-8")
+        self.assertEqual(code, 7)
+        self.assertIn("<redacted-url-token>", retained)
+        self.assertIn("<redacted-hid-token>", retained)
+        self.assertIn("TEST_ONLY_SAFE_OUTPUT", retained)
+        self.assertNotIn(url.token.casefold(), retained.casefold())
+        self.assertNotIn(hid.token.casefold(), retained.casefold())
+
+    def test_actual_owned_child_timeout_preserves_initiating_error_through_cleanup_fault(self):
+        producer = runpy.run_path(str(ROOT / "Scripts/CI/study-layout-native.py"))
+        function = producer["run_redacted_interaction_command"]
+        original_module = function.__globals__["module"]
+        interruption = original_module("runtime27_interruption.py")
+        key = "stop_owned_subprocess" if sys.platform == "win32" else "stop_owned_process_group"
+        original_stop = interruption[key]
+        stops, processes = [], []
+        original_popen = subprocess.Popen
+
+        def stop(process, **kwargs):
+            stops.append(process.pid)
+            if len(stops) == 1:
+                raise OSError("TEST_ONLY_INJECTED_CLEANUP_FAULT")
+            return original_stop(process, **kwargs)
+
+        def module(name):
+            return {**interruption, key: stop} if name == "runtime27_interruption.py" else original_module(name)
+
+        def launch(*args, **kwargs):
+            process = original_popen(*args, **kwargs); processes.append(process); return process
+
+        def close_owned():
+            for process in processes:
+                if process.poll() is None:
+                    process.kill(); process.wait(timeout=10)
+        self.addCleanup(close_owned)
+        with mock.patch.dict(function.__globals__, module=module), mock.patch.object(subprocess, "Popen", side_effect=launch):
+            with self.assertRaises(subprocess.TimeoutExpired) as caught:
+                function([sys.executable, "-c", "import time; print('TEST_ONLY_CHILD', flush=True); time.sleep(60)"],
+                    self.fixture.root / "test-only-timeout.log", os.environ.copy(), [], timeout=0.25)
+        self.assertEqual(len(processes), 1)
+        self.assertIsNotNone(processes[0].poll())
+        self.assertGreaterEqual(len(stops), 2)
+        self.assertIn("process_OSError", caught.exception.study_log_cleanup_errors)
+
+    def test_service_interruption_closes_owned_test_children_and_preserves_original_exception(self):
+        producer = runpy.run_path(str(ROOT / "Scripts/CI/study-layout-native.py"))
+        function = producer["run_original_interactions"]
+        root = self.fixture.root / "TEST_ONLY_LIFECYCLE"
+        services = []
+        interrupt = KeyboardInterrupt("TEST_ONLY_ORIGINAL_INTERRUPTION")
+        udid = self.fixture.devices["iPad"]["udid"]
+
+        class TestOnlyService:
+            def __init__(self, name):
+                self.name = name; self.ready = root / (name + "-ready.json")
+                self.processes = []; self.process = None; services.append(self)
+
+            def start(self):
+                self.process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.processes.append(self.process)
+                transport = "simctl-system-openurl" if self.name == "url" else "idb-real-HID"
+                write(root, self.ready.name, {"udid": udid, "transport": transport})
+                return ({"TEST_RUNNER_R27_URL_TOKEN": "TEST_ONLY_URL", "TEST_RUNNER_R27_URL_UDID": udid}
+                        if self.name == "url" else {"TEST_RUNNER_R27_HID_TOKEN": "TEST_ONLY_HID"})
+
+            def redact_evidence(self, value):
+                return value
+
+            def stop(self):
+                if self.process is not None and self.process.poll() is None:
+                    self.process.terminate(); self.process.wait(timeout=10)
+                if self.name == "hid":
+                    raise OSError("TEST_ONLY_CLEANUP_RECEIPT_FAILURE")
+
+        def module(name):
+            if name == "runtime27-hid.py":
+                return {"prepare": lambda path: {"test_only": SCOPE}, "HIDComparison": lambda *args: TestOnlyService("hid")}
+            self.assertEqual(name, "runtime27-url-delivery.py")
+            return {"NativeURLDelivery": lambda *args: TestOnlyService("url")}
+
+        def interrupted(*args, **kwargs):
+            raise interrupt
+
+        def close_owned():
+            for service in services:
+                if service.process is not None and service.process.poll() is None:
+                    service.process.kill(); service.process.wait(timeout=10)
+        self.addCleanup(close_owned)
+        with mock.patch.dict(function.__globals__, module=module, CORE=root / "core", RAW=root / "raw",
+                             container=lambda value: root, run_redacted_interaction_command=interrupted):
+            with self.assertRaises(KeyboardInterrupt) as caught:
+                function(self.fixture.devices["iPad"], ["TEST_ONLY_NOT_EXECUTED"], root / "never-created.log", {}, 30)
+        self.assertIs(caught.exception, interrupt)
+        self.assertEqual(len(services), 2)
+        self.assertTrue(all(service.process.poll() is not None for service in services))
+        receipt = gate.read(root / "core/ipad/transports", "RESULT.json")
+        self.assertEqual(receipt["status"], "FAIL")
+        self.assertEqual(receipt["error_type"], "KeyboardInterrupt")
+        self.assertEqual(receipt["cleanup"], {"url": "STOPPED", "hid": "UNVERIFIED_OSError"})
+        self.assertIsNone(receipt["xcodebuild_exit_code"])
+        self.assertTrue(caught.exception.study_owned_interaction_failure)
 
     def test_missing_native_observer_rejected(self):
         del self.fixture.result["executions"]["observer"]
@@ -400,7 +710,7 @@ class GateControls(unittest.TestCase):
 
     def test_private_original_handoff_accepts_complete_authenticated_closure(self):
         self.fixture.use_private_handoff()
-        self.assertEqual(self.fixture.verify()["required_ui_passed"], 16)
+        self.assertEqual(self.fixture.verify()["required_ui_passed"], 22)
 
     def test_private_index_replacement_rejected(self):
         self.fixture.use_private_handoff()

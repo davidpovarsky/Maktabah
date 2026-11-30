@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Additive, original-provider Study16 execution; never replaces Release114.
+"""Additive, original-provider Study22 execution; never replaces Release114.
 
 build-observer runs only after the existing successful original app builder.
 run consumes its unchanged complete original product handoff. package-inputs is
@@ -17,6 +17,7 @@ import runpy
 import shutil
 import subprocess
 import sys
+import threading
 import uuid
 import zipfile
 
@@ -58,6 +59,160 @@ def run(command, log, *, environment=None, timeout=3600):
         result = subprocess.run(command, cwd=ROOT, env=environment, stdout=output,
                                 stderr=subprocess.STDOUT, timeout=timeout)
     return result.returncode
+
+
+def run_redacted_interaction_command(command, log, environment, redactors, timeout):
+    """Keep the original compiler environment boundary and redact before disk.
+
+    Only the newly created native command/process group is owned here. The
+    original transport helpers retain their existing lifecycle and private IPC.
+    """
+    environment = module("hq-stage2-focused-apple.py")["xcodebuild_environment"](command, environment)
+    interruption = module("runtime27_interruption.py")
+    owned_group = sys.platform != "win32"
+    errors = []
+    cleanup_errors = []
+    failure = None
+    with Path(log).open("x", encoding="utf-8", newline="") as output:
+        process = subprocess.Popen(command, cwd=ROOT, env=environment, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1,
+            start_new_session=owned_group)
+
+        def pump():
+            try:
+                for line in process.stdout:
+                    for redact in redactors:
+                        line = redact(line)
+                    output.write(line)
+                    output.flush()
+            except BaseException as error:
+                errors.append(type(error).__name__)
+
+        worker = threading.Thread(target=pump, name="owned-study-native-log", daemon=True)
+
+        def stop_owned():
+            try:
+                helper = "stop_owned_process_group" if owned_group else "stop_owned_subprocess"
+                interruption[helper](process, grace_seconds=5, kill_wait_seconds=2)
+            except BaseException as error:
+                cleanup_errors.append("process_" + type(error).__name__)
+
+        try:
+            worker.start()
+            code = process.wait(timeout=timeout)
+        except BaseException as error:
+            failure = error
+            stop_owned()
+        finally:
+            try:
+                if worker.ident is not None:
+                    worker.join(timeout=10)
+                if worker.is_alive() or process.poll() is None:
+                    stop_owned()
+                    if worker.ident is not None:
+                        worker.join(timeout=10)
+            except BaseException as error:
+                if failure is None:
+                    failure = error
+                else:
+                    cleanup_errors.append("log_cleanup_" + type(error).__name__)
+                stop_owned()
+                try:
+                    if worker.ident is not None:
+                        worker.join(timeout=10)
+                except BaseException as cleanup_error:
+                    cleanup_errors.append("log_join_" + type(cleanup_error).__name__)
+            if worker.is_alive():
+                cleanup_errors.append("log_thread_still_running")
+            if process.poll() is None:
+                cleanup_errors.append("owned_process_still_running")
+            cleanup_errors.extend("log_" + name for name in errors)
+            if not worker.is_alive():
+                try:
+                    process.stdout.close()
+                except BaseException as error:
+                    if failure is None:
+                        failure = error
+                    else:
+                        cleanup_errors.append("log_close_" + type(error).__name__)
+            if failure is not None:
+                # Preserve the actual initiating exception. A failed cleanup
+                # must never replace timeout/cancellation with a later error.
+                failure.study_log_cleanup_errors = cleanup_errors
+                raise failure
+            gate.require(not cleanup_errors, "Owned native redacted log cleanup failed: " + ",".join(cleanup_errors))
+    return code
+
+
+def run_original_interactions(device, command, log, environment, timeout):
+    """Use the two unchanged original real-device transport services."""
+    folder, artifacts = CORE / "ipad/transports", RAW / "ipad-transports"
+    folder.mkdir(parents=True, exist_ok=False)
+    artifacts.mkdir(parents=True, exist_ok=False)
+    receipt = {"status": "FAIL", "started_at": now(), "udid": device["udid"], "cleanup": {},
+               "drivers": {p: gate.digest(ROOT / p) for p in gate.INTERACTION_DRIVERS}, "xcodebuild_exit_code": None}
+    services = []
+    code = None
+    failure = None
+    try:
+        hid_module = module("runtime27-hid.py")
+        tools = hid_module["prepare"](folder / "hid-tools.json")
+        actual_container = container(device["udid"])
+        url = module("runtime27-url-delivery.py")["NativeURLDelivery"](
+            device["udid"], actual_container, "study-ipad", artifacts)
+        hid = hid_module["HIDComparison"](device["udid"], actual_container, "study-ipad", tools, artifacts)
+        for name, service, keys in (("url", url, {"TEST_RUNNER_R27_URL_TOKEN", "TEST_RUNNER_R27_URL_UDID"}),
+                                    ("hid", hid, {"TEST_RUNNER_R27_HID_TOKEN"})):
+            services.append((name, service))  # Cleanup also owns a partially started service.
+            supplied = service.start()
+            gate.require(set(supplied) == keys, "Original interaction service changed its forwarding contract")
+            environment.update(supplied)
+            shutil.copyfile(service.ready, folder / (name + "-ready.json"))
+        code = run_redacted_interaction_command(command, log, environment,
+            [service.redact_evidence for _, service in services], timeout)
+        receipt["xcodebuild_exit_code"] = code
+    except BaseException as error:
+        # Never serialize an exception/argv/private IPC path that could contain
+        # an ephemeral service credential. Genuine test and service logs remain.
+        receipt["error_type"] = type(error).__name__
+        receipt["log_cleanup_errors"] = getattr(error, "study_log_cleanup_errors", [])
+        failure = error
+    finally:
+        for name, service in reversed(services):
+            try:
+                service.stop()
+                processes = [service.process] if name == "url" else service.processes
+                gate.require(all(p is not None and p.poll() is not None for p in processes),
+                             "An original owned interaction process is still running")
+                receipt["cleanup"][name] = "STOPPED"
+            except BaseException as error:
+                receipt["cleanup"][name] = "UNVERIFIED_" + type(error).__name__
+        for name, original in (("url", "url-delivery-study-ipad.jsonl"), ("hid", "hid-study-ipad.jsonl")):
+            try:
+                if (artifacts / original).is_file():
+                    shutil.copyfile(artifacts / original, folder / (name + "-events.jsonl"))
+            except BaseException as error:
+                receipt.setdefault("evidence_errors", {})[name] = type(error).__name__
+                if failure is None:
+                    failure = error
+        receipt["completed_at"] = now()
+        if failure is not None:
+            receipt["error_type"] = type(failure).__name__
+        if code == 0 and failure is None and receipt["cleanup"] == {"url": "STOPPED", "hid": "STOPPED"}:
+            receipt["status"] = "ORIGINAL_OWNED_INTERACTIONS_COMPLETED"
+        try:
+            write(folder / "RESULT.json", receipt)
+        except BaseException as error:
+            if failure is None:
+                failure = error
+            else:
+                failure.study_receipt_write_error_type = type(error).__name__
+    if failure is not None:
+        # The outer failure receipt may retain the type and this fixed context,
+        # never a private IPC path from the original exception's arguments.
+        failure.study_owned_interaction_failure = True
+        raise failure
+    return code, receipt
 
 
 def native_required():
@@ -280,9 +435,16 @@ def execute(role, device, test_run, selectors, source_oracle=None):
                "-resultBundlePath", str(bundle), "-test-timeouts-enabled", "YES",
                "-default-test-execution-time-allowance", "600", "-maximum-test-execution-time-allowance", "600"]
     command += ["-only-testing:" + target + "/" + case for case in selectors]
-    code = run(command, folder / "execution.log", environment=environment, timeout=10800)
+    interactions = None
+    if role == "ipad":
+        code, interactions = run_original_interactions(device, command, folder / "execution.log", environment, 10800)
+    else:
+        code = run(command, folder / "execution.log", environment=environment, timeout=10800)
     result = {"selectors": list(selectors), "device": device, "command": command,
               "xctestrun_sha256": gate.digest(test_run), "exit_code": code}
+    if interactions is not None:
+        result["original_interactions_status"] = interactions["status"]
+    write(folder / "execution.json", result)
     # Always export genuine results even if a test failed; failure is retained.
     if bundle.is_dir():
         for name in ("summary", "tests"):
@@ -294,8 +456,18 @@ def execute(role, device, test_run, selectors, source_oracle=None):
         if source_oracle:
             result["oracle_attachments"] = retain_attachments(captures, folder / "oracle-attachments", selectors,
                 "study-layout-actual-source-oracle", device["udid"], target)
+        if role == "ipad":
+            for name, cases, prefix in (
+                ("same-book-proofs", gate.TAB_CASES, "study-same-book-isolation-proof"),
+                ("url-attachments", gate.TAB_CASES, "study-same-book-original-url-transport"),
+                ("speech-proofs", gate.SPEECH_CASES, "study-native-voiceover-keyboard-proof"),
+                ("hid-attachments", gate.SPEECH_CASES, "r27-hid-transport-only-41"),
+            ):
+                result[name] = retain_attachments(captures, folder / name, cases, prefix, device["udid"], target)
     write(folder / "execution.json", result)
     gate.require(code == 0, "Actual " + role + " execution failed")
+    gate.require(interactions is None or interactions["status"] == "ORIGINAL_OWNED_INTERACTIONS_COMPLETED",
+                 "Actual original interaction service lifecycle failed")
     return result
 
 
@@ -399,7 +571,9 @@ def run_feature(args):
                    "event": import_proof["workflow"]["event"], "path": import_proof["workflow"]["path"]}
         gate.verify_evidence(CORE, source, ongoing, native_pending=True)
     except BaseException as error:
-        result.update(status="FAIL", completed_at=now(), error={"type": type(error).__name__, "message": str(error)})
+        message = ("Original owned interaction failed; sanitized lifecycle receipt retained"
+                   if getattr(error, "study_owned_interaction_failure", False) else str(error))
+        result.update(status="FAIL", completed_at=now(), error={"type": type(error).__name__, "message": message})
         try:
             result["files"] = gate.inventory(CORE)
         except (ValueError, OSError) as inventory_error:

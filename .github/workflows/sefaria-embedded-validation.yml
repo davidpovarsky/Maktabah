@@ -311,7 +311,7 @@ jobs:
           if-no-files-found: ignore
 
   study-layout-native:
-    name: Additional Study16 and original embedded observer
+    name: Additional Study22 and original embedded observer
     needs: runtime27
     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}
     runs-on: xcode-27

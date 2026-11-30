@@ -1,6 +1,6 @@
 # Additional Study release acceptance
 
-This is an additive native execution and pre-signing gate. It requires 13 Study
+This is an additive native execution and pre-signing gate. It requires 19 Study
 cases on an actual 13-inch iPad simulator, three Study cases on an actual iPhone
 simulator, and one separate original embedded-runtime observer. It preserves the
 original Release114 manifest, both original prototype observers, SDK admission,
@@ -105,7 +105,7 @@ The workflow performs these additional steps:
    runtime/resources. Independently authenticate and download the source ZIP.
 5. Create only this job's iPad and iPhone simulators on the admitted runtime.
    Install the actual original miniTest10 fixture through its existing native
-   installer. Run the separate observer and then the 13 iPad and three iPhone
+   installer. Run the separate observer and then the 19 iPad and three iPhone
    selectors with `test-without-building`, using the unchanged admitted test
    products. No diagnostic phone-prefix routing is used.
 6. Preserve actual xcresults, their exported attachments and complete original
@@ -125,6 +125,54 @@ The original parent `GH_TOKEN` remains available to the original authenticated
 fixture and asset helpers. Native compiler subprocesses use root's reviewed
 `xcodebuild_environment` boundary, which removes GitHub credential contents and
 their forwarding aliases. The new producer neither stores nor prints tokens.
+
+## Required same-book and assistive-service cases
+
+The original sixteen test bodies remain an exact prefix of the Swift file.
+The six additional cases use the same three independently derived provider
+cases and run on the owned iPad. The required total is **22 UI cases: 19 iPad
+and three iPhone**, plus the separate original embedded observer. The original
+Release114 selector set remains separate and unchanged.
+
+| Additional case suffix, once per provider | Required actual observations |
+| --- | --- |
+| `SameBookStudyTabsRemainIndependentAfterColdRestore` | Original `native.reader` new-tab URL; unchanged warm app PID; a new document UUID for the same independent book/section; distinct page/parallel modes, selected groups and source anchors; first-pane manual detachment with no inheritance by the duplicate; recorded mode/group/anchor/collapse/sync fields and document identities after cold restoration. |
+| `ActualStudyVoiceOverAndHardwareKeyboardReturn` | Literal `XCUIDevice.shared.voiceOverService` utterances after real movement for the layout menu, source/commentary content, commentary menu and page controls; original real HID Escape dismissal of the library palette; same PID, document and recorded Study fields after return. |
+
+The same-book test observes whether the original pane's manual detachment is
+still visible on return. It does not require transient detachment to survive
+tab recreation or cold launch. The recorded tab witness excludes typography,
+column count and divider fraction. The keyboard assertion is specifically
+native Escape from the palette and return to the Study document; it does not
+claim full hardware-keyboard traversal. Neither case creates a second OS window.
+
+The producer starts only its own unchanged `NativeURLDelivery` and
+`HIDComparison` services. It waits for their original ready acknowledgments,
+forwards their private environment values to the same admitted iPad test run,
+and retains their exact per-case acknowledgment attachments, original JSONL
+events, source hashes and lifecycle receipts. The original HID preparation
+pins version 1.7.8 and the two existing asset hashes; it requires the original
+arm64 Mac/Python/runtime prerequisites. No global idb registry or another
+lane's device is used. The native command's output is streamed through both
+original redactors before it reaches disk. Parent GitHub credentials still
+pass through the reviewed compiler environment boundary. Owned services stop
+on success or failure; unverified cleanup cannot produce a passing receipt.
+Timeout or interruption retains its initiating exception after owned cleanup;
+cleanup failures are recorded separately and cannot replace that original
+failure. Interruption does not continue into result export as a null exit code.
+
+The consumer independently checks all six per-case proofs and their exact
+oracle binding, not only a claimed case count. It correlates three original URL
+and three original HID acknowledgments to the raw events and owned device,
+rejects duplicate/stale nonces or any key other than Escape, and requires the
+literal speech to contain the original controls and independently supplied
+source/commentary phrases. An accessibility label, audit, platform capability
+probe, or portable control cannot supply those spoken outputs. Public API
+availability alone does not qualify this native scenario; any actual speech
+failure remains a failing required case with retained evidence.
+Each spoken stage establishes actual foreground readiness and begins with
+`moveForward()`, which returns speech for the moved-to element. It does not
+assume `currentSpeech()` establishes initial VoiceOver focus.
 
 ## Pre-signing consumer
 
@@ -174,9 +222,27 @@ cases, wrong devices, replayed observations, altered source assets, substituted
 products, missing case attachments, stale runs and unsafe archives. A passing
 control does not count as an Apple test or provider observation.
 
+The additional controls cover each of the six new selectors missing, failed
+or skipped, distinct/cold-restored tab identities, detachment isolation,
+missing or substituted speech, current-only VoiceOver output, wrong HID input,
+foreign acknowledgments, substituted transport drivers and unverified owned
+cleanup. A real portable Python child exercises the log pump using explicitly
+test-only strings and the original redactor methods; no native service starts.
+The source coherence control checks the exact original sixteen-case prefix,
+all 22 method names and device selector counts. Its source-only newline
+normalization never applies to execution evidence.
+Two focused portable controls additionally start only disposable Python
+children: an actual timeout with an injected cleanup fault must retain the
+timeout and close its owned process, and an injected interruption must close
+the owned test services and preserve the original interruption object. They
+do not start native transports, Simulator, VoiceOver or Xcode.
+
 At authoring time, original raw payload stability across two real runtime
 observations remains unmeasured. A mismatch is a real diagnostic outcome; do not
 strip metadata or loosen the comparison without inspecting the actual original
-responses. The gate also makes no performance-budget, 100/500/2000-link stress,
-same-book two-tab, two-window, physical-device or VoiceOver claim. Those remain
-separate acceptance tasks and cannot be inferred from 16 passing Study cases.
+responses. At authoring time the added six native cases have not run; their
+implementation and portable controls are not native acceptance. The gate makes
+no performance-budget, 100/500/2006-link Study stress, before-feature regression,
+genuine network-failure/offline, two-OS-window, full keyboard traversal or
+physical-device claim. Those remain separate acceptance tasks and cannot be
+inferred from 22 passing Study cases.

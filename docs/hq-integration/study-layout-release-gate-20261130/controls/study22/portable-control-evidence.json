@@ -1,0 +1,89 @@
+{
+  "scope": "PORTABLE_CONTROL_EVIDENCE_ONLY_NOT_NATIVE_OR_RELEASE_ACCEPTANCE",
+  "base": "97f5a5dde198db3882a560fdfbe57044e5066f92",
+  "final_result": {
+    "controls_executed": 55,
+    "errors": 0,
+    "failures": 0,
+    "native_cases_executed": 0,
+    "release_or_testflight_acceptance": false,
+    "scope": "TEST_ONLY_SYNTHETIC_CONTROL_DATA_NOT_NATIVE_EVIDENCE",
+    "status": "PASS"
+  },
+  "final_control_log_sha256": "9444dbfecd60ec7f75194fc2bb9443d2f068aba34670f0874ef90443630c679a",
+  "original_bytes_preserved": true,
+  "archive": {
+    "path": "portable-control-evidence.zip",
+    "bytes": 11202,
+    "sha256": "08fd7b6efbea18d91fd427ecb9033da344a711d8900359bdf01f43a2068bf1d2"
+  },
+  "members": [
+    {
+      "path": "portable-controls-01.json",
+      "bytes": 438,
+      "sha256": "c99bbd6aad9074adc3aa68e821d2f14949d44ff5fc4c91b9de1d7ac62c59e1c7"
+    },
+    {
+      "path": "portable-controls-01.log",
+      "bytes": 7064,
+      "sha256": "cbde31534429a6582af6cdb624a0f63f9125a744010564df9bfbc974e7ba32d3"
+    },
+    {
+      "path": "portable-controls-02.json",
+      "bytes": 2456,
+      "sha256": "bb86b424a48337dd056e800eb73782b105d09e4dbbae675dff0c65658392fbf9"
+    },
+    {
+      "path": "portable-controls-02.log",
+      "bytes": 7462,
+      "sha256": "9444dbfecd60ec7f75194fc2bb9443d2f068aba34670f0874ef90443630c679a"
+    },
+    {
+      "path": "python-compile-02.json",
+      "bytes": 2612,
+      "sha256": "e5f7c3d533d702c875ce8edd06a8d00a0834618033e6efaa9a92572b6f208128"
+    },
+    {
+      "path": "python-compile-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "python-compile.json",
+      "bytes": 596,
+      "sha256": "ac0a30ea4cc9afd1b10b15cf8531186bada9699bd090e60dd2872319a9336eb9"
+    },
+    {
+      "path": "python-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source-audit-02.json",
+      "bytes": 10646,
+      "sha256": "6b9a10173f29092e8bf74996ea8e348ec50ed62ba922eabcf4a6e71e30fe18d5"
+    },
+    {
+      "path": "swift-syntax-only-02.json",
+      "bytes": 2533,
+      "sha256": "df2ac1e9e0f1d6fc401cfb583112bc3cf3e36020c645377f9e3f5631edd3fdda"
+    },
+    {
+      "path": "swift-syntax-only-02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "swift-syntax-only.json",
+      "bytes": 514,
+      "sha256": "21a00b8a1efd8c641baa1244699cab098db6815c613f60b47feb923fd569d7af"
+    },
+    {
+      "path": "swift-syntax-only.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "final_source_binding": "source-audit-02.json_and_three_02_command_receipts",
+  "historical_first_run": "53_controls_before_the_focused_timeout_interruption_and_same_pane_refinements"
+}
