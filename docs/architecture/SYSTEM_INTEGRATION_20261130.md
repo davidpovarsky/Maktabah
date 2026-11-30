@@ -106,3 +106,12 @@ catalog; spoken phrases use Apple's AppShortcuts table.
 - Original LibraryStudyTextBlock, ReaderSelectionRangeMapper, TextStorage and ReaderSearchContextCoordinator compile directly in compact native targets. No alternate text renderer or replacement theme is introduced.
 - The Share action extracts the exact mapped source range before copying, and rejects stale selections. A user-triggered Copy Source action writes the plain excerpt and its original reference, then completes the extension; returned extension items alone are not assumed to modify the host.
 - R3 exposes one Action extension for search and reading. The later Share extension belongs to the R5 original note-save flow.
+
+## R4 root integration ownership
+
+- Source/UI/iOS/MaktabahApp.swift: start the downstream Spotlight observer only after original shared storage setup; cancel pending index work on background and refresh after activation. The original diagnostic launch paths remain isolated.
+- Source/iOS-Info.plist: export only the app's specific library-item UTI. No generic file type is claimed.
+- SystemIntegration/Spotlight: real Quick Look target, cold original-service preparation, original reader display preferences, system RTL layout and localized metadata/error presentation.
+- Original catalog change notifications trigger a complete source-qualified reconciliation. A failed/offline source does not cause deletions.
+- App Intents definitions belong only to the app and the App Intents host. UI extension targets compile the shared providers without advertising duplicate intents.
+- Spotlight tap routing remains a separate exact-source/category owner integration; a generic library screen is not accepted as a category result.

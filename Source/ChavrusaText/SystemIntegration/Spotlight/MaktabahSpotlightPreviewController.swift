@@ -21,6 +21,7 @@ final class MaktabahSpotlightPreviewController: UIViewController, QLPreviewingCo
     private func prepare(identifier: String, queryString: String?,
         completionHandler handler: @escaping @Sendable ((any Error)?) -> Void) {
         preparation?.cancel()
+        MaktabahSystemAppearance.prepare()
         preparation = Task { [weak self] in
             do {
                 guard let self, SpotlightLibraryIdentity(searchableIdentifier: identifier) != nil else {

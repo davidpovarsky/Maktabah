@@ -66,11 +66,11 @@ enum SpotlightLibraryError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .invalidIdentity, .inconsistentSource, .missingItem:
-            String(localized: "This library item is no longer available.")
+            String(localized: "This library item is no longer available.", table: "SystemIntegration")
         case .catalogLimitExceeded:
-            String(localized: "The library catalog could not be indexed completely.")
+            String(localized: "The library catalog could not be indexed completely.", table: "SystemIntegration")
         case .cacheUnavailable, .cacheVersionUnsupported, .storage:
-            String(localized: "The library preview is not available right now.")
+            String(localized: "The library preview is not available right now.", table: "SystemIntegration")
         }
     }
 }

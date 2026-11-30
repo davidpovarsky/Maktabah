@@ -21,7 +21,15 @@
     "Source/UI/iOS/MaktabahAppTheme.swift",
     "Source/Features/Search/iOS/SearchResultRow.swift",
     "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
-    "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift"
+    "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -87,7 +95,9 @@
       "info": "Source/ChavrusaText/SystemIntegration/Targets/Intents-Info.plist",
       "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
       "sources": [
-        "Source/ChavrusaText/SystemIntegration/Targets/MaktabahIntentsExtension.swift"
+        "Source/ChavrusaText/SystemIntegration/Targets/MaktabahIntentsExtension.swift",
+        "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+        "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
@@ -157,6 +167,52 @@
         "Source/PrivacyInfo.xcprivacy",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
         "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings"
+      ]
+    },
+    {
+      "name": "MaktabahSpotlightPreview",
+      "kind": "app-extension",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "profileKey": "SPOTLIGHT_PREVIEW",
+      "info": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+      "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+      "sources": [
+        "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+        "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+        "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+        "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+        "Source/Core/TextProcessing/TextStorage.swift",
+        "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+        "Source/UI/iOS/MaktabahAppTheme.swift",
+        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+      ],
+      "packages": [
+        "MaktabahBackgroundCore",
+        "OtzariaActionCore",
+        "TorahInspectorCore",
+        "ZIPFoundation",
+        "libzstd"
+      ],
+      "resources": [
+        "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+        "Source/Localizable.xcstrings",
+        "Source/Assets.xcassets",
+        "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+        "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+        "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+        "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+        "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+        "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+        "Source/PrivacyInfo.xcprivacy",
+        "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings"
       ]
     }
   ]

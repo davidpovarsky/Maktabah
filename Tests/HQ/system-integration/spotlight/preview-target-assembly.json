@@ -1,0 +1,13 @@
+{
+  "scope": "source assembly only; native/system-host invocation remains required",
+  "sourceBase": "4606ba67465342c0644f4dc1082f6e159526b4c1",
+  "projectIdempotentSHA256": "4c7d8eae3bea253debb0485b923ec40d4eb7d39d853efb5016236b0f279f7f36",
+  "targets": [
+    "MaktabahSystemIntents",
+    "MaktabahAction",
+    "MaktabahSpotlightPreview"
+  ],
+  "sharedProviders": 135,
+  "nativeBuild": "NOT_RUN",
+  "spotlightTapRouting": "PENDING_EXACT_SOURCE_OWNER"
+}
