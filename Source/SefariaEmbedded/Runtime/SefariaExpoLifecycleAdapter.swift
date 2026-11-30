@@ -40,6 +40,8 @@ final class SefariaExpoLifecycleAdapter {
     #if canImport(UIKit) && canImport(React)
     var hostedWindow: UIWindow?
     var isHostActive: Bool = false
+    /// The original React surface remains alive without an app window or scene.
+    private var headlessRootView: UIView?
     #if canImport(Expo)
     var reactNativeDelegate: Any?
     var reactNativeFactory: Any?
@@ -57,6 +59,7 @@ final class SefariaExpoLifecycleAdapter {
         #endif
     }
 
+    #if !MAKTABAH_EXTENSION
     @discardableResult
     func application(
         _ application: UIApplication,
@@ -93,8 +96,43 @@ final class SefariaExpoLifecycleAdapter {
         #endif
     }
 
+    #endif
+
+    /// Starts the same original Hermes factory without UIApplication, UIWindow
+    /// or scene activation. Both process-only intents and extensions use this.
+    /// RPC readiness is still proved by SefariaRuntimeManager's live handshake.
+    func ensureHeadlessHostStarted() throws {
+        #if canImport(UIKit) && canImport(React) && canImport(Expo)
+        guard !isHostActive else { return }
+        _ = ChavrusaSefariaBridgeModule.shared
+        let delegate = ChavrusaReactNativeDelegate()
+        #if canImport(ReactAppDependencyProvider)
+        delegate.dependencyProvider = RCTAppDependencyProvider()
+        #endif
+        let factory = ExpoReactNativeFactory(delegate: delegate)
+        ExpoKVCSupport.configureTargetedDelegateKVC()
+        reactNativeDelegate = delegate
+        reactNativeFactory = factory
+        let root = factory.rootViewFactory.view(withModuleName: "ChavrusaSefariaRoot", initialProperties: nil)
+        root.frame = CGRect(x: 0, y: 0, width: 320, height: 480)
+        root.isUserInteractionEnabled = false
+        headlessRootView = root
+        root.setNeedsLayout()
+        root.layoutIfNeeded()
+        isHostActive = true
+        #else
+        throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
+                              message: "The original Sefaria runtime is not linked in this process.")
+        #endif
+    }
+
     /// Initializes and mounts the React Native / Expo Hermes runtime if not already active.
     func ensureHostStarted() {
+        #if MAKTABAH_EXTENSION
+        // The calling runtime still requires its verified transport handshake.
+        // A missing linked host cannot be turned into successful readiness.
+        try? ensureHeadlessHostStarted()
+        #else
         #if canImport(UIKit) && canImport(React)
         if isHostActive {
             return
@@ -170,6 +208,7 @@ final class SefariaExpoLifecycleAdapter {
         previousKeyWindow?.makeKey()
         #endif
         #endif
+        #endif
     }
 
     #if canImport(UIKit)
@@ -199,6 +238,11 @@ final class SefariaExpoLifecycleAdapter {
     #else
 
     var isStarted: Bool { true }
+
+    func ensureHeadlessHostStarted() throws {
+        throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
+                              message: "The original Sefaria runtime requires UIKit.")
+    }
 
     func ensureHostStarted() {
         // Portable host fallback

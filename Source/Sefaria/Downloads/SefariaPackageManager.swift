@@ -70,7 +70,11 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
             }
             validPackages[id] = valid
         }
+        #if !MAKTABAH_EXTENSION
+        // Only the original installer process repairs authoritative state.
+        // An extension may observe a package while the app is promoting it.
         if repaired { try? saveState(state) }
+        #endif
         return state.installedWorkKeys(
             validStandaloneWorkKeys: validStandalone,
             validPackageWorkKeys: validPackages
@@ -311,9 +315,11 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
     }
 
     private func cleanupStagingIfNeeded() {
+        #if !MAKTABAH_EXTENSION
         guard !didCleanupStaging else { return }
         didCleanupStaging = true
         try? FileManager.default.removeItem(at: paths.staging)
+        #endif
     }
 
     private func downloadBundleWithRetry(_ url: URL, maximumAttempts: Int = 3) async throws -> (URL, HTTPURLResponse) {

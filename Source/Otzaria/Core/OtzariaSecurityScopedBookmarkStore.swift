@@ -1,4 +1,5 @@
 import Foundation
+import MaktabahBackgroundCore
 
 struct OtzariaSecurityScopedBookmarkStore {
     struct RestoredBookmark {
@@ -25,33 +26,84 @@ struct OtzariaSecurityScopedBookmarkStore {
         #endif
     }
 
-    var hasBookmark: Bool {
-        UserDefaults.standard.data(forKey: key) != nil
+    var hasBookmark: Bool { (try? record().bookmark) != nil }
+
+    /// Observation never imports legacy state or writes a record.
+    func observedSelectionRevision() -> UUID? {
+        try? file().read(mayMigrate: false).revision
     }
 
+    func currentSelectionRevision() throws -> UUID { try record().revision }
+
     func save(url: URL) throws {
-        let data = try url.bookmarkData(
-            options: bookmarkCreationOptions,
-            includingResourceValuesForKeys: nil,
-            relativeTo: nil
-        )
-        UserDefaults.standard.set(data, forKey: key)
+        let data = try url.bookmarkData(options: bookmarkCreationOptions,
+            includingResourceValuesForKeys: nil, relativeTo: nil)
+        try withSelectionLock {
+            _ = try file().write(data)
+            removeLegacyDefaults()
+        }
     }
 
     func restore() throws -> RestoredBookmark? {
-        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
+        guard let data = try record().bookmark else { return nil }
         var stale = false
-        let url = try URL(
-            resolvingBookmarkData: data,
-            options: bookmarkResolutionOptions,
-            relativeTo: nil,
-            bookmarkDataIsStale: &stale
-        )
+        let url = try URL(resolvingBookmarkData: data, options: bookmarkResolutionOptions,
+                          relativeTo: nil, bookmarkDataIsStale: &stale)
         return RestoredBookmark(url: url, isStale: stale)
     }
 
-    func forget() {
+    /// The durable tombstone commits before callers discard their open source.
+    func forget() throws {
+        try withSelectionLock {
+            _ = try file().write(nil)
+            removeLegacyDefaults()
+        }
+    }
+
+    private func record() throws -> BackgroundSharedBookmarkRecord {
+        try withSelectionLock {
+            #if MAKTABAH_EXTENSION
+            let result = try file().read(mayMigrate: false)
+            #else
+            let result = try file().read(legacyData: UserDefaults.standard.data(forKey: key), mayMigrate: true)
+            removeLegacyDefaults()
+            #endif
+            return result
+        }
+    }
+
+    private func removeLegacyDefaults() {
         UserDefaults.standard.removeObject(forKey: key)
         UserDefaults.standard.removeObject(forKey: legacyKey)
+    }
+
+    private func file() throws -> BackgroundSharedBookmarkFile {
+        let root: URL
+        if let override = ITorahSharedContainer.sharedRootOverride {
+            root = override.appendingPathComponent("ChavrusaTextState", isDirectory: true)
+        } else {
+            #if os(iOS)
+            if let group = FileManager.default.containerURL(
+                forSecurityApplicationGroupIdentifier: ITorahSharedContainer.chavrusaTextAppGroupIdentifier) {
+                root = group
+            } else {
+                #if targetEnvironment(simulator)
+                root = try ITorahSharedContainer.resolveSharedRootURL().appendingPathComponent("ChavrusaTextState", isDirectory: true)
+                #else
+                throw ITorahSharedContainerError.appGroupUnavailable(ITorahSharedContainer.chavrusaTextAppGroupIdentifier)
+                #endif
+            }
+            #else
+            root = try ITorahSharedContainer.resolveSharedRootURL().appendingPathComponent("ChavrusaTextState", isDirectory: true)
+            #endif
+        }
+        return .init(url: root.appendingPathComponent("Otzaria/external-database-selection-v1.json"))
+    }
+
+    private func withSelectionLock<T>(_ operation: () throws -> T) throws -> T {
+        guard let result = try ITorahStorageLock.tryWithLock(name: "otzaria-external-selection-v1", block: operation) else {
+            throw BackgroundSharedStorageError.operationFailed
+        }
+        return result
     }
 }
