@@ -1,0 +1,151 @@
+{
+  "app_installation": false,
+  "binary": {
+    "bytes": 1443968,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-natural-inspector-catalog",
+    "sha256": "e191f895a0579fbe272e6b1ac5a57b8cdf22642dfaa8fe98e63b45210a2a947b"
+  },
+  "capacity_after": 16494616576,
+  "capacity_before": 16461127680,
+  "catalog": {
+    "bytes": 9748,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/natural-inspector-targets.json",
+    "sha256": "45faa03775c0458b8bcce42ac51eb5d0bd74749be424bddfbf9d2be8a709f750"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-Xfrontend",
+        "-strict-concurrency=complete",
+        "-O",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/module-cache",
+        "-I",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1",
+        "-L",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1",
+        "-lTorahInspectorCore",
+        "-L",
+        "/opt/homebrew/Cellar/zstd/1.5.7_1/lib",
+        "-lzstd",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/opt/homebrew/Cellar/zstd/1.5.7_1/lib",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Core/Database/SQLiteDatabase.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Core/Database/ZstdShim.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Core/String+OtzariaText.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Data/OtzariaSchema.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Domain/OtzariaModels.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Sefaria/Domain/SefariaModels.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/OriginalMaktabahTorahInspectorFormatting.swift",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift",
+        "-o",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-natural-inspector-catalog"
+      ],
+      "elapsed_seconds": 25.28679585456848,
+      "exit_code": 0,
+      "label": "compile",
+      "log": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-natural-inspector-catalog",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/input.json",
+        "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3"
+      ],
+      "elapsed_seconds": 0.9725797176361084,
+      "exit_code": 0,
+      "label": "execution",
+      "log": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/execution.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "database_after": {
+    "bytes": 4355063808,
+    "ctime_ns": "1796005166380594824",
+    "device": 16777232,
+    "inode": "89732495",
+    "mtime_ns": "1796005163779340872"
+  },
+  "database_before": {
+    "bytes": 4355063808,
+    "ctime_ns": "1796005166380594824",
+    "device": 16777232,
+    "inode": "89732495",
+    "mtime_ns": "1796005163779340872"
+  },
+  "elapsed_seconds": 27.582435131072998,
+  "full_counts": [
+    100,
+    500,
+    2006
+  ],
+  "independent_source_sql_result": {
+    "bytes": 9603,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-source-proof/RESULT.json",
+    "sha256": "4edd480e9db137b4068a6f095a11ecdd086b26c09978bea542a5d0943cbbde88"
+  },
+  "legacy_field_scope": "The unchanged Swift input field installedSQLReceiptSHA256 binds the retained independently verified source-database SQL receipt. The database is task-owned staged original bytes, not an installed simulator corpus.",
+  "legacy_named_source_sql_membership": {
+    "bytes": 204260,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-source-proof/installed-sql-memberships.json",
+    "sha256": "df459bf697c39603e3e0e7e750f217ecf15ed53ae7d5f3e27ab3b12451db170a"
+  },
+  "linkage": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-natural-inspector-catalog:\n\t/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1/libTorahInspectorCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.5.7)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 406.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2, weak)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 917.0.1, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0, weak)",
+  "native_cache_observed": false,
+  "native_ui_executed": 0,
+  "performance_acceptance": false,
+  "reused_exact_core_products": [
+    {
+      "bytes": 529560,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1/libTorahInspectorCore.dylib",
+      "sha256": "57546f74fbd6db87d3883b593663f5c54d3477a524cdafa2b57b012cf309c83e"
+    },
+    {
+      "bytes": 352484,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1/TorahInspectorCore.swiftmodule",
+      "sha256": "134b2f1617ab94ab9ac52cea17befc93b31d55e95edb53ba03a6a96fe04b213a"
+    }
+  ],
+  "scope": "ACTUAL_ORIGINAL_SWIFT_SERVICE_AND_CORE_ON_STAGED_SOURCE_ONLY",
+  "sdk_qualification": false,
+  "source_commit": "86d319e6b42939f0ef00b6462bbd81b1a6703ca0",
+  "started_at": 1796006161.49809,
+  "status": "PASS_ORIGINAL_SWIFT_SERVICE_AND_CORE_STAGED_SOURCE_ONLY",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "transfer_receipt": {
+    "bytes": 2890,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-source-8389709c/TRANSFER-RESULT.json",
+    "sha256": "5a6c3c0ac4fee3dd72fe5667d49e10aafbf307b170ecab9548aee5baff9126ce"
+  },
+  "xcode_version": "Xcode 27.0\nBuild version 27A266a"
+}

@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "path": "full-v40-original-swift-service-evidence-86d319e6.json",
+      "bytes": 7227,
+      "sha256": "e13ed8ca30defb4359e69ea432935f148b5771b689154e317274e25c6143c6d2"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/RESULT.json",
+      "bytes": 10673,
+      "sha256": "8bf9242bf4949c6e9d97082fc271c98a1091308220aaa95ea9bbd4337a6eabea"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/compile-inputs.json",
+      "bytes": 14959,
+      "sha256": "108c2ac73dbdf137738fada7dda3d4ea8ea24d908a82d873e9e69354a6d59cc9"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-targets.json",
+      "bytes": 9748,
+      "sha256": "45faa03775c0458b8bcce42ac51eb5d0bd74749be424bddfbf9d2be8a709f750"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/original-formatting-extraction.json",
+      "bytes": 849,
+      "sha256": "82aec0d4412ba20c32b083b268a18bc44d7e5125f74fcb97a1562fc302eff93d"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/execution.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/RESULT.json",
+      "bytes": 9290,
+      "sha256": "70dfee69c2cc6b2af47156f0b3945eff5b7ce9880e24299dd11e5afbd1562e7f"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/RESULT.json",
+      "bytes": 6985,
+      "sha256": "48cfd8854ce8c1a523ca857835cd3bec27bdfd0943074d9ceb47ddae2194d64c"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "status": "PASS_ORIGINAL_SWIFT_SERVICE_AND_CORE_STAGED_SOURCE_ONLY",
+  "source_commit": "86d319e6b42939f0ef00b6462bbd81b1a6703ca0",
+  "archive": {
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-original-swift-service-evidence-86d319e6.zip",
+    "bytes": 231683,
+    "sha256": "127235178350af103daf61f0eed10a2d286fcb9660f9e323dd66510cdeececa9"
+  },
+  "files": [
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/RESULT.json",
+      "bytes": 9290,
+      "sha256": "70dfee69c2cc6b2af47156f0b3945eff5b7ce9880e24299dd11e5afbd1562e7f"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/executed-controller.py",
+      "bytes": 14865,
+      "sha256": "eebb2cd5e04532eadd0d779443d2d1070f565143e33ce6fa1a80d8c9ff533e08"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/compile-inputs.json",
+      "bytes": 14346,
+      "sha256": "f68b43bb2e5c9b58c5b67a40a22b34a7c98c22196b3ae45babe0640d060a3ed7"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/core-products.json",
+      "bytes": 512,
+      "sha256": "c146091545b442667b05c53a7c25c3860215ad8480b2fedbf7ed2d5726e8e038"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/core-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/compile.log",
+      "bytes": 4367,
+      "sha256": "a49c856e8fc362946cee56befb1f1b4e27c33cad318b61e0af4455dc8d1f04d1"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/original-formatting-extraction.json",
+      "bytes": 849,
+      "sha256": "82aec0d4412ba20c32b083b268a18bc44d7e5125f74fcb97a1562fc302eff93d"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt1/OriginalMaktabahTorahInspectorFormatting.swift",
+      "bytes": 1430,
+      "sha256": "85b5c2613d4b84a61110ba5abb8d289f7669eeef198cba3e8a2f838bab1c4708"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/RESULT.json",
+      "bytes": 6985,
+      "sha256": "48cfd8854ce8c1a523ca857835cd3bec27bdfd0943074d9ceb47ddae2194d64c"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/executed-controller.py",
+      "bytes": 14865,
+      "sha256": "eebb2cd5e04532eadd0d779443d2d1070f565143e33ce6fa1a80d8c9ff533e08"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/compile-inputs.json",
+      "bytes": 14679,
+      "sha256": "7e9643d36011b0974d9028fed951fe0d30b2d23050d2986c3a1d6724ec5f3e26"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/compile.log",
+      "bytes": 1163,
+      "sha256": "da070ad815d85a568cefab596febeb68951095faf9d9a87b8108e5354491a142"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/original-formatting-extraction.json",
+      "bytes": 849,
+      "sha256": "82aec0d4412ba20c32b083b268a18bc44d7e5125f74fcb97a1562fc302eff93d"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt2/OriginalMaktabahTorahInspectorFormatting.swift",
+      "bytes": 1430,
+      "sha256": "85b5c2613d4b84a61110ba5abb8d289f7669eeef198cba3e8a2f838bab1c4708"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/RESULT.json",
+      "bytes": 10673,
+      "sha256": "8bf9242bf4949c6e9d97082fc271c98a1091308220aaa95ea9bbd4337a6eabea"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/executed-controller.py",
+      "bytes": 15097,
+      "sha256": "d094092875c794135d700d02b7b1873d8e361919b70d4703e7145ba9bd221510"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/compile-inputs.json",
+      "bytes": 14959,
+      "sha256": "108c2ac73dbdf137738fada7dda3d4ea8ea24d908a82d873e9e69354a6d59cc9"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/execution.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/original-formatting-extraction.json",
+      "bytes": 849,
+      "sha256": "82aec0d4412ba20c32b083b268a18bc44d7e5125f74fcb97a1562fc302eff93d"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/OriginalMaktabahTorahInspectorFormatting.swift",
+      "bytes": 1430,
+      "sha256": "85b5c2613d4b84a61110ba5abb8d289f7669eeef198cba3e8a2f838bab1c4708"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/input.json",
+      "bytes": 199092,
+      "sha256": "5b141596898c51773ed78170b64ab866ab02a67af583f3126c03dcfe6291d080"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-targets.json",
+      "bytes": 9748,
+      "sha256": "45faa03775c0458b8bcce42ac51eb5d0bd74749be424bddfbf9d2be8a709f750"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-100-actual-100-book-107.source.utf8",
+      "bytes": 2211,
+      "sha256": "579272cbb382cadc62116fe4fc6f130795077366aa3fbf3153ad8003b7a385aa"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-100-actual-100-book-107.metadata.json",
+      "bytes": 39573,
+      "sha256": "4ec7c7dba9d915fad8cc389220e93e9ad79903263f530d46cbe9b236d9968f49"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-100-actual-100-book-107.identities.json",
+      "bytes": 37818,
+      "sha256": "6b7b947dea0c5070d3c98319e929e2bfa7fc3040de34d1927b573530ff84412d"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-500-actual-500-book-6.source.utf8",
+      "bytes": 8804,
+      "sha256": "ecde52ca8dc8f4512027ed8d1d68c53ad18b9ca0d01757b26974747d2002438a"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-500-actual-500-book-6.metadata.json",
+      "bytes": 191023,
+      "sha256": "bdf256c5a29238b932e03ac3c25f52369f162b5a7482472d79440698b6e31d06"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-500-actual-500-book-6.identities.json",
+      "bytes": 196714,
+      "sha256": "66ebe796cdbb056fe30c353af5e331911d513c0609f90e33e3a10b2252df68d5"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-2000-actual-2006-book-1.source.utf8",
+      "bytes": 7113,
+      "sha256": "a5611d6fb77079c2b027df31bf407bc00aa1299ef4e2c274b86ea60889e0998e"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-2000-actual-2006-book-1.metadata.json",
+      "bytes": 763141,
+      "sha256": "017a886f9ffefc02f77991654b4bc74611e64a287bc6943e188b1d8ca2f58c6f"
+    },
+    {
+      "path": "full-v40-service-catalog-86d319e6-attempt3/natural-inspector-2000-actual-2006-book-1.identities.json",
+      "bytes": 803792,
+      "sha256": "844a93d0f1190cfc34ea576768d511ffd2bdb03cec967fca8f0709deb443ee53"
+    }
+  ],
+  "app_installation": false,
+  "native_ui": false,
+  "performance_acceptance": false,
+  "sdk_qualification": false
+}

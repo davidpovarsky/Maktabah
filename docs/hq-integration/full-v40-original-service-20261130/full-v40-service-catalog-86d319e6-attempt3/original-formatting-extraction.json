@@ -1,0 +1,14 @@
+{
+  "addedPrefix": "import Foundation\nimport TorahInspectorCore\n\n",
+  "boundaryReason": "The original adapter file is iOS-conditional; this macOS source oracle compiles its byte-exact complete Formatting enum, not the whole adapter lifecycle.",
+  "compiledFileBytes": 1430,
+  "compiledFileSHA256": "85b5c2613d4b84a61110ba5abb8d289f7669eeef198cba3e8a2f838bab1c4708",
+  "completeEnumBytes": 1385,
+  "completeEnumSHA256": "03613d7c85f7adca47027a184f677020b0c2cb26825990f369bcfa118a1a0915",
+  "endByteExclusive": 49462,
+  "schema": 1,
+  "scope": "Unchanged formatting projection only; whole original provider.map and canonical Core.id compiled separately; native complete cache comparison remains required",
+  "sourceBytes": 49469,
+  "sourceSHA256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad",
+  "startByteInclusive": 48077
+}
