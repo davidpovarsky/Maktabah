@@ -1,0 +1,12 @@
+test_command_classification_does_not_strip_unrelated_helpers (__main__.CompilerCredentialBoundaryChecks.test_command_classification_does_not_strip_unrelated_helpers) ... ok
+test_explicit_compiler_environment_is_copied_and_filtered (__main__.CompilerCredentialBoundaryChecks.test_explicit_compiler_environment_is_copied_and_filtered) ... ok
+test_explicit_empty_environment_does_not_inherit_parent (__main__.CompilerCredentialBoundaryChecks.test_explicit_empty_environment_does_not_inherit_parent) ... ok
+test_inherited_compiler_environment_excludes_credentials_preserves_parent (__main__.CompilerCredentialBoundaryChecks.test_inherited_compiler_environment_excludes_credentials_preserves_parent) ... ok
+test_original_authenticated_helper_retains_explicit_credentials (__main__.CompilerCredentialBoundaryChecks.test_original_authenticated_helper_retains_explicit_credentials) ... ok
+test_original_authenticated_helper_retains_inherited_credentials (__main__.CompilerCredentialBoundaryChecks.test_original_authenticated_helper_retains_inherited_credentials) ... ok
+test_original_nonzero_command_gate_still_rejects_failure (__main__.CompilerCredentialBoundaryChecks.test_original_nonzero_command_gate_still_rejects_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.134s
+
+OK

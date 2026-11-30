@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "scope": "ACTUAL_CHILD_PROCESS_ENVIRONMENT_CONTROLS_ONLY_NO_APP_SDK_OR_NATIVE_QUALIFICATION",
+  "source_base": "a97ce0d3d9b16a4c167c5ecc09fa2486564b1021",
+  "original_helper_sha256": "7b9bdd32b37ec78bf269f43d919bef58702a0af3c73d3618f948203e5ab206b4",
+  "candidate_helper_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+  "controls_sha256": "a4f6393a08a010189ade7c067195fa23529e19aef51f9b14dd8569cef2cbc8f5",
+  "original_code_equal_after_exact_inverse": true,
+  "actual_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "actual_python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "artificial_credentials_only": true,
+  "credential_values_logged": false,
+  "tests": 7,
+  "candidate_failures": 0,
+  "candidate_errors": 0,
+  "candidate_skips": 0,
+  "original_baseline_failures": 3,
+  "results": {
+    "unchanged-baseline": {
+      "source_sha256": "7b9bdd32b37ec78bf269f43d919bef58702a0af3c73d3618f948203e5ab206b4",
+      "exit_code": 1,
+      "elapsed_seconds": 0.3323292040004162,
+      "log_sha256": "a48ece6875ebe279adadb14311bd712e2ca34691e4d16f1a4b49c87cda1e7b8e",
+      "log_bytes": 4513,
+      "final_summary": [
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.165s",
+        "",
+        "FAILED (failures=3)"
+      ]
+    },
+    "candidate": {
+      "source_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2765217349951854,
+      "log_sha256": "8b47219f584a1dfeb914e6fc47ec9457b8e24d916481b841304cc4d05c7237ba",
+      "log_bytes": 1325,
+      "final_summary": [
+        "----------------------------------------------------------------------",
+        "Ran 7 tests in 0.134s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "preserved": [
+    "Original command arguments and nonzero-exit gate",
+    "Explicit environment versus inherited environment semantics",
+    "Unrelated build flags",
+    "Authenticated parent/helper credentials",
+    "No acceptance predicates, signatures, source manifests or original SDK gates changed"
+  ],
+  "filtered_compiler_aliases": [
+    "GH_TOKEN",
+    "GITHUB_TOKEN",
+    "SIMCTL_CHILD_GH_TOKEN",
+    "SIMCTL_CHILD_GITHUB_TOKEN",
+    "TEST_RUNNER_GH_TOKEN",
+    "TEST_RUNNER_GITHUB_TOKEN"
+  ],
+  "fixture_environment": "Only six artificial credentials and three explicit invariant markers; no inherited real credential values in fixture environments.",
+  "preliminary_control_hardening": "Replaced inherited ambient fixture environment with an explicit test-only environment and changed equality diagnostics to avoid printing environment dictionaries on failure. Production helper unchanged."
+}

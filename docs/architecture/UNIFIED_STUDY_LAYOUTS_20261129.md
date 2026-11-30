@@ -146,6 +146,7 @@ Existing divergence outside these new hunks is not declared reviewed by this tas
 | `Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift` | DOWNSTREAM_OWNED, existing | Pass the original SQL loop column and use the existing async XCTest waiter API at two inherited call sites. | Actual Apple compiler diagnostics; original predicates, inverted expectation and 15/5-second bounds preserved. |
 | `.github/workflows/ios-testflight.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Set only process-scoped canonical Git attributes for exact source verification. | Parsed workflow equality after removing the single environment entry; original jobs, signatures and acceptance gates retained. |
 | `.github/workflows/sefaria-embedded-validation.yml` | DOWNSTREAM_OWNED, absent from pinned upstream | Propagate the same canonical Git context through existing native validation. | Original full Mac source/dependency preflight passes in that context. |
+| `Scripts/CI/hq-stage2-focused-apple.py` | DOWNSTREAM_OWNED, absent from pinned upstream | Copy and filter only the actual xcodebuild child environment, excluding GitHub download credentials and their simulator/test-runner aliases. | Actual child-process controls preserve authenticated preparation, parent state, original arguments and nonzero-exit rejection. |
 | `Tests/HQ/study-layout/*` | DOWNSTREAM_OWNED, new | Focused production-code checks and source-bound receipts. | Executed results report their own limited scope. |
 
 Canonical segment notes retain the original opaque CloudKit record-name field,
@@ -259,6 +260,28 @@ and full log digest are retained in `apple-ui-typecheck-46ff0188.json`.
 This is UI module typechecking only; it does not compile/link the complete
 application, execute UI tests, or admit an SDK.
 
+The unchanged immutable owner gate also passed on the final integrated
+`a97ce0d3d9b16a4c167c5ecc09fa2486564b1021` candidate: all 79 protected paths,
+exit 0 in 20.094 seconds, with a clean worktree afterward. No new signing or
+registry modification was performed. `owner-gate-a97ce0d3/RECEIPT.json` records
+the actual local runtime and immutable verifier identity. Its accompanying
+archive preserves original receipt bytes, including their original line
+endings. The normal release workflow must still verify its own exact candidate.
+
+Before full app compilation, the existing `logged()` launcher now passes a
+copied environment to actual `xcodebuild` children, excluding `GH_TOKEN`,
+`GITHUB_TOKEN` and their `SIMCTL_CHILD_` / `TEST_RUNNER_` aliases. The original
+authenticated parent, download helpers and fixture installer retain their
+environments. Explicit versus inherited environments, all other flags, command
+arguments and the existing nonzero-exit gate remain unchanged. Applying the
+exact inverse of this small change reproduces the entire previous helper
+byte-for-byte. Seven actual child-process controls passed on Linux; the same
+controls reject the unmodified helper in three credential-boundary cases.
+These use only explicit artificial credentials and executable test witnesses,
+not Apple compiler or application substitutes. Exact source hashes and logs
+are retained in `compiler-credential-boundary`. No native qualification is
+inferred from these process controls.
+
 ### Genuine provider cases and capacity limits
 
 The final UI schema contains 16 authored cases. The prepared Otzaria and legacy
@@ -294,6 +317,19 @@ genuine same-book forward relationships reconcile that subset to the complete
 are retained. No available original unit reaches 100, 500 or 2,000 relationships;
 those stress levels are not qualified by this corpus. Metadata aggregate time
 is not native rendering performance evidence.
+
+A separate bounded review of retained original legacy Sefaria bytes found
+11,022 relationship identities in the Genesis 1 response. Of these, 10,990
+have genuine anchors in its 31 source segments, reaching 9,501 distinct target
+references across 757 works. Thirty-two out-of-section anchors are explicitly
+retained as exclusions rather than assigned substitute positions. Complete
+selected-work metadata combinations reach 114, 526 and 2,052 relationships,
+but their distinct target counts differ, and complete text hydration is absent.
+Existing text responses conservatively cover only 246 relationships / 202
+exact nonempty primary target leaves. The original full-v40 Otzaria performance
+harness requires its own pinned full database and cannot qualify these Sefaria
+inputs. `retained-legacy-performance-applicability.json` records original
+identities, exact candidate membership and these limits; it is not a benchmark.
 
 ### SDK producer diagnostics
 

@@ -451,11 +451,23 @@ def restore(config, report):
                                  "jsbundle_sha256": config["resource_bundle_sha256"], "no_book_database_payload": True}
 
 
+def xcodebuild_environment(command, env):
+    """Keep download credentials out of compiler/build-phase environments."""
+    if not command or Path(command[0]).name != "xcodebuild":
+        return env
+    compiler_env = dict(os.environ if env is None else env)
+    for prefix in ("", "SIMCTL_CHILD_", "TEST_RUNNER_"):
+        for token in ("GH_TOKEN", "GITHUB_TOKEN"):
+            compiler_env.pop(prefix + token, None)
+    return compiler_env
+
+
 def logged(command, filename, report, cwd=None, env=None):
     report.setdefault("commands", []).append(command)
     path = OUT / filename
     with path.open("w", encoding="utf-8") as log:
-        result = subprocess.run(command, cwd=cwd or ROOT, stdout=log, stderr=subprocess.STDOUT, env=env)
+        result = subprocess.run(command, cwd=cwd or ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                env=xcodebuild_environment(command, env))
     print(f"command_exit={result.returncode} log={path.relative_to(ROOT)}", flush=True)
     print("\n".join(path.read_text(errors="replace").splitlines()[-100:]), flush=True)
     require(result.returncode == 0, "Focused command failed; inspect " + str(path.relative_to(ROOT)))
