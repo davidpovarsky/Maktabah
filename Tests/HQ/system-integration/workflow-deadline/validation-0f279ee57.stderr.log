@@ -1,0 +1,19 @@
+test_actual_workflow_definition_and_job_identity_are_bound (__main__.WorkflowDeadlineChecks.test_actual_workflow_definition_and_job_identity_are_bound) ... ok
+test_all_four_exact_policy_envelopes_and_original_steps (__main__.WorkflowDeadlineChecks.test_all_four_exact_policy_envelopes_and_original_steps) ... ok
+test_existing_command_or_assertion_change_is_refused_without_writes (__main__.WorkflowDeadlineChecks.test_existing_command_or_assertion_change_is_refused_without_writes) ... ok
+test_explicit_six_hour_step_cap_is_refused (__main__.WorkflowDeadlineChecks.test_explicit_six_hour_step_cap_is_refused) ... ok
+test_github_hosted_and_wrong_self_hosted_route_are_refused (__main__.WorkflowDeadlineChecks.test_github_hosted_and_wrong_self_hosted_route_are_refused) ... ok
+test_new_phase_cannot_reuse_old_job_deadline (__main__.WorkflowDeadlineChecks.test_new_phase_cannot_reuse_old_job_deadline) ... ok
+test_original_main_only_bytes_and_300_minutes_are_preserved (__main__.WorkflowDeadlineChecks.test_original_main_only_bytes_and_300_minutes_are_preserved) ... ok
+test_original_production_or_restore_bound_change_is_refused (__main__.WorkflowDeadlineChecks.test_original_production_or_restore_bound_change_is_refused) ... ok
+test_phase_requires_prepared_committed_workflow (__main__.WorkflowDeadlineChecks.test_phase_requires_prepared_committed_workflow) ... ok
+test_prepare_is_idempotent_before_and_after_commit (__main__.WorkflowDeadlineChecks.test_prepare_is_idempotent_before_and_after_commit) ... ok
+test_removed_or_changed_committed_policy_inputs_are_refused (__main__.WorkflowDeadlineChecks.test_removed_or_changed_committed_policy_inputs_are_refused) ... ok
+test_shortened_deadline_is_refused (__main__.WorkflowDeadlineChecks.test_shortened_deadline_is_refused) ... ok
+test_token_lifetime_ceiling_and_fractional_minute_rounding (__main__.WorkflowDeadlineChecks.test_token_lifetime_ceiling_and_fractional_minute_rounding) ... ok
+test_wrong_and_duplicate_phase_targets_are_refused (__main__.WorkflowDeadlineChecks.test_wrong_and_duplicate_phase_targets_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 25.690s
+
+OK

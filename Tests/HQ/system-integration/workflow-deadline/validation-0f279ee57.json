@@ -1,0 +1,74 @@
+{
+  "actualElapsedSeconds": 26.42200000002049,
+  "actualStartedAtUTC": "2026-11-30T10:52:19.042223+00:00",
+  "adoption": "Cherry-pick only source0f279ee57 and this evidence follow-up after normal runtime25b integration; do not adopt private dependency snapshot or a stale generated phase workflow.",
+  "errors": 0,
+  "exitCode": 0,
+  "expectedAndAssertedPhaseCaps": {
+    "R1": 300,
+    "R2": 582,
+    "R3": 648,
+    "R4": 783,
+    "R5": 1094
+  },
+  "failures": 0,
+  "inputs": {
+    "Scripts/CI/runtime27-release-stages.py": {
+      "bytes": 23783,
+      "gitBlob": "f5a0863399dadddde0c45614b39c23072442f458",
+      "sha256": "f383022851eeb56d9ca79b473dd0543cd7c7f37f336476649c030c9c85c30110"
+    },
+    "Scripts/CI/system-phase-workflow-deadline.py": {
+      "bytes": 12019,
+      "gitBlob": "df78353828bdb0063b1359d1a6e427fe96c3f6f9",
+      "sha256": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895"
+    },
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "bytes": 17729,
+      "gitBlob": "503fb4b8a7a75610ac2d67727de02b2dbbb73a25",
+      "sha256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185"
+    },
+    "Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "bytes": 3758,
+      "gitBlob": "2d38485b8dc5c11e9d2a4e51905095d8a999b2df",
+      "sha256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6"
+    },
+    "Tests/HQ/system-integration/workflow-deadline/check_workflow_deadline.py": {
+      "bytes": 10160,
+      "gitBlob": "615f4688a5b8fce0a2c3bb93710bfb98971f184a",
+      "sha256": "157132b56d47e518dfcbaa46370a2982b77a1ebbd15c1b22d5696eded107318f"
+    }
+  },
+  "limits": {
+    "canonicalPhaseWorkflowEdits": 0,
+    "githubExecutionContext": "Simulated only inside structural controls",
+    "githubWorkflowDispatches": 0,
+    "nativeExecutions": 0,
+    "releaseAcceptance": false,
+    "simulatorExecutions": 0
+  },
+  "originalProductionJobSHA256": "d06cc324c7d6a260ed9488fdada1aa7e60f24ca30ccfc4d6235d075af1c34b7e",
+  "originalWorkflowCommit": "503a5eebe83da83d070c9e73d53dac674114f4bb",
+  "peerReview": {
+    "agent": "apple_surface_research",
+    "result": "No concrete source/policy/runner-identity blocker found",
+    "reviewedHelperSHA256": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895"
+  },
+  "privateDependencySnapshot": "a897e9721050adb48dfcb723e6369359a62e0464",
+  "rawLog": {
+    "bytes": 2201,
+    "path": "Tests/HQ/system-integration/workflow-deadline/validation-0f279ee57.stderr.log",
+    "sha256": "4716e14f2306cab5c174fc52b18ced25c2b8bb7733bc73abe8957904752054b2"
+  },
+  "reviewedRuntimePolicyCommit": "25b3954e9965f05b71c70926aed12827270ceddb",
+  "schema": "otzaria.system-phase-workflow-deadline-validation/1",
+  "scope": [
+    "Actual helper and exact committed runtime policy/selection/original workflow in disposable Git repositories",
+    "Synthetic shipping-target declarations and adverse configuration mutations, with exact independently enumerated expected sums",
+    "Original job body byte-preservation, R1 no-op, idempotence, stale/short deadline refusal, real-workflow-source binding logic, wrong-runner refusal and token ceiling"
+  ],
+  "skips": 0,
+  "sourceCommit": "0f279ee576f8488e8482f105b3711794f7e258fb",
+  "status": "PASS_STRUCTURAL_CONTROLS_ONLY",
+  "testCount": 14
+}

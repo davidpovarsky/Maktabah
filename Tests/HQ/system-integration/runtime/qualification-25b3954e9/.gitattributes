@@ -1,0 +1,3 @@
+# Preserve exact original compiler/command bytes across Windows and Mac checkouts.
+portable/* -text
+sdk/* -text

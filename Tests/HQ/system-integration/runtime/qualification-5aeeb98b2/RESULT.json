@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "status": "SDK_TYPECHECK_PASS",
+  "sourceRevision": "5aeeb98b22963304529b2409501d5da2f54acd1d",
+  "previousFrozenRuntimeSource": "25b3954e9965f05b71c70926aed12827270ceddb",
+  "priorEvidenceRevision": "f7d7f7e8a482dc60f3d1619de2f8a3bd3cca7fd1",
+  "scope": "Actual original eight-file UI SDK typecheck only; no app or extension product, simulator or XCTest execution",
+  "nativeTestsExecuted": 0,
+  "sourceFiles": [
+    {
+      "path": "Maktabah-iOSUITests/MaktabahUITestBase.swift",
+      "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+      "bytes": 9357
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "sha256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+      "bytes": 4955
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+      "bytes": 13560
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift",
+      "sha256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+      "bytes": 10168
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "sha256": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+      "bytes": 23593
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+      "sha256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+      "bytes": 11046
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift",
+      "sha256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+      "bytes": 5997
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "ui-sdk-attempt.json",
+      "bytes": 2492,
+      "sha256": "d1603a777208e5ed00e65ba46a5721a87c71622aef0eccbc560e4157b5427e7d"
+    },
+    {
+      "path": "ui-sdk.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ui-sdk.stderr.log",
+      "bytes": 86239,
+      "sha256": "491570ad87388279475f69812d20100c4cf9db9520296d6cd6f1faeb9352f7a8"
+    },
+    {
+      "path": "swift-version.stdout.log",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "swift-version.stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    }
+  ],
+  "elapsedSeconds": 9.543805291999998,
+  "warningCount": 56,
+  "newDiagnostics": [],
+  "disk": {
+    "freeBytesBefore": 8428367872,
+    "freeBytesAfter": 8289333248,
+    "admittedIncrementalBudgetBytes": 536870912,
+    "retainedReserveBytes": 2147483648
+  },
+  "changes": "Only existing R2 positive selector explicitly resolves returned book and passage IDs through public AppIntentsTesting entity queries; same app-termination monitor, selectors, original providers and budgets."
+}
