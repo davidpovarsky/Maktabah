@@ -1,0 +1,3 @@
+# Preserve platform-native raw control output exactly as retained in PROOF.json.
+evidence/** binary
+PROOF.json text eol=lf
