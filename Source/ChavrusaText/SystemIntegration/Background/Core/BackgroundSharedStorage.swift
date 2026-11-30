@@ -77,8 +77,9 @@ public enum BackgroundSharedDirectoryMigration {
     }
 
     private static func requireDirectory(_ url: URL) throws {
-        guard try FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType == .typeDirectory,
-              url.standardizedFileURL == url.resolvingSymlinksInPath().standardizedFileURL else {
+        // AppGroup paths may have OS-owned aliases such as /var. The source
+        // directory itself must be a real directory, never a symbolic link.
+        guard try FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType == .typeDirectory else {
             throw BackgroundSharedStorageError.unsafePath
         }
     }

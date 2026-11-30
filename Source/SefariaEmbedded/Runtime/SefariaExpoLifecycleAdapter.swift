@@ -110,7 +110,6 @@ final class SefariaExpoLifecycleAdapter {
         delegate.dependencyProvider = RCTAppDependencyProvider()
         #endif
         let factory = ExpoReactNativeFactory(delegate: delegate)
-        ExpoKVCSupport.configureTargetedDelegateKVC()
         reactNativeDelegate = delegate
         reactNativeFactory = factory
         let root = factory.rootViewFactory.view(withModuleName: "ChavrusaSefariaRoot", initialProperties: nil)

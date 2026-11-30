@@ -42,3 +42,17 @@ Fourteen tests passed on Windows Swift 6.3.3 and on actual Mac Swift 6.4/Darwin.
 Actual iPhoneOS 27 SDK checking passed for the new intent APIs, source models, identity adapter, service, bookmark owner and offline paths with an explicit provider type boundary. This found and fixed the nested session's MainActor isolation. Use Verification/verify_sdk.py to reproduce on an integrated source; its receipt identifies every source hash and explicitly reports that providers were not executed.
 
 Full original-provider extension linking, cold engine execution, shared Embedded JS data paths, device behavior and TestFlight acceptance remain integration gates. They are not replaced by these tests.
+
+## 2026-11-30 Embedded storage follow-up ownership (before edits)
+
+| Path | Ownership and origin | Authorized minimal edit | Verification |
+| --- | --- | --- | --- |
+| Background/Core/BackgroundSharedStorage.swift | Downstream, c6086d0 | Reject symbolic link leaves while accepting OS container ancestor aliases | Actual Darwin migration tests |
+| SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift | Downstream composition, c6086d0 / pinned914ac2 | Remove main-app KVC dependency in headless host; prepare original shared corpus before JS imports | Actual extension compiler required |
+| SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift | New downstream original-source path owner | Atomically migrate only original Documents/library; preserve app expansion/history/auth defaults | Same migration helper plus SDK/path tests |
+| Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift | Existing downstream native bridge from pinned914ac2 | Export immutable original-library path constants before JS facade imports | Original React/Expo host gate required |
+| Vendor/SefariaMobile/Integration/metro.config.embedded.js | Existing downstream build composition from pinned914ac2 | Apply explicit hash-bound path-only patch through original transformer | Original Metro bundle, input/output hashes |
+| Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js; Integration/Patches; Integration/Transformers | New downstream path adapter and reviewed patch input | Inject paths only; retain original readers, downloader, archive schema and upstream gitlink2fd173a5 | Exact pinned-input drift rejection and native publication gate |
+
+The existing reviewed-vendor contracts bind historical Git blobs, patches and source trees. They are retained unchanged. The new source inputs require a new current-source admission profile; their hashes and actual rebuilt bundle cannot inherit the historical bundle acceptance. No upstream sync, global filesystem alias, history/auth migration or runtime-method replacement is introduced.
+Follow-up correction evidence: actual Mac Swift6.4 SDK host job job_07e3a419421c executed all16 package tests successfully, including OS ancestor alias acceptance and symbolic source leaf rejection. This is source migration behavior evidence, not an Expo link/runtime claim. The headless constructor no longer calls the main-app-only ExpoKVCSupport helper.

@@ -59,6 +59,37 @@ import Testing
         #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).isEmpty)
     }
 
+    #if canImport(Darwin) || canImport(Glibc)
+    @Test func operatingSystemAncestorAliasDoesNotBlockOriginalDirectoryMove() throws {
+        let root = try temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let realParent = root.appendingPathComponent("actual")
+        let aliasParent = root.appendingPathComponent("alias")
+        try FileManager.default.createDirectory(at: realParent, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: aliasParent, withDestinationURL: realParent)
+        let legacy = aliasParent.appendingPathComponent("private"), shared = aliasParent.appendingPathComponent("shared")
+        try FileManager.default.createDirectory(at: legacy, withIntermediateDirectories: true)
+        try Data("source".utf8).write(to: legacy.appendingPathComponent("book"))
+        _ = try BackgroundSharedDirectoryMigration.prepare(legacy: legacy, shared: shared,
+            receipt: aliasParent.appendingPathComponent("receipt"), mayMigrate: true)
+        #expect(try Data(contentsOf: realParent.appendingPathComponent("shared/book")) == Data("source".utf8))
+        #expect(!FileManager.default.fileExists(atPath: legacy.path))
+    }
+
+    @Test func symbolicLinkSourceLeafIsRejectedWithoutMovingItsTarget() throws {
+        let root = try temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let target = root.appendingPathComponent("actual"), legacy = root.appendingPathComponent("private")
+        try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
+        try Data("source".utf8).write(to: target.appendingPathComponent("book"))
+        try FileManager.default.createSymbolicLink(at: legacy, withDestinationURL: target)
+        #expect(throws: BackgroundSharedStorageError.unsafePath) {
+            try BackgroundSharedDirectoryMigration.prepare(legacy: legacy, shared: root.appendingPathComponent("shared"),
+                receipt: root.appendingPathComponent("receipt"), mayMigrate: true)
+        }
+        #expect(try Data(contentsOf: target.appendingPathComponent("book")) == Data("source".utf8))
+        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("shared").path))
+    }
+    #endif
+
     @Test func bookmarkTombstonePreventsLegacyResurrectionAndRevisionsChange() throws {
         let root = try temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
         let file = BackgroundSharedBookmarkFile(url: root.appendingPathComponent("selection.json"))
