@@ -2,22 +2,30 @@
 # React/Expo dependency declaration; system hosts inherit the complete closure.
 require 'json'
 require_relative 'system-extension-native-sources'
+require_relative 'system-extension-auth-pods'
 
 def maktabah_system_extension_manifest
   path = File.join(__dir__, '../../Source/ChavrusaText/SystemIntegration/Targets/targets.json')
   JSON.parse(File.read(path))
 end
 
+def maktabah_original_auth_application_pod
+  root = File.expand_path('../..', __dir__)
+  pod 'RNGoogleSignin/Application', :path => MaktabahSystemAuthPods.prepare!(root)
+end
+
 def maktabah_system_extension_targets
   maktabah_system_extension_manifest.fetch('targets').each do |definition|
     target definition.fetch('name') do
       inherit! :complete
+      pod 'RNGoogleSignin/SystemExtension', :path => MaktabahSystemAuthPods.package_path(File.expand_path('../..', __dir__)).to_s
     end
   end
 end
 
 def verify_maktabah_system_extension_pods!(installer)
   MaktabahSystemNativeSources.verify_project!(installer, File.expand_path('../..', __dir__))
+  MaktabahSystemAuthPods.verify_project!(installer, File.expand_path('../..', __dir__))
   required = %w[Expo ExpoModulesCore React-Core React-RCTAppDelegate ReactAppDependencyProvider hermes-engine]
   maktabah_system_extension_manifest.fetch('targets').each do |definition|
     name = definition.fetch('name')
