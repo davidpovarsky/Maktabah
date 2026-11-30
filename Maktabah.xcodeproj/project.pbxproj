@@ -2420,6 +2420,14 @@
 			isa = PBXBuildFile;
 			fileRef = 8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */;
 		};
+		C4A8DB401E51468BAD4D09D7 /* LibraryBackendModels.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0F53D0AC9EC93F10EB1BCEC6 /* LibraryBackendModels.swift */;
+		};
+		5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4373,6 +4381,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/Features/Narrator/Models/TabaqaGroup.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		03E443B047837C3883245095 /* LibraryStudyTextContext.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -6398,6 +6412,7 @@
 				626CA2643E5C84B53FDF8C5E /* TextStorage.swift */,
 				C3A83923CAD26D986E401236 /* Rowi.swift */,
 				8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */,
+				03E443B047837C3883245095 /* LibraryStudyTextContext.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -6883,6 +6898,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A8DB401E51468BAD4D09D7 /* LibraryBackendModels.swift in Sources */,
+				5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -117,5 +117,11 @@
         "Source/PrivacyInfo.xcprivacy"
       ]
     }
-  ]
+  ],
+  "existingTargetSources": {
+    "Maktabah-iOSUITests": [
+      "Source/LibraryBackend/LibraryBackendModels.swift",
+      "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+    ]
+  }
 }
