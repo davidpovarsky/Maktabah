@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "mainOnlyBase": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+    "transportSource": "dcf8029573a5bada425942efe18730f001bf3bf3",
+    "scope": "Existing unchanged R1 control suites in exact original R1 CI/tools export, only five reviewed transport files overlaid; synthetic fixtures only",
+    "overlaid": {
+      "Scripts/CI/system_phase_evidence_packet.py": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5",
+      "Scripts/CI/system_phase_private_evidence.py": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d",
+      "Scripts/CI/runtime27-release-stages.py": "2d7e7bd0ea0cab00dc1c943d1d3830f555201572c9f8748ad2656228e6ebc59f",
+      "Scripts/CI/runtime27_release_private_handoff.py": "bfa9df9d086dcef76f5cc440d361bce0e3076430e0f26e7538093cb623949c65",
+      "Scripts/CI/verify-runtime27-release-gate.py": "b75ffc91325d7c789b06243ba37121e1e295566d84c3697c5ca3b53f691c3ba4"
+    }
+  },
+  "results": [
+    {
+      "suite": "test-runtime27-private-handoff.py",
+      "exitCode": 1,
+      "durationSeconds": 2.875,
+      "testSHA256": "72eede9cfdaf6878abd9db93d5fc493c31498a20642822922a2e29c0c049caa7"
+    },
+    {
+      "suite": "test-runtime27-release-gate.py",
+      "exitCode": 0,
+      "durationSeconds": 1.828,
+      "testSHA256": "817672a48ace4692a3620390e08450a81070d09ce214fafc3f7b0cc2ae1dad6b"
+    }
+  ]
+}
