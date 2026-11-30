@@ -1,0 +1,83 @@
+{
+  "schema": "otzaria.independent-source-review/1",
+  "reviewer": "root/wave2_library",
+  "reviewed_at": "2026-11-30T02:31:00Z",
+  "status": "CLEAR_NO_CONCRETE_BLOCKING_FINDING",
+  "scope": "READ_ONLY_SIX_FILE_FINAL_RUNNER_ROUTE_AND_PRIVATE_RETENTION_BOUNDARY",
+  "commit": "ac382acb91eb874ae29f8e6c36cf4b4b649365e4",
+  "base": "fe110713d0822994eb594a6e75b08a0e5349a059",
+  "source_files": {
+    ".github/workflows/ios-testflight.yml": {
+      "bytes": 63848,
+      "sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc"
+    },
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "bytes": 52779,
+      "sha256": "d36ddc890b7d1b4d9516ca3b1d59e264439630f9cd93ef044393a1febbee139a"
+    },
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "bytes": 17238,
+      "sha256": "3022dbad595c41ea28f6dc8d7f5aa25992e7ff98bb2f528a751b67d79138c24f"
+    },
+    "Scripts/CI/retain-testflight-private-evidence.py": {
+      "bytes": 20570,
+      "sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1"
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "bytes": 14822,
+      "sha256": "21a3aa52e531bb3170b857ea76c9861f201abec98b9de2b42b41dd84d453a68e"
+    },
+    "Scripts/CI/test-retain-testflight-private-evidence.py": {
+      "bytes": 16677,
+      "sha256": "7c3149b71c0d8557698049d2b686c2176ad51a8f0f5e3c9f2d5cbbc5194d8113"
+    }
+  },
+  "evidence": {
+    "REGISTRATION_CONTRACT.json": {
+      "bytes": 1374,
+      "sha256": "b9129d24364e4d2dcecae200480902bf73f62b82ba67a61ac9ed82521789e41e"
+    },
+    "SOURCE_HANDOFF.json": {
+      "bytes": 1779,
+      "sha256": "fadac33d40dd60b522f4d5080caa3aa32853b5c474e56e35361b1407250c8859"
+    },
+    "controls-2/RESULT.json": {
+      "bytes": 27028,
+      "sha256": "a29845d0d9dccc32a4c6ff3fd564e2835ac48d8aef55508bc65ad68159534f59"
+    }
+  },
+  "findings": [],
+  "reviewed_invariants": [
+    "Manual runner_route defaults to standard; existing standard runner selection, all native/source/SDK/signing gates and all non-routing YAML values remain unchanged.",
+    "Explicit final-completion jobs select exactly self-hosted/macOS/ARM64/otzaria-release-completion-20261130; no generic xcode-27, historical final, or R1 label is included in that dedicated job selector.",
+    "Release concurrency distinguishes only the explicit final-completion route and preserves the standard key semantics.",
+    "Both private retainers preserve original source/run/attempt/job/state checks, reject unknown routes and cross-route label sets, and bind dedicated execution to the exact authenticated current runner name.",
+    "Release retainer labels represent actual authenticated job metadata and do not rewrite dedicated execution as GitHub-hosted xcode-27.",
+    "Registration contract separately requires the actual registered runner label set, forbids generic/historical/R1 labels, uses an existing owner-Mac binary and fresh owned work directory, and requires fresh queue/job readback before execution.",
+    "Only the routing boundary changed; byte transfer, private draft/readback, original outcomes and acceptance predicates remain exact."
+  ],
+  "existing_controls_reused": {
+    "status": "SOURCE_ROUTING_CONTROLS_PASS",
+    "r27": 11,
+    "testflight": 12,
+    "total": 23,
+    "service_metadata": "EXPLICIT_SYNTHETIC_DOUBLE",
+    "filesystem_and_git": "ACTUAL_TEMPORARY_FIXTURE",
+    "native_executions": 0,
+    "runner_registrations": 0,
+    "dispatches": 0,
+    "original_count_wrapper_failure_preserved": true,
+    "no_controls_rerun_by_reviewer": true
+  },
+  "limitations": [
+    "Source review and existing mechanical controls do not prove a runner was registered, matched, dispatched, or executed; the contract explicitly remains PREPARED_NOT_REGISTERED.",
+    "The live worktree also contains new MiniApps workflow/docs work outside these six pinned paths. Those paths are excluded from this review."
+  ],
+  "actions": {
+    "source_edits": 0,
+    "tests": 0,
+    "network_requests": 0,
+    "runner_registrations": 0,
+    "native_executions": 0
+  }
+}
