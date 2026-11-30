@@ -1,0 +1,44 @@
+{
+  "startedAt": 1796019844.2820969,
+  "freeBefore": 1760669696,
+  "proofCustodyGit": "ec7c6261597eede37cfff72823236d9243420cc1",
+  "canonicalPreserved": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+  "removed": [
+    {
+      "kind": "fresh-diagnostic-simulator",
+      "uuid": "9BEA4EAF-C616-4BC0-9CEE-CA8DA7929BA0",
+      "name": "Maktabah-SDK65-Diagnostic-1ab5b108e8",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "bytesByDu": 2582978560,
+      "evidencePacketSHA256": "436b6f96dd5f2e43c048e19c6c4c39526c54b53d4e21f67f5cd05446abf43f65",
+      "evidencePacketMembers": 199,
+      "noUserState": true
+    },
+    {
+      "kind": "reconstructible-dependency-copy",
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/Vendor/SefariaMobile/Upstream/node_modules",
+      "bytesByDu": 764747776,
+      "inventorySHA256": "b713a919b6e6537b8a2ddf17bc19ec6a52e96e2ff1ca20637c7eb23971f5e8e3",
+      "inventory": "candidate-1-inventory.json.gz",
+      "restorationCanonical": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+      "restoration": "Clone canonical payload preserving links, restore each recorded permission without following links and recorded root mode; verify complete original inventory digest.",
+      "rootMode": 493,
+      "exactModeMatch": true,
+      "freshOpenHandles": 0
+    },
+    {
+      "kind": "reconstructible-dependency-copy",
+      "path": "/Users/m1/builds/otzaria-shared-agent1-20261126/integrated-507e4be6/source/Vendor/SefariaMobile/Upstream/node_modules",
+      "bytesByDu": 764706816,
+      "inventorySHA256": "c9835f2b13aa126818767b94dcf1027ca2b99b207123fd97e2f4006febbd5dbc",
+      "inventory": "candidate-2-inventory.json.gz",
+      "restorationCanonical": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Vendor/SefariaMobile/Upstream/node_modules",
+      "restoration": "Clone canonical payload preserving links, restore each recorded permission without following links and recorded root mode; verify complete original inventory digest.",
+      "rootMode": 448,
+      "exactModeMatch": false,
+      "freshOpenHandles": 0
+    }
+  ],
+  "freeAfter": 5216890880,
+  "finishedAt": 1796019878.966518
+}
