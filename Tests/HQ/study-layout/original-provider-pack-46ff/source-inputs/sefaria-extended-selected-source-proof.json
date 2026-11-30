@@ -1,0 +1,219 @@
+{
+  "kind": "ORIGINAL_SEFARIA_API_RESPONSES_NOT_STUDY_OUTPUT",
+  "sourceSectionRef": "Genesis 1",
+  "sourceVersion": "Miqra according to the Masorah",
+  "primaryTargetVersion": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+  "secondTargetVersion": "Sefaria Vocalized Edition",
+  "completeSectionSegmentRefs": [
+    "Genesis 1:1",
+    "Genesis 1:2",
+    "Genesis 1:3",
+    "Genesis 1:4",
+    "Genesis 1:5",
+    "Genesis 1:6",
+    "Genesis 1:7",
+    "Genesis 1:8",
+    "Genesis 1:9",
+    "Genesis 1:10",
+    "Genesis 1:11",
+    "Genesis 1:12",
+    "Genesis 1:13",
+    "Genesis 1:14",
+    "Genesis 1:15",
+    "Genesis 1:16",
+    "Genesis 1:17",
+    "Genesis 1:18",
+    "Genesis 1:19",
+    "Genesis 1:20",
+    "Genesis 1:21",
+    "Genesis 1:22",
+    "Genesis 1:23",
+    "Genesis 1:24",
+    "Genesis 1:25",
+    "Genesis 1:26",
+    "Genesis 1:27",
+    "Genesis 1:28",
+    "Genesis 1:29",
+    "Genesis 1:30",
+    "Genesis 1:31"
+  ],
+  "denseOriginalRelationshipRows": [
+    {
+      "_id": "65def9972e1201bebc22ce4f",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:11:1",
+      "anchorRef": "Genesis 1:11",
+      "anchorRefExpanded": [
+        "Genesis 1:11"
+      ],
+      "sourceRef": "Rashi on Genesis 1:11:1",
+      "sourceHeRef": "רש\"י על בראשית א׳:י״א:א׳",
+      "anchorVerse": 11,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 11.0001,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    },
+    {
+      "_id": "65def9972e1201bebc22ce50",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:11:2",
+      "anchorRef": "Genesis 1:11",
+      "anchorRefExpanded": [
+        "Genesis 1:11"
+      ],
+      "sourceRef": "Rashi on Genesis 1:11:2",
+      "sourceHeRef": "רש\"י על בראשית א׳:י״א:ב׳",
+      "anchorVerse": 11,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 11.0002,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    },
+    {
+      "_id": "65def9972e1201bebc22ce51",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:11:3",
+      "anchorRef": "Genesis 1:11",
+      "anchorRefExpanded": [
+        "Genesis 1:11"
+      ],
+      "sourceRef": "Rashi on Genesis 1:11:3",
+      "sourceHeRef": "רש\"י על בראשית א׳:י״א:ג׳",
+      "anchorVerse": 11,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 11.0003,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    },
+    {
+      "_id": "65def9972e1201bebc22ce52",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:11:4",
+      "anchorRef": "Genesis 1:11",
+      "anchorRefExpanded": [
+        "Genesis 1:11"
+      ],
+      "sourceRef": "Rashi on Genesis 1:11:4",
+      "sourceHeRef": "רש\"י על בראשית א׳:י״א:ד׳",
+      "anchorVerse": 11,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 11.0004,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    },
+    {
+      "_id": "65def9972e1201bebc22ce53",
+      "index_title": "Rashi on Genesis",
+      "category": "Commentary",
+      "type": "commentary",
+      "ref": "Rashi on Genesis 1:11:5",
+      "anchorRef": "Genesis 1:11",
+      "anchorRefExpanded": [
+        "Genesis 1:11"
+      ],
+      "sourceRef": "Rashi on Genesis 1:11:5",
+      "sourceHeRef": "רש\"י על בראשית א׳:י״א:ה׳",
+      "anchorVerse": 11,
+      "sourceHasEn": true,
+      "compDate": [
+        1075,
+        1105
+      ],
+      "commentaryNum": 11.0005,
+      "collectiveTitle": {
+        "en": "Rashi",
+        "he": "רש\"י"
+      },
+      "heTitle": "רש\"י על בראשית"
+    }
+  ],
+  "secondGroupOriginalRelationshipRow": {
+    "_id": "4fe0d0cbedbab4705100004e",
+    "index_title": "Sforno on Genesis",
+    "category": "Commentary",
+    "type": "commentary",
+    "ref": "Sforno on Genesis 1:11:1",
+    "anchorRef": "Genesis 1:11",
+    "anchorRefExpanded": [
+      "Genesis 1:11"
+    ],
+    "sourceRef": "Sforno on Genesis 1:11:1",
+    "sourceHeRef": "ספורנו על בראשית א׳:י״א:א׳",
+    "anchorVerse": 11,
+    "sourceHasEn": true,
+    "compDate": [
+      1500,
+      1550
+    ],
+    "commentaryNum": 11.0001,
+    "collectiveTitle": {
+      "en": "Sforno",
+      "he": "ספורנו"
+    }
+  },
+  "longOriginalRelationshipRow": {
+    "_id": "65def9962e1201bebc22ce3f",
+    "index_title": "Rashi on Genesis",
+    "category": "Commentary",
+    "type": "commentary",
+    "ref": "Rashi on Genesis 1:1:2",
+    "anchorRef": "Genesis 1:1",
+    "anchorRefExpanded": [
+      "Genesis 1:1"
+    ],
+    "sourceRef": "Rashi on Genesis 1:1:2",
+    "sourceHeRef": "רש\"י על בראשית א׳:א׳:ב׳",
+    "anchorVerse": 1,
+    "sourceHasEn": true,
+    "compDate": [
+      1075,
+      1105
+    ],
+    "commentaryNum": 1.0002,
+    "collectiveTitle": {
+      "en": "Rashi",
+      "he": "רש\"י"
+    },
+    "heTitle": "רש\"י על בראשית"
+  },
+  "longCanonicalUTF16": 1902,
+  "longCanonicalSHA256": "01003fa080da48c95084b0c3ae077da0a5242f01723ae85af217d4b0181ca8fe",
+  "qualificationMode": false
+}

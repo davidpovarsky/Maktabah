@@ -1,0 +1,433 @@
+{
+  "path": "/Users/m1/builds/otzaria-system-release-preflight-33gglhby/r1-hosted-producer-validation-20261130.tar.gz",
+  "bytes": 118590,
+  "sha256": "305ccb502b81edff33b1d7fe7c2a7231d79d5cfeeae51325d8fbe1f1f1588454",
+  "member_count": 85,
+  "members": [
+    {
+      "path": "mac-first-platform-controls/RESULT.json",
+      "bytes": 14320,
+      "sha256": "346e9fb68aee733633f6d3b93915f9c2cc5fed9942f5a019c1bb2fee55f2860c"
+    },
+    {
+      "path": "mac-first-platform-controls/test-runtime27-release-handoff.py.json",
+      "bytes": 4468,
+      "sha256": "53e9a575cc6a66db84148ede7c0eaf83c1e9aaf5dd45eeb21e57a2ad0535765b"
+    },
+    {
+      "path": "mac-first-platform-controls/test-runtime27-release-producer.py.json",
+      "bytes": 3818,
+      "sha256": "e525c3f52155c76ee642aef7260a358909d8e13cf8570ee3c5198c311f4f6d50"
+    },
+    {
+      "path": "mac-first-platform-controls/test-runtime27-release-stages.py.json",
+      "bytes": 5658,
+      "sha256": "cb8c20c23fd2f4e9178f8125b7a8fa4a822e171eeb463b1cd1837fd7da640cda"
+    },
+    {
+      "path": "mac-first-platform-controls/test_original_editor_device_signature.py.json",
+      "bytes": 3678,
+      "sha256": "df9574df84bd9fb524da549718bf00f5ebc098f5797f8cc0aeecb6b7b202fd35"
+    },
+    {
+      "path": "mac-first-platform-controls/test_original_editor_hosted_device_signature.py.json",
+      "bytes": 28499,
+      "sha256": "9a2ab551337190076b26220eead3f3a0a9dc171f7420c74464db57b6883e0c36"
+    },
+    {
+      "path": "mac-first-platform-controls/test_runtime27_hosted_inputs.py.json",
+      "bytes": 2505,
+      "sha256": "a89a5a3d238820fd2e520a3e17c737e7d3086a92e6a888a3606fab9eec85dcce"
+    },
+    {
+      "path": "mac-canonical-controls/RESULT.json",
+      "bytes": 13296,
+      "sha256": "0e18d5f3b68fd16e0221fe6538afbbc349f0570953a7e8bad61bd4b4f04df922"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/RESULT.json",
+      "bytes": 6439,
+      "sha256": "5c74b8843829cea68c44e600ac75a8c8e6dda95566744e029a97cb5854473e7d"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/CONTROL.json",
+      "bytes": 1728,
+      "sha256": "8f51fda5feb402c3d18bb97fd4cecd1bad93c37668e83b2a8f09d6343ef0eb69"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/Maktabah.xcodeproj/.otzaria-hosted-tests-rollback-pbx.tmp",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 46,
+      "sha256": "27c7b851635f2a78ed3ba1ef0e0efc15c2e72a2cbed3f3de136678c9024eb5b7"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/Scripts/CI/original-editor-hosted-tests.py",
+      "bytes": 11939,
+      "sha256": "dc0403a72a7edd97a282ae8347ace6d5ec5994c0b96e3e50c5529c0c00a75e72"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/Scripts/CI/original_editor_device_signature.py",
+      "bytes": 36951,
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/Scripts/CI/original_editor_sdk_routes.py",
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/Scripts/CI/runtime27_hosted_inputs.py",
+      "bytes": 8105,
+      "sha256": "e1ec94d4c076841a1ecf757a78103da8d3b93e4d06d4eb9df874f0a6c0518e35"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/build/projection/project.before.pbxproj",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/build/projection/project.projected.pbxproj",
+      "bytes": 97,
+      "sha256": "536d333a01a8c153b2582d75e982929c8e64b43244ab36fe81cd4ec0e98b99b6"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-foreign/build/projection/projection.pending.json",
+      "bytes": 371,
+      "sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/CONTROL.json",
+      "bytes": 994,
+      "sha256": "e1474f3c9f8cbede32c6ee4b350e284334a166a193a64eefd220ea3e1a56f2fd"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/Scripts/CI/original-editor-hosted-tests.py",
+      "bytes": 11939,
+      "sha256": "dc0403a72a7edd97a282ae8347ace6d5ec5994c0b96e3e50c5529c0c00a75e72"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/Scripts/CI/original_editor_device_signature.py",
+      "bytes": 36951,
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/Scripts/CI/original_editor_sdk_routes.py",
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/Scripts/CI/runtime27_hosted_inputs.py",
+      "bytes": 8105,
+      "sha256": "e1ec94d4c076841a1ecf757a78103da8d3b93e4d06d4eb9df874f0a6c0518e35"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/build/projection/project.before.pbxproj",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/build/projection/project.projected.pbxproj",
+      "bytes": 97,
+      "sha256": "536d333a01a8c153b2582d75e982929c8e64b43244ab36fe81cd4ec0e98b99b6"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/build/projection/projection.pending.json",
+      "bytes": 371,
+      "sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGKILL-recover/build/projection/restore.json",
+      "bytes": 223,
+      "sha256": "cbe4d1ffb44aebf74f417c440725861e6f3d5531c2320aab57a01fb0ded30548"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/CONTROL.json",
+      "bytes": 1729,
+      "sha256": "a59aca0e48b6de852ca89b75e216eebc844b6ad1e5fd0e06a9cc49877659108e"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/Maktabah.xcodeproj/.otzaria-hosted-tests-rollback-pbx.tmp",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 46,
+      "sha256": "27c7b851635f2a78ed3ba1ef0e0efc15c2e72a2cbed3f3de136678c9024eb5b7"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/Scripts/CI/original-editor-hosted-tests.py",
+      "bytes": 11939,
+      "sha256": "dc0403a72a7edd97a282ae8347ace6d5ec5994c0b96e3e50c5529c0c00a75e72"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/Scripts/CI/original_editor_device_signature.py",
+      "bytes": 36951,
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/Scripts/CI/original_editor_sdk_routes.py",
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/Scripts/CI/runtime27_hosted_inputs.py",
+      "bytes": 8105,
+      "sha256": "e1ec94d4c076841a1ecf757a78103da8d3b93e4d06d4eb9df874f0a6c0518e35"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/build/projection/project.before.pbxproj",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/build/projection/project.projected.pbxproj",
+      "bytes": 97,
+      "sha256": "536d333a01a8c153b2582d75e982929c8e64b43244ab36fe81cd4ec0e98b99b6"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-foreign/build/projection/projection.pending.json",
+      "bytes": 371,
+      "sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/CONTROL.json",
+      "bytes": 995,
+      "sha256": "3bd67671f2c32e6c256d5db47c4a9460b3e9d91d7eefee3c759792c86a83cbd8"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/Maktabah.xcodeproj/project.pbxproj",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/Scripts/CI/original-editor-hosted-tests.py",
+      "bytes": 11939,
+      "sha256": "dc0403a72a7edd97a282ae8347ace6d5ec5994c0b96e3e50c5529c0c00a75e72"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/Scripts/CI/original_editor_device_signature.py",
+      "bytes": 36951,
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/Scripts/CI/original_editor_sdk_routes.py",
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/Scripts/CI/runtime27_hosted_inputs.py",
+      "bytes": 8105,
+      "sha256": "e1ec94d4c076841a1ecf757a78103da8d3b93e4d06d4eb9df874f0a6c0518e35"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/build/projection/project.before.pbxproj",
+      "bytes": 53,
+      "sha256": "6625928bbf1ef4e5f9faf551923334477d773b7bc1c3791b41a42d3765beabbc"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/build/projection/project.projected.pbxproj",
+      "bytes": 97,
+      "sha256": "536d333a01a8c153b2582d75e982929c8e64b43244ab36fe81cd4ec0e98b99b6"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/build/projection/projection.pending.json",
+      "bytes": 371,
+      "sha256": "6e5779b0d97d9e5838c68716e171dde2bebcea9db65944d9c2c0398d32d4b742"
+    },
+    {
+      "path": "mac-canonical-controls/real-child-termination/SIGTERM-recover/build/projection/restore.json",
+      "bytes": 223,
+      "sha256": "cbe4d1ffb44aebf74f417c440725861e6f3d5531c2320aab57a01fb0ded30548"
+    },
+    {
+      "path": "mac-canonical-controls/test-runtime27-release-handoff.py.json",
+      "bytes": 4598,
+      "sha256": "1642d50db32ecffbe7d303ce0f8405f0c65fd4af095565807df63305ae8fe4c4"
+    },
+    {
+      "path": "mac-canonical-controls/test-runtime27-release-producer.py.json",
+      "bytes": 3967,
+      "sha256": "05b245a4944105140fdc78d6247102a6988e2767744993bb9710ca18f6f039fa"
+    },
+    {
+      "path": "mac-canonical-controls/test-runtime27-release-stages.py.json",
+      "bytes": 5043,
+      "sha256": "1452e92de63c21d2e15548a9e99e4fed4347a5624ac9c6c4d1159fa2f8d48e3c"
+    },
+    {
+      "path": "mac-canonical-controls/test_original_editor_device_signature.py.json",
+      "bytes": 3808,
+      "sha256": "dc0cada9f82de1081669bdb88019e030ccb53c0659a05aea387eedd37dd13a84"
+    },
+    {
+      "path": "mac-canonical-controls/test_original_editor_hosted_device_signature.py.json",
+      "bytes": 2838,
+      "sha256": "3c171569d921dc2ec20e500ab85e4b8a0146b4a7307c8ec634482d8bb2195b7b"
+    },
+    {
+      "path": "mac-canonical-controls/test_runtime27_hosted_inputs.py.json",
+      "bytes": 2634,
+      "sha256": "fe3ff48c49761e6f9fa9dbe286ed73cebd2b105dbe0507c0ed56ebf9cb0dcf46"
+    },
+    {
+      "path": "mac-canonical-controls/verify_killed_hosted_projection.py.json",
+      "bytes": 7587,
+      "sha256": "7ec4784e738fc7a975f74e16f6700d2dda75b7e6337745ac22f186d0803be95c"
+    },
+    {
+      "path": "mac-reviewed-menu-pin/RESULT.json",
+      "bytes": 2637,
+      "sha256": "9878da73e3723da401ad58ce9a2eaedc4bc530ebb65d8fc94b460a53703df049"
+    },
+    {
+      "path": "apple-final-signature/HostedSignatureControl.app/HostedSignatureControl",
+      "bytes": 16928,
+      "sha256": "a9e86e361814c9e41a3d7dc9e96d4ea174e43c062a44f372a6733c95ac4d200f"
+    },
+    {
+      "path": "apple-final-signature/HostedSignatureControl.app/HostedTestResource.txt",
+      "bytes": 72,
+      "sha256": "1fd99ebcb0a08c66d9d1729d4e0301384d5c267a4f1f5a3919070a223ae2c0e5"
+    },
+    {
+      "path": "apple-final-signature/HostedSignatureControl.app/Info.plist",
+      "bytes": 522,
+      "sha256": "06c1772f1b73446e080084fe6292f68e2e0be414a9a830b9bdbfcbbf3f3e3955"
+    },
+    {
+      "path": "apple-final-signature/HostedSignatureControl.app/_CodeSignature/CodeResources",
+      "bytes": 2036,
+      "sha256": "351d999ee3fc03582e7a586c055dca9caf32ed466615a7f85ced59b4ae1f2be5"
+    },
+    {
+      "path": "apple-final-signature/RESULT.json",
+      "bytes": 2979,
+      "sha256": "ae786ad8dd2a689608482f5d1b5a04c5774fb49a117b03fd26ad7a5b0864c46f"
+    },
+    {
+      "path": "apple-final-signature/actual-clang.json",
+      "bytes": 559,
+      "sha256": "804838ccc90c5539a6b284f5130f1d26dab7618db56d79b3b424ea4ff6c3dcc3"
+    },
+    {
+      "path": "apple-final-signature/before.app/HostedSignatureControl",
+      "bytes": 16928,
+      "sha256": "36c79bb40b7118548f2fa295f59e12d9e974ce7063fe24e6447ac750a93394fc"
+    },
+    {
+      "path": "apple-final-signature/before.app/Info.plist",
+      "bytes": 522,
+      "sha256": "06c1772f1b73446e080084fe6292f68e2e0be414a9a830b9bdbfcbbf3f3e3955"
+    },
+    {
+      "path": "apple-final-signature/before.app/_CodeSignature/CodeResources",
+      "bytes": 1798,
+      "sha256": "42175e60170055478c6ae3d4489c8b563e6c4542f8890f5a5fc1ec7b1c70bcdd"
+    },
+    {
+      "path": "apple-final-signature/code.app/HostedSignatureControl",
+      "bytes": 16928,
+      "sha256": "785a10414b7a0537172ef724426439a590a5f6a25396be78e1cff015731ca29c"
+    },
+    {
+      "path": "apple-final-signature/code.app/HostedTestResource.txt",
+      "bytes": 72,
+      "sha256": "1fd99ebcb0a08c66d9d1729d4e0301384d5c267a4f1f5a3919070a223ae2c0e5"
+    },
+    {
+      "path": "apple-final-signature/code.app/Info.plist",
+      "bytes": 522,
+      "sha256": "06c1772f1b73446e080084fe6292f68e2e0be414a9a830b9bdbfcbbf3f3e3955"
+    },
+    {
+      "path": "apple-final-signature/code.app/_CodeSignature/CodeResources",
+      "bytes": 2036,
+      "sha256": "351d999ee3fc03582e7a586c055dca9caf32ed466615a7f85ced59b4ae1f2be5"
+    },
+    {
+      "path": "apple-final-signature/load-command-uuid.app/HostedSignatureControl",
+      "bytes": 16928,
+      "sha256": "69b078190634b11ac21b4c07d5cf55828fdd8335507448c46d23522098200920"
+    },
+    {
+      "path": "apple-final-signature/load-command-uuid.app/HostedTestResource.txt",
+      "bytes": 72,
+      "sha256": "1fd99ebcb0a08c66d9d1729d4e0301384d5c267a4f1f5a3919070a223ae2c0e5"
+    },
+    {
+      "path": "apple-final-signature/load-command-uuid.app/Info.plist",
+      "bytes": 522,
+      "sha256": "06c1772f1b73446e080084fe6292f68e2e0be414a9a830b9bdbfcbbf3f3e3955"
+    },
+    {
+      "path": "apple-final-signature/load-command-uuid.app/_CodeSignature/CodeResources",
+      "bytes": 2036,
+      "sha256": "351d999ee3fc03582e7a586c055dca9caf32ed466615a7f85ced59b4ae1f2be5"
+    },
+    {
+      "path": "apple-final-signature/main.c",
+      "bytes": 70,
+      "sha256": "cdd2be6416d8f748caf31448afd527fa372a9aa932ab9a9ae7772badbdee34fe"
+    },
+    {
+      "path": "apple-final-signature/original_editor_device_signature.py",
+      "bytes": 36951,
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757"
+    },
+    {
+      "path": "apple-final-signature/sdk.json",
+      "bytes": 257,
+      "sha256": "804e5b4957c2aebc1d247870512828ee96c1329a0706a69919b608112c699934"
+    },
+    {
+      "path": "apple-final-signature/sign-after-resource.json",
+      "bytes": 429,
+      "sha256": "c0d5cfaa3fc07d13b91ab464ced0bd61836a98fb7c864b4b6bd3974f746a0d45"
+    },
+    {
+      "path": "apple-final-signature/sign-before.json",
+      "bytes": 429,
+      "sha256": "c0d5cfaa3fc07d13b91ab464ced0bd61836a98fb7c864b4b6bd3974f746a0d45"
+    },
+    {
+      "path": "apple-final-signature/sign-code.json",
+      "bytes": 393,
+      "sha256": "cb7f4d7679e04588935b48f5e7af397ae9ff5202b78a4cff55577997f7f7ab33"
+    },
+    {
+      "path": "apple-final-signature/sign-load-command-uuid.json",
+      "bytes": 419,
+      "sha256": "338cf1479656acafb95153d1b2d8588dd3f302c5f4f7c21d8fb8551a8686c861"
+    },
+    {
+      "path": "apple-final-signature/verify-after-resource.json",
+      "bytes": 259,
+      "sha256": "fb59e6a46e64b0929dc45c8298818a0fb58421692483e69b543f86734b651dc4"
+    },
+    {
+      "path": "apple-final-signature/verify-before.json",
+      "bytes": 259,
+      "sha256": "fb59e6a46e64b0929dc45c8298818a0fb58421692483e69b543f86734b651dc4"
+    },
+    {
+      "path": "apple-final-signature/verify-code.json",
+      "bytes": 241,
+      "sha256": "4f6e3ceca37ebe9dbc7555601b2d782717c489fcbe5c180fa201f40d030444fa"
+    },
+    {
+      "path": "apple-final-signature/verify-load-command-uuid.json",
+      "bytes": 254,
+      "sha256": "e36822845793aa309cd54c04ab9b46d0eb0a7dbd13ac2eaff4db7b2cfd8d25ac"
+    }
+  ]
+}

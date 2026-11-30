@@ -1,0 +1,53 @@
+{
+  "kind": "OFFICIAL_FROZEN_ARCHIVE_FOR_INDEPENDENT_ORACLE_ONLY",
+  "native_installer_executed": false,
+  "url": "https://github.com/davidpovarsky/Maktabah/releases/download/otzaria-miniTest10-v6/miniTest10-seforim.db.zst",
+  "bytes": 7774478,
+  "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3",
+  "observed_unix": 1795982547.8023438,
+  "zstd_available": true,
+  "books": [
+    [
+      1,
+      "בראשית"
+    ],
+    [
+      28,
+      "תהילים"
+    ],
+    [
+      40,
+      "משנה ברכות"
+    ],
+    [
+      103,
+      "ברכות"
+    ],
+    [
+      382,
+      "שולחן ערוך, אורח חיים"
+    ],
+    [
+      3152,
+      "דרשות הר\"ן"
+    ],
+    [
+      3163,
+      "הכוזרי"
+    ],
+    [
+      3276,
+      "חומת אנך על תהלים"
+    ],
+    [
+      3764,
+      "מסילת ישרים"
+    ],
+    [
+      3891,
+      "ספר החינוך"
+    ]
+  ],
+  "schema": 0,
+  "database_sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+}
