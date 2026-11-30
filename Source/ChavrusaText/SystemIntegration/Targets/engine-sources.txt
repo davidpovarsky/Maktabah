@@ -33,6 +33,7 @@ Source/Features/Reader/Cache/BookPageCache.swift
 Source/Features/Reader/Models/BackgroundColor.swift
 Source/Features/Reader/Models/BookContent.swift
 Source/Features/Reader/Models/CleanedTextKey.swift
+Source/Features/Reader/Models/CleanedTextResult.swift
 Source/Features/Reader/Models/ProcessedArabicContent.swift
 Source/Features/Reader/Models/TOC.swift
 Source/Features/Reader/Models/TOCNode.swift
@@ -46,6 +47,7 @@ Source/LibraryBackend/LibraryBackendProtocols.swift
 Source/LibraryBackend/LibraryPresentationPolicy+Display.swift
 Source/LibraryBackend/LibraryTextSectionWindow.swift
 Source/LibraryBackend/QualifiedLocatorStore.swift
+Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift
 Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift
 Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift
 Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift

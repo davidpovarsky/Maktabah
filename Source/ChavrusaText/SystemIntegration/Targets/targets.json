@@ -16,6 +16,7 @@
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
     "Source/Features/Annotations/Models/AnnotationValueModels.swift",
+    "Source/Features/Reader/Models/CleanedTextResult.swift",
     "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
     "Source/UI/iOS/MaktabahAppTheme.swift",
@@ -28,6 +29,12 @@
     "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
   ],
   "inheritMembership": [
+    {
+      "anchorFilename": "ReaderState.swift",
+      "sources": [
+        "Source/Features/Reader/Models/CleanedTextResult.swift"
+      ]
+    },
     {
       "anchorFilename": "Annotation.swift",
       "sources": [
