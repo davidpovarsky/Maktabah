@@ -13,7 +13,8 @@ import shlex
 
 from original_editor_host_clang_context import bounded_file, digest, host_module_inventory, modules, require
 from original_editor_clang_imports import read_clang_imports
-from original_editor_hanlin_equivalence import read_review, verify_hanlin_sources
+from original_editor_hanlin_source_composition import read_source_review, verify_source_composition
+import original_editor_current_hosted_ownership as current_ownership
 
 RUNTIME = 'OriginalEditorSharedFirebase'
 EDITOR = 'AnytypeOriginalEditor'
@@ -46,16 +47,18 @@ SWIFT_POD_MODULES = ('FirebaseCoreInternal', 'Promises')
 
 def validate_provider(root, config, qualification, admitted):
     shared = config['shared_runtime']
+    owner = qualification.get('shared_runtime_ownership', {})
+    current = current_ownership.selected(config, owner)
+    implementations = current_ownership.IMPLEMENTATION_MODULES if current else PRODUCTS
     require(shared.get('kind') == 'original-shared-implementations/1'
-            and shared.get('host_products') == PRODUCTS
+            and shared.get('host_products') == implementations
             and shared.get('host_pod_versions') == {k: v[1] for k, v in PODS.items()},
             'Unreviewed exact shared implementation contract')
-    owner = qualification.get('shared_runtime_ownership', {})
     identity = {'source_sha': config['source_sha'], 'run_id': str(config['run_id']),
                 'run_attempt': str(config['run_attempt'])}
     require(qualification.get('strict_dependency_resolution') == 'PASS_EXACT_COMMITTED_LOCK_UNCHANGED'
             and owner.get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'
-            and owner.get('producer') == identity and owner.get('shared_host_products') == PRODUCTS
+            and owner.get('producer') == identity and owner.get('shared_host_products') == implementations
             and owner.get('stageb_qualified') is False
             and owner.get('host_semantic_equality_required') is True,
             'Original producer has not proven the exact shared implementations')
@@ -72,7 +75,7 @@ def validate_provider(root, config, qualification, admitted):
         require(name + '.framework' in admitted['dynamic_frameworks']
                 and digest(distribution / 'Frameworks' / (name + '.framework') / name)
                 == owner['binary_identity'][name]['sha256'], 'Actual shared implementation binary differs')
-    for module in PRODUCTS:
+    for module in [*implementations, *(['Logging'] if current else [])]:
         directory = distribution / 'Modules' / (module + '.swiftmodule')
         actual = {p.relative_to(directory).as_posix(): digest(p) for p in sorted(directory.rglob('*')) if p.is_file()}
         require(actual and actual == owner['shared_module_declarations'][module]
@@ -83,10 +86,13 @@ def validate_provider(root, config, qualification, admitted):
     clang = read_clang_imports(distribution, clang_identity)
     require(clang == shared['clang_roots'], 'Reviewed complete Clang import closure differs')
     equivalence = shared.get('host_source_equivalence')
-    equivalence = read_review(root, equivalence, shared['hanlin_revision']) if equivalence is not None else None
+    equivalence = read_source_review(root, equivalence, shared['hanlin_revision']) if equivalence is not None else None
+    current_proof = current_ownership.distribution_proof(config, owner, admitted, distribution) if current else None
     return {'schema': 1, 'producer_identity': identity, 'ownership': owner,
             **({'host_source_equivalence': equivalence} if equivalence is not None else {}),
             'host_products': PRODUCTS, 'host_pod_versions': shared['host_pod_versions'],
+            **({'implementation_modules': list(implementations), current_ownership.FIELD: current_proof}
+               if current else {}),
             'clang_context': {'producer_identity': clang_identity, **clang},
             'hanlin_revision': shared['hanlin_revision'], 'swift_ai_revision': shared['swift_ai_revision'],
             'producer_original_implementations_preserved': True, 'native_stageb_qualified': False}
@@ -95,7 +101,7 @@ def validate_provider(root, config, qualification, admitted):
 def verify_host_sources(root, admitted, report):
     shared = admitted['shared_runtime']
     owner = shared['ownership']
-    host_files, hanlin_identity = verify_hanlin_sources(root, shared, report['hanlin_sdk_source'])
+    host_files, hanlin_identity = verify_source_composition(root, shared, report['hanlin_sdk_source'])
     locks = {}
     for name in [
         'Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved',
@@ -336,6 +342,7 @@ def protobuf_exported_symbols(binary, output):
 
 def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=False, host_library_files=None):
     owner = admitted['shared_runtime']['ownership']
+    current_contract = current_ownership.app_contract(admitted)
     images = {app.name: app / plistlib.loads((app / 'Info.plist').read_bytes())['CFBundleExecutable']}
     for path in sorted(app.rglob('*.framework')):
         info = plistlib.loads((path / 'Info.plist').read_bytes())
@@ -345,6 +352,8 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             images[path.name] = binary
     for path in sorted(app.glob('*.dylib')):
         images[path.name] = path
+    if current_contract is not None:
+        current_ownership.validate_app_paths(app, images)
     if after_ui:
         previous = json.loads((evidence / 'shared-app-ownership.json').read_text())
         current = {name: digest(path) for name, path in images.items()}
@@ -352,6 +361,8 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
                 and previous['producer'] == owner['producer']
                 and previous['image_sha256'] == current,
                 'Previously verified app/provider image closure changed during UI execution')
+        if current_contract is not None:
+            current_ownership.validate_reuse(current_contract, previous, app)
         reused = {**previous, 'source_receipt_sha256': digest(evidence / 'shared-app-ownership.json'),
                   'verification': 'EXACT_BINARY_CLOSURE_REUSES_PRE_UI_NATIVE_SYMBOL_PROOF',
                   'native_symbol_commands_replayed': False}
@@ -377,11 +388,14 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             symbols[name].update(protobuf_exported_symbols(binary, exports))
     runtime, editor = RUNTIME + '.framework', EDITOR + '.framework'
     require(runtime in symbols and editor in symbols, 'Built app lacks shared implementation images')
-    namespaces = ['_$s' + str(len(m)) + m for m in PRODUCTS]
+    implementations = current_ownership.IMPLEMENTATION_MODULES if current_contract is not None else PRODUCTS
+    namespaces = ['_$s' + str(len(m)) + m for m in implementations]
     required_editor = {s for s in symbols[editor] if s.startswith(tuple(namespaces))
                        or s.startswith('_cmark_') or s.startswith(('_OBJC_CLASS_$_MT', '_OBJC_METACLASS_$_MT'))}
     require(required_editor and all(any(s.startswith(p) for s in required_editor) for p in namespaces),
             'Built app lost a required shared Host module implementation')
+    current_proof = (current_ownership.verify_app_modules(admitted, app, symbols, current_contract)
+                     if current_contract is not None else None)
     # A private extern from an object archive usually becomes a local
     # definition when linked into the shared framework. Keep the external
     # ownership assertion for ABI symbols and verify private definitions in
@@ -420,6 +434,7 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             require(actual == [target], 'Built app has a duplicate or wrong shared provider: ' + symbol)
     result = {'status': 'PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS',
               'producer': owner['producer'], 'host_library_proofs': library_proofs,
+              **({current_ownership.FIELD: current_proof} if current_contract is not None else {}),
               'runtime_required_symbols': sorted(required_runtime),
               'editor_shared_symbol_count': len(required_editor),
               'image_sha256': {name: digest(path) for name, path in images.items()},

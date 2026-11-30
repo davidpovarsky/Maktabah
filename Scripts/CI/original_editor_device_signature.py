@@ -226,6 +226,47 @@ def bind_reviewed_configuration(configuration, admitted):
             "Device signing must retain the actual local producer owner")
 
 
+def bind_reviewed_device_configuration(root, configuration, admitted, sdk):
+    """Select the original local proof or the separately reviewed hosted proof."""
+    hosted_fields = ("hosted_input_schema", "hosted_producer", "hosted_transport",
+                     "hosted_execution_sha256", "hosted_receipts")
+    hosted = any(value.get("producer_kind") == "github-actions"
+                 or value.get("artifact_kind") == "private-release-asset"
+                 or any(key in value for key in hosted_fields)
+                 for value in (configuration, admitted))
+    if not hosted:
+        bind_reviewed_configuration(configuration, admitted)
+        return
+
+    adapter = runpy.run_path(str(sdk["owned_path"](
+        root, "Scripts/CI/original_editor_hosted_admission.py")))
+    adapter["validate_configuration"](configuration)
+    require(configuration.get("variant") == "release-device"
+            and admitted.get("schema") == SCHEMA
+            and admitted.get("producer_kind") == "github-actions"
+            and admitted.get("artifact_kind") == "private-release-asset",
+            "Device signing requires the explicit hosted Release device owner")
+    require(not any(key in admitted for key in
+                    ("local_execution", "local_execution_sha256", "local_receipts", "artifact_id",
+                     "framework_artifact", "evidence_artifact", "runtime_qualification_producer")),
+            "Hosted device receipt cannot borrow local or Actions artifact identity")
+    fields = ("source_sha", "control_sha", "native_source_tree", "configuration", "platform",
+              "architectures", "qualification_sha256", "signing_team_id", "distribution_root",
+              "distribution_files", "archive_sha256", "run_id", "run_attempt", "toolchain")
+    for field in fields:
+        require(field in configuration and field in admitted
+                and type(configuration[field]) is type(admitted[field])
+                and configuration[field] == admitted[field],
+                "Hosted device receipt belongs to a different committed SDK: " + field)
+    distribution = sdk["owned_path"](root, configuration["distribution_root"], build=True)
+    qualification = sdk["read_json"](distribution / "QUALIFICATION.json")
+    proof = adapter["validate_provenance"](root, configuration, qualification, sdk)
+    require(all(key in admitted for key in proof)
+            and json.dumps({key: admitted[key] for key in proof}, sort_keys=True)
+            == json.dumps(proof, sort_keys=True),
+            "Hosted device producer proof differs from the admitted SDK")
+
+
 def context(root, admission_receipt, receipt_sha256, target, evidence):
     root = Path(root).resolve(strict=True)
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
@@ -249,7 +290,7 @@ def context(root, admission_receipt, receipt_sha256, target, evidence):
             and digest(reviewed) == admitted["admission_sha256"], "Reviewed device admission changed")
     committed = subprocess.check_output(["git", "show", "HEAD:" + admitted["admission_path"]], cwd=root, timeout=90)
     require(committed == reviewed.read_bytes(), "Device admission is not the committed source")
-    bind_reviewed_configuration(json.loads(committed), admitted)
+    bind_reviewed_device_configuration(root, json.loads(committed), admitted, sdk)
     distribution = sdk["owned_path"](root, admitted["distribution_root"], build=True)
     require(sdk["inventory"](distribution) == admitted["distribution_files"], "Original device distribution changed")
     require(digest(distribution / "QUALIFICATION.json") == admitted["qualification_sha256"], "Device qualification bytes changed")

@@ -1,0 +1,44 @@
+[
+  {
+    "bytes": 10834,
+    "path": "Scripts/CI/original_editor_hanlin_source_composition.py",
+    "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  },
+  {
+    "bytes": 2368,
+    "path": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+    "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  },
+  {
+    "bytes": 18156,
+    "path": "Scripts/CI/test-original-editor-hanlin-source-composition.py",
+    "sha256": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  },
+  {
+    "bytes": 7956,
+    "path": "Scripts/CI/prepare_hanlin_source_composition.py",
+    "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  },
+  {
+    "bytes": 17496,
+    "path": "Scripts/CI/test_hanlin_source_preparation.py",
+    "sha256": "d82f410c1f39d06bed021605b1d2efdcd170a9b9a11db96b81c4a255ec231303",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  },
+  {
+    "bytes": 36485,
+    "path": "Scripts/CI/original_editor_device_signature.py",
+    "sha256": "7c9b55bd27b93101cc3663fbd7ff0125428588612d16135bae6d27ba50375180",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  },
+  {
+    "bytes": 9989,
+    "path": "Scripts/CI/test_original_editor_hosted_device_signature.py",
+    "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9",
+    "source_sha": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f"
+  }
+]
