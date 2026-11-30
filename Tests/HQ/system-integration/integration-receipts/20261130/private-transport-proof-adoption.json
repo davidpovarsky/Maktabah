@@ -1,0 +1,46 @@
+{
+  "schema": "otzaria.system-private-evidence-proof-intake/1",
+  "status": "EXACT_SOURCE_AND_RAW_EVIDENCE_ADOPTED",
+  "atUTC": "2026-11-30T12:14:21.382663+00:00",
+  "proofCommit": "6cddd5c8969021770368b3ed60571edb03271c28",
+  "phases": [
+    {
+      "phase": "r2",
+      "before": "cd8fa7d40b9b112db868d601b5d64ccbd0517871",
+      "after": "bedc878ae3b5632b67e18d5577d24713d71a6d4c",
+      "verifiedRawFiles": 26,
+      "verifiedProductionFiles": 5,
+      "nativeExecution": 0
+    },
+    {
+      "phase": "r3",
+      "before": "7e9036d5757a9520c8c2ba5e951eaa5be1e6a775",
+      "after": "a9bbe5a72a1033846668225ca5036b883979340e",
+      "verifiedRawFiles": 26,
+      "verifiedProductionFiles": 5,
+      "nativeExecution": 0
+    },
+    {
+      "phase": "r4",
+      "before": "f8e964b6534253800434763dee8f266518641dfc",
+      "after": "99559e0a1aa6cc98b5d9261748454e46c0c16001",
+      "verifiedRawFiles": 26,
+      "verifiedProductionFiles": 5,
+      "nativeExecution": 0
+    },
+    {
+      "phase": "r5",
+      "before": "b53631cb08cd41893c87c72d2815b7e9ae5aa7a7",
+      "after": "c309f6998b48785cf3a7ab8b6514a3705fc0873d",
+      "verifiedRawFiles": 26,
+      "verifiedProductionFiles": 5,
+      "nativeExecution": 0
+    }
+  ],
+  "r1Unchanged": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+  "cumulative": "c309f6998b48785cf3a7ab8b6514a3705fc0873d",
+  "nativeAcceptance": false,
+  "releaseAcceptance": false,
+  "sourceIntakeReceiptSHA256": "de65b26b4fb8c62b1e4ad4211ede9d58638c13400dc3c2ee3e3b7b7fe2fa7fd5",
+  "sourceIntakeReceiptPriorFormatSHA256": "cc9fe0c2dc836eecbc461f75cb062b423b26508c26211a964054f54a0a73e399"
+}
