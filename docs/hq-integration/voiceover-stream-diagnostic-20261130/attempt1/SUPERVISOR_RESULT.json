@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-11-30T01:46:59.532411+00:00",
+  "status": "COMPLETED",
+  "returncode": 1,
+  "driver_pid": 43997,
+  "finished_at": "2026-11-30T01:48:11.335833+00:00",
+  "diagnostic": {
+    "status": "DIAGNOSTIC_NOT_RUN",
+    "test_invocations": 0,
+    "actual_test_counts": null,
+    "error": {
+      "message": "Continuous simulator log stream ended before test completion",
+      "type": "RuntimeError"
+    },
+    "owned_device": {
+      "name": "Otzaria Speech Stream c06b75f9-cbb8-4309-b609-a9450c56711a",
+      "preexisting": false,
+      "udid": "C3663FCE-5423-48B6-9533-C8503D8E0337"
+    },
+    "cleanup": [
+      {
+        "operation": "shutdown",
+        "returncode": 0,
+        "udid": "C3663FCE-5423-48B6-9533-C8503D8E0337"
+      },
+      {
+        "operation": "delete",
+        "returncode": 0,
+        "udid": "C3663FCE-5423-48B6-9533-C8503D8E0337"
+      }
+    ]
+  },
+  "result_sha256": "b72e9861fa9330d66a589b1f1a15f6f32c68040f149783ec39dc44b389e32d35"
+}

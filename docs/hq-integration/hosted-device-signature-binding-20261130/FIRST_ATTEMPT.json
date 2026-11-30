@@ -1,0 +1,9 @@
+{
+  "status": "SETUP_FAILURE_BEFORE_CONTROLS",
+  "sentinel_job": "62d12474a4ce4be9b1df952f037e6422",
+  "failure": "runpy harness did not add Scripts/CI to sys.path; original_editor_local_admission import original_editor_saved_body_abi raised ModuleNotFoundError",
+  "controls": 0,
+  "native_commands": 0,
+  "source_change": false,
+  "correction": "Add actual Scripts/CI to the wrapper process module search path, as direct script execution already does."
+}

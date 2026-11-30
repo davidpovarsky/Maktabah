@@ -1,0 +1,66 @@
+{
+  "branch": {
+    "error": "gh.exe : gh: Branch not found (HTTP 404)\r\nAt C:\\ProgramData\\SentinelX\\uploads\\.sentinelx_uploads\\script_job_fd4691e6aeba42a6a14dd1da9ea92574\\script.ps1:3 char:12\r\n+   $Lines = & gh api $Endpoint 2>&1\r\n+            ~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (gh: Branch not found (HTTP 404):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n{\"message\":\"Branch not found\",\"documentation_url\":\"https://docs.github.com/rest/branches/branches#get-a-branch\",\"status\":\"404\"}",
+    "ok": false,
+    "returncode": 1
+  },
+  "mutations": 0,
+  "observed_at": "2026-11-30T01:22:48.3850611Z",
+  "private_release": {
+    "assets": [
+      {
+        "digest": "sha256:1e6bf68afcc24d2d4d8f219980252f96d4850557a505195b9a58bce85a91cb08",
+        "id": 808501984,
+        "name": "build.log",
+        "size": 3418891,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:15bbc7ded911655dda536ac2ac56a695400f54b4773ad17fa1d17c6ef67ff3de",
+        "id": 808499848,
+        "name": "HanlinMiniApps-simulator.zip",
+        "size": 281861728,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:5ab552f63603babf80d013743144a62b60e7f8c36be8cbf77ce5fae830e7d7e3",
+        "id": 808502755,
+        "name": "MINIAPPS_PRIVATE_MIRROR.json",
+        "size": 5283,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:0c21597e00c2de5e3a1bce305421106d23f5d23e29df31329507133ac8a2d4c9",
+        "id": 808502256,
+        "name": "producer-build-receipt.json",
+        "size": 29184,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:c1fea9422bc295b1a23edf3fb34a3e71e390cd6534d1f4a94afe18cb19c958c7",
+        "id": 808502554,
+        "name": "producer-manifest.json",
+        "size": 2858723,
+        "state": "uploaded"
+      },
+      {
+        "digest": "sha256:ac331b42670ec5a3c57ab67e4de9f8a7848fad1ef0c44947d7be488f869306e1",
+        "id": 808502414,
+        "name": "source-preparation.diff",
+        "size": 90075,
+        "state": "uploaded"
+      }
+    ],
+    "draft": true,
+    "id": 462373913,
+    "ok": true,
+    "prerelease": false,
+    "tag_name": "otzaria-miniapps-private-inputs-9565-20261129"
+  },
+  "runs": {
+    "error": "gh.exe : gh: Not Found (HTTP 404)\r\nAt C:\\ProgramData\\SentinelX\\uploads\\.sentinelx_uploads\\script_job_fd4691e6aeba42a6a14dd1da9ea92574\\script.ps1:3 char:12\r\n+   $Lines = & gh api $Endpoint 2>&1\r\n+            ~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (gh: Not Found (HTTP 404):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow\",\"status\":\"404\"}",
+    "ok": false,
+    "returncode": 1
+  },
+  "source": "authenticated existing gh; read-only endpoints"
+}

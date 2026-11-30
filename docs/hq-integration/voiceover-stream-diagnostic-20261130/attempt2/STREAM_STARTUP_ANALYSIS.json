@@ -1,0 +1,198 @@
+{
+  "all_default_error_fault_plus_broad_related_bytes": 43491170,
+  "broad_accessibility_and_test_related_bytes": 14679387,
+  "broad_accessibility_and_test_related_records": 7591,
+  "bytes": 142277370,
+  "bytes_by_type": {
+    "<none>": 3904479,
+    "Debug": 94465351,
+    "Default": 25906537,
+    "Error": 1320494,
+    "Fault": 1614613,
+    "Info": 15065896
+  },
+  "counts_by_type": {
+    "<none>": 2852,
+    "Debug": 56659,
+    "Default": 15892,
+    "Error": 814,
+    "Fault": 293,
+    "Info": 9290
+  },
+  "first_record_timestamp": "2026-11-30 02:55:50.759656+0100",
+  "fixture_invocations": 0,
+  "last_record_timestamp": "2026-11-30 02:56:06.314997+0100",
+  "malformed_lines": 0,
+  "marker_command_finished_at": "2026-11-30T01:55:50.365608+00:00",
+  "marker_command_started_at": "2026-11-30T01:55:33.833444+00:00",
+  "marker_records": [],
+  "marker_returncode": 0,
+  "schema": "otzaria.voiceover-stream-instrumentation-analysis/1",
+  "scope": "READ_ONLY_RETAINED_INSTRUMENTATION_STREAM",
+  "status": "NO_ORIGINAL_TEST_NO_HISTORICAL_CAUSAL_CREDIT",
+  "stream_sha256": "e3782cf5ea9c9379b907d741f4d62b9a78a14f40baaefa93921713e0e330716e",
+  "top_processes": [
+    [
+      "runningboardd",
+      27428
+    ],
+    [
+      "CalendarWidgetExtension",
+      7076
+    ],
+    [
+      "PosterBoard",
+      7029
+    ],
+    [
+      "EmojiPosterExtension",
+      5233
+    ],
+    [
+      "InputUI",
+      4237
+    ],
+    [
+      "GradientPosterExtension",
+      4109
+    ],
+    [
+      "SpringBoard",
+      3871
+    ],
+    [
+      "chronod",
+      3673
+    ],
+    [
+      "MercuryPosterExtension",
+      3192
+    ],
+    [
+      "NewsToday2",
+      3167
+    ],
+    [
+      "AegirPoster",
+      2524
+    ],
+    [
+      "nsurlsessiond",
+      2097
+    ],
+    [
+      "STExtractionService",
+      1470
+    ],
+    [
+      "cfprefsd",
+      1177
+    ],
+    [
+      "mediaremoted",
+      1111
+    ],
+    [
+      "WidgetRenderer_Default",
+      795
+    ],
+    [
+      "backboardd",
+      697
+    ],
+    [
+      "mobileassetd",
+      668
+    ],
+    [
+      "NewsTag",
+      469
+    ],
+    [
+      "iconservicesagent",
+      468
+    ]
+  ],
+  "top_subsystems": [
+    [
+      "com.apple.runningboard",
+      30930
+    ],
+    [
+      "com.apple.CFBundle",
+      8460
+    ],
+    [
+      "com.apple.defaults",
+      7086
+    ],
+    [
+      "com.apple.FrontBoard",
+      5712
+    ],
+    [
+      "com.apple.BacklightServices",
+      3709
+    ],
+    [
+      "",
+      3420
+    ],
+    [
+      "com.apple.UIKit",
+      2873
+    ],
+    [
+      "com.apple.PosterBoard",
+      2587
+    ],
+    [
+      "com.apple.launchservices",
+      2200
+    ],
+    [
+      "com.apple.StreamingExtractor",
+      1784
+    ],
+    [
+      "com.apple.news",
+      1659
+    ],
+    [
+      "com.apple.PosterKit",
+      1634
+    ],
+    [
+      "com.apple.PosterUIFoundation",
+      1566
+    ],
+    [
+      "com.apple.chrono",
+      1205
+    ],
+    [
+      "com.apple.xpc.transaction",
+      1076
+    ],
+    [
+      "com.apple.BaseBoard",
+      1075
+    ],
+    [
+      "com.apple.network",
+      1016
+    ],
+    [
+      "com.apple.iconservices",
+      635
+    ],
+    [
+      "com.apple.CFNetwork",
+      528
+    ],
+    [
+      "com.apple.containermanager",
+      393
+    ]
+  ]
+}

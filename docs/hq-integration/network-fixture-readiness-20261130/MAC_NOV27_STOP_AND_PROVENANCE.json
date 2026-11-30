@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "fields": {
+        "container_pid": 0,
+        "container_running": false,
+        "data_retained": true,
+        "finished_at": "2026-11-27T01:02:49.717050553Z",
+        "native_response_code": 0,
+        "remote_device_acknowledgement": false,
+        "remove_data": false,
+        "schema": "otzaria.original.native.account-stop.v1"
+      },
+      "path": "/Users/m1/builds/otzaria-wave1-anytype-20261127/network-fixture-private/account-stop-public.json",
+      "sha256": "8fac29508254af2d12910b4874804dd8709b3c6329f983629748225f03aa20b8"
+    },
+    {
+      "fields": {
+        "client_configuration_sha256": "25c92dc1f09f86cdc9d9ff3921731b5a17532251d8a22dabfde3e41e56a6da54",
+        "controller_binary_sha256": "60782cdc23bb876a0b884304beb890b5918f43ee874abcfa79e17200371e7cec",
+        "controller_source_sha256": "a57317b1ebc695b11d0f32eafe57dda8db4f54ca04fbd0b195bf2f19c45d50ef",
+        "native_cli_binary_sha256": "37ff6ce0d6fe3b0e2b379f31982c20a2c8029180dee86d0d83623ec7f5d65d5b",
+        "native_cli_commit": "073694494d1af2237eea874323f3e6341c1c6b2e",
+        "native_heart_version": "v0.51.9",
+        "product_acceptance_credit": false,
+        "protobuf_client_source_commit": "3ed3ce91547a38a6cc4213383d3b07bf0560c7af",
+        "schema": "otzaria.original.native.fixture-controller-source.v1"
+      },
+      "path": "/Users/m1/builds/otzaria-wave1-anytype-20261127/network-fixture-private/controller-provenance.json",
+      "sha256": "badfead5230637e5a089412fd3b5c25373afece3b78ae6290d44a770aa894097"
+    },
+    {
+      "fields": {
+        "clientSHA256": "25c92dc1f09f86cdc9d9ff3921731b5a17532251d8a22dabfde3e41e56a6da54",
+        "ports": {
+          "6311": "TCP_CONNECT_OK",
+          "6312": "TCP_CONNECT_OK",
+          "6313": "TCP_CONNECT_OK",
+          "6314": "TCP_CONNECT_OK",
+          "6315": "TCP_CONNECT_OK",
+          "6316": "TCP_CONNECT_OK"
+        }
+      },
+      "path": "/Users/m1/builds/otzaria-wave1-anytype-20261127/network-fixture-private/loopback-tcp-probe.json",
+      "sha256": "c2dde564be3202de6d16556df202bbc718070f513405fe86f7767825703cd8db"
+    }
+  ],
+  "observed_utc": "2026-11-30T01:38:00.835894+00:00"
+}

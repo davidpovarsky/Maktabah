@@ -198,7 +198,7 @@ def bind_original_build(context, build):
     require(changed and changed <= allowed, "Retained native build has a non-harness source delta")
     for key in ("reviewed_source_sha", "application_source_sha", "application_trees",
                 "original_build_status", "generated_project_sha256", "workspace_sha256", "binaries",
-                "original_build_receipt_sha256", "qualified_sdk_route"):
+                "original_build_receipt_sha256", "qualified_sdk_route", "final_product_source"):
         require(prior.get(key) == context.get(key), "Retained native source or image differs: " + key)
     prior_inputs, current_inputs = prior.get("execution_inputs"), context.get("execution_inputs")
     require(type(prior_inputs) is dict and type(current_inputs) is dict
@@ -224,12 +224,49 @@ def verify_qualified_sdk(build):
         route_sha256=routes["sha256"], after_ui=True)
 
 
-def source_context():
+def application_source_admission(head, *, final_product_source=False):
+    """An explicit final-source route reuses the complete original source verifier."""
+    require(type(final_product_source) is bool, "Invalid live source selection")
+    if not final_product_source:
+        for path in ["Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests"]:
+            require(git("rev-parse", "HEAD:" + path) == git("rev-parse", REVIEWED_SOURCE + ":" + path),
+                    "Reviewed live application or test tree changed")
+        return None
+
+    verifier_name = "Scripts/CI/final_integration_source.py"
+    verifier_path = ROOT / verifier_name
+    verifier_raw = verifier_path.read_bytes()
+    require(not verifier_path.is_symlink() and verifier_path.resolve().is_relative_to(ROOT.resolve())
+            and verifier_raw == subprocess.check_output(["git", "show", "HEAD:" + verifier_name],
+                                                        cwd=ROOT, timeout=90),
+            "Final live source verifier differs from committed source")
+    verifier = runpy.run_path(str(verifier_path))
+    require(verifier["HISTORICAL_SOURCE"] == REVIEWED_SOURCE
+            and verifier["ROOTS"] == ["Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests"]
+            and verifier["INPUTS"] == "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+            "Final live source verifier changed its original source scope")
+    config = verifier["strict_json"](verifier["committed_bytes"](ROOT, verifier["INPUTS"]))
+    reference = config.get("final_product_source")
+    require(type(reference) is dict and set(reference) == {"manifest", "sha256"}
+            and reference["manifest"] == "Scripts/CI/final-integration-source.inputs.json"
+            and isinstance(reference["sha256"], str)
+            and re.fullmatch(r"[a-f0-9]{64}", reference["sha256"]),
+            "Live final source needs the exact committed manifest binding")
+    proof = verifier["verify"](ROOT, ROOT / reference["manifest"], reference["sha256"])
+    require(proof["previous_application_source"] == REVIEWED_SOURCE
+            and proof["manifest_sha256"] == reference["sha256"]
+            and proof["application_source_sha"] == config["application_source_sha"]
+            and proof["native_stageb_qualified"] is False,
+            "Final live source proof changed its source-only scope")
+    require(git("rev-parse", "HEAD") == head, "Live checkout changed during final source admission")
+    return {"manifest": reference["manifest"], "sha256": reference["sha256"],
+            "verifier_sha256": hashlib.sha256(verifier_raw).hexdigest(), "verification": proof}
+
+
+def source_context(*, final_product_source=False):
     head = git("rev-parse", "HEAD")
     require(head == os.environ["EXPECTED_CHECKOUT_SHA"], "Wrong immutable live checkout")
-    for path in ["Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests"]:
-        require(git("rev-parse", "HEAD:" + path) == git("rev-parse", REVIEWED_SOURCE + ":" + path),
-                "Reviewed live application or test tree changed")
+    source_admission = application_source_admission(head, final_product_source=final_product_source)
     build_path = ROOT / "build/hq-stage2/result.json"
     build_raw = build_path.read_bytes()
     build_sha256 = hashlib.sha256(build_raw).hexdigest()
@@ -238,7 +275,12 @@ def source_context():
             "No successful original app and original UI runner build")
     hq = runpy.run_path(str(ROOT / "Scripts/CI/hq-stage2-focused-apple.py"))
     hq["verify_actual_sources"](build)
-    inputs = json.loads((ROOT / "Scripts/CI/hq-stage2-focused-apple.inputs.json").read_text())
+    inputs_raw = (ROOT / "Scripts/CI/hq-stage2-focused-apple.inputs.json").read_bytes()
+    inputs = json.loads(inputs_raw)
+    if source_admission is not None:
+        require(hashlib.sha256(inputs_raw).hexdigest()
+                == source_admission["verification"]["build_input_sha256"],
+                "Focused build inputs changed after final live source admission")
     hq["prepare_original_hanlin"](inputs, build, verify_only=True)
     native = build["native_context"]
     require(digest(ROOT / "Maktabah.xcodeproj/project.pbxproj") == native["generated_project_sha256"],
@@ -264,11 +306,15 @@ def source_context():
     image_reader = runpy.run_path(str(ROOT / "Scripts/CI/mac-prepared-inputs.py"))["code_images"]
     images = image_reader(ROOT)
     binaries = {path: row["sha256"] for path, row in images.items()}
-    context = {"checkout_sha": head, "reviewed_source_sha": REVIEWED_SOURCE, "application_source_sha": inputs["application_source_sha"],
+    reviewed_source = (source_admission["verification"]["application_source_sha"]
+                       if source_admission is not None else REVIEWED_SOURCE)
+    context = {"checkout_sha": head, "reviewed_source_sha": reviewed_source, "application_source_sha": inputs["application_source_sha"],
             "application_trees": inputs["application_trees"], "original_build_status": build["status"],
             "generated_project_sha256": native["generated_project_sha256"],
             "workspace_sha256": native["workspace_sha256"], "execution_inputs": closure, "binaries": binaries,
             "original_build_receipt_sha256": build_sha256, "qualified_sdk_route": verify_qualified_sdk(build)}
+    if source_admission is not None:
+        context["final_product_source"] = source_admission
     require(digest(build_path) == build_sha256, "Original build receipt changed during live source admission")
     context.update(bind_original_build(context, build))
     return context
@@ -551,7 +597,7 @@ def emergency_cleanup():
     return 1 if errors else 0
 
 
-def main(*, key_from_stdin=False):
+def main(*, key_from_stdin=False, final_product_source=False):
     # No child process receives this step-only environment value, including Xcode.
     key = os.environ.pop("OTZARIA_HANLIN_LIVE_API_KEY", "")
     if key_from_stdin:
@@ -576,7 +622,7 @@ def main(*, key_from_stdin=False):
     matrix_code = None
     phase = "SOURCE_BEFORE"
     try:
-        before = source_context()
+        before = source_context(final_product_source=final_product_source)
         write(WORK / "source-before.json", before)
         prepare_selection()
         require(not os.environ.get("FAITHFUL_RUNTIME27_RELEASE_MANIFEST") and not os.environ.get("FAITHFUL_RELEASE_XCTESTRUN"),
@@ -591,7 +637,7 @@ def main(*, key_from_stdin=False):
         except SystemExit as error:
             matrix_code = error.code if isinstance(error.code, int) else 1
         phase = "SOURCE_AFTER"
-        after = source_context()
+        after = source_context(final_product_source=final_product_source)
         write(WORK / "source-after.json", after)
         require(before == after, "Original source or built code changed during live execution")
         phase = "NATIVE_MATRIX"
@@ -681,9 +727,16 @@ def main(*, key_from_stdin=False):
     return 0 if report["status"] == "LIVE_ORIGINAL_HOST_NATIVE_PASS" else 1
 
 
+def invocation_options(arguments):
+    allowed = {"--api-key-stdin", "--final-product-source"}
+    require(len(arguments) == len(set(arguments)) and set(arguments) <= allowed,
+            "Unexpected live-runner arguments")
+    return {"key_from_stdin": "--api-key-stdin" in arguments,
+            "final_product_source": "--final-product-source" in arguments}
+
+
 if __name__ == "__main__":
     os.chdir(ROOT)
     if sys.argv[1:] == ["cleanup"]:
         raise SystemExit(emergency_cleanup())
-    require(sys.argv[1:] in ([], ["--api-key-stdin"]), "Unexpected live-runner arguments")
-    raise SystemExit(main(key_from_stdin=sys.argv[1:] == ["--api-key-stdin"]))
+    raise SystemExit(main(**invocation_options(sys.argv[1:])))

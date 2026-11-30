@@ -1,0 +1,25 @@
+test_checkout_change_during_verification_is_refused (<run_path>.RealGitLiveSourceAdmission.test_checkout_change_during_verification_is_refused) ... ok
+test_duplicate_config_key_is_not_silently_collapsed (<run_path>.RealGitLiveSourceAdmission.test_duplicate_config_key_is_not_silently_collapsed) ... ok
+test_each_changed_product_tree_requires_explicit_route (<run_path>.RealGitLiveSourceAdmission.test_each_changed_product_tree_requires_explicit_route) ... ok
+test_final_proof_cannot_change_identity_or_grant_native_credit (<run_path>.RealGitLiveSourceAdmission.test_final_proof_cannot_change_identity_or_grant_native_credit) ... ok
+test_final_selection_calls_original_verifier_with_exact_committed_binding (<run_path>.RealGitLiveSourceAdmission.test_final_selection_calls_original_verifier_with_exact_committed_binding) ... ok
+test_final_verification_is_repeated_for_each_source_observation (<run_path>.RealGitLiveSourceAdmission.test_final_verification_is_repeated_for_each_source_observation) ... ok
+test_historical_route_keeps_exact_original_trees_without_final_verifier (<run_path>.RealGitLiveSourceAdmission.test_historical_route_keeps_exact_original_trees_without_final_verifier) ... ok
+test_missing_substituted_or_unfrozen_manifest_binding_is_refused (<run_path>.RealGitLiveSourceAdmission.test_missing_substituted_or_unfrozen_manifest_binding_is_refused) ... ok
+test_original_full_verifier_failure_propagates_without_fallback (<run_path>.RealGitLiveSourceAdmission.test_original_full_verifier_failure_propagates_without_fallback) ... ok
+test_retained_build_binds_final_proof_and_rejects_removal_or_change (<run_path>.RealGitLiveSourceAdmission.test_retained_build_binds_final_proof_and_rejects_removal_or_change) ... ok
+test_uncommitted_focused_inputs_are_refused_by_original_git_check (<run_path>.RealGitLiveSourceAdmission.test_uncommitted_focused_inputs_are_refused_by_original_git_check) ... ok
+test_uncommitted_verifier_cannot_run (<run_path>.RealGitLiveSourceAdmission.test_uncommitted_verifier_cannot_run) ... ok
+test_existing_invocations_preserve_historical_selection (<run_path>.ExplicitLiveInvocation.test_existing_invocations_preserve_historical_selection) ... ok
+test_private_stdin_and_final_source_are_independent_explicit_flags (<run_path>.ExplicitLiveInvocation.test_private_stdin_and_final_source_are_independent_explicit_flags) ... ok
+test_unknown_and_repeated_flags_are_refused (<run_path>.ExplicitLiveInvocation.test_unknown_and_repeated_flags_are_refused) ... ok
+test_changed_debug_image_or_unrelated_execution_input_refused (<run_path>.RetainedBuildAdmission.test_changed_debug_image_or_unrelated_execution_input_refused) ... ok
+test_changed_proof_or_missing_explicit_binding_refused (<run_path>.RetainedBuildAdmission.test_changed_proof_or_missing_explicit_binding_refused) ... ok
+test_real_git_ci_only_delta_preserves_original_build_identity (<run_path>.RetainedBuildAdmission.test_real_git_ci_only_delta_preserves_original_build_identity) ... ok
+test_real_git_product_delta_refused (<run_path>.RetainedBuildAdmission.test_real_git_product_delta_refused) ... ok
+test_retained_sdk_admission_and_build_receipt_must_be_identical (<run_path>.RetainedBuildAdmission.test_retained_sdk_admission_and_build_receipt_must_be_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.512s
+
+OK

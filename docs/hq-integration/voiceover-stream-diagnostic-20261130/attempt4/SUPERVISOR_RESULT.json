@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-11-30T02:23:02.815884+00:00",
+  "status": "COMPLETED",
+  "returncode": 1,
+  "driver_pid": 63311,
+  "finished_at": "2026-11-30T02:28:05.088243+00:00",
+  "diagnostic": {
+    "status": "DIAGNOSTIC_ABORTED_AFTER_TEST_START",
+    "test_invocations": 1,
+    "actual_test_counts": null,
+    "error": {
+      "message": "Command '['/usr/bin/du', '-sk', '/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4', '/Users/m1/caches/DerivedData/otzaria-voiceover-stream-1510600-20261130-attempt4', '/Users/m1/Library/Developer/CoreSimulator/Devices/D3DF1D7C-0FDC-4686-BAAA-961FBDB16871']' timed out after 20 seconds",
+      "type": "TimeoutExpired"
+    },
+    "owned_device": {
+      "name": "Otzaria Speech Stream 71c47b0f-dd09-4de0-be97-33caa8ce98c4",
+      "preexisting": false,
+      "udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+    },
+    "cleanup": [
+      {
+        "operation": "shutdown",
+        "returncode": 0,
+        "udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+      },
+      {
+        "operation": "delete",
+        "returncode": 0,
+        "udid": "D3DF1D7C-0FDC-4686-BAAA-961FBDB16871"
+      }
+    ]
+  },
+  "result_sha256": "7c3ff8d466a8918d721ad9357fd6688a8b8d3e90d793540f70c78da3542b29da"
+}

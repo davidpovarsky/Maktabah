@@ -1,0 +1,284 @@
+{
+  "application_native_qualified": false,
+  "archive": "/home/ubuntu/otzaria-voiceover-stream-evidence-20261130/attempt2/RAW_PACKET.tar.gz",
+  "at": "2026-11-30T02:06:21.130268+00:00",
+  "bytes": 10432335,
+  "file_count": 55,
+  "files": [
+    {
+      "bytes": 1367,
+      "path": "LAUNCH.json",
+      "sha256": "e137cac89c2cf2e78343d0c8dbbcf3483a4b46fae33a0d776a09abfd76910088"
+    },
+    {
+      "bytes": 3114,
+      "path": "SOURCE_PACKET.json",
+      "sha256": "8d52551b698e60891a8b7b8bdd836d11c75ddaac66143c45f3347331a7ae6b78"
+    },
+    {
+      "bytes": 3220,
+      "path": "STREAM_STARTUP_ANALYSIS.json",
+      "sha256": "9f6fbcb9a323d5fd48261cc6de56f75f78210590fa88864fa195b59b7bcc9317"
+    },
+    {
+      "bytes": 996,
+      "path": "SUPERVISOR_RESULT.json",
+      "sha256": "2a26b5c8beaabfad6a6f5e7bc780586d17dfdf54ea0296dfed3f7c86a863c1f3"
+    },
+    {
+      "bytes": 124,
+      "path": "SUPERVISOR_RUNNING.json",
+      "sha256": "c2007596df13095a740add3aab721da45a473f5a2d3a4f6882b9a39d4387a904"
+    },
+    {
+      "bytes": 21957,
+      "path": "controller-source/Scripts/CI/voiceover-stream-diagnostic.py",
+      "sha256": "a5be52f7e93bdb613734b355601562d12dd922fe9883d1bf31989527a9ff3e3d"
+    },
+    {
+      "bytes": 852,
+      "path": "controller-source/Scripts/CI/voiceover-stream-marker.c",
+      "sha256": "d64b664a2a3d3d4b6c28e01bf99ee0b848d2a8391911ca79e24b0ffb9164c10e"
+    },
+    {
+      "bytes": 1836,
+      "path": "controller-source/Scripts/CI/voiceover-stream.inputs.json",
+      "sha256": "bdb7c726761d9020aeed9502acb43ba0cdd7f904e1fa57a1aad343290126dd83"
+    },
+    {
+      "bytes": 1006,
+      "path": "controller-source/docs/hq-integration/voiceover-stream-diagnostic-20261130/BUDGET_OBSERVATIONS.json",
+      "sha256": "160d07a3992675ba997f9bf397729c6f5a22b2cf1fca3e24f684baac428a938f"
+    },
+    {
+      "bytes": 5677,
+      "path": "controller-source/docs/hq-integration/voiceover-stream-diagnostic-20261130/README.md",
+      "sha256": "31103de5f5257f1787f2e827ab54dcbbd65242afc80ff8b6118f494c7b2f7e83"
+    },
+    {
+      "bytes": 4113,
+      "path": "controller-source/docs/hq-integration/voiceover-stream-diagnostic-20261130/RETAINED_POSTMORTEM.json",
+      "sha256": "bf32433ee4cd3db0aa26ba0f961cbdf9d5a741badc74fd9da8e5d6e0003a3aaf"
+    },
+    {
+      "bytes": 18375,
+      "path": "evidence/RESULT.json",
+      "sha256": "e4ee30d0ec0431bec73568399c10c5f2379a55aa9d02055c680e9bccc54e3a78"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/boot.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/boot.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/bootstatus.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6277,
+      "path": "evidence/bootstatus.stdout.log",
+      "sha256": "cab073d274def29331c159b4c7df56b4a20013a9800999307b8f4f82f473dc60"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile-diagnostic-marker.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/compile-diagnostic-marker.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/create-owned-device.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 37,
+      "path": "evidence/create-owned-device.stdout.log",
+      "sha256": "0383020d1591f3349ce91b6ab6e167d0c47a0a730b146ed4e9f2ea72ea0bfa2c"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/device-types.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64328,
+      "path": "evidence/device-types.stdout.log",
+      "sha256": "96d335258081671854ac94ea0afb6ae77b8b7efc5892942fc8856d1e6f31be0f"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/devices-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33804,
+      "path": "evidence/devices-before.stdout.log",
+      "sha256": "c7abcb74d68ca6aff562ee7e87cc8b7f863d32681dbdb55f68bca4493486f088"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/host-os.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "path": "evidence/host-os.stdout.log",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-delete.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-delete.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-shutdown.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/owned-shutdown.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/runtimes.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 45201,
+      "path": "evidence/runtimes.stdout.log",
+      "sha256": "72430535bdc069b4921b14d81b437a201349cb9ae140f4720a94d356d7919954"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/sdk-path.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 117,
+      "path": "evidence/sdk-path.stdout.log",
+      "sha256": "3ba87c09483737cf52e0f24936936ae207e4e5f433bc120069330c02d39a0cec"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/sdk.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "evidence/sdk.stdout.log",
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/simulator-log-platform.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 370,
+      "path": "evidence/simulator-log-platform.stdout.log",
+      "sha256": "1caa8f0f2eb41f8ce815bb75cc12fda1c3144cd58100a582a46d005c4e6b692b"
+    },
+    {
+      "bytes": 142277370,
+      "path": "evidence/simulator-unified.ndjson",
+      "sha256": "e3782cf5ea9c9379b907d741f4d62b9a78a14f40baaefa93921713e0e330716e"
+    },
+    {
+      "bytes": 96,
+      "path": "evidence/simulator-unified.stderr.log",
+      "sha256": "f30123762d3a937fa1f042f9e15a8b038101e3988b9c2557b745f9975cb6a797"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/stream-ready-marker.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/stream-ready-marker.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "evidence/swift.stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "path": "evidence/swift.stdout.log",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 33768,
+      "path": "evidence/voiceover-stream-marker",
+      "sha256": "0d217282b854eb50ca3b537760134a56cdb40c3eb1d5a4bb2880f125c79431ad"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/xcode.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "path": "evidence/xcode.stdout.log",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 295,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift",
+      "sha256": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054"
+    },
+    {
+      "bytes": 1293,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift",
+      "sha256": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f"
+    },
+    {
+      "bytes": 13548,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj",
+      "sha256": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e"
+    },
+    {
+      "bytes": 135,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4638,
+      "path": "source/Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme",
+      "sha256": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+    },
+    {
+      "bytes": 0,
+      "path": "supervisor-driver.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 107,
+      "path": "supervisor-driver.stdout.log",
+      "sha256": "32d7b8a57a1fb83c4ff7b4675fa1dff10f2ce84e37a544cb1c49e3677e6d35f7"
+    }
+  ],
+  "fixture_invocations": 0,
+  "schema": "otzaria.voiceover-private-raw-readback/1",
+  "sdk_qualified": false,
+  "sha256": "c3b4da28aae375d53d22a185e735045be157de39e33ada17bd635fbd9ccb3b81",
+  "status": "PASS_EXACT_PRIVATE_ARCHIVE_AND_ALL_MEMBERS"
+}

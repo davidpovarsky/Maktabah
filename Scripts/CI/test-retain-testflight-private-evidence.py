@@ -138,6 +138,22 @@ class TestFlightBoundaries(unittest.TestCase):
             self.assertEqual(context['build_number'], '9001')
             self.assertEqual(context['runner_kind'], 'SELF_HOSTED_OWNER_MAC')
 
+    def test_isolated_route_binds_labels_to_explicit_input_and_same_current_runner(self):
+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'final-completion'}}
+        job = {**self.job, 'labels': sorted(MOD.FINAL_LABELS)}
+        context = self.identity(event=event, jobs=[job])
+        self.assertEqual(context['runner_route'], 'final-completion')
+        cases = [dict(event=self.event, jobs=[job]),
+                 dict(event=event, jobs=[self.job]),
+                 dict(event=event, jobs=[{**job, 'labels': sorted(MOD.FINAL_LABELS | {'xcode-27'})}]),
+                 dict(event=event, jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),
+                 dict(event=event, jobs=[{**job, 'run_attempt': 2}]),
+                 dict(event=event, jobs=[{**job, 'head_sha': 'a' * 40}]),
+                 dict(event={'inputs': {**self.event['inputs'], 'runner_route': 'arbitrary'}})]
+        for index, case in enumerate(cases):
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.identity(**case)
+
     def test_foreign_mode_profile_source_and_hosted_runner_are_refused(self):
         cases = [dict(environment={**self.environment, 'TESTFLIGHT_EVIDENCE_TRANSPORT': ''}),
                  dict(environment={**self.environment, 'GITHUB_EVENT_NAME': 'push'}),

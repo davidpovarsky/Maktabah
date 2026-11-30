@@ -1,0 +1,69 @@
+{
+  "base_commit": "cc116952e8026f93d49aed1dea0a919e2862ee42",
+  "call_paths": {
+    "hq_debug": "hq-stage2-focused-apple.main --original-editor-admission -> hq-original-editor-distribution.prepare -> new object preparation -> original verify_host_sources",
+    "runtime27_build": "--original-editor-routes -> original_editor_sdk_routes.prepare -> each SDK variant calls hq-original-editor-distribution.prepare",
+    "runtime27_release_restoration": "runtime27-release-stages.py -> HQ --prepare-inputs-only --original-editor-routes -> same per-variant preparation",
+    "testflight": "ios-testflight.yml -> original-editor-build-routes.py prepare-existing -> original_editor_sdk_routes.prepare -> same per-variant preparation"
+  },
+  "changed_files": {
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/prepare_hanlin_source_composition.py": {
+      "bytes": 7856,
+      "sha256": "f8488964159f22004453d4fa1013c6b2c67c52aea5de68fc18bc2273e244b9a8"
+    },
+    "Scripts/CI/test_hanlin_source_preparation.py": {
+      "bytes": 16209,
+      "sha256": "b93c81f5524c8dc731bceedd754bc494b1ad0a8cc24f3ec948e8227c0cfc35f9"
+    }
+  },
+  "controls": {
+    "bytes": 4142,
+    "errors": 0,
+    "failures": 0,
+    "path": "RESULT.json",
+    "sha256": "40c22644d57f8ea9925b82dee2fffafb0bc911854d612041cbe68425da2bbf06",
+    "skipped": 0,
+    "tests": 18
+  },
+  "recorded_at": "2026-11-30T01:08:22.758707+00:00",
+  "schema": "otzaria.hanlin-source-preparation-review/1",
+  "scope": {
+    "app_ui_vendor_product_changes": false,
+    "downstream_only": true,
+    "existing_hook_added_lines": 4,
+    "github_or_apple_execution": false,
+    "historical_source_receipts_rewritten": false,
+    "new_sdk_or_native_acceptance": false,
+    "original_source_verifiers_changed": false
+  },
+  "source_binding": "runtime27-original-editor-native.source_context captures exact_working_inputs for the entire Scripts/CI tree; new helper is included automatically. Three final product binding JSONs remain unchanged.",
+  "status": "SOURCE_AND_REAL_LOCAL_GIT_CONTROLS_PASS_APP_SDK_NATIVE_NOT_RUN",
+  "test_limit": "Transport controls use real local file:// repositories and genuine generated Git objects, with test-only source revisions/origin. Exact production composition selection is authenticated by the unchanged committed verifier. These are not live GitHub, SDK, Apple, app or release acceptance.",
+  "transport": "Only missing producer Git objects are fetched from the canonical original Hanlin origin with the retained MiniApps flags. Complete local objects avoid another fetch; verify_only refuses missing history. Current checkout, complete original source proof and both committed/staged parent gitlinks are checked before and after.",
+  "unchanged_inputs": {
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": {
+      "bytes": 2368,
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "bytes": 4150,
+      "sha256": "5c4dafad120a3b6b7f9dc21bc7f0687e53fbbaf20ef876efaee939aff1064a1c"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 12926,
+      "sha256": "4fa011f0fa13a66d9943577bb15b2e164d0dc0dff9fbb57b585d164df18de24c"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "current_source_binding": {
+    "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
+    "application_trees": {
+      "Maktabah.xcodeproj": "a43b59065016f8bf63c2fdb13588ce8c565f006e",
+      "Source": "238ecfdbd44a4c57f1bbcf69329b900779510e2f",
+      "Vendor": "206715dd2022ff73184860bec183578c8799d812"
+    },
+    "final_product_source": {
+      "manifest": "Scripts/CI/final-integration-source.inputs.json",
+      "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+    },
+    "hanlin_gitlink": "9565a9e4775901a4cee6f0402d7fd2978fab6612"
+  },
+  "head": "c53817b0ea084567dc968d114ef38ee74e19bfde",
+  "missing_selected_inputs": [
+    "Scripts/CI/original-editor-hosted-debug-20261129.inputs.json",
+    "Scripts/CI/original-editor-hosted-sdk-routes-20261129.json"
+  ],
+  "product_trees": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  }
+}

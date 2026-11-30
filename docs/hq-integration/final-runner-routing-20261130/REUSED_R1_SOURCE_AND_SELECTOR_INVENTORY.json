@@ -1,0 +1,414 @@
+{
+  "commit": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+  "controls": {
+    "content": "{\n  \"observed_unix\": 1796002575.6810439,\n  \"source_archive_sha256\": \"49392ee59172acd81990d5f78d3292661131a39960053d39f112b25974284f28\",\n  \"canonical_git_lf_text\": true,\n  \"original_transport_pin_unchanged\": true,\n  \"tests\": [\n    {\n      \"test\": \"test-retain-runtime27-release-evidence.py\",\n      \"exit\": 0,\n      \"tail\": \"tempt_and_runner_mismatches_are_refused (__main__.R27Boundaries.test_authenticated_job_alias_attempt_and_runner_mismatches_are_refused) ... ok\\ntest_exact_raw_roots_include_original_editor_evidence_and_exclude_handoffs (__main__.R27Boundaries.test_exact_raw_roots_include_original_editor_evidence_and_exclude_handoffs) ... ok\\ntest_execution_and_reviewed_transport_bytes_are_required_before_loading (__main__.R27Boundaries.test_execution_and_reviewed_transport_bytes_are_required_before_loading) ... ok\\ntest_full_raw_transport_preserves_failure_and_uploads_closure_last (__main__.R27Boundaries.test_full_raw_transport_preserves_failure_and_uploads_closure_last) ... ok\\ntest_isolated_owner_route_preserves_exact_job_source_attempt_and_worker (__main__.R27Boundaries.test_isolated_owner_route_preserves_exact_job_source_attempt_and_worker) ... ok\\ntest_mid_retention_job_change_prevents_a_false_final_closure (__main__.R27Boundaries.test_mid_retention_job_change_prevents_a_false_final_closure) ... ok\\ntest_miniapps_identity_push_probe_and_foreign_checkout_are_refused (__main__.R27Boundaries.test_miniapps_identity_push_probe_and_foreign_checkout_are_refused) ... ok\\ntest_real_wrapped_jobs_shape_paginates_the_exact_run_attempt (__main__.R27Boundaries.test_real_wrapped_jobs_shape_paginates_the_exact_run_attempt) ... ok\\ntest_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused (__main__.R27Boundaries.test_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused) ... ok\\n\\n----------------------------------------------------------------------\\nRan 11 tests in 1.845s\\n\\nOK\\n\"\n    },\n    {\n      \"test\": \"test-retain-testflight-private-evidence.py\",\n      \"exit\": 0,\n      \"tail\": \"es.test_changed_job_after_parts_prevents_final_acceptance_like_receipt) ... ok\\ntest_committed_input_and_reviewed_import_pin_are_not_replaceable (__main__.TestFlightBoundaries.test_committed_input_and_reviewed_import_pin_are_not_replaceable) ... ok\\ntest_current_attempt_wrapped_jobs_shape_and_pagination_are_required (__main__.TestFlightBoundaries.test_current_attempt_wrapped_jobs_shape_and_pagination_are_required) ... ok\\ntest_diagnostic_only_failure_before_build_number_does_not_invent_an_ipa (__main__.TestFlightBoundaries.test_diagnostic_only_failure_before_build_number_does_not_invent_an_ipa) ... ok\\ntest_exact_original_sidecar_digest_and_absolute_path_are_both_required (__main__.TestFlightBoundaries.test_exact_original_sidecar_digest_and_absolute_path_are_both_required) ... ok\\ntest_foreign_mode_profile_source_and_hosted_runner_are_refused (__main__.TestFlightBoundaries.test_foreign_mode_profile_source_and_hosted_runner_are_refused) ... ok\\ntest_full_stream_preserves_one_ipa_and_failure_with_final_index_last (__main__.TestFlightBoundaries.test_full_stream_preserves_one_ipa_and_failure_with_final_index_last) ... ok\\ntest_isolated_route_binds_labels_to_explicit_input_and_same_current_runner (__main__.TestFlightBoundaries.test_isolated_route_binds_labels_to_explicit_input_and_same_current_runner) ... ok\\ntest_standalone_credentials_profiles_and_unselected_caches_are_not_read (__main__.TestFlightBoundaries.test_standalone_credentials_profiles_and_unselected_caches_are_not_read) ... ok\\n\\n----------------------------------------------------------------------\\nRan 12 tests in 2.510s\\n\\nOK\\n\"\n    }\n  ],\n  \"native_or_release_acceptance\": false\n}\n",
+    "display_title": "route-controls.json",
+    "display_url": "https://github.com/davidpovarsky/Maktabah/blob/4748aa8e9b54fe721d9b98772d5457a7e0a9546c/Tests/HQ/system-integration/release/20261130-runner-routing/route-controls.json",
+    "encoding": "utf-8",
+    "sha": "719cca8c36342b478f1bfaf18cc8d6afbc1a1406"
+  },
+  "files": [
+    {
+      "filename": ".github/workflows/ios-testflight.yml",
+      "patch": "@@ -3,6 +3,14 @@ name: Build Signed ChavrusaText iOS IPA and Upload to TestFlight\n on:\n   workflow_dispatch:\n     inputs:\n+      runner_route:\n+        description: Runner routing only; original source, SDK, native, signing and release gates remain required\n+        required: false\n+        type: choice\n+        default: standard\n+        options:\n+          - standard\n+          - system-integration\n       data_profile:\n         description: Data profile to embed as the app default\n         required: true\n@@ -86,7 +94,7 @@ jobs:\n   build-sign-and-upload:\n     needs: [verify-owner-approval]\n     name: Build, Sign, and Deliver ChavrusaText (${{ inputs.data_profile }})\n-    runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]\n+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-final-20261124\",\"xcode-27\"]') }}\n     permissions:\n       actions: read\n       contents: write"
+    },
+    {
+      "filename": ".github/workflows/sefaria-embedded-validation.yml",
+      "patch": "@@ -11,6 +11,14 @@ on:\n         required: true\n         type: boolean\n         default: true\n+      runner_route:\n+        description: Runner routing only; original source, SDK, native, signing and release gates remain required\n+        required: false\n+        type: choice\n+        default: standard\n+        options:\n+          - standard\n+          - system-integration\n       validation_runner:\n         description: Xcode 27 acceptance, or macOS 26 SDK diagnostics (cannot satisfy iPadOS 27 gate)\n         required: true\n@@ -78,7 +86,7 @@ env:\n   RUNTIME27_HANDOFF_TRANSPORT: private-release-assets\n \n concurrency:\n-  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}\n+  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}${{ inputs.runner_route == 'system-integration' && '-system-integration' || '' }}\n   cancel-in-progress: true\n \n jobs:\n@@ -109,7 +117,7 @@ jobs:\n   runtime27:\n     name: ${{ inputs.runtime27_mode == 'toc-transport' && 'Sefaria Apple Foundation transport55 (no Native UI)' || inputs.runtime27_mode == 'release' && 'Release build and prototype' || 'R27 real UI environment and acceptance' }}\n     if: ${{ !inputs.books_updates_check_only && (inputs.runtime27_mode == 'probe' || inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release' || inputs.runtime27_mode == 'toc-transport') }}\n-    runs-on: xcode-27\n+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || '\"xcode-27\"') }}\n     permissions:\n       actions: read\n       contents: write\n@@ -298,7 +306,7 @@ jobs:\n     name: Release native matrix (partial acceptance)\n     needs: runtime27\n     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}\n-    runs-on: xcode-27\n+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || '\"xcode-27\"') }}\n     permissions:\n       actions: read\n       contents: write\n@@ -393,7 +401,7 @@ jobs:\n     name: Release production upgrade and final acceptance\n     needs: [runtime27, runtime27-release-native]\n     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' && needs.runtime27-release-native.result == 'success' }}\n-    runs-on: xcode-27\n+    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || '\"xcode-27\"') }}\n     permissions:\n       actions: read\n       contents: write"
+    },
+    {
+      "filename": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "patch": "@@ -25,6 +25,7 @@\n         'runtime27-release-native': ('native', 'Release native matrix (partial acceptance)'),\n         'runtime27-release-production': ('production', 'Release production upgrade and final acceptance')}\n HQ_EVIDENCE = ('original-editor', 'original-editor-release-simulator', 'original-editor-release-device')\n+SYSTEM_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-system-integration-20261130'}\n \n \n def require(value, reason):\n@@ -48,6 +49,8 @@ def identity(root, environment, run, jobs, event):\n     ref = environment.get('GITHUB_REF', '')\n     selected = environment.get('GITHUB_JOB')\n     inputs = event.get('inputs', {})\n+    runner_route = inputs.get('runner_route') or 'standard'\n+    require(runner_route in {'standard', 'system-integration'}, 'Unknown R27 runner route')\n     require(environment.get('GITHUB_ACTIONS') == 'true'\n             and environment.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'\n             and environment.get('GITHUB_REPOSITORY') == REPOSITORY\n@@ -76,10 +79,19 @@ def identity(root, environment, run, jobs, event):\n     matches = [job for job in jobs if job.get('name') == job_name]\n     require(len(matches) == 1, 'Current R27 job identity is missing or ambiguous')\n     job = matches[0]\n+    if runner_route == 'system-integration':\n+        # Repository self-hosted workers use their own runner group, not GitHub Actions.\n+        # Bind the explicit route to this exact authenticated job and current worker.\n+        labels = {label.casefold() for label in job.get('labels', []) if isinstance(label, str)}\n+        runner_matches_route = (labels == SYSTEM_LABELS and bool(environment.get('RUNNER_NAME'))\n+                                and job.get('runner_name') == environment['RUNNER_NAME'])\n+    else:\n+        runner_matches_route = (job.get('runner_group_name') == 'GitHub Actions'\n+                                and 'xcode-27' in job.get('labels', []))\n     require(type(job.get('id')) is int and job['id'] > 0 and job.get('run_id') == numbers['GITHUB_RUN_ID']\n             and job.get('run_attempt') == numbers['GITHUB_RUN_ATTEMPT'] and job.get('head_sha') == head\n             and type(job.get('runner_id')) is int and job['runner_id'] > 0\n-            and job.get('runner_group_name') == 'GitHub Actions' and 'xcode-27' in job.get('labels', [])\n+            and runner_matches_route\n             and job.get('status') == 'in_progress' and job.get('conclusion') is None,\n             'R27 raw retention is not running inside its actual Apple job')\n     execution = {}\n@@ -96,6 +108,8 @@ def identity(root, environment, run, jobs, event):\n             'run_attempt': numbers['GITHUB_RUN_ATTEMPT'], 'job': selected, 'job_id': job['id'],\n             'job_name': job_name, 'stage': stage, 'event': 'workflow_dispatch', 'head_branch': run['head_branch'],\n             'workflow_path': WORKFLOW, 'workflow_ref': workflow_ref, 'runner_id': job['runner_id'],\n+            'runner_route': runner_route, 'runner_name': job.get('runner_name'),\n+            'runner_group_name': job.get('runner_group_name'),\n             'runtime27_mode': 'release', 'handoff_transport': 'private-release-assets', 'execution_inputs': execution}\n \n "
+    },
+    {
+      "filename": "Scripts/CI/retain-testflight-private-evidence.py",
+      "patch": "@@ -24,6 +24,7 @@\n JOB = 'build-sign-and-upload'\n PROFILES = {'production', 'miniTest10'}\n OWNER_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-final-20261124', 'xcode-27'}\n+SYSTEM_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-system-integration-20261130'}\n PRIVATE_SUFFIXES = {'.mobileprovision', '.provisionprofile', '.keychain', '.keychain-db', '.cer', '.crt', '.csr', '.der', '.p7b', '.p7c'}\n PRIVATE_COMPONENTS = {'credentials', 'signing', 'certificates', 'profiles', 'provisioning profiles',\n                       'private_keys', 'keychains', 'keychain', 'chavrusatext-asc-keys'}\n@@ -48,6 +49,8 @@ def load_transport(root):\n def identity(root, environment, run, jobs, event):\n     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()\n     inputs = event.get('inputs', {})\n+    runner_route = inputs.get('runner_route') or 'standard'\n+    require(runner_route in {'standard', 'system-integration'}, 'Unknown TestFlight runner route')\n     profile = environment.get('DATA_PROFILE')\n     ref = environment.get('GITHUB_REF', '')\n     expected_input = inputs.get('expected_sha') or environment.get('GITHUB_SHA')\n@@ -77,11 +80,15 @@ def identity(root, environment, run, jobs, event):\n     matches = [job for job in jobs if job.get('name') == job_name]\n     require(len(matches) == 1, 'Owner-Mac signing job is missing or ambiguous')\n     job = matches[0]\n+    labels = {label.casefold() for label in job.get('labels', []) if isinstance(label, str)}\n+    # Keep the standard owner predicate intact; the isolated route is exact and opt-in.\n+    runner_matches_route = (labels == SYSTEM_LABELS if runner_route == 'system-integration'\n+                            else OWNER_LABELS.issubset(labels))\n     require(type(job.get('id')) is int and job['id'] > 0 and job.get('run_id') == numbers['GITHUB_RUN_ID']\n             and job.get('run_attempt') == numbers['GITHUB_RUN_ATTEMPT'] and job.get('head_sha') == head\n             and type(job.get('runner_id')) is int and job['runner_id'] > 0\n             and environment.get('RUNNER_NAME') and job.get('runner_name') == environment['RUNNER_NAME']\n-            and OWNER_LABELS.issubset({label.casefold() for label in job.get('labels', []) if isinstance(label, str)})\n+            and runner_matches_route\n             and job.get('status') == 'in_progress' and job.get('conclusion') is None,\n             'Private TestFlight evidence must come from its actual owner-Mac job')\n     build = root / 'build/signed-ios'\n@@ -105,6 +112,7 @@ def identity(root, environment, run, jobs, event):\n             'run_attempt': numbers['GITHUB_RUN_ATTEMPT'], 'run_number': numbers['GITHUB_RUN_NUMBER'],\n             'job': JOB, 'job_id': job['id'], 'job_name': job_name, 'runner_id': job['runner_id'],\n             'runner_name': job['runner_name'], 'runner_kind': 'SELF_HOSTED_OWNER_MAC',\n+            'runner_route': runner_route,\n             'event': 'workflow_dispatch', 'head_branch': run['head_branch'], 'workflow_path': WORKFLOW,\n             'workflow_ref': environment['GITHUB_WORKFLOW_REF'], 'data_profile': profile,\n             'build_number': observed_number, 'computed_workflow_build_number': computed_number,"
+    },
+    {
+      "filename": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "patch": "@@ -123,6 +123,28 @@ def test_all_three_exact_release_jobs_have_distinct_correct_identity(self):\n             self.assertEqual(context['workflow_path'], MOD.WORKFLOW)\n             self.assertEqual(context['execution_inputs'][MOD.TRANSPORT]['sha256'], MOD.TRANSPORT_SHA256)\n \n+    def test_isolated_owner_route_preserves_exact_job_source_attempt_and_worker(self):\n+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'system-integration'}}\n+        environment = {**self.environment, 'RUNNER_NAME': 'synthetic-dedicated-owner-mac'}\n+        job = {**self.job, 'runner_group_name': 'Default',\n+               'runner_name': environment['RUNNER_NAME'], 'labels': sorted(MOD.SYSTEM_LABELS)}\n+        context = self.identity(event=event, environment=environment, jobs=[job])\n+        self.assertEqual(context['runner_route'], 'system-integration')\n+        self.assertEqual(context['runner_name'], environment['RUNNER_NAME'])\n+        self.assertEqual(context['runner_group_name'], 'Default')\n+        cases = [dict(event=self.event), dict(jobs=[self.job]),\n+                 dict(jobs=[{**job, 'labels': sorted(MOD.SYSTEM_LABELS | {'xcode-27'})}]),\n+                 dict(jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),\n+                 dict(jobs=[{**job, 'run_attempt': 2}]),\n+                 dict(jobs=[{**job, 'head_sha': 'a' * 40}]),\n+                 dict(environment=self.environment),\n+                 dict(event={'inputs': {**self.event['inputs'], 'runner_route': 'arbitrary'}})]\n+        for index, case in enumerate(cases):\n+            arguments = dict(event=event, environment=environment, jobs=[job])\n+            arguments.update(case)\n+            with self.subTest(case=index), self.assertRaises(RuntimeError):\n+                self.identity(**arguments)\n+\n     def test_miniapps_identity_push_probe_and_foreign_checkout_are_refused(self):\n         cases = [dict(environment={**self.environment, 'GITHUB_JOB': 'original-three-cases'}),\n                  dict(environment={**self.environment, 'GITHUB_EVENT_NAME': 'push'}),"
+    },
+    {
+      "filename": "Scripts/CI/test-retain-testflight-private-evidence.py",
+      "patch": "@@ -138,6 +138,22 @@ def test_both_profiles_bind_exact_current_owner_runner_and_workflow(self):\n             self.assertEqual(context['build_number'], '9001')\n             self.assertEqual(context['runner_kind'], 'SELF_HOSTED_OWNER_MAC')\n \n+    def test_isolated_route_binds_labels_to_explicit_input_and_same_current_runner(self):\n+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'system-integration'}}\n+        job = {**self.job, 'labels': sorted(MOD.SYSTEM_LABELS)}\n+        context = self.identity(event=event, jobs=[job])\n+        self.assertEqual(context['runner_route'], 'system-integration')\n+        cases = [dict(event=self.event, jobs=[job]),\n+                 dict(event=event, jobs=[self.job]),\n+                 dict(event=event, jobs=[{**job, 'labels': sorted(MOD.SYSTEM_LABELS | {'xcode-27'})}]),\n+                 dict(event=event, jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),\n+                 dict(event=event, jobs=[{**job, 'run_attempt': 2}]),\n+                 dict(event=event, jobs=[{**job, 'head_sha': 'a' * 40}]),\n+                 dict(event={'inputs': {**self.event['inputs'], 'runner_route': 'arbitrary'}})]\n+        for index, case in enumerate(cases):\n+            with self.subTest(case=index), self.assertRaises(RuntimeError):\n+                self.identity(**case)\n+\n     def test_foreign_mode_profile_source_and_hosted_runner_are_refused(self):\n         cases = [dict(environment={**self.environment, 'TESTFLIGHT_EVIDENCE_TRANSPORT': ''}),\n                  dict(environment={**self.environment, 'GITHUB_EVENT_NAME': 'push'}),"
+    }
+  ],
+  "selectors": [
+    {
+      "line": 27,
+      "path": ".github/workflows/cloudkit-schema.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 113,
+      "path": ".github/workflows/cloudkit-schema.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 14,
+      "path": ".github/workflows/codeql.yml",
+      "value": "runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}"
+    },
+    {
+      "line": 16,
+      "path": ".github/workflows/deploy-docs.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 34,
+      "path": ".github/workflows/ios-build-data-profile.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 40,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 235,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 392,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 496,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 781,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 931,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 1058,
+      "path": ".github/workflows/ios-build.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 53,
+      "path": ".github/workflows/ios-testflight.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 87,
+      "path": ".github/workflows/ios-testflight.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 40,
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 22,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 57,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 131,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 199,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 242,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 384,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 432,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 482,
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 28,
+      "path": ".github/workflows/mini-test10-data-profile.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 24,
+      "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 119,
+      "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 195,
+      "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 17,
+      "path": ".github/workflows/otzaria-cloud-import-identity-apple.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 18,
+      "path": ".github/workflows/otzaria-cold-search-core-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 19,
+      "path": ".github/workflows/otzaria-cold-search-ownership-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 18,
+      "path": ".github/workflows/otzaria-completion-focused-native.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 24,
+      "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 22,
+      "path": ".github/workflows/otzaria-final-native-push.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261126-acceptance]"
+    },
+    {
+      "line": 22,
+      "path": ".github/workflows/otzaria-final-release-push.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261126-acceptance]"
+    },
+    {
+      "line": 203,
+      "path": ".github/workflows/otzaria-final-release-push.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261126-acceptance]"
+    },
+    {
+      "line": 289,
+      "path": ".github/workflows/otzaria-final-release-push.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261126-acceptance]"
+    },
+    {
+      "line": 19,
+      "path": ".github/workflows/otzaria-hanlin-live-native.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 22,
+      "path": ".github/workflows/otzaria-latest-multipart-components.yml",
+      "value": "runs-on: macos-26-intel"
+    },
+    {
+      "line": 20,
+      "path": ".github/workflows/otzaria-library-query-apple.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 19,
+      "path": ".github/workflows/otzaria-local-annotation-cloud-apple.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 19,
+      "path": ".github/workflows/otzaria-local-annotation-editor-apple.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 17,
+      "path": ".github/workflows/otzaria-native-creation-fence-apple.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 22,
+      "path": ".github/workflows/otzaria-native98-commentary-evidence.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 18,
+      "path": ".github/workflows/otzaria-original-editor-stageb-native.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 28,
+      "path": ".github/workflows/otzaria-reader-groups-full-v32.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 22,
+      "path": ".github/workflows/otzaria-release96-capture-evidence.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 74,
+      "path": ".github/workflows/otzaria-search-artifacts.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 377,
+      "path": ".github/workflows/otzaria-search-artifacts.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 86,
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 234,
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 406,
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 590,
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 740,
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 915,
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 20,
+      "path": ".github/workflows/otzaria-ui-sdk-intermediate.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 20,
+      "path": ".github/workflows/pr-build.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 38,
+      "path": ".github/workflows/pr-build.yml",
+      "value": "runs-on: macos-latest"
+    },
+    {
+      "line": 91,
+      "path": ".github/workflows/pr-build.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 21,
+      "path": ".github/workflows/pr-review.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 33,
+      "path": ".github/workflows/release.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 476,
+      "path": ".github/workflows/release.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 86,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: ${{ inputs.validation_runner || 'xcode-27' }}"
+    },
+    {
+      "line": 110,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 299,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 394,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: xcode-27"
+    },
+    {
+      "line": 506,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: ${{ inputs.validation_runner || 'xcode-27' }}"
+    },
+    {
+      "line": 571,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: ${{ inputs.validation_runner || 'xcode-27' }}"
+    },
+    {
+      "line": 601,
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "value": "runs-on: ${{ inputs.validation_runner || 'xcode-27' }}"
+    },
+    {
+      "line": 21,
+      "path": ".github/workflows/upstream-boundary-guard.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 20,
+      "path": ".github/workflows/upstream-resolved-fast-validation-2026-09-04.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 27,
+      "path": ".github/workflows/upstream-resolved-validation-2026-09-04.yml",
+      "value": "runs-on: macos-26"
+    },
+    {
+      "line": 13,
+      "path": ".github/workflows/zayit-demo-data.yml",
+      "value": "runs-on: ubuntu-latest"
+    },
+    {
+      "line": 38,
+      "path": ".github/workflows/zayit-production-data.yml",
+      "value": "runs-on: ${{ vars.ZAYIT_PRODUCTION_RUNNER || 'ubuntu-latest' }}"
+    },
+    {
+      "line": 21,
+      "path": ".github/workflows/zayit-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    },
+    {
+      "line": 88,
+      "path": ".github/workflows/zayit-search-gates.yml",
+      "value": "runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]"
+    }
+  ],
+  "url": "https://github.com/davidpovarsky/Maktabah/commit/4748aa8e9b54fe721d9b98772d5457a7e0a9546c"
+}

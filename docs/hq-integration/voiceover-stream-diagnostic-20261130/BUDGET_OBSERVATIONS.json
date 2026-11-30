@@ -1,0 +1,27 @@
+{
+  "cleanup_by_this_lane": false,
+  "cold_fixture_cache_allowance_bytes": 2147483648,
+  "concurrent_growth_allowance_bytes": 805306368,
+  "continuous_log_limit_bytes": 268435456,
+  "earlier_observed_free_bytes": 7977512960,
+  "excluded_data_heavy_simulator_bytes": 11149557760,
+  "existing_speech_cache_measurement": "No current size asserted; observed old speech paths no longer contain DerivedData",
+  "later_observed_free_bytes": 23714086912,
+  "log_stream_support": [
+    "ndjson",
+    "debug",
+    "timeout"
+  ],
+  "native_fixture_executed": false,
+  "native_or_sdk_acceptance": false,
+  "observed_qa_simulator_bytes": 3248676864,
+  "observed_runtime": "iOS27.0/24A434",
+  "original_fixture_source_bytes": 19909,
+  "os_margin_bytes": 1073741824,
+  "read_only": true,
+  "result_and_metadata_allowance_bytes": 536870912,
+  "rounded_total_owned_budget_bytes": 6442450944,
+  "runtime_log_exists": true,
+  "runtime_logger_exists": false,
+  "schema": "otzaria.voiceover-diagnostic-budget-observations/1"
+}

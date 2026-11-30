@@ -1,0 +1,425 @@
+{
+  "application_native_qualified": false,
+  "capacity": [
+    {
+      "at": "2026-11-30T01:46:59.585283+00:00",
+      "available_bytes": 28804427776,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 98304,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "before-simulator"
+    },
+    {
+      "at": "2026-11-30T01:46:59.594159+00:00",
+      "available_bytes": 28804423680,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 102400,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "pre-test"
+    },
+    {
+      "at": "2026-11-30T01:47:10.411004+00:00",
+      "available_bytes": 28744265728,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 24395776,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "pre-test"
+    },
+    {
+      "at": "2026-11-30T01:47:24.874751+00:00",
+      "available_bytes": 28578861056,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 139735040,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "pre-test"
+    },
+    {
+      "at": "2026-11-30T01:47:45.098694+00:00",
+      "available_bytes": 28437934080,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 253382656,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "before-stream-and-test"
+    },
+    {
+      "at": "2026-11-30T01:47:57.439461+00:00",
+      "available_bytes": 27888463872,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 1077600256,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "pre-test"
+    },
+    {
+      "at": "2026-11-30T01:48:11.319813+00:00",
+      "available_bytes": 27193630720,
+      "concurrent_growth_allowance_bytes": 805306368,
+      "os_margin_bytes": 1073741824,
+      "owned_physical_bytes": 344064,
+      "owned_total_budget_bytes": 6442450944,
+      "phase": "completion"
+    }
+  ],
+  "cleanup": [
+    {
+      "operation": "shutdown",
+      "returncode": 0,
+      "udid": "C3663FCE-5423-48B6-9533-C8503D8E0337"
+    },
+    {
+      "operation": "delete",
+      "returncode": 0,
+      "udid": "C3663FCE-5423-48B6-9533-C8503D8E0337"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/sw_vers"
+      ],
+      "finished_at": "2026-11-30T01:46:59.920564+00:00",
+      "pid": 44000,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:46:59.586165+00:00",
+      "stderr": "host-os.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "host-os.stdout.log",
+      "stdout_sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "finished_at": "2026-11-30T01:47:00.251566+00:00",
+      "pid": 44003,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:46:59.924157+00:00",
+      "stderr": "xcode.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "xcode.stdout.log",
+      "stdout_sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "finished_at": "2026-11-30T01:47:00.581140+00:00",
+      "pid": 44004,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:00.252749+00:00",
+      "stderr": "sdk.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "sdk.stdout.log",
+      "stdout_sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "finished_at": "2026-11-30T01:47:00.908399+00:00",
+      "pid": 44006,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:00.582964+00:00",
+      "stderr": "swift.stderr.log",
+      "stderr_sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "stdout": "swift.stdout.log",
+      "stdout_sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "finished_at": "2026-11-30T01:47:01.238205+00:00",
+      "pid": 44007,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:00.911639+00:00",
+      "stderr": "sdk-path.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "sdk-path.stdout.log",
+      "stdout_sha256": "3ba87c09483737cf52e0f24936936ae207e4e5f433bc120069330c02d39a0cec",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "clang",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O0",
+        "-g0",
+        "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/controller-source/Scripts/CI/voiceover-stream-marker.c",
+        "-o",
+        "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/evidence/voiceover-stream-marker"
+      ],
+      "finished_at": "2026-11-30T01:47:01.873327+00:00",
+      "pid": 44008,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:01.241693+00:00",
+      "stderr": "compile-diagnostic-marker.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "compile-diagnostic-marker.stdout.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "runtimes",
+        "-j"
+      ],
+      "finished_at": "2026-11-30T01:47:02.432708+00:00",
+      "pid": 44015,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:01.876987+00:00",
+      "stderr": "runtimes.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "runtimes.stdout.log",
+      "stdout_sha256": "0b135b146b715e5422c25e8815bda6de3f1296491121da0c07e2c27ee1d64cc6",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devicetypes",
+        "-j"
+      ],
+      "finished_at": "2026-11-30T01:47:02.732405+00:00",
+      "pid": 44031,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:02.434721+00:00",
+      "stderr": "device-types.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "device-types.stdout.log",
+      "stdout_sha256": "96d335258081671854ac94ea0afb6ae77b8b7efc5892942fc8856d1e6f31be0f",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "-j"
+      ],
+      "finished_at": "2026-11-30T01:47:02.988926+00:00",
+      "pid": 44040,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:02.733483+00:00",
+      "stderr": "devices-before.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "devices-before.stdout.log",
+      "stdout_sha256": "4cd85c0fc2a7ae56dc72494c30617bd2f413e9983f022adbf374af64006b4fd9",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "create",
+        "Otzaria Speech Stream c06b75f9-cbb8-4309-b609-a9450c56711a",
+        "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB",
+        "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+      ],
+      "finished_at": "2026-11-30T01:47:03.566485+00:00",
+      "pid": 44053,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:02.990061+00:00",
+      "stderr": "create-owned-device.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "create-owned-device.stdout.log",
+      "stdout_sha256": "30c507a0bb31e38ec9c4c02cf7ec744dc308504ae767e2af6c30d72fcd894af2",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "C3663FCE-5423-48B6-9533-C8503D8E0337"
+      ],
+      "finished_at": "2026-11-30T01:47:04.485694+00:00",
+      "pid": 44064,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:03.573118+00:00",
+      "stderr": "boot.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "boot.stdout.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "C3663FCE-5423-48B6-9533-C8503D8E0337",
+        "-b"
+      ],
+      "finished_at": "2026-11-30T01:47:34.250595+00:00",
+      "pid": 44144,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:04.490989+00:00",
+      "stderr": "bootstatus.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "bootstatus.stdout.log",
+      "stdout_sha256": "22edf97519d6c5834bd5daabc02d810991cc7a591ba628f0cf3535f06029226e",
+      "timeout_seconds": 150
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "spawn",
+        "C3663FCE-5423-48B6-9533-C8503D8E0337",
+        "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt1/evidence/voiceover-stream-marker",
+        "OTZARIA_SPEECH_READY_75b2038f618048a2826d83e5f4c14353"
+      ],
+      "finished_at": "2026-11-30T01:48:01.570037+00:00",
+      "pid": 44482,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:47:45.192374+00:00",
+      "stderr": "stream-ready-marker.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "stream-ready-marker.stdout.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 20
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "shutdown",
+        "C3663FCE-5423-48B6-9533-C8503D8E0337"
+      ],
+      "finished_at": "2026-11-30T01:48:10.976788+00:00",
+      "pid": 44575,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:48:01.586519+00:00",
+      "stderr": "owned-shutdown.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "owned-shutdown.stdout.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 45
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "delete",
+        "C3663FCE-5423-48B6-9533-C8503D8E0337"
+      ],
+      "finished_at": "2026-11-30T01:48:11.306001+00:00",
+      "pid": 44640,
+      "returncode": 0,
+      "started_at": "2026-11-30T01:48:10.978542+00:00",
+      "stderr": "owned-delete.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "owned-delete.stdout.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 45
+    }
+  ],
+  "continuous_stream": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "spawn",
+      "C3663FCE-5423-48B6-9533-C8503D8E0337",
+      "/usr/bin/log",
+      "stream",
+      "--style",
+      "ndjson",
+      "--level",
+      "debug",
+      "--timeout",
+      "15m"
+    ],
+    "byte_limit": 268435456,
+    "finished_at": "2026-11-30T01:48:01.585641+00:00",
+    "mode": "OWNED_SIMULATOR_ONLY",
+    "pid": 44480,
+    "returncode": 111,
+    "started_at": "2026-11-30T01:47:45.190841+00:00",
+    "stderr_sha256": "24e4332fd0fe6a342223e60720728bb2de8a056821528a444551f040f7975017",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "contract_sha256": "bdb7c726761d9020aeed9502acb43ba0cdd7f904e1fa57a1aad343290126dd83",
+  "controller_sha256": "222a4de774caaec4bc570fba58d84b46b7457a56d4fd150b78bcf9add2008231",
+  "controller_source": "b69358454477818f24727eb7399aed06c0e19cf7",
+  "device_creation_name": "Otzaria Speech Stream c06b75f9-cbb8-4309-b609-a9450c56711a",
+  "error": {
+    "message": "Continuous simulator log stream ended before test completion",
+    "type": "RuntimeError"
+  },
+  "finished_at": "2026-11-30T01:48:11.320557+00:00",
+  "host_os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "marker_executable_sha256": "b7605597ffddf6286e045b3b270ad5c828fbd4ebabe36e96ae289362514027f3",
+  "marker_source_sha256": "d64b664a2a3d3d4b6c28e01bf99ee0b848d2a8391911ca79e24b0ffb9164c10e",
+  "original_source": "151060023534e3ce81bd3e54566359ceb35c851c",
+  "owned_device": {
+    "name": "Otzaria Speech Stream c06b75f9-cbb8-4309-b609-a9450c56711a",
+    "preexisting": false,
+    "udid": "C3663FCE-5423-48B6-9533-C8503D8E0337"
+  },
+  "release114_qualified": false,
+  "runtime": {
+    "buildversion": "24A434",
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "isAvailable": true,
+    "version": "27.0"
+  },
+  "schema": "otzaria.original-voiceover-continuous-stream-diagnostic/1",
+  "sdk": "27.0",
+  "sdk_qualified": false,
+  "source_after": {
+    "Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054",
+    "Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+  },
+  "source_before": {
+    "Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054",
+    "Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+    "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+  },
+  "source_packet_kind": "EXACT_FIVE_ORIGINAL_FILES_NOT_FULL_CHECKOUT",
+  "started_at": "2026-11-30T01:46:59.578301+00:00",
+  "status": "DIAGNOSTIC_NOT_RUN",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "test_invocations": 0,
+  "testflight_uploaded": false,
+  "xcode": "Xcode 27.0\nBuild version 27A266a"
+}

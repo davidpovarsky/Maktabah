@@ -1,0 +1,125 @@
+{
+  "apple_or_native_tests": 0,
+  "cases": [
+    {
+      "id": "__main__.SourcePreparation.test_01_real_shallow_checkout_hydrates_full_history_without_source_changes",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_02_complete_local_objects_are_reused_with_origin_offline",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_03_verification_does_not_fetch_missing_history",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_04_dirty_tracked_source_is_preserved_and_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_05_untracked_source_is_preserved_and_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_06_changed_committed_parent_gitlink_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_07_changed_staged_gitlink_is_preserved_and_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_08_wrong_checkout_refused_without_reset",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_09_wrong_origin_refused_before_fetch",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_10_missing_blob_in_present_commit_requires_explicit_refetch",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_11_forged_original_source_proof_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_12_real_fetch_failure_preserves_source_and_failure",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_13_wrong_reviewed_tree_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_14_assume_unchanged_does_not_hide_changed_actual_bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_15_original_preparer_mutation_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_16_unreviewed_explicit_composition_pin_is_refused",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_17_committed_review_cannot_be_replaced_in_working_tree",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_18_legacy_routes_do_not_touch_git_or_network",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.SourcePreparation.test_19_complete_producer_tree_does_not_fetch_its_ancestors",
+      "status": "PASS"
+    }
+  ],
+  "errors": 0,
+  "failures": 0,
+  "git": "git version 2.43.0",
+  "github_requests": 0,
+  "inputs": {
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json": {
+      "bytes": 9905,
+      "sha256": "415b927e5ddca90b31e5edf15c1939a77a1455e44f9a980ca549b5ebb789f67f"
+    },
+    "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json": {
+      "bytes": 2368,
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "bytes": 4150,
+      "sha256": "5c4dafad120a3b6b7f9dc21bc7f0687e53fbbaf20ef876efaee939aff1064a1c"
+    },
+    "Scripts/CI/prepare_hanlin_source_composition.py": {
+      "bytes": 7956,
+      "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb"
+    },
+    "Scripts/CI/test_hanlin_source_preparation.py": {
+      "bytes": 17496,
+      "sha256": "d82f410c1f39d06bed021605b1d2efdcd170a9b9a11db96b81c4a255ec231303"
+    }
+  },
+  "scope": "REAL_LOCAL_GIT_OBJECT_PREPARATION_CONTROLS",
+  "sdk_acceptance_granted": false,
+  "skipped": 0,
+  "status": "PASS",
+  "tests": 19,
+  "transport": "Real file:// Git origins only; synthetic source commits with genuine Git objects."
+}

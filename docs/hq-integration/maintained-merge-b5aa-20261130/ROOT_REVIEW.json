@@ -1,0 +1,27 @@
+{
+  "schema": "otzaria.reviewed-maintained-ci-merge/1",
+  "parent": "6859735ed250e20f928c140c4e8cd7f11ce9c855",
+  "maintained_source": "b5aa7a9fc8ac22979f3b57491b99db0a36b437cf",
+  "maintained_product_baseline": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+  "maintained_all_five_product_trees_unchanged": true,
+  "integrated_product_trees": {
+    "Source": "fb2029be363196850e524c50c686245ce74eac01",
+    "Maktabah-iOSUITests": "863a7448d222e8f4db233d88584800f5cc0a1010",
+    "Maktabah-iOSNativeTests": "12c2b5105c6be1a521a1d1a84b92f53af927a306",
+    "Maktabah.xcodeproj": "4c529b2ef7f637c4cf53fdf56ac2d060629b2c53",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "only_conflict": "Scripts/CI/original_editor_shared_runtime.py",
+  "resolution": "Retain exact independently reviewed Host543 implementation: twelve original direct PBX links, thirteen SDK implementation modules and exact current Logging ownership. The older maintained13-as-direct contract does not satisfy the unchanged original Ruby12 link-plan predicate. All other maintained files merge normally.",
+  "resolved_file_sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e",
+  "retained_maintained_routes": "standard and final-completion; Study-specific route will be additive",
+  "pending_compatibility_review": [
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+    "Scripts/CI/test_shared_host_product_scope.py"
+  ],
+  "pending_reason": "Those older optional preparation/control tools refer to the prior CURRENT_PRODUCTS/selected_host_products interface; their adaptation to the stricter reviewed current selector is being independently reviewed. No completion or native admission is claimed by this merge.",
+  "native_tests_or_builds_run_here": 0,
+  "sdk_qualified": false,
+  "testflight_uploaded": false
+}

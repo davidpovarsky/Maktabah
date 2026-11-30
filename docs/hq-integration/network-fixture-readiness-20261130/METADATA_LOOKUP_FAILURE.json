@@ -1,0 +1,21 @@
+{
+  "cleanup": true,
+  "command": [
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE",
+    "-NoProfile",
+    "-NonInteractive",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\ProgramData\\SentinelX\\uploads\\.sentinelx_uploads\\script_job_b093336bd70044cbb6a0d6c975bf8e95\\sentinelx_bootstrap.ps1",
+    "C:\\ProgramData\\SentinelX\\uploads\\.sentinelx_uploads\\script_job_b093336bd70044cbb6a0d6c975bf8e95\\script.ps1"
+  ],
+  "cwd": null,
+  "duration": 3.37,
+  "hub_request_id": "hreq_10c69909b083422e",
+  "interpreter": "powershell",
+  "ok": false,
+  "output": "gh.exe : gh: Not Found (HTTP 404)\r\nAt C:\\ProgramData\\SentinelX\\uploads\\.sentinelx_uploads\\script_job_b093336bd70044cbb6a0d6c975bf8e95\\script.ps1:5 char:8\r\n+ $Lines=& gh api 'repos/davidpovarsky/Maktabah/actions/secrets/OTZARIA ...\r\n+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (gh: Not Found (HTTP 404):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
+  "returncode": 1,
+  "sudo": false
+}

@@ -1,0 +1,32 @@
+{
+  "actual_pending_run_id": 46288845411,
+  "actual_pending_source": "638cdda52cf6ad8d347dc432c059a88525c91ad1",
+  "at": "2026-11-29T17:23:34.122297+00:00",
+  "bytes": 25523,
+  "execution": {
+    "control_reruns": 0,
+    "downloads": 0,
+    "native_builds": 0,
+    "source_review_only": true,
+    "uploads": 0
+  },
+  "file": "/workspace/scratch/be6ce13610e6/sdk-mirror-work/mirror_qualified_sdk.py",
+  "findings": [],
+  "prior_role_guard_review": "97830461206f63f2a96f8f99558b7e2a1186e900a671b43f7c6f211e937027e7",
+  "reviewed_boundaries": [
+    "All three genuine completed same-source jobs and original packets remain mandatory before mirror mutation",
+    "Exact10/16 role equality and same-source completed Debug prerequisite remain separate from original admission-time packet job snapshot",
+    "Unpublished private source and destination draft asset metadata are freshly verified; source identities never relabelled as mirror identities",
+    "Only ClangImportContext.json and Original-Package.resolved are read from each already authenticated one-ZIP download",
+    "Exact unique member identity, regular-file kind, no encryption, supported compression,16MiB bound, manifest bytes/hash and JSON shape are required",
+    "Actual Clang manifest SHA also equals genuine variant qualification field",
+    "No archive extraction or source filesystem aliases are followed; only fixed metadata paths under the owned fresh output are written",
+    "Framework temporary copy is removed only after authenticated publisher/readback and durable mirror receipt; original source and multi-GB raw closure remain intact",
+    "Actual app input/source binding and native acceptance remain pending and are not granted by mirror transport"
+  ],
+  "reviewer": "built-in-wave1-engine-agent",
+  "schema": "otzaria.independent-sdk-mirror-metadata-review/1",
+  "sdk_qualification_granted": false,
+  "sha256": "324007629bbce7f5d4f5552b5295324404ae4a9f300dd61782e5e6cbe93a25b1",
+  "status": "READ_ONLY_SOURCE_REVIEW_CLEAR"
+}

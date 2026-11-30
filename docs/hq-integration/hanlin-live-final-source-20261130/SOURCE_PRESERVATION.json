@@ -1,0 +1,43 @@
+{
+  "added_definitions": [
+    "application_source_admission",
+    "invocation_options"
+  ],
+  "baseline": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f",
+  "baseline_sha256": "e3d6adb319bea4f3b9866e64eb24447cd394d615d1a044ac9065b3202b858beb",
+  "candidate_sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0",
+  "changed_definitions": [
+    "bind_original_build",
+    "main",
+    "source_context"
+  ],
+  "historical_four_tree_predicate_unchanged": true,
+  "imports_and_constants_unchanged": true,
+  "main_delta_only_selected_source_flag": true,
+  "model_and_selector_unchanged": true,
+  "native_provider_or_sdk_execution": false,
+  "retained_build_delta_only_final_proof_equality": true,
+  "schema": "otzaria.live-source-only-preservation.v1",
+  "status": "PASS_SOURCE_AST_PRESERVATION",
+  "unchanged_definitions": [
+    "LiveAcceptance",
+    "actual_owned_app_group",
+    "clean_private_input",
+    "cleanup_owned_device",
+    "digest",
+    "emergency_cleanup",
+    "evidence_identity",
+    "execution_identity",
+    "git",
+    "isolate_artifacts",
+    "owned_application_root",
+    "owned_fixture_database",
+    "prepare_selection",
+    "require",
+    "restore_artifacts",
+    "validate_connection_diagnostic",
+    "verify_execution_owner",
+    "verify_qualified_sdk",
+    "write"
+  ]
+}

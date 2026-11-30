@@ -3,6 +3,14 @@ name: Build Signed ChavrusaText iOS IPA and Upload to TestFlight
 on:
   workflow_dispatch:
     inputs:
+      runner_route:
+        description: Runner routing only; original source, SDK, native, signing and release gates remain required
+        required: false
+        type: choice
+        default: standard
+        options:
+          - standard
+          - final-completion
       data_profile:
         description: Data profile to embed as the app default
         required: true
@@ -86,7 +94,7 @@ jobs:
   build-sign-and-upload:
     needs: [verify-owner-approval]
     name: Build, Sign, and Deliver ChavrusaText (${{ inputs.data_profile }})
-    runs-on: [self-hosted, macOS, ARM64, otzaria-final-20261124, xcode-27]
+    runs-on: ${{ fromJSON(inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '["self-hosted","macOS","ARM64","otzaria-final-20261124","xcode-27"]') }}
     permissions:
       actions: read
       contents: write

@@ -1,0 +1,187 @@
+{
+  "credential_values_read": false,
+  "native_execution": false,
+  "provider_requests": 0,
+  "schema": "otzaria.network-readiness-source-inputs.v1",
+  "sources": [
+    {
+      "files": [
+        {
+          "path": "Tools/OriginalEditor/NativeNetworkAcceptance/REVISION_PHASE.md",
+          "returncode": 0,
+          "sha256": "cbb120203d55c6a8734f6621352e11d2e3c2fb7f89f318a7227a034434f5e9f5",
+          "size": 5107,
+          "stderr": ""
+        },
+        {
+          "path": "Tools/OriginalEditor/NativeNetworkAcceptance/original_network_peer_test.go",
+          "returncode": 0,
+          "sha256": "c4d3a15086150c0a0aa6f1653d07d503daf75b63c32c3766d5266aea2b547a68",
+          "size": 17315,
+          "stderr": ""
+        },
+        {
+          "path": "Tools/OriginalEditor/NativeNetworkAcceptance/original_network_revision_test.go",
+          "returncode": 0,
+          "sha256": "3e6b04a2d09144f1b2eb4463db7555ab627f5ce2f26503d224a2f709beb97184",
+          "size": 18264,
+          "stderr": ""
+        },
+        {
+          "path": "Tools/OriginalEditor/NativeNetworkAcceptance/run_revision_peers.py",
+          "returncode": 0,
+          "sha256": "c920a4428bbd9ca4996478903d6df5b8c1790acdf4c75bfbef9457518c0fb1e0",
+          "size": 13652,
+          "stderr": ""
+        },
+        {
+          "path": "Tools/Hanlin/APPLE_TESTS.md",
+          "returncode": 0,
+          "sha256": "e789ec02db305f2770f255a6c0647dc4b4fe645b15f9141095231acbabd3abe5",
+          "size": 3701,
+          "stderr": ""
+        }
+      ],
+      "revision": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803"
+    },
+    {
+      "files": [
+        {
+          "path": "docs/pinkha/torah-integration/original-native-network-20261125/README.md",
+          "returncode": 0,
+          "sha256": "6e7c20434712858d124ad6c0ce947cab7cfb7c7de4ac87ed1247b4d90fc5041c",
+          "size": 3599,
+          "stderr": ""
+        },
+        {
+          "path": "docs/pinkha/torah-integration/original-native-network-20261125/MANIFEST.json",
+          "returncode": 0,
+          "sha256": "001eb8f3ba554ea9b0a8b440a09e88c1ae8f88be5c49cdce89f8203e24359753",
+          "size": 4023,
+          "stderr": ""
+        },
+        {
+          "path": "docs/pinkha/torah-integration/original-native-network-20261125/network-launch.json",
+          "returncode": 0,
+          "sha256": "048edf062486d6a7981bfeea977b4b1c426858aef014e6086d87fdc833801212",
+          "size": 454,
+          "stderr": ""
+        },
+        {
+          "path": "docs/pinkha/torah-integration/original-native-network-20261125/network-result.json",
+          "returncode": 0,
+          "sha256": "ede7431f97158b826f225060c19e8e803fc7c8ee35713fc5610544508c8aba28",
+          "size": 2044,
+          "stderr": ""
+        }
+      ],
+      "revision": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803"
+    },
+    {
+      "files": [
+        {
+          "path": "Scripts/CI/stage_live_provider_acceptance.py",
+          "returncode": 0,
+          "sha256": "74668ad310f58162c6908bfab5e7dbe76e53388503b0511bfa560fce9fffc839",
+          "size": 10188,
+          "stderr": "warning: unable to access '/mnt/development/projects/git-mirrors/hanlin-ai.git/info/grafts': Permission denied\n"
+        },
+        {
+          "path": "docs/continuation-20261117/LIVE_PROVIDER_ACCEPTANCE_20261118.md",
+          "returncode": 0,
+          "sha256": "b22344a80a95c504a29735c63a93d8acbffe20fb545f0849576fd095abf2aff0",
+          "size": 3859,
+          "stderr": "warning: unable to access '/mnt/development/projects/git-mirrors/hanlin-ai.git/info/grafts': Permission denied\n"
+        },
+        {
+          "path": "docs/agent-sdk/evidence/sdk-readiness-20261123/sdk07-live-provider-availability.json",
+          "returncode": 0,
+          "sha256": "ca11865ea2cd0308ff8ac5af151b1482a99b858b2e40f99f1ab2cfda9aab7fad",
+          "size": 526,
+          "stderr": "warning: unable to access '/mnt/development/projects/git-mirrors/hanlin-ai.git/info/grafts': Permission denied\n"
+        },
+        {
+          "path": "docs/agent-sdk/evidence/release-readiness-45256955142/otzaria/external-live-owner-evidence.json",
+          "returncode": 0,
+          "sha256": "a6cdc19b9ddc94d67e744228c14e65f09203005d482edb27c357105e37521a11",
+          "size": 15799,
+          "stderr": "warning: unable to access '/mnt/development/projects/git-mirrors/hanlin-ai.git/info/grafts': Permission denied\n"
+        },
+        {
+          "path": "docs/agent-sdk/evidence/release-readiness-45256955142/otzaria/external-live-source.json",
+          "returncode": 0,
+          "sha256": "15080af79adc188d574253102101f9c1f1a9c9fb8e37adf928092e8e70d53ed2",
+          "size": 66528,
+          "stderr": "warning: unable to access '/mnt/development/projects/git-mirrors/hanlin-ai.git/info/grafts': Permission denied\n"
+        }
+      ],
+      "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+    },
+    {
+      "files": [
+        {
+          "path": "Scripts/CI/runtime27-hanlin-live.py",
+          "returncode": 0,
+          "sha256": "e3d6adb319bea4f3b9866e64eb24447cd394d615d1a044ac9065b3202b858beb",
+          "size": 41750,
+          "stderr": ""
+        },
+        {
+          "path": ".github/workflows/otzaria-hanlin-live-native.yml",
+          "returncode": 0,
+          "sha256": "cf2675f26984932c49014126314a45f9ce05b04c9f2286350f1ce00257685660",
+          "size": 10102,
+          "stderr": ""
+        },
+        {
+          "path": "docs/hq-integration/oracle-execution-20261123/hanlin-live12-run-45114449674/ROOT_DIAGNOSIS.md",
+          "returncode": 0,
+          "sha256": "4813d41340c71a324eb220d2fbf510ccb385a4df4b0aead2e37a70556f89ff9e",
+          "size": 2015,
+          "stderr": ""
+        },
+        {
+          "path": "docs/hq-integration/oracle-execution-20261123/hanlin-live12-run-45114449674/result.json",
+          "returncode": 0,
+          "sha256": "347b493f5a778feb38feb2d66e19fa168b3ca8cfa684a1d5dec83c1e3aae1790",
+          "size": 1025,
+          "stderr": ""
+        },
+        {
+          "path": "docs/hq-integration/completion-20261121/hanlin-live-ci/README.md",
+          "returncode": 0,
+          "sha256": "95911ae177edfa5223d6d46f3c05ee8ade1e07b91a71b7d9b6be3416e2a143d8",
+          "size": 4522,
+          "stderr": ""
+        }
+      ],
+      "revision": "c53817b0ea084567dc968d114ef38ee74e19bfde"
+    },
+    {
+      "files": [
+        {
+          "path": "docs/hq-integration/completion-20261122/hanlin-live10-shutdown/credential-lifecycle/EXECUTED_LIVE9_SUCCESSOR_1.py",
+          "returncode": 0,
+          "sha256": "16b32f4f78d86b11b4c88c9edde68c06d3e6c7713792c31fbd95e34a32614580",
+          "size": 9262,
+          "stderr": ""
+        },
+        {
+          "path": "docs/hq-integration/completion-20261122/hanlin-live8-lifecycle/EXECUTED_CONTROLLER.py",
+          "returncode": 0,
+          "sha256": "c19ccec30de01059276d16ecc621bf72f10462890ad794d550567f1d85579d41",
+          "size": 10863,
+          "stderr": ""
+        },
+        {
+          "path": "docs/hq-integration/completion-20261122/hanlin-live8-lifecycle/README.md",
+          "returncode": 0,
+          "sha256": "728e813bcf4a6cab6dcf2fa24a1f2a6cd7b49d46cf9405686c0c1c7704447082",
+          "size": 1581,
+          "stderr": ""
+        }
+      ],
+      "revision": "c53817b0ea084567dc968d114ef38ee74e19bfde"
+    }
+  ]
+}

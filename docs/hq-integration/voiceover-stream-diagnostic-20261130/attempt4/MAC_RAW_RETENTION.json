@@ -1,0 +1,25 @@
+{
+  "archive": {
+    "bytes": 63034769,
+    "path": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4-retention.tar.gz",
+    "sha256": "077789f56c1720f0a1acb99792c3bcdc3fd12ae55de1ddee993bad3bd727b6f7"
+  },
+  "cache_deleted": false,
+  "created_at": "2026-11-30T02:35:53.789874+00:00",
+  "file_index": {
+    "bytes": 416428,
+    "path": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4-FILE_INDEX.json",
+    "sha256": "671eec0bee8592189c91878081160eeacd4082ed8915cdf4f685431081205699"
+  },
+  "free_bytes_before": 16533172224,
+  "native_tests_rerun": 0,
+  "original_outcome_preserved": "DIAGNOSTIC_ABORTED_AFTER_TEST_START",
+  "original_test_observed": "PASSED_IN_STDOUT_SESSION_AND_ORIGINAL_UTTERANCE_ATTACHMENT",
+  "public_upload": false,
+  "regular_files": 1440,
+  "schema": "otzaria.private-raw-retention/1",
+  "source": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4",
+  "source_deleted": false,
+  "status": "PASS_EXACT_MAC_ARCHIVE_READBACK",
+  "uncompressed_bytes": 230985757
+}
