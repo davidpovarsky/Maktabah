@@ -1,0 +1,1049 @@
+{
+  "baseline": "fe110713d0822994eb594a6e75b08a0e5349a059",
+  "error": "RuntimeError: Focused routing controls failed",
+  "native_executions": 0,
+  "r1_pattern": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+  "runner_registrations": 0,
+  "schema": "otzaria.final-runner-routing.source-controls/1",
+  "selector_inventory": {
+    "dedicated_labels": [
+      "self-hosted",
+      "macOS",
+      "ARM64",
+      "otzaria-release-completion-20261130"
+    ],
+    "dynamic_variable_observation": {
+      "actions_dispatched": false,
+      "credentials_read": false,
+      "exit_code": 1,
+      "message": "Not Found",
+      "name": null,
+      "observed_utc": "2026-11-30T02:19:58.420892+00:00",
+      "scope": "ONE_PUBLIC_RUNNER_SELECTOR_VARIABLE_ONLY",
+      "status": "404",
+      "value": null
+    },
+    "fresh_registration_and_queue_readback_still_required": true,
+    "generic_xcode_label_collision_count": 31,
+    "original_shared_label_collision_count": 45,
+    "r1_matches": false,
+    "r1_requested_labels": [
+      "arm64",
+      "macos",
+      "otzaria-system-integration-20261130",
+      "self-hosted"
+    ],
+    "r1_source": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+    "registered_runner_observed": false,
+    "selector_count": 75,
+    "selectors": [
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "verify-production",
+        "path": ".github/workflows/cloudkit-schema.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "validate-and-import-development",
+        "path": ".github/workflows/cloudkit-schema.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-latest"
+          ],
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "analyze",
+        "path": ".github/workflows/codeql.yml",
+        "runs-on": "${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "deploy",
+        "path": ".github/workflows/deploy-docs.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "build-profile-ipa",
+        "path": ".github/workflows/ios-build-data-profile.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "otzaria-framework",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "zayit-framework",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "swiftpm",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "simulator-build",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "device-build",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "native-bootstrap-heavy",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "build-summary",
+        "path": ".github/workflows/ios-build.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "verify-owner-approval",
+        "path": ".github/workflows/ios-testflight.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "build-sign-and-upload",
+        "path": ".github/workflows/ios-testflight.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "bridge",
+        "path": ".github/workflows/live-activity-bridge.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "env-check",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "otzaria-framework",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "zayit-framework",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "swiftpm",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "simulator-build-and-test",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "device-build",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "boundary-guard-diagnostic",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "production-database-acceptance",
+        "path": ".github/workflows/maktabah-batch-b-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "build-verify-publish",
+        "path": ".github/workflows/mini-test10-data-profile.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "components",
+        "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "full_app",
+        "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "aggregate",
+        "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "cloud-import",
+        "path": ".github/workflows/otzaria-cloud-import-identity-apple.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "core-source-acceptance",
+        "path": ".github/workflows/otzaria-cold-search-core-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "darwin-ownership",
+        "path": ".github/workflows/otzaria-cold-search-ownership-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "focused-native",
+        "path": ".github/workflows/otzaria-completion-focused-native.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "original-three-cases",
+        "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ]
+        ],
+        "job": "runtime27",
+        "path": ".github/workflows/otzaria-final-native-push.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261126-acceptance"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ]
+        ],
+        "job": "runtime27",
+        "path": ".github/workflows/otzaria-final-release-push.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261126-acceptance"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ]
+        ],
+        "job": "runtime27-release-native",
+        "path": ".github/workflows/otzaria-final-release-push.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261126-acceptance"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261126-acceptance"
+          ]
+        ],
+        "job": "runtime27-release-production",
+        "path": ".github/workflows/otzaria-final-release-push.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261126-acceptance"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "live-native",
+        "path": ".github/workflows/otzaria-hanlin-live-native.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26-intel"
+          ]
+        ],
+        "job": "components",
+        "path": ".github/workflows/otzaria-latest-multipart-components.yml",
+        "runs-on": "macos-26-intel"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "library-query-exact-source",
+        "path": ".github/workflows/otzaria-library-query-apple.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "original-annotation-components",
+        "path": ".github/workflows/otzaria-local-annotation-cloud-apple.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "original-annotation-components",
+        "path": ".github/workflows/otzaria-local-annotation-editor-apple.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "native-creation-fence",
+        "path": ".github/workflows/otzaria-native-creation-fence-apple.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "evidence",
+        "path": ".github/workflows/otzaria-native98-commentary-evidence.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "original-editor-stageb",
+        "path": ".github/workflows/otzaria-original-editor-stageb-native.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "focused-native",
+        "path": ".github/workflows/otzaria-reader-groups-full-v32.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "evidence",
+        "path": ".github/workflows/otzaria-release96-capture-evidence.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "lexical-artifact",
+        "path": ".github/workflows/otzaria-search-artifacts.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "native-existing-v32",
+        "path": ".github/workflows/otzaria-search-artifacts.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "adapter-linux",
+        "path": ".github/workflows/otzaria-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "bootstrap-tests-macos",
+        "path": ".github/workflows/otzaria-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "otzaria-framework-macos",
+        "path": ".github/workflows/otzaria-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "zayit-framework-macos",
+        "path": ".github/workflows/otzaria-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "app-link-macos",
+        "path": ".github/workflows/otzaria-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "cache-summary",
+        "path": ".github/workflows/otzaria-search-gates.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "ui-sdk-check-only",
+        "path": ".github/workflows/otzaria-ui-sdk-intermediate.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "changes",
+        "path": ".github/workflows/pr-build.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-latest"
+          ]
+        ],
+        "job": "build",
+        "path": ".github/workflows/pr-build.yml",
+        "runs-on": "macos-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "build-gate",
+        "path": ".github/workflows/pr-build.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "review",
+        "path": ".github/workflows/pr-review.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "build",
+        "path": ".github/workflows/release.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "deploy",
+        "path": ".github/workflows/release.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ],
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "books-updates-check-only",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "runtime27",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "runtime27-release-native",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ]
+        ],
+        "job": "runtime27-release-production",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "xcode-27"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ],
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "hq-stage2-focused",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ],
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "ui-sdk-check-only",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}"
+      },
+      {
+        "alternatives": [
+          [
+            "xcode-27"
+          ],
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "validate-sefaria-embedded",
+        "path": ".github/workflows/sefaria-embedded-validation.yml",
+        "runs-on": "${{ inputs.validation_runner || 'xcode-27' }}"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "verify-boundary",
+        "path": ".github/workflows/upstream-boundary-guard.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "validate-merged-code",
+        "path": ".github/workflows/upstream-resolved-fast-validation-2026-09-04.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "macos-26"
+          ]
+        ],
+        "job": "full-validation",
+        "path": ".github/workflows/upstream-resolved-validation-2026-09-04.yml",
+        "runs-on": "macos-26"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "build-demo-data",
+        "path": ".github/workflows/zayit-demo-data.yml",
+        "runs-on": "ubuntu-latest"
+      },
+      {
+        "alternatives": [
+          [
+            "ubuntu-latest"
+          ]
+        ],
+        "job": "build-and-publish",
+        "path": ".github/workflows/zayit-production-data.yml",
+        "runs-on": "${{ vars.ZAYIT_PRODUCTION_RUNNER || 'ubuntu-latest' }}"
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "rust",
+        "path": ".github/workflows/zayit-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      },
+      {
+        "alternatives": [
+          [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "otzaria-final-20261124",
+            "xcode-27"
+          ]
+        ],
+        "job": "xcframework",
+        "path": ".github/workflows/zayit-search-gates.yml",
+        "runs-on": [
+          "self-hosted",
+          "macOS",
+          "ARM64",
+          "otzaria-final-20261124",
+          "xcode-27"
+        ]
+      }
+    ],
+    "source": "fe110713d0822994eb594a6e75b08a0e5349a059",
+    "unrelated_matches": []
+  },
+  "source_files": {
+    ".github/workflows/ios-testflight.yml": {
+      "bytes": 63848,
+      "sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc"
+    },
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "bytes": 52779,
+      "sha256": "d36ddc890b7d1b4d9516ca3b1d59e264439630f9cd93ef044393a1febbee139a"
+    },
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "bytes": 17238,
+      "sha256": "3022dbad595c41ea28f6dc8d7f5aa25992e7ff98bb2f528a751b67d79138c24f"
+    },
+    "Scripts/CI/retain-testflight-private-evidence.py": {
+      "bytes": 20570,
+      "sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1"
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "bytes": 14822,
+      "sha256": "21a3aa52e531bb3170b857ea76c9861f201abec98b9de2b42b41dd84d453a68e"
+    },
+    "Scripts/CI/test-retain-testflight-private-evidence.py": {
+      "bytes": 16677,
+      "sha256": "7c3149b71c0d8557698049d2b686c2176ad51a8f0f5e3c9f2d5cbbc5194d8113"
+    }
+  },
+  "status": "FAILED",
+  "tests": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "Scripts/CI/test-retain-runtime27-release-evidence.py",
+        "R27Boundaries.test_all_three_exact_release_jobs_have_distinct_correct_identity",
+        "R27Boundaries.test_isolated_owner_route_preserves_exact_job_source_attempt_and_worker",
+        "-v"
+      ],
+      "exit_code": 0,
+      "filesystem_and_git": "ACTUAL_TEMPORARY_FIXTURE",
+      "log": "retention-1.log",
+      "service_metadata": "EXPLICIT_SYNTHETIC_DOUBLE",
+      "sha256": "bce7aff5821cc39bb98e7f8795776869d2bf7c63f68cd04420f631ef542e23a3"
+    }
+  ],
+  "workflow_dispatches": 0,
+  "workflow_semantics": [
+    {
+      "after_sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc",
+      "all_other_yaml_values_identical": true,
+      "before_sha256": "0265a581caa36e78ad71552696742c2aa014cb69f992b9f3a4fb3266306c539f",
+      "default_route_identical": true,
+      "jobs": [
+        "build-sign-and-upload"
+      ],
+      "path": ".github/workflows/ios-testflight.yml"
+    },
+    {
+      "after_sha256": "d36ddc890b7d1b4d9516ca3b1d59e264439630f9cd93ef044393a1febbee139a",
+      "all_other_yaml_values_identical": true,
+      "before_sha256": "16435488d7262e1abea9673571a76834b75fd7c25806fa3169839550984fc2a7",
+      "default_route_identical": true,
+      "jobs": [
+        "runtime27",
+        "runtime27-release-native",
+        "runtime27-release-production"
+      ],
+      "path": ".github/workflows/sefaria-embedded-validation.yml"
+    }
+  ]
+}
