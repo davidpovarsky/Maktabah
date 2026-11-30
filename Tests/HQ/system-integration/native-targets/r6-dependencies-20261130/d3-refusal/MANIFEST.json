@@ -1,0 +1,145 @@
+{
+  "MacEvidenceDirectoryCreated": false,
+  "archive": {
+    "bytes": 97280,
+    "name": "d3-copy-review-and-refusal.tar.gz",
+    "records": 20,
+    "sha256": "f300708bd2f979f80d1c1124e50def6029168f861e3ccd78daf4da19ca42a16b"
+  },
+  "copyExecuted": false,
+  "files": {
+    "attempt1/ACTUAL_MAC_RESULT.json": {
+      "archiveMode": 420,
+      "bytes": 1053,
+      "sha256": "b9274633275705219e9b15f1a898a65489cc90f32cbac54ffc0a08240f6d39b0",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-attempt1\\ACTUAL_MAC_RESULT.json"
+    },
+    "attempt1/RESULT.json": {
+      "archiveMode": 420,
+      "bytes": 1065,
+      "sha256": "c183f02ea246c89b4989079b2440e67fc25bccc12bb1e3d564856b91178db456",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-attempt1\\RESULT.json"
+    },
+    "attempt1/STARTED.json": {
+      "archiveMode": 420,
+      "bytes": 598,
+      "sha256": "b808bb6bbc60fe9b1a3cd4e27a196180d174e26bcb3fe196cd34a64a20bf061d",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-attempt1\\STARTED.json"
+    },
+    "attempt1/TRANSPORT_PAYLOAD.zlib": {
+      "archiveMode": 420,
+      "bytes": 23089,
+      "sha256": "a74ee26e4cf402a644531a7c781b9d733f8119aaca65fb0585d77d12d9e5d36c",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-attempt1\\TRANSPORT_PAYLOAD.zlib"
+    },
+    "attempt1/ssh.stderr.log": {
+      "archiveMode": 420,
+      "bytes": 435,
+      "sha256": "2177a4809b75f6cddd2dd6220c1b301acd37ec17f5df96ebf38ebd2d1a72f797",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-attempt1\\ssh.stderr.log"
+    },
+    "attempt1/ssh.stdout.log": {
+      "archiveMode": 420,
+      "bytes": 1205,
+      "sha256": "233bf4b2d638137d1ecb3c37651ce615a8d7ddeb0ea980054c92f71c23ed404c",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-attempt1\\ssh.stdout.log"
+    },
+    "review/FREEZE.json": {
+      "archiveMode": 420,
+      "bytes": 1565,
+      "sha256": "43128a4092b6e5afb7b1b2b53ec075091cdf7eef22c59ae7695b780cd976de0b",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\FREEZE.json"
+    },
+    "review/PLAN.json": {
+      "archiveMode": 420,
+      "bytes": 9529,
+      "sha256": "e05526a833d75333aeab2461c684d6643d9b0e04f51272e843c8f62e58687d3e",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\PLAN.json"
+    },
+    "review/PLAN.md": {
+      "archiveMode": 420,
+      "bytes": 2797,
+      "sha256": "4cc88c03eed6ab8545f4154d31af3c981d50081e9fe11e63f5bcfa3bf7a711d9",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\PLAN.md"
+    },
+    "review/RENAME_METADATA_REVIEW.patch": {
+      "archiveMode": 420,
+      "bytes": 3045,
+      "sha256": "9c3edc6bf18620d89d07ac01f6d8cc1c99ae1096ce0a0ab410adac0c48d82a0c",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\RENAME_METADATA_REVIEW.patch"
+    },
+    "review/REUSED_FUNCTIONS.json": {
+      "archiveMode": 420,
+      "bytes": 6655,
+      "sha256": "dfaaf43b2f0ef7e79cac4ff87db809efc0bf31a61ec0ec5634ec1630bc59de38",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\REUSED_FUNCTIONS.json"
+    },
+    "review/SOURCE_CONTROLS.json": {
+      "archiveMode": 420,
+      "bytes": 1121,
+      "sha256": "bc7c66cc642ae91e9651940e845fd58f56957ad910fd360d5dcbd864ed4b56ed",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\SOURCE_CONTROLS.json"
+    },
+    "review/TRANSPORT_DELTA.patch": {
+      "archiveMode": 420,
+      "bytes": 5908,
+      "sha256": "fd1c79af27cdb5ea6ee0076ef385cb859d300fc749313230196d54265f9cd499",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\TRANSPORT_DELTA.patch"
+    },
+    "review/TRANSPORT_PAYLOAD.zlib": {
+      "archiveMode": 420,
+      "bytes": 23089,
+      "sha256": "a74ee26e4cf402a644531a7c781b9d733f8119aaca65fb0585d77d12d9e5d36c",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\TRANSPORT_PAYLOAD.zlib"
+    },
+    "review/TRANSPORT_REVIEW.json": {
+      "archiveMode": 420,
+      "bytes": 1251,
+      "sha256": "460a5ae4691657f9e01b82d30938dcf52cbc17f472440112a47400353dcb44a3",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\TRANSPORT_REVIEW.json"
+    },
+    "review/controls.stderr.log": {
+      "archiveMode": 420,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\controls.stderr.log"
+    },
+    "review/controls.stdout.log": {
+      "archiveMode": 420,
+      "bytes": 1099,
+      "sha256": "52e2fce4963204e208bbd01c95e73f3cd6c872234b582e583f061a93255b95de",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\controls.stdout.log"
+    },
+    "review/d3_original_framework_copy.py": {
+      "archiveMode": 420,
+      "bytes": 22185,
+      "sha256": "93a9566e9b8151e7054cbfadc356fa393b3d67b8246f5c8e5c09c08c6dd1abb4",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\d3_original_framework_copy.py"
+    },
+    "review/launch_d3_copy_windows.ps1": {
+      "archiveMode": 420,
+      "bytes": 35449,
+      "sha256": "e04f20fce41d0f4c1c5cf8fa92969f803b2d33e3b6408f8c2cbfc111e91ee7a7",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\launch_d3_copy_windows.ps1"
+    },
+    "review/source_controls.py": {
+      "archiveMode": 420,
+      "bytes": 6532,
+      "sha256": "386e24b1fdcb9999dbe29bc326ac3b49063900b16af795719d59dbee382d61ca",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d3-copy-review\\source_controls.py"
+    }
+  },
+  "freeBytesObserved": 2127843328,
+  "job": "job_0d8a64684ace",
+  "macResultSHA256": "b9274633275705219e9b15f1a898a65489cc90f32cbac54ffc0a08240f6d39b0",
+  "nativeAcceptance": false,
+  "priorUnknownAssembly": "MCP Internal error without job ID; subsequent exact read/list found no owned output. This is one new local packet assembly.",
+  "requiredBytes": 2415919104,
+  "schema": "otzaria.r6-d3-refused-copy-custody/1",
+  "scope": "Exact frozen D3 source and existing actual refusal only; no repeated execution or new native claim.",
+  "sourceMutation": false,
+  "sourceSHA": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "status": "ACTUAL_PREALLOCATION_REFUSAL_RETAINED",
+  "windowsResultSHA256": "c183f02ea246c89b4989079b2440e67fc25bccc12bb1e3d564856b91178db456",
+  "workerStarted": false
+}
