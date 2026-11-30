@@ -62,13 +62,15 @@ Never resolve a title or use whatever source/window happens to be active.
 
 `MaktabahSpotlightPreviewController` is the cold extension principal. It implements
 the SDK’s actual `QLPreviewingController.preparePreviewOfSearchableItem` callback,
-loads the exact derived item and asks the same background source service for at
-most 12 segments of its first bounded reading unit. The source service enforces a
+loads the exact derived item and asks `textPreview(at:maximumSegments:)` on the same
+background source service for at most 12 segments of its first bounded reading unit.
+Its explicit `isTruncated` flag is displayed even when the service already capped
+the returned section. The source service enforces a
 64 KiB text payload cap and cancellation. Offline/unavailable content keeps the
 original catalog metadata visible with its localized source error. Category
 previews show at most 24 children while retaining the actual child count.
 
-`LibraryCompactTextView(section:highlightTerms:maximumSegments:mode:selectionActions:)`
+`LibraryCompactTextView(section:highlightTerms:maximumSegments:isTruncated:mode:selectionActions:)`
 is shared with Share/Action UI. It composes `LibraryStudyTextBlock` and the original
 presentation policy, keeps original typography/direction/text selection, and
 creates no reader state. Quick Look supplies no application actions and presents

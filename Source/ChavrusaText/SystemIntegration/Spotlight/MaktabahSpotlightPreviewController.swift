@@ -30,22 +30,25 @@ final class MaktabahSpotlightPreviewController: UIViewController, QLPreviewingCo
                 guard let item = try await store.item(identifier: identifier) else { throw SpotlightLibraryError.missingItem }
                 try Task.checkCancellation()
                 var section: LibraryTextSection?
+                var isTruncated = false
                 var message: String?
                 if let locator = item.locator {
                     do {
-                        let loaded = try await MaktabahBackgroundLibraryService.shared.text(at: locator, maximumSegments: 12)
+                        let preview = try await MaktabahBackgroundLibraryService.shared.textPreview(at: locator, maximumSegments: 12)
+                        let loaded = preview.section
                         guard loaded.locator.backend == locator.backend, loaded.locator.workKey == locator.workKey,
                               loaded.segments.allSatisfy({ $0.locator.backend == locator.backend && $0.locator.workKey == locator.workKey }) else {
                             throw SpotlightLibraryError.inconsistentSource
                         }
                         section = loaded
+                        isTruncated = preview.isTruncated
                     } catch is CancellationError { throw CancellationError() }
                     catch { message = error.localizedDescription }
                 }
                 try Task.checkCancellation()
                 let terms = queryString.map { String($0.prefix(256)) }.map { [$0] } ?? []
                 self.install(SpotlightPreviewView(item: item, section: section,
-                    highlightTerms: terms, unavailableMessage: message))
+                    highlightTerms: terms, isTruncated: isTruncated, unavailableMessage: message))
                 handler(nil)
             } catch { handler(error) }
         }

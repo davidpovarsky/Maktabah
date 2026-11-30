@@ -6,12 +6,13 @@ struct SpotlightPreviewView: View {
     let item: SpotlightLibraryItem
     let section: LibraryTextSection?
     let highlightTerms: [String]
+    var isTruncated: Bool = false
     let unavailableMessage: String?
 
     var body: some View {
         Group {
             if let section {
-                LibraryCompactTextView(section: section, highlightTerms: highlightTerms)
+                LibraryCompactTextView(section: section, highlightTerms: highlightTerms, isTruncated: isTruncated)
             } else {
                 List {
                     Section {

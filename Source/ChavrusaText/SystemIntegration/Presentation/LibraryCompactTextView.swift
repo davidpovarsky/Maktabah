@@ -10,6 +10,7 @@ struct LibraryCompactTextView: View {
     let section: LibraryTextSection
     var highlightTerms: [String] = []
     var maximumSegments: Int = 12
+    var isTruncated: Bool = false
     var mode: LibraryReaderTextMode? = nil
     var selectionActions: ((TextLocator, NSRange, String, UITextView) -> [UIMenuElement])? = nil
 
@@ -35,7 +36,7 @@ struct LibraryCompactTextView: View {
                         accessibilityIdentifier: "compact-library-text-\(segment.id)",
                         selectionActions: selectionActions)
                 }
-                if segments.count < section.segments.count {
+                if isTruncated || segments.count < section.segments.count {
                     Text(String(localized: "Preview — open the book to continue reading."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
