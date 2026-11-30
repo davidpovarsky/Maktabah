@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 
 ROOTS = ["Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests"]
@@ -110,6 +111,11 @@ def requires_reviewed_vendor(root, source):
             or source_is_ancestor(root, VENDOR_REVIEW_SOURCE, text(root, "rev-parse", "HEAD")))
 
 
+def system_vendor_module():
+    """Load the separate current intake; historical predicate bodies stay intact."""
+    return runpy.run_path(str(Path(__file__).with_name("reviewed_system_vendor.py")))
+
+
 def vendor_entries(root, revision, path="Vendor"):
     result = {}
     for row in git(root, "ls-tree", "-r", "-z", revision, "--", path).split(b"\0"):
@@ -200,6 +206,9 @@ def verify_vendor_scope(root, source, scope):
 
 def verify_reviewed_vendor(root, source, reference):
     root = Path(root).resolve(strict=True)
+    system = system_vendor_module()
+    if system["requires_system_vendor"](root, source, globals()) or reference == system["REFERENCE"]:
+        return system["verify_system_vendor"](root, source, reference, globals())
     if requires_hanlin_vendor(root, source) or reference == {"manifest": HANLIN_REVIEW_PATH, "sha256": HANLIN_REVIEW_SHA256}:
         return verify_hanlin_vendor(root, source, reference)
     if requires_semantic_vendor(root, source) or reference == {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256}:
@@ -267,6 +276,9 @@ def verify_reviewed_vendor(root, source, reference):
 
 
 def verify_reviewed_build_inputs(before, after, review):
+    system = system_vendor_module()
+    if review.get("manifest") == system["REVIEW_PATH"]:
+        return system["verify_system_build_inputs"](before, after, review, globals())
     if review.get("manifest") == HANLIN_REVIEW_PATH:
         return verify_hanlin_build_inputs(before, after, review)
     if review.get("manifest") == SEMANTIC_REVIEW_PATH:
@@ -315,6 +327,11 @@ def reviewed_vendor_source_plan(root, config):
                                       sha(committed_bytes(root, ADDITIONS)), review)
     review["input_transition"] = transition
     js_paths, native_paths = reviewed_vendor_consumer_paths(review)
+    system = system_vendor_module()
+    additional = (system["additional_consumer_paths"](review, globals())
+                  if review["manifest"] == system["REVIEW_PATH"] else {})
+    consumed_paths = [*js_paths, *native_paths,
+                      *(path for paths in additional.values() for path in paths)]
     review["embedded_bundle_build"] = {
         "mode": "REBUILD_EXACT_REVIEWED_JS", "overlay_paths": js_paths,
         "native_source_paths": native_paths,
@@ -323,7 +340,8 @@ def reviewed_vendor_source_plan(root, config):
         "historical_bundle_role": "VERIFIED_BASELINE_ONLY_REBUILD_REQUIRED",
         "native_bridge_build_required": True,
         "source_sha256": {path: review["physical_source_sha256"][path]
-                          for path in [*js_paths, *native_paths]}}
+                          for path in consumed_paths}}
+    review["embedded_bundle_build"].update(additional)
     return review
 
 
@@ -682,6 +700,9 @@ def _verify_semantic_build_inputs(before, after, review):
 
 
 def reviewed_vendor_consumer_paths(review):
+    system = system_vendor_module()
+    if review.get("manifest") == system["REVIEW_PATH"]:
+        return system["consumer_paths"](review, globals())
     if review["manifest"] == HANLIN_REVIEW_PATH and review["manifest_sha256"] == HANLIN_REVIEW_SHA256:
         return SEMANTIC_JS_PATHS, SEMANTIC_NATIVE_PATHS
     if review["manifest"] == SEMANTIC_REVIEW_PATH and review["manifest_sha256"] == SEMANTIC_REVIEW_SHA256:
