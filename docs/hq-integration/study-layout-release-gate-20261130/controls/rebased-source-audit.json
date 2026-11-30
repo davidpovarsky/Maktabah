@@ -1,0 +1,68 @@
+{
+  "base": "86d319e6b42939f0ef00b6462bbd81b1a6703ca0",
+  "git_diff_check": "PASS",
+  "new_code_sha256": {
+    "Scripts/CI/study-layout-native.py": "ddc2d681970ba66b5fac7fdcedc45fddb3ad9613cf4d27966d4da9f911f99ede",
+    "Scripts/CI/study_layout_gate.py": "179b127aeaa18ef72df71397c48bf5baa8970a20d9f865c0f71b7910fa45cf03",
+    "Scripts/CI/verify-study-layout-release-gate.py": "7c5b992625d53728fd1529f581be3514e85994d006d442ed7152710f2fbfaba3",
+    "Tests/HQ/study-layout/StudyReleaseGateChecks.py": "55f414d1ce58de81c6909c87207ffca9808f7f7ae0871030346e24403ec5aacb"
+  },
+  "observer": {
+    "canonical_bytes": 15771,
+    "canonical_sha256": "2b9f53d3884490244794bd6ab8182c310ee0c7485f7b999af4d73c0d5f4e2402",
+    "expected_rpc_labels": [
+      "01-resource-before",
+      "02-source",
+      "03-target",
+      "04-links",
+      "05-ramban-text",
+      "06-ramban-versions",
+      "07-first-verse-links",
+      "08-catalog",
+      "09-source-toc",
+      "10-second-target",
+      "11-resource-after"
+    ],
+    "git_clean_identity": true
+  },
+  "original_release114_manifest_and_all_original_gate_predicates_edited_by_this_lane": false,
+  "retained_controls": {
+    "count": 39,
+    "executed_at_base": "914ac2e359a9430999638235dc99e74f4fd951ff",
+    "native_cases_executed": 0,
+    "receipt": "portable-controls-03.json",
+    "same_exact_four_control_source_files": true,
+    "unchanged_original_verifier_dependencies": [
+      "tools/verify_xcresult_zero_skips.py",
+      "Scripts/CI/runtime27_release_handoff.py",
+      "Scripts/CI/runtime27_release_private_handoff.py",
+      "Scripts/CI/retain-current-miniapps-evidence.py"
+    ]
+  },
+  "scope": "REBASED_SOURCE_ONLY_AUDIT_NOT_NATIVE_ACCEPTANCE",
+  "source_trees": {
+    "Maktabah-iOSNativeTests": "12c2b5105c6be1a521a1d1a84b92f53af927a306",
+    "Maktabah-iOSUITests": "824e8528a236dcf4d5487c8c44932f1ba95ddc4f",
+    "Maktabah.xcodeproj": "4c529b2ef7f637c4cf53fdf56ac2d060629b2c53",
+    "Source": "fb2029be363196850e524c50c686245ce74eac01",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "workflow_insertion_proof": [
+    {
+      "current_checkout_sha256": "621280919e3fd1a234070c02ca5a84de27ba38cefef06bbe9ad20e94062d5aae",
+      "deleted_or_changed_original_lines": 0,
+      "inserted_lines": 82,
+      "normalization": "SOURCE_ONLY_LF_CRLF",
+      "original_canonical_sha256": "5860e4147baee0830e4023bba619c74fe75eb716e4e0f5ea292e2f364c9f2a8f",
+      "path": ".github/workflows/sefaria-embedded-validation.yml"
+    },
+    {
+      "current_checkout_sha256": "9a4eed33a1ee01b080e7644af10866b4897aa687cd0d6c3ef3a2e484c73d6770",
+      "deleted_or_changed_original_lines": 0,
+      "inserted_lines": 11,
+      "normalization": "SOURCE_ONLY_LF_CRLF",
+      "original_canonical_sha256": "9d31a29cbacbbaf4494941bdd4519f29b344a41abcd603a6d4c150e9c06bb7e9",
+      "path": ".github/workflows/ios-testflight.yml"
+    }
+  ]
+}

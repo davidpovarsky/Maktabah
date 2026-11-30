@@ -1,0 +1,42 @@
+{"controls_executed": 35, "errors": 0, "failures": 0, "native_cases_executed": 0, "release_or_testflight_acceptance": false, "scope": "TEST_ONLY_SYNTHETIC_CONTROL_DATA_NOT_NATIVE_EVIDENCE", "status": "PASS"}
+
+test_changed_original_ui_testrun_rejected (__main__.GateControls.test_changed_original_ui_testrun_rejected) ... ok
+test_complete_synthetic_contract_accepts_only_separate16plus1_scope (__main__.GateControls.test_complete_synthetic_contract_accepts_only_separate16plus1_scope) ... ok
+test_copied_source_observation_cannot_replace_fresh_native (__main__.GateControls.test_copied_source_observation_cannot_replace_fresh_native) ... ok
+test_cross_case_attachment_reuse_rejected (__main__.GateControls.test_cross_case_attachment_reuse_rejected) ... ok
+test_equal_substituted_product_arrays_rejected (__main__.GateControls.test_equal_substituted_product_arrays_rejected) ... ok
+test_failed_native_observer_rejected (__main__.GateControls.test_failed_native_observer_rejected) ... ok
+test_failed_workflow_metadata_rejected (__main__.GateControls.test_failed_workflow_metadata_rejected) ... ok
+test_foreign_backend_rpc_envelope_rejected (__main__.GateControls.test_foreign_backend_rpc_envelope_rejected) ... ok
+test_foreign_raw_artifact_rejected (__main__.GateControls.test_foreign_raw_artifact_rejected) ... ok
+test_foreign_successful_build_job_rejected (__main__.GateControls.test_foreign_successful_build_job_rejected) ... ok
+test_missing_authenticated_import_rejected (__main__.GateControls.test_missing_authenticated_import_rejected) ... ok
+test_missing_native_observer_rejected (__main__.GateControls.test_missing_native_observer_rejected) ... ok
+test_missing_oracle_attachment_for_one_case_rejected (__main__.GateControls.test_missing_oracle_attachment_for_one_case_rejected) ... ok
+test_missing_source_provider_rejected (__main__.GateControls.test_missing_source_provider_rejected) ... ok
+test_phone_on_ipad_rejected (__main__.GateControls.test_phone_on_ipad_rejected) ... ok
+test_private_index_replacement_rejected (__main__.GateControls.test_private_index_replacement_rejected) ... ok
+test_private_missing_part_rejected (__main__.GateControls.test_private_missing_part_rejected) ... ok
+test_private_original_handoff_accepts_complete_authenticated_closure (__main__.GateControls.test_private_original_handoff_accepts_complete_authenticated_closure) ... ok
+test_private_part_uploaded_after_producer_rejected (__main__.GateControls.test_private_part_uploaded_after_producer_rejected) ... ok
+test_private_receipt_asset_replacement_rejected (__main__.GateControls.test_private_receipt_asset_replacement_rejected) ... ok
+test_private_source_release_substitution_rejected (__main__.GateControls.test_private_source_release_substitution_rejected) ... ok
+test_raw_duplicate_observer_execution_rejected (__main__.GateControls.test_raw_duplicate_observer_execution_rejected) ... ok
+test_raw_duplicate_ui_execution_rejected (__main__.GateControls.test_raw_duplicate_ui_execution_rejected) ... ok
+test_skipped_case_rejected (__main__.GateControls.test_skipped_case_rejected) ... ok
+test_source_archive_bytes_changed_rejected (__main__.GateControls.test_source_archive_bytes_changed_rejected) ... ok
+test_source_archive_files_substitution_rejected (__main__.GateControls.test_source_archive_files_substitution_rejected) ... ok
+test_source_asset_replacement_rejected (__main__.GateControls.test_source_asset_replacement_rejected) ... ok
+test_source_release_publication_rejected (__main__.GateControls.test_source_release_publication_rejected) ... ok
+test_source_tree_drift_rejected (__main__.GateControls.test_source_tree_drift_rejected) ... ok
+test_stale_actual_workflow_metadata_rejected (__main__.GateControls.test_stale_actual_workflow_metadata_rejected) ... ok
+test_unverified_original_source_asset_rejected (__main__.GateControls.test_unverified_original_source_asset_rejected) ... ok
+test_wrong_case_attachment_bytes_rejected (__main__.GateControls.test_wrong_case_attachment_bytes_rejected) ... ok
+test_wrong_ipad_size_rejected (__main__.GateControls.test_wrong_ipad_size_rejected) ... ok
+test_zip_duplicate_casefold_names_rejected (__main__.GateControls.test_zip_duplicate_casefold_names_rejected) ... ok
+test_zip_traversal_rejected_before_extraction (__main__.GateControls.test_zip_traversal_rejected_before_extraction) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 39.390s
+
+OK

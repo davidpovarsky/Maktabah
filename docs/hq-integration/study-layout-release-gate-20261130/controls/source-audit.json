@@ -1,0 +1,54 @@
+{
+  "base": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "central_observer_request_labels": [
+    "01-resource-before",
+    "02-source",
+    "03-target",
+    "04-links",
+    "05-ramban-text",
+    "06-ramban-versions",
+    "07-first-verse-links",
+    "08-catalog",
+    "09-source-toc",
+    "10-second-target",
+    "11-resource-after"
+  ],
+  "earlier_audit_attempt": {
+    "reason": "Raw Windows CRLF was compared to LF Git blob; no product or evidence was normalized",
+    "resolution": "Canonical source and Git-filtered original checkout both independently prove insertion-only changes",
+    "status": "FAILED_SOURCE_COMPARISON_ASSUMPTION"
+  },
+  "git_diff_check": "PASS",
+  "native_cases_executed": 0,
+  "new_python_syntax": "PASS",
+  "new_study_selectors_match_committed_ui": 16,
+  "observer_extension_separate_root_dependency_sha256": "2b9f53d3884490244794bd6ab8182c310ee0c7485f7b999af4d73c0d5f4e2402",
+  "original_release_oracle_cases": 2,
+  "original_release_ui_cases": 114,
+  "original_scripts_manifest_source_ui_native_unchanged_in_this_worktree": true,
+  "original_tracked_changes_only": [
+    ".github/workflows/ios-testflight.yml",
+    ".github/workflows/sefaria-embedded-validation.yml"
+  ],
+  "scope": "SOURCE_ONLY_ADDITIVE_GATE_AUDIT_NOT_NATIVE_ACCEPTANCE",
+  "workflow_insertion_proof": [
+    {
+      "committed_source_sha256": "5860e4147baee0830e4023bba619c74fe75eb716e4e0f5ea292e2f364c9f2a8f",
+      "current_checkout_sha256": "621280919e3fd1a234070c02ca5a84de27ba38cefef06bbe9ad20e94062d5aae",
+      "deleted_or_changed_original_lines": 0,
+      "filtered_original_checkout_sha256": "7e827552af52252bffe1964b21b26dc7453d5352a303b5be4643ffad9d6dc885",
+      "inserted_lines": 82,
+      "normalization": "SOURCE_ONLY_LF_CRLF",
+      "path": ".github/workflows/sefaria-embedded-validation.yml"
+    },
+    {
+      "committed_source_sha256": "9d31a29cbacbbaf4494941bdd4519f29b344a41abcd603a6d4c150e9c06bb7e9",
+      "current_checkout_sha256": "9a4eed33a1ee01b080e7644af10866b4897aa687cd0d6c3ef3a2e484c73d6770",
+      "deleted_or_changed_original_lines": 0,
+      "filtered_original_checkout_sha256": "53443769d29598fef060973e4e663e8b01664f76b032a17f092b072235093ccc",
+      "inserted_lines": 11,
+      "normalization": "SOURCE_ONLY_LF_CRLF",
+      "path": ".github/workflows/ios-testflight.yml"
+    }
+  ]
+}

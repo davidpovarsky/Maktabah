@@ -118,6 +118,17 @@ jobs:
             --run "$ACCEPTANCE_RUN" --expected-sha "$(git rev-parse HEAD)" \
             --out "$BUILD_DIR/logs/runtime27-release-gate.json"
 
+      - name: Require same-run Study16 and original embedded observer before signing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACCEPTANCE_RUN: ${{ inputs.ui_acceptance_run }}
+        run: |
+          set -euo pipefail
+          python3 Scripts/CI/verify-study-layout-release-gate.py \
+            --run "$ACCEPTANCE_RUN" --expected-sha "$(git rev-parse HEAD)" \
+            --original-gate "$BUILD_DIR/logs/runtime27-release-gate.json" \
+            --out "$BUILD_DIR/logs/study-layout-release-gate.json"
+
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
