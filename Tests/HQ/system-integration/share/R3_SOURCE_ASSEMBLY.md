@@ -74,7 +74,17 @@ the shared native closure correction.
 The subsequent shared correction `4c3aea0f6` moves the existing
 CleanedTextResult declaration verbatim into its own Foundation model,
 includes the unchanged original study-layout preference model, and corrects
-the actual imported React factory argument label. The regenerated stage now
+the actual imported React factory argument label. The project at that correction
 has 141 Intents sources and 156 Action sources. The earlier plutil receipt
 correctly remains bound to the earlier 139/154 source project; it is not
 relabeled as a native build of this updated target.
+
+## Original read owner follow-up
+
+Shared correction 38ea83e3f includes the original
+ReaderDestinationResolver and moves the unchanged original
+OtzariaDatabaseStorage value into its own Foundation source. The installer
+body and storage behavior are preserved. This source stage now has
+143 Intents sources and 158 Action sources, with 140 shared engine entries.
+Its original focused input files are unchanged; the historical input and
+project receipts above retain their original exact source bindings.

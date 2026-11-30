@@ -29,8 +29,8 @@
     "ZIPFoundation",
     "libzstd"
   ],
-  "actionSourceCount": 156,
-  "engineSourceCount": 138,
+  "actionSourceCount": 158,
+  "engineSourceCount": 140,
   "intentsDeclarationsOwnedOnlyByIntentTarget": [
     "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
     "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift"
@@ -57,6 +57,7 @@
   "testFlightClaim": false,
   "lexicalImportsIncludingConditionalBranches": {
     "Foundation": [
+      "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
       "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
       "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
       "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
@@ -116,6 +117,7 @@
       "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
       "Source/Otzaria/App/OtzariaAppContainer.swift",
       "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
       "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
       "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
       "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
@@ -430,13 +432,17 @@
   },
   "originalRendererHashEncoding": "Exact Git blob bytes, before platform checkout line-ending conversion",
   "initialR3FrozenSource": "4457de8ec012d165d3e855f88fa30901d7df958a",
-  "sharedNativeClosureCorrection": "4c3aea0f6b6904ce4502976051964a8ee988819d",
   "focusedInputControls": {
     "sourceSHA": "4457de8ec012d165d3e855f88fa30901d7df958a",
     "path": "Tests/HQ/system-integration/share/input-controls-4457de8ec-sdk",
     "status": "PASS",
     "durationSeconds": 5.24,
     "componentGitBlobHashesStillMatch": true,
-    "projectMembershipReceiptScope": "Historical exact4457 project:139 Intents/154 Action; followup adds two original model files per host. Full Action native compilation remains pending."
-  }
+    "projectMembershipReceiptScope": "Historical exact4457 project:139 Intents/154 Action; subsequent shared followups add four original source owners per host. Full Action native compilation remains pending."
+  },
+  "sharedNativeClosureCorrections": [
+    "4c3aea0f6b6904ce4502976051964a8ee988819d",
+    "38ea83e3fbc60bc232abd88807f6d35ff959add8"
+  ],
+  "intentsSourceCount": 143
 }
