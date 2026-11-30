@@ -1,0 +1,81 @@
+{
+  "additional_live_execution_preconditions": [
+    "Actual private source-bound app/XCTestRun success with full original SDK routes",
+    "Genuine provider credential delivered to existing stdin route without arguments or child environment",
+    "Separate retention of only admitted build/hanlin-live-evidence; private raw input directory excluded",
+    "Original R27 Release producer/within-run handoff remains separately required"
+  ],
+  "parent": "ac382acb91eb874ae29f8e6c36cf4b4b649365e4",
+  "schema": "otzaria.miniapps-live.build-route-preparation/1",
+  "source_inputs": {
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 70942,
+      "sha256": "7b9bdd32b37ec78bf269f43d919bef58702a0af3c73d3618f948203e5ab206b4"
+    },
+    "Scripts/CI/original_editor_hosted_routes.py": {
+      "bytes": 6127,
+      "sha256": "67281976e82b7c3a17e3fbba595b3488ae7b8a7917bf7ee648752a32125e05b4"
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "bytes": 83205,
+      "sha256": "f474de60511b8dd6447965af03c8b9182868dcb1a8c0f6bb4f7ce5170009d358"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 12939,
+      "sha256": "319980298bbbd8493a328450d9068a87e7ec86bd5b08fc46bcaf8144b3a9147b"
+    },
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 45206,
+      "sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0"
+    },
+    "Scripts/CI/runtime27-release-stages.py": {
+      "bytes": 23170,
+      "sha256": "869d49ca1fe53d30ce95251a99b966490996a07ba3de0c91ee7c176e85bb1c67"
+    },
+    "Scripts/CI/runtime27.py": {
+      "bytes": 26369,
+      "sha256": "f3797e55dc2fb4a743851ab57bffd30c9081d1eb403a0a710b63553d2ed15574"
+    },
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "bytes": 24216,
+      "sha256": "f8f6c77b7c294c1334a72a742ea6e318dd74305ba3000caaa80db16ee2bfddf9"
+    }
+  },
+  "status": "EXPLICIT_ORIGINAL_FULL_ROUTES_SELECTED_NATIVE_NOT_RUN",
+  "unchanged_contracts": {
+    "app_builds_executed": 0,
+    "credentials_read": false,
+    "live_case_count": 1,
+    "live_credential_selector": "--api-key-stdin",
+    "live_final_source_selector": "--final-product-source",
+    "live_requires_original_full_routes_before_and_after": true,
+    "miniapps_case_count": 3,
+    "miniapps_embedded_build_profile": "miniTest10",
+    "native_tests_executed": 0,
+    "provider_calls_executed": 0,
+    "r27_intake_claimed": false,
+    "same_debug_sdk_admission": true
+  },
+  "workflow": {
+    "after_sha256": "2ae1e13a6feb72d2dba79d97b7caa86e278d4c1b440467c29249b71c57679425",
+    "all_other_yaml_values_identical": true,
+    "before_sha256": "8ce1ed69023fbe647e49dfb757e7e04c5b852e45f5b8e1bc3c40c5693fa14597",
+    "exact_one_flag_inverse": true,
+    "new_command": "python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-routes --simulator-data-profile miniTest10",
+    "old_command": "python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-admission \"$ORIGINAL_EDITOR_HOSTED_ADMISSION\" --simulator-data-profile miniTest10",
+    "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+    "step_index": 8
+  }
+}

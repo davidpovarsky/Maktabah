@@ -82,7 +82,7 @@ jobs:
       - name: Build the current app and UI runner once with the original miniTest10 profile
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --simulator-data-profile miniTest10
+        run: python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-routes --simulator-data-profile miniTest10
       - name: Execute and collect the unchanged original three native cases
         env:
           GH_TOKEN: ${{ github.token }}
