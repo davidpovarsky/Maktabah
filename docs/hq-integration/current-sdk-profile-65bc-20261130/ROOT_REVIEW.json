@@ -1,0 +1,50 @@
+{
+  "schema": "otzaria.root-exact-sdk-source-profile-adoption/1",
+  "at_utc": "2026-11-30T03:30:42.320643+00:00",
+  "status": "SOURCE_ADOPTED_WITH_21_CASE_COVERAGE_NO_SDK_OR_NATIVE_ACCEPTANCE",
+  "base": "35fa48200af8bc59fb636e018e51ab22dd582088",
+  "donor": "8265352e1204102aab9a8b2a67223da0274ad13d",
+  "adoption": "d997905121259475fc1441dcb5ef20f8c3bedefe",
+  "source_handoff_sha256": "17c491a882101461839696cd1f0e5110372c00defcd0339a64e157edd8188b01",
+  "sdk_source": "65bc46aa427e2b82852205678425ee80911728ec",
+  "sdk_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+  "source_review_sha256": "73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756",
+  "independent_profile_review": {
+    "path": "docs/hq-integration/sdk-source-profile-65bc-independent-review-20261130/SOURCE_REVIEW.json",
+    "sha256": "8470f8d184dd9e7b17fe0c0918f00788e02c6cf65fdcf8a6cc7e25f665a3cb4c"
+  },
+  "independent_consumer_source_review": {
+    "path": "docs/hq-integration/sdk-source-profile-65bc-independent-review-20261130/CONSUMER_FOLLOWUP_REVIEW.json",
+    "sha256": "0ce967d5794c6f612b1fb7240b17d397223019cdd0c4a3853e18cc60f5397b22"
+  },
+  "root_review": [
+    "Read complete production helper/generator diff. Finite hash-pinned source profiles preserve canonical bd9;65bc exact SHA/tree and selector required, unknown combinations refused.",
+    "All14 non-source fields, Logging resource seal, original12 links/13 modules/14 namespaces, native/source/resource/image/ownership and after-UI predicates remain.",
+    "Selected digest propagates through source, distribution, app and reuse proofs. Generator returns only an exact reviewed pair and still requires original selected()/qualification flow.",
+    "Read evidence-assembly code and focused fixture retargeting. Original gate class uses a separate fixture setup, preserving correct integer config run_attempt; six affected setup cases were repeated separately.",
+    "Independently verified actual raw-log21-case union15+5+1 and all result/log/source hashes. The two original FAIL receipts remain FAIL; first planned104 count is not execution credit. Actual104 refusals occurred in attempt2.",
+    "Historical129 and35 results remain baseline evidence; no claim that they executed against the entire changed helper."
+  ],
+  "observed_case_coverage": {
+    "distinct": 21,
+    "passing_by_attempt": [
+      15,
+      5,
+      1
+    ],
+    "required_record_refusals": 104,
+    "failed_attempt_receipts_preserved": 2
+  },
+  "product_trees": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "tests_rerun_by_root": 0,
+  "native_commands": 0,
+  "hosted_admission_configs_generated": false,
+  "final_bindings_generated": false,
+  "sdk_acceptance": false
+}
