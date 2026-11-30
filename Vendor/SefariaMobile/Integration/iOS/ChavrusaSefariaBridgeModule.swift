@@ -66,6 +66,10 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
         return true
     }
 
+    override func constantsToExport() -> [AnyHashable: Any]! {
+        SefariaEmbeddedSharedStorage.bridgeConstants
+    }
+
     override func supportedEvents() -> [String]! {
         return ["onSefariaRPCRequest"]
     }

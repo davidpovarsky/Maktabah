@@ -1,0 +1,66 @@
+--- a/DownloadControl.js
++++ b/DownloadControl.js
+@@ -1,6 +1,7 @@
+ 'use strict';
+ 
+ import * as FileSystem from 'expo-file-system/legacy';
++import { libraryDirectory } from '../Integration/JS/ChavrusaStoragePaths';
+ import {unzip} from 'react-native-zip-archive'; //for unzipping -- (https://github.com/plrthink/react-native-zip-archive)
+ import strings from './LocalizedStrings'
+ import {Alert, Platform} from 'react-native';
+@@ -13,7 +14,7 @@
+ const DOWNLOAD_SERVER = "https://readonly.sefaria.org";
+ const HOST_PATH = `${DOWNLOAD_SERVER}/static/ios-export/${SCHEMA_VERSION}`;
+ const HOST_BUNDLE_URL = `${HOST_PATH}/bundles`;
+-const [FILE_DIRECTORY, TMP_DIRECTORY] = [`${FileSystem.documentDirectory}library`, `${FileSystem.cacheDirectory}tmp`];  //todo: make sure these are used
++const [FILE_DIRECTORY, TMP_DIRECTORY] = [libraryDirectory, `${FileSystem.cacheDirectory}tmp`];  //todo: make sure these are used
+ 
+ let BooksState = {};  // maps titles to Book objects
+ let PackagesState = {};  // maps package titles to Package objects
+--- a/offline.js
++++ b/offline.js
+@@ -1,6 +1,7 @@
+ import { Platform } from 'react-native';
+ import md5 from 'md5';
+ import * as FileSystem from 'expo-file-system/legacy';
++import { libraryDirectory, expansionDirectory } from '../Integration/JS/ChavrusaStoragePaths';
+ import { unzip } from 'react-native-zip-archive';
+ import LinkContent from './LinkContent';
+ import {ERRORS} from "./errors";
+@@ -134,7 +135,7 @@
+     const isIOS = Platform.OS === 'ios';
+     let fileData;
+     let useLib = false;
+-    const libPath = `${FileSystem.documentDirectory}/library/${filename}`;
++    const libPath = `${libraryDirectory}/${filename}`;
+     const sourcePath = isIOS ? encodeURI(`${FileSystem.bundleDirectory}/sources/${filename}`) : `${FileSystem.bundleDirectory}sources/${filename}`;
+     const libExists = await fileExists(libPath);
+     if (libExists) {
+@@ -493,7 +494,7 @@
+ };
+ 
+ const _unzip = function(zipSourcePath) {
+-    return unzip(zipSourcePath, FileSystem.documentDirectory);
++    return unzip(zipSourcePath, expansionDirectory);
+ };
+ 
+ const _loadJSON = function(JSONSourcePath) {
+@@ -516,15 +517,15 @@
+ };
+ 
+ const _JSONSourcePath = function(fileName) {
+-    return (FileSystem.documentDirectory + "/" + fileName + ".json");
++    return (expansionDirectory + "/" + fileName + ".json");
+ };
+ 
+ const _indexJSONPath = function(fileName) {
+-    return FileSystem.documentDirectory + "/" + fileName + "_index.json";
++    return expansionDirectory + "/" + fileName + "_index.json";
+ };
+ 
+ const _zipSourcePath = function(fileName) {
+-    return (FileSystem.documentDirectory + "/library/" + fileName + ".zip");
++    return (libraryDirectory + "/" + fileName + ".zip");
+ };
+ 
+ const processFileData = function(ref, textContent) {

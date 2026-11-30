@@ -32,9 +32,12 @@ core = sorted((repo / "Source/Otzaria/Actions/Sources/OtzariaActionCore").rglob(
 background_core = sorted((background / "Core").glob("*.swift"))
 production = [
     repo / "Source/LibraryBackend/LibraryBackendModels.swift",
+    repo / "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     repo / "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
     repo / "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
     repo / "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+    repo / "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
+    repo / "Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift",
     background / "Integration/MaktabahBackgroundLibraryService.swift",
     *sorted((background / "Intents").glob("*.swift")),
 ]

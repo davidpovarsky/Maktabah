@@ -1,0 +1,111 @@
+{
+  "schema": "maktabah.background-original-storage-source-check/1",
+  "source_base": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "preceding_background_commit": "03f9ccf3244acb7b7f0a3151b2ce19b7408d446f",
+  "upstream_sefaria_pin": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+  "sentinel_job": "job_e252a8fec5b1",
+  "darwin_core_test_job": "job_07e3a419421c",
+  "darwin_core_test_count": 16,
+  "actual_model_focus_cases": [
+    "section-root",
+    "middle-segment",
+    "last-segment",
+    "full-section",
+    "unknown-focus-rejected",
+    "foreign-backend-rejected"
+  ],
+  "original_expo_transformer_files": 4,
+  "source_path_checks": 8,
+  "metro_patch_cache_key": "67667d77e498fb0eaca2acc5ab77ab9e02cbaf484a668bd9bae264b15660c9cc",
+  "production_sources_sha256": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+    "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift": "9e023dea99912b86c1645633838dd0fe4f238c1008a21d83b14554b39c50494c",
+    "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js": "3259fa8426f67234b5eea1307cd7de366b9523c75fffd15e7cb56fc4ca1c8a68",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js": "ae2689cbaf594f7a9d51e21dc62ece06c2b1f568032d274ec36e50d3bd3b3567",
+    "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js": "24bc7188ee553d1bb3cca0db64dc79bbdc0ace36a12003c7643dc145e7d0e920",
+    "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js": "6f5a1bf84942d0bf0e226cbd27636f9dd276729832ff345e3b45e97885937471",
+    "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json": "6bacfd778199941b0a3a72880c0b68d51ccfe1187e03ac5f1db9d6ba573ac034",
+    "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.patch": "c08762f5186441d3cd4d772bedc6ccb5971891085bfbe8fd58d2ef6caae6542c"
+  },
+  "sdk_check": {
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+    "target": "arm64-apple-ios27.0",
+    "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "provider_runtime_executed": false,
+    "full_extension_built": false,
+    "production_sha256": {
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": "b45b86613217cb29b5a8ec1e7949e5c0596b667d9c4688eccaa54dd458c4057a",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": "82e9aaf357c02dc71b1fd1351cd9c66bdd8febf32a8601478e78dbb66ed629fc",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": "049d5c042b15047ead280b7a0346598be7e4403ad1aaa7b9b911170195ca3b3c",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": "3accedbc4b609ca8572a10256fcac080218b0a5a1bc6293db9583ee818643fe9",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": "733681a6b082e6742208ea52408f65eee55466e06261fa3d6bbb21f0c5fd8bd8",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": "01a9e4e6e84bb0d0f16d357254a3b317e6ac46952a82aa3d487d57ead1dddbd2",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": "d3db8a15f38040009ebfc17500a09fab9a77278afb3e759548ea22dc60e1682a",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": "1252d0c656d3ef692abf3cc7b2d1c4bbb96ccb88167df9324a3db179408cc40f",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": "bec598d835810b69a34f1451338ccf7b0806323085209323d56a20e7e7c33e06",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": "09c8cafa679d7935fa81417dc62f2f1b429358962dd77c2f59fcb1ebc1a4f8f6",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": "e94e38580cadc98e2004dc09f5e5bc4a9e53f662de0f122d968aea713c0ee52b",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": "7057beb84a1a4970c225f99d6da25683b3565abbec44ca07842f18ff97b0d25b",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": "e0ce60ba449fa879e9c807c8cfc52eac3854ed02d778bd7f1d73fdc6569571fd",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": "ea82447522e138106b85685578b38a203e918c5aea6c6370eb73b5e233a08930",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": "124e68c87b8598538befde637b4411095fd601981778eaba7eaf8ec9bddd2ea0",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": "b128acbafb74eef17939f134bb073164812b33faaa3640466090b8e98d064627",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": "b405fa983d03cfa82a5ff8ab8408f396be27f83449210a785a5b8a05234cc897",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": "8299aa44a8352dc5d47ae850292316c38e7ded2f67eed0da23aa1b35aa6398d0",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": "9a627bb057d06f5210076d78732108ef220bd4799f3eb0216978b800c4455c28",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "10b5a6a1632139a5b24883b62eb4302178c5d41b6d8071a575d61a3d66801b89",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": "735246a42c0cf718d315959bb6c823ac60deface7eedbd687ba3e30c40d8fd00",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": "3d956c5969861fe5f63d9f2b0b2e48136e81234da5c5c628ae8edce867862eb7",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": "573a5552c4ccf666f650b46b8a76a9f983a07fae7d40120ff42ab23b5fe64225",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": "53ba35292c7f4c724ec0311ee40b6c4e511ef5f78a35bc3ca904eaf141d24038",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": "b3109fbc9efb7c8b6fe6cad4dcc317f0f8147bd4e5aa00d18c0a4b51f33d9d38",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": "06dc4dec0992c04c00ae666f29aff72fbfd9050fdc02bf52b9e5e46a61db3de0",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": "dc3c0b7135f3c4606932eb63fb498c63f2149bdcf136bd3a4673e27ed75aeb64",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": "102cafab32fbea0d7268dabc9c50ffc2141dcc0995dca7c409b7d5db3071b1ac",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": "61f347e62b12fc842fde25db0f82b94c1324d334c22f3192a9052c92292d8d84",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": "04b7bd6ff34c1664e6dcf6a95540946b0f7dccffdfc6291b4760cf55460be2dd",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "68895ffc2b6c7a87e3277f4fb90e910b580bb915421342d1041f858b53440204",
+      "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift": "91a9b58939d93b0e24c388384ae0d0ffd3a0a20a812acd11d0dd49099870dc12",
+      "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift": "f49b387b8bc8ddd5c4a8fad0bcc43b22cb2c0c1e939933aa1ffa3822183dc82f",
+      "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift": "aa4318be488a7986ec1b945c45d107a5d26ef3f811211960a118ee2855f2aff7",
+      "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+      "Source/LibraryBackend/LibraryBackendModels.swift": "d8d262099a79189f2df920184f2a2f0f4c69b6315cedb3a489c2c64d9f68d8ed",
+      "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+      "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "f296b9869ae232fa8c0b4468dc99c5f53072a153dab6727189fdd83c565b405e",
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift": "155214e3af9e057187d4c9c595b935e5b80813801f7f250c8cbccbba0a6996b9",
+      "Source/Sefaria/Offline/SefariaOfflinePaths.swift": "c1361f72432c066082d17598e7ab9e9c3de9eec77f18f5f473767e19540fd3eb",
+      "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift": "23178214f26ecf9b2bdfc2ad95d19cf373de6f7cb6a13b7cc13325af01ed5b44",
+      "Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift": "3ac05608e61bd07c694520da439de817f26e33e5d0610c6ffc07a99f9c47d18b",
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "ed79b65ca77f2d07b88ace8729ab1d02e27b0bf86f6640266641a8b8642ff4a1",
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift": "f0a1e9962efa401e869153105542491923a91253114a8112e85a79d858dd271d",
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift": "5a5c79d24ab0f575ce767d9910380ae0ebab558c802dc8a97872eebc86a3b569"
+    },
+    "checks": [
+      {
+        "name": "action-core-sdk",
+        "exit_code": 0
+      },
+      {
+        "name": "background-core-sdk",
+        "exit_code": 0
+      },
+      {
+        "name": "service-and-intents-sdk",
+        "exit_code": 0
+      }
+    ]
+  },
+  "not_executed": [
+    "Full actual React/Expo native extension link",
+    "Metro release bundle with final source admission",
+    "Cold AppIntent/Share/QuickLook device execution",
+    "Concurrent original download vs extension read",
+    "Underlying original JS fetch/unzip cancellation"
+  ],
+  "source_audit": [
+    "Headless factory initialization has no root view; index.embedded registers RPC directly and sefaria.js initializes global source at module evaluation.",
+    "Original ExpoReactDelegate root-view fallback reads UIApplication.shared; avoid that path in extension.",
+    "Original native continuation cancellation fences late replies; original api abort controllers are keyed by type, not by RPC request; unzip exposes no cancellation API."
+  ]
+}

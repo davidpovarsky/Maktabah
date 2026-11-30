@@ -25,7 +25,7 @@ const embeddedConfig = {
     repoRoot,
   ],
   transformer: {
-    babelTransformerPath: require.resolve('react-native-svg-transformer', { paths: [upstreamDir] }),
+    babelTransformerPath: path.resolve(integrationDir, 'Transformers/embedded-transformer.js'),
   },
   resolver: {
     assetExts: assetExts.filter((ext) => ext !== 'svg'),

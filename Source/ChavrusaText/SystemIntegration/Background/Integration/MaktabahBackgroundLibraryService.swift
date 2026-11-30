@@ -127,15 +127,15 @@ final class MaktabahBackgroundLibraryService {
               section.segments.allSatisfy({ $0.locator.backend == resolved.backend && $0.locator.workKey == resolved.workKey }) else {
             throw MaktabahBackgroundLibraryError.itemUnavailable
         }
-        let segments = Array(section.segments.prefix(maximumSegments))
+        let window = try LibraryTextSectionWindow.make(section: section, focus: resolved, maximumSegments: maximumSegments)
+        let segments = window.segments
         guard segments.reduce(0, { $0 + $1.primaryText.utf8.count + ($1.translation?.utf8.count ?? 0) }) <= 65_536 else {
             throw MaktabahBackgroundLibraryError.resultTooLarge
         }
         let bounded = LibraryTextSection(locator: section.locator, displayRef: section.displayRef, heRef: section.heRef,
             segments: segments, previous: section.previous, next: section.next,
             versions: section.versions, links: [], origin: section.origin)
-        return .init(section: bounded, isTruncated: segments.count < section.segments.count,
-                     totalSegments: section.segments.count)
+        return .init(section: bounded, isTruncated: window.isTruncated, totalSegments: window.totalSegments)
     }
 
     private func boundedLocator(_ locator: TextLocator, session: Session) async throws -> TextLocator {
@@ -193,9 +193,17 @@ final class MaktabahBackgroundLibraryService {
                 throw MaktabahBackgroundLibraryError.storagePreparationRequired
             }
         case .sefariaEmbedded:
-            try SefariaExpoLifecycleAdapter.shared.ensureHeadlessHostStarted()
+            do { try SefariaExpoLifecycleAdapter.shared.ensureHeadlessHostStarted() }
+            catch is BackgroundSharedStorageError { throw MaktabahBackgroundLibraryError.storagePreparationRequired }
+            catch let error as SefariaRPCError where error.code == "HEADLESS_RUNTIME_UNAVAILABLE" {
+                throw MaktabahBackgroundLibraryError.unsupportedRuntime
+            }
             if search { try await SefariaRuntimeManager.shared.ensureSearchReady(timeoutSeconds: 20) }
             else { try await SefariaRuntimeManager.shared.ensureCatalogReady(timeoutSeconds: 20) }
+            do { try await SefariaEmbeddedSharedStorage.verifyRuntimePaths() }
+            catch let error as CancellationError { throw error }
+            catch is BackgroundSharedStorageError { throw MaktabahBackgroundLibraryError.storagePreparationRequired }
+            catch { throw MaktabahBackgroundLibraryError.unsupportedRuntime }
         }
         try Task.checkCancellation()
         if let session = sessions[backend] { return session }

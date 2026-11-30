@@ -51,3 +51,9 @@ actor SefariaRuntimeManager {
  func ensureSearchReady(timeoutSeconds: Double) async throws {}
  func ensureCatalogReady(timeoutSeconds: Double) async throws {}
 }
+
+actor SefariaJSRPCBridge {
+ static let shared = SefariaJSRPCBridge()
+ var sessionEpoch: UInt64 { 0 }
+ func call(method: String, paramsJson: String? = nil, generation: UInt64? = nil, timeoutMs: Int = 15000) async throws -> SefariaRPCResponse { fatalError() }
+}

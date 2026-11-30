@@ -40,8 +40,6 @@ final class SefariaExpoLifecycleAdapter {
     #if canImport(UIKit) && canImport(React)
     var hostedWindow: UIWindow?
     var isHostActive: Bool = false
-    /// The original React surface remains alive without an app window or scene.
-    private var headlessRootView: UIView?
     #if canImport(Expo)
     var reactNativeDelegate: Any?
     var reactNativeFactory: Any?
@@ -104,6 +102,7 @@ final class SefariaExpoLifecycleAdapter {
     func ensureHeadlessHostStarted() throws {
         #if canImport(UIKit) && canImport(React) && canImport(Expo)
         guard !isHostActive else { return }
+        try SefariaEmbeddedSharedStorage.prepareForRuntime()
         _ = ChavrusaSefariaBridgeModule.shared
         let delegate = ChavrusaReactNativeDelegate()
         #if canImport(ReactAppDependencyProvider)
@@ -112,12 +111,10 @@ final class SefariaExpoLifecycleAdapter {
         let factory = ExpoReactNativeFactory(delegate: delegate)
         reactNativeDelegate = delegate
         reactNativeFactory = factory
-        let root = factory.rootViewFactory.view(withModuleName: "ChavrusaSefariaRoot", initialProperties: nil)
-        root.frame = CGRect(x: 0, y: 0, width: 320, height: 480)
-        root.isUserInteractionEnabled = false
-        headlessRootView = root
-        root.setNeedsLayout()
-        root.layoutIfNeeded()
+        // This original API creates the real React/Hermes host without a view.
+        // The embedded entry point registers its RPC bridge directly; mounting
+        // a surface would enter ExpoReactDelegate's UIApplication fallback.
+        factory.rootViewFactory.initializeReactHost(withLaunchOptions: nil)
         isHostActive = true
         #else
         throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
@@ -134,10 +131,27 @@ final class SefariaExpoLifecycleAdapter {
         #else
         #if canImport(UIKit) && canImport(React)
         if isHostActive {
+            #if canImport(Expo)
+            // A process-only main-app caller may have initialized the engine
+            // earlier. Bind that same factory when the foreground UI requests
+            // an original surface; never create a second runtime.
+            if let factory = reactNativeFactory as? ExpoReactNativeFactory {
+                ExpoKVCSupport.configureTargetedDelegateKVC()
+                let appDelegate = (UIApplication.shared.delegate as? ExpoAppDelegate)
+                    ?? (MaktabahApp.sharedAppDelegate as? ExpoAppDelegate)
+                appDelegate?.bindReactNativeFactory(factory)
+            }
+            #endif
             return
         }
 
         #if canImport(Expo)
+        // Source paths must be admitted before React eagerly imports the facade.
+        do { try SefariaEmbeddedSharedStorage.prepareForRuntime() }
+        catch {
+            NSLog("[SefariaEmbedded] Original shared library preparation is pending.")
+            return
+        }
         // Ensure shared bridge module is instantiated and registered with RPC bridge
         _ = ChavrusaSefariaBridgeModule.shared
 
