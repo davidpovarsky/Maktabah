@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_AND_POLICY_CHECKPOINT",
+  "sourceCommit": "1c225999ad91e253ef6f67f61cc2ac9610ccfbb7",
+  "sourceBranch": "codex/system-signing-profiles-20261130",
+  "baseCommit": "a23a45e8bf74323b8e7c48824976d65f08faeae5",
+  "peerReview": {
+    "agent": "/root/release_plan_audit",
+    "result": "No concrete mapping or main-only execution blocker found; read-only source review."
+  },
+  "policyControlsPassed": 18,
+  "actualMacShellSyntaxBlocksPassed": 9,
+  "unchangedOriginalWorkflowSteps": 82,
+  "originalMainValidatorUnchanged": true,
+  "appOrTargetSourceChanges": 0,
+  "actualAppGroupAssociation": "NOT_YET_ESTABLISHED",
+  "actualIssuedProfile": "API creation succeeded using existing Distribution identity; CMS has no required groups; validator rejects it.",
+  "nativeProvisioningAttempt": "QUEUED_AFTER_EXCLUSIVE_R4_NATIVE_SLOT_AND_STORAGE_ADMISSION",
+  "nativeRuntimeTestsExecuted": 0,
+  "signedArchiveExecuted": false,
+  "ipaExportExecuted": false,
+  "uploaded": false,
+  "distributionCertificateSHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+  "identityPolicy": "Preserve all existing certificates. Reuse Development identity if available; a necessary new Development identity is permitted. No revocation, replacement or new Distribution certificate.",
+  "evidence": [
+    {
+      "path": "Tests/HQ/system-integration/signing/validation-1c225999a/RESULT.json",
+      "sha256": "59aecdaa3bb292e9b42498f7451ce9bf945429fc3da887278c7888764294a680"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/validation-1c225999a/SOURCE.json",
+      "sha256": "2348bb547583a9a9d6d01cfa03b4fb175d73fe6987a0d2230f27bd181a1d7035"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/validation-1c225999a/WORKFLOW.json",
+      "sha256": "200e3ac8975a9e1e40186c929c9df9c75462cd0e8bd47912c2d7f36862c8079d"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/validation-1c225999a/policy.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/validation-1c225999a/policy.stderr.log",
+      "sha256": "fbf1cea51ac180f529962cce9c208d6504a87dc0d114399ec2ff08a62efcae8c"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/apple-evidence-20261130/documented-api-read.json",
+      "sha256": "977f0e0596c60638cf02995cf6e65d5f896c87366a7ec5557fc41b3bf51379c3"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/apple-evidence-20261130/profile-association-attempt.json",
+      "sha256": "c69c96b2459b23936c218babe3b29c6047426bed93491ec9e1a7f785575086a6"
+    },
+    {
+      "path": "Tests/HQ/system-integration/signing/apple-evidence-20261130/development-identity-inventory.json",
+      "sha256": "4368a24146237583320b34708d2a2415d479c7b8b9f1b4f414b212069f60eb64"
+    }
+  ]
+}

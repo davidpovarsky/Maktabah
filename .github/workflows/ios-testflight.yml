@@ -759,7 +759,33 @@ jobs:
           distribution_cert_serial=$(security find-certificate -c 'Apple Distribution' -p "$keychain" | openssl x509 -noout -serial | cut -d= -f2)
           test -n "$distribution_cert_serial"
           echo "DISTRIBUTION_CERT_SERIAL=$distribution_cert_serial" >> "$GITHUB_ENV"
+          distribution_cert_sha1=$(security find-certificate -c 'Apple Distribution' -p "$keychain" | openssl x509 -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':')
+          [[ "$distribution_cert_sha1" =~ ^[A-Fa-f0-9]{40}$ ]] || { echo "::error::Invalid Distribution certificate fingerprint"; exit 1; }
+          echo "DISTRIBUTION_CERT_SHA1=$distribution_cert_sha1" >> "$GITHUB_ENV"
           echo "Imported Apple Distribution certificate with serial $distribution_cert_serial"
+
+      - name: Plan profiles for the declared system extension targets
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$BUILD_DIR/logs"
+          plan="$BUILD_DIR/logs/system-extension-signing-plan.json"
+          schemes="$BUILD_DIR/logs/system-extension-signing-schemes.txt"
+          extension_count=$(python3 Scripts/CI/system-extension-signing.py plan \
+            --source-root "$PWD" --bundle-id "$APP_BUNDLE_ID" --output "$plan" --schemes "$schemes")
+          [[ "$extension_count" =~ ^[0-9]+$ ]]
+          echo "SYSTEM_EXTENSION_COUNT=$extension_count" >> "$GITHUB_ENV"
+          echo "SYSTEM_SIGNING_PLAN=$plan" >> "$GITHUB_ENV"
+          echo "SYSTEM_SIGNING_SCHEMES=$schemes" >> "$GITHUB_ENV"
+          echo "SYSTEM_SIGNING_RECORD=$BUILD_DIR/logs/system-extension-profiles.json" >> "$GITHUB_ENV"
+          echo "SYSTEM_SIGNING_ARGUMENTS=$BUILD_DIR/logs/system-extension-signing-arguments.txt" >> "$GITHUB_ENV"
+          echo "SYSTEM_SIGNING_CLEANUP=$RUNNER_TEMP/system-extension-profile-cleanup.json" >> "$GITHUB_ENV"
+          identity="Apple Distribution"
+          if [ "$extension_count" -gt 0 ]; then
+            identity="$DISTRIBUTION_CERT_SHA1"
+          fi
+          echo "DISTRIBUTION_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
+          echo "Declared shipping system extensions: $extension_count"
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -782,6 +808,19 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID"
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           )
+          manual_profile_args=(CHAVRUSATEXT_CODE_SIGN_IDENTITY="$DISTRIBUTION_SIGNING_IDENTITY")
+          if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+            "$RUNNER_TEMP/asc-venv/bin/python" Scripts/CI/system-extension-signing.py prepare \
+              --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
+              --arguments "$SYSTEM_SIGNING_ARGUMENTS" --cleanup-record "$SYSTEM_SIGNING_CLEANUP" \
+              --temporary-root "$RUNNER_TEMP" --keychain "$SIGNING_KEYCHAIN" \
+              --key-path "$ASC_KEY_PATH" --key-id "$ASC_KEY_ID" --issuer-id "$ASC_ISSUER_ID" \
+              --team-id "$TEAM_ID" --certificate-serial "$DISTRIBUTION_CERT_SERIAL" \
+              --certificate-sha1 "$DISTRIBUTION_CERT_SHA1"
+            while IFS= read -r argument; do
+              manual_profile_args+=("$argument")
+            done < "$SYSTEM_SIGNING_ARGUMENTS"
+          fi
 
           verify_signed_app() {
             local app="$1"
@@ -797,6 +836,13 @@ jobs:
               --team-id "$TEAM_ID" \
               --bundle-id "$APP_BUNDLE_ID" \
               --container-id "$container_id"
+            if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+              python3 Scripts/CI/system-extension-signing.py verify-app \
+                --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
+                --app "$app" --keychain "$SIGNING_KEYCHAIN" --team-id "$TEAM_ID" \
+                --certificate-sha1 "$DISTRIBUTION_CERT_SHA1" \
+                --output "$BUILD_DIR/logs/${prefix}-system-extensions.json"
+            fi
           }
 
           CONTAINER_ARGS=(-project "$PROJECT_PATH")
@@ -805,7 +851,7 @@ jobs:
           fi
 
           automatic_ok=false
-          if xcodebuild build \
+          if [ "$SYSTEM_EXTENSION_COUNT" -eq 0 ] && xcodebuild build \
             "${CONTAINER_ARGS[@]}" \
             -scheme "$SCHEME" \
             -configuration Release \
@@ -838,7 +884,11 @@ jobs:
             exit 0
           fi
 
-          echo "Automatic provisioning did not produce a qualifying App Store profile; using official App Store Connect provisioning API fallback."
+          if [ "$SYSTEM_EXTENSION_COUNT" -eq 0 ]; then
+            echo "Automatic provisioning did not produce a qualifying App Store profile; using official App Store Connect provisioning API fallback."
+          else
+            echo "Using explicit App Store profiles for this phase's declared extensions and the existing Distribution identity."
+          fi
           generated_profile="$RUNNER_TEMP/ChavrusaText_App_Store_Automated.mobileprovision"
           profile_metadata="$RUNNER_TEMP/generated-profile.json"
           "$RUNNER_TEMP/asc-venv/bin/python" Scripts/CI/app-store-connect-provisioning.py create-profile \
@@ -875,7 +925,7 @@ jobs:
             -disableAutomaticPackageResolution \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CHAVRUSATEXT_CODE_SIGN_STYLE=Manual \
-            CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Distribution" \
+            "${manual_profile_args[@]}" \
             CHAVRUSATEXT_PROFILE_SPECIFIER="$profile_name" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             OTZARIA_DEFAULT_DATA_PROFILE="$DATA_PROFILE" \
@@ -928,9 +978,14 @@ jobs:
           else
             signing_args+=(
               CHAVRUSATEXT_CODE_SIGN_STYLE=Manual
-              CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Distribution"
+              CHAVRUSATEXT_CODE_SIGN_IDENTITY="$DISTRIBUTION_SIGNING_IDENTITY"
               CHAVRUSATEXT_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER"
             )
+            if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+              while IFS= read -r argument; do
+                signing_args+=("$argument")
+              done < "$SYSTEM_SIGNING_ARGUMENTS"
+            fi
           fi
 
           CONTAINER_ARGS=(-project "$PROJECT_PATH")
@@ -950,6 +1005,18 @@ jobs:
           fi
           grep -E '^\s*MARKETING_VERSION = 1\.0\.0$' "$BUILD_DIR/logs/ios-signing-build-settings.log"
           grep -E '^\s*CODE_SIGN_ENTITLEMENTS = Source/ChavrusaText-iOS\.entitlements$' "$BUILD_DIR/logs/ios-signing-build-settings.log"
+          if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+            while IFS= read -r system_scheme; do
+              settings="$BUILD_DIR/logs/${system_scheme}-signing-build-settings.log"
+              xcodebuild "${CONTAINER_ARGS[@]}" -scheme "$system_scheme" \
+                -configuration Release -destination 'generic/platform=iOS' \
+                "${signing_args[@]}" -showBuildSettings > "$settings"
+              python3 Scripts/CI/system-extension-signing.py settings \
+                --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
+                --target "$system_scheme" --settings "$settings" --team-id "$TEAM_ID" \
+                --certificate-sha1 "$DISTRIBUTION_CERT_SHA1"
+            done < "$SYSTEM_SIGNING_SCHEMES"
+          fi
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -988,9 +1055,14 @@ jobs:
           else
             signing_args+=(
               CHAVRUSATEXT_CODE_SIGN_STYLE=Manual
-              CHAVRUSATEXT_CODE_SIGN_IDENTITY="Apple Distribution"
+              CHAVRUSATEXT_CODE_SIGN_IDENTITY="$DISTRIBUTION_SIGNING_IDENTITY"
               CHAVRUSATEXT_PROFILE_SPECIFIER="$APP_PROFILE_SPECIFIER"
             )
+            if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+              while IFS= read -r argument; do
+                signing_args+=("$argument")
+              done < "$SYSTEM_SIGNING_ARGUMENTS"
+            fi
           fi
 
           CONTAINER_ARGS=(-project "$PROJECT_PATH")
@@ -1033,6 +1105,13 @@ jobs:
             --team-id "$TEAM_ID" \
             --bundle-id "$APP_BUNDLE_ID" \
             --container-id "iCloud.com.davidpovarsky.chavrusatext"
+          if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+            python3 Scripts/CI/system-extension-signing.py verify-app \
+              --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
+              --app "$app" --keychain "$SIGNING_KEYCHAIN" --team-id "$TEAM_ID" \
+              --certificate-sha1 "$DISTRIBUTION_CERT_SHA1" \
+              --output "$BUILD_DIR/logs/archive-system-extensions.json"
+          fi
           echo "Verifying Sefaria-Mobile embedded assets in xcarchive..."
           python3 Scripts/verify-sefaria-bundle-resources.py "$app" --require-bundle --manifest-out "$BUILD_DIR/logs/sefaria-archive-manifest.json"
 
@@ -1095,6 +1174,12 @@ jobs:
           </dict>
           </plist>
           PLIST
+          if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+            python3 Scripts/CI/system-extension-signing.py export-options \
+              --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
+              --options "$export_options" --main-profile "$APP_PROFILE_SPECIFIER" \
+              --team-id "$TEAM_ID" --certificate-sha1 "$DISTRIBUTION_CERT_SHA1"
+          fi
           plutil -lint "$export_options"
 
           mkdir -p "$BUILD_DIR/export"
@@ -1207,6 +1292,14 @@ jobs:
 
           echo "Verifying Sefaria-Mobile embedded assets in exported IPA..."
           python3 Scripts/verify-sefaria-bundle-resources.py "$app" --require-bundle --manifest-out "$BUILD_DIR/logs/sefaria-ipa-manifest.json"
+
+          if [ "$SYSTEM_EXTENSION_COUNT" -gt 0 ]; then
+            python3 Scripts/CI/system-extension-signing.py verify-app \
+              --plan "$SYSTEM_SIGNING_PLAN" --record "$SYSTEM_SIGNING_RECORD" \
+              --app "$app" --keychain "$SIGNING_KEYCHAIN" --team-id "$TEAM_ID" \
+              --certificate-sha1 "$DISTRIBUTION_CERT_SHA1" \
+              --output "$BUILD_DIR/logs/exported-system-extensions.json"
+          fi
 
           echo "IPA validation passed successfully!"
 
@@ -1329,6 +1422,15 @@ jobs:
         run: |
           set -uo pipefail
           cleanup_status=0
+          if [ -n "${SYSTEM_SIGNING_CLEANUP:-}" ]; then
+            if [ "$SYSTEM_SIGNING_CLEANUP" = "$RUNNER_TEMP/system-extension-profile-cleanup.json" ]; then
+              python3 Scripts/CI/system-extension-signing.py cleanup \
+                --cleanup-record "$SYSTEM_SIGNING_CLEANUP" || cleanup_status=1
+            else
+              echo "::error::Refusing a profile cleanup record outside this run"
+              cleanup_status=1
+            fi
+          fi
           if [ -n "${SIGNING_KEYCHAIN:-}" ]; then
             if [ "$SIGNING_KEYCHAIN" = "$RUNNER_TEMP/chavrusatext-signing.keychain-db" ]; then
               security delete-keychain "$SIGNING_KEYCHAIN" || cleanup_status=1

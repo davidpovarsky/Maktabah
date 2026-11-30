@@ -1,0 +1,113 @@
+{
+  "observedUnix": 1796025160.248221,
+  "status": "PROFILE_MISSING_REQUIRED_AUTHORIZATION",
+  "authorization": "Parent explicitly authorized public profile creation with the existing certificate; no new identity.",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/WCBDK3H87K/bundleIdCapabilities",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/AS659RLHH4/bundleIdCapabilities",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/J9V3TWT6T5/bundleIdCapabilities",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/certificates/B8HSX5CPJ4",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/v1/bundleIds/WCBDK3H87K/profiles?limit=200",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/v1/profiles",
+      "status": 201
+    }
+  ],
+  "capabilities": [
+    {
+      "role": "SystemIntents",
+      "id": "WCBDK3H87K",
+      "capabilities": [
+        {
+          "type": "IN_APP_PURCHASE",
+          "settings": null
+        },
+        {
+          "type": "APP_GROUPS",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "role": "Action",
+      "id": "AS659RLHH4",
+      "capabilities": [
+        {
+          "type": "IN_APP_PURCHASE",
+          "settings": null
+        },
+        {
+          "type": "APP_GROUPS",
+          "settings": null
+        }
+      ]
+    },
+    {
+      "role": "SpotlightPreview",
+      "id": "J9V3TWT6T5",
+      "capabilities": [
+        {
+          "type": "IN_APP_PURCHASE",
+          "settings": null
+        },
+        {
+          "type": "APP_GROUPS",
+          "settings": null
+        }
+      ]
+    }
+  ],
+  "created": true,
+  "id": "5HMN836WC4",
+  "name": "Maktabah SystemIntents App Store 20261130 29d99ad41",
+  "uuid": "61f92f2a-d9c4-4e38-84ff-a5fe1fad314e",
+  "profileType": "IOS_APP_STORE",
+  "profileState": "ACTIVE",
+  "privateProfilePath": "/Users/m1/.config/apple-signing/profiles/system-integration-20261130/61f92f2a-d9c4-4e38-84ff-a5fe1fad314e.mobileprovision",
+  "installed": false,
+  "team": [
+    "NA6HPWARQ2"
+  ],
+  "applicationIdentifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.SystemIntents",
+  "groups": [],
+  "requiredGroups": [
+    "group.com.davidpovarsky.chavrusatext",
+    "group.com.davidpovarsky.itorah",
+    "group.com.itorah.shared"
+  ],
+  "missingGroups": [
+    "group.com.davidpovarsky.chavrusatext",
+    "group.com.davidpovarsky.itorah",
+    "group.com.itorah.shared"
+  ],
+  "getTaskAllow": false,
+  "certificateSHA1": [
+    "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+  ],
+  "certificateIdentityMatches": true,
+  "appStoreTypeMatches": true,
+  "expirationDate": "2027-09-07T07:25:00",
+  "newCertificatesCreated": false,
+  "groupMembershipModified": false
+}

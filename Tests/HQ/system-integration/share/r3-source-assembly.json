@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_ASSEMBLY_REVIEW_ONLY_NATIVE_BUILD_PENDING",
+  "status": "SOURCE_ASSEMBLY_AND_UNSIGNED_ACTION_NATIVE_BUILD_PASS",
   "baseSource": "cb1194b7111e4a64c0f3d44279c61a46e43ddda9",
   "scope": "R3 original compact read-only Action host plus existing R2 Intents",
   "originalR3Commits": [
@@ -51,7 +51,7 @@
     "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift": "97f05de4dcb3ce774b3ac6f881ab352501695793f861bb0efdcb42f5b54cf8af",
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410"
   },
-  "nativeCompilationClaim": false,
+  "nativeCompilationClaim": true,
   "extensionLaunchClaim": false,
   "runtimeClaim": false,
   "testFlightClaim": false,
@@ -446,7 +446,7 @@
     "status": "PASS",
     "durationSeconds": 5.24,
     "componentGitBlobHashesStillMatch": true,
-    "projectMembershipReceiptScope": "Historical exact4457 project:139 Intents/154 Action. Current source assembly:151 Intents/165 Action. Original input component files remain identical; full Action native compilation remains pending."
+    "projectMembershipReceiptScope": "Historical exact4457 project:139 Intents/154 Action. Current source assembly:151 Intents/165 Action. Original input component files remain identical; Action subsequently compiled at exact 7ab9ece0788d85a4cc7fe55f5986be85de1409d7; the component receipt retains its earlier exact source binding."
   },
   "sharedNativeClosureCorrections": [
     "4c3aea0f6b6904ce4502976051964a8ee988819d",
@@ -461,5 +461,25 @@
     "logSHA256": "7aa6658c5009f2983695d617b55972d8c635163de396a9e6cd9a00d9fe515803",
     "unsignedDeviceOnly": true,
     "qualifiesActionTarget": false
+  },
+  "nativeCompilationScope": {
+    "sourceSHA": "7ab9ece0788d85a4cc7fe55f5986be85de1409d7",
+    "target": "MaktabahAction",
+    "platform": "iOS 27 device arm64",
+    "signed": false,
+    "proof": "Tests/HQ/system-integration/native-targets/r3-native-qualification-7ab9ece07.json",
+    "runtimeClaim": false
+  },
+  "actualActionNativeBuild": {
+    "sourceSHA": "7ab9ece0788d85a4cc7fe55f5986be85de1409d7",
+    "target": "MaktabahAction",
+    "status": "BUILD_SUCCEEDED",
+    "durationSeconds": 109.54,
+    "logSHA256": "6ec5f1508d1d54d21e653c7c7f75880212c7a32bebd785ab7ddc3c005f1daeec",
+    "proof": "Tests/HQ/system-integration/native-targets/r3-native-qualification-7ab9ece07.json",
+    "originalSwiftInputs": 164,
+    "generatedSwiftInputs": 6,
+    "originalAnnotationResource": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "noDuplicateAppIntentActions": true
   }
 }

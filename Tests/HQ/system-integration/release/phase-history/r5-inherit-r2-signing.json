@@ -1,0 +1,21 @@
+{
+  "incorporatedHead": "a5ab6c0b6ecae572889720c121fe11a1dd11e9c9",
+  "phase": "R5",
+  "preservedProductTrees": {
+    "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+    "Maktabah-iOSUITests": "553a35b4535112af2ea892487619d02eb7988352",
+    "Maktabah.xcodeproj": "e08641552ca03b15a319466691c0ace4038fe805",
+    "Source": "159044fbc2b5dff06087f63e4e15d381e740fa78",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+  },
+  "previousPhaseHead": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "resolvedPaths": [],
+  "retainedGraphPaths": [
+    "Maktabah.xcodeproj/project.pbxproj",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+  ],
+  "review": "All original source owner changes from R2 since cb1194 are already byte-identical in this phase; retain the later phase target graph. Inherit reviewed original manual extension signing policy and its genuine evidence. No native or TestFlight credit.",
+  "schema": "otzaria.system-phase-history-integration/1",
+  "sourceOnly": true
+}
