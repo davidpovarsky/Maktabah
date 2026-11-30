@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "Scripts/CI/test-runtime27-release-producer.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_complete_synthetic_producer_payload_reaches_unchanged_real_evidence_checks (__main__.ReleaseProducerTests.test_complete_synthetic_producer_payload_reaches_unchanged_real_evidence_checks) ... ok\ntest_current_manifest_names_real_compilable_target_declarations (__main__.ReleaseProducerTests.test_current_manifest_names_real_compilable_target_declarations) ... ok\ntest_dependency_drift_remains_blocking_after_producer_aggregation (__main__.ReleaseProducerTests.test_dependency_drift_remains_blocking_after_producer_aggregation) ... ok\ntest_miniature_data_cannot_satisfy_production (__main__.ReleaseProducerTests.test_miniature_data_cannot_satisfy_production) ... ok\ntest_missing_and_background_only_observations_cannot_be_invented (__main__.ReleaseProducerTests.test_missing_and_background_only_observations_cannot_be_invented) ... ok\ntest_missing_or_duplicate_native_device_rejected (__main__.ReleaseProducerTests.test_missing_or_duplicate_native_device_rejected) ... ok\ntest_missing_original_oracle_is_rejected_independently_of_native_count (__main__.ReleaseProducerTests.test_missing_original_oracle_is_rejected_independently_of_native_count) ... ok\ntest_partial_and_stale_matrix_rejected_before_acceptance (__main__.ReleaseProducerTests.test_partial_and_stale_matrix_rejected_before_acceptance) ... ok\ntest_pass_flags_without_raw_results_are_not_acceptance (__main__.ReleaseProducerTests.test_pass_flags_without_raw_results_are_not_acceptance) ... ok\ntest_production_flags_cannot_replace_real_release (__main__.ReleaseProducerTests.test_production_flags_cannot_replace_real_release) ... ok\ntest_skip_cannot_be_promoted_to_a_pass (__main__.ReleaseProducerTests.test_skip_cannot_be_promoted_to_a_pass) ... ok\ntest_wrong_actual_device_and_os_cannot_be_relabelled (__main__.ReleaseProducerTests.test_wrong_actual_device_and_os_cannot_be_relabelled) ... ok\ntest_wrong_actual_text_size_rejected (__main__.ReleaseProducerTests.test_wrong_actual_text_size_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 3.069s\n\nOK\n",
+  "index_tree": "a8d86def6cceba4c9b7e904b2f70c508870b5d2e",
+  "original_archive_sha256": "aa3347d606eae3e5c39dd984f91427d56d9854bd0b4b4465649f9d1d8d95eb1a",
+  "manifest_sha256": "15c750a5029f329c680eaf0ce8c07970ef1b432601a23b1f063a972b82dde3b1",
+  "only_source_change": "prepared_source_requirements[1].sha256",
+  "native_acceptance": false
+}

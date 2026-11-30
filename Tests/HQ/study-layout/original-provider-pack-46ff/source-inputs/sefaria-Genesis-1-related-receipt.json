@@ -1,0 +1,13 @@
+{
+  "url": "https://www.sefaria.org/api/related/Genesis%201",
+  "status": 200,
+  "content_encoding": "gzip",
+  "content_type": "application/json; charset=utf-8",
+  "received_at": 1795983724.4891388,
+  "raw_bytes": 12328922,
+  "raw_sha256": "427b43eccf881fd8ae50b96edf5d636abfe7c16213d332acbfc010bff416c822",
+  "retained_bytes": 1285865,
+  "retained_sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd",
+  "retention": "ORIGINAL_GZIP_WIRE",
+  "links_count": 11022
+}

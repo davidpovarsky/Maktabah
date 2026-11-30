@@ -1,0 +1,64 @@
+{
+  "status": "PREPARED_ORIGINAL_HOSTED_PRODUCER_SOURCE_AND_CONTROLS_PASS",
+  "native_acceptance": false,
+  "full_release_acceptance": false,
+  "testflight_uploaded": false,
+  "source_tree_with_all_controls": "d729e987d4fdb32a5b0c9006f0e7345915d9c04d",
+  "final_source_tree_before_evidence": "a8d86def6cceba4c9b7e904b2f70c508870b5d2e",
+  "only_subsequent_control_source_change": "Scripts/CI/runtime27-release-manifest.json: prepared_source_requirements[1].sha256 matches already accepted menu source",
+  "accepted_menu_test_origin": "80801154ea33a89ee02bc05166f4a70ac3f0ae29",
+  "accepted_menu_test_sha256": "dcf46950d3f321a1fec144aa252091e50164af55aa7b43eae6038b583503bc68",
+  "controls": {
+    "hosted_inputs": 14,
+    "original_handoff": 29,
+    "original_stages": 26,
+    "original_producer": 13,
+    "original_device_signature": 23,
+    "original_hosted_device_signature": 13,
+    "actual_child_termination": 4
+  },
+  "actual_termination_cases": [
+    "SIGTERM exact recovery",
+    "SIGTERM foreign-writer refusal",
+    "SIGKILL exact recovery",
+    "SIGKILL foreign-writer refusal"
+  ],
+  "actual_apple_signature": {
+    "status": "PASS",
+    "module_sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757",
+    "raw_signed_bytes_changed": true,
+    "code_identity_preserved": true,
+    "resigned_code_mutation_rejected": true,
+    "resigned_load_command_mutation_rejected": true,
+    "unchanged_default_dylib_rejected_executable": true,
+    "unchanged_device_platform_rejected_simulator": true
+  },
+  "original_source_pack": {
+    "files": 23,
+    "partial_manifest_sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d",
+    "archive_sha256": "5a87a1151a00fa8efb544a8f6a9f376d3a8fee10c33d022a46064c9fe99de7b8",
+    "scope": "SOURCE_INPUTS_ONLY_EMBEDDED_CAPTURE_AND_NATIVE_UI_NOT_RUN"
+  },
+  "preserved_failures": [
+    "Initial22-file pack omitted separately listed Psalms witness; existing Windows copy had CRLF and failed original hash gate",
+    "Windows controls exposed POSIX mode/symlink assumptions and original source newline mismatch",
+    "First Mac archive honored Windows autocrlf; canonical LF transport now verifies every Git blob",
+    "First Mac stage fixture used /var alias; unchanged control passes with real owned TMPDIR",
+    "Canonical original producer detected stale prepared menu hash; only pin corrected to the already accepted source"
+  ],
+  "required_actual_runs": {
+    "hosted_menu_tests": 4,
+    "separate_original_embedded_capture": 1,
+    "original_ui_matrix": 134,
+    "original_ui_oracles": 2,
+    "production_release": "REQUIRED_UNCHANGED",
+    "signing_and_owner_gates": "REQUIRED_UNCHANGED"
+  },
+  "validation_packet": {
+    "path": "Tests/HQ/system-integration/release/hosted-source-producer/r1-hosted-producer-validation-20261130.tar.gz",
+    "bytes": 118590,
+    "sha256": "305ccb502b81edff33b1d7fe7c2a7231d79d5cfeeae51325d8fbe1f1f1588454",
+    "members": 85
+  },
+  "product_unchanged_from": "cd8ac54c194e08038b0f7243e92fb12adde6be98"
+}

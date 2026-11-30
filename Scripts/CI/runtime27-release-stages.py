@@ -72,6 +72,13 @@ def build_evidence_paths():
                  "original-editor-release-simulator", "original-editor-release-device"]:
         if (base / name).exists():
             paths.append(base / name)
+    # Genuine hosted receipts and raw source captures travel with the exact
+    # build. Large original xcresults remain in the workflow's native-results
+    # artifact; portable summary/tree/log witnesses are retained here too.
+    hosted = ROOT / "build/artifacts/runtime27-hosted"
+    if hosted.exists():
+        paths.extend(path for path in sorted(hosted.rglob("*")) if path.is_file()
+                     and not any(part.endswith(".xcresult") for part in path.relative_to(hosted).parts))
     source_oracle = ROOT / "build/study-layout-source-oracle"
     if source_oracle.exists():
         paths.append(source_oracle)

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Sign owned device copies while retaining the exact admitted SDK code.
 
-The Simulator route continues to require complete byte equality. This module is
-only for Release/iphoneos. Mach-O layouts follow Apple's mach-o/loader.h; only
+The Simulator SDK route continues to require complete byte equality. Production
+signing remains Release/iphoneos; hosted-test app comparison explicitly selects
+Simulator/MH_EXECUTE without changing those defaults. Mach-O layouts follow
+Apple's mach-o/loader.h; only
 the two __LINKEDIT sizes, LC_CODE_SIGNATURE.datasize and a sole FAT slice's size
 are normalized. The FAT offset, alignment and zero padding remain bound.
 Every other byte preceding the already present signature remains bound.
@@ -46,12 +48,16 @@ def write(path, value):
     path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
 
 
-def macho_identity(path, *, expected_platform=2):
-    """Bind all code/data in one signed arm64 dylib, excluding signature storage.
+def macho_identity(path, *, expected_platform=2, expected_filetype=6):
+    """Bind all code/data in one signed arm64 image, excluding signature storage.
 
     The diagnostic platform parameter permits a real Simulator signing control;
-    production callers always use the default iOS platform, 2.
+    production SDK callers retain default iOS/platform2 and MH_DYLIB/type6.
+    The hosted-test app comparison explicitly selects Simulator7/MH_EXECUTE2;
+    it does not change the byte-exact Simulator SDK framework contract.
     """
+    require(type(expected_filetype) is int and expected_filetype in {2, 6},
+            "Only an explicit executable or default dylib inspection is supported")
     path = Path(path)
     require(path.is_file() and not path.is_symlink(), "Missing or redirected Mach-O")
     initial = path.stat()
@@ -91,7 +97,7 @@ def macho_identity(path, *, expected_platform=2):
         require(len(header) == 32, "Truncated Mach-O header")
         magic, cpu, subtype, kind, count, command_bytes, flags, reserved = struct.unpack("<8I", header)
         require(magic == 0xFEEDFACF and cpu == 0x0100000C and subtype & 0xFFFFFF == 0
-                and kind == 6, "Only an arm64 MH_DYLIB is admitted")
+                and kind == expected_filetype, "Unexpected arm64 Mach-O file type")
         require(1 <= count <= 4096 and count * 8 <= command_bytes <= 16 * 1024**2
                 and command_bytes < slice_bytes - 32, "Invalid Mach-O command bounds")
         commands = stream.read(command_bytes)

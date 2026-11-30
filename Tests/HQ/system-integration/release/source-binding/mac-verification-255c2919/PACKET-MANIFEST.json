@@ -1,0 +1,179 @@
+{
+  "files": {
+    "build/system-r1-final-source-255c2919-complete-inputs/RESULT.json": {
+      "bytes": 2469,
+      "sha256": "2a03104860f68b8dfbce7eaca0ad8801d774210ab18a0b61b75ee620557f6a93"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/exact-registered-input-materialization.json": {
+      "bytes": 2215,
+      "sha256": "6fac060498be43305d1dfa4eda143df5b921612c34a3398c58f2ec83cf07dff2"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/final-integration-source.json": {
+      "bytes": 42465,
+      "sha256": "dc057afdc0eac4615e52897bcc23e650d7a577a8fe65ea558d44401afc81effc"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/perf-original-frozen-inputs.json": {
+      "bytes": 16397,
+      "sha256": "8547e872c8c940ec379dae00c15e8cf390a9adb9465a0e9e754e2b31e38e0285"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/reader-v32-frozen-inputs.json": {
+      "bytes": 8242,
+      "sha256": "05971b88503dffc55907684d9b93ca04c9aeb6fd760635edbc6fa6ea6218dbc8"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/reader-v40-frozen-inputs.json": {
+      "bytes": 12279,
+      "sha256": "e2dbf8152de238afc387b4df822dee7f729f261ff5cd5b54d33e2498f862cba8"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-inspector-frozen-inputs.json": {
+      "bytes": 23904,
+      "sha256": "286a9717a78cf2f20963ff9621c090306282ecd389f7db0c22544f235621c5da"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-inspector-text-modes-frozen-inputs.json": {
+      "bytes": 23931,
+      "sha256": "cf291feb00d606c0f68e20b8655458d41ad846f39177eb99b5598e81be6818dc"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-offline-otzaria-frozen-inputs.json": {
+      "bytes": 23910,
+      "sha256": "9078e85e05740d016ed6f60acac9dff19de506e8eaedbf390ed15dd1ade14030"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-offline-zayit-frozen-inputs.json": {
+      "bytes": 23906,
+      "sha256": "dccc9d4c8db1bf8339bee6682e864b533deb6e30e14ecefc2d1c3047d87f4167"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-packages-frozen-inputs.json": {
+      "bytes": 23917,
+      "sha256": "90a452b70c1bbf5f097eb71977f5f9fa45bb29bb4fa526a78ed681aad1c2bb62"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-pages-frozen-inputs.json": {
+      "bytes": 23996,
+      "sha256": "14ceefe7d63a11e70ca20f040205c82f8f4ec4b9e8e9a74fa169fe007f7e7262"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-preview-hit-frozen-inputs.json": {
+      "bytes": 23913,
+      "sha256": "3640d4a038217d89c01ac315fb6e2ac27278125fc7059f378dbafb8bc16f759c"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-preview-reader-frozen-inputs.json": {
+      "bytes": 24035,
+      "sha256": "f59c7380e8b48ab6d74fed44053cba4b30786a38b8be27e93a164b744e161145"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-reader-continuous-pull-frozen-inputs.json": {
+      "bytes": 23933,
+      "sha256": "fe0dab8aceb63e626719fee71892ec8a5572a7708913ff6abe797d8de4dd4103"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-reader-pending-sql-frozen-inputs.json": {
+      "bytes": 23937,
+      "sha256": "86786c2559c27bfe55d7f1d3fefe8639a91e5ffe2c1207a5dfafdf671d0f101a"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-reader-selection-navigation-frozen-inputs.json": {
+      "bytes": 24058,
+      "sha256": "37a3863411346d543d36bbc0b71d2539e7ed6beb3395acb8408d2c4c1350441c"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-search-after-settings-frozen-inputs.json": {
+      "bytes": 23948,
+      "sha256": "cf4c24f14c7fcbb670be851aa13ac39219414f19f1535491902cbc0d16062988"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-sefaria-contexts-frozen-inputs.json": {
+      "bytes": 24050,
+      "sha256": "17fe1cbc94a8e3f81c64ea69d29723aea1ae4419819ebe4fc059e2dc7c744014"
+    },
+    "build/system-r1-final-source-255c2919-complete-inputs/study-settings-update-last-frozen-inputs.json": {
+      "bytes": 23925,
+      "sha256": "2509345d646f6073207c02623fba8f5b8bfd65a5f6d5e0c0ab7374d0f00156bb"
+    },
+    "build/system-r1-final-source-255c2919-exact-inputs/RESULT.json": {
+      "bytes": 1036,
+      "sha256": "653baade5a0d21106780b46ace0a49315910863bde6c48a002b7729bd9969422"
+    },
+    "build/system-r1-final-source-255c2919/RESULT.json": {
+      "bytes": 4897,
+      "sha256": "fb8869c6be418b79868effe09a1a3251b28547ab55a4eeacb9928cf03e5e4d5e"
+    },
+    "build/system-r1-final-source-255c2919/final-integration-source.json": {
+      "bytes": 1845,
+      "sha256": "3cb742223f72417cf8f1abdf9c53fe7729efa8e3f89e8a0604e84ba65b528e5a"
+    },
+    "build/system-r1-final-source-255c2919/perf-original-frozen-inputs.json": {
+      "bytes": 1777,
+      "sha256": "54b5b0dfd9b6c4267b726a88b7c555b6ae69a8bcc0e956c91a9e0ebeb7ab6ec9"
+    },
+    "build/system-r1-final-source-255c2919/reader-v32-frozen-inputs.json": {
+      "bytes": 1251,
+      "sha256": "5db4e91524d06f72c3bb4eae3d3d5b370fb40fe259e852afbdef91dbf05f6813"
+    },
+    "build/system-r1-final-source-255c2919/reader-v40-frozen-inputs.json": {
+      "bytes": 1500,
+      "sha256": "f0329b1c46a2f2fe6ac320503c4998aec831796860523cb0703b2e9188a1c262"
+    },
+    "build/system-r1-final-source-255c2919/study-inspector-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-inspector-text-modes-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-offline-otzaria-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-offline-zayit-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-packages-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-pages-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-preview-hit-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-preview-reader-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-reader-continuous-pull-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-reader-pending-sql-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-reader-selection-navigation-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-search-after-settings-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-sefaria-contexts-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "build/system-r1-final-source-255c2919/study-settings-update-last-frozen-inputs.json": {
+      "bytes": 1162,
+      "sha256": "c04ccb861feae37a1a23b243cde7b0f3d9bd0d59293394f28e29d66833a754f1"
+    },
+    "drivers/verify-r1-final-frozen-source-255c2919-complete-inputs.py": {
+      "bytes": 5915,
+      "sha256": "2f9bfead3d628b990d9ba134ad9b3cde0915638b0fcceee9dd66884f79c39cb5"
+    },
+    "drivers/verify-r1-final-frozen-source-255c2919-exact-inputs.py": {
+      "bytes": 5645,
+      "sha256": "60b439f51fec1251daba7b17167ab65889974c65e5e88b69a384078064c442c2"
+    },
+    "drivers/verify-r1-final-frozen-source-255c2919.py": {
+      "bytes": 5295,
+      "sha256": "0aa72efc09f27f54ce2c5456950c2a8a1575b177db8819a718687c5de80e1238"
+    }
+  },
+  "retains_failed_preparation_attempts": true,
+  "scope": "CANONICAL_SOURCE_INPUT_VERIFICATION_ONLY_NOT_NATIVE_ACCEPTANCE",
+  "source": "255c2919ed57c9158500f32b5cd4bba17e52e380"
+}

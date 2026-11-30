@@ -1,0 +1,11 @@
+{
+  "index_tree": "a8d86def6cceba4c9b7e904b2f70c508870b5d2e",
+  "previous_verified_tree": "d729e987d4fdb32a5b0c9006f0e7345915d9c04d",
+  "only_changed_source": [
+    "Scripts/CI/runtime27-release-manifest.json"
+  ],
+  "manifest_sha256": "15c750a5029f329c680eaf0ce8c07970ef1b432601a23b1f063a972b82dde3b1",
+  "manifest_git_blob": "d71388acce11c1feca0ecab30db9802d73c3e03c",
+  "actual_reviewed_menu_blob_sha256": "dcf46950d3f321a1fec144aa252091e50164af55aa7b43eae6038b583503bc68",
+  "scope": "EXACT_EXISTING_REVIEWED_SOURCE_PIN_CORRECTION_ONLY"
+}
