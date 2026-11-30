@@ -1,0 +1,85 @@
+{
+  "adoptionReceiptSHA256": "d50d817e67021efc44e8900e90a8aa95e83129b306f538e04657350f0c6dfdcb",
+  "archive": {
+    "bytes": 24161,
+    "path": "phase-signing-evidence.tar.gz",
+    "sha256": "ffa6564a213da18836250baa60966246d1768fe727b66212101ce6616e1f97eb"
+  },
+  "certificateOrProfileOperations": 0,
+  "earlierStoppedAttemptsRetained": true,
+  "nativeAcceptance": false,
+  "nativeTestsRun": 0,
+  "phaseHeads": {
+    "R2": "99e8ba876ecffd19572bec81935d4fcbec2b0543",
+    "R3": "8d58be78e452bb5953c722ac2751358638fd55e8",
+    "R4": "7ddeae47e00f1b7759a3e854288035799b6ab404",
+    "R5": "278f948e508b2d94e7e73fa10b93f19b32d66ce9",
+    "R6": "33648b8777610f4bd2c7444183c152ae64cd5aed"
+  },
+  "priorReadOnlySelectionProofCommit": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "records": [
+    {
+      "bytes": 1446,
+      "path": "FAILED_ATTEMPT_CUSTODY.json",
+      "sha256": "d92669453b8c0bfb04925ec0468d8e6afc1c91a361aa761d0b6230aa4d9d9024"
+    },
+    {
+      "bytes": 12678,
+      "path": "MERGED_SYNTAX.json",
+      "sha256": "c414a6b60a55802e8b3b4952c7264e4500a97a607c565a324ed235c1ba65d436"
+    },
+    {
+      "bytes": 11253,
+      "path": "PRECHECK.json",
+      "sha256": "db928e51d51a5ae740bf6c5879c2f3f672097e6999e59ddb01788feaa328223e"
+    },
+    {
+      "bytes": 10798,
+      "path": "R2-signing-resolution.patch",
+      "sha256": "a49bc834c08fd22e9d377232ae306f3777695c24f8ffe111ecbb91b49f3c5519"
+    },
+    {
+      "bytes": 377,
+      "path": "R2-source-continue.log",
+      "sha256": "7084fde44e5a64a1129fefc5b0d55938472a1276a8aab34cb0bb46b39011a0d4"
+    },
+    {
+      "bytes": 1600,
+      "path": "RESOLUTION_REVIEW.json",
+      "sha256": "693adcd33cb71fd4f77b96340436e3af92876b4fa6babf5295feb2f5626b827f"
+    },
+    {
+      "bytes": 2177,
+      "path": "RESULT-attempt2.json",
+      "sha256": "00c07e84a764870491c2c2b6221894c3a8c5a0921fa5256f33d0a536193f3677"
+    },
+    {
+      "bytes": 13407,
+      "path": "RESULT-attempt3.json",
+      "sha256": "d50d817e67021efc44e8900e90a8aa95e83129b306f538e04657350f0c6dfdcb"
+    },
+    {
+      "bytes": 1784,
+      "path": "RESULT.json",
+      "sha256": "5cab45e3c73ac6cc705749ed858abc2078c7e6a099bb08ff4888360b24bfae2f"
+    },
+    {
+      "bytes": 69701,
+      "path": "ios-testflight.resolved.yml",
+      "sha256": "d317c4036435db9a5be0899a29e831f55429a4839f1dda1b7344600732dcf620"
+    }
+  ],
+  "releaseSourceBindingUpdated": false,
+  "rootReview": {
+    "originalMainVerifierAndExtensionHelperUnchanged": true,
+    "protectedProductAndNativeTreesUnchanged": true,
+    "reviewedDiffSHA256": "a49bc834c08fd22e9d377232ae306f3777695c24f8ffe111ecbb91b49f3c5519",
+    "scope": "Combine the original R2-R6 extension profile path with the reviewed R1 existing-profile-first main selection. Preserve every original extension prepare/verify/settings/export/cleanup command and complete actual signed-app verifier. Use validated main identity/profile UUID and the same preflight/archive DerivedData.",
+    "validation": "Duplicate-key-rejecting YAML parse and bash -n of all 43 actual shell steps; no shell step execution."
+  },
+  "schema": "otzaria.system-phase-signing-merge-custody/1",
+  "sourceCommit": "22ff243b99419343dabdb5ba873ff66ecaa5a26d",
+  "status": "SOURCE_ONLY_SIGNING_MERGE_VERIFIED",
+  "testflightUploaded": false,
+  "workflowSHA256": "d317c4036435db9a5be0899a29e831f55429a4839f1dda1b7344600732dcf620"
+}
