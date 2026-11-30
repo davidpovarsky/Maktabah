@@ -1,0 +1,112 @@
+{
+  "schema": "otzaria.system-private-evidence-source-intake/1",
+  "status": "EXACT_REVIEWED_SOURCE_ADOPTED",
+  "atUTC": "2026-11-30T12:13:05.963239+00:00",
+  "sourceCommit": "dcf8029573a5bada425942efe18730f001bf3bf3",
+  "phases": [
+    {
+      "phase": "r2",
+      "before": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+      "after": "cd8fa7d40b9b112db868d601b5d64ccbd0517871",
+      "sourceCommit": "dcf8029573a5bada425942efe18730f001bf3bf3",
+      "exactBlobs": {
+        "Scripts/CI/system_phase_evidence_packet.py": "dd7ec53503648e94746bc1acfd78e954c6ca2be4",
+        "Scripts/CI/system_phase_private_evidence.py": "14e9ba8973e2e92fb678dcbae5c82e86533d3fa6",
+        "Scripts/CI/runtime27-release-stages.py": "3f7dba830517fcd673780cddfe4b7a93b9b668f8",
+        "Scripts/CI/runtime27_release_private_handoff.py": "4ddf3be15035f308cd99dfbefb188ba1075c2a10",
+        "Scripts/CI/verify-runtime27-release-gate.py": "b9292f7e3b3ed8b4ed8322df38ddc4819b15f93f"
+      },
+      "preserved": {
+        "Source": "a46108e8967c712a1538b985733b6f462082560f",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "eb566154a5a8e8ebfcd97c25049c27adf50b824a",
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah-iOSNativeTests": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "Podfile": "710efa2351ae97cc32d6b7c35201f7395368302d",
+        "Tests/HQ/system-integration/runtime": "8e9a58c6fc0ada958ccd856966afdfef349a23c7",
+        ".github/workflows/sefaria-embedded-validation.yml": "f98c4dac86f38ae524b21e1775f55254df425f11"
+      },
+      "nativeExecution": "NOT_RUN",
+      "gitStatus": "CLEAN"
+    },
+    {
+      "phase": "r3",
+      "before": "596443798b2a54539bf5c9ee55948a78cd8d3403",
+      "after": "7e9036d5757a9520c8c2ba5e951eaa5be1e6a775",
+      "sourceCommit": "dcf8029573a5bada425942efe18730f001bf3bf3",
+      "exactBlobs": {
+        "Scripts/CI/system_phase_evidence_packet.py": "dd7ec53503648e94746bc1acfd78e954c6ca2be4",
+        "Scripts/CI/system_phase_private_evidence.py": "14e9ba8973e2e92fb678dcbae5c82e86533d3fa6",
+        "Scripts/CI/runtime27-release-stages.py": "3f7dba830517fcd673780cddfe4b7a93b9b668f8",
+        "Scripts/CI/runtime27_release_private_handoff.py": "4ddf3be15035f308cd99dfbefb188ba1075c2a10",
+        "Scripts/CI/verify-runtime27-release-gate.py": "b9292f7e3b3ed8b4ed8322df38ddc4819b15f93f"
+      },
+      "preserved": {
+        "Source": "b552ec02207c2f1758f59db32e21310b697cd9b0",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "4349d9ffcb8ef7ec8d60d0a25efe1de9a68ec175",
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah-iOSNativeTests": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "Podfile": "710efa2351ae97cc32d6b7c35201f7395368302d",
+        "Tests/HQ/system-integration/runtime": "8e9a58c6fc0ada958ccd856966afdfef349a23c7",
+        ".github/workflows/sefaria-embedded-validation.yml": "d3e60ce2420c1ca4fa66c5cfbd6800b9942040f6"
+      },
+      "nativeExecution": "NOT_RUN",
+      "gitStatus": "CLEAN"
+    },
+    {
+      "phase": "r4",
+      "before": "290c8a86d97025ccc4504c5e8b92875ea505f569",
+      "after": "f8e964b6534253800434763dee8f266518641dfc",
+      "sourceCommit": "dcf8029573a5bada425942efe18730f001bf3bf3",
+      "exactBlobs": {
+        "Scripts/CI/system_phase_evidence_packet.py": "dd7ec53503648e94746bc1acfd78e954c6ca2be4",
+        "Scripts/CI/system_phase_private_evidence.py": "14e9ba8973e2e92fb678dcbae5c82e86533d3fa6",
+        "Scripts/CI/runtime27-release-stages.py": "3f7dba830517fcd673780cddfe4b7a93b9b668f8",
+        "Scripts/CI/runtime27_release_private_handoff.py": "4ddf3be15035f308cd99dfbefb188ba1075c2a10",
+        "Scripts/CI/verify-runtime27-release-gate.py": "b9292f7e3b3ed8b4ed8322df38ddc4819b15f93f"
+      },
+      "preserved": {
+        "Source": "89243e8f0be52a8c98bf423a2c92169a16bc34d4",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "7ac814e561deb55849b698bd7cc581573e9c3dc8",
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah-iOSNativeTests": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "Podfile": "710efa2351ae97cc32d6b7c35201f7395368302d",
+        "Tests/HQ/system-integration/runtime": "8e9a58c6fc0ada958ccd856966afdfef349a23c7",
+        ".github/workflows/sefaria-embedded-validation.yml": "dae553e02ce7c7a8a5b17e6e9b904b1f2aa6f733"
+      },
+      "nativeExecution": "NOT_RUN",
+      "gitStatus": "CLEAN"
+    },
+    {
+      "phase": "r5",
+      "before": "e56bad52f1d3d8a56f31d69606aa3d447ce0c459",
+      "after": "b53631cb08cd41893c87c72d2815b7e9ae5aa7a7",
+      "sourceCommit": "dcf8029573a5bada425942efe18730f001bf3bf3",
+      "exactBlobs": {
+        "Scripts/CI/system_phase_evidence_packet.py": "dd7ec53503648e94746bc1acfd78e954c6ca2be4",
+        "Scripts/CI/system_phase_private_evidence.py": "14e9ba8973e2e92fb678dcbae5c82e86533d3fa6",
+        "Scripts/CI/runtime27-release-stages.py": "3f7dba830517fcd673780cddfe4b7a93b9b668f8",
+        "Scripts/CI/runtime27_release_private_handoff.py": "4ddf3be15035f308cd99dfbefb188ba1075c2a10",
+        "Scripts/CI/verify-runtime27-release-gate.py": "b9292f7e3b3ed8b4ed8322df38ddc4819b15f93f"
+      },
+      "preserved": {
+        "Source": "b22007d773b6a637b52a3244ee33dba7c8696d94",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "e08641552ca03b15a319466691c0ace4038fe805",
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah-iOSNativeTests": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "Podfile": "710efa2351ae97cc32d6b7c35201f7395368302d",
+        "Tests/HQ/system-integration/runtime": "b2d9a1dd1f22f6b3ff25dc9674a0e378d2d1c120",
+        ".github/workflows/sefaria-embedded-validation.yml": "7ea6906ec1539d143997d88252c594977ea909f3"
+      },
+      "nativeExecution": "NOT_RUN",
+      "gitStatus": "CLEAN"
+    }
+  ],
+  "r1Unchanged": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+  "cumulative": "b53631cb08cd41893c87c72d2815b7e9ae5aa7a7",
+  "nativeAcceptance": false,
+  "releaseAcceptance": false
+}

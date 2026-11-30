@@ -1,0 +1,76 @@
+{
+  "status": "SOURCE_INTEGRATED_NATIVE_RUNTIME_AND_SOURCE_FREEZE_PENDING",
+  "heads": {
+    "r2": "f40b4e7d45155b04d89a284a8eab41d0788c8406",
+    "r3": "e2911b202255353a7435cf344c03e0db44cc5070",
+    "r4": "2388412b023ce26cc0f7312b82472971758db78b",
+    "r5": "6b4c4c7102e417de5138b9719dc40e81172656e2",
+    "cumulative": "6b4c4c7102e417de5138b9719dc40e81172656e2",
+    "r1": "f603a97f941b507cc4799ea655eb95bff00fcdf9"
+  },
+  "reports": [
+    {
+      "phase": "r3",
+      "before": "b91ca7b2f434763f945966da8b8d7b018b527079",
+      "head": "e2911b202255353a7435cf344c03e0db44cc5070",
+      "jobMinutes": 648,
+      "systemBudget": {
+        "additionalSeconds": 20880,
+        "caseCount": 9,
+        "hostedInputSeconds": 7200,
+        "phase": "R3",
+        "scope": "Summed existing native bounds plus shared setup/cleanup; original Release budget is separate",
+        "setupCleanupSeconds": 1800,
+        "uiSeconds": 11880
+      },
+      "preservedProductTrees": {
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Source/Otzaria/Actions": "23637e542a99fd6631aa2bf49c26a8587d3148ee"
+      },
+      "manifestChange": "Only two original external UITest dependencies",
+      "nativeExecuted": false
+    },
+    {
+      "phase": "r4",
+      "before": "03879953fb7e7134020d38acf256b39fab367868",
+      "head": "2388412b023ce26cc0f7312b82472971758db78b",
+      "jobMinutes": 783,
+      "systemBudget": {
+        "additionalSeconds": 28980,
+        "caseCount": 15,
+        "hostedInputSeconds": 7200,
+        "phase": "R4",
+        "scope": "Summed existing native bounds plus shared setup/cleanup; original Release budget is separate",
+        "setupCleanupSeconds": 1800,
+        "uiSeconds": 19980
+      },
+      "preservedProductTrees": {
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Source/Otzaria/Actions": "23637e542a99fd6631aa2bf49c26a8587d3148ee"
+      },
+      "manifestChange": "Only two original external UITest dependencies",
+      "nativeExecuted": false
+    },
+    {
+      "phase": "r5",
+      "before": "1fa6ed4c1d693bdf418a9db6705d31a5cbc8fe12",
+      "head": "6b4c4c7102e417de5138b9719dc40e81172656e2",
+      "jobMinutes": 1094,
+      "systemBudget": {
+        "additionalSeconds": 47640,
+        "caseCount": 29,
+        "hostedInputSeconds": 7200,
+        "phase": "R5",
+        "scope": "Summed existing native bounds plus shared setup/cleanup; original Release budget is separate",
+        "setupCleanupSeconds": 1800,
+        "uiSeconds": 38640
+      },
+      "preservedProductTrees": {
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Source/Otzaria/Actions": "c7bb924d8e64ddef2923c651b1492d16c91820d1"
+      },
+      "manifestChange": "Only two original external UITest dependencies",
+      "nativeExecuted": false
+    }
+  ]
+}

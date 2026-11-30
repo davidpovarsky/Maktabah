@@ -1,0 +1,73 @@
+{
+  "status": "ORIGINAL_HOSTED_PRODUCER_ADOPTED_SOURCE_ONLY",
+  "heads": {
+    "r2": "c0af11682b7ee0252695c3c9e98d02045df4c485",
+    "r3": "0e2f21d84dba8074ed79e1836d2ff85cd60c26a5",
+    "r4": "624937e5d6999667cae179ae286abc95af404470",
+    "r5": "ece55f2375ebfc6a08c568eb717b774ea507808e",
+    "cumulative": "ece55f2375ebfc6a08c568eb717b774ea507808e",
+    "r1": "f603a97f941b507cc4799ea655eb95bff00fcdf9"
+  },
+  "reports": [
+    {
+      "phase": "r2",
+      "before": "ab294766f71ebf13b56d002eb2d39ed22459db55",
+      "head": "c0af11682b7ee0252695c3c9e98d02045df4c485",
+      "originalProducer": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "preservedPhaseProductTrees": {
+        "Source": "b80dbe21d1545a9c249826351b2dcf1c385c46ee",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "6995539d1443aec4abf3ab75cf4db2c9318a3158",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "phasePodfilePreserved": true,
+      "nativeExecution": false
+    },
+    {
+      "phase": "r3",
+      "before": "201a2b5563fd54b08293699278c8e326918f59ac",
+      "head": "0e2f21d84dba8074ed79e1836d2ff85cd60c26a5",
+      "originalProducer": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "preservedPhaseProductTrees": {
+        "Source": "dfe418a37ec5bf714904b9c8985c98869bed06e7",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "1ea530b067c15f43f113d0c2e31f1e252d7d60e9",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "phasePodfilePreserved": true,
+      "nativeExecution": false
+    },
+    {
+      "phase": "r4",
+      "before": "d20701fab7585927f4fbeead01f8fe953dd05e29",
+      "head": "624937e5d6999667cae179ae286abc95af404470",
+      "originalProducer": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "preservedPhaseProductTrees": {
+        "Source": "d43ea644d5e8248f83895d94878e2a58253344f9",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "2cafcb75fe546511af68ee5a6d34f1631bb55b4e",
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "phasePodfilePreserved": true,
+      "nativeExecution": false
+    },
+    {
+      "phase": "r5",
+      "before": "2b0e50610fd2d8533bdcabc34b0895145e473b1f",
+      "head": "ece55f2375ebfc6a08c568eb717b774ea507808e",
+      "originalProducer": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "preservedPhaseProductTrees": {
+        "Source": "b22007d773b6a637b52a3244ee33dba7c8696d94",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+        "Maktabah.xcodeproj": "e08641552ca03b15a319466691c0ace4038fe805",
+        "Maktabah-iOSUITests": "553a35b4535112af2ea892487619d02eb7988352",
+        "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27"
+      },
+      "phasePodfilePreserved": true,
+      "nativeExecution": false
+    }
+  ]
+}
