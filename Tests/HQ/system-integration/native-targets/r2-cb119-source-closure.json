@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_COMPILER_DIAGNOSTIC_CORRECTIONS_NATIVE_RETRY_PENDING",
+  "baseSource": "614c196d72b627bfec06eacdd6df945ed5b144e0",
+  "nativeAttemptSource": "cb1194b7111e4a64c0f3d44279c61a46e43ddda9",
+  "nativeLogSHA256": "8891faec0eb30385dc18191a0e02ef0422e55e2accdf96ee6db32752a7de2ca7",
+  "nativeAttempt": {
+    "started": "2026-11-30T06:38:13.275183+00:00",
+    "finished": "2026-11-30T06:45:10.161536+00:00",
+    "seconds": 416.89,
+    "exitCode": 65,
+    "allOriginalPodsCompiled": true,
+    "swiftTargetSourceCompilationReached": true,
+    "priorGlogNamespaceDiagnosticResolved": true
+  },
+  "movedDeclaration": {
+    "name": "CleanedTextResult",
+    "from": "Source/Features/Reader/Models/ReaderState.swift",
+    "to": "Source/Features/Reader/Models/CleanedTextResult.swift",
+    "exactDeclarationSHA256": "431efc11ddb81177eee5839fd55c06422cb32fa669ff1300dc5ddd2b118290e6",
+    "beforeFileGitSHA256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63",
+    "declarationUnchanged": true,
+    "originalTargetMembershipsInheritedFrom": "ReaderState.swift"
+  },
+  "unchangedOriginalModelMembership": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+  "originalAPICorrection": {
+    "nativeHeader": "react-native/Libraries/AppDelegate/RCTRootViewFactory.h",
+    "nativeHeaderSHA256": "3ac5ed6c6de56dc09c4d975c9fe85b42ff4406eae566673ba7e1a7e1ed7abd9b",
+    "objectiveCDeclaration": "- (void)initializeReactHostWithLaunchOptions:(NSDictionary *__nullable)launchOptions;",
+    "swiftImportedCall": "initializeReactHost(launchOptions: nil)",
+    "evidence": "Actual extension Swift compiler diagnostic explicitly requires launchOptions:"
+  },
+  "originalModelBodiesChanged": false,
+  "originalRendererChanged": false,
+  "providerRuntimeReplaced": false,
+  "newNativeBuildClaim": false,
+  "runtimeClaim": false
+}

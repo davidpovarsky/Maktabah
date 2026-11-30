@@ -4819,6 +4819,50 @@
 			isa = PBXBuildFile;
 			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
 		};
+		6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		D476616A990F312F795935C6 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		862B74FF5B754AB74358E6BB /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		485C6DD7A867A6F3A231561D /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		D21A44B0B937EEF7ED9762F9 /* LibraryStudyLayoutPreferences.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */;
+		};
+		1B58DB9812FA941C50A7ACD7 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		AE4B8FF91EAE0C191823E706 /* LibraryStudyLayoutPreferences.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */;
+		};
+		E2C43485EDDC439502A9CBC3 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		D0841E6C9ED60F0639F8AC25 /* LibraryStudyLayoutPreferences.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */;
+		};
+		D4DBEA53F7A5F4DD42126238 /* CleanedTextResult.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
+		};
+		01FB607FF4A37B517698544F /* LibraryStudyLayoutPreferences.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7135,6 +7179,18 @@
 			path = "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		5FC9AB260388890E8F080516 /* CleanedTextResult.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Reader/Models/CleanedTextResult.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -9251,6 +9307,8 @@
 				F5C25DBB794DD20ED021228E /* SharedUserDataChangeSignal.swift */,
 				4F61B1B2CA65FDC02E2CF1A3 /* MaktabahSharedUserDataObserver.swift */,
 				E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */,
+				5FC9AB260388890E8F080516 /* CleanedTextResult.swift */,
+				FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -10342,6 +10400,7 @@
 				9AFADECAB1FFCD72BAB6A8C0 /* Array+Chunked.swift in Sources */,
 				8E78E5ABD8A838E741C644C9 /* LibraryCatalogCategoryIdentity.swift in Sources */,
 				315CB8E4DC1075256E09BA4D /* SefariaOriginalTextReadControl.swift in Sources */,
+				D476616A990F312F795935C6 /* CleanedTextResult.swift in Sources */,
 			);
 		};
 		4B7C90A52F83494200454BE1 /* Sources */ = {
@@ -10732,6 +10791,7 @@
 				71AD6BDF064EF3F4A548F476 /* Array+Chunked.swift in Sources */,
 				DF28B277690BE25B7E07818A /* LibraryCatalogCategoryIdentity.swift in Sources */,
 				DAE02CBE9D00C637E82D550D /* SefariaOriginalTextReadControl.swift in Sources */,
+				862B74FF5B754AB74358E6BB /* CleanedTextResult.swift in Sources */,
 			);
 		};
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
@@ -11437,6 +11497,7 @@
 				B1FF77E6647CA6AEDFA5A876 /* SharedUserDataChangeSignal.swift in Sources */,
 				4648A1AA926D20FCC85050F8 /* MaktabahSharedUserDataObserver.swift in Sources */,
 				AAF093308365507F4020DFBC /* SefariaOriginalTextReadControl.swift in Sources */,
+				6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -11508,6 +11569,7 @@
 				609D36DC1C22358EE5180052 /* BackgroundColor.swift in Sources */,
 				CF1CC8B6F3843936DF2222CD /* BookContent.swift in Sources */,
 				9DBE675669E23085267FADD1 /* CleanedTextKey.swift in Sources */,
+				485C6DD7A867A6F3A231561D /* CleanedTextResult.swift in Sources */,
 				F8889269A12FB6ABF50A1270 /* ProcessedArabicContent.swift in Sources */,
 				5DE016A79093654392F44CFE /* TOC.swift in Sources */,
 				308E1AE94F8ECAED9AA89B13 /* TOCNode.swift in Sources */,
@@ -11523,6 +11585,7 @@
 				0627D162A9FAA2D4A91DFF9B /* LibraryTextSectionWindow.swift in Sources */,
 				FCB4B513BBFD814935DD8AE6 /* QualifiedLocatorStore.swift in Sources */,
 				9668054B4DEDA3A52E43EAD0 /* LibraryStudyTextContext.swift in Sources */,
+				D21A44B0B937EEF7ED9762F9 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				A926EF8A9EFAFB6D9E35F93A /* LibraryStudyModels.swift in Sources */,
 				29C4E09A24162BFA40942E0D /* ActionAppIdentityBridge.swift in Sources */,
 				F49C9AE026D5127096F119D2 /* ActionBackendCoordinatorFacade.swift in Sources */,
@@ -11667,6 +11730,7 @@
 				C820D3916CBFD76FE1163023 /* BackgroundColor.swift in Sources */,
 				CF766162A44D63C65DE78D8E /* BookContent.swift in Sources */,
 				4E5A4A812B188FE535F45683 /* CleanedTextKey.swift in Sources */,
+				1B58DB9812FA941C50A7ACD7 /* CleanedTextResult.swift in Sources */,
 				CB7770348573BDD17961864C /* ProcessedArabicContent.swift in Sources */,
 				0BEDF5E1E3C4209261EDB3AC /* TOC.swift in Sources */,
 				8AEAE0AEBA4677BB934F1A70 /* TOCNode.swift in Sources */,
@@ -11683,6 +11747,7 @@
 				5E29C28542ABB16EBA89B0C7 /* LibraryTextSectionWindow.swift in Sources */,
 				5A4E196521D7E1F5E4C2E0D4 /* QualifiedLocatorStore.swift in Sources */,
 				0779C6903551E89AC53305DE /* LibraryStudyTextContext.swift in Sources */,
+				AE4B8FF91EAE0C191823E706 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				7CCE6DC790A6F660F3977FB1 /* LibraryStudyModels.swift in Sources */,
 				38F6DA0E0ABA0AC46D053194 /* LibraryStudyTextBlock.swift in Sources */,
 				D69023531090AD6C7E9E47AB /* ActionAppIdentityBridge.swift in Sources */,
@@ -11828,6 +11893,7 @@
 				11554E9CD4C333FB838E05DD /* BackgroundColor.swift in Sources */,
 				E29EF41CF219BD31996A1EC0 /* BookContent.swift in Sources */,
 				02E637DAD5D22C3B0981CA41 /* CleanedTextKey.swift in Sources */,
+				E2C43485EDDC439502A9CBC3 /* CleanedTextResult.swift in Sources */,
 				488583B7375761DD1FF0162E /* ProcessedArabicContent.swift in Sources */,
 				9B6DB25BB72E264175538A45 /* TOC.swift in Sources */,
 				0090C70AD89C0C8E6B0C25F1 /* TOCNode.swift in Sources */,
@@ -11843,6 +11909,7 @@
 				56384A077F07865C6C02D7EB /* LibraryTextSectionWindow.swift in Sources */,
 				00FEB4CD581C55A5A32FB126 /* QualifiedLocatorStore.swift in Sources */,
 				9AD000AFD15416205A008431 /* LibraryStudyTextContext.swift in Sources */,
+				D0841E6C9ED60F0639F8AC25 /* LibraryStudyLayoutPreferences.swift in Sources */,
 				85B83C9600ECF09562086604 /* LibraryStudyModels.swift in Sources */,
 				E6E4DFD412DFC0CF1C6C6836 /* LibraryStudyTextBlock.swift in Sources */,
 				761BDDB0161A497DD57FD6C1 /* ActionAppIdentityBridge.swift in Sources */,
@@ -12011,6 +12078,7 @@
 				EBCF560A926B5F9271FDCC22 /* BackgroundColor.swift in Sources */,
 				F6C827F9B39227FF755B44B5 /* BookContent.swift in Sources */,
 				2DBA1EA16D8CF525A4C0FAEB /* CleanedTextKey.swift in Sources */,
+				D4DBEA53F7A5F4DD42126238 /* CleanedTextResult.swift in Sources */,
 				E87032960A0DCFE48ED1EBD0 /* ProcessedArabicContent.swift in Sources */,
 				E5B1C9E73B8CE30B7A9DDACF /* TOC.swift in Sources */,
 				F2A52D2C26ADDFC59AE7C652 /* TOCNode.swift in Sources */,
@@ -12028,6 +12096,7 @@
 				7825CC5D796559B6A08C0FBD /* LibraryTextSectionWindow.swift in Sources */,
 				EE4B3C1CAE524D3BC2BD31E0 /* QualifiedLocatorStore.swift in Sources */,
 				884A8E1BC3DC74D5EFCFF372 /* LibraryStudyTextContext.swift in Sources */,
+				01FB607FF4A37B517698544F /* LibraryStudyLayoutPreferences.swift in Sources */,
 				60445590EC31A45637A44B8B /* LibraryStudyModels.swift in Sources */,
 				C908B2EA87BBF02ECA0FAA2A /* LibraryStudyTextBlock.swift in Sources */,
 				76B3E474DEE6C3DC5BB47ACC /* ActionAppIdentityBridge.swift in Sources */,
