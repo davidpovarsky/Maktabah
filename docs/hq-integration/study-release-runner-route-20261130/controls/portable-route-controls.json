@@ -1,0 +1,128 @@
+{
+  "scope": "PORTABLE_IDENTITY_ROUTING_AND_YAML_CONTROLS_ONLY",
+  "native_acceptance": false,
+  "summary": {
+    "scope": "PORTABLE_ROUTING_AND_IDENTITY_CONTROLS_ONLY",
+    "native_acceptance": false,
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true
+  },
+  "archive": {
+    "path": "portable-route-controls.zip",
+    "bytes": 7990,
+    "sha256": "d9152c4d93a9f70554b3ad7a7a93980b0a4b36c022cead5a52e79998108f5208"
+  },
+  "raw_files": [
+    {
+      "path": "attempt1/run-controls.py",
+      "bytes": 1942,
+      "sha256": "3a7b9f9ed7c8c757ddcc319ab0530d379f6e626422d4f0d0358b6b1793a8eb79"
+    },
+    {
+      "path": "attempt1/receipt.json",
+      "bytes": 4495,
+      "sha256": "84fa14eb8c0603d9e0815af468ed797e581ef484799182fa96ffa1385ffa74e9"
+    },
+    {
+      "path": "attempt1/controls-summary.json",
+      "bytes": 186,
+      "sha256": "421f4dacd6b315f4b62981f6ca8c2af82540f301d7fc229debd1793cf9409909"
+    },
+    {
+      "path": "attempt1/focused-controls.log",
+      "bytes": 15886,
+      "sha256": "5413e5fd915e6a70705e9e4d2e67f5342b48539d1db5cee271ab163cb1b1932f"
+    },
+    {
+      "path": "attempt1/python-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt2/run-controls.py",
+      "bytes": 1942,
+      "sha256": "3a7b9f9ed7c8c757ddcc319ab0530d379f6e626422d4f0d0358b6b1793a8eb79"
+    },
+    {
+      "path": "attempt2/receipt.json",
+      "bytes": 3065,
+      "sha256": "2a1b19eff6d355245241846f84113ca0b49994084fa7845ab93d618965f45f2d"
+    },
+    {
+      "path": "attempt2/controls-summary.json",
+      "bytes": 185,
+      "sha256": "914cf68e7e5d4e9fc52964878f8c03526cfde8cfe8a70936e75b2ebdd9bc44a2"
+    },
+    {
+      "path": "attempt2/focused-controls.log",
+      "bytes": 3087,
+      "sha256": "5b8284e582a51dab100cfc7cb43bdd64a0ba0aa64be12000cad91b7c529e5995"
+    }
+  ],
+  "original_bytes_preserved": true,
+  "candidate_sources": [
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "bytes": 64623,
+      "sha256": "44aa542299b014fbae09ab226b00978f047c274b74da4bfe8d5750eb9b7f300a"
+    },
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "bytes": 57907,
+      "sha256": "fa97548a61d740336e0dacab9e6cd4d6c568ac19317f0d390f805a036986059e"
+    },
+    {
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "bytes": 18209,
+      "sha256": "760d08fa951999f3339e5d90de06010c5daef14de17e93f56c8424fe442a12aa"
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "bytes": 21504,
+      "sha256": "85bf42576865e44791d23754c5f4ba0727e9eab4c8dec93168431722cd2e4b38"
+    },
+    {
+      "path": "Scripts/CI/study-layout-native.py",
+      "bytes": 36704,
+      "sha256": "b5e7395701ac4bb81a1cb0460eabf1e38e74f4e2f82174efcb383819a882d48a"
+    },
+    {
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "bytes": 16945,
+      "sha256": "7d05d2367c86da69e863470fe73a41e754729e213d676d4407ca0bfcd7bd4bf2"
+    },
+    {
+      "path": "Scripts/CI/test-retain-testflight-private-evidence.py",
+      "bytes": 18843,
+      "sha256": "f9adc42f501b40f2e44b63d0066e72309866a67e0dbf0e217de889a4060267ae"
+    },
+    {
+      "path": "Scripts/CI/test-study-release-runner-route.py",
+      "bytes": 10529,
+      "sha256": "f40a8384e2944ff8477d78b9280897364f6d254f22f3c0a718da0821ecbb6c42"
+    },
+    {
+      "path": "Scripts/CI/verify-study-layout-release-gate.py",
+      "bytes": 13418,
+      "sha256": "4ffe300aa2ec387e0f952cca8af072093b254d743ecbb0bbf9f0b02346322996"
+    },
+    {
+      "path": "docs/hq-integration/study-release-runner-route-20261130/README.md",
+      "bytes": 4453,
+      "sha256": "8ec6b464a91b69093427963e721cee18e65650ecfe1659709a8660d5c7b62b54"
+    },
+    {
+      "path": "docs/hq-integration/study-release-runner-route-20261130/queue-observation-0253.json",
+      "bytes": 10890,
+      "sha256": "11776beb025a9fbc6a047e49097031d82799fb72fbe5ad5a3d2d1fcd33df9064"
+    },
+    {
+      "path": "docs/hq-integration/study-release-runner-route-20261130/source-inverse-audit.json",
+      "bytes": 3334,
+      "sha256": "c0bd3bc21e4f7effe3766666685f81cf3f2dc493fd536f627214200b8bf4bb74"
+    }
+  ]
+}

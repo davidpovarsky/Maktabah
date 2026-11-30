@@ -154,6 +154,36 @@ class TestFlightBoundaries(unittest.TestCase):
             with self.subTest(case=index), self.assertRaises(RuntimeError):
                 self.identity(**case)
 
+    def test_study_route_binds_both_profiles_to_exact_observed_worker(self):
+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'study-release'}}
+        environment = {**self.environment, 'RUNNER_NAME': MOD.STUDY_RUNNER}
+        job = {**self.job, 'runner_group_id': 47, 'runner_group_name': 'Synthetic observed group',
+               'runner_name': MOD.STUDY_RUNNER, 'labels': sorted(MOD.STUDY_LABELS)}
+        for profile in MOD.PROFILES:
+            context = self.identity(event={'inputs': {**event['inputs'], 'data_profile': profile}},
+                                    environment={**environment, 'DATA_PROFILE': profile},
+                                    jobs=[{**job, 'name': 'Build, Sign, and Deliver ChavrusaText (' + profile + ')'}])
+            self.assertEqual((context['runner_route'], context['runner_name'], context['data_profile']),
+                             ('study-release', MOD.STUDY_RUNNER, profile))
+        cases = [dict(event=self.event),
+                 dict(event={'inputs': {**event['inputs'], 'runner_route': 'final-completion'}}),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.STUDY_LABELS | {'xcode-27'})}]),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.FINAL_LABELS)}]),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.STUDY_LABELS) + ['self-hosted']}]),
+                 dict(jobs=[{**job, 'runner_name': 'foreign-worker'}]),
+                 dict(environment={**environment, 'RUNNER_NAME': 'foreign-worker'}),
+                 dict(jobs=[{**job, 'runner_group_id': 0}]),
+                 dict(jobs=[{**job, 'runner_group_id': True}]),
+                 dict(jobs=[{**job, 'runner_group_name': 'GitHub Actions'}]),
+                 dict(jobs=[{**job, 'runner_group_name': ''}]),
+                 dict(jobs=[{**job, 'run_attempt': 2}]),
+                 dict(jobs=[{**job, 'head_sha': 'a' * 40}])]
+        for index, case in enumerate(cases):
+            arguments = dict(event=event, environment=environment, jobs=[job])
+            arguments.update(case)
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.identity(**arguments)
+
     def test_foreign_mode_profile_source_and_hosted_runner_are_refused(self):
         cases = [dict(environment={**self.environment, 'TESTFLIGHT_EVIDENCE_TRANSPORT': ''}),
                  dict(environment={**self.environment, 'GITHUB_EVENT_NAME': 'push'}),

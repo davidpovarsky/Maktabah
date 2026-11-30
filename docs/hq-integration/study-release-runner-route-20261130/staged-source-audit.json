@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "base_commit": "cada176113d9f832b23ba3913e1fb61fe50d320a",
+  "staged_source_tree": "476423a384e6b800c3b4e7817fcbb929e7220807",
+  "unchanged_product_trees": {
+    "Source": "fb2029be363196850e524c50c686245ce74eac01",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "4c529b2ef7f637c4cf53fdf56ac2d060629b2c53",
+    "Maktabah-iOSUITests": "863a7448d222e8f4db233d88584800f5cc0a1010",
+    "Maktabah-iOSNativeTests": "12c2b5105c6be1a521a1d1a84b92f53af927a306"
+  },
+  "all_staged_bytes_equal_actual_files": true,
+  "git_diff_check_exit_code": 0,
+  "staged_paths": [
+    ".github/workflows/ios-testflight.yml",
+    ".github/workflows/sefaria-embedded-validation.yml",
+    "Scripts/CI/retain-runtime27-release-evidence.py",
+    "Scripts/CI/retain-testflight-private-evidence.py",
+    "Scripts/CI/study-layout-native.py",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py",
+    "Scripts/CI/test-retain-testflight-private-evidence.py",
+    "Scripts/CI/test-study-release-runner-route.py",
+    "Scripts/CI/verify-study-layout-release-gate.py",
+    "docs/hq-integration/study-release-runner-route-20261130/README.md",
+    "docs/hq-integration/study-release-runner-route-20261130/queue-observation-0253.json",
+    "docs/hq-integration/study-release-runner-route-20261130/source-inverse-audit.json",
+    "docs/hq-integration/study-release-runner-route-20261130/controls/portable-route-controls.json",
+    "docs/hq-integration/study-release-runner-route-20261130/controls/portable-route-controls.zip"
+  ],
+  "original114_manifest_sha256": "efc17b2c9514f12cd55b787128d6f7c30c0acdbe37335cae87ff11caa4b11a5f"
+}

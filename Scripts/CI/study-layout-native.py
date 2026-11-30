@@ -520,6 +520,9 @@ def run_feature(args):
               "products_before": actual_products, "original_product_verification": before, "executions": {}}
     owned = []
     try:
+        route = module("verify-study-layout-release-gate.py")["observe_active_study_runner"](os.environ, source["checkout_sha"])
+        if route is not None:
+            result["runner_route_observation"] = route
         for target, origin in (("original-build.json", "build/hq-stage2/result.json"),
                                ("original-handoff.json", "build/runtime27-handoff/imported-build.json"),
                                ("handoff-import.json", "build/artifacts/runtime27/handoff-build-import-native.json"),

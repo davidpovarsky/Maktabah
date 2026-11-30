@@ -25,6 +25,8 @@ JOB = 'build-sign-and-upload'
 PROFILES = {'production', 'miniTest10'}
 OWNER_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-final-20261124', 'xcode-27'}
 FINAL_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-release-completion-20261130'}
+STUDY_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-study-release-20261130'}
+STUDY_RUNNER = 'otzaria-study-release-20261130-m1'
 PRIVATE_SUFFIXES = {'.mobileprovision', '.provisionprofile', '.keychain', '.keychain-db', '.cer', '.crt', '.csr', '.der', '.p7b', '.p7c'}
 PRIVATE_COMPONENTS = {'credentials', 'signing', 'certificates', 'profiles', 'provisioning profiles',
                       'private_keys', 'keychains', 'keychain', 'chavrusatext-asc-keys'}
@@ -50,7 +52,7 @@ def identity(root, environment, run, jobs, event):
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()
     inputs = event.get('inputs', {})
     runner_route = inputs.get('runner_route') or 'standard'
-    require(runner_route in {'standard', 'final-completion'}, 'Unknown TestFlight runner route')
+    require(runner_route in {'standard', 'final-completion', 'study-release'}, 'Unknown TestFlight runner route')
     profile = environment.get('DATA_PROFILE')
     ref = environment.get('GITHUB_REF', '')
     expected_input = inputs.get('expected_sha') or environment.get('GITHUB_SHA')
@@ -84,6 +86,16 @@ def identity(root, environment, run, jobs, event):
     # Keep the standard owner predicate intact; the isolated route is exact and opt-in.
     runner_matches_route = (labels == FINAL_LABELS if runner_route == 'final-completion'
                             else OWNER_LABELS.issubset(labels))
+    if runner_route == 'study-release':
+        requested = job.get('labels', [])
+        runner_matches_route = (isinstance(requested, list) and len(requested) == len(STUDY_LABELS)
+                                and all(isinstance(label, str) for label in requested)
+                                and labels == STUDY_LABELS
+                                and job.get('runner_name') == environment.get('RUNNER_NAME') == STUDY_RUNNER
+                                and type(job.get('runner_group_id')) is int and job['runner_group_id'] > 0
+                                and isinstance(job.get('runner_group_name'), str)
+                                and bool(job['runner_group_name'].strip())
+                                and job['runner_group_name'] != 'GitHub Actions')
     require(type(job.get('id')) is int and job['id'] > 0 and job.get('run_id') == numbers['GITHUB_RUN_ID']
             and job.get('run_attempt') == numbers['GITHUB_RUN_ATTEMPT'] and job.get('head_sha') == head
             and type(job.get('runner_id')) is int and job['runner_id'] > 0

@@ -145,6 +145,36 @@ class R27Boundaries(unittest.TestCase):
             with self.subTest(case=index), self.assertRaises(RuntimeError):
                 self.identity(**arguments)
 
+    def test_study_route_requires_release_exact_labels_worker_and_observed_group(self):
+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'study-release'}}
+        environment = {**self.environment, 'RUNNER_NAME': MOD.STUDY_RUNNER}
+        job = {**self.job, 'runner_group_id': 47, 'runner_group_name': 'Synthetic observed group',
+               'runner_name': MOD.STUDY_RUNNER, 'labels': sorted(MOD.STUDY_LABELS)}
+        for key, (stage, name) in MOD.JOBS.items():
+            context = self.identity(event=event, environment={**environment, 'GITHUB_JOB': key},
+                                    jobs=[{**job, 'name': name}])
+            self.assertEqual((context['runner_route'], context['runner_name'], context['stage']),
+                             ('study-release', MOD.STUDY_RUNNER, stage))
+        cases = [dict(event=self.event),
+                 dict(event={'inputs': {**event['inputs'], 'runtime27_mode': 'ui'}}),
+                 dict(event={'inputs': {**event['inputs'], 'runner_route': 'final-completion'}}),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.STUDY_LABELS | {'xcode-27'})}]),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.FINAL_LABELS)}]),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.STUDY_LABELS) + ['self-hosted']}]),
+                 dict(jobs=[{**job, 'runner_name': 'foreign-worker'}]),
+                 dict(environment={**environment, 'RUNNER_NAME': 'foreign-worker'}),
+                 dict(jobs=[{**job, 'runner_group_id': 0}]),
+                 dict(jobs=[{**job, 'runner_group_id': True}]),
+                 dict(jobs=[{**job, 'runner_group_name': 'GitHub Actions'}]),
+                 dict(jobs=[{**job, 'runner_group_name': ''}]),
+                 dict(jobs=[{**job, 'run_attempt': 2}]),
+                 dict(jobs=[{**job, 'head_sha': 'a' * 40}])]
+        for index, case in enumerate(cases):
+            arguments = dict(event=event, environment=environment, jobs=[job])
+            arguments.update(case)
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.identity(**arguments)
+
     def test_miniapps_identity_push_probe_and_foreign_checkout_are_refused(self):
         cases = [dict(environment={**self.environment, 'GITHUB_JOB': 'original-three-cases'}),
                  dict(environment={**self.environment, 'GITHUB_EVENT_NAME': 'push'}),

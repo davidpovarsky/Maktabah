@@ -13,10 +13,93 @@ import tempfile
 import study_layout_gate as gate
 
 ROOT = Path(__file__).resolve().parents[2]
+STUDY_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-study-release-20261130'}
+STUDY_RUNNER = 'otzaria-study-release-20261130-m1'
+BUILD_JOB = 'Release build and prototype'
 
 
 def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path], cwd=ROOT, timeout=120))
+
+
+def study_runner_route(jobs, run, head, *, active=False, event=None, environment=None):
+    """Bind the optional Study route to authenticated API jobs, never a receipt.
+
+    REST run metadata does not expose dispatch inputs. The committed workflow
+    selects these requested labels only for study-release AND mode=release.
+    The producer additionally checks GitHub's original event delivery. Group
+    identity is observed from the build job, not invented before registration.
+    Distinct ephemeral registrations may have distinct positive runner IDs.
+    """
+    def labels(job):
+        raw = job.get('labels', [])
+        return {v.casefold() for v in raw if isinstance(v, str)} if isinstance(raw, list) else set()
+
+    selected = [job for job in jobs if job.get('name') in {BUILD_JOB, gate.FEATURE_JOB}]
+    requested = event.get('inputs', {}).get('runner_route') if isinstance(event, dict) else None
+    is_study = requested == 'study-release' or any('otzaria-study-release-20261130' in labels(job) for job in selected)
+    if not is_study:
+        return None  # Existing standard/final-completion acceptance remains unchanged.
+    builds = [job for job in selected if job.get('name') == BUILD_JOB]
+    studies = [job for job in selected if job.get('name') == gate.FEATURE_JOB]
+    gate.require(len(builds) == len(studies) == 1, 'Dedicated Study route needs its unique original build and Study job')
+    build, study = builds[0], studies[0]
+    gate.require(type(run.get('id')) is int and run['id'] > 0
+                 and type(run.get('run_attempt')) is int and run['run_attempt'] > 0
+                 and run.get('head_sha') == head and run.get('event') == 'workflow_dispatch'
+                 and run.get('path') == gate.WORKFLOW
+                 and run.get('repository', {}).get('full_name') == gate.REPOSITORY
+                 and run.get('head_repository', {}).get('full_name') == gate.REPOSITORY,
+                 'Dedicated Study route has a foreign authenticated workflow/source')
+    rows = {}
+    for name, job in (('build', build), ('study', study)):
+        gate.require(isinstance(job.get('labels'), list) and len(job['labels']) == len(STUDY_LABELS)
+                     and all(isinstance(value, str) for value in job['labels']) and labels(job) == STUDY_LABELS
+                     and type(job.get('id')) is int and job['id'] > 0
+                     and job.get('run_id') == run['id'] and job.get('run_attempt') == run['run_attempt']
+                     and job.get('head_sha') == head and type(job.get('runner_id')) is int and job['runner_id'] > 0
+                     and job.get('runner_name') == STUDY_RUNNER
+                     and type(job.get('runner_group_id')) is int and job['runner_group_id'] > 0
+                     and isinstance(job.get('runner_group_name'), str) and bool(job['runner_group_name'].strip())
+                     and job['runner_group_name'] != 'GitHub Actions',
+                     'Dedicated Study route has a foreign label/worker/job identity')
+        current = active and name == 'study'
+        gate.require(job.get('status') == ('in_progress' if current else 'completed')
+                     and job.get('conclusion') == (None if current else 'success'),
+                     'Dedicated Study route has an incomplete/failed actual predecessor or job')
+        rows[name] = {key: job[key] for key in ('id', 'runner_id', 'runner_name', 'runner_group_id', 'runner_group_name')}
+        rows[name]['requested_labels'] = sorted(labels(job))
+    gate.require(build['id'] != study['id']
+                 and build['runner_group_id'] == study['runner_group_id']
+                 and build['runner_group_name'] == study['runner_group_name'],
+                 'Study runner group differs from its authenticated original build')
+    if active:
+        inputs = event.get('inputs', {}) if isinstance(event, dict) else {}
+        env = environment or {}
+        gate.require(inputs.get('runner_route') == 'study-release' and inputs.get('runtime27_mode') == 'release'
+                     and inputs.get('hq_stage2_expected_sha') == head
+                     and env.get('GITHUB_JOB') == 'study-layout-native' and env.get('RUNNER_NAME') == STUDY_RUNNER
+                     and env.get('GITHUB_RUN_ID') == str(run['id'])
+                     and env.get('GITHUB_RUN_ATTEMPT') == str(run['run_attempt']) and env.get('GITHUB_SHA') == head,
+                     'Original Study dispatch inputs/environment disagree with authenticated API jobs')
+    return {'route': 'study-release', 'runtime27_mode': 'release', 'checkout_sha': head,
+            'run_id': run['id'], 'run_attempt': run['run_attempt'], 'jobs': rows}
+
+
+def observe_active_study_runner(environment, head):
+    event = json.loads(Path(environment['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
+    if event.get('inputs', {}).get('runner_route') != 'study-release':
+        return None
+    run = api(f"repos/{gate.REPOSITORY}/actions/runs/{environment['GITHUB_RUN_ID']}")
+    page = api(f"repos/{gate.REPOSITORY}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")
+    jobs = page.get('jobs', [])
+    gate.require(page.get('total_count') == len(jobs), 'Incomplete authenticated Study runner job inventory')
+    return study_runner_route(jobs, run, head, active=True, event=event, environment=environment)
+
+
+def verify_runner_observation(result, observed):
+    gate.require(result.get('runner_route_observation') == observed,
+                 'Retained Study runner observation differs from authenticated same-run API jobs')
 
 
 def verify(args):
@@ -47,6 +130,7 @@ def verify(args):
     gate.require(producer.get("status") == "completed" and producer.get("conclusion") == "success"
                  and producer.get("run_id") == run["id"] and producer.get("run_attempt") == run["run_attempt"]
                  and producer.get("head_sha") == args.expected_sha, "Study producer job did not succeed for this exact attempt")
+    runner_route = study_runner_route(jobs, run, args.expected_sha)
     for row in selected.values():
         gate.require(gate.timestamp(producer["started_at"]) <= gate.timestamp(row["created_at"])
                      <= gate.timestamp(producer["completed_at"]), "Study artifact upload is outside its unique successful producer")
@@ -61,6 +145,7 @@ def verify(args):
         gate.require(core["digest"] == "sha256:" + actual, "Study artifact archive digest changed")
         retained = Path(temporary) / "evidence"
         gate.extract_archive(archive, retained)
+        verify_runner_observation(gate.read(retained, "RESULT.json"), runner_route)
         proof = gate.read(retained, "build/handoff-import.json")
         if proof.get("status") == "AUTHENTICATED_PRIVATE_SAME_RUN_HANDOFF":
             release_path = f"repos/{gate.REPOSITORY}/releases/{proof['release']['id']}"

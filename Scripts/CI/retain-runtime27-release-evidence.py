@@ -26,6 +26,8 @@ JOBS = {'runtime27': ('build', 'Release build and prototype'),
         'runtime27-release-production': ('production', 'Release production upgrade and final acceptance')}
 HQ_EVIDENCE = ('original-editor', 'original-editor-release-simulator', 'original-editor-release-device')
 FINAL_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-release-completion-20261130'}
+STUDY_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-study-release-20261130'}
+STUDY_RUNNER = 'otzaria-study-release-20261130-m1'
 
 
 def require(value, reason):
@@ -50,7 +52,7 @@ def identity(root, environment, run, jobs, event):
     selected = environment.get('GITHUB_JOB')
     inputs = event.get('inputs', {})
     runner_route = inputs.get('runner_route') or 'standard'
-    require(runner_route in {'standard', 'final-completion'}, 'Unknown R27 runner route')
+    require(runner_route in {'standard', 'final-completion', 'study-release'}, 'Unknown R27 runner route')
     require(environment.get('GITHUB_ACTIONS') == 'true'
             and environment.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
             and environment.get('GITHUB_REPOSITORY') == REPOSITORY
@@ -79,7 +81,17 @@ def identity(root, environment, run, jobs, event):
     matches = [job for job in jobs if job.get('name') == job_name]
     require(len(matches) == 1, 'Current R27 job identity is missing or ambiguous')
     job = matches[0]
-    if runner_route == 'final-completion':
+    if runner_route == 'study-release':
+        requested = job.get('labels', [])
+        runner_matches_route = (isinstance(requested, list) and len(requested) == len(STUDY_LABELS)
+                                and all(isinstance(label, str) for label in requested)
+                                and {label.casefold() for label in requested} == STUDY_LABELS
+                                and job.get('runner_name') == environment.get('RUNNER_NAME') == STUDY_RUNNER
+                                and type(job.get('runner_group_id')) is int and job['runner_group_id'] > 0
+                                and isinstance(job.get('runner_group_name'), str)
+                                and bool(job['runner_group_name'].strip())
+                                and job['runner_group_name'] != 'GitHub Actions')
+    elif runner_route == 'final-completion':
         # Repository self-hosted workers use their own runner group, not GitHub Actions.
         # Bind the explicit route to this exact authenticated job and current worker.
         labels = {label.casefold() for label in job.get('labels', []) if isinstance(label, str)}
