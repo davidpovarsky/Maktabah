@@ -1,47 +1,63 @@
 # Original native dependency compatibility
 
-Owner: system-integration background/native-closure agent. Base native checkpoint:
-798bb579677c14ee1d6f9301d5635566f2eab7d6.
+Owner: system-integration background/native-closure agent. Initial real native
+checkpoint: 798bb579677c14ee1d6f9301d5635566f2eab7d6.
 
-The first real iOS 27 extension compilation rejected React Native 0.81.6's
-direct UIApplication.sharedApplication call in RCTScrollView.m line 313.
-The original RCTUtils.h already exposes RCTSharedApplication(), documented
-to return nil in an app extension. Its pinned implementation checks the main
-bundle's .appex suffix before accessing the normal app singleton. The generated
-overlay changes only that call site to the original helper. The normal app
-continues to receive its original UIApplication instance from the same Pod.
+Actual iOS 27 extension compilation rejected React Native 0.81.6's direct
+UIApplication.sharedApplication use in RCTScrollView.m, followed by AppAuth's
+custom-browser calls. A source audit of the actual generated Pods membership
+found the same unguarded application access in Fabric scrolling and several
+original Expo/authentication UI modules. All affected Pods inherit
+APPLICATION_EXTENSION_API_ONLY=YES in their generated xcconfigs.
 
-Source ownership is preserved:
+The original RCTUtils.h already exposes RCTSharedApplication(), documented to
+return nil in an app extension. Its pinned implementation checks the main
+bundle's .appex suffix before accessing the normal app singleton. These
+generated overlays connect the exact UI access points to that original helper.
+The normal app receives the same original UIApplication instance. No content
+provider, text parser, search algorithm, authentication store or engine is
+replaced.
 
-- The shared installed react-native package is read-only.
-- The original package lock, package manifest, source file and original helper
-  files must match their recorded SHA256 values.
-- CocoaPods generates one verified source under Pods/MaktabahSystemSources and
-  binds the original React-Core source build entry to it. All other original
-  source and compiler settings remain in place.
-- The native verification phase checks source, helper and output bytes and the
-  exact source commit before compilation. A changed dependency requires an
-  explicit reviewed manifest update; it is never patched by a broad regex.
-- APPLICATION_EXTENSION_API_ONLY stays enabled. Shared Pod targets receive no
-  extension-specific behavior flag that could change the main app.
-- Every system host must declare an .appex product, matching the original
-  helper's existing runtime extension check.
+| Original owner | Exact native connection |
+| --- | --- |
+| React Native | Classic and Fabric scroll responder application lookup |
+| Expo Modules Core | Existing delegate fallback and current-view-controller lookup |
+| Expo Constants | Status bar lookup, which has no application in this host |
+| Expo KeepAwake | Original idle timer access; activation explicitly rejects an extension |
+| AppAuth | Custom-browser launch returns NO before app-only configuration when no application exists |
+| GoogleSignIn | Existing nil-window/completion path in its UI error handler |
+| RN Apple Authentication and InAppBrowser | Existing presentation-window lookups |
 
-The compatibility manifest is native-extension-compatibility-v1.json. The
-adjacent patch records the one original connection point for review; the
-CocoaPods generator performs the same exact replacement without editing the
-installed original file. Generated receipts bind input/output hashes and the
-project source commit. They do not certify native execution.
+Source ownership and admission:
 
-The first failed build retained a real
-Build/Products/Debug-iphoneos/MaktabahSystemIntents.appex directory and the
-same .appex product reference in the actual CocoaPods-integrated Xcode project.
-That verifies the generated wrapper suffix, not Bundle.main during a running
-extension. Cold hosted execution remains a separate acceptance requirement.
+- Shared node_modules and the downloaded original Pod sources remain unchanged.
+- The original package lock, npm package manifests or CocoaPods version/spec
+  identities, source files and original helper files match recorded hashes.
+- CocoaPods generates only the approved files under Pods/MaktabahSystemSources
+  and binds the original source build entries to those exact outputs.
+- The two previously independent authentication Pods gain an explicit build
+  dependency on the already-linked original React-Core helper product.
+- Every native build verifies source, helper and output bytes and the exact
+  project commit. An upstream change fails admission until its small connection
+  points are reviewed again.
+- No compiler availability suppression or shared extension behavior flag is
+  added. The same Pod product preserves normal app behavior.
+- Every system host declares an .appex product, matching the original runtime
+  check. The first real build actually created MaktabahSystemIntents.appex in
+  Build/Products/Debug-iphoneos, matching its CocoaPods-integrated PBX reference.
+  That is wrapper evidence; Bundle.main in a running extension remains a
+  separate cold-host acceptance requirement.
+
+The manifest is native-extension-compatibility-v2.json. The adjacent
+original-native-extension-helpers-v2.patch records all exact original changes
+for review. The generator applies the same bounded replacements in generated
+copies and does not edit the installed source. Receipts bind every input and
+output and do not certify native execution.
 
 Controls:
 ruby Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb
 
-The controls reject altered input, ambiguous/missing connection points, wrong
-output hashes and linked output destinations. Actual compiler and runtime
-results must come from the real Xcode target.
+Ten controls cover unchanged surrounding source, changed inputs, exact approved
+occurrence counts, missing/ambiguous connection points, output hashes and linked
+output destinations. The actual Xcode compiler and cold extension execution
+provide native qualification.

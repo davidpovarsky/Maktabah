@@ -43,6 +43,18 @@ end
 OverlayControls.rejects('Wrong generated-source hash was admitted') do
   MaktabahSystemNativeSources.transform(source, rule.merge('outputSHA256' => '0' * 64))
 end
+repeated_rule = { 'inputSHA256' => MaktabahSystemNativeSources.digest(duplicate),
+  'replacements' => [{ 'before' => 'original()', 'after' => 'originalExtensionAware()', 'occurrences' => 2 }],
+  'outputSHA256' => MaktabahSystemNativeSources.digest("originalExtensionAware()\noriginalExtensionAware()\n") }
+OverlayControls.check(MaktabahSystemNativeSources.transform(duplicate, repeated_rule) ==
+                      "originalExtensionAware()\noriginalExtensionAware()\n", 'Exact approved occurrence count differed')
+OverlayControls.rejects('A later missing connection point was admitted') do
+  MaktabahSystemNativeSources.transform(source, rule.merge('replacements' => [
+    { 'before' => 'original()', 'after' => 'originalExtensionAware()', 'occurrences' => 1 },
+    { 'before' => 'missing()', 'after' => 'anything()', 'occurrences' => 1 }]))
+end
+OverlayControls.check(source == "before\noriginal()\nafter\n", 'Failed multi-step generation changed its original')
+
 Dir.mktmpdir('maktabah-native-overlay-controls-') do |directory|
   root = Pathname.new(directory)
   output = root.join('generated/source.m')
@@ -64,5 +76,5 @@ Dir.mktmpdir('maktabah-native-overlay-controls-') do |directory|
     MaktabahSystemNativeSources.owned_directory(root, root.join('linked-parent/child'))
   end
 end
-puts JSON.pretty_generate(status: 'PATCH_CONTROL_TESTS_PASS_NOT_NATIVE_ACCEPTANCE', controls: 8,
+puts JSON.pretty_generate(status: 'PATCH_CONTROL_TESTS_PASS_NOT_NATIVE_ACCEPTANCE', controls: 10,
                           nativeRuntimeExecuted: false, originalDependencyEdited: false)
