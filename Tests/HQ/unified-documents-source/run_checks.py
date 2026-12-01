@@ -40,14 +40,37 @@ def json_bytes(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, indent=2).encode("utf-8") + b"\n"
 
 
+def select_cases(available, requested):
+    if not available or len(set(available)) != len(available):
+        raise ValueError("Missing or duplicate source-anchor case declarations")
+    if requested is None:
+        return list(available)
+    if not requested or any(not name or name not in available for name in requested):
+        raise ValueError("Unknown or empty source-anchor case selection")
+    if len(set(requested)) != len(requested):
+        raise ValueError("Duplicate source-anchor case selection")
+    selected = set(requested)
+    return [name for name in available if name in selected]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--evidence-directory", type=Path, required=True)
     parser.add_argument("--source-sha", help="Exact commit reported by the transfer owner if this is a source archive")
     parser.add_argument("--reuse-receipt", type=Path, help="Reuse a previously accepted identical dependency/toolchain fingerprint")
+    parser.add_argument("--case", action="append", dest="cases",
+                        help="Run only this exact named case (repeatable); unknown, empty or duplicate selections fail")
     options = parser.parse_args()
     root = options.source_root.resolve(strict=True)
+    # Validate selection before compiler/toolchain dispatch. The Swift driver
+    # independently validates the same names before executing any case.
+    available_cases = re.findall(r'try check\("([^\"]+)"\)',
+        (root / "Tests/HQ/unified-documents-source/SourceAnchorChecks.swift").read_text())
+    try:
+        selected_cases = select_cases(available_cases, options.cases)
+    except ValueError as error:
+        parser.error(str(error))
     evidence = options.evidence_directory.absolute()
     if not options.evidence_directory.is_absolute():
         parser.error("--evidence-directory must be an absolute, new, owner-assigned directory")
@@ -94,7 +117,7 @@ def main():
             if path.is_file():
                 inputs.add(path.relative_to(root).as_posix())
     hashes = {name: sha256((root / name).read_bytes()) for name in sorted(inputs)}
-    fingerprint = sha256(json_bytes({"inputs": hashes, "toolchain": toolchain}))
+    fingerprint = sha256(json_bytes({"inputs": hashes, "toolchain": toolchain, "selected_cases": selected_cases}))
     if options.reuse_receipt:
         accepted = json.loads(options.reuse_receipt.read_text())
         if accepted.get("fingerprint") == fingerprint and accepted.get("state") == "passed":
@@ -151,11 +174,13 @@ let package = Package(
     (evidence / "input-manifest.json").write_bytes(json_bytes({
         "source_sha": source_sha, "fingerprint": fingerprint, "inputs": hashes,
         "toolchain": toolchain, "harness_manifest_sha256": sha256(manifest.encode()),
+        "selected_cases": selected_cases, "available_case_count": len(available_cases),
         "owner": "PRO-03-source-anchors", "conversation_id": "conv-7ba26ad237ae4ea2a3d404a853f073cb",
         "scope": "source-anchor projection and native codec composition only",
     }))
     command = [swift, "run", "--verbose", "--package-path", str(harness), "--scratch-path", str(evidence / "build"),
-               "--configuration", "debug", *build_system_options, *compiler_options, "SourceAnchorChecks"]
+               "--configuration", "debug", *build_system_options, *compiler_options, "SourceAnchorChecks",
+               *[argument for name in selected_cases for argument in ("--case", name)]]
     started = datetime.now(timezone.utc).isoformat()
     with (evidence / "build-and-checks.log").open("wb") as log:
         outcome = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
@@ -165,6 +190,7 @@ let package = Package(
         "started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(),
         "log_sha256": sha256((evidence / "build-and-checks.log").read_bytes()),
         "toolchain": toolchain,
+        "selected_cases": selected_cases, "available_case_count": len(available_cases),
         "scope": "new source-anchor checks only; no UI, shared SDK, database or release acceptance",
     }
     (evidence / "receipt.json").write_bytes(json_bytes(receipt))

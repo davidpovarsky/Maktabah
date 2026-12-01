@@ -191,7 +191,28 @@ enum OtzariaSourceAnchorBridge {
     /// persistence format. Identity comparison must not discard provider revisions
     /// from the returned reference or turn the annotation digest into a revision.
     static func sameSourceIdentity(_ lhs: ActionTextRef, _ rhs: ActionTextRef) -> Bool {
-        lhs.backend == rhs.backend && lhs.workKey == rhs.workKey && lhs.position == rhs.position
+        guard lhs.backend == rhs.backend, lhs.workKey.utf8.elementsEqual(rhs.workKey.utf8) else { return false }
+        switch (lhs.position, rhs.position) {
+        case (.legacyLine(let lhs), .legacyLine(let rhs)): return lhs == rhs
+        case (.canonicalRef(let lhs), .canonicalRef(let rhs)): return lhs.utf8.elementsEqual(rhs.utf8)
+        default: return false
+        }
+    }
+
+    /// Provider-owned revision tokens are opaque too. Synthesized String
+    /// equality must not fold a distinct UTF-8 token into a current source.
+    static func sameNativeReference(_ lhs: ActionTextRef, _ rhs: ActionTextRef) -> Bool {
+        sameSourceIdentity(lhs, rhs)
+            && sameOptionalToken(lhs.catalogRevision, rhs.catalogRevision)
+            && sameOptionalToken(lhs.dataRevision, rhs.dataRevision)
+    }
+
+    private static func sameOptionalToken(_ lhs: String?, _ rhs: String?) -> Bool {
+        switch (lhs, rhs) {
+        case (nil, nil): return true
+        case (.some(let lhs), .some(let rhs)): return lhs.utf8.elementsEqual(rhs.utf8)
+        default: return false
+        }
     }
 
     private static func integer(_ key: String, in fields: ActionObject) throws -> Int64 {

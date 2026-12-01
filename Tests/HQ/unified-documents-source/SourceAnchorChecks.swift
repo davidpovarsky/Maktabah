@@ -92,17 +92,9 @@ private enum SourceAnchorChecks {
     static func main() throws {
         var passed = 0
         var failures: [String] = []
-        func check(_ name: String, _ body: () throws -> Void) throws {
-            FileHandle.standardError.write(Data("START \(name)\n".utf8))
-            do {
-                try body()
-                passed += 1
-                FileHandle.standardError.write(Data("PASS \(name)\n".utf8))
-            } catch {
-                let failure = "\(name): \(error)"
-                failures.append(failure)
-                FileHandle.standardError.write(Data("FAIL \(failure)\n".utf8))
-            }
+        var cases: [(name: String, run: () throws -> Void)] = []
+        func check(_ name: String, _ body: @escaping () throws -> Void) throws {
+            cases.append((name, body))
         }
 
         try check("original-witness-export-retains-all-metadata-and-no-new-schema") {
@@ -313,8 +305,90 @@ private enum SourceAnchorChecks {
             }
         }
 
+        try check("source-identifiers-use-exact-utf8-without-alias-folding") {
+            let original = "\u{212B}", alternate = "\u{00C5}"
+            try require(original == alternate && !original.utf8.elementsEqual(alternate.utf8), "Fixture must be canonically equivalent but byte-distinct")
+            let work = TextLocator(backend: .sefariaEmbedded, workKey: "work:" + original, position: .canonicalRef("Chapter 1:1"))
+            let ref = TextLocator(backend: .sefariaEmbedded, workKey: "work:stable", position: .canonicalRef("Chapter " + original))
+            for (stored, changed) in [
+                (work, TextLocator(backend: .sefariaEmbedded, workKey: "work:" + alternate, position: work.position)),
+                (ref, TextLocator(backend: .sefariaEmbedded, workKey: ref.workKey, position: .canonicalRef("Chapter " + alternate)))
+            ] {
+                let anchor = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: try Fixture.metadata(locator: stored))
+                _ = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(stored), variant: .withoutDiacritics)
+                try requireIssue(.sourceIdentityMismatch) {
+                    _ = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(changed), variant: .withoutDiacritics)
+                }
+            }
+            let anchor = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: try Fixture.metadata(locator: work))
+            let match = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(work), variant: .withoutDiacritics)
+            let wrongSection = ActionTextRef(backend: .sefariaEmbedded, workKey: "work:" + alternate, position: .canonicalRef("Chapter 1"))
+            try requireIssue(.destinationMismatch) {
+                _ = try OtzariaSourceAnchorNavigation(selection: match,
+                    destination: .init(sectionLocator: wrongSection, focusLocator: match.reference))
+            }
+        }
+
+        try check("navigation-rejects-canonical-equivalent-provider-revisions") {
+            let original = "revision:\u{212B}", alternate = "revision:\u{00C5}"
+            try require(original == alternate && !original.utf8.elementsEqual(alternate.utf8), "Fixture must be canonically equivalent but byte-distinct")
+            let anchor = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: try Fixture.metadata())
+            let base = try Fixture.source().locator
+            let exact = ActionTextRef(backend: base.backend, workKey: base.workKey, position: base.position,
+                                      catalogRevision: original, dataRevision: original)
+            let match = try OtzariaSourceAnchorBridge.match(anchor,
+                against: .init(locator: exact, sourceText: Fixture.text), variant: .withoutDiacritics)
+            let admitted = try OtzariaSourceAnchorNavigation(selection: match, destination: .init(sectionLocator: exact))
+            try require(admitted.nativeDestination.sectionLocator.catalogRevision!.utf8.elementsEqual(original.utf8),
+                        "Exact provider token was not retained")
+            for changed in [
+                ActionTextRef(backend: exact.backend, workKey: exact.workKey, position: exact.position,
+                              catalogRevision: alternate, dataRevision: original),
+                ActionTextRef(backend: exact.backend, workKey: exact.workKey, position: exact.position,
+                              catalogRevision: original, dataRevision: alternate)
+            ] {
+                try requireIssue(.destinationMismatch) {
+                    _ = try OtzariaSourceAnchorNavigation(selection: match, destination: .init(sectionLocator: changed))
+                }
+            }
+            let absent = ActionTextRef(backend: exact.backend, workKey: exact.workKey, position: exact.position)
+            let empty = ActionTextRef(backend: exact.backend, workKey: exact.workKey, position: exact.position, catalogRevision: "")
+            try require(!OtzariaSourceAnchorBridge.sameNativeReference(absent, empty), "Absent and empty revisions collapsed")
+        }
+
+        // Register all cases before executing any. A typo or explicitly empty
+        // selection must fail, never produce a zero-case or partial false pass.
+        let arguments = Array(CommandLine.arguments.dropFirst())
+        let names = Set(cases.map(\.name))
+        guard names.count == cases.count else { throw CheckFailure(description: "Duplicate case declarations") }
+        var requested: [String] = [], index = 0
+        while index < arguments.count {
+            guard arguments[index] == "--case", index + 1 < arguments.count,
+                  !arguments[index + 1].isEmpty else { throw CheckFailure(description: "Invalid or empty case selection") }
+            requested.append(arguments[index + 1])
+            index += 2
+        }
+        guard Set(requested).count == requested.count, requested.allSatisfy(names.contains) else {
+            throw CheckFailure(description: "Unknown or duplicate case selection")
+        }
+        let selected = requested.isEmpty ? cases : cases.filter { requested.contains($0.name) }
+        guard !selected.isEmpty else { throw CheckFailure(description: "Empty case selection") }
+        for item in selected {
+            FileHandle.standardError.write(Data("START \(item.name)\n".utf8))
+            do {
+                try item.run()
+                passed += 1
+                FileHandle.standardError.write(Data("PASS \(item.name)\n".utf8))
+            } catch {
+                let failure = "\(item.name): \(error)"
+                failures.append(failure)
+                FileHandle.standardError.write(Data("FAIL \(failure)\n".utf8))
+            }
+        }
+
         let receipt: [String: Any] = ["suite": "PRO-03 Otzaria source-anchor focused checks", "passed": passed,
             "failed": failures.count, "failures": failures,
+            "selectedCases": selected.map(\.name), "availableCaseCount": cases.count,
             "scope": "native source projection and codec composition; no live UI, database migration or SDK acceptance"]
         let receiptBytes = try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
         FileHandle.standardOutput.write(receiptBytes + Data([0x0A]))
