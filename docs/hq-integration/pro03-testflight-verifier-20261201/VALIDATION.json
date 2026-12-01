@@ -1,0 +1,62 @@
+{
+  "baseSHA": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "branch": "otz/pro03-release-20261201",
+  "files": {
+    "Scripts/CI/test-wait-for-testflight-build.py": {
+      "bytes": 15763,
+      "sha256": "d161983a8ccc9152ae142a3c0272ec499e3e5238e3696dbea9715a2010e556e3"
+    },
+    "Scripts/CI/wait-for-testflight-build.py": {
+      "bytes": 18604,
+      "sha256": "0faacba26c5353df8238153e713aa8937b96535b638bdbb0daf890bcfa1f4e84"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/README.md": {
+      "bytes": 7493,
+      "sha256": "7b4f5f0841fccef7d78073c71d04680049899eee1e7424028cf7dd1f9fdf2a85"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/asc-current-summary.json": {
+      "bytes": 4889,
+      "sha256": "129c57ddad8ae1b9b5e94e4691dedeec399f61bcc709c93c305c2e51485be238"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/baseline-custody.json": {
+      "bytes": 355,
+      "sha256": "35167738b31709ee2b5b4cfc3d3ee84b013830a11f8bb12b8cc8da719d772f06"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/baseline-red.txt.gz": {
+      "bytes": 2883,
+      "sha256": "2cfe34b165202589d0742b4bb72b0e8afaeeca9b55b515d86047ec10d3d5faca"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/beta-detail-null-response.json": {
+      "bytes": 1123,
+      "sha256": "7fc0309ec5d68423266727815b371a0b8f8aeada3a80eba10ec9ac58dcc1dc41"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/fixtures-green.txt": {
+      "bytes": 3552,
+      "sha256": "d146639bd4f61a96d97e34cf8e672490f7b1f1f6ddd9532d8017d1bac51171e3"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/live-verifier-11201-candidate.json": {
+      "bytes": 1054,
+      "sha256": "e60781b21957cba416fd9d56d972c71c22e1c881d9e2b71a9952c4fd534c01db"
+    },
+    "docs/hq-integration/pro03-testflight-verifier-20261201/live-verifier-first-failure.json": {
+      "bytes": 701,
+      "sha256": "9f467fc0f1ac3a6de97b73495dbcedec6b7d550aa4e762b6d50bc3858ee6b466"
+    }
+  },
+  "finalFixtureExit": 0,
+  "finalFixtureMethods": 27,
+  "initialBaselineErrors": 17,
+  "initialBaselineFailures": 20,
+  "initialBaselineMethods": 23,
+  "liveAppleGETExistingBuild": "11201",
+  "liveAppleGETExit": 0,
+  "nativeAppTestsPerformed": false,
+  "newAuthenticResponseShapeMethods": 2,
+  "newUploadPerformed": false,
+  "observedAt": "2026-12-01T18:35:54.087817+00:00",
+  "physicalDeviceAcceptance": false,
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "previousControlMethodsRetained": 25,
+  "python": "3.12.3",
+  "sourceSyntax": "PASS"
+}

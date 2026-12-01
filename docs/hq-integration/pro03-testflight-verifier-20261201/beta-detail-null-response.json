@@ -1,0 +1,29 @@
+{
+  "jobId": "job_13d656eab955",
+  "receipt": "/Users/m1/builds/otzaria-pro03-release-readonly-20261201/beta-detail-response-11201.json",
+  "response": {
+    "data": {
+      "type": "buildBetaDetails",
+      "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+      "attributes": {
+        "internalBuildState": "IN_BETA_TESTING"
+      },
+      "relationships": {
+        "build": {
+          "data": null,
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/78f4cf1f-d84a-4a57-aa1d-de472790916c/build"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/78f4cf1f-d84a-4a57-aa1d-de472790916c"
+      }
+    },
+    "included": [],
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/buildBetaDetail?fields%5BbuildBetaDetails%5D=build%2CinternalBuildState&fields%5Bbuilds%5D=version&include=build"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "job_f083e78ed303",
+  "exit": 1,
+  "helperSHA256": "c1a366554896fac2e09c0263b79ee99d2b0b158740758a74dcdf17d318922128",
+  "receipt": {
+    "buildNumber": "11201",
+    "bundleId": "com.davidpovarsky.chavrusatext",
+    "error": "App Store Connect response verification failed: Malformed builds resource identity",
+    "lastObservedProcessingState": "AWAITING_APPEARANCE",
+    "observedAt": "2026-12-01T18:27:39.705966+00:00",
+    "physicalDeviceAcceptance": false,
+    "processingState": "VERIFICATION_FAILURE",
+    "requestedInternalGroupId": "04958ecd-edac-4820-b277-8cc626e1ff64",
+    "verificationScope": "INTERNAL_GROUP",
+    "verificationState": "FAILED",
+    "version": "1.0.0"
+  }
+}
