@@ -1,0 +1,17 @@
+{
+  "comprehensive_validation": {
+    "byte_identical_to_27fa": true,
+    "bytes": 15052,
+    "sha256": "baf32e5ce75691b52b7f1844c71e6991970d62db32d6256fffe7cd0f59f5667c"
+  },
+  "everything_before_legacy_migration": {
+    "byte_identical_to_27fa": true,
+    "bytes": 26217,
+    "sha256": "3770483813d20c754b007dd09c074b3865ece902b0c3e502306acb244e8f0f6d"
+  },
+  "lock_enum": {
+    "byte_identical_to_27fa": true,
+    "bytes": 2693,
+    "sha256": "1b67ecc46ad9097813cad0ec08b35d20b099cc829eb7efb7b9cbb04eafab02eb"
+  }
+}

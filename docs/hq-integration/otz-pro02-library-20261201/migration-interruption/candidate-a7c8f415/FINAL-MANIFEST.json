@@ -1,0 +1,138 @@
+{
+  "native_status": "NOT_RUN by worker; root owns successor receipt",
+  "raw_diff": {
+    "bytes": 38069,
+    "sha256": "2aff35cae9ee80d3159880d9edf611060337175211d15b8b3698b8588e50c46a"
+  },
+  "source": {
+    "bytes": 71390,
+    "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+  },
+  "source_review": "Root reviewed full38069B diff, no blocking finding in approved process-interruption scope",
+  "support_files": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "tests": {
+    "affected-exception-controls": {
+      "bytes": 20518,
+      "sha256": "24f424a40207666d4cc512dcb9ade1cfdeb9151984575757dbcff3d466274d66",
+      "source": {
+        "bytes": 71390,
+        "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+      },
+      "source_directory": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/affected-exception-controls",
+      "status": "PASS_FOCUSED_EXCEPTION_RETRY_CONTROLS",
+      "summary": {
+        "failed": 0,
+        "passed": 21,
+        "scenarios": 7,
+        "skipped": 0
+      }
+    },
+    "boundaries": {
+      "bytes": 194450,
+      "sha256": "d7f7bd7adbffbfef32272312a186a3694b36eeaa08cd311517a49a7550a80b08",
+      "source": {
+        "bytes": 71390,
+        "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+      },
+      "source_directory": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415",
+      "status": "PASS_EXECUTED_PENDING_BOUNDARIES",
+      "summary": {
+        "failed": 0,
+        "passed": 22,
+        "scenarios": 11,
+        "skipped": 0
+      }
+    },
+    "historical-13e402dc": {
+      "bytes": 19438,
+      "sha256": "4749e97466cdc4d5157790b9d27deccf017662499294fa3f973380719484846a",
+      "source": {
+        "bytes": 70780,
+        "sha256": "13e402dca260e342efedc60e54d96df3d7d33be3f2f6283ce0de7d114ffafacd"
+      },
+      "source_directory": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/candidate-13e402dc",
+      "status": "PASS_EXECUTED_PROCESS_INTERRUPTION_CONTROLS",
+      "summary": {
+        "failed": 0,
+        "interprocess_installer_race_executed": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss_executed": false,
+        "scope": "actual-27fa-owned-process-termination-and-fresh-recovery",
+        "skipped": 0
+      }
+    },
+    "same-boundary": {
+      "bytes": 19739,
+      "sha256": "9ba244f741f0cd7021ce3c599e674d693a36a850c777fb94f44b00d1443ec163",
+      "source": {
+        "bytes": 71390,
+        "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+      },
+      "source_directory": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary",
+      "status": "PASS_EXECUTED_PROCESS_INTERRUPTION_CONTROLS",
+      "summary": {
+        "failed": 0,
+        "interprocess_installer_race_executed": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss_executed": false,
+        "scope": "actual-27fa-owned-process-termination-and-fresh-recovery",
+        "skipped": 0
+      }
+    },
+    "selected-original-control": {
+      "bytes": 5166,
+      "sha256": "0d2b62eae063267ce25fa3e2a0eee9b488913611f3756bc5e72a4afdaa2ab929",
+      "source": {
+        "bytes": 71390,
+        "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+      },
+      "source_directory": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/selected-original-control",
+      "status": "PASS_ONE_AFFECTED_ORIGINAL_CONTROL",
+      "summary": {
+        "failed": 0,
+        "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/selected-original-control/fixtures/original-migration",
+        "passed": 1,
+        "production_corpus_acceptance": false,
+        "selection": "one-original-affected-migration-control",
+        "skipped": 0,
+        "ui_acceptance": false
+      }
+    }
+  },
+  "unchanged_regions": {
+    "comprehensive_validation": {
+      "byte_identical_to_27fa": true,
+      "bytes": 15052,
+      "sha256": "baf32e5ce75691b52b7f1844c71e6991970d62db32d6256fffe7cd0f59f5667c"
+    },
+    "everything_before_legacy_migration": {
+      "byte_identical_to_27fa": true,
+      "bytes": 26217,
+      "sha256": "3770483813d20c754b007dd09c074b3865ece902b0c3e502306acb244e8f0f6d"
+    },
+    "lock_enum": {
+      "byte_identical_to_27fa": true,
+      "bytes": 2693,
+      "sha256": "1b67ecc46ad9097813cad0ec08b35d20b099cc829eb7efb7b9cbb04eafab02eb"
+    }
+  }
+}
