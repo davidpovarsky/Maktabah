@@ -43,6 +43,11 @@
     "original_sefaria_versions": "823fa496304369675f7505b93fd5bef27376d135",
     "original_toc_semantic_resolution": "131366472aa02da4bc3d99a783fba69a4f40175c",
     "palette_localized_title": "2d8b09a08ba826988626f001317bf985923ca162",
+    "pro03_apple_target_membership_d67a94a3": "d67a94a35a101b3604b385a450d692f466eadabe",
+    "pro03_native_editor_host_3e134dc3": "3e134dc3b479f91fdcb1d02f004b85a6e0a31a4a",
+    "pro03_notebook_package_graph_6f7a7915": "6f7a7915a5795d15df4895913ea10af27a310cd3",
+    "pro03_original_notebook_consumer_e7f8a09d": "e7f8a09d3484f7ddb4cf46b09ccc4cc594f38cdd",
+    "pro03_source_anchors_6fc13149": "6fc1314979e890d701628f8825ce795384f07447",
     "reader_annotations_presentation": "bb82aaf3d7b1e8056ecc2bcdcebfdc20cd09691c",
     "reader_cancellation": "00612813b5dda017a61f5a5b8c37efb10d750fbc",
     "reader_designkit_modifier": "abfb936361812a50ba19c60ad7c6ef7f7f90d668",
@@ -94,12 +99,12 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_source_sha": "284acd617770c11b0b8f449efd8ef53dd5211876",
   "application_trees": {
-    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
-    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
-    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+    "Maktabah-iOSUITests": "e055fad3b9ba2712558152045a012b5d70e55333",
+    "Maktabah.xcodeproj": "6be418c49c56c5e1fe489ae5184f9d6a83748a41",
+    "Source": "4ca611a7e41906a7602b2b5d4eb13dc44a7f3bf5",
+    "Vendor": "363c67e8ccbf79089c97581de9a605fe822ceafe"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
   "historical_application_source": "d3da55417a30e9a06b0255e2d0b561955034b260",
@@ -112,19 +117,23 @@
     "Scripts/CI/runtime27-original-editor-mac-source.inputs.json": "f58d3421dcec46d89c7de6d2cbf58a9c2a5178990631462ac5fce2fd6f458849",
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
+  "previous_reviewed_vendor_source": {
+    "manifest": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+    "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34"
+  },
   "previous_source_binding": {
-    "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 411363,
+      "bytes": 412912,
       "kind": "blob",
       "mode": "100644",
-      "object": "faed5da67ed45a9432570b55e811d29ca56e156b",
-      "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+      "object": "26a0533e46ffef61df5e6fc42007058bb66c51e8",
+      "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
     },
-    "manifest_source": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
-    "purpose": "Preserve the complete prior source-only binding and accepted component/merge provenance; no historical native credit.",
-    "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+    "manifest_source": "284acd617770c11b0b8f449efd8ef53dd5211876",
+    "purpose": "Preserve the complete prior source-only binding and component/merge provenance; no historical native credit.",
+    "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
   },
   "product_delta": [
     {
@@ -560,28 +569,15 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 118047,
+        "bytes": 128565,
         "kind": "blob",
         "mode": "100644",
-        "object": "d468e40ca180746d446932f35ee208e2b5f0f89a",
-        "sha256": "0a7cd74eb830cd94296e0fac7584edb0d19560b0fd31bcba35d7d5b46298d9b1"
+        "object": "2cdfa1b78efb59662cdc9c581b4b53760ea82a34",
+        "sha256": "ed122357527debc8bcd708d90574290f285266bd7ffbfee89aef4b9017404485"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 70406,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8083e07e87c528fa8e253c0bed31a51654d25568",
-          "sha256": "84c6085b3d38307c46ac96c5245e27fa959754949445885d4489d11fb5f63d29"
-        },
-        "before": null,
-        "component": "original_account_exchange_ui",
-        "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift"
-      }
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -708,6 +704,19 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 10287,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e8ccac165fd4c2d3d689c49487291e7f47c4ed16",
+        "sha256": "3d7d181a14664c2620f4db3a69875cfdf00d2207af7b7cf585d7afcf07815552"
+      },
+      "before": null,
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Maktabah-iOSUITests/UnifiedAnnotationEditorPreferenceAcceptanceTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 1737,
         "kind": "blob",
         "mode": "100644",
@@ -721,11 +730,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 679292,
+        "bytes": 689898,
         "kind": "blob",
         "mode": "100644",
-        "object": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
-        "sha256": "a3065d4bcbd857eedc8880c5b5b43466a43212304779f1fa961fcc283ad8a548"
+        "object": "c365cc0a655a39618d7d6e91bb32f6f799a944e8",
+        "sha256": "9e3ace87ca745ab0f7c13114b65d499b95fe41be1eba38ffd0344e444fa2ef20"
       },
       "before": {
         "bytes": 602975,
@@ -734,17 +743,17 @@
         "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
         "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
       },
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "pro03_notebook_package_graph_6f7a7915",
       "path": "Maktabah.xcodeproj/project.pbxproj"
     },
     {
-      "adoption": "EXPLICIT_REVIEWED_MERGE",
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 5988,
+        "bytes": 6786,
         "kind": "blob",
         "mode": "100644",
-        "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-        "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        "object": "fb055a3281b376aae25ceefc4b2f42b1a92c689f",
+        "sha256": "8b8814fcb81961d976fcbe45396dd4f0bb56e64ce9f143a0a68d16aec537f2ab"
       },
       "before": {
         "bytes": 4432,
@@ -753,665 +762,8 @@
         "object": "f42fca712b66fc761b5a9c05919ec37a0cc9f775",
         "sha256": "7d3282ca0db5b3a6df20870543e648e56a52eb770f896e8928e6783e67642d28"
       },
-      "component_objects": {
-        "anytype_native_host": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "app_intent_scoped_discovery": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "command_palette_accessibility": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "empty_note": {
-          "bytes": 4432,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f42fca712b66fc761b5a9c05919ec37a0cc9f775",
-          "sha256": "7d3282ca0db5b3a6df20870543e648e56a52eb770f896e8928e6783e67642d28"
-        },
-        "full_v40_occurrence_diagnostic": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "guided_native_visibility": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "guided_navigation_core": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "guided_navigation_native": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "guided_navigation_receipt_source": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_containing_reader_admission": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_full_history_checkpoint": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_native_metadata_session": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_observed_source_and_history": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_original_read_adapter": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_original_source_9565": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hanlin_source_notice_9565": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "hebrew_highlight_utf16": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "hebrew_shortcuts": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "library": {
-          "bytes": 4432,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f42fca712b66fc761b5a9c05919ec37a0cc9f775",
-          "sha256": "7d3282ca0db5b3a6df20870543e648e56a52eb770f896e8928e6783e67642d28"
-        },
-        "library_install_cancel_rollback": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "managed_database_identity": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "miniapps": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ca07d2417cf7da7c202a312e02632e4e6b8db63c",
-          "sha256": "77588949264c8dbb694ca17681f0a318dbfcdb676ccb6b2679f7e2e3c8f6f23b"
-        },
-        "miniapps_compact_note_presentation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "miniapps_hebrew_rtl": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "miniapps_original_expanded_editor": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "miniapps_save_confirmation": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "native_reader_menu_label": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "native_share": {
-          "bytes": 4432,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f42fca712b66fc761b5a9c05919ec37a0cc9f775",
-          "sha256": "7d3282ca0db5b3a6df20870543e648e56a52eb770f896e8928e6783e67642d28"
-        },
-        "navigation_items": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "navigation_structures": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "normal_editor": {
-          "bytes": 4432,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f42fca712b66fc761b5a9c05919ec37a0cc9f775",
-          "sha256": "7d3282ca0db5b3a6df20870543e648e56a52eb770f896e8928e6783e67642d28"
-        },
-        "offline_package_observations": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "original_account_exchange_ui": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "original_catalog_authors": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "original_explicit_save": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "original_file_workshop_receipt": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "original_license_texts": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "original_lifecycle_and_native_batch": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "original_phone_picker_acceptance": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "original_rich_miniapps": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "original_sefaria_versions": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "original_toc_semantic_resolution": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "palette_localized_title": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "reader_annotations_presentation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "reader_cancellation": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "reader_designkit_modifier": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "reader_html_performance": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "reader_related_refs_topics": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "reader_related_sources": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "reader_source_actions": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "release_completion_retained_source_df87ef96": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "reviewed_hanlin_consumer_bd6b7906": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "reviewed_vendor_semantics_a0e3b05d": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "safari_toolbar_localization": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "shared_original_account_exchange_ui": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "stable_native_group_segments": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "study_workspace_locale": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "system_r1_exact_toc_acceptance_de926977": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_anchored_data_48f6e11f": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_annotation_ui_acceptance_be21d467": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_logical_column_geometry_735b0606": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_native_ui_actions_d476c7d6": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_original_presentation_native_ui_46ff0188": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_provider_order_and_native_acceptance_1372dd51": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_provider_ui_acceptance_16e978d5": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "unified_study_reader_locale_dd12809e": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
-          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
-        },
-        "universal_link_transport": {
-          "bytes": 5427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
-          "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
-        },
-        "wave1_original_guided_journeys": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_debug_release_phase_identity": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_full_v40_reader_observations": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_library_transaction_rollback": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_original_localized_toc_observers": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_original_phone_restoration_observer": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_original_search_dynamic_type_offline_revalidation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_original_sefaria_mobile_structure_titles": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_production_search_observation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_retained_library_transaction_retirement": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave2_toc_load_generation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_annotation_surface_observation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_bounded_history_observer": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_component_source_lifetime": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_component_target_membership": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_miniapps_durable_launch_context": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_miniapps_return_context": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_original_component_localization": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_original_settings_components": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_original_tab_selection_owner": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_original_toc_library_components": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_original_toc_library_observation": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_public_https_native_transport": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_retained_user_integration_29a": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        },
-        "wave3_system_intent_localization": {
-          "bytes": 5988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
-          "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
-        }
-      },
-      "patch": {
-        "bytes": 3679,
-        "sha256": "7b2509967589f62f060f4eab8444e654bee6cfb5e6ea4d300155ce7f4fb8ab1b"
-      },
-      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
-      "reason": " Adopt exact final shared Swift AI coreabf092 plus original upstream OpenTelemetry2.6.0/Atomics1.3.1 pins from the frozen HanlinAgentSDK lock; preserve all20 other existing original pins. The current source-only binding retains that historical rationale and records the exact subsequent integrated object and historical-to-current patch at dd12809e43fe8f972ff33560a326e8e1f9621952; all previous and new source-component objects remain explicit. This metadata does not claim SDK, native editor, UI, or release acceptance."
+      "component": "pro03_notebook_package_graph_6f7a7915",
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -2148,6 +1500,41 @@
           "object": "6707ce8c6c6907698ade66192d2edd82ea57b7e7",
           "sha256": "cae0446fcac749d9cab5fef3e627c0b5a59e54953cace627e01eeaa9972d5a69"
         },
+        "pro03_apple_target_membership_d67a94a3": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "pro03_native_editor_host_3e134dc3": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "pro03_notebook_package_graph_6f7a7915": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "pro03_original_notebook_consumer_e7f8a09d": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "pro03_source_anchors_6fc13149": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "reader_annotations_presentation": {
           "bytes": 21873,
           "kind": "blob",
@@ -2509,28 +1896,15 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 52774,
+        "bytes": 55571,
         "kind": "blob",
         "mode": "100644",
-        "object": "acad57d089e3c14c7e2ed4ec779a513663723942",
-        "sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba"
+        "object": "77d68a09c7252be302be17c1a51d92f5fe9bc29e",
+        "sha256": "996016f3bbdcd9f6510d4172396ab61825edb96a215d4691ef2328de1e7d7687"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 42013,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9e3e33057f0cc6c36a13d4592adf406739762169",
-          "sha256": "fcbd4fd72c31923b2ee0ab05793678de1dc93ebf1f4c21fdc4a4f89350a6e6ff"
-        },
-        "before": null,
-        "component": "wave3_miniapps_return_context",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
-      }
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -2967,6 +2341,41 @@
           "object": "74f4fb173e123bc322bb75b8ac746ae049131282",
           "sha256": "517baf0bdb8900127ae5e3bd58a5bed8d8fe4cfc7494890acba431c18685bbce"
         },
+        "pro03_apple_target_membership_d67a94a3": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "pro03_native_editor_host_3e134dc3": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "pro03_notebook_package_graph_6f7a7915": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "pro03_original_notebook_consumer_e7f8a09d": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "pro03_source_anchors_6fc13149": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
         "reader_annotations_presentation": {
           "bytes": 54697,
           "kind": "blob",
@@ -3324,6 +2733,149 @@
       },
       "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
       "reason": "Retain original editor localization keys and the explicit English and Hebrew Save/Cancel confirmation copy used by the original editor. The current source-only binding retains that historical rationale and records the exact subsequent integrated object and historical-to-current patch at dd12809e43fe8f972ff33560a326e8e1f9621952; all previous and new source-component objects remain explicit. This metadata does not claim SDK, native editor, UI, or release acceptance."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 17141,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "191273f81f8353066d2700c35d788ee9fb507e32",
+        "sha256": "9e3c33e45dcf3d72b8cfceecb9f416e04f30b795a887288f366a7eba20069c64"
+      },
+      "before": null,
+      "component": "pro03_source_anchors_6fc13149",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorBridge.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2626,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "39207943f382a1e1f55ec5928469269d8724fc92",
+        "sha256": "3ce66b08b2082276b01bce490c8f2ac0075aebe47207d37f5feab0bc031800e2"
+      },
+      "before": null,
+      "component": "pro03_source_anchors_6fc13149",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorNavigation.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1447,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "36b303d3c437e6cd692d7b495ecf6abfb3ec5879",
+        "sha256": "791b53bc89b97c447443803b005e7f55d2650293d57acb039cf7207da04850f1"
+      },
+      "before": null,
+      "component": "pro03_native_editor_host_3e134dc3",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16009,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1788cead447cf8bfbfd9faf09d28fd4b960138c7",
+        "sha256": "e4bb9660c6d17e861c2b5d5f4e59ad9afdfd040ae9069aa948972b8ba80e2440"
+      },
+      "before": null,
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6307,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f3c7c87ece043abeb893a7fdf1668e7422bebe06",
+        "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+      },
+      "before": null,
+      "component": "pro03_native_editor_host_3e134dc3",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4929,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1b589e39aec1ff0ba70bccfd076795e1af0cf446",
+        "sha256": "3cb9974e41985ce2a2ec3e131ff00923cac7fce753c9f2fcce3b926800ccafae"
+      },
+      "before": null,
+      "component": "pro03_native_editor_host_3e134dc3",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3707,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "249fd4a6fb22d77cef35577113292616ef2349a4",
+        "sha256": "4248d39bcd877085afce74dd8c0304e322610fc08ff17e38b54091217507a45a"
+      },
+      "before": null,
+      "component": "pro03_native_editor_host_3e134dc3",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorSettingsUI.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10943,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "689c463bfe234aee625a98db071522b8fc11923e",
+        "sha256": "87b3a62fb005b5e20de54b063744d5f8f97c60d56d82b017e469090e19e67dd7"
+      },
+      "before": null,
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4689,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "12cae8e87307332f30738a2b290323688790a783",
+        "sha256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab"
+      },
+      "before": null,
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14475,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2d09cee7fb1c1d10b1b8745d074b31ef50fc93ca",
+        "sha256": "2d9f508c50fbe1bea1d615ffe25a2aabcbb2fca418d93fff925dc17ab75276d1"
+      },
+      "before": null,
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 13798,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d305fd750eac7a66cf2dcac549dfc7c4593a6bae",
+        "sha256": "120c8b508853e8daccab1d14fd4e95183b9b7b1005bd0531c8248ff4656d5d83"
+      },
+      "before": null,
+      "component": "pro03_original_notebook_consumer_e7f8a09d",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3796,6 +3348,41 @@
           "mode": "100644",
           "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
           "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
+        },
+        "pro03_apple_target_membership_d67a94a3": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "pro03_native_editor_host_3e134dc3": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "pro03_notebook_package_graph_6f7a7915": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "pro03_original_notebook_consumer_e7f8a09d": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "pro03_source_anchors_6fc13149": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
         },
         "reader_annotations_presentation": {
           "bytes": 37347,
@@ -4455,6 +4042,41 @@
           "mode": "100644",
           "object": "d31632706b84525087f044a46642dd9fa7a5dcb4",
           "sha256": "d7edfd5d5d1f8e570f0ec9e79f4b1f2839a879836acc5a9fd4f542ce680cdbc2"
+        },
+        "pro03_apple_target_membership_d67a94a3": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "pro03_native_editor_host_3e134dc3": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "pro03_notebook_package_graph_6f7a7915": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "pro03_original_notebook_consumer_e7f8a09d": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "pro03_source_anchors_6fc13149": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "reader_annotations_presentation": {
           "bytes": 15325,
@@ -8027,11 +7649,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 28458,
+        "bytes": 28677,
         "kind": "blob",
         "mode": "100644",
-        "object": "17253985fea692d4fcd6ea217cb2377b458de3e3",
-        "sha256": "a66a98a65601cbc779d9dbfd42887c0e2adf3457bdfdcd4cc4c3bf6c5dd2f528"
+        "object": "f07e4a55cba3cde1af732daa96a090d1c562faf0",
+        "sha256": "08dcb0ff693a1682a1ebb68066ddc46e49f2d545a667487b847e6373cfa8b0c5"
       },
       "before": {
         "bytes": 21061,
@@ -8040,27 +7662,8 @@
         "object": "ba3b1a0bab7e08ebeebca35e18198ce0d18dbcfa",
         "sha256": "8a0efc79f67bbca9ab260beb1cb89d4c6dca12e640ff38ddbb9c88437c825ca5"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 24610,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9400e58154a456b2d4d0ae64722f28b1542ab24d",
-          "sha256": "c703986dcfcdcf12de6e406192c9be2d2a65c70842b7d51928670f222db9fabb"
-        },
-        "before": {
-          "bytes": 21061,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ba3b1a0bab7e08ebeebca35e18198ce0d18dbcfa",
-          "sha256": "8a0efc79f67bbca9ab260beb1cb89d4c6dca12e640ff38ddbb9c88437c825ca5"
-        },
-        "component": "miniapps_original_expanded_editor",
-        "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift"
-      }
+      "component": "pro03_native_editor_host_3e134dc3",
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8331,11 +7934,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 22395,
+        "bytes": 22494,
         "kind": "blob",
         "mode": "100644",
-        "object": "6de6dc461eb148525e001c7e2ddcf9ba3581b14c",
-        "sha256": "50e06827c91312943351a375ba05853a22ce0de678659f89055e82768383b421"
+        "object": "46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00",
+        "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd"
       },
       "before": {
         "bytes": 19519,
@@ -8344,7 +7947,7 @@
         "object": "e7d7f1d554290526fe3b81b54cc8db36135fadba",
         "sha256": "386e05e0fb9ab891a98d8d1a7c7c8aa24de19a999f858856f3ac252bcc0ccab5"
       },
-      "component": "wave3_component_source_lifetime",
+      "component": "pro03_native_editor_host_3e134dc3",
       "path": "Source/Features/Setting/SettingsView.swift"
     },
     {
@@ -10313,6 +9916,17 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "kind": "commit",
+        "mode": "160000",
+        "object": "718d21f2127c0b2e561f807f2ffed81f202e3ca8"
+      },
+      "before": null,
+      "component": "pro03_notebook_package_graph_6f7a7915",
+      "path": "Vendor/NotebookEditorSDK"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 5809,
         "kind": "blob",
         "mode": "100644",
@@ -10467,8 +10081,8 @@
     "historical_common_sha256": "367149f9f2410551dafb52eb7635206af559940ca77e95082b3318a569553da8"
   },
   "reviewed_vendor_source": {
-    "manifest": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
-    "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34"
+    "manifest": "Scripts/CI/reviewed-notebook-editor.inputs.json",
+    "sha256": "832438e4c9203ebcde15527f21fc47b48754eb000fc5c8187335da06e4b79182"
   },
   "schema": "otzaria.integrated-product-source/1",
   "scope": "SOURCE_IDENTITY_ONLY_REQUIRES_NEW_NATIVE_ACCEPTANCE",
