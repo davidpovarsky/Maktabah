@@ -58,7 +58,9 @@ At initial handoff, native compilation is pending: Google has no Swift executabl
 
 ### macOS harness deployment target
 
-The first native attempt on `b472a0a7a884a616e74137c03b7a986f47c3cd75` stopped before executing any checks: the installed SwiftPM assigned macOS 12 to the original iOS-only UIRouting package, whose Observation code requires macOS 14. The original package manifests remain unchanged. The corrected runner forwards the installed SwiftPM's supported `-Xswiftc -target -Xswiftc <native-arch>-apple-macosx14.0` options to every Swift compiler invocation for this macOS 14 harness. The compiler's reported target, options and verbose build commands are retained in evidence and included in the reuse fingerprint. This does not change the separate iOS app deployment target or qualify the original package on macOS 12.
+The first native attempt on `b472a0a7a884a616e74137c03b7a986f47c3cd75` stopped before executing any checks: the installed SwiftPM assigned macOS 12 to the original iOS-only UIRouting package, whose Observation code requires macOS 14. Attempt 2 on `b9cfbfdd28261fb29915fb747c823a2059e3bb5e` confirmed that the compiler accepts the explicit macOS 14 target, but the installed Swift 6.4 default `swiftbuild` backend did not forward `-Xswiftc` target flags to that dependency. It also stopped before executing the checks.
+
+The original package manifests remain unchanged. The current runner selects the installed supported `--build-system native` route for this isolated harness and supplies `-Xswiftc -target -Xswiftc <native-arch>-apple-macosx14.0`. The compiler's reported target, backend options and verbose build commands are retained in evidence and included in the reuse fingerprint. Acceptance requires checking the **actual dependency frontend target**, followed by all focused cases; the target diagnostic alone is not a pass. This does not change the separate iOS app deployment target or qualify the original package on macOS 12.
 
 ## Integration still owned by the parent operation
 
