@@ -1,0 +1,17 @@
+{
+  "pid": 1205806,
+  "root": "/tmp/otz-pro02-editions-baseline-xz4sfje3",
+  "result": "/tmp/otz-pro02-editions-baseline-xz4sfje3/result",
+  "runner_log": "/tmp/otz-pro02-editions-baseline-xz4sfje3/runner.log",
+  "args": [
+    "python3",
+    "/mnt/development/projects/otz-pro02-20261201/editions/Tests/HQ/otz-pro02-editions-20261201/run.py",
+    "run",
+    "--inputs",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1",
+    "--output",
+    "/tmp/otz-pro02-editions-baseline-xz4sfje3/result",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+  ]
+}

@@ -15,6 +15,36 @@ struct LibraryTextVersionSelection: Hashable, Codable, Sendable {
     let language: String
 }
 
+/// A navigation command distinguishes leaving a tab's choice alone from
+/// explicitly returning to the provider default. Only the resolved optional
+/// selection is stored in the existing reader/session owners.
+enum LibraryTextVersionIntent: Equatable, Sendable {
+    case preserve
+    case providerDefault
+    case exact(LibraryTextVersionSelection)
+
+    init(selection: LibraryTextVersionSelection?) {
+        self = selection.map(Self.exact) ?? .providerDefault
+    }
+
+    init(searchBackend: BackendID?, title: String?, language: String?) {
+        if searchBackend == .sefaria, let title, !title.isEmpty,
+           let language, !language.isEmpty {
+            self = .exact(.init(title: title, language: language))
+        } else {
+            self = .providerDefault
+        }
+    }
+
+    func resolved(preserving current: LibraryTextVersionSelection?) -> LibraryTextVersionSelection? {
+        switch self {
+        case .preserve: current
+        case .providerDefault: nil
+        case .exact(let selection): selection
+        }
+    }
+}
+
 protocol LibraryVersionedTextProviding: LibraryTextProviding {
     func section(at locator: TextLocator, version: LibraryTextVersionSelection) async throws -> LibraryTextSection
 }

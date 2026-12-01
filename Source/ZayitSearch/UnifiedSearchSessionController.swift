@@ -631,6 +631,8 @@ final class UnifiedSearchSessionController {
             return
         }
 
+        let textVersionIntent = LibraryTextVersionIntent(searchBackend: item.backendLocator?.backend,
+            title: item.versionTitle, language: item.resultLanguage)
         if let book = resolveBook(from: item) {
             let shouldRecord = UserDefaults.standard.recordSearchHistory
             let targetContentId: Int
@@ -650,7 +652,8 @@ final class UnifiedSearchSessionController {
                 searchMode: mode,
                 nearDistance: dist,
                 recordHistory: shouldRecord,
-                highlightTerms: item.highlightTerms
+                highlightTerms: item.highlightTerms,
+                textVersionIntent: textVersionIntent
             )
             return
         }
@@ -679,7 +682,8 @@ final class UnifiedSearchSessionController {
                         searchMode: self.searchModeForReader,
                         nearDistance: self.nearDistanceForReader,
                         recordHistory: shouldRecord,
-                        highlightTerms: item.highlightTerms
+                        highlightTerms: item.highlightTerms,
+                        textVersionIntent: textVersionIntent
                     )
                 }
             }

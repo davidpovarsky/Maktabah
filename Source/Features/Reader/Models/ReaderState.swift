@@ -23,6 +23,8 @@ struct ReaderState: Codable {
     var currentBook: BooksData?
     /// Non-legacy backends: canonical locator for the currently displayed text unit.
     var currentLocator: TextLocator?
+    /// nil retains the provider default in existing snapshots.
+    var selectedTextVersion: LibraryTextVersionSelection?
     var currentPage: Int?
     var currentID: Int?
     var currentPart: Int?
@@ -75,6 +77,7 @@ struct ReaderState: Codable {
     init() {
         currentBook = nil
         currentLocator = nil
+        selectedTextVersion = nil
         currentPage = nil
         currentID = nil
         currentPart = nil
@@ -94,6 +97,7 @@ struct ReaderState: Codable {
 
     enum CodingKeys: String, CodingKey {
         case currentBook, currentLocator, currentPage, currentID, currentPart, currentRowi
+        case selectedTextVersion
         case isSidebarCollapsed, expandedNodeIDs, sidebarScrollPosition
         case authorDisplayMode, scrollPosition, selectedRange, studyLayout
         case authorTarjamahResults, authorRowiMode, authorSearchQuery
@@ -104,6 +108,7 @@ struct ReaderState: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         currentBook = try container.decodeIfPresent(BooksData.self, forKey: .currentBook)
         currentLocator = try container.decodeIfPresent(TextLocator.self, forKey: .currentLocator)
+        selectedTextVersion = try container.decodeIfPresent(LibraryTextVersionSelection.self, forKey: .selectedTextVersion)
         currentPage = try container.decodeIfPresent(Int.self, forKey: .currentPage)
         currentID = try container.decodeIfPresent(Int.self, forKey: .currentID)
         currentPart = try container.decodeIfPresent(Int.self, forKey: .currentPart)
@@ -139,6 +144,7 @@ extension ReaderState: Equatable {
     static func == (lhs: ReaderState, rhs: ReaderState) -> Bool {
         lhs.currentBook?.id == rhs.currentBook?.id
             && lhs.currentLocator == rhs.currentLocator
+            && lhs.selectedTextVersion == rhs.selectedTextVersion
             && lhs.currentID == rhs.currentID
             && lhs.currentPage == rhs.currentPage
             && lhs.currentPart == rhs.currentPart
