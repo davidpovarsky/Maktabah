@@ -1,0 +1,44 @@
+{
+  "base": "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+  "platform": "x86_64-unknown-linux-gnu",
+  "manifest_sha256": "96da76e9f64c2f15457c858e2ead33faabd86a9be6b8749dd1a64b396c7f3d58",
+  "binary_sha256": "facfaa0881c85829963b405cf52b3ad9caf2577fecc1a1dec8cdd954c9832891",
+  "raw_artifact_location": "/tmp/otz-pro02-navigation-baseline-nbgmrt_5",
+  "files": [
+    {
+      "path": "runner.log",
+      "bytes": 85,
+      "sha256": "2c275bc24789502b4eaf44adbf611ac0f2ad1f4472ade87228a6dec9f1cd8e3c"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 6526,
+      "sha256": "749c9240abeccc8527587aab8ba31d659bbc9d60b7d21f503a1eee86b6de8b4d"
+    },
+    {
+      "path": "toolchain.txt",
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    },
+    {
+      "path": "compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run.stdout",
+      "bytes": 2721,
+      "sha256": "a4689a018eb34ca634f50a89fa5c424347428a4c3d0736f86793a10ec640c9fb"
+    },
+    {
+      "path": "run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

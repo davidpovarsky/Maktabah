@@ -1,0 +1,26 @@
+{
+  "unchanged_product_paths_since_candidate3": [
+    "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+    "Source/Features/Reader/Models/OpenBookOptions.swift",
+    "Source/Features/Reader/Models/ReaderState.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "Source/LibraryBackend/BackendCoordinator.swift",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift",
+    "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+    "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+    "Source/ZayitSearch/UnifiedSearchSessionController.swift"
+  ],
+  "changed_product_paths": [
+    "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift"
+  ],
+  "mac_restore_byte_identical_to_base": true,
+  "mac_restore_sha256": "097564911541cdf3a171956cbaba0b37f3819d71447596fa2726d35eae7dba18",
+  "mac_actual_sha256": "3426f66def6ff9e28ac37a23936c0653732e987a641a8cb5b04f554eb5dcd9cc"
+}

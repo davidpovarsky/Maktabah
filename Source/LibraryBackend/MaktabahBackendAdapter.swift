@@ -110,7 +110,8 @@ enum MaktabahBackendAdapter {
         // The in-flight section load observes this preference before publishing.
         // Never replace its destination with the previously displayed section.
         if case .loading = reader.state { return }
-        guard let section = reader.backendSection else { return }
+        guard reader.hasCurrentBackendContent, let section = reader.backendSection else { return }
+        let version = reader.loadedBackendTextVersion
         reader.backendLoadTask?.cancel()
         let token = reader.contentLoadCoordinator.beginRequest(
             backend: section.locator.backend, workKey: section.locator.workKey,
@@ -128,7 +129,7 @@ enum MaktabahBackendAdapter {
                 reader.backendRenderModel = model
                 reader.selectedSegmentLocator = nil
                 let content = try content(from: section, renderModel: model)
-                if let bookID = reader.currentBook?.id { BookPageCache.shared.set(bookId: bookID, content: content) }
+                guard reader.retainBackendContent(content, version: version, token: token) else { return }
                 reader.updateContentState(with: content)
             } catch is CancellationError {
                 return

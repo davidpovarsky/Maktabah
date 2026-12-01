@@ -1,0 +1,12 @@
+{
+  "status": "QUIESCENT_RECEIVED_PREFIX_AWAITING_ORIGINAL_RANGE_PROOF",
+  "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/seforim-schema7.db.zst.partial",
+  "bytes": 155639808,
+  "sha256": "346f0d61d1496d69772e57ab5043e5d03445c789db559debfc7143d8da00ea89",
+  "device": 2049,
+  "inode": "1929207",
+  "mtime_ns": "1796152507544558569",
+  "ctime_ns": "1796152507544558569",
+  "receiver_pid_quiescent": true,
+  "observed_at": "2026-12-01T19:15:50.341768+00:00"
+}

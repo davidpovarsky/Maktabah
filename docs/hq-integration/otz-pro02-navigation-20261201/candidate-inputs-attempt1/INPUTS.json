@@ -1,0 +1,117 @@
+{
+  "base": "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+  "variant": "candidate",
+  "scope": "Exact original Search open/resolve methods and Reader initial/typed/internal load methods; real locator/parser/registry methods and request coordinator. Controlled UI, catalog, provider and render boundaries.",
+  "inputs": [
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "staged": "candidate/OriginalReaderMethods.swift",
+      "full_source_sha256": "4027596ff38a19bef817a6cbd1d5f56b16171163776f9655a0670f55a059fcf0",
+      "sha256": "6e5087c5021ab530f3c13d6e2229403a6ee21f5885a0fc71b4a4c27434d62cd6",
+      "bytes": 18959,
+      "extraction": "Exact complete original extension methods from makeInitialContentRequest through loadBackendContentInternal; explicit imports and closing shell only."
+    },
+    {
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "staged": "candidate/OriginalSearchMethods.swift",
+      "full_source_sha256": "e3e3b85592dff4ba7c1e37c4d117affb0e065f019c1de07919048945a631db82",
+      "sha256": "e6806e0c1eaa3cf614b52dd795b2d64aa036240a2bbc8350f7a66d052d925e9c",
+      "bytes": 3472,
+      "extraction": "Exact complete original openResult and resolveBook methods; explicit extension shell."
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "staged": "candidate/ReaderDestinationResolver.swift",
+      "full_source_sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "bytes": 4737,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "staged": "candidate/ReaderInitialContentRequest.swift",
+      "full_source_sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "bytes": 2841,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "staged": "candidate/ReaderContentLoadCoordinator.swift",
+      "full_source_sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "bytes": 12268,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "staged": "candidate/OriginalLocatorTypes.swift",
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "sha256": "68208d646a55f619e28186308a68534c23e04b359e0746559822185280a34483",
+      "bytes": 5536,
+      "extraction": "Exact original prefix through LibraryWork, including LibraryReaderDestination and LibraryReadingUnitPolicy."
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "staged": "candidate/OriginalBackendError.swift",
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "sha256": "458fbff61b22d6bca7c1e79871446c086600ea619ad60d1e914a224c39c10b0b",
+      "bytes": 1998,
+      "extraction": "Exact original LibraryBackendError declaration at file end."
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "staged": "candidate/OriginalReaderScrollTarget.swift",
+      "full_source_sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "sha256": "2d57dc14f77c78193dc8282b3930f325f11a2ecc0001f0ea0f022a9b5dcccde0",
+      "bytes": 79,
+      "extraction": "Exact original ReaderScrollTarget enum."
+    },
+    {
+      "source": "Source/Sefaria/Domain/SefariaModels.swift",
+      "staged": "candidate/OriginalSefariaRef.swift",
+      "full_source_sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "sha256": "147ff03c599f36f0b53b721f86d21d70bd650beeef05555c196dc3f60f1bcbcc",
+      "bytes": 4324,
+      "extraction": "Exact complete original SefariaRef declaration."
+    },
+    {
+      "source": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "staged": "candidate/OriginalLegacyIdentityRegistry.swift",
+      "full_source_sha256": "0b54b8405de81bd73b64584283299b9d463cf5ae5d10754b97257c98f5e642fe",
+      "sha256": "fa31ef328bde564d1fefc3b92443307afaf5f0b348a4c856555f6d650a48b205",
+      "bytes": 5431,
+      "extraction": "All original LegacyIdentityRegistry methods and lock extension; shared initializer alone injects a process-specific test UserDefaults suite with deferred persistence. Original production preferences are never used."
+    },
+    {
+      "source": "Source/Features/Search/Models/SearchResultItem.swift",
+      "staged": "candidate/SearchResultItem.swift",
+      "full_source_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "bytes": 6608,
+      "extraction": null
+    },
+    {
+      "source": "Source/Core/SearchEngine/SearchMode.swift",
+      "staged": "candidate/SearchMode.swift",
+      "full_source_sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "bytes": 729,
+      "extraction": null
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-navigation-20261201/Boundaries.swift",
+      "staged": "candidate/Boundaries.swift",
+      "sha256": "f3393c5ca44d37c747df27676fbd9ea605c35182a18d75825d636a5bfa4bbe6f",
+      "bytes": 7718,
+      "test_boundary": true
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-navigation-20261201/RegressionMain.swift",
+      "staged": "candidate/RegressionMain.swift",
+      "sha256": "466182b052d1879766b913436b4b573c5c6d9c62e89ddf4935b7e1ea37409eac",
+      "bytes": 11524,
+      "test_boundary": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "SCOPED_PRODUCT_DELTA_PASS",
+  "base": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "edition_dependency": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+  "product_files": [
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift"
+  ],
+  "source_sha256": "8f34eecbfa2b3a2bc0c8140ed3a66b84018eb9a83cf0c9ea09d62a8ada4a24c4",
+  "source_git_blob": "5be6b857df418a8825782f845a60bc623dbbcd62",
+  "historical_suites_rerun": false,
+  "native_execution": false
+}

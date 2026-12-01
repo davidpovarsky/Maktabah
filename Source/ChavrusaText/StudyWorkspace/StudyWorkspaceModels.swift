@@ -26,7 +26,8 @@ struct ReaderDocumentTab: Codable, Equatable, Identifiable, Sendable {
             contentId: s.contentId, locator: s.locator, page: s.page, part: s.part, scrollPosition: s.scrollPosition,
             selectedRange: s.selectedRange, expandedNodeIDs: s.expandedNodeIDs, sidebarScrollPosition: s.sidebarScrollPosition,
             isSidebarCollapsed: s.isSidebarCollapsed, searchText: s.searchText, searchModeRaw: s.searchModeRaw,
-            nearDistance: s.nearDistance, highlightTerms: s.highlightTerms, studyLayout: s.studyLayout))
+            nearDistance: s.nearDistance, highlightTerms: s.highlightTerms, studyLayout: s.studyLayout,
+            selectedTextVersion: s.selectedTextVersion))
     }
 }
 

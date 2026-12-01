@@ -1,0 +1,385 @@
+{
+  "candidate": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "files": [
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/ACCEPTANCE.md",
+      "bytes": 8297,
+      "sha256": "f7f41dc3fcbb549c63f13e3007782f412f7f42be48fd4e634750843b59d6ffd1"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/linux-baseline/RESULT.json",
+      "bytes": 10904,
+      "sha256": "d25a8ab3c5d04c4cf342523a5aa1afb434c5636c139147b16e0da1c012e306f5"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/linux-candidate/RESULT.json",
+      "bytes": 4602,
+      "sha256": "1eb058a9c8eb206b42553ecea0ddd735f3bd427696556ffd3a14362dd5f1c460"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/linux-preflight-driver-name/RESULT.json",
+      "bytes": 1941,
+      "sha256": "04c03967cd554db7e5e6f09b1a85b9b19de9a3061738534ccd25bdb54c2a7911"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/README.md",
+      "bytes": 6437,
+      "sha256": "27501a69698a600ab87a89cfecfd972efd49d779bc679e32ed71d41ceea8bb1c"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/apple-attempt1/RESULT.json",
+      "bytes": 5022,
+      "sha256": "e0c76ab6c3cb55be113453857735ced81488e5128e5e03f91ca8a762c03de1c3"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/inputs/INPUTS.json",
+      "bytes": 4611,
+      "sha256": "e9928a79c227499ff834e9a6201991cb2bbefc3d7d077f9633fd4030a7c41f1c"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/inputs/baseline/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/linux-candidate-20261201/EVIDENCE.json",
+      "bytes": 1594,
+      "sha256": "2ff9da504ae002ee0b009724a82d895ab87ccf5056b0e8bff5e5ee7e38c65752"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/linux-candidate-20261201/RESULT.json",
+      "bytes": 4320,
+      "sha256": "56d88ae56b51b5eebafe94a7e82ceb2e0748e9ee470854da1ed1284ffee1f7d9"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/ui-inputs/INPUTS.json",
+      "bytes": 3922,
+      "sha256": "84dfcb9dbbf8fe11211e1627abc547a58b89dfcd8e6548040b9c70f08a88f8fc"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/ui-inputs/common/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-search-20261201/ui-inputs/ios/OriginalSearchResultRow.swift",
+      "bytes": 6569,
+      "sha256": "3722c1bb35945eb06756af4cda592e9ab1f80f46c811c7f8ae0297f5c9cfd894"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-study-20261201/README.md",
+      "bytes": 7529,
+      "sha256": "a7e6a85f72da8305103f422bcaf392b7377541fa909f0f83a63cdfedf5cd0cdb"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-study-20261201/google-01/RESULT.json",
+      "bytes": 13393,
+      "sha256": "803155981eb657551867a4d29dde5f80d2d606c894d6122953350828915aca04"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/README.md",
+      "bytes": 7440,
+      "sha256": "eb68de32a8ce91991ed6bc60685abbb0d3841ae20742fb9bb5dc9943c08b2bf9"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/INPUTS.json",
+      "bytes": 5997,
+      "sha256": "96da76e9f64c2f15457c858e2ead33faabd86a9be6b8749dd1a64b396c7f3d58"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/baseline-linux-attempt1/EVIDENCE.json",
+      "bytes": 1380,
+      "sha256": "20d0321f39263153156b995c20d440fcab66f2dff21f6d39e7d6ed89b7c1cb72"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/baseline-linux-attempt1/RESULT.json",
+      "bytes": 6526,
+      "sha256": "749c9240abeccc8527587aab8ba31d659bbc9d60b7d21f503a1eee86b6de8b4d"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/candidate-inputs-attempt1/INPUTS.json",
+      "bytes": 6012,
+      "sha256": "01e87f8f933076ed3139e078a3461ef89300f7461242e4b93d51ed71ce2f1d5e"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/candidate-inputs-attempt1/candidate/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/candidate-linux-attempt1/EVIDENCE.json",
+      "bytes": 1381,
+      "sha256": "6ba201eb2c1207f0104cd86b7044ed902413c5f938ea57abb457a2da01f88494"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-navigation-20261201/candidate-linux-attempt1/RESULT.json",
+      "bytes": 6898,
+      "sha256": "e96b0aee275c6bc7024e8fd3c787e0d756aaa50d452216c9f09c7f2a5c709490"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/EVIDENCE_INDEX.json",
+      "bytes": 8993,
+      "sha256": "d35b7f7d5bd43649543d99ae7c70d1e806f8a69375cbcedd741a36be33319e94"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/APPLE_TYPECHECK_INPUTS.json",
+      "bytes": 3184,
+      "sha256": "88b087231ebd8520d98957fa167b696c063a7e92cc6e9d2538c69a06aaa40e97"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/ACCEPTANCE.md",
+      "bytes": 8236,
+      "sha256": "fbb8db2464d9311413973696e4ddefb5089a8d699221aa1cfc8136b12a833d2c"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/CUSTODY_OBSERVATION.json",
+      "bytes": 749,
+      "sha256": "1a3b93df59b9887b08fa723ae52a7abd8b3b12824513493909c3dcd66b1742de"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/CUSTODY.md",
+      "bytes": 5277,
+      "sha256": "92a4228961e910139d853ff46f9cafdba1ad02343309eed2013a166d964dbd71"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/windows-original/TRANSFER_CANCEL_REQUEST.json.gz",
+      "bytes": 470,
+      "sha256": "4af468c70aa764bbc0b95cc2539ba88d4bbdd7e95eb8bd39dc6080021d781f24"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/windows-original/TRANSFER_RESULT.json.gz",
+      "bytes": 996,
+      "sha256": "2e8c80cc5666af19297f578b2a6a4be6f51f14692e14fd835ed5c638681fffc0"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/windows-original/SOURCE_HASH_RESULT.json.gz",
+      "bytes": 594,
+      "sha256": "86c23deed0768f584ba197a26a1545cf332cfc60b679788c22da5291ed2831db"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/windows-original/SOURCE_PREFIX_RESULT.json.gz",
+      "bytes": 459,
+      "sha256": "f56201a41ed318960f8cab62753b263020d9cd3e76b87c7ee5d29b06e922c82f"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/windows-original/send-retained.executed.py.gz",
+      "bytes": 2157,
+      "sha256": "b1da46e6d2dd2d0ac1c9eaee5fb4b7152b880bd3127722da86caf3ac02d4054b"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/COMPRESSED_VERIFIED.json",
+      "bytes": 221,
+      "sha256": "233424d27f4006c3dc5bbb62acb410176395dc9c2e5ff3a83c5a77becb4e30a5"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/RESULT.json",
+      "bytes": 4569,
+      "sha256": "64fbc19b7463a913ce14f9ac489155591abdffa40b0813e43a64ae488380318f"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/source-parts.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/seforim-schema7.db.zst.part-000.verified.json",
+      "bytes": 645,
+      "sha256": "8277c3fafb4da69b5ff3dcc5485e74840cd68d139762f0a060ba70b544d57fd4"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/official-v40-manifest.current.json",
+      "bytes": 589,
+      "sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/PROGRESS.json",
+      "bytes": 4009,
+      "sha256": "1c459bc2d8b0f9c6f9431ed9fe0e710def4b77ec1535f751d4ee3eae2ac2578e"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/zstd.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/seforim-schema7.db.zst.part-001.http.json",
+      "bytes": 478,
+      "sha256": "568dfcfacf82df8d0cb649ecbcb792edd8b32fbe47b28a0e0e7db752fe721b76"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/seforim-schema7.db.zst.part-001.verified.json",
+      "bytes": 635,
+      "sha256": "5205d755bb40dc0e0cd9e13ea247c0e9c4368912f4b87b059f9e98cd1a8dcd64"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/seforim-schema7.db.zst.part-000.http.json",
+      "bytes": 506,
+      "sha256": "38664f8f1e1772f88c2eddd63089d631144edad6763606a17d02ae492ce49c8b"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/public-recovery/official-v40-release.current.json",
+      "bytes": 33326,
+      "sha256": "8dcae0995a1c463043639f708b66615c41289e135674d0f2eee6d8cde74cea53"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/transport/RECEIVE_RESULT.json",
+      "bytes": 790,
+      "sha256": "173da3288fd7acad393bc341cb6735ed1a8416869137b88a7aa19d26a1f352ff"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/transport/ADMISSION.json",
+      "bytes": 758,
+      "sha256": "0a86bc8de53bc6325c8d732df3b96c8876dd9350257dd58771da1eefad988151"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/transport/retained-original-split-manifest.json",
+      "bytes": 589,
+      "sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/transport/RECEIVE_PROGRESS.json",
+      "bytes": 625,
+      "sha256": "2a8c85f02aae08a201a98d33869df7155721be292fe54a57cc0f606f3e783eff"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/transport/PRIVATE_PREFIX_RESULT.json",
+      "bytes": 495,
+      "sha256": "30861fc49d9d8fec6dad6f592b446523c8532b66c8d1aa3ea3970ba296eb2ece"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/validator-run/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/validator-run/RESULT.json",
+      "bytes": 5789,
+      "sha256": "dd5bcf2846e3f799db68e746614170d6281b8c2068346f110aad363430608365"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/validator-run/execution.stdout.log",
+      "bytes": 621,
+      "sha256": "1c592edd7159e5a97cac588c1e23f52245631062c50e1e7e4e92721307f401a5"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/validator-run/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-library-20261201/production/validator-run/execution.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/PRECEDING-DRIVER-PROBE.json",
+      "bytes": 738,
+      "sha256": "90c463156e2b3aeeb52a38b86c47af4e8937a647a4bb7c54749db1536919f1ff"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/ADMISSION.json",
+      "bytes": 631,
+      "sha256": "f89133bc668635cd4d3a00f054043593684ccd4ebcaa6c8f54955d95e327c843"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/runner.stdout",
+      "bytes": 64,
+      "sha256": "87067cda0c613cc3a1c60e3823884c118146c1e53ec1a062b8f952149782f755"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/TRANSFER.json",
+      "bytes": 1669,
+      "sha256": "d70b2fbbd3bd3ec726a9546dd68253066964e37b42c542beec21d92390fb471c"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/LAUNCH.json",
+      "bytes": 541,
+      "sha256": "72f8a4e0aa2ee751c578b9099b99ec368013805cce5651c617ffe35b36daf9e1"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/CLOSE.json",
+      "bytes": 2018,
+      "sha256": "6cae93537593eb318de5358f315f9c2b467124c620ccf3a8355bd2320515ef97"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/results/RESULT.json",
+      "bytes": 3284,
+      "sha256": "824727bf88f6604185e348b146aa1e5834c65981e951a75a299bcc7fafb79d1b"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/results/macos/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/results/macos/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/results/ios/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-search-ui-attempt1/results/ios/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-attempt1/RESULT.json",
+      "bytes": 4027,
+      "sha256": "ddf953285a831806111ad6a9008992bdaec025b62f5eaa1adbbd77ee1077d740"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-attempt1/inputs/INPUTS.json",
+      "bytes": 1875,
+      "sha256": "c42a1629da9c32df025e9ae18ea2cc778aaa45aa422d4ae5375ae92214a2e984"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-attempt1/macos/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-attempt1/macos/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-attempt1/ios/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-attempt1/ios/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/APPLE-SEARCH-CANDIDATE-ATTEMPT2-NOT-STARTED.json",
+      "bytes": 969,
+      "sha256": "319abed47a7a53d051a8d2bccb2f6db29f08cac97b8ac5fd5fa558f69e247e4a"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-20261201/PUBLICATION-MILESTONE2.json",
+      "bytes": 1608,
+      "sha256": "48b758adab4342dc29d62e866b9f1d864d598830613675c0eb5db48723aa1be3"
+    }
+  ]
+}

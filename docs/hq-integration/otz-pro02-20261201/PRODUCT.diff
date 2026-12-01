@@ -1,0 +1,853 @@
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+index c9d99c5aad..ef01292745 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+@@ -109,6 +109,7 @@ extension ReaderViewModel {
+             defer { if Task.isCancelled { request.invalidate() } }
+             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+             var target = locator
++            var targetFocus: TextLocator? = nil
+             var hasExplicitLocator = false
+             if let initialContentId {
+                 if let initialLocator = LegacyIdentityRegistry.shared.locator(for: initialContentId) {
+@@ -119,6 +120,7 @@ extension ReaderViewModel {
+                     }
+                     let resolved = ReaderDestinationResolver.resolve(locator: initialLocator)
+                     target = resolved.sectionLocator
++                    targetFocus = resolved.focusLocator
+                     if let focus = resolved.focusLocator {
+                         self.selectedSegmentLocator = focus
+                         guard self.contentRequestIsCurrent(request, book: book),
+@@ -180,7 +182,7 @@ extension ReaderViewModel {
+             guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+             self.backendLoadTask = nil
+             guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+-            self.loadBackendContent(LibraryReaderDestination(sectionLocator: target, focusLocator: nil), continuing: request)
++            self.loadBackendContent(LibraryReaderDestination(sectionLocator: target, focusLocator: targetFocus), continuing: request)
+         }
+     }
+ 
+diff --git a/Source/Features/Search/ViewModel/SearchHitResolver.swift b/Source/Features/Search/ViewModel/SearchHitResolver.swift
+index 16b2706f4f..9cf2a6f85b 100644
+--- a/Source/Features/Search/ViewModel/SearchHitResolver.swift
++++ b/Source/Features/Search/ViewModel/SearchHitResolver.swift
+@@ -6,23 +6,104 @@
+ //
+ 
+ import Foundation
++import Observation
+ 
+ @MainActor
++@Observable
+ final class SearchHitResolver {
+     static let shared = SearchHitResolver()
+ 
+-    private let cache = NSCache<NSString, NSAttributedString>()
++    /// SwiftUI uses the same identity as the cache so a query, version or
++    /// database reset cannot leave a previous row's snippet on screen.
++    struct RequestID: Hashable, Sendable {
++        enum Position: Hashable, Sendable {
++            case line(Int)
++            case reference(Data)
++        }
++
++        let generation: UUID
++        let resultFields: [Data?]
++        let bookID: Int
++        let page: Int
++        let part: Int
++        let position: Position?
++        let highlightTerms: [Data]?
++        let hasResolvedSnippet: Bool
++        let keywords: [Data]
++        let mode: Int
++        let nearDistance: Int
++    }
++
++    private final class CacheKey: NSObject {
++        let request: RequestID
++
++        init(_ request: RequestID) {
++            self.request = request
++        }
++
++        override var hash: Int { request.hashValue }
++
++        override func isEqual(_ object: Any?) -> Bool {
++            (object as? CacheKey)?.request == request
++        }
++    }
++
++    private let cache = NSCache<CacheKey, NSAttributedString>()
++    private var cacheGeneration = UUID()
++    @ObservationIgnored
++    private var pending: [UUID: Task<(snippet: String, keywords: [String])?, Never>] = [:]
+ 
+     private init() {
+         cache.countLimit = 1000
+     }
+ 
+     func clearCache() {
++        cacheGeneration = UUID()
+         cache.removeAllObjects()
++        for task in pending.values { task.cancel() }
++        pending.removeAll(keepingCapacity: true)
+     }
+ 
+-    func cachedSnippet(for item: SearchResultItem) -> NSAttributedString? {
+-        cache.object(forKey: item.id as NSString)
++    func requestID(
++        for item: SearchResultItem,
++        keywords: [String],
++        mode: SearchMode,
++        nearDistance: Int
++    ) -> RequestID {
++        let position: RequestID.Position?
++        switch item.backendLocator?.position {
++        case .legacyLine(let line): position = .line(line)
++        case .canonicalRef(let reference): position = .reference(Data(reference.utf8))
++        case nil: position = nil
++        }
++        // Separate fields preserve nil/empty and delimiter/Unicode distinctions;
++        // a provider hit ID alone is not a cross-source or version identity.
++        let fields: [String?] = [
++            item.archive, item.tableName, item.bookTitle,
++            item.backendLocator?.backend.rawValue, item.backendLocator?.workKey,
++            item.locationDisplayText, item.versionTitle, item.resultLanguage,
++            item.backendHitID
++        ]
++        return RequestID(
++            generation: cacheGeneration,
++            resultFields: fields.map { $0.map { Data($0.utf8) } },
++            bookID: item.bookId, page: item.page, part: item.part,
++            position: position,
++            highlightTerms: item.highlightTerms?.map { Data($0.utf8) },
++            hasResolvedSnippet: item.hasResolvedSnippet,
++            keywords: keywords.map { Data($0.utf8) },
++            mode: mode.rawValue, nearDistance: nearDistance
++        )
++    }
++
++    func cachedSnippet(
++        for item: SearchResultItem,
++        keywords: [String],
++        mode: SearchMode,
++        nearDistance: Int
++    ) -> NSAttributedString? {
++        let request = requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
++        return cache.object(forKey: CacheKey(request))
+     }
+ 
+     func resolveSnippet(
+@@ -31,17 +112,21 @@ final class SearchHitResolver {
+         mode: SearchMode,
+         nearDistance: Int,
+     ) async -> NSAttributedString? {
+-        let key = item.id as NSString
++        guard !Task.isCancelled else { return nil }
++        let request = requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
++        let key = CacheKey(request)
+         if let cached = cache.object(forKey: key) {
+             return cached
+         }
+ 
+-        guard let payload = await Task.detached(priority: .userInitiated, operation: { () -> (snippet: String, keywords: [String])? in
+-            guard let content = await LibraryDataManager.shared.fetchSingleContent(
+-                archive: item.archive,
+-                table: item.tableName,
+-                rowId: item.bookId
+-            ) else {
++        let task = Task.detached(priority: .userInitiated) { () -> (snippet: String, keywords: [String])? in
++            guard !Task.isCancelled,
++                  let content = await LibraryDataManager.shared.fetchSingleContent(
++                    archive: item.archive,
++                    table: item.tableName,
++                    rowId: item.bookId
++                  ),
++                  !Task.isCancelled else {
+                 return nil
+             }
+ 
+@@ -54,6 +139,7 @@ final class SearchHitResolver {
+             let stripped = isImported ? cleaned.stripSpanTags() : cleaned
+             let normalized = stripped.convertToArabicDigits(isMultilingual: isMultilingual)
+             let keywordsConverted = keywords.map { $0.convertToArabicDigits(isMultilingual: isMultilingual) }
++            guard !Task.isCancelled else { return nil }
+ 
+             let snippet: String
+             if mode == .near {
+@@ -66,8 +152,18 @@ final class SearchHitResolver {
+                     .snippetAround(keywords: keywordsConverted, contextLength: 60)
+             }
+ 
++            guard !Task.isCancelled else { return nil }
+             return (snippet, keywordsConverted)
+-        }).value else {
++        }
++        let taskID = UUID()
++        pending[taskID] = task
++        defer { pending.removeValue(forKey: taskID) }
++        let payload = await withTaskCancellationHandler {
++            await task.value
++        } onCancel: {
++            task.cancel()
++        }
++        guard !Task.isCancelled, request.generation == cacheGeneration, let payload else {
+             return nil
+         }
+ 
+diff --git a/Source/Features/Search/iOS/SearchResultsListView.swift b/Source/Features/Search/iOS/SearchResultsListView.swift
+index f1ae6a7839..ffafc7945e 100644
+--- a/Source/Features/Search/iOS/SearchResultsListView.swift
++++ b/Source/Features/Search/iOS/SearchResultsListView.swift
+@@ -203,6 +203,7 @@ struct SearchResultRow: View {
+     var mode: SearchMode = .phrase
+     var nearDistance: Int = 10
+     @State private var resolvedSnippet: NSAttributedString?
++    @State private var resolvedRequestID: SearchHitResolver.RequestID?
+ 
+     private var isHebrewBackend: Bool {
+         item.archive == "Otzaria" || item.archive == "Sefaria" || item.archive == "Zayit" || item.backendLocator != nil
+@@ -236,6 +237,9 @@ struct SearchResultRow: View {
+     }
+ 
+     var body: some View {
++        let resolver = SearchHitResolver.shared
++        let requestID = resolver.requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
++        let currentSnippet = resolvedRequestID == requestID ? resolvedSnippet : nil
+         VStack(alignment: .leading, spacing: 6) {
+             HStack(spacing: 6) {
+                 if showsBookTitle {
+@@ -296,7 +300,7 @@ struct SearchResultRow: View {
+                 }
+             }
+ 
+-            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? resolvedSnippet ?? SearchHitResolver.shared.cachedSnippet(for: item) {
++            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? currentSnippet ?? resolver.cachedSnippet(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance) {
+                 if !isExpanded {
+                     Text(AttributedString(snippet))
+                         .font(isHebrewBackend || !snippet.string.containsArabicCharacters ? .body : ReaderViewModel.kfgqpc)
+@@ -307,26 +311,29 @@ struct SearchResultRow: View {
+                 Text("...")
+                     .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
+                     .foregroundColor(.secondary)
+-                    .task(id: item.id) {
+-                        do {
+-                            try await Task.sleep(for: .seconds(0.05))
+-                        } catch {
+-                            return
+-                        }
+-                        guard !keywords.isEmpty else { return }
+-                        if let resolved = await SearchHitResolver.shared.resolveSnippet(
+-                            for: item,
+-                            keywords: keywords,
+-                            mode: mode,
+-                            nearDistance: nearDistance
+-                        ) {
+-                            resolvedSnippet = resolved
+-                        }
+-                    }
+             }
+         }
+         .padding(.vertical, 2)
+         .frame(maxWidth: .infinity, alignment: .leading)
++        .task(id: requestID) {
++            resolvedSnippet = nil
++            resolvedRequestID = nil
++            guard !item.hasResolvedSnippet, !keywords.isEmpty else { return }
++            do {
++                try await Task.sleep(for: .seconds(0.05))
++            } catch {
++                return
++            }
++            guard !Task.isCancelled else { return }
++            if let resolved = await resolver.resolveSnippet(
++                for: item, keywords: keywords, mode: mode, nearDistance: nearDistance
++            ) {
++                guard !Task.isCancelled,
++                      resolver.requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance) == requestID else { return }
++                resolvedRequestID = requestID
++                resolvedSnippet = resolved
++            }
++        }
+     }
+ }
+ 
+diff --git a/Source/Features/Search/macOS/OptionSearchVC.swift b/Source/Features/Search/macOS/OptionSearchVC.swift
+index 2d2a5651b8..4320a4d262 100644
+--- a/Source/Features/Search/macOS/OptionSearchVC.swift
++++ b/Source/Features/Search/macOS/OptionSearchVC.swift
+@@ -572,7 +572,11 @@ extension OptionSearchVC: NSTableViewDataSource, NSTableViewDelegate {
+             cell.textField?.stringValue = item.bookTitle
+             return cell
+         } else if identifier.rawValue == "Content" {
+-            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? SearchHitResolver.shared.cachedSnippet(for: item) {
++            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? SearchHitResolver.shared.cachedSnippet(
++                for: item,
++                keywords: FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode),
++                mode: viewModel.searchMode, nearDistance: viewModel.nearDistance
++            ) {
+                 cell.textField?.attributedStringValue = snippet
+             } else {
+                 scheduleSnippetResolution(for: cell, item: item)
+@@ -616,7 +620,12 @@ extension OptionSearchVC: NSTableViewDataSource, NSTableViewDelegate {
+     @inline(__always)
+     private func scheduleSnippetResolution(for cell: NSTableCellView, item: SearchResultItem) {
+         cell.textField?.stringValue = "..."
+-        let itemId = item.id
++        let keywords = FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode)
++        let mode = viewModel.searchMode
++        let nearDistance = viewModel.nearDistance
++        let requestID = SearchHitResolver.shared.requestID(
++            for: item, keywords: keywords, mode: mode, nearDistance: nearDistance
++        )
+ 
+         cellTasks.object(forKey: cell)?.task.cancel()
+ 
+@@ -629,18 +638,26 @@ extension OptionSearchVC: NSTableViewDataSource, NSTableViewDelegate {
+ 
+             guard let self, let cell, !Task.isCancelled else { return }
+             let currentRow = tableView.row(for: cell)
+-            guard currentRow >= 0, currentRow < results.count, results[currentRow].id == itemId else { return }
+-
+-            let keywords = FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode)
++            guard currentRow >= 0, currentRow < results.count,
++                  SearchHitResolver.shared.requestID(
++                    for: results[currentRow],
++                    keywords: FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode),
++                    mode: viewModel.searchMode, nearDistance: viewModel.nearDistance
++                  ) == requestID else { return }
+             if let resolved = await SearchHitResolver.shared.resolveSnippet(
+                 for: item,
+                 keywords: keywords,
+-                mode: viewModel.searchMode,
+-                nearDistance: viewModel.nearDistance
++                mode: mode,
++                nearDistance: nearDistance
+             ) {
+                 guard !Task.isCancelled else { return }
+                 let finalRow = tableView.row(for: cell)
+-                if finalRow >= 0, finalRow < results.count, results[finalRow].id == itemId {
++                if finalRow >= 0, finalRow < results.count,
++                   SearchHitResolver.shared.requestID(
++                    for: results[finalRow],
++                    keywords: FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode),
++                    mode: viewModel.searchMode, nearDistance: viewModel.nearDistance
++                   ) == requestID {
+                     cell.textField?.attributedStringValue = resolved
+                 }
+             }
+diff --git a/Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift b/Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift
+index 9c08afe84f..42be16115c 100644
+--- a/Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift
++++ b/Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift
+@@ -29,7 +29,7 @@ struct LibraryStudyCommentaryPane: View {
+         }
+     }
+     private var rows: [LibraryStudySourceBlock] {
+-        model.blocks.filter { !model.displayedLinks(for: $0.locator, groups: groupIDs).isEmpty }
++        model.displayedBlocks(groups: groupIDs)
+     }
+     private var selection: Binding<String> {
+         Binding(get: {
+diff --git a/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift b/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift
+index 200c870553..e6593af941 100644
+--- a/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift
++++ b/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift
+@@ -33,6 +33,7 @@ final class LibraryStudyLayoutController {
+     private(set) var sourceText = ""
+     @ObservationIgnored let repository = LibraryStudyRepository()
+     @ObservationIgnored private var nativeAnchors: [String: OtzariaLineAnchor] = [:]
++    @ObservationIgnored private var presentationIndex: LibraryStudyPresentationIndex?
+ 
+     static func key(for reader: ReaderViewModel) -> String {
+         let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
+@@ -61,6 +62,7 @@ final class LibraryStudyLayoutController {
+         requestKey = key
+         sourceText = reader.contentText
+         blocks = []; graph = nil; groups = []; nativeAnchors = [:]
++        presentationIndex = nil
+         error = nil; linksError = nil; isLoading = true; isLoadingLinks = false
+         repository.invalidate()
+         let generation = BackendCoordinator.shared.generation
+@@ -136,6 +138,7 @@ final class LibraryStudyLayoutController {
+             do {
+                 let result = try await repository.graph(for: section)
+                 guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key else { return }
++                presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
+                 graph = result
+                 let grouped = Dictionary(grouping: result.links, by: \.groupID)
+                 groups = grouped.compactMap { id, links in
+@@ -174,18 +177,18 @@ final class LibraryStudyLayoutController {
+     /// A range relationship is printed once, at its first real source anchor.
+     /// Its complete coverage remains available to semantic scroll synchronization.
+     func displayedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
+-        links(for: locator, groups: groups).filter { link in
+-            blocks.first(where: { link.sourceLocators.contains($0.locator) })?.locator == locator
+-        }
++        guard graph != nil else { return [] }
++        return presentationIndex?.displayedLinks(for: locator, groups: groups) ?? []
++    }
++
++    func displayedBlocks(groups: [String]) -> [LibraryStudySourceBlock] {
++        guard graph != nil, let presentationIndex else { return [] }
++        return blocks.filter { presentationIndex.hasDisplayedLinks(for: $0.locator, groups: groups) }
+     }
+ 
+     func paneTarget(for locator: TextLocator?, groups: [String]) -> String? {
+-        guard let locator, let index = blocks.firstIndex(where: { $0.locator == locator }) else { return nil }
+-        let rows = blocks.enumerated().filter { !displayedLinks(for: $0.element.locator, groups: groups).isEmpty }
+-        if let covering = rows.first(where: { row in
+-            displayedLinks(for: row.element.locator, groups: groups).contains { $0.sourceLocators.contains(locator) }
+-        }) { return covering.element.id }
+-        return rows.last(where: { $0.offset <= index })?.element.id ?? rows.first?.element.id
++        guard graph != nil else { return nil }
++        return presentationIndex?.paneTarget(for: locator, groups: groups)
+     }
+ 
+     func restoreOriginalReader(_ reader: ReaderViewModel) {
+diff --git a/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift b/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift
+index d16aee19cf..8b61de3843 100644
+--- a/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift
++++ b/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift
+@@ -41,6 +41,95 @@ struct LibraryStudyGraph: Hashable, Sendable {
+     }
+ }
+ 
++
++/// Reader-owned lookup for presentation and one-way semantic following.
++/// Build once for a published graph and the reader's actual visible block order.
++/// Link offsets retain provider order and duplicate relationship identities.
++struct LibraryStudyPresentationIndex: Sendable {
++    private let links: [LibraryStudyLink]
++    private let sourceLocators: [TextLocator]
++    private let sourcePositions: [TextLocator: Int]
++    private let displayedLinkIndices: [TextLocator: [String: [Int]]]
++    private let firstCoveringRows: [TextLocator: [String: Int]]
++    private let rowsByGroup: [String: [Int]]
++
++    init(graph: LibraryStudyGraph, sourceLocators: [TextLocator]) {
++        self.links = graph.links
++        self.sourceLocators = sourceLocators
++        var positions: [TextLocator: Int] = [:]
++        for (offset, locator) in sourceLocators.enumerated() where positions[locator] == nil {
++            positions[locator] = offset
++        }
++
++        var displayed: [TextLocator: [String: [Int]]] = [:]
++        var covering: [TextLocator: [String: Int]] = [:]
++        for (offset, link) in graph.links.enumerated() {
++            guard let first = link.sourceLocators.compactMap({ positions[$0] }).min() else { continue }
++            let displayLocator = sourceLocators[first]
++            let group = link.groupID
++            displayed[displayLocator, default: [:]][group, default: []].append(offset)
++            for anchor in link.sourceLocators where positions[anchor] != nil {
++                if let previous = covering[anchor]?[group], previous <= first { continue }
++                covering[anchor, default: [:]][group] = first
++            }
++        }
++
++        var rows: [String: [Int]] = [:]
++        // Keep repeated visible locators too: the original fallback selects the
++        // last displayed row before the first occurrence of the active locator.
++        for (offset, locator) in sourceLocators.enumerated() {
++            guard let groups = displayed[locator] else { continue }
++            for group in groups.keys { rows[group, default: []].append(offset) }
++        }
++        sourcePositions = positions
++        displayedLinkIndices = displayed
++        firstCoveringRows = covering
++        rowsByGroup = rows
++    }
++
++    func displayedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
++        guard let row = displayedLinkIndices[locator] else { return [] }
++        var emitted = Set<String>()
++        return groups.flatMap { group -> [LibraryStudyLink] in
++            guard emitted.insert(group).inserted else { return [] }
++            return (row[group] ?? []).map { links[$0] }
++        }
++    }
++
++    func hasDisplayedLinks(for locator: TextLocator, groups: [String]) -> Bool {
++        guard let row = displayedLinkIndices[locator] else { return false }
++        return groups.contains { row[$0]?.isEmpty == false }
++    }
++
++    func paneTarget(for locator: TextLocator?, groups: [String]) -> String? {
++        guard let locator, let position = sourcePositions[locator] else { return nil }
++        var covering: Int?
++        var preceding: Int?
++        var first: Int?
++        var visited = Set<String>()
++        for group in groups where visited.insert(group).inserted {
++            if let row = firstCoveringRows[locator]?[group] {
++                covering = min(covering ?? row, row)
++            }
++            guard let rows = rowsByGroup[group], let firstRow = rows.first else { continue }
++            first = min(first ?? firstRow, firstRow)
++            var lower = 0
++            var upper = rows.count
++            while lower < upper {
++                let middle = lower + (upper - lower) / 2
++                if rows[middle] <= position { lower = middle + 1 }
++                else { upper = middle }
++            }
++            if lower > 0 {
++                let row = rows[lower - 1]
++                preceding = max(preceding ?? row, row)
++            }
++        }
++        guard let row = covering ?? preceding ?? first else { return nil }
++        return sourceLocators[row].persistenceKey
++    }
++}
++
+ /// Opt-in batch path. A single section lookup retains every source anchor and
+ /// every target covered by a database relationship without N per-verse queries.
+ protocol LibraryStudyRelationshipsProviding: LibraryRelationshipsProviding {
+diff --git a/Source/Otzaria/Storage/ITorahSharedContainer.swift b/Source/Otzaria/Storage/ITorahSharedContainer.swift
+index 8df9fc1232..77fd7b4514 100644
+--- a/Source/Otzaria/Storage/ITorahSharedContainer.swift
++++ b/Source/Otzaria/Storage/ITorahSharedContainer.swift
+@@ -298,6 +298,73 @@ enum ITorahSharedContainer: Sendable {
+ 
+     // MARK: - Comprehensive Asset Validation
+ 
++    /// A missing legacy manifest is allowed; an existing unreadable or
++    /// malformed manifest must never be treated as if it were absent.
++    private static func optionalManifestData(at url: URL) throws -> Data? {
++        do {
++            _ = try FileManager.default.attributesOfItem(atPath: url.path)
++        } catch let error as NSError
++            where error.domain == NSCocoaErrorDomain
++                && (error.code == NSFileNoSuchFileError || error.code == NSFileReadNoSuchFileError) {
++            return nil
++        }
++        // Keep this read outside the missing-path catch: a dangling symlink or
++        // a file removed after the existence check is invalid metadata.
++        return try Data(contentsOf: url)
++    }
++
++    private struct ManifestProfile: Decodable {
++        let profileID: String?
++        let effectiveProfileID: String?
++    }
++
++    private struct DatabaseManifestSize: Decodable {
++        let databaseFileSize: Int64?
++    }
++
++    private struct LexicalManifestSize: Decodable {
++        let size: Int64?
++    }
++
++    private static func manifestMatchesProfile(
++        at url: URL,
++        profileID: String,
++        databaseFileSize: Int64? = nil
++    ) -> Bool {
++        do {
++            guard let data = try optionalManifestData(at: url) else { return true }
++            let decoder = JSONDecoder()
++            let profile = try decoder.decode(ManifestProfile.self, from: data)
++            let declaredProfile = profile.profileID ?? profile.effectiveProfileID
++                ?? OtzariaDataProfileRegistry.productionID
++            if profileID == OtzariaDataProfileRegistry.productionID
++                || profileID == OtzariaDataProfileRegistry.miniTest10ID {
++                guard declaredProfile == profileID else { return false }
++            }
++            if let databaseFileSize,
++               let expectedSize = try decoder.decode(DatabaseManifestSize.self, from: data).databaseFileSize,
++               expectedSize > 0 {
++                guard expectedSize == databaseFileSize else { return false }
++            }
++            return true
++        } catch {
++            return false
++        }
++    }
++
++    private static func lexicalManifestMatches(at url: URL, fileSize: Int64) -> Bool {
++        do {
++            guard let data = try optionalManifestData(at: url) else { return true }
++            if let expectedSize = try JSONDecoder().decode(LexicalManifestSize.self, from: data).size {
++                guard expectedSize == fileSize else { return false }
++            }
++            return true
++        } catch {
++            return false
++        }
++    }
++
++
+     /// Validates an SQLite database file (`seforim.db`).
+     ///
+     /// Asserts:
+@@ -309,6 +376,14 @@ enum ITorahSharedContainer: Sendable {
+     ///    verifies manifest's effectiveProfileID matches `profileID`, and file size matches.
+     /// 5. If `databaseValidator` hook is registered, executes it.
+     static func isDatabaseValid(at url: URL, profileID: String) -> Bool {
++        isDatabaseValid(
++            at: url,
++            profileID: profileID,
++            manifestURL: url.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
++        )
++    }
++
++    private static func isDatabaseValid(at url: URL, profileID: String, manifestURL: URL) -> Bool {
+         let fileManager = FileManager.default
+         var isDir: ObjCBool = false
+         guard fileManager.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue else {
+@@ -373,20 +448,8 @@ enum ITorahSharedContainer: Sendable {
+         }
+         #endif
+ 
+-        // Manifest compatibility check if manifest file exists
+-        let manifestURL = url.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
+-        if fileManager.fileExists(atPath: manifestURL.path),
+-           let data = try? Data(contentsOf: manifestURL),
+-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
+-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
+-            } else if profileID == OtzariaDataProfileRegistry.productionID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
+-            }
+-            if let expectedSize = json["databaseFileSize"] as? NSNumber, expectedSize.int64Value > 0 {
+-                guard expectedSize.int64Value == size else { return false }
+-            }
++        guard manifestMatchesProfile(at: manifestURL, profileID: profileID, databaseFileSize: size) else {
++            return false
+         }
+ 
+         // Custom validator hook if present
+@@ -422,20 +485,9 @@ enum ITorahSharedContainer: Sendable {
+             return false
+         }
+ 
+-        // Manifest compatibility check if manifest file exists
+         let manifestURL = url.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
+-        if fileManager.fileExists(atPath: manifestURL.path),
+-           let data = try? Data(contentsOf: manifestURL),
+-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
+-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
+-            } else if profileID == OtzariaDataProfileRegistry.productionID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
+-            }
+-            if let expectedSize = json["databaseFileSize"] as? NSNumber, expectedSize.int64Value > 0 {
+-                guard expectedSize.int64Value == size else { return false }
+-            }
++        guard manifestMatchesProfile(at: manifestURL, profileID: profileID, databaseFileSize: size) else {
++            return false
+         }
+ 
+         #if canImport(SQLite3)
+@@ -491,16 +543,7 @@ enum ITorahSharedContainer: Sendable {
+         }
+ 
+         let manifestURL = url.appendingPathComponent("otzaria_prebuilt_installation.json")
+-        if fileManager.fileExists(atPath: manifestURL.path),
+-           let data = try? Data(contentsOf: manifestURL),
+-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
+-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
+-            } else if profileID == OtzariaDataProfileRegistry.productionID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
+-            }
+-        }
++        guard manifestMatchesProfile(at: manifestURL, profileID: profileID) else { return false }
+ 
+         if let customValidator = searchIndexValidator {
+             guard (try? customValidator(url, profileID)) == true else { return false }
+@@ -518,6 +561,14 @@ enum ITorahSharedContainer: Sendable {
+     /// 4. If `zayit-installation.json` exists in parent directory, verifies profile compatibility.
+     /// 5. If `zayitIndexValidator` hook is registered, executes it.
+     static func isZayitSearchValid(at url: URL, profileID: String) -> Bool {
++        isZayitSearchValid(
++            at: url,
++            profileID: profileID,
++            manifestURL: url.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
++        )
++    }
++
++    private static func isZayitSearchValid(at url: URL, profileID: String, manifestURL: URL) -> Bool {
+         let fileManager = FileManager.default
+         var isDir: ObjCBool = false
+         guard fileManager.fileExists(atPath: url.path, isDirectory: &isDir), isDir.boolValue else {
+@@ -538,18 +589,7 @@ enum ITorahSharedContainer: Sendable {
+             return false
+         }
+ 
+-        let parent = url.deletingLastPathComponent()
+-        let manifestURL = parent.appendingPathComponent("zayit-installation.json")
+-        if fileManager.fileExists(atPath: manifestURL.path),
+-           let data = try? Data(contentsOf: manifestURL),
+-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
+-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
+-            } else if profileID == OtzariaDataProfileRegistry.productionID {
+-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
+-            }
+-        }
++        guard manifestMatchesProfile(at: manifestURL, profileID: profileID) else { return false }
+ 
+         if let customValidator = zayitIndexValidator {
+             guard (try? customValidator(url, profileID)) == true else { return false }
+@@ -566,6 +606,10 @@ enum ITorahSharedContainer: Sendable {
+     /// 3. If `lexical.db.release.json` marker is present, verifies size / sha256.
+     /// 4. If `lexicalValidator` hook is registered, executes it.
+     static func isLexicalDatabaseValid(at url: URL) -> Bool {
++        isLexicalDatabaseValid(at: url, markerURL: url.appendingPathExtension("release.json"))
++    }
++
++    private static func isLexicalDatabaseValid(at url: URL, markerURL: URL) -> Bool {
+         let fileManager = FileManager.default
+         var isDir: ObjCBool = false
+         guard fileManager.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue else {
+@@ -611,14 +655,7 @@ enum ITorahSharedContainer: Sendable {
+         guard quickCheckOK else { return false }
+         #endif
+ 
+-        let markerURL = url.appendingPathExtension("release.json")
+-        if fileManager.fileExists(atPath: markerURL.path),
+-           let data = try? Data(contentsOf: markerURL),
+-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+-            if let expectedSize = json["size"] as? NSNumber {
+-                guard expectedSize.int64Value == size else { return false }
+-            }
+-        }
++        guard lexicalManifestMatches(at: markerURL, fileSize: size) else { return false }
+ 
+         if let customValidator = lexicalValidator {
+             guard (try? customValidator(url)) == true else { return false }
+@@ -734,11 +771,11 @@ enum ITorahSharedContainer: Sendable {
+ 
+                 try fm.copyItem(at: legacyDB, to: stagingDB)
+                 if fm.fileExists(atPath: legacyManifest.path) {
+-                    try? fm.copyItem(at: legacyManifest, to: stagingManifest)
++                    try fm.copyItem(at: legacyManifest, to: stagingManifest)
+                 }
+ 
+                 // Verify staged copy before promotion
+-                guard isDatabaseValid(at: stagingDB, profileID: profileID) else {
++                guard isDatabaseValid(at: stagingDB, profileID: profileID, manifestURL: stagingManifest) else {
+                     try? fm.removeItem(at: stagingDB)
+                     try? fm.removeItem(at: stagingManifest)
+                     continue
+@@ -749,10 +786,11 @@ enum ITorahSharedContainer: Sendable {
+                     try? fm.removeItem(at: destDB)
+                 }
+                 try fm.moveItem(at: stagingDB, to: destDB)
++                // The incoming payload must not inherit a rejected destination identity.
++                if fm.fileExists(atPath: destManifest.path) {
++                    try fm.removeItem(at: destManifest)
++                }
+                 if fm.fileExists(atPath: stagingManifest.path) {
+-                    if fm.fileExists(atPath: destManifest.path) {
+-                        try? fm.removeItem(at: destManifest)
+-                    }
+                     try fm.moveItem(at: stagingManifest, to: destManifest)
+                 }
+ 
+@@ -808,6 +846,8 @@ enum ITorahSharedContainer: Sendable {
+     private static func migrateZayitSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) {
+         let fm = FileManager.default
+         let destZayit = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .zayitSearch, profileID: profileID)
++            .appendingPathComponent("zayit-search-index", isDirectory: true)
++        let destManifest = destZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
+ 
+         cleanDanglingStaging(in: destZayit.deletingLastPathComponent())
+ 
+@@ -817,18 +857,25 @@ enum ITorahSharedContainer: Sendable {
+ 
+         for legacyBase in legacyRoots {
+             let legacyZayit = OtzariaProfileStorage.applicationSupportRoot(base: legacyBase, component: .zayitSearch, profileID: profileID)
++                .appendingPathComponent("zayit-search-index", isDirectory: true)
++            let legacyManifest = legacyZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
+             guard isZayitSearchValid(at: legacyZayit, profileID: profileID) else { continue }
+ 
+             let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
+             let stagingZayit = destZayit.deletingLastPathComponent().appendingPathComponent(destZayit.lastPathComponent + ".migrating.\(stagingID)")
++            let stagingManifest = destManifest.appendingPathExtension("migrating.\(stagingID)")
+ 
+             do {
+                 try fm.createDirectory(at: destZayit.deletingLastPathComponent(), withIntermediateDirectories: true)
+                 try? fm.removeItem(at: stagingZayit)
+                 try fm.copyItem(at: legacyZayit, to: stagingZayit)
++                if fm.fileExists(atPath: legacyManifest.path) {
++                    try fm.copyItem(at: legacyManifest, to: stagingManifest)
++                }
+ 
+-                guard isZayitSearchValid(at: stagingZayit, profileID: profileID) else {
++                guard isZayitSearchValid(at: stagingZayit, profileID: profileID, manifestURL: stagingManifest) else {
+                     try? fm.removeItem(at: stagingZayit)
++                    try? fm.removeItem(at: stagingManifest)
+                     continue
+                 }
+ 
+@@ -836,10 +883,17 @@ enum ITorahSharedContainer: Sendable {
+                     try? fm.removeItem(at: destZayit)
+                 }
+                 try fm.moveItem(at: stagingZayit, to: destZayit)
++                if fm.fileExists(atPath: destManifest.path) {
++                    try fm.removeItem(at: destManifest)
++                }
++                if fm.fileExists(atPath: stagingManifest.path) {
++                    try fm.moveItem(at: stagingManifest, to: destManifest)
++                }
+                 NSLog("ITorahSharedContainer: Successfully migrated validated Zayit search index (%@) to shared container", profileID)
+                 break
+             } catch {
+                 try? fm.removeItem(at: stagingZayit)
++                try? fm.removeItem(at: stagingManifest)
+             }
+         }
+     }
+@@ -873,10 +927,10 @@ enum ITorahSharedContainer: Sendable {
+ 
+                 try fm.copyItem(at: legacyLexical, to: stagingLexical)
+                 if fm.fileExists(atPath: legacyMarker.path) {
+-                    try? fm.copyItem(at: legacyMarker, to: stagingMarker)
++                    try fm.copyItem(at: legacyMarker, to: stagingMarker)
+                 }
+ 
+-                guard isLexicalDatabaseValid(at: stagingLexical) else {
++                guard isLexicalDatabaseValid(at: stagingLexical, markerURL: stagingMarker) else {
+                     try? fm.removeItem(at: stagingLexical)
+                     try? fm.removeItem(at: stagingMarker)
+                     continue
+@@ -886,10 +940,10 @@ enum ITorahSharedContainer: Sendable {
+                     try? fm.removeItem(at: destLexical)
+                 }
+                 try fm.moveItem(at: stagingLexical, to: destLexical)
++                if fm.fileExists(atPath: destMarker.path) {
++                    try fm.removeItem(at: destMarker)
++                }
+                 if fm.fileExists(atPath: stagingMarker.path) {
+-                    if fm.fileExists(atPath: destMarker.path) {
+-                        try? fm.removeItem(at: destMarker)
+-                    }
+                     try fm.moveItem(at: stagingMarker, to: destMarker)
+                 }
+ 
+diff --git a/Source/ZayitSearch/UnifiedSearchSessionController.swift b/Source/ZayitSearch/UnifiedSearchSessionController.swift
+index f8f05f312a..ed8c186c08 100644
+--- a/Source/ZayitSearch/UnifiedSearchSessionController.swift
++++ b/Source/ZayitSearch/UnifiedSearchSessionController.swift
+@@ -635,8 +635,9 @@ final class UnifiedSearchSessionController {
+             let shouldRecord = UserDefaults.standard.recordSearchHistory
+             let targetContentId: Int
+             if let backendLocator = item.backendLocator {
+-                let resolved = ReaderDestinationResolver.resolve(locator: backendLocator)
+-                targetContentId = LegacyIdentityRegistry.shared.id(for: resolved.sectionLocator)
++                // The original Reader resolves this exact hit into its section
++                // and focused segment when consuming the registered content ID.
++                targetContentId = LegacyIdentityRegistry.shared.id(for: backendLocator)
+             } else {
+                 targetContentId = item.page
+             }

@@ -1,0 +1,55 @@
+{
+  "scope": "Exact SwiftUI SearchResultRow + exact AppKit cell render/resolve methods; explicit enclosing app/model/text boundaries, not full application or UI execution",
+  "manifest_sha256": "84dfcb9dbbf8fe11211e1627abc547a58b89dfcd8e6548040b9c70f08a88f8fc",
+  "runs": {
+    "ios": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-typecheck",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-module-cache-path",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-apple-attempt1/results/ios/ModuleCache",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/Boundaries.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/OriginalLocatorTypes.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/SearchHitResolver.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/SearchMode.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/SearchResultItem.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/ios/OriginalSearchResultRow.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/ios/UIBoundaries.swift"
+      ],
+      "exit": 0
+    },
+    "macos": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-typecheck",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macos26.0",
+        "-module-cache-path",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-apple-attempt1/results/macos/ModuleCache",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/Boundaries.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/OriginalLocatorTypes.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/SearchHitResolver.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/SearchMode.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/common/SearchResultItem.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/macos/FtsQueryParser.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/macos/OriginalOptionSearchHooks.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/macos/TextBoundaries.swift"
+      ],
+      "exit": 0
+    }
+  }
+}

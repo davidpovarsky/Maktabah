@@ -1,0 +1,63 @@
+{
+  "started_at": "2026-12-01T19:30:17.486703+00:00",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1/typecheck.py",
+    "run",
+    "--inputs",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-inputs-apple-attempt1",
+    "--output",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-ui-apple-attempt1/results"
+  ],
+  "input_manifest_sha256": "84dfcb9dbbf8fe11211e1627abc547a58b89dfcd8e6548040b9c70f08a88f8fc",
+  "exit": 0,
+  "finished_at": "2026-12-01T19:30:32.269446+00:00",
+  "duration_s": 14.782831917000001,
+  "files": [
+    {
+      "path": "runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runner.stdout",
+      "bytes": 64,
+      "sha256": "87067cda0c613cc3a1c60e3823884c118146c1e53ec1a062b8f952149782f755"
+    },
+    {
+      "path": "LAUNCH.json",
+      "bytes": 541,
+      "sha256": "72f8a4e0aa2ee751c578b9099b99ec368013805cce5651c617ffe35b36daf9e1"
+    },
+    {
+      "path": "ADMISSION.json",
+      "bytes": 631,
+      "sha256": "f89133bc668635cd4d3a00f054043593684ccd4ebcaa6c8f54955d95e327c843"
+    },
+    {
+      "path": "results/RESULT.json",
+      "bytes": 3284,
+      "sha256": "824727bf88f6604185e348b146aa1e5834c65981e951a75a299bcc7fafb79d1b"
+    },
+    {
+      "path": "results/macos/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/macos/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/ios/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/ios/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

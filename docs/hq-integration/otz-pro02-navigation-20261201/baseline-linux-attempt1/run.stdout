@@ -1,0 +1,88 @@
+[
+  {
+    "detail" : "",
+    "name" : "original_resolver_distinguishes_section_and_segment",
+    "passed" : true
+  },
+  {
+    "detail" : "registered=sefaria|Genesis|ref:Genesis 1",
+    "name" : "search_caller_registers_exact_sefaria_hit",
+    "passed" : false
+  },
+  {
+    "detail" : "",
+    "name" : "search_caller_retains_original_query_and_highlight_options",
+    "passed" : true
+  },
+  {
+    "detail" : "registered=sefariaEmbedded|Genesis|ref:Genesis 1",
+    "name" : "search_caller_registers_exact_embedded_hit",
+    "passed" : false
+  },
+  {
+    "detail" : "section=sefaria|Genesis|ref:Genesis 1; focus=sefaria|Genesis|ref:Genesis 1:3; selected=sefaria|Genesis|ref:Genesis 1:3",
+    "name" : "existing_typed_reader_service_preserves_focus_control",
+    "passed" : true
+  },
+  {
+    "detail" : "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+    "name" : "initial_handoff_does_not_overwrite_registered_focus_with_nil",
+    "passed" : false
+  },
+  {
+    "detail" : "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+    "name" : "original_search_to_initial_reader_preserves_exact_hit",
+    "passed" : false
+  },
+  {
+    "detail" : "section=sefariaEmbedded|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+    "name" : "original_embedded_search_to_reader_preserves_exact_hit",
+    "passed" : false
+  },
+  {
+    "detail" : "section=sefaria|Rashi on Berakhot|ref:Rashi on Berakhot 15b; focus=nil; selected=nil",
+    "name" : "nested_commentary_hit_retains_full_segment_depth",
+    "passed" : false
+  },
+  {
+    "detail" : "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+    "name" : "section_request_does_not_inherit_previous_segment_focus",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "same_initial_request_is_consumed_only_once",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "pre_cancelled_initial_task_cannot_dispatch_content",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "superseded_same_section_fetch_cannot_publish_late_content",
+    "passed" : true
+  },
+  {
+    "detail" : "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+    "name" : "same_section_replacement_retains_new_exact_focus",
+    "passed" : false
+  },
+  {
+    "detail" : "",
+    "name" : "backend_generation_change_rejects_pending_content",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "foreign_work_registered_id_cannot_replace_reader_owner",
+    "passed" : true
+  },
+  {
+    "detail" : "section=otzaria|book:8042|line:0; focus=otzaria|book:8042|line:0; selected=otzaria|book:8042|line:0",
+    "name" : "original_otzaria_line_zero_remains_exact_content",
+    "passed" : true
+  }
+]
+SUMMARY passed=10 failed=7 total=17

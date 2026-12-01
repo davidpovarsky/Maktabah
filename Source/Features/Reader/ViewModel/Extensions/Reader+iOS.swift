@@ -7,6 +7,7 @@ import Foundation
 
 extension ReaderViewModel {
     func saveCurrentState() {
+        readerState.selectedTextVersion = selectedTextVersion
         if let scroll = fetchScrollPosition?() {
             readerState.scrollPosition = scroll
         }
@@ -79,6 +80,8 @@ extension ReaderViewModel {
             nearDistance: searchViewModel.nearDistance
         )
         annotationEvent = nil
+        applyTextVersion(.init(searchBackend: result.backendLocator?.backend,
+            title: result.versionTitle, language: result.resultLanguage))
         if let locator = result.backendLocator {
             let resolved = ReaderDestinationResolver.resolve(locator: locator)
             loadBackendContent(resolved.destination)

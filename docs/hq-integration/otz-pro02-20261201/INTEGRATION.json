@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-01T18:42:01.155545+00:00",
+  "base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "integrated": "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+  "tree": "ce99b6c72732e7adf04b3efae6f25b06df86a312",
+  "parents": "e4982e89c08ac558dea43d34b2ff733715e50916 9c0ca95609a7b0f77baa5d3188eca91bf97f4232 e671155e2dfc43d0b2b14bd816bc030910833e68 56213b1928c447652dd55c4fc04dc06c71ae66d0",
+  "contributors": [
+    "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "56213b1928c447652dd55c4fc04dc06c71ae66d0"
+  ],
+  "source_delta": ".../Search/ViewModel/SearchHitResolver.swift       | 118 +++++++++++--\n .../Search/iOS/SearchResultsListView.swift         |  41 +++--\n Source/Features/Search/macOS/OptionSearchVC.swift  |  33 +++-\n .../StudyLayout/LibraryStudyCommentaryPane.swift   |   2 +-\n .../StudyLayout/LibraryStudyLayoutController.swift |  21 ++-\n .../StudyLayout/LibraryStudyModels.swift           |  89 ++++++++++\n Source/Otzaria/Storage/ITorahSharedContainer.swift | 190 +++++++++++++--------\n 7 files changed, 380 insertions(+), 114 deletions(-)",
+  "status": "?? docs/hq-integration/otz-pro02-20261201/"
+}

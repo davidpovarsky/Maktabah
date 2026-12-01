@@ -1,0 +1,17 @@
+{
+  "pid": 1166779,
+  "scratch": "/tmp/otz-pro02-navigation-candidate-_4nankd4",
+  "argv": [
+    "python3",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/candidate-inputs-attempt1/run.py",
+    "run",
+    "--inputs",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/candidate-inputs-attempt1",
+    "--output",
+    "/tmp/otz-pro02-navigation-candidate-_4nankd4/result",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+  ],
+  "platform": "x86_64-unknown-linux-gnu",
+  "status": "RUNNING"
+}

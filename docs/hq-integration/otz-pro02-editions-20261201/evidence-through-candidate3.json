@@ -1,0 +1,75 @@
+{
+  "base": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "status": "PORTABLE_ORIGINAL_COMPONENT_PASS_NOT_NATIVE_OR_PRODUCTION_ACCEPTANCE",
+  "platform": "Google Cloud x86_64 Linux; Swift6.4.3; -j1 -swift-version6 -strict-concurrency=complete -warnings-as-errors",
+  "final_source_manifest_sha256": "2dac88a15a06b76e2f3600481c73e1d8a538f36be0a047a185699a54fc459a18",
+  "attempts": [
+    {
+      "variant": "baseline",
+      "attempt": 1,
+      "result_path": "docs/hq-integration/otz-pro02-editions-20261201/baseline-linux-attempt1/RESULT.json",
+      "result_sha256": "4d351e3ec67d3b00621688500c882609e120719eeceff20ffafc75f0c4c1b867",
+      "manifest_sha256": "bd5abc862455ee32a86fed4ed3ecb2148b025e819fa4b1f03f3c420e1077e4a4",
+      "compile_exit": 1,
+      "run_exit": null,
+      "passed": null,
+      "failed": null,
+      "binary_sha256": null
+    },
+    {
+      "variant": "baseline",
+      "attempt": 2,
+      "result_path": "docs/hq-integration/otz-pro02-editions-20261201/baseline-linux-attempt2/RESULT.json",
+      "result_sha256": "9e795071ad9024f55178284c8a77e720973ff4266a415e4ef0bc76cfd33622f7",
+      "manifest_sha256": "28edc8b70de4a54f34b5cabaf6407a7574250583d8bc4dab934b17c1d9ddb9d9",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "passed": 14,
+      "failed": 39,
+      "binary_sha256": "417abb06fbeb60384e69e7941a3352461a9863aeca4162f8b01b6bb975b5b101"
+    },
+    {
+      "variant": "candidate",
+      "attempt": 1,
+      "result_path": "docs/hq-integration/otz-pro02-editions-20261201/candidate-linux-attempt1/RESULT.json",
+      "result_sha256": "b98c0913c3b9bf4fe93f371cf2396cc648e199ffb79d878188ee7ce46c605e36",
+      "manifest_sha256": "9280e3780d3db3adea8c8ae25de05daee50b8f7764c8b536ef5788ba74d8a6f7",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "passed": 50,
+      "failed": 3,
+      "binary_sha256": "e1cecac6d3621142f550dd52d89a6eb326e54347469ba7a20de2bc09e2d11e14"
+    },
+    {
+      "variant": "candidate",
+      "attempt": 2,
+      "result_path": "docs/hq-integration/otz-pro02-editions-20261201/candidate-linux-attempt2/RESULT.json",
+      "result_sha256": "1e20b1cfb707cae946aef3d46819fefb510594a8221cdb9cfd61bc9087618dd6",
+      "manifest_sha256": "a3da638d278d9aa5a4e5acd7d2798bdb31752fb1eb6b53357d6dd5444e63bb02",
+      "compile_exit": 0,
+      "run_exit": 1,
+      "passed": 51,
+      "failed": 2,
+      "binary_sha256": "a005478cc750d50c6e2af5904f90ac6993091f35cd09252cc2fd291a5819329d"
+    },
+    {
+      "variant": "candidate",
+      "attempt": 3,
+      "result_path": "docs/hq-integration/otz-pro02-editions-20261201/candidate-linux-attempt3/RESULT.json",
+      "result_sha256": "1191e95a7f4689b946838a518322c5b98cd7c81ab1e0131a35f6786235ea8098",
+      "manifest_sha256": "e242320ace8ea235bd0e919e47a7bfbdae216049b09c8d65fcb16335f105f8a4",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "passed": 54,
+      "failed": 0,
+      "binary_sha256": "f8f5124e02b4797cde2581711bfb16896f0abc27f80f7df2115606749f76d6a3"
+    }
+  ],
+  "boundary_changes": [
+    "Baseline1 was compile-only failure from two test setup mistakes, retained; baseline2 valid14/53 controls,39 failures before product edits.",
+    "Candidate2 replaces the group test's shorthand initial load with the exact existing deferred group-load branch, and adds diagnostics; no baseline receipt was overwritten.",
+    "Candidate3 adds a 54th deterministic Study-key assertion after observed keyed-JSON ordering instability. Original baseline53 was not rerun.",
+    "Providers/catalog/UIKit/AppKit/file URLs are explicit controlled boundaries; original portable models, renderer, raw cache, request coordinator and changed methods execute.",
+    "Original Apple SDK compilation, installed native UI, real Sefaria corpus/offline/relaunch acceptance remain pending root coordination."
+  ]
+}

@@ -1134,12 +1134,14 @@ final class StudyWorkspaceNavigationAdapter {
             state.selectedRange = vm.fetchSelectedRange?() ?? state.selectedRange
             return ReaderDocumentTab(backend: backend, session: .init(
                 id: tab.id, bookId: tab.book.id, bookTitle: tab.book.title, backendLocator: tab.book.backendLocator,
-                contentId: vm.currentID ?? tab.initialContentId ?? state.currentID, locator: vm.currentLocator ?? state.currentLocator,
+                contentId: vm.currentID ?? tab.initialContentId ?? state.currentID,
+                locator: vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator,
                 page: vm.currentPage ?? state.currentPage, part: vm.currentPart ?? state.currentPart,
                 scrollPosition: state.scrollPosition, selectedRange: state.selectedRange, expandedNodeIDs: state.expandedNodeIDs,
                 sidebarScrollPosition: state.sidebarScrollPosition, isSidebarCollapsed: state.isSidebarCollapsed,
                 searchText: vm.searchText, searchModeRaw: vm.searchMode?.rawValue, nearDistance: vm.nearDistance,
-                highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout))
+                highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout,
+                selectedTextVersion: vm.selectedTextVersion))
         }
     }
 
@@ -1155,6 +1157,7 @@ final class StudyWorkspaceNavigationAdapter {
             throw StudyWorkspaceError.backendMismatch
         }
         let vm = ReaderViewModel(book: book)
+        vm.applyTextVersion(.init(selection: state.selectedTextVersion))
         vm.recordHistory = false
         vm.readerState.scrollPosition = state.scrollPosition
         vm.readerState.selectedRange = state.selectedRange

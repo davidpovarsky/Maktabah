@@ -631,12 +631,15 @@ final class UnifiedSearchSessionController {
             return
         }
 
+        let textVersionIntent = LibraryTextVersionIntent(searchBackend: item.backendLocator?.backend,
+            title: item.versionTitle, language: item.resultLanguage)
         if let book = resolveBook(from: item) {
             let shouldRecord = UserDefaults.standard.recordSearchHistory
             let targetContentId: Int
             if let backendLocator = item.backendLocator {
-                let resolved = ReaderDestinationResolver.resolve(locator: backendLocator)
-                do { targetContentId = try LegacyIdentityRegistry.shared.id(for: resolved.sectionLocator) }
+                // The original Reader resolves this exact hit into its section
+                // and focused segment when consuming the registered content ID.
+                do { targetContentId = try LegacyIdentityRegistry.shared.id(for: backendLocator) }
                 catch { errorMessage = error.localizedDescription; return }
             } else {
                 targetContentId = item.page
@@ -650,7 +653,8 @@ final class UnifiedSearchSessionController {
                 searchMode: mode,
                 nearDistance: dist,
                 recordHistory: shouldRecord,
-                highlightTerms: item.highlightTerms
+                highlightTerms: item.highlightTerms,
+                textVersionIntent: textVersionIntent
             )
             return
         }
@@ -679,7 +683,8 @@ final class UnifiedSearchSessionController {
                         searchMode: self.searchModeForReader,
                         nearDistance: self.nearDistanceForReader,
                         recordHistory: shouldRecord,
-                        highlightTerms: item.highlightTerms
+                        highlightTerms: item.highlightTerms,
+                        textVersionIntent: textVersionIntent
                     )
                 }
             }

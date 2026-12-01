@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-01T19:30:17.481176+00:00",
+  "own_process_count": 2422,
+  "soft_process_limit": 2666,
+  "expected_additional_processes": 4,
+  "process_margin": 10,
+  "free_bytes": 136076136448,
+  "estimated_incremental_bytes": 2147483648,
+  "concurrent_growth_margin_bytes": 4294967296,
+  "df": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 296587724 132886852    70% 3603961 1328868520    0%   /System/Volumes/Data\n",
+  "scope": "Exact Search SwiftUI row and AppKit changed methods; original source-only Apple SDK typing, not full app or UI execution."
+}

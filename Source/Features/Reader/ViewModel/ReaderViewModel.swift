@@ -16,7 +16,15 @@ import Synchronization
 class ReaderViewModel: ViewModelBase {
     // MARK: - Shared State
 
-    var currentBook: BooksData?
+    var currentBook: BooksData? {
+        didSet {
+            let previous = oldValue?.backendLocator
+            let current = currentBook?.backendLocator
+            guard previous?.backend != current?.backend || previous?.workKey != current?.workKey
+                || (current == nil && oldValue?.id != currentBook?.id) else { return }
+            if !applyTextVersion(.providerDefault) { invalidateBackendTextContent() }
+        }
+    }
     var currentPage: Int?
     var currentPart: Int?
     var currentHeRef: String?
@@ -86,6 +94,75 @@ class ReaderViewModel: ViewModelBase {
     var otzariaSourcesLoadTask: Task<Void, Never>?
     var backendLoadTask: Task<Void, Never>?
     let contentLoadCoordinator = ReaderContentLoadCoordinator()
+
+    // MARK: - Selected text edition
+
+    private(set) var selectedTextVersion: LibraryTextVersionSelection?
+    private(set) var loadedBackendTextVersion: LibraryTextVersionSelection?
+    private(set) var loadedBackendContentToken: ReaderContentRequestToken?
+    @ObservationIgnored private var loadedBackendBookContent: BookContent?
+
+    /// Every actual choice change retires the original invocation, including
+    /// A→B→A before section resolution or while the renderer is suspended.
+    @discardableResult
+    func applyTextVersion(_ intent: LibraryTextVersionIntent) -> Bool {
+        let selection = intent.resolved(preserving: selectedTextVersion)
+        guard selection != selectedTextVersion else { return false }
+        selectedTextVersion = selection
+        invalidateBackendTextContent()
+        #if os(iOS)
+        readerState.selectedTextVersion = selection
+        #endif
+        return true
+    }
+
+    private func invalidateBackendTextContent() {
+        contentLoadCoordinator.invalidate()
+        backendLoadTask?.cancel()
+        backendLoadTask = nil
+        loadedBackendBookContent = nil
+        loadedBackendTextVersion = nil
+        loadedBackendContentToken = nil
+    }
+
+    private func canRetainBackendContent(version: LibraryTextVersionSelection?,
+                                         token: ReaderContentRequestToken) -> Bool {
+        selectedTextVersion == version
+            && contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: currentBook?.backendLocator)
+    }
+
+    /// Keep exact-edition raw content with its real reader owner. The shared
+    /// raw cache remains the provider-default namespace; no locator is changed.
+    @discardableResult
+    func retainBackendContent(_ content: BookContent, version: LibraryTextVersionSelection?,
+                              token: ReaderContentRequestToken) -> Bool {
+        guard canRetainBackendContent(version: version, token: token) else { return false }
+        loadedBackendBookContent = content
+        loadedBackendTextVersion = version
+        guard canRetainBackendContent(version: version, token: token) else { return false }
+        loadedBackendContentToken = token
+        guard canRetainBackendContent(version: version, token: token) else { return false }
+        if version == nil, let bookID = currentBook?.id {
+            BookPageCache.shared.set(bookId: bookID, content: content)
+        }
+        return canRetainBackendContent(version: version, token: token)
+    }
+
+    private var matchingBackendBookContent: BookContent? {
+        guard let token = loadedBackendContentToken, let content = loadedBackendBookContent,
+              canRetainBackendContent(version: loadedBackendTextVersion, token: token),
+              backendSection?.locator == token.sectionLocator,
+              content.backendLocator == token.sectionLocator,
+              content.id == currentContentId, content.nash == contentText else { return nil }
+        return content
+    }
+
+    /// Study ranges and selection lifetimes may attest only a completed
+    /// original publication, never the desired edition of an in-flight load.
+    var hasCurrentBackendContent: Bool {
+        guard case .loaded = state else { return false }
+        return matchingBackendBookContent != nil
+    }
 
     enum PendingReaderScrollTarget: Equatable {
         case top
@@ -230,6 +307,7 @@ class ReaderViewModel: ViewModelBase {
     }
 
     var currentBookContent: BookContent? {
+        if selectedTextVersion != nil { return matchingBackendBookContent }
         guard let bkId = currentBook?.id else { return nil }
         return BookPageCache.shared.get(bookId: bkId, contentId: currentContentId)
     }
@@ -354,6 +432,8 @@ class ReaderViewModel: ViewModelBase {
         }
         // Sync to state
         readerState.currentBook = currentBook
+        guard isCurrent?() ?? true else { return }
+        readerState.selectedTextVersion = selectedTextVersion
         guard isCurrent?() ?? true else { return }
         readerState.currentID = content.id
         guard isCurrent?() ?? true else { return }

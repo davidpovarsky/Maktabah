@@ -1,0 +1,214 @@
+{
+  "files": {
+    "ACCEPTANCE.md": {
+      "bytes": 8236,
+      "sha256": "fbb8db2464d9311413973696e4ddefb5089a8d699221aa1cfc8136b12a833d2c"
+    },
+    "APPLE_TYPECHECK_INPUTS.json": {
+      "bytes": 3184,
+      "sha256": "88b087231ebd8520d98957fa167b696c063a7e92cc6e9d2538c69a06aaa40e97"
+    },
+    "CUSTODY.md": {
+      "bytes": 5277,
+      "sha256": "92a4228961e910139d853ff46f9cafdba1ad02343309eed2013a166d964dbd71"
+    },
+    "CUSTODY_OBSERVATION.json": {
+      "bytes": 749,
+      "sha256": "1a3b93df59b9887b08fa723ae52a7abd8b3b12824513493909c3dcd66b1742de"
+    },
+    "public-recovery/COMPRESSED_VERIFIED.json": {
+      "bytes": 221,
+      "sha256": "233424d27f4006c3dc5bbb62acb410176395dc9c2e5ff3a83c5a77becb4e30a5"
+    },
+    "public-recovery/PROGRESS.json": {
+      "bytes": 4009,
+      "sha256": "1c459bc2d8b0f9c6f9431ed9fe0e710def4b77ec1535f751d4ee3eae2ac2578e"
+    },
+    "public-recovery/RESULT.json": {
+      "bytes": 4569,
+      "sha256": "64fbc19b7463a913ce14f9ac489155591abdffa40b0813e43a64ae488380318f"
+    },
+    "public-recovery/official-v40-manifest.current.json": {
+      "bytes": 589,
+      "sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+    },
+    "public-recovery/official-v40-release.current.json": {
+      "bytes": 33326,
+      "sha256": "8dcae0995a1c463043639f708b66615c41289e135674d0f2eee6d8cde74cea53"
+    },
+    "public-recovery/seforim-schema7.db.zst.part-000.http.json": {
+      "bytes": 506,
+      "sha256": "38664f8f1e1772f88c2eddd63089d631144edad6763606a17d02ae492ce49c8b"
+    },
+    "public-recovery/seforim-schema7.db.zst.part-000.verified.json": {
+      "bytes": 645,
+      "sha256": "8277c3fafb4da69b5ff3dcc5485e74840cd68d139762f0a060ba70b544d57fd4"
+    },
+    "public-recovery/seforim-schema7.db.zst.part-001.http.json": {
+      "bytes": 478,
+      "sha256": "568dfcfacf82df8d0cb649ecbcb792edd8b32fbe47b28a0e0e7db752fe721b76"
+    },
+    "public-recovery/seforim-schema7.db.zst.part-001.verified.json": {
+      "bytes": 635,
+      "sha256": "5205d755bb40dc0e0cd9e13ea247c0e9c4368912f4b87b059f9e98cd1a8dcd64"
+    },
+    "public-recovery/source-parts.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public-recovery/zstd.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "transport/ADMISSION.json": {
+      "bytes": 758,
+      "sha256": "0a86bc8de53bc6325c8d732df3b96c8876dd9350257dd58771da1eefad988151"
+    },
+    "transport/PRIVATE_PREFIX_RESULT.json": {
+      "bytes": 495,
+      "sha256": "30861fc49d9d8fec6dad6f592b446523c8532b66c8d1aa3ea3970ba296eb2ece"
+    },
+    "transport/RECEIVE_PROGRESS.json": {
+      "bytes": 625,
+      "sha256": "2a8c85f02aae08a201a98d33869df7155721be292fe54a57cc0f606f3e783eff"
+    },
+    "transport/RECEIVE_RESULT.json": {
+      "bytes": 790,
+      "sha256": "173da3288fd7acad393bc341cb6735ed1a8416869137b88a7aa19d26a1f352ff"
+    },
+    "transport/retained-original-split-manifest.json": {
+      "bytes": 589,
+      "sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+    },
+    "validator-run/RESULT.json": {
+      "bytes": 5789,
+      "sha256": "dd5bcf2846e3f799db68e746614170d6281b8c2068346f110aad363430608365"
+    },
+    "validator-run/compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validator-run/compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validator-run/execution.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validator-run/execution.stdout.log": {
+      "bytes": 621,
+      "sha256": "1c592edd7159e5a97cac588c1e23f52245631062c50e1e7e4e92721307f401a5"
+    },
+    "windows-original/SOURCE_HASH_RESULT.json.gz": {
+      "bytes": 594,
+      "sha256": "86c23deed0768f584ba197a26a1545cf332cfc60b679788c22da5291ed2831db"
+    },
+    "windows-original/SOURCE_PREFIX_RESULT.json.gz": {
+      "bytes": 459,
+      "sha256": "f56201a41ed318960f8cab62753b263020d9cd3e76b87c7ee5d29b06e922c82f"
+    },
+    "windows-original/TRANSFER_CANCEL_REQUEST.json.gz": {
+      "bytes": 470,
+      "sha256": "4af468c70aa764bbc0b95cc2539ba88d4bbdd7e95eb8bd39dc6080021d781f24"
+    },
+    "windows-original/TRANSFER_RESULT.json.gz": {
+      "bytes": 996,
+      "sha256": "2e8c80cc5666af19297f578b2a6a4be6f51f14692e14fd835ed5c638681fffc0"
+    },
+    "windows-original/send-retained.executed.py.gz": {
+      "bytes": 2157,
+      "sha256": "b1da46e6d2dd2d0ac1c9eaee5fb4b7152b880bd3127722da86caf3ac02d4054b"
+    }
+  },
+  "index_self_excluded": true,
+  "new_helpers": {
+    "Tests/HQ/otz-pro02-library-20261201/production/ProductionCompatibility.swift": {
+      "bytes": 2517,
+      "sha256": "48b83d4352ddb8c0d173c4f4071606703732b99c9ccd4e8758521d5fc206d0aa"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/production/receive-retained.py": {
+      "bytes": 4405,
+      "sha256": "2e792d293768054195a39cb693460bb3deb6f5dd2bec74e622aab8e1b335d557"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/production/restore-public-v40.py": {
+      "bytes": 15964,
+      "sha256": "493fb5f82dff174b0dc6366afd4b3222dd21f921e82be131927e63ff33f81db7"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/production/run-production.py": {
+      "bytes": 7635,
+      "sha256": "087e52fdc28c59e5f439ede5d58a60a1c7407a33df3c97794c86103299c8c52f"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/production/send-retained.py": {
+      "bytes": 5234,
+      "sha256": "44e34be40876009d15560d0b43a01b72436ee4cb169a3e0e00e6b33b0505a061"
+    }
+  },
+  "peak_rss": "NOT_RECORDED",
+  "repeated_original_suites": false,
+  "schema": "otz-pro02.library-production-evidence-index/1",
+  "source_implementation_commit": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+  "unchanged_component_inputs": {
+    "Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift": "70f679e92cf8fd8c4db63da1fae42857b2ef00a8426708bfaaef6cd86633ef14",
+    "Tests/HQ/otz-pro02-library-20261201/run-linux.py": "c69fc33cc66ded30b4e512e752f596b261af7e03ef4eb6131d4f24819342c9bb",
+    "Tests/HQ/otz-pro02-library-20261201/run.py": "752874758fe1f4b5eba64dcf0220ff923e0c241385f48de33bb7949d36d0172c",
+    "build/otz-pro02-library-20261201/library-component-evidence.tar.gz": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633"
+  },
+  "windows_original_bytes": {
+    "windows-original/SOURCE_HASH_RESULT.json.gz": {
+      "decoded_original": {
+        "bytes": 1532,
+        "sha256": "91b06cbd051ab3aeec57204e69f566022a39fc54f5fd5df4b8b6ee6de493c035"
+      },
+      "original_local_path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/WINDOWS_SOURCE_HASH_RESULT.original.json",
+      "stored_gzip": {
+        "bytes": 594,
+        "sha256": "86c23deed0768f584ba197a26a1545cf332cfc60b679788c22da5291ed2831db"
+      }
+    },
+    "windows-original/SOURCE_PREFIX_RESULT.json.gz": {
+      "decoded_original": {
+        "bytes": 791,
+        "sha256": "19aaa9126fc906006878a8e4d00876c31438173249120c3ffb2874deeee7a9f2"
+      },
+      "original_local_path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/WINDOWS_SOURCE_PREFIX_RESULT.json.original",
+      "stored_gzip": {
+        "bytes": 459,
+        "sha256": "f56201a41ed318960f8cab62753b263020d9cd3e76b87c7ee5d29b06e922c82f"
+      }
+    },
+    "windows-original/TRANSFER_CANCEL_REQUEST.json.gz": {
+      "decoded_original": {
+        "bytes": 705,
+        "sha256": "c64b8973f96227da7df3d34a87f20e842eeff3a909736f57e8be1634108d0b13"
+      },
+      "original_local_path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/WINDOWS_TRANSFER_CANCEL_REQUEST.json.original",
+      "stored_gzip": {
+        "bytes": 470,
+        "sha256": "4af468c70aa764bbc0b95cc2539ba88d4bbdd7e95eb8bd39dc6080021d781f24"
+      }
+    },
+    "windows-original/TRANSFER_RESULT.json.gz": {
+      "decoded_original": {
+        "bytes": 1947,
+        "sha256": "5de273a4e66256634058c530f25a54982c80818dbb7a2a80d83be25bc4bb0f10"
+      },
+      "original_local_path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/WINDOWS_TRANSFER_RESULT.json.original",
+      "stored_gzip": {
+        "bytes": 996,
+        "sha256": "2e8c80cc5666af19297f578b2a6a4be6f51f14692e14fd835ed5c638681fffc0"
+      }
+    },
+    "windows-original/send-retained.executed.py.gz": {
+      "decoded_original": {
+        "bytes": 5330,
+        "sha256": "615781e913b3dd08f958a63635dfadb044810ffb578017beaab8aa4b2904a196"
+      },
+      "original_local_path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/WINDOWS_send-retained.executed.py.original",
+      "stored_gzip": {
+        "bytes": 2157,
+        "sha256": "b1da46e6d2dd2d0ac1c9eaee5fb4b7152b880bd3127722da86caf3ac02d4054b"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1/baseline/RegressionMain.swift:34:52: error: argument 'highlightTerms' must precede argument 'versionTitle'
+ 32 |             SearchResultItem(archive: "sefaria", tableName: "B1", bookId: 1, bookTitle: "Genesis",
+ 33 |                 page: 1, part: 1, backendLocator: locator, versionTitle: version?.title,
+ 34 |                 resultLanguage: version?.language, highlightTerms: ["original"], backendHitID: "exact-hit")
+    |                                                    `- error: argument 'highlightTerms' must precede argument 'versionTitle'
+ 35 |         }
+ 36 |         func settle(_ reader: ReaderViewModel) async {
+
+/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt1/baseline/RegressionMain.swift:340:39: error: value of type 'LegacyIdentityRegistry' has no member 'flushPersistence'
+338 |         check("source_graph_requests_do_not_send_editions_to_commentary_text", textSelections.isEmpty)
+339 | 
+340 |         LegacyIdentityRegistry.shared.flushPersistence()
+    |                                       `- error: value of type 'LegacyIdentityRegistry' has no member 'flushPersistence'
+341 |         UserDefaults(suiteName: RegressionStorage.suite)?.removePersistentDomain(forName: RegressionStorage.suite)
+342 |         let data = try JSONEncoder().encode(checks)

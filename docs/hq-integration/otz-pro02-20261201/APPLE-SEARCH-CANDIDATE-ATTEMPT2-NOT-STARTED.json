@@ -1,0 +1,34 @@
+{
+  "job": {
+    "id": "job_4bb97824df38",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": null,
+    "created_at": 1796153726.9186516,
+    "started_at": "2026-12-01T19:35:27.172982+00:00",
+    "finished_at": "2026-12-01T19:35:27.189463+00:00",
+    "duration_s": 0.02,
+    "error": "[Errno 35] Resource temporarily unavailable",
+    "output_truncated": false,
+    "timeout_s": 330,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": ""
+  },
+  "directory_observation": {
+    "ok": true,
+    "path": "/Users/m1/builds/Maktabah-otz-pro02-20261201",
+    "entries": [],
+    "total": 0,
+    "truncated": false
+  },
+  "conclusion": "Launcher failed with EAGAIN before own run directory or any compiler/control execution; not a test result."
+}

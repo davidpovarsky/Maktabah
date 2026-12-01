@@ -44,6 +44,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
         let nearDistance: Int?
         let highlightTerms: [String]?
         let studyLayout: LibraryStudyLayoutPreferences?
+        let selectedTextVersion: LibraryTextVersionSelection?
         let retainedBook: (any AnyObject & Sendable)?
 
         init(
@@ -65,6 +66,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             nearDistance: Int? = nil,
             highlightTerms: [String]? = nil,
             studyLayout: LibraryStudyLayoutPreferences? = nil,
+            selectedTextVersion: LibraryTextVersionSelection? = nil,
             retainedBook: (any AnyObject & Sendable)? = nil
         ) {
             self.id = id
@@ -85,6 +87,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             self.nearDistance = nearDistance
             self.highlightTerms = highlightTerms
             self.studyLayout = studyLayout
+            self.selectedTextVersion = selectedTextVersion
             self.retainedBook = retainedBook
         }
 
@@ -107,6 +110,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
             lhs.nearDistance == rhs.nearDistance &&
             lhs.highlightTerms == rhs.highlightTerms &&
             lhs.studyLayout == rhs.studyLayout &&
+            lhs.selectedTextVersion == rhs.selectedTextVersion &&
             lhs.retainedBook === rhs.retainedBook
         }
     }

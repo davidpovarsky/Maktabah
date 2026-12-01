@@ -1,0 +1,356 @@
+[
+  {
+    "checks" : [
+      {
+        "id" : "initial_annotation_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "initial_selection_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "repeated_read_preserves_owner",
+        "passed" : true
+      },
+      {
+        "id" : "harmless_refresh_preserves_owner",
+        "passed" : false
+      },
+      {
+        "id" : "same_text_B_rejects_A_annotation",
+        "passed" : false
+      },
+      {
+        "id" : "same_text_B_rejects_A_selection",
+        "passed" : true
+      },
+      {
+        "id" : "same_text_A_B_A_old_annotation_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "same_text_A_B_A_old_selection_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "fresh_A_annotation_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "fresh_A_selection_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "old_annotation_after_fresh_activation_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "old_selection_after_fresh_activation_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "coalesced_A_B_A_old_action_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "coalesced_A_B_A_fresh_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "inflight_old_annotation_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "inflight_new_action_not_authorized",
+        "passed" : false
+      },
+      {
+        "id" : "failed_load_old_annotation_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "failed_load_new_action_not_authorized",
+        "passed" : false
+      },
+      {
+        "id" : "recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "recovery_old_action_stays_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "source_mode_pending_rejects_old_selection",
+        "passed" : false
+      },
+      {
+        "id" : "source_mode_complete_rejects_old_selection",
+        "passed" : false
+      },
+      {
+        "id" : "source_mode_fresh_selection_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "readiness_false_rejects_action",
+        "passed" : false
+      },
+      {
+        "id" : "observed_readiness_failure_cannot_revive_action",
+        "passed" : false
+      },
+      {
+        "id" : "same_token_recovery_fresh_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "source_readiness_false_rejects_action",
+        "passed" : true
+      },
+      {
+        "id" : "source_readiness_observed_false_cannot_revive_action",
+        "passed" : false
+      },
+      {
+        "id" : "source_readiness_recovery_fresh_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "existing_retirement_rejects_action",
+        "passed" : true
+      },
+      {
+        "id" : "retired_instance_cannot_be_reactivated",
+        "passed" : false
+      },
+      {
+        "id" : "new_instance_after_retirement_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "old_annotation_after_retirement_stays_rejected",
+        "passed" : false
+      },
+      {
+        "id" : "coordinator_invalidation_rejects_old_publication",
+        "passed" : false
+      },
+      {
+        "id" : "new_token_after_invalidation_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "existing_text_guard_rejects_change",
+        "passed" : true
+      },
+      {
+        "id" : "observed_text_change_cannot_revive_action",
+        "passed" : false
+      },
+      {
+        "id" : "existing_backend_transition_guard_rejects",
+        "passed" : true
+      },
+      {
+        "id" : "observed_backend_transition_cannot_revive",
+        "passed" : false
+      },
+      {
+        "id" : "existing_generation_guard_rejects_change",
+        "passed" : true
+      },
+      {
+        "id" : "another_reader_cannot_borrow_lifetime",
+        "passed" : false
+      },
+      {
+        "id" : "legacy_publication_remains_supported",
+        "passed" : true
+      },
+      {
+        "id" : "legacy_harmless_refresh_preserves_owner",
+        "passed" : false
+      }
+    ],
+    "variant" : "baseline"
+  },
+  {
+    "checks" : [
+      {
+        "id" : "initial_annotation_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "initial_selection_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "repeated_read_preserves_owner",
+        "passed" : true
+      },
+      {
+        "id" : "harmless_refresh_preserves_owner",
+        "passed" : true
+      },
+      {
+        "id" : "same_text_B_rejects_A_annotation",
+        "passed" : true
+      },
+      {
+        "id" : "same_text_B_rejects_A_selection",
+        "passed" : true
+      },
+      {
+        "id" : "same_text_A_B_A_old_annotation_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "same_text_A_B_A_old_selection_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "fresh_A_annotation_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "fresh_A_selection_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "old_annotation_after_fresh_activation_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "old_selection_after_fresh_activation_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "coalesced_A_B_A_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "coalesced_A_B_A_fresh_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "inflight_old_annotation_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "inflight_new_action_not_authorized",
+        "passed" : true
+      },
+      {
+        "id" : "failed_load_old_annotation_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_load_new_action_not_authorized",
+        "passed" : true
+      },
+      {
+        "id" : "recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "source_mode_pending_rejects_old_selection",
+        "passed" : true
+      },
+      {
+        "id" : "source_mode_complete_rejects_old_selection",
+        "passed" : true
+      },
+      {
+        "id" : "source_mode_fresh_selection_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "readiness_false_rejects_action",
+        "passed" : true
+      },
+      {
+        "id" : "observed_readiness_failure_cannot_revive_action",
+        "passed" : true
+      },
+      {
+        "id" : "same_token_recovery_fresh_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "source_readiness_false_rejects_action",
+        "passed" : true
+      },
+      {
+        "id" : "source_readiness_observed_false_cannot_revive_action",
+        "passed" : true
+      },
+      {
+        "id" : "source_readiness_recovery_fresh_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "existing_retirement_rejects_action",
+        "passed" : true
+      },
+      {
+        "id" : "retired_instance_cannot_be_reactivated",
+        "passed" : true
+      },
+      {
+        "id" : "new_instance_after_retirement_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "old_annotation_after_retirement_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "coordinator_invalidation_rejects_old_publication",
+        "passed" : true
+      },
+      {
+        "id" : "new_token_after_invalidation_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "existing_text_guard_rejects_change",
+        "passed" : true
+      },
+      {
+        "id" : "observed_text_change_cannot_revive_action",
+        "passed" : true
+      },
+      {
+        "id" : "existing_backend_transition_guard_rejects",
+        "passed" : true
+      },
+      {
+        "id" : "observed_backend_transition_cannot_revive",
+        "passed" : true
+      },
+      {
+        "id" : "existing_generation_guard_rejects_change",
+        "passed" : true
+      },
+      {
+        "id" : "another_reader_cannot_borrow_lifetime",
+        "passed" : true
+      },
+      {
+        "id" : "legacy_publication_remains_supported",
+        "passed" : true
+      },
+      {
+        "id" : "legacy_harmless_refresh_preserves_owner",
+        "passed" : true
+      }
+    ],
+    "variant" : "candidate"
+  }
+]

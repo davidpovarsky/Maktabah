@@ -287,7 +287,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
         nearDistance: Int = 10,
         targetAnnotation: Annotation? = nil,
         recordHistory: Bool = true,
-        highlightTerms: [String]? = nil
+        highlightTerms: [String]? = nil,
+        textVersionIntent: LibraryTextVersionIntent = .preserve
     ) {
         let options = OpenBookOptions(
             contentId: initialContentId,
@@ -305,7 +306,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             searchMode: searchMode,
             nearDistance: nearDistance,
             targetAnnotation: targetAnnotation,
-            highlightTerms: highlightTerms
+            highlightTerms: highlightTerms,
+            textVersionIntent: textVersionIntent
         )
         openBook(book, options: options)
     }
@@ -768,7 +770,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
         nearDistance: Int = 10,
         targetAnnotation: Annotation? = nil,
         recordHistory: Bool = true,
-        highlightTerms: [String]? = nil
+        highlightTerms: [String]? = nil,
+        textVersionIntent: LibraryTextVersionIntent = .preserve
     ) {
         let options = OpenBookOptions(
             contentId: initialContentId,
@@ -779,7 +782,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
             searchMode: searchMode,
             nearDistance: nearDistance,
             targetAnnotation: targetAnnotation,
-            highlightTerms: highlightTerms
+            highlightTerms: highlightTerms,
+            textVersionIntent: textVersionIntent
         )
         presentReader(book, options: options)
     }
@@ -797,6 +801,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             activeTabId = openTabs[existingTabIndex].id
             // Update initialContentId if provided, so the reader can jump to it
             let updatedTab = openTabs[existingTabIndex]
+            let editionChanged = updatedTab.viewModel.applyTextVersion(options.textVersionIntent)
             updatedTab.viewModel.recordHistory = updatedTab.viewModel.recordHistory || options.recordHistory
             updatedTab.viewModel.needsScrollRestore = true
             if let terms = options.highlightTerms {
@@ -819,18 +824,30 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 }
                 updatedTab.viewModel.annotationEvent = options.annotationEvent
 
-                if !isSameContent {
-                    updatedTab.viewModel.fetchContentById(contentId)
+                if !isSameContent || editionChanged {
+                    if isSameContent, let destination = updatedTab.viewModel.currentDestination {
+                        updatedTab.viewModel.loadBackendContent(destination)
+                    } else {
+                        updatedTab.viewModel.fetchContentById(contentId)
+                    }
                 }
 
                 openTabs[existingTabIndex] = updatedTab
             } else {
+                if editionChanged {
+                    if let destination = updatedTab.viewModel.currentDestination {
+                        updatedTab.viewModel.loadBackendContent(destination)
+                    } else {
+                        updatedTab.viewModel.loadInitialContent()
+                    }
+                }
                 updatedTab.viewModel.searchEvent = options.searchEvent
                 updatedTab.viewModel.annotationEvent = options.annotationEvent
                 openTabs[existingTabIndex] = updatedTab
             }
         } else {
             let viewModel = ReaderViewModel(book: book)
+            viewModel.applyTextVersion(options.textVersionIntent)
             viewModel.recordHistory = options.recordHistory
             viewModel.searchEvent = options.searchEvent
             viewModel.annotationEvent = options.annotationEvent
@@ -969,6 +986,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         nearDistance: tabSession.nearDistance,
                         highlightTerms: tabSession.highlightTerms,
                         studyLayout: tabSession.studyLayout,
+                        selectedTextVersion: tabSession.selectedTextVersion,
                         retainedBook: resolvedBook
                     ))
                 }
@@ -1013,6 +1031,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 }
 
                 let viewModel = ReaderViewModel(book: book)
+                viewModel.applyTextVersion(.init(selection: staged.selectedTextVersion))
                 viewModel.recordHistory = false
                 viewModel.needsScrollRestore = true
                 if let pos = staged.scrollPosition { viewModel.readerState.scrollPosition = pos }
@@ -1128,7 +1147,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 bookTitle: tab.book.title,
                 backendLocator: tab.book.backendLocator,
                 contentId: vm.currentID ?? tab.initialContentId ?? state.currentID ?? (vm.currentContentId > 0 ? vm.currentContentId : nil),
-                locator: vm.currentLocator ?? state.currentLocator,
+                locator: vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator,
                 page: vm.currentPage ?? state.currentPage,
                 part: vm.currentPart ?? state.currentPart,
                 scrollPosition: state.scrollPosition ?? vm.fetchScrollPosition?(),
@@ -1140,7 +1159,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 searchModeRaw: vm.searchMode?.rawValue,
                 nearDistance: vm.nearDistance,
                 highlightTerms: vm.highlightTerms,
-                studyLayout: state.studyLayout
+                studyLayout: state.studyLayout,
+                selectedTextVersion: vm.selectedTextVersion
             )
         }
     }
@@ -1167,6 +1187,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             )
 
             let viewModel = ReaderViewModel(book: validBook)
+            viewModel.applyTextVersion(.init(selection: tabSession.selectedTextVersion))
             viewModel.recordHistory = false
             viewModel.needsScrollRestore = true
             if let pos = tabSession.scrollPosition {

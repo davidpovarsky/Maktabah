@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "at": "2026-12-01T20:23:37.492833+00:00",
+  "base": "f2f648bcfc21cecadc9ca56d90c0bdb1562c1500",
+  "head": "18978dc640b71a58b8f9c6cec235d5dfc512dd0e",
+  "parents": [
+    "f2f648bcfc21cecadc9ca56d90c0bdb1562c1500",
+    "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+    "cf71c754ff610086265fa8db5d6a45101db5ac75"
+  ],
+  "integrated": [
+    "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+    "cf71c754ff610086265fa8db5d6a45101db5ac75"
+  ],
+  "source_files": [
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11",
+      "blob": "62b8042d97ec36b053b5bb3dab8437ba4ec54776"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69",
+      "blob": "05b22b9cc0f295ce12d4aba7e90b0a12c8a51f64"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 84824,
+      "sha256": "97e6248969ab8940facd8bae0c3a2a96938b85773776a1394da04df3b24267a6",
+      "blob": "383b58f139e99d933fb51a80f7dba1f1b3db082e"
+    },
+    {
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "bytes": 1369,
+      "sha256": "cb3e605c15b862ce71034d991549c974e210096fb9bf9509f351fec09ebf8e51",
+      "blob": "e78fd9453aab6bb2777707dfbfe65bcc4714359e"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7443,
+      "sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2",
+      "blob": "d280c5f739946c74bc7778e1b1baac2b2b71403d"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22123,
+      "sha256": "25aaafcec754770ace829ce02397f440f1e1763c2037aed4e55bed5e5e95b3c1",
+      "blob": "c3f5946521a8d6b3191af027197c3824e06f9f3a"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3984,
+      "sha256": "def9ddcb4206ed8a25ba5d7fa8413e6bd8ff0f3e7c72cad4f1180a8a8b99a024",
+      "blob": "df2727371a0cf697dc65a4ced8f89fc75737adb9"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 4837,
+      "sha256": "3426f66def6ff9e28ac37a23936c0653732e987a641a8cb5b04f554eb5dcd9cc",
+      "blob": "82245e5e3919352eeb2491f237f4f4ee21a67d23"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 18854,
+      "sha256": "12b165951042d9ea72284a1851ce2763e60de0d92e1bdbbc287f83364e4f7d57",
+      "blob": "4306110cae0b79495a360fcf48fa80e46e18f3d7"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 38769,
+      "sha256": "429b2e98c40e327d2007d564e2d8979fd63666f0d2d89b09e47ccfb420afdd62",
+      "blob": "6f3331b8f0f883932be7857c2dd77fe13d063ae4"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 8248,
+      "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+      "blob": "eb32cd3d6be1ef056ca460766f412409c95f6951"
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "bytes": 14910,
+      "sha256": "3cd6a842ec2b8d6708616fee4d392fc3bbf9098a5258ae14aa40758fe756e7f2",
+      "blob": "5b31a4be036cb1093b52191160cc87bf5b5dcdbc"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
+      "bytes": 13580,
+      "sha256": "c6c151d5e0d081eaec24d80e365bf2a6700e6cacbe1e5bb2c10108fb2b3f041a",
+      "blob": "18c12da4312aab678cbc7760b03141849c679c75"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "bytes": 12021,
+      "sha256": "c8d798653f109affa7ac1d316228a8b61db55a106aad928346415fe9e2faa93c",
+      "blob": "5b72786782fa7c17933603a0359ad307ddf6f635"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "bytes": 6197,
+      "sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c",
+      "blob": "d6fc8dec48e5f0376e8bd135a9a583f7532b950b"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003",
+      "blob": "3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 5791,
+      "sha256": "1940d6314ff98fb7ff652ed5497dfbf59583dc651e2dea1b55f4005bfe8ec56b",
+      "blob": "08d95eeebf110dc9cc046d0c0425c4e8f454d039"
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "bytes": 38751,
+      "sha256": "e82ddf9bba3716233cd24a5a73143075e49f72cc4b282e0d89d77016095f7ba5",
+      "blob": "11716123fe6949e6650f20f27a12afb81e0d8ff3"
+    }
+  ],
+  "source_diff_stat": " .../Navigation/BackendSessionIntegrityRepair.swift |   5 +-\n .../StudyWorkspace/StudyWorkspaceModels.swift      |   3 +-\n .../StudyWorkspaceNavigationAdapter.swift          |   7 +-\n .../Features/Reader/Models/OpenBookOptions.swift   |   5 +-\n Source/Features/Reader/Models/ReaderState.swift    |   6 +\n .../ViewModel/Extensions/Reader+Content.swift      |  15 +-\n .../Reader/ViewModel/Extensions/Reader+iOS.swift   |   3 +\n .../Reader/ViewModel/Extensions/Reader+macOS.swift |   1 +\n .../Reader/ViewModel/ReaderViewModel.swift         |  82 +++++++++-\n Source/LibraryBackend/BackendCoordinator.swift     |   4 +\n .../LibraryBackend/LibraryBackendProtocols.swift   |  30 ++++\n Source/LibraryBackend/MaktabahBackendAdapter.swift |   5 +-\n .../Actions/LibraryStudyAnnotatedText.swift        | 170 ++++++++++++++-------\n .../StudyLayout/LibraryStudyLayoutController.swift |  28 +++-\n .../StudyLayout/LibraryStudyRepository.swift       |  10 +-\n Source/UI/iOS/Managers/iOSNavigationManager.swift  |  37 ++++-\n .../UI/iOS/Managers/iOSReaderSessionManager.swift  |   3 +-\n .../UnifiedSearchSessionController.swift           |   8 +-\n 18 files changed, 337 insertions(+), 85 deletions(-)\n",
+  "source_diff_check": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "status": ""
+}

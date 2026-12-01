@@ -110,3 +110,20 @@ The vendored CommandPaletteView receives default-preserving isActive/drawsSurfac
 Root reviewed all six product file diffs and the additive UI tests. Existing original test bodies were preserved. Linux syntax parsing and source checks do not establish Apple typing, appearance, input, RTL, keyboard, resize, accessibility or physical-device acceptance. Those gates remain open. The historical composition checker is being updated only for the explicitly relocated shell; original reader/profile/sidebar protection and native runtime assertions remain required. Any checker delta requires a separate root diff review before its CI publication.
 
 Rollback is limited to the isolated candidate's product delta and its associated source-bound CI continuation; preserve canonical user data and all historical evidence. Re-review at the next upstream synchronization or any change to these exact composition boundaries.
+
+## 2026-12-01 — OTZ-PRO-02 original library, search, Study and Reader repairs
+
+The current owner explicitly assigns OTZ-PRO-02 these development responsibilities and authorizes implementation, isolated subagents, checks, commits and push. Under the current upstream integrity policy this covers the necessary original-method repairs; it is not a claim of owner review of an unseen exact diff. Final original-app acceptance and release remain with OTZ-PRO-03.
+
+Root reviewed the nine-file product delta at `2b12e74c0886ec939f812652ec38699ed3a73004` against Study base `e4982e89c08ac558dea43d34b2ff733715e50916`. The changes distinguish malformed installed metadata from legacy absence, own search snippet cache/tasks by full query/source identity, index an unchanged published Study graph, and preserve original search-hit focus through initial Reader loading. Original providers, renderer, locators, persistence owners and acceptance gates remain.
+
+Exact patch, whole-file baseline/candidate hashes, upstream provenance, rejected alternatives, component evidence, unresolved Apple/native/production gates and rollback are in [OTZ-PRO-02 review](../hq-integration/otz-pro02-20261201/REVIEW.md). Maintained upstream was observed at `4203de5fd77beb119e5826e039be1a61325f7be0`; no upstream synchronization was performed. Historical signed records are unchanged. Re-review on the next upstream synchronization. Later edition-propagation work is not covered by this source snapshot or its test results.
+
+
+## 2026-12-01 — OTZ-PRO-02 exact Reader editions and Study action ownership
+
+Current explicit owner authorization covers the scoped18-file Reader/Study repair integrated at18978dc640b71a58b8f9c6cec235d5dfc512dd0e, retaining original7418804/e6f69ea/cf71c75 histories. Root reviewed the original call sites and final corrections; an independent Reader worker reviewed Study/edition interactions with bounded no-findings. No owner review of an unseen exact diff or native acceptance is claimed.
+
+Existing selected edition metadata follows original iOS tab/session models and the original request coordinator. Explicit-edition raw content remains per Reader; original provider-default caching, source engines and renderer remain authoritative. Study action callbacks retain a permanently retired publication owner and only change native text identity on qualified recovery. The original macOS synchronous restore body remains byte-identical; its exact-edition restoration remains an open follow-up.
+
+Exact patch, file hashes, component54/43/34 proof boundaries, review corrections, preserved failures, native gates and rollback are in [Reader edition and Study lifetime review](../hq-integration/otz-pro02-20261201/READER-EDITION-LIFETIME-REVIEW.md). The current user's task-wide authorization is distinct from exact-hunk owner review. No permission/hook/signed-record change was used. Re-review on upstream synchronization. OTZ-PRO-03 retains intake integration; Unified Documents PRO-03 is the agreed sole final publisher.

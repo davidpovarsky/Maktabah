@@ -1,0 +1,87 @@
+[
+  {
+    "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+    "base_sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+    "candidate_sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1"
+  },
+  {
+    "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+    "base_sha256": "414565668dca7bcd4e82ff2afc747fee3ee30e761112cecba3e3638bf215ab9f",
+    "candidate_sha256": "cb3e605c15b862ce71034d991549c974e210096fb9bf9509f351fec09ebf8e51"
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "base_sha256": "2b5a1f9a4c0e2644e1249f7922a41c6af5dbd6b21a64177f27980ca6537ad7b2",
+    "candidate_sha256": "12b165951042d9ea72284a1851ce2763e60de0d92e1bdbbc287f83364e4f7d57"
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+    "base_sha256": "4027596ff38a19bef817a6cbd1d5f56b16171163776f9655a0670f55a059fcf0",
+    "candidate_sha256": "25aaafcec754770ace829ce02397f440f1e1763c2037aed4e55bed5e5e95b3c1"
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+    "base_sha256": "0a25d130908cba0574e4ff26bd608674a1a91598055d1aee94a92e6583f2c724",
+    "candidate_sha256": "def9ddcb4206ed8a25ba5d7fa8413e6bd8ff0f3e7c72cad4f1180a8a8b99a024"
+  },
+  {
+    "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+    "base_sha256": "e3e3b85592dff4ba7c1e37c4d117affb0e065f019c1de07919048945a631db82",
+    "candidate_sha256": "e82ddf9bba3716233cd24a5a73143075e49f72cc4b282e0d89d77016095f7ba5"
+  },
+  {
+    "path": "Source/Features/Reader/Models/ReaderState.swift",
+    "base_sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63",
+    "candidate_sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2"
+  },
+  {
+    "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+    "base_sha256": "300469794340f2bb0a1fe75dd9124951441799e47b63e2a19a63ff1d4612680b",
+    "candidate_sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+  },
+  {
+    "path": "Source/LibraryBackend/BackendCoordinator.swift",
+    "base_sha256": "81361a0ef82bee0570ff52a679ccce349fa0e4913aba4d1f07a362f6adbdc118",
+    "candidate_sha256": "429b2e98c40e327d2007d564e2d8979fd63666f0d2d89b09e47ccfb420afdd62"
+  },
+  {
+    "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+    "base_sha256": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49",
+    "candidate_sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+  },
+  {
+    "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+    "base_sha256": "66c8a3c517c04aab9ec9f0b3bf171c67f01177c0fef7e9f5e89956b6c3bfa6ff",
+    "candidate_sha256": "c03b30b35f5071c0be42820917d7e35580bf299c49c915081a3482077fcaf244"
+  },
+  {
+    "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+    "base_sha256": "88a8e02baec46ba2468ca8c80858baf68317b5cb2daf722c2298b41739326025",
+    "candidate_sha256": "1940d6314ff98fb7ff652ed5497dfbf59583dc651e2dea1b55f4005bfe8ec56b"
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+    "base_sha256": "b64e49619a9acd042a2ad6272a28250a2f9d39457657b466c431af26b255c22e",
+    "candidate_sha256": "7e8ccd985b4e2265084a991bcb47f3f9ede13df00a5ff5abf1ccdc5f1f5a246e"
+  },
+  {
+    "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+    "base_sha256": "7b7d18cdb4875046e6c49323b202b9c2f9c3f759a6f3b03eeab880337a28e3ec",
+    "candidate_sha256": "b3d80df0db6eabeadb849961671e5b32477632b960e10bde12d261c2935ec425"
+  },
+  {
+    "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+    "base_sha256": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3",
+    "candidate_sha256": "a1c0cfa03ef54ec5be410d7867b2fd1b73ae1d9a7c55ca20dd6004dacb2000c9"
+  },
+  {
+    "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+    "base_sha256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
+    "candidate_sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c"
+  },
+  {
+    "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+    "base_sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7",
+    "candidate_sha256": "3cd6a842ec2b8d6708616fee4d392fc3bbf9098a5258ae14aa40758fe756e7f2"
+  }
+]

@@ -1,0 +1,308 @@
+[
+  {
+    "blockedReplacementCounts" : {
+      "backend_transition" : 32,
+      "failed" : 32,
+      "pending" : 32,
+      "source_blocked" : 32
+    },
+    "checks" : [
+      {
+        "id" : "source_blocked_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_blocked_refresh_keeps_object_identity",
+        "passed" : false
+      },
+      {
+        "id" : "source_blocked_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "pending_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "pending_blocked_refresh_keeps_object_identity",
+        "passed" : false
+      },
+      {
+        "id" : "pending_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "pending_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "pending_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "pending_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "pending_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "failed_blocked_refresh_keeps_object_identity",
+        "passed" : false
+      },
+      {
+        "id" : "failed_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "failed_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "failed_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_blocked_refresh_keeps_object_identity",
+        "passed" : false
+      },
+      {
+        "id" : "backend_transition_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "initial_source_blocked_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "initial_unqualified_publication_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "initial_unqualified_publication_has_no_action",
+        "passed" : true
+      },
+      {
+        "id" : "initial_qualified_publication_replaces_owner",
+        "passed" : true
+      },
+      {
+        "id" : "initial_qualified_owner_remains_stable",
+        "passed" : true
+      },
+      {
+        "id" : "initial_qualified_new_action_accepted",
+        "passed" : true
+      }
+    ],
+    "recoveryReplacementCounts" : {
+      "backend_transition" : 1,
+      "failed" : 1,
+      "pending" : 1,
+      "source_blocked" : 1
+    },
+    "variant" : "previous"
+  },
+  {
+    "blockedReplacementCounts" : {
+      "backend_transition" : 0,
+      "failed" : 0,
+      "pending" : 0,
+      "source_blocked" : 0
+    },
+    "checks" : [
+      {
+        "id" : "source_blocked_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_blocked_refresh_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "source_blocked_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "pending_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "pending_blocked_refresh_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "pending_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "pending_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "pending_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "pending_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "pending_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "failed_blocked_refresh_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "failed_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "failed_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "failed_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "failed_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_initial_action_current",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_blocked_refresh_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_blocked_old_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_blocked_new_action_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_qualified_recovery_replaces_exactly_once",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_recovery_new_action_accepted",
+        "passed" : true
+      },
+      {
+        "id" : "backend_transition_recovery_old_action_stays_rejected",
+        "passed" : true
+      },
+      {
+        "id" : "initial_source_blocked_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "initial_unqualified_publication_keeps_object_identity",
+        "passed" : true
+      },
+      {
+        "id" : "initial_unqualified_publication_has_no_action",
+        "passed" : true
+      },
+      {
+        "id" : "initial_qualified_publication_replaces_owner",
+        "passed" : true
+      },
+      {
+        "id" : "initial_qualified_owner_remains_stable",
+        "passed" : true
+      },
+      {
+        "id" : "initial_qualified_new_action_accepted",
+        "passed" : true
+      }
+    ],
+    "recoveryReplacementCounts" : {
+      "backend_transition" : 1,
+      "failed" : 1,
+      "pending" : 1,
+      "source_blocked" : 1
+    },
+    "variant" : "candidate"
+  }
+]
