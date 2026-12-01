@@ -1568,6 +1568,8 @@
 		7B07FE1B64D23241FDECA35E /* UnifiedAnnotationEditors.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D2D97C451CDB3529A60EDE79 /* UnifiedAnnotationEditors.xcstrings */; };
 		9F91C25C6574B4411750B0CD /* UnifiedAnnotationEditors.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D2D97C451CDB3529A60EDE79 /* UnifiedAnnotationEditors.xcstrings */; };
 		58AB2CFED277C4C5AABD9CF0 /* UnifiedAnnotationEditors.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D2D97C451CDB3529A60EDE79 /* UnifiedAnnotationEditors.xcstrings */; };
+		BAE9B2C6427BA62140F289E2 /* NotebookKit in Frameworks */ = {isa = PBXBuildFile; productRef = 91FE0F0A18BBBB64E21ECF70 /* NotebookKit */; };
+		1E7B6A5AE9E404BD20F73F81 /* NotebookKit in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 91FE0F0A18BBBB64E21ECF70 /* NotebookKit */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1642,6 +1644,17 @@
 				F3E054FA3042765900647936 /* MaktabahWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+		};
+		B095DFBE31EC14DFC44A150D /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				1E7B6A5AE9E404BD20F73F81 /* NotebookKit in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -2543,6 +2556,7 @@
 		F30577472FA46222005732C6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				BAE9B2C6427BA62140F289E2 /* NotebookKit in Frameworks */,
 				9DDFF1C69B69898A4BE82BCA /* HanlinHostContracts in Frameworks */,
 				C329A9364E1D1941A46CACD8 /* HanlinAgentCore in Frameworks */,
 				8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */,
@@ -4450,6 +4464,8 @@
 				F30577472FA46222005732C6 /* Frameworks */,
 				F305774A2FA46222005732C6 /* Resources */,
 				F3A775602FB2288E00C82F7B /* [ChavrusaText] Copy Sefaria Bundle Resources */,
+				F417B78DB71B5DCFA9CF3BE6 /* NotebookKit's resources */,
+				B095DFBE31EC14DFC44A150D /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -4457,6 +4473,7 @@
 			);
 			name = "Maktabah-iOS";
 			packageProductDependencies = (
+				91FE0F0A18BBBB64E21ECF70 /* NotebookKit */,
 				F4F6F6D782A07742DDB6DFC4 /* HanlinHostContracts */,
 				97E15224BCE340983B4C2071 /* HanlinAgentCore */,
 				452F1A0D287FDA71D7EABF83 /* HanlinChatCore */,
@@ -4554,6 +4571,7 @@
 			mainGroup = 4B32021F2EDAFE85003B95D1;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				CD7A779DD168BF5661C8A6E6 /* Original NotebookKit package */,
 				029CD78E719D2D8F539F1C85 /* Original HanlinAgentSDK */,
 				7E52A289619B444249DD5758 /* Original HanlinPresentationSDK */,
 				8B664D33DF7899B0EDCAB128 /* Original HanlinPlatform */,
@@ -4739,6 +4757,29 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "bash \"${SRCROOT}/Scripts/copy-sefaria-bundle-resources.sh\"\n";
+		};
+		F417B78DB71B5DCFA9CF3BE6 /* NotebookKit's resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Vendor/NotebookEditorSDK/Config/notebookkit-resources.sh",
+				"$(SRCROOT)/Vendor/NotebookEditorSDK/Packages/NotebookKit/PrivacyInfo.xcprivacy",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/NotebookKit_NotebookKit.bundle",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SwiftMath_SwiftMath.bundle",
+			);
+			name = "NotebookKit's resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/notebookkit-resources.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Vendor/NotebookEditorSDK/Config/notebookkit-resources.sh\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -7231,6 +7272,7 @@
 		029CD78E719D2D8F539F1C85 /* Original HanlinAgentSDK */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/HanlinSDK/Packages/HanlinAgentSDK; };
 		8B664D33DF7899B0EDCAB128 /* Original HanlinPlatform */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/HanlinSDK/Packages/HanlinPlatform; };
 		7E52A289619B444249DD5758 /* Original HanlinPresentationSDK */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/HanlinSDK/Packages/HanlinPresentationSDK; };
+		CD7A779DD168BF5661C8A6E6 /* Original NotebookKit package */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/NotebookEditorSDK/Packages/NotebookKit; };
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -7368,6 +7410,7 @@
 		61E07D48951CEA128AC5733B /* HanlinChatUI */ = {isa = XCSwiftPackageProductDependency; package = 7E52A289619B444249DD5758; productName = HanlinChatUI; };
 		B8B0F4BF32E70713AE17DB39 /* HanlinPresentationKit */ = {isa = XCSwiftPackageProductDependency; package = 7E52A289619B444249DD5758; productName = HanlinPresentationKit; };
 		D8320A0FB8BA35EB57884C8B /* HanlinRichUI */ = {isa = XCSwiftPackageProductDependency; package = 7E52A289619B444249DD5758; productName = HanlinRichUI; };
+		91FE0F0A18BBBB64E21ECF70 /* NotebookKit */ = {isa = XCSwiftPackageProductDependency; package = CD7A779DD168BF5661C8A6E6 /* Original NotebookKit package */; productName = NotebookKit; };
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4B3202202EDAFE85003B95D1 /* Project object */;
