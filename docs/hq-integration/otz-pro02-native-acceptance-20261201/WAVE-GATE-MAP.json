@@ -1,0 +1,352 @@
+{
+  "kind": "existing-wave123-reader-native-gate-map",
+  "asOf": "2026-12-01T21:26:15.556564+00:00",
+  "sourceCommit": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+  "sourceTree": "5de0f79a8a730bfc6d73bdd990a9a5679c257c6c",
+  "uiTestTree": "63ea8cc78b7251604eb36e7d0dcd78cb9e15f048",
+  "requestTask": "1220992695126280",
+  "requestStory": "1221074125009227",
+  "consumerQueueTask": "1221074135293128",
+  "scope": "Read-only current test/expected-witness mapping; no duplicate cases, native execution or historical reruns",
+  "newDelta": [
+    {
+      "selector": "SefariaFullSearchContextAcceptanceTests/testThreeActualSefariaEditionsOpenDistinctNativeReaderBodiesAtExactFocus",
+      "file": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "expectedOracleSHA256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093",
+      "previewOracleSHA256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890",
+      "coverage": "Exact editions JPS→Rashi→Koren→JPS from real search pages; all actual TextKit body bytes, independently mapped focus range, exact version/title/language, same tab/group UUID.",
+      "notCovered": "Backend switching, native user selection→annotation UTF16, selected TOC row, gesture boundaries, retired action refusal, target glyph viewport.",
+      "status": "AUTHORED_NATIVE_NOT_RUN"
+    },
+    {
+      "selector": "SefariaFullSearchContextAcceptanceTests/testExactSefariaEditionSurvivesNativeTextModesAndColdSessionRestore",
+      "file": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "expectedOracleSHA256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093",
+      "coverage": "Exact Koren edition, full original Source/Both/Translation bodies; original mode actions clear transient focus; cold same-session restoration retains exact version/UUID and restores target highlight.",
+      "notCovered": "No equivalence between transient highlight clearing and stale semantic menu-callback refusal. No viewport-placement proof.",
+      "status": "AUTHORED_NATIVE_NOT_RUN"
+    },
+    {
+      "selector": "SefariaInspectorModeAcceptanceTests/testSameTabInspectorHonorsSourceTranslationAndBothAcrossCloseAndReopen",
+      "file": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "expectedOracleSHA256": "288876d0fcb903298bc0b4c9bcfe95047f4f520ea0ce9476fe008650baa3e224",
+      "coverage": "Original default oracle preserved. Actual new test-owned group, fresh nil-edition Genesis/Psalms tabs, primary Psalms35 TOC opening, all previous Inspector content/mode/focus assertions.",
+      "notCovered": "The opener selects the right chapter and preserves canonical source; it does not assert the current TOC node's selected trait or real user selection UTF16. No existing tabs deleted.",
+      "status": "CORRECTED_SETUP_AUTHORED_NATIVE_NOT_RUN"
+    }
+  ],
+  "existingGates": [
+    {
+      "gate": "Actual backend switching; exact native UTF16 selection",
+      "selectors": [
+        "FullV40ReaderModeAcceptanceTests/testOriginalUIKitSelectionPersistsExactUTF16AndRestoresAcrossThreeBackends"
+      ],
+      "testFile": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "phase": "production-study-v40-ui.py: reader-selection-navigation",
+      "independentExpectation": "Real full-v40 provider hit and separate original-source catalog; complete source/display mapping, original SQL/registry identities, actual UIKit selectedRange and genuine UI-created annotation row.",
+      "expectedHash": "Runtime sealed PRODUCTION_SEARCH_PREVIEW_ORACLE_SHA256, service/presentation/catalog-compile seals; fixed corpus 8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01. A current qualified navigation oracle was not supplied in this handoff.",
+      "witness": "Fresh request/PID/UITextView/locator/render generation; original Select All→Annotation color action; read-only Annotations.sqlite exact UTF16 fields and actual rendered color; original Settings picker visits sefaria→sefariaEmbedded→sefaria→otzaria and restores original document IDs.",
+      "status": "AUTHORED_NATIVE_NOT_RUN_ON_CURRENT_CANDIDATE",
+      "gap": "Remote/embedded Reader text is a bounded actual sample, not an independently sealed complete body. This does not invoke a retired menu/selection action."
+    },
+    {
+      "gate": "TOC selected-node identity; paragraph/chapter gestures",
+      "selectors": [
+        "FullV40ReaderModeAcceptanceTests/testOriginalParagraphAndChapterPullCancellationAndCanonicalTOCStaySynchronized"
+      ],
+      "testFile": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "phase": "production-study-v40-ui.py: reader-selection-navigation",
+      "independentExpectation": "Navigation-enabled full-v40 catalog (readerNavigationOracle=true) supplies actual previous/next units, full SQL heading ancestry, canonical TOC anchor and tocSQLRowsSHA256.",
+      "expectedHash": "Same independently sealed runtime preview oracle and fixed v40 corpus; all-TOC SQL row digest comes from independent catalog, never candidate UI.",
+      "witness": "Actual original registry resolves AX surrogate. Visible row must match exact canonical ID, title, isSelected and value=selected. Real held pulls require positive sub-threshold cancel or threshold-crossing commit; exact different neighbor reached before return.",
+      "status": "AUTHORED_NATIVE_NOT_RUN_ON_CURRENT_CANDIDATE",
+      "gap": "Requires an interior unit with actual neighbors. First/last-unit no-adjacent refusal is not proved. Above-threshold retreat in one contact belongs to the next selector."
+    },
+    {
+      "gate": "Single-contact armed retreat and canonical state preservation",
+      "selectors": [
+        "FullV40ReaderModeAcceptanceTests/testOriginalContinuousTouchArmedRetreatPreservesParagraphAndChapterReader"
+      ],
+      "testFile": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "phase": "production-study-v40-ui.py: reader-continuous-pull",
+      "independentExpectation": "Same full-v40 original-source/navigation oracle. Original pinned idb protocol and source-qualified host receipt.",
+      "expectedHash": "Runtime source oracle, explicit production corpus hash, actual host executable/source seals and fresh nonce/request identities.",
+      "witness": "One original HID contact: held overscroll >=80, return to 0<=overscroll<80, one UP; fresh passive samples retain PID/textView/locator/generation/source. Exact Reader/document/TOC checked after release.",
+      "status": "AUTHORED_NATIVE_NOT_RUN_ON_CURRENT_CANDIDATE",
+      "gap": "Host component/source controls are retained but do not supply a touch/UI pass. Requires sole HID owner and actual host driver; first/last-unit refusal remains separate."
+    },
+    {
+      "gate": "Pending-fetch cancellation; stale content and empty selection after backend change",
+      "selectors": [
+        "FullV40ReaderModeAcceptanceTests/testOriginalLargeChapterPendingFetchRemainsInteractiveAndRejectsSupersededContent"
+      ],
+      "testFile": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "phase": "production-study-v40-ui.py: reader-pending-sql",
+      "independentExpectation": "Separate actual-v40 pending SQL catalog plus admitted installed image/source and explicit host observation.",
+      "expectedHash": "Fresh catalog/source/installation/host seals are produced by the original runner; no candidate output substituted as expected body.",
+      "witness": "Actual overlapping fetch and UI action; overview, unit-supersession and tab/backend churn cohorts; request retirement, canonical new Reader, EMPTY actual UIKit selection and unchanged logical annotation rows/ranges.",
+      "status": "AUTHORED_NATIVE_NOT_RUN_ON_CURRENT_CANDIDATE",
+      "gap": "Empty selection and no stale content do not prove refusal of an already captured annotation/menu callback. A retired selection-action invocation with no write remains an open native gate."
+    },
+    {
+      "gate": "Wave3 exact current TOC component",
+      "selectors": [
+        "NativeRoutingAcceptanceTests/testSystemAppIntentCurrentTOCEntryFromHistoryPreservesReader",
+        "NativeRoutingPhoneAcceptanceTests/testPhoneSystemAppIntentCurrentTOCEntryFromBackgroundPreservesReader"
+      ],
+      "testFile": "Maktabah-iOSUITests/NativeLibraryTOCComponentAcceptanceTests.swift",
+      "phase": "Existing original UI-03 native routing selectors; preserve original enrollment",
+      "independentExpectation": "Sealed canonical-miniTest10-toc-current-selection.json from independent SQLite ancestry; actual registry resolves UI ID.",
+      "expectedHash": "Exact oracle file hash is recorded in sourcePins; fixed miniTest10 DB d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef.",
+      "witness": "Exactly one actual selected TOC Button, correct SQL-bound title/value, visible/hittable original control, real native system-intent receipt and unchanged original Reader.",
+      "status": "CURRENT_NATIVE_PASS_NOT_ESTABLISHED_BY_THIS_REVIEW",
+      "gap": "This is the original miniTest10/system route, not production full-v40 gesture-driven TOC synchronization. Do not infer PASS from aggregate Native116 counts."
+    },
+    {
+      "gate": "Wave3 stale semantic selection reference refusal",
+      "selectors": [
+        "NativeRoutingAcceptanceTests/testOriginalIPadCachedAnnotationRefusesOriginalSearchABAWithoutMutation",
+        "NativeRoutingPhoneAcceptanceTests/testOriginalIPhoneCachedAnnotationRefusesSearchABAFromBackgroundWithoutMutation"
+      ],
+      "testFile": "Maktabah-iOSUITests/NativeAnnotationSelectionAcceptanceTests.swift",
+      "phase": "Existing original system-Intent annotation selection suite; preserve its ownership/enrollment",
+      "independentExpectation": "The original real annotation record and pre-action complete database/workspace/receipt snapshots; actual system AppEntity ID from a previously successful original selection.",
+      "expectedHash": "Actual snapshot/identity recorded by the original test; source hashes of test and exact NativeRouting helper are pinned. This is refusal/no-mutation evidence, not an independent body oracle.",
+      "witness": "Real successful cached selection, original filter A→B→A withdraws it and discovers a different live entity, then reusing the same old system entity must throw. Original five-second bound requires no receipt, DB/workspace/process/filter mutation.",
+      "status": "CURRENT_NATIVE_PASS_NOT_ESTABLISHED_BY_THIS_REVIEW",
+      "gap": "Covers stale system semantic selection in the warm Annotation list. It does not exercise a retired TextKit selection/menu callback after Reader edition/publication replacement."
+    },
+    {
+      "gate": "Study semantic boundaries and exact source/commentary annotation ranges",
+      "selectors": [
+        "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+        "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor"
+      ],
+      "testFile": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "phase": "Original Study22 gate; these six belong to the retained original16",
+      "independentExpectation": "Separate provider-authored source/link observations; full canonical documents, independent section order, beginning/middle/end, dense targets and unique long selection phrase. Embedded source must originate from its own actual resident provider.",
+      "expectedHash": "Required STUDY_LAYOUT_ORACLE_PATH/SHA256 and each evidence path/bytes/hash; final qualified provider packet not supplied here.",
+      "witness": "Original source/commentary text and panes, native selection/menu/editor, real persisted annotation locator/ranges, long whole document or later-fragment offset, exact boundary anchors and actual pane controls.",
+      "status": "STUDY22_AUTHORED_NATIVE_NOT_RUN",
+      "gap": "These are Study semantic boundaries, not ordinary Reader first/last-unit pull refusal. Successful current actions do not prove an obsolete held-menu callback is rejected."
+    }
+  ],
+  "studySixBeyondOriginal16": [
+    "StudyLayoutPadAcceptanceTests/testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+    "StudyLayoutPadAcceptanceTests/testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+    "StudyLayoutPadAcceptanceTests/testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+    "StudyLayoutPadAcceptanceTests/testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+    "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+    "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn"
+  ],
+  "sourcePins": [
+    {
+      "path": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "6bb26c48cf167d4314f33525d04636d224ec61ce",
+      "bytes": 142688,
+      "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5"
+    },
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+      "bytes": 137427,
+      "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+    },
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "826a14bea1cf9ba5c080dd6261874407bcb3600e",
+      "bytes": 222322,
+      "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922"
+    },
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "df9ed0841054eb512273c889ba7d64e5e3b7d8a6",
+      "bytes": 67074,
+      "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b"
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeLibraryTOCComponentAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "21d52aa5bfae683cc2cc07aa217ecb7e7f2c7376",
+      "bytes": 13565,
+      "sha256": "cbc2af8f7d48a74bcfb8e619d6bfb7be2efb7af811e2e3991acfc8c17ba41014"
+    },
+    {
+      "path": "Maktabah-iOSUITests/canonical-miniTest10-toc-current-selection.json",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "c53629492126ef57b70488860dc4dab3f352c67a",
+      "bytes": 1737,
+      "sha256": "9bc6fda67bbc4dc438753d9926c2c928562482f17ba234e17f7e09d0aab54905"
+    },
+    {
+      "path": "Source/ChavrusaText/Testing/ReaderViewportAcceptanceObserver.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "5106532620bdf04a95fba031adc8fe44732926e1",
+      "bytes": 17268,
+      "sha256": "3d85e2a11b80234d28fc0d8423e73030cc424a3aeaaee1bd7be8d78f1d54517b"
+    },
+    {
+      "path": "Source/ChavrusaText/Testing/ReaderRenderedHighlightInspector.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "49ff59356c924869655237175979baa016dd7b41",
+      "bytes": 6746,
+      "sha256": "bdfa1b65d109e82317c5c52d4e447e7d8863b5d722fc77c464108a453ab2a5ef"
+    },
+    {
+      "path": "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "5eb92b8cad2b405833dd33cadfbb65638ea5b588",
+      "bytes": 8095,
+      "sha256": "97f05de4dcb3ce774b3ac6f881ab352501695793f861bb0efdcb42f5b54cf8af"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "14ecc4aa7fabe2e132768a117cc60440f38abc6d",
+      "bytes": 32245,
+      "sha256": "9f07d765fff6d7813e6dd6234aa1bf84ee69bf3a760290ff74fe4dde64ee3966"
+    },
+    {
+      "path": "Scripts/CI/production-study-v40-ui.py",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "47d2f604a33039b6fa4b596069888f1dae450f44",
+      "bytes": 61274,
+      "sha256": "887196e04b721491e629afba55ed239533d78b1f5e3da7004e9c6cf21a5f3755"
+    },
+    {
+      "path": "Scripts/CI/prepare-production-search-preview-oracle.py",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "779643406acf5e0ab6d63f80caf0fd55a7750e2e",
+      "bytes": 38536,
+      "sha256": "df18479cc17098cb15251d664fac5064d036170104aab09cfada0ea94e0bd940"
+    },
+    {
+      "path": "Scripts/CI/reader-continuous-pull-host.py",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "da33cd7a366bfcd498cff94d16075a4cc92bde9f",
+      "bytes": 33013,
+      "sha256": "e36664701bbb370133d889fb6c370648be240d47330c13edcda021918fac87ca"
+    },
+    {
+      "path": "Scripts/CI/study_layout_gate.py",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "ec39ea2e1516d62963b1083b01668a8d23de52d6",
+      "bytes": 54609,
+      "sha256": "8a8c9552fd232e171b98ae17ee93d8e89571caa90c82b196fe1a89d5191fc342"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/FullV40ObservationCatalog.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "ddd7d2936c927544982144b567a932bc8612ab89",
+      "bytes": 31753,
+      "sha256": "e0ea195c23e0e0ce55069ee2d9fe43cd64afd2f4d1699d8be978f60fa21d369b"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/native-reader-regressions/TEST_CONTRACT.md",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "f58ae939837d8281404dbb8f1e658c22d4c115d1",
+      "bytes": 5668,
+      "sha256": "bf1065622771a45926d96d0e0c4221539e5c3a95ad96ce0ccf7570d24515cc37"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/native-reader-regressions/README.md",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "68cf67272a2dab0fc4f5b7e43a5f698451f26236",
+      "bytes": 5288,
+      "sha256": "2dd5a3615d98f16ef292ee9a1f8cfdb72ba3752ae97f501dd3420f935a99444b"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/continuous-pull/TEST_CONTRACT.md",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "1c6e86e6bc25de7fca60c053112f1a2b8a38f41f",
+      "bytes": 5776,
+      "sha256": "1338243211da7c121cd4de84dd46a9e1e22e4c4dfb6519ca50ee78c57a915053"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/remaining-native-matrix/REMAINING_READER_MATRIX.md",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "c8851c86154553083b17e4cfdbb923b375ff6635",
+      "bytes": 9516,
+      "sha256": "9fa7213b157cc0762f685803d48eed77484f9d0c0433653dd52614472447d939"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/reader/native-selection-observer/apple-source-controls/RESULT.json",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "227b224265c534b7a6e0ef72f24b45c948f7447e",
+      "bytes": 7520,
+      "sha256": "69c75067fed30ca28695b8aacceb5c926036f77aa2d316bf70e8a0fcb26dd1fd"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/sefaria-inspector-default-mode-oracle.json",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "ee40f7f4281d4a8c0de796dd01165ceccfbf6347",
+      "bytes": 21902,
+      "sha256": "288876d0fcb903298bc0b4c9bcfe95047f4f520ea0ce9476fe008650baa3e224"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/search/native-context/sefaria-native-source-oracle.json",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "bdd766d81366f5050bd8ca9ed9b9f886c4b16e8d",
+      "bytes": 87140,
+      "sha256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/original-reader-editions-oracle.json",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "62b8f9ae9ce68c419d3f48711344b5fb745f8a2b",
+      "bytes": 10697,
+      "sha256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093"
+    },
+    {
+      "path": "Tests/HQ/study-layout/receipts-ui22-6859735/apple-ui-typecheck.json",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "8b05018ca7260d88d7dab898a6325e97868c70ff",
+      "bytes": 18689,
+      "sha256": "49f6f607522df73661e9aa68c6cc454649338cea8d9d54d9a7b96b6911248ce7"
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "ad5daec774fe4213793dbfdaaa6241e1742f4561",
+      "bytes": 416200,
+      "sha256": "c30085c998aa46142ee9159266af61838327a2bcee55613bc927a54437453cbe"
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeAnnotationSelectionAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "23b8df6504e0a68df2af01cedc506ed7da9f9b87",
+      "bytes": 1669,
+      "sha256": "4fef5e674660d333aa43908c436b225a1404de219d6656280b89300684940968"
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeReaderTabAcceptanceTests.swift",
+      "source": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+      "gitBlob": "1302224f7b75f7eb067768ca0a3fed44d46a0d8c",
+      "bytes": 1583,
+      "sha256": "2af6d183cdb25f2c1676dda1640f1fd92d3a06ae17b16be57d5d54f5c29decb1"
+    }
+  ],
+  "openNativeGates": [
+    "Exact target first glyph/character viewport after edition change and cold restore",
+    "Ordinary Reader no-adjacent first/last-unit boundary refusal",
+    "A genuinely retired held annotation/menu/selection action invoked after original publication changes, proving refusal with no write or stale focus"
+  ],
+  "executionBoundary": {
+    "newEditionSource": "db9e537207330541af068004dd706104071499c9",
+    "appleContentOracle": "PASS original root job_7a29bedb6e52; 20:22:58 UTC; not rerun",
+    "apple37FileTypecheck": "Frozen packet handed to root; actual execution receipt pending at map authoring",
+    "newUI": "NOT_RUN",
+    "study22UI": "NOT_RUN",
+    "originalNative116": "82 PASS / 34 FAIL on its historical source, never transferred",
+    "componentEvidence": "Original54/43/34 and historical source/VoiceOver capability results retained only for their original scopes; not rerun",
+    "owner136UIPlus2Oracle": "Reported by PRO03 story; this map does not enroll the pending delta or change that contract"
+  }
+}

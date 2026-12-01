@@ -666,16 +666,11 @@ enum ITorahSharedContainer: Sendable {
 
     // MARK: - Legacy Migration
 
-    /// Safely migrates existing datasets from legacy private Application Support locations
-    /// into the canonical iTorah shared App Group container.
-    ///
-    /// Properties:
-    /// - Idempotent: If the shared destination already has a validated, complete dataset, no work is performed.
-    /// - Non-Destructive: Valid shared destinations are never overwritten.
-    /// - Self-Healing: Incomplete or corrupted shared destinations are safely recovered from valid legacy data.
-    /// - Validated: Truncated or corrupted legacy datasets are never promoted.
-    /// - Atomic: Uses unique `.migrating` staging files and atomically renames on completion.
-    /// - Coordinated: Uses cross-process `ITorahStorageLock` to prevent race conditions.
+    /// Copies validated legacy distributions into the canonical shared container.
+    /// Valid destinations remain untouched. A failed component can be retried in
+    /// the same process; only a completed pass is memoized for the profile.
+    /// Publication retains prior assets for exception rollback and installs
+    /// identity before payload. It does not add interprocess or power-loss guarantees.
     private static let sessionMigrationLock = NSLock()
     nonisolated(unsafe) private static var migratedProfilesThisSession = Set<String>()
 
@@ -692,7 +687,6 @@ enum ITorahSharedContainer: Sendable {
         let destinationRoot = sharedRootURL
         let fileManager = FileManager.default
 
-        // Gather candidate legacy roots to check
         var legacyRoots: [URL] = []
         if let custom = customLegacyRoots ?? legacyRootsOverride {
             legacyRoots = custom
@@ -707,20 +701,21 @@ enum ITorahSharedContainer: Sendable {
             }
         }
 
-        // Only migrate if destination is actually distinct from legacy
         let isSameDirectory = legacyRoots.contains { $0.standardizedFileURL.path == destinationRoot.standardizedFileURL.path }
         if isSameDirectory {
             return
         }
 
-        ITorahStorageLock.withLock(name: "migration-\(profileID)") {
-            migrateDatabase(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            migrateOtzariaSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            migrateZayitSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            if profileID == OtzariaDataProfileRegistry.productionID {
-                migrateSearchResources(legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            }
+        let completed = ITorahStorageLock.withLock(name: "migration-\(profileID)") {
+            // Evaluate every component even when an earlier one needs a retry.
+            let databaseCompleted = migrateDatabase(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+            let searchCompleted = migrateOtzariaSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+            let zayitCompleted = migrateZayitSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+            let resourcesCompleted = profileID != OtzariaDataProfileRegistry.productionID
+                || migrateSearchResources(legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+            return databaseCompleted && searchCompleted && zayitCompleted && resourcesCompleted
         }
+        guard completed else { return }
 
         sessionMigrationLock.lock()
         migratedProfilesThisSession.insert(profileID)
@@ -735,226 +730,305 @@ enum ITorahSharedContainer: Sendable {
         }
     }
 
-    private static func migrateDatabase(profileID: String, legacyRoots: [URL], sharedRoot: URL) {
+    /// Unlike fileExists, attributes also identify a dangling symlink so a
+    /// rejected identity cannot be silently inherited during migration.
+    private static func migrationItemType(at url: URL) throws -> FileAttributeType? {
+        do {
+            let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard let type = attributes[.type] as? FileAttributeType else {
+                throw ITorahSharedContainerError.invalidDataset("Unknown migration item type at \(url.path)")
+            }
+            return type
+        } catch let error as NSError
+            where error.domain == NSCocoaErrorDomain
+                && (error.code == NSFileNoSuchFileError || error.code == NSFileReadNoSuchFileError) {
+            return nil
+        }
+    }
+
+    /// Retains the old pair until both incoming paths have been published.
+    /// Hide the prior payload first, install the new identity first, and restore
+    /// the prior payload last on failure. A completed rename boundary therefore
+    /// exposes either no payload or a matching pair to a subsequent startup.
+    ///
+    /// Rollback paths deliberately do not match cleanDanglingStaging. If rollback
+    /// or post-commit cleanup fails, retain those originals instead of deleting
+    /// the only remaining shared copy. Legacy sources are always copied.
+    private static func publishMigratedAsset(
+        _ incomingPayload: URL,
+        to destinationPayload: URL,
+        incomingMetadata: URL? = nil,
+        destinationMetadata: URL? = nil
+    ) throws {
+        let fm = FileManager.default
+        let previousMetadataType: FileAttributeType?
+        if let destinationMetadata {
+            previousMetadataType = try migrationItemType(at: destinationMetadata)
+            // A directory is a filesystem obstruction, not an installation
+            // identity. Do not recursively mutate it after replacing payload.
+            guard previousMetadataType != .typeDirectory else {
+                throw ITorahSharedContainerError.invalidDataset(
+                    "Migration metadata path is a directory: \(destinationMetadata.path)"
+                )
+            }
+        } else {
+            previousMetadataType = nil
+        }
+
+        let backupID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
+        let payloadBackup = destinationPayload.appendingPathExtension("migration-backup.\(backupID)")
+        let metadataBackup = destinationMetadata?.appendingPathExtension("migration-backup.\(backupID)")
+        var savedPayload = false
+        var savedMetadata = false
+        var publishedPayload = false
+        var publishedMetadata = false
+
+        do {
+            if try migrationItemType(at: destinationPayload) != nil {
+                try fm.moveItem(at: destinationPayload, to: payloadBackup)
+                savedPayload = true
+            }
+            if previousMetadataType != nil, let destinationMetadata, let metadataBackup {
+                try fm.moveItem(at: destinationMetadata, to: metadataBackup)
+                savedMetadata = true
+            }
+            if let incomingMetadata, let destinationMetadata {
+                // Presence was captured when copying the original identity.
+                // A missing staged identity must throw, not become legacy absence.
+                try fm.moveItem(at: incomingMetadata, to: destinationMetadata)
+                publishedMetadata = true
+            }
+            try fm.moveItem(at: incomingPayload, to: destinationPayload)
+            publishedPayload = true
+        } catch {
+            let publicationError = error
+            do {
+                if publishedPayload {
+                    try fm.removeItem(at: destinationPayload)
+                }
+                if publishedMetadata, let destinationMetadata {
+                    try fm.removeItem(at: destinationMetadata)
+                }
+                if savedMetadata, let metadataBackup, let destinationMetadata {
+                    try fm.moveItem(at: metadataBackup, to: destinationMetadata)
+                }
+                if savedPayload {
+                    try fm.moveItem(at: payloadBackup, to: destinationPayload)
+                }
+            } catch {
+                NSLog("ITorahSharedContainer: Migration rollback incomplete; retained backup %@: %@",
+                      payloadBackup.path, error.localizedDescription)
+            }
+            throw publicationError
+        }
+
+        for backup in [savedMetadata ? metadataBackup : nil, savedPayload ? payloadBackup : nil].compactMap({ $0 }) {
+            do {
+                try fm.removeItem(at: backup)
+            } catch {
+                NSLog("ITorahSharedContainer: Retained migration backup after completed publication %@: %@",
+                      backup.path, error.localizedDescription)
+            }
+        }
+    }
+
+    /// true means valid destination, successful migration, or no eligible source.
+    /// false means an attempted migration failed and must remain retryable.
+    private static func migrateDatabase(profileID: String, legacyRoots: [URL], sharedRoot: URL) -> Bool {
         let fm = FileManager.default
         let destDir = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .database, profileID: profileID)
         let destDB = destDir.appendingPathComponent("seforim.db")
         let destManifest = destDir.appendingPathComponent("seforim-installation.json")
-
-        // Clean any dangling interrupted migration files in destination
         cleanDanglingStaging(in: destDir)
 
-        // 1. If destination already has a VALID database, fast-path return without expensive PRAGMA quick_check
         if validateTrustedInstalledDatabaseForStartup(at: destDB, profileID: profileID) {
-            return
+            return true
         }
 
-        // 2. Locate valid legacy database
+        var migrationFailed = false
         for legacyBase in legacyRoots {
             let legacyDir = OtzariaProfileStorage.applicationSupportRoot(base: legacyBase, component: .database, profileID: profileID)
             let legacyDB = legacyDir.appendingPathComponent("seforim.db")
             let legacyManifest = legacyDir.appendingPathComponent("seforim-installation.json")
+            guard isDatabaseValid(at: legacyDB, profileID: profileID) else { continue }
 
-            guard isDatabaseValid(at: legacyDB, profileID: profileID) else {
-                continue
-            }
-
-            // Perform staging copy using a process-unique file name to avoid collisions
             let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
             let stagingDB = destDir.appendingPathComponent("seforim.db.migrating.\(stagingID)")
             let stagingManifest = destDir.appendingPathComponent("seforim-installation.json.migrating.\(stagingID)")
-
             do {
                 try fm.createDirectory(at: destDir, withIntermediateDirectories: true)
                 try? fm.removeItem(at: stagingDB)
                 try? fm.removeItem(at: stagingManifest)
-
                 try fm.copyItem(at: legacyDB, to: stagingDB)
-                if fm.fileExists(atPath: legacyManifest.path) {
+                let hasManifest = try migrationItemType(at: legacyManifest) != nil
+                if hasManifest {
                     try fm.copyItem(at: legacyManifest, to: stagingManifest)
                 }
 
-                // Verify staged copy before promotion
                 guard isDatabaseValid(at: stagingDB, profileID: profileID, manifestURL: stagingManifest) else {
+                    migrationFailed = true
                     try? fm.removeItem(at: stagingDB)
                     try? fm.removeItem(at: stagingManifest)
                     continue
                 }
 
-                // Atomic promotion
-                if fm.fileExists(atPath: destDB.path) {
-                    try? fm.removeItem(at: destDB)
-                }
-                try fm.moveItem(at: stagingDB, to: destDB)
-                // The incoming payload must not inherit a rejected destination identity.
-                if fm.fileExists(atPath: destManifest.path) {
-                    try fm.removeItem(at: destManifest)
-                }
-                if fm.fileExists(atPath: stagingManifest.path) {
-                    try fm.moveItem(at: stagingManifest, to: destManifest)
-                }
-
+                try publishMigratedAsset(
+                    stagingDB, to: destDB,
+                    incomingMetadata: hasManifest ? stagingManifest : nil,
+                    destinationMetadata: destManifest
+                )
                 NSLog("ITorahSharedContainer: Successfully migrated validated database (%@) to shared container", profileID)
-                break
+                return true
             } catch {
+                migrationFailed = true
                 NSLog("ITorahSharedContainer: Migration error for database: %@", error.localizedDescription)
                 try? fm.removeItem(at: stagingDB)
                 try? fm.removeItem(at: stagingManifest)
             }
         }
+        return !migrationFailed
     }
 
-    private static func migrateOtzariaSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) {
+    private static func migrateOtzariaSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) -> Bool {
         let fm = FileManager.default
         let destIndex = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .otzariaSearch, profileID: profileID)
-
         cleanDanglingStaging(in: destIndex.deletingLastPathComponent())
-
         if isOtzariaSearchValid(at: destIndex, profileID: profileID) {
-            return
+            return true
         }
 
+        var migrationFailed = false
         for legacyBase in legacyRoots {
             let legacyIndex = OtzariaProfileStorage.applicationSupportRoot(base: legacyBase, component: .otzariaSearch, profileID: profileID)
             guard isOtzariaSearchValid(at: legacyIndex, profileID: profileID) else { continue }
-
             let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
             let stagingIndex = destIndex.deletingLastPathComponent().appendingPathComponent(destIndex.lastPathComponent + ".migrating.\(stagingID)")
-
             do {
                 try fm.createDirectory(at: destIndex.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try? fm.removeItem(at: stagingIndex)
                 try fm.copyItem(at: legacyIndex, to: stagingIndex)
-
                 guard isOtzariaSearchValid(at: stagingIndex, profileID: profileID) else {
+                    migrationFailed = true
                     try? fm.removeItem(at: stagingIndex)
                     continue
                 }
 
-                if fm.fileExists(atPath: destIndex.path) {
-                    try? fm.removeItem(at: destIndex)
-                }
-                try fm.moveItem(at: stagingIndex, to: destIndex)
+                // Its identity is contained within the same directory.
+                try publishMigratedAsset(stagingIndex, to: destIndex)
                 NSLog("ITorahSharedContainer: Successfully migrated validated Otzaria search index (%@) to shared container", profileID)
-                break
+                return true
             } catch {
+                migrationFailed = true
+                NSLog("ITorahSharedContainer: Migration error for Otzaria search: %@", error.localizedDescription)
                 try? fm.removeItem(at: stagingIndex)
             }
         }
+        return !migrationFailed
     }
 
-    private static func migrateZayitSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) {
+    private static func migrateZayitSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) -> Bool {
         let fm = FileManager.default
         let destZayit = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .zayitSearch, profileID: profileID)
             .appendingPathComponent("zayit-search-index", isDirectory: true)
         let destManifest = destZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
-
         cleanDanglingStaging(in: destZayit.deletingLastPathComponent())
-
         if isZayitSearchValid(at: destZayit, profileID: profileID) {
-            return
+            return true
         }
 
+        var migrationFailed = false
         for legacyBase in legacyRoots {
             let legacyZayit = OtzariaProfileStorage.applicationSupportRoot(base: legacyBase, component: .zayitSearch, profileID: profileID)
                 .appendingPathComponent("zayit-search-index", isDirectory: true)
             let legacyManifest = legacyZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
             guard isZayitSearchValid(at: legacyZayit, profileID: profileID) else { continue }
-
             let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
             let stagingZayit = destZayit.deletingLastPathComponent().appendingPathComponent(destZayit.lastPathComponent + ".migrating.\(stagingID)")
             let stagingManifest = destManifest.appendingPathExtension("migrating.\(stagingID)")
-
             do {
                 try fm.createDirectory(at: destZayit.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try? fm.removeItem(at: stagingZayit)
                 try fm.copyItem(at: legacyZayit, to: stagingZayit)
-                if fm.fileExists(atPath: legacyManifest.path) {
+                let hasManifest = try migrationItemType(at: legacyManifest) != nil
+                if hasManifest {
                     try fm.copyItem(at: legacyManifest, to: stagingManifest)
                 }
-
                 guard isZayitSearchValid(at: stagingZayit, profileID: profileID, manifestURL: stagingManifest) else {
+                    migrationFailed = true
                     try? fm.removeItem(at: stagingZayit)
                     try? fm.removeItem(at: stagingManifest)
                     continue
                 }
 
-                if fm.fileExists(atPath: destZayit.path) {
-                    try? fm.removeItem(at: destZayit)
-                }
-                try fm.moveItem(at: stagingZayit, to: destZayit)
-                if fm.fileExists(atPath: destManifest.path) {
-                    try fm.removeItem(at: destManifest)
-                }
-                if fm.fileExists(atPath: stagingManifest.path) {
-                    try fm.moveItem(at: stagingManifest, to: destManifest)
-                }
+                try publishMigratedAsset(
+                    stagingZayit, to: destZayit,
+                    incomingMetadata: hasManifest ? stagingManifest : nil,
+                    destinationMetadata: destManifest
+                )
                 NSLog("ITorahSharedContainer: Successfully migrated validated Zayit search index (%@) to shared container", profileID)
-                break
+                return true
             } catch {
+                migrationFailed = true
+                NSLog("ITorahSharedContainer: Migration error for Zayit search: %@", error.localizedDescription)
                 try? fm.removeItem(at: stagingZayit)
                 try? fm.removeItem(at: stagingManifest)
             }
         }
+        return !migrationFailed
     }
 
-    private static func migrateSearchResources(legacyRoots: [URL], sharedRoot: URL) {
+    private static func migrateSearchResources(legacyRoots: [URL], sharedRoot: URL) -> Bool {
         let fm = FileManager.default
         let destDir = sharedRoot.appendingPathComponent(otzariaNamespace, isDirectory: true)
             .appendingPathComponent("SearchResources", isDirectory: true)
         let destLexical = destDir.appendingPathComponent("lexical.db")
         let destMarker = destDir.appendingPathComponent("lexical.db.release.json")
-
         cleanDanglingStaging(in: destDir)
-
         if isLexicalDatabaseValid(at: destLexical) {
-            return
+            return true
         }
 
+        var migrationFailed = false
         for legacyBase in legacyRoots {
             let legacyLexical = legacyBase.appendingPathComponent("Otzaria/SearchResources/lexical.db")
             let legacyMarker = legacyBase.appendingPathComponent("Otzaria/SearchResources/lexical.db.release.json")
             guard isLexicalDatabaseValid(at: legacyLexical) else { continue }
-
             let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
             let stagingLexical = destDir.appendingPathComponent("lexical.db.migrating.\(stagingID)")
             let stagingMarker = destDir.appendingPathComponent("lexical.db.release.json.migrating.\(stagingID)")
-
             do {
                 try fm.createDirectory(at: destDir, withIntermediateDirectories: true)
                 try? fm.removeItem(at: stagingLexical)
                 try? fm.removeItem(at: stagingMarker)
-
                 try fm.copyItem(at: legacyLexical, to: stagingLexical)
-                if fm.fileExists(atPath: legacyMarker.path) {
+                let hasMarker = try migrationItemType(at: legacyMarker) != nil
+                if hasMarker {
                     try fm.copyItem(at: legacyMarker, to: stagingMarker)
                 }
-
                 guard isLexicalDatabaseValid(at: stagingLexical, markerURL: stagingMarker) else {
+                    migrationFailed = true
                     try? fm.removeItem(at: stagingLexical)
                     try? fm.removeItem(at: stagingMarker)
                     continue
                 }
 
-                if fm.fileExists(atPath: destLexical.path) {
-                    try? fm.removeItem(at: destLexical)
-                }
-                try fm.moveItem(at: stagingLexical, to: destLexical)
-                if fm.fileExists(atPath: destMarker.path) {
-                    try fm.removeItem(at: destMarker)
-                }
-                if fm.fileExists(atPath: stagingMarker.path) {
-                    try fm.moveItem(at: stagingMarker, to: destMarker)
-                }
-
+                try publishMigratedAsset(
+                    stagingLexical, to: destLexical,
+                    incomingMetadata: hasMarker ? stagingMarker : nil,
+                    destinationMetadata: destMarker
+                )
                 NSLog("ITorahSharedContainer: Successfully migrated validated lexical database to shared container")
-                break
+                return true
             } catch {
+                migrationFailed = true
+                NSLog("ITorahSharedContainer: Migration error for lexical database: %@", error.localizedDescription)
                 try? fm.removeItem(at: stagingLexical)
                 try? fm.removeItem(at: stagingMarker)
             }
         }
+        return !migrationFailed
     }
+
 }
 
 // MARK: - Cross-Process File Lock

@@ -1,0 +1,2 @@
+2026-12-01 20:50:49.789 migration-publication-controls[1302293:7b525800] ITorahSharedContainer: Migration error for Zayit search: Dataset validation failed: Migration metadata path is a directory: /mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/zayit-metadata-obstruction/shared/Otzaria/Zayit/zayit-installation.json
+2026-12-01 20:50:49.798 migration-publication-controls[1302293:7b525800] ITorahSharedContainer: Successfully migrated validated Zayit search index (production) to shared container

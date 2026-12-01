@@ -1,0 +1,32 @@
+{
+  "kind": "root-apple-xctest-typecheck-handoff",
+  "candidate": "db9e537207330541af068004dd706104071499c9",
+  "rootIntegration": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+  "archivePath": "/mnt/development/projects/otz-pro02-20261201/native-acceptance/Tests/HQ/otz-pro02-native-acceptance-20261201/apple-xctest-typecheck-db9e537207.tar.gz",
+  "archiveBytes": 409348,
+  "archiveSHA256": "257111005d7958456f2f6e30d36dc2f3a9d2a573dc93fb4d7ea4a8aa4e01d41a",
+  "bundlePath": "/mnt/development/projects/otz-pro02-20261201/native-acceptance/Tests/HQ/otz-pro02-native-acceptance-20261201/apple-xctest-typecheck-db9e537207",
+  "sourceBytes": 1951279,
+  "sourceCount": 37,
+  "unchangedOriginalSources": 35,
+  "ownedChangedSources": 2,
+  "manifestSHA256": "fde463626028c5576e0303bc5318eed7e1984bc83398aefa3132d7e282dfa966",
+  "sourceMapSHA256": "386cb5f4c1ebac581ad7009e9fcccffc70a23254b01dbff6b98f1f46527b5d62",
+  "commandSHA256": "23cd013d4dc6556b9c114eaf9f1b0bbce71cf9740ca667cce3f0bce18470e48e",
+  "prepareCommand": [
+    "python3",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-inputs/prepare-capsule.py",
+    "--output",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1"
+  ],
+  "runCommand": [
+    "python3",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-inputs/run-apple-typecheck.py",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1"
+  ],
+  "runnerStatus": "AUTHORED_NOT_RUN; root sole Apple executor",
+  "simulatorRequired": false,
+  "fullAppBuilt": false,
+  "nativeUIStatus": "NOT_RUN",
+  "timestamp": "2026-12-01T21:18:54.867688+00:00"
+}

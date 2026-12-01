@@ -1,0 +1,125 @@
+{
+  "branch": "codex/otz-pro02-library-20261201",
+  "green": {
+    "bytes": 19767,
+    "path": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/RESULT.json",
+    "sha256": "64ea2401687180fe3718d28b9ba0ecc17de0aa4c2f3127037df7a882688c7f8e",
+    "summary": {
+      "failed": 0,
+      "passed": 21,
+      "scenarios": 7,
+      "skipped": 0
+    }
+  },
+  "head_before_source_commit": "c4f87d3a77215aafb5f8471910e8e6a90f8c1fc9",
+  "historical_84_is_current_whole_source_execution": false,
+  "identical_new_control": {
+    "bytes": 14803,
+    "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+  },
+  "lock_changes": false,
+  "native_executed": false,
+  "observed_at": "2026-12-01T21:20:10.666838+00:00",
+  "patch": {
+    "bytes": 23365,
+    "path": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/review-27fae35b/SOURCE-PATCH.diff",
+    "sha256": "c36d2f17538ff7f8ce4d5807f3939a3d6eab2790de67079b59089ea6bc3c3deb"
+  },
+  "process_crash_executed": false,
+  "production_validator_evidence_reuse": {
+    "new_production_execution": false,
+    "original_receipt_sha256": "dd5bcf2846e3f799db68e746614170d6281b8c2068346f110aad363430608365",
+    "original_source_sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+    "scope": "Two original full-v40 public validators and their existing helpers/dependencies are byte-identical; historical execution used c3d, not the whole 27fa source."
+  },
+  "recorded_at": "2026-12-01T21:26:44.980876+00:00",
+  "red": {
+    "bytes": 19607,
+    "path": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/baseline-c3d/RESULT.json",
+    "sha256": "fdc1c2e2f7e70f6353944379f882797e41f7ef7f94d799ffaf458efd9d7c513b",
+    "summary": {
+      "failed": 14,
+      "passed": 7,
+      "scenarios": 7,
+      "skipped": 0
+    }
+  },
+  "schema": "otz-pro02.library-migration-frozen-review/1",
+  "selected_original_migration_control": {
+    "bytes": 4985,
+    "harness_adapter": "Redirect main to one new selector; original control bodies remain byte-identical.",
+    "original_body": {
+      "bytes": 5308,
+      "sha256": "e8d3e3ce01d3204004a000c07daf52c14dab04fd4550ebe067639326abf7def6"
+    },
+    "path": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/selected-original-27fae35b/RESULT.json",
+    "sha256": "5d522ca7b7387e0d7fc121673cec7f0c52eae5114225af20249c0dd137b361bf",
+    "summary": {
+      "failed": 0,
+      "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/selected-original-27fae35b/fixtures/original-migration",
+      "passed": 1,
+      "production_corpus_acceptance": false,
+      "selection": "one-original-affected-migration-control",
+      "skipped": 0,
+      "ui_acceptance": false
+    }
+  },
+  "source": {
+    "bytes": 48076,
+    "frozen_compiled_path": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "path": "/mnt/development/projects/otz-pro02-20261201/library/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+  },
+  "source_base": {
+    "implementation_commit": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313"
+  },
+  "unchanged_source_regions": {
+    "complete_pre_migration_source": {
+      "bytes": 26217,
+      "end_marker": "    // MARK: - Legacy Migration",
+      "sha256": "3770483813d20c754b007dd09c074b3865ece902b0c3e502306acb244e8f0f6d",
+      "start_marker": "",
+      "unchanged": true
+    },
+    "storage_lock_enum": {
+      "bytes": 2693,
+      "end_marker": "EOF",
+      "sha256": "1b67ecc46ad9097813cad0ec08b35d20b099cc829eb7efb7b9cbb04eafab02eb",
+      "start_marker": "enum ITorahStorageLock {",
+      "unchanged": true
+    },
+    "validation_and_existing_helpers": {
+      "bytes": 15052,
+      "end_marker": "    // MARK: - Legacy Migration",
+      "sha256": "baf32e5ce75691b52b7f1844c71e6991970d62db32d6256fffe7cd0f59f5667c",
+      "start_marker": "    // MARK: - Comprehensive Asset Validation",
+      "unchanged": true
+    },
+    "validator_hooks": {
+      "bytes": 2041,
+      "end_marker": "    // MARK: - Canonical Roots",
+      "sha256": "4ced5211ef51c8a892ff32c9caf20dae0aa989017ae8dc9537cf9cfeca9f994a",
+      "start_marker": "    // MARK: - Pluggable Validator Hooks",
+      "unchanged": true
+    }
+  },
+  "unchanged_support": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  }
+}

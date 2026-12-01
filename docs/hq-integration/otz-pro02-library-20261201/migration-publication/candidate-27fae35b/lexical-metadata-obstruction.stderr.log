@@ -1,0 +1,2 @@
+2026-12-01 20:50:49.978 migration-publication-controls[1302294:243800] ITorahSharedContainer: Migration error for lexical database: Dataset validation failed: Migration metadata path is a directory: /mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/lexical-metadata-obstruction/shared/Otzaria/SearchResources/lexical.db.release.json
+2026-12-01 20:50:49.989 migration-publication-controls[1302294:243800] ITorahSharedContainer: Successfully migrated validated lexical database to shared container
