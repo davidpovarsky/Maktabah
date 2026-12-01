@@ -51,13 +51,13 @@ class HanlinPhaseControls(unittest.TestCase):
             shutil.copyfile(REPO / relative, target)
         atomic_json(self.repo / policy.MANIFEST, self.document)
 
-    def test_actual_r6_target_plan_preserves_29_and_adds_all_eight(self):
+    def test_actual_r6_target_plan_preserves_35_and_adds_all_eight(self):
         planned = policy.plan(self.repo)
         self.assertEqual(planned["phase"], "R6")
-        self.assertEqual(len(planned["cases"]), 37)
+        self.assertEqual(len(planned["cases"]), 43)
         self.assertEqual(sum(row["phase"] == "R6" for row in planned["cases"]), 8)
-        self.assertEqual(policy.orchestration_budget(self.repo)["additionalSeconds"], 59_280)
-        self.assertEqual(300 + 59_280 // 60, 1288)
+        self.assertEqual(policy.orchestration_budget(self.repo)["additionalSeconds"], 67_200)
+        self.assertEqual(300 + 67_200 // 60, 1420)
         self.assertEqual(set(policy.runtime_sources(self.repo)), set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES))
 
     def test_shipped_hanlin_or_snippet_cannot_downgrade_or_infer_r5(self):
@@ -85,6 +85,51 @@ class HanlinPhaseControls(unittest.TestCase):
             value = copy.deepcopy(original); mutate(value)
             atomic_json(self.repo / policy.SELECTION, value)
             with self.assertRaises(ValueError): policy.plan(self.repo)
+
+    def test_whole_v2_selection_preserves_historical_rows_without_filtering_admission(self):
+        selection = json.loads((self.repo / policy.SELECTION).read_bytes())
+        historical = [row for row in selection["cases"]
+                      if row["phase"] != "R6" and row["selector"] not in policy.READ_ACTION_SELECTORS]
+        self.assertEqual(sum(len(row["backends"]) for row in historical), 29)
+        self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(), evidence.LEGACY_SELECTION_SHA256)
+        # Only this explicit historical-metadata assertion filters rows.
+        # The real validator always receives the complete current selection.
+        evidence.validate_selection(selection)
+        current = [row for row in selection["cases"] if row["phase"] != "R6"]
+        self.assertEqual(sum(len(row["backends"]) for row in current), 35)
+
+    def test_every_old_new_and_r6_row_is_bound_with_order_phase_backend_and_allowance(self):
+        original = json.loads((self.repo / policy.SELECTION).read_bytes())
+        for index, row in enumerate(original["cases"]):
+            for change in ("missing", "duplicate", "selector", "phase", "backend", "allowance", "order"):
+                with self.subTest(selector=row["selector"], change=change):
+                    value = copy.deepcopy(original)
+                    if change == "missing": value["cases"].pop(index)
+                    elif change == "duplicate": value["cases"].append(copy.deepcopy(value["cases"][index]))
+                    elif change == "selector": value["cases"][index]["selector"] += "Altered"
+                    elif change == "phase": value["cases"][index]["phase"] = "R3" if row["phase"] != "R3" else "R2"
+                    elif change == "backend": value["cases"][index]["backends"] = ["sefaria"]
+                    elif change == "allowance": value["cases"][index]["allowanceSeconds"] -= 1
+                    else:
+                        other = (index + 1) % len(value["cases"])
+                        value["cases"][index], value["cases"][other] = value["cases"][other], value["cases"][index]
+                    atomic_json(self.repo / policy.SELECTION, value)
+                    with self.assertRaises(ValueError): policy.plan(self.repo)
+
+    def test_actual_43_case_plan_rejects_every_omitted_or_duplicated_execution(self):
+        planned = policy.plan(self.repo)
+        # Identity-coverage control only; no fabricated native PASS record.
+        records = [{"id": case["id"]} for case in planned["cases"]]
+        self.assertEqual(len(records), 43)
+        self.assertEqual(set(policy.required_case_bindings(records, planned)), {row["id"] for row in records})
+        for index, row in enumerate(records):
+            with self.subTest(identifier=row["id"]):
+                absent = copy.deepcopy(records); absent.pop(index)
+                with self.assertRaises(ValueError): policy.required_case_bindings(absent, planned)
+                duplicate = copy.deepcopy(records)
+                duplicate[index] = copy.deepcopy(duplicate[(index + 1) % len(duplicate)])
+                with self.assertRaises(ValueError): policy.required_case_bindings(duplicate, planned)
 
     def test_fresh_owner_rejects_wrong_source_parent_golden_stale_or_failed_create(self):
         value = owner(self.repo)

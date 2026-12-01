@@ -14,6 +14,10 @@ MANIFEST = "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
 SELECTION = "Tests/HQ/system-integration/runtime/selected-methods.json"
 BUNDLE = "com.davidpovarsky.chavrusatext"
 BACKENDS = ("otzaria", "sefaria", "sefariaEmbedded")
+READ_ACTION_SELECTORS = (
+    "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated",
+    "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsResolveRelatedAndReadOriginalTextWithAppTerminated",
+)
 PHASE_TARGETS = {
     "R2": ("MaktabahSystemIntents",),
     "R3": ("MaktabahSystemIntents", "MaktabahAction"),
@@ -159,6 +163,11 @@ def plan(repo):
                      "testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation"]:
         require({c["backend"] for c in cases if c["selector"].endswith("/" + selector)} == set(BACKENDS),
                 "R2 must actually exercise all three original engines")
+    for selector in READ_ACTION_SELECTORS:
+        rows = [row for row in selection["cases"] if row.get("selector") == selector]
+        require(rows == [{"phase": "R2", "selector": selector, "allowanceSeconds": 240,
+                          "backends": list(BACKENDS)}],
+                "R2 requires both original read-action journeys on all three engines")
     require(cases, "No required system surface cases")
     return {"version": 2, "phase": phase, "language": "he", "locale": "he_IL",
             "targets": list(PHASE_TARGETS[phase]), "targetManifestSHA256": digest(path),
@@ -242,6 +251,201 @@ def required_catalogs(repo):
     return result
 
 
+def validate_read_action_inputs(original):
+    """Bind useful read-action expectations to one retained original-host export.
+
+    This validates provenance and identity relationships. Only the original
+    hosted test obtains provider data and performs native text presentation;
+    these checks cannot turn synthetic data into an execution receipt.
+    """
+    source = original.get("source")
+    require(isinstance(source, dict) and source.get("backend") in BACKENDS,
+            "Missing original read-action source")
+    backend, work_key = source["backend"], source.get("workKey")
+    actions = original.get("readActions")
+    require(isinstance(actions, dict) and actions.get("version") == 1,
+            "Missing or unsupported original read-action witnesses")
+
+    def bounded_string(value, maximum, label):
+        require(isinstance(value, str) and 0 < len(value.encode()) <= maximum,
+                "Missing or unbounded original " + label)
+        return value
+
+    def scalar_identity(value):
+        require(isinstance(value, dict) and value.get("backend") == backend,
+                "Read-action witness has a foreign backend")
+        key = bounded_string(value.get("workKey"), 2_048, "work key")
+        locator = bounded_string(value.get("locator"), 8_192, "locator")
+        prefix = backend + "|" + key + "|"
+        require(locator.startswith(prefix), "Read-action locator does not own its work key")
+        position = locator[len(prefix):]
+        require((backend == "otzaria" and re.fullmatch(r"line:[0-9]+", position))
+                or (backend != "otzaria" and position.startswith("ref:") and len(position) > 4),
+                "Read-action locator has an invalid original position")
+        return {"backend": backend, "workKey": key, "locator": locator}
+
+    def raw_identity(value):
+        require(isinstance(value, dict) and isinstance(value.get("position"), dict),
+                "Missing original encoded locator")
+        position = value["position"]
+        if position.get("kind") == "legacyLine":
+            require(type(position.get("integer")) is int and position["integer"] >= 0,
+                    "Invalid original encoded line")
+            suffix = "line:" + str(position["integer"])
+        else:
+            require(position.get("kind") == "canonicalRef", "Unknown original encoded position")
+            suffix = "ref:" + bounded_string(position.get("string"), 4_096, "reference")
+        return scalar_identity({"backend": value.get("backend"), "workKey": value.get("workKey"),
+            "locator": str(value.get("backend")) + "|" + str(value.get("workKey")) + "|" + suffix})
+
+    source_identity = scalar_identity(source)
+    require(source_identity["workKey"] == work_key, "Original read-action work changed")
+    require(isinstance(original.get("originalWork"), dict) and isinstance(original.get("originalSegment"), dict),
+            "Missing original work or segment record")
+    require(raw_identity(original["originalWork"].get("locator"))["workKey"] == work_key
+            and raw_identity(original["originalSegment"].get("locator")) == source_identity,
+            "Read-action source lost its independent original work or segment")
+
+    raw_text = bounded_string(actions.get("rawWitnessJSON"), 16_777_216, "read-action witness bytes")
+    require(hashlib.sha256(raw_text.encode()).hexdigest() == actions.get("rawWitnessSHA256"),
+            "Original read-action witness bytes changed")
+    raw = json.loads(raw_text)
+    require(isinstance(raw, dict) and re.fullmatch(r"[0-9a-f]{64}", str(original.get("catalogSHA256", "")))
+            and raw.get("catalogSHA256") == original["catalogSHA256"],
+            "Read-action witness has a different original catalog")
+
+    catalog, contents, reference, related = [actions.get(key) for key in
+                                             ("catalog", "contents", "reference", "related")]
+    require(all(isinstance(value, dict) for value in (catalog, contents, reference, related)),
+            "Missing original read-action journey")
+    require(catalog.get("limit") == 2 and type(catalog.get("offset")) is int
+            and type(catalog.get("totalWorkCount")) is int
+            and 2 <= catalog["totalWorkCount"] <= 100_000
+            and 0 <= catalog["offset"] <= catalog["totalWorkCount"] - 2
+            and catalog.get("workKey") == work_key,
+            "Invalid original bounded catalog window")
+    require(isinstance(catalog.get("entries"), list) and len(catalog["entries"]) == 2
+            and isinstance(raw.get("catalogWindow"), list) and len(raw["catalogWindow"]) == 2,
+            "Need exactly two original catalog records")
+    actual_catalog = [scalar_identity(value) for value in catalog["entries"]]
+    require(all(isinstance(value, dict) for value in raw["catalogWindow"])
+            and actual_catalog == [raw_identity(value.get("locator")) for value in raw["catalogWindow"]]
+            and len({value["workKey"] for value in actual_catalog}) == 2
+            and sum(value["workKey"] == work_key for value in actual_catalog) == 1,
+            "Catalog expectations differ from original owner records")
+
+    require(contents.get("limit") == 3 and isinstance(contents.get("entries"), list)
+            and 1 <= len(contents["entries"]) <= 3 and isinstance(raw.get("originalTOC"), list)
+            and raw["originalTOC"], "Missing bounded original contents")
+    pending, original_contents = [(value, 0) for value in reversed(raw["originalTOC"])], []
+    while pending and len(original_contents) < 3:
+        node, depth = pending.pop()
+        require(isinstance(node, dict) and isinstance(node.get("children"), list) and depth <= 64
+                and len(pending) + len(node["children"]) <= 100_000, "Invalid original contents tree")
+        identity = raw_identity(node.get("locator"))
+        require(identity["workKey"] == work_key, "Original contents left its work")
+        original_contents.append(identity)
+        pending.extend((child, depth + 1) for child in reversed(node["children"]))
+    require([scalar_identity(value) for value in contents["entries"]] == original_contents,
+            "Contents expectations differ from the original ordered tree")
+
+    proofs = raw.get("identityProofs")
+    require(isinstance(proofs, list) and len(proofs) <= 10_001, "Missing bounded original identity proofs")
+    by_input = {}
+    for proof in proofs:
+        require(backend == "otzaria" and isinstance(proof, dict)
+                and proof.get("expectedBookIdArgument") == 0
+                and type(proof.get("bookID")) is int and proof["bookID"] > 0
+                and proof.get("roundTripBookID") == proof["bookID"],
+                "Original book identity lookup or canonical round trip changed")
+        supplied = bounded_string(proof.get("suppliedWorkKey"), 2_048, "identity lookup key")
+        key = bounded_string(proof.get("canonicalWorkKey"), 2_048, "canonical work key")
+        require(proof.get("canonicalRoot") == proof.get("roundTripRoot") == "otzaria|" + key + "|line:0"
+                and (not supplied.startswith("book:") or supplied == "book:" + str(proof["bookID"])),
+                "Original numeric/canonical identity is not independently proved")
+        require(supplied not in by_input or by_input[supplied] == proof,
+                "Conflicting original identity proofs")
+        by_input[supplied] = proof
+
+    def original_identity(value):
+        identity = raw_identity(value)
+        if backend != "otzaria":
+            return identity
+        proof = by_input.get(identity["workKey"])
+        require(proof is not None, "Missing original book-to-catalog identity proof")
+        suffix = identity["locator"][len(backend + "|" + identity["workKey"] + "|"):]
+        return scalar_identity({"backend": backend, "workKey": proof["canonicalWorkKey"],
+            "locator": backend + "|" + proof["canonicalWorkKey"] + "|" + suffix})
+
+    normalized = raw_identity(raw.get("originalNormalizedLocator"))
+    require(reference.get("normalizedLocator") == normalized["locator"]
+            and scalar_identity(reference.get("expected")) == source_identity,
+            "Reference expectation lost its independent original source")
+    reference_input = bounded_string(reference.get("input"), 1_000, "reference input")
+    if backend == "otzaria":
+        require(type(source.get("bookID")) is int and source["bookID"] > 0
+                and type(source.get("lineIndex")) is int and source["lineIndex"] >= 0
+                and reference_input == str(source["bookID"]) + "|" + str(source["lineIndex"])
+                and original_identity(raw["originalNormalizedLocator"]) == source_identity,
+                "Original numeric reference does not resolve to the source catalog identity")
+    else:
+        require(reference_input == source_identity["locator"].split("|ref:", 1)[1],
+                "Reference input differs from the original canonical segment")
+        if backend == "sefaria":
+            require(normalized == source_identity, "Original resolver disagrees with the source")
+        else:
+            # The original embedded normalizer only trims. Its actual source
+            # work/segment above, not this unqualified normalization, owns identity.
+            require(normalized["locator"].split("|ref:", 1)[1] == reference_input.strip(),
+                    "Original embedded normalizer changed its reference bytes")
+
+    require(related.get("limit") == 3 and isinstance(related.get("entries"), list)
+            and 1 <= len(related["entries"]) <= 3
+            and related.get("sourceLocator") == source_identity["locator"]
+            and related.get("originalProviderInput") == raw.get("originalProviderInput")
+            == (normalized["locator"] if backend == "otzaria" else source_identity["locator"]),
+            "Related-source input lost the original provider identity")
+    links = raw.get("originalRelationships")
+    require(isinstance(links, list) and 1 <= len(links) <= 10_000 and all(isinstance(row, dict) for row in links),
+            "Missing bounded genuine original relationships")
+    require([scalar_identity(value) for value in related["entries"]]
+            == [original_identity(value.get("locator")) for value in links[:3]],
+            "Related expectations differ from original relationship records")
+
+    for name, journey in (("contents", contents), ("related", related)):
+        text = journey.get("read")
+        require(isinstance(text, dict) and text.get("locator") == journey["entries"][0]["locator"],
+                "Read action did not retain the actual preceding entity")
+        value = bounded_string(text.get("text"), 65_536, "selected source text")
+        require(hashlib.sha256(value.encode()).hexdigest() == text.get("sourceSHA256"),
+                "Read-action source text digest changed")
+        first = scalar_identity(journey["entries"][0])
+        resolved = scalar_identity({**first, "locator": text.get("resolvedLocator")})
+        is_root = first["locator"] == backend + "|" + first["workKey"] + (
+            "|line:0" if backend == "otzaria" else "|ref:" + first["workKey"])
+        require(is_root or resolved == first, "Read action changed a non-root source locator")
+        section = raw.get(name + "Section")
+        require(isinstance(section, dict) and isinstance(section.get("segments"), list)
+                and section["segments"], "Missing original section behind the read action")
+        section_identity = raw_identity(section.get("locator"))
+        require(section_identity["workKey"] == first["workKey"], "Read section belongs to another work")
+        segments = section["segments"]
+        require(all(isinstance(row, dict) and raw_identity(row.get("locator"))["workKey"] == first["workKey"]
+                    for row in segments), "Original section has foreign segments")
+        selected = segments[0] if section_identity == resolved else next(
+            (row for row in segments if raw_identity(row["locator"]) == resolved), None)
+        require(selected is not None and isinstance(selected.get("primaryText"), str)
+                and selected["primaryText"], "Read action has no actual original focused segment")
+    return actions
+
+
+def required_case_bindings(cases, expected):
+    """Require complete case identity coverage; native execution is checked separately."""
+    require(isinstance(cases, list) and len(cases) == len(expected["cases"])
+            and {c.get("id") for c in cases} == {c["id"] for c in expected["cases"]},
+            "An expected phase/backend/locale system case is absent or duplicated")
+    return {c["id"]: c for c in expected["cases"]}
+
 def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
     expected = plan(repo)
     if expected is None:
@@ -305,15 +509,14 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
         require(checked["status"] == hosted.get("status") == "HOSTED_XCTEST_EXECUTED_PASS"
                 and checked["executed_total"] == 1,
                 "Original input producer did not really execute")
+        validate_read_action_inputs(original)
         source_inputs[observation["backend"]] = original
     r6_rules, transport = None, None
     if expected["phase"] == "R6":
         r6_rules = runpy.run_path(str(Path(repo) / R6_RULES))
         transport = r6_rules["verify_transport"](root, repo, expected_sha, udid, result, read_record)
     cases = result.get("cases", [])
-    require(len(cases) == len(expected["cases"]) and {c.get("id") for c in cases} == {c["id"] for c in expected["cases"]},
-            "An expected phase/backend/locale system case is absent or duplicated")
-    by_id = {c["id"]: c for c in expected["cases"]}
+    by_id = required_case_bindings(cases, expected)
     for case in cases:
         required = by_id[case["id"]]
         require(case.get("status") == "EXECUTED_PASS" and case.get("xcodebuildExit") == 0,
@@ -322,6 +525,7 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
         require(incoming.get("sourceRevision") == expected_sha and incoming.get("simulatorUDID") == udid
                 and incoming.get("phase") == expected["phase"]
                 and incoming.get("source") == source_inputs[required["backend"]]["source"]
+                and incoming.get("readActions") == source_inputs[required["backend"]]["readActions"]
                 and incoming.get("language", {}).get("identifier") == "he", "Native case consumed a different original input")
         source = incoming["source"]
         require(hashlib.sha256(source["text"].encode()).hexdigest() == source["sourceSHA256"]

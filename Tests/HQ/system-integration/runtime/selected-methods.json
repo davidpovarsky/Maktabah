@@ -24,6 +24,26 @@
       ]
     },
     {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsResolveRelatedAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
       "phase": "R3",
       "selector": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp",
       "allowanceSeconds": 240,

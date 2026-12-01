@@ -23,7 +23,7 @@ import uuid
 from runtime_policy import (BACKENDS, BUNDLE, MANIFEST, NATIVE_CASE, OUTPUT, V40_SHA,
     HOSTED_INPUT_SECONDS, HOSTED_VERIFICATION_SECONDS, RUNTIME_SOURCES, digest,
     localized_value, orchestration_budget, plan, record, require, required_catalogs,
-    runtime_sources, source_bindings, verify_result)
+    runtime_sources, source_bindings, validate_read_action_inputs, verify_result)
 
 
 def write(path, value):
@@ -339,6 +339,7 @@ class Producer:
         require(source.get("status") == "ORIGINAL_OWNER_INPUT_EXPORTED" and source.get("backend") == backend
                 and source.get("sourceRevision") == self.revision and source.get("runID") == run_id,
                 "Original backend input is unavailable or belongs to another invocation")
+        validate_read_action_inputs(source)
         raw = {"summary": record(verification.with_name(verification.stem + ".summary.json"), self.build),
                "tests": record(verification.with_name(verification.stem + ".tests.json"), self.build),
                "log": record(self.output / (label + ".log"), self.build)}
@@ -353,7 +354,7 @@ class Producer:
         value = {"version": 2, "phase": self.phase["phase"], "sourceRevision": self.revision,
             "simulatorUDID": self.udid, "hostURL": self.host_receipt["hostURL"],
             "sharedUserDataRoot": str(root), "source": original["source"], "spotlight": original.get("spotlight"),
-            "language": self.language_value,
+            "readActions": original["readActions"], "language": self.language_value,
             "installationReport": {"path": str(self.installation), "sha256": digest(self.installation)},
             "provenance": {"path": str(original_path), "sha256": digest(original_path)}}
         if case["phase"] == "R6":

@@ -45,6 +45,64 @@ def raw_result(selector, hosted=False):
     return summary, tree, log
 
 
+def synthetic_read_action_witnesses(backend, source):
+    """Disposable adversarial gate inputs only; never original corpus/native proof."""
+    key, neighbor, related_key = source["workKey"], "policy-only/neighbor", "policy-only/related"
+    def raw(key, number):
+        position = ({"kind": "legacyLine", "integer": number} if backend == "otzaria"
+                    else {"kind": "canonicalRef", "string": key + " " + str(number)})
+        return {"backend": backend, "workKey": key, "position": position}
+    def identity(value):
+        position = value["position"]
+        suffix = ("line:" + str(position["integer"]) if position["kind"] == "legacyLine"
+                  else "ref:" + position["string"])
+        return {"backend": backend, "workKey": value["workKey"],
+                "locator": backend + "|" + value["workKey"] + "|" + suffix}
+    source_locator, contents_locator, target_locator = raw(key, 11), raw(key, 5), raw(related_key, 21)
+    root = {"backend": backend, "workKey": key, "position":
+            {"kind": "legacyLine", "integer": 0} if backend == "otzaria"
+            else {"kind": "canonicalRef", "string": key}}
+    source["locator"] = identity(source_locator)["locator"]
+    normalized, original_target = source_locator, target_locator
+    proofs = []
+    if backend == "otzaria":
+        source.update(bookID=1, lineIndex=11)
+        normalized, original_target = raw("book:1", 11), raw("book:2", 21)
+        for number, canonical in ((1, key), (2, related_key)):
+            proofs.append({"suppliedWorkKey": "book:" + str(number), "expectedBookIdArgument": 0,
+                "bookID": number, "canonicalWorkKey": canonical,
+                "canonicalRoot": "otzaria|" + canonical + "|line:0",
+                "roundTripBookID": number, "roundTripRoot": "otzaria|" + canonical + "|line:0"})
+    reference_input = "1|11" if backend == "otzaria" else source_locator["position"]["string"]
+    catalog = [{"locator": raw(neighbor, 0)}, {"locator": root}]
+    text = source["text"]
+    def section(locator):
+        return {"locator": locator, "segments": [{"locator": locator, "primaryText": text}]}
+    def read(locator):
+        return {"locator": identity(locator)["locator"], "resolvedLocator": identity(locator)["locator"],
+                "text": text, "sourceSHA256": hashlib.sha256(text.encode()).hexdigest()}
+    catalog_sha = hashlib.sha256(b"SYNTHETIC CATALOG; NOT PRODUCTION").hexdigest()
+    provider_input = identity(normalized)["locator"]
+    raw_witness = {"catalogSHA256": catalog_sha, "catalogWindow": catalog,
+        "originalTOC": [{"locator": contents_locator, "title": "POLICY FIXTURE", "children": []}],
+        "originalNormalizedLocator": normalized, "originalProviderInput": provider_input,
+        "originalRelationships": [{"locator": original_target, "title": "POLICY FIXTURE"}],
+        "identityProofs": proofs, "contentsSection": section(contents_locator),
+        "relatedSection": section(target_locator)}
+    encoded = json.dumps(raw_witness, ensure_ascii=False, sort_keys=True)
+    actions = {"version": 1,
+        "catalog": {"offset": 0, "limit": 2, "totalWorkCount": 3, "workKey": key,
+                    "entries": [identity(value["locator"]) for value in catalog]},
+        "contents": {"limit": 3, "entries": [identity(contents_locator)], "read": read(contents_locator)},
+        "reference": {"input": reference_input, "normalizedLocator": identity(normalized)["locator"],
+                      "expected": identity(source_locator)},
+        "related": {"limit": 3, "sourceLocator": source["locator"], "originalProviderInput": provider_input,
+                    "entries": [identity(target_locator)], "read": read(target_locator)},
+        "rawWitnessJSON": encoded, "rawWitnessSHA256": hashlib.sha256(encoded.encode()).hexdigest()}
+    return {"readActions": actions, "catalogSHA256": catalog_sha, "originalWork": {"locator": root},
+            "originalSegment": {"locator": source_locator, "primaryText": text}}
+
+
 class PhasePolicyControls(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="system-policy-control-")
@@ -57,7 +115,8 @@ class PhasePolicyControls(unittest.TestCase):
         legacy = None
         if manifest.get("releasePhase") == "R6":
             # Keep exercising the exact preceding contract after the product
-            # adds R6; none of the original assertions/29 cases is replaced.
+            # adds R6; the historical R5 manifest is unchanged. The selection
+            # retains all original cases and adds six required R2 journeys.
             raw = (Path(__file__).parent / "fixtures/r5-policy-source.json").read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),
                 "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d")
@@ -108,14 +167,16 @@ class PhasePolicyControls(unittest.TestCase):
             "admission": self.retain("admission.json", admission), "language": self.retain("language.json", language),
             "originalLanguagePreferencesRestored": True, "originalInputs": [], "cases": [],
             "fixtureScope": "Synthetic adversarial verifier input only; NEVER an execution receipt"}
-        sources = {}
+        sources, read_actions = {}, {}
         for backend in policy.BACKENDS:
             text = "שָׁלוֹם שָׁלוֹם — e\u0301"
-            sources[backend] = {"backend": backend, "text": text, "projectedText": text,
+            sources[backend] = {"backend": backend, "workKey": "policy-only/source", "text": text, "projectedText": text,
                 "sourceSHA256": hashlib.sha256(text.encode()).hexdigest(),
                 "projectedSHA256": hashlib.sha256(text.encode()).hexdigest()}
+            witnesses = synthetic_read_action_witnesses(backend, sources[backend])
+            read_actions[backend] = witnesses["readActions"]
             original = {"status": "ORIGINAL_OWNER_INPUT_EXPORTED", "sourceRevision": REVISION,
-                "backend": backend, "profile": "production", "preferredLanguages": ["he"], "source": sources[backend]}
+                "backend": backend, "profile": "production", "preferredLanguages": ["he"], "source": sources[backend], **witnesses}
             summary, tree, log = raw_result(policy.NATIVE_CASE, hosted=True)
             result["originalInputs"].append({"backend": backend,
                 "input": self.retain(backend + "/input.json", original),
@@ -127,7 +188,7 @@ class PhasePolicyControls(unittest.TestCase):
         for index, case in enumerate(selection["cases"]):
             summary, tree, log = raw_result(case["selector"])
             incoming = {"sourceRevision": REVISION, "simulatorUDID": DEVICE, "phase": selection["phase"],
-                "source": sources[case["backend"]], "language": {"identifier": "he"}}
+                "source": sources[case["backend"]], "readActions": read_actions[case["backend"]], "language": {"identifier": "he"}}
             process = {"version": 1, "actualApplicationPath": "/policy/CoreSimulator/Devices/" + DEVICE
                 + "/data/Containers/Bundle/Application/policy/Maktabah.app", "error": None,
                 "samples": [{"monotonicSeconds": 1, "processes": []}]}
@@ -146,7 +207,7 @@ class PhasePolicyControls(unittest.TestCase):
 
     def test_phase_selection_preserves_earlier_cases_and_all_engines(self):
         manifest = json.loads((self.repo / policy.MANIFEST).read_bytes())
-        for phase, count in [("R2", 6), ("R3", 9), ("R4", 15), ("R5", 29)]:
+        for phase, count in [("R2", 12), ("R3", 15), ("R4", 21), ("R5", 35)]:
             document = copy.deepcopy(manifest)
             document["targets"] = [r for r in document["targets"] if r["name"] in policy.PHASE_TARGETS[phase]]
             write(self.repo / policy.MANIFEST, document)
@@ -154,7 +215,7 @@ class PhasePolicyControls(unittest.TestCase):
             self.assertEqual((actual["phase"], len(actual["cases"])), (phase, count))
             self.assertTrue(all(int(r["phase"][1:]) <= int(phase[1:]) for r in actual["cases"]))
             budget = policy.orchestration_budget(self.repo)
-            expected = {"R2": 16_920, "R3": 20_880, "R4": 28_980, "R5": 47_640}
+            expected = {"R2": 24_840, "R3": 28_800, "R4": 36_900, "R5": 55_560}
             self.assertEqual(budget["additionalSeconds"], expected[phase])
             self.assertEqual(budget["caseCount"], count)
 
@@ -176,7 +237,89 @@ class PhasePolicyControls(unittest.TestCase):
         self.assertEqual(self.verify()["status"], "SYSTEM_SURFACES_EXECUTED_PASS")
 
     def test_complete_synthetic_contract_only_qualifies_policy(self):
-        self.assertEqual(self.verify()["additional_ui_executed"], 29)
+        self.assertEqual(self.verify()["additional_ui_executed"], 35)
+
+    def test_read_action_selection_requires_both_exact_three_engine_rows(self):
+        original = json.loads((self.repo / policy.SELECTION).read_bytes())
+        for selector in policy.READ_ACTION_SELECTORS:
+            index = next(i for i, row in enumerate(original["cases"]) if row["selector"] == selector)
+            for change in ("missing", "duplicate", "phase", "backend", "allowance"):
+                with self.subTest(selector=selector, change=change):
+                    value = copy.deepcopy(original)
+                    if change == "missing": value["cases"].pop(index)
+                    elif change == "duplicate": value["cases"].append(copy.deepcopy(value["cases"][index]))
+                    elif change == "phase": value["cases"][index]["phase"] = "R3"
+                    elif change == "backend": value["cases"][index]["backends"].pop()
+                    else: value["cases"][index]["allowanceSeconds"] = 239
+                    write(self.repo / policy.SELECTION, value)
+                    with self.assertRaises(ValueError): policy.plan(self.repo)
+
+    def test_each_new_read_action_execution_is_required(self):
+        original = copy.deepcopy(self.result)
+        new_ids = [case["id"] for case in original["plan"]["cases"]
+                   if case["selector"] in policy.READ_ACTION_SELECTORS]
+        self.assertEqual(len(new_ids), 6)
+        for identifier in new_ids:
+            with self.subTest(identifier=identifier):
+                self.result = copy.deepcopy(original)
+                self.result["cases"] = [case for case in self.result["cases"] if case["id"] != identifier]
+                with self.assertRaisesRegex(ValueError, "absent or duplicated"): self.verify()
+
+    def test_original_read_action_witnesses_are_mandatory_and_not_relabelled(self):
+        record = self.result["originalInputs"][0]["input"]
+        original = json.loads(policy.read_record(self.build, record))
+        changes = [
+            lambda v: v.pop("readActions"),
+            lambda v: v.update(readActions=None),
+            lambda v: v["readActions"].update(version=0),
+            lambda v: v["readActions"].update(rawWitnessSHA256="0" * 64),
+            lambda v: v["readActions"]["catalog"].update(entries=[]),
+            lambda v: v["readActions"]["catalog"].update(offset=-1),
+            lambda v: v["readActions"]["contents"].update(entries=[]),
+            lambda v: v["readActions"]["reference"]["expected"].update(workKey="relabeled"),
+            lambda v: v["readActions"]["related"].update(entries=[]),
+            lambda v: v["readActions"]["related"]["entries"][0].update(backend="sefaria"),
+            lambda v: v["readActions"]["related"]["read"].update(text="substituted"),
+            lambda v: v["readActions"]["contents"]["read"].update(locator="different"),
+        ]
+        for change in changes:
+            with self.subTest(change=change):
+                value = copy.deepcopy(original); change(value); self.replace_retained(record, value)
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted(self):
+        record = self.result["originalInputs"][0]["input"]
+        original = json.loads(policy.read_record(self.build, record))
+        changes = [
+            lambda v: v.update(catalogSHA256="0" * 64),
+            lambda v: v.update(catalogWindow=[]),
+            lambda v: v.update(originalTOC=[]),
+            lambda v: v.update(originalRelationships=[]),
+            lambda v: v.update(identityProofs=[]),
+            lambda v: v["identityProofs"][0].update(expectedBookIdArgument=1),
+            lambda v: v["identityProofs"][0].update(roundTripBookID=99),
+            lambda v: v["identityProofs"][0].update(roundTripRoot="otzaria|foreign|line:0"),
+            lambda v: v["identityProofs"][0].update(bookID=99, roundTripBookID=99),
+            lambda v: v["relatedSection"].update(segments=[]),
+        ]
+        for change in changes:
+            with self.subTest(change=change):
+                value = copy.deepcopy(original)
+                raw = json.loads(value["readActions"]["rawWitnessJSON"]); change(raw)
+                encoded = json.dumps(raw, ensure_ascii=False, sort_keys=True)
+                value["readActions"].update(rawWitnessJSON=encoded,
+                    rawWitnessSHA256=hashlib.sha256(encoded.encode()).hexdigest())
+                self.replace_retained(record, value)
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_runtime_input_must_carry_exact_original_read_action_witness(self):
+        record = self.result["cases"][0]["runtimeInput"]
+        original = json.loads(policy.read_record(self.build, record))
+        for change in (lambda v: v.pop("readActions"),
+                       lambda v: v["readActions"]["reference"].update(input="substitute"),
+                       lambda v: v["readActions"]["catalog"].update(offset=1)):
+            value = copy.deepcopy(original); change(value); self.replace_retained(record, value)
+            with self.assertRaisesRegex(ValueError, "different original input"): self.verify()
 
     def test_missing_duplicate_or_later_phase_case_is_rejected(self):
         original = copy.deepcopy(self.result)

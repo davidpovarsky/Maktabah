@@ -22,6 +22,42 @@ struct SystemIntegrationRuntimeInput: Decodable {
         let lineIndex: Int?
         let selectionPoint: Point?
     }
+    struct ReadActions: Decodable, Equatable {
+        struct Identity: Decodable, Equatable { let backend: String; let workKey: String; let locator: String }
+        struct Text: Decodable, Equatable {
+            let locator: String
+            let resolvedLocator: String
+            let text: String
+            let sourceSHA256: String
+        }
+        struct Catalog: Decodable, Equatable {
+            let offset: Int
+            let limit: Int
+            let totalWorkCount: Int
+            let workKey: String
+            let entries: [Identity]
+        }
+        struct Contents: Decodable, Equatable { let limit: Int; let entries: [Identity]; let read: Text }
+        struct Reference: Decodable, Equatable {
+            let input: String
+            let normalizedLocator: String
+            let expected: Identity
+        }
+        struct Related: Decodable, Equatable {
+            let limit: Int
+            let sourceLocator: String
+            let originalProviderInput: String
+            let entries: [Identity]
+            let read: Text
+        }
+        let version: Int
+        let catalog: Catalog
+        let contents: Contents
+        let reference: Reference
+        let related: Related
+        let rawWitnessJSON: String
+        let rawWitnessSHA256: String
+    }
     struct Point: Decodable { let x: Double; let y: Double }
     struct BoundFile: Decodable {
         let path: String
@@ -59,6 +95,7 @@ struct SystemIntegrationRuntimeInput: Decodable {
     let source: Source
     let spotlight: Spotlight?
     let hanlin: SystemIntegrationHanlinInput?
+    let readActions: ReadActions?
 
     static func load() throws -> Self {
         let environment = ProcessInfo.processInfo.environment
@@ -81,6 +118,29 @@ struct SystemIntegrationRuntimeInput: Decodable {
         for file in [input.installationReport, input.provenance] + input.language.compiledCatalogs {
             XCTAssertEqual(sha256(try Data(contentsOf: URL(fileURLWithPath: file.path))), file.sha256,
                 "An original installation/provenance input changed after preparation.")
+        }
+        if let actions = input.readActions {
+            XCTAssertEqual(actions.version, 1)
+            XCTAssertEqual(actions.catalog.limit, 2)
+            XCTAssertEqual(actions.catalog.entries.count, 2)
+            XCTAssertGreaterThanOrEqual(actions.catalog.offset, 0)
+            XCTAssertEqual(actions.catalog.workKey, input.source.workKey)
+            XCTAssertEqual(actions.reference.expected.locator, input.source.locator)
+            XCTAssertEqual(actions.related.sourceLocator, actions.reference.expected.locator)
+            XCTAssertFalse(actions.contents.entries.isEmpty)
+            XCTAssertFalse(actions.related.entries.isEmpty)
+            XCTAssertEqual(actions.contents.read.locator, actions.contents.entries.first?.locator)
+            XCTAssertEqual(actions.related.read.locator, actions.related.entries.first?.locator)
+            for text in [actions.contents.read, actions.related.read] {
+                XCTAssertFalse(text.text.isEmpty)
+                XCTAssertEqual(sha256(Data(text.text.utf8)), text.sourceSHA256)
+            }
+            XCTAssertEqual(sha256(Data(actions.rawWitnessJSON.utf8)), actions.rawWitnessSHA256)
+            struct Original: Decodable { let readActions: ReadActions? }
+            let original = try JSONDecoder().decode(Original.self,
+                from: Data(contentsOf: URL(fileURLWithPath: input.provenance.path)))
+            XCTAssertEqual(actions, original.readActions,
+                           "The runtime must consume the exact independent original read-action witnesses")
         }
         // Never read a user's unrelated store or infer a UUID from an old install.
         let root = URL(fileURLWithPath: input.sharedUserDataRoot).resolvingSymlinksInPath().path
