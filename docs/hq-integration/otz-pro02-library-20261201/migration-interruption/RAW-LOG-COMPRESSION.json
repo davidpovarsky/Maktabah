@@ -1,0 +1,33 @@
+{
+  "files": {
+    "evidence/baseline-27fae35b-delegate-complete/compile.stderr.log.gz": {
+      "uncompressed_bytes": 638,
+      "uncompressed_sha256": "d1752d0d24b12424350ebd96be842d385f62b26af54e635ca015277359de78e8"
+    },
+    "evidence/baseline-27fae35b-delegate-complete/prepare.stdout.log.gz": {
+      "uncompressed_bytes": 103,
+      "uncompressed_sha256": "f0252674d5d5a4339f8404f8f183149af89655ba008034f859a8ddbc20d1bff1"
+    },
+    "evidence/baseline-27fae35b-delegate-complete/publish.stderr.log.gz": {
+      "uncompressed_bytes": 3192,
+      "uncompressed_sha256": "5c0c2203fe43e85537ee2bc1b795a2db019d26fcf0879c9f552fff5db1231903"
+    },
+    "evidence/baseline-27fae35b-libc-checkpoint/compile.stderr.log.gz": {
+      "uncompressed_bytes": 636,
+      "uncompressed_sha256": "c620aa9a127000bf5b8a33b2f2b61b86839b6c1c9f69a3c6ae082e7bed814290"
+    },
+    "evidence/baseline-27fae35b-libc-checkpoint/prepare.stdout.log.gz": {
+      "uncompressed_bytes": 103,
+      "uncompressed_sha256": "f0252674d5d5a4339f8404f8f183149af89655ba008034f859a8ddbc20d1bff1"
+    },
+    "evidence/baseline-27fae35b-libc-checkpoint/recover.stdout.log.gz": {
+      "uncompressed_bytes": 798,
+      "uncompressed_sha256": "e748a0b18d062b0fadd6c838bcc9ef1dd316170b8f85fb34f164c3277496b7e3"
+    },
+    "evidence/baseline-27fae35b/compile.stderr.log.gz": {
+      "uncompressed_bytes": 11738,
+      "uncompressed_sha256": "3f4e4a55ecdcf18c70ca70177af8522b9bf4804e3defed993027353fccdfed3a"
+    }
+  },
+  "reason": "Preserve exact diagnostic whitespace in binary gzip; original raw logs remain in execution directories."
+}

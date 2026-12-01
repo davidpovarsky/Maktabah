@@ -1,0 +1,146 @@
+{
+  "binary": {
+    "bytes": 556456,
+    "sha256": "11509cde3703b1db890425d37d19de9ab6b8c07de659481bcd01243d874eca90"
+  },
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-I",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/sqlite-module",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/module-cache",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/migration-interruption-controls",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/inputs/Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationInterruptionControls.swift"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 15.007821766004781,
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "darwin_crossprocess_locking_executed": false,
+  "effective_uid": 1000,
+  "error": "AssertionError: Owned child exited before checkpoint",
+  "finished_at": "2026-12-01T21:43:52.982966+00:00",
+  "fixture_adapter": {
+    "action": "Remove only original @main annotation; no old scenarios invoked",
+    "adapted": {
+      "bytes": 14797,
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    "original": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    }
+  },
+  "fixture_witnesses": {
+    "incomingMetadata": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "incomingPayload": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "previousMetadata": {
+      "bytes": 27,
+      "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+    },
+    "previousPayload": {
+      "bytes": 16384,
+      "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+    },
+    "settings": {
+      "bytes": 63,
+      "sha256": "f29b7aa071a45cc9582c100950d59183394c6006fdec6876bfb540badc72b0f2"
+    }
+  },
+  "host": "development-server",
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 48076,
+      "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationInterruptionControls.swift": {
+      "bytes": 13194,
+      "sha256": "709b41fa4ff04f73278a1547c15d626b8de451b1b21ebfba4b68e4b14f0ee06e"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "interprocess_installer_race_executed": false,
+  "native_ui": false,
+  "owned_child_cleanup": [],
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "power_loss_executed": false,
+  "prepare_command": [
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/migration-interruption-controls",
+    "prepare",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/fixtures/metadata-published-before-payload"
+  ],
+  "prepare_exit": 0,
+  "prepare_rows": [
+    {
+      "database_bytes": 16384,
+      "effective_uid": 1000,
+      "status": "PASS_PREPARED_REAL_EQUAL_SIZE_DISTINCT_SQLITE"
+    }
+  ],
+  "prepare_seconds": 0.26853605000360403,
+  "previous_21_or_84_controls_executed": false,
+  "product_instrumentation": false,
+  "production_corpus": false,
+  "publisher": {
+    "command": [
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/migration-interruption-controls",
+      "publish",
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b-delegate-complete/fixtures/metadata-published-before-payload"
+    ],
+    "pid": 1341591
+  },
+  "runner": {
+    "bytes": 12120,
+    "sha256": "fc3768691b71a1e7a6378865a0a0de1fa2d88684688b8f6dae76190eaed91a14"
+  },
+  "schema": "otz-pro02.library-process-interruption/1",
+  "scope": "Complete production source; own child killed only after proven actual Foundation delegate boundary",
+  "sqlite_header": {
+    "bytes": 641556,
+    "sha256": "e4c7cbe26831b3d5f5d175a31efe50a919c2f38ce87ec85094d2ff1e729c29c8"
+  },
+  "sqlite_library": {
+    "bytes": 1468440,
+    "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+    "sha256": "cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
+  },
+  "started_at": "2026-12-01T21:43:36.620656+00:00",
+  "status": "NOT_ACCEPTED",
+  "user": "ubuntu"
+}

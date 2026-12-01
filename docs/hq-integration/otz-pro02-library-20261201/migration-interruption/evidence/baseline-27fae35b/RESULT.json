@@ -1,0 +1,98 @@
+{
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-I",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/sqlite-module",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/module-cache",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/migration-interruption-controls",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/baseline-27fae35b/inputs/Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationInterruptionControls.swift"
+  ],
+  "compile_exit": 1,
+  "compile_seconds": 8.054062270995928,
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "darwin_crossprocess_locking_executed": false,
+  "effective_uid": 1000,
+  "error": "AssertionError: Control/source compile failed; no product cases executed",
+  "finished_at": "2026-12-01T21:42:18.501976+00:00",
+  "fixture_adapter": {
+    "action": "Remove only original @main annotation; no old scenarios invoked",
+    "adapted": {
+      "bytes": 14797,
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    "original": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    }
+  },
+  "host": "development-server",
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 48076,
+      "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationInterruptionControls.swift": {
+      "bytes": 11110,
+      "sha256": "cfa5a64b86853c7477b32efcb07f6675f367abe65fb11dd51452f5e7e69267c8"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "interprocess_installer_race_executed": false,
+  "native_ui": false,
+  "owned_child_cleanup": [],
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "power_loss_executed": false,
+  "previous_21_or_84_controls_executed": false,
+  "product_instrumentation": false,
+  "production_corpus": false,
+  "runner": {
+    "bytes": 12120,
+    "sha256": "fc3768691b71a1e7a6378865a0a0de1fa2d88684688b8f6dae76190eaed91a14"
+  },
+  "schema": "otz-pro02.library-process-interruption/1",
+  "scope": "Complete production source; own child killed only after proven actual Foundation delegate boundary",
+  "sqlite_header": {
+    "bytes": 641556,
+    "sha256": "e4c7cbe26831b3d5f5d175a31efe50a919c2f38ce87ec85094d2ff1e729c29c8"
+  },
+  "sqlite_library": {
+    "bytes": 1468440,
+    "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+    "sha256": "cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
+  },
+  "started_at": "2026-12-01T21:42:09.791502+00:00",
+  "status": "NOT_ACCEPTED",
+  "user": "ubuntu"
+}
