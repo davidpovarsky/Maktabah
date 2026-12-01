@@ -1,0 +1,53 @@
+{
+  "gitlink": {
+    "kind": "commit",
+    "mode": "160000",
+    "object": "718d21f2127c0b2e561f807f2ffed81f202e3ca8",
+    "path": "Vendor/NotebookEditorSDK"
+  },
+  "gitmodules": {
+    "after": {
+      "bytes": 377,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "f47ccbf4e36bc8b8c20b4f5801539dd941a8ed48",
+      "sha256": "4c25e0b717e8499e9e41b8e43f6fe89b950e6718e32b56f356d9e04ec9ba9d65"
+    },
+    "before": {
+      "bytes": 245,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "dbefe3a99b1c267817d7e95a8979554b08d8f9a8",
+      "sha256": "59c874c50c37cc6630a473c26ab2662d5381a55b1154d3f2ac0e904f6821f860"
+    }
+  },
+  "native_qualified": false,
+  "original_sdk": {
+    "package_trees": {
+      "Packages/NotebookKit": "cf66446c3feb4737d4ccdbf3824003e7783386e9",
+      "Packages/NotesSyncKit": "a9ea1f7470b446d9daa61f6921dbb15584b2a290"
+    },
+    "repository": "https://github.com/davidpovarsky/notebook-hebrew.git",
+    "resource_script": {
+      "object": {
+        "bytes": 3566,
+        "kind": "blob",
+        "mode": "100755",
+        "object": "77da01acd4d37eb49bd0f7d1f0564127a38be10e",
+        "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
+      },
+      "path": "Config/notebookkit-resources.sh"
+    },
+    "revision": "718d21f2127c0b2e561f807f2ffed81f202e3ca8"
+  },
+  "previous_review": {
+    "manifest": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+    "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34",
+    "source": "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4",
+    "vendor_tree": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "reviewed_product_source": "6f7a7915a5795d15df4895913ea10af27a310cd3",
+  "schema": "otzaria.reviewed-original-notebook-editor-source/1",
+  "scope": "ADDITIVE_ORIGINAL_SDK_SOURCE_IDENTITY_ONLY",
+  "vendor_tree": "363c67e8ccbf79089c97581de9a605fe822ceafe"
+}
