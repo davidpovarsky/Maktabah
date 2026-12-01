@@ -574,23 +574,29 @@ class Consumer:
             self.report["original_matrix_sha256"] = digest(ROOT / "build/artifacts/faithful-ipad-matrix.json")
             if contract["required_original_oracle_cases"]:
                 require(handoff.inventory(ROOT, [prototype]) == self.report["prototype_before"], "Original prototype changed during UI")
-        elif args.operation == "miniapps":
+        elif args.operation in {"miniapps", "miniapps-recovery"}:
+            recovery = args.operation == "miniapps-recovery"
             committed_json(ROOT, args.miniapps_inputs)
             with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": args.debug_admission,
                               "OTZARIA_MINIAPPS_PRODUCER_INPUTS": args.miniapps_inputs}):
                 driver = module(ROOT, "otzaria-miniapps-native.py")
                 require(not driver["OUT"].exists(), "Retain the original MiniApps attempt")
-                require_fresh_matrix(ROOT, driver["GROUPS"])
+                selectors, groups = driver["native_scope"](recovery)
+                require_fresh_matrix(ROOT, groups)
                 original = module(ROOT, "run-current-miniapps-native.py")
-                original["require_existing_build"](ROOT, driver["source_context"]())
+                source = driver["source_context"]()
                 original["preserve_original_build_audits"](ROOT, self.output)
-                code, result = original["run_original_functions"](driver)
+                code, result = original["run_original_functions"](driver, current_source=source, recovery=recovery)
                 self.report["original_miniapps"] = result
-                outcome = read(driver["OUT"] / "result.json")
-                require(code == 0 and outcome.get("status") == "ACTUAL_TWO_APP_CONSUMER_UI_EXECUTED_PASS",
-                        "Original MiniApps producer/wire/image-origin/three-case acceptance failed")
-                self.report["native_cases_executed"] = len(driver["SELECTORS"])
-                self.report["original_miniapps_result_sha256"] = digest(driver["OUT"] / "result.json")
+                outcome_path = driver["OUT"] / ("recovery-result.json" if recovery else "result.json")
+                outcome = read(outcome_path)
+                expected = "ACTUAL_MINIAPPS_WRONG_LIBRARY_RECOVERY_UI_PASS" if recovery else "ACTUAL_TWO_APP_CONSUMER_UI_EXECUTED_PASS"
+                require(code == 0 and outcome.get("status") == expected,
+                        "Original MiniApps selected producer/wire/SQLite/image-origin acceptance failed")
+                self.report["native_cases_executed"] = len(selectors)
+                self.report["original_miniapps_result_sha256"] = digest(outcome_path)
+                self.report["original_miniapps_three_case_acceptance"] = not recovery
+                self.report["miniapps_recovery_acceptance"] = recovery
         self.report["products_after"] = product_fingerprint(ROOT)
         if args.operation == "hosted":
             self.report["hosted_immutable_after"] = hosted_product_fingerprint(ROOT)
@@ -608,7 +614,7 @@ class Consumer:
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument("operation", choices=["build", "hosted", "matrix", "miniapps"])
+    parser.add_argument("operation", choices=["build", "hosted", "matrix", "miniapps", "miniapps-recovery"])
     parser.add_argument("--debug-admission", required=True)
     parser.add_argument("--selection")
     parser.add_argument("--miniapps-inputs")
@@ -617,7 +623,8 @@ def arguments(argv=None):
     parser.add_argument("--compiler-capacity-plans")
     args = parser.parse_args(argv)
     require(bool(args.selection) == (args.operation == "matrix"), "Only matrix requires an exact committed selection")
-    require(bool(args.miniapps_inputs) == (args.operation == "miniapps"), "Only MiniApps requires its original committed producer inputs")
+    require(bool(args.miniapps_inputs) == (args.operation in {"miniapps", "miniapps-recovery"}),
+            "Only MiniApps requires its original committed producer inputs")
     require(bool(args.prepared_inputs_manifest) == bool(args.prepared_inputs_sha256), "Prepared reuse needs its exact capture and digest")
     require(args.operation == "build" or not (args.prepared_inputs_manifest or args.compiler_capacity_plans),
             "Build preparation inputs cannot change native consumer selection")

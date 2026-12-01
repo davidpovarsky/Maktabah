@@ -32,6 +32,8 @@ SELECTORS = IPAD_SELECTORS + [PICKER_SELECTOR]
 FILE_WORKSHOP = "org.itorah.miniapps.fileworkshop"
 GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_ids": IPAD_SELECTORS},
           {"label": "phone", "size": "phone", "hid_comparison": False, "case_ids": [PICKER_SELECTOR]}]
+RECOVERY_SELECTOR = "MiniAppsAnnotationAcceptanceTests/testPendingTextStudioResultResumesAfterOriginalAnnotationFolderReturns"
+RECOVERY_GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_ids": [RECOVERY_SELECTOR]}]
 BUNDLE = "com.davidpovarsky.chavrusatext"
 PRODUCER = "com.itorah.hanlinminiapps"
 GROUP = "group.com.itorah.shared"
@@ -191,7 +193,13 @@ def source_context():
             "execution_inputs": original["exact_working_inputs"](["Scripts/CI", ".github/workflows", "Maktabah-iOSUITests", "tools", "MiniApps/FileWorkshop"])}
 
 
-def prepare():
+def native_scope(recovery=False):
+    require(type(recovery) is bool, "Recovery must be an explicit fixed native scope")
+    return ([RECOVERY_SELECTOR], RECOVERY_GROUPS) if recovery else (SELECTORS, GROUPS)
+
+
+def prepare(*, recovery=False):
+    selectors, groups = native_scope(recovery)
     require(not (OUT / "source-before.json").exists(), "Existing native evidence must not be overwritten")
     context = source_context()
     contract = json.loads((ROOT / "docs/hq-integration/runtime27/R27_CASES.json").read_text())
@@ -199,8 +207,10 @@ def prepare():
         SELECTOR: "Original reader selection and note toolbar; actual TextStudio warm/cold callbacks; five durable SQLite result receipts, separately validated native apply and SQLite commit, native rich archive and newer-block preservation, cold native remount, duplicate callback, linked-note anchors and unchanged corpus",
         FILE_SELECTOR: "Actual UI import and execution of committed NativeScript File Workshop; original native file upload, cold native archive reopen and byte export, real readAttachment/writeAttachment/complete, UTF-8 edits, same-name distinct blocks, cold return, cancellation and replay with original SQLite receipts and unchanged corpus"}
     oracles[PICKER_SELECTOR] = "Actual original iPhone Hebrew/RTL chooser and native More/Edit: favorites, drag order, visibility, Done, window preference and persistence; actual screenshots and accessibility hierarchy; no request enqueued by settings edits"
+    if recovery:
+        oracles[RECOVERY_SELECTOR] = "Actual original TextStudio result remains unacknowledged and cannot alter the migrated note in folder B; original Settings/Files returns the same database to A, the same living consumer applies and acknowledges exactly once, repeated foreground preserves one durable SQLite receipt; exact wire, selected-case attachments, native process/image origins and unchanged corpus required"
     catalog = contract["cases"] + contract.setdefault("supplemental_cases", [])
-    for selector in SELECTORS:
+    for selector in selectors:
         matches = [row for row in catalog if row["case_id"] == selector]
         require(len(matches) <= 1, "Duplicate original native acceptance selector")
         if not matches:
@@ -214,13 +224,16 @@ def prepare():
     contract.update(source_test_commit=context["application_source_sha"],
                     app_source=context["application_source_sha"],
                     application_source_sha=context["application_source_sha"],
-                    execution_case_ids=SELECTORS, execution_groups=GROUPS, required_nonzero_cases=len(SELECTORS),
-                    native_cases_executed=0, expected_per_device={"ipad11": len(IPAD_SELECTORS), "ipad13": 0, "iphone": 1},
+                    execution_case_ids=selectors, execution_groups=groups, required_nonzero_cases=len(selectors),
+                    native_cases_executed=0, expected_per_device={"ipad11": 1 if recovery else len(IPAD_SELECTORS), "ipad13": 0, "iphone": 0 if recovery else 1},
                     diagnostic_only=True, hid_comparison=False,
                     scope="Actual two-app MiniApps consumer acceptance only; previously accepted unrelated suites are not replayed")
+    if recovery:
+        contract.update(scope="SEPARATE_ACTUAL_MINIAPPS_WRONG_LIBRARY_RECOVERY_ONLY", recovery_only=True,
+                        original_miniapps_three_case_acceptance=False, full_release_acceptance=False)
     runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))["execution_groups"](contract)
     declarations = runpy.run_path(str(ROOT / "Scripts/CI/verify-faithful-xctest.py"))["validate_selections"](
-        SELECTORS, ROOT / "Maktabah-iOSUITests")
+        selectors, ROOT / "Maktabah-iOSUITests")
     require(declarations["status"] == "DECLARATIONS_MATCH", "The selected original XCTest is absent")
     write(OUT / "declarations.json", declarations)
     write(MANIFEST, contract)
@@ -287,6 +300,26 @@ def binaries():
         for path in [bundle / "Info.plist", bundle / info["CFBundleExecutable"], *sorted(bundle.glob("*.dylib"))]:
             result[str(path.relative_to(ROOT))] = digest(path)
     return result
+
+
+def product_entries(products, roots):
+    """Original complete product inventory, shared by export and read-only intake."""
+    entries = {}
+    for top in roots:
+        for path in [top, *sorted(top.rglob("*"))] if top.is_dir() and not top.is_symlink() else [top]:
+            relative = path.relative_to(products).as_posix()
+            if path.is_symlink():
+                require(path.resolve(strict=True).is_relative_to(products.resolve()),
+                        "Native product symlink leaves the exported product root")
+                entries[relative] = {"kind": "symlink", "target": os.readlink(path)}
+            elif path.is_file():
+                entries[relative] = {"kind": "file", "bytes": path.stat().st_size,
+                                     "mode": path.stat().st_mode & 0o777, "sha256": digest(path)}
+            elif path.is_dir():
+                entries[relative] = {"kind": "directory", "mode": path.stat().st_mode & 0o777}
+            else:
+                raise RuntimeError("Unexpected native product file type")
+    return entries
 
 
 def export_built_products():
@@ -383,21 +416,7 @@ def export_built_products():
                             "Native product has a nonportable absolute symlink")
                     include_product(path.parent / os.readlink(path))
     roots.sort()
-    entries = {}
-    for top in roots:
-        for path in [top, *sorted(top.rglob("*"))] if top.is_dir() and not top.is_symlink() else [top]:
-            relative = path.relative_to(products).as_posix()
-            if path.is_symlink():
-                require(path.resolve(strict=True).is_relative_to(products.resolve()),
-                        "Native product symlink leaves the exported product root")
-                entries[relative] = {"kind": "symlink", "target": os.readlink(path)}
-            elif path.is_file():
-                entries[relative] = {"kind": "file", "bytes": path.stat().st_size,
-                                     "mode": path.stat().st_mode & 0o777, "sha256": digest(path)}
-            elif path.is_dir():
-                entries[relative] = {"kind": "directory", "mode": path.stat().st_mode & 0o777}
-            else:
-                raise RuntimeError("Unexpected native product file type")
+    entries = product_entries(products, roots)
     archive = OUT / "Maktabah-MiniApps-native-products.tar.gz"
     require(not archive.exists(), "An earlier authentic product archive must not be overwritten")
     with tarfile.open(archive, "w:gz", compresslevel=1) as output:
@@ -807,7 +826,10 @@ def verify_plain_file_return(records, group, udid):
 
 
 class ActualMiniAppsProducer:
-    def __init__(self):
+    def __init__(self, *, recovery=False):
+        native_scope(recovery)
+        self.recovery = recovery
+        self.recovery_stage = None
         self.udid = None
         self.label = None
         self.completed_labels = set()
@@ -822,10 +844,10 @@ class ActualMiniAppsProducer:
         self.state = {"status": "NOT_REACHED", "fixture_producer": False, "synthetic_results_written": False}
 
     def validate_selection(self, baseline, release_manifest, selection):
-        require(not baseline and release_manifest is None and selection == SELECTORS, "Wrong native case selection")
+        require(not baseline and release_manifest is None and selection == native_scope(self.recovery)[0], "Wrong native case selection")
 
     def stage(self, udid, container, label, selection):
-        scopes = {group["label"]: group["case_ids"] for group in GROUPS}
+        scopes = {group["label"]: group["case_ids"] for group in native_scope(self.recovery)[1]}
         require(self.udid is None and label not in self.completed_labels and label in scopes
                 and selection == scopes[label], "Wrong owned simulator scope")
         self.udid = udid
@@ -867,12 +889,17 @@ class ActualMiniAppsProducer:
                 "The two installed original apps do not resolve the same App Group")
         self.group = Path(consumer_group).resolve()
         self.corpus_group = resolve_native_container(udid, BUNDLE, "group.com.davidpovarsky.itorah").resolve()
-        workshop = stage_file_workshop(udid) if label == "11-reader" else None
+        workshop = stage_file_workshop(udid) if label == "11-reader" and not self.recovery else None
         self.before_request_ids = {path.name for path in (self.group / "MiniAppsBridge/v1/requests").glob("*.json")}
         corpus_profile = json.loads((ROOT / "Source/Otzaria/DataProfiles/miniTest10.profile.json").read_text())
         self.state.update(status="ACTUAL_PRODUCER_INSTALLED", udid=udid, group=str(self.group),
                           consumer_bundle=BUNDLE, producer_bundle=PRODUCER, shared_group_identifier=GROUP,
                           original_corpus_group=str(self.corpus_group))
+        if self.recovery:
+            helper = runpy.run_path(str(ROOT / "Scripts/CI/miniapps-recovery-evidence.py"))
+            self.recovery_stage = helper["observe_stage"](Path(container), self.group, self.corpus_group,
+                corpus_profile["sourceDatabase"]["databaseSHA256"], udid)
+            write(OUT / "recovery-stage.json", self.recovery_stage)
         write(OUT / ("actual-two-app-stage.json" if label == "11-reader" else "actual-two-app-stage-phone.json"), self.state)
         self.video_log = (OUT / ("native-video-" + label + ".log")).open("w")
         self.video = subprocess.Popen(["xcrun", "simctl", "io", udid, "recordVideo", str(OUT / ("actual-two-app-" + label + ".mp4"))],
@@ -884,8 +911,10 @@ class ActualMiniAppsProducer:
         if workshop is not None:
             environment.update(TEST_RUNNER_MINIAPPS_FILE_WORKSHOP_ARCHIVE=workshop["archive_path"],
                                TEST_RUNNER_MINIAPPS_FILE_WORKSHOP_SHA256=workshop["archive_sha256"])
-        else:
+        elif not self.recovery:
             environment["TEST_RUNNER_MINIAPPS_PICKER_EXPECTED_DEVICE"] = "iphone"
+        if self.recovery:
+            environment["TEST_RUNNER_MINIAPPS_RECOVERY_SOURCE_CONTAINER"] = self.recovery_stage["source_container"]
         return environment
 
     def redact_evidence(self, line):
@@ -918,8 +947,8 @@ class ActualMiniAppsProducer:
         return kept
 
     def finish_image_origins(self, label):
-        attachment = ROOT / ("build/artifacts/visual-miniapps-phone" if label == "phone"
-                             else "build/artifacts/visual-miniapps")
+        attachment = ROOT / ("build/artifacts/visual-miniapps-recovery" if self.recovery else
+            ("build/artifacts/visual-miniapps-phone" if label == "phone" else "build/artifacts/visual-miniapps"))
         reports = [audit.finish(
             log_paths=[ROOT / ("build/artifacts/test-simulator-" + label + ".log")],
             attachment_dirs=[attachment]) for audit in self.image_audits]
@@ -942,6 +971,14 @@ class ActualMiniAppsProducer:
                 self.video.kill()
                 self.video.wait(timeout=10)
             self.video_log.close()
+        if self.recovery:
+            try:
+                helper = runpy.run_path(str(ROOT / "Scripts/CI/miniapps-recovery-evidence.py"))
+                current_container = resolve_native_container(udid, BUNDLE, "data")
+                helper["capture"](ROOT, OUT, self.recovery_stage, self.before_request_ids, Path(current_container))
+            finally:
+                self.finish_image_origins(label)
+            return
         if label == "phone":
             self.capture_phone_picker(udid)
             self.finish_image_origins(label)
@@ -1126,7 +1163,8 @@ class ActualMiniAppsProducer:
                 self.udid = self.label = None
 
 
-def execute():
+def execute(*, recovery=False):
+    native_scope(recovery)
     require(source_context() == json.loads((OUT / "source-before.json").read_text()), "Source changed before native execution")
     build = json.loads((ROOT / "build/hq-stage2/result.json").read_text())
     require(build["status"] == "SIMULATOR_BUILD_FOR_REAL_UI_PASS", "Original app and UI runner did not build")
@@ -1134,26 +1172,31 @@ def execute():
     driver = runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))
     controller = driver["runtime27_interruption"].InterruptController().install()
     try:
-        return driver["run_logged"]([sys.executable, "Scripts/CI/otzaria-miniapps-native.py", "matrix"],
-                                    "miniapps-two-app-matrix.log", 7200, interrupt_controller=controller)
+        return driver["run_logged"]([sys.executable, "Scripts/CI/otzaria-miniapps-native.py", "recovery-matrix" if recovery else "matrix"],
+                                    "miniapps-recovery-matrix.log" if recovery else "miniapps-two-app-matrix.log", 7200, interrupt_controller=controller)
     finally:
         controller.restore()
 
 
-def matrix():
+def matrix(*, recovery=False):
+    native_scope(recovery)
     require(source_context() == json.loads((OUT / "source-before.json").read_text()), "Source changed before original matrix")
     require(not os.environ.get("FAITHFUL_RUNTIME27_RELEASE_MANIFEST") and not os.environ.get("FAITHFUL_DIAGNOSTIC_CASES"),
             "The MiniApps lane cannot combine unrelated native suites")
     os.environ["OTZARIA_MINIAPPS_NATIVE_CONTAINER_RECOVERY"] = "1"
     os.environ["VALIDATING_BASELINE"] = "false"
     os.environ["FAITHFUL_RUNTIME27_MANIFEST"] = str(MANIFEST)
-    return runpy.run_path(str(ROOT / "Scripts/CI/run-faithful-ipad-matrix.py"))["main"](live_provider=ActualMiniAppsProducer())
+    return runpy.run_path(str(ROOT / "Scripts/CI/run-faithful-ipad-matrix.py"))["main"](live_provider=ActualMiniAppsProducer(recovery=recovery))
 
 
-def collect():
+def collect(*, recovery=False):
+    selectors, groups = native_scope(recovery)
     report = {"status": "FAILED", "scope": "ACTUAL_TWO_APP_CONSUMER_NATIVE_ONLY",
-              "required_case_ids": SELECTORS, "full_native116_acceptance": False,
+              "required_case_ids": selectors, "full_native116_acceptance": False,
               "physical_signing_status": "NOT_TESTED_BY_SIMULATOR", "synthetic_results_written": False}
+    if recovery:
+        report.update(scope="SEPARATE_ACTUAL_MINIAPPS_WRONG_LIBRARY_RECOVERY_ONLY",
+                      original_miniapps_three_case_acceptance=False, full_release_acceptance=False)
     try:
         context = source_context()
         report.update(context)
@@ -1179,37 +1222,45 @@ def collect():
         runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))["collect_cases"](report, contract)
         result = json.loads((ROOT / "build/artifacts/faithful-ipad-matrix.json").read_text())
         devices = result.get("devices", [])
-        require(len(devices) == len(GROUPS)
-                and {device["label"] for device in devices} == {group["label"] for group in GROUPS}
+        require(len(devices) == len(groups)
+                and {device["label"] for device in devices} == {group["label"] for group in groups}
                 and all(device["status"] == "EXECUTED_PASS" and device.get("ownedSimulatorCleanup") == "PASS"
                         for device in devices)
-                and report.get("executed_ui_pass") == len(SELECTORS)
+                and report.get("executed_ui_pass") == len(selectors)
                 and not any(report.get(key, 0) for key in ["executed_ui_fail", "executed_ui_skip", "ui_not_run"]),
                 "The original two-app XCTest did not execute and pass")
-        wire = json.loads((OUT / "native-wire-evidence.json").read_text())
-        require(wire["status"] == "ACTUAL_SHARED_RECORD_AND_ORIGINAL_SQLITE_RECEIPT_PASS", "Original saved callback receipt is incomplete")
-        picker = json.loads((OUT / "phone-picker-state.json").read_text())
-        require(picker["status"] == "ACTUAL_PHONE_PICKER_STATE_RETAINED",
-                "Actual original iPhone picker evidence is incomplete")
-        report["iphone_hebrew_picker"] = picker
+        if recovery:
+            wire = json.loads((OUT / "recovery-wire-evidence.json").read_text())
+            require(wire["status"] == "ACTUAL_RECOVERY_WIRE_SQLITE_AND_CASE_ATTACHMENTS_PASS",
+                    "Original wrong-library recovery evidence is incomplete")
+        else:
+            wire = json.loads((OUT / "native-wire-evidence.json").read_text())
+            require(wire["status"] == "ACTUAL_SHARED_RECORD_AND_ORIGINAL_SQLITE_RECEIPT_PASS", "Original saved callback receipt is incomplete")
+            picker = json.loads((OUT / "phone-picker-state.json").read_text())
+            require(picker["status"] == "ACTUAL_PHONE_PICKER_STATE_RETAINED",
+                    "Actual original iPhone picker evidence is incomplete")
+            report["iphone_hebrew_picker"] = picker
         report["producer_admission"] = json.loads((OUT / "producer-admission.json").read_text())
         bridge_proof = verify_miniapps_source_ownership()
         require(bridge_proof == json.loads((OUT / "miniapps-bridge-source-proof.json").read_text()),
                 "Original shared MiniApps source changed during native acceptance")
         report["miniapps_bridge_source_ownership"] = bridge_proof
         origins = [json.loads((OUT / ("image-origin-" + group["label"] + ".json")).read_text())
-                   for group in GROUPS]
+                   for group in groups]
         require(all(row["status"] == "PASS" and len(row["reports"]) == 2
                     and {p["bundle_id"] for p in row["reports"]} == {BUNDLE, PRODUCER}
                     for row in origins), "Actual paired application image-origin coverage is incomplete")
         report["actual_loaded_image_origins"] = origins
-        report["status"] = "ACTUAL_TWO_APP_CONSUMER_UI_EXECUTED_PASS"
+        if recovery:
+            helper = runpy.run_path(str(ROOT / "Scripts/CI/miniapps-recovery-evidence.py"))
+            report["recovery"] = helper["validate_collection"](ROOT, OUT, wire, devices, origins, contract)
+        report["status"] = "ACTUAL_MINIAPPS_WRONG_LIBRARY_RECOVERY_UI_PASS" if recovery else "ACTUAL_TWO_APP_CONSUMER_UI_EXECUTED_PASS"
         return 0
     except Exception as error:
         report["error"] = type(error).__name__ + ": " + str(error)
         return 1
     finally:
-        write(OUT / "result.json", report)
+        write(OUT / ("recovery-result.json" if recovery else "result.json"), report)
 
 
 def reuse_ui_compile():
@@ -1276,6 +1327,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     (ROOT / "build/artifacts/runtime27").mkdir(parents=True, exist_ok=True)
     modes = {"prepare": prepare, "restore-producer": restore_producer, "run": execute, "matrix": matrix, "collect": collect}
+    modes.update({"recovery-prepare": lambda: prepare(recovery=True), "recovery-run": lambda: execute(recovery=True),
+                  "recovery-matrix": lambda: matrix(recovery=True), "recovery-collect": lambda: collect(recovery=True)})
     if len(sys.argv) != 2 or sys.argv[1] not in modes:
-        raise SystemExit("Expected prepare, restore-producer, run, matrix or collect")
+        raise SystemExit("Expected prepare, restore-producer, run, matrix, collect or an explicit recovery mode")
     raise SystemExit(modes[sys.argv[1]]() or 0)
