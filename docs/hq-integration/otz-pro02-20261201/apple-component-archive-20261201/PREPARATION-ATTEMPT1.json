@@ -1,0 +1,5 @@
+{
+  "status": "PACKAGING_PREPARATION_FAILED_BEFORE_OUTPUT_DIRECTORY",
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_455eb0d4d90541aea498f213d32720af/script.py\", line 23, in <module>\n    b=f.read_bytes();attrs=os.listxattr(f)\nAttributeError: module 'os' has no attribute 'listxattr'"
+}

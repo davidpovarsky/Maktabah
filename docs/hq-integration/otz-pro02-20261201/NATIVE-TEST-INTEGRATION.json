@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "at": "2026-12-01T20:52:56.866604+00:00",
+  "head": "2cfa8b29fc877c9880954f20efeda9db8afd5a41",
+  "previous": "7003e5838713540b8b98e27b998f597c4afaf63c",
+  "original_commits": [
+    "bad1f5250e9320c6c7d41d8c938def7331edbacd",
+    "db9e537207330541af068004dd706104071499c9"
+  ],
+  "ui_files": [
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "bytes": 222322,
+      "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922",
+      "owner_commit": "db9e537207330541af068004dd706104071499c9"
+    },
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "bytes": 67074,
+      "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b",
+      "owner_commit": "db9e537207330541af068004dd706104071499c9"
+    }
+  ],
+  "product_source_changed": false,
+  "sdk_typecheck": "NOT_RUN",
+  "native_ui": "NOT_RUN",
+  "target_viewport": "OPEN_NOT_PROVEN_BY_NEW_SELECTORS",
+  "root_review": "Full new test bodies and setup reviewed; original GlobalSearch prefix/default Inspector assertions/oracles retained; follow-up canonical IDs and original toolbar readiness checked.",
+  "status": ""
+}
