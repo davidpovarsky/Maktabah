@@ -1,0 +1,37 @@
+{
+  "sourceBase": "a82d5ca366bf7f1c2b52ce0aaa44561ce894f3a5",
+  "sourceFile": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+  "sourceSHA256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b",
+  "originalFileSHA256": "cb412ebbbfa34d57dd855bceb4798ece816c6b8725f4d0535a653882f22db3d0",
+  "originalExistingMethodSHA256": "e893580e9b9801bdca0a7dffbad0d9eb6b4714a55cc7d023edbcb4a1979795b2",
+  "existingMethodAndAllPriorHelpersByteIdentical": true,
+  "onlyAdditionalSelector": "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities",
+  "syntaxOnly": {
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-frontend",
+      "-parse",
+      "-target",
+      "arm64-apple-ios18.0-simulator",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.106,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "appleXCTestTypecheck": "NOT_RUN",
+  "nativeRuntime": "NOT_RUN",
+  "actualProvider": "NOT_RUN",
+  "fixedRunnerChanged": false,
+  "sourceProductTree": "df03759663f506a365a3ece3b1dda312e4be0fad",
+  "sourceReview": {
+    "onlyAdditionalMethod": true,
+    "oneInitialSendOneFollowUpTap": true,
+    "noNewSkip": true,
+    "priorFilePrefixUnchanged": true,
+    "sourceProductAndRunnerUnchanged": true,
+    "originalAPISourceProof": "original-api-source-proof.json",
+    "originalTestsRerun": false
+  }
+}

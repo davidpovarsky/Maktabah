@@ -866,4 +866,350 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         try JSONSerialization.data(withJSONObject: proof, options: [.sortedKeys]).write(to: file, options: .atomic)
         print("OTZARIA_HANLIN_LIVE_COMPLETED=" + nonce)
     }
+
+    /// Explicit, separately admitted live selector. The original private input
+    /// fills only the real connection form; both replies come from the provider.
+    @MainActor
+    func testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities() throws {
+        let environment = ProcessInfo.processInfo.environment
+        continueAfterFailure = false
+        executionTimeAllowance = 600
+        XCTAssertEqual(environment["OTZARIA_HANLIN_LIVE_PROVIDER_CASE"], "1",
+            "This selector requires the owned original private-input route")
+        XCTAssertEqual(environment["OTZARIA_HANLIN_LIVE_CONTINUATION_CASE"], "1",
+            "The release owner must explicitly admit this separate continuation selector")
+        XCTAssertNil(environment["HANLIN_COMPOSER_CAPABILITY_UI_FIXTURES"])
+        XCTAssertTrue(isPad, "This selector declares one original 11-inch iPad run")
+        let nonce = try XCTUnwrap(environment["OTZARIA_HANLIN_LIVE_NONCE"])
+        XCTAssertEqual(try XCTUnwrap(UUID(uuidString: nonce)).uuidString, nonce)
+        let workKey = try XCTUnwrap(environment["R27_EXPECTED_OTZARIA_WORK_KEY"])
+        let title = try XCTUnwrap(environment["R27_EXPECTED_OTZARIA_BOOK_TITLE"])
+        let section = try XCTUnwrap(environment["OTZARIA_HANLIN_LIVE_SECTION"])
+        XCTAssertNotNil(Int64(section), "The admitted runner derives this line from the original fixture database")
+        let model = try XCTUnwrap(environment["OTZARIA_HANLIN_LIVE_MODEL"])
+        XCTAssertLessThanOrEqual(model.utf8.count, 128)
+        XCTAssertNotNil(model.range(of: #"\Agemini-[a-z0-9][a-z0-9._-]*\z"#, options: .regularExpression))
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchWithTier(.realUI, scenario: "reader", backend: "otzaria", extraArgs: [
+            "-preferredBackend", "otzaria", "-smokeBackend", "otzaria",
+            "-ChavrusaTextFaithfulReaderUIEnabled", "YES", "-studyWorkspaceTestingNamespace", workspaceNamespace
+        ], language: "en", locale: "en_US", extraEnvironment: [
+            "OTZARIA_HANLIN_LIVE_PROVIDER_CASE": "1", "OTZARIA_HANLIN_LIVE_NONCE": nonce
+        ])
+        XCTAssertFalse(app.launchArguments.contains("-smokeBypassBootstrap"))
+        XCTAssertNil(app.launchEnvironment["HANLIN_COMPOSER_CAPABILITY_UI_FIXTURES"])
+        dismissAlertsIfNeeded()
+        let originalLocator = try assertTarget(backend: "otzaria")
+        XCTAssertEqual(originalLocator, "otzaria|" + workKey + "|line:" + section)
+        let originalOwner = try JSONDecoder().decode(Workspace.self,
+            from: Data(contentsOf: workspaceSidecarURL())).owner()
+        let container = try ownedContainer()
+        let readerLog = container.appendingPathComponent("Documents/OtzariaLogs/otzaria-reader.log")
+        let originalReaderReceipts = try Self.readerReceiptLines(readerLog)
+
+        func press(_ element: XCUIElement, timeout: TimeInterval = 30) {
+            XCTAssertTrue(element.waitForExistence(timeout: timeout))
+            XCTAssertTrue(element.isEnabled)
+            XCTAssertTrue(element.isHittable, "Only the actual original native control may perform this action")
+            element.tap()
+        }
+        func json(_ value: Any) throws -> String {
+            String(decoding: try JSONSerialization.data(withJSONObject: value,
+                options: [.sortedKeys, .fragmentsAllowed]), as: UTF8.self)
+        }
+        func readRecord(_ url: URL) throws -> [String: Any] {
+            let attributes = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+            XCTAssertEqual(attributes.isRegularFile, true)
+            XCTAssertLessThanOrEqual(try XCTUnwrap(attributes.fileSize), 8 * 1024 * 1024)
+            return try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        }
+        func snapshot(_ name: String) {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = name; attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+
+        press(app.buttons["otzaria-hanlin-reader-launch"])
+        let consent = app.switches["otzaria-hanlin-allow-current-book"]
+        XCTAssertTrue(consent.waitForExistence(timeout: 30))
+        XCTAssertEqual(consent.value as? String, "0")
+        XCTAssertEqual(app.staticTexts["otzaria-hanlin-consent-book-title"].label, title)
+        XCTAssertEqual(app.textFields["otzaria-hanlin-service-address"].value as? String,
+            "https://generativelanguage.googleapis.com/v1beta/openai/")
+        XCTAssertEqual(app.textFields["otzaria-hanlin-model"].value as? String, model)
+        // The credential is consumed by the original form. Never inspect the
+        // SecureField or read/type/export the private provider input here.
+        XCTAssertFalse(FileManager.default.fileExists(atPath: container
+            .appendingPathComponent("Library/Application Support/OtzariaHanlinLiveProviderAcceptance/provider.json").path))
+        press(app.buttons["otzaria-hanlin-connect"])
+        let editor = app.textViews["otzaria-hanlin-composer"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["otzaria-hanlin-end-book-access"].exists,
+            "This metadata-only conversation does not acquire current-book reading permission")
+        XCTAssertEqual(app.buttons.matching(identifier: "otzaria-hanlin-close").count, 1)
+
+        let work: [String: Any] = ["backend": "otzaria", "workKey": workKey]
+        let referenceArguments: [String: Any] = ["backend": "otzaria", "workRef": work, "section": section]
+        let argumentsJSON = try json(referenceArguments)
+        let readyMarker = "OTZARIA_CONTINUATION_READY_" + nonce
+        let completedMarker = "OTZARIA_CONTINUATION_DONE_" + nonce
+        let buttonLabel = "Continue " + nonce
+        let question = "For continuation challenge " + nonce
+            + ", resolve the current reference again: call otzaria_catalog_resolve_reference exactly once with "
+            + argumentsJSON + ". Use no other tools. After its actual successful result, reply with exactly "
+            + completedMarker + " as plain text and nothing else."
+        // This is the original documented positional OpenUI grammar and its
+        // original raw action branch, exactly as advertised by this host. The
+        // provider must return it; the test never injects a rendered response.
+        let program = try "root = Stack([TextContent(" + json(readyMarker) + "), TextContent(" + json(question)
+            + "), Button(" + json(buttonLabel) + ", {type: \"continue_conversation\", params: {message: "
+            + json(question) + "}})], \"column\")"
+        let expectedOpenUI = "```openui-lang renderTarget=swiftui\n" + program + "\n```"
+        let prompt = "Call otzaria_catalog_resolve_reference exactly once with " + argumentsJSON
+            + ". Use no other tools and never invent a tool result. After its actual successful result, return exactly "
+            + "the following complete OpenUI block, without a preamble or extra text. Its follow-up is only for a later "
+            + "user button activation; do not execute that follow-up now.\n" + expectedOpenUI
+        press(editor); editor.typeText(prompt)
+        let submittedPrompt = try XCTUnwrap(editor.value as? String)
+        XCTAssertEqual(submittedPrompt, prompt)
+        let send = app.buttons["otzaria-hanlin-send"]
+        press(send)
+        let blocks = app.descendants(matching: .any).matching(identifier: "hanlin-openui-swiftui-0")
+        let block = blocks.firstMatch
+        XCTAssertTrue(block.waitForExistence(timeout: 180),
+            "The actual provider must produce a completed original SwiftUI OpenUI block")
+        let followUp = block.buttons.matching(NSPredicate(format: "label == %@", buttonLabel)).firstMatch
+        XCTAssertTrue(followUp.waitForExistence(timeout: 30))
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"), object: app.buttons["otzaria-hanlin-stop"]
+        )], timeout: 90), .completed)
+        XCTAssertEqual(blocks.count, 1)
+        XCTAssertEqual(block.buttons.matching(NSPredicate(format: "label == %@", buttonLabel)).count, 1)
+        XCTAssertTrue(followUp.isEnabled)
+
+        let originalRecord = try savedConversation(prompt: submittedPrompt)
+        let conversationID = try XCTUnwrap(originalRecord.value["conversationID"] as? String)
+        XCTAssertNotNil(UUID(uuidString: conversationID))
+        let firstHistory = try XCTUnwrap(originalRecord.value["history"] as? [String: Any])
+        let firstMessages = try XCTUnwrap(firstHistory["messages"] as? [[String: Any]])
+        XCTAssertEqual(firstMessages.count, 2)
+        let firstAnswer = try XCTUnwrap(firstMessages.first { ($0["role"] as? String) == "assistant" })
+        let firstAnswerID = try XCTUnwrap(firstAnswer["id"] as? String)
+        XCTAssertEqual((firstAnswer["content"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), expectedOpenUI)
+        XCTAssertNil(firstHistory["messageCapabilities"])
+
+        // Read the ORIGINAL SDK metadata alongside the ORIGINAL app transcript.
+        // Each real catalog receipt supplies its actual session/context/run; no
+        // expected session ID or successful run is manufactured by this test.
+        func runEvidence(_ record: [String: Any], assistantIDs: [String]) throws
+            -> (session: [String: Any], runs: [String], entries: [[String: Any]], model: Any) {
+            XCTAssertEqual(record["conversationID"] as? String, conversationID)
+            let metadata = try XCTUnwrap(record["metadata"] as? [String: Any])
+            XCTAssertEqual(metadata["conversationID"] as? String, conversationID)
+            let entries = try XCTUnwrap(metadata["entries"] as? [[String: Any]])
+            let history = try XCTUnwrap(record["history"] as? [String: Any])
+            let activities = try XCTUnwrap(history["activities"] as? [[String: Any]])
+            let sources = try XCTUnwrap(history["sources"] as? [[String: Any]])
+            XCTAssertEqual(activities.count, assistantIDs.count)
+            XCTAssertEqual(sources.count, assistantIDs.count)
+            let identities = entries.filter {
+                (($0["payload"] as? [String: Any])?["hostResultIdentity"] as? [String: Any]) != nil
+            }
+            XCTAssertEqual(identities.count, assistantIDs.count)
+            var retainedSession: [String: Any]?
+            var runs: [String] = []
+            for (index, entry) in identities.enumerated() {
+                let assistantID = try XCTUnwrap(assistantIDs.indices.contains(index) ? assistantIDs[index] : nil)
+                let run = try XCTUnwrap(entry["runID"] as? String)
+                XCTAssertNotNil(UUID(uuidString: run)); runs.append(run)
+                let payload = try XCTUnwrap(entry["payload"] as? [String: Any])
+                let identity = try XCTUnwrap(payload["hostResultIdentity"] as? [String: Any])
+                let call = try XCTUnwrap(identity["call"] as? [String: Any])
+                let session = try XCTUnwrap(call["session"] as? [String: Any])
+                XCTAssertNotNil(UUID(uuidString: try XCTUnwrap(session["id"] as? String)))
+                XCTAssertEqual(session["conversationID"] as? String, conversationID)
+                XCTAssertEqual(call["runID"] as? String, run)
+                if let retainedSession { XCTAssertEqual(try json(session), try json(retainedSession)) }
+                else { retainedSession = session }
+                let providerID = try XCTUnwrap(call["providerCallID"] as? String)
+                let resultID = try XCTUnwrap(identity["resultID"] as? String)
+                XCTAssertNotNil(UUID(uuidString: resultID))
+                let rows = activities.filter {
+                    ($0["messageID"] as? String) == assistantID && ($0["id"] as? String) == providerID
+                }
+                XCTAssertEqual(rows.count, 1)
+                let activity = try XCTUnwrap(rows.first)
+                XCTAssertEqual(activity["name"] as? String, "otzaria_catalog_resolve_reference")
+                XCTAssertEqual(activity["status"] as? String, "Completed")
+                XCTAssertEqual(activity["isActive"] as? Bool, false)
+                let arguments = try XCTUnwrap(activity["arguments"] as? String)
+                XCTAssertEqual(try json(JSONSerialization.jsonObject(with: Data(arguments.utf8))), argumentsJSON)
+                let resultText = try XCTUnwrap(activity["result"] as? String)
+                let result = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(resultText.utf8)) as? [String: Any])
+                XCTAssertEqual(result["requestId"] as? String, resultID)
+                XCTAssertEqual(result["action"] as? String, "catalog.resolveReference")
+                XCTAssertEqual(result["status"] as? String, "completed")
+                XCTAssertEqual(result["backend"] as? String, "otzaria")
+                let sourceRows = sources.filter {
+                    ($0["id"] as? String) == resultID && ($0["messageID"] as? String) == assistantID
+                }
+                XCTAssertEqual(sourceRows.count, 1)
+                let sameRun = entries.filter { ($0["runID"] as? String) == run }
+                let payloads = try sameRun.map { try XCTUnwrap($0["payload"] as? [String: Any]) }
+                XCTAssertFalse(payloads.contains { $0["failed"] != nil || $0["cancelled"] != nil })
+                let finished = payloads.compactMap { $0["finished"] as? [String: Any] }
+                XCTAssertEqual(finished.count, 1)
+                XCTAssertEqual(try XCTUnwrap(finished.first)["reason"] as? String, "stop")
+                let calls = payloads.compactMap { $0["toolCall"] as? [String: Any] }
+                XCTAssertEqual(calls.count, 1)
+                XCTAssertEqual(try XCTUnwrap(calls.first)["alias"] as? String, "otzaria_catalog_resolve_reference")
+                XCTAssertEqual(try XCTUnwrap(calls.first)["providerCallID"] as? String, providerID)
+                XCTAssertEqual(payloads.filter { $0["toolResult"] != nil }.count, 1)
+            }
+            XCTAssertEqual(Set(runs).count, assistantIDs.count)
+            XCTAssertEqual(Set(entries.compactMap { $0["runID"] as? String }), Set(runs))
+            return (try XCTUnwrap(retainedSession), runs, entries, try XCTUnwrap(metadata["model"]))
+        }
+        let firstRun = try runEvidence(originalRecord.value, assistantIDs: [firstAnswerID])
+        snapshot("hanlin-live-continuation-original-completed-openui")
+
+        let unsentDraft = "UNSENT_CONTINUATION_DRAFT_" + nonce
+        press(editor); editor.typeText(unsentDraft)
+        XCTAssertEqual(editor.value as? String, unsentDraft)
+        press(app.buttons["otzaria-hanlin-capabilities-menu"])
+        press(app.buttons["otzaria-hanlin-choose-capabilities"])
+        let picker = app.descendants(matching: .any)["otzaria-hanlin-capability-selection"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 30))
+        let skillButtons = picker.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier CONTAINS %@",
+            "hanlin-capability-attach-", "hanlin.skills"))
+        XCTAssertTrue(skillButtons.firstMatch.waitForExistence(timeout: 15),
+            "An actual enabled original Skill must be available; absence is a failed prerequisite, never a fixture fallback")
+        let selectedSkill = skillButtons.firstMatch
+        for _ in 0..<4 where !selectedSkill.isHittable { picker.swipeUp() }
+        let selectedSkillIdentifier = selectedSkill.identifier
+        press(selectedSkill)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"), object: picker
+        )], timeout: 15), .completed)
+        let pending = try readRecord(originalRecord.url)
+        let pendingHistory = try XCTUnwrap(pending["history"] as? [String: Any])
+        XCTAssertEqual(pendingHistory["draft"] as? String, unsentDraft)
+        XCTAssertEqual(try json(try XCTUnwrap(pendingHistory["messages"])), try json(firstMessages))
+        XCTAssertNil(pendingHistory["messageCapabilities"])
+        let pendingCapabilities = try XCTUnwrap(pendingHistory["draftCapabilities"] as? [[String: Any]])
+        XCTAssertEqual(pendingCapabilities.count, 1)
+        let capability = try XCTUnwrap(pendingCapabilities.first)
+        let attachmentID = try XCTUnwrap(capability["id"] as? String)
+        XCTAssertNotNil(UUID(uuidString: attachmentID))
+        let reference = try XCTUnwrap(capability["reference"] as? [String: Any])
+        XCTAssertEqual(reference["kind"] as? String, "skill")
+        XCTAssertEqual(reference["sourceID"] as? String, "hanlin.skills")
+        let capabilityID = try XCTUnwrap(reference["capabilityID"] as? String)
+        XCTAssertFalse(capabilityID.isEmpty)
+        let referenceID = ["skill", "hanlin.skills", capabilityID].map { "\($0.utf8.count):\($0)" }.joined()
+        XCTAssertEqual(selectedSkillIdentifier, "hanlin-capability-attach-" + referenceID)
+        let revision = try XCTUnwrap(reference["revision"] as? String)
+        XCTAssertNotNil(revision.range(of: #"\A[a-f0-9]{64}\z"#, options: .regularExpression))
+        let removeChip = app.buttons["hanlin-capability-remove-" + attachmentID]
+        XCTAssertTrue(removeChip.waitForExistence(timeout: 15))
+        let editChipIdentifier = "hanlin-capability-edit-" + attachmentID + "-" + referenceID
+        XCTAssertTrue(app.buttons[editChipIdentifier].exists)
+
+        let transcript = app.scrollViews["otzaria-hanlin-transcript"]
+        XCTAssertTrue(transcript.waitForExistence(timeout: 15))
+        for _ in 0..<4 where !followUp.isHittable { transcript.swipeUp() }
+        XCTAssertEqual(editor.value as? String, unsentDraft)
+        snapshot("hanlin-live-continuation-unsent-draft-and-original-skill")
+        // Exactly one click, after the first producer and consumer completed.
+        // Do not press Send, retry the model, replace the response or re-open chat.
+        press(followUp)
+        let answer = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", completedMarker)).firstMatch
+        XCTAssertTrue(answer.waitForExistence(timeout: 180),
+            "The original OpenUI action must produce one real second provider turn")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"), object: app.buttons["otzaria-hanlin-stop"]
+        )], timeout: 90), .completed)
+        XCTAssertEqual(editor.value as? String, unsentDraft)
+        XCTAssertTrue(removeChip.exists)
+        XCTAssertEqual(app.buttons.matching(identifier: editChipIdentifier).count, 1)
+        XCTAssertFalse(app.buttons["otzaria-hanlin-reconnect"].exists)
+        XCTAssertEqual(app.buttons.matching(identifier: "otzaria-hanlin-close").count, 1)
+
+        let finalRecord = try savedConversation(prompt: submittedPrompt)
+        XCTAssertEqual(finalRecord.url, originalRecord.url)
+        let finalHistory = try XCTUnwrap(finalRecord.value["history"] as? [String: Any])
+        let finalMessages = try XCTUnwrap(finalHistory["messages"] as? [[String: Any]])
+        XCTAssertEqual(finalMessages.count, 4)
+        XCTAssertEqual(try json(Array(finalMessages.prefix(2))), try json(firstMessages))
+        let users = finalMessages.filter { ($0["role"] as? String) == "user" }
+        XCTAssertEqual(users.count, 2)
+        XCTAssertEqual(users.filter { ($0["content"] as? String) == submittedPrompt }.count, 1)
+        XCTAssertEqual(users.filter { ($0["content"] as? String) == question }.count, 1,
+            "The exact original action question/nonce must be appended once")
+        XCTAssertFalse(finalMessages.contains { ($0["content"] as? String)?.contains(unsentDraft) == true })
+        XCTAssertEqual(finalHistory["draft"] as? String, unsentDraft)
+        XCTAssertEqual(try json(try XCTUnwrap(finalHistory["draftCapabilities"])), try json(pendingCapabilities))
+        XCTAssertNil(finalHistory["messageCapabilities"],
+            "The original store must not attach the user's pending capability to either sent message")
+        let secondAnswer = try XCTUnwrap(finalMessages.last)
+        XCTAssertEqual(secondAnswer["role"] as? String, "assistant")
+        XCTAssertEqual((secondAnswer["content"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), completedMarker)
+        let secondAnswerID = try XCTUnwrap(secondAnswer["id"] as? String)
+        let finalRuns = try runEvidence(finalRecord.value, assistantIDs: [firstAnswerID, secondAnswerID])
+        XCTAssertEqual(try json(finalRuns.session), try json(firstRun.session),
+            "Both actual original host calls must retain the exact same SDK session and context")
+        XCTAssertEqual(finalRuns.runs.first, firstRun.runs.first)
+        XCTAssertEqual(try json(Array(finalRuns.entries.prefix(firstRun.entries.count))), try json(firstRun.entries))
+        XCTAssertEqual(try json(finalRuns.model), try json(firstRun.model))
+        XCTAssertFalse(try json(finalRuns.entries).contains(unsentDraft))
+        XCTAssertFalse(try json(finalRuns.entries).contains(attachmentID))
+        XCTAssertEqual(try Self.readerReceiptLines(readerLog), originalReaderReceipts,
+            "A conversational follow-up must not perform a hidden native source navigation")
+        XCTAssertEqual(try JSONDecoder().decode(Workspace.self,
+            from: Data(contentsOf: workspaceSidecarURL())).owner(), originalOwner)
+
+        let diagnosticURL = container.appendingPathComponent("Documents/otzaria-hanlin-connection-stages-" + nonce + ".json")
+        let diagnostic = try readRecord(diagnosticURL)
+        XCTAssertEqual(diagnostic["schemaVersion"] as? Int, 1)
+        XCTAssertEqual(diagnostic["overflow"] as? Bool, false)
+        let events = try XCTUnwrap(diagnostic["events"] as? [[String: Any]])
+        func stages(_ name: String) -> [[String: Any]] { events.filter { ($0["stage"] as? String) == name } }
+        XCTAssertEqual(stages("inputConsumed").count, 1)
+        XCTAssertEqual(stages("configureCompleted").count, 1)
+        XCTAssertEqual(stages("openIssued").count, 1)
+        XCTAssertEqual(stages("streamOpening").count, 2)
+        XCTAssertEqual(stages("streamFinished").count, 2)
+        XCTAssertEqual(stages("sendSettled").count, 2)
+        XCTAssertTrue(stages("streamFailed").isEmpty)
+        XCTAssertTrue(stages("sessionInvalidated").isEmpty)
+        let completions = stages("runCompletionObserved")
+        XCTAssertEqual(completions.count, 2)
+        for completion in completions {
+            let flags = try XCTUnwrap(completion["flags"] as? [String: Bool])
+            XCTAssertEqual(flags["matchingSession"], true)
+            XCTAssertEqual(flags["completionSucceeded"], true)
+            XCTAssertEqual(flags["completionCancelled"], false)
+            XCTAssertEqual(flags["completionFailed"], false)
+        }
+        snapshot("hanlin-live-continuation-second-turn-completed-draft-preserved")
+        let proof: [String: Any] = [
+            "status": "NATIVE_ASSERTIONS_COMPLETED", "selector": "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities",
+            "nonce": nonce, "model": model, "conversationID": conversationID,
+            "sessionID": try XCTUnwrap(finalRuns.session["id"]), "runIDs": finalRuns.runs,
+            "renderTarget": "swiftui", "openUIContainer": "hanlin-openui-swiftui-0",
+            "followUpButtonLabel": buttonLabel, "followUpQuestion": question,
+            "capabilityPickerIdentifier": selectedSkillIdentifier, "capabilityID": capabilityID,
+            "attachmentID": attachmentID, "capabilityRevision": revision,
+            "nativeFollowUpActivations": 1, "completedOriginalRuns": 2,
+            "unsentDraftPreserved": true, "unsentCapabilityPreserved": true,
+            "savedMessageCapabilityAttachmentsAbsent": true, "providerWireBodyInspected": false,
+            "credentialTypedOrExported": false, "workspacePreserved": true
+        ]
+        let proofURL = container.appendingPathComponent("Documents/otzaria-hanlin-live-continuation-" + nonce + ".json")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: proofURL.path), "Never replace a previous live witness")
+        try JSONSerialization.data(withJSONObject: proof, options: [.sortedKeys]).write(to: proofURL, options: .withoutOverwriting)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: proofURL.path)
+        print("OTZARIA_HANLIN_LIVE_CONTINUATION_COMPLETED=" + nonce)
+    }
 }
