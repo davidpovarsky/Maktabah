@@ -1,0 +1,9 @@
+# Exact ciphertext durability qualification custody
+
+The final reviewed module and original transport ran once against the existing 2,208-byte encrypted synthetic object. The exact original Mac rclone encoded and decoded its path, read every plaintext byte and verified SHA-256. The anchored remote helper rechecked the same ciphertext inode and directories, then fsynced the file and owned parent directories. Both remote helpers explicitly returned with their file descriptors closed. All five original Mac command groups and the Windows JobObject were observed settled.
+
+The stage and qualification receipts are exact copies, including the original nanosecond integers. No raw configuration, credentials, private diagnostic log, encrypted payload or project artifact is included. The original 4f8b transport module is unchanged; its previous actual readback proof is retained in the sibling native-gc-compatibility checkpoint.
+
+The final source fixes a concrete failure-lifetime gap: after any launched remote cipher operation, missing remote terminal closure remains unknown and prevents allocation handback, even when local SSH exits. The six focused receipt controls exercised that boundary; the eight earlier source-policy groups are retained under their original source identity and were not rerun or relabeled as native acceptance.
+
+The first metadata-only scope05 derivation was refused by the original 120-second maintenance-lock guard before creating a new plan. Its actual source and terminal failure are retained. No native Products upload, restore, source retirement, app/runtime test, model request, signing or release occurred in this checkpoint. A future real archive still requires the exact new derived plan, reviewed execution admission and complete original native metadata restore before any source retirement.

@@ -1,0 +1,50 @@
+{
+  "boundaries": [
+    "Exact new settlement function executes against small Windows receipt files.",
+    "The local-process-settled boolean is an explicit policy boundary, not a real SSH or Mac process.",
+    "No remote syscall, encryption, archive, native restore or source retirement executed."
+  ],
+  "caseCount": 6,
+  "cases": [
+    {
+      "handback": false,
+      "name": "local SSH settled with missing remote terminal remains unknown",
+      "status": "PASS"
+    },
+    {
+      "handback": false,
+      "name": "partial remote stdout remains unknown",
+      "status": "PASS"
+    },
+    {
+      "handback": false,
+      "name": "remote descriptors still open remains unknown",
+      "status": "PASS"
+    },
+    {
+      "handback": true,
+      "name": "complete remote return plus local settlement permits handback",
+      "status": "PASS"
+    },
+    {
+      "handback": false,
+      "name": "remote completion without local settlement refuses handback",
+      "status": "PASS"
+    },
+    {
+      "handback": true,
+      "name": "refusal before an owned SSH PID requires no invented remote process",
+      "status": "PASS"
+    }
+  ],
+  "controllerSHA256": "53a1188dd69d7f84bb5964fd1e555249d143953888af81e690efda0987122dea",
+  "moduleSHA256": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+  "oldEightPolicyGroupsRerun": false,
+  "oldPolicyReceipt": {
+    "bytes": 2651,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v1\\SOURCE_CONTROLS.json",
+    "sha256": "d20f31263325200d3418904d1fed0d7b4ec4127362061511dd2a1e330a8c0997"
+  },
+  "schema": "otzaria.cipher-execute-failure-lifetime-controls/1",
+  "status": "PASS"
+}

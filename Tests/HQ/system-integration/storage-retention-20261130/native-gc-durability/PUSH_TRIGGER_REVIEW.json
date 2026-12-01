@@ -1,0 +1,12 @@
+{
+  "branch": "codex/system-storage-custody-20261130",
+  "ownedDeltaRoot": "Tests/HQ/system-integration/storage-retention-20261130/native-gc-durability",
+  "previousActualReview": {
+    "path": "Tests/HQ/system-integration/storage-retention-20261130/native-gc-compatibility/PUSH_TRIGGER_REVIEW.json",
+    "sha256": "6edf37f0270f56fb23118c2315fcd4f2e3e3e15c8cfe8fb1393b3a50fe721e34"
+  },
+  "review": "The actual workflow tree equals the previously read dbbb880f tree. The branch and evidence-only path remain the reviewed non-triggering pair. No workflow, product, provider, build or runtime test source changes.",
+  "sourceHead": "5818af22b5eb1a68245cb9f7e4f7cb140bde3369",
+  "workflowEdits": 0,
+  "workflowTree": "60bfb14bb3d9db02558030703c221f25cd980ada"
+}

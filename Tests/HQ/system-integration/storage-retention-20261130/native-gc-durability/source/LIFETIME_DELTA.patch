@@ -1,0 +1,114 @@
+--- approved-v1/gc_cipher_durability.py
++++ v2-final/gc_cipher_durability.py
+@@ -181,6 +181,58 @@
+             "cipherIdentity":actual["snapshot"]["cipherIdentity"]}
+ 
+ 
++def settlement_observation(output, names):
++    output = pathlib.Path(output)
++    local = transport.group_settlement(output, names)
++    remote_closed = True
++    remote_commands = []
++    for name in ("CIPHER_OBSERVE", "CIPHER_FSYNC"):
++        command = output / (name + ".json")
++        if not command.exists():
++            continue
++        launched = read_record(command).get("pid") is not None
++        closed = not launched
++        observation = {"name":name, "launched":launched, "remoteWorkReturned":closed}
++        if launched:
++            try:
++                response = output / (name + ".stdout")
++                value = read_record(response) if response.exists() else {}
++                closed = (isinstance(value, dict)
++                          and value.get("schema") == "otzaria.exact-cipher-durability/1"
++                          and type(value.get("pid")) is int and value["pid"] > 1
++                          and value.get("operationReturned") is True
++                          and value.get("fileHandlesClosed") is True
++                          and value.get("childProcessesStarted") == 0)
++                observation.update(remoteWorkReturned=closed,
++                                   response=exact_ref(response) if response.exists() else None)
++            except (OSError, ValueError, RuntimeError) as error:
++                closed = False
++                observation.update(remoteWorkReturned=False, observationErrorType=type(error).__name__)
++        remote_closed = remote_closed and closed
++        remote_commands.append(observation)
++    return {**local, "remoteCommands":remote_commands,
++            "remoteDescriptorWorkReturned":remote_closed,
++            "allocationWindowHandbackAllowed":local["allocationWindowHandbackAllowed"] and remote_closed}
++
++
++def execution_settlement(attempt):
++    # A successful local SSH wait cannot establish completion of remote fsync.
++    # Any launched cipher helper without its exact terminal stdout remains unknown.
++    attempt = transport.physical(attempt)
++    names = ["transport-remote-identity", "UPLOAD", "READBACK", "RESTORE",
++             "CIPHER_MAP", "CIPHER_UNMAP", "CIPHER_OBSERVE", "CIPHER_FSYNC"]
++    names += ["absence-" + str(offset) for offset in range(7)]
++    objects = []
++    for name in ("directory-metadata", "products"):
++        output = attempt / name
++        if output.exists():
++            transport.physical(output)
++            objects.append({"name":name, **settlement_observation(output, names)})
++    return {"schema":"otzaria.native-archive-execution-settlement/1", "objects":objects,
++            "allocationWindowHandbackAllowed":all(item["allocationWindowHandbackAllowed"] for item in objects),
++            "localSSHExitAloneProvesRemoteCompletion":False}
++
++
+ def qualify(output):
+     output = pathlib.Path(output)
+     need(output.parent == PROOF_ROOT and output.name.startswith("durability-"),
+@@ -219,17 +271,10 @@
+                       error={"type":type(failure).__name__,"message":str(failure)})
+     finally:
+         try:
+-            settled = transport.group_settlement(output, QUALIFICATION_NAMES)
+-            remote_closed = True
+-            for name in ("CIPHER_OBSERVE","CIPHER_FSYNC"):
+-                command = output / (name + ".json")
+-                if command.exists() and read_record(command).get("pid") is not None:
+-                    response = output / (name + ".stdout")
+-                    value = read_record(response) if response.exists() else {}
+-                    remote_closed = remote_closed and value.get("operationReturned") is True and value.get("fileHandlesClosed") is True and value.get("childProcessesStarted") == 0
++            settled = settlement_observation(output, QUALIFICATION_NAMES)
+             result["settlement"] = settled
+-            result["remoteDescriptorWorkReturned"] = remote_closed
+-            result["allocationWindowHandbackAllowed"] = settled["allocationWindowHandbackAllowed"] and remote_closed
++            result["remoteDescriptorWorkReturned"] = settled["remoteDescriptorWorkReturned"]
++            result["allocationWindowHandbackAllowed"] = settled["allocationWindowHandbackAllowed"]
+             result["ownedEvidenceBytesBeforeFinalReceipt"] = transport.proof_bytes(output)
+             need(result["allocationWindowHandbackAllowed"], "Local or exact remote owned work lacks settled proof")
+             if error is None:
+--- approved-v1/controller.py
++++ v2-final/controller.py
+@@ -390,7 +390,8 @@
+     record = {'schemaVersion': 1, 'at': now(), 'plan': str(plan_path), 'planSHA256': expected_sha,
+         'state': 'RUNNING', 'originalDeletions': [], 'nativeOrSigningAcceptance': False,
+         'transport': transport.current_binding(),
+-        'ciphertextDurabilityPolicy': durability.current_binding()}
++        'ciphertextDurabilityPolicy': durability.current_binding(),
++        'allocationWindowHandbackAllowed': False}
+     save_json(attempt / 'RUNNING.json', record)
+     try:
+         current = index()
+@@ -474,11 +475,18 @@
+                 and not os.path.lexists(SOURCE / name)],
+             'expectedEntriesPresent': [name for name in expected if (name == value or name.startswith(value + '/'))
+                 and os.path.lexists(SOURCE / name)]} for value in plan['units']}
++        try:
++            record['executionSettlement'] = durability.execution_settlement(attempt)
++            record['allocationWindowHandbackAllowed'] = record['executionSettlement']['allocationWindowHandbackAllowed']
++        except BaseException as error:
++            record['allocationWindowHandbackAllowed'] = False
++            record['settlementObservationError'] = {'type': type(error).__name__, 'message': 'Exact local/remote settlement remains unqualified'}
+         record['finishedAt'] = now()
+         record['freeBytes'] = free_bytes()
+         sha = save_json(attempt / 'RESULT.json', record)
+         print(json.dumps({'result': str(attempt / 'RESULT.json'), 'sha256': sha, 'state': record['state'],
+-            'originalRemoved': len(record['originalDeletions']), 'freeBytes': record['freeBytes']}), flush=True)
++            'originalRemoved': len(record['originalDeletions']), 'freeBytes': record['freeBytes'],
++            'allocationWindowHandbackAllowed': record['allocationWindowHandbackAllowed']}), flush=True)
+ 
+ 
+ if __name__ == '__main__':

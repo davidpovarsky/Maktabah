@@ -1,0 +1,140 @@
+{
+  "allocationWindowHandbackAllowed": true,
+  "ciphertextDurability": {
+    "cipherIdentity": {
+      "st_ctime_ns": 1796080004876609025,
+      "st_dev": 2049,
+      "st_gid": 1003,
+      "st_ino": 4720262,
+      "st_mode": 33204,
+      "st_mtime_ns": 1796079993000000000,
+      "st_nlink": 1,
+      "st_size": 2256,
+      "st_uid": 1001
+    },
+    "cipherRelativePath": "euhi4jd9tna2cn610ro9tdp4hc/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/5oljlehbikg5jetpof5dk2vb7dfji8u0elo2g7g27bmuugb5pjssr20god3di9bjbueam7qco4pf6/mcmtg2hh2masj8oq9nk6bp2ckg",
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/CIPHER_DURABILITY.json",
+    "sha256": "16a95a0d6ff992665c84fa0bb28527402d6747ef91a5c0f2e3469bd0726f6634"
+  },
+  "elapsedSeconds": 17.238,
+  "finishedAt": "2026-12-01T00:27:48.322059+00:00",
+  "freeBytes": 27156930560,
+  "moduleSHA256": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+  "nativeOrSigningAcceptance": false,
+  "originalSyntheticReceiptSHA256": "609d8887c75a6ea2e28e907c470b008d45f3dd043dd7a81bf3e77aca60e3bca9",
+  "ownedEvidenceBytesBeforeFinalReceipt": 54977,
+  "readback": {
+    "bytes": 2208,
+    "sha256": "7b0305c05670dfe7c817c76364bb059b67c220dc0a80a3fbb2bc37f36317330f"
+  },
+  "remoteDescriptorWorkReturned": true,
+  "retiredSources": 0,
+  "schema": "otzaria.mac-original-cipher-durability-qualification/1",
+  "settlement": {
+    "allocationWindowHandbackAllowed": true,
+    "ownedGroups": [
+      49466,
+      49751,
+      50037,
+      50163,
+      50492
+    ],
+    "records": [
+      {
+        "name": "CIPHER_MAP",
+        "ownedGroups": [
+          49466
+        ],
+        "sha256": "64feff09a47a74307bfeaca98cd2d78fbeee0b5373188abb8e2bf0a9fb50082e",
+        "state": "PASS"
+      },
+      {
+        "name": "CIPHER_UNMAP",
+        "ownedGroups": [
+          49751
+        ],
+        "sha256": "997082a177478d65486356656f7eefb72df06509f2dc53d1abb6118d9ada44c2",
+        "state": "PASS"
+      },
+      {
+        "name": "CIPHER_OBSERVE",
+        "ownedGroups": [
+          50037
+        ],
+        "sha256": "01ed577fa9530821d3ee17482b9a50534cd1833df7f49d6c00641dccbf0fbba2",
+        "state": "PASS"
+      },
+      {
+        "name": "SYNTHETIC_DURABILITY_READBACK",
+        "ownedGroups": [
+          50163
+        ],
+        "sha256": "e88362e0ad383458847e02633f9232c96411c74c0e24f9683131f73c6c6aa5ea",
+        "state": "PASS"
+      },
+      {
+        "name": "CIPHER_FSYNC",
+        "ownedGroups": [
+          50492
+        ],
+        "sha256": "cd268b4c8ce7e509e70deb541317d4f85ab711f3551ad8e91e0d3386acd0fbd9",
+        "state": "PASS"
+      }
+    ],
+    "remainingGroups": [],
+    "remoteCommands": [
+      {
+        "launched": true,
+        "name": "CIPHER_OBSERVE",
+        "remoteWorkReturned": true,
+        "response": {
+          "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/CIPHER_OBSERVE.stdout",
+          "sha256": "9acdcdeb8a7942af867c7d6ce0cd405b5f03273ee486dd1a3ebc19502a70b368"
+        }
+      },
+      {
+        "launched": true,
+        "name": "CIPHER_FSYNC",
+        "remoteWorkReturned": true,
+        "response": {
+          "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/CIPHER_FSYNC.stdout",
+          "sha256": "6a2a1e21e95b7d015a1523e0f9d6236e2174c0a235600ee8087a6970229c5f32"
+        }
+      }
+    ],
+    "remoteDescriptorWorkReturned": true,
+    "signalsSentByTransport": 0
+  },
+  "startedAt": "2026-12-01T00:27:31.083684+00:00",
+  "status": "MAC_CIPHER_DURABILITY_SYNTHETIC_PASS",
+  "transport": {
+    "backend": "Original rclone crypt over existing Google Cloud SFTP",
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "nativeOrSigningAcceptance": false,
+    "nativeReadbackProof": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e/RESULT.json",
+      "sha256": "a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a"
+    },
+    "publicEnvironment": {
+      "RCLONE_CONFIG_DEV_ARCHIVE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_SFTP_DISABLE_HASHCHECK": "true",
+      "RCLONE_SFTP_HOST": "100.90.102.126",
+      "RCLONE_SFTP_SSH": "/usr/bin/ssh -T -o BatchMode=yes -o ConnectTimeout=12 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ControlMaster=no -o ControlPath=none development-server",
+      "RCLONE_SFTP_USER": "d_povarsky"
+    },
+    "qualifiedOwners": {
+      "configPath": "/Users/m1/.config/rclone/rclone.conf",
+      "cryptSectionOpaqueSHA256": "3bc79d29c26d851f0603be7f66ea9f459cc90408bebafed353d8ac3540335be0",
+      "fullConfigSHA256": "f7745eac27cb01c9e7d127c33e191ae157e184722cde46421a14f7e705594fc6",
+      "knownHostsSHA256": "2c3d42cdce9e97afa08480bc44aa167ec72aa038ff919db2f14af9a93d38ac50",
+      "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+      "sshConfigSHA256": "cedde70dea9c5c62551c8bace030a25f69dc882ba57437e66f9ccfe68690a9e0",
+      "streamOwnerSHA256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    "restoreInstruction": "Set this exact process environment before original rclone cat/get. The unchanged persistent dev_archive_crypt default is Drive, not this object store.",
+    "schema": "otzaria.original-products-explicit-transport/1",
+    "vault": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130"
+  },
+  "uploadedBytes": 0
+}

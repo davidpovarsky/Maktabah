@@ -1,0 +1,141 @@
+{
+  "files": [
+    {
+      "bytes": 30516,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\gc_cipher_durability.py",
+      "relativePath": "source/gc_cipher_durability.py",
+      "sha256": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b"
+    },
+    {
+      "bytes": 31301,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\controller.py",
+      "relativePath": "source/controller.py",
+      "sha256": "53a1188dd69d7f84bb5964fd1e555249d143953888af81e690efda0987122dea"
+    },
+    {
+      "bytes": 20600,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\gc_archive_transport.py",
+      "relativePath": "source/gc_archive_transport.py",
+      "sha256": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586"
+    },
+    {
+      "bytes": 12982,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\native_metadata.py",
+      "relativePath": "source/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\stream_control.py",
+      "relativePath": "source/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 6149,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\PLAN.json",
+      "relativePath": "source/PLAN.json",
+      "sha256": "02103f3fafd66d215eddb91cf0e07db92b8397170d4fc043f7557107dfe6a56c"
+    },
+    {
+      "bytes": 22999,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\durability_windows.py",
+      "relativePath": "source/durability_windows.py",
+      "sha256": "227e79bfaec96b193cb748bc5d04e559a7500d1d41e5da10da0fa817c96a6213"
+    },
+    {
+      "bytes": 2694,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LAUNCH_PLAN.json",
+      "relativePath": "source/LAUNCH_PLAN.json",
+      "sha256": "edd0c93049f5a34cb7989f52bacdcb78b22546c735c7ba4bf78cc9ed1744ccba"
+    },
+    {
+      "bytes": 16429,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LAUNCH_DELTA.patch",
+      "relativePath": "source/LAUNCH_DELTA.patch",
+      "sha256": "381db67651a0b15ae62754d99deeaa06ad2017b5f1fb2abf851a70a445a44935"
+    },
+    {
+      "bytes": 6559,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LIFETIME_DELTA.patch",
+      "relativePath": "source/LIFETIME_DELTA.patch",
+      "sha256": "2f50b51e8fc4cd5641532429a9d9d604e487cb87d45b4e0d6bbb60f2599d303c"
+    },
+    {
+      "bytes": 1694,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LIFETIME_CONTROLS.json",
+      "relativePath": "source/LIFETIME_CONTROLS.json",
+      "sha256": "20b54c57fca0b9f10eba2bc77f2ddacb7101286064cbea042e5727b275d6d4d5"
+    },
+    {
+      "bytes": 2651,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v1\\SOURCE_CONTROLS.json",
+      "relativePath": "source/RETAINED_V1_POLICY_CONTROLS.json",
+      "sha256": "d20f31263325200d3418904d1fed0d7b4ec4127362061511dd2a1e330a8c0997"
+    },
+    {
+      "bytes": 1973,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\closed-mac-proof\\DERIVATION_ATTEMPT1.py",
+      "relativePath": "source/DERIVATION_ATTEMPT1.py",
+      "sha256": "6815d5b2c8d6baf4280edb7310b09fb20b81e11e4a3b37fdfcb558e000c3e098"
+    },
+    {
+      "bytes": 3039,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-durability-source-stage1\\RESULT.json",
+      "relativePath": "receipts/WINDOWS_STAGE_RESULT.json",
+      "sha256": "bc6a0e787b9ba0001240bf5e015f26ef261822a91e3f7022207f874ceec77384"
+    },
+    {
+      "bytes": 1307,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-durability-qualification1\\RESULT.json",
+      "relativePath": "receipts/WINDOWS_QUALIFICATION_RESULT.json",
+      "sha256": "10f49505cd0e5e62badb004e93fb2b9d9aeaa2a11b2280b764fc57d403d2cca6"
+    },
+    {
+      "bytes": 5870,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-durability-qualification1\\MAC_RESULT.exact.json",
+      "relativePath": "receipts/MAC_RESULT.exact.json",
+      "sha256": "4a5e04abf948fc907527e3e1d7b70972db9ac1b42e25455e43779670f3de04ae"
+    },
+    {
+      "bytes": 672,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-durability-qualification1\\01-mac-qualification.TERMINAL.json",
+      "relativePath": "receipts/WINDOWS_QUALIFICATION_TERMINAL.json",
+      "sha256": "6dc82961b7518d83d917720bad7f8929f061ee37f8b7e50398fe901c6ceff883"
+    },
+    {
+      "bytes": 9045,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\closed-mac-proof\\CIPHER_DURABILITY.exact.json",
+      "relativePath": "receipts/CIPHER_DURABILITY.exact.json",
+      "sha256": "16a95a0d6ff992665c84fa0bb28527402d6747ef91a5c0f2e3469bd0726f6634"
+    },
+    {
+      "bytes": 4068,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\closed-mac-proof\\CIPHER_FSYNC.exact.json",
+      "relativePath": "receipts/CIPHER_FSYNC.exact.json",
+      "sha256": "6a2a1e21e95b7d015a1523e0f9d6236e2174c0a235600ee8087a6970229c5f32"
+    },
+    {
+      "bytes": 1715,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\closed-mac-proof\\DERIVATION_REFUSAL_TOOL.exact.json",
+      "relativePath": "receipts/DERIVATION_REFUSAL_TOOL.exact.json",
+      "sha256": "421ca6f8299f741740b09591d93e5d6ce77cd9b5366c8feb17c4786e2c6a8a52"
+    },
+    {
+      "bytes": 759,
+      "relativePath": "PUSH_TRIGGER_REVIEW.json",
+      "sha256": "02ddacd671e4fc8a69e9c89c761acd67c93092b2e0f3440e5b96606a9b16bc94"
+    },
+    {
+      "bytes": 1834,
+      "relativePath": "README.md",
+      "sha256": "1924208c2adc7d64ab954862549f96fd3c811fb00ddb7e5baa4ba8cc65e4a3dc"
+    }
+  ],
+  "metadataDerivationAttempt1": "REFUSED_EXISTING_MAINTENANCE_LOCKS",
+  "nativeAppAcceptance": false,
+  "originalSourcesRetired": 0,
+  "productsTransferred": 0,
+  "rawPrivateLogsCopied": false,
+  "schema": "otzaria.actual-native-cipher-durability-custody/1",
+  "sourceHeadBefore": "5818af22b5eb1a68245cb9f7e4f7cb140bde3369"
+}

@@ -1,0 +1,121 @@
+{
+  "controllerPatch": {
+    "bytes": 9286,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v1\\CONTROLLER.patch",
+    "sha256": "ca98cfca20a4215a37f041d70f10f96da8afadbdb85494853bb8f2c64678aa72"
+  },
+  "executionFailureContract": {
+    "executeFinallyPersistsActualSettlement": true,
+    "executeStdoutIncludesHandback": true,
+    "futureRealExecuteLauncherMustRequireExactRemoteResultHandback": true,
+    "localSSHExitDoesNotProveRemoteCompletion": true,
+    "missingOrMalformedLaunchedCipherTerminalMeansHandbackFalse": true
+  },
+  "lifetimeControls": {
+    "bytes": 1694,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LIFETIME_CONTROLS.json",
+    "sha256": "20b54c57fca0b9f10eba2bc77f2ddacb7101286064cbea042e5727b275d6d4d5"
+  },
+  "lifetimeDelta": {
+    "bytes": 6559,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LIFETIME_DELTA.patch",
+    "sha256": "2f50b51e8fc4cd5641532429a9d9d604e487cb87d45b4e0d6bbb60f2599d303c"
+  },
+  "nativeTransactionOrder": [
+    "Original authenticated absence and immutable unique upload",
+    "Original rclone exact cipher encode/decode plus anchored no-follow identity snapshot",
+    "Unchanged original full plaintext readback and full macOS native restore",
+    "Same ciphertext/parent identities; exact file and all owned parent directories fsync",
+    "All original/added command groups settled; durability bound in VERIFIED/index/source pointer",
+    "Unchanged original source/restore/owner/retention guards before exact unlink"
+  ],
+  "nextReviewedQualification": {
+    "bytes": 2208,
+    "cipherRelativePath": "euhi4jd9tna2cn610ro9tdp4hc/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/5oljlehbikg5jetpof5dk2vb7dfji8u0elo2g7g27bmuugb5pjssr20god3di9bjbueam7qco4pf6/mcmtg2hh2masj8oq9nk6bp2ckg",
+    "commands": "Original pinned Mac rclone backend encode/decode dev_archive_crypt: <exact-path> --json; exact anchored SSH metadata observation; existing full plaintext cat; exact file and parent fsync.",
+    "freshFreeAdmissionBytes": 2181038080,
+    "maximumEvidenceBytes": 33554432,
+    "object": "dev_archive_crypt:evidence/Maktabah-Otzaria/synthetic-fallback-roundtrip3-20261130/probe.bin",
+    "operationSeconds": 150,
+    "originalLockWaitSeconds": 120,
+    "outerSSHSeconds": 300,
+    "remoteFsyncAlarmSeconds": 20,
+    "requiresNewReviewedLauncher": true,
+    "sourceDeletions": 0,
+    "uploads": 0
+  },
+  "noRealProductsPUTOrDeletionAuthorized": true,
+  "officialAPI": [
+    "https://rclone.org/commands/rclone_backend/",
+    "https://rclone.org/crypt/#encode",
+    "https://github.com/rclone/rclone/blob/v1.76.0/backend/crypt/crypt.go",
+    "https://github.com/rclone/rclone/blob/v1.76.0/backend/crypt/cipher.go"
+  ],
+  "originalScope05Plan": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/plan-3435061bbffa440a8795d550e7e05233/PLAN.json",
+    "sha256": "688bdc53a4f0ed930ed0f6741d65c8b5a1ca38ad09855f03e2b77f6c623f8a13"
+  },
+  "originalTransportQualification": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e/RESULT.json",
+    "sha256": "a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a"
+  },
+  "predecessorPlan": {
+    "bytes": 4894,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v1\\PLAN.json",
+    "sha256": "ffb8f0d67aa2f6cd9594717719cf193edd4a87f7ca8c04bc025862c390a57459"
+  },
+  "preservedDerivedPlan": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/plan-gc-83fc562d35b3420bb5fe53433c923589/PLAN.json",
+    "sha256": "1643741b3a480b84e7fa13da34826b5a7e66e8c0af6aab74dd35579e59330c23"
+  },
+  "remoteBoundary": {
+    "cryptInode": 1643670,
+    "gid": 1003,
+    "host": "development-server",
+    "markerInode": 1643671,
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "reject": [
+      "path escape",
+      "symlink component",
+      "wrong owner",
+      "hard-linked cipher",
+      "replaced marker/root/file",
+      "changed identity across original readback/restore"
+    ],
+    "uid": 1001,
+    "vault": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130",
+    "volumeDevice": 2049
+  },
+  "remoteProgram": {
+    "bytes": 9216,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\REMOTE_PROGRAM.extracted.py",
+    "sha256": "dc8760f25139ec77c54147d4673d1fcc1413aa8e50e39c71df5772322e26b024"
+  },
+  "schema": "otzaria.native-cipher-durability-amendment/1",
+  "sourceControls": {
+    "bytes": 2651,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v1\\SOURCE_CONTROLS.json",
+    "sha256": "d20f31263325200d3418904d1fed0d7b4ec4127362061511dd2a1e330a8c0997"
+  },
+  "sourceControlsRetainedComponentBindings": {
+    "oldEightGroupsRerun": false,
+    "unchangedPurePolicyDefinitions": true,
+    "unchangedRemoteProgram": true
+  },
+  "sourceFiles": {
+    "controller.py": "53a1188dd69d7f84bb5964fd1e555249d143953888af81e690efda0987122dea",
+    "gc_archive_transport.py": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+    "gc_cipher_durability.py": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "status": "SOURCE_REVIEW_ONLY_NOT_EXECUTED",
+  "unchanged": [
+    "Original transport4f8b and actual compatibility receipt",
+    "Native metadata4560 and stream3b809 owners",
+    "900-second original archive stream limits",
+    "All original source/native manifests and retention/deletion predicates",
+    "Persistent crypt/config/credentials",
+    "Existing encrypted immutable objects"
+  ]
+}

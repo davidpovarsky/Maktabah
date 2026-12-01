@@ -1,0 +1,9 @@
+import hashlib,os,pathlib,subprocess,sys
+code=pathlib.Path("/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/code-gc-durable-cc07744d")
+pins={"controller.py":"53a1188dd69d7f84bb5964fd1e555249d143953888af81e690efda0987122dea","gc_archive_transport.py":"4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586","gc_cipher_durability.py":"cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b","native_metadata.py":"4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4","stream_control.py":"3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"}
+assert os.getuid()==501 and code.resolve(strict=True)==code and all(not p.is_symlink() for p in [code,*code.parents])
+for name,digest in pins.items():
+ p=code/name;assert not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==digest
+df=subprocess.run(["/bin/df","-k","/System/Volumes/Data"],capture_output=True,text=True,check=True,timeout=10)
+assert int(df.stdout.splitlines()[-1].split()[3])*1024>=2*1024**3+1024**2
+os.execv("/usr/bin/python3",["/usr/bin/python3","-B",str(code/"controller.py"),"derive-transport-plan","--source-plan","/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/plan-3435061bbffa440a8795d550e7e05233/PLAN.json","--source-plan-sha256","688bdc53a4f0ed930ed0f6741d65c8b5a1ca38ad09855f03e2b77f6c623f8a13","--proof","/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e/RESULT.json","--proof-sha256","a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a","--durability-proof","/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/RESULT.json","--durability-proof-sha256","4a5e04abf948fc907527e3e1d7b70972db9ac1b42e25455e43779670f3de04ae"])

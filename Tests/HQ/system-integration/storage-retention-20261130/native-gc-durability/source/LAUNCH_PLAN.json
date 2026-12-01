@@ -1,0 +1,74 @@
+{
+  "SSHOuterSeconds": 300,
+  "WindowsTotalSeconds": 330,
+  "actualStageWorkerRequestBytes": 44991,
+  "capsUnchanged": {
+    "packet": 32768,
+    "stagedSources": 131072,
+    "workerRequest": 65536
+  },
+  "compressedSourcePacketBytes": 30615,
+  "launchers": {
+    "qualify": {
+      "bytes": 570,
+      "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LAUNCH_QUALIFY.ps1",
+      "sha256": "65f20d965e538395fb5ed27c4262a56d898a26475fc333a96d4b90ff737206ae"
+    },
+    "stage": {
+      "bytes": 568,
+      "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\LAUNCH_STAGE.ps1",
+      "sha256": "cf9c976d5d4db9bc617db79466a38da8bd0b270eff3ed6d6a59011e459dc3152"
+    }
+  },
+  "mustPreserveOriginalCompatibilityAndDerivedPlan": true,
+  "nativePayloads": 0,
+  "operationSeconds": 150,
+  "originalBlockedWorkerASTIdentical": true,
+  "originalLockWaitSeconds": 120,
+  "originalWrapperSHA256": "a0ce5e326897f2831ab3b91659ab489de6625862ba555d2e9feea102e0378693",
+  "qualifier": {
+    "bytes": 2140,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\MAC_QUALIFIER.extracted.py",
+    "sha256": "03e43bc0e2da223a28495720e15f5d58d563f4be7ad699d9074bd84aac2eac98"
+  },
+  "realExecuteNotIncluded": true,
+  "schema": "otzaria.native-durability-source-and-qualification-launch/1",
+  "sequence": [
+    "ONE exact source stage",
+    "Only on actual settled stage PASS: ONE existing-object durability qualification"
+  ],
+  "sourcePlan": {
+    "bytes": 6149,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\PLAN.json",
+    "sha256": "02103f3fafd66d215eddb91cf0e07db92b8397170d4fc043f7557107dfe6a56c"
+  },
+  "sourceRetirements": 0,
+  "stagedSourceBytes": 111595,
+  "stager": {
+    "bytes": 3777,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\MAC_STAGER.extracted.py",
+    "sha256": "64d025beefeba081606ced1552325834366283fce7efed1a4b6f0762bda05a0c"
+  },
+  "status": "REVIEW_ONLY_NOT_EXECUTED",
+  "syntheticObjectAlreadyExists": true,
+  "unchangedOriginalLifetimeDefinitions": [
+    "Accounting",
+    "BasicLimits",
+    "ExtendedLimits",
+    "IOCounters",
+    "active_processes",
+    "encoded",
+    "log_receipt",
+    "need",
+    "physical",
+    "run",
+    "save",
+    "sha"
+  ],
+  "uploads": 0,
+  "wrapper": {
+    "bytes": 22999,
+    "path": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\v2-final\\durability_windows.py",
+    "sha256": "227e79bfaec96b193cb748bc5d04e559a7500d1d41e5da10da0fa817c96a6213"
+  }
+}

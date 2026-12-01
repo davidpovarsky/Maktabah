@@ -1,0 +1,86 @@
+{
+  "boundaries": [
+    "Actual reviewed Python source and original controller AST were used.",
+    "Windows policy controls did not execute Linux descriptor/fsync logic or Mac rclone.",
+    "Real existing-object qualification and native Products restoration remain unexecuted."
+  ],
+  "controllerSHA256": "e7997c2c7ad7e9202f658551d14520cce78ecb0b4fd8649c01fa9020792bb0bb",
+  "groups": [
+    {
+      "details": "30 original whole-unit/capsule object paths admitted; no transfer",
+      "name": "exact-native-scope-positive",
+      "status": "PASS"
+    },
+    {
+      "details": 13,
+      "name": "native-object-and-archive-refusals",
+      "status": "PASS"
+    },
+    {
+      "details": 11,
+      "name": "cipher-path-escape-and-bounds",
+      "status": "PASS"
+    },
+    {
+      "details": "Exact pinned rclone format; four positives and four refusals",
+      "name": "original-crypt-size-and-block-boundary",
+      "status": "PASS"
+    },
+    {
+      "details": 7,
+      "name": "remote-envelope-and-existing-synthetic-binding",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "changed": [
+          "own_code_hashes",
+          "update_index",
+          "archive_and_restore",
+          "execute"
+        ],
+        "unchanged": [
+          "read_json",
+          "index",
+          "maintenance_locks",
+          "ownership",
+          "unopened",
+          "unit_groups",
+          "prepare",
+          "authenticated_absence",
+          "current_manifest",
+          "qualified_restore"
+        ]
+      },
+      "name": "original-native-controller-function-preservation",
+      "status": "PASS"
+    },
+    {
+      "details": [
+        "uploaded = stream",
+        "durability.observe(",
+        "readback = stream",
+        "restored_stream = stream",
+        "restored = qualified_restore(",
+        "durability.finalize(",
+        "save_json(output / 'VERIFIED.json'"
+      ],
+      "name": "actual-controller-order-and-recovery-binding",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "gc_archive_transport.py": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+        "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+        "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+      },
+      "name": "original-transport-and-native-owners-unchanged",
+      "status": "PASS"
+    }
+  ],
+  "groupsPassed": 8,
+  "moduleSHA256": "d54a9d55e46ffafda74af7d3b9d8daf065c4b6a73395f17833dd5a332d7ca987",
+  "newRemoteOrNativeOperations": 0,
+  "schema": "otzaria.cipher-durability-source-policy-controls/1",
+  "status": "PASS"
+}
