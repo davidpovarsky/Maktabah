@@ -59,21 +59,29 @@ def main():
     toolchain = {"swift": version, "swift_executable": swift,
                  "platform": platform.platform(), "machine": platform.machine()}
     compiler_options = []
+    build_system_options = []
     if platform.system() == "Darwin":
         toolchain["xcode"] = subprocess.check_output(["xcodebuild", "-version"], text=True).strip()
         toolchain["macos_sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-version"], text=True).strip()
         # The original dependencies declare iOS platforms only. Their implicit
         # macOS deployment target can therefore be lower than this harness's
-        # macOS 14 target. Keep their manifests unchanged and pass the supported
+        # macOS 15 target (original Synchronization.Mutex requires 15). Keep
+        # their manifests unchanged and pass the supported
         # compiler target option to EVERY Swift compilation in this one harness.
         machine = platform.machine()
         if machine not in ("arm64", "x86_64"):
-            parser.error("Unrecognized native Mac architecture for the macOS 14 focused harness")
-        target = machine + "-apple-macosx14.0"
+            parser.error("Unrecognized native Mac architecture for the macOS 15 focused harness")
+        target = machine + "-apple-macosx15.0"
         compiler_options = ["-Xswiftc", "-target", "-Xswiftc", target]
+        # Swift 6.4's default swiftbuild backend did not forward these documented
+        # flags to iOS-only dependency targets in attempt 2. Select its installed,
+        # supported native backend; inspect the actual emitted dependency target.
+        # This is a harness command choice, not an original SDK manifest edit.
+        build_system_options = ["--build-system", "native"]
         target_info = json.loads(subprocess.check_output([swift, "-print-target-info", "-target", target], text=True))
         toolchain["focused_harness_target"] = target_info["target"]["triple"]
     toolchain["swiftpm_compiler_options"] = compiler_options
+    toolchain["swiftpm_build_system_options"] = build_system_options
 
     inputs = set(DIRECT_SOURCES)
     inputs.add("Tests/HQ/unified-documents-source/run_checks.py")
@@ -125,7 +133,7 @@ def main():
 import PackageDescription
 let package = Package(
     name: "OtzariaSourceAnchorChecks",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v15)],
     dependencies: [
         .package(path: %s),
         .package(path: %s),
@@ -147,7 +155,7 @@ let package = Package(
         "scope": "source-anchor projection and native codec composition only",
     }))
     command = [swift, "run", "--verbose", "--package-path", str(harness), "--scratch-path", str(evidence / "build"),
-               "--configuration", "debug", *compiler_options, "SourceAnchorChecks"]
+               "--configuration", "debug", *build_system_options, *compiler_options, "SourceAnchorChecks"]
     started = datetime.now(timezone.utc).isoformat()
     with (evidence / "build-and-checks.log").open("wb") as log:
         outcome = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)

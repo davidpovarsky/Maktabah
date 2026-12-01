@@ -160,15 +160,25 @@ private enum SourceAnchorChecks {
         }
 
         try check("locator-parser-rejects-duplicates-and-fractional-line-tokens") {
-            for json in [
-                "{\"backend\":\"otzaria\",\"backend\":\"sefaria\",\"workKey\":\"book:17\",\"position\":{\"kind\":\"legacyLine\",\"integer\":43}}",
-                "{\"backend\":\"otzaria\",\"workKey\":\"book:17\",\"position\":{\"kind\":\"legacyLine\",\"integer\":43.0}}"
+            for (name, json) in [
+                ("duplicate backend", #"{"backend":"otzaria","backend":"sefaria","workKey":"book:17","position":{"kind":"legacyLine","integer":43}}"#),
+                ("decimal integer token", #"{"backend":"otzaria","workKey":"book:17","position":{"kind":"legacyLine","integer":43.0}}"#),
+                ("exponent integer token", #"{"backend":"otzaria","workKey":"book:17","position":{"kind":"legacyLine","integer":4.3e1}}"#),
+                ("inexact fractional token", #"{"backend":"otzaria","workKey":"book:17","position":{"kind":"legacyLine","integer":43.00000000000000001}}"#),
+                ("escaped duplicate field", #"{"backend":"otzaria","workKey":"book:17","position":{"kind":"legacyLine","integer":43,"\u0069nteger":44}}"#)
             ] {
                 let metadata = Fixture.changed(try Fixture.metadata(), key: "backendLocator", value: Fixture.textValue(json))
                 let projected = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: metadata)
-                guard case .unavailable = projected.location else { throw CheckFailure(description: "Lossy JSON normalization accepted") }
+                guard case .unavailable = projected.location else { throw CheckFailure(description: "Lossy JSON normalization accepted: \(name)") }
                 try require(projected.originalMetadata == metadata, "Rejected locator was discarded")
             }
+            // Inspect only the typed native field, including escaped JSON keys;
+            // arbitrary unknown numeric spellings and nested values stay opaque.
+            let json = #"{"future":{"integer":43.0,"position":{"integer":1e-2},"values":[true,null,{"quoted":"\"}"}]},"backend":"otzaria","workKey":"book:17","position":{"kind":"legacyLine","\u0069nteger":43}}"#
+            let metadata = Fixture.changed(try Fixture.metadata(), key: "backendLocator", value: Fixture.textValue(json))
+            let projected = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: metadata)
+            guard case .candidate(let selection) = projected.location else { throw CheckFailure(description: "Opaque future fields changed native locator admission") }
+            try require(selection.locator == Fixture.locator && projected.originalMetadata == metadata, "Unknown locator bytes changed")
         }
 
         try check("overflow-and-zero-ranges-never-become-navigation-candidates") {
