@@ -1,0 +1,55 @@
+{
+  "actionIdentityDependency": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+  "agent": "agent-1bc3befa808f4657ab2d63361e3df739",
+  "baseRevision": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+  "controls": {
+    "job": "job_73722cd16248",
+    "resultSHA256": "1197f948273048e1c54ca746a03c786daa2169d58db7967fbb9683462a694186",
+    "status": "PASS",
+    "swiftScope": "syntax only; no Apple SDK typecheck",
+    "unittestMethods": 27
+  },
+  "conversation": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "independentReview": {
+    "agent": "/root",
+    "result": "No blocking source finding; source review only",
+    "scope": "Actual public intent labels/entity return types, original Codable/provider ordering, provenance and complete35+8 selection"
+  },
+  "limits": {
+    "appleSDKTypechecked": false,
+    "nativeExecuted": false,
+    "originalProviderRuntimeExecuted": false,
+    "shortcutsUIExecuted": false
+  },
+  "requiredGenuineInputs": [
+    "Original full-v40 production admission and original source/index/resource checks",
+    "At least two original catalog works for a real bounded pagination window",
+    "Nonempty original contents tree and independently read source section",
+    "Original reference normalization plus actual canonical book-ID roundtrip where needed",
+    "Nonempty original relationship records and independently read target source section",
+    "Actual app-hosted exporter and terminated-main-app public AppIntentsTesting execution"
+  ],
+  "schema": "otzaria.pro01-r2-read-actions-handoff/1",
+  "selection": {
+    "currentR2R5Invocations": 35,
+    "fullSelectionPassedUnfiltered": true,
+    "historicalR2R5Invocations": 29,
+    "originalReleaseMatrixSeparate": true,
+    "totalR6Invocations": 43,
+    "unchangedR6Invocations": 8,
+    "wholeR2R5V2SHA256": "fbe16d8a7214744bc468d0d52e8bc8c5aa11d61973ff98f89bf3a73a8622593b"
+  },
+  "sourceFiles": {
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "bf285f00333f525e0621b1581ee2b2952b52be372c388b26fd430684026bb13b",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "5d6b7757258fa0e7fc721abd610874b7ca2dffe2179781be03d36f16efa3bc4d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "8c3e73d2821853464069b6c7147b5633f84c524b21596b63ea5ad6eacb5e6a62",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "1f2f94a8190bb9b223eac705af00eedc4d7a6af408f3892db6802a0747a1ec33",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "e394f2245221c6356d35eba4bb62be7aae25737937b1426a7e52b384a2577c79",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "25c0410de3d79cca4efd0869694d4ca1dcf7ae9951042101f2d5fddb40f49ad4",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "2ad108e2dcca4e043268331e8ebe6d908a8b183d6d3189e45d002cc417fcea06",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "a1d9300e5db65e1a385b4e90a4d32dcd0eb6fa1e88d7bfb4bed0c262b0eb457d",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "c0a4f69d25d17cc2bc6b84f0fa4cbc0c86758891987dc35d50ce5b34bb235a73"
+  },
+  "sourceRevision": "94bfdd5ac00d9b3f556f4d908e760f54b32a3a54",
+  "status": "SOURCE_CONTROLS_PASS_NATIVE_NOT_RUN"
+}
