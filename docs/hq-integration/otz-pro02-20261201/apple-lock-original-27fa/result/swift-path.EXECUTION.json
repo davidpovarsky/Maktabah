@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "xcrun",
+    "--find",
+    "swiftc"
+  ],
+  "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+  "diagnostic_counts": {
+    "error": 0,
+    "note": 0,
+    "warning": 0
+  },
+  "exit": 0,
+  "pid": 24604,
+  "timed_out": false
+}

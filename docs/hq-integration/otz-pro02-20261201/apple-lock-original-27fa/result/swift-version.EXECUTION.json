@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "--version"
+  ],
+  "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+  "diagnostic_counts": {
+    "error": 0,
+    "note": 0,
+    "warning": 0
+  },
+  "exit": 0,
+  "pid": 24609,
+  "timed_out": false
+}

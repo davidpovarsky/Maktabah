@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-01T23:16:49.428664+00:00",
+  "imports": [
+    {
+      "directory": "/mnt/development/projects/otz-pro02-20261201/integration/docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-a7c8",
+      "closed_packet_sha256": "21ab50be6264ec2b21ad1e48f19c6642e16813484e84aa4988f32d1c9fb5cce3",
+      "indexed_files": 16,
+      "independent_readback_verified": true
+    },
+    {
+      "directory": "/mnt/development/projects/otz-pro02-20261201/integration/docs/hq-integration/otz-pro02-20261201/apple-lock-original-27fa",
+      "closed_packet_sha256": "90131de5f28de14347065b31f88ce805cb6c0a9195046b607e40a44e7ac4e560",
+      "indexed_files": 39,
+      "independent_readback_verified": true
+    }
+  ],
+  "unchanged_source_tree": "dd05d5864a90262ade49fe5f3338d5f8b83e3a34",
+  "native_reader_scope": "Actual AppKit13/13 native5; native3/native4 retained12/13; final fixture language only changed, all41 source inputs and13 assertions unchanged. Whole app/editor/production UI acceptance OPEN.",
+  "library_scope": "a7c8 whole-file SDK typing2/2 is historical; sealed43cb successor8d80 typing job8c5b32c47812 dispatched separately.",
+  "lock_scope": "Original Darwin real path faults:9 valid controls and3 observed invariant failures; no current repair acceptance."
+}

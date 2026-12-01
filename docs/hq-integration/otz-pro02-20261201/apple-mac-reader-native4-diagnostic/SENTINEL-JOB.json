@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_998de15e2cf2",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796163970.429343,
+    "started_at": "2026-12-01T22:26:10.483639+00:00",
+    "finished_at": "2026-12-01T22:26:35.113863+00:00",
+    "duration_s": 24.63,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 420,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"path\": \"/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native4-diagnostic-attempt1\", \"root_result_sha256\": \"85d3495b83b1d0c68d4262cffbed64af84c7fb968785759b84e3894cb1379b36\", \"status\": \"NOT_ACCEPTED\", \"runner_exit\": 1, \"elapsed_seconds\": 24.461928917, \"admission\": {\"utc\": \"2026-12-01T22:26:10.601887+00:00\", \"memory_exit\": 0, \"memory_free_percent\": 44, \"disk_free_bytes\": 81643945984}, \"component\": {\"status\": \"FAILED\", \"compile_exit\": 0, \"run_exit\": 1, \"passed\": 12, \"failed\": 1}, \"component_result_sha256\": \"0c5cd05387e5f8e2a3d40bbd1cbb1a9de15a1268a0400d34d857c912d71c92f8\", \"compile.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"preview\": \"\"}, \"run.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"preview\": \"\"}}"
+  }
+}

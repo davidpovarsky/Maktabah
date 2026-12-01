@@ -1,0 +1,9 @@
+/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift:807:28: warning: will never be executed
+ 804 |             let publicationError = error
+ 805 |             do {
+ 806 |                 if publishedPayload {
+     |                    `- note: condition always evaluates to false
+ 807 |                     try fm.removeItem(at: destinationPayload)
+     |                            `- warning: will never be executed
+ 808 |                 }
+ 809 |                 if publishedMetadata, let destinationMetadata {

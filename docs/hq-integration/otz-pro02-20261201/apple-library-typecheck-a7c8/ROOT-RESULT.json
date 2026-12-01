@@ -1,0 +1,19 @@
+{
+  "scope": "Whole a7c8 storage source, identical original support closure and original two SDK typecheck commands apart from isolated paths. No runtime/app/corpus acceptance.",
+  "started_at": "2026-12-01T22:29:17.270658+00:00",
+  "status": "COMPLETED",
+  "uid": 501,
+  "admission": {
+    "utc": "2026-12-01T22:29:17.283731+00:00",
+    "memory_exit": 0,
+    "memory_free_percent": 42,
+    "disk_free_bytes": 82620280832
+  },
+  "runner_pid": 22917,
+  "runner_pgid": 22917,
+  "remaining_owned_group": [],
+  "runner_exit": 0,
+  "finished_at": "2026-12-01T22:29:24.416947+00:00",
+  "elapsed_seconds": 7.122849208,
+  "component_result_sha256": "173474c81c608092df77820d3a24ef045ad6f08a5b78c4b4545e3d51509a2bf1"
+}

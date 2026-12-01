@@ -1,0 +1,569 @@
+{
+  "capsule_manifest": {
+    "bytes": 2138,
+    "sha256": "68cc126aecd2c265c9bf5b3c4d96fb05c8c13bc6a712cf902205c22a8a4a9ce6"
+  },
+  "commands": [
+    {
+      "argv": [
+        "xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+      "diagnostic_counts": {
+        "error": 0,
+        "note": 0,
+        "warning": 0
+      },
+      "exit": 0,
+      "pid": 24604,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+      "diagnostic_counts": {
+        "error": 0,
+        "note": 0,
+        "warning": 0
+      },
+      "exit": 0,
+      "pid": 24605,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+      "diagnostic_counts": {
+        "error": 0,
+        "note": 0,
+        "warning": 0
+      },
+      "exit": 0,
+      "pid": 24609,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macos26.0",
+        "-module-cache-path",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/ModuleCache",
+        "-o",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/LockProbe",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-dispatch-27fa-attempt1/otz-pro02-lock-qa-27fa/LockProbe.swift",
+        "-lsqlite3"
+      ],
+      "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+      "diagnostic_counts": {
+        "error": 0,
+        "note": 0,
+        "warning": 1
+      },
+      "exit": 0,
+      "pid": 24610,
+      "timed_out": false
+    }
+  ],
+  "compiler_policy": "Swift 6 complete concurrency; all warnings retained. Unlike the prior SDK typecheck, this diagnostic runtime build does not use -warnings-as-errors. Whole original27fa emits a code-generation unreachable-code diagnostic on Linux Swift6.4.3; no source or warning suppression is applied.",
+  "controls": [
+    {
+      "name": "healthy-before/withLock",
+      "passed": true
+    },
+    {
+      "name": "healthy-before/tryWithLock",
+      "passed": true
+    },
+    {
+      "name": "healthy-after/tryWithLock",
+      "passed": true
+    },
+    {
+      "actual_errno": 20,
+      "expected_errno": 20,
+      "mkdir_error": {
+        "code": 516,
+        "description": "The file “.locks” couldn’t be saved in the folder “Otzaria” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "underlying": {
+          "code": 17,
+          "description": "The operation couldn’t be completed. File exists",
+          "domain": "NSPOSIXErrorDomain"
+        }
+      },
+      "name": "lock-directory-is-file/actual-os-error",
+      "passed": true
+    },
+    {
+      "error": {
+        "code": 516,
+        "description": "The file “.locks” couldn’t be saved in the folder “Otzaria” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "underlying": {
+          "code": 17,
+          "description": "The operation couldn’t be completed. File exists",
+          "domain": "NSPOSIXErrorDomain"
+        }
+      },
+      "name": "lock-directory-is-file/original-try-fails-closed",
+      "passed": true
+    },
+    {
+      "actual_errno": 21,
+      "expected_errno": 21,
+      "mkdir_error": null,
+      "name": "lock-file-is-directory/actual-os-error",
+      "passed": true
+    },
+    {
+      "error": {
+        "code": 21,
+        "description": "The operation couldn’t be completed. Is a directory",
+        "domain": "NSPOSIXErrorDomain"
+      },
+      "name": "lock-file-is-directory/original-try-fails-closed",
+      "passed": true
+    },
+    {
+      "challenger_pid": 24822,
+      "holder_alive": true,
+      "holder_pid": 24821,
+      "name": "same-name-refuses-while-holder-is-in-body",
+      "passed": true
+    },
+    {
+      "holder_exit": 0,
+      "name": "same-name-acquires-after-owned-holder-release",
+      "passed": true
+    }
+  ],
+  "darwin_probe_process_started": true,
+  "darwin_runtime_executed": true,
+  "executable": {
+    "bytes": 501672,
+    "sha256": "945a1e5b9f078cd8883094f151130f7fd1c395c319a0295eb1e962cd5db1bf6b"
+  },
+  "exit": 10,
+  "experiment_valid": true,
+  "finished": "2026-12-01T22:32:54.839448+00:00",
+  "fixture_files": {
+    "fixtures/ownership/shared/Otzaria/.locks/database-mutation-production.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/ownership/shared/Otzaria/.locks/migration-production.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/ownership/shared/attempt-1-try.body": {
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    "fixtures/ownership/shared/attempt-2-try.body": {
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    "fixtures/ownership/shared/holder-entered.body": {
+      "bytes": 28,
+      "sha256": "f070f2eec7d75cf18bc685f25b5f2771c778a450fda0f410f8b0ff70447bacb6"
+    },
+    "fixtures/single/healthy-after/shared/Otzaria/.locks/otzpro02-original-lock.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/single/healthy-after/shared/healthy-after-try.body": {
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    "fixtures/single/healthy-before/shared/Otzaria/.locks/otzpro02-original-lock.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtures/single/healthy-before/shared/healthy-before-try.body": {
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    "fixtures/single/healthy-before/shared/healthy-before-with.body": {
+      "bytes": 27,
+      "sha256": "93e818d9ba844a95ebdf57ec929a7837cda3b1cc5dfc387cde26ba0460124f03"
+    },
+    "fixtures/single/lock-directory-is-file/shared/Otzaria/.locks": {
+      "bytes": 33,
+      "sha256": "329bd344d01ada89444fec9055db95b3bef9c8c0dd4bb93df66ab67ede7b5fe5"
+    },
+    "fixtures/single/lock-directory-is-file/shared/lock-directory-is-file-with.body": {
+      "bytes": 27,
+      "sha256": "93e818d9ba844a95ebdf57ec929a7837cda3b1cc5dfc387cde26ba0460124f03"
+    },
+    "fixtures/single/lock-file-is-directory/shared/lock-file-is-directory-with.body": {
+      "bytes": 27,
+      "sha256": "93e818d9ba844a95ebdf57ec929a7837cda3b1cc5dfc387cde26ba0460124f03"
+    }
+  },
+  "flock_syscall_failure_injected": false,
+  "host": {
+    "machine": "arm64",
+    "node": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "release": "27.0.0",
+    "system": "Darwin",
+    "uid": 501,
+    "user": "m1"
+  },
+  "invariants": [
+    {
+      "body_count": 1,
+      "body_marker_exists": true,
+      "name": "lock-directory-is-file/withLock-never-runs-without-file-lock",
+      "original_error": null,
+      "status": "FAIL"
+    },
+    {
+      "body_count": 1,
+      "body_marker_exists": true,
+      "name": "lock-file-is-directory/withLock-never-runs-without-file-lock",
+      "original_error": null,
+      "status": "FAIL"
+    },
+    {
+      "body_count": 1,
+      "body_marker_exists": true,
+      "holder_alive": true,
+      "name": "migration-name-excludes-database-mutation-name",
+      "scope": "Lock-name topology only; no production migration or database installer was invoked",
+      "status": "FAIL"
+    }
+  ],
+  "max_simultaneous_probe_children": 2,
+  "owned_probe_processes": [
+    {
+      "commands": [],
+      "events": [
+        {
+          "api": "withLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/healthy-before/shared/healthy-before-with.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": 71,
+          "scenario": "healthy-before",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/healthy-before/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/healthy-before/shared/healthy-before-try.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": 73,
+          "scenario": "healthy-before",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/healthy-before/shared"
+        },
+        {
+          "lockDirectory": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared/Otzaria/.locks",
+          "lockFile": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared/Otzaria/.locks/otzpro02-original-lock.lock",
+          "mkdirError": {
+            "code": 516,
+            "description": "The file “.locks” couldn’t be saved in the folder “Otzaria” because a file with the same name already exists.",
+            "domain": "NSCocoaErrorDomain",
+            "underlying": {
+              "code": 17,
+              "description": "The operation couldn’t be completed. File exists",
+              "domain": "NSPOSIXErrorDomain"
+            }
+          },
+          "openErrno": 20,
+          "openMessage": "Not a directory",
+          "openResult": -1,
+          "pid": 24808,
+          "record": "os-error-probe",
+          "scenario": "lock-directory-is-file",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared"
+        },
+        {
+          "api": "withLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared/lock-directory-is-file-with.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": 71,
+          "scenario": "lock-directory-is-file",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 0,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared/lock-directory-is-file-try.body",
+          "bodyMarkerExists": false,
+          "error": {
+            "code": 516,
+            "description": "The file “.locks” couldn’t be saved in the folder “Otzaria” because a file with the same name already exists.",
+            "domain": "NSCocoaErrorDomain",
+            "underlying": {
+              "code": 17,
+              "description": "The operation couldn’t be completed. File exists",
+              "domain": "NSPOSIXErrorDomain"
+            }
+          },
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": null,
+          "scenario": "lock-directory-is-file",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-directory-is-file/shared"
+        },
+        {
+          "lockDirectory": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared/Otzaria/.locks",
+          "lockFile": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared/Otzaria/.locks/otzpro02-original-lock.lock",
+          "mkdirError": null,
+          "openErrno": 21,
+          "openMessage": "Is a directory",
+          "openResult": -1,
+          "pid": 24808,
+          "record": "os-error-probe",
+          "scenario": "lock-file-is-directory",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared"
+        },
+        {
+          "api": "withLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared/lock-file-is-directory-with.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": 71,
+          "scenario": "lock-file-is-directory",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 0,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared/lock-file-is-directory-try.body",
+          "bodyMarkerExists": false,
+          "error": {
+            "code": 21,
+            "description": "The operation couldn’t be completed. Is a directory",
+            "domain": "NSPOSIXErrorDomain"
+          },
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": null,
+          "scenario": "lock-file-is-directory",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/lock-file-is-directory/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/healthy-after/shared/healthy-after-try.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "otzpro02-original-lock",
+          "pid": 24808,
+          "record": "lock-result",
+          "returnValue": 73,
+          "scenario": "healthy-after",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/single/healthy-after/shared"
+        },
+        {
+          "pid": 24808,
+          "platform": "Darwin",
+          "record": "single-complete"
+        }
+      ],
+      "exit": 0,
+      "max_probe_children_alive_at_spawn": 1,
+      "mode": "single",
+      "pid": 24808,
+      "signals": []
+    },
+    {
+      "commands": [
+        {
+          "at": "2026-12-01T22:32:54.820317+00:00",
+          "command": "RELEASE"
+        }
+      ],
+      "events": [
+        {
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared/holder-entered.body",
+          "name": "migration-production",
+          "pid": 24821,
+          "record": "holder-entered",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared"
+        },
+        {
+          "name": "migration-production",
+          "pid": 24821,
+          "record": "holder-leaving-body"
+        },
+        {
+          "name": "migration-production",
+          "pid": 24821,
+          "record": "holder-released"
+        }
+      ],
+      "exit": 0,
+      "max_probe_children_alive_at_spawn": 1,
+      "mode": "holder",
+      "pid": 24821,
+      "signals": []
+    },
+    {
+      "commands": [
+        {
+          "at": "2026-12-01T22:32:54.816779+00:00",
+          "command": "TRY migration-production"
+        },
+        {
+          "at": "2026-12-01T22:32:54.817976+00:00",
+          "command": "TRY database-mutation-production"
+        },
+        {
+          "at": "2026-12-01T22:32:54.823038+00:00",
+          "command": "TRY migration-production"
+        },
+        {
+          "at": "2026-12-01T22:32:54.826385+00:00",
+          "command": "QUIT"
+        }
+      ],
+      "events": [
+        {
+          "pid": 24822,
+          "record": "challenger-ready",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 0,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared/attempt-0-try.body",
+          "bodyMarkerExists": false,
+          "error": null,
+          "name": "migration-production",
+          "ordinal": 0,
+          "pid": 24822,
+          "record": "challenger-attempt",
+          "returnValue": null,
+          "scenario": "attempt-0",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared/attempt-1-try.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "database-mutation-production",
+          "ordinal": 1,
+          "pid": 24822,
+          "record": "challenger-attempt",
+          "returnValue": 73,
+          "scenario": "attempt-1",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared"
+        },
+        {
+          "api": "tryWithLock",
+          "bodyCount": 1,
+          "bodyMarker": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared/attempt-2-try.body",
+          "bodyMarkerExists": true,
+          "error": null,
+          "name": "migration-production",
+          "ordinal": 2,
+          "pid": 24822,
+          "record": "challenger-attempt",
+          "returnValue": 73,
+          "scenario": "attempt-2",
+          "sharedRoot": "/Users/m1/builds/Maktabah-otz-pro02-20261201/lock-qa-27fa-attempt1/fixtures/ownership/shared"
+        },
+        {
+          "pid": 24822,
+          "record": "challenger-complete"
+        }
+      ],
+      "exit": 0,
+      "max_probe_children_alive_at_spawn": 2,
+      "mode": "challenger",
+      "pid": 24822,
+      "signals": []
+    }
+  ],
+  "product_acceptance": false,
+  "production_corpus_used": false,
+  "production_migration_or_installer_executed": false,
+  "schema": 1,
+  "scope": "Original Darwin lock primitive faults and migration/database name topology",
+  "source": {
+    "app_configuration_boundary": "Unchanged original Vendor/OtzariaDataProfileTests/AppConfigShim.swift; existing original sharedRootOverride selects every runtime fixture before any root resolution.",
+    "files": [
+      {
+        "bytes": 48076,
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+      },
+      {
+        "bytes": 3950,
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+      },
+      {
+        "bytes": 2720,
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+      },
+      {
+        "bytes": 1897,
+        "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+      },
+      {
+        "bytes": 265,
+        "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+      }
+    ],
+    "lock_enum": {
+      "bytes": 2693,
+      "sha256": "1b67ecc46ad9097813cad0ec08b35d20b099cc829eb7efb7b9cbb04eafab02eb"
+    },
+    "original_typecheck_input_manifest": "docs/hq-integration/otz-pro02-20261201/apple-library-typecheck-27fa/INPUTS.json",
+    "original_typecheck_source_commit": "47d60843957ebdecd5cb35838cd210dbf323d988",
+    "source_commit": "c155e91ebc164a2fa1cc962bbef483f7d1a19999"
+  },
+  "started": "2026-12-01T22:32:35.052676+00:00",
+  "status": "OBSERVED_ORIGINAL_RED"
+}

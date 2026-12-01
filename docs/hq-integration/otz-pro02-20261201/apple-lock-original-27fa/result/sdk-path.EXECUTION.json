@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "xcrun",
+    "--sdk",
+    "macosx",
+    "--show-sdk-path"
+  ],
+  "diagnostic_count_method": "stderr diagnostic heads; full logs remain authoritative",
+  "diagnostic_counts": {
+    "error": 0,
+    "note": 0,
+    "warning": 0
+  },
+  "exit": 0,
+  "pid": 24605,
+  "timed_out": false
+}
