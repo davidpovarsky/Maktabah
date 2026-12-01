@@ -105,8 +105,12 @@ struct LibraryStudyAnnotatedText: View {
         guard !isCurrent(lifetime) else { return }
         lifetime.retire()
         editing = nil
+        // Keep the retired native view identity while blocked. A replacement
+        // must already own a qualified publication before it can appear.
+        guard sourceIsCurrent() else { return }
         let next = Lifetime()
-        if sourceIsCurrent() { next.activate(context: context, reader: reader) }
+        next.activate(context: context, reader: reader)
+        guard next.matches(context: context, reader: reader) else { return }
         lifetime = next
     }
 

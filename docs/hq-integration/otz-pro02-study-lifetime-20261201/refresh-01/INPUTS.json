@@ -1,0 +1,54 @@
+{
+  "previous_commit": "e6f69ea881d13cc9e5bfc22565ecaf1b74705905",
+  "subject": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
+  "previous_sha256": "8f34eecbfa2b3a2bc0c8140ed3a66b84018eb9a83cf0c9ea09d62a8ada4a24c4",
+  "candidate_sha256": "c6c151d5e0d081eaec24d80e365bf2a6700e6cacbe1e5bb2c10108fb2b3f041a",
+  "exact_blocks": {
+    "previous": {
+      "@MainActor\n    private final class Lifetime": "24c07fafd1b9802952f58441be7c7722171e15852e603bf74f5627c7b099f5d7",
+      "private func isCurrent(": "ca8f4346fb1ad792425b601278bfde21733592f4c792843bb625ea10df14d21e",
+      "private func requireCurrent(": "eddbfec849f4ec41cf171eb5a5d5016c0fc120556eeb72bb0b84bf5f183c0d53",
+      "private func refreshLifetime()": "fcf9097ddca45cb3835d359977c8b9dd9be05d78a754c3b62b9b20ebae108f2f"
+    },
+    "candidate": {
+      "@MainActor\n    private final class Lifetime": "24c07fafd1b9802952f58441be7c7722171e15852e603bf74f5627c7b099f5d7",
+      "private func isCurrent(": "ca8f4346fb1ad792425b601278bfde21733592f4c792843bb625ea10df14d21e",
+      "private func requireCurrent(": "eddbfec849f4ec41cf171eb5a5d5016c0fc120556eeb72bb0b84bf5f183c0d53",
+      "private func refreshLifetime()": "b0b6da3aca78533c3507955b585c38e8f9cea0303c8e563bea3ee632033ee6f5"
+    }
+  },
+  "production": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 7198,
+      "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 12572,
+      "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 4955,
+      "sha256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410"
+    },
+    "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    }
+  },
+  "scope": "Only refreshLifetime changed; all lifetime and guard bytes preserved",
+  "retained_boundary_source_sha256": "ad4f1571df1e2637174ff89597dc90ab8813ea950074e8d654b4f16c25bbc8c3",
+  "generated_boundary_sha256": "ff8d938b10d4ca114d175dbcb5cf491bdae05b593b30e13913f33721f340facc",
+  "harness_sha256": "27225dd77381cc6e581b5d7b273d5edd9a47fde59e42395a2bbafb5d5d9236cf"
+}

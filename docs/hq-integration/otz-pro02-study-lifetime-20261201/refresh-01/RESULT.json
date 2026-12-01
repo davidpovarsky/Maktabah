@@ -1,0 +1,101 @@
+{
+  "kind": "ACTUAL_REFRESH_BODY_OBJECT_IDENTITY_COMPONENT_PROOF",
+  "previous_commit": "e6f69ea881d13cc9e5bfc22565ecaf1b74705905",
+  "source_sha256": "c6c151d5e0d081eaec24d80e365bf2a6700e6cacbe1e5bb2c10108fb2b3f041a",
+  "native_lifecycle_executed": false,
+  "scope": "Repeated calls to exact refresh bodies; no SwiftUI/UIKit execution",
+  "historical43_receipts_preserved": true,
+  "historical43_rerun": false,
+  "compiler": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1434985429950757,
+    "stdout_sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-j1",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "-Xfrontend",
+      "-strict-concurrency=complete",
+      "-O",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/LibraryBackendModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/LibraryBackendProtocols.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/SefariaModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/LibraryStudyTextContext.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/ReaderContentLoadCoordinator.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/ReaderInitialContentRequest.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/ReaderBackendPagingCoordinator.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/previous-envelope.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/candidate-envelope.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/PublicationBoundary.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/inputs/StudyLifetimeRefreshChecks.swift",
+      "-o",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/study-lifetime-refresh-checks"
+    ],
+    "exit_code": 0,
+    "seconds": 27.717351461004,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution": {
+    "argv": [
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/refresh-01/study-lifetime-refresh-checks"
+    ],
+    "exit_code": 0,
+    "seconds": 0.023033652003505267,
+    "stdout_sha256": "39e8b7c8256e5954e35a2afac9e3768f1b373e5a7d62ae90e1843dee06c6a7fb",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports": {
+    "previous": {
+      "checks": 34,
+      "passed": 30,
+      "failed": 4,
+      "failed_ids": [
+        "source_blocked_blocked_refresh_keeps_object_identity",
+        "pending_blocked_refresh_keeps_object_identity",
+        "failed_blocked_refresh_keeps_object_identity",
+        "backend_transition_blocked_refresh_keeps_object_identity"
+      ],
+      "blocked_replacements": {
+        "backend_transition": 32,
+        "failed": 32,
+        "pending": 32,
+        "source_blocked": 32
+      },
+      "recovery_replacements": {
+        "backend_transition": 1,
+        "failed": 1,
+        "pending": 1,
+        "source_blocked": 1
+      }
+    },
+    "candidate": {
+      "checks": 34,
+      "passed": 34,
+      "failed": 0,
+      "failed_ids": [],
+      "blocked_replacements": {
+        "backend_transition": 0,
+        "failed": 0,
+        "pending": 0,
+        "source_blocked": 0
+      },
+      "recovery_replacements": {
+        "backend_transition": 1,
+        "failed": 1,
+        "pending": 1,
+        "source_blocked": 1
+      }
+    }
+  },
+  "status": "PASS"
+}
