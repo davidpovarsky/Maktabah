@@ -3666,6 +3666,8 @@ extension SefariaFullSearchContextAcceptanceTests {
         XCTAssertEqual(app.state, .runningForeground)
         try nativeReaderAttach(["stage": stage, "edition": section.versionTitle, "mode": mode,
             "section": section.sectionLocator, "focus": expected.focusLocator, "focused": focused,
+            "focusViewportPlacement": "NOT_PROVEN_BY_THIS_SELECTOR",
+            "focusViewportGate": "OPEN: original focused-glyph viewport receipt or separate native UI acceptance required",
             "actualBodySHA256": nativeReaderHash(Data(actual.utf8)), "actualUTF8Bytes": actual.utf8.count,
             "actualUTF16Length": actual.utf16.count, "renderGeneration": highlights.renderGeneration,
             "selectionRuns": highlights.highlights.filter { $0.provenance == "selection" }.map {

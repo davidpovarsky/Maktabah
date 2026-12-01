@@ -706,10 +706,40 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
         try demand(item.count == 1, "The original overflow action must be unique: " + id)
         try tap(item.firstMatch, id)
     }
+    private func openOriginalReadyGroupOverview() throws {
+        let id = "reader-tabs-overview"
+        let direct = app.buttons.matching(identifier: id)
+        let overflow = app.navigationBars.buttons.matching(NSPredicate(format: "identifier IN %@",
+            ["TopOverflowBarButtonItem", "OverflowBarButtonItem"]))
+        try ui.wait("The original empty or populated Reader toolbar must be mounted", timeout: 60) {
+            (direct.count == 1 && direct.firstMatch.isHittable) ||
+                (overflow.count == 1 && overflow.firstMatch.isHittable)
+        }
+        let action: XCUIElement
+        if direct.count == 1 && direct.firstMatch.isHittable {
+            action = direct.firstMatch
+        } else {
+            try demand(overflow.count == 1, "Require the unique original native overflow")
+            try tap(overflow.firstMatch, "Original native overflow for the owned group")
+            let items = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@",
+                id, ["All Tabs", "כל הכרטיסיות"]))
+            try ui.wait("The original overview action must appear in the native overflow", timeout: 15) {
+                items.count == 1 && items.firstMatch.isHittable
+            }
+            action = items.firstMatch
+        }
+        // The original toolbar is mounted even when no books are open, but
+        // intentionally disables this action until its scene workspace attaches.
+        try ui.wait("The original scene workspace must enable its own overview action", timeout: 60) {
+            action.exists && action.isEnabled && action.isHittable
+        }
+        try tap(action, "Open the original overview after its workspace attaches")
+    }
+
     private func createOwnedDefaultReaderGroup() throws -> (id: UUID, priorTabIDs: Set<UUID>) {
         // Production deliberately has no testing namespace. Establish ownership
         // through the original New empty group action before opening any books.
-        try originalToolbar("reader-tabs-overview", labels: ["All Tabs", "כל הכרטיסיות"])
+        try openOriginalReadyGroupOverview()
         try ui.require("study-groups-overview")
         var before: WorkspaceObservation?
         try ui.wait("The ordinary production workspace must finish loading", timeout: 60) {
@@ -788,7 +818,9 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
         }
         try tap(input, "Focus the original library query")
         input.typeText(title)
-        let results = palette.buttons.matching(NSPredicate(format: "label == %@", title))
+        // Original CommandPaletteView owns this provider-qualified Button ID.
+        let commandID = "command-palette-row-sefaria|" + workKey + "|ref:" + workKey
+        let results = palette.buttons.matching(identifier: commandID)
         try ui.wait("The original canonical library must expose one requested work", timeout: 60) {
             results.count == 1 && results.firstMatch.isHittable
         }
