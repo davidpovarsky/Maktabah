@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-01T21:15:17.874865+00:00",
+  "compiler_rerun": false,
+  "entire_hanlin_file_warnings": [],
+  "kind": "READ_ONLY_DIAGNOSTIC_ATTRIBUTION_FROM_RETAINED_APPLE_OUTPUT",
+  "limitation": "Typecheck only; no generated-code, app linkage, native runtime or provider acceptance.",
+  "located_error_diagnostics": 0,
+  "located_warning_diagnostics": 1217,
+  "new_method_error_count": 0,
+  "new_method_errors": [],
+  "new_method_file": "HanlinConsumerAcceptanceTests.swift",
+  "new_method_lines_including_inserted_spacing": [
+    869,
+    1214
+  ],
+  "new_method_warning_count": 0,
+  "new_method_warnings": [],
+  "receipt_warning_label_lines": 2434,
+  "result_sha256": "996a2ee06fd177f68e7981deb9e64fd3c2a946982567926e5fb9b335bc226e07",
+  "source_edits": false,
+  "source_ref": "d95e391614a0301e04b8b1649ea6a07028200432",
+  "stderr_sha256": "41e549b910d655397cc3c1db290f7e8287ae49c2de8b78019e76e4e9006a2c54",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "warning_counts_by_file": {
+    "FaithfulReaderUIAcceptanceTests.swift": 1129,
+    "MaktabahUITestBase.swift": 56,
+    "R27NativeInteractionAcceptanceTests.swift": 32
+  }
+}

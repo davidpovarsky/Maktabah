@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-swift-version",
+    "6",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+  ],
+  "startedUTC": "2026-12-01T22:08:38.272604+00:00",
+  "finishedUTC": "2026-12-01T22:08:38.373919+00:00",
+  "seconds": 0.101306096999906,
+  "exit": 0,
+  "warningLines": 0,
+  "errorLines": 0,
+  "sources": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+      "sha256": "3c7e639ff21e1ddf3f628bcdfaea1ac10b68d79677b7fc66f26a2b3cd9d78cae",
+      "bytes": 67427,
+      "unchanged": true
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": {
+      "sha256": "531a38d8c8651b940b1c02710d1e4e0300c3dd3128ac27933aa6db13de433e66",
+      "bytes": 31204,
+      "unchanged": true
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift": {
+      "sha256": "0867d373e39e43815e4b0ac8e5f745202500d1d967d204c4e419bca2b281c1fe",
+      "bytes": 23435,
+      "unchanged": true
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": {
+      "sha256": "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7",
+      "bytes": 334397,
+      "unchanged": true
+    }
+  },
+  "boundary": "Linux full-file frontend syntax only; no Apple imports, macro typechecking, app/native/provider execution"
+}

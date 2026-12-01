@@ -1,0 +1,49 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[48 / 94]
+[49 / 99] HanlinPlatformContracts
+[50 / 99] HanlinPlatformContracts
+[52 / 99] HanlinPlatformContracts
+[57 / 99] HanlinPlatformContracts
+[58 / 99] HanlinHostContracts
+[62 / 104] HanlinOriginalChatData
+[63 / 104] HanlinOriginalChatData
+[66 / 104] HanlinOriginalChatData
+[74 / 105]
+[77 / 111] HanlinHostContracts
+[80 / 111] HanlinHostContracts
+[84 / 111] HanlinHostContracts
+[85 / 111] OtzariaHanlinConversationBoundary
+[90 / 115] OtzariaHanlinConversationBoundary
+[99 / 116]
+[102 / 120] OtzariaHanlinConversationInteractionTests-product
+[104 / 120] OtzariaHanlinConversationInteractionTests-product
+[110 / 121] OtzariaHanlinConversationInteractionTests-test-runner
+[113 / 121] OtzariaHanlinConversationInteractionTests-product
+[117 / 124] OtzariaHanlinConversationInteractionTests-test-runner
+[118 / 124] OtzariaHanlinConversationInteractionTests-test-runner
+[124 / 125] AllIncludingTests
+[125 / 125] OtzariaHanlinConversationInteractionTests-test-runner
+Build complete! (52.13 secs)
+Test Suite 'Selected tests' started at 2026-12-01 20:00:26.271
+Test Suite 'OtzariaHanlinConversationInteractionTests' started at 2026-12-01 20:00:26.274
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionBoundsUnicodeBytesWithoutChangingTheMessage' started at 2026-12-01 20:00:26.274
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionBoundsUnicodeBytesWithoutChangingTheMessage' passed (0.014 seconds)
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionComposerSendKeepsOriginalSingleMessageAndAttachmentBehavior' started at 2026-12-01 20:00:26.289
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionComposerSendKeepsOriginalSingleMessageAndAttachmentBehavior' passed (0.002 seconds)
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionExistingBusyAndRevokedOwnerGatesPreventAnotherTurn' started at 2026-12-01 20:00:26.290
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionExistingBusyAndRevokedOwnerGatesPreventAnotherTurn' passed (0.002 seconds)
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionFollowupPreservesUnsentDraftAndCapabilities' started at 2026-12-01 20:00:26.293
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionFollowupPreservesUnsentDraftAndCapabilities' passed (0.001 seconds)
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionOriginalProtocolProjectsExactHebrewInput' started at 2026-12-01 20:00:26.294
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionOriginalProtocolProjectsExactHebrewInput' passed (0.001 seconds)
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionRejectsExtraAuthorityFieldsAndWrongShapes' started at 2026-12-01 20:00:26.295
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionRejectsExtraAuthorityFieldsAndWrongShapes' passed (0.001 seconds)
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionRejectsToolNavigationAndNoteActionIDs' started at 2026-12-01 20:00:26.295
+Test Case 'OtzariaHanlinConversationInteractionTests.testInteractionRejectsToolNavigationAndNoteActionIDs' passed (0.001 seconds)
+Test Suite 'OtzariaHanlinConversationInteractionTests' passed at 2026-12-01 20:00:26.296
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.021 (0.021) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 20:00:26.296
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.021 (0.021) seconds

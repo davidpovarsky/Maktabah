@@ -10,6 +10,23 @@ import HanlinRichUI
 import HanlinPlatformContracts
 import AI_Hanlin
 
+/// A stateless projection for the original SDK interaction port. It creates
+/// only user input; the existing Session/host retain all execution authority.
+struct OtzariaHanlinConversationInteractionSource: HanlinHostInteractionSource {
+    static func userMessage(for request: HanlinHostInteractionRequest) throws -> String {
+        guard request.actionID == "continue_conversation",
+              case .object(let parameters) = request.arguments,
+              Set(parameters.keys) == ["message"], case .string(let message)? = parameters["message"],
+              !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              message.utf8.count <= 32_768 else { throw HanlinHostError.invalidArguments }
+        return message
+    }
+
+    func prepareInteraction(_ request: HanlinHostInteractionRequest) async throws -> HanlinHostInteractionContinuation {
+        .init(userMessage: try Self.userMessage(for: request))
+    }
+}
+
 /// One immutable, transient request from the native connection form. The nonce
 /// binds the user's current-work consent to this exact endpoint/model/key
 /// configuration without persisting or hashing a credential.
@@ -308,6 +325,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private let validateOwner: @MainActor () throws -> Void
     @ObservationIgnored private let onClose: @MainActor () -> Void
     @ObservationIgnored private let onNavigate: @MainActor (URL) async throws -> Void
+    @ObservationIgnored private let onPrepareNoteDraft: @MainActor (String) throws -> Void
     @ObservationIgnored private let onConnectionConfigured: @MainActor (UUID) throws -> Void
     @ObservationIgnored private let onRequestReadConnection: @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void
     @ObservationIgnored private let sourceDestination: @MainActor (OtzariaHanlinSourceRequest) throws -> URL?
@@ -328,7 +346,17 @@ final class OtzariaHanlinChatSession: Identifiable {
     /// Public metadata only, recovered from the original store. This map never
     /// restores SDK interaction admission or enables OpenUI/prose actions.
     @ObservationIgnored private var restoredCatalogSources: [UUID: RestoredCatalogSource] = [:]
+    private struct PresentationPartKey: Hashable {
+        let messageID: UUID
+        let partID: String
+    }
+    /// Original inline part IDs are strings. The SDK accepts a host-owned UUID
+    /// per actual completed part; the mapping is transient and never replayed.
+    @ObservationIgnored private var liveConversationInteractions: [PresentationPartKey: HanlinHostInteractionOrigin] = [:]
     @ObservationIgnored private var completedSourceRuns = Set<UUID>()
+    /// A native note proposal is offered only after this consumer has drained
+    /// an actually completed response. History never recreates this admission.
+    @ObservationIgnored private var completedNoteMessages = Set<UUID>()
     @ObservationIgnored private let store: OtzariaHanlinScopedConversationStore
     @ObservationIgnored private var historyRevision: UInt64?
     @ObservationIgnored private var storageFailed = false
@@ -352,9 +380,11 @@ final class OtzariaHanlinChatSession: Identifiable {
          sourceDestination: @escaping @MainActor (OtzariaHanlinSourceRequest) throws -> URL?,
          validateOwner: @escaping @MainActor () throws -> Void,
          onClose: @escaping @MainActor () -> Void,
-         onNavigate: @escaping @MainActor (URL) async throws -> Void) throws {
+         onNavigate: @escaping @MainActor (URL) async throws -> Void,
+         onPrepareNoteDraft: @escaping @MainActor (String) throws -> Void = { _ in throw HanlinHostError.denied }) throws {
         self.identity = identity; self.host = host; self.store = store; self.sourceDestination = sourceDestination
         self.validateOwner = validateOwner; self.onClose = onClose; self.onNavigate = onNavigate
+        self.onPrepareNoteDraft = onPrepareNoteDraft
         self.currentWorkReadOffer = currentWorkReadOffer; self.currentWorkReadScope = currentWorkReadScope
         self.requiredConfigurationID = requiredConfigurationID
         self.onConnectionConfigured = onConnectionConfigured; self.onRequestReadConnection = onRequestReadConnection
@@ -444,10 +474,15 @@ final class OtzariaHanlinChatSession: Identifiable {
         draft = value
     }
 
-    var canSend: Bool {
+    private var canBeginTurn: Bool {
         isConfigured && !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
+            && operation == nil && sourceNavigation == nil && messages.count <= 254
+    }
+
+    var canSend: Bool {
+        canBeginTurn
             && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && draft.utf8.count <= 32_768 && messages.count <= 254
+            && draft.utf8.count <= 32_768
             && draftCapabilities.allSatisfy { attachment in
                 capabilityCatalog.first(where: { $0.id == attachment.reference.id })?
                     .validationIssues(for: attachment).isEmpty == true
@@ -532,7 +567,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                 try await self.requireCurrent()
                 let composed = try await self.configureAssistantHost()
                 let session = HanlinAgentSession(identity: self.identity, host: composed, engine: engine,
-                    store: self.store, capabilities: composed)
+                    store: self.store, capabilities: composed, interactions: OtzariaHanlinConversationInteractionSource())
                 session.onProviderToolApproval = { [weak self] approval in
                     guard let self, !self.closed, self.isStreaming, approval.session == self.identity,
                           (try? self.validateOwner()) != nil else { return false }
@@ -564,6 +599,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                         self.completedSourceRuns.insert(completion.runID)
                     } else {
                         self.revokeSourceControls(runID: completion.runID)
+                        self.revokeConversationControls(runID: completion.runID)
                     }
                 }
                 session.onSessionInvalidated = { [weak self] _ in
@@ -713,20 +749,34 @@ final class OtzariaHanlinChatSession: Identifiable {
             .closed: closed, .storageFailed: storageFailed, .configured: isConfigured,
             .streaming: isStreaming, .connecting: isConnecting, .hasOperation: operation != nil,
         ])
-        guard canSend, let agent, let model, let profile, let assistantHost else {
+        guard canSend else {
             OtzariaHanlinConnectionDiagnostic.record(.sendRejected)
             return
         }
-        let prompt = draft
-        let selectedCapabilities = draftCapabilities
+        if !beginTurn(prompt: draft, selectedCapabilities: draftCapabilities, interaction: nil) {
+            OtzariaHanlinConnectionDiagnostic.record(.sendRejected)
+        }
+    }
+
+    /// Composer and user-triggered continuation share this one original
+    /// stream/checkpoint lifecycle. SDK continuation appends its input once.
+    @discardableResult
+    private func beginTurn(prompt: String, selectedCapabilities: [HanlinCapabilityAttachment],
+                           interaction: HanlinHostInteractionRequest?) -> Bool {
+        guard canBeginTurn, let agent, let model, let profile, let assistantHost,
+              !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              prompt.utf8.count <= 32_768,
+              interaction == nil || selectedCapabilities.isEmpty else { return false }
         let userMessage = HanlinChatMessage.user(prompt)
         isMutatingHistory = true
         defer { isMutatingHistory = false }
-        draft = ""
-        draftCapabilities = []
+        // Suggested actions do not consume the user's unsent composer text or
+        // capability attachments and do not attach those choices implicitly.
+        if interaction == nil { draft = ""; draftCapabilities = [] }
+        let history = messages.map { HanlinAISDKMessage(role: $0.role == "user" ? .user : .assistant, text: $0.content) }
+            + (interaction == nil ? [.init(role: .user, text: prompt)] : [])
         messages.append(userMessage)
         if !selectedCapabilities.isEmpty { messageCapabilities[userMessage.id] = selectedCapabilities }
-        let history = messages.map { HanlinAISDKMessage(role: $0.role == "user" ? .user : .assistant, text: $0.content) }
         let answerID = UUID()
         messages.append(.init(id: answerID, role: "assistant", content: ""))
         let messageIdentity = PresentationMessageIdentity(appID: identity.context.namespace.app,
@@ -739,10 +789,10 @@ final class OtzariaHanlinChatSession: Identifiable {
                 reason: OtzariaHanlinConnectionDiagnostic.reason(for: error))
             messages.removeLast(2); messageStates[answerID] = nil
             messageCapabilities[userMessage.id] = nil
-            draftCapabilities = selectedCapabilities
-            storageFailed = true; draft = prompt
+            storageFailed = true
+            if interaction == nil { draftCapabilities = selectedCapabilities; draft = prompt }
             errorMessage = String(localized: "The message could not be saved, so it was not sent. Close and reopen this conversation.")
-            return
+            return false
         }
         OtzariaHanlinConnectionDiagnostic.beginStreamObservation()
         OtzariaHanlinConnectionDiagnostic.record(.sendCheckpointed)
@@ -776,10 +826,18 @@ final class OtzariaHanlinChatSession: Identifiable {
                     + " Do not invent citations or application actions."
                     + " The host adds an Open source control for successful catalog.resolveReference and reader.getSection receipts."
                     + " An optional original OpenUI Button may use {type: \"open_source\", params: {resultID: \"the exact requestId of that successful receipt in this answer\"}} as its action."
+                    + " For a user-selected conversational follow-up, an original OpenUI Button may use {type: \"continue_conversation\", params: {message: \"the exact follow-up question shown to the user\"}}. This starts another conversation turn only after the user activates it."
                     + " The host resolves the destination; do not generate application URLs or emit tool, note, or write actions."
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpening)
-                let stream = try await agent.stream(messages: history, systemPrompt: instructions,
-                    modelReference: model, maxSteps: 8, presentationReference: profile.profile.reference.key)
+                let stream: AsyncThrowingStream<HanlinAgentEvent, Error>
+                if let interaction {
+                    stream = try await agent.continueInteraction(interaction, messages: history,
+                        modelReference: model, maxSteps: 8, systemPrompt: instructions,
+                        presentationReference: profile.profile.reference.key)
+                } else {
+                    stream = try await agent.stream(messages: history, systemPrompt: instructions,
+                        modelReference: model, maxSteps: 8, presentationReference: profile.profile.reference.key)
+                }
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpened)
                 var sourceRunID: UUID?
                 for try await event in stream {
@@ -800,9 +858,14 @@ final class OtzariaHanlinChatSession: Identifiable {
                 // Producer completion can precede buffered tool events. Admit
                 // controls only after this consumer drains that completed run.
                 try self.admitSourceControls(messageID: answerID, runID: sourceRunID, agent: agent)
+                try self.admitConversationControls(messageID: answerID, runID: sourceRunID, agent: agent)
+                self.completedNoteMessages.insert(answerID)
                 OtzariaHanlinConnectionDiagnostic.record(.streamFinished)
             } catch {
+                self.completedNoteMessages.remove(answerID)
                 self.revokeSourceControls(messageID: answerID)
+                self.revokeConversationControls(messageID: answerID)
+                if let interaction { self.revokeConversationControls(origin: interaction.origin) }
                 OtzariaHanlinConnectionDiagnostic.record(.streamFailed,
                     reason: OtzariaHanlinConnectionDiagnostic.reason(for: error))
                 if !self.closed {
@@ -820,6 +883,7 @@ final class OtzariaHanlinChatSession: Identifiable {
             self.completedSourceRuns.removeAll()
             if !self.closed { self.historyChanged() }
         }
+        return true
     }
 
     private func receive(_ event: HanlinAISDKStreamEvent, messageID: UUID, runID: UUID) throws {
@@ -908,6 +972,79 @@ final class OtzariaHanlinChatSession: Identifiable {
         if let runID { completedSourceRuns.remove(runID) }
     }
 
+    private func admitConversationControls(messageID: UUID, runID: UUID, agent: HanlinAgentSession) throws {
+        guard let state = messageStates[messageID],
+              let message = messages.first(where: { $0.id == messageID && $0.role == "assistant" }) else {
+            throw HanlinHostError.invalidRecord
+        }
+        let parts = OpenUIInlineParts.split(message.content, identity: state.identity,
+            catalogs: state.profile.catalogs.map(\.reference), isStreaming: false).filter {
+                guard $0.isComplete else { return false }
+                if case .openUI = $0.payload { return true }; return false
+            }
+        guard parts.count <= 64, liveConversationInteractions.count + parts.count <= 256 else {
+            throw HanlinHostError.outputLimitExceeded
+        }
+        for part in parts {
+            let key = PresentationPartKey(messageID: messageID, partID: part.id)
+            guard liveConversationInteractions[key] == nil else { throw HanlinHostError.duplicateInvocation }
+            let origin = HanlinHostInteractionOrigin(session: identity, runID: runID,
+                messageID: messageID, partID: UUID())
+            try agent.admitInlinePresentation(origin)
+            liveConversationInteractions[key] = origin
+        }
+    }
+
+    private func revokeConversationControls(runID: UUID? = nil, messageID: UUID? = nil,
+                                            origin: HanlinHostInteractionOrigin? = nil) {
+        for (key, value) in liveConversationInteractions.filter({
+            (runID == nil || $0.value.runID == runID) && (messageID == nil || $0.key.messageID == messageID)
+                && (origin == nil || $0.value == origin)
+        }) {
+            agent?.revokeInteraction(value)
+            liveConversationInteractions[key] = nil
+        }
+    }
+
+    /// The proposal is exactly one displayed prose part, never an OpenUI
+    /// payload or a model-supplied locator/selection. The native producer owns
+    /// the actual reader selection when the user activates this control.
+    private func noteDraftText(messageID: UUID, partID: String) -> String? {
+        guard completedNoteMessages.contains(messageID),
+              let state = messageStates[messageID],
+              let message = messages.first(where: { $0.id == messageID && $0.role == "assistant" }),
+              let part = OpenUIInlineParts.split(message.content, identity: state.identity,
+                catalogs: state.profile.catalogs.map(\.reference), isStreaming: false).first(where: { $0.id == partID }),
+              part.isComplete, case .markdown(let text) = part.payload,
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              text.unicodeScalars.count <= 10_000, text.utf8.count <= 32_768 else { return nil }
+        return text
+    }
+
+    func canPrepareNoteDraft(messageID: UUID, partID: String) -> Bool {
+        !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
+            && operation == nil && sourceNavigation == nil
+            && noteDraftText(messageID: messageID, partID: partID) != nil
+    }
+
+    func requestNoteDraft(messageID: UUID, partID: String) {
+        do {
+            try Task.checkCancellation()
+            guard canPrepareNoteDraft(messageID: messageID, partID: partID) else { throw HanlinHostError.denied }
+            try validateOwner()
+            guard canPrepareNoteDraft(messageID: messageID, partID: partID),
+                  let text = noteDraftText(messageID: messageID, partID: partID) else { throw HanlinHostError.staleContext }
+            // Preserve the unsent original composer and capability attachments
+            // before the owner's synchronous revoke and actual sheet dismissal.
+            isNavigating = true
+            defer { if !closed { isNavigating = false } }
+            try checkpoint()
+            try onPrepareNoteDraft(text)
+        } catch {
+            if !closed { errorMessage = String(localized: "The note draft could not be opened for the original reader selection.") }
+        }
+    }
+
     func canOpenSource(_ source: OtzariaHanlinSourceLink) -> Bool {
         !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
             && operation == nil && sourceNavigation == nil
@@ -978,7 +1115,8 @@ final class OtzariaHanlinChatSession: Identifiable {
 
     /// Original OpenUI supplies the message/part identity and invokes this only
     /// for a user action. Neither a model URL nor arbitrary tool arguments are
-    /// forwarded: the live receipt for this message remains the sole source.
+    /// forwarded. Navigation uses the live receipt; conversation follow-ups use
+    /// the original SDK's separately admitted current inline-part origin.
     func performPresentationAction(_ action: PresentationAction) async throws -> PresentationValue {
         guard try JSONEncoder().encode(action).count <= 65_536,
               action.name == "action", action.identity.appID == identity.context.namespace.app,
@@ -997,6 +1135,21 @@ final class OtzariaHanlinChatSession: Identifiable {
               let parameters = event["params"]?.object else { throw HanlinHostError.denied }
         let source: OtzariaHanlinSourceLink?
         switch event["type"]?.string {
+        case "continue_conversation":
+            guard canBeginTurn, let agent, Set(parameters.keys) == ["message"],
+                  let message = parameters["message"]?.string,
+                  let origin = liveConversationInteractions[.init(messageID: action.identity.messageID, partID: action.partID)] else {
+                throw HanlinHostError.denied
+            }
+            let request = HanlinHostInteractionRequest(origin: origin, actionID: "continue_conversation",
+                arguments: .object(["message": .string(message)]))
+            let prompt = try OtzariaHanlinConversationInteractionSource.userMessage(for: request)
+            try await requireCurrent()
+            try agent.admitInteraction(origin)
+            guard beginTurn(prompt: prompt, selectedCapabilities: [], interaction: request) else {
+                throw HanlinHostError.denied
+            }
+            return .object(["status": .string("queued")])
         case "open_source":
             guard Set(parameters.keys) == ["resultID"], let raw = parameters["resultID"]?.string,
                   let id = UUID(uuidString: raw) else { throw HanlinHostError.invalidArguments }
@@ -1033,6 +1186,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         operation?.cancel(); operation = nil
         sourceNavigation?.cancel(); sourceNavigation = nil
         revokeSourceControls()
+        revokeConversationControls()
         let prior = agent
         let priorHost = composedHost
         agent = nil; model = nil
@@ -1041,6 +1195,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         draft = ""; messages.removeAll(); messageStates.removeAll(); activities.removeAll(); reasoning.removeAll(); sources.removeAll()
         pendingHostResults.removeAll()
         pendingSourceReceipts.removeAll(); completedSourceRuns.removeAll()
+        completedNoteMessages.removeAll()
         restoredCatalogSources.removeAll()
         draftCapabilities.removeAll(); messageCapabilities.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false

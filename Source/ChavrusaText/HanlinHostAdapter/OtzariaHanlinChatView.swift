@@ -265,7 +265,16 @@ private struct OtzariaHanlinChatView: View {
                                     catalogs: state.profile.catalogs.map(\.reference),
                                     isStreaming: session.isStreaming && message.id == session.messages.last?.id)) { part in
                                         switch part.payload {
-                                        case .markdown(let text): HanlinMarkdownView(text: text)
+                                        case .markdown(let text):
+                                            HanlinMarkdownView(text: text)
+                                            if session.canPrepareNoteDraft(messageID: message.id, partID: part.id) {
+                                                Button {
+                                                    session.requestNoteDraft(messageID: message.id, partID: part.id)
+                                                } label: {
+                                                    Label(String(localized: "Prepare note draft"), systemImage: "note.text.badge.plus")
+                                                }
+                                                .accessibilityIdentifier("otzaria-hanlin-note-draft-" + part.id)
+                                            }
                                         case .openUI:
                                             OpenUIBlock(part: part, state: state) { action in
                                                 try await session.performPresentationAction(action)

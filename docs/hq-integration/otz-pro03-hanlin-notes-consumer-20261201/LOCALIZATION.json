@@ -1,0 +1,17 @@
+{
+  "owner": "OTZ-PRO-03 root integrates shared Source/Localizable.xcstrings",
+  "strings": {
+    "Prepare note draft": {
+      "en": "Prepare note draft",
+      "he": "הכנת טיוטת הערה",
+      "ar": "إعداد مسودة ملاحظة",
+      "id": "Siapkan draf catatan"
+    },
+    "The note draft could not be opened for the original reader selection.": {
+      "en": "The note draft could not be opened for the original reader selection.",
+      "he": "לא ניתן לפתוח את טיוטת ההערה עבור הבחירה המקורית בקורא.",
+      "ar": "تعذّر فتح مسودة الملاحظة للتحديد الأصلي في القارئ.",
+      "id": "Draf catatan tidak dapat dibuka untuk teks asli yang dipilih di pembaca."
+    }
+  }
+}

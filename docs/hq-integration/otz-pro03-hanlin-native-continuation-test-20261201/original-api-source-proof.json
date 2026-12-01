@@ -1,0 +1,81 @@
+{
+  "originalHanlinPin": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "originalSources": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "blob": "29b34df7b182c65b288131bf00794964c2ca5994",
+      "proof": "Original container hanlin-openui-<target>-<streamOrder>; original callback carries actual part/message identity."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "blob": "91970b7ad5cef07f6cc87ba63f754e92809ca645",
+      "proof": "Button(text(label)) invokes original runtime.action; genuine SwiftUI Button, no new accessibility UI."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+      "blob": "3a5db27834ef98894ad2d06c80cf7bd3402cb5ad",
+      "proof": "Original raw-action branch forwards action.params. Original @ToAssistant step separately forwards message as humanFriendlyMessage; not claimed by this selector."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/torah-prompt.txt",
+      "blob": "7c459b580d1b5704bfbc2aa66d601f1a501af681",
+      "proof": "Original fenced openui-lang renderTarget=swiftui, positional root=Stack, TextContent and Button grammar."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+      "blob": "6df3faa27f7300a216a9f94128ae6fe9f5cc9909",
+      "proof": "Original attach identifier; selecting descriptor has no tool execution."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityAttachmentChips.swift",
+      "blob": "dfa8d5f422d4c440d0499fe6c4d781084a31cba0",
+      "proof": "Original edit/remove identifiers include actual attachment UUID and reference ID."
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+      "blob": "b69d6c21c851daa89406d207405d475b41d0a497",
+      "proof": "Reference ID uses length-prefixed kind/source/capability; attachment Codable fields retain UUID, reference, configuration and revision."
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+      "blob": "88e99cabc1992a9b3f8d01b2547e83bbdb640bfc",
+      "proof": "Original assistantCatalog publishes enabled real skills with source hanlin.skills and SHA256 revision; no actions/configuration on those Skill rows."
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinSkillCatalog.swift",
+      "blob": "acca4fac94954736565e040566ed512acdeedb44",
+      "proof": "Shared catalog loads actual production system/compiled/installed/custom Skill sources."
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/SkillStore.swift",
+      "blob": "50731cf0336f86c12bc4d050f70f04c7307d7cb0",
+      "proof": "Enabled Skill predicate uses original disabledSkillIDs."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "blob": "09048fd681e386e0a8dfaed647c54ec83eaf3761",
+      "proof": "Original public continueInteraction appends its projected user message once and uses the same startStream/engine."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinConversationStore.swift",
+      "blob": "c2f3ecec54184c5aff29d58b037dccd05e6cbd5b",
+      "proof": "Original entries include hostResultIdentity, toolCall/toolResult, finished/cancelled/failed and stable ordered run IDs."
+    }
+  ],
+  "appSourceBase": "a82d5ca366bf7f1c2b52ce0aaa44561ce894f3a5",
+  "appSources": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "blob": "0526398475949a206479abe1826b5344501f6e34",
+      "sha256": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b",
+      "proof": "Original public controls and private connection prefill; never inspect credential."
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "sha256": "da27ce01fff32b09f43eb0aab752c86cff3f994cd3a270978e3b543e7b2d0db3",
+      "proof": "Completed live part admission; bounded raw action; same original stream lifecycle; pending composer/capabilities excluded from follow-up."
+    }
+  ],
+  "unavailableOracle": "Original Live route does not expose independently captured provider request body; no wire-level absence assertion or success claim.",
+  "nativeExecution": "NOT_RUN"
+}

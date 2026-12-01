@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "source_sha256": "da27ce01fff32b09f43eb0aab752c86cff3f994cd3a270978e3b543e7b2d0db3",
+  "observed_in_sentinel_script_job": "script_job_651990d2774d498eb2ac72079237c2e1",
+  "boundary": "Previously observed syntax-only parse during canonical apply. Retained without rerun. No Apple SDK typecheck/native acceptance."
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "elapsed_seconds": 54.15208411216736,
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "test",
+    "--scratch-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/hanlin-conversation-boundary",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinConversationInteractionTests/testInteraction"
+  ],
+  "expected_tests": [
+    "testInteractionBoundsUnicodeBytesWithoutChangingTheMessage",
+    "testInteractionComposerSendKeepsOriginalSingleMessageAndAttachmentBehavior",
+    "testInteractionExistingBusyAndRevokedOwnerGatesPreventAnotherTurn",
+    "testInteractionFollowupPreservesUnsentDraftAndCapabilities",
+    "testInteractionOriginalProtocolProjectsExactHebrewInput",
+    "testInteractionRejectsExtraAuthorityFieldsAndWrongShapes",
+    "testInteractionRejectsToolNavigationAndNoteActionIDs"
+  ],
+  "passed_tests": [
+    "testInteractionBoundsUnicodeBytesWithoutChangingTheMessage",
+    "testInteractionComposerSendKeepsOriginalSingleMessageAndAttachmentBehavior",
+    "testInteractionExistingBusyAndRevokedOwnerGatesPreventAnotherTurn",
+    "testInteractionFollowupPreservesUnsentDraftAndCapabilities",
+    "testInteractionOriginalProtocolProjectsExactHebrewInput",
+    "testInteractionRejectsExtraAuthorityFieldsAndWrongShapes",
+    "testInteractionRejectsToolNavigationAndNoteActionIDs"
+  ],
+  "warnings": 0,
+  "log_sha256": "574df43f4d01c8be890d8eb0d073a529906ae9938d20ffc8633ac8cefb44fda1",
+  "session_sha256": "da27ce01fff32b09f43eb0aab752c86cff3f994cd3a270978e3b543e7b2d0db3",
+  "original_sdk_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "static_source_checks": 18,
+  "boundary": "Actual original contracts and message declarations; exact downstream stateless projector, turn availability and pre-checkpoint preparation body in explicit state holder. Static original AgentSession API/wiring proof only. No original Session execution, provider/SDK engine, SwiftUI, native UI, production library or physical-device acceptance."
+}

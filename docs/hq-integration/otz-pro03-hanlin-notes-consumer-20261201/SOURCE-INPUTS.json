@@ -1,0 +1,29 @@
+{
+  "base": "60a4abac0ffe27cba45ad45ab139e6869f2afa76",
+  "producer": "3fe336115a244ce8a3e7ade1510f94a35de6f248",
+  "producerMaterializedInWorktree": false,
+  "patchSHA256": "d4e1ffd1bff4981d6b3d27343a7c8d17f6ded73f219446b88bf2e0642d47c695",
+  "sources": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+      "preimage": "da27ce01fff32b09f43eb0aab752c86cff3f994cd3a270978e3b543e7b2d0db3",
+      "postimage": "3c7e639ff21e1ddf3f628bcdfaea1ac10b68d79677b7fc66f26a2b3cd9d78cae",
+      "bytes": 67427
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": {
+      "preimage": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b",
+      "postimage": "531a38d8c8651b940b1c02710d1e4e0300c3dd3128ac27933aa6db13de433e66",
+      "bytes": 31204
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift": {
+      "preimage": "717aed6092a3702434b25ede17e8eb889f3a0e8c66e2d412cfb6e4fe7b2933c3",
+      "postimage": "0867d373e39e43815e4b0ac8e5f745202500d1d967d204c4e419bca2b281c1fe",
+      "bytes": 23435
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": {
+      "preimage": "d79d9b0020edfbf552100f4b94ced8df545db62182bd838155043339d4cf4ed5",
+      "postimage": "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7",
+      "bytes": 334397
+    }
+  },
+  "status": " M Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift\n M Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift\n M Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift\n M Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift\n"
+}
