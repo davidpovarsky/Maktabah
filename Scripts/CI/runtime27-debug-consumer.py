@@ -16,6 +16,7 @@ import re
 import runpy
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -176,7 +177,158 @@ def validate_build_binding(build, context, config, admission, admission_sha, raw
     return admitted
 
 
-def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None):
+def validate_package_policy(root, build, raw, fresh, api):
+    """Recompute the original policy from committed Host and fresh SDK pins."""
+    lock_name = "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    lock = committed_json(root, lock_name, "Maktabah.xcodeproj/")
+    pins = {pin["identity"]: pin["state"]["revision"] for pin in lock["pins"]}
+    require(len(pins) == len(lock["pins"]) and build.get("package_pins") == pins,
+            "Build package pins differ from the actual committed Host lock")
+    expected = api["shared_package_policy"](pins, fresh["shared_package_revisions"])
+    policy = raw.get("shared_package_policy", {})
+    if expected["swift_syntax_requires_actual_runtime_absence"]:
+        require(digest(Path(root) / "build/SourcePackages/checkouts/swift-syntax/Package.swift")
+                == api["SYNTAX_MANIFESTS"][api["SYNTAX_APP"]]["sha256"],
+                "Actual SwiftSyntax build-tool manifest differs from the original reviewed pair")
+        macro = build.get("compiler_macro_authorization", {})
+        require(macro.get("entry") == {"fingerprint": pins.get("equatable"),
+                    "packageIdentity": "equatable", "targetName": "EquatableMacros"}
+                and macro.get("mode") == "EXACT_PACKAGE_TARGET_REVISION_FINGERPRINT"
+                and all(macro.get(key) is True for key in ("normal_xcode_fingerprint_validation",
+                        "source_verified_clean", "existing_entries_preserved"))
+                and macro.get("global_validation_disabled") is False,
+                "Original pinned macro authorization is incomplete")
+        expected.update(reviewed_manifests=api["SYNTAX_MANIFESTS"],
+                        original_sdk_lock_sha256=fresh["original_package_lock_sha256"],
+                        maktabah_lock_sha256=digest(Path(root) / lock_name),
+                        original_macro_authorization=macro,
+                        producer_runtime_absence=policy.get("producer_runtime_absence"),
+                        consumer_runtime_absence_required=True)
+        require(isinstance(expected["producer_runtime_absence"], dict)
+                and expected["producer_runtime_absence"], "Missing original SDK runtime-absence proof")
+    require(policy == expected, "Enriched SDK package policy differs from the original source-derived policy")
+    # verify_built_app below must now enter the original SDK/App absence checks
+    # for the actual differing pair. Its full symbol logs remain at their exact
+    # original paths and are validated by verify_absence_receipt, not trusted here.
+    return expected
+
+
+def validate_host_enrichment(root, build, raw, fresh, api, evidence):
+    validate_package_policy(root, build, raw, fresh, api)
+    shared = module(root, "original_editor_shared_runtime.py")
+    source = shared["verify_host_sources"](root, fresh, build)
+    clang = shared["project_clang_context"](root, Path(root) / fresh["distribution_root"],
+                                             fresh["clang_import_context"])
+    require(raw.get("shared_host_sources") == source and raw.get("host_clang_context") == clang,
+            "Original Host source or Clang enrichment differs from actual installed inputs")
+    route = raw.get("shared_pod_link_route", {})
+    require(route.get("path") == shared["POD_XCCONFIG"], "Unexpected generated Debug Pod route")
+    path = owned(root, route["path"], "Pods/")
+    require(path.is_file() and digest(path) == route.get("after_sha256"),
+            "Actual projected Debug Pod configuration differs")
+    projected = path.read_text()
+    before, after = route.get("before_line"), route.get("after_line")
+    require(isinstance(before, str) and isinstance(after, str) and before and after
+            and projected.count(after) == 1, "Missing unambiguous original Pod projection inverse")
+    original = projected.replace(after, before, 1)
+    require(hashlib.sha256(original.encode()).hexdigest() == route.get("before_sha256"),
+            "Original Pod projection preimage differs")
+    # Re-enter the unchanged planner on its exact preimage in an owned tiny
+    # scratch directory. Never restore or write the installed Pods configuration.
+    with tempfile.TemporaryDirectory(prefix="pod-preimage-", dir=evidence) as directory:
+        preimage = Path(directory) / shared["POD_XCCONFIG"]
+        preimage.parent.mkdir(parents=True)
+        preimage.write_text(original)
+        expected_route = shared["plan_pod_link_route"](Path(directory), source, configuration="Debug")
+    require(route == expected_route, "Original shared Pod route differs from its actual exact inverse")
+    require(raw.get("shared_hanlin_source_verified") == {
+        "files": source["hanlin_files"], "maktabah_revision": build["hanlin_sdk_source"]["sha"],
+        "framework_revision": fresh["hanlin_source"]["revision"],
+        "comparison": "EXACT_COMPLETE_PACKAGE_SOURCES_RESOURCES_MANIFESTS_AND_OPERATIVE_LOCKS"},
+        "Original Hanlin source enrichment differs")
+
+
+def validate_target_plan(root, build, raw, raw_sha, plan, api):
+    native = build.get("native_context", {})
+    expected = {"target": api["TARGET"], "bundle": api["BUNDLE"],
+        "distribution_root": raw["distribution_root"], "dynamic_frameworks": raw["dynamic_frameworks"],
+        "source_sha": raw["source_sha"], "evidence": SDK_EVIDENCE,
+        "before_project_sha256": native.get("pre_original_editor_project_sha256"),
+        "receipt_sha256": raw_sha, "python": sys.executable,
+        "configuration": "Debug", "platform": "iphonesimulator", "admission_schema": 3,
+        "clang_import_context": raw["clang_import_context"], "host_clang_context": raw["host_clang_context"],
+        "shared_runtime": {key: raw["shared_runtime"][key] for key in ("host_products", "producer_identity")},
+        "shared_pod_link_route": raw["shared_pod_link_route"]}
+    require(plan == expected and re.fullmatch(r"[a-f0-9]{64}", expected["before_project_sha256"] or ""),
+            "Original complete Debug target plan differs from the validated admission/build")
+    configured = read(Path(root) / SDK_EVIDENCE / "app-target-configuration.json")
+    require(configured.get("status") == "APP_TARGET_ONLY_CONFIGURED"
+            and configured.get("target") == api["TARGET"] and configured.get("configuration") == "Debug"
+            and configured.get("before_project_sha256") == plan["before_project_sha256"]
+            and configured.get("after_project_sha256") == native.get("generated_project_sha256")
+                == digest(Path(root) / "Maktabah.xcodeproj/project.pbxproj")
+            and all(configured.get(key) is True for key in ("all_other_objects_unchanged",
+                        "whole_project_inverse_exact", "shared_implementation_route")),
+            "Actual original target configuration is not bound to this complete Debug plan")
+    route = raw["shared_pod_link_route"]
+    require(configured.get("generated_debug_pod_configuration") == {
+        **{key: route[key] for key in ("path", "before_sha256", "after_sha256")},
+        "only_verified_shared_library_link_inputs_changed": True},
+        "Original generated Pod configuration receipt differs from the validated route")
+
+
+def proof_file(root, path):
+    path = owned(root, Path(path).relative_to(root).as_posix(), "build/")
+    raw = path.read_bytes()
+    require(raw, "Empty original verification proof")
+    return {"path": path.relative_to(root).as_posix(), "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def proof_names(admitted, *, after_ui=False):
+    prefix = "after-ui-" if after_ui else ""
+    names = ["app-embedding.json", prefix + "built-app-distribution-verification.json",
+             prefix + "shared-app-ownership.json"]
+    if admitted["shared_package_policy"]["swift_syntax_requires_actual_runtime_absence"]:
+        names.append(prefix + "swift-syntax-runtime-absence.json")
+    return names
+
+
+def retain_pre_ui_proofs(root, before, evidence, binding, context, admitted):
+    """Carry only the direct pre-UI result's byte-bound original proof files."""
+    require(isinstance(before, dict) and before.get("schema") == SCHEMA
+            and before.get("status") == "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED"
+            and before.get("after_ui") is False and before.get("binding") == binding
+            and before.get("context") == context,
+            "Require this operation's directly retained source/build-bound pre-UI verification")
+    source = owned(root, before["verification_evidence"], "build/")
+    require(source != evidence and read(source / "RESULT.json") == before,
+            "Retained pre-UI verification result changed")
+    names = proof_names(admitted)
+    files = before.get("proof_files", {})
+    require(set(files) == set(names), "Missing original pre-UI proof inventory")
+    custody = {"result": proof_file(root, source / "RESULT.json"), "files": {}}
+    for name in names:
+        original = source / name
+        require(proof_file(root, original) == files[name], "Original pre-UI proof bytes changed: " + name)
+        raw = original.read_bytes()
+        require(len(raw) == files[name]["bytes"] and hashlib.sha256(raw).hexdigest() == files[name]["sha256"],
+                "Original pre-UI proof changed during its read: " + name)
+        if name == "app-embedding.json":
+            require(raw == (evidence / name).read_bytes(),
+                    "Current original embedding differs from the verified pre-UI receipt")
+        elif name != "built-app-distribution-verification.json":
+            with (evidence / name).open("xb") as stream:
+                stream.write(raw)
+            require((evidence / name).read_bytes() == raw, "Pre-UI proof copy changed")
+        custody["files"][name] = files[name]
+    # Let the unchanged original verifier read the exact retained absence
+    # sidecar itself, rather than choosing a different proof from the build.
+    admitted.pop("consumer_runtime_absence", None)
+    return custody
+
+
+def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None, before_verification=None):
     """Re-enter original admission, signatures, source/ABI and embedding checks."""
     root, evidence = Path(root), Path(evidence)
     require(evidence.resolve() == evidence and evidence.is_relative_to(root / "build")
@@ -186,8 +338,12 @@ def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None)
     raw_path = root / SDK_EVIDENCE / "distribution-admission.json"
     raw = read(raw_path)
     build = read(root / BUILD_RESULT)
+    retained_inputs = {name: digest(root / name) for name in (
+        admission, BUILD_RESULT, SDK_EVIDENCE + "/distribution-admission.json",
+        SDK_EVIDENCE + "/app-target-plan.json")}
+    plan = read(root / SDK_EVIDENCE / "app-target-plan.json")
     admitted = validate_build_binding(build, context, config, admission, digest(root / admission),
-                                     raw, digest(raw_path), read(root / SDK_EVIDENCE / "app-target-plan.json"))
+                                     raw, digest(raw_path), plan)
     info = root / APP / "Info.plist"
     require(digest(info) == build.get("built_app_info_sha256")
             and plistlib.loads(info.read_bytes()).get("OtzariaDefaultDataProfile") == "miniTest10",
@@ -200,18 +356,30 @@ def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None)
     require(fresh.get("schema") == 3 and fresh.get("admission_path") == admission
             and all(raw.get(key) == value for key, value in fresh.items()),
             "Original build admission differs from freshly verified original SDK provenance")
+    validate_host_enrichment(root, build, raw, fresh, api, evidence)
+    validate_target_plan(root, build, raw, digest(raw_path), plan, api)
     api["require_unchanged"](root, admitted)
     embedding = root / SDK_EVIDENCE / "app-embedding.json"
     embedding_bytes = embedding.read_bytes()
     (evidence / "app-embedding.json").write_bytes(embedding_bytes)
-    verification = api["verify_built_app"](root, admitted, root / APP, evidence, after_ui=after_ui)
-    require(embedding.read_bytes() == embedding_bytes, "Original embedding receipt changed during verification")
     row = {"path": raw_path.relative_to(root).as_posix(), "sha256": digest(raw_path),
            "evidence": SDK_EVIDENCE, "admission_path": admission,
            "admission_sha256": digest(root / admission), "scope": SCHEMA,
            "build_receipt_sha256": digest(root / BUILD_RESULT), **NO_CREDIT}
+    custody = retain_pre_ui_proofs(root, before_verification, evidence, row, context, admitted) if after_ui else None
+    require(after_ui or before_verification is None, "Pre-UI verification cannot import another proof")
+    api["verify_built_app"](root, admitted, root / APP, evidence, after_ui=after_ui)
+    require(embedding.read_bytes() == embedding_bytes, "Original embedding receipt changed during verification")
+    require(all(digest(root / name) == value for name, value in retained_inputs.items()),
+            "Original admission/build/plan inputs changed during verification")
+    verification = read(evidence / (("after-ui-" if after_ui else "") + "built-app-distribution-verification.json"))
+    require(verification.get("status") == "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED",
+            "Original built-app verification did not produce its actual successful receipt")
     result = {"schema": SCHEMA, "status": "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED",
-              "binding": row, "verification": verification, "context": context, **NO_CREDIT}
+              "binding": row, "verification": verification, "context": context, "after_ui": after_ui,
+              "verification_evidence": evidence.relative_to(root).as_posix(), "pre_ui_custody": custody,
+              "proof_files": {name: proof_file(root, evidence / name) for name in proof_names(admitted, after_ui=after_ui)},
+              **NO_CREDIT}
     handoff.write_json(evidence / "RESULT.json", result)
     return row, admitted, result
 
@@ -433,7 +601,8 @@ class Consumer:
         after = debug_context(ROOT, args.debug_admission)
         require(after == context, "Actual source/toolchain/runtime context changed")
         self.report["context_after"] = after
-        self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after", after_ui=True, context=after)[2]
+        self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after",
+            after_ui=True, context=after, before_verification=self.report["sdk_before"])[2]
         self.report["status"] = "EXPLICIT_BOUNDED_DEBUG_CONSUMER_PASS"
 
 

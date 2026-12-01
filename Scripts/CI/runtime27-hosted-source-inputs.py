@@ -217,7 +217,7 @@ class Producer:
         self.projected = True
         self.run([sys.executable, "Scripts/CI/original-editor-hosted-tests.py", "prepare", "--evidence",
                   str((OUT / "project-projection").relative_to(ROOT)), *projection_arguments],
-                 "prepare-original-hosted-imports", 180)
+                 "prepare-original-hosted-imports", 900 if debug is not None else 180)
         self.run(["xcodebuild", "build-for-testing", "-workspace", "Maktabah.xcworkspace", "-scheme", TARGET,
             "-clonedSourcePackagesDirPath", "build/SourcePackages", "-configuration", "Debug",
             "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", "build/DerivedData",
@@ -260,7 +260,8 @@ class Producer:
             PARTIAL, captures[0], context_path, ROOT / "build/study-layout-source-oracle", ROOT)
         if debug is not None:
             self.report["sdk_after"] = debug["verify_debug_sdk"](
-                ROOT, self.debug_admission, OUT / "debug-sdk-after", after_ui=True)[2]
+                ROOT, self.debug_admission, OUT / "debug-sdk-after", after_ui=True,
+                before_verification=self.report["sdk_before"])[2]
             require(debug["debug_context"](ROOT, self.debug_admission) == context,
                     "Actual Debug source/toolchain/runtime context changed during hosted execution")
         else:
