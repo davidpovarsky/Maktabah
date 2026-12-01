@@ -1,0 +1,222 @@
+{
+  "branch": "otz/pro01-spotlight-empty-catalog-20261201",
+  "commands": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "build",
+        "--package-path",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight/Source/ChavrusaText/SystemIntegration/Background",
+        "--scratch-path",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild",
+        "--target",
+        "MaktabahBackgroundCore",
+        "--jobs",
+        "2"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5691c503be1f4876956c250442bbf05bb8489262b3342a83443c7e639b962b44",
+      "name": "original-core-build"
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-D",
+        "MAKTABAH_EXTENSION",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/background-catalog-contract",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/Sefaria/Offline/SefariaExportModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/LibraryBackend/LibraryTextSectionWindow.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/inputs/Tests/HQ/system-integration/spotlight/BackgroundCatalogAcceptance.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/OtzariaActionCore.o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/MaktabahBackgroundCore.o"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b8713b1a98e5e855655b674b8bb658bca20a8f83b14951aaa39e5a9250c9cf4c",
+      "name": "compile-original-service"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/background-catalog-contract"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d7c62e6bb9fc285bd2f8f058204823fa8c9d0f3936fbc2babf523a0f0b0ad11f",
+      "name": "catalog-contract"
+    }
+  ],
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "created_at": "2026-12-01T19:21:13.353027+00:00",
+  "dependency_sha256": {
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift": "6cdc5107466ad124422c73064ac5d9996491ecf90e7dc67b0a39d21842661494",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+    "Source/ChavrusaText/SystemIntegration/Background/Package.swift": "30810ec0842475583fc7271936e99dbe2ee86d07fe92a5882e1b925eeaad8438",
+    "Source/Otzaria/Actions/Package.swift": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+  },
+  "exit_code": 0,
+  "fixture_sha256": {
+    "Tests/HQ/system-integration/spotlight/BackgroundCatalogAcceptance.swift": "3226b5887480943bbec3babd573c11afd347057119afaa84135106fc59fab2fe",
+    "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d"
+  },
+  "head": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+  "linked_original_objects_sha256": {
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/MaktabahBackgroundCore.o": "2169527552a4661103c1f220567c8efb4b80509495029c271651845e5302b465",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/OtzariaActionCore.o": "87cfad86d697f0c0b9a0cc4b0717111669bde77f8e66012563718b9a5ff4cdda"
+  },
+  "native_runtime_executed": false,
+  "original_external_provider_runtime_executed": false,
+  "original_hybrid_provider_included": true,
+  "original_json_snapshot_store_included": true,
+  "original_resource_bundle_sha256": {
+    "OtzariaActionCore_OtzariaActionCore.bundle/Info.plist": "5b1ec795a95ab9085dac85595695113ef7ae21cae8d1d5083379f03ad19d077d",
+    "OtzariaActionCore_OtzariaActionCore.bundle/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "OtzariaActionCore_OtzariaActionCore.bundle/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "OtzariaActionCore_OtzariaActionCore.bundle/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "OtzariaActionCore_OtzariaActionCore.bundle/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "OtzariaActionCore_OtzariaActionCore.bundle/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "OtzariaActionCore_OtzariaActionCore.bundle/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+  },
+  "production_changed_during_run": [],
+  "production_sha256": {
+    "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "2d245fb402f3398739ff2d1fab8fa0519c5e7ac2e880dd8ffdf73cc6f836ea8e",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": "c44d8268c1dfb60ebb2570639ae7b4fc9f8667153cdc6816f77d62e5213b9582",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+    "Source/Sefaria/Offline/SefariaExportModels.swift": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+    "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690"
+  },
+  "result": {
+    "checks": [
+      {
+        "name": "authoritative Otzaria empty catalog is complete",
+        "status": "PASS"
+      },
+      {
+        "name": "Otzaria categories without works remain visible",
+        "status": "PASS"
+      },
+      {
+        "name": "removing the last Otzaria book yields deletion authority",
+        "status": "PASS"
+      },
+      {
+        "name": "sefaria empty snapshot remains unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "sefaria categories-only snapshot remains unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "sefariaEmbedded empty snapshot remains unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "sefariaEmbedded categories-only snapshot remains unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "otzaria nonempty provider identities are preserved",
+        "status": "PASS"
+      },
+      {
+        "name": "sefaria nonempty provider identities are preserved",
+        "status": "PASS"
+      },
+      {
+        "name": "sefariaEmbedded nonempty provider identities are preserved",
+        "status": "PASS"
+      },
+      {
+        "name": "provider failure cannot become deletion authority",
+        "status": "PASS"
+      },
+      {
+        "name": "missing database cannot become an empty catalog",
+        "status": "PASS"
+      },
+      {
+        "name": "missing App Group cannot become an empty catalog",
+        "status": "PASS"
+      },
+      {
+        "name": "stale generation cannot authorize catalog deletion",
+        "status": "PASS"
+      },
+      {
+        "name": "cancelled catalog cannot authorize deletion",
+        "status": "PASS"
+      },
+      {
+        "name": "malformed work is not accepted as a complete empty snapshot",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign provider work is rejected before completeness",
+        "status": "PASS"
+      }
+    ],
+    "failed": 0,
+    "native_runtime_executed": false,
+    "passed": 17,
+    "scope": "portable original-service contract; explicit provider/platform fixtures"
+  },
+  "runner_sha256": "bcfbccc8a40cac51c057631a2e6124c2118321ecafea7ef22677fd3e1dd47f18",
+  "scope": "original complete-catalog service and projection, explicit provider/platform fixtures",
+  "spotlight_index_suite_rerun": false,
+  "suite": "service"
+}

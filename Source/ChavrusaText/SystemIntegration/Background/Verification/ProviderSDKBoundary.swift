@@ -38,9 +38,14 @@ enum ITorahStorageLock {
  static func tryWithLock<T>(name: String, block: () throws -> T) throws -> T? { fatalError() }
 }
 enum SefariaExportContract { static let currentSchema = "test" }
+actor SefariaSDKCatalogProvider: LibraryCatalogSnapshotProviding {
+ func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] { fatalError() }
+ func catalogSnapshot(forceRefresh: Bool) async throws -> LibraryCatalogSnapshot { fatalError() }
+}
 @MainActor final class SefariaBackend {
  static let shared = SefariaBackend()
  let sharedStorageIsReady = true
+ let catalog = SefariaSDKCatalogProvider()
 }
 @MainActor final class SefariaExpoLifecycleAdapter {
  static let shared = SefariaExpoLifecycleAdapter()

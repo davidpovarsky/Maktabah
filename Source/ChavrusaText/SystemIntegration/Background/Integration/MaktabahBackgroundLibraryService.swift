@@ -41,7 +41,7 @@ final class MaktabahBackgroundLibraryService {
     /// COMPLETE source snapshot. Callers batch their own output; this method
     /// never returns a prefix that could be mistaken for a deletion authority.
     func catalog(for backend: BackendID) async throws -> [LibraryCatalogNode] {
-        try await sourceCatalog(for: backend).nodes
+        try await sourceCatalog(for: backend, requireComplete: true).nodes
     }
 
     func books(in backend: BackendID, offset: Int = 0, limit: Int = 25) async throws -> [LibraryWork] {
@@ -157,14 +157,28 @@ final class MaktabahBackgroundLibraryService {
     }
 
     private func sourceWorks(for backend: BackendID) async throws -> [LibraryWork] {
-        try await sourceCatalog(for: backend).works
+        try await sourceCatalog(for: backend, requireComplete: false).works
     }
 
-    private func sourceCatalog(for backend: BackendID) async throws -> SourceCatalogSnapshot {
+    private func sourceCatalog(for backend: BackendID, requireComplete: Bool) async throws -> SourceCatalogSnapshot {
         let session = try await preparedSession(for: backend)
         let invocation = try await invocation(for: session)
-        let nodes = try await session.coordinator.catalog(for: backend)
+        let nodes: [LibraryCatalogNode]
+        let providerSnapshot: LibraryCatalogSnapshot?
+        if requireComplete && backend == .sefaria {
+            // Use the same original provider registered by SefariaBackend.
+            // Ordinary book discovery keeps its installed-work fallback.
+            let snapshot = try await SefariaBackend.shared.catalog.catalogSnapshot(forceRefresh: false)
+            nodes = snapshot.nodes
+            providerSnapshot = snapshot
+        } else {
+            nodes = try await session.coordinator.catalog(for: backend)
+            providerSnapshot = nil
+        }
         try await check(invocation, session: session)
+        if let providerSnapshot, !providerSnapshot.isComplete {
+            throw MaktabahBackgroundLibraryError.sourceUnavailable
+        }
         let task = Task.detached(priority: .utility) {
             try ActionLibraryProjection.works(nodes, invocation: invocation)
         }

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Run the original catalog service with explicit portable provider boundaries.
 
-No Apple SDK, real SQLite/Sefaria provider, Core Spotlight, app or extension
-runtime is claimed. Original core dependencies are compiled once and reused;
+The real Sefaria Hybrid provider and original JSON snapshot store execute with
+explicit external-provider fixtures. No Apple SDK, SQLite/network, Core Spotlight,
+app or extension runtime is claimed. Original core dependencies are reused;
 the unchanged Spotlight reconciliation suite is intentionally not rerun.
 """
 import argparse
@@ -18,6 +19,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--swift", default=shutil.which("swift"), required=shutil.which("swift") is None)
 parser.add_argument("--output", type=pathlib.Path, required=True)
 parser.add_argument("--scratch-path", type=pathlib.Path, required=True)
+parser.add_argument("--suite", choices=["service", "hybrid"], default="service")
 args = parser.parse_args()
 repo = pathlib.Path(__file__).resolve().parents[4]
 swift = pathlib.Path(args.swift).absolute()
@@ -31,12 +33,18 @@ background = repo / "Source/ChavrusaText/SystemIntegration/Background"
 test_dir = repo / "Tests/HQ/system-integration/spotlight"
 production = [
     repo / "Source/LibraryBackend/LibraryBackendModels.swift",
+    repo / "Source/LibraryBackend/LibraryBackendProtocols.swift",
+    repo / "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+    repo / "Source/Sefaria/Domain/SefariaModels.swift",
+    repo / "Source/Sefaria/Offline/SefariaExportModels.swift",
+    repo / "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
     repo / "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     repo / "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
     background / "Integration/MaktabahBackgroundLibraryService.swift",
 ]
 fixtures = [test_dir / "BackgroundCatalogProviderBoundary.swift",
-            test_dir / "BackgroundCatalogAcceptance.swift"]
+            test_dir / ("SefariaCatalogCompletenessAcceptance.swift" if args.suite == "hybrid"
+                        else "BackgroundCatalogAcceptance.swift")]
 dependencies = sorted((repo / "Source/Otzaria/Actions/Sources").rglob("*"))
 dependencies += sorted((background / "Core").glob("*.swift"))
 dependencies += [repo / "Source/Otzaria/Actions/Package.swift", background / "Package.swift"]
@@ -51,7 +59,10 @@ report = {
     "compiler": subprocess.check_output([str(swiftc), "--version"], text=True).strip(),
     "scope": "original complete-catalog service and projection, explicit provider/platform fixtures",
     "native_runtime_executed": False,
-    "original_provider_runtime_executed": False,
+    "original_external_provider_runtime_executed": False,
+    "original_hybrid_provider_included": True,
+    "original_json_snapshot_store_included": True,
+    "suite": args.suite,
     "spotlight_index_suite_rerun": False,
     "production_sha256": {str(p.relative_to(repo)): digest(p) for p in production},
     "dependency_sha256": {str(p.relative_to(repo)): digest(p) for p in dependencies},
@@ -114,7 +125,9 @@ try:
     report["commands"].append({"name": "catalog-contract", "command": [str(executable)],
                                "exit_code": runtime.returncode, "log_sha256": digest(log)})
     try:
-        report["result"] = json.loads(runtime.stdout)
+        # Preserve original provider diagnostics in the log; decode its final report.
+        report_start = runtime.stdout.rfind("\n{\n") + 1
+        report["result"] = json.loads(runtime.stdout[report_start:])
     except json.JSONDecodeError:
         report["unexpected_output"] = runtime.stdout[-10000:]
     report["exit_code"] = runtime.returncode

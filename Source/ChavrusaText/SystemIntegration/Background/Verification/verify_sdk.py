@@ -32,6 +32,7 @@ core = sorted((repo / "Source/Otzaria/Actions/Sources/OtzariaActionCore").rglob(
 background_core = sorted((background / "Core").glob("*.swift"))
 production = [
     repo / "Source/LibraryBackend/LibraryBackendModels.swift",
+    repo / "Source/LibraryBackend/LibraryBackendProtocols.swift",
     repo / "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     repo / "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
     repo / "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",

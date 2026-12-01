@@ -63,7 +63,7 @@ and `red-service`: the new Swift Build output layout and original resource-bundl
 placement were resolved before the actual RED/GREEN runs. Neither preparation
 attempt is counted as a behavioral catalog result.
 
-## Original-provider completeness follow-up remains open
+## Original-provider completeness follow-up
 
 The source audit at this base identified another independent issue:
 `SefariaHybridCatalogStore.catalog(forceRefresh:)` returns the available installed
@@ -75,8 +75,9 @@ undownloaded works can be treated as deleted.
 The existing `LibraryCatalogProviding` result contains only nodes. Internal
 `StoredCatalog` has `schemaVersion`, `savedAt` and `nodes`, but no result
 provenance is exposed. Nonempty counts or titles cannot authorize deletion.
-Ordinary offline discovery must continue; a separately coordinated original-
-provider snapshot contract is required before R4 can be accepted.
+Ordinary offline discovery continues. The separate additive provider snapshot
+contract and its original-provider regression are documented in
+[SEFARIA_COMPLETENESS.md](SEFARIA_COMPLETENESS.md). Native R4 acceptance remains open.
 
 Source audit: `provider-completeness-audit.json` under the evidence root,
 SHA-256 `59c9d28b96aa480e7fd667a9571fe9acf9588feb35957ce284cc0ce47616617b`.

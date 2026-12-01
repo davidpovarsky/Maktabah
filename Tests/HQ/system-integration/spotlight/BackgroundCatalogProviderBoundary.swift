@@ -1,7 +1,9 @@
 // Portable test boundary for platform/provider composition only.
 // The production service, Action Core, Background Core, models and projection are
-// compiled unchanged. This file does not execute SQLite, Sefaria, App Groups,
-// Apple SDK APIs, or Core Spotlight and makes no native-runtime acceptance claim.
+// compiled unchanged. The real Sefaria Hybrid catalog and JSON snapshot store
+// also execute; only its remote, package and offline-index entry points are
+// fixtures. No SQLite, network, App Groups, Apple SDK or Core Spotlight runtime
+// acceptance is claimed.
 import Foundation
 import OtzariaActionCore
 import MaktabahBackgroundCore
@@ -34,11 +36,37 @@ final class CatalogAdmissionFixture: @unchecked Sendable {
     static var nodes: [LibraryCatalogNode] = []
     static var generation: UInt64 = 0
     static var calls = 0
+    static var remoteCalls = 0
+    static var installedWorks: Set<String> = []
+    static var offlineIndexes: [String: SefariaOfflineIndexDTO] = [:]
     static var operation: (@MainActor (BackendID) async throws -> [LibraryCatalogNode])?
+    static var directory = newDirectory()
+    static var temporaryDirectories: [URL] = []
 
+    static func newDirectory() -> URL {
+        FileManager.default.temporaryDirectory
+            .appendingPathComponent("maktabah-catalog-fixture-" + UUID().uuidString, isDirectory: true)
+    }
     static func reset() {
-        nodes = []; generation = 0; calls = 0; operation = nil
+        nodes = []; generation = 0; calls = 0; remoteCalls = 0; operation = nil
+        installedWorks = []; offlineIndexes = [:]
         CatalogAdmissionFixture.shared.configure()
+        directory = newDirectory()
+        temporaryDirectories.append(directory)
+        SefariaBackend.shared.reset(directory: directory)
+    }
+    static func remoteCatalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {
+        remoteCalls += 1
+        if let operation { return try await operation(.sefaria) }
+        return nodes
+    }
+    static func offlineIndex(for work: String) throws -> SefariaOfflineIndexDTO {
+        guard let index = offlineIndexes[work] else { throw CatalogFixtureError.providerFailed }
+        return index
+    }
+    static func cleanup() {
+        for directory in temporaryDirectories { try? FileManager.default.removeItem(at: directory) }
+        temporaryDirectories = []
     }
 }
 
@@ -49,6 +77,9 @@ final class CatalogAdmissionFixture: @unchecked Sendable {
     func catalog(for backend: BackendID) async throws -> [LibraryCatalogNode] {
         precondition(backend == self.backend)
         CatalogProviderFixture.calls += 1
+        if backend == .sefaria {
+            return try await SefariaBackend.shared.catalog.catalog(forceRefresh: false)
+        }
         if let operation = CatalogProviderFixture.operation { return try await operation(backend) }
         return CatalogProviderFixture.nodes
     }
@@ -108,6 +139,34 @@ enum ITorahSharedContainer {
 @MainActor final class SefariaBackend {
     static let shared = SefariaBackend()
     let sharedStorageIsReady = true
+    var snapshot: SefariaCatalogSnapshotStore
+    var catalog: SefariaHybridCatalogStore
+
+    private init() {
+        let snapshot = SefariaCatalogSnapshotStore(directory: CatalogProviderFixture.directory)
+        self.snapshot = snapshot
+        catalog = SefariaHybridCatalogStore(remote: SefariaRemoteStore(),
+            packages: SefariaPackageManager(), offline: SefariaOfflineStore(), snapshot: snapshot)
+    }
+    func reset(directory: URL) {
+        let snapshot = SefariaCatalogSnapshotStore(directory: directory)
+        self.snapshot = snapshot
+        catalog = SefariaHybridCatalogStore(remote: SefariaRemoteStore(),
+            packages: SefariaPackageManager(), offline: SefariaOfflineStore(), snapshot: snapshot)
+    }
+}
+actor SefariaRemoteStore {
+    func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {
+        try await CatalogProviderFixture.remoteCatalog(forceRefresh: forceRefresh)
+    }
+}
+actor SefariaPackageManager {
+    func installedWorkKeys() async -> Set<String> { await CatalogProviderFixture.installedWorks }
+}
+actor SefariaOfflineStore {
+    func index(for work: String) async throws -> SefariaOfflineIndexDTO {
+        try await CatalogProviderFixture.offlineIndex(for: work)
+    }
 }
 struct SefariaRPCError: Error { let code: String }
 @MainActor final class SefariaExpoLifecycleAdapter {

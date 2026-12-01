@@ -4,6 +4,33 @@ protocol LibraryCatalogProviding: Sendable {
     func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode]
 }
 
+/// A result-bound completeness witness for reconciliation consumers. Ordinary
+/// catalog discovery may still return an installed subset.
+struct LibraryCatalogSnapshot: Sendable {
+    enum Origin: Sendable {
+        /// The original source provider's complete catalog, including its cache.
+        case sourceCatalog
+        /// A previously retained complete source catalog.
+        case retainedSnapshot
+        /// Only available installed work indexes; omissions are not deletions.
+        case installedSubset
+    }
+
+    let nodes: [LibraryCatalogNode]
+    let origin: Origin
+
+    var isComplete: Bool {
+        switch origin {
+        case .sourceCatalog, .retainedSnapshot: true
+        case .installedSubset: false
+        }
+    }
+}
+
+protocol LibraryCatalogSnapshotProviding: LibraryCatalogProviding {
+    func catalogSnapshot(forceRefresh: Bool) async throws -> LibraryCatalogSnapshot
+}
+
 protocol LibraryTextProviding: Sendable {
     func section(at locator: TextLocator) async throws -> LibraryTextSection
 }
