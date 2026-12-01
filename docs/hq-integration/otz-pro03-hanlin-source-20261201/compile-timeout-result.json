@@ -1,0 +1,35 @@
+{
+  "test_prefix": "testSourceReceipt",
+  "expected_tests": [
+    "testSourceReceiptDoesNotInventDestinationForOtherReaderResults",
+    "testSourceReceiptFailureAndUncertainEffectsNeverCreateControls",
+    "testSourceReceiptGetSectionUsesOriginalCoreLocatorAndDispatcherIdentity",
+    "testSourceReceiptOriginalResolverRemainsAvailableWithoutContentGrant",
+    "testSourceReceiptRejectsDifferentSessionOrSourceGeneration",
+    "testSourceReceiptRejectsExtraContentMalformedOrOversizedJSON",
+    "testSourceReceiptRejectsForeignProviderWithSameToolName",
+    "testSourceReceiptRejectsForeignWorkEvenInsideWellFormedReceipt",
+    "testSourceReceiptRejectsMismatchedCoreEnvelope",
+    "testSourceReceiptRejectsWithdrawnReaderConsentAndSearchOnlyGrant"
+  ],
+  "passed_tests": [],
+  "warnings": 0,
+  "status": "FAIL",
+  "exit_code": 124,
+  "hanlin_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "adapter_sha256": "7250da3042f437fd963043fcd2ba19e225e36d0a057352356fddf8ffe491a02f",
+  "inputs": 75,
+  "command": [
+    "swift",
+    "test",
+    "--scratch-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/hh",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinHostAdapterTests/testSourceReceipt"
+  ],
+  "boundary": "Actual frozen SDK Contracts + complete original HostDispatcher + actual ActionCore + actual adapter; explicit backend/authority/native-receipt doubles. No AgentSession, app, provider, native UI or device acceptance."
+}

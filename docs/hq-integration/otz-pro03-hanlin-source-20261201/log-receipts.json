@@ -1,0 +1,20 @@
+{
+  "compile-timeout-swift-test.log.gz": {
+    "original_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-hanlin-source-attempt1/swift-test.log",
+    "raw_sha256": "415925f40a9821d2e8a864dd0a65129c24dacbe4fe586378ae31e2f807f31f99",
+    "gzip_sha256": "b222c4d25fc2ba9dc2485ba3b31e2f0674ed1f9707ceccb954c4b471f10d6b64",
+    "raw_bytes": 1417
+  },
+  "resumed-collector-error-swift-test.log.gz": {
+    "original_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-hanlin-source-attempt2/swift-test.log",
+    "raw_sha256": "11a7e09ae0d982dbb09fd45d0dfbfda6334b098b3fc4acdab0c97fa7ff502aed",
+    "gzip_sha256": "88b81115a030ef85196e4906515c3289beffc940c4addddee0166e01f22d0ce5",
+    "raw_bytes": 4553
+  },
+  "final-swift-test.log.gz": {
+    "original_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-hanlin-source-final/swift-test.log",
+    "raw_sha256": "1e064bb4fe59e76c3e662bff2bd158f0dd3a19bff078881cce46c1f90b5b9e59",
+    "gzip_sha256": "28900c30c7404bd3566a0eff197f1173c3b25bdf6339ccf976d8dcf00184260b",
+    "raw_bytes": 3084
+  }
+}

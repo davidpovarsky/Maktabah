@@ -1,0 +1,22 @@
+{
+  "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift": {
+    "base_sha256": "893cd11a9b815efd8205455ef45f2f277e49f4172135f2ad0e92af173457370f",
+    "new_sha256": "7250da3042f437fd963043fcd2ba19e225e36d0a057352356fddf8ffe491a02f"
+  },
+  "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+    "base_sha256": "d409df3984820713f3eb7155a6593a72daba24a3865c15e53ccfabb328d1d3b0",
+    "new_sha256": "8f4bbebde39f69b49a8e833b8fd28c5b1b578f55c36679d8fea406248b9a632f"
+  },
+  "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": {
+    "base_sha256": "4c08aed785f66a33cb55a1204880147bd35029a39f8958e3f58734982949ab16",
+    "new_sha256": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b"
+  },
+  "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": {
+    "base_sha256": "72da198f8ee81710993911535f18fe622ffef25549c1f7544e1bb1a2d917f1e9",
+    "new_sha256": "b4fb830f143abbb29f13532193cfe294f4ea6337d80b07338a029a1ee07ad920"
+  },
+  "Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift": {
+    "base_sha256": "e9c9d37e7d5ca55fec1fd885bc9477f3d2019fda180e5a92fb34aa01b88c967c",
+    "new_sha256": "d9c1b4f1bd6f63d57be3273f98535bcf31ac09d58a1d5264d80e7c32d3c129a1"
+  }
+}

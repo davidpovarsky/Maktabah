@@ -1,0 +1,21 @@
+{
+  "command": [
+    "swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "result": {
+    "code": 0,
+    "out": "",
+    "err": ""
+  },
+  "boundary": "Syntax-only parse observed0; not Apple typecheck or native acceptance.",
+  "source_sha256": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "8f4bbebde39f69b49a8e833b8fd28c5b1b578f55c36679d8fea406248b9a632f",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b"
+  }
+}
