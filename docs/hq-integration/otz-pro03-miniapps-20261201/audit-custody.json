@@ -1,0 +1,150 @@
+{
+  "current_integration_sha": "1f7d95ee3137284dadfcae9976417673739445e9",
+  "full_comment_count": 8,
+  "full_task_count": 9,
+  "fully_read_upstream_tasks": [
+    {
+      "comments_read": 0,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917858139776",
+      "modified_at": "2026-11-28T21:47:02.321Z",
+      "notes_characters": 5550,
+      "snapshot_bytes": 8512,
+      "snapshot_sha256": "57aac57a1b1da65411961df35a7626e9a3c369cdc1073d44df7b24c63288ce92"
+    },
+    {
+      "comments_read": 0,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917858139353",
+      "modified_at": "2026-11-28T21:47:02.250Z",
+      "notes_characters": 17904,
+      "snapshot_bytes": 22677,
+      "snapshot_sha256": "5e2c35d7692945bd2e794ddf2693d0a9d41913924603588c731dfc34b9e1e691"
+    },
+    {
+      "comments_read": 0,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917858139541",
+      "modified_at": "2026-11-28T19:44:01.180Z",
+      "notes_characters": 19708,
+      "snapshot_bytes": 27551,
+      "snapshot_sha256": "a12200719073aee16e382066458d8fa8ca6e8f964bdbe5c2a96474080de95ff2"
+    },
+    {
+      "comments_read": 1,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917894278244",
+      "modified_at": "2026-11-29T00:13:43.427Z",
+      "notes_characters": 30592,
+      "snapshot_bytes": 45954,
+      "snapshot_sha256": "b1cd5ac9153b8f80bd6c6ab824042d8bcb60bcfcac4d9ef097f3da2b336d73b6"
+    },
+    {
+      "comments_read": 0,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917943178136",
+      "modified_at": "2026-11-28T21:47:02.241Z",
+      "notes_characters": 17291,
+      "snapshot_bytes": 22586,
+      "snapshot_sha256": "b8a9c64584e0f31c5745125432eb3bc5f092d610c7d0926d1b9c0f78f1f0f8ca"
+    },
+    {
+      "comments_read": 0,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917858139672",
+      "modified_at": "2026-11-28T23:53:57.571Z",
+      "notes_characters": 2819,
+      "snapshot_bytes": 4515,
+      "snapshot_sha256": "10b4648308dd30ac818f82d2e1b9af7847c6ad347442955baacfee18b2f26b42"
+    },
+    {
+      "comments_read": 5,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917943204408",
+      "modified_at": "2026-11-30T16:42:59.701Z",
+      "notes_characters": 43857,
+      "snapshot_bytes": 74676,
+      "snapshot_sha256": "0028fcedcf3f21f75a13280f42229b233e29e6e1a93e4cb70b9659a3fca237b3"
+    },
+    {
+      "comments_read": 0,
+      "full_notes_and_comments_read": true,
+      "gid": "1220918048685221",
+      "modified_at": "2026-11-28T22:30:26.678Z",
+      "notes_characters": 12569,
+      "snapshot_bytes": 14892,
+      "snapshot_sha256": "0e81389fe1d17ea0e0d5ced79a3c29f3eea77390790881fad4a8d86630f6670c"
+    },
+    {
+      "comments_read": 2,
+      "full_notes_and_comments_read": true,
+      "gid": "1220917894260371",
+      "modified_at": "2026-11-30T16:42:59.725Z",
+      "notes_characters": 43473,
+      "snapshot_bytes": 64883,
+      "snapshot_sha256": "008b875449e623998f30ea1e686df155ef5974eb721eda46cd7a3923c2fa6947"
+    }
+  ],
+  "integration_file_bindings": [
+    {
+      "bytes": 41677,
+      "git_blob": "ff69cc53d95a8b3d3d25bf11c728b5c82bc4d1d8",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "sha256": "ecdc0ff311eabcefd4383895bbea808418cd6908041edfddd31fdfc4563067a1"
+    },
+    {
+      "bytes": 133350,
+      "git_blob": "ab176fde73d155743ead2236b1723925976929af",
+      "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+      "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184"
+    },
+    {
+      "bytes": 200510,
+      "git_blob": "874fe0cfc89b211e6bd60cf90a6ab7826e8401e8",
+      "path": "docs/hq-integration/runtime27/R27_CASES.json",
+      "sha256": "6538c21575ff67d5bfa08f5966968a143407ddec81a9fc51b8b847c84df9c8ed"
+    },
+    {
+      "bytes": 63252,
+      "git_blob": "d71388acce11c1feca0ecab30db9802d73c3e03c",
+      "path": "Scripts/CI/runtime27-release-manifest.json",
+      "sha256": "15c750a5029f329c680eaf0ce8c07970ef1b432601a23b1f063a972b82dde3b1"
+    }
+  ],
+  "integration_source_trees": {
+    "Source/ChavrusaText/HanlinHostAdapter": "4277759f537cc0d84bf51ed15c4a959ca61582bb",
+    "Source/ChavrusaText/ReaderHost": "95adf6a5663fcee180c5a6313a9b66c6842d77c4",
+    "Source/ChavrusaText/StudyWorkspace": "d7a8602311e80b90029a867e4ec3b5956ca08732",
+    "Source/ChavrusaText/UIRoutingHost": "61887cb0bfe851f2d72fab9a765abdb0207d684f"
+  },
+  "miniapps_branch_base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "native116": {
+    "affected_historical_hanlin_passes": 2,
+    "current_native_passes_granted": 0,
+    "failed": 34,
+    "historical_application_sha": "f2e3fecbd3e6f36d8a8b7edd7c95e6015acb48fb",
+    "historical_control_sha": "ec14460748dc79818b1a7a3f269a54e3a1ddfaa9",
+    "passed": 82,
+    "policy": "Use newer exact matching successful receipts before scheduling affected native repeats. Changed test-file hashes alone do not establish complete behavioral impact.",
+    "reuse_pending_historical_passes": 80,
+    "rows": 116,
+    "skipped": 0
+  },
+  "native_test_commit": "fdd03be5399cba04464910391181cd28ef815447",
+  "physical_acceptance": false,
+  "private_operational_notes_published": false,
+  "private_raw_audit": {
+    "artifact": "build/miniapps-recovery-20261201/native-acceptance-source-audit-v2.json",
+    "bytes": 388641,
+    "contains_full_asana_text": false,
+    "custodian": "OTZ-PRO-03-MiniApps",
+    "note": "Raw audit references complete private Asana snapshots and derived findings. Original full snapshots remain separately retained privately.",
+    "published_raw": false,
+    "retained_on": "Authorized Google development workspace",
+    "sha256": "4cff0afbdbafe752889d1fc70754a638763e2c1ccd49a101a08a8b321ac2fad5"
+  },
+  "product_commit": "4becc6149abb64f0bbc4e5766d5c44659e0910e0",
+  "release_acceptance": false,
+  "runner_source_changes": 0,
+  "schema": "otz-pro03.native-gate-audit-custody.v1"
+}
