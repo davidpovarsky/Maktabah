@@ -311,8 +311,22 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             let text = original.sourceText.readerPlainText
             try require(!text.isEmpty && text.utf8.count <= 65_536,
                         "Original selected read-action text is missing or oversized")
+            // Independent compact-reader witness from the same original bounded
+            // segment. GetPassageText text keeps its existing source-only contract.
+            let presentedMode = TextViewState.shared.readerTextMode
+            try require(presentedMode == .source,
+                        "The original display owner must actually be in source mode for the compact witness")
+            let presented = LibraryPresentationPolicy.text(source: original.sourceText,
+                translation: original.translation, mode: presentedMode)
+            let projected = LibraryStudyTextRanges.DirectionalProjection(presented).text
+            let compact: [String: Any] = [
+                "locator": original.locator.persistenceKey, "mode": presentedMode.rawValue,
+                "rawSourceSHA256": digest(Data(original.sourceText.utf8)),
+                "text": presented, "sourceSHA256": digest(Data(presented.utf8)),
+                "projectedText": projected, "projectedSHA256": digest(Data(projected.utf8))
+            ]
             return (["locator": requested.persistenceKey, "resolvedLocator": resolved.persistenceKey,
-                     "text": text, "sourceSHA256": digest(Data(text.utf8))], section)
+                     "text": text, "sourceSHA256": digest(Data(text.utf8)), "compact": compact], section)
         }
         let (contentsText, contentsSection) = try await textWitness(firstContents.locator)
         let referenceInput: String
