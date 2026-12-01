@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-01T19:23:40.819672+00:00",
+  "parent": "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+  "head": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "method": "fast-forward preserving original navigation commit",
+  "source_delta": " .../ViewModel/Extensions/Reader+Content.swift      |   4 +-\n .../Search/ViewModel/SearchHitResolver.swift       | 118 +++++++++++--\n .../Search/iOS/SearchResultsListView.swift         |  41 +++--\n Source/Features/Search/macOS/OptionSearchVC.swift  |  33 +++-\n .../StudyLayout/LibraryStudyCommentaryPane.swift   |   2 +-\n .../StudyLayout/LibraryStudyLayoutController.swift |  21 ++-\n .../StudyLayout/LibraryStudyModels.swift           |  89 ++++++++++\n Source/Otzaria/Storage/ITorahSharedContainer.swift | 190 +++++++++++++--------\n .../UnifiedSearchSessionController.swift           |   5 +-\n 9 files changed, 386 insertions(+), 117 deletions(-)\n",
+  "evidence": "docs/hq-integration/otz-pro02-navigation-20261201/candidate-linux-attempt1/RESULT.json",
+  "apple_native": "NOT_RUN",
+  "historical_source79": "RETAINED_NOT_RERUN"
+}

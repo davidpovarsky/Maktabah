@@ -1,0 +1,24 @@
+{
+  "id": "job_1f70b2e3876b",
+  "type": "job_result",
+  "source": "script_run@host_7ec8382e82747448",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_7ec8382e82747448",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796151573.5246809,
+  "started_at": "2026-12-01T18:59:33.585861+00:00",
+  "finished_at": "2026-12-01T18:59:42.992622+00:00",
+  "duration_s": 9.41,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 120,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"state\":\"PUSHED_AND_READ_BACK\",\"head\":\"339b0c88b4d5e6977f352cfd1c0ae682a632c6c2\",\"ref\":\"refs/heads/codex/otz-pro02-integration-20261201\",\"remote\":\"339b0c88b4d5e6977f352cfd1c0ae682a632c6c2\\trefs/heads/codex/otz-pro02-integration-20261201\"}\nremote: \nremote: Create a pull request for 'codex/otz-pro02-integration-20261201' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/Maktabah/pull/new/codex/otz-pro02-integration-20261201        \nremote: \nTo https://github.com/davidpovarsky/Maktabah.git\n * [new branch]        codex/otz-pro02-integration-20261201 -> codex/otz-pro02-integration-20261201"
+}

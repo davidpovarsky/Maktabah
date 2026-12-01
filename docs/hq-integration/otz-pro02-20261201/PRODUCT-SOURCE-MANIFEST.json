@@ -1,0 +1,87 @@
+{
+  "base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "candidate": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "files": [
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "base_blob": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
+      "candidate_blob": "ef0129274513ecaa7c79947205d662f660b40047",
+      "base_sha256": "6d753a647a46ac9f347f6305bc45b73b36d7940fa288243f3b5fe131c18d5f48",
+      "candidate_sha256": "4027596ff38a19bef817a6cbd1d5f56b16171163776f9655a0670f55a059fcf0",
+      "base_bytes": 21681,
+      "candidate_bytes": 21793
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "base_blob": "16b2706f4f4a2e38303eb0635f041c67adbd88ed",
+      "candidate_blob": "9cf2a6f85b9c9bfd235a6d9816b877383abacfb0",
+      "base_sha256": "1956eebbae45bcd7c22550b4ffed6daba1c5ba3ed6c4336e1dbf7ec5a6fa87b4",
+      "candidate_sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "base_bytes": 2763,
+      "candidate_bytes": 6303
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "base_blob": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
+      "candidate_blob": "ffafc7945e802eb44e22bb9606eb024637bbdb7c",
+      "base_sha256": "826ff7b642ebe62366d44ecb1906ffebcc8e994c2a7d2bbd8d257999540a8f42",
+      "candidate_sha256": "09b0b02fc45046854121489c9e078dbb206880c85076a66cc4cb7d8d41fd6671",
+      "base_bytes": 22981,
+      "candidate_bytes": 23463
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "base_blob": "2d2a5651b8030872c4494a1a72e0ef64ac5254fe",
+      "candidate_blob": "4320a4d262e1b5c49e64fb55b22dd338d9473e12",
+      "base_sha256": "eaf3d69061a30fd30994d24a6e83894a70780ea2ba81d996bde2435d470322e0",
+      "candidate_sha256": "78e2c421451f86386749f07a4f67f7c4b99478f627cbac92fcc14df3c5d97379",
+      "base_bytes": 26726,
+      "candidate_bytes": 27730
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "base_blob": "9c08afe84f8f5dfcabf3249295c68e2a1fcd7934",
+      "candidate_blob": "42be16115cb543d1149764a6034ca20797731a66",
+      "base_sha256": "52384a13a18409831478a9d929058c7d5adbce57d92e111ac37453f63b6e8295",
+      "candidate_sha256": "abb95d45c7f9a7d9ffc0a97d9fc97787e3b9aa4696ad5430a2f1a1ede8b7ecf1",
+      "base_bytes": 5889,
+      "candidate_bytes": 5840
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "base_blob": "200c870553724537b07437ff3a91ab5347b12f7f",
+      "candidate_blob": "e6593af941d0ac07407575a5bfb24cbb3c808d5b",
+      "base_sha256": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d",
+      "candidate_sha256": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3",
+      "base_bytes": 10678,
+      "candidate_bytes": 10719
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "base_blob": "d16aee19cf7a100630c3afb3807f72e2bce441b8",
+      "candidate_blob": "8b61de38436e4a74597ae40e52804a2a9974628d",
+      "base_sha256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "candidate_sha256": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8",
+      "base_bytes": 7367,
+      "candidate_bytes": 11402
+    },
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "base_blob": "8df9fc1232e154fae2787f4dbddf199c7f00494c",
+      "candidate_blob": "77fd7b451474fc0386ecb26802697170b021df42",
+      "base_sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67",
+      "candidate_sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+      "base_bytes": 42358,
+      "candidate_bytes": 43364
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "base_blob": "f8f05f312a67ab7e50577ab382bf3c84590c8d53",
+      "candidate_blob": "ed8c186c08b3eca9c35a5a031d2aba2004385109",
+      "base_sha256": "252849ada7ce942c1d934e35f5ee486e636ea49f00663308e99bbff37185b60f",
+      "candidate_sha256": "e3e3b85592dff4ba7c1e37c4d117affb0e065f019c1de07919048945a631db82",
+      "base_bytes": 38402,
+      "candidate_bytes": 38464
+    }
+  ]
+}

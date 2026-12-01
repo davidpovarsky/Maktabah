@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-01T18:11:25.398625+00:00",
+  "study_base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "study_product": "f1a12ccb9ab286f881a527a39fee234db3c7c025",
+  "study_source_tree": {
+    "exit": 0,
+    "out": "fb2029be363196850e524c50c686245ce74eac01"
+  },
+  "f1a_source_tree": {
+    "exit": 0,
+    "out": "fb2029be363196850e524c50c686245ce74eac01"
+  },
+  "release_branch": "codex/otzaria-release-completion-20261129",
+  "release_head": "d1da43ebe5dde0ab4f375cf67bb455c41a97026b",
+  "study_vs_sys_source": {
+    "exit": 0,
+    "out": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift\nSource/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift\nSource/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuPage.swift\nSource/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift\nSource/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift\nSource/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuText.swift\nSource/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift\nSource/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings\nSource/UI/iOS/MaktabahApp.swift\nSource/UI/iOS/Views/iOSMainView.swift"
+  },
+  "decision": "Preserve Study base. d1da is a parallel release branch, not a newer integrated Study product. OTZ-PRO-03 must retain entire Study sources and gates when integrating; no cross-lane branch replacement.",
+  "is_f1a_ancestor_of_release": {
+    "exit": 1,
+    "out": ""
+  },
+  "is_f1a_ancestor_of_sys_cfda": {
+    "exit": 1,
+    "out": ""
+  },
+  "sys_study_sources_equivalent": true,
+  "ancestry_note": "The exit1 fields measure git ancestry only. cfda contains equivalent Study sources; observed Source differences are only system menus and app composition listed below."
+}
