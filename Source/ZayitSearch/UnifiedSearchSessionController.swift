@@ -635,8 +635,9 @@ final class UnifiedSearchSessionController {
             let shouldRecord = UserDefaults.standard.recordSearchHistory
             let targetContentId: Int
             if let backendLocator = item.backendLocator {
-                let resolved = ReaderDestinationResolver.resolve(locator: backendLocator)
-                targetContentId = LegacyIdentityRegistry.shared.id(for: resolved.sectionLocator)
+                // The original Reader resolves this exact hit into its section
+                // and focused segment when consuming the registered content ID.
+                targetContentId = LegacyIdentityRegistry.shared.id(for: backendLocator)
             } else {
                 targetContentId = item.page
             }

@@ -1,0 +1,132 @@
+{
+  "base": "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+  "variant": "baseline",
+  "scope": "Exact original Search open/resolve methods and Reader initial/typed/internal load methods; real locator/parser/registry methods and request coordinator. Controlled UI, catalog, provider and render boundaries.",
+  "manifest_sha256": "96da76e9f64c2f15457c858e2ead33faabd86a9be6b8749dd1a64b396c7f3d58",
+  "runner_sha256": "29d7a7ded8c2c3d0e1adcbc2a7a73a54b6fd33403c1b88480058fd5483f7564a",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "toolchain_exit": 0,
+  "toolchain_status": "completed",
+  "compile_argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-j",
+    "1",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/tmp/otz-pro02-navigation-baseline-nbgmrt_5/result/ModuleCache",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/Boundaries.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalBackendError.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalLegacyIdentityRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalLocatorTypes.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalReaderMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalReaderScrollTarget.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalSearchMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/OriginalSefariaRef.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/ReaderContentLoadCoordinator.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/ReaderDestinationResolver.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/ReaderInitialContentRequest.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/RegressionMain.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/SearchMode.swift",
+    "/mnt/development/projects/otz-pro02-20261201/navigation/docs/hq-integration/otz-pro02-navigation-20261201/baseline-inputs-attempt1/baseline/SearchResultItem.swift",
+    "-o",
+    "/tmp/otz-pro02-navigation-baseline-nbgmrt_5/result/regression"
+  ],
+  "compile_exit": 0,
+  "compile_status": "completed",
+  "run_exit": 1,
+  "run_status": "completed",
+  "binary_sha256": "facfaa0881c85829963b405cf52b3ad9caf2577fecc1a1dec8cdd954c9832891",
+  "checks": [
+    {
+      "detail": "",
+      "name": "original_resolver_distinguishes_section_and_segment",
+      "passed": true
+    },
+    {
+      "detail": "registered=sefaria|Genesis|ref:Genesis 1",
+      "name": "search_caller_registers_exact_sefaria_hit",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "search_caller_retains_original_query_and_highlight_options",
+      "passed": true
+    },
+    {
+      "detail": "registered=sefariaEmbedded|Genesis|ref:Genesis 1",
+      "name": "search_caller_registers_exact_embedded_hit",
+      "passed": false
+    },
+    {
+      "detail": "section=sefaria|Genesis|ref:Genesis 1; focus=sefaria|Genesis|ref:Genesis 1:3; selected=sefaria|Genesis|ref:Genesis 1:3",
+      "name": "existing_typed_reader_service_preserves_focus_control",
+      "passed": true
+    },
+    {
+      "detail": "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+      "name": "initial_handoff_does_not_overwrite_registered_focus_with_nil",
+      "passed": false
+    },
+    {
+      "detail": "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+      "name": "original_search_to_initial_reader_preserves_exact_hit",
+      "passed": false
+    },
+    {
+      "detail": "section=sefariaEmbedded|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+      "name": "original_embedded_search_to_reader_preserves_exact_hit",
+      "passed": false
+    },
+    {
+      "detail": "section=sefaria|Rashi on Berakhot|ref:Rashi on Berakhot 15b; focus=nil; selected=nil",
+      "name": "nested_commentary_hit_retains_full_segment_depth",
+      "passed": false
+    },
+    {
+      "detail": "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+      "name": "section_request_does_not_inherit_previous_segment_focus",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "same_initial_request_is_consumed_only_once",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "pre_cancelled_initial_task_cannot_dispatch_content",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "superseded_same_section_fetch_cannot_publish_late_content",
+      "passed": true
+    },
+    {
+      "detail": "section=sefaria|Genesis|ref:Genesis 1; focus=nil; selected=nil",
+      "name": "same_section_replacement_retains_new_exact_focus",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "backend_generation_change_rejects_pending_content",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "foreign_work_registered_id_cannot_replace_reader_owner",
+      "passed": true
+    },
+    {
+      "detail": "section=otzaria|book:8042|line:0; focus=otzaria|book:8042|line:0; selected=otzaria|book:8042|line:0",
+      "name": "original_otzaria_line_zero_remains_exact_content",
+      "passed": true
+    }
+  ],
+  "passed": 10,
+  "failed": 7
+}

@@ -109,6 +109,7 @@ extension ReaderViewModel {
             defer { if Task.isCancelled { request.invalidate() } }
             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
             var target = locator
+            var targetFocus: TextLocator? = nil
             var hasExplicitLocator = false
             if let initialContentId {
                 if let initialLocator = LegacyIdentityRegistry.shared.locator(for: initialContentId) {
@@ -119,6 +120,7 @@ extension ReaderViewModel {
                     }
                     let resolved = ReaderDestinationResolver.resolve(locator: initialLocator)
                     target = resolved.sectionLocator
+                    targetFocus = resolved.focusLocator
                     if let focus = resolved.focusLocator {
                         self.selectedSegmentLocator = focus
                         guard self.contentRequestIsCurrent(request, book: book),
@@ -180,7 +182,7 @@ extension ReaderViewModel {
             guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
             self.backendLoadTask = nil
             guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
-            self.loadBackendContent(LibraryReaderDestination(sectionLocator: target, focusLocator: nil), continuing: request)
+            self.loadBackendContent(LibraryReaderDestination(sectionLocator: target, focusLocator: targetFocus), continuing: request)
         }
     }
 
