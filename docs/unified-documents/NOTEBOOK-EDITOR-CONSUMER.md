@@ -4,11 +4,11 @@ Status: source integration; full application compilation, runtime resources and 
 
 ## Immutable dependency
 
-The iOS application consumes the original dynamic NotebookKit product through the Vendor/NotebookEditorSDK Git submodule, from https://github.com/davidpovarsky/notebook-hebrew.git at e7ac497c3a89d38ea57347814bca2dc7a781ba20.
+The iOS application consumes the original dynamic NotebookKit product through the Vendor/NotebookEditorSDK Git submodule, from https://github.com/davidpovarsky/notebook-hebrew.git at 718d21f2127c0b2e561f807f2ffed81f202e3ca8.
 
-- NotebookKit package tree: 2a25d6bbd4351e7f54b2b477b01b7926827b0f8b.
-- Original sibling NotesSyncKit package tree: 76778a5250c82f15027a2c11c8f9edee385c0330.
-- The existing 14-check SDK receipt belongs to this graph. A different NotesSyncKit tree requires its own composition evidence even when the NotebookKit tree is unchanged.
+- NotebookKit package tree: cf66446c3feb4737d4ccdbf3824003e7783386e9.
+- Original sibling NotesSyncKit package tree: a9ea1f7470b446d9daa61f6921dbb15584b2a290.
+- The original 14-check SDK receipt belongs to the earlier e7ac497c graph. The current pin is the exact producer 718d21f full app build-for-testing source, including the original exact UTF-8 acknowledgement/identity corrections 1e5bb19 and 52d90b8. PRO-01 reports two additional focused Unicode checks; their exact receipts are being collected. Receipt reuse must name the tested source/dependency graph and affected behavior; none of those results qualifies the Otzaria consumer app.
 - Three remote package pins are imported verbatim from the original SDK lock: BeautifulMermaid 1.0.4, elk-swift 1.0.2 and SwiftMath 1.7.3. Every pre-existing Otzaria pin is preserved.
 - Restore the exact submodule with git submodule update --init Vendor/NotebookEditorSDK; use its committed Packages/NotebookKit manifest. Never copy its editor, store or resource implementations into the host.
 
