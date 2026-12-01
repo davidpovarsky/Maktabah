@@ -1,0 +1,16 @@
+{
+  "status": "ADMITTED_RETAINED_ORIGINAL_SOURCE_ONLY",
+  "host": "development-server",
+  "started_at": "2026-12-01T19:05:01.705696+00:00",
+  "available_before_bytes": 27861282816,
+  "archive_plus_database_bytes": 6484966444,
+  "compile_and_evidence_budget_bytes": 268435456,
+  "os_and_concurrent_growth_margin_bytes": 2147483648,
+  "required_available_bytes": 8900885548,
+  "source_sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+  "receiver_sha256": "2e792d293768054195a39cb693460bb3deb6f5dd2bec74e622aab8e1b335d557",
+  "windows_source_receipt_sha256": "91b06cbd051ab3aeec57204e69f566022a39fc54f5fd5df4b8b6ee6de493c035",
+  "original_installation_manifest_present": false,
+  "public_downloads": 0,
+  "app_installation": false
+}

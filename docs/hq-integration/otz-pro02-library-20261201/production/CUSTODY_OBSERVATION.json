@@ -1,0 +1,21 @@
+{
+  "available_now_bytes": 12535558144,
+  "corpus_entries": [
+    "seforim.db"
+  ],
+  "database_hash_repeated": false,
+  "database_identity": {
+    "bytes": 4355063808,
+    "ctime_ns": "1796153479307977440",
+    "device": 2049,
+    "inode": "1930676",
+    "mtime_ns": "1796153449772837163"
+  },
+  "database_mode": "0o444",
+  "database_path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/corpus/seforim.db",
+  "no_payload_copies_created_for_packaging": true,
+  "observed_at": "2026-12-01T19:42:18.375683+00:00",
+  "original_installation_manifest_present": false,
+  "schema": "otz-pro02.production-custody-observation/1",
+  "source_hash_proof_sha256": "64fbc19b7463a913ce14f9ac489155591abdffa40b0813e43a64ae488380318f"
+}

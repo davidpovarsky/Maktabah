@@ -1,0 +1,3 @@
+{"case":"full_v40_original_source_startup_validation","elapsed_seconds":0.002164006233215332,"scope":"actual-original-full-v40-legacy-source-manifest-absent","status":"PASS"}
+{"case":"full_v40_original_source_full_validation","elapsed_seconds":32.524505972862244,"scope":"actual-original-full-v40-legacy-source-manifest-absent","status":"PASS"}
+{"app_installation":false,"database_bytes":4355063808,"failed":0,"index_engine_acceptance":false,"native_ui":false,"original_installation_manifest_present":false,"passed":2,"scope":"actual-original-full-v40-storage-source-compatibility","skipped":0,"sqlite_version":"3.45.1"}

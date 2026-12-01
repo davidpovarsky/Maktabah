@@ -1,0 +1,18 @@
+{
+  "available_after_bytes": 25499856896,
+  "available_before_bytes": 27862417408,
+  "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/seforim-schema7.db.zst",
+  "elapsed_seconds": 513.8413049429946,
+  "error": "RuntimeError: Transfer ended before complete original archive",
+  "expected_bytes": 2129902636,
+  "expected_sha256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+  "finished_at": "2026-12-01T19:15:07.546698+00:00",
+  "host": "development-server",
+  "pid": 1173748,
+  "public_downloads": 0,
+  "received_bytes": 155639808,
+  "schema": "otz-pro02.retained-v40-receive/1",
+  "source": "Windows retained original compressed release",
+  "started_at": "2026-12-01T19:06:33.705336+00:00",
+  "status": "FAIL_NOT_ACCEPTED"
+}
