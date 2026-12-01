@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-01T22:59:38.623018+00:00",
+  "worktree": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy",
+  "parent": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+  "commit": "818e301111e67ee08c73a33363227465de0d0d8b",
+  "status": "",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "sha256": "9a8b64038b95f87d20c3a020de6b824eb5e452392a694af865597891a8b05d64"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+      "sha256": "3672a7704f58961915a2b2cba6624a7287020624ab2e9da95c56fb9edaf094b5"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+      "sha256": "82aec5def4e08dde64fcf0acabd97190eed43bb80d15caf01120124d859d590c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+      "sha256": "063d99b130f4cb1cea0e20878490c8c58f5c3ec43d41d9249fda2eab0051c0fa"
+    }
+  ],
+  "commit_output": "[otz/pro01-r5-share-copy-20261201 818e301111] Preserve native Share copy alongside saved-note actions\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 4 files changed, 27 insertions(+), 1 deletion(-)"
+}

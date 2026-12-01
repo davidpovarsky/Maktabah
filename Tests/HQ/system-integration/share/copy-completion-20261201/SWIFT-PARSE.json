@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-01T22:47:11.957373+00:00",
+  "scope": "Full-file Swift frontend syntax only; no UIKit/SwiftUI/XCTestUI SDK type checking, Apple build or native host execution.",
+  "files": {
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "b95eaa1011688fad5904d288ad8e24503a65df61b0dfddbcae9a5ff42f56c13f",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "18da0aa579d4d34d2161d79ad10b96a37efde93a83b868bae18f8caf6fc98653",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift": "9a8b64038b95f87d20c3a020de6b824eb5e452392a694af865597891a8b05d64",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift": "3672a7704f58961915a2b2cba6624a7287020624ab2e9da95c56fb9edaf094b5",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift": "82aec5def4e08dde64fcf0acabd97190eed43bb80d15caf01120124d859d590c",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift": "063d99b130f4cb1cea0e20878490c8c58f5c3ec43d41d9249fda2eab0051c0fa"
+  },
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-swift-version",
+    "6",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy/Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift"
+  ],
+  "exit": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "finished_at": "2026-12-01T22:47:12.256274+00:00",
+  "status": "PASS"
+}

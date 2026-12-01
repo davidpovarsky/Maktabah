@@ -1,0 +1,57 @@
+{
+  "started_at": "2026-12-01T22:51:30.226669+00:00",
+  "source": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+  "baseline": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+  "fixture_sha256": "3170054016f1c2d16ed381d66a74e338f44fa959b2ce3dab381dbc8ab9cc5054",
+  "scope": "Actual cancelPreparation and hostDidDisappear bodies, genuine Swift Task cancellation/continuations; explicit reader observer boundary. No Apple/SQLite/editor or NSItemProvider execution.",
+  "runs": [
+    {
+      "role": "baseline",
+      "source_sha256": "078cbf4ebce23aa14eee57ac1d7ce4518f5568478d78247eda803dc9cb993a95",
+      "methods_sha256": [
+        "b76eb0da908f80cae212b03e5fc62e65de73f7e247c6f81e474c15e7371d650e",
+        "4d67f171359e4c8c04b1f11f8d867990be5679c0db48c036a9ca1332f6bdd93e"
+      ],
+      "fixture_sha256": "a4952cb79be20beb28d3b88d191aab97ec86cd870c683cca1b99d4acedb6bfef",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/favorite-cancellation-attempt-01/baseline/Control.swift",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/favorite-cancellation-attempt-01/baseline/control"
+      ],
+      "compile_exit": 0,
+      "exit": 1,
+      "stdout": "FAIL pending favorite Task is cancelled\nPASS pending preparation Task is cancelled\nPASS original preparation generation is retired\nPASS original preparation UI flag is cleared\nPASS existing draft bytes are retained\nPASS original reader cancellation is invoked\nRESULT 5/6\n",
+      "stdout_sha256": "5f9299adbb1da684d4eebc670f9d8e111a39e57ee3785a1ff6c1904c06c20aa2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "candidate",
+      "source_sha256": "063d99b130f4cb1cea0e20878490c8c58f5c3ec43d41d9249fda2eab0051c0fa",
+      "methods_sha256": [
+        "b76eb0da908f80cae212b03e5fc62e65de73f7e247c6f81e474c15e7371d650e",
+        "5d1352efa50b028d64acbee478ec7df77312e184a3c5d51b0ffeda1375d41185"
+      ],
+      "fixture_sha256": "ad54845e6629178ab2fb932d3b4c655580f7e59c4aa41ba5ef4fc9004ba8c52e",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/favorite-cancellation-attempt-01/candidate/Control.swift",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/favorite-cancellation-attempt-01/candidate/control"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "stdout": "PASS pending favorite Task is cancelled\nPASS pending preparation Task is cancelled\nPASS original preparation generation is retired\nPASS original preparation UI flag is cleared\nPASS existing draft bytes are retained\nPASS original reader cancellation is invoked\nRESULT 6/6\n",
+      "stdout_sha256": "e0a40714ea097783675175404aa9f5012655a43ec17b1745d3bca84b44d1c1ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "PASS_RED_GREEN",
+  "finished_at": "2026-12-01T22:51:32.536811+00:00"
+}

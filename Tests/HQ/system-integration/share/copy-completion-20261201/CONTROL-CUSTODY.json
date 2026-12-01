@@ -1,0 +1,53 @@
+{
+  "originalStagingOnlyFailure": {
+    "id": "job_2ffb025c6598",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796165387.0324242,
+    "started_at": "2026-12-01T22:49:47.046744+00:00",
+    "finished_at": "2026-12-01T22:49:47.670410+00:00",
+    "duration_s": 0.62,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 360,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/run_original_mutation_controls.py\", line 18, in <module>\n    assert m.name.startswith(prefix+\"/\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+  },
+  "actualSelectedControlJob": {
+    "id": "job_4f1bed5344d1",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796165545.7801857,
+    "started_at": "2026-12-01T22:52:25.795440+00:00",
+    "finished_at": "2026-12-01T22:53:30.847992+00:00",
+    "duration_s": 65.05,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 360,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"PASS\", \"exit\": 0, \"receipt\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/original-mutation-controls-attempt-02/RESULT.json\", \"sha256\": \"71667566341daa02089da74f4b46063444b8a5df36c9700df1aaf7f66b844dbf\", \"finished_at\": \"2026-12-01T22:53:30.831553+00:00\"}"
+  },
+  "firstDriverSHA256": "ec51bbdc421fd5173a5885ba98dae359ac2d84c573ad7803348c9b7d63741591",
+  "correctedDriverSHA256": "db1918d6a50f2d050573cb6cf3da946ec72ef83a5c4d4308ae40e44edceb33c0",
+  "note": "First attempt failed before compiler/tests, retaining source.tar and STARTED.json. Second permitted actual archive ancestor directories only. Test selection and original source unchanged."
+}

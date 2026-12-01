@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-12-01T22:52:25.933654+00:00",
+  "source": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+  "archive_sha256": "9a0826cbf1c1d5214da3e7407273cc61b5f3c7aa48933e5e4b7ff3ec5879b716",
+  "source_manifest_sha256": "a91824ef0b3dd10eaf3fd08db478e8738699140b0d3bfc40184ee9f4c2c50e5a",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/original-mutation-controls-attempt-02/source/Source/Otzaria/Actions",
+    "--scratch-path",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-R5ShareCopy-20261201/original-mutation-controls-attempt-02/build",
+    "--jobs",
+    "2",
+    "--filter",
+    "UserDataMutationTests/(testCancellationAfterActualCommitRetainsSuccessfulReceipt|testCancellationDuringPreparationHasNoLateWrite)"
+  ],
+  "scope": "Only two unchanged original ActionExecutor/MutationRunner cancellation cases; original declared port doubles, no actual SQLite transaction, UIKit, extension host or native acceptance.",
+  "exit": 0,
+  "cases": [
+    "testCancellationAfterActualCommitRetainsSuccessfulReceipt",
+    "testCancellationDuringPreparationHasNoLateWrite"
+  ],
+  "each_selected_case_passed": true,
+  "status": "PASS",
+  "finished_at": "2026-12-01T22:53:30.831553+00:00",
+  "stdout_sha256": "6b1c1037adaca019a8d742c14fc88eeb1175f8e51952bfff919d5fbf80d40c56",
+  "stderr_sha256": "00c625b31a4f9a7b19ef2de5f6c7a6269e67fe2464253c909e1273af423789d0"
+}

@@ -1,0 +1,88 @@
+{
+  "started_at": "2026-12-01T22:42:33.325486+00:00",
+  "base": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+  "branch": "otz/pro01-r5-share-copy-20261201",
+  "steps": [
+    {
+      "args": [
+        "git",
+        "--git-dir=/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "otz/pro01-r5-share-copy-20261201",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy",
+        "5545cd01d840d6e8fa54cd29b661df3b581b8e36"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'otz/pro01-r5-share-copy-20261201')\n"
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R5ShareCopy",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "stdout": " M Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift\n M Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift\n M Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift\n M Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift\n",
+      "stderr": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "before": "102116fbb405766e0d7d3c8721deda2007b6d4e70978b0d3521444f82ef69b28",
+      "after": "9a8b64038b95f87d20c3a020de6b824eb5e452392a694af865597891a8b05d64"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+      "before": "52dde677f4c069e7837767fb6a63a4dc6797f1cc2eef38452ae2d1aff98b6fd1",
+      "after": "3672a7704f58961915a2b2cba6624a7287020624ab2e9da95c56fb9edaf094b5"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+      "before": "40e507fd477142723023d789db2a2ddc9ed28fad8e117d993ec00ed811badd25",
+      "after": "82aec5def4e08dde64fcf0acabd97190eed43bb80d15caf01120124d859d590c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+      "before": "078cbf4ebce23aa14eee57ac1d7ce4518f5568478d78247eda803dc9cb993a95",
+      "after": "063d99b130f4cb1cea0e20878490c8c58f5c3ec43d41d9249fda2eab0051c0fa"
+    }
+  ],
+  "status": "M Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift\n M Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift\n M Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift\n M Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+  "patch_sha256": "38a9b02e65073adebc3e70f32520c1ddbd50dec74e7a91a97ae2fa88dfab6f99",
+  "finished_at": "2026-12-01T22:42:33.697909+00:00",
+  "status_name": "SOURCE_PREPARED"
+}
