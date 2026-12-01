@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-01T21:21:18.536301+00:00",
+  "base_checkout_sha": "2ded7016f2b04d04ccfb81eb788ed7757931e20c",
+  "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "application_trees": {
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933",
+    "Maktabah-iOSNativeTests": "7716bc2919099242f83d3d760750516dca291729"
+  },
+  "generated_files": {
+    "Scripts/CI/original-editor-hosted-debug-job-38d21777-provenance/producer.json": {
+      "bytes": 861468,
+      "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+    },
+    "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json": {
+      "bytes": 16095,
+      "sha256": "08f6aef8ae1af23c486b9992b3cd6a4aa65404a9d4ff15d9cb9c022e0a137fae"
+    },
+    "Tests/HQ/otz-pro03-integration/debug-sdk-preparation-2ded7016/DEBUG_PREPARATION.json": {
+      "bytes": 46852,
+      "sha256": "a578e11f15c585587247514ce39eb49b7a2ce7ddea0285734789269c61dbcfa3"
+    },
+    "Tests/HQ/otz-pro03-integration/debug-sdk-preparation-2ded7016/WINDOWS_PREPARATION_CUSTODY.zip": {
+      "bytes": 79741,
+      "sha256": "277c9e146daa7352b5152b363971a4ee6e9d12505eb025fb58cc57c3511aa84d"
+    },
+    "Tests/HQ/otz-pro03-integration/debug-sdk-preparation-2ded7016/TRANSFER.json": {
+      "bytes": 3965,
+      "sha256": "9b2ce7b4d26c976da981feb96bbae0d5fe50c06db596b207d8d657feeb9ec9d7"
+    }
+  },
+  "actual_preparation_job": "job_b1cb37041cef",
+  "status": "EXACT_ORIGINAL_DEBUG_PROPOSAL_INTAKE",
+  "source_binding_sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe",
+  "actual_source_rows": 375,
+  "failed_attempt_retained": "job_f51201bc400d",
+  "missing_ancestry_original_objects": 36,
+  "native_executions": 0,
+  "binary_sdk_admitted": false,
+  "release_accepted": false,
+  "app_publisher": "Unified Documents PRO03",
+  "producer_observed_at": "2026-12-01T19:44:04.941166+00:00",
+  "producer_job_snapshot_observed_at": "2026-12-01T19:27:12.684741+00:00",
+  "raw_producer_line_endings": {
+    "crlf_lines_retained": 14164,
+    "original_hash_unchanged": true,
+    "raw_whitespace_check_exit": 2,
+    "all_other_paths_whitespace_check_exit": 0,
+    "reason": "Retain exact authenticated producer observation bytes and its originally generated hash; no normalization or validator change."
+  },
+  "reviewed_at": "2026-12-01T21:22:42.937074+00:00"
+}

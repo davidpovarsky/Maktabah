@@ -1,0 +1,342 @@
+{
+  "app_source_binding": {
+    "manifest": "Scripts/CI/final-integration-source.inputs.json",
+    "sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe"
+  },
+  "architectures": [
+    "arm64"
+  ],
+  "archive_bytes": 492777389,
+  "archive_path": "build/original-editor-hosted-debug-job-38d21777/assets/framework_archive.zip",
+  "archive_sha256": "cfef3d006bf1fa2ccd8a0fd90ca5dc97e1b9460dd82617566480695ad7d4e32d",
+  "artifact_kind": "private-release-asset",
+  "configuration": "Debug",
+  "current_hosted_ownership": {
+    "schema": "otzaria.current-hosted-ownership-admission/1",
+    "source_review_sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0"
+  },
+  "distribution_manifest_path": "build/original-editor-hosted-debug-job-38d21777/assets/framework_distribution.json",
+  "distribution_manifest_sha256": "a2fad72d9935d59e99f42591f55f06a6be93469ef0454ad5c7bef0f8f4991916",
+  "distribution_root": "build/original-editor-hosted-debug-job-38d21777/distribution",
+  "hanlin_source_path": "build/original-editor-hosted-debug-job-38d21777/assets/hanlin_source.json",
+  "hanlin_source_sha256": "1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+  "head_branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+  "host_pod_versions_scope": "REVIEWED_HOST_CONTRACT_NOT_INSTALLED_HOST_OBSERVATION",
+  "hosted_input_schema": "otzaria.hosted-original-editor-input/1",
+  "hosted_transport": {
+    "assets": {
+      "framework_archive": {
+        "mirror": {
+          "digest": "sha256:cfef3d006bf1fa2ccd8a0fd90ca5dc97e1b9460dd82617566480695ad7d4e32d",
+          "id": 819048183,
+          "name": "816189975-original-sdk-debug-46588607805-38d217775b3e-framework.zip",
+          "size": 492777389,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/framework_archive.zip",
+        "source": {
+          "digest": "sha256:cfef3d006bf1fa2ccd8a0fd90ca5dc97e1b9460dd82617566480695ad7d4e32d",
+          "id": 816189975,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-framework.zip",
+          "size": 492777389,
+          "state": "uploaded"
+        }
+      },
+      "framework_distribution": {
+        "mirror": {
+          "digest": "sha256:a2fad72d9935d59e99f42591f55f06a6be93469ef0454ad5c7bef0f8f4991916",
+          "id": 819044697,
+          "name": "816190654-original-sdk-debug-46588607805-38d217775b3e-framework_distribution.json",
+          "size": 1595863,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/framework_distribution.json",
+        "source": {
+          "digest": "sha256:a2fad72d9935d59e99f42591f55f06a6be93469ef0454ad5c7bef0f8f4991916",
+          "id": 816190654,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-framework_distribution.json",
+          "size": 1595863,
+          "state": "uploaded"
+        }
+      },
+      "hanlin_source": {
+        "mirror": {
+          "digest": "sha256:1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+          "id": 819045733,
+          "name": "816190978-original-sdk-debug-46588607805-38d217775b3e-hanlin_source.json",
+          "size": 843237,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/hanlin_source.json",
+        "source": {
+          "digest": "sha256:1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+          "id": 816190978,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-hanlin_source.json",
+          "size": 843237,
+          "state": "uploaded"
+        }
+      },
+      "original_source": {
+        "mirror": {
+          "digest": "sha256:567a003b883073de5a51e22affac296c096ba2d1a5e743627f7ffe43bc187fae",
+          "id": 819045416,
+          "name": "816190864-original-sdk-debug-46588607805-38d217775b3e-original_source.json",
+          "size": 16036,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/original_source.json",
+        "source": {
+          "digest": "sha256:567a003b883073de5a51e22affac296c096ba2d1a5e743627f7ffe43bc187fae",
+          "id": 816190864,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-original_source.json",
+          "size": 16036,
+          "state": "uploaded"
+        }
+      },
+      "packet": {
+        "mirror": {
+          "digest": "sha256:14fbe4446708cba4d0ea5c8b942b3c8782d52fe7885aacdc1280475b431657f8",
+          "id": 819047353,
+          "name": "816196836-original-sdk-debug-46588607805-38d217775b3e-PACKET.json",
+          "size": 8075,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/packet.json",
+        "source": {
+          "digest": "sha256:14fbe4446708cba4d0ea5c8b942b3c8782d52fe7885aacdc1280475b431657f8",
+          "id": 816196836,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-PACKET.json",
+          "size": 8075,
+          "state": "uploaded"
+        }
+      },
+      "public_host_contract": {
+        "mirror": {
+          "digest": "sha256:e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+          "id": 819046719,
+          "name": "816191369-original-sdk-debug-46588607805-38d217775b3e-public_host_contract.json",
+          "size": 36363,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/public_host_contract.json",
+        "source": {
+          "digest": "sha256:e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+          "id": 816191369,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-public_host_contract.json",
+          "size": 36363,
+          "state": "uploaded"
+        }
+      },
+      "qualification": {
+        "mirror": {
+          "digest": "sha256:6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1",
+          "id": 819045072,
+          "name": "816190743-original-sdk-debug-46588607805-38d217775b3e-qualification.json",
+          "size": 1815044,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/qualification.json",
+        "source": {
+          "digest": "sha256:6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1",
+          "id": 816190743,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-qualification.json",
+          "size": 1815044,
+          "state": "uploaded"
+        }
+      },
+      "raw_output_retention": {
+        "mirror": {
+          "digest": "sha256:7a505110848df7d8c05abaa11e9eba5203e6bcf0f624ea3790cdf00d7795a4f9",
+          "id": 819046986,
+          "name": "816196696-original-sdk-debug-46588607805-38d217775b3e-RETENTION.json",
+          "size": 747,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/raw_output_retention.json",
+        "source": {
+          "digest": "sha256:7a505110848df7d8c05abaa11e9eba5203e6bcf0f624ea3790cdf00d7795a4f9",
+          "id": 816196696,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-RETENTION.json",
+          "size": 747,
+          "state": "uploaded"
+        }
+      },
+      "source_after": {
+        "mirror": {
+          "digest": "sha256:e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec",
+          "id": 819046405,
+          "name": "816191253-original-sdk-debug-46588607805-38d217775b3e-source_after.json",
+          "size": 443191,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/source_after.json",
+        "source": {
+          "digest": "sha256:e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec",
+          "id": 816191253,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-source_after.json",
+          "size": 443191,
+          "state": "uploaded"
+        }
+      },
+      "source_before": {
+        "mirror": {
+          "digest": "sha256:e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec",
+          "id": 819046100,
+          "name": "816191126-original-sdk-debug-46588607805-38d217775b3e-source_before.json",
+          "size": 443191,
+          "state": "uploaded"
+        },
+        "path": "build/original-editor-hosted-debug-job-38d21777/assets/source_before.json",
+        "source": {
+          "digest": "sha256:e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec",
+          "id": 816191126,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-source_before.json",
+          "size": 443191,
+          "state": "uploaded"
+        }
+      }
+    },
+    "draft": true,
+    "release_id": 465371587,
+    "repository": "davidpovarsky/Maktabah",
+    "schema": "otzaria.private-sdk-mirror/1",
+    "tag_name": "otzaria-sdk-debug-job-38d217775b3e-run46588607805",
+    "target_commitish": "1f7d95ee3137284dadfcae9976417673739445e9"
+  },
+  "job_id": 142440544804,
+  "job_name": "original-editor-framework",
+  "native_source_tree": "94805c1b5ac644d3ef4e12f554b9326d54286aeb",
+  "native_stageb_qualified": false,
+  "original_source_sha256": "567a003b883073de5a51e22affac296c096ba2d1a5e743627f7ffe43bc187fae",
+  "physical_device_qualified": false,
+  "platform": "iphonesimulator",
+  "producer_kind": "github-actions",
+  "producer_observation": {
+    "bytes": 861468,
+    "path": "Scripts/CI/original-editor-hosted-debug-job-38d21777-provenance/producer.json",
+    "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+  },
+  "public_host_contract_sha256": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+  "qualification_sha256": "6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1",
+  "repository": "davidpovarsky/anytype-swift",
+  "repository_id": 1289863025,
+  "run_attempt": 1,
+  "run_id": 46588607805,
+  "schema": 3,
+  "shared_runtime": {
+    "clang_manifest_sha256": "437c3fe64f16d4eccd34991a2102ae796c4d3697f8c8f174f585e58d37ac9a9b",
+    "clang_roots": {
+      "header_search_paths": [
+        "Clang/Packages/swift-cmark/src/include",
+        "Clang/Packages/swift-cmark/extensions/include",
+        "Clang/Packages/swift-markdown/Sources/CAtomic/include",
+        "Clang/Packages/iosMath/iosMath",
+        "Clang/Packages/firebase-ios-sdk/FirebaseInstallations/Source/Library/Public",
+        "Clang/Packages/firebase-ios-sdk/FirebaseCore/Sources/Public",
+        "Clang/Packages/firebase-ios-sdk/CoreOnly/Sources",
+        "Clang/Packages/firebase-ios-sdk/FirebaseMessaging/Sources/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/AppDelegateSwizzler/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/Network/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/NSData+zlib/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/Reachability/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/MethodSwizzler/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/SwizzlerTestHelpers/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/Logger/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/Environment/Public",
+        "Clang/Packages/GoogleUtilities/third_party/IsAppEncrypted/Public",
+        "Clang/Packages/GoogleUtilities/GoogleUtilities/UserDefaults/Public",
+        "Clang/Packages/GoogleDataTransport/GoogleDataTransport/GDTCORLibrary/Public",
+        "Clang/Packages/promises/Sources/FBLPromises/include",
+        "Clang/Packages/nanopb/spm_headers",
+        "Clang/Packages/tree-sitter/lib/include",
+        "Clang/Packages/tree-sitter-bash/bindings/swift",
+        "Clang/Packages/Yams/Sources/CYaml/include",
+        "Clang/Packages/hanlin-ai-prepared/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+        "Clang/Packages/swift-system/Sources/CSystem/include",
+        "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native",
+        "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native"
+      ],
+      "module_maps": [
+        "Clang/Packages/swift-cmark/src/include/module.modulemap",
+        "Clang/Packages/swift-cmark/extensions/include/module.modulemap",
+        "Clang/Packages/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "Clang/Packages/iosMath/iosMath/module.modulemap",
+        "Clang/GeneratedModuleMaps/FirebaseInstallations.modulemap",
+        "Clang/GeneratedModuleMaps/FirebaseCore.modulemap",
+        "Clang/Packages/firebase-ios-sdk/CoreOnly/Sources/module.modulemap",
+        "Clang/GeneratedModuleMaps/FirebaseMessaging.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-AppDelegateSwizzler.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-Network.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-NSData.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-Reachability.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-MethodSwizzler.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-SwizzlerTestHelpers.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-Logger.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-Environment.modulemap",
+        "Clang/GeneratedModuleMaps/third-party-IsAppEncrypted.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleUtilities-UserDefaults.modulemap",
+        "Clang/GeneratedModuleMaps/GoogleDataTransport.modulemap",
+        "Clang/Packages/promises/Sources/FBLPromises/include/module.modulemap",
+        "Clang/GeneratedModuleMaps/nanopb.modulemap",
+        "Clang/GeneratedModuleMaps/TreeSitter.modulemap",
+        "Clang/GeneratedModuleMaps/TreeSitterBash.modulemap",
+        "Clang/Packages/Yams/Sources/CYaml/include/module.modulemap",
+        "Clang/GeneratedModuleMaps/IOSSystemStreamBridge.modulemap",
+        "Clang/Packages/swift-system/Sources/CSystem/include/module.modulemap",
+        "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+        "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap"
+      ]
+    },
+    "hanlin_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "host_pod_versions": {
+      "FirebaseCore": "12.8.0",
+      "FirebaseCoreInternal": "12.8.0",
+      "FirebaseInstallations": "12.8.0",
+      "GoogleDataTransport": "10.1.1",
+      "GoogleUtilities": "8.1.5",
+      "PromisesObjC": "2.4.1",
+      "PromisesSwift": "2.4.1",
+      "nanopb": "3.30910.0"
+    },
+    "host_products": [
+      "AI_Hanlin",
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinChatCore",
+      "HanlinScriptUI",
+      "HanlinChatUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinPlatformContracts",
+      "FloatingPanel",
+      "TorahInspectorCore",
+      "TorahInspectorUI",
+      "ZIPFoundation"
+    ],
+    "host_source_equivalence": {
+      "path": "Scripts/CI/original-editor-hanlin-source-composition-9bc-9565.inputs.json",
+      "sha256": "5b06638c30bfd99eb2dd455d6ca9a68b2ddcc6f0173613b7bc1090267c7c5ad5"
+    },
+    "kind": "original-shared-implementations/1",
+    "swift_ai_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+  },
+  "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "source_tree": "d1eb1c9a9b0745c72e24c2614026261abc74c277",
+  "successful_debug_job_scope": {
+    "app_native_acceptance_granted": false,
+    "archive_accepted": false,
+    "job_conclusion": "success",
+    "release_device_accepted": false,
+    "release_simulator_accepted": false,
+    "schema": "otzaria.successful-debug-job-consumer-scope/1",
+    "status": "EXACT_SUCCESSFUL_DEBUG_JOB_ONLY",
+    "workflow_conclusion": "failure"
+  },
+  "toolchain": {
+    "sdk_version": "27.0",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "variant": "debug-simulator",
+  "workflow_path": ".github/workflows/otzaria-current-original-sdk.yml"
+}
