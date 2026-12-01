@@ -1,0 +1,72 @@
+{
+  "schema": "otzaria.share-principal-handoff/1",
+  "status": "SOURCE_AND_FOCUSED_CONTROLS_COMPLETE_NATIVE_NOT_RUN",
+  "owner": "/root/security_acceptance",
+  "conversationID": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "baseRevision": "5053e3c90b31f357d431ce563b986ed65c2bfa8e",
+  "sourceRevision": "378ceaac332ea030b018989956e4956576e48a40",
+  "branch": "otz/pro01-share-principal-admission-20261201",
+  "sourceInputs": {
+    "Tests/HQ/system-integration/runtime/fixtures/r3-read-share-source.json": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "5e23202545443ee5467cd31138d6994d177a917e73029d6b459bb87a3d56c6c5",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "d728419a02f00eaf62e5e052de6a2da2b7162f5123e042bfa36e74594d689937",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "2bf2d6d9a99de0bc7c40537afe6fdf6b6e79ed24cf262e2720721ec6e4edd727",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "1a0dcdc1021e238173e41a7922c9e86485f35b9ce8aaa5d4d586c08d20358add"
+  },
+  "actualControlJob": "job_d5fd8d5456a4",
+  "actualControls": {
+    "status": "PASS",
+    "methodCount": 33,
+    "startedAt": "2026-12-01T22:42:58.642647+00:00",
+    "finishedAt": "2026-12-01T22:43:22.009180+00:00",
+    "exitCode": 0,
+    "resultSHA256": "f16f65b0ea54ad0ef3b877a36d332d90fe90c9ecfb9145cdb11daeb14ffb5ef2"
+  },
+  "baseline": {
+    "status": "RED",
+    "actualError": "Unsupported or incomplete shipping system phase",
+    "originalPolicySHA256": "25c0410de3d79cca4efd0869694d4ca1dcf7ae9951042101f2d5fddb40f49ad4",
+    "resultSHA256": "10c823df2791dc08c4c9076adc40d4b2422e51ffbfb4213861e1ad58ccede86e"
+  },
+  "genuineSourceFixture": {
+    "revision": "66bbcac6da6919ad7977112038ad6f90e4872ced",
+    "path": "Tests/HQ/system-integration/runtime/fixtures/r3-read-share-source.json",
+    "sha256": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed",
+    "scope": "Immutable original Read Share source metadata for synthetic admission controls only."
+  },
+  "selection": {
+    "cases": 43,
+    "unchanged": true,
+    "selectionSHA256": "2ad108e2dcca4e043268331e8ebe6d908a8b183d6d3189e45d002cc417fcea06",
+    "wholeSelectionValidatorSHA256": "1f2f94a8190bb9b223eac705af00eedc4d7a6af408f3892db6802a0747a1ec33"
+  },
+  "productionChanges": [
+    "Read actual original Share principal, extension point, activation, source membership and matching display-name catalog to distinguish Read R3/R4 from Save R5/R6 despite identical R4/R5 target names.",
+    "Preserve original shared Writes/Storage inputs in Read; reject actual write execution/editor closure under the Read principal.",
+    "Bind required role source bytes in original runtime source admission.",
+    "Retain bounded compiled Share Info.plist bytes inside the original admission record and compare exact bytes/hash to both built and installed image manifests.",
+    "Require actual compiled bundle, module-qualified principal, point and activation to agree with source, and bind role-specific original Hebrew labels to final inputs.",
+    "Forward existing original share.contents/share.related labels for forthcoming genuine Read UI journeys."
+  ],
+  "preserved": [
+    "All 43 selected cases and complete unfiltered v2 35+8 selection contract",
+    "Original corpus and source profile admission",
+    "Original source/hosted/UI verifiers",
+    "Original private evidence packet closure",
+    "All application, SDK, target/project, native exporter and UI test source files"
+  ],
+  "controlBoundary": "The tests execute real Python admission policy and use exact original source metadata. Compiled Info.plist/image maps, retained runtime inputs and XCTest records in unit controls are explicitly synthetic; they are not native evidence.",
+  "review": {
+    "root": "Independent read-only production and control review approved exact diff248f1d58 before commit; no rerun requested.",
+    "candidateTrackedDiffSHA256": "248f1d58e5adeecd452c580aec4bae56ca214809c90f34d956acf16de8d8408f"
+  },
+  "nativeExecuted": false,
+  "macCalls": false,
+  "publicationOwner": "/root",
+  "remaining": [
+    "Actual Apple typecheck and genuine host runtime admission on the reviewed integration source",
+    "Separately reviewed native compact witness, Save+Copy composition and cumulative Read Share UI journeys",
+    "A separate whole-selection binding successor for any later selector expansion"
+  ],
+  "createdAt": "2026-12-01T22:51:07.631810+00:00"
+}

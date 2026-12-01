@@ -1,0 +1,11 @@
+{
+  "actualError": "Unsupported or incomplete shipping system phase",
+  "actualPlan": null,
+  "expectedPhase": "R3",
+  "fixtureSHA256": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed",
+  "runtimePolicySHA256": "25c0410de3d79cca4efd0869694d4ca1dcf7ae9951042101f2d5fddb40f49ad4",
+  "schema": "otzaria.share-principal-baseline/1",
+  "scope": "Actual original plan function against exact published Read Share source metadata; no installed/native execution",
+  "sourceRevision": "66bbcac6da6919ad7977112038ad6f90e4872ced",
+  "status": "RED"
+}

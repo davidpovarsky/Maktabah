@@ -1,0 +1,49 @@
+{
+  "schema": "otzaria.share-principal-evidence-manifest/1",
+  "sourceRevision": "378ceaac332ea030b018989956e4956576e48a40",
+  "sourceInputs": {
+    "Tests/HQ/system-integration/runtime/fixtures/r3-read-share-source.json": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "5e23202545443ee5467cd31138d6994d177a917e73029d6b459bb87a3d56c6c5",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "d728419a02f00eaf62e5e052de6a2da2b7162f5123e042bfa36e74594d689937",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "2bf2d6d9a99de0bc7c40537afe6fdf6b6e79ed24cf262e2720721ec6e4edd727",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "1a0dcdc1021e238173e41a7922c9e86485f35b9ce8aaa5d4d586c08d20358add"
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "HANDOFF.md": {
+      "bytes": 3646,
+      "sha256": "73c14c53d004dab466978c1973e34bb14d10bcfaa32e4c1026dead2e9ecd05c3"
+    },
+    "REPORT.json": {
+      "bytes": 4518,
+      "sha256": "38506503e96e82028b17a07b83f35bf8332e2e833cf57750923ae99f7816d01a"
+    },
+    "evidence/baseline-01/RESULT.json": {
+      "bytes": 557,
+      "sha256": "10c823df2791dc08c4c9076adc40d4b2422e51ffbfb4213861e1ad58ccede86e"
+    },
+    "evidence/baseline-01/original-runtime_policy.py": {
+      "bytes": 34333,
+      "sha256": "25c0410de3d79cca4efd0869694d4ca1dcf7ae9951042101f2d5fddb40f49ad4"
+    },
+    "evidence/baseline-01/r3-read-share-source.json": {
+      "bytes": 54632,
+      "sha256": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed"
+    },
+    "evidence/control-attempt-01/RESULT.json": {
+      "bytes": 6482,
+      "sha256": "f16f65b0ea54ad0ef3b877a36d332d90fe90c9ecfb9145cdb11daeb14ffb5ef2"
+    },
+    "evidence/control-attempt-01/stderr.log": {
+      "bytes": 5979,
+      "sha256": "c7368fdb2f086efb67f24d06aa6444c05be082d6de668fd5166aac6afe34daf6"
+    },
+    "evidence/control-attempt-01/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
