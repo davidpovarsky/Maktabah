@@ -42,7 +42,8 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
                 storage: storage, lifetime: lifetime)
             return try AnnotationEditorHostedPresentation(editor: editor, request: request,
                 retireUnopened: { model.retire() }) {
-                    NotebookAnnotationEditorView(model: model)
+                    NotebookAnnotationEditorView(model: model,
+                        retainsModelWhenHidden: request.mode != .fullScreen)
                 }
         } catch {
             lifetime.retire()
@@ -139,9 +140,9 @@ final class NotebookAnnotationEditorPresentation {
 @MainActor
 struct NotebookAnnotationEditorView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.annotationRetainedEditor) private var retainedPresentation
     @Environment(\.annotationRetainedEditorClose) private var closeRetainedPresentation
     let model: NotebookAnnotationEditorPresentation
+    var retainsModelWhenHidden = false
     @State private var confirmingDiscard = false
     @State private var closeFailed = false
 
@@ -229,7 +230,7 @@ struct NotebookAnnotationEditorView: View {
         .interactiveDismissDisabled(model.session.hasUnsavedChanges || !model.canClose)
         .task { await model.begin() }
         .onDisappear {
-            if retainedPresentation == nil { model.retire() }
+            if !retainsModelWhenHidden { model.retire() }
         }
     }
 

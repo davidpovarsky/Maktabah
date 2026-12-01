@@ -697,6 +697,40 @@
           }
         }
       }
+    },
+    "Hide editor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide editor"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת העורך"
+          }
+        }
+      }
+    },
+    "The open draft stays in this session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The open draft stays in this session."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטיוטה נשארת פתוחה בעריכה הנוכחית."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

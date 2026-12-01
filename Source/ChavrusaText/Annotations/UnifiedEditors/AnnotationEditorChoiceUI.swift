@@ -104,7 +104,8 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
             annotation: request.annotation, inspected: inspected, workspace: workspace)
         return try AnnotationEditorHostedPresentation(editor: editor, request: request,
             retireUnopened: { model.retire() }) {
-                AnnotationOriginalEditorProductionView(model: model)
+                AnnotationOriginalEditorProductionView(model: model,
+                    retainsModelWhenHidden: request.mode != .fullScreen)
             }
     }
 }
@@ -116,6 +117,7 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
 struct AnnotationEditorChoiceRow: View {
     @Environment(\.exact9401Workspace) private var workspace
     @Environment(\.annotationEditorScenePresenter) private var presenter
+    @Environment(\.annotationEditorReturnToReader) private var returnToReader
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismiss) private var dismiss
@@ -303,7 +305,8 @@ struct AnnotationEditorChoiceRow: View {
                 }
                 // The quick draft was validated unchanged at this very tap.
                 // The actual model is now held by the original reader scene.
-                dismiss()
+                if let returnToReader { returnToReader() }
+                else { dismiss() }
             }
             delivered = true
         } catch {

@@ -165,6 +165,7 @@ final class AnnotationEditorScenePresenter {
             guard let self, self.presentation === next else { return }
             self.isSidebarPresented = false
             self.presentation = nil
+            self.sourceScene = nil
         }
         isSidebarPresented = next.mode == .sidebar
     }
@@ -181,10 +182,10 @@ final class AnnotationEditorScenePresenter {
 private struct AnnotationEditorScenePresenterKey: EnvironmentKey {
     static let defaultValue: AnnotationEditorScenePresenter? = nil
 }
-private struct AnnotationRetainedEditorKey: EnvironmentKey {
-    static let defaultValue: AnnotationEditorHostedPresentation? = nil
-}
 private struct AnnotationRetainedEditorCloseKey: EnvironmentKey {
+    static let defaultValue: (@MainActor () -> Void)? = nil
+}
+private struct AnnotationEditorReturnToReaderKey: EnvironmentKey {
     static let defaultValue: (@MainActor () -> Void)? = nil
 }
 
@@ -193,13 +194,15 @@ extension EnvironmentValues {
         get { self[AnnotationEditorScenePresenterKey.self] }
         set { self[AnnotationEditorScenePresenterKey.self] = newValue }
     }
-    var annotationRetainedEditor: AnnotationEditorHostedPresentation? {
-        get { self[AnnotationRetainedEditorKey.self] }
-        set { self[AnnotationRetainedEditorKey.self] = newValue }
-    }
     var annotationRetainedEditorClose: (@MainActor () -> Void)? {
         get { self[AnnotationRetainedEditorCloseKey.self] }
         set { self[AnnotationRetainedEditorCloseKey.self] = newValue }
+    }
+    /// Supplied only by an original reader-owned modal which can close its own
+    /// stack. A chooser never searches/dismisses arbitrary UIKit presentations.
+    var annotationEditorReturnToReader: (@MainActor () -> Void)? {
+        get { self[AnnotationEditorReturnToReaderKey.self] }
+        set { self[AnnotationEditorReturnToReaderKey.self] = newValue }
     }
 }
 
@@ -207,12 +210,12 @@ extension EnvironmentValues {
 private struct AnnotationRetainedEditorContent: View {
     let presentation: AnnotationEditorHostedPresentation
     let closeContainer: @MainActor () -> Void
+    let hideContainer: @MainActor () -> Void
 
     var body: some View {
         Group {
             if presentation.mayRenderOriginalContent {
                 presentation.content
-                    .environment(\.annotationRetainedEditor, presentation)
                     .environment(\.annotationRetainedEditorClose, {
                         presentation.originalEditorDidClose()
                         closeContainer()
@@ -232,6 +235,19 @@ private struct AnnotationRetainedEditorContent: View {
         // Keep the original session alive across SwiftUI container adaptation.
         // A programmatic hide still retains it in the original scene/registry.
         .interactiveDismissDisabled(true)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button(action: hideContainer) {
+                Label {
+                    Text("Hide editor", tableName: "UnifiedAnnotationEditors")
+                } icon: { Image(systemName: "rectangle.compress.vertical") }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+            }
+            .background(.bar)
+            .accessibilityIdentifier("annotation-editor-hide")
+            .accessibilityHint(Text("The open draft stays in this session.",
+                                    tableName: "UnifiedAnnotationEditors"))
+        }
         .onAppear { presentation.appeared() }
         .onDisappear { presentation.disappeared() }
     }
@@ -248,7 +264,8 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
             .environment(\.annotationEditorScenePresenter, presenter)
             .inspector(isPresented: $presenter.isSidebarPresented) {
                 if let presentation = presenter.presentation, presentation.mode == .sidebar {
-                    AnnotationRetainedEditorContent(presentation: presentation, closeContainer: {})
+                    AnnotationRetainedEditorContent(presentation: presentation, closeContainer: {},
+                        hideContainer: { presenter.isSidebarPresented = false })
                         .inspectorColumnWidth(min: 320, ideal: 460, max: 720)
                         .accessibilityIdentifier("annotation-editor-sidebar")
                 }
@@ -300,7 +317,8 @@ struct AnnotationEditorDetachedWindow: View {
     var body: some View {
         if let presentationID, let presentation = registry.presentation(for: presentationID),
            presentation.mode == .window {
-            AnnotationRetainedEditorContent(presentation: presentation, closeContainer: { dismiss() })
+            AnnotationRetainedEditorContent(presentation: presentation,
+                closeContainer: { dismiss() }, hideContainer: { dismiss() })
                 .accessibilityIdentifier("annotation-editor-window")
         } else {
             ContentUnavailableView {

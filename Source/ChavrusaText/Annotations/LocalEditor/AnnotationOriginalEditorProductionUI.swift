@@ -748,10 +748,10 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
 struct AnnotationOriginalEditorProductionView: View {
     @Environment(\.dismiss) private var dismiss
     #if !MAKTABAH_EXTENSION
-    @Environment(\.annotationRetainedEditor) private var retainedPresentation
     @Environment(\.annotationRetainedEditorClose) private var closeRetainedPresentation
     #endif
     let model: AnnotationOriginalEditorProductionPresentation
+    var retainsModelWhenHidden = false
     @State private var showDiscardConfirmation = false
 
     var body: some View {
@@ -885,11 +885,7 @@ struct AnnotationOriginalEditorProductionView: View {
         }
         .task { await model.begin() }
         .onDisappear {
-            #if !MAKTABAH_EXTENSION
-            if retainedPresentation == nil { model.retire() }
-            #else
-            model.retire()
-            #endif
+            if !retainsModelWhenHidden { model.retire() }
         }
     }
 
