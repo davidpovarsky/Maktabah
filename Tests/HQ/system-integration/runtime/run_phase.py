@@ -6,6 +6,7 @@ the original app/hosted/UI products and original strict XCTest verifiers. No
 build, simulator creation, database replacement or direct Intent.perform call.
 """
 import argparse
+import base64
 import copy
 import importlib.util
 import json
@@ -23,7 +24,7 @@ import uuid
 from runtime_policy import (BACKENDS, BUNDLE, MANIFEST, NATIVE_CASE, OUTPUT, V40_SHA,
     HOSTED_INPUT_SECONDS, HOSTED_VERIFICATION_SECONDS, RUNTIME_SOURCES, digest,
     localized_value, orchestration_budget, plan, record, require, required_catalogs,
-    runtime_sources, source_bindings, validate_read_action_inputs, verify_result)
+    runtime_sources, source_bindings, validate_read_action_inputs, verify_share_surface_admission, verify_result)
 
 
 def write(path, value):
@@ -192,6 +193,18 @@ class Producer:
                        if plistlib.loads((p / "Info.plist").read_bytes()).get("CFBundleIdentifier") == target["bundleIdentifier"]]
             require(len(matches) == 1, "Missing or duplicate actual shipping extension: " + target["name"])
             self.extensions[target["name"]] = matches[0]
+        share = self.phase.get("shareSurface")
+        share_evidence = None
+        if share is not None:
+            path = self.extensions["MaktabahShare"] / "Info.plist"
+            require(path.is_file() and not path.is_symlink()
+                    and path.resolve().is_relative_to(self.installed_app.resolve())
+                    and 0 < path.stat().st_size <= 1_048_576, "Missing bounded owned Share metadata")
+            raw = path.read_bytes()
+            # Retain exact compiled bytes inline in the already retained admission
+            # record, preserving the original private evidence packet closure.
+            share_evidence = {"source": share, "imagePath": path.relative_to(self.installed_app).as_posix(),
+                "infoBase64": base64.b64encode(raw).decode("ascii"), "bytes": len(raw), "sha256": digest(path)}
         install = json.loads(self.installation.read_bytes())
         require(install.get("passed") is True and install.get("profileID") == "production"
                 and install.get("shaMatched") is True and install.get("quickCheck", "").lower() == "ok"
@@ -214,13 +227,14 @@ class Producer:
         self.report["osVersion"] = runtime["version"]
         value = {"sourceRevision": self.revision, "simulatorUDID": self.udid,
             "originalBuildStatus": actual["status"], "profile": "production",
-            "runtimeSources": self.runtime_sources,
+            "runtimeSources": self.runtime_sources, "shareSurface": share_evidence,
             "builtProducts": built, "installedProducts": installed,
             "extensionTargets": sorted(self.extensions), "actualDevice": device[0], "actualRuntime": runtime,
             "nativeInstallation": install, "corpus": {"databaseSHA256": V40_SHA,
                 "bytes": self.database.stat().st_size, "bookCount": 8259, "path": str(self.database)},
             "buildReceipt": record(self.build / "hq-stage2/result.json", self.build),
             "hostedBuildReceipt": record(self.build / "artifacts/runtime27-hosted/hosted-build-receipt.json", self.build)}
+        verify_share_surface_admission(value, self.phase)
         write(self.output / "admission.json", value)
         self.report["admission"] = record(self.output / "admission.json", self.build)
 
@@ -256,10 +270,13 @@ class Producer:
             if target not in self.extensions:
                 continue
             bundle = self.extensions[target]
-            role = "Action" if target == "MaktabahAction" else "Save"
-            label("actionTitle" if role == "Action" else "saveTitle", bundle,
-                "Source/ChavrusaText/SystemIntegration/Share/Resources/" + role + "/InfoPlist.xcstrings", "InfoPlist", "CFBundleDisplayName")
-            for key in ["query", "search", "cancel", "title", "useSelection", "clearSelection"]:
+            if target == "MaktabahAction":
+                name, catalog = "actionTitle", "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings"
+            else:
+                surface = self.phase["shareSurface"]
+                name, catalog = surface["label"], surface["catalog"]
+            label(name, bundle, catalog, "InfoPlist", "CFBundleDisplayName")
+            for key in ["query", "search", "cancel", "title", "contents", "related", "useSelection", "clearSelection"]:
                 label(key, bundle, "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
                       "SystemIntegration", "share." + key)
         self.host_log = (self.output / "foreign-host.log").open("w")

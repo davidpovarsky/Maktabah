@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Adversarial policy fixtures and real loopback HTTP controls, NOT native UI evidence."""
+import base64
 import copy
 import hashlib
 import json
@@ -103,6 +104,48 @@ def synthetic_read_action_witnesses(backend, source):
             "originalSegment": {"locator": source_locator, "primaryText": text}}
 
 
+def original_read_share_metadata():
+    path = Path(__file__).parent / "fixtures/r3-read-share-source.json"
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed":
+        raise ValueError("Original Read Share metadata fixture changed")
+    value = json.loads(raw)
+    if value["sourceRevision"] != "66bbcac6da6919ad7977112038ad6f90e4872ced":
+        raise ValueError("Wrong original Read Share source")
+    for item in value["files"].values():
+        data = item["utf8"].encode()
+        if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
+            raise ValueError("Retained original metadata bytes changed")
+    return value
+
+
+def install_original_read_share_metadata(repo):
+    """Copy exact original source only into this control's disposable source view."""
+    value = original_read_share_metadata()
+    for name, item in value["files"].items():
+        target = Path(repo) / name; target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(item["utf8"].encode())
+    return json.loads(value["files"][policy.MANIFEST]["utf8"])
+
+
+def bind_synthetic_share_image(admission, contract, info):
+    """Synthetic compiled-image boundary; never native installation evidence."""
+    raw = plistlib.dumps(info, fmt=plistlib.FMT_BINARY, sort_keys=True)
+    image_path = "PlugIns/MaktabahShare.appex/Info.plist"
+    image = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    admission["shareSurface"] = {"source": copy.deepcopy(contract), "imagePath": image_path,
+        "infoBase64": base64.b64encode(raw).decode(), **image}
+    for name in ("builtProducts", "installedProducts"):
+        admission[name][image_path] = copy.deepcopy(image)
+
+
+def synthetic_share_info(repo, contract):
+    info = plistlib.loads((Path(repo) / policy.SHARE_INFO).read_bytes())
+    info["CFBundleIdentifier"] = contract["bundleIdentifier"]
+    info["NSExtension"]["NSExtensionPrincipalClass"] = "MaktabahShare." + contract["principalClass"]
+    return info
+
+
 class PhasePolicyControls(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="system-policy-control-")
@@ -126,6 +169,9 @@ class PhasePolicyControls(unittest.TestCase):
         if manifest.get("engineSources"):
             inputs.add(manifest["engineSources"])
         inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+        share = policy.share_surface_contract(REPO, manifest)
+        if share is not None:
+            inputs.update(share["sourceBindings"])
         for relative in inputs:
             path = self.repo / relative; path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / relative, path)
@@ -155,12 +201,17 @@ class PhasePolicyControls(unittest.TestCase):
             "runtimeSources": policy.source_bindings(self.repo), "builtProducts": {"policy-only": "not-a-product"},
             "installedProducts": {"policy-only": "not-a-product"}, "extensionTargets": selection["targets"],
             "corpus": {"databaseSHA256": policy.V40_SHA, "bytes": 4_355_063_808, "bookCount": 8259}}
+        share = selection.get("shareSurface")
+        if share is not None:
+            bind_synthetic_share_image(admission, share, synthetic_share_info(self.repo, share))
         catalogs = {}
         for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
             catalogs[name] = {"source": contract,
                 "compiled": self.retain(f"catalog-{index}.plist", plistlib.dumps(contract["values"]))}
         language = {"identifier": "he", "locale": "he_IL", "direction": "rightToLeft",
-                    "actualGlobalLanguages": ["he", "en"], "resourceEvidence": catalogs}
+                    "actualGlobalLanguages": ["he", "en"], "resourceEvidence": catalogs, "labels": {}}
+        if share is not None:
+            language["labels"][share["label"]] = catalogs[policy.BUNDLE + ".Share:InfoPlist"]["source"]["values"]["CFBundleDisplayName"]
         result = {"version": 2, "status": "SYSTEM_SURFACES_EXECUTED_PASS", "sourceRevision": REVISION,
             "plan": selection, "simulatorUDID": DEVICE, "osVersion": "27.0",
             "nativeUIAcceptance": True, "fullReleaseAcceptance": False,
@@ -188,7 +239,8 @@ class PhasePolicyControls(unittest.TestCase):
         for index, case in enumerate(selection["cases"]):
             summary, tree, log = raw_result(case["selector"])
             incoming = {"sourceRevision": REVISION, "simulatorUDID": DEVICE, "phase": selection["phase"],
-                "source": sources[case["backend"]], "readActions": read_actions[case["backend"]], "language": {"identifier": "he"}}
+                "source": sources[case["backend"]], "readActions": read_actions[case["backend"]],
+                "language": {"identifier": "he", "labels": copy.deepcopy(language["labels"])}}
             process = {"version": 1, "actualApplicationPath": "/policy/CoreSimulator/Devices/" + DEVICE
                 + "/data/Containers/Bundle/Application/policy/Maktabah.app", "error": None,
                 "samples": [{"monotonicSeconds": 1, "processes": []}]}
@@ -207,9 +259,19 @@ class PhasePolicyControls(unittest.TestCase):
 
     def test_phase_selection_preserves_earlier_cases_and_all_engines(self):
         manifest = json.loads((self.repo / policy.MANIFEST).read_bytes())
+        save_paths = [*policy.share_surface_contract(self.repo, manifest)["sourceBindings"], manifest["engineSources"]]
+        saved_bytes = {name: (self.repo / name).read_bytes() for name in save_paths}
         for phase, count in [("R2", 12), ("R3", 15), ("R4", 21), ("R5", 35)]:
-            document = copy.deepcopy(manifest)
-            document["targets"] = [r for r in document["targets"] if r["name"] in policy.PHASE_TARGETS[phase]]
+            if phase in ("R3", "R4"):
+                document = install_original_read_share_metadata(self.repo)
+                if phase == "R4":
+                    # Synthetic phase composition, retaining both actual target rows.
+                    document["targets"].append(next(row for row in manifest["targets"]
+                                                     if row["name"] == "MaktabahSpotlightPreview"))
+            else:
+                for name, value in saved_bytes.items(): (self.repo / name).write_bytes(value)
+                document = copy.deepcopy(manifest)
+                document["targets"] = [r for r in document["targets"] if r["name"] in policy.PHASE_TARGETS[phase]]
             write(self.repo / policy.MANIFEST, document)
             actual = policy.plan(self.repo)
             self.assertEqual((actual["phase"], len(actual["cases"])), (phase, count))
@@ -218,6 +280,114 @@ class PhasePolicyControls(unittest.TestCase):
             expected = {"R2": 24_840, "R3": 28_800, "R4": 36_900, "R5": 55_560}
             self.assertEqual(budget["additionalSeconds"], expected[phase])
             self.assertEqual(budget["caseCount"], count)
+
+    def test_original_read_and_save_metadata_disambiguate_identical_target_sets(self):
+        save = policy.plan(self.repo)
+        self.assertEqual((save["phase"], save["shareSurface"]["role"], save["shareSurface"]["label"]),
+                         ("R5", "Save", "saveTitle"))
+        save_manifest = json.loads((self.repo / policy.MANIFEST).read_bytes())
+        read_manifest = install_original_read_share_metadata(self.repo)
+        read = policy.plan(self.repo)
+        self.assertEqual((read["phase"], len(read["cases"]), read["shareSurface"]["role"], read["shareSurface"]["label"]),
+                         ("R3", 15, "Read", "readTitle"))
+        # Explicit synthetic composition of the original Read target with the
+        # already original Spotlight row; no R4 native result is manufactured.
+        read_manifest["targets"].append(next(row for row in save_manifest["targets"]
+                                             if row["name"] == "MaktabahSpotlightPreview"))
+        write(self.repo / policy.MANIFEST, read_manifest)
+        preview = policy.plan(self.repo)
+        self.assertEqual(set(preview["targets"]), set(save["targets"]))
+        self.assertEqual((preview["phase"], len(preview["cases"])), ("R4", 21))
+
+    def test_read_source_rejects_mixed_principal_membership_catalog_and_activation(self):
+        changes = (
+            lambda manifest, info: info["NSExtension"].update(NSExtensionPrincipalClass="$(PRODUCT_MODULE_NAME).OtherController"),
+            lambda manifest, info: info["NSExtension"].update(NSExtensionPrincipalClass="$(PRODUCT_MODULE_NAME).MaktabahSaveShareViewController"),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare")["sources"].remove(
+                policy.SHARE_ROLES["MaktabahShareViewController"]["sources"][0]),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare")["sources"].append(
+                policy.SHARE_ROLES["MaktabahSaveShareViewController"]["sources"][2]),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare")["resources"].append(
+                policy.SHARE_RESOURCE_ROOT + "Save/InfoPlist.xcstrings"),
+            lambda manifest, info: info["NSExtension"].update(NSExtensionPointIdentifier="com.apple.ui-services"),
+            lambda manifest, info: info["NSExtension"]["NSExtensionAttributes"].update(NSExtensionActivationRule="TRUEPREDICATE"),
+            lambda manifest, info: info["NSExtension"]["NSExtensionAttributes"]["NSExtensionActivationRule"].update(
+                NSExtensionActivationSupportsWebURLWithMaxCount=True),
+            lambda manifest, info: next(row for row in manifest["targets"] if row["name"] == "MaktabahShare").update(profileKey="ACTION"),
+        )
+        for change in changes:
+            with self.subTest(change=change):
+                manifest = install_original_read_share_metadata(self.repo)
+                info = plistlib.loads((self.repo / policy.SHARE_INFO).read_bytes())
+                change(manifest, info)
+                write(self.repo / policy.MANIFEST, manifest)
+                (self.repo / policy.SHARE_INFO).write_bytes(plistlib.dumps(info))
+                with self.assertRaises(ValueError): policy.plan(self.repo)
+
+    def test_compiled_share_role_is_bound_to_source_and_exact_installed_image(self):
+        for role in ("Save", "Read"):
+            if role == "Read": install_original_read_share_metadata(self.repo)
+            selected = policy.plan(self.repo); contract = selected["shareSurface"]
+            actual = synthetic_share_info(self.repo, contract)
+            original = {"builtProducts": {}, "installedProducts": {}}
+            bind_synthetic_share_image(original, contract, actual)
+            policy.verify_share_surface_admission(original, selected)
+            changes = (
+                lambda info: info.update(CFBundleIdentifier=policy.BUNDLE + ".Action"),
+                lambda info: info["NSExtension"].update(NSExtensionPrincipalClass="ForeignModule." + contract["principalClass"]),
+                lambda info: info["NSExtension"].update(NSExtensionPrincipalClass="MaktabahShare." +
+                    ("MaktabahShareViewController" if role == "Save" else "MaktabahSaveShareViewController")),
+                lambda info: info["NSExtension"].update(NSExtensionPointIdentifier="com.apple.ui-services"),
+                lambda info: info["NSExtension"]["NSExtensionAttributes"].update(NSExtensionJavaScriptPreprocessingFile="Other"),
+                lambda info: info["NSExtension"]["NSExtensionAttributes"]["NSExtensionActivationRule"].update(
+                    NSExtensionActivationSupportsWebURLWithMaxCount=True),
+            )
+            for change in changes:
+                with self.subTest(role=role, change=change):
+                    info = copy.deepcopy(actual); change(info)
+                    admission = {"builtProducts": {}, "installedProducts": {}}
+                    # Keep the synthetic image digest internally correct so the
+                    # actual principal/capability check, not a stale hash, refuses.
+                    bind_synthetic_share_image(admission, contract, info)
+                    with self.assertRaises(ValueError): policy.verify_share_surface_admission(admission, selected)
+
+    def test_final_gate_requires_the_installed_share_proof(self):
+        record = self.result["admission"]
+        original = json.loads(policy.read_record(self.build, record))
+        changes = (
+            lambda value: value.pop("shareSurface"),
+            lambda value: value["shareSurface"].update(infoBase64="not base64"),
+            lambda value: value["shareSurface"].update(sha256="0" * 64),
+            lambda value: value["shareSurface"].update(imagePath="Other.appex/Info.plist"),
+            lambda value: value["shareSurface"]["source"].update(role="Read"),
+            lambda value: value["builtProducts"].pop(value["shareSurface"]["imagePath"]),
+            lambda value: value["installedProducts"].pop(value["shareSurface"]["imagePath"]),
+        )
+        for change in changes:
+            value = copy.deepcopy(original); change(value); self.replace_retained(record, value)
+            with self.assertRaises(ValueError): self.verify()
+
+    def test_share_role_label_is_bound_in_language_and_each_runtime_input(self):
+        label = self.result["plan"]["shareSurface"]["label"]
+        record = self.result["language"]
+        original = json.loads(policy.read_record(self.build, record))
+        value = copy.deepcopy(original); value["labels"][label] = "wrong principal title"
+        self.replace_retained(record, value)
+        with self.assertRaisesRegex(ValueError, "display-name label"): self.verify()
+        self.replace_retained(record, original)
+        record = self.result["cases"][0]["runtimeInput"]
+        value = json.loads(policy.read_record(self.build, record)); value["language"]["labels"][label] = "substituted title"
+        self.replace_retained(record, value)
+        with self.assertRaisesRegex(ValueError, "different original input"): self.verify()
+
+    def test_source_principal_inputs_are_bound_without_production_fixture_dependency(self):
+        selected = policy.plan(self.repo)
+        inputs = set(policy.runtime_sources(self.repo))
+        self.assertTrue(set(selected["shareSurface"]["sourceBindings"]) <= inputs)
+        self.assertFalse(any("/fixtures/" in name for name in inputs))
+        path = self.repo / policy.SHARE_ROLES["MaktabahSaveShareViewController"]["sources"][0]
+        path.write_bytes(path.read_bytes() + b"\n// synthetic stale source control\n")
+        with self.assertRaisesRegex(ValueError, "stale source"): self.verify()
 
     def test_main_only_remains_original_without_additional_evidence(self):
         (self.repo / policy.MANIFEST).unlink()

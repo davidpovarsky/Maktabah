@@ -46,7 +46,11 @@ class HanlinPhaseControls(unittest.TestCase):
         self.document = json.loads(source.read_bytes())
         self.assertEqual(self.document.get("releasePhase"), "R6",
                          "Supply the actual source-owned R6 manifest, not a manufactured target list")
-        for relative in set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES) | {self.document["engineSources"]}:
+        inputs = set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES) | {self.document["engineSources"]}
+        share = policy.share_surface_contract(REPO, self.document)
+        if share is not None:
+            inputs.update(share["sourceBindings"])
+        for relative in inputs:
             target = self.repo / relative; target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / relative, target)
         atomic_json(self.repo / policy.MANIFEST, self.document)
@@ -58,7 +62,10 @@ class HanlinPhaseControls(unittest.TestCase):
         self.assertEqual(sum(row["phase"] == "R6" for row in planned["cases"]), 8)
         self.assertEqual(policy.orchestration_budget(self.repo)["additionalSeconds"], 67_200)
         self.assertEqual(300 + 67_200 // 60, 1420)
-        self.assertEqual(set(policy.runtime_sources(self.repo)), set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES))
+        self.assertEqual(set(policy.runtime_sources(self.repo)),
+            set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES)
+            | set(planned["shareSurface"]["sourceBindings"]))
+        self.assertEqual(planned["shareSurface"]["principalClass"], "MaktabahSaveShareViewController")
 
     def test_shipped_hanlin_or_snippet_cannot_downgrade_or_infer_r5(self):
         for declared in [None, "R5", "R2", "R7"]:

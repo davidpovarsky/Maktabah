@@ -3,6 +3,7 @@
 This module never creates an execution result. The original native/UI XCTest
 verifiers alone establish actual cases; this joins them to their admitted inputs.
 """
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -20,8 +21,8 @@ READ_ACTION_SELECTORS = (
 )
 PHASE_TARGETS = {
     "R2": ("MaktabahSystemIntents",),
-    "R3": ("MaktabahSystemIntents", "MaktabahAction"),
-    "R4": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview"),
+    "R3": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahShare"),
+    "R4": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
     "R5": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
     "R6": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahSpotlightPreview", "MaktabahShare"),
 }
@@ -81,16 +82,159 @@ def digest(path):
         return value.hexdigest()
 
 
+SHARE_INFO = "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist"
+SHARE_RESOURCE_ROOT = "Source/ChavrusaText/SystemIntegration/Share/Resources/"
+SHARE_ROLES = {
+    "MaktabahShareViewController": {
+        "role": "Read", "label": "readTitle",
+        "sources": (
+            "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+        ),
+    },
+    "MaktabahSaveShareViewController": {
+        "role": "Save", "label": "saveTitle",
+        "sources": (
+            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+            "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+            "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+            "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+        ),
+    },
+}
+
+
+def share_surface_contract(repo, document, additional_sources=()):
+    """Read shipping source metadata; no test fixture or selector determines role."""
+    if document is None:
+        return None
+    targets = [row for row in document.get("targets", []) if row.get("name") == "MaktabahShare"]
+    require(len(targets) <= 1, "Duplicate shipping Share target")
+    if not targets:
+        return None
+    target = targets[0]
+    require(target.get("kind") == "app-extension" and target.get("profileKey") == "SHARE"
+            and target.get("bundleIdentifier") == BUNDLE + ".Share" and target.get("info") == SHARE_INFO,
+            "Share surface must retain its original target, profile and source Info.plist")
+    repo = Path(repo)
+
+    def source_file(name):
+        require(isinstance(name, str) and not Path(name).is_absolute()
+                and ".." not in Path(name).parts and "\\" not in name, "Unsafe Share source path")
+        path = repo / name
+        require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(repo.resolve()),
+                "Missing or redirected shipping Share source: " + name)
+        return path
+
+    info_path = source_file(SHARE_INFO)
+    info = plistlib.loads(info_path.read_bytes())
+    require(isinstance(info, dict) and isinstance(info.get("NSExtension"), dict),
+            "Malformed original Share extension metadata")
+    extension = info["NSExtension"]
+    require(extension.get("NSExtensionPointIdentifier") == "com.apple.share-services",
+            "Share source must declare the original system extension point")
+    principal = extension.get("NSExtensionPrincipalClass")
+    require(isinstance(principal, str) and principal.startswith("$(PRODUCT_MODULE_NAME)."),
+            "Share source requires its actual module-qualified principal")
+    principal = principal.removeprefix("$(PRODUCT_MODULE_NAME).")
+    require(principal in SHARE_ROLES, "Unreviewed Share source principal")
+    role = SHARE_ROLES[principal]
+    attributes = extension.get("NSExtensionAttributes")
+    require(isinstance(attributes, dict)
+            and set(attributes) == {"NSExtensionActivationRule", "NSExtensionJavaScriptPreprocessingFile"}
+            and attributes.get("NSExtensionJavaScriptPreprocessingFile") == "SharePreprocessing",
+            "Share source changed the original preprocessing capability")
+    activation = attributes.get("NSExtensionActivationRule")
+    require(isinstance(activation, dict) and set(activation) == {
+                "NSExtensionActivationSupportsText", "NSExtensionActivationSupportsWebURLWithMaxCount",
+                "NSExtensionActivationSupportsWebPageWithMaxCount"}
+            and activation.get("NSExtensionActivationSupportsText") is True
+            and type(activation.get("NSExtensionActivationSupportsWebURLWithMaxCount")) is int
+            and activation["NSExtensionActivationSupportsWebURLWithMaxCount"] == 1
+            and type(activation.get("NSExtensionActivationSupportsWebPageWithMaxCount")) is int
+            and activation["NSExtensionActivationSupportsWebPageWithMaxCount"] == 1,
+            "Share source changed its original text, URL or webpage activation")
+    sources = target.get("sources", [])
+    require(isinstance(sources, list) and all(isinstance(value, str) for value in sources)
+            and len(sources) == len(set(sources)), "Invalid or duplicate Share source membership")
+    require(set(role["sources"]) <= set(sources),
+            "Share principal is missing its original read/write source capability")
+    if role["role"] == "Read":
+        # The original shared identity/environment/lease storage is also used
+        # by Read. Only the actual write execution/presentation closure is Save.
+        require(not any(name.startswith(("Source/ChavrusaText/SystemIntegration/Share/Writes/",
+                                        "Source/ChavrusaText/SystemIntegration/Writes/Integration/",
+                                        "Source/ChavrusaText/SystemIntegration/Writes/Presentation/",
+                                        "Source/ChavrusaText/SystemIntegration/Writes/Refresh/"))
+                        for name in [*sources, *additional_sources]),
+                "Read Share cannot ship the Save/write capability under a read principal")
+    else:
+        require(SHARE_ROLES["MaktabahShareViewController"]["sources"][0] not in sources,
+                "Save Share cannot also declare the alternative Read principal source")
+    catalog = SHARE_RESOURCE_ROOT + role["role"] + "/InfoPlist.xcstrings"
+    resources = target.get("resources", [])
+    require(isinstance(resources, list) and resources.count(catalog) == 1
+            and [name for name in resources if isinstance(name, str) and name.endswith("/InfoPlist.xcstrings")] == [catalog],
+            "Share principal and display-name catalog describe different capabilities")
+    bindings = {name: digest(source_file(name)) for name in (SHARE_INFO, catalog, *role["sources"])}
+    return {"version": 1, "target": "MaktabahShare", "bundleIdentifier": BUNDLE + ".Share",
+            "role": role["role"], "principalClass": principal, "extensionPoint": "com.apple.share-services",
+            "attributes": attributes, "catalog": catalog, "label": role["label"],
+            "sourceBindings": bindings}
+
+
+def verify_share_surface_admission(admission, expected):
+    """Bind retained compiled Info bytes to the exact installed/built image and source."""
+    contract = expected.get("shareSurface")
+    observed = admission.get("shareSurface")
+    if contract is None:
+        require(observed is None, "Unexpected Share capability in a phase without Share")
+        return
+    require(isinstance(observed, dict) and observed.get("source") == contract,
+            "Installed Share surface lost its source principal/capability binding")
+    encoded = observed.get("infoBase64")
+    require(isinstance(encoded, str) and 0 < len(encoded) <= 1_398_104,
+            "Missing or unbounded retained installed Share Info.plist")
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except (ValueError, TypeError) as error:
+        raise ValueError("Malformed retained installed Share Info.plist") from error
+    require(0 < len(raw) <= 1_048_576 and observed.get("bytes") == len(raw)
+            and observed.get("sha256") == hashlib.sha256(raw).hexdigest(),
+            "Installed Share Info.plist bytes changed")
+    image_path = observed.get("imagePath")
+    require(image_path in {"PlugIns/MaktabahShare.appex/Info.plist", "Extensions/MaktabahShare.appex/Info.plist"},
+            "Share metadata came from a different installed product")
+    image = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    require(admission.get("builtProducts", {}).get(image_path) == image
+            and admission.get("installedProducts", {}).get(image_path) == image,
+            "Retained Share metadata differs from the actual built/installed image")
+    info = plistlib.loads(raw)
+    require(isinstance(info, dict) and isinstance(info.get("NSExtension"), dict),
+            "Malformed installed Share extension metadata")
+    extension = info["NSExtension"]
+    require(info.get("CFBundleIdentifier") == contract["bundleIdentifier"]
+            and extension.get("NSExtensionPointIdentifier") == contract["extensionPoint"]
+            and extension.get("NSExtensionPrincipalClass") == "MaktabahShare." + contract["principalClass"]
+            and json.dumps(extension.get("NSExtensionAttributes"), sort_keys=True)
+            == json.dumps(contract["attributes"], sort_keys=True),
+            "Installed Share principal or activation differs from its actual source")
+
+
 def runtime_sources(repo):
     selected = plan(repo)
-    return RUNTIME_SOURCES + (R6_RUNTIME_SOURCES if selected and selected["phase"] == "R6" else ())
+    share = selected.get("shareSurface") if selected else None
+    return RUNTIME_SOURCES + (R6_RUNTIME_SOURCES if selected and selected["phase"] == "R6" else ()) + (
+        tuple(share["sourceBindings"]) if share else ())
 
 
 def source_bindings(repo):
     return {path: digest(Path(repo) / path) for path in runtime_sources(repo)}
 
 
-def phase_from_manifest(document, additional_sources=()):
+def phase_from_manifest(document, additional_sources=(), share_surface=None):
     if document is None:
         return None  # Original main-only R1 behavior.
     require(document.get("schemaVersion") == 1, "Unsupported system target manifest")
@@ -111,7 +255,9 @@ def phase_from_manifest(document, additional_sources=()):
     candidates = [(declared, PHASE_TARGETS[declared])] if declared else [
         (phase, expected) for phase, expected in PHASE_TARGETS.items() if phase != "R6"]
     for phase, expected in candidates:
-        if set(names) == set(expected):
+        required_share = {"R2": None, "R3": "Read", "R4": "Read", "R5": "Save", "R6": "Save"}[phase]
+        actual_share = share_surface["role"] if share_surface is not None else None
+        if set(names) == set(expected) and actual_share == required_share:
             for row in targets:
                 suffix = {"MaktabahSystemIntents": "SystemIntents", "MaktabahAction": "Action",
                           "MaktabahSpotlightPreview": "SpotlightPreview", "MaktabahShare": "Share"}[row["name"]]
@@ -135,7 +281,8 @@ def plan(repo):
                 and shared.resolve().is_relative_to(repo.resolve()), "Missing shared engine source manifest")
         shared_sources = [line.strip() for line in shared.read_text(encoding="utf-8").splitlines()
                           if line.strip() and not line.lstrip().startswith("#")]
-    phase = phase_from_manifest(document, shared_sources)
+    share = share_surface_contract(repo, document, shared_sources)
+    phase = phase_from_manifest(document, shared_sources, share_surface=share)
     if phase is None:
         return None
     selection = json.loads((repo / SELECTION).read_bytes())
@@ -171,7 +318,7 @@ def plan(repo):
     require(cases, "No required system surface cases")
     return {"version": 2, "phase": phase, "language": "he", "locale": "he_IL",
             "targets": list(PHASE_TARGETS[phase]), "targetManifestSHA256": digest(path),
-            "selectionSHA256": digest(repo / SELECTION), "cases": cases}
+            "selectionSHA256": digest(repo / SELECTION), "shareSurface": share, "cases": cases}
 
 
 def orchestration_budget(repo):
@@ -473,6 +620,7 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
             and admission.get("runtimeSources") == source_bindings(repo),
             "Missing exact original installed product/source admission")
     require(set(admission.get("extensionTargets", [])) == set(expected["targets"]), "Wrong embedded native extensions")
+    verify_share_surface_admission(admission, expected)
     corpus = admission.get("corpus", {})
     require(corpus.get("databaseSHA256") == V40_SHA and corpus.get("bytes") == 4_355_063_808
             and corpus.get("bookCount") == 8259, "System surfaces require the actual full original v40 corpus")
@@ -489,6 +637,10 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
         compiled = plistlib.loads(read_record(root, item["compiled"]))
         require(all(compiled.get(key) == value for key, value in expected_catalog["values"].items()),
                 "Actual compiled Hebrew differs from its exact original catalog")
+    share = expected.get("shareSurface")
+    share_label = catalogs[BUNDLE + ".Share:InfoPlist"]["values"]["CFBundleDisplayName"] if share else None
+    require(share is None or language.get("labels", {}).get(share["label"]) == share_label,
+            "Share display-name label differs from its actual principal catalog")
     require(result.get("originalLanguagePreferencesRestored") is True,
             "Original production worker language ownership was not returned")
     observations = result.get("originalInputs", [])
@@ -526,7 +678,9 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
                 and incoming.get("phase") == expected["phase"]
                 and incoming.get("source") == source_inputs[required["backend"]]["source"]
                 and incoming.get("readActions") == source_inputs[required["backend"]]["readActions"]
-                and incoming.get("language", {}).get("identifier") == "he", "Native case consumed a different original input")
+                and incoming.get("language", {}).get("identifier") == "he"
+                and (share is None or incoming.get("language", {}).get("labels", {}).get(share["label"]) == share_label),
+                "Native case consumed a different original input")
         source = incoming["source"]
         require(hashlib.sha256(source["text"].encode()).hexdigest() == source["sourceSHA256"]
                 and hashlib.sha256(source["projectedText"].encode()).hexdigest() == source["projectedSHA256"],
