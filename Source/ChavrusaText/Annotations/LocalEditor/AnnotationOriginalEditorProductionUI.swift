@@ -522,6 +522,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     private var local: AnnotationLocalEditorSession?
     private var source: AnnotationOriginalEditorSourceObservation?
     private var operation: Task<Void, Never>?
+    private var retainedOpening: Task<Void, Never>?
     private var started = false
     private var closed = false
     private(set) var mount: AnnotationOriginalEditorMount?
@@ -550,6 +551,14 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         return try .init(profileID: source.profileID, documentID: source.annotationUUID.uuidString)
     }
     #endif
+
+    func beginRetainedOpening() {
+        guard retainedOpening == nil, !started, !closed else { return }
+        retainedOpening = Task { [self] in
+            await begin()
+            retainedOpening = nil
+        }
+    }
 
     func begin() async {
         guard !started, !closed else { return }
@@ -727,6 +736,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         cancelMiniAppsLaunch()
         OtzariaMiniAppsCoordinator.shared.unregisterOriginalEditor(id: id)
         presentationLifetime.retire()
+        retainedOpening?.cancel()
         operation?.cancel()
         mount?.retire()
         source?.retire()
@@ -737,6 +747,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     isolated deinit {
         OtzariaMiniAppsCoordinator.shared.unregisterOriginalEditor(id: id)
         presentationLifetime.retire()
+        retainedOpening?.cancel()
         operation?.cancel()
         mount?.retire()
         source?.retire()
@@ -883,7 +894,9 @@ struct AnnotationOriginalEditorProductionView: View {
                 Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
             }
         }
-        .task { await model.begin() }
+        .task {
+            if !retainsModelWhenHidden { await model.begin() }
+        }
         .onDisappear {
             if !retainsModelWhenHidden { model.retire() }
         }

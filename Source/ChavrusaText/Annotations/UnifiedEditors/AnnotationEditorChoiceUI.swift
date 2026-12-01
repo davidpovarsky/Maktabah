@@ -103,7 +103,7 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
         let model = AnnotationOriginalEditorProductionPresentation(
             annotation: request.annotation, inspected: inspected, workspace: workspace)
         return try AnnotationEditorHostedPresentation(editor: editor, request: request,
-            retireUnopened: { model.retire() }) {
+            retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
                 AnnotationOriginalEditorProductionView(model: model,
                     retainsModelWhenHidden: request.mode != .fullScreen)
             }

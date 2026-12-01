@@ -41,7 +41,7 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
             let model = NotebookAnnotationEditorPresentation(annotation: request.annotation,
                 storage: storage, lifetime: lifetime)
             return try AnnotationEditorHostedPresentation(editor: editor, request: request,
-                retireUnopened: { model.retire() }) {
+                retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
                     NotebookAnnotationEditorView(model: model,
                         retainsModelWhenHidden: request.mode != .fullScreen)
                 }
@@ -65,6 +65,7 @@ final class NotebookAnnotationEditorPresentation {
     private var started = false
     private var closed = false
     private var saveOperation: Task<Void, Never>?
+    private var retainedOpening: Task<Void, Never>?
 
     init(annotation: Annotation, storage: NotebookAnnotationStorage,
          lifetime: AnnotationLocalEditorLifetime) {
@@ -80,6 +81,14 @@ final class NotebookAnnotationEditorPresentation {
 
     var canSave: Bool { !closed && storage.isCurrent && session.canSave }
     var canClose: Bool { !session.isBusy && !session.hasUnacknowledgedSave && saveOperation == nil }
+
+    func beginRetainedOpening() {
+        guard retainedOpening == nil, !started, !closed else { return }
+        retainedOpening = Task { [self] in
+            await begin()
+            retainedOpening = nil
+        }
+    }
 
     func begin() async {
         guard !started, !closed else { return }
@@ -129,6 +138,7 @@ final class NotebookAnnotationEditorPresentation {
     func retire() {
         guard !closed else { return }
         closed = true
+        retainedOpening?.cancel()
         lifetime.retire()
         storage.retire()
         session.configuration.isReadOnly = true
@@ -228,7 +238,9 @@ struct NotebookAnnotationEditorView: View {
             }
         }
         .interactiveDismissDisabled(model.session.hasUnsavedChanges || !model.canClose)
-        .task { await model.begin() }
+        .task {
+            if !retainsModelWhenHidden { await model.begin() }
+        }
         .onDisappear {
             if !retainsModelWhenHidden { model.retire() }
         }
