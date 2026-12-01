@@ -1,0 +1,239 @@
+{
+  "archive_destination_scope": "evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201",
+  "archive_job": {
+    "created_at": 1796157024.5115073,
+    "duration_s": 67.55,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-01T20:31:32.190930+00:00",
+    "host": "host_7ec8382e82747448",
+    "id": "job_706edfb746b9",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"PASS_TWO_IMMUTABLE_ARCHIVES_PRESERVED_WITH_INDEPENDENT_READBACK\", \"verified_put_bytes\": 463535, \"independent_readback_verified_bytes\": 463535, \"objects_not_attempted\": [], \"error\": null}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_7ec8382e82747448",
+    "started_at": "2026-12-01T20:30:24.638182+00:00",
+    "status": "succeeded",
+    "timeout_s": 430,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "gcp_preflight_at": "2026-12-01T20:21:41.340983+00:00",
+  "gcp_source_after": [
+    {
+      "bytes": 313651,
+      "inode": "1927495",
+      "mtime_ns": "1796150286128592747",
+      "path": "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/library-component-evidence.tar.gz",
+      "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633"
+    },
+    {
+      "bytes": 149884,
+      "inode": "1930896",
+      "mtime_ns": "1796154205360591331",
+      "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/library-production-v40-evidence.tar.gz",
+      "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb"
+    }
+  ],
+  "gcp_source_preflight": [
+    {
+      "bytes": 313651,
+      "inode": "1927495",
+      "mtime_ns": "1796150286128592747",
+      "path": "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/library-component-evidence.tar.gz",
+      "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633"
+    },
+    {
+      "bytes": 149884,
+      "inode": "1930896",
+      "mtime_ns": "1796154205360591331",
+      "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/library-production-v40-evidence.tar.gz",
+      "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb"
+    }
+  ],
+  "heartbeat_initial": {
+    "agent_id": "agent-otz-pro02-library-database",
+    "agent_kind": "chatgpt",
+    "at": 1796156543,
+    "conversation_id": "conv-8ee4e669cfa2426aafa1bfd16c76c588",
+    "conversation_title": "OTZ-PRO-02 \u2014 Study Engine, Reader, Library & Search",
+    "evidence": "Two archives 313651 + 149884 bytes, exact a0437367/e3f50570 hashes; Windows staging absent, 78.15 GB free; no upload attempted or deletion.",
+    "first_at": 1796156543,
+    "project": "Maktabah / Otzaria",
+    "project_id": "c126efc9d41ca9934c118d6901429261",
+    "run": "chat-otz-pro02-library-archive-20261201",
+    "stage": "Library cold archive: verified two closed Google evidence packages; preparing pinned SSH staging",
+    "state": "working"
+  },
+  "heartbeat_waiting": {
+    "agent_id": "agent-otz-pro02-library-database",
+    "agent_kind": "chatgpt",
+    "at": 1796157040,
+    "conversation_id": "conv-8ee4e669cfa2426aafa1bfd16c76c588",
+    "conversation_title": "OTZ-PRO-02 \u2014 Study Engine, Reader, Library & Search",
+    "evidence": "job_706edfb746b9: 463535 bytes staged with source hashes; put then independent get, one attempt each and stop on rejection. SSH incomplete receipt retained; no deletion.",
+    "first_at": 1796156543,
+    "project": "Maktabah / Otzaria",
+    "project_id": "c126efc9d41ca9934c118d6901429261",
+    "run": "chat-otz-pro02-library-archive-20261201",
+    "stage": "Library cold archive: exact Windows staging verified; sole bounded archive helper job running",
+    "state": "waiting"
+  },
+  "observed_at": "2026-12-01T20:34:58.633015+00:00",
+  "production_evidence_commit": "bf4792dccba4ee35d91f4713d7d29f69eba0e7c0",
+  "source_base64_chunks": {
+    "chunks": [
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 0,
+        "sha256": "aede76d2817a1f883ffbcd8ac7f9fdd81cab7ec7a0a35c611fd5946001502b93"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 32766,
+        "sha256": "032d11c2b2e3eac376a5dd2a7d97a246e03fbc8e9685bc79865bc77a4640df10"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 65532,
+        "sha256": "0c29b77f35948b0701be9f973450bbf627d9abc0bd374f9f9546368414285f34"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 98298,
+        "sha256": "56f2a71279c886932ee45cdec9b89856687ff6a1277bc8b7f7706b85d1cd59e0"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 131064,
+        "sha256": "06326181c90ad27e845d639125dfcef1d531bd78d345667a757a43c8911811d5"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 163830,
+        "sha256": "37a59d20d79be6c45f49ed3b3857e7531cd0f6f44620c1b0f757ce385149f59b"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 196596,
+        "sha256": "e69e53de17bacfb3d38f4ea579254d0ded264d61c717abc1b91954c67f6d490a"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 229362,
+        "sha256": "5baf1ee803cc46ae95bf629c227d230b1d3561993f0d5a5ab5273819e1ba4160"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 262128,
+        "sha256": "6465cccaa539067d29b779c43ce2d65d7388435bfda56209d3c1181bd5c45e17"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-production-v40-evidence.tar.gz",
+        "offset": 0,
+        "sha256": "efb105dd80c2fabe77e8d030cd25bcd0298227d0e39b83763486c0a267d44646"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-production-v40-evidence.tar.gz",
+        "offset": 32766,
+        "sha256": "6917673a02783af8bda6ee30b1221dab3dfcd65dc42f888dd2a25509a3053d55"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-production-v40-evidence.tar.gz",
+        "offset": 65532,
+        "sha256": "90ad0312ac81cd32c7a36820ddb841ff4e5fc8262489feb8b866014505564343"
+      },
+      {
+        "bytes": 32766,
+        "name": "library-production-v40-evidence.tar.gz",
+        "offset": 98298,
+        "sha256": "8a1f002332d70af6372b2219587a48ec0fd83539a77eba28bc608038db302ade"
+      },
+      {
+        "bytes": 18820,
+        "name": "library-production-v40-evidence.tar.gz",
+        "offset": 131064,
+        "sha256": "d8e82e350337b570a066579748db5de3728115c4f851401f691b7b8f777c3d0b"
+      },
+      {
+        "bytes": 18757,
+        "name": "library-component-evidence.tar.gz",
+        "offset": 294894,
+        "sha256": "2decae07ca0f110f46adb0916384836ac0e163fa4e3782f1596ae7fcca046e96"
+      }
+    ],
+    "failures": [],
+    "files": [
+      {
+        "bytes": 313651,
+        "name": "library-component-evidence.tar.gz",
+        "path": "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/library-component-evidence.tar.gz",
+        "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633"
+      },
+      {
+        "bytes": 149884,
+        "name": "library-production-v40-evidence.tar.gz",
+        "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/library-production-v40-evidence.tar.gz",
+        "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb"
+      }
+    ],
+    "recovered_transient_failure": [
+      {
+        "error": "Error: No execution receipt",
+        "name": "library-component-evidence.tar.gz",
+        "offset": 294894
+      }
+    ]
+  },
+  "source_implementation_commit": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+  "windows_helper_preflight": {
+    "free_bytes": 78145515520,
+    "help": [
+      {
+        "argv": [
+          "C:\\WINDOWS\\py.exe",
+          "-3",
+          "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+          "put",
+          "--help"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "stdout": "usage: archive-object.py put [-h] --category\n                             {builds,archives,backups,IPA,evidence} --subpath\n                             SUBPATH --source SOURCE [--dry-run]\n\noptions:\n  -h, --help            show this help message and exit\n  --category {builds,archives,backups,IPA,evidence}\n  --subpath SUBPATH\n  --source SOURCE\n  --dry-run\n"
+      },
+      {
+        "argv": [
+          "C:\\WINDOWS\\py.exe",
+          "-3",
+          "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+          "get",
+          "--help"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "stdout": "usage: archive-object.py get [-h] --remote REMOTE --sha256 SHA256 --dest DEST\n\noptions:\n  -h, --help       show this help message and exit\n  --remote REMOTE\n  --sha256 SHA256\n  --dest DEST\n"
+      }
+    ],
+    "helper_exists": true,
+    "stage_entries": [],
+    "stage_exists": false
+  }
+}
