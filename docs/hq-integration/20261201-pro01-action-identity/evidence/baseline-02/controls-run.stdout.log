@@ -1,0 +1,63 @@
+{
+  "count" : 12,
+  "failed" : 7,
+  "passed" : 5,
+  "scope" : "synthetic source controls; no original DB\/provider\/native execution",
+  "tests" : [
+    {
+      "error" : "original reference did not resolve uniquely: notFound",
+      "name" : "numeric_reference_maps_to_original_catalog_path",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "original reference did not resolve uniquely: notFound",
+      "name" : "work_scoped_numeric_reference_uses_original_id",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "original reference did not resolve uniquely: notFound",
+      "name" : "named_toc_stable_work_preserves_original_source_entry",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "unavailable",
+      "name" : "related_uses_original_numeric_input_and_canonical_target",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "unavailable",
+      "name" : "commentary_uses_same_original_identity_join",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "missing_original_lookup_fails_closed",
+      "status" : "PASS"
+    },
+    {
+      "name" : "canonical_round_trip_to_different_book_fails",
+      "status" : "PASS"
+    },
+    {
+      "error" : "original reference did not resolve uniquely: notFound",
+      "name" : "lookup_source_revision_change_fails",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "original_target_outside_catalog_fails",
+      "status" : "PASS"
+    },
+    {
+      "error" : "unavailable",
+      "name" : "repeated_target_keeps_lines_without_repeated_book_queries",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "original_numeric_catalog_fallback_still_resolves",
+      "status" : "PASS"
+    },
+    {
+      "name" : "non_otzaria_reference_and_related_do_not_lookup_otzaria",
+      "status" : "PASS"
+    }
+  ]
+}

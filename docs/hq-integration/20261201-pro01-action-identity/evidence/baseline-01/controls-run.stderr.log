@@ -1,0 +1,102 @@
+Swift/Dictionary.swift:880: Fatal error: Dictionary literal contains duplicate keys
+
+*** Signal 4: Backtracing from 0x7e3e45d7327f... done ***
+
+*** Program crashed: Illegal instruction at 0x00007e3e45d7327f ***
+
+Platform: x86_64 Linux (Ubuntu 24.04.5 LTS)
+
+Thread 4 "DispatchWorker" crashed:
+
+ 0                  0x00007e3e45d7327f closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:) + 623 in libswiftCore.so
+ 1 [ra]             0x00007e3e45f0b3cc _assertionFailure(_:_:file:line:flags:) + 283 in libswiftCore.so
+ 2 [ra]             0x00007e3e45eb9373 specialized Dictionary.init(dictionaryLiteral:) + 514 in libswiftCore.so
+ 3 [ra] [thunk]     0x00007e3e45f501df Dictionary.init(dictionaryLiteral:) + 14 in libswiftCore.so
+ 4 [ra]             0x00005f998a6d30c6 closure #1 in OtzariaMaktabahBridge.reset(canonical:) + 1829 in controls
+ 5 [ra] [thunk]     0x00005f998a6d3b84 partial apply for closure #1 in OtzariaMaktabahBridge.reset(canonical:) + 19 in controls
+ 6 [ra]             0x00005f998a6d31e8 NSLocking.withLock<A>(_:) + 87 in controls
+ 7 [ra]             0x00005f998a6e69b0 OtzariaMaktabahBridge.reset(canonical:) + 127 in controls
+ 8 [ra]             0x00005f998a6e1907 closure #11 in static Controls.main() + 118 in controls
+ 9 [async] [thunk]  0x00005f998a6db290 thunk for @escaping @callee_guaranteed @Sendable @async () -> (@error @owned Error) in controls
+10 [async]          0x00005f998a6e2020 partial apply for thunk for @escaping @callee_guaranteed @Sendable @async () -> (@error @owned Error) in controls
+11 [async] [thunk]  0x00005f998a6e3360 thunk for @escaping @callee_guaranteed @Sendable @async () -> (@out (), @error @owned Error) in controls
+12 [async] [thunk]  0x00005f998a6e3910 partial apply for thunk for @escaping @callee_guaranteed @Sendable @async () -> (@out (), @error @owned Error) in controls
+13 [async]          0x00005f998a6d8b20 static Controls.main() in controls
+14 [async] [system] 0x00005f998a6e39d0 static Controls.$main() in controls
+15 [async] [system] 0x00005f998a6e3af0 async_MainTQ0_ in controls
+16 [async] [thunk]  0x00005f998a6e3b80 thunk for @escaping @convention(thin) @async () -> () in controls
+17 [async] [thunk]  0x00005f998a6e3c70 partial apply for thunk for @escaping @convention(thin) @async () -> () in controls
+18 [async] [system] 0x00007e3e45bad090 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*) in libswift_Concurrency.so
+
+Thread 0 "controls":
+
+0      0x00007e3e440455eb <unknown> in libc.so.6
+1 [ra] 0x00007e3e45931788 _dispatch_sigsuspend + 23 in libdispatch.so
+2 [ra] 0x00007e3e4592ec59 _dispatch_sig_thread + 8 in libdispatch.so
+3 [ra] 0x00007e3e44099400 <unknown> in libc.so.6
+4 [ra] 0x00007e3e4402a1d6 <unknown> in libc.so.6
+5 [ra] 0x00007e3e4402a28b <unknown> in libc.so.6
+
+Thread 1 "DispatchWorker":
+
+0      0x00007e3e44098e31 <unknown> in libc.so.6
+1 [ra] 0x00007e3e440a4e53 <unknown> in libc.so.6
+2 [ra] 0x00007e3e45938c31 _dispatch_sema4_timedwait + 80 in libdispatch.so
+3 [ra] 0x00007e3e45931a21 _dispatch_semaphore_wait_slow + 32 in libdispatch.so
+4 [ra] 0x00007e3e4593134e _dispatch_worker_thread + 1069 in libdispatch.so
+5 [ra] 0x00007e3e4409cb64 <unknown> in libc.so.6
+
+Thread 2 "DispatchWorker":
+
+0      0x00007e3e4412a292 <unknown> in libc.so.6
+1 [ra] 0x00007e3e45938537 _dispatch_event_loop_drain + 54 in libdispatch.so
+2 [ra] 0x00007e3e4592e022 _dispatch_mgr_invoke + 129 in libdispatch.so
+3 [ra] 0x00007e3e4592df8d _dispatch_mgr_thread + 108 in libdispatch.so
+4 [ra] 0x00007e3e459311b5 _dispatch_worker_thread + 660 in libdispatch.so
+5 [ra] 0x00007e3e4409cb64 <unknown> in libc.so.6
+
+Thread 3 "DispatchWorker":
+
+0      0x00007e3e44098e31 <unknown> in libc.so.6
+1 [ra] 0x00007e3e440a4e53 <unknown> in libc.so.6
+2 [ra] 0x00007e3e45938c31 _dispatch_sema4_timedwait + 80 in libdispatch.so
+3 [ra] 0x00007e3e45931a21 _dispatch_semaphore_wait_slow + 32 in libdispatch.so
+4 [ra] 0x00007e3e4593134e _dispatch_worker_thread + 1069 in libdispatch.so
+5 [ra] 0x00007e3e4409cb64 <unknown> in libc.so.6
+
+
+Registers:
+
+rax 0x0000000000000002  2
+rdx 0x0000000000000370  880
+rcx 0x0000000000000005  5
+rbx 0x00007e3bd59a40ef  138795451826415
+rsi 0x0000000000000004  4
+rdi 0x00005f99a59ef5f0  e0 cc 30 46 3e 7e 00 00 41 00 00 00 00 00 00 00  àÌ0F>~··A·······
+rbp 0x00007e3e3b7fd2f0  a0 d3 7f 3b 3e 7e 00 00 cc b3 f0 45 3e 7e 00 00   Ó·;>~··Ì³ðE>~··
+rsp 0x00007e3e3b7fd2d0  00 00 00 00 00 00 00 00 b8 d3 7f 3b 3e 7e 00 00  ········¸Ó·;>~··
+ r8 0x00007e3e2c0008e0  02 00 02 00 05 00 04 00 06 00 02 00 00 00 07 00  ················
+ r9 0x0000000000000007  7
+r10 0x00005f99a59ef600  ef 40 9a d5 3b 7e 00 00 d5 a9 06 7a a8 69 d0 42  ï@·Õ;~··Õ©·z¨iÐB
+r11 0x42d069a87a06a9d5  4814464173981739477
+r12 0x00005f99a59f0230  62 6f 6f 6b 3a 31 00 00 00 00 00 00 00 00 00 e6  book:1·········æ
+r13 0x00007e3e2c002560  38 c3 30 46 3e 7e 00 00 03 00 00 00 00 00 00 00  8Ã0F>~··········
+r14 0x0000000000000001  1
+r15 0x000000000000000b  11
+rip 0x00007e3e45d7327f  0f 0b 48 83 ec 08 48 8d 05 b4 97 49 00 48 8d 3d  ··H·ì·H··´·I·H·=
+
+rflags 0x0000000000010202  
+
+cs 0x0033  fs 0x0000  gs 0x0000
+
+
+Images (18 omitted):
+
+0x00005f998a63f000–0x00005f998a6ff850 fb5fc1c9a7ab116c5b24137bfa841bc2437f0117 controls                /mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-01/controls
+0x00007e3e44000000–0x00007e3e441b0039 8cebda42d140fc2b09639f8b13a5d5f2e617ef09 libc.so.6               /usr/lib/x86_64-linux-gnu/libc.so.6
+0x00007e3e458fc000–0x00007e3e459440d0 3874d40e3b354035874e842e883228a08cf5d450 libdispatch.so          /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libdispatch.so
+0x00007e3e45b36000–0x00007e3e45bca320 e8d6550888368ef0b9598b740a19bb68b10b96b6 libswift_Concurrency.so /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libswift_Concurrency.so
+0x00007e3e45c00000–0x00007e3e461db5f8 56f61e05e6f135410fb2bd04d992d38eecacbf69 libswiftCore.so         /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libswiftCore.so
+
+Backtrace took 0.11s
+

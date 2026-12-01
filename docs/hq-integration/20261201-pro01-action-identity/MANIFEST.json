@@ -1,0 +1,161 @@
+{
+  "files": [
+    {
+      "bytes": 18129,
+      "path": "Tests/HQ/system-integration/otzaria-identity/ActionOtzariaIdentityFixtures.swift",
+      "sha256": "4c97eecd0bb0393e2e789d6d4ffc2e193910f6d7006309769e5582ba4b9b68a3"
+    },
+    {
+      "bytes": 10001,
+      "path": "Tests/HQ/system-integration/otzaria-identity/run_controls.py",
+      "sha256": "2f84adec432a122360de2e34d81ee0c8cf931a1f2baa2bad1ae254c46a81cdcc"
+    },
+    {
+      "bytes": 8,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 3090,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/HANDOFF.md",
+      "sha256": "a16ad84c477241238dd18c79f03269019a479a3028ddf4c4cc7cd77b4b98535b"
+    },
+    {
+      "bytes": 33082,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/REPORT.json",
+      "sha256": "bd146356cdb57f94bbe2205e4a3e824c640c32b2b9fc24bfaa9187be5e7221c0"
+    },
+    {
+      "bytes": 15745,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/OriginalFunctions.swift",
+      "sha256": "65b7515fe95879dcca8bf45b99806de5ba5d418d41b6040438ed22253abe950b"
+    },
+    {
+      "bytes": 21912,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/RESULT.json",
+      "sha256": "160b440ed0efe69e68d01854079811d311f3075bde40181cc6956fceab86a00d"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/controls-compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/controls-compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6183,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/controls-run.stderr.log",
+      "sha256": "16ee9c6db921643ea7c69f92306265da4c8cda063ae3ebf8cc150166e6cf0336"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/controls-run.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/core-compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-01/core-compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15745,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-02/OriginalFunctions.swift",
+      "sha256": "65b7515fe95879dcca8bf45b99806de5ba5d418d41b6040438ed22253abe950b"
+    },
+    {
+      "bytes": 15960,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-02/RESULT.json",
+      "sha256": "aba0cafd14614fa70bfae18b8c39fd2497052339fb85a77f80634db91ce5b83b"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-02/controls-compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-02/controls-compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-02/controls-run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1768,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/baseline-02/controls-run.stdout.log",
+      "sha256": "9b71fe89f0c176d91566e8fa80afc2cd43fdee69d29599cfb3e054125c8315d3"
+    },
+    {
+      "bytes": 21757,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-01/OriginalFunctions.swift",
+      "sha256": "3ddf7374e22bdb87193bcf9ea04c16ad07c6743ef96e2553139fa2175ec0f8f6"
+    },
+    {
+      "bytes": 14067,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-01/RESULT.json",
+      "sha256": "39a7f4aa55ddf60d8a4a78613e9fa4e1779f0f6eecf63842e563a191fe0ded94"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-01/controls-compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-01/controls-compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-01/controls-run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1384,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-01/controls-run.stdout.log",
+      "sha256": "309e81810393becdfd46725bd1eac5ae1beb2afaea7d8482482565e9b8f8e4f8"
+    },
+    {
+      "bytes": 22735,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/OriginalFunctions.swift",
+      "sha256": "0c83a8e1fb759bc3bb101e6cbb69a201efdf9d9a3ad7830c3567d6a3dc1dac12"
+    },
+    {
+      "bytes": 14433,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/RESULT.json",
+      "sha256": "a8b85b8aa5d18328970929e032edb46aad858b9799a859aeeb3962df36509eca"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/controls-compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/controls-compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/controls-run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1733,
+      "path": "docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/controls-run.stdout.log",
+      "sha256": "96d630723bd5cac1b521d242e1b4329d5a1e23c16c068bbe8d36bb61ce01b62a"
+    }
+  ],
+  "productRevision": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+  "schema": "otzaria.exact-source-and-evidence-files/1"
+}

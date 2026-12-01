@@ -1,0 +1,56 @@
+{
+  "count" : 12,
+  "failed" : 0,
+  "passed" : 12,
+  "scope" : "synthetic source controls; no original DB\/provider\/native execution",
+  "tests" : [
+    {
+      "name" : "numeric_reference_maps_to_original_catalog_path",
+      "status" : "PASS"
+    },
+    {
+      "name" : "work_scoped_numeric_reference_uses_original_id",
+      "status" : "PASS"
+    },
+    {
+      "name" : "named_toc_stable_work_preserves_original_source_entry",
+      "status" : "PASS"
+    },
+    {
+      "name" : "related_uses_original_numeric_input_and_canonical_target",
+      "status" : "PASS"
+    },
+    {
+      "name" : "commentary_uses_same_original_identity_join",
+      "status" : "PASS"
+    },
+    {
+      "name" : "missing_original_lookup_fails_closed",
+      "status" : "PASS"
+    },
+    {
+      "name" : "canonical_round_trip_to_different_book_fails",
+      "status" : "PASS"
+    },
+    {
+      "name" : "lookup_source_revision_change_fails",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original_target_outside_catalog_fails",
+      "status" : "PASS"
+    },
+    {
+      "name" : "repeated_target_keeps_lines_without_repeated_book_queries",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original_numeric_catalog_fallback_still_resolves",
+      "status" : "PASS"
+    },
+    {
+      "name" : "non_otzaria_reference_and_related_do_not_lookup_otzaria",
+      "status" : "PASS"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "candidateLookupPresent": false,
+  "commands": [
+    {
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency",
+        "-L",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-02/OriginalFunctions.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-02/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-02/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-02/inputs/Tests/HQ/system-integration/otzaria-identity/ActionOtzariaIdentityFixtures.swift",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-02/controls"
+      ],
+      "exitCode": 0,
+      "label": "controls-compile",
+      "seconds": 11.31227970123291
+    },
+    {
+      "argv": [
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/baseline-02/controls"
+      ],
+      "exitCode": 1,
+      "label": "controls-run",
+      "seconds": 0.06308412551879883
+    }
+  ],
+  "controlResult": {
+    "count": 12,
+    "failed": 7,
+    "passed": 5,
+    "scope": "synthetic source controls; no original DB/provider/native execution",
+    "tests": [
+      {
+        "error": "original reference did not resolve uniquely: notFound",
+        "name": "numeric_reference_maps_to_original_catalog_path",
+        "status": "FAIL"
+      },
+      {
+        "error": "original reference did not resolve uniquely: notFound",
+        "name": "work_scoped_numeric_reference_uses_original_id",
+        "status": "FAIL"
+      },
+      {
+        "error": "original reference did not resolve uniquely: notFound",
+        "name": "named_toc_stable_work_preserves_original_source_entry",
+        "status": "FAIL"
+      },
+      {
+        "error": "unavailable",
+        "name": "related_uses_original_numeric_input_and_canonical_target",
+        "status": "FAIL"
+      },
+      {
+        "error": "unavailable",
+        "name": "commentary_uses_same_original_identity_join",
+        "status": "FAIL"
+      },
+      {
+        "name": "missing_original_lookup_fails_closed",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical_round_trip_to_different_book_fails",
+        "status": "PASS"
+      },
+      {
+        "error": "original reference did not resolve uniquely: notFound",
+        "name": "lookup_source_revision_change_fails",
+        "status": "FAIL"
+      },
+      {
+        "name": "original_target_outside_catalog_fails",
+        "status": "PASS"
+      },
+      {
+        "error": "unavailable",
+        "name": "repeated_target_keeps_lines_without_repeated_book_queries",
+        "status": "FAIL"
+      },
+      {
+        "name": "original_numeric_catalog_fallback_still_resolves",
+        "status": "PASS"
+      },
+      {
+        "name": "non_otzaria_reference_and_related_do_not_lookup_otzaria",
+        "status": "PASS"
+      }
+    ]
+  },
+  "coreDependency": {
+    "receiptSHA256": "6a2451006c30ffe256c3ff945f6114b55d6d6e397dbafa8891e61afbc6da3503",
+    "reused": true
+  },
+  "declarationBoundaries": [
+    "original provider values/database resolver return and mutation callbacks",
+    "coordinator catalog/section/links source callbacks and readiness boundary",
+    "ReaderDestinationResolver and relationship classification",
+    "generated host only; actual function bodies are retained unchanged"
+  ],
+  "inputs": [
+    {
+      "bytes": 45763,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0"
+    },
+    {
+      "bytes": 28870,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9"
+    },
+    {
+      "bytes": 23298,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "sha256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c"
+    },
+    {
+      "bytes": 32419,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "bytes": 9314,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08"
+    },
+    {
+      "bytes": 15768,
+      "origin": "actual-worktree",
+      "path": "Tests/HQ/system-integration/otzaria-identity/ActionOtzariaIdentityFixtures.swift",
+      "sha256": "a302a9a1061b8a9fca34fd20ecc9e6344509fb6ef999baad9e3cd1cb8c81dc73"
+    },
+    {
+      "bytes": 10001,
+      "origin": "actual-worktree",
+      "path": "Tests/HQ/system-integration/otzaria-identity/run_controls.py",
+      "sha256": "2f84adec432a122360de2e34d81ee0c8cf931a1f2baa2bad1ae254c46a81cdcc"
+    },
+    {
+      "bytes": 1618,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1"
+    },
+    {
+      "bytes": 1747,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6"
+    },
+    {
+      "bytes": 4725,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5"
+    },
+    {
+      "bytes": 12045,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d"
+    },
+    {
+      "bytes": 9437,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40"
+    },
+    {
+      "bytes": 3725,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717"
+    },
+    {
+      "bytes": 2619,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93"
+    },
+    {
+      "bytes": 1275,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666"
+    },
+    {
+      "bytes": 5097,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1"
+    },
+    {
+      "bytes": 7473,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7"
+    },
+    {
+      "bytes": 1862,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b"
+    },
+    {
+      "bytes": 8009,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e"
+    },
+    {
+      "bytes": 5919,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014"
+    },
+    {
+      "bytes": 4589,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843"
+    },
+    {
+      "bytes": 2353,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a"
+    },
+    {
+      "bytes": 10506,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250"
+    },
+    {
+      "bytes": 5278,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01"
+    },
+    {
+      "bytes": 9216,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab"
+    },
+    {
+      "bytes": 3154,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49"
+    },
+    {
+      "bytes": 76379,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a"
+    },
+    {
+      "bytes": 14414,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03"
+    },
+    {
+      "bytes": 1673,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9"
+    },
+    {
+      "bytes": 4844,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6"
+    },
+    {
+      "bytes": 7952,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086"
+    },
+    {
+      "bytes": 12181,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb"
+    },
+    {
+      "bytes": 1327,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb"
+    },
+    {
+      "bytes": 8189,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15"
+    },
+    {
+      "bytes": 5039,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903"
+    },
+    {
+      "bytes": 2110,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37"
+    },
+    {
+      "bytes": 2922,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d"
+    },
+    {
+      "bytes": 28048,
+      "origin": "exact-git-source:d747e4830a906385e19918bb919c648466ab5d4e",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef"
+    }
+  ],
+  "nativeExecuted": false,
+  "originalDatabaseExecuted": false,
+  "originalFunctionsSHA256": "65b7515fe95879dcca8bf45b99806de5ba5d418d41b6040438ed22253abe950b",
+  "originalProviderRuntimeExecuted": false,
+  "resultSHA256": "9b71fe89f0c176d91566e8fa80afc2cd43fdee69d29599cfb3e054125c8315d3",
+  "scope": "actual original Action function source controls with explicit synthetic owner boundaries",
+  "sourceRevision": "d747e4830a906385e19918bb919c648466ab5d4e",
+  "status": "FAIL"
+}
