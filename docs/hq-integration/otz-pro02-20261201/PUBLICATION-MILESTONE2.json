@@ -1,0 +1,24 @@
+{
+  "id": "job_7fd7bbc47259",
+  "type": "job_result",
+  "source": "script_run@host_7ec8382e82747448",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_7ec8382e82747448",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796153148.5243185,
+  "started_at": "2026-12-01T19:25:48.598625+00:00",
+  "finished_at": "2026-12-01T19:25:59.656397+00:00",
+  "duration_s": 11.06,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 120,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "The bundle contains this ref:\nbd00d8d5812c2c59442c001811986c864efe9939 refs/heads/codex/otz-pro02-integration-20261201\nThe bundle requires this ref:\n339b0c88b4d5e6977f352cfd1c0ae682a632c6c2 \nThe bundle uses this hash algorithm: sha1\n{\"state\":\"PUSHED_AND_READ_BACK\",\"head\":\"bd00d8d5812c2c59442c001811986c864efe9939\",\"ref\":\"refs/heads/codex/otz-pro02-integration-20261201\",\"remote\":\"bd00d8d5812c2c59442c001811986c864efe9939\\trefs/heads/codex/otz-pro02-integration-20261201\",\"bundle_sha256\":\"31dfc2177ac75840c2aa5694e4501e40473f5b51ac80b19f7aa5306b81cf7a87\"}\nC:/ProgramData/SentinelX/uploads/otz-pro02-20261201/otz-pro02-focus-review-20261201.bundle is okay\nFrom C:\\ProgramData\\SentinelX\\uploads\\otz-pro02-20261201\\otz-pro02-focus-review-20261201.bundle\n   339b0c88..bd00d8d5  codex/otz-pro02-integration-20261201 -> codex/otz-pro02-integration-20261201\nTo https://github.com/davidpovarsky/Maktabah.git\n   339b0c88..bd00d8d5  codex/otz-pro02-integration-20261201 -> codex/otz-pro02-integration-20261201"
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "Copied exact closed Apple source-typecheck text evidence; ModuleCache is regenerable and excluded. No source or receipt adaptation.",
+  "files": [
+    {
+      "path": "runner.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "CLOSE.json",
+      "sha256": "6cae93537593eb318de5358f315f9c2b467124c620ccf3a8355bd2320515ef97",
+      "bytes": 2018
+    },
+    {
+      "path": "runner.stdout",
+      "sha256": "87067cda0c613cc3a1c60e3823884c118146c1e53ec1a062b8f952149782f755",
+      "bytes": 64
+    },
+    {
+      "path": "LAUNCH.json",
+      "sha256": "72f8a4e0aa2ee751c578b9099b99ec368013805cce5651c617ffe35b36daf9e1",
+      "bytes": 541
+    },
+    {
+      "path": "ADMISSION.json",
+      "sha256": "f89133bc668635cd4d3a00f054043593684ccd4ebcaa6c8f54955d95e327c843",
+      "bytes": 631
+    },
+    {
+      "path": "results/RESULT.json",
+      "sha256": "824727bf88f6604185e348b146aa1e5834c65981e951a75a299bcc7fafb79d1b",
+      "bytes": 3284
+    },
+    {
+      "path": "results/macos/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/macos/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/ios/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/ios/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}
