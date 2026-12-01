@@ -1,0 +1,287 @@
+#if os(iOS) && !MAKTABAH_EXTENSION
+import SwiftUI
+import Observation
+
+/// Concrete host request. The same original saved Annotation and scene owner
+/// are handed to an SDK factory; no storage/account is inferred by the picker.
+@MainActor
+struct AnnotationEditorViewRequest {
+    let annotation: Annotation
+    let workspace: StudyWorkspaceNavigationAdapter?
+    let owner: StudyWorkspaceMappingObservation?
+    let inspected: AnnotationLocalEditorSnapshot?
+    let isReady: Bool
+    let mode: AnnotationEditorPresentationMode
+    let validateSavedDraft: @MainActor () throws -> Void
+
+    /// The sheet captures its real scene/profile once. A callback from that
+    /// sheet cannot retarget itself to whichever account became current later.
+    func requireCurrentOwner() throws {
+        guard let owner, let current = workspace?.mappingOwnershipObservation(),
+              current.coverage == .liveNativeSetters,
+              current.source === owner.source, current.owner == owner.owner,
+              current.scene.utf8.elementsEqual(owner.scene.utf8),
+              current.epoch == owner.epoch, current.projection == owner.projection,
+              current.source.event.phase == .available,
+              current.source.event.epoch == owner.epoch else {
+            throw AnnotationEditorSwitchError.wrongIdentity
+        }
+    }
+}
+
+@MainActor
+protocol AnnotationEditorViewFactory {
+    var editor: AnnotationEditorKind { get }
+    var presentationModes: Set<AnnotationEditorPresentationMode> { get }
+    func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability
+    func makeContent(for request: AnnotationEditorViewRequest) throws -> AnyView
+}
+
+/// Registration requires a concrete factory for the original editor.
+/// No placeholder, preview-text editor, or SDK-present Boolean is registered.
+@MainActor @Observable
+final class AnnotationEditorViewRegistry {
+    static let shared = AnnotationEditorViewRegistry()
+    private var factories: [AnnotationEditorKind: any AnnotationEditorViewFactory] = [:]
+
+    private init() {
+        #if canImport(AnytypeOriginalEditor)
+        let original = AnnotationOriginalPinkhaViewFactory()
+        factories[original.editor] = original
+        #endif
+    }
+
+    func hasFactory(for editor: AnnotationEditorKind) -> Bool {
+        factories[editor] != nil
+    }
+
+    func register(_ factory: any AnnotationEditorViewFactory) throws {
+        guard factory.editor != .local, factories[factory.editor] == nil else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        factories[factory.editor] = factory
+    }
+
+    func factory(for editor: AnnotationEditorKind) -> (any AnnotationEditorViewFactory)? {
+        factories[editor]
+    }
+}
+
+#if canImport(AnytypeOriginalEditor)
+/// Uses the already integrated ORIGINAL Pinkha controller, save barrier and
+/// original SQLite/CloudKit/ledger owner. It does not emulate the native editor.
+@MainActor
+private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory {
+    let editor = AnnotationEditorKind.pinkha
+    let presentationModes: Set<AnnotationEditorPresentationMode> = [.fullScreen]
+
+    func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability {
+        guard request.annotation.id != nil else { return .savedNoteRequired }
+        guard request.isReady, request.inspected != nil else { return .sourceUnavailable }
+        do { try request.requireCurrentOwner() }
+        catch { return .sourceUnavailable }
+        guard presentationModes.contains(request.mode) else { return .unsupportedContent }
+        do { try request.validateSavedDraft() }
+        catch { return .draftTransferUnavailable }
+        return .available
+    }
+
+    func makeContent(for request: AnnotationEditorViewRequest) throws -> AnyView {
+        try request.requireCurrentOwner()
+        try request.validateSavedDraft()
+        guard availability(for: request) == .available,
+              let inspected = request.inspected, let workspace = request.workspace else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        return AnyView(AnnotationOriginalEditorProductionView(model: .init(
+            annotation: request.annotation, inspected: inspected, workspace: workspace
+        )))
+    }
+}
+#endif
+
+/// Additive row in the original quick editor. The original text view, save
+/// callbacks, rich-body guard and expanded-editor lifecycle remain the owners.
+@MainActor
+struct AnnotationEditorChoiceRow: View {
+    @Environment(\.exact9401Workspace) private var workspace
+    let annotation: Annotation
+    let inspected: AnnotationLocalEditorSnapshot?
+    let isReady: Bool
+    let allowsOriginalPlain: Bool
+    let validateSavedDraft: @MainActor () throws -> Void
+    let present: @MainActor (AnyView) -> Void
+
+    @State private var preferences = AnnotationEditorPreferences.shared
+    @State private var registry = AnnotationEditorViewRegistry.shared
+    @State private var scope: AnnotationEditorPreferenceScope?
+    @State private var message: String?
+    @State private var automaticAttempt: String?
+    @State private var expectedOwner: StudyWorkspaceMappingObservation?
+    @State private var didCaptureOwner = false
+
+    private var profileID: UUID? {
+        workspace?.mappingOwnershipObservation()?.projection.profileID
+    }
+    private var documentType: String { allowsOriginalPlain ? "text/plain" : "rich" }
+    private var preferred: AnnotationEditorKind {
+        preferences.editor(for: documentType, scope: scope)
+    }
+    private var request: AnnotationEditorViewRequest {
+        .init(annotation: annotation, workspace: workspace, owner: expectedOwner,
+              inspected: inspected, isReady: isReady, mode: .fullScreen,
+              validateSavedDraft: validateSavedDraft)
+    }
+
+    var body: some View {
+        ThemeSection {
+            Menu {
+                ForEach(AnnotationEditorKind.allCases) { editor in
+                    Button { choose(editor, rememberForNote: true) } label: {
+                        if preferred == editor {
+                            Label(editor.localizedTitle, systemImage: "checkmark")
+                        } else {
+                            Text(editor.localizedTitle)
+                        }
+                    }
+                    .disabled(!canChoose(editor))
+                    .accessibilityIdentifier("annotation-editor-option-\(editor.rawValue)")
+                    .accessibilityHint(availabilityHint(editor))
+                }
+                if let scope, preferences.documentOverride(for: scope) != nil {
+                    Divider()
+                    Button {
+                        do { try preferences.setEditor(nil, for: scope) }
+                        catch { showPreferenceError() }
+                    } label: {
+                        Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                    }
+                }
+            } label: {
+                LabeledContent {
+                    Text(preferred.localizedTitle)
+                } label: {
+                    Label {
+                        Text("Note editor", tableName: "UnifiedAnnotationEditors")
+                    } icon: {
+                        Image(systemName: "pencil.and.outline")
+                    }
+                }
+            }
+            .accessibilityIdentifier("annotation-editor-choice")
+
+            if let message {
+                Text(message).font(.footnote).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("annotation-editor-choice-message")
+            }
+        }
+        .task(id: IdentityRefresh(profileID: profileID, recordID: annotation.ckRecordId, ready: isReady)) {
+            refreshScope()
+        }
+        .task(id: AutomaticOpen(scope: scope, editor: preferred, ready: isReady)) {
+            openPreferredSavedEditorIfReady()
+        }
+    }
+
+    private func canChoose(_ editor: AnnotationEditorKind) -> Bool {
+        guard preferences.storageIsSupported else { return false }
+        if editor == .local { return allowsOriginalPlain }
+        return registry.factory(for: editor)?.availability(for: request) == .available
+    }
+
+    private func availabilityHint(_ editor: AnnotationEditorKind) -> String {
+        if editor == .local {
+            return allowsOriginalPlain ? "" : String(
+                localized: "Use a rich editor for this note.", table: "UnifiedAnnotationEditors")
+        }
+        switch registry.factory(for: editor)?.availability(for: request) ?? .sdkUnavailable {
+        case .available: return ""
+        case .sdkUnavailable:
+            return String(localized: "This editor is not available in this version.", table: "UnifiedAnnotationEditors")
+        case .savedNoteRequired:
+            return String(localized: "Save this note before opening this editor.", table: "UnifiedAnnotationEditors")
+        case .draftTransferUnavailable:
+            return String(localized: "Keep editing here, or save your changes before opening this editor.", table: "UnifiedAnnotationEditors")
+        case .unsupportedContent, .sourceUnavailable:
+            return String(localized: "This editor is unavailable for the current note.", table: "UnifiedAnnotationEditors")
+        }
+    }
+
+    private func choose(_ editor: AnnotationEditorKind, rememberForNote: Bool) {
+        do { try request.requireCurrentOwner() }
+        catch {
+            message = String(localized: "This editor is unavailable for the current note.",
+                             table: "UnifiedAnnotationEditors")
+            return
+        }
+        if editor == .local {
+            guard allowsOriginalPlain else { return }
+            if rememberForNote, let scope {
+                do { try preferences.setEditor(editor, for: scope); message = nil }
+                catch { showPreferenceError() }
+            }
+            return
+        }
+        guard let factory = registry.factory(for: editor) else {
+            message = String(localized: "This editor is not available in this version.",
+                             table: "UnifiedAnnotationEditors")
+            return
+        }
+        do {
+            // The original dirty-draft guard is deliberately preserved. A
+            // preference change never saves a note merely to pass this check.
+            try validateSavedDraft()
+            let content = try factory.makeContent(for: request)
+            // Publishing a manual preference also changes the task identity.
+            // Mark this exact attempt first so that task cannot present twice.
+            if let scope { automaticAttempt = attemptID(for: editor, scope: scope) }
+            if rememberForNote, let scope { try preferences.setEditor(editor, for: scope) }
+            message = nil
+            present(content)
+        } catch {
+            message = String(localized: "Keep editing here, or save your changes before opening this editor.",
+                             table: "UnifiedAnnotationEditors")
+        }
+    }
+
+    private func refreshScope() {
+        scope = nil
+        if !didCaptureOwner {
+            expectedOwner = workspace?.mappingOwnershipObservation()
+            didCaptureOwner = true
+        }
+        guard (try? request.requireCurrentOwner()) != nil,
+              let profileID = expectedOwner?.projection.profileID,
+              let uuid = try? AnnotationStore.shared.resolveAnnotationExchangeIdentity(annotation: annotation) else { return }
+        scope = try? AnnotationEditorPreferenceScope(profileID: profileID, documentID: uuid.uuidString)
+    }
+
+    private func openPreferredSavedEditorIfReady() {
+        guard isReady, let scope, preferred != .local else { return }
+        let attempt = attemptID(for: preferred, scope: scope)
+        guard automaticAttempt != attempt else { return }
+        automaticAttempt = attempt
+        choose(preferred, rememberForNote: false)
+    }
+
+    private func attemptID(for editor: AnnotationEditorKind, scope: AnnotationEditorPreferenceScope) -> String {
+        scope.profileID.uuidString + "/" + scope.documentID + "/" + editor.rawValue
+    }
+
+    private func showPreferenceError() {
+        message = String(localized: "The editor preference could not be saved.",
+                         table: "UnifiedAnnotationEditors")
+    }
+
+    private struct IdentityRefresh: Hashable {
+        let profileID: UUID?
+        let recordID: String?
+        let ready: Bool
+    }
+    private struct AutomaticOpen: Hashable {
+        let scope: AnnotationEditorPreferenceScope?
+        let editor: AnnotationEditorKind
+        let ready: Bool
+    }
+}
+#endif
