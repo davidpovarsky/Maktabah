@@ -1,0 +1,52 @@
+{
+  "stage": "green-candidate",
+  "source_base": "119da35656b330d98c171520fcd3212cc034c20a",
+  "scope": "Exact production token and original input contract suite on Linux Foundation; only unavailable Safari dictionary-key constant supplied externally. No NSItemProvider/Apple runtime or UI acceptance.",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "sha256": "eb67bc34af1816529cc562c94c392ccfcb12a6514f1d5dbba2966e4a32cc4c57",
+      "bytes": 3433
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Tests/HQ/system-integration/share/ShareInputContractTests.swift",
+      "sha256": "cce254daf8511fb1a49e3b3d67ed0baee4314786853376e415746aab9f1f9582",
+      "bytes": 6222
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/green-candidate/SafariKey.swift",
+      "sha256": "2b1a10d1f373ff71f6b9abe2f0afc52682ee04a8f05376e3a88c9cf627804f50",
+      "bytes": 116
+    }
+  ],
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-Onone",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Tests/HQ/system-integration/share/ShareInputContractTests.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/green-candidate/SafariKey.swift",
+    "-o",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/green-candidate/ShareInputContractTests"
+  ],
+  "compile_exit": 0,
+  "started_at_utc": "2026-12-01T18:15:26Z",
+  "run_command": [
+    "stdbuf",
+    "-oL",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/green-candidate/ShareInputContractTests"
+  ],
+  "run_exit": 0,
+  "stdout": "Concurrent cancellation: 0 uncancelled providers out of 20000\nPASS: shared input bounds, supplied-content identity, Safari selection, one-shot completion and cancellation\n",
+  "stderr_excerpt": "",
+  "elapsed_seconds": 4.171,
+  "inputs_unchanged": true,
+  "log_sha256": {
+    "compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.stdout.log": "72aa9b4de8efdaf37f97718a448ff02f825bda8cc1b56fc45b779ff90f6b6dcc",
+    "compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

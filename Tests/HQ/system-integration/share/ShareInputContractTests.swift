@@ -1,4 +1,5 @@
 import Foundation
+import Dispatch
 
 @main
 enum ShareInputContractTests {
@@ -67,6 +68,64 @@ enum ShareInputContractTests {
             preconditionFailure("running cancellation lost")
         } catch is CancellationError {}
         check(progress.isCancelled, "running provider progress cancelled")
+
+
+        // NSItemProvider may hand its Progress back while cancellation is
+        // arriving on another queue. Both orderings must terminate that exact
+        // provider work; installing it during the terminal transition must not
+        // leave an uncancelled Progress behind.
+        let raceQueue = DispatchQueue(label: "share-input-cancellation-race", attributes: .concurrent)
+        var uncancelledProgressCount = 0
+        for _ in 0..<20_000 {
+            let token = MaktabahItemProviderToken<Int>()
+            let progress = Progress(totalUnitCount: 1)
+            let start = DispatchSemaphore(value: 0)
+            let completed = DispatchGroup()
+            completed.enter()
+            raceQueue.async {
+                start.wait()
+                token.cancel()
+                completed.leave()
+            }
+            completed.enter()
+            raceQueue.async {
+                start.wait()
+                token.install(progress)
+                completed.leave()
+            }
+            start.signal()
+            start.signal()
+            completed.wait()
+            if !progress.isCancelled { uncancelledProgressCount += 1 }
+        }
+        print("Concurrent cancellation:", uncancelledProgressCount, "uncancelled providers out of 20000")
+        check(uncancelledProgressCount == 0, "concurrent provider installation must be cancelled")
+
+        // A completed success retains its outcome after a later cancel.
+        // No callback or continuation may be delivered for a second time.
+        let completed = MaktabahItemProviderToken<Int>()
+        completed.finish(.success(23))
+        completed.cancel()
+        let completedResult: Int = try await withCheckedThrowingContinuation { completed.install($0) }
+        check(completedResult == 23, "cancellation does not replace delivered success")
+
+        let reentrant = MaktabahItemProviderToken<Int>()
+        let reentrantProgress = Progress(totalUnitCount: 1)
+        let callbackFinished = DispatchSemaphore(value: 0)
+        reentrantProgress.cancellationHandler = {
+            reentrant.finish(.success(999))
+            callbackFinished.signal()
+        }
+        reentrant.install(reentrantProgress)
+        do {
+            let _: Int = try await withCheckedThrowingContinuation {
+                reentrant.install($0)
+                reentrant.cancel()
+            }
+            preconditionFailure("reentrant provider completion replaced cancellation")
+        } catch is CancellationError {}
+        check(callbackFinished.wait(timeout: .now() + 5) == .success,
+              "provider cancellation callback must run without holding the token lock")
 
         print("PASS: shared input bounds, supplied-content identity, Safari selection, one-shot completion and cancellation")
     }

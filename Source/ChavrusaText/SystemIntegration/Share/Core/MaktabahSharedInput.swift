@@ -69,22 +69,27 @@ final class MaktabahItemProviderToken<Value: Sendable>: @unchecked Sendable {
     }
 
     func finish(_ result: Result<Value, Error>) {
+        complete(result, cancellingProgress: false)
+    }
+
+    func cancel() {
+        complete(.failure(CancellationError()), cancellingProgress: true)
+    }
+
+    private func complete(_ result: Result<Value, Error>, cancellingProgress: Bool) {
         lock.lock()
         guard !finished else { lock.unlock(); return }
         finished = true
         let continuation = self.continuation
+        let progress = cancellingProgress ? self.progress : nil
         self.continuation = nil
         self.progress = nil
         if continuation == nil { pending = result }
         lock.unlock()
-        continuation?.resume(with: result)
-    }
-
-    func cancel() {
-        lock.lock()
-        let progress = self.progress
-        lock.unlock()
-        finish(.failure(CancellationError()))
+        // Capture the installed Progress in the same terminal transition.
+        // A concurrent install either belongs to this cancellation or observes
+        // finished and cancels itself. Provider callbacks run outside the lock.
         progress?.cancel()
+        continuation?.resume(with: result)
     }
 }

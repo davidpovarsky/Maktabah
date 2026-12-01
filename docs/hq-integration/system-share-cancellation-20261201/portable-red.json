@@ -1,0 +1,52 @@
+{
+  "stage": "red-original",
+  "source_base": "119da35656b330d98c171520fcd3212cc034c20a",
+  "scope": "Exact production token and original input contract suite on Linux Foundation; only unavailable Safari dictionary-key constant supplied externally. No NSItemProvider/Apple runtime or UI acceptance.",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "sha256": "8d57a50c4e5a9d2591cf997355e7dffde8ba1eca6e27199f2fc0e498bfc32071",
+      "bytes": 3039
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Tests/HQ/system-integration/share/ShareInputContractTests.swift",
+      "sha256": "20e0ae28ac609750b11e08649487b75ac75eb49650f4096448b11845e8114c1e",
+      "bytes": 5404
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/red-original/SafariKey.swift",
+      "sha256": "2b1a10d1f373ff71f6b9abe2f0afc52682ee04a8f05376e3a88c9cf627804f50",
+      "bytes": 116
+    }
+  ],
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-Onone",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Extensions/Tests/HQ/system-integration/share/ShareInputContractTests.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/red-original/SafariKey.swift",
+    "-o",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/red-original/ShareInputContractTests"
+  ],
+  "compile_exit": 0,
+  "started_at_utc": "2026-12-01T18:10:52Z",
+  "run_command": [
+    "stdbuf",
+    "-oL",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Extensions-evidence/red-original/ShareInputContractTests"
+  ],
+  "run_exit": -4,
+  "stdout": "Concurrent cancellation: 14 uncancelled providers out of 20000\n",
+  "stderr_excerpt": "ShareInputContractTests/ShareInputContractTests.swift:7: Precondition failed: concurrent provider installation must be cancelled\n\n*** Signal 4: Backtracing from 0x7ba53370b0bf... done ***\n\n*** Program crashed: Illegal instruction at 0x00007ba53370b0bf ***\n\nPlatform: x86_64 Linux (Ubuntu 24.04.5 LTS)\n\nThread 0 \"ShareInputContr\" crashed:\n\n0                  0x00007ba53370b0bf _assertionFailure(_:_:file:line:flags:) + 303 in libswiftCore.so\n1 [ra]             0x00005d7d68c0228b static ShareInputContractTests.check(_:_:) + 170 in ShareInputContractTests\n2 [ra]             0x00005d7d68bffbae static ShareInputContractTests.main() + 2285 in ShareInputContractTests\n3 [async]          0x00005d7d68c018e0 static ShareInputContractTests.$main() in ShareInputContractTests\n4 [async] [system] 0x00005d7d68c01a80 async_MainTQ0_ in ShareInputContractTests\n5 [async] [thunk]  0x00005d7d68c01b40 thunk for @escaping @convention(thin) @async () -> () in ShareInputContractTests\n6 [async] [thunk]  0x00005d7d68c01c30 partial apply for thunk for @escaping @convention(thin) @async () -> () in ShareInputContractTests\n7 [async] [system] 0x00007ba533bdc090 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*) in libswift_Concurrency.so\n\nThread 1 \"DispatchWorker\":\n\n0      0x00007ba531e98e31 <unknown> in libc.so.6\n1 [ra] 0x00007ba531ea4e53 <unknown> in libc.so.6\n2 [ra] 0x00007ba533212c31 _dispatch_sema4_timedwait + 80 in libdispatch.so\n3 [ra] 0x00007ba53320ba21 _dispatch_semaphore_wait_slow + 32 in libdispatch.so\n4 [ra] 0x00007ba53320b34e _dispatch_worker_thread + 1069 in libdispatch.so\n5 [ra] 0x00007ba531e9cb64 <unknown> in libc.so.6\n\nThread 2 \"DispatchWorker\":\n\n0      0x00007ba531f2a292 <unknown> in libc.so.6\n1 [ra] 0x00007ba533212537 _dispatch_event_loop_drain + 54 in libdispatch.so\n2 [ra] 0x00007ba533208022 _dispatch_mgr_invoke + 129 in libdispatch.so\n3 [ra] 0x00007ba533207f8d _dispatch_mgr_thread + 108 in libdispatch.so\n4 [ra] 0x00007ba53320b1b5 _dispatch_worker_thread + 660 in libdispatch.so\n5 [ra] 0x00007ba531e9cb64 <unknown> in libc.so.6\n\nThread 3 \"DispatchWorker\":\n\n0      0x00007ba531e98e31 <unknown> in libc.so.6\n1 [ra] 0x00007ba531ea4e53 <unknown> in libc.so.6\n2 [ra] 0x00007ba533212c31 _dispatch_sema4_timedwait + 80 in libdispatch.so\n3 [ra] 0x00007ba53320ba21 _dispatch_semaphore_wait_slow + 32 in libdispatch.so\n4 [ra] 0x00007ba53320b34e _dispatch_worker_thread + 1069 in libdispatch.so\n5 [ra] 0x00007ba531e9cb64 <unknown> in libc.so.6\n\nThread 4 \"DispatchWorker\":\n\n0      0x00007ba531e98e31 <unknown> in libc.so.6\n1 [ra] 0x00007ba531ea4e53 <unknown> in libc.so.6\n2 [ra] 0x00007ba533212c31 _dispatch_sema4_timedwait + 80 in libdispatch.so\n3 [ra] 0x00007ba53320ba21 _dispatch_semaphore_wait_slow + 32 in libdispatch.so\n4 [ra] 0x00007ba53320b34e _dispatch_worker_thread + 1069 in libdispatch.so\n5 [ra] 0x00007ba531e9cb64 <unknown> in libc.so.6\n\nThread 5 \"DispatchWorker\":\n\n0      0x00007ba531e98e31 <unknown> in libc.so.6\n1 [ra] 0x00007ba531ea4e53 <unknown> in libc.so.6\n2 ",
+  "elapsed_seconds": 35.032,
+  "inputs_unchanged": true,
+  "log_sha256": {
+    "compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.stdout.log": "7b8c1396f52623805d06b070705f6567bce4cfe1d4c873dc9a0ddb221427a0c5",
+    "compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.stderr.log": "749fd32b410ca8a9c1a8811a6cd2c2767c1954e3d1e9e78605cf56a1b1ae6b99"
+  }
+}
