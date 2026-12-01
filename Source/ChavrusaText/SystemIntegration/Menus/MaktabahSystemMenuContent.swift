@@ -181,6 +181,130 @@ enum MaktabahSystemMenuContent {
         }
     }
 
+
+    static func savedLocations(_ kind: MaktabahSystemMenuSavedLocations.Kind,
+                               source: MaktabahSystemMenuSource) async -> [UIMenuElement] {
+        guard let snapshot = await MaktabahSystemMenuSavedLocations.capture(kind, source: source) else {
+            return unavailable("Saved locations unavailable")
+        }
+        guard !snapshot.items.isEmpty else {
+            return unavailable(kind == .history ? "No history" : "No bookmarks")
+        }
+        return savedLocations(snapshot, bounds: snapshot.items.indices)
+    }
+
+    private static func savedLocations(_ snapshot: MaktabahSystemMenuSavedLocations,
+                                       bounds: Range<Int>) -> [UIMenuElement] {
+        guard snapshot.isCurrent() else { return unavailable() }
+        if bounds.count > MaktabahSystemMenuPage.maximumItems {
+            return MaktabahSystemMenuPage.groups(in: bounds).map { range in
+                UIMenu(title: MaktabahSystemMenuText.range(range),
+                       identifier: .init(identity(snapshot.kind.rawValue + ".page",
+                                                  path: [range.lowerBound, range.upperBound])),
+                       children: [deferred { savedLocations(snapshot, bounds: range) }])
+            }
+        }
+        return bounds.map { index in
+            let item = snapshot.items[index]
+            let action = UIAction(
+                title: item.title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : item.title,
+                image: UIImage(systemName: snapshot.kind == .history ? "clock" : "bookmark"),
+                identifier: .init(identity(snapshot.kind.rawValue + ".open", path: [index]))) { _ in
+                MaktabahSystemMenuActions.open(item.locator, title: item.title, source: snapshot.source,
+                                               hasExplicitLocator: item.hasExplicitLocator) {
+                    snapshot.isCurrent()
+                }
+            }
+            switch item.locator.position {
+            case .canonicalRef(let ref): action.subtitle = ref
+            case .legacyLine(let line):
+                action.subtitle = String(format: MaktabahSystemMenuText.string("Line %@"),
+                    locale: Locale.current, LibraryPresentationPolicy.localizedNumber(line))
+            }
+            return action
+        }
+    }
+
+    static func commentaries(source: MaktabahSystemMenuSource) async -> [UIMenuElement] {
+        guard let passage = MaktabahSystemMenuPassage(source: source) else {
+            return unavailable("Select a book to read")
+        }
+        guard BackendCoordinator.shared.activeCapabilities.contains(.links) else {
+            return unavailable("Commentaries unavailable")
+        }
+        do {
+            let sources = try await BackendCoordinator.shared.links(for: passage.locator)
+            guard passage.isCurrent(), !Task.isCancelled else { return unavailable() }
+            // Preserve provider identities and order, including related sources.
+            // Titles are presentation only and never become navigation locators.
+            var seen = Set<String>()
+            let links = sources.filter {
+                $0.locator.backend == source.backend && seen.insert($0.id).inserted
+            }
+            guard !links.isEmpty else { return unavailable("No commentaries for this passage") }
+            var order: [String] = [], grouped: [String: [LibraryRelatedSource]] = [:]
+            for link in links {
+                let key = link.locator.workKey
+                if grouped[key] == nil { order.append(key) }
+                grouped[key, default: []].append(link)
+            }
+            let groups = order.compactMap { grouped[$0] }
+            return commentaryGroups(groups, bounds: groups.indices, passage: passage)
+        } catch {
+            return unavailable(passage.isCurrent() ? "Commentaries unavailable" : "This window is not ready")
+        }
+    }
+
+    private static func commentaryGroups(_ groups: [[LibraryRelatedSource]], bounds: Range<Int>,
+                                         passage: MaktabahSystemMenuPassage) -> [UIMenuElement] {
+        guard passage.isCurrent() else { return unavailable() }
+        if bounds.count > MaktabahSystemMenuPage.maximumItems {
+            return MaktabahSystemMenuPage.groups(in: bounds).map { range in
+                UIMenu(title: MaktabahSystemMenuText.range(range),
+                       identifier: .init(identity("commentary.groups", path: [range.lowerBound, range.upperBound])),
+                       children: [deferred { commentaryGroups(groups, bounds: range, passage: passage) }])
+            }
+        }
+        return bounds.compactMap { index in
+            let links = groups[index]
+            guard let first = links.first else { return nil }
+            let title = LibraryPresentationPolicy.workTitle(
+                title: first.collectiveTitle ?? first.displayRef,
+                heTitle: first.heCollectiveTitle ?? first.heRef)
+            return UIMenu(title: title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title,
+                          image: UIImage(systemName: "text.book.closed"),
+                          identifier: .init(identity("commentary.work", path: [index])),
+                          children: [deferred {
+                commentaryLinks(links, bounds: links.indices, group: index, passage: passage)
+            }])
+        }
+    }
+
+    private static func commentaryLinks(_ links: [LibraryRelatedSource], bounds: Range<Int>,
+                                        group: Int, passage: MaktabahSystemMenuPassage) -> [UIMenuElement] {
+        guard passage.isCurrent() else { return unavailable() }
+        if bounds.count > MaktabahSystemMenuPage.maximumItems {
+            return MaktabahSystemMenuPage.groups(in: bounds).map { range in
+                UIMenu(title: MaktabahSystemMenuText.range(range),
+                       identifier: .init(identity("commentary.page", path: [group, range.lowerBound, range.upperBound])),
+                       children: [deferred { commentaryLinks(links, bounds: range, group: group, passage: passage) }])
+            }
+        }
+        return bounds.map { index in
+            let link = links[index]
+            let title = LibraryPresentationPolicy.workTitle(title: link.displayRef, heTitle: link.heRef)
+            let action = UIAction(
+                title: title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title,
+                identifier: .init(identity("commentary.open", path: [group, index]))) { _ in
+                MaktabahSystemMenuActions.open(link.locator, title: title, source: passage.reader.source) {
+                    passage.isCurrent()
+                }
+            }
+            action.subtitle = link.category
+            return action
+        }
+    }
+
     static func tabs(source: MaktabahSystemMenuSource) -> [UIMenuElement] {
         guard let manager = source.owner(), source.isAvailable(destination: "native.library") else { return unavailable() }
         guard !manager.openTabs.isEmpty else { return unavailable("No open tabs") }
@@ -218,6 +342,124 @@ enum MaktabahSystemMenuContent {
         nativeAcceptanceDeferredObserver?(element, NativeDeferredExpansion(resolve: make))
         #endif
         return element
+    }
+}
+
+/// A read-only publication of the original saved-position stores. Menus do not
+/// copy persistence, change a favorite, or filter history through a screen's query.
+@MainActor
+final class MaktabahSystemMenuSavedLocations {
+    enum Kind: String { case history, bookmarks }
+    struct Item {
+        let locator: TextLocator
+        let title: String
+        let date: Date
+        var hasExplicitLocator = true
+    }
+    private struct Legacy {
+        let book: BooksData
+        let bookLocator: TextLocator?
+        let title: String
+        let entry: ReadingEntry
+        let registeredLocator: TextLocator?
+    }
+    let source: MaktabahSystemMenuSource
+    let kind: Kind
+    let items: [Item]
+    private let qualified: QualifiedLocatorStore.PublicationSource.Observation
+    private let native: MaktabahNativeComponentSourceObservation?
+    private let nativeDataPath: Bool
+    private let databaseGeneration: UInt64
+    private let legacy: [Legacy]
+
+    private init(source: MaktabahSystemMenuSource, kind: Kind, items: [Item],
+                 qualified: QualifiedLocatorStore.PublicationSource.Observation,
+                 native: MaktabahNativeComponentSourceObservation?, nativeDataPath: Bool,
+                 databaseGeneration: UInt64, legacy: [Legacy]) {
+        self.source = source; self.kind = kind; self.items = items
+        self.qualified = qualified; self.native = native; self.nativeDataPath = nativeDataPath
+        self.databaseGeneration = databaseGeneration; self.legacy = legacy
+    }
+
+    static func capture(_ kind: Kind, source: MaktabahSystemMenuSource) async -> MaktabahSystemMenuSavedLocations? {
+        guard source.owner() != nil, source.isAvailable(destination: "native.library") else { return nil }
+        let publication = await QualifiedLocatorStore.shared.entriesWithObservation()
+        guard source.owner() != nil, !Task.isCancelled,
+              let qualified = publication.observation, qualified.isCurrent else { return nil }
+        let records = publication.entries.filter {
+            $0.locator.backend == source.backend && (kind == .bookmarks ? $0.isFavorite : $0.lastOpened != .distantPast)
+        }
+        guard Set(records.map(\.id)).count == records.count else { return nil }
+        var items = records.map { Item(locator: $0.locator, title: $0.title, date: $0.lastOpened) }
+        var identities = Set(items.map { $0.locator.persistenceKey })
+        let model = HistoryViewModel.shared
+        let nativeDataPath = BackendCoordinator.shared.usesNativeMaktabahDataPath
+        let databaseGeneration = OtzariaMaktabahBridge.shared.generationSnapshot()
+        var legacy: [Legacy] = []
+        var native: MaktabahNativeComponentSourceObservation?
+        if nativeDataPath {
+            guard source.backend == .otzaria, OtzariaBackendActivation.isActive else { return nil }
+            native = MaktabahNativeComponentSourceObservation {
+                _ = model.entriesByBookId; _ = model.historyOrder
+                _ = model.historyBooks; _ = model.favoriteBooks
+                for book in model.historyBooks + model.favoriteBooks {
+                    _ = book.id; _ = book.book; _ = book.backendLocator
+                }
+            }
+            let books = kind == .history ? model.historyBooks : model.favoriteBooks
+            guard Set(books.map(\.id)).count == books.count else { return nil }
+            for book in books {
+                guard book.id > 0, let entry = model.entriesByBookId[book.id],
+                      entry.bookId == book.id,
+                      kind == .bookmarks ? entry.isFavorite : (entry.lastOpenedAt != nil && model.historyOrder.contains(book.id))
+                else { continue }
+                let key = "book:\(book.id)"
+                guard book.backendLocator == nil
+                        || (book.backendLocator?.backend == .otzaria && book.backendLocator?.workKey == key),
+                      let actual = try? OtzariaMaktabahBridge.shared.resolveBook(stableKey: key, expectedBookId: book.id),
+                      actual.id == book.id, actual.book.utf8.elementsEqual(book.book.utf8) else { continue }
+                let work = TextLocator(backend: .otzaria, workKey: key, position: .legacyLine(0))
+                let registered = entry.lastContentId.flatMap { LegacyIdentityRegistry.shared.locator(for: $0) }
+                let locator: TextLocator
+                if let contentID = entry.lastContentId {
+                    guard let resolved = ReaderDestinationResolver.resolve(
+                        contentID: contentID, in: work, registeredLocator: registered) else { continue }
+                    locator = resolved.focusLocator ?? resolved.sectionLocator
+                } else {
+                    guard kind == .bookmarks else { continue }
+                    locator = work
+                }
+                legacy.append(.init(book: book, bookLocator: book.backendLocator, title: book.book,
+                                    entry: entry, registeredLocator: registered))
+                if identities.insert(locator.persistenceKey).inserted {
+                    items.append(.init(locator: locator, title: book.book,
+                                       date: (kind == .bookmarks ? entry.favoritedAt : entry.lastOpenedAt) ?? .distantPast,
+                                       hasExplicitLocator: entry.lastContentId != nil))
+                }
+            }
+        }
+        items.sort {
+            if $0.date != $1.date { return $0.date > $1.date }
+            return $0.locator.persistenceKey < $1.locator.persistenceKey
+        }
+        let result = MaktabahSystemMenuSavedLocations(source: source, kind: kind, items: items,
+            qualified: qualified, native: native, nativeDataPath: nativeDataPath,
+            databaseGeneration: databaseGeneration, legacy: legacy)
+        return result.isCurrent() ? result : nil
+    }
+
+    func isCurrent() -> Bool {
+        guard source.owner() != nil, qualified.isCurrent,
+              BackendCoordinator.shared.usesNativeMaktabahDataPath == nativeDataPath else { return false }
+        if source.backend == .otzaria,
+           OtzariaMaktabahBridge.shared.generationSnapshot() != databaseGeneration { return false }
+        do { try native?.validate() } catch { return false }
+        let model = HistoryViewModel.shared
+        return legacy.allSatisfy { frame in
+            frame.book.backendLocator == frame.bookLocator && frame.book.book.utf8.elementsEqual(frame.title.utf8)
+                && model.entriesByBookId[frame.entry.bookId] == frame.entry
+                && frame.entry.lastContentId.flatMap { LegacyIdentityRegistry.shared.locator(for: $0) } == frame.registeredLocator
+        }
     }
 }
 #endif

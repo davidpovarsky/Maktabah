@@ -357,6 +357,166 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         ])
     }
 
+
+    func testOriginalSavedPositionsRemainDistinctAndDeletedBookmarkCannotNavigate() async throws {
+        let context = try await readyContext()
+        let candidates = works(try await BackendCoordinator.shared.catalog())
+        try require(candidates.count > 1, "The original fixture must contain two real works")
+        let work = candidates.first {
+            $0.locator.workKey == ProcessInfo.processInfo.environment["HQ_SIDEBAR_MATCH_BOOK_KEY"]
+        } ?? candidates[0]
+        try await open(work, in: context)
+        let manager = try XCTUnwrap(context.manager)
+        let reader = try XCTUnwrap(MaktabahSystemMenuReader(source: try source(context))?.reader())
+        try await wait("The original reader must finish its real content request") {
+            if case .loading = reader.state { return false }
+            return reader.currentLocator != nil
+        }
+        let units = try await BackendCoordinator.shared.navigationItems(for: work)
+        let locators = Array(units.map(\.locator).filter {
+            $0.backend == work.locator.backend && $0.workKey == work.locator.workKey
+                && !LibraryReadingUnitPolicy.isWorkRoot($0)
+        }.prefix(2))
+        try require(locators.count == 2 && Set(locators).count == 2,
+                    "The original fixture must supply two distinct bounded positions in one book")
+        let previous = await QualifiedLocatorStore.shared.entries()
+        addTeardownBlock {
+            for locator in locators {
+                let original = previous.first { $0.locator == locator }
+                try await QualifiedLocatorStore.shared.setFavorite(original?.isFavorite ?? false,
+                    locator: locator, title: original?.title ?? work.title)
+                if original == nil { try await QualifiedLocatorStore.shared.removeHistory(locator) }
+            }
+        }
+        for locator in locators {
+            try await QualifiedLocatorStore.shared.setFavorite(true, locator: locator, title: work.title)
+        }
+        let source = try source(context)
+        let snapshotPublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: source)
+        let snapshot = try XCTUnwrap(snapshotPublication)
+        XCTAssertEqual(Set(snapshot.items.map(\.locator)).intersection(locators), Set(locators),
+                       "Two original bookmarks in the same work must retain both exact positions")
+        let observer = Expansions(); observer.attach()
+        defer { MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
+        let elements = try observer.drain(await MaktabahSystemMenuContent.savedLocations(.bookmarks, source: source))
+        let actions = elements.compactMap { $0 as? UIAction }.filter {
+            $0.identifier.rawValue.hasPrefix("org.otzaria.system.bookmarks.open.")
+        }
+        XCTAssertEqual(actions.count, snapshot.items.count,
+                       "The actual deferred UIKit menu must preserve every original saved position")
+        try await open(try XCTUnwrap(candidates.first { $0.locator.workKey != work.locator.workKey }), in: context)
+        let exactSource = try self.source(context)
+        _ = await QualifiedLocatorStore.shared.entries()
+        let exactPublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: exactSource)
+        let exact = try XCTUnwrap(exactPublication)
+        let before = Set(manager.openTabs.map(\.id))
+        MaktabahSystemMenuActions.open(locators[0], title: work.title, source: exactSource) { exact.isCurrent() }
+        try await wait("The original router must open the bookmark's exact passage in the focused window") {
+            guard let currentSource = context.source(),
+                  let lease = MaktabahSystemMenuReader(source: currentSource),
+                  let current = lease.reader(), !before.contains(lease.tabID) else { return false }
+            return current.currentDestination?.focusLocator == locators[0]
+                && current.selectedSegmentLocator == locators[0]
+        }
+        _ = await QualifiedLocatorStore.shared.entries()
+        let deletionSource = try self.source(context)
+        let stalePublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: deletionSource)
+        let stale = try XCTUnwrap(stalePublication)
+        let tabs = manager.openTabs.map(\.id)
+        let active = manager.activeTabId
+        try await QualifiedLocatorStore.shared.setFavorite(false, locator: locators[1], title: work.title)
+        XCTAssertFalse(stale.isCurrent(), "The original store's publication must retire immediately after deletion")
+        MaktabahSystemMenuActions.open(locators[1], title: work.title, source: deletionSource) { stale.isCurrent() }
+        await Task.yield()
+        XCTAssertEqual(manager.openTabs.map(\.id), tabs)
+        XCTAssertEqual(manager.activeTabId, active, "A deleted cached bookmark cannot navigate another tab")
+        let refreshedPublication = await MaktabahSystemMenuSavedLocations.capture(.bookmarks, source: deletionSource)
+        let refreshed = try XCTUnwrap(refreshedPublication)
+        XCTAssertFalse(refreshed.items.contains { $0.locator == locators[1] })
+        let historyPublication = await MaktabahSystemMenuSavedLocations.capture(.history, source: deletionSource)
+        let history = try XCTUnwrap(historyPublication)
+        XCTAssertTrue(history.items.contains { $0.locator == locators[0] },
+                      "History must retain the exact original qualified saved position")
+        try receipt("system-menu-original-saved-positions", [
+            "originalStore": "QualifiedLocatorStore.shared",
+            "sameWorkExactPositions": locators.map(\.persistenceKey),
+            "actualBookmarkActions": actions.count,
+            "exactOriginalReaderFocus": locators[0].persistenceKey,
+            "deletedCachedActionRejected": true, "visibleSystemMenuAcceptance": false
+        ])
+    }
+
+    func testOriginalCommentaryMenuRetiresAfterSameTabPassageABA() async throws {
+        let context = try await readyContext()
+        try await focus(context)
+        let raw = try XCTUnwrap(ProcessInfo.processInfo.environment["OTZARIA_MENU_COMMENTARY_LOCATOR_JSON"],
+                               "Supply an independently selected real database passage with relationships and a next reading unit")
+        let target = try JSONDecoder().decode(TextLocator.self, from: Data(raw.utf8))
+        try require(target.backend == .otzaria && !LibraryReadingUnitPolicy.isWorkRoot(target),
+                    "The original fixture must supply an exact bounded Otzaria passage")
+        let openingSource = try source(context)
+        MaktabahSystemMenuActions.open(target, title: target.workKey, source: openingSource) {
+            openingSource.owner() != nil
+        }
+        try await wait("The exact original fixture passage must be visible") {
+            guard let source = context.source(),
+                  let reader = MaktabahSystemMenuReader(source: source)?.reader() else { return false }
+            if case .loading = reader.state { return false }
+            return reader.selectedSegmentLocator == target
+        }
+        let source = try self.source(context)
+        let passage = try XCTUnwrap(MaktabahSystemMenuPassage(source: source))
+        XCTAssertEqual(passage.locator, target)
+        let original = try await BackendCoordinator.shared.links(for: target)
+        try require(!original.isEmpty && Set(original.map(\.id)).count == original.count && original.allSatisfy { $0.locator.backend == target.backend },
+                    "The real installed database must contain genuine relationships for this passage")
+        let observer = Expansions(); observer.attach()
+        defer { MaktabahSystemMenuContent.nativeAcceptanceDeferredObserver = nil }
+        let menu = await MaktabahSystemMenuContent.commentaries(source: source)
+        let oldExpansion = try XCTUnwrap(observer.values.values.first)
+        let elements = try observer.drain(menu)
+        let actions = elements.compactMap { $0 as? UIAction }.filter {
+            $0.identifier.rawValue.hasPrefix("org.otzaria.system.commentary.open.")
+        }
+        XCTAssertEqual(actions.count, Set(original.map(\.id)).count,
+                       "Actual deferred groups must retain every original provider relationship")
+        XCTAssertEqual(actions.map(\.title).sorted(), original.map {
+            let title = LibraryPresentationPolicy.workTitle(title: $0.displayRef, heTitle: $0.heRef)
+            return title.isEmpty ? MaktabahSystemMenuText.string("Untitled") : title
+        }.sorted())
+        let reader = try XCTUnwrap(passage.reader.reader())
+        let originalPage = try XCTUnwrap(reader.currentLocator)
+        let originalTab = passage.reader.tabID
+        reader.goToNextPage()
+        try await wait("The original next-page action must change this same reader's passage") {
+            if case .loading = reader.state { return false }
+            return reader.currentLocator != originalPage
+        }
+        XCTAssertFalse(passage.isCurrent())
+        reader.goToPrevPage()
+        try await wait("The original previous-page action must return to the same locator") {
+            if case .loading = reader.state { return false }
+            return reader.currentLocator == originalPage
+        }
+        XCTAssertEqual(context.manager?.activeTabId, originalTab)
+        XCTAssertFalse(passage.isCurrent(), "Returning to the same page cannot revive a retired commentary menu")
+        let retired = oldExpansion.resolve()
+        XCTAssertEqual(retired.count, 1)
+        XCTAssertTrue((retired.first as? UIAction)?.attributes.contains(.disabled) == true)
+        let manager = try XCTUnwrap(context.manager), tabs = manager.openTabs.map(\.id)
+        let link = try XCTUnwrap(original.first)
+        MaktabahSystemMenuActions.open(link.locator, title: link.displayRef, source: source) { passage.isCurrent() }
+        await Task.yield()
+        XCTAssertEqual(manager.openTabs.map(\.id), tabs)
+        XCTAssertEqual(manager.activeTabId, originalTab)
+        try receipt("system-menu-original-commentary-passage", [
+            "source": target.persistenceKey, "provider": "BackendCoordinator.shared.links",
+            "originalRelationships": original.count, "actualMenuActions": actions.count,
+            "sameTabPageABARetired": true, "staleCommentaryActionRejected": true,
+            "visibleSystemMenuAcceptance": false
+        ])
+    }
+
     func testActualReaderAbsenceDisablesReaderAndTabCommands() async throws {
         let context = try await readyContext()
         try await focus(context)

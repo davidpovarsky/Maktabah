@@ -22,7 +22,7 @@ enum MaktabahSystemMenuCommand: String, CaseIterable {
         case .newWindow: "New window"
         case .library: "Open Library"
         case .search: "Search"
-        case .history: "History"
+        case .history: "Show History"
         case .annotations: "Annotations"
         case .settings: "Settings…"
         case .tableOfContents: "Show Table of Contents"
@@ -65,14 +65,24 @@ enum MaktabahSystemMenus {
         static let catalog = UIDeferredMenuElement.Identifier("org.otzaria.system.catalog")
         static let toc = UIDeferredMenuElement.Identifier("org.otzaria.system.toc")
         static let tabs = UIDeferredMenuElement.Identifier("org.otzaria.system.tabList")
+        static let history = UIDeferredMenuElement.Identifier("org.otzaria.system.history")
+        static let bookmarks = UIDeferredMenuElement.Identifier("org.otzaria.system.bookmarks")
+        static let commentaries = UIDeferredMenuElement.Identifier("org.otzaria.system.commentaries")
     }
 
     static func buildMenu(with builder: any UIMenuBuilder) {
         guard #available(iOS 26.0, *), builder.system == UIMenuSystem.main else { return }
         let library = UIMenu(title: MaktabahSystemMenuText.string("Library"), identifier: libraryMenu, children: [
-            UIMenu(options: .displayInline, children: [.newWindow, .library, .search, .history, .annotations].map(keyCommand)),
+            UIMenu(options: .displayInline, children: [.newWindow, .library, .search, .annotations].map(keyCommand)),
             UIMenu(title: MaktabahSystemMenuText.string("Book Tree"), image: UIImage(systemName: "books.vertical"), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.catalog, shouldCacheItems: false)
+            ]),
+            UIMenu(title: MaktabahSystemMenuText.string("History"), image: UIImage(systemName: "clock"), children: [
+                UIDeferredMenuElement.usingFocus(identifier: Content.history, shouldCacheItems: false),
+                UIMenu(options: .displayInline, children: [keyCommand(.history)])
+            ]),
+            UIMenu(title: MaktabahSystemMenuText.string("Bookmarks"), image: UIImage(systemName: "bookmark"), children: [
+                UIDeferredMenuElement.usingFocus(identifier: Content.bookmarks, shouldCacheItems: false)
             ]),
             UIMenu(options: .displayInline, children: [keyCommand(.settings)])
         ])
@@ -80,6 +90,9 @@ enum MaktabahSystemMenus {
             UIMenu(options: .displayInline, children: [.previousSection, .nextSection].map(keyCommand)),
             UIMenu(title: MaktabahSystemMenuText.string("Table of Contents"), image: UIImage(systemName: "list.bullet"), children: [
                 UIDeferredMenuElement.usingFocus(identifier: Content.toc, shouldCacheItems: false)
+            ]),
+            UIMenu(title: MaktabahSystemMenuText.string("Commentaries and sources"), image: UIImage(systemName: "text.book.closed"), children: [
+                UIDeferredMenuElement.usingFocus(identifier: Content.commentaries, shouldCacheItems: false)
             ]),
             keyCommand(.tableOfContents)
         ])
@@ -101,7 +114,8 @@ enum MaktabahSystemMenus {
     @available(iOS 26.0, *)
     static func provider(for element: UIDeferredMenuElement) -> UIDeferredMenuElement.Provider? {
         let identifier = element.identifier
-        guard identifier == Content.catalog || identifier == Content.toc || identifier == Content.tabs else { return nil }
+        guard [Content.catalog, Content.toc, Content.tabs, Content.history, Content.bookmarks, Content.commentaries]
+            .contains(identifier) else { return nil }
         return UIDeferredMenuElement.Provider { completion in
             Task { @MainActor in
                 guard let source = MaktabahSystemMenuRegistry.focused()?.source() else {
@@ -110,6 +124,9 @@ enum MaktabahSystemMenus {
                 let result: [UIMenuElement]
                 if identifier == Content.catalog { result = await MaktabahSystemMenuContent.library(source: source) }
                 else if identifier == Content.toc { result = await MaktabahSystemMenuContent.tableOfContents(source: source) }
+                else if identifier == Content.history { result = await MaktabahSystemMenuContent.savedLocations(.history, source: source) }
+                else if identifier == Content.bookmarks { result = await MaktabahSystemMenuContent.savedLocations(.bookmarks, source: source) }
+                else if identifier == Content.commentaries { result = await MaktabahSystemMenuContent.commentaries(source: source) }
                 else { result = MaktabahSystemMenuContent.tabs(source: source) }
                 completion(source.owner() == nil ? MaktabahSystemMenuContent.unavailable() : result)
             }
