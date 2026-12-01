@@ -116,3 +116,37 @@ The same focused native case now requires a third actual TextStudio roundtrip en
 The test reads the installed miniTest10 corpus from the existing original Torah App Group, verifies its canonical SHA256 before sharing and checks the same bytes afterward. It also compares the original reader's rendered text before/after. The host-side collector independently requires three real bridge records, all original SQLite source anchors, two receipts on the edited note plus a third on the new linked note, and the unchanged canonical corpus hash. No result, selection or database fixture is written.
 
 The final producer pin is a774de24926ca13d563c45c42917d03b8c04296f / run45294462656. Relative to e12, its imported SDK delta is one shared picker SwiftUI file (single coherent Done/Edit toolbar); Foundation bridge and the other three imported SDK trees are unchanged. The source and input audit is in reader-native-coverage-20261124.json. The changed XCTest passed syntax parsing and declaration validation only. Its actual Apple typecheck is performed in the original app/UI target build, avoiding a duplicate standalone compiler suite. Reader/editor warm/cold execution and visual review remain required.
+
+## Wrong-library recovery — 2026-12-01
+
+The coordinator previously suppressed every failed request for the lifetime of
+the process. After a callback arrived while another library was open, its
+different-library failure stayed suppressed after the original library reopened.
+The exact old resume method reproduces this with explicit store/navigation
+doubles (expected regression exit 41).
+
+Failure suppression now retains the original library only for this recoverable
+error. Normalized current-library equality admits another attempt through the
+unchanged persistence owner and durable receipt. Other failures still require an
+explicit callback. The queued cold-editor library check uses the same classification.
+
+Run the 10 portable checks against the actual product file:
+
+```sh
+swiftc -swift-version 6 -warnings-as-errors \
+  Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift \
+  Tests/HQ/miniapps/OtzariaMiniAppsRecoveryChecks.swift -o /tmp/otzaria-miniapps-recovery
+/tmp/otzaria-miniapps-recovery
+```
+
+The iOS section is excluded in this portable run; this is not an Apple app
+compile. Three additional controls compiled the exact current resume and failure
+classification bodies with explicit store/repository/navigation doubles. All
+three passed: unavailable/foreign-library suppression, canonical original-library
+recovery, and renewed suppression after a persistence conflict. Source hashes,
+commands, results and raw-log paths are in `recovery-20261201.json`.
+
+Full iOS compilation and an actual wrong-library callback followed by reopening
+the original library remain integration-owned native checks. Unchanged receipt
+and replay checks retain their earlier scope; no new native or persistence PASS
+is claimed.

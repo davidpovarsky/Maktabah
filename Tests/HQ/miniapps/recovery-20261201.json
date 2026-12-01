@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-01T18:17:13.224117+00:00",
+  "base_sha": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "branch": "otz/pro03-miniapps-20261201",
+  "scope": "Wrong-library callback recovery only. Portable controls are not native iOS acceptance.",
+  "classification": "FIX_REPRODUCED",
+  "source_sha256": {
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift": "ecdc0ff311eabcefd4383895bbea808418cd6908041edfddd31fdfc4563067a1",
+    "Tests/HQ/miniapps/OtzariaMiniAppsRecoveryChecks.swift": "6b8ffdb44f1fe7df661ab799fa64bc1846b70c60aa3697643555e311b6ca5c77"
+  },
+  "baseline": {
+    "scope": "Exact original resume-method control with explicit store/navigation doubles, not native app acceptance",
+    "base_sha": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+    "source_sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e",
+    "extracted_method_sha256": "7d9705b99e0aa6489878b5d6477e75527fb9c21eaa42b443e2a0a8cb65a3f544",
+    "harness_sha256": "4af0de189acf661050aed5d4a07eba4142867aaa684af754a54bcad6c942a0bd",
+    "compile_command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/build/miniapps-recovery-20261201/baseline-resume.swift",
+      "-o",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/build/miniapps-recovery-20261201/baseline-resume"
+    ],
+    "compile_exit": 0,
+    "run_exit": 41,
+    "expected_regression_exit": 41,
+    "stdout": "REPRODUCED wrong_library_result_stays_suppressed_after_original_library_reopens\nEXPECTED pending result eligible; ACTUAL 0 consumption attempts\n",
+    "stderr": ""
+  },
+  "portable_state_checks": {
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-warnings-as-errors",
+      "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "Tests/HQ/miniapps/OtzariaMiniAppsRecoveryChecks.swift",
+      "-o",
+      "build/miniapps-recovery-20261201/recovery-checks"
+    ],
+    "compile_exit": 0,
+    "run_exit": 0,
+    "passed": 10,
+    "failed": 0,
+    "warnings": 0,
+    "stdout": "PASS unreported_result_reaches_existing_persistence_authority\nPASS wrong_or_unavailable_library_suppresses_repeated_failure\nPASS reopening_original_library_admits_pending_result_without_new_callback\nPASS similarly_named_libraries_never_authorize_automatic_retry\nPASS pending_requests_recover_only_in_their_own_library\nPASS conflict_after_recovery_remains_suppressed_across_library_changes\nPASS explicit_callback_retries_only_its_request_through_existing_authority\nPASS missing_original_identity_cannot_create_an_automatic_retry\nPASS later_failure_replaces_previous_recovery_condition\nPASS process_restart_leaves_durable_replay_decision_to_existing_receipt\nRESULT 10 PASS / 0 FAIL\n"
+  },
+  "production_method_controls": {
+    "scope": "Actual resume and recordFailure source bodies; explicit store, repository, navigation doubles; no native app claim",
+    "compile_exit": 0,
+    "run_exit": 0,
+    "source_sha256": "ecdc0ff311eabcefd4383895bbea808418cd6908041edfddd31fdfc4563067a1",
+    "harness_sha256": "3526d68cb369fa563969a8943545b3c8507972dbbd3850c8a4b3b8fa710e4105",
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-warnings-as-errors",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/build/miniapps-recovery-20261201/current-resume.swift",
+      "-o",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/build/miniapps-recovery-20261201/current-resume"
+    ],
+    "stdout": "PASS actual_resume_suppresses_nil_and_foreign_library\nPASS actual_resume_recovers_matching_library_only\nPASS actual_recordFailure_resuppresses_new_conflict\n",
+    "stderr": ""
+  },
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "native_ios_compile": "NOT_RUN",
+  "native_ui": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "unchanged_authority": [
+    "OtzariaMiniAppsPersistence.swift",
+    "OtzariaMiniAppsReceiptJournal.swift",
+    "original HanlinMiniAppsBridge/Picker",
+    "SDK pins",
+    "Xcode project",
+    "original editor callbacks"
+  ],
+  "raw_evidence_directory": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/build/miniapps-recovery-20261201",
+  "evidence_sha256": {
+    "baseline-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-receipt.json": "09867c7be1d117c59c30db67efe8e74c772369c4fc28742d47ab8613f7313e73",
+    "baseline-resume.swift": "4af0de189acf661050aed5d4a07eba4142867aaa684af754a54bcad6c942a0bd",
+    "baseline-run.log": "0e3d497dcff520217b53b21f15a69cce9b3f0b37b029d1ae49073910cdfe99b6",
+    "current-resume-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "current-resume-receipt.json": "45d979e306912995f1baad98c79c8c2092e8a12e1fba6fa74ddaeff124d3eeee",
+    "current-resume-run.log": "08db0666498f70250452b8269fa2b730667aca27f6939de27c4d024ff5d56fa7",
+    "current-resume.swift": "3526d68cb369fa563969a8943545b3c8507972dbbd3850c8a4b3b8fa710e4105",
+    "recovery-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recovery-execution-original.json": "fe19d525e29fb4bf5ea777872b3ee31b751598c3664daf9f61b2921a9d9e9424",
+    "recovery-run.log": "885d2fa5d70f72f1d58244199236eb6c931c832c6c34006739452488510113f9"
+  }
+}
