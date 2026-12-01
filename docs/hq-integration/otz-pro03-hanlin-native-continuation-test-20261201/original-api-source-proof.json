@@ -52,14 +52,14 @@
       "proof": "Enabled Skill predicate uses original disabledSkillIDs."
     },
     {
-      "path": "HanlinAgentSDK/HanlinAgentSession.swift",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
       "blob": "09048fd681e386e0a8dfaed647c54ec83eaf3761",
-      "proof": "Original public continueInteraction appends its projected user message once and uses same startStream/engine. Exact file path is recorded by prior continuation API source receipt."
+      "proof": "Original public continueInteraction appends its projected user message once and uses the same startStream/engine."
     },
     {
-      "path": "HanlinConversationStore.swift",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinConversationStore.swift",
       "blob": "c2f3ecec54184c5aff29d58b037dccd05e6cbd5b",
-      "proof": "Original entries include hostResultIdentity, toolCall/toolResult, finished/cancelled/failed and stable ordered run IDs. Exact package path is recorded by prior continuation API source receipt."
+      "proof": "Original entries include hostResultIdentity, toolCall/toolResult, finished/cancelled/failed and stable ordered run IDs."
     }
   ],
   "appSourceBase": "a82d5ca366bf7f1c2b52ce0aaa44561ce894f3a5",
