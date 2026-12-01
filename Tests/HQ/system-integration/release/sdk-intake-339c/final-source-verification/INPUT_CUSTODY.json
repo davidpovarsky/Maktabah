@@ -1,0 +1,134 @@
+{
+  "files": [
+    {
+      "bytes": 417514,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/final-integration-source.inputs.json",
+      "sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa"
+    },
+    {
+      "bytes": 51638,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/final_integration_source.py",
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    {
+      "bytes": 5171,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "sha256": "675a76d6a19c88956035fa43ad9cdb8827ac99e875abb72fd0fdd33598562188"
+    },
+    {
+      "bytes": 25568,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+      "sha256": "0fde2a9dffeb48258b0b58a5ca847b3c9108ddcb18a226d95a1c96f0d31b4972"
+    },
+    {
+      "bytes": 36394,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+      "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34"
+    },
+    {
+      "bytes": 44186,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/reviewed-vendor-semantics.inputs.json",
+      "sha256": "8423dae0002cce697d48a1a11d43fdae0a2a06f5c143420a56247fae8ed4e208"
+    },
+    {
+      "bytes": 25409,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/reviewed-vendor-source.inputs.json",
+      "sha256": "43e166c8b19e6bd5fdba5395246e31b2a089db4ed9f39c510b91e8188830db32"
+    },
+    {
+      "bytes": 22307,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/runtime27-final-source-composition.inputs.json",
+      "sha256": "36d14ddf2b9c7cb594e0cc982acb1f0d8e69b808d3c5868876b9fe79d2c994b0"
+    },
+    {
+      "bytes": 8362,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "Scripts/CI/runtime27-original-editor-mac-source.inputs.json",
+      "sha256": "f58d3421dcec46d89c7de6d2cbf58a9c2a5178990631462ac5fce2fd6f458849"
+    },
+    {
+      "bytes": 5809,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+      "sha256": "7576c28d5a967944b4b4d2af340cb566ea0403f4c67f2ed85b831640abe95cad"
+    },
+    {
+      "bytes": 3491,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
+      "sha256": "486ecfb8e603247c65dee48c1593085e254b43d85c67b1626c05fe7847f53817"
+    },
+    {
+      "bytes": 3673,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
+      "sha256": "746c0b832dae0647cfe8e884b422b11d1bb4dc2f882a56b255c0e54d67e9caa6"
+    },
+    {
+      "bytes": 11442,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+      "sha256": "6b8029cd72fa1c5a60ca764e8b2fef8b8e4f6370939e243bf1ce3e984080befc"
+    },
+    {
+      "bytes": 24141,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
+      "sha256": "8444dc2ab7fb925cc4718bb1304c632d3a59376d419d94aebf3d3cb0422d8290"
+    },
+    {
+      "bytes": 851,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m",
+      "sha256": "3bacf004774ba07f403e7ca205efe01a1952f101a703d85fc987311b99256da4"
+    },
+    {
+      "bytes": 8465,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift",
+      "sha256": "e8bc3f5b057b7efa2e0ae24c2f75b9305ca4331e36e7e5888f28d2bb2cf381a4"
+    },
+    {
+      "bytes": 5942,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": true,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift",
+      "sha256": "cee94b30c92030d17077325245ddf4a0ca85b01b076e54496882ad4c020568df"
+    },
+    {
+      "bytes": 1426,
+      "canonicalNewlinesRestored": false,
+      "newlyMaterialized": false,
+      "path": "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json",
+      "sha256": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
+    }
+  ],
+  "head": "a868c87ac3993873eb5fc041aa8924f739401b45",
+  "networkFetches": 0,
+  "schema": "otzaria.original-git-input-materialization/1",
+  "trackedSourceChanges": 0
+}

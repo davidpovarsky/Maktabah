@@ -1,0 +1,30 @@
+{
+  "files": {
+    "INPUT_CUSTODY.json": {
+      "bytes": 4978,
+      "sha256": "a123918ad308696401cd51c1dba16dc217bbd7ee265cd1aa726c5e590fc47897"
+    },
+    "ORIGINAL_RESULT.json": {
+      "bytes": 42465,
+      "sha256": "3be7badf2b99bec4a510be51aa03c7bcfb0f5b866d56615b8d92dc5ac4f09e85"
+    },
+    "README.md": {
+      "bytes": 1652,
+      "sha256": "02a760328c3a22b717a10e89c5d23f8f5df744fd74b898240c007b884f9cb3f1"
+    },
+    "RESULT.json": {
+      "bytes": 763,
+      "sha256": "be018bc694611630eb1bd929af8b11d7cca5980a5002a59ead7504ffe19afde0"
+    },
+    "START.json": {
+      "bytes": 435,
+      "sha256": "ca17dbc951082268f182a53ca0dc6732bd18db915e955a8651ed0d80e170d81e"
+    }
+  },
+  "nativeAcceptance": false,
+  "schema": "otzaria.actual-source-gate-public-custody/1",
+  "sdkAcceptance": false,
+  "sourceGateJob": "job_6b9bba52cee3",
+  "testflightUploaded": false,
+  "verifiedHead": "a868c87ac3993873eb5fc041aa8924f739401b45"
+}
