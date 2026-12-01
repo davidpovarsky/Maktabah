@@ -1,6 +1,13 @@
 import Foundation
 import OtzariaActionCore
 
+/// Identity observed from the original Otzaria book owner. The canonical root
+/// remains the catalog's existing key; bookID is only the legacy provider input.
+struct ActionOtzariaWorkIdentity: Sendable {
+    let bookID: Int
+    let canonicalRoot: TextLocator
+}
+
 /// Additive facade over the real application coordinator. No automatic backend
 /// selection, app composition, UI command, private registration or new engine.
 @MainActor
@@ -10,6 +17,7 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
     typealias EmbeddedSearch = @Sendable (ActionSearchQuery, ActionPortInvocation) async throws -> ActionSearchPage
     typealias EmbeddedReferenceProof = @Sendable (ActionTextRef, ActionPortInvocation) async throws -> Void
     typealias EmbeddedCatalog = @Sendable (ActionPortInvocation) async throws -> [LibraryCatalogNode]
+    typealias OtzariaWorkLookup = @Sendable (String, ActionPortInvocation) async throws -> ActionOtzariaWorkIdentity
     typealias OccurrenceReadiness = @Sendable (ActionBackendSnapshot) async -> ActionReadinessEvidence
     typealias OccurrenceCounter = @Sendable (ActionOccurrenceQuery, ActionPortInvocation) async throws -> ActionExactOccurrenceCount
     typealias SearchExecutionWork = @Sendable () async throws -> Void
@@ -23,6 +31,7 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
     private let embeddedSearch: EmbeddedSearch?
     private let embeddedReferenceProof: EmbeddedReferenceProof?
     private let embeddedCatalog: EmbeddedCatalog?
+    private let otzariaWorkLookup: OtzariaWorkLookup?
     private let occurrenceReadiness: OccurrenceReadiness?
     private let occurrenceCounter: OccurrenceCounter?
     private let searchExecutionPreparation: SearchExecutionPreparation?
@@ -39,11 +48,13 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
          occurrenceReadiness: OccurrenceReadiness? = nil,
          occurrenceCounter: OccurrenceCounter? = nil,
          searchExecutionPreparation: SearchExecutionPreparation? = nil,
-         searchPreparationObservation: SearchPreparationObservation? = nil) {
+         searchPreparationObservation: SearchPreparationObservation? = nil,
+         otzariaWorkLookup: OtzariaWorkLookup? = nil) {
         self.coordinator = coordinator; self.epoch = epoch; self.currentEpoch = currentEpoch; self.readiness = readiness
         self.resourceWitness = resourceWitness
         self.embeddedSearch = embeddedSearch; self.embeddedReferenceProof = embeddedReferenceProof
         self.embeddedCatalog = embeddedCatalog
+        self.otzariaWorkLookup = otzariaWorkLookup
         self.occurrenceReadiness = occurrenceReadiness
         self.occurrenceCounter = occurrenceCounter
         self.searchPreparationObservation = searchPreparationObservation
@@ -491,8 +502,10 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         try await require("reader.relatedSources", backend: backend, invocation: invocation)
         guard try await validate(locator, invocation: invocation) == locator else { throw ActionPortError.invalidResponse }
         let native = try ActionAppIdentityBridge.appLocator(locator)
+        var identities: [String: ActionOtzariaWorkIdentity] = [:]
+        let providerLocator = try await originalRelationshipLocator(native, invocation: invocation, identities: &identities)
         let original: [LibraryRelatedSource]
-        do { original = try await coordinator.links(for: native) }
+        do { original = try await coordinator.links(for: providerLocator) }
         catch { throw safe(error) }
         try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
         guard original.count <= 10_000 else { throw ActionPortError.invalidResponse }
@@ -503,9 +516,10 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
                 await Task.yield()
                 try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
             }
-            guard ActionAppIdentityBridge.actionBackend(link.locator.backend) == backend,
-                  works.workKeys.contains(link.locator.workKey) else { throw ActionPortError.invalidResponse }
-            result.append(.init(locator: try ActionAppIdentityBridge.actionRef(link.locator),
+            let target = try await canonicalOtzariaLocator(link.locator, invocation: invocation, identities: &identities)
+            guard ActionAppIdentityBridge.actionBackend(target.backend) == backend,
+                  works.workKeys.contains(target.workKey) else { throw ActionPortError.invalidResponse }
+            result.append(.init(locator: try ActionAppIdentityBridge.actionRef(target),
                                 displayRef: link.displayRef, category: link.category, relationshipType: link.type))
         }
         try await require("reader.relatedSources", backend: backend, invocation: invocation)
@@ -518,11 +532,15 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         try await require("reader.openCommentary", backend: backend, invocation: invocation)
         guard try await validate(baseLocator, invocation: invocation) == baseLocator else { throw ActionPortError.invalidResponse }
         let nativeBase = try ActionAppIdentityBridge.appLocator(baseLocator)
+        var identities: [String: ActionOtzariaWorkIdentity] = [:]
+        let providerLocator = try await originalRelationshipLocator(nativeBase, invocation: invocation, identities: &identities)
         let sources: [LibraryRelatedSource]
-        do { sources = try await coordinator.links(for: nativeBase) }
+        do { sources = try await coordinator.links(for: providerLocator) }
         catch { throw safe(error) }
         try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
         guard sources.count <= 10_000 else { throw ActionPortError.invalidResponse }
+        let canonicalKeys = backend == .otzaria
+            ? try await catalogWorks(backend: backend, invocation: invocation).workKeys : nil
         var result: [ActionCommentaryLink] = []
         for (index, source) in sources.enumerated() {
             if index.isMultiple(of: 256) {
@@ -532,8 +550,10 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
             // The inspector's original classifier distinguishes actual
             // commentary from quoting commentary, translations and other links.
             guard OtzariaRelationshipClassifier.classify(category: source.category, type: source.type).relationshipKind == .commentary else { continue }
-            guard ActionAppIdentityBridge.actionBackend(source.locator.backend) == backend else { throw ActionPortError.invalidResponse }
-            let original = ReaderDestinationResolver.resolve(locator: source.locator)
+            let target = try await canonicalOtzariaLocator(source.locator, invocation: invocation, identities: &identities)
+            guard ActionAppIdentityBridge.actionBackend(target.backend) == backend,
+                  canonicalKeys?.contains(target.workKey) ?? true else { throw ActionPortError.invalidResponse }
+            let original = ReaderDestinationResolver.resolve(locator: target)
             let destination = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(original.sectionLocator),
                 focusLocator: try original.focusLocator.map(ActionAppIdentityBridge.actionRef))
             let names = [source.displayRef, source.heRef, source.collectiveTitle, source.heCollectiveTitle]
@@ -561,10 +581,16 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         if query.text == nil, let work = query.workRef {
             guard works.workKeys.contains(work.workKey) else { return .notFound }
             if query.backend == .otzaria {
-                guard work.workKey.hasPrefix("book:"), let book = Int(work.workKey.dropFirst(5)), book > 0 else { return .notFound }
                 if let line = Int64(input) {
                     guard line >= 0, Int(exactly: line) != nil else { return .notFound }
-                    input = "\(book)|\(line)"
+                    let identity: ActionOtzariaWorkIdentity
+                    do { identity = try await otzariaIdentity(for: work.workKey, invocation: invocation) }
+                    catch ActionPortError.notFound {
+                        try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: query.backend)
+                        return .notFound
+                    }
+                    guard identity.canonicalRoot.workKey == work.workKey else { return .notFound }
+                    input = "\(identity.bookID)|\(line)"
                 } else {
                     guard let sourceWork = works.works.first(where: { $0.locator.workKey == work.workKey }) else {
                         return .notFound
@@ -611,16 +637,68 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
             let ref = ActionTextRef(backend: query.backend, workKey: work.workKey, position: .canonicalRef(value))
             return .unique(try await validate(ref, invocation: invocation))
         }
-        let normalized: TextLocator
+        var normalized: TextLocator
         do { normalized = try await coordinator.normalize(input) }
         catch LibraryBackendError.invalidLocator { return .notFound }
         catch { throw safe(error) }
         try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: query.backend)
+        var identities: [String: ActionOtzariaWorkIdentity] = [:]
+        do { normalized = try await canonicalOtzariaLocator(normalized, invocation: invocation, identities: &identities) }
+        catch ActionPortError.notFound {
+            // Preserve the resolver's absence value so its original named-work
+            // fallback remains available. A stale or cancelled source wins.
+            try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: query.backend)
+            return .notFound
+        }
         guard ActionAppIdentityBridge.actionBackend(normalized.backend) == query.backend,
               works.workKeys.contains(normalized.workKey),
               query.workRef == nil || query.workRef?.workKey == normalized.workKey else { return .notFound }
         let ref = try ActionAppIdentityBridge.actionRef(normalized)
         return .unique(try await validate(ref, invocation: invocation))
+    }
+
+    /// The original provider's numeric alias is not a catalog identity. Only the
+    /// injected original book owner can relate it to the current catalog key.
+    private func otzariaIdentity(for workKey: String, invocation: ActionPortInvocation) async throws -> ActionOtzariaWorkIdentity {
+        guard invocation.snapshot.backend == .otzaria, !workKey.isEmpty, workKey.count <= 512,
+              let otzariaWorkLookup else { throw ActionPortError.notSupported }
+        try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: .otzaria)
+        let identity: ActionOtzariaWorkIdentity
+        do { identity = try await otzariaWorkLookup(workKey, invocation) }
+        catch { throw safe(error) }
+        try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: .otzaria)
+        guard identity.bookID > 0, identity.canonicalRoot.backend == .otzaria,
+              identity.canonicalRoot.position == .legacyLine(0),
+              !identity.canonicalRoot.workKey.isEmpty, identity.canonicalRoot.workKey.count <= 512 else {
+            throw ActionPortError.invalidResponse
+        }
+        return identity
+    }
+
+    private func canonicalOtzariaLocator(_ locator: TextLocator, invocation: ActionPortInvocation,
+                                         identities: inout [String: ActionOtzariaWorkIdentity]) async throws -> TextLocator {
+        guard locator.backend == .otzaria else { return locator }
+        guard case .legacyLine(let line) = locator.position, line >= 0 else { throw ActionPortError.invalidResponse }
+        let identity: ActionOtzariaWorkIdentity
+        if let retained = identities[locator.workKey] {
+            try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: .otzaria)
+            identity = retained
+        } else {
+            identity = try await otzariaIdentity(for: locator.workKey, invocation: invocation)
+            identities[locator.workKey] = identity
+        }
+        return .init(backend: .otzaria, workKey: identity.canonicalRoot.workKey, position: .legacyLine(line))
+    }
+
+    private func originalRelationshipLocator(_ locator: TextLocator, invocation: ActionPortInvocation,
+                                             identities: inout [String: ActionOtzariaWorkIdentity]) async throws -> TextLocator {
+        guard locator.backend == .otzaria else { return locator }
+        guard case .legacyLine(let line) = locator.position, line >= 0 else { throw ActionPortError.invalidResponse }
+        let identity = try await otzariaIdentity(for: locator.workKey, invocation: invocation)
+        // Keep this invocation's source identity for repeated targets only. No
+        // lookup result survives the original source/deadline checks or the call.
+        identities[locator.workKey] = identity
+        return .init(backend: .otzaria, workKey: "book:\(identity.bookID)", position: .legacyLine(line))
     }
 
     func section(at locator: ActionTextRef, maximumSegments: Int,

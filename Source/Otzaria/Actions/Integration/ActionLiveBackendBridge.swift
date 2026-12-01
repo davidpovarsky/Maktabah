@@ -90,7 +90,52 @@ enum ActionLiveBackendBridge {
             }, occurrenceReadiness: ActionLiveOccurrenceCounter.readiness,
                occurrenceCounter: ActionLiveOccurrenceCounter.count,
                searchExecutionPreparation: ActionLiveSearchExecutionPreparation.make,
-               searchPreparationObservation: ActionLiveSearchExecutionPreparation.observe)
+               searchPreparationObservation: ActionLiveSearchExecutionPreparation.observe,
+                otzariaWorkLookup: ActionLiveOtzariaWorkIdentity.resolve)
+    }
+}
+
+/// Uses the original book resolver without its positive expected-ID fallback.
+/// The original source observation spans both lookup and canonical round-trip.
+private enum ActionLiveOtzariaWorkIdentity {
+    static func resolve(_ workKey: String, invocation: ActionPortInvocation) async throws -> ActionOtzariaWorkIdentity {
+        guard invocation.snapshot.backend == .otzaria, !workKey.isEmpty, workKey.count <= 512 else {
+            throw ActionPortError.invalidResponse
+        }
+        let bridge = OtzariaMaktabahBridge.shared
+        let access = OtzariaDatabaseAccessController.shared
+        let selection = access.selectionObservation()
+        let profile = OtzariaDataProfileRegistry.activeProfileID
+        let generation = bridge.generationSnapshot()
+        guard let path = selection.url?.path, path == bridge.databasePath else { throw ActionPortError.unavailable }
+        let validateSource: @Sendable () throws -> Void = {
+            try ActionBackendInvocationGuard.check(invocation, current: invocation.snapshot, target: .otzaria)
+            guard selection == access.selectionObservation(), profile == OtzariaDataProfileRegistry.activeProfileID,
+                  generation == bridge.generationSnapshot(), path == bridge.databasePath else {
+                throw ActionPortError.staleState
+            }
+        }
+        try validateSource()
+        let task = Task.detached(priority: .utility) {
+            do {
+                try validateSource()
+                guard let book = try bridge.resolveBook(stableKey: workKey, expectedBookId: 0),
+                      book.id > 0, let canonical = book.backendLocator, canonical.backend == .otzaria,
+                      canonical.position == .legacyLine(0), !canonical.workKey.isEmpty, canonical.workKey.count <= 512,
+                      let roundTrip = try bridge.resolveBook(stableKey: canonical.workKey, expectedBookId: 0),
+                      roundTrip.id == book.id, roundTrip.backendLocator == canonical else {
+                    throw ActionPortError.notFound
+                }
+                try validateSource()
+                return ActionOtzariaWorkIdentity(bookID: book.id, canonicalRoot: canonical)
+            } catch {
+                // Absence is meaningful only while the original source is still
+                // current; cancellation and mutation must retain precedence.
+                try validateSource()
+                throw error
+            }
+        }
+        return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
     }
 }
 
