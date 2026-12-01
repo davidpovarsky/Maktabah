@@ -1,0 +1,66 @@
+{
+  "application_source_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+  "application_trees": {
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "c6a8f96042f11ab261d76ceeb0ec0e3eeea6918b",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "approved_component_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+  "build_configuration_source_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+  "canonical_ref_updated": false,
+  "changed_product_paths": [
+    "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
+  ],
+  "complete_product_delta_count": 372,
+  "executed_preparer_sha256": "8f221763965b340e3328cdda6d1c70abf8ad0b1a63d3e695cf96818f072e37f1",
+  "manifest_sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa",
+  "native_ui_executed": 0,
+  "original_cli_host_adapter": {
+    "Podfile": {
+      "bytes": 4043,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+      "sha256": "3612f74206bb7a8b93848da03254e4e3b15e316b76a2d391d208cb8fa9a99194"
+    },
+    "Scripts/Native/react-native-host-config.cjs": {
+      "bytes": 2473,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "195c82eeee368152eeb26c9202e3b89a3b220e12",
+      "sha256": "9161e44709776f7af21a739fdb4cc635675efe10870d6b03a39138e8411cf9ba"
+    }
+  },
+  "original_preparer_sha256": "996de3c5778d8429d2a97f0c2144a7bb9f6d7a7c4dca926571deff7b84149fbd",
+  "performance_acceptance": false,
+  "preserved_contracts": [
+    "all previous accepted components and reviewed merges",
+    "original official corpus assets and counts",
+    "all original selected cases and workloads",
+    "engine/resource/SDK artifact inputs",
+    "all original validators"
+  ],
+  "previous_binding_sha256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1",
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12601,
+      "execution_input_count": 45,
+      "sha256": "7d02a575e51debfc5531c521758f598d7ac0f3f0ca909cd80928a2212bb9efbb"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17047,
+      "execution_input_count": 67,
+      "sha256": "581a55172ba999db1bbce9c3ccaca003f74d2490309d42f7a61a4c511137f24f"
+    }
+  },
+  "registered_native_test_tree": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+  "review_origin_sha": "99da399fc2819d30590b68d03f5f3355e682731c",
+  "reviewed_native_test_paths": [],
+  "schema": "otzaria.r1.original-source-binding-preparation/1",
+  "sdk_qualification_granted": false,
+  "sdk_run_id": 46556981965,
+  "sdk_source_sha": "339c05660c4721bc1349ec1389c586e9593e09e9",
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+  "testflight_uploaded": false
+}

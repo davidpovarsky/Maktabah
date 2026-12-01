@@ -1,0 +1,39 @@
+{
+  "allHistoricalReceiptsAndContractsPreserved": true,
+  "allPreviousComponentsAndRowsPreserved": true,
+  "files": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 417514,
+      "sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5171,
+      "sha256": "675a76d6a19c88956035fa43ad9cdb8827ac99e875abb72fd0fdd33598562188"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 25568,
+      "sha256": "0fde2a9dffeb48258b0b58a5ca847b3c9108ddcb18a226d95a1c96f0d31b4972"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12601,
+      "sha256": "7d02a575e51debfc5531c521758f598d7ac0f3f0ca909cd80928a2212bb9efbb"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17047,
+      "sha256": "581a55172ba999db1bbce9c3ccaca003f74d2490309d42f7a61a4c511137f24f"
+    }
+  },
+  "manifestSHA256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa",
+  "nativeAccepted": false,
+  "noPrivateKeyAccess": true,
+  "onlyChangedProductPath": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
+  "originalValidatorUnchanged": true,
+  "previousManifestSHA256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1",
+  "productObjects": 372,
+  "profilesPreserveCasesWorkloadsAndInputLists": true,
+  "schema": "otzaria.r1-original-sdk-source-metadata-review/1",
+  "sdkAccepted": false,
+  "source": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+  "status": "SOURCE_METADATA_REVIEW_ONLY",
+  "testflightUploaded": false
+}

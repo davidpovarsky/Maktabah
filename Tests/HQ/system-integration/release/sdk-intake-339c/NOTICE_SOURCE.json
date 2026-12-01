@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-01T02:38:22.548130+00:00",
+  "base": "99da399fc2819d30590b68d03f5f3355e682731c",
+  "branch": "codex/system-r1-hosted-signing-review-20261201",
+  "canonicalRefUpdated": false,
+  "continuedAfter": "job_da0a9eb36b43",
+  "gitSparseOptionUsed": true,
+  "nativeAcceptance": false,
+  "notice": {
+    "afterSHA256": "4c2147419f52f0eea7dea8099b11ba3fef8a27027fcbf9861076219ea7894608",
+    "beforeSHA256": "afc917bd12538ef33fb114f9b303f121259e0c653ffdacb88823cd9ed2956380",
+    "blob": "6c044cac2dacddc1b84ee01d81c57ac9d655c38b",
+    "bytes": 1251,
+    "patchSHA256": "eabfb063b730aa43fb8ee3d4a0e0afd21d35b623be0a426695aedacf1c7ce16a",
+    "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
+  },
+  "productObjectsAfter": {
+    "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Podfile": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+    "Source": "c6a8f96042f11ab261d76ceeb0ec0e3eeea6918b",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "productObjectsBefore": {
+    "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Podfile": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+    "Source": "d9d107d2ef1f6d048a252a74d756507eaaac7cf8",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "pushes": 0,
+  "schema": "otzaria.r1-sdk-notice-source-preparation/1",
+  "sdkAcceptance": false,
+  "sdkRun": 46556981965,
+  "sdkSource": "339c05660c4721bc1349ec1389c586e9593e09e9",
+  "source": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+  "status": "ISOLATED_SOURCE_ONLY_REQUIRES_REBINDING_AND_GENUINE_SDK_QUALIFICATION"
+}
