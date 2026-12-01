@@ -1,0 +1,83 @@
+{
+  "started_at": "2026-12-01T23:16:14.758729+00:00",
+  "preflight": {
+    "disk": {
+      "argv": [
+        "df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 353371840  79248492    82% 4190797 792484920    1%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    "memory": {
+      "argv": [
+        "memory_pressure",
+        "-Q"
+      ],
+      "exit": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 41%\n",
+      "stderr": ""
+    },
+    "vm_stat": {
+      "argv": [
+        "vm_stat"
+      ],
+      "exit": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     7939.\nPages active:                                 205803.\nPages inactive:                               203368.\nPages speculative:                              1715.\nPages throttled:                                   0.\nPages wired down:                             360570.\nPages purgeable:                                2235.\n\"Translation faults\":                    35011755362.\nPages copy-on-write:                       860280024.\nPages zero filled:                       16321406296.\nPages reactivated:                        2116269647.\nPages purged:                              103875260.\nFile-backed pages:                            148123.\nAnonymous pages:                              262763.\nPages stored in compressor:                   763858.\nPages occupied by compressor:                 235653.\nDecompressions:                           1668501762.\nCompressions:                             2490981838.\nPageins:                                  1697245072.\nPageouts:                                    7771934.\nSwapins:                                    22398625.\nSwapouts:                                   25991786.\n",
+      "stderr": ""
+    },
+    "process_names": {
+      "argv": [
+        "ps",
+        "-axo",
+        "pid=,ppid=,pgid=,comm="
+      ],
+      "exit": 0,
+      "stdout": "47001 45380 45380 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild\n47006 47001 47006 /Applications/Xcode.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService",
+      "stderr": ""
+    }
+  },
+  "fit": {
+    "prior_completed_workspace_bytes": 47931796,
+    "estimated_incremental_bytes": 95879615,
+    "estimated_concurrent_growth_bytes": 2147483648,
+    "situation_specific_os_margin_bytes": 1073741824,
+    "available_bytes": 81150455808,
+    "scope": "Two sequential original five-file SDK checks; no link, SDK expansion, app, or simulator. Estimate based on completed same-closure workspace; no fixed global free-space/load/concurrency gate."
+  },
+  "argv": [
+    "python3",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-8d80-attempt1/run-typechecks.py"
+  ],
+  "source_commit": "43cb5e458cd403dcf6e14b6159c28e7d52903248",
+  "outer_runner_sha256": "0197c52c6484f7d227e1333212068cefddd180b6a85640ffd4febbda99f3618e",
+  "pid": 48059,
+  "process_group": 48059,
+  "exit": 0,
+  "duration_s": 5.471299666999999,
+  "finished_at": "2026-12-01T23:16:20.230307+00:00",
+  "postflight": {
+    "disk": {
+      "argv": [
+        "df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 353436556  79183776    82% 4190915 791837760    1%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    "memory": {
+      "argv": [
+        "memory_pressure",
+        "-Q"
+      ],
+      "exit": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+      "stderr": ""
+    }
+  },
+  "remaining_owned_group": []
+}

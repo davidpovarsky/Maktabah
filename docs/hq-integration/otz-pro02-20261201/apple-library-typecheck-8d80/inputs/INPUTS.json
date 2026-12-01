@@ -1,0 +1,30 @@
+{
+  "baseline_commit": "b7079eece5ff9facf88eaa760af90c2b762d6ca9",
+  "files": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 74553,
+      "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "native_execution_by_worker": false,
+  "product_source_sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474",
+  "schema": "otz-pro02.whole-storage-sdk-inputs/1",
+  "scope": "Whole current production file and unchanged original four support files; SDK typecheck only",
+  "typing_status": "NOT_RUN_ROOT_OWNS_DISPATCH"
+}

@@ -1,0 +1,36 @@
+{
+  "source_commit": "43cb5e458cd403dcf6e14b6159c28e7d52903248",
+  "files": [
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 74553,
+      "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  ],
+  "commands_sha256": "f972f9a33048a948db09f319737a2529c3648a3f5b3eafdb930c9d44dea678a3",
+  "packet": {
+    "bytes": 16023,
+    "sha256": "a6270a682d37bef74c9f22c9b522a83614ec08353a67bcb0964d5e7f382ec862"
+  },
+  "previous_whole_source_sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+}
