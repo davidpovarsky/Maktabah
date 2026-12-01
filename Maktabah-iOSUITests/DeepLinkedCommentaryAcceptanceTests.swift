@@ -556,9 +556,13 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
             struct Position: Decodable, Equatable { let kind: String; let string: String? }
             let backend: String; let workKey: String; let position: Position
         }
-        struct Session: Decodable { let id: UUID; let bookId: Int; let backendLocator: Locator? }
+        struct Version: Decodable { let title: String; let language: String }
+        struct Session: Decodable {
+            let id: UUID; let bookId: Int; let backendLocator: Locator?
+            let selectedTextVersion: Version?
+        }
         struct Document: Decodable { let session: Session }
-        struct Group: Decodable { let id: UUID; let activeTabID: UUID?; let tabs: [Document] }
+        struct Group: Decodable { let id: UUID; let name: String; let activeTabID: UUID?; let tabs: [Document] }
         struct Scene: Decodable { let groupID: UUID; let activeTabIDsByGroup: [UUID: UUID]? }
         let groups: [Group]
         let scenes: [String: Scene]
@@ -635,7 +639,13 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
         evidence.name = "sefaria-inspector-default-source-oracle"; evidence.lifetime = .keepAlways; add(evidence)
         return value
     }
-    private func activeTab() throws -> ActiveTab {
+    private struct WorkspaceObservation {
+        let owner: URL
+        let metadataSHA256: String
+        let workspaceSHA256: String
+        let state: Workspace
+    }
+    private func workspaceObservation() throws -> WorkspaceObservation {
         let parent = URL(fileURLWithPath: try XCTUnwrap(environment["SEFARIA_INSPECTOR_CONTAINER_PARENT"]),
                          isDirectory: true).standardizedFileURL
         let dataRoot = parent.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -663,6 +673,11 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
         let bytes = try bounded(owner.0.appendingPathComponent(
             "Library/Application Support/ChavrusaText/StudyWorkspace/workspace-v1.json"), maximum: 8 * 1024 * 1024)
         let state = try JSONDecoder().decode(Workspace.self, from: bytes)
+        return .init(owner: owner.0, metadataSHA256: hash(owner.1), workspaceSHA256: hash(bytes), state: state)
+    }
+    private func activeTab() throws -> ActiveTab {
+        let observation = try workspaceObservation()
+        let state = observation.state
         guard let sceneID = state.lastActiveSceneID, let scene = state.scenes[sceneID],
               let group = state.groups.first(where: { $0.id == scene.groupID }),
               let current = scene.activeTabIDsByGroup?[group.id] ?? group.activeTabID,
@@ -671,7 +686,8 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
             // enclosing bounded wait must fail if no genuine active tab arrives.
             throw Rejected(reason: "Ordinary workspace has no current tab yet")
         }
-        return ActiveTab(owner: owner.0, metadataSHA256: hash(owner.1), workspaceSHA256: hash(bytes),
+        return ActiveTab(owner: observation.owner, metadataSHA256: observation.metadataSHA256,
+                         workspaceSHA256: observation.workspaceSHA256,
                          sceneID: sceneID, groupID: group.id, session: session)
     }
     private func tap(_ value: XCUIElement, _ reason: String) throws {
@@ -690,6 +706,193 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
         try demand(item.count == 1, "The original overflow action must be unique: " + id)
         try tap(item.firstMatch, id)
     }
+    private func openOriginalReadyGroupOverview() throws {
+        let id = "reader-tabs-overview"
+        let direct = app.buttons.matching(identifier: id)
+        let overflow = app.navigationBars.buttons.matching(NSPredicate(format: "identifier IN %@",
+            ["TopOverflowBarButtonItem", "OverflowBarButtonItem"]))
+        try ui.wait("The original empty or populated Reader toolbar must be mounted", timeout: 60) {
+            (direct.count == 1 && direct.firstMatch.isHittable) ||
+                (overflow.count == 1 && overflow.firstMatch.isHittable)
+        }
+        let action: XCUIElement
+        if direct.count == 1 && direct.firstMatch.isHittable {
+            action = direct.firstMatch
+        } else {
+            try demand(overflow.count == 1, "Require the unique original native overflow")
+            try tap(overflow.firstMatch, "Original native overflow for the owned group")
+            let items = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@",
+                id, ["All Tabs", "כל הכרטיסיות"]))
+            try ui.wait("The original overview action must appear in the native overflow", timeout: 15) {
+                items.count == 1 && items.firstMatch.isHittable
+            }
+            action = items.firstMatch
+        }
+        // The original toolbar is mounted even when no books are open, but
+        // intentionally disables this action until its scene workspace attaches.
+        try ui.wait("The original scene workspace must enable its own overview action", timeout: 60) {
+            action.exists && action.isEnabled && action.isHittable
+        }
+        try tap(action, "Open the original overview after its workspace attaches")
+    }
+
+    private func createOwnedDefaultReaderGroup() throws -> (id: UUID, priorTabIDs: Set<UUID>) {
+        // Production deliberately has no testing namespace. Establish ownership
+        // through the original New empty group action before opening any books.
+        try openOriginalReadyGroupOverview()
+        try ui.require("study-groups-overview")
+        var before: WorkspaceObservation?
+        try ui.wait("The ordinary production workspace must finish loading", timeout: 60) {
+            guard let value = try? self.workspaceObservation(), !value.state.groups.isEmpty else { return false }
+            before = value; return true
+        }
+        let initial = try XCTUnwrap(before)
+        let priorTabIDs = Set(initial.state.groups.flatMap { $0.tabs.map { $0.session.id } })
+        let name = "OTZ default Reader " + UUID().uuidString
+        try tap(ui.require("study-group-actions-menu"), "Original group actions")
+        let empty = app.buttons.matching(NSPredicate(format: "label == %@", "קבוצה ריקה"))
+        try demand(empty.count == 1, "Use the unique original New empty group action")
+        try tap(empty.firstMatch, "Create an empty test-owned group")
+        let prompt = app.alerts["שם קבוצת הכרטיסיות"]
+        try demand(prompt.waitForExistence(timeout: 15), "Require the original group-name alert")
+        let input = prompt.textFields.firstMatch
+        try tap(input, "Original group-name input")
+        input.typeText(name)
+        try tap(prompt.buttons["שמירה"], "Original Save group")
+        var ownedID: UUID?
+        try ui.wait("A fresh active empty group must be saved by the original workspace", timeout: 60) {
+            guard let value = try? self.workspaceObservation(),
+                  let sceneID = value.state.lastActiveSceneID,
+                  let scene = value.state.scenes[sceneID] else { return false }
+            let matching = value.state.groups.filter { $0.name == name }
+            guard matching.count == 1, let group = matching.first,
+                  !initial.state.groups.contains(where: { $0.id == group.id }),
+                  group.id == scene.groupID, group.tabs.isEmpty, group.activeTabID == nil,
+                  scene.activeTabIDsByGroup?[group.id] == nil else { return false }
+            ownedID = group.id; return true
+        }
+        let groupID = try XCTUnwrap(ownedID)
+        let after = try workspaceObservation()
+        for prior in initial.state.groups {
+            let current = try XCTUnwrap(after.state.groups.first(where: { $0.id == prior.id }))
+            try demand(current.tabs.map { $0.session.id } == prior.tabs.map { $0.session.id },
+                       "Creating the owned group must preserve every prior group's original tab UUIDs and order")
+        }
+        try demand(app.staticTexts["אין כרטיסיות בקבוצה"].waitForExistence(timeout: 20),
+                   "The real overview must display its empty-group state")
+        try attach(["group_uuid": groupID.uuidString, "group_name": name,
+                    "before_workspace_sha256": initial.workspaceSHA256,
+                    "after_workspace_sha256": after.workspaceSHA256,
+                    "preserved_prior_tab_uuids": priorTabIDs.map(\.uuidString).sorted(),
+                    "scope": "Fresh group created only through original UI; no existing tab or group was closed or edited"],
+                   "sefaria-inspector-owned-default-group")
+        let done = app.buttons.matching(NSPredicate(format: "label == %@", "סיום"))
+        try demand(done.count == 1, "Require the original overview Done action")
+        try tap(done.firstMatch, "Dismiss the original overview")
+        try ui.wait("The original empty Reader host must expose its library command") {
+            !self.ui.control("study-groups-overview").exists &&
+                self.ui.control("reader-command-palette-launcher").isHittable
+        }
+        return (groupID, priorTabIDs)
+    }
+
+    private func openOriginalDefaultBook(title: String, workKey: String, groupID: UUID,
+                                         priorTabIDs: Set<UUID>) throws -> ActiveTab {
+        let commands = app.buttons.matching(identifier: "reader-command-palette-launcher")
+        try demand(commands.count == 1, "Use the existing native command-palette launcher uniquely")
+        try tap(commands.firstMatch, "Original canonical library command")
+        let palette = try ui.require("reader-library-command-palette")
+        let input = palette.textFields.firstMatch
+        try tap(input, "Original library query")
+        let clear = palette.buttons.matching(NSPredicate(format: "label IN %@", ["נקה את החיפוש", "Clear search"]))
+        if clear.count > 0 {
+            try demand(clear.count == 1, "The original Clear search command must be unique")
+            try tap(clear.firstMatch, "Clear the original library query")
+            try ui.wait("Original library input must clear before the next book query") {
+                let value = input.value as? String ?? ""
+                return value.isEmpty || value == input.placeholderValue
+            }
+        } else {
+            let value = input.value as? String ?? ""
+            try demand(value.isEmpty || value == input.placeholderValue, "Do not append a book name to a retained query")
+        }
+        try tap(input, "Focus the original library query")
+        input.typeText(title)
+        // Original CommandPaletteView owns this provider-qualified Button ID.
+        let commandID = "command-palette-row-sefaria|" + workKey + "|ref:" + workKey
+        let results = palette.buttons.matching(identifier: commandID)
+        try ui.wait("The original canonical library must expose one requested work", timeout: 60) {
+            results.count == 1 && results.firstMatch.isHittable
+        }
+        try tap(results.firstMatch, "Open the unqualified canonical work through the original library")
+        var opened: ActiveTab?
+        try ui.wait("A fresh original default Reader must persist in only the owned group", timeout: 120) {
+            guard !self.ui.control("reader-library-command-palette").exists,
+                  let current = try? self.activeTab(),
+                  current.groupID == groupID,
+                  current.session.backendLocator?.backend == "sefaria",
+                  current.session.backendLocator?.workKey == workKey,
+                  current.session.selectedTextVersion == nil,
+                  !priorTabIDs.contains(current.session.id),
+                  self.app.textViews["reader-text"].exists,
+                  !(self.app.textViews["reader-text"].value as? String ?? "").isEmpty else { return false }
+            opened = current; return true
+        }
+        return try XCTUnwrap(opened)
+    }
+
+    private func chooseOriginalPsalmsChapter35() throws {
+        if !ui.control("toc-content-list").exists || !ui.control("toc-content-list").isHittable {
+            try originalToolbar("reader-more-menu", labels: ["More", "עוד"])
+            try tap(ui.require("reader-toc-toggle"), "Original Table of Contents action")
+        }
+        try ui.require("toc-content-list", timeout: 60)
+        try demand(!ui.control("toc-empty").exists && !ui.control("toc-failure").exists,
+                   "The real Sefaria navigation provider must supply the original TOC")
+        let structures = ui.control("toc-structure-picker")
+        if structures.exists {
+            let primary = structures.buttons.matching(NSPredicate(format: "label == %@", "פרקים"))
+            try demand(primary.count == 1, "Select the original primary Chapters structure")
+            try tap(primary.firstMatch, "Original primary TOC structure")
+            try demand(primary.firstMatch.isSelected, "The original Chapters structure must become selected")
+        }
+        var found: XCUIElement?
+        // A fresh work may legitimately restore a recent chapter. Search the
+        // actual visible rows toward the start, then forward; never assume its
+        // registry ID, force a locator or change a saved file.
+        for forward in [false, true] {
+            for _ in 0..<40 {
+                let list = try ui.require("toc-content-list")
+                let rows = list.buttons.matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@ AND label == %@", "toc-row-", "פרק ל״ה"))
+                let visible = rows.allElementsBoundByIndex.filter {
+                    $0.isHittable && !$0.frame.isEmpty && $0.frame.intersects(list.frame)
+                }
+                try demand(visible.count <= 1, "Chapter 35 must identify one original visible TOC row")
+                if let row = visible.first { found = row; break }
+                let first = list.buttons.matching(NSPredicate(
+                    format: "identifier BEGINSWITH %@ AND label == %@", "toc-row-", "פרק א׳"))
+                if !forward && first.allElementsBoundByIndex.contains(where: { $0.isHittable }) { break }
+                try ui.dragVisible(list, up: forward)
+            }
+            if found != nil { break }
+        }
+        let row = try XCTUnwrap(found, "Reach the real primary Psalm 35 row with bounded original TOC scrolling")
+        let observedIdentifier = row.identifier
+        try tap(row, "Open actual Psalms chapter 35 through its original TOC row")
+        try ui.wait("The original default Reader must publish canonical chapter 35", timeout: 120) {
+            self.ui.control("reader-current-locator").label == "sefaria|Psalms|ref:Psalms 35" &&
+                self.app.textViews["reader-text"].exists &&
+                !(self.app.textViews["reader-text"].value as? String ?? "").isEmpty
+        }
+        try attach(["original_toc_row": observedIdentifier, "original_toc_label": "פרק ל״ה",
+                    "canonical_default_locator": "sefaria|Psalms|ref:Psalms 35"],
+                   "sefaria-inspector-original-default-toc-open")
+        if ui.control("toc-close").exists && ui.control("toc-close").isHittable {
+            try tap(ui.control("toc-close"), "Close the original compact TOC")
+        }
+    }
+
     private func openOriginalCanonicalReader() throws {
         for key in ["OTZARIA_SHARED_ROOT_OVERRIDE", "OTZARIA_PRODUCTION_DB_PATH", "SEFARIA_BASE_URL"] {
             try demand(environment[key] == nil, "No source substitution may enter the original UI: " + key)
@@ -700,46 +903,30 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
             language: "he", locale: "he_IL")
         try demand(!app.launchArguments.contains("-smokeBypassBootstrap") &&
                    !app.launchArguments.contains("-studyWorkspaceTestingNamespace"), "Require ordinary production bootstrap and workspace")
-        let searchTab = findTabButton(hebrew: "חיפוש", english: "Search")
-        try demand(searchTab.waitForExistence(timeout: 120), "Genuine Sefaria bootstrap must expose the original Search tab")
-        try tap(searchTab, "Original Search tab after genuine Sefaria bootstrap")
-        try ui.require("global-search-screen", timeout: 120)
-        try tap(ui.require("global-search-mode"), "Original search mode")
-        try tap(ui.require("global-search-mode-exact"), "Original exact search")
-        try tap(ui.require("global-search-books"), "Original book filter")
-        if ui.control("global-search-book-clear").exists { try tap(ui.control("global-search-book-clear"), "Clear original book selection") }
-        let books = try ui.require("global-search-book-query", timeout: 60)
-        try tap(books, "Original book query")
-        if let clear = books.buttons.allElementsBoundByIndex.first(where: \.isHittable) { clear.tap() }
-        books.typeText("תהילים\n")
-        try tap(ui.require("search-book-sefaria|Psalms|ref:Psalms", timeout: 60), "Original canonical Psalms book")
-        if ui.control("global-search-book-done").exists { try tap(ui.control("global-search-book-done"), "Apply original book filter") }
-        let query = try ui.require("global-search-query")
-        try tap(query, "Original search query")
-        if let clear = query.buttons.allElementsBoundByIndex.first(where: \.isHittable) { clear.tap() }
-        query.typeText("soul\n")
-        try ui.require("global-search-count", timeout: 120)
-        try tap(ui.require("global-search-sort"), "Original sort menu")
-        try tap(ui.require("global-search-sort-canonical"), "Original canonical sort")
-        try tap(ui.require("global-search-rerun"), "Original query submission")
-        try ui.wait("Actual canonical Search results must load", timeout: 120) { ((try? self.ui.loadedCount()) ?? 0) > 0 }
-        let prefix = "search-result-preview-toggle-sefaria|Psalms|ref:Psalms 35:17|"
-        var found: XCUIElement?
-        for _ in 0..<80 {
-            let matches = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
-            if matches.count == 1 && matches.firstMatch.isHittable { found = matches.firstMatch; break }
-            try ui.dragVisible(ui.require("global-search-results"), up: true)
-        }
-        let card = try XCTUnwrap(found, "Reach the actual canonical Psalms 35:17 search card")
-        let stableID = String(card.identifier.dropFirst("search-result-preview-toggle-".count))
-        try ui.expand(stableID)
-        try ui.openCurrentPreview(stableID)
-        try ui.wait("Original Open must display the canonical default reading unit", timeout: 120) {
-            self.ui.control("reader-current-locator").label == "sefaria|Psalms|ref:Psalms 35" &&
-                self.app.textViews["reader-text"].exists && !(self.app.textViews["reader-text"].value as? String ?? "").isEmpty
-        }
-        try attach(["original_search_card": stableID, "canonical_default_locator": "sefaria|Psalms|ref:Psalms 35",
-                    "scope": "canonical Open uses the default Reader edition; selected preview editions are a separate acceptance"],
+        let library = findTabButton(hebrew: "ספר", english: "Library")
+        try demand(library.waitForExistence(timeout: 120), "Genuine Sefaria bootstrap must expose the original Library tab")
+        try tap(library, "Original Library tab after genuine Sefaria bootstrap")
+        let owned = try createOwnedDefaultReaderGroup()
+        // The original Reader tab strip is mounted only with multiple books;
+        // keep its existing Inspector UUID/control assertion meaningful.
+        let genesis = try openOriginalDefaultBook(title: "בראשית", workKey: "Genesis",
+            groupID: owned.id, priorTabIDs: owned.priorTabIDs)
+        let psalms = try openOriginalDefaultBook(title: "תהילים", workKey: "Psalms",
+            groupID: owned.id, priorTabIDs: owned.priorTabIDs.union([genesis.session.id]))
+        try demand(psalms.session.id != genesis.session.id && psalms.session.selectedTextVersion == nil,
+                   "The default source must own a genuinely fresh unqualified Reader, not preserve another edition")
+        try chooseOriginalPsalmsChapter35()
+        let current = try activeTab()
+        try demand(current.groupID == owned.id && current.session.id == psalms.session.id &&
+                   current.session.selectedTextVersion == nil,
+                   "Canonical TOC navigation must retain the owned fresh default Reader")
+        let state = try workspaceObservation()
+        let group = try XCTUnwrap(state.state.groups.first(where: { $0.id == owned.id }))
+        try demand(Set(group.tabs.map { $0.session.id }) == Set([genesis.session.id, psalms.session.id]),
+                   "Only the two books opened by this test may populate its owned group")
+        try attach(["group_uuid": owned.id.uuidString, "default_tab_uuid": psalms.session.id.uuidString,
+                    "canonical_default_locator": "sefaria|Psalms|ref:Psalms 35", "selectedTextVersion": NSNull(),
+                    "scope": "Actual unqualified original library open in a fresh test-owned group, followed by original primary TOC navigation"],
                    "sefaria-inspector-original-canonical-open")
     }
     private func setMode(_ mode: String) throws {
@@ -786,6 +973,7 @@ final class SefariaInspectorModeAcceptanceTests: MaktabahUITestBase {
         try demand(ui.control("reader-current-locator").label == source.canonicalLocator,
                    "Changing Inspector text mode must not navigate the original Reader")
         let current = try activeTab()
+        try demand(current.session.selectedTextVersion == nil, "Every default Inspector mode must retain the unqualified provider edition")
         try demand(current.owner == tab.owner && current.metadataSHA256 == tab.metadataSHA256 &&
                    current.sceneID == tab.sceneID && current.groupID == tab.groupID && current.session.id == tab.session.id &&
                    current.session.bookId == tab.session.bookId && current.session.backendLocator == tab.session.backendLocator,

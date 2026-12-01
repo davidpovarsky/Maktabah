@@ -1,0 +1,942 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-01T21:02:09.897591+00:00",
+  "scope": "Closed root-owned Apple component inputs, failures, binaries and receipts through Search candidate20:36:37; not app/native UI acceptance",
+  "root": "/Users/m1/builds/Maktabah-otz-pro02-20261201",
+  "excluded_cache_directories": [
+    "ModuleCache",
+    "module-cache",
+    "ModuleCache.noindex",
+    "SDKStatCaches.noindex",
+    ".build",
+    "node_modules"
+  ],
+  "xattrs": "Preserved by bsdtar --xattrs; not separately enumerated by Python",
+  "active_jobs_included": false,
+  "files": [
+    {
+      "path": "library-baseline-plan.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796148814419347055
+    },
+    {
+      "path": "library-baseline-inputs.tar.gz",
+      "bytes": 15025,
+      "sha256": "169d5cbe08a45965adae8ff37d888e3daa04e08bfe6d77d01c58ac151abc0852",
+      "mode": "0o664",
+      "mtime_ns": 1796148766000000000
+    },
+    {
+      "path": "search-inputs-attempt1/run.py",
+      "bytes": 5806,
+      "sha256": "9f63f5622c23ae3132287e5e70579d21d25c7d89e8ab49a5332d834d33fba2be",
+      "mode": "0o664",
+      "mtime_ns": 1796148808254250526
+    },
+    {
+      "path": "search-inputs-attempt1/INPUTS.json",
+      "bytes": 4611,
+      "sha256": "e9928a79c227499ff834e9a6201991cb2bbefc3d7d077f9633fd4030a7c41f1c",
+      "mode": "0o664",
+      "mtime_ns": 1796148808257857561
+    },
+    {
+      "path": "search-inputs-attempt1/candidate/OriginalLocatorTypes.swift",
+      "bytes": 2945,
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "mode": "0o664",
+      "mtime_ns": 1796148808247081995
+    },
+    {
+      "path": "search-inputs-attempt1/candidate/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "mode": "0o664",
+      "mtime_ns": 1796148808246626853
+    },
+    {
+      "path": "search-inputs-attempt1/candidate/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "mode": "0o664",
+      "mtime_ns": 1796148808246866703
+    },
+    {
+      "path": "search-inputs-attempt1/candidate/RegressionMain.swift",
+      "bytes": 7955,
+      "sha256": "2992e93406ce1ae43cdde550c3f9e4c872ceef9d595beadc8f1241060c0f633c",
+      "mode": "0o664",
+      "mtime_ns": 1796148808253949165
+    },
+    {
+      "path": "search-inputs-attempt1/candidate/SearchHitResolver.swift",
+      "bytes": 6303,
+      "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "mode": "0o664",
+      "mtime_ns": 1796148808245501756
+    },
+    {
+      "path": "search-inputs-attempt1/candidate/Boundaries.swift",
+      "bytes": 4107,
+      "sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "mode": "0o664",
+      "mtime_ns": 1796148808253732204
+    },
+    {
+      "path": "search-inputs-attempt1/baseline/OriginalLocatorTypes.swift",
+      "bytes": 2945,
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "mode": "0o664",
+      "mtime_ns": 1796148808242094755
+    },
+    {
+      "path": "search-inputs-attempt1/baseline/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "mode": "0o664",
+      "mtime_ns": 1796148808093490600
+    },
+    {
+      "path": "search-inputs-attempt1/baseline/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "mode": "0o664",
+      "mtime_ns": 1796148808147380352
+    },
+    {
+      "path": "search-inputs-attempt1/baseline/RegressionMain.swift",
+      "bytes": 7955,
+      "sha256": "2992e93406ce1ae43cdde550c3f9e4c872ceef9d595beadc8f1241060c0f633c",
+      "mode": "0o664",
+      "mtime_ns": 1796148808242974519
+    },
+    {
+      "path": "search-inputs-attempt1/baseline/SearchHitResolver.swift",
+      "bytes": 2763,
+      "sha256": "1956eebbae45bcd7c22550b4ffed6daba1c5ba3ed6c4336e1dbf7ec5a6fa87b4",
+      "mode": "0o664",
+      "mtime_ns": 1796148808024017810
+    },
+    {
+      "path": "search-inputs-attempt1/baseline/Boundaries.swift",
+      "bytes": 4107,
+      "sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "mode": "0o664",
+      "mtime_ns": 1796148808242693901
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/run-original-reader-oracle-macos.sh",
+      "bytes": 2103,
+      "sha256": "6eb4eba7465de90f0b0d426fdceb21bef29ba26b27d305008ec583b8595174f3",
+      "mode": "0o755",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/ROOT-EXECUTION-01.json",
+      "bytes": 3683,
+      "sha256": "b7acaabe9791598ffd3f995ee3c5413a0060f7b3a6b3c8ed8aafd2f395d74934",
+      "mode": "0o644",
+      "mtime_ns": 1796156578819879583
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/psalms35-rashi.json",
+      "bytes": 29686,
+      "sha256": "786d5916a0f44be048b2660dd6a079709916d8af0688e7a96f23fd27a8c04ea0",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalAttributedPublication.swift.txt",
+      "bytes": 4594,
+      "sha256": "996595a40eb21871926295e682428aae8649835d91d2c44d532e7c0e1061850f",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/psalms35-rashi-receipt.json",
+      "bytes": 843,
+      "sha256": "9d604e0a804797c4dbab58473b7cc0ed8902559cbea67083a40eb96f4302d635",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderTextCleaning.swift",
+      "bytes": 17644,
+      "sha256": "4d8fe8ab28feb3eb6c7421e74803fec7e48825169252e7be7f5220b1817c6e6f",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderBodyPipeline.swift",
+      "bytes": 12565,
+      "sha256": "2779b0413071fcc4fb25f39350a8ab53c796787f9caa460e22269e8e6173525b",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderBodyDependencies.swift",
+      "bytes": 793,
+      "sha256": "e11b263d695a9a884c31b4da4374097864ebb133f196abc5d1569b96b2758810",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/SefariaDTOs.swift",
+      "bytes": 22303,
+      "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/psalms35-jps1917.json",
+      "bytes": 29652,
+      "sha256": "fdf3636978eb8c561d183939e44ae6ed9d8bb6c5962460f1d8c9aed2f6b2e8e5",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/psalms35-koren.json",
+      "bytes": 29143,
+      "sha256": "547b7394d5437541632f0ed6012899e3d0e1f32bddc7b05fae6cbf35cb04eb53",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/psalms35-koren-receipt.json",
+      "bytes": 786,
+      "sha256": "945555ba81fbe8df8321cb8c239b8e49b853704048640b580d0f2b2f0f555f7c",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/INPUTS.json",
+      "bytes": 9638,
+      "sha256": "a72e7aa7d9490c15984331bf4ef37c123c8f9521c353c5cb3bbe87dd700e1022",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/original-search-context-oracle.json",
+      "bytes": 87140,
+      "sha256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/String+Arabic.swift",
+      "bytes": 14329,
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/psalms35-jps1917-receipt.json",
+      "bytes": 871,
+      "sha256": "16eae6a51077b8c36a92fe08ff4670e0cd0d509257ccc1b6d7e229eade852c42",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/SefariaModels.swift",
+      "bytes": 12572,
+      "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderEditionOracle.swift",
+      "bytes": 9796,
+      "sha256": "82fae7ec6c5a0267043a990ba71106d70a18875820bd8db2e76a019706161d4f",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/run.log",
+      "bytes": 125,
+      "sha256": "8c780298a3c73b2729fa858fa86b1b049754876e2a65281564945e1a2f08ee77",
+      "mode": "0o644",
+      "mtime_ns": 1796156578563608402
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/original-reader-editions-oracle.json",
+      "bytes": 10697,
+      "sha256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093",
+      "mode": "0o644",
+      "mtime_ns": 1796156578561858728
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/sdk-version.txt",
+      "bytes": 5,
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "mode": "0o644",
+      "mtime_ns": 1796156561512739311
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796156561515081515
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/compile-command.txt",
+      "bytes": 1581,
+      "sha256": "6e5e5705523e9a79af18d4c5203ea63ed46ed9a0a33fbd292d0c6e1c065d8456",
+      "mode": "0o644",
+      "mtime_ns": 1796156561514329021
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/original-reader-edition-oracle",
+      "bytes": 1706496,
+      "sha256": "368ae79831a418b9a985784677898403829325455b22a4d5250ce89a1fe4f264",
+      "mode": "0o755",
+      "mtime_ns": 1796156576465384979
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc",
+      "mode": "0o644",
+      "mtime_ns": 1796156561497074120
+    },
+    {
+      "path": "original-reader-edition-oracle-appkit-attempt1/apple-run01/SHA256SUMS",
+      "bytes": 408,
+      "sha256": "4ae19918261c8a77bba7b761098ad417c68620f998217aa8fc5812652c1395dd",
+      "mode": "0o644",
+      "mtime_ns": 1796156578611357399
+    },
+    {
+      "path": "library-baseline-plan.stdout",
+      "bytes": 536,
+      "sha256": "08a6b795195f4293370167a450093cc173dfa98e5b44bfa71816fae5c06cb463",
+      "mode": "0o644",
+      "mtime_ns": 1796148814419236805
+    },
+    {
+      "path": "library-baseline-preflight.json",
+      "bytes": 305,
+      "sha256": "042ca9af269810cd5bf45c9e5bd828503ab6793fdd54f53a4383807593adad95",
+      "mode": "0o644",
+      "mtime_ns": 1796148814420858760
+    },
+    {
+      "path": "ManifestControls-baseline2.swift",
+      "bytes": 16851,
+      "sha256": "b9274ae6c735014b9bf336a15fec86c2419d175555bfc5014a011c81898ee134",
+      "mode": "0o664",
+      "mtime_ns": 1796148961000000000
+    },
+    {
+      "path": "library-baseline2-evidence/RESULT.json",
+      "bytes": 1812,
+      "sha256": "d0eb623e350d5242d3b710e2741a1b33a0179bb87bc8090a19ee7a8ea2c7fb21",
+      "mode": "0o644",
+      "mtime_ns": 1796149171436359617
+    },
+    {
+      "path": "library-baseline2-evidence/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "mode": "0o644",
+      "mtime_ns": 1796149139854045366
+    },
+    {
+      "path": "library-baseline2-evidence/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "mode": "0o644",
+      "mtime_ns": 1796149139851476914
+    },
+    {
+      "path": "library-baseline2-evidence/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "mode": "0o644",
+      "mtime_ns": 1796149139850406000
+    },
+    {
+      "path": "library-baseline2-evidence/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 42358,
+      "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67",
+      "mode": "0o644",
+      "mtime_ns": 1796149139716484797
+    },
+    {
+      "path": "library-baseline2-evidence/inputs/Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift",
+      "bytes": 16851,
+      "sha256": "b9274ae6c735014b9bf336a15fec86c2419d175555bfc5014a011c81898ee134",
+      "mode": "0o644",
+      "mtime_ns": 1796149140193193426
+    },
+    {
+      "path": "library-baseline2-evidence/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "mode": "0o644",
+      "mtime_ns": 1796149140085114240
+    },
+    {
+      "path": "library-baseline-evidence/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796148825788453582
+    },
+    {
+      "path": "library-baseline-evidence/RESULT.json",
+      "bytes": 3372,
+      "sha256": "3c9b85e25b723625df654c93d0b3ac8c29e086342bf3243187c1e7366d2e8abd",
+      "mode": "0o644",
+      "mtime_ns": 1796148825789231788
+    },
+    {
+      "path": "library-baseline-evidence/compile.stderr.log",
+      "bytes": 1870,
+      "sha256": "856269f9b143e81e763b16967d85accfcacc3f50f75c5206899302a78f818145",
+      "mode": "0o644",
+      "mtime_ns": 1796148825788770248
+    },
+    {
+      "path": "library-baseline-evidence/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "mode": "0o644",
+      "mtime_ns": 1796148814635082177
+    },
+    {
+      "path": "library-baseline-evidence/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "mode": "0o644",
+      "mtime_ns": 1796148814633052932
+    },
+    {
+      "path": "library-baseline-evidence/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "mode": "0o644",
+      "mtime_ns": 1796148814631825977
+    },
+    {
+      "path": "library-baseline-evidence/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 42358,
+      "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67",
+      "mode": "0o644",
+      "mtime_ns": 1796148814629490108
+    },
+    {
+      "path": "library-baseline-evidence/inputs/Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift",
+      "bytes": 11507,
+      "sha256": "a0dc28a01d1338ff73d05b5f2c1e73fb96df9ea50f8b20e8080a6d939e8bbee9",
+      "mode": "0o644",
+      "mtime_ns": 1796148814637396629
+    },
+    {
+      "path": "library-baseline-evidence/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "mode": "0o644",
+      "mtime_ns": 1796148814636481882
+    },
+    {
+      "path": "search-inputs-attempt1.tar.gz",
+      "bytes": 15853,
+      "sha256": "de0c4fe1eb6a3e4a7fb965376a6ffce423dfd25d1a22d8a2944117d8fe2a853b",
+      "mode": "0o664",
+      "mtime_ns": 1796149020000000000
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/typecheck.py",
+      "bytes": 6422,
+      "sha256": "c0d48d77b6e56cea3cbbac838896002fb94234fa4f759463065f8b1a7dad3f88",
+      "mode": "0o664",
+      "mtime_ns": 1796149014322198390
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/INPUTS.json",
+      "bytes": 3922,
+      "sha256": "84dfcb9dbbf8fe11211e1627abc547a58b89dfcd8e6548040b9c70f08a88f8fc",
+      "mode": "0o664",
+      "mtime_ns": 1796149014322084188
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/macos/OriginalOptionSearchHooks.swift",
+      "bytes": 4690,
+      "sha256": "1c6ae680c80d50934456882cbb18185dc112d8d599f99a3616f79dd01b7879f6",
+      "mode": "0o664",
+      "mtime_ns": 1796149014321195840
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/macos/FtsQueryParser.swift",
+      "bytes": 6687,
+      "sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+      "mode": "0o664",
+      "mtime_ns": 1796149014321639299
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/macos/TextBoundaries.swift",
+      "bytes": 131,
+      "sha256": "cfe9a228b2a365f64d24ad3b01876a89a552a1bc8eb5d45b75f7e3a681dfed5e",
+      "mode": "0o664",
+      "mtime_ns": 1796149014321809530
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/ios/UIBoundaries.swift",
+      "bytes": 187,
+      "sha256": "7a33193232201e4ee1da1745e736707abbaebadae42e70781b9d6a5018985d36",
+      "mode": "0o664",
+      "mtime_ns": 1796149014320744991
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/ios/OriginalSearchResultRow.swift",
+      "bytes": 6569,
+      "sha256": "3722c1bb35945eb06756af4cda592e9ab1f80f46c811c7f8ae0297f5c9cfd894",
+      "mode": "0o664",
+      "mtime_ns": 1796149014320452451
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/common/OriginalLocatorTypes.swift",
+      "bytes": 2945,
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "mode": "0o664",
+      "mtime_ns": 1796149014318911075
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/common/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "mode": "0o664",
+      "mtime_ns": 1796149014318544387
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/common/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "mode": "0o664",
+      "mtime_ns": 1796149014318737030
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/common/SearchHitResolver.swift",
+      "bytes": 6303,
+      "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "mode": "0o664",
+      "mtime_ns": 1796149014318174123
+    },
+    {
+      "path": "search-ui-inputs-apple-attempt1/common/Boundaries.swift",
+      "bytes": 4107,
+      "sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "mode": "0o664",
+      "mtime_ns": 1796149014319936990
+    },
+    {
+      "path": "search-candidate-apple-attempt3/run-candidate.py",
+      "bytes": 7304,
+      "sha256": "73a25b79613568e351abda840f8569e1281f767bb39b734cad2dc740a0d41746",
+      "mode": "0o644",
+      "mtime_ns": 1796157391348055937
+    },
+    {
+      "path": "search-candidate-apple-attempt3/ROOT-EXECUTION.json",
+      "bytes": 411,
+      "sha256": "c9489860e80ada49399dae4d8e084b936738754e05bb89e6827e74c47ce27551",
+      "mode": "0o644",
+      "mtime_ns": 1796157397927296670
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/RESULT.json",
+      "bytes": 4207,
+      "sha256": "a9fd625f9b4d935e5b29e507a726a9784e4b134e2df92efda21ba9444ef352b5",
+      "mode": "0o644",
+      "mtime_ns": 1796157397921833140
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/toolchain.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "mode": "0o644",
+      "mtime_ns": 1796157391552095405
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/candidate/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796157397921247683
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/candidate/run.stdout",
+      "bytes": 1716,
+      "sha256": "4a402d1bee43d5a6cb7fe7c5fae2725bee490d69d167583c0bee4f64f2fc5e4b",
+      "mode": "0o644",
+      "mtime_ns": 1796157397921180434
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796157397462856275
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/candidate/regression",
+      "bytes": 446712,
+      "sha256": "a67c8f92a9d90256fa41a5f46fef04e88e0536e91f9b9ce1faab8cb46267c28b",
+      "mode": "0o755",
+      "mtime_ns": 1796157397404012780
+    },
+    {
+      "path": "search-candidate-apple-attempt3/result/candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796157397463012775
+    },
+    {
+      "path": "library-baseline-source/INPUTS.json",
+      "bytes": 1162,
+      "sha256": "9916cc33b74ee9ecab007b6fee70f2d104be8105209c5b08b24f9c0c5ca1de79",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-baseline-source/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "mode": "0o664",
+      "mtime_ns": 1796148262814977169
+    },
+    {
+      "path": "library-baseline-source/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "mode": "0o664",
+      "mtime_ns": 1796148262814977169
+    },
+    {
+      "path": "library-baseline-source/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "mode": "0o664",
+      "mtime_ns": 1796148262814977169
+    },
+    {
+      "path": "library-baseline-source/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 42358,
+      "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67",
+      "mode": "0o664",
+      "mtime_ns": 1796148262829978227
+    },
+    {
+      "path": "library-baseline-source/Tests/HQ/otz-pro02-library-20261201/run.py",
+      "bytes": 6519,
+      "sha256": "752874758fe1f4b5eba64dcf0220ff923e0c241385f48de33bb7949d36d0172c",
+      "mode": "0o664",
+      "mtime_ns": 1796148681194062948
+    },
+    {
+      "path": "library-baseline-source/Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift",
+      "bytes": 11507,
+      "sha256": "a0dc28a01d1338ff73d05b5f2c1e73fb96df9ea50f8b20e8080a6d939e8bbee9",
+      "mode": "0o664",
+      "mtime_ns": 1796148681192815303
+    },
+    {
+      "path": "library-baseline-source/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "mode": "0o664",
+      "mtime_ns": 1796148262964178562
+    },
+    {
+      "path": "search-ui-inputs-attempt1.tar.gz",
+      "bytes": 13034,
+      "sha256": "cc04258429d7e132b6f89c2eab9c3eae8ab8ca00e4877e231c846a2b9b4fa7b7",
+      "mode": "0o664",
+      "mtime_ns": 1796149166000000000
+    },
+    {
+      "path": "search-ui-apple-attempt1/runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796153417486893693
+    },
+    {
+      "path": "search-ui-apple-attempt1/CLOSE.json",
+      "bytes": 2018,
+      "sha256": "6cae93537593eb318de5358f315f9c2b467124c620ccf3a8355bd2320515ef97",
+      "mode": "0o644",
+      "mtime_ns": 1796153432274242396
+    },
+    {
+      "path": "search-ui-apple-attempt1/runner.stdout",
+      "bytes": 64,
+      "sha256": "87067cda0c613cc3a1c60e3823884c118146c1e53ec1a062b8f952149782f755",
+      "mode": "0o644",
+      "mtime_ns": 1796153432206579849
+    },
+    {
+      "path": "search-ui-apple-attempt1/LAUNCH.json",
+      "bytes": 541,
+      "sha256": "72f8a4e0aa2ee751c578b9099b99ec368013805cce5651c617ffe35b36daf9e1",
+      "mode": "0o644",
+      "mtime_ns": 1796153417486809568
+    },
+    {
+      "path": "search-ui-apple-attempt1/ADMISSION.json",
+      "bytes": 631,
+      "sha256": "f89133bc668635cd4d3a00f054043593684ccd4ebcaa6c8f54955d95e327c843",
+      "mode": "0o644",
+      "mtime_ns": 1796153417486666027
+    },
+    {
+      "path": "search-ui-apple-attempt1/results/RESULT.json",
+      "bytes": 3284,
+      "sha256": "824727bf88f6604185e348b146aa1e5834c65981e951a75a299bcc7fafb79d1b",
+      "mode": "0o644",
+      "mtime_ns": 1796153432206347600
+    },
+    {
+      "path": "search-ui-apple-attempt1/results/macos/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796153432205867142
+    },
+    {
+      "path": "search-ui-apple-attempt1/results/macos/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796153432206033434
+    },
+    {
+      "path": "search-ui-apple-attempt1/results/ios/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796153424017120004
+    },
+    {
+      "path": "search-ui-apple-attempt1/results/ios/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796153424017322628
+    },
+    {
+      "path": "search-component-attempt1/RESULT.json",
+      "bytes": 5022,
+      "sha256": "e0c76ab6c3cb55be113453857735ced81488e5128e5e03f91ca8a762c03de1c3",
+      "mode": "0o644",
+      "mtime_ns": 1796149303832131544
+    },
+    {
+      "path": "search-component-attempt1/toolchain.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "mode": "0o644",
+      "mtime_ns": 1796149100277276396
+    },
+    {
+      "path": "search-component-attempt1/candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796149303472422411
+    },
+    {
+      "path": "search-component-attempt1/candidate/compile.stderr",
+      "bytes": 13262,
+      "sha256": "ce7d1561ddf87852f6a625ff58656817fd755628d1b8dd117b8acaccc9ba9cec",
+      "mode": "0o644",
+      "mtime_ns": 1796149303478572854
+    },
+    {
+      "path": "search-component-attempt1/baseline/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796149234830715247
+    },
+    {
+      "path": "search-component-attempt1/baseline/run.stdout",
+      "bytes": 1663,
+      "sha256": "2dcd5e01937a4ebd11d0c6e56e346b4920afd20bb15eb76c7d1430000ab4cff6",
+      "mode": "0o644",
+      "mtime_ns": 1796149234830639830
+    },
+    {
+      "path": "search-component-attempt1/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796149234460710932
+    },
+    {
+      "path": "search-component-attempt1/baseline/regression",
+      "bytes": 385640,
+      "sha256": "0ba346e3337525ab7288322ae269a1a15211b2d09e5c9c1b9f39a615f5f86903",
+      "mode": "0o755",
+      "mtime_ns": 1796149234332953838
+    },
+    {
+      "path": "search-component-attempt1/baseline/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796149234461210139
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/RESULT.json",
+      "bytes": 4027,
+      "sha256": "ddf953285a831806111ad6a9008992bdaec025b62f5eaa1adbbd77ee1077d740",
+      "mode": "0o644",
+      "mtime_ns": 1796154213962594890
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/macos/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796154213961809891
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/macos/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796154213961947183
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/ios/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796154208644357807
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/ios/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "mtime_ns": 1796154208644479682
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/inputs/INPUTS.json",
+      "bytes": 1875,
+      "sha256": "c42a1629da9c32df025e9ae18ea2cc778aaa45aa422d4ae5375ae92214a2e984",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 43364,
+      "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-apple-typecheck-attempt1/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "mode": "0o644",
+      "mtime_ns": 0
+    },
+    {
+      "path": "library-baseline2-source/INPUTS.json",
+      "bytes": 1163,
+      "sha256": "7842bdf91212b9219e37b3c50bec84e2968716ec3f6194ba72e284f34120adf8",
+      "mode": "0o644",
+      "mtime_ns": 1796149133851384739
+    },
+    {
+      "path": "library-baseline2-source/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "mode": "0o664",
+      "mtime_ns": 1796148262814977169
+    },
+    {
+      "path": "library-baseline2-source/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "mode": "0o664",
+      "mtime_ns": 1796148262814977169
+    },
+    {
+      "path": "library-baseline2-source/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "mode": "0o664",
+      "mtime_ns": 1796148262814977169
+    },
+    {
+      "path": "library-baseline2-source/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 42358,
+      "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67",
+      "mode": "0o664",
+      "mtime_ns": 1796148262829978227
+    },
+    {
+      "path": "library-baseline2-source/Tests/HQ/otz-pro02-library-20261201/run.py",
+      "bytes": 6519,
+      "sha256": "752874758fe1f4b5eba64dcf0220ff923e0c241385f48de33bb7949d36d0172c",
+      "mode": "0o664",
+      "mtime_ns": 1796148681194062948
+    },
+    {
+      "path": "library-baseline2-source/Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift",
+      "bytes": 16851,
+      "sha256": "b9274ae6c735014b9bf336a15fec86c2419d175555bfc5014a011c81898ee134",
+      "mode": "0o664",
+      "mtime_ns": 1796149133850145826
+    },
+    {
+      "path": "library-baseline2-source/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "mode": "0o664",
+      "mtime_ns": 1796148262964178562
+    }
+  ]
+}

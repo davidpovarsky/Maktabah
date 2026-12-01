@@ -1,0 +1,42 @@
+[
+  {
+    "path": "ROOT-EXECUTION.json",
+    "bytes": 411,
+    "sha256": "c9489860e80ada49399dae4d8e084b936738754e05bb89e6827e74c47ce27551"
+  },
+  {
+    "path": "run-candidate.py",
+    "bytes": 7304,
+    "sha256": "73a25b79613568e351abda840f8569e1281f767bb39b734cad2dc740a0d41746"
+  },
+  {
+    "path": "result/RESULT.json",
+    "bytes": 4207,
+    "sha256": "a9fd625f9b4d935e5b29e507a726a9784e4b134e2df92efda21ba9444ef352b5"
+  },
+  {
+    "path": "result/toolchain.txt",
+    "bytes": 128,
+    "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+  },
+  {
+    "path": "result/candidate/run.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "result/candidate/run.stdout",
+    "bytes": 1716,
+    "sha256": "4a402d1bee43d5a6cb7fe7c5fae2725bee490d69d167583c0bee4f64f2fc5e4b"
+  },
+  {
+    "path": "result/candidate/compile.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "result/candidate/compile.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

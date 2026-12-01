@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-01T21:41:54.876832+00:00",
+  "free_bytes": 93344604160,
+  "source_sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390",
+  "files_verified": 5,
+  "command_locations_only": true,
+  "root_previous_xctest_job": "completed_exit0",
+  "new_compiler_started": false,
+  "swift": {
+    "exit": 0,
+    "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "stderr": "swift-driver version: 1.168.6 "
+  },
+  "memory": {
+    "exit": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n",
+    "stderr": ""
+  }
+}

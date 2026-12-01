@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-01T20:37:07.124090+00:00",
+  "scope": "Original native Reader edition UI acceptance + owned default Inspector opener; tests/evidence only",
+  "branch": "codex/otz-pro02-native-acceptance-20261201",
+  "base": "bd00d8d5812c2c59442c001811986c864efe9939",
+  "reboundIntegration": "18978dc640b71a58b8f9c6cec235d5dfc512dd0e",
+  "appleOracleStatus": "PASS_ORIGINAL_CONTENT_ONLY",
+  "nativeXCTestStatus": "AUTHORED_NOT_RUN",
+  "files": [
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "bytes": 222129,
+      "sha256": "5e74c43f55b9ea09c8016f26941b645454025976fb65b53786618f820607d041"
+    },
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "bytes": 65259,
+      "sha256": "a94e6b4b58bfae7ad3058cdd199f31a150b872d68080c91117741778b2d89905"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/OriginalReaderEditionOracle.swift",
+      "bytes": 9796,
+      "sha256": "82fae7ec6c5a0267043a990ba71106d70a18875820bd8db2e76a019706161d4f"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/INPUTS.json",
+      "bytes": 9638,
+      "sha256": "a72e7aa7d9490c15984331bf4ef37c123c8f9521c353c5cb3bbe87dd700e1022"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalAttributedPublication.swift.txt",
+      "bytes": 4594,
+      "sha256": "996595a40eb21871926295e682428aae8649835d91d2c44d532e7c0e1061850f"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalReaderBodyDependencies.swift",
+      "bytes": 793,
+      "sha256": "e11b263d695a9a884c31b4da4374097864ebb133f196abc5d1569b96b2758810"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalReaderBodyPipeline.swift",
+      "bytes": 12565,
+      "sha256": "2779b0413071fcc4fb25f39350a8ab53c796787f9caa460e22269e8e6173525b"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalReaderEditionOracle.swift",
+      "bytes": 9796,
+      "sha256": "82fae7ec6c5a0267043a990ba71106d70a18875820bd8db2e76a019706161d4f"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalReaderTextCleaning.swift",
+      "bytes": 17644,
+      "sha256": "4d8fe8ab28feb3eb6c7421e74803fec7e48825169252e7be7f5220b1817c6e6f"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/SefariaDTOs.swift",
+      "bytes": 22303,
+      "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/SefariaModels.swift",
+      "bytes": 12572,
+      "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/String+Arabic.swift",
+      "bytes": 14329,
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/original-reader-editions-oracle.json",
+      "bytes": 10697,
+      "sha256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/original-search-context-oracle.json",
+      "bytes": 87140,
+      "sha256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/psalms35-jps1917-receipt.json",
+      "bytes": 871,
+      "sha256": "16eae6a51077b8c36a92fe08ff4670e0cd0d509257ccc1b6d7e229eade852c42"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/psalms35-jps1917.json",
+      "bytes": 29652,
+      "sha256": "fdf3636978eb8c561d183939e44ae6ed9d8bb6c5962460f1d8c9aed2f6b2e8e5"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/psalms35-koren-receipt.json",
+      "bytes": 786,
+      "sha256": "945555ba81fbe8df8321cb8c239b8e49b853704048640b580d0f2b2f0f555f7c"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/psalms35-koren.json",
+      "bytes": 29143,
+      "sha256": "547b7394d5437541632f0ed6012899e3d0e1f32bddc7b05fae6cbf35cb04eb53"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/psalms35-rashi-receipt.json",
+      "bytes": 843,
+      "sha256": "9d604e0a804797c4dbab58473b7cc0ed8902559cbea67083a40eb96f4302d635"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/psalms35-rashi.json",
+      "bytes": 29686,
+      "sha256": "786d5916a0f44be048b2660dd6a079709916d8af0688e7a96f23fd27a8c04ea0"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/google-authoring-verification.json",
+      "bytes": 3557,
+      "sha256": "06c6cf49f5ed2c34c44146b37eaacff1cae5d5203c41fe0cfe4bbfe9dfe12418"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/original-reader-edition-oracle-appkit.tar.gz",
+      "bytes": 51221,
+      "sha256": "49c97dc7fb6fac7365748035ce8f4ebefcb330e3d61f4c7ba2e8640735a11f64"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/prepare-original-reader-oracle.py",
+      "bytes": 8044,
+      "sha256": "689ac8219cd888f2ad705972ceb4b378a7bacfefc2aab8a8b0bf5c871095469c"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/run-original-reader-oracle-macos.sh",
+      "bytes": 2103,
+      "sha256": "6eb4eba7465de90f0b0d426fdceb21bef29ba26b27d305008ec583b8595174f3"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/superseded-uikit-only-wrapper-inputs.tar.gz",
+      "bytes": 50322,
+      "sha256": "e2fae70c2ff14b7e24a9704cabefac2eaee04229b7b37d92f555841fc430e2c8"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/CONTRACT.json",
+      "bytes": 2150,
+      "sha256": "7034acc5866e5bd03332b67ba4c228ab8a28382e2ebf3e6feb5a2aa280ee75fe"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/DEFAULT-OPENER-SOURCE-ROUTE.md",
+      "bytes": 5699,
+      "sha256": "88592ed4ca97b1ea02a42d2f2f9eb88e771d8f178d48ebc486456c24ba94f808"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/INTEGRATION-SOURCE-REBIND.json",
+      "bytes": 8525,
+      "sha256": "9d50a6b2531935f517f9baef37585974f52412bef4fa17afc66d0597b3ba80db"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/README.md",
+      "bytes": 14636,
+      "sha256": "e88418c6230cfd13cd39d96121ed7b6a64183ebf13dc5a8811c74768e9e5c739"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/ROOT-EXECUTION-01.json",
+      "bytes": 3683,
+      "sha256": "b7acaabe9791598ffd3f995ee3c5413a0060f7b3a6b3c8ed8aafd2f395d74934"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/compile-command.txt",
+      "bytes": 1581,
+      "sha256": "6e5e5705523e9a79af18d4c5203ea63ed46ed9a0a33fbd292d0c6e1c065d8456"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/original-reader-editions-oracle.json",
+      "bytes": 10697,
+      "sha256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/run.log",
+      "bytes": 125,
+      "sha256": "8c780298a3c73b2729fa858fa86b1b049754876e2a65281564945e1a2f08ee77"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/sdk-version.txt",
+      "bytes": 5,
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/swift-version.txt",
+      "bytes": 128,
+      "sha256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc"
+    }
+  ]
+}

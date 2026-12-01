@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-01T20:30:37.302697+00:00",
+  "status": "ORIGINAL_ORACLE_CONTENT_AND_MAPPING_REBOUND_BY_SOURCE_IDENTITY_NO_RERUN",
+  "oracleSourceRevision": "bd00d8d5812c2c59442c001811986c864efe9939",
+  "integrationRevision": "18978dc640b71a58b8f9c6cec235d5dfc512dd0e",
+  "wholeSourceFiles": [
+    {
+      "path": "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+      "originalSHA256": "880c439d6d53efbd15bfdbe573c6f3f3436fb8eaf00be37ce025c304968b73c1",
+      "integratedSHA256": "880c439d6d53efbd15bfdbe573c6f3f3436fb8eaf00be37ce025c304968b73c1",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/ChavrusaText/Testing/ReaderRenderedHighlightInspector.swift",
+      "originalSHA256": "bdfa1b65d109e82317c5c52d4e447e7d8863b5d722fc77c464108a453ab2a5ef",
+      "integratedSHA256": "bdfa1b65d109e82317c5c52d4e447e7d8863b5d722fc77c464108a453ab2a5ef",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "originalSHA256": "479a02ccc379c1d08e850f0dd4350b84368db84ab8a1c154ae53a8c052b3cd83",
+      "integratedSHA256": "479a02ccc379c1d08e850f0dd4350b84368db84ab8a1c154ae53a8c052b3cd83",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Core/Configuration/UserDefaults.swift",
+      "originalSHA256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311",
+      "integratedSHA256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "originalSHA256": "54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39",
+      "integratedSHA256": "54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "originalSHA256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+      "integratedSHA256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "originalSHA256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "integratedSHA256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ProcessedArabicContent.swift",
+      "originalSHA256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8",
+      "integratedSHA256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "originalSHA256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63",
+      "integratedSHA256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2",
+      "wholeFileEqual": false
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "originalSHA256": "2b5a1f9a4c0e2644e1249f7922a41c6af5dbd6b21a64177f27980ca6537ad7b2",
+      "integratedSHA256": "12b165951042d9ea72284a1851ce2763e60de0d92e1bdbbc287f83364e4f7d57",
+      "wholeFileEqual": false
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "originalSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "integratedSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "originalSHA256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "integratedSHA256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "originalSHA256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71",
+      "integratedSHA256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71",
+      "wholeFileEqual": true
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "originalSHA256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9",
+      "integratedSHA256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9",
+      "wholeFileEqual": true
+    }
+  ],
+  "exactContentAndMappingFragments": [
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "struct ArabicRenderResult {",
+      "originalSHA256": "33820e523cf99e24ba101799070e8175d7cc8ab2fb6fc561ecac472f126ea32d",
+      "integratedSHA256": "33820e523cf99e24ba101799070e8175d7cc8ab2fb6fc561ecac472f126ea32d",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "        private func buildProcessedArabicContent(",
+      "originalSHA256": "b8e199e1be77f9475e0a60da6ebd3dc7d00a126d5a79ec2f99f5e1957ea4e7db",
+      "integratedSHA256": "b8e199e1be77f9475e0a60da6ebd3dc7d00a126d5a79ec2f99f5e1957ea4e7db",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "struct HonorificReplacementResult {",
+      "originalSHA256": "46854010efc59a204a0c9dcfdfef9bec5598a01f6833b0cd240ba035edcc8d91",
+      "integratedSHA256": "46854010efc59a204a0c9dcfdfef9bec5598a01f6833b0cd240ba035edcc8d91",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "start": "//\n//  String+TextCleaning.swift",
+      "originalSHA256": "39c3893766350d117d9e3ac182163845f0b17abe4f250dfd3981024a0129e320",
+      "integratedSHA256": "39c3893766350d117d9e3ac182163845f0b17abe4f250dfd3981024a0129e320",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "start": "enum ArabicFont: String, CaseIterable {",
+      "originalSHA256": "3f32c64902489cb4f0b7daef1b471c50dca82482259a957e397831cb5ad2b818",
+      "integratedSHA256": "3f32c64902489cb4f0b7daef1b471c50dca82482259a957e397831cb5ad2b818",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/Configuration/UserDefaults.swift",
+      "start": "    var textViewFontName: String {",
+      "originalSHA256": "bdbc38dd09608fb4fff21c98ae5a941ac78b466b1aae292819d482bf9eebeeac",
+      "integratedSHA256": "bdbc38dd09608fb4fff21c98ae5a941ac78b466b1aae292819d482bf9eebeeac",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/Configuration/UserDefaults.swift",
+      "start": "        static let fontName = \"textViewFontName\"",
+      "originalSHA256": "3cb116b6370493b8c9396edfc6fdbd7c7d67aae2aa6dc1884017e65f93d1a1fb",
+      "integratedSHA256": "3cb116b6370493b8c9396edfc6fdbd7c7d67aae2aa6dc1884017e65f93d1a1fb",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "start": "struct CleanedTextResult {",
+      "originalSHA256": "f4f45ad0c8d4e4fa672346e00c96af412737b3873c744a0cca805a83cb4c56c3",
+      "integratedSHA256": "f4f45ad0c8d4e4fa672346e00c96af412737b3873c744a0cca805a83cb4c56c3",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "    private func createAttributedString(",
+      "originalSHA256": "996595a40eb21871926295e682428aae8649835d91d2c44d532e7c0e1061850f",
+      "integratedSHA256": "996595a40eb21871926295e682428aae8649835d91d2c44d532e7c0e1061850f",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "start": "    var selectedSegmentRange: NSRange? {",
+      "originalSHA256": "db5185981137efdcb92ee00868a66b788bbc6eba1803c2989016eef55a4eea32",
+      "integratedSHA256": "db5185981137efdcb92ee00868a66b788bbc6eba1803c2989016eef55a4eea32",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "start": "    var usesNaturalReaderTextDirection: Bool {",
+      "originalSHA256": "6bffeb7cf74ab6ea13375a5f731866bec85560d54c3570449aa6bb243803aebd",
+      "integratedSHA256": "6bffeb7cf74ab6ea13375a5f731866bec85560d54c3570449aa6bb243803aebd",
+      "equal": true
+    }
+  ],
+  "changedFilesOutsideOracleMethods": [
+    "Source/Features/Reader/Models/ReaderState.swift",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift"
+  ],
+  "nativeUIExecuted": false,
+  "oracleRerun": false
+}

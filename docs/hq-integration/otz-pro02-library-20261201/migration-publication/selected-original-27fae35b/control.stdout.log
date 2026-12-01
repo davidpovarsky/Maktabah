@@ -1,0 +1,3 @@
+{"database_identity_recovered":true,"database_recovered":true,"sequence":"legacy_migration","zayit_identity_recovered":true,"zayit_payload_recovered":true}
+{"case":"legacy_migration_recovers_valid_incoming_identity","status":"PASS"}
+{"failed":0,"fixtures_retained":"\/mnt\/development\/projects\/otz-pro02-20261201\/library\/build\/migration-publication\/selected-original-27fae35b\/fixtures\/original-migration","passed":1,"production_corpus_acceptance":false,"selection":"one-original-affected-migration-control","skipped":0,"ui_acceptance":false}

@@ -1,0 +1,253 @@
+{
+  "corpus_copied": false,
+  "external_retries": 0,
+  "finished_at": "2026-12-01T20:31:32.127720+00:00",
+  "free_after_bytes": 78106972160,
+  "free_before_bytes": 78107512832,
+  "helper": "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+  "helper_builtin_copy_retries": 2,
+  "helper_config_changed": false,
+  "helper_sha256": "967673363d1514d399983a982d16f3594c43da33bb1d420557d54f59d76a0462",
+  "independent_readback_verified_bytes": 463535,
+  "items": [
+    {
+      "bytes": 313651,
+      "get": {
+        "attempt": 1,
+        "command": [
+          "C:\\WINDOWS\\py.exe",
+          "-3",
+          "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+          "get",
+          "--remote",
+          "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-component-evidence.tar.gz",
+          "--sha256",
+          "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633",
+          "--dest",
+          "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\readback\\library-component-evidence.a478bb7580874d9d97b5ed913d7374f6.tar.gz"
+        ],
+        "exit": 0,
+        "finished_at": "2026-12-01T20:30:43.571486+00:00",
+        "helper_records": [
+          {
+            "at": "2026-12-01T20:30:43.433576+00:00",
+            "bytes": 313651,
+            "destination": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\readback\\library-component-evidence.a478bb7580874d9d97b5ed913d7374f6.tar.gz",
+            "host": "david_and_goldy",
+            "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-component-evidence.tar.gz",
+            "schema": 1,
+            "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633",
+            "status": "VERIFIED_RESTORE_OK"
+          }
+        ],
+        "owned_helper_pid": 23216,
+        "started_at": "2026-12-01T20:30:38.733496+00:00",
+        "stderr": {
+          "bytes": 263,
+          "sha256": "be7b0c38e4463d2e03d664038d5dea37b599a06b03b8b08e104a3bc7c7113b3e"
+        },
+        "stderr_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-component-evidence.tar.gz.get.stderr.log",
+        "stdout": {
+          "bytes": 480,
+          "sha256": "8bbe22878bcd990e3107178839fb3fe476171a8956cd8f740e2c1101f4c71770"
+        },
+        "stdout_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-component-evidence.tar.gz.get.stdout.log",
+        "stop_reason": null
+      },
+      "get_attempts": 1,
+      "independent_readback": {
+        "bytes": 313651,
+        "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\readback\\library-component-evidence.a478bb7580874d9d97b5ed913d7374f6.tar.gz",
+        "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633"
+      },
+      "name": "library-component-evidence.tar.gz",
+      "planned_remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-component-evidence.tar.gz",
+      "put": {
+        "attempt": 1,
+        "command": [
+          "C:\\WINDOWS\\py.exe",
+          "-3",
+          "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+          "put",
+          "--category",
+          "evidence",
+          "--subpath",
+          "Maktabah-Otzaria/OTZ-PRO-02-20261201",
+          "--source",
+          "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\verified-source\\library-component-evidence.tar.gz"
+        ],
+        "exit": 0,
+        "finished_at": "2026-12-01T20:30:38.725634+00:00",
+        "helper_records": [
+          {
+            "at": "2026-12-01T20:30:38.643512+00:00",
+            "bytes": 313651,
+            "host": "david_and_goldy",
+            "local_deleted": false,
+            "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-component-evidence.tar.gz",
+            "schema": 1,
+            "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633",
+            "source": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\verified-source\\library-component-evidence.tar.gz",
+            "status": "VERIFIED_OFFLOAD_OK"
+          }
+        ],
+        "owned_helper_pid": 31712,
+        "started_at": "2026-12-01T20:30:27.236720+00:00",
+        "stderr": {
+          "bytes": 526,
+          "sha256": "bd3da4315a60bb84253ab1a2f709caa70a018ab3b2f3d9101d4a8756e4164589"
+        },
+        "stderr_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-component-evidence.tar.gz.put.stderr.log",
+        "stdout": {
+          "bytes": 473,
+          "sha256": "5e69edcbdefb3f92117d7d432a53ec1bf5689465c9933624b20edd32a4c3712a"
+        },
+        "stdout_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-component-evidence.tar.gz.put.stdout.log",
+        "stop_reason": null
+      },
+      "put_attempts": 1,
+      "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\verified-source\\library-component-evidence.tar.gz",
+      "source_identity_after": {
+        "bytes": 313651,
+        "ctime_ns": "1796156940889078500",
+        "mtime_ns": "1796156940894154100"
+      },
+      "source_identity_before": {
+        "bytes": 313651,
+        "ctime_ns": "1796156940889078500",
+        "mtime_ns": "1796156940894154100"
+      },
+      "source_retained_after": {
+        "bytes": 313651,
+        "sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633"
+      },
+      "status": "PASS_PUT_AND_INDEPENDENT_GET_HASH_VERIFIED",
+      "verified_remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-component-evidence.tar.gz"
+    },
+    {
+      "bytes": 149884,
+      "get": {
+        "attempt": 1,
+        "command": [
+          "C:\\WINDOWS\\py.exe",
+          "-3",
+          "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+          "get",
+          "--remote",
+          "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-production-v40-evidence.tar.gz",
+          "--sha256",
+          "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb",
+          "--dest",
+          "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\readback\\library-production-v40-evidence.76473297356547a382f5f916506eb8b0.tar.gz"
+        ],
+        "exit": 0,
+        "finished_at": "2026-12-01T20:31:32.118086+00:00",
+        "helper_records": [
+          {
+            "at": "2026-12-01T20:31:32.074059+00:00",
+            "bytes": 149884,
+            "destination": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\readback\\library-production-v40-evidence.76473297356547a382f5f916506eb8b0.tar.gz",
+            "host": "david_and_goldy",
+            "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-production-v40-evidence.tar.gz",
+            "schema": 1,
+            "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb",
+            "status": "VERIFIED_RESTORE_OK"
+          }
+        ],
+        "owned_helper_pid": 20872,
+        "started_at": "2026-12-01T20:30:52.267867+00:00",
+        "stderr": {
+          "bytes": 263,
+          "sha256": "d95bb148c10455791d383cde9c8cdc3dc865bb989df989d33e011937a1482afc"
+        },
+        "stderr_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-production-v40-evidence.tar.gz.get.stderr.log",
+        "stdout": {
+          "bytes": 490,
+          "sha256": "6c0dca891bed120f99f9edaa8c14adbea7de5239113199aebec55f3eef8e76c4"
+        },
+        "stdout_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-production-v40-evidence.tar.gz.get.stdout.log",
+        "stop_reason": null
+      },
+      "get_attempts": 1,
+      "independent_readback": {
+        "bytes": 149884,
+        "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\readback\\library-production-v40-evidence.76473297356547a382f5f916506eb8b0.tar.gz",
+        "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb"
+      },
+      "name": "library-production-v40-evidence.tar.gz",
+      "planned_remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-production-v40-evidence.tar.gz",
+      "put": {
+        "attempt": 1,
+        "command": [
+          "C:\\WINDOWS\\py.exe",
+          "-3",
+          "C:\\Users\\DAVID\\.local\\bin\\archive-object.py",
+          "put",
+          "--category",
+          "evidence",
+          "--subpath",
+          "Maktabah-Otzaria/OTZ-PRO-02-20261201",
+          "--source",
+          "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\verified-source\\library-production-v40-evidence.tar.gz"
+        ],
+        "exit": 0,
+        "finished_at": "2026-12-01T20:30:52.253695+00:00",
+        "helper_records": [
+          {
+            "at": "2026-12-01T20:30:52.068610+00:00",
+            "bytes": 149884,
+            "host": "david_and_goldy",
+            "local_deleted": false,
+            "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-production-v40-evidence.tar.gz",
+            "schema": 1,
+            "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb",
+            "source": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\verified-source\\library-production-v40-evidence.tar.gz",
+            "status": "VERIFIED_OFFLOAD_OK"
+          }
+        ],
+        "owned_helper_pid": 32440,
+        "started_at": "2026-12-01T20:30:43.582260+00:00",
+        "stderr": {
+          "bytes": 526,
+          "sha256": "f96cc1710ac510bc54d09970f4038ba888ddd2ed4ebfb66357dbec1eb97097da"
+        },
+        "stderr_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-production-v40-evidence.tar.gz.put.stderr.log",
+        "stdout": {
+          "bytes": 483,
+          "sha256": "fa117ae5fab0249bd3dac6eb04d6cc123909eff767c73b23f61bef3abcdac932"
+        },
+        "stdout_path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\archive-run\\library-production-v40-evidence.tar.gz.put.stdout.log",
+        "stop_reason": null
+      },
+      "put_attempts": 1,
+      "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro02-archives-20261201\\verified-source\\library-production-v40-evidence.tar.gz",
+      "source_identity_after": {
+        "bytes": 149884,
+        "ctime_ns": "1796156941119397200",
+        "mtime_ns": "1796156941119397200"
+      },
+      "source_identity_before": {
+        "bytes": 149884,
+        "ctime_ns": "1796156941119397200",
+        "mtime_ns": "1796156941119397200"
+      },
+      "source_retained_after": {
+        "bytes": 149884,
+        "sha256": "e3f5057005187d1dc0828f0891ce7ccfa413e17414f5d70452d3211891bee2bb"
+      },
+      "status": "PASS_PUT_AND_INDEPENDENT_GET_HASH_VERIFIED",
+      "verified_remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-02-20261201/library-production-v40-evidence.tar.gz"
+    }
+  ],
+  "local_deleted": false,
+  "objects_not_attempted": [],
+  "runner_sha256": "1d7f52266e29c4edb0567dfef64bd60266310b72cf628a3c4c3e004f884d4cd7",
+  "schema": "otz-pro02.closed-evidence-cold-archive/1",
+  "source_permissions_changed": false,
+  "started_at": "2026-12-01T20:30:27.235213+00:00",
+  "status": "PASS_TWO_IMMUTABLE_ARCHIVES_PRESERVED_WITH_INDEPENDENT_READBACK",
+  "stop_on_first_observed_rejection": true,
+  "verified_put_bytes": 463535
+}

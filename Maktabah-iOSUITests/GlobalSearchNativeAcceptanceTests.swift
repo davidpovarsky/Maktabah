@@ -3400,3 +3400,403 @@ struct OriginalSearchDataUpdateReadiness {
         return observation
     }
 }
+
+
+// MARK: - Exact editions in the original native Reader (OTZ-PRO-02, 2026-12-01)
+//
+// Additive acceptance: the original preview cases above remain unchanged.
+// Expected bodies come only from the independently sealed baseline Apple
+// content pipeline and the three retained actual Sefaria responses.
+private struct SefariaNativeReaderSourceOracle: Decodable {
+    struct Body: Decodable { let sha256: String; let utf8Bytes: Int; let utf16Length: Int }
+    struct Range: Decodable { let location: Int; let length: Int
+        var native: NSRange { NSRange(location: location, length: length) }
+    }
+    struct File: Decodable { let path: String; let bytes: Int; let sha256: String }
+    struct Mode: Decodable {
+        let sourceBody: Body; let displayBody: Body
+        let sourceFocusRange: Range; let displayFocusRange: Range
+        let focusLocator: String; let isMultiLanguage: Bool
+        let displayReferenceInHebrewUI: String
+    }
+    struct Section: Decodable {
+        let versionTitle: String; let language: String; let stableID: String
+        let sectionLocator: String; let segmentCount: Int
+        let sourceVersionTitle: String; let sourceVersionLanguage: String
+        let response: File; let responseReceipt: File; let requestURL: String
+        let modes: [String: Mode]
+    }
+    let schema: Int; let status: String; let uiExecuted: Bool
+    let sourceRevision: String; let originalSearchContextSHA256: String
+    let inputManifestSHA256: String; let preferenceInvariantVariants: Int
+    let sections: [Section]
+}
+
+private struct SefariaNativeReaderHighlights: Decodable {
+    struct Item: Decodable { let location: Int; let length: Int; let provenance: String
+        var range: NSRange { NSRange(location: location, length: length) }
+    }
+    let locator: String?; let renderGeneration: Int
+    let segmentSelectionCount: Int; let highlights: [Item]
+}
+
+private struct SefariaNativeReaderWorkspace: Decodable {
+    struct Locator: Decodable {
+        struct Position: Decodable { let kind: String; let string: String? }
+        let backend: String; let workKey: String; let position: Position
+    }
+    struct Version: Decodable { let title: String; let language: String }
+    struct Session: Decodable {
+        let id: UUID; let bookId: Int; let backendLocator: Locator?
+        let locator: Locator?; let selectedTextVersion: Version?
+    }
+    struct Document: Decodable { let session: Session }
+    struct Group: Decodable { let id: UUID; let activeTabID: UUID?; let tabs: [Document] }
+    struct Scene: Decodable { let groupID: UUID; let activeTabIDsByGroup: [UUID: UUID]? }
+    let groups: [Group]; let scenes: [String: Scene]; let lastActiveSceneID: String?
+}
+
+private struct SefariaNativeReaderActiveTab {
+    let owner: URL; let metadataSHA256: String; let workspaceSHA256: String
+    let groupID: UUID; let session: SefariaNativeReaderWorkspace.Session
+}
+
+extension SefariaFullSearchContextAcceptanceTests {
+    private func nativeReaderHash(_ bytes: Data) -> String {
+        SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func nativeReaderFile(_ url: URL, maximum: Int = 2_000_000) throws -> Data {
+        let path = url.standardizedFileURL
+        let info = try path.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        try requireSearchDataFixture(info.isRegularFile == true && info.isSymbolicLink == false &&
+            path.path == path.resolvingSymlinksInPath().path && (info.fileSize ?? maximum + 1) <= maximum,
+            "Require a bounded original regular evidence file without symlink traversal")
+        let bytes = try Data(contentsOf: path)
+        try requireSearchDataFixture(bytes.count <= maximum, "Evidence grew beyond the admitted bound")
+        return bytes
+    }
+
+    private func nativeReaderAttach(_ value: Any, _ name: String) throws {
+        let item = XCTAttachment(data: try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]),
+                                 uniformTypeIdentifier: "public.json")
+        item.name = name; item.lifetime = .keepAlways; add(item)
+    }
+
+    private func nativeReaderOracle(_ preview: SefariaContextSourceReceipt) throws -> SefariaNativeReaderSourceOracle {
+        let environment = ProcessInfo.processInfo.environment
+        for key in ["OTZARIA_SHARED_ROOT_OVERRIDE", "OTZARIA_PRODUCTION_DB_PATH", "SEFARIA_BASE_URL"] {
+            try requireSearchDataFixture(environment[key] == nil, "No substituted application source: " + key)
+        }
+        _ = try XCTUnwrap(environment["SEFARIA_READER_CONTAINER_PARENT"], "Bind the actual owned Simulator container parent")
+        _ = try XCTUnwrap(environment["SIMULATOR_UDID"], "Require XCTest\'s actual Simulator identity")
+        let bytes = try originalSearchOracleBytes(pathKey: "SEFARIA_NATIVE_READER_ORACLE",
+                                                   digestKey: "SEFARIA_NATIVE_READER_ORACLE_SHA256")
+        let value = try JSONDecoder().decode(SefariaNativeReaderSourceOracle.self, from: bytes)
+        try requireSearchDataFixture(nativeReaderHash(bytes) == "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093" &&
+            value.schema == 1 &&
+            value.status == "ORIGINAL_APPLE_READER_CONTENT_ORACLE_ONLY_NOT_UI" && !value.uiExecuted &&
+            value.sourceRevision == "bd00d8d5812c2c59442c001811986c864efe9939" &&
+            value.originalSearchContextSHA256 == "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890" &&
+            value.preferenceInvariantVariants == 6,
+            "Require the independent original Apple body/range oracle, not candidate or prior UI output")
+        try requireSearchDataFixture(value.sections.count == 3 &&
+            value.sections.map(\.versionTitle) == preview.sections.map(\.versionTitle) &&
+            value.sections.map(\.stableID) == preview.sections.map(\.stableID),
+            "Exact native editions must correspond to the sealed two-page preview source")
+        let parent = URL(fileURLWithPath: try XCTUnwrap(environment["SEFARIA_NATIVE_READER_ORACLE"]))
+            .deletingLastPathComponent()
+        let manifest = try nativeReaderFile(parent.appendingPathComponent("INPUTS.json"))
+        try requireSearchDataFixture(nativeReaderHash(manifest) == value.inputManifestSHA256 &&
+            value.inputManifestSHA256 == "a72e7aa7d9490c15984331bf4ef37c123c8f9521c353c5cb3bbe87dd700e1022",
+            "The source oracle must bind to the exact independently staged original closure")
+        for section in value.sections {
+            try requireSearchDataFixture(section.language == "en" && section.segmentCount == 28 &&
+                section.sectionLocator == "sefaria|Psalms|ref:Psalms 35" &&
+                section.sourceVersionTitle == "Miqra according to the Masorah" &&
+                section.sourceVersionLanguage == "he" &&
+                Set(section.modes.keys) == Set(["source", "translation", "both"]),
+                "Retain the complete original section, source version and all native text modes")
+            for file in [section.response, section.responseReceipt] {
+                try requireSearchDataFixture(!file.path.contains("/") && !file.path.contains(".."),
+                    "Retained source evidence stays beside this oracle")
+                let raw = try nativeReaderFile(parent.appendingPathComponent(file.path))
+                try requireSearchDataFixture(raw.count == file.bytes && nativeReaderHash(raw) == file.sha256,
+                    "Retained original response or acquisition receipt changed")
+            }
+            let rawReceipt = try nativeReaderFile(parent.appendingPathComponent(section.responseReceipt.path))
+            let receipt = try XCTUnwrap(JSONSerialization.jsonObject(with: rawReceipt) as? [String: Any])
+            try requireSearchDataFixture(receipt["status"] as? Int == 200 &&
+                receipt["sha256"] as? String == section.response.sha256 &&
+                receipt["versionTitle"] as? String == section.versionTitle &&
+                receipt["language"] as? String == section.language &&
+                receipt["url"] as? String == section.requestURL,
+                "Require the actual successful exact-edition request and its original bytes")
+            for (name, mode) in section.modes {
+                try requireSearchDataFixture(mode.focusLocator == "sefaria|Psalms|ref:Psalms 35:17" &&
+                    mode.displayBody.sha256.count == 64 && mode.displayBody.utf8Bytes > 500 &&
+                    mode.displayFocusRange.location >= 0 && mode.displayFocusRange.length > 0 &&
+                    NSMaxRange(mode.displayFocusRange.native) <= mode.displayBody.utf16Length &&
+                    mode.displayReferenceInHebrewUI == (name == "translation" ? "Psalms 35" : "תהילים ל״ה"),
+                    "Require complete original display text and exact independently mapped focus coordinates")
+            }
+        }
+        try requireSearchDataFixture(Set(value.sections.compactMap { $0.modes["translation"]?.displayBody.sha256 }).count == 3,
+            "The three complete native translation bodies must distinguish the actual editions")
+        let item = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+        item.name = "independent-original-reader-edition-body-range-oracle"; item.lifetime = .keepAlways; add(item)
+        return value
+    }
+
+    private func nativeReaderActiveTab() throws -> SefariaNativeReaderActiveTab {
+        let environment = ProcessInfo.processInfo.environment
+        let parent = URL(fileURLWithPath: try XCTUnwrap(environment["SEFARIA_READER_CONTAINER_PARENT"]),
+                         isDirectory: true).standardizedFileURL
+        let root = parent.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let udid = try XCTUnwrap(environment["SIMULATOR_UDID"])
+        try requireSearchDataFixture(UUID(uuidString: udid) != nil && root.lastPathComponent == "data" &&
+            root.deletingLastPathComponent().lastPathComponent.lowercased() == udid.lowercased() &&
+            Array(parent.pathComponents.suffix(3)) == ["Containers", "Data", "Application"] &&
+            parent.path == parent.resolvingSymlinksInPath().path,
+            "Read only the XCTest-owned Simulator's actual installed app container")
+        let children = try FileManager.default.contentsOfDirectory(at: parent,
+            includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        try requireSearchDataFixture(children.count <= 256, "Bound original MCM owner discovery")
+        var owners: [(URL, Data)] = []
+        for child in children {
+            let info = try child.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+            guard info.isDirectory == true, info.isSymbolicLink == false,
+                  UUID(uuidString: child.lastPathComponent) != nil else { continue }
+            let metadata = child.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+            guard let data = try? nativeReaderFile(metadata, maximum: 65_536),
+                  let record = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+                  record["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext" else { continue }
+            owners.append((child, data))
+        }
+        try requireSearchDataFixture(owners.count == 1, "Require one actual original application installation")
+        let owner = try XCTUnwrap(owners.first)
+        let data = try nativeReaderFile(owner.0.appendingPathComponent(
+            "Library/Application Support/ChavrusaText/StudyWorkspace/workspace-v1.json"), maximum: 8 * 1024 * 1024)
+        let state = try JSONDecoder().decode(SefariaNativeReaderWorkspace.self, from: data)
+        guard let sceneID = state.lastActiveSceneID, let scene = state.scenes[sceneID],
+              let group = state.groups.first(where: { $0.id == scene.groupID }),
+              let id = scene.activeTabIDsByGroup?[group.id] ?? group.activeTabID,
+              let session = group.tabs.first(where: { $0.session.id == id })?.session else {
+            throw SearchDataNativeFixtureError.rejected("Ordinary asynchronous workspace checkpoint is not yet current")
+        }
+        return .init(owner: owner.0, metadataSHA256: nativeReaderHash(owner.1),
+                     workspaceSHA256: nativeReaderHash(data), groupID: group.id, session: session)
+    }
+
+    @MainActor
+    private func nativeReaderCheckpoint(_ section: SefariaNativeReaderSourceOracle.Section,
+                                        stage: String) throws -> SefariaNativeReaderActiveTab {
+        try ui.wait("The original workspace must persist this exact edition and focus", timeout: 60) {
+            guard let tab = try? self.nativeReaderActiveTab() else { return false }
+            return tab.session.backendLocator?.backend == "sefaria" &&
+                tab.session.backendLocator?.workKey == "Psalms" &&
+                tab.session.selectedTextVersion?.title == section.versionTitle &&
+                tab.session.selectedTextVersion?.language == section.language &&
+                tab.session.locator?.position.kind == "canonicalRef" &&
+                tab.session.locator?.position.string == "Psalms 35:17"
+        }
+        let tab = try nativeReaderActiveTab()
+        try nativeReaderAttach(["stage": stage, "owner": tab.owner.path,
+            "metadataSHA256": tab.metadataSHA256, "workspaceSHA256": tab.workspaceSHA256,
+            "groupID": tab.groupID.uuidString, "tabID": tab.session.id.uuidString,
+            "bookID": tab.session.bookId, "edition": section.versionTitle,
+            "scope": "Read-only observation of the original ordinary workspace; no state was seeded or edited"],
+            "native-reader-workspace-" + stage)
+        return tab
+    }
+
+    @MainActor
+    private func nativeReaderHighlights() throws -> SefariaNativeReaderHighlights {
+        let control = ui.control("reader-rendered-highlight-diagnostics")
+        guard control.exists, let json = control.value as? String else {
+            throw SearchDataNativeFixtureError.rejected("Original render diagnostics are not published yet")
+        }
+        return try JSONDecoder().decode(SefariaNativeReaderHighlights.self, from: Data(json.utf8))
+    }
+
+    private func nativeReaderFocusMatches(_ value: SefariaNativeReaderHighlights,
+                                         expected: NSRange, selected: Bool) -> Bool {
+        let selections = value.highlights.filter { $0.provenance == "selection" }
+        if !selected { return value.segmentSelectionCount == 0 && selections.isEmpty }
+        guard value.segmentSelectionCount > 0, !selections.isEmpty,
+              selections.allSatisfy({ $0.length > 0 && $0.location >= expected.location &&
+                  NSMaxRange($0.range) <= NSMaxRange(expected) }) else { return false }
+        // Original ReaderSelectionBackground fills only uncolored portions.
+        // Existing search/annotation colors may split the focused segment.
+        // The union must still cover precisely the entire expected focus;
+        // every selection-colored run is constrained inside it.
+        let covered = value.highlights.map { NSIntersectionRange($0.range, expected) }
+            .filter { $0.length > 0 }.sorted { $0.location < $1.location }
+        var end = expected.location
+        for range in covered {
+            if range.location > end { return false }
+            end = max(end, NSMaxRange(range))
+        }
+        return end == NSMaxRange(expected)
+    }
+
+    @MainActor
+    private func assertOriginalNativeEdition(_ section: SefariaNativeReaderSourceOracle.Section,
+                                            mode: String, focused: Bool, stage: String) throws {
+        let expected = try XCTUnwrap(section.modes[mode])
+        try ui.wait("The complete original native TextKit body and exact focus must match the independent source",
+                    timeout: 120) {
+            let text = self.app.textViews["reader-text"].firstMatch
+            guard text.exists, !text.frame.isEmpty, text.frame.intersects(self.app.frame),
+                  let body = text.value as? String,
+                  body.utf8.count == expected.displayBody.utf8Bytes,
+                  body.utf16.count == expected.displayBody.utf16Length,
+                  self.nativeReaderHash(Data(body.utf8)) == expected.displayBody.sha256,
+                  self.ui.control("reader-current-locator").label == section.sectionLocator,
+                  let highlights = try? self.nativeReaderHighlights(),
+                  highlights.locator == section.sectionLocator, highlights.renderGeneration > 0 else { return false }
+            return self.nativeReaderFocusMatches(highlights, expected: expected.displayFocusRange.native, selected: focused)
+        }
+        let text = app.textViews["reader-text"].firstMatch
+        let actual = try XCTUnwrap(text.value as? String)
+        let highlights = try nativeReaderHighlights()
+        XCTAssertEqual(nativeReaderHash(Data(actual.utf8)), expected.displayBody.sha256,
+            "Compare all actual UITextView bytes, without trimming, bidi stripping, a sentinel or preview substitution")
+        XCTAssertFalse(try ui.require("reader-header-title").label.isEmpty)
+        XCTAssertEqual(app.state, .runningForeground)
+        try nativeReaderAttach(["stage": stage, "edition": section.versionTitle, "mode": mode,
+            "section": section.sectionLocator, "focus": expected.focusLocator, "focused": focused,
+            "focusViewportPlacement": "NOT_PROVEN_BY_THIS_SELECTOR",
+            "focusViewportGate": "OPEN: original focused-glyph viewport receipt or separate native UI acceptance required",
+            "actualBodySHA256": nativeReaderHash(Data(actual.utf8)), "actualUTF8Bytes": actual.utf8.count,
+            "actualUTF16Length": actual.utf16.count, "renderGeneration": highlights.renderGeneration,
+            "selectionRuns": highlights.highlights.filter { $0.provenance == "selection" }.map {
+                ["location": $0.location, "length": $0.length]
+            }, "expectedDisplayFocus": ["location": expected.displayFocusRange.location, "length": expected.displayFocusRange.length]],
+            "native-reader-complete-body-" + stage)
+        ui.capture("native-reader-" + stage)
+    }
+
+    @MainActor
+    private func chooseNativeReaderEdition(_ section: SefariaContextSourceReceipt.Section,
+                                           after currentID: String) throws {
+        let scroll = try ui.originalPreviewScroll(currentID)
+        for _ in 0..<80 {
+            let menu = ui.control("search-result-versions-sefaria|Psalms|ref:Psalms 35:17")
+            if menu.exists && menu.isHittable { break }
+            try ui.dragVisible(scroll, up: false)
+        }
+        let menu = try ui.require("search-result-versions-sefaria|Psalms|ref:Psalms 35:17")
+        try requireSearchDataFixture(menu.isHittable, "Original edition menu must be visible")
+        menu.tap()
+        try ui.require("search-result-version-" + section.stableID).tap()
+        try ui.require("search-result-expanded-preview-" + section.stableID)
+        XCTAssertEqual(ui.control("search-result-preview-toggle-" + section.stableID).value as? String, "Expanded")
+    }
+
+    @MainActor
+    private func changeNativeReaderMode(_ mode: String) throws {
+        let direct = app.buttons.matching(identifier: "reader-more-menu")
+        if direct.count == 1 && direct.firstMatch.isHittable { direct.firstMatch.tap() }
+        else {
+            let overflow = app.buttons.matching(NSPredicate(format: "identifier IN %@",
+                ["TopOverflowBarButtonItem", "OverflowBarButtonItem", "BottomOverflowBarButtonItem"]))
+                .allElementsBoundByIndex.filter(\.isHittable)
+            try requireSearchDataFixture(overflow.count == 1, "Use the unique actual native toolbar overflow")
+            overflow[0].tap()
+            let more = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@",
+                "reader-more-menu", ["More", "עוד"]))
+            try requireSearchDataFixture(more.count == 1 && more.firstMatch.isHittable, "Original More menu must be unique")
+            more.firstMatch.tap()
+        }
+        try ui.require("reader-text-options").tap()
+        for _ in 0..<8 {
+            if ui.control("reader-text-mode").exists && ui.control("reader-text-mode").isHittable { break }
+            try ui.dragVisible(ui.requirePopoverForNativeReader(), up: true)
+        }
+        try ui.require("reader-text-mode").tap()
+        try ui.require("reader-text-mode-" + mode).tap()
+        try ui.require("reader-options-close").tap()
+    }
+
+    @MainActor
+    @objc func testThreeActualSefariaEditionsOpenDistinctNativeReaderBodiesAtExactFocus() throws {
+        let preview = try oracle()
+        let native = try nativeReaderOracle(preview)
+        try launchPsalms(preview, language: "en")
+        try appendSecondPage(preview)
+        let first = preview.sections[0]
+        try ui.expand(first.stableID)
+        try ui.setReaderTextMode("translation", fromPreview: first.stableID)
+        var activeID = first.stableID
+        var originalTab: SefariaNativeReaderActiveTab?
+        for (step, index) in [0, 1, 2, 0].enumerated() {
+            let section = preview.sections[index]
+            try chooseNativeReaderEdition(section, after: activeID)
+            activeID = section.stableID
+            try ui.openCurrentPreview(activeID)
+            let stage = "edition-\(index)-step-\(step)"
+            try assertOriginalNativeEdition(native.sections[index], mode: "translation", focused: true, stage: stage)
+            let current = try nativeReaderCheckpoint(native.sections[index], stage: stage)
+            if let originalTab {
+                XCTAssertEqual(current.groupID, originalTab.groupID, "Switch editions through the same ordinary group")
+                XCTAssertEqual(current.session.id, originalTab.session.id, "Reuse the same original Reader tab for this work")
+                XCTAssertEqual(current.session.bookId, originalTab.session.bookId)
+            } else { originalTab = current }
+            try ui.returnToOriginalSearch()
+        }
+        XCTAssertEqual(try ui.loadedCount(), 200)
+    }
+
+    @MainActor
+    @objc func testExactSefariaEditionSurvivesNativeTextModesAndColdSessionRestore() throws {
+        let preview = try oracle()
+        let native = try nativeReaderOracle(preview)
+        try launchPsalms(preview, language: "he")
+        try appendSecondPage(preview)
+        let first = preview.sections[0], selected = preview.sections[2]
+        try ui.expand(first.stableID)
+        try chooseNativeReaderEdition(selected, after: first.stableID)
+        try ui.setReaderTextMode("translation", fromPreview: selected.stableID)
+        try ui.openCurrentPreview(selected.stableID)
+        let section = native.sections[2]
+        try assertOriginalNativeEdition(section, mode: "translation", focused: true, stage: "selected-before-modes")
+        let initial = try nativeReaderCheckpoint(section, stage: "selected-before-modes")
+        for mode in ["source", "both", "translation"] {
+            try changeNativeReaderMode(mode)
+            // The original mode action deliberately clears transient segment
+            // selection; it must not carry the previous edition/mode's range.
+            try assertOriginalNativeEdition(section, mode: mode, focused: false, stage: "mode-" + mode)
+            let current = try nativeReaderCheckpoint(section, stage: "mode-" + mode)
+            XCTAssertEqual(current.groupID, initial.groupID)
+            XCTAssertEqual(current.session.id, initial.session.id)
+        }
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        _ = try nativeReaderCheckpoint(section, stage: "before-cold-termination")
+        app.terminate()
+        // launchPsalms initially selects Search. Remove only that command-line
+        // preference so this launch exercises the app's actual saved surface.
+        var args = app.launchArguments
+        if let index = args.firstIndex(of: "-lastSelectedTab") {
+            try requireSearchDataFixture(index + 1 < args.count, "Original launch preference must include a value")
+            args.removeSubrange(index...(index + 1))
+        }
+        app.launchArguments = args
+        app.launch()
+        try assertOriginalNativeEdition(section, mode: "translation", focused: true, stage: "cold-restored-edition")
+        let restored = try nativeReaderCheckpoint(section, stage: "cold-restored-edition")
+        XCTAssertEqual(restored.owner, initial.owner, "Cold launch must retain the actual installed app data")
+        XCTAssertEqual(restored.groupID, initial.groupID)
+        XCTAssertEqual(restored.session.id, initial.session.id)
+        XCTAssertEqual(restored.session.bookId, initial.session.bookId)
+    }
+}
+
+private extension OriginalSearchContextUI {
+    func requirePopoverForNativeReader() throws -> XCUIElement {
+        let popover = app.popovers.firstMatch
+        try requireSearchDataFixture(popover.waitForExistence(timeout: 10), "Require the original native View Options popover")
+        return popover
+    }
+}

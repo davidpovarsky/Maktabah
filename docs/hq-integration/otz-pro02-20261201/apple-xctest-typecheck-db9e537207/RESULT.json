@@ -1,0 +1,689 @@
+{
+  "kind": "original-37-file-xctest-apple-sdk-typecheck",
+  "candidate": "db9e537207330541af068004dd706104071499c9",
+  "startedAt": "2026-12-01T21:24:43.107999+00:00",
+  "finishedAt": "2026-12-01T21:26:04.778055+00:00",
+  "exitCode": 0,
+  "elapsedSeconds": 81.664899875,
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-typecheck",
+    "-parse-as-library",
+    "-module-name",
+    "Maktabah_iOSUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "-I",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+    "-enable-testing",
+    "-Onone",
+    "-D",
+    "DEBUG",
+    "-enable-upcoming-feature",
+    "MemberImportVisibility",
+    "-enable-upcoming-feature",
+    "InferIsolatedConformances",
+    "-enable-upcoming-feature",
+    "NonisolatedNonsendingByDefault",
+    "-module-cache-path",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/ModuleCache",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-D",
+    "EXPO_CONFIGURATION_DEBUG",
+    "-plugin-path",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/BackendTransitionAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/BookHistoryScopeAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/Build8401SevenDefectsAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/Build8601ThreeRegressionsAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/DeepLinkedCommentaryAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/FaithfulReaderUIAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/GlobalSearchNativeAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/HanlinConsumerAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/HighlightAnnotationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/HistoryLocalizationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/MaktabahUITestBase.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/MiniAppsAnnotationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeAnnotationSelectionAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeHistoryRecordAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeLibraryTOCComponentAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativePublicSearchContinuationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeReaderTabAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeRoutingAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSavedResultsAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSearchContinuationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSearchEntryAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSefariaSurfaceAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSiriAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeStudySheetAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeWorkspaceComponentAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeWorkspaceSelectionAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/OriginalEditorAnnotationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/ProductionAnnotationEditorAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/ProductionOtzariaAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/PullNavigationAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/R27NativeInteractionAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/SefariaEmbeddedAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/Sidebar11201AcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/StudyLayoutAcceptanceTests.swift",
+    "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/iPadTabBarAcceptanceTests.swift"
+  ],
+  "commandSHA256": "23cd013d4dc6556b9c114eaf9f1b0bbce71cf9740ca667cce3f0bce18470e48e",
+  "sourceMapSHA256": "386cb5f4c1ebac581ad7009e9fcccffc70a23254b01dbff6b98f1f46527b5d62",
+  "inputs": [
+    {
+      "path": "Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift",
+        "git_blob": "fc3e7a1c1c598284be9ced30abd8a7ad5b48fe91",
+        "bytes": 5997,
+        "sha256": "d01812c706ae6753e721b64081956bb0ef0f69b95a5ad13aef9779b47458a7fd"
+      },
+      "candidate": {
+        "git_blob": "fc3e7a1c1c598284be9ced30abd8a7ad5b48fe91",
+        "bytes": 5997,
+        "sha256": "d01812c706ae6753e721b64081956bb0ef0f69b95a5ad13aef9779b47458a7fd"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/BookHistoryScopeAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/BookHistoryScopeAcceptanceTests.swift",
+        "git_blob": "39636e8abaac379d996e51d5717390590f5d4d98",
+        "bytes": 5480,
+        "sha256": "b74b6846391df20795290da565f8b4ed76deaed187875ebd20add6a11c6a59ce"
+      },
+      "candidate": {
+        "git_blob": "39636e8abaac379d996e51d5717390590f5d4d98",
+        "bytes": 5480,
+        "sha256": "b74b6846391df20795290da565f8b4ed76deaed187875ebd20add6a11c6a59ce"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+        "git_blob": "6bb26c48cf167d4314f33525d04636d224ec61ce",
+        "bytes": 142688,
+        "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5"
+      },
+      "candidate": {
+        "git_blob": "6bb26c48cf167d4314f33525d04636d224ec61ce",
+        "bytes": 142688,
+        "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/Build8601ThreeRegressionsAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/Build8601ThreeRegressionsAcceptanceTests.swift",
+        "git_blob": "7447387778b8dd4bba7779d3209ea760ad85a88d",
+        "bytes": 5521,
+        "sha256": "52bdd5ab72f3405d5da91bd9f0678a7fc0f32a4ce791ceb2c14b59327aaced18"
+      },
+      "candidate": {
+        "git_blob": "7447387778b8dd4bba7779d3209ea760ad85a88d",
+        "bytes": 5521,
+        "sha256": "52bdd5ab72f3405d5da91bd9f0678a7fc0f32a4ce791ceb2c14b59327aaced18"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "origin": "owned-successor",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+        "git_blob": "9e27844113ea1f381255623e021595fe0f8aa53a",
+        "bytes": 55496,
+        "sha256": "e7c993c6b9da1a05640b5791884c0202ad6b6377efa5c9e27bcfcf69da1ea5b7"
+      },
+      "candidate": {
+        "git_blob": "df9ed0841054eb512273c889ba7d64e5e3b7d8a6",
+        "bytes": 67074,
+        "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+        "git_blob": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+        "bytes": 371699,
+        "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
+      },
+      "candidate": {
+        "git_blob": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+        "bytes": 371699,
+        "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "origin": "owned-successor",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+        "git_blob": "d3e08dfcc6a8a666542fff6eac2554fdc695b86d",
+        "bytes": 196969,
+        "sha256": "054a6cdaf282164a0b1995e89b31619def32c026e1537a177895afc201fd86da"
+      },
+      "candidate": {
+        "git_blob": "826a14bea1cf9ba5c080dd6261874407bcb3600e",
+        "bytes": 222322,
+        "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+        "git_blob": "ea9d42921e043b09b7bd0d70d17321fa7ffaa813",
+        "bytes": 53252,
+        "sha256": "cb412ebbbfa34d57dd855bceb4798ece816c6b8725f4d0535a653882f22db3d0"
+      },
+      "candidate": {
+        "git_blob": "ea9d42921e043b09b7bd0d70d17321fa7ffaa813",
+        "bytes": 53252,
+        "sha256": "cb412ebbbfa34d57dd855bceb4798ece816c6b8725f4d0535a653882f22db3d0"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/HighlightAnnotationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/HighlightAnnotationAcceptanceTests.swift",
+        "git_blob": "0f5f2400477d173bad1079d6c5cca0f3fe508963",
+        "bytes": 4123,
+        "sha256": "59fc8f100d87efcc3012b8b86f50b0d4e9a88ef60b9b99d7ee8ec4d4ce74f6dd"
+      },
+      "candidate": {
+        "git_blob": "0f5f2400477d173bad1079d6c5cca0f3fe508963",
+        "bytes": 4123,
+        "sha256": "59fc8f100d87efcc3012b8b86f50b0d4e9a88ef60b9b99d7ee8ec4d4ce74f6dd"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/HistoryLocalizationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/HistoryLocalizationAcceptanceTests.swift",
+        "git_blob": "a4be04e06afb2957670f951507f5d83043db1a2f",
+        "bytes": 3648,
+        "sha256": "99d93b13bd0fbbd092d9320e618af55afd77647036a195637845aa95d2e3c50c"
+      },
+      "candidate": {
+        "git_blob": "a4be04e06afb2957670f951507f5d83043db1a2f",
+        "bytes": 3648,
+        "sha256": "99d93b13bd0fbbd092d9320e618af55afd77647036a195637845aa95d2e3c50c"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/MaktabahUITestBase.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/MaktabahUITestBase.swift",
+        "git_blob": "9d4caa5c64bdb0230e95f5110f7b1a4547d3aa5f",
+        "bytes": 9357,
+        "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424"
+      },
+      "candidate": {
+        "git_blob": "9d4caa5c64bdb0230e95f5110f7b1a4547d3aa5f",
+        "bytes": 9357,
+        "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+        "git_blob": "47d2233dfe368e1aa06defcc9efa223eed3a2726",
+        "bytes": 114262,
+        "sha256": "b6b00a796aea01ea016bff70731fc71b8fbc63fa4e7667fc5e1f1481df54a296"
+      },
+      "candidate": {
+        "git_blob": "47d2233dfe368e1aa06defcc9efa223eed3a2726",
+        "bytes": 114262,
+        "sha256": "b6b00a796aea01ea016bff70731fc71b8fbc63fa4e7667fc5e1f1481df54a296"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeAnnotationSelectionAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeAnnotationSelectionAcceptanceTests.swift",
+        "git_blob": "23b8df6504e0a68df2af01cedc506ed7da9f9b87",
+        "bytes": 1669,
+        "sha256": "4fef5e674660d333aa43908c436b225a1404de219d6656280b89300684940968"
+      },
+      "candidate": {
+        "git_blob": "23b8df6504e0a68df2af01cedc506ed7da9f9b87",
+        "bytes": 1669,
+        "sha256": "4fef5e674660d333aa43908c436b225a1404de219d6656280b89300684940968"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+        "git_blob": "64e79b6626b7b963095fd0f7f1b257ec6901f802",
+        "bytes": 1511,
+        "sha256": "df2a74beaee99eadd112613a7eca19f75eb68280660d802bb58b24e25fb1871b"
+      },
+      "candidate": {
+        "git_blob": "64e79b6626b7b963095fd0f7f1b257ec6901f802",
+        "bytes": 1511,
+        "sha256": "df2a74beaee99eadd112613a7eca19f75eb68280660d802bb58b24e25fb1871b"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+        "git_blob": "b674f32cf9622c1f8ee57aa72d41d501833b3e4e",
+        "bytes": 1636,
+        "sha256": "0eb7a591b11f940e6c04950e7e64c088aa5b3637d81d089ba94c3fa484afa464"
+      },
+      "candidate": {
+        "git_blob": "b674f32cf9622c1f8ee57aa72d41d501833b3e4e",
+        "bytes": 1636,
+        "sha256": "0eb7a591b11f940e6c04950e7e64c088aa5b3637d81d089ba94c3fa484afa464"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeHistoryRecordAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeHistoryRecordAcceptanceTests.swift",
+        "git_blob": "ac0d2769752c7717aca16d1fa684175fd0706d31",
+        "bytes": 2840,
+        "sha256": "b68a56f5550c33a82414081467cc29dd95f41a7b05f4a750aaadf40c1f82b6b8"
+      },
+      "candidate": {
+        "git_blob": "ac0d2769752c7717aca16d1fa684175fd0706d31",
+        "bytes": 2840,
+        "sha256": "b68a56f5550c33a82414081467cc29dd95f41a7b05f4a750aaadf40c1f82b6b8"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeLibraryTOCComponentAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeLibraryTOCComponentAcceptanceTests.swift",
+        "git_blob": "21d52aa5bfae683cc2cc07aa217ecb7e7f2c7376",
+        "bytes": 13565,
+        "sha256": "cbc2af8f7d48a74bcfb8e619d6bfb7be2efb7af811e2e3991acfc8c17ba41014"
+      },
+      "candidate": {
+        "git_blob": "21d52aa5bfae683cc2cc07aa217ecb7e7f2c7376",
+        "bytes": 13565,
+        "sha256": "cbc2af8f7d48a74bcfb8e619d6bfb7be2efb7af811e2e3991acfc8c17ba41014"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativePublicSearchContinuationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativePublicSearchContinuationAcceptanceTests.swift",
+        "git_blob": "33b725b38d82f812ae72fe5357b1d9d53df9b4bb",
+        "bytes": 1937,
+        "sha256": "822da13472beeed20ac2e02a234ea74e86d9586929316b12065b0b661707d35e"
+      },
+      "candidate": {
+        "git_blob": "33b725b38d82f812ae72fe5357b1d9d53df9b4bb",
+        "bytes": 1937,
+        "sha256": "822da13472beeed20ac2e02a234ea74e86d9586929316b12065b0b661707d35e"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeReaderTabAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeReaderTabAcceptanceTests.swift",
+        "git_blob": "1302224f7b75f7eb067768ca0a3fed44d46a0d8c",
+        "bytes": 1583,
+        "sha256": "2af6d183cdb25f2c1676dda1640f1fd92d3a06ae17b16be57d5d54f5c29decb1"
+      },
+      "candidate": {
+        "git_blob": "1302224f7b75f7eb067768ca0a3fed44d46a0d8c",
+        "bytes": 1583,
+        "sha256": "2af6d183cdb25f2c1676dda1640f1fd92d3a06ae17b16be57d5d54f5c29decb1"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+        "git_blob": "ad5daec774fe4213793dbfdaaa6241e1742f4561",
+        "bytes": 416200,
+        "sha256": "c30085c998aa46142ee9159266af61838327a2bcee55613bc927a54437453cbe"
+      },
+      "candidate": {
+        "git_blob": "ad5daec774fe4213793dbfdaaa6241e1742f4561",
+        "bytes": 416200,
+        "sha256": "c30085c998aa46142ee9159266af61838327a2bcee55613bc927a54437453cbe"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeSavedResultsAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeSavedResultsAcceptanceTests.swift",
+        "git_blob": "96a602c68fb86848bf10412ffb208efc23a8fec8",
+        "bytes": 1549,
+        "sha256": "c026ff096c068f3f20b5758a22f6f848f2c62e59d15839b4f469ef19d853faee"
+      },
+      "candidate": {
+        "git_blob": "96a602c68fb86848bf10412ffb208efc23a8fec8",
+        "bytes": 1549,
+        "sha256": "c026ff096c068f3f20b5758a22f6f848f2c62e59d15839b4f469ef19d853faee"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeSearchContinuationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeSearchContinuationAcceptanceTests.swift",
+        "git_blob": "d19670178ae4fb6afd98d3d29a31580cf05fa83d",
+        "bytes": 1709,
+        "sha256": "3bac10707d8a675e55d03c612472b34070f8102417ad90082c3239c409936c55"
+      },
+      "candidate": {
+        "git_blob": "d19670178ae4fb6afd98d3d29a31580cf05fa83d",
+        "bytes": 1709,
+        "sha256": "3bac10707d8a675e55d03c612472b34070f8102417ad90082c3239c409936c55"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeSearchEntryAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeSearchEntryAcceptanceTests.swift",
+        "git_blob": "1c3cea177c0b535f89ceb291f137074485e486e2",
+        "bytes": 1121,
+        "sha256": "78254ce06bce715793b9d4b2c974e6db940a80767b561af909fc97b01c322ce0"
+      },
+      "candidate": {
+        "git_blob": "1c3cea177c0b535f89ceb291f137074485e486e2",
+        "bytes": 1121,
+        "sha256": "78254ce06bce715793b9d4b2c974e6db940a80767b561af909fc97b01c322ce0"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeSefariaSurfaceAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeSefariaSurfaceAcceptanceTests.swift",
+        "git_blob": "979f6e3d11860b8f8003b5e1cd584816aae6f419",
+        "bytes": 10779,
+        "sha256": "a3eee637b85119073a474085755123c5aed2bc706d7bcbd99666faedc60dd687"
+      },
+      "candidate": {
+        "git_blob": "979f6e3d11860b8f8003b5e1cd584816aae6f419",
+        "bytes": 10779,
+        "sha256": "a3eee637b85119073a474085755123c5aed2bc706d7bcbd99666faedc60dd687"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeSiriAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeSiriAcceptanceTests.swift",
+        "git_blob": "2b37ce33b8d8a1b38ab077f79c0c9dcc02903079",
+        "bytes": 692,
+        "sha256": "abc3d1e80f7a0268fdb7097233ab62bac867ac30f2fbd59fb48b17cb1bed06ed"
+      },
+      "candidate": {
+        "git_blob": "2b37ce33b8d8a1b38ab077f79c0c9dcc02903079",
+        "bytes": 692,
+        "sha256": "abc3d1e80f7a0268fdb7097233ab62bac867ac30f2fbd59fb48b17cb1bed06ed"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeStudySheetAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeStudySheetAcceptanceTests.swift",
+        "git_blob": "a3be39ffc69e67fd5970d4ede82f1cece7d090f1",
+        "bytes": 33147,
+        "sha256": "963e90d9810b83e50e9763db5965396ab2d7bdabec41e58fefac29fde99a7628"
+      },
+      "candidate": {
+        "git_blob": "a3be39ffc69e67fd5970d4ede82f1cece7d090f1",
+        "bytes": 33147,
+        "sha256": "963e90d9810b83e50e9763db5965396ab2d7bdabec41e58fefac29fde99a7628"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeWorkspaceComponentAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeWorkspaceComponentAcceptanceTests.swift",
+        "git_blob": "ffab2af9d398286f2c5abd59206a44890a25abeb",
+        "bytes": 5758,
+        "sha256": "ed705060a498944f220efb23ed59e2be23819b9738a48e3b02f25f46e80fab88"
+      },
+      "candidate": {
+        "git_blob": "ffab2af9d398286f2c5abd59206a44890a25abeb",
+        "bytes": 5758,
+        "sha256": "ed705060a498944f220efb23ed59e2be23819b9738a48e3b02f25f46e80fab88"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeWorkspaceSelectionAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/NativeWorkspaceSelectionAcceptanceTests.swift",
+        "git_blob": "9973ea6bbb17140648d759d28034eb2bf4c1fa0f",
+        "bytes": 2407,
+        "sha256": "e9e8b88188399e30c05471444cd75a59ca3ea4b84fa5acc37addffc2044ebc48"
+      },
+      "candidate": {
+        "git_blob": "9973ea6bbb17140648d759d28034eb2bf4c1fa0f",
+        "bytes": 2407,
+        "sha256": "e9e8b88188399e30c05471444cd75a59ca3ea4b84fa5acc37addffc2044ebc48"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/OriginalEditorAnnotationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/OriginalEditorAnnotationAcceptanceTests.swift",
+        "git_blob": "6e1b283057de617c7e5dc8057ba8c312737bd31f",
+        "bytes": 22385,
+        "sha256": "d02dec78c501096c82d4cf07b57c94e1844db612abb86d127ff86d3cc41e0994"
+      },
+      "candidate": {
+        "git_blob": "6e1b283057de617c7e5dc8057ba8c312737bd31f",
+        "bytes": 22385,
+        "sha256": "d02dec78c501096c82d4cf07b57c94e1844db612abb86d127ff86d3cc41e0994"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
+        "git_blob": "d468e40ca180746d446932f35ee208e2b5f0f89a",
+        "bytes": 118047,
+        "sha256": "0a7cd74eb830cd94296e0fac7584edb0d19560b0fd31bcba35d7d5b46298d9b1"
+      },
+      "candidate": {
+        "git_blob": "d468e40ca180746d446932f35ee208e2b5f0f89a",
+        "bytes": 118047,
+        "sha256": "0a7cd74eb830cd94296e0fac7584edb0d19560b0fd31bcba35d7d5b46298d9b1"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/ProductionOtzariaAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/ProductionOtzariaAcceptanceTests.swift",
+        "git_blob": "9dbddede6f7291b1de4eb3d53378dfef6b84770b",
+        "bytes": 72871,
+        "sha256": "03f61db1bd4720f3e68fffbdec523b3b8d5a0493f5636ae144fad6626d97c377"
+      },
+      "candidate": {
+        "git_blob": "9dbddede6f7291b1de4eb3d53378dfef6b84770b",
+        "bytes": 72871,
+        "sha256": "03f61db1bd4720f3e68fffbdec523b3b8d5a0493f5636ae144fad6626d97c377"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/PullNavigationAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/PullNavigationAcceptanceTests.swift",
+        "git_blob": "c3ef8fc552967872a3313cff28a35d35be2a95a1",
+        "bytes": 4954,
+        "sha256": "0bd7a4b833ef9d8036b077238d179053df6e6b0f1596382b7e59c2f55ceb41b5"
+      },
+      "candidate": {
+        "git_blob": "c3ef8fc552967872a3313cff28a35d35be2a95a1",
+        "bytes": 4954,
+        "sha256": "0bd7a4b833ef9d8036b077238d179053df6e6b0f1596382b7e59c2f55ceb41b5"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift",
+        "git_blob": "306e99976d989f655e4ccfcf8a71cf246cdb1d56",
+        "bytes": 36297,
+        "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+      },
+      "candidate": {
+        "git_blob": "306e99976d989f655e4ccfcf8a71cf246cdb1d56",
+        "bytes": 36297,
+        "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift",
+        "git_blob": "9038e4cf736a0c483cd6935bad0ea7d07a670bb7",
+        "bytes": 32332,
+        "sha256": "65145c30861efa74994edd9539c93d748d8b67dd4a77beb8332a4295960acba3"
+      },
+      "candidate": {
+        "git_blob": "9038e4cf736a0c483cd6935bad0ea7d07a670bb7",
+        "bytes": 32332,
+        "sha256": "65145c30861efa74994edd9539c93d748d8b67dd4a77beb8332a4295960acba3"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift",
+        "git_blob": "65befdcc2d7884edb0976fac0005c03676c4e2ac",
+        "bytes": 19775,
+        "sha256": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8"
+      },
+      "candidate": {
+        "git_blob": "65befdcc2d7884edb0976fac0005c03676c4e2ac",
+        "bytes": 19775,
+        "sha256": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+        "git_blob": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+        "bytes": 137427,
+        "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+      },
+      "candidate": {
+        "git_blob": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+        "bytes": 137427,
+        "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+      },
+      "rootIntegrationIdentical": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift",
+      "origin": "unchanged-original",
+      "baseline": {
+        "path": "Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift",
+        "git_blob": "ca89665c931b54f89bc7b1f290001fa4d55cb071",
+        "bytes": 3665,
+        "sha256": "1e3b18971be087a618d282d486c1a8826035a6f94a34fd247af0114538f6309f"
+      },
+      "candidate": {
+        "git_blob": "ca89665c931b54f89bc7b1f290001fa4d55cb071",
+        "bytes": 3665,
+        "sha256": "1e3b18971be087a618d282d486c1a8826035a6f94a34fd247af0114538f6309f"
+      },
+      "rootIntegrationIdentical": true
+    }
+  ],
+  "logBytes": 2550339,
+  "logSHA256": "cd0f279b7211d9ccbf9e376a5d0e13fc6711dc132a4ddeeef57e8b6881282dd9",
+  "errorCount": 0,
+  "warningCount": 1599,
+  "realAppleFrameworks": true,
+  "substituteHostOrAPIStubs": false,
+  "fullAppCompiled": false,
+  "nativeTestsExecuted": 0,
+  "simulatorStarted": false,
+  "releaseAdmissionGranted": false
+}

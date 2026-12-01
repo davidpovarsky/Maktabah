@@ -1,0 +1,43 @@
+{
+  "source_commit": "47d60843957ebdecd5cb35838cd210dbf323d988",
+  "worker_commit": "31b158fa6f87c76a15f6c007d0c9bb0c5b115036",
+  "commands_sha256": "e90738ee137407b7ea1ba1fb2e1255cf633cf2808b789b111de49e3f8a37d74f",
+  "baseline_manifest_sha256": "c42a1629da9c32df025e9ae18ea2cc778aaa45aa422d4ae5375ae92214a2e984",
+  "files": [
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 48076,
+      "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390",
+      "baseline_sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+      "changed": true
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "baseline_sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "changed": false
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "baseline_sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "changed": false
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "baseline_sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "changed": false
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "baseline_sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "changed": false
+    }
+  ]
+}

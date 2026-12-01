@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "BLOCKED_QUOTA_403_NO_EXTERNAL_RETRY",
+  "files": [
+    {
+      "path": "PACKAGE-RESULT.json",
+      "bytes": 707,
+      "sha256": "e00e51cf2e71169fed4014a3dc74be35d63a8317240c3fdeaf765efd0551b5d8"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 34449,
+      "sha256": "e0cf373cbe9c5d9e1242b175fcce0ab4d13e7da36ec518ad7892ced7edad8c94"
+    },
+    {
+      "path": "SCOPE-CORRECTION.json",
+      "bytes": 359,
+      "sha256": "c17b0e235f7bd16605907240a87276a78600c67a035e9b2fbf8cfa25de6fe704"
+    },
+    {
+      "path": "PREPARATION-ATTEMPT1.json",
+      "bytes": 377,
+      "sha256": "1ff91a8dece6d7ccbfec8f547cf33a4126c7ac96f46c3e5a1ec513a3f0d4caf6"
+    },
+    {
+      "path": "archive-run/put-RESULT.json",
+      "bytes": 2603,
+      "sha256": "f823cc83447fde81161fd62164d27592ea2a3d65e867fe3bc9157741cd1abe63"
+    },
+    {
+      "path": "archive-run/put.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "archive-run/put.stderr",
+      "bytes": 2184,
+      "sha256": "6bfcb7ddb1132592312223d55a6f78e2532bb2ce321c090403cf25655dbfa794"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "RESULT.json",
+      "bytes": 32050,
+      "sha256": "9dc5e7d310d8d416b8bdd3390dbcfb5e2fd8451a63da4ec08e702ab16df49685"
+    },
+    {
+      "path": "SOURCE-MAP.json",
+      "bytes": 26039,
+      "sha256": "386cb5f4c1ebac581ad7009e9fcccffc70a23254b01dbff6b98f1f46527b5d62"
+    },
+    {
+      "path": "COMMAND.json",
+      "bytes": 6701,
+      "sha256": "23cd013d4dc6556b9c114eaf9f1b0bbce71cf9740ca667cce3f0bce18470e48e"
+    },
+    {
+      "path": "READY.json",
+      "bytes": 437,
+      "sha256": "46e911dabbfb41356f65733e935dae6ca42fce389dc61ef017a45698e0ffcd53"
+    },
+    {
+      "path": "ROOT-PREFLIGHT.json",
+      "bytes": 4481,
+      "sha256": "d74da748b6adc1c8ae71aac810d36da56246e0b34d24f992547f29294c3d806f"
+    },
+    {
+      "path": "ROOT-COMMAND-COMPARISON.json",
+      "bytes": 14643,
+      "sha256": "92ec376fd9f5f2a14cd30d096142b3b2c621a33f6a555801df9eec51f59310a6"
+    },
+    {
+      "path": "ROOT-RUNNING.json",
+      "bytes": 339,
+      "sha256": "76e2b0dc87d0373a88d2f70db6ef4cd825af8504fbb3d83a80c534fa04ae84ff"
+    },
+    {
+      "path": "ROOT-EXECUTION.json",
+      "bytes": 240,
+      "sha256": "bffa802b756e40fb2655db06c418c4db8021eabfde8e4cb966950cbc244a9de4"
+    },
+    {
+      "path": "root-runner.stdout",
+      "bytes": 272,
+      "sha256": "12c2ddaeb0ec341d7bf127cb1291ce73ec1b3ae5cfe2d498dfd0f6490f50d45a"
+    },
+    {
+      "path": "root-runner.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "typecheck.log",
+      "bytes": 2550339,
+      "sha256": "cd0f279b7211d9ccbf9e376a5d0e13fc6711dc132a4ddeeef57e8b6881282dd9"
+    },
+    {
+      "path": "ROOT-DIAGNOSTIC-COUNTS.json",
+      "bytes": 312,
+      "sha256": "8d8e1198051d367d8913f67baf84765cc676caacda987d5f09cc610b84e4cb94"
+    }
+  ]
+}

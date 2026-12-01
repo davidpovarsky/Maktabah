@@ -1,0 +1,518 @@
+{
+  "binary": {
+    "bytes": 476584,
+    "sha256": "68160abc1fcd1cdcc75e9176b94126d6a92fdda5020d0731338966df95addc63"
+  },
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-I",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/sqlite-module",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/module-cache",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/inputs/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 5.689091318999999,
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "darwin_crossprocess_locking_executed": false,
+  "effective_uid": 1000,
+  "executions": [
+    {
+      "cases": [
+        {
+          "case": "database-metadata-obstruction.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "database-metadata-obstruction.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "database-metadata-obstruction.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "database-metadata-obstruction",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/database-metadata-obstruction"
+      ],
+      "exit": 0,
+      "scenario": "database-metadata-obstruction",
+      "seconds": 0.16535989800468087,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/database-metadata-obstruction",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "database-metadata-obstruction",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case": "zayit-metadata-obstruction.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "zayit-metadata-obstruction.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "zayit-metadata-obstruction.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "zayit-metadata-obstruction",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/zayit-metadata-obstruction"
+      ],
+      "exit": 0,
+      "scenario": "zayit-metadata-obstruction",
+      "seconds": 0.11518528300803155,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/zayit-metadata-obstruction",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "zayit-metadata-obstruction",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case": "lexical-metadata-obstruction.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "lexical-metadata-obstruction.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "lexical-metadata-obstruction.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "lexical-metadata-obstruction",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/lexical-metadata-obstruction"
+      ],
+      "exit": 0,
+      "scenario": "lexical-metadata-obstruction",
+      "seconds": 0.1653419530048268,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/lexical-metadata-obstruction",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "lexical-metadata-obstruction",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case": "database-staged-loss.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "database-staged-loss.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "database-staged-loss.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "database-staged-loss",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/database-staged-loss"
+      ],
+      "exit": 0,
+      "scenario": "database-staged-loss",
+      "seconds": 0.11531505100720096,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/database-staged-loss",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "database-staged-loss",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case": "zayit-staged-loss.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "zayit-staged-loss.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "zayit-staged-loss.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "zayit-staged-loss",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/zayit-staged-loss"
+      ],
+      "exit": 0,
+      "scenario": "zayit-staged-loss",
+      "seconds": 0.06497305200900882,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/zayit-staged-loss",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "zayit-staged-loss",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case": "lexical-staged-loss.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "lexical-staged-loss.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "lexical-staged-loss.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "lexical-staged-loss",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/lexical-staged-loss"
+      ],
+      "exit": 0,
+      "scenario": "lexical-staged-loss",
+      "seconds": 0.1151263580104569,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/lexical-staged-loss",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "lexical-staged-loss",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case": "otzaria-staged-loss.real_filesystem_fault_proven",
+          "details": {
+            "fault_observed": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "otzaria-staged-loss.failure_preserves_previous_pair_and_sources",
+          "details": {
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "previous_metadata": true,
+            "previous_payload": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        },
+        {
+          "case": "otzaria-staged-loss.same_process_retry_recovers_pair_and_sources",
+          "details": {
+            "destination_valid": true,
+            "incoming_metadata": true,
+            "incoming_payload": true,
+            "legacy_metadata": true,
+            "legacy_payload": true,
+            "no_staging_or_rollback_leftovers": true,
+            "unrelated_state": true
+          },
+          "effective_uid": 1000,
+          "status": "PASS"
+        }
+      ],
+      "command": [
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/migration-publication-controls",
+        "otzaria-staged-loss",
+        "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/otzaria-staged-loss"
+      ],
+      "exit": 0,
+      "scenario": "otzaria-staged-loss",
+      "seconds": 0.06527751000248827,
+      "summaries": [
+        {
+          "darwin_crossprocess_locking_executed": false,
+          "failed": 0,
+          "fixtures_retained": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/otzaria-staged-loss",
+          "index_engine_acceptance": false,
+          "passed": 3,
+          "process_crash_executed": false,
+          "scenario": "otzaria-staged-loss",
+          "scope": "whole-original-storage-real-filesystem-exception-and-retry",
+          "skipped": 0,
+          "sqlite_version": "3.45.1",
+          "ui_acceptance": false
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-01T20:50:50.381701+00:00",
+  "host": "development-server",
+  "index_engine_acceptance": false,
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 48076,
+      "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "lock_implementation_changed": false,
+  "native_ui": false,
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "process_crash_executed": false,
+  "production_corpus": false,
+  "runner": {
+    "bytes": 6531,
+    "sha256": "9622cf81d8c7a5a68a556b1247e689742b42b3401b995f35b1f4fa06e2490b49"
+  },
+  "schema": "otz-pro02.library-migration-publication/1",
+  "scope": "Whole production storage file; seven real filesystem exception/retry scenarios",
+  "sqlite_header": {
+    "bytes": 641556,
+    "sha256": "e4c7cbe26831b3d5f5d175a31efe50a919c2f38ce87ec85094d2ff1e729c29c8"
+  },
+  "sqlite_library": {
+    "bytes": 1468440,
+    "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+    "sha256": "cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
+  },
+  "started_at": "2026-12-01T20:50:43.753626+00:00",
+  "status": "PASS_FOCUSED_EXCEPTION_RETRY_CONTROLS",
+  "summary": {
+    "failed": 0,
+    "passed": 21,
+    "scenarios": 7,
+    "skipped": 0
+  },
+  "user": "ubuntu"
+}

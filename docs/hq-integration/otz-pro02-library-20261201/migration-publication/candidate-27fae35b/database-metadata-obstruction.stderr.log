@@ -1,0 +1,2 @@
+2026-12-01 20:50:49.698 migration-publication-controls[1302280:7a242800] ITorahSharedContainer: Migration error for database: Dataset validation failed: Migration metadata path is a directory: /mnt/development/projects/otz-pro02-20261201/library/build/migration-publication/candidate-27fae35b/fixtures/database-metadata-obstruction/shared/Otzaria/seforim-installation.json
+2026-12-01 20:50:49.708 migration-publication-controls[1302280:7a242800] ITorahSharedContainer: Successfully migrated validated database (production) to shared container
