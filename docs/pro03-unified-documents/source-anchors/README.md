@@ -1,0 +1,66 @@
+# PRO-03: original Otzaria source-anchor bridge
+
+## Ownership and baseline
+
+This additive work belongs to `PRO-03-source-anchors`, under parent conversation `conv-7ba26ad237ae4ea2a3d404a853f073cb`.
+
+- Base: `cfda7f576b19c4507597c1bd48f36747b3627e81`.
+- Branch: `otzaria/pro03-source-anchors-20261201`.
+- Owned worktree: `/mnt/development/projects/worktrees/Maktabah-pro03-source-anchors-20261201`.
+- Original upstream HEAD observed on 2026-12-01: `4203de5fd77beb119e5826e039be1a61325f7be0`.
+- Merge base with the accepted downstream base: `a0ed0df908a6cb38bc459d4baaeb400f447b2fc4`.
+- No upstream file, app database, CloudKit field, ledger, package manifest, project membership or existing route schema is changed here.
+
+## Implemented boundary
+
+`OtzariaSourceAnchorBridge` projects the **existing** `TorahAnnotationEnvelope.source` and original `AnnotationExchangeSourceWitness.metadata`. It does not introduce a shared document engine or another wire schema.
+
+Local export accepts a witness captured by the original ledger and returns its metadata unchanged. It checks the metadata's state and snapshot digest against that witness. The full canonical snapshot, including its private note data, stays with the original ledger. The source metadata already omits the `note` column in `captureSourceLocked`; the new code does not reconstruct or alter it.
+
+Import delegates to `TorahAnnotationEnvelopeCodec`. The result retains the exact original envelope bytes, including unknown keys and unsupported envelope versions. A failed locator projection keeps the entire source object. Imported data never becomes an `AnnotationExchangeSourceWitness`, CAS authorization, live navigation grant or source-existence claim.
+
+| Original data | Preserved and interpreted here |
+| --- | --- |
+| Annotation UUID | Preserved separately from the document/storage mapping; never regenerated |
+| `backendLocator` SQLite TEXT bytes | Retained unchanged; strict JSON validation precedes original `TextLocator` decoding |
+| Backend, `workKey`, semantic `TextPosition` | Original types and `ActionAppIdentityBridge` perform the projection |
+| `startIndex` / `length` | Original UTF-16 `NSRange`, with overflow validation |
+| `startIndexDiac` / `lengthDiac` | Independent original UTF-16 range for diacritized text |
+| `context` | Exact raw UTF-8 quotation, with no normalization or search-based relocation |
+| `bkId`, `contentId`, page, part | Original integer provenance, without using legacy row IDs as cross-app authority |
+| Tags and unknown columns/extensions | Full original `ActionObject`, including storage-class bytes, chapter/paragraph/semantic extensions if present |
+| `snapshotSHA256` | Original annotation-row snapshot token; never substituted for a provider's text revision |
+
+The old annotation schema does not persist a separate authoritative chapter/paragraph identity in every row. A canonical reference can already carry it; otherwise the existing live TOC/resolver must supply it. This adapter does not guess one from a display title or page number. Legacy annotations with no `backendLocator` remain intact and explicitly unresolved.
+
+`match` compares a stored candidate with an `ActionSourceTextSegment` obtained through the original admitted source provider. It checks backend/work/position, the selected text variant, UTF-16 bounds and surrogate boundaries, then compares quotation bytes. Repeated or shifted text is not silently rebound to another occurrence. The returned reference keeps the provider's actual catalog and data revisions. The comparison is not a durable lease; host generation, rights and source checks still apply at execution.
+
+`OtzariaSourceAnchorNavigation` composes the matched reference with an original `ActionReaderDestination` and uses `NativePublicNavigationURLV2`. It preserves independently supplied section and segment revisions. The public V2 URL reaches the section/segment; **it does not serialize the selected word range**. The native match retains that range separately. An app-level follow-up must bind it to the original reader's local selection path after fresh source validation, without exporting private `RouteSpec` state.
+
+## Focused verification
+
+The only test owner for these new cases is `PRO-03-source-anchors`. The runner builds the existing Actions, UIRouting and ChavrusaUIRoutingHost packages and compiles the full original model, envelope and app identity bridge files together with the two new files. No model stubs or copies are used, and no old test suites run.
+
+The 16 focused cases cover unchanged metadata and unknown fields, exact envelope bytes, unsupported versions, missing/future locators, invalid UTF-8, duplicate/fractional locator JSON, range overflow, Hebrew/emoji UTF-16 selection, distinct diacritic ranges, stale or cross-source text, surrogate splits, byte-exact quotation, semantic references, tombstones, and original V2 route composition/revision retention.
+
+The release coordinator must reserve an isolated Apple runner before invoking:
+
+```sh
+python3 Tests/HQ/unified-documents-source/run_checks.py \
+  --source-root /absolute/verified/source \
+  --source-sha EXACT_FROZEN_SHA \
+  --evidence-directory /absolute/owned/new/source-anchor-checks
+```
+
+The runner records the exact compiled input hashes, original package source/resource hashes, compiler/SDK, a combined fingerprint, build log and receipt. Supply `--reuse-receipt /absolute/accepted/receipt.json` for an already accepted identical fingerprint. Evidence/build directories are preserved for the existing Development Archive process.
+
+At initial handoff, native compilation is pending: Google has no Swift executable. A passing focused receipt does not establish app target membership, SDK wiring, cross-app acceptance, live UI behavior, device testing, data migration safety or release acceptance.
+
+## Integration still owned by the parent operation
+
+1. PRO-02 freezes the shared provenance attachment contract and its byte-preserving storage behavior.
+2. PRO-03 adds explicit app target membership and calls the adapter from admitted original annotation/editor paths.
+3. PRO-03 wires native live source resolution and local word-selection restoration; public V2 stays within its current contract unless its owner approves a versioned extension.
+4. PRO-03 verifies live creation/open/reverse-link flows across the three original editors and access scopes.
+
+The scoped adapter does not write a database, migrate a legacy annotation, make a network request, open a URL, assign a shared document ID or bypass the original source witness/CAS/outbox checks.
