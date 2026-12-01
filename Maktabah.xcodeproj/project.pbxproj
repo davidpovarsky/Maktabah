@@ -7,6 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1E9E0E6D8D64CC9A6155F460 /* Annotation+LibraryResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19485582C73F03AF8C387E2E /* Annotation+LibraryResolution.swift */; };
+		BC322F7DA1B3E9F6C16C113C /* Annotation+LibraryResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19485582C73F03AF8C387E2E /* Annotation+LibraryResolution.swift */; };
+		F5D247D4426E732569EB5C3C /* Annotation+LibraryResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19485582C73F03AF8C387E2E /* Annotation+LibraryResolution.swift */; };
+		B1A1A3BC5AF347F8CAFB7887 /* ReusableFunc+Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */; };
+		C7D8741EF3E0E4664698EB25 /* ReusableFunc+Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */; };
+		FFA0264F6B48F9DD604BA00A /* ReusableFunc+Alerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */; };
+		0223858C5F3C8656C319B188 /* Array+Chunked.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31018CA6A0903FCB5766D09C /* Array+Chunked.swift */; };
+		53802E91B1ADEDCBA488AB3F /* Array+Chunked.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31018CA6A0903FCB5766D09C /* Array+Chunked.swift */; };
+		55989F1D56E72057B2D62794 /* Array+Chunked.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31018CA6A0903FCB5766D09C /* Array+Chunked.swift */; };
+		831889B0DDB3A5AFECE67960 /* String+ArabicDigits.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */; };
+		5E7E197FF5B7440B7774D2D2 /* String+ArabicDigits.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */; };
+		EC4863FD23393584A8049EB8 /* String+ArabicDigits.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */; };
 		14296584B93E52C049E96B04 /* AnnotationOriginalEditorReplayInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */; };
 		3CC3A520BC834AA68386E892 /* AnnotationOriginalEditorReplayInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */; };
 		5432EDF2C9CADB6E8E491F73 /* AnnotationOriginalEditorReplayInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10444D99D5B74A4DDFEC0ECC /* AnnotationOriginalEditorReplayInventory.swift */; };
@@ -1663,6 +1675,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		19485582C73F03AF8C387E2E /* Annotation+LibraryResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Annotation+LibraryResolution.swift"; path = "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift"; sourceTree = SOURCE_ROOT; };
+		ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReusableFunc+Alerts.swift"; path = "Source/Core/Configuration/ReusableFunc+Alerts.swift"; sourceTree = SOURCE_ROOT; };
+		31018CA6A0903FCB5766D09C /* Array+Chunked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Array+Chunked.swift"; path = "Source/Core/Collections/Array+Chunked.swift"; sourceTree = SOURCE_ROOT; };
+		DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "String+ArabicDigits.swift"; path = "Source/Core/TextProcessing/String+ArabicDigits.swift"; sourceTree = SOURCE_ROOT; };
 		E7117E78E62BEB44CF259B84 /* AnnotationOriginalEditorReceive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift"; sourceTree = "<group>"; };
 		0275BE1B7E407A2BF86459A8 /* AnnotationOriginalEditorRevision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift"; sourceTree = "<group>"; };
 		45EE1A20CB21DCE3C8E3DDCB /* AnnotationOriginalEditorLifecycleUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorLifecycleUI.swift"; sourceTree = "<group>"; };
@@ -2766,6 +2782,7 @@
 				4BCDDEB378A7D67D9E8F0AD3 /* LibraryStudyColumns.swift */,
 				AD32837C33440C4D99CAE2F6 /* LibraryStudyColumnPlan.swift */,
 				CE0000000000000000000001 /* LibraryBackendModels.swift */,
+				19485582C73F03AF8C387E2E /* Annotation+LibraryResolution.swift */,
 				CE0000000000000000000002 /* LibraryBackendProtocols.swift */,
 				CE0000000000000000000003 /* BackendCoordinator.swift */,
 				CE0000000000000000000004 /* QualifiedLocatorStore.swift */,
@@ -2942,6 +2959,8 @@
 				F3A000012FBB000100000001 /* FileManager+Size.swift */,
 				44342A3B384B7605A1AF676A /* NetworkMonitor.swift */,
 				4B20DB782EE7D1BB00B97126 /* ReusableFunc.swift */,
+				ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */,
+				31018CA6A0903FCB5766D09C /* Array+Chunked.swift */,
 				4BDAB98D2F69E957007D0945 /* SettingsActions.swift */,
 				F300A2EB2F2DCE860095015E /* StorageError.swift */,
 				4B5DF93A2EDC43FB0082DE7F /* UserDefaults.swift */,
@@ -3160,6 +3179,7 @@
 				4BAB8A482F28682200732FC9 /* ArabicTextRenderer.swift */,
 				4B03D9D62F42DD6D004E0FDB /* ReaderStateManager.swift */,
 				5EBCA0D58CF45F7A9AB19D4B /* String+Arabic.swift */,
+				DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */,
 				71100FB42F3F579689D3A60F /* String+Search.swift */,
 				4CF4EAB1DD225A56B028D45C /* String+TextCleaning.swift */,
 				4BD728242EE4544C00ACEB7C /* StringExt.swift */,
@@ -4831,6 +4851,10 @@
 		4B3202242EDAFE85003B95D1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				1E9E0E6D8D64CC9A6155F460 /* Annotation+LibraryResolution.swift in Sources */,
+				B1A1A3BC5AF347F8CAFB7887 /* ReusableFunc+Alerts.swift in Sources */,
+				0223858C5F3C8656C319B188 /* Array+Chunked.swift in Sources */,
+				831889B0DDB3A5AFECE67960 /* String+ArabicDigits.swift in Sources */,
 				3393C7A6B8555AC6164EAD25 /* AnnotationEditorPreferences.swift in Sources */,
 				0302454C163C7CE750D2378A /* AnnotationEditorAvailability.swift in Sources */,
 				51610611C206A5AD8C37B231 /* AnnotationEditorDraftSwitch.swift in Sources */,
@@ -5212,6 +5236,10 @@
 		4B7C90A52F83494200454BE1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				BC322F7DA1B3E9F6C16C113C /* Annotation+LibraryResolution.swift in Sources */,
+				C7D8741EF3E0E4664698EB25 /* ReusableFunc+Alerts.swift in Sources */,
+				53802E91B1ADEDCBA488AB3F /* Array+Chunked.swift in Sources */,
+				5E7E197FF5B7440B7774D2D2 /* String+ArabicDigits.swift in Sources */,
 				94680AB4E774029DA22D6545 /* AnnotationEditorPreferences.swift in Sources */,
 				599EC90CACDAC939662B6FA4 /* AnnotationEditorAvailability.swift in Sources */,
 				0FF7AA345278FCC2BB421DD1 /* AnnotationEditorDraftSwitch.swift in Sources */,
@@ -5598,6 +5626,10 @@
 		F30576E22FA46222005732C6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				F5D247D4426E732569EB5C3C /* Annotation+LibraryResolution.swift in Sources */,
+				FFA0264F6B48F9DD604BA00A /* ReusableFunc+Alerts.swift in Sources */,
+				55989F1D56E72057B2D62794 /* Array+Chunked.swift in Sources */,
+				EC4863FD23393584A8049EB8 /* String+ArabicDigits.swift in Sources */,
 				D959EA194452F1C455CCB6C8 /* NotebookAnnotationProjection.swift in Sources */,
 				1886853F49FA80A53F35820A /* NotebookAnnotationStorage.swift in Sources */,
 				F34FB3AE5C3DBFBA5A87BD71 /* NotebookAnnotationEditorUI.swift in Sources */,
