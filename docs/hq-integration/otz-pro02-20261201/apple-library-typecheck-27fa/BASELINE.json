@@ -1,0 +1,110 @@
+{
+  "result": {
+    "scope": "Apple typecheck only; five unchanged original production/support files from the closed component packet; no ManifestControls and no84-case execution. AppConfigShim is an explicit existing app-configuration boundary.",
+    "started_at": "2026-12-01T19:43:25.559368+00:00",
+    "manifest_sha256": "c42a1629da9c32df025e9ae18ea2cc778aaa45aa422d4ae5375ae92214a2e984",
+    "product_sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+    "admission": {
+      "own_process_count": 2168,
+      "soft_process_limit": 2666,
+      "free_bytes": 134392868864,
+      "df": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 300328740 131243036    70% 3626031 1312430360    0%   /System/Volumes/Data\n"
+    },
+    "runs": {
+      "ios": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-typecheck",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+          "-target",
+          "arm64-apple-ios27.0-simulator",
+          "-module-cache-path",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/ios/ModuleCache",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift"
+        ],
+        "exit": 0,
+        "status": "completed",
+        "duration_s": 3.065625125,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "macos": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-typecheck",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+          "-target",
+          "arm64-apple-macos26.0",
+          "-module-cache-path",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/macos/ModuleCache",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+          "/Users/m1/builds/Maktabah-otz-pro02-20261201/library-apple-typecheck-attempt1/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift"
+        ],
+        "exit": 0,
+        "status": "completed",
+        "duration_s": 4.875250625,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "finished_at": "2026-12-01T19:43:33.962260+00:00"
+  },
+  "inputs": {
+    "scope": "Apple typecheck only; five unchanged original production/support files from the closed component packet; no ManifestControls and no84-case execution. AppConfigShim is an explicit existing app-configuration boundary.",
+    "product_commit": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "source_archive_sha256": "a04373677d41cd92c502f9ed805d3bd8b3cfc3f364a20184da7376c390854633",
+    "files": [
+      {
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "archive_member": "linux-candidate/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+        "bytes": 43364
+      },
+      {
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "archive_member": "linux-candidate/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+        "bytes": 3950
+      },
+      {
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "archive_member": "linux-candidate/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+        "bytes": 2720
+      },
+      {
+        "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "archive_member": "linux-candidate/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+        "bytes": 1897
+      },
+      {
+        "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "archive_member": "linux-candidate/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+        "bytes": 265
+      }
+    ]
+  }
+}

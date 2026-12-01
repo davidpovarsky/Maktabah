@@ -15,3 +15,7 @@ A thrown publication failure is now rolled back and retryable. A killed process 
 No power-loss/fsync durability, interprocess installer exclusion, rollback-failure recovery, Darwin runtime or installed-library UI guarantee follows from the seven executed scenarios. The inherited lock behavior is being reviewed separately; no unreviewed lock change is included.
 
 Original same-source source79, planner1447, preferences29, full-v40 receipt and prior SDK receipts keep their exact historical boundaries. The next Apple whole-file typecheck must use 27fa rather than relabeling the existing c3d receipt.
+
+## Subsequent current-source SDK result
+
+The exact whole27fa file subsequently passed the original iOS and macOS SDK typechecks with empty diagnostics, job443793ec5f7a at21:42:26Z. See apple-library-typecheck-27fa/README.md and exact RESULT1556d26a. This is SDK typing, not Darwin filesystem or native app execution.

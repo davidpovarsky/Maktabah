@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "path": "RESULT.json",
+      "bytes": 4251,
+      "sha256": "1556d26a5a47903849e9450edf923bf9a901d9b0066f2e517941628577048b17"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 1860,
+      "sha256": "83fe82385e2e91d35ec94976c2aeb23793700cbfd40e84a97452ffb1dc33cd08"
+    },
+    {
+      "path": "COMMANDS.json",
+      "bytes": 2681,
+      "sha256": "e90738ee137407b7ea1ba1fb2e1255cf633cf2808b789b111de49e3f8a37d74f"
+    },
+    {
+      "path": "BASELINE.json",
+      "bytes": 6143,
+      "sha256": "66f6ce55e1cb6f9d155c45d410f538089d3c4426a6f2bfcec8c3e87e03a003a7"
+    },
+    {
+      "path": "ROOT-PREFLIGHT.json",
+      "bytes": 681,
+      "sha256": "3d0b443a0205b3b6353766a5f347ad710373cc50b4d7f4c2a6206f6d2efc2c30"
+    },
+    {
+      "path": "ROOT-EXECUTION.json",
+      "bytes": 188,
+      "sha256": "934cdd10d8ae114c0c1db31a51f5aae49417ad4a3f49fdfdf098aee9f4fd348d"
+    },
+    {
+      "path": "run-typechecks.py",
+      "bytes": 2385,
+      "sha256": "7edfadf4b9d07bb3a213ff753edbfef78a8b4f8ce1c41db31f2d525df8e7bc3a"
+    },
+    {
+      "path": "root-runner.stdout",
+      "bytes": 405,
+      "sha256": "85ef3a09601c07ec5099ede9b7239b3d5373b96fdbff2fb7be305b4ee56ca7b0"
+    },
+    {
+      "path": "root-runner.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "ios/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ios/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "library-sdk-27fa-20261201.tar.gz",
+      "bytes": 14009,
+      "sha256": "57eb5b28252d071a4b226e8205cb348ade2d862143b9e352b9baab00d55119b8"
+    }
+  ],
+  "source_files_verified_after_execution": 5
+}
