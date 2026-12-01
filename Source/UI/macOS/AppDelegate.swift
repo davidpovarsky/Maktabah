@@ -30,6 +30,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     fileprivate var windowControllers = Set<WindowController>()
     private var isTerminating = false
     private var pendingDeepLink: WidgetDeepLink?
+    private let studyURLReceiver = MaktabahStudyURLReceiver()
     var isFinishedLaunching = false
     private var activeDeepLinkTask: Task<Void, Never>?
 
@@ -99,6 +100,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         isFinishedLaunching = true
+        studyURLReceiver.finishLaunching()
         buildViewMenu()
 
         BookConnection.tocTreeCache.countLimit = 20
@@ -802,15 +804,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard let url = urls.first, let deepLink = WidgetDeepLink.parse(from: url) else { return }
+        guard let url = urls.first else { return }
+        if studyURLReceiver.handle(url, ready: isFinishedLaunching) { return }
+        guard let deepLink = WidgetDeepLink.parse(from: url) else { return }
         processDeepLink(deepLink)
     }
 
     @objc func handleGetURLEvent(_ event: NSAppleEventDescriptor, withReplyEvent replyEvent: NSAppleEventDescriptor) {
         guard let urlString = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue,
-              let url = URL(string: urlString),
-              let deepLink = WidgetDeepLink.parse(from: url)
+              let url = URL(string: urlString)
         else { return }
+        if studyURLReceiver.handle(url, ready: isFinishedLaunching) { return }
+        guard let deepLink = WidgetDeepLink.parse(from: url) else { return }
 
         processDeepLink(deepLink)
     }

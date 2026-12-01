@@ -1898,6 +1898,49 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         return result
     }
 
+    /// An external study link is untrusted source input. Resolve it through the
+    /// same live provider, retain the actual window/source across that await,
+    /// and let the existing public-v2/Core path authorize the only UI mutation.
+    func open(study request: MaktabahStudyLinkRequest, manager: iOSNavigationManager)
+        async throws -> UISceneAcknowledgement {
+        let source = try MaktabahStudyLinkResolution(request: request)
+        let end = deadline(), managerID = ObjectIdentifier(manager)
+        let snapshot = try backend.currentBackendSnapshot()
+        guard snapshot.backend == source.query.backend else { return .requiresBackendSwitch(source.query.backend) }
+        let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await waitForMount(managerID: managerID)
+        }
+        guard let entry = scenes[sceneID], entry.managerID == managerID, entry.manager === manager,
+              entry.session.mounted, entry.session.foreground, let binding = entry.publicBinding,
+              try backend.currentBackendSnapshot() == snapshot else {
+            throw MaktabahStudyLinkFailure.sourceChanged
+        }
+        // The sender's req_id is metadata only. Correlation and source/window
+        // ownership always come from this receiving app's original lifetime.
+        let requestID = UUID()
+        let invocation = ActionPortInvocation(requestId: requestID, snapshot: snapshot,
+                                             deadlineUptimeNanoseconds: end)
+        let reference = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await source.resolve(using: backend, invocation: invocation)
+        }
+        try Task.checkCancellation()
+        guard let current = scenes[sceneID], current.manager === manager, current.managerID == managerID,
+              current.session === entry.session, current.lease == entry.lease,
+              current.publicBinding === binding, current.session.mounted, current.session.foreground,
+              try backend.currentBackendSnapshot() == snapshot else {
+            throw MaktabahStudyLinkFailure.sourceChanged
+        }
+        let destination = ReaderDestinationResolver.resolve(locator: try ActionAppIdentityBridge.appLocator(reference))
+        let content = ActionReaderDestination(
+            sectionLocator: try ActionAppIdentityBridge.actionRef(destination.sectionLocator),
+            focusLocator: try destination.focusLocator.map(ActionAppIdentityBridge.actionRef),
+            presentationMode: .newTab)
+        return try await open(public: .init(destination: UIDestinationID(rawValue: "native.reader")!,
+            backend: snapshot.backend, content: content, presentation: .newTab),
+            sceneID: sceneID, managerID: managerID, expectedSnapshot: snapshot,
+            origin: .deepLink, until: end, requestID: requestID)
+    }
+
     /// Public content uses the original current Reader or R's exact new-tab
     /// reservation. Core still authorizes the one native mutation.
     func open(public intent: PublicNavigationSpecV2, manager: iOSNavigationManager,

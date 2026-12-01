@@ -9,6 +9,7 @@ import ChavrusaUIRoutingHost
 @MainActor
 enum MaktabahNativeURLHandler {
     static func handle(_ url: URL, manager: iOSNavigationManager) -> Bool {
+        if MaktabahStudyURLHandler.handle(url, manager: manager) { return true }
         #if DEBUG
         let scheme = "maktabah-debug"
         #else
