@@ -8,13 +8,17 @@
   "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
   "branch": "otz/pro03-integration-20261201",
   "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201",
-  "publication": false,
+  "publication": true,
   "shared_release": {
-    "proposed_maktabah_publisher": "OTZ-PRO-03",
-    "unified_documents_ack": "PENDING_EXPLICIT_ACK",
-    "no_shared_merge_archive_upload_started": true,
+    "final_three_app_publisher": "Unified Documents PRO-03",
+    "otz_intake_integrator": "OTZ-PRO-03",
+    "acknowledgements": [
+      "1221070039816305",
+      "1221070302784871"
+    ],
+    "no_shared_production_merge_archive_upload_started": true,
     "unified_documents_branch_owner": "Unified Documents PRO-03",
-    "shared_native_gate_owner": "coordinate one candidate with existing Unified Documents native worker; no competing app dispatch"
+    "shared_native_gate_owner": "One agreed candidate/lease with existing Unified Documents native worker"
   },
   "owners": [
     {
@@ -37,22 +41,22 @@
     {
       "owner": "OTZ-PRO-03-Hanlin",
       "branch": "otz/pro03-hanlin-20261201",
-      "scope": "HanlinHostAdapter current-work read consent; narrow issueHanlinHostSession hook only",
-      "state": "75/75 original Core/Dispatcher controls PASS; immutable handoff being finalized; native pending",
+      "scope": "HanlinHostAdapter/ChatSession/View/tests; narrow issueHanlinHostSession and hanlinSourceDestination hooks only",
+      "state": "Consent/catalog75/75 PASS at4fc, integratedd954; receipt-backed navigation tranche working; Apple/provider pending",
       "sdk_pin": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
     },
     {
       "owner": "OTZ-PRO-03-MiniApps",
       "branch": "otz/pro03-miniapps-20261201",
       "scope": "OtzariaMiniAppsCoordinator wrong-library callback recovery",
-      "state": "4becc614 source integrated as294e965112;10+3 controls retained without rerun; actual UI regression authored and syntax-parsed only",
+      "state": "Product4be integrated294; native testfdd integrated6be;10+3 controls PASS; currentnativeNOT_RUN",
       "native": "NOT_RUN"
     },
     {
       "owner": "OTZ-PRO-03-Release",
       "branch": "otz/pro03-release-20261201",
       "scope": "wait-for-testflight-build.py exact app/build/expiration/group validation",
-      "state": "27/27 verifier controls PASS and actual existing11201 exact group verified read-only; commit being finalized",
+      "state": "5cd committed and integrated1f7d95ee;27/27 response controls and actual existing11201 group GETPASS; signing identity verified",
       "native": "NOT_RUN"
     }
   ],
@@ -66,24 +70,33 @@
       "acceptance receipts"
     ],
     "preserve_original_engines": true,
-    "integrated_miniapps": "294e965112ba635a25986441569921e162b2f2c1"
+    "integrated_miniapps": "294e965112ba635a25986441569921e162b2f2c1",
+    "integrated_hanlin": "d9548057806cdaaaae7683a38b5791be54848f86",
+    "integrated_miniapps_native_test": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+    "integrated_ci_release_merge": "e4247e14cd1ae6b29de06215ffdf8f5d57b69e41",
+    "integrated_release_verifier": "1f7d95ee3137284dadfcae9976417673739445e9"
   },
   "census": {
     "project_tasks_cached": 121,
-    "total_cached": 171,
-    "unread_descendants": 17,
+    "total_cached": 196,
+    "unread_known_descendants": 0,
+    "unread_project_tasks": 0,
     "comment_limit_observed": 50,
-    "history_complete": false
+    "comment_capped_task_count": 7,
+    "history_complete": false,
+    "project_refresh": "2026-12-01T19:00Z; no new project tasks among modified-since-start results",
+    "previous_census_correction": "Earlier draft171/17 was not the final verified cache census; superseded by exact196/0 traversal."
   },
   "acceptance": {
-    "Native116": "historical82PASS34FAIL; current delta NOT_RUN",
-    "Release114Plus2": "NOT_RUN current candidate",
+    "Native116": "Original82PASS34FAIL;2 passed Hanlin cases affected; other80historicalPASS reuse requires final exact dependency equivalence; no current native PASS",
+    "Release114Plus2": "Historical subset; current integration preserves the expanded134+2, not a downgrade to114+2",
     "Study22": "NOT_RUN current app",
     "LibrarySearchProduction": "component evidence retained; app acceptance pending",
     "HanlinLive": "historical pass source-specific; current NOT_RUN",
     "MiniApps": "focused source correction tested; current native pending",
     "UnifiedEditors": "UD owner source/component work in progress; current app gate pending",
-    "physical": "availability unverified current; historical unavailable"
+    "physical": "availability unverified current; historical unavailable",
+    "Release134Plus2": "Exact cfda134 UI+2oracle manifest preserved byte-identically;25 changed route-retention controls PASS; currentnativeNOT_RUN"
   },
   "infrastructure": {
     "development": "Google Cloud",
@@ -91,7 +104,29 @@
     "mac_free_bytes_at_1810": 159074893824,
     "mac_default_keychain_identity_count_at_1810": 0,
     "signing_note": "2026-12-01 normal m1 original signing helpers: exactly one valid Apple Distribution identity for NA6HPWARQ2; existing credentials reused.",
-    "asc_last_known_build": "2026-12-01T18:25:33Z app6809559414 1.0.0(11201) VALID expired=false IN_BETA_TESTING; internal group04958ecd-edac-4820-b277-8cc626e1ff64 allBuilds"
+    "asc_last_known_build": "2026-12-01T18:25:33Z app6809559414 1.0.0(11201) VALID expired=false IN_BETA_TESTING; internal group04958ecd-edac-4820-b277-8cc626e1ff64 allBuilds",
+    "mac_observation": {
+      "at": "2026-12-01T19:01:07.980856Z",
+      "free_bytes": 143261110272,
+      "process_count": 2645,
+      "runnable": 66,
+      "apple_compiler_processes": 0,
+      "load": [
+        102.7065,
+        162.6338,
+        235.981
+      ],
+      "bounded_df_ps": "PASS"
+    },
+    "signing_identity": "Apple Distribution David Povarsky (NA6HPWARQ2),644940FCF25D1730DBD1BF7596AEBA7229E2B8FD; originalm1helpers unlocked,1valid identity"
   },
-  "updated_at": "2026-12-01T18:33:51.962139+00:00"
+  "published_head": "1f7d95ee3137284dadfcae9976417673739445e9",
+  "publication_observed_at": "2026-12-01T19:03:30.0832642Z",
+  "blockers": [
+    "OriginalSDK exact38d Debug-only source/packet admission requested; Release Simulator original continuation still missing",
+    "Current App build/native gates and HanlinLive pending coherent SDK/candidate/runner lease",
+    "Original public Hanlin A2UI facade requested; downstream will not duplicate internalproducer",
+    "Seven Asana histories exceed connector50comment response; full history not yet complete",
+    "Physical device availability/current gate unverified"
+  ]
 }
