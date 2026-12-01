@@ -1,0 +1,48 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "status": "FROZEN for successor review; editor save/delete preflight pending root cross-owner decision",
+  "files": [
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "sha256": "5e4a0aec1761fe1370ff2b13140e002709c9eed724cb8ad398400d6eebbe6e55",
+      "bytes": 22378
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "bytes": 11932
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "bytes": 19073
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "bytes": 30521
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "sha256": "1cf25ba8fee6065ce2e35ec513fa6d53eb68034c45a61e7f3dd8677765021e09",
+      "bytes": 2499
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7",
+      "bytes": 28083
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "sha256": "231e38bf327f8fd1ce8505b0d575c2402fd0aef6319e6c6f94363a90457ae1f8",
+      "bytes": 55426
+    }
+  ],
+  "patch_sha256": "353cc9cb27eab4ad1970155ffa7b0258c19ffd323fe024f80ad56d2cfdf1baeb",
+  "proofs": [
+    "candidate2 22/22 original invocation carrier",
+    "baseline3 5PASS10FAIL; candidate3 15/15 focused failures/popover with held native sink",
+    "candidate4 25/25 includes actual original layout-settle cancellation"
+  ],
+  "native_appkit_execution": "NOT_RUN"
+}

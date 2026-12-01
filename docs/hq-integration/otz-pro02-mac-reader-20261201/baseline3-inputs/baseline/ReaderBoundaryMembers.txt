@@ -1,0 +1,57 @@
+
+    // Explicit dependencies around the exact original Reader methods.
+    var currentDestination: LibraryReaderDestination?
+    var selectedSegmentLocator: TextLocator?
+    var navigationItems: [LibraryNavigationItem] = []
+    var backendSection: LibraryTextSection?
+    var backendRenderModel: LibraryReaderRenderModel?
+    var backendLoadTask: Task<Void, Never>?
+    var pendingReaderScrollTarget: ReaderScrollTarget?
+    let contentLoadCoordinator = ReaderContentLoadCoordinator()
+    var state: ViewModelState = .idle
+    var contentText = ""
+    var currentContentId = 0
+    var currentPage: Int?
+    var currentPart: Int?
+    var currentHeRef: String?
+    var currentID: Int?
+    var recordHistory = false
+    var readerState = ReaderState()
+    var needsScrollRestore = false
+    var fetchScrollPosition: (() -> CGPoint?)?
+    var fetchSelectedRange: (() -> NSRange?)?
+    var searchText = ""
+    var highlightTerms: [String]?
+    var searchHighlightFocusLocator: TextLocator?
+    var searchMode: SearchMode?
+    var nearDistance = 10
+    var targetAnnotation: Annotation?
+    var annotationEvent: ReaderAnnotationEvent?
+    var searchEvent: ReaderHighlightEvent?
+    var searchViewModel = SearchViewModelBoundary()
+    var onError: ((Error) -> Void)?
+    var otzariaSelectedLineAnchor: OtzariaLineAnchor?
+    let bookConnection = LegacyConnectionBoundary()
+    let historyVM = HistoryBoundary()
+    init(book: BooksData) {
+        currentBook = book
+        if let locator = book.backendLocator {
+            navigationItems = [LibraryNavigationItem(locator: locator, title: book.book, index: 0)]
+        }
+    }
+    var currentReaderTextMode: LibraryReaderTextMode { backendRenderModel?.mode ?? TextViewState.shared.readerTextMode }
+
+    func loadTOC(book: BooksData) {}
+    func loadFromHistory(for book: BooksData, validating isCurrent: (() -> Bool)?) {}
+    func getContent(bkId: Int, contentId: Int) -> BookContent? { nil }
+    func loadAnnotations() {}
+    func clearOtzariaLineSelectionForContentChange() {}
+    func updateNavigationLimits() {}
+    func closeReaderInspector() {}
+    func cleanUpState() { currentBook = nil; contentText = ""; currentContentId = 0 }
+
+    var contentPayload = ContentRenderPayload(text: "")
+    var onPayloadChanged: ((ContentRenderPayload) -> Void)?
+    var onContentChanged: ((BookContent) -> Void)?
+    var onNavigationLimitsChanged: (() -> Void)?
+    func updateWindowTitle(book: BooksData?, page: Int?, part: Int?) {}

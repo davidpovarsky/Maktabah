@@ -1,0 +1,1822 @@
+{
+  "scope": "Full staged evidence whitespace diagnostics, retained without normalization to preserve hashes.",
+  "source_and_current_test_check_exit": 0,
+  "full_staged_evidence_check_exit": 2,
+  "diagnostic_count": 301,
+  "original_output_sha256": "879c14291c1b0addbe2101ad2c6031b67a20d63011a7937a3221092e9b1335cc",
+  "categories": {
+    "Byte-exact original source EOF": 61,
+    "Original emitted Swift driver output": 3,
+    "Retained unified patch context whitespace": 237
+  },
+  "gate_or_configuration_changes": false,
+  "retention_reason": "Original source snapshots, raw toolchain output and literal unified patches are hashed evidence. Normalizing them would invalidate original receipts. Product and active test source diff whitespace checks are clean.",
+  "diagnostics": [
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/annotation-editor-consumer-proposal.patch",
+      "line": 21,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/annotation-editor-consumer-proposal.patch",
+      "line": 25,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/annotation-editor-consumer-proposal.patch",
+      "line": 35,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/portable-core/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/Annotation.swift",
+      "line": 61,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native1-inputs/sources/String+OtzariaText.swift",
+      "line": 130,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/portable-core/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/Annotation.swift",
+      "line": 61,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native2-inputs/sources/String+OtzariaText.swift",
+      "line": 130,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-actual-result/result/toolchain.txt",
+      "line": 3,
+      "reason": "trailing whitespace.",
+      "classification": "Original emitted Swift driver output"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/portable-core/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/portable-core/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/portable-core/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources/Annotation.swift",
+      "line": 61,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native3-inputs/sources/String+OtzariaText.swift",
+      "line": 130,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-actual-result/result/toolchain.txt",
+      "line": 3,
+      "reason": "trailing whitespace.",
+      "classification": "Original emitted Swift driver output"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/portable-core/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/portable-core/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/portable-core/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/sources/Annotation.swift",
+      "line": 61,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/sources/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/sources/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/sources/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native4-diagnostic-inputs/sources/String+OtzariaText.swift",
+      "line": 130,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-actual-result/result/toolchain.txt",
+      "line": 3,
+      "reason": "trailing whitespace.",
+      "classification": "Original emitted Swift driver output"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/portable-core/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/portable-core/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/portable-core/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/Annotation.swift",
+      "line": 61,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/apple-native5-inputs/sources/String+OtzariaText.swift",
+      "line": 130,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline1-inputs/baseline/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline1-inputs/baseline/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline1-inputs/baseline/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline2-inputs/baseline/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline2-inputs/baseline/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline2-inputs/baseline/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/candidate/LegacyIdentityRegistry.swift",
+      "line": 139,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/candidate/LibraryStudyLayoutPreferences.swift",
+      "line": 152,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/candidate/ReaderScrollTarget.swift",
+      "line": 5,
+      "reason": "new blank line at EOF.",
+      "classification": "Byte-exact original source EOF"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 8,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 50,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 172,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 185,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 227,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 233,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 235,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 238,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 259,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 267,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 275,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 280,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 283,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 349,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 358,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 363,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 378,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 382,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 394,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 426,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 459,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 465,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 469,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 473,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 499,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 504,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "line": 609,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 59,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 101,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 223,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 236,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 278,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 284,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 286,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 288,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 303,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 324,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 332,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 341,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 351,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 354,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 359,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 361,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 372,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 376,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 471,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 480,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 485,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 500,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 504,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 517,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 544,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 551,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 583,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 654,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 658,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 668,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 676,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 691,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 695,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 699,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 704,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 711,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 720,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 725,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 730,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 757,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 776,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 789,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 793,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 811,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 829,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 833,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 843,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 852,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 887,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 893,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 897,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 901,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 934,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 946,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 950,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 970,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 976,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1108,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1130,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1140,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1153,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1170,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1174,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1191,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1212,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1223,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1227,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1236,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "line": 1236,
+      "reason": "new blank line at EOF.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 59,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 101,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 223,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 236,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 278,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 284,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 286,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 288,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 303,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 324,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 332,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 341,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 351,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 354,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 359,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 361,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 372,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 376,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 471,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 480,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 485,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 500,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 504,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 517,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 544,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 551,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 583,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 654,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 658,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 668,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 676,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 691,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 695,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 699,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 704,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 711,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 720,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 725,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 731,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 758,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 777,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 790,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 794,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 812,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 830,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 834,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 844,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 853,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 888,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 894,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 898,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 902,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 935,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 947,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 951,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 971,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 977,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1109,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1131,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1141,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1154,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1171,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1175,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1192,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1213,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1224,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1228,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1237,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "line": 1237,
+      "reason": "new blank line at EOF.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 59,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 101,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 223,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 236,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 278,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 284,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 286,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 288,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 303,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 324,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 332,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 341,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 351,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 354,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 359,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 361,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 372,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 376,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 471,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 480,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 485,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 500,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 504,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 517,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 544,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 551,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 583,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 654,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 658,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 668,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 676,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 691,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 695,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 699,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 704,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 711,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 720,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 725,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 731,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 758,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 777,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 790,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 794,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 812,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 830,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 834,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 844,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 853,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 888,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 894,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 898,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 902,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 935,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 947,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 951,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 971,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 977,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1115,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1137,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1147,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1160,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1177,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1181,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1198,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1219,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1230,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1234,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1243,
+      "reason": "trailing whitespace.",
+      "classification": "Retained unified patch context whitespace"
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-mac-reader-20261201/review4-product.patch",
+      "line": 1243,
+      "reason": "new blank line at EOF.",
+      "classification": "Retained unified patch context whitespace"
+    }
+  ]
+}

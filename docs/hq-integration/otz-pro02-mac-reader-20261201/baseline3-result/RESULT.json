@@ -1,0 +1,121 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "variant": "baseline",
+  "scope": "Actual original Reader methods, edition owner, AppKit search handoff/legacy state methods, original coordinator/models/cache. Controlled provider, catalog, archive and native sink boundaries. macOS Foundation branches enabled as MAC_READER_BOUNDARY; not Apple SDK or production acceptance.",
+  "manifest_sha256": "9cc5a93680af746cba250f82190513910bd2815a2b2278a6af8e792e4e469fc5",
+  "runner_sha256": "8469ca9f595c31f7e463abe656a49eae6609fba1daff44d534d5b259a1f7370d",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "toolchain_exit": 0,
+  "toolchain_status": "completed",
+  "compile_argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-j",
+    "1",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-result/ModuleCache",
+    "-D",
+    "MAC_READER_BOUNDARY",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/BookContent.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/BookPageCache.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/Boundaries.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/CarrierHooks.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/LegacyIdentityRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/LibraryBackendModels.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/LibraryBackendProtocols.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/LibraryStudyLayoutPreferences.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalContentAdapter.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalControllerHooks.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalFetchByID.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalMacState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalPopoverBindings.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalReaderMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalReaderOwner.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/OriginalSearchHook.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/ReaderContentLoadCoordinator.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/ReaderDestinationResolver.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/ReaderInitialContentRequest.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/ReaderScrollTarget.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/ReaderState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/RegressionReview2.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/SearchMode.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/SearchResultItem.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/SefariaRef.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-inputs/baseline/SerialTaskQueue.swift",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline3-result/regression"
+  ],
+  "compile_exit": 0,
+  "compile_status": "completed",
+  "run_exit": 1,
+  "run_status": "completed",
+  "binary_sha256": "bd3a011b0e5ac1e67da03e46bd768c568975ac09a77c866e8257accb0dea035f",
+  "checks": [
+    {
+      "name": "control: original native payload binding receives loaded A body",
+      "passed": true
+    },
+    {
+      "name": "new edition clears predecessor native body before suspension",
+      "passed": false
+    },
+    {
+      "name": "actual exact-edition catch calls existing Mac error callback once",
+      "passed": false
+    },
+    {
+      "name": "failed edition leaves no predecessor native body",
+      "passed": false
+    },
+    {
+      "name": "cancelled publication leaves empty native body and no error alert",
+      "passed": false
+    },
+    {
+      "name": "original pre-token resolver also retires native predecessor",
+      "passed": false
+    },
+    {
+      "name": "actual initial resolver error reaches existing Mac error callback",
+      "passed": false
+    },
+    {
+      "name": "stale original error cannot alert or clear replacement B",
+      "passed": true
+    },
+    {
+      "name": "error callback replacement retains its own task/publication",
+      "passed": false
+    },
+    {
+      "name": "within-book original popover delivers same-ID exact edition B",
+      "passed": false
+    },
+    {
+      "name": "Reader popover uses one original route without numeric redispatch",
+      "passed": false
+    },
+    {
+      "name": "within-book unqualified result returns to default edition",
+      "passed": false
+    },
+    {
+      "name": "original popover cleanup closes and notifies once",
+      "passed": true
+    },
+    {
+      "name": "legacy popover preserves original numeric selection once",
+      "passed": true
+    },
+    {
+      "name": "reused popover preserves other delegate raw numeric callback",
+      "passed": true
+    }
+  ],
+  "passed": 5,
+  "failed": 10
+}

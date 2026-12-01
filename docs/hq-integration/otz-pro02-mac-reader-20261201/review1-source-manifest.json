@@ -1,0 +1,36 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "scope": "Six-path macOS Reader review snapshot1; not a native execution receipt.",
+  "files": [
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "bytes": 28083,
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "bytes": 27875,
+      "sha256": "0c9b089d7549e398f4e66576db22e60bdb2756a4cb944b4fa6cfffa8b9494fcb"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "bytes": 47006,
+      "sha256": "dc5144ce1c926b325867a114b30f540737d916dd398aef1217a41acde02164b8"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19073,
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 21061,
+      "sha256": "4cb36f00cbe971187a74177e9967d55a1e93c5f721e1a21702d3f4ca70cad371"
+    }
+  ]
+}

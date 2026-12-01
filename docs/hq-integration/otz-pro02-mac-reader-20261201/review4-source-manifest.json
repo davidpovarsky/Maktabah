@@ -1,0 +1,43 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "status": "FROZEN successor: review3 plus root-approved post-await owner/native-body fence before queue enqueue. Shared editor preflight remains pending original owner.",
+  "files": [
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "sha256": "5e4a0aec1761fe1370ff2b13140e002709c9eed724cb8ad398400d6eebbe6e55",
+      "bytes": 22378
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "bytes": 11932
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "bytes": 19073
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "bytes": 30521
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "sha256": "1cf25ba8fee6065ce2e35ec513fa6d53eb68034c45a61e7f3dd8677765021e09",
+      "bytes": 2499
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7",
+      "bytes": 28083
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "sha256": "da393ec0874b6615a2f01d784d33e1ce4542357fb75087a2537db76e742f9ed3",
+      "bytes": 56004
+    }
+  ],
+  "patch_sha256": "05a1c00c772712723d5a7841994111fc8069d0b119dabeb111494114a550ace3",
+  "native_appkit_execution": "NOT_RUN"
+}

@@ -1,0 +1,98 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "variant": "candidate",
+  "scope": "Actual original Reader methods, edition owner, AppKit search handoff/legacy state methods, original coordinator/models/cache. Controlled provider, catalog, archive and native sink boundaries. macOS Foundation branches enabled as MAC_READER_BOUNDARY; not Apple SDK or production acceptance.",
+  "manifest_sha256": "5c47538f9beea6dd24872453121925cccf520e09f436b4cc5b461536c3448be1",
+  "runner_sha256": "f20bfba893b0fcc5c51235723e394b2baf81d0adf6bcf308d16b36e73e699c5e",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "toolchain_exit": 0,
+  "toolchain_status": "completed",
+  "compile_argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-j",
+    "1",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-result/ModuleCache",
+    "-D",
+    "MAC_READER_BOUNDARY",
+    "-D",
+    "MAC_READER_CANDIDATE",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/BookContent.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/BookPageCache.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/Boundaries.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/CarrierHooks.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/LegacyIdentityRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/LibraryBackendModels.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/LibraryBackendProtocols.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/LibraryStudyLayoutPreferences.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalContentAdapter.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalControllerHooks.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalFetchByID.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalMacState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalReaderMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalReaderOwner.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/OriginalSearchHook.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/ReaderContentLoadCoordinator.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/ReaderDestinationResolver.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/ReaderInitialContentRequest.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/ReaderScrollTarget.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/ReaderState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/RegressionMain.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/SearchMode.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/SearchResultItem.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/SefariaRef.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-inputs/candidate/SerialTaskQueue.swift",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate1-result/regression"
+  ],
+  "compile_exit": 0,
+  "compile_status": "completed",
+  "run_exit": 0,
+  "run_status": "completed",
+  "binary_sha256": "6d0d2aedea9e719aafb5c6fbb1f6486a005aab0a77f97782fa2508c84fea6439",
+  "checks": [
+    {
+      "name": "control: original backend publisher retains edition A",
+      "passed": true
+    },
+    {
+      "name": "control: existing mac state captures optional edition",
+      "passed": true
+    },
+    {
+      "name": "mac snapshot preserves exact focus locator",
+      "passed": true
+    },
+    {
+      "name": "same-ID AppKit result applies exact B",
+      "passed": true
+    },
+    {
+      "name": "same-ID unqualified AppKit result returns to provider default",
+      "passed": true
+    },
+    {
+      "name": "backend restoration applies saved exact edition",
+      "passed": true
+    },
+    {
+      "name": "backend restoration avoids unqualified archive row",
+      "passed": true
+    },
+    {
+      "name": "backend font/harakat redraw retains owning exact body",
+      "passed": true
+    },
+    {
+      "name": "control: legacy restore still publishes and returns synchronously",
+      "passed": true
+    }
+  ],
+  "passed": 9,
+  "failed": 0
+}

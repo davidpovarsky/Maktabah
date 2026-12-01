@@ -1,0 +1,211 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "variant": "baseline",
+  "scope": "Actual original Reader methods, edition owner, AppKit search handoff/legacy state methods, original coordinator/models/cache. Controlled provider, catalog, archive and native sink boundaries. macOS Foundation branches enabled as MAC_READER_BOUNDARY; not Apple SDK or production acceptance.",
+  "inputs": [
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "staged": "baseline/OriginalReaderMethods.swift",
+      "full_source_sha256": "25aaafcec754770ace829ce02397f440f1e1763c2037aed4e55bed5e5e95b3c1",
+      "sha256": "863e5a371ad8e504a08b519d1d56b9071c9c6605c8e9120061e167836064ab7a",
+      "bytes": 19288,
+      "extraction": "Exact initial/typed/internal load methods; imports and extension closure only."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "staged": "baseline/OriginalReaderOwner.swift",
+      "full_source_sha256": "12b165951042d9ea72284a1851ce2763e60de0d92e1bdbbc287f83364e4f7d57",
+      "sha256": "299967cb178d9af66e151a735f1c2dbb952609026678d3240d4931c2a37ce41d",
+      "bytes": 10368,
+      "extraction": "Exact original owner/edition/publication/getters/core publisher. Carrier fields are explicit; the old unguarded readerState getter is a documented platform prerequisite, not claimed Mac compiler acceptance."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "staged": "baseline/OriginalMacState.swift",
+      "full_source_sha256": "3426f66def6ff9e28ac37a23936c0653732e987a641a8cb5b04f554eb5dcd9cc",
+      "sha256": "8d54391890aca4fb08c1c5dde8c4cc2ace7cbd32619b9c4d218872ced83e8015",
+      "bytes": 2527,
+      "extraction": "Exact payload declaration and original update/restore/redraw methods. No synchronous restore rewrite."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "staged": "baseline/OriginalFetchByID.swift",
+      "full_source_sha256": "5df1249a6f4adab791c54c06e9c02af1e0252650d77327dc5b7bb00f0ecfef6f",
+      "sha256": "b992164fc7e7161fd0415fcedff026bbca5b4a209032ec4058c4bef230fbecc5",
+      "bytes": 746,
+      "extraction": "Exact original registered destination navigation."
+    },
+    {
+      "source": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "staged": "baseline/OriginalControllerHooks.swift",
+      "full_source_sha256": "214eea80ba5fe48072eabb53396d6426a97a8ca71a656f17c47fca1fa57609b3",
+      "sha256": "6e3b15275034d6ce91fb442db0b41738396d6958eb4e986ee09b15d1d2e2df45",
+      "bytes": 901,
+      "extraction": "Exact original library/result delegate and content selection methods; unused archive/display UI is held."
+    },
+    {
+      "source": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "staged": "baseline/OriginalSearchHook.swift",
+      "full_source_sha256": "78e2c421451f86386749f07a4f67f7c4b99478f627cbac92fcc14df3c5d97379",
+      "sha256": "5e2c72d41a3a9bf125c4f6d2bfaa1a9262d172d6ad81e45c40af2aa06fb421d5",
+      "bytes": 1308,
+      "extraction": "Exact existing AppKit result selection handoff."
+    },
+    {
+      "source": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "staged": "baseline/OriginalContentAdapter.swift",
+      "full_source_sha256": "3cd6a842ec2b8d6708616fee4d392fc3bbf9098a5258ae14aa40758fe756e7f2",
+      "sha256": "2050aa4ceec98baf7c9559a83551bd25c89e880fbd08a94a02ec11e9038318e5",
+      "bytes": 542,
+      "extraction": "Exact original render-model to BookContent adapter."
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "staged": "baseline/ReaderDestinationResolver.swift",
+      "full_source_sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "bytes": 4737,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "staged": "baseline/ReaderInitialContentRequest.swift",
+      "full_source_sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "bytes": 2841,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "staged": "baseline/ReaderContentLoadCoordinator.swift",
+      "full_source_sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "bytes": 12268,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "staged": "baseline/LibraryBackendModels.swift",
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "staged": "baseline/LibraryBackendProtocols.swift",
+      "full_source_sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+      "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+      "bytes": 8248,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Search/Models/SearchResultItem.swift",
+      "staged": "baseline/SearchResultItem.swift",
+      "full_source_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "bytes": 6608,
+      "extraction": null
+    },
+    {
+      "source": "Source/Core/SearchEngine/SearchMode.swift",
+      "staged": "baseline/SearchMode.swift",
+      "full_source_sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "bytes": 729,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Reader/Models/ReaderState.swift",
+      "staged": "baseline/ReaderState.swift",
+      "full_source_sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2",
+      "sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2",
+      "bytes": 7443,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Reader/Models/BookContent.swift",
+      "staged": "baseline/BookContent.swift",
+      "full_source_sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5",
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5",
+      "bytes": 719,
+      "extraction": null
+    },
+    {
+      "source": "Source/Core/SearchEngine/SerialTaskQueue.swift",
+      "staged": "baseline/SerialTaskQueue.swift",
+      "full_source_sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375",
+      "sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375",
+      "bytes": 945,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "staged": "baseline/LibraryStudyLayoutPreferences.swift",
+      "full_source_sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd",
+      "sha256": "046975b34cf8e8f0650d2d85eb3d3c0ab1914ba2e376238038e2f9d205008e48",
+      "bytes": 7151,
+      "extraction": "Exact snapshot field model; no preference-store writes."
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "staged": "baseline/ReaderScrollTarget.swift",
+      "full_source_sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "sha256": "2d57dc14f77c78193dc8282b3930f325f11a2ecc0001f0ea0f022a9b5dcccde0",
+      "bytes": 79,
+      "extraction": "Exact original scroll enum."
+    },
+    {
+      "source": "Source/Sefaria/Domain/SefariaModels.swift",
+      "staged": "baseline/SefariaRef.swift",
+      "full_source_sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "sha256": "d7ee0e9120838a5411d9245141d2046aacd687b6e1a1349484210d182c9c311d",
+      "bytes": 4323,
+      "extraction": "Exact original ref resolver."
+    },
+    {
+      "source": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "staged": "baseline/LegacyIdentityRegistry.swift",
+      "full_source_sha256": "0b54b8405de81bd73b64584283299b9d463cf5ae5d10754b97257c98f5e642fe",
+      "sha256": "fa31ef328bde564d1fefc3b92443307afaf5f0b348a4c856555f6d650a48b205",
+      "bytes": 5431,
+      "extraction": "Only shared initializer uses isolated test defaults; original registry logic preserved."
+    },
+    {
+      "source": "Source/Features/Reader/Cache/BookPageCache.swift",
+      "staged": "baseline/BookPageCache.swift",
+      "full_source_sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780",
+      "sha256": "8afd03e82cf991e4f82533fb88ebc25f73a2e6cdd185aeb2c3106a08c508ae88",
+      "bytes": 9193,
+      "extraction": "Complete original raw/processed cache, unused OSLog import removed on Linux."
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-mac-reader-20261201/Boundaries.swift",
+      "staged": "baseline/Boundaries.swift",
+      "sha256": "4a368ea1f4a275618bf6248775a37f620c9af1d11ba25de368bc39171c841803",
+      "bytes": 10186,
+      "test_boundary": true
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-mac-reader-20261201/CarrierHooks.swift",
+      "staged": "baseline/CarrierHooks.swift",
+      "sha256": "d0f8ba1113da9b243216c3f3f5e8a9797647af73e029de18a84877ac3b4ff737",
+      "bytes": 1106,
+      "test_boundary": true
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-mac-reader-20261201/RegressionMain.swift",
+      "staged": "baseline/RegressionMain.swift",
+      "sha256": "0a4e80fd74c442ab545629c68b4d2ad617474bbe82bc3a7c812f2c9251c3e024",
+      "bytes": 4268,
+      "test_boundary": false
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-mac-reader-20261201/ReaderBoundaryMembers.txt",
+      "staged": "baseline/ReaderBoundaryMembers.txt",
+      "sha256": "734b855368a4d35a9104b4d979b8140ff923aed9e427c1e8f33e5b5c006a8f18",
+      "bytes": 2472,
+      "test_boundary": true
+    }
+  ]
+}
