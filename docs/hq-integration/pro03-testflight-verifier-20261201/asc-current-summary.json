@@ -1,0 +1,153 @@
+{
+  "jobId": "job_52044d575fad",
+  "observedAt": "2026-12-01T18:25:33.663802+00:00",
+  "app": {
+    "type": "apps",
+    "id": "6809559414",
+    "attributes": {
+      "name": "ChavrusaText",
+      "bundleId": "com.davidpovarsky.chavrusatext"
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/apps/6809559414"
+    }
+  },
+  "latestBuild": {
+    "type": "builds",
+    "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+    "attributes": {
+      "version": "11201",
+      "uploadedDate": "2026-11-09T18:40:04-08:00",
+      "expired": false,
+      "processingState": "VALID"
+    },
+    "relationships": {
+      "preReleaseVersion": {
+        "data": {
+          "type": "preReleaseVersions",
+          "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f"
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/preReleaseVersion",
+          "related": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/preReleaseVersion"
+        }
+      },
+      "betaGroups": {
+        "meta": {
+          "paging": {
+            "total": 1,
+            "limit": 10
+          }
+        },
+        "data": [
+          {
+            "type": "betaGroups",
+            "id": "04958ecd-edac-4820-b277-8cc626e1ff64"
+          }
+        ],
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/betaGroups"
+        }
+      },
+      "app": {
+        "data": {
+          "type": "apps",
+          "id": "6809559414"
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/app",
+          "related": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/app"
+        }
+      },
+      "buildBetaDetail": {
+        "data": {
+          "type": "buildBetaDetails",
+          "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c"
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/buildBetaDetail",
+          "related": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/buildBetaDetail"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c"
+    }
+  },
+  "prerelease": {
+    "type": "preReleaseVersions",
+    "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+    "attributes": {
+      "version": "1.0.0",
+      "platform": "IOS"
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/66a45f87-e2f6-429a-aca5-7baf80ab9d1f"
+    }
+  },
+  "betaDetail": {
+    "type": "buildBetaDetails",
+    "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+    "attributes": {
+      "internalBuildState": "IN_BETA_TESTING",
+      "externalBuildState": "READY_FOR_BETA_SUBMISSION"
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/78f4cf1f-d84a-4a57-aa1d-de472790916c"
+    }
+  },
+  "betaGroups": {
+    "data": [
+      {
+        "type": "betaGroups",
+        "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+        "attributes": {
+          "hasAccessToAllBuilds": true,
+          "name": "חברותא",
+          "isInternalGroup": true
+        },
+        "relationships": {
+          "app": {
+            "data": {
+              "type": "apps",
+              "id": "6809559414"
+            },
+            "links": {
+              "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64/relationships/app",
+              "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64/app"
+            }
+          }
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64"
+        }
+      }
+    ],
+    "included": [
+      {
+        "type": "apps",
+        "id": "6809559414",
+        "attributes": {
+          "bundleId": "com.davidpovarsky.chavrusatext"
+        },
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/apps/6809559414"
+        }
+      }
+    ],
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/betaGroups?fields%5BbetaGroups%5D=app%2ChasAccessToAllBuilds%2CisInternalGroup%2Cname&fields%5Bapps%5D=bundleId&filter%5Bapp%5D=6809559414&include=app&limit=200"
+    },
+    "meta": {
+      "paging": {
+        "total": 1,
+        "limit": 200
+      }
+    }
+  },
+  "queriedBuilds": 25,
+  "totalBuilds": 51,
+  "moreOlderBuilds": true,
+  "rawReceipt": "/Users/m1/builds/otzaria-pro03-release-readonly-20261201/asc-current-20261201.json",
+  "scope": "GET_ONLY; no upload or number reservation"
+}

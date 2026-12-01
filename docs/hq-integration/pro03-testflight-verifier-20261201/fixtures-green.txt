@@ -1,0 +1,32 @@
+test_all_builds_group_is_recorded_without_assuming_explicit_membership (__main__.ExitReceipts.test_all_builds_group_is_recorded_without_assuming_explicit_membership) ... ok
+test_apple_failed_and_invalid_remain_failures (__main__.ExitReceipts.test_apple_failed_and_invalid_remain_failures) ... ok
+test_apple_null_reverse_link_uses_exact_forward_detail_identity (__main__.ExitReceipts.test_apple_null_reverse_link_uses_exact_forward_detail_identity) ... ok
+test_bad_response_gets_terminal_receipt (__main__.ExitReceipts.test_bad_response_gets_terminal_receipt) ... ok
+test_expired_or_missing_expiration_flag_never_passes (__main__.ExitReceipts.test_expired_or_missing_expiration_flag_never_passes) ... ok
+test_explicit_internal_group_and_build_membership (__main__.ExitReceipts.test_explicit_internal_group_and_build_membership) ... ok
+test_membership_pagination_is_checked (__main__.ExitReceipts.test_membership_pagination_is_checked) ... ok
+test_missing_membership_does_not_pass (__main__.ExitReceipts.test_missing_membership_does_not_pass) ... ok
+test_null_reverse_does_not_allow_wrong_or_missing_forward_identity (__main__.ExitReceipts.test_null_reverse_does_not_allow_wrong_or_missing_forward_identity) ... ok
+test_permanent_http_error_replaces_stale_success (__main__.ExitReceipts.test_permanent_http_error_replaces_stale_success) ... ok
+test_processing_success_is_not_device_or_group_acceptance (__main__.ExitReceipts.test_processing_success_is_not_device_or_group_acceptance) ... ok
+test_ready_for_testing_does_not_mean_assigned_and_in_testing (__main__.ExitReceipts.test_ready_for_testing_does_not_mean_assigned_and_in_testing) ... ok
+test_setup_failure_gets_terminal_receipt (__main__.ExitReceipts.test_setup_failure_gets_terminal_receipt) ... ok
+test_transient_http_and_network_errors_timeout_without_success (__main__.ExitReceipts.test_transient_http_and_network_errors_timeout_without_success) ... ok
+test_waiting_timeout_replaces_stale_receipt (__main__.ExitReceipts.test_waiting_timeout_replaces_stale_receipt) ... ok
+test_wrong_detail_build_never_passes (__main__.ExitReceipts.test_wrong_detail_build_never_passes) ... ok
+test_wrong_group_app_or_external_group_never_passes (__main__.ExitReceipts.test_wrong_group_app_or_external_group_never_passes) ... ok
+test_duplicate_matching_builds_are_rejected_across_pages (__main__.ResponseIdentity.test_duplicate_matching_builds_are_rejected_across_pages) ... ok
+test_exact_unexpired_processing_only_build (__main__.ResponseIdentity.test_exact_unexpired_processing_only_build) ... ok
+test_external_and_cyclic_pagination_are_rejected (__main__.ResponseIdentity.test_external_and_cyclic_pagination_are_rejected) ... ok
+test_later_page_is_searched (__main__.ResponseIdentity.test_later_page_is_searched) ... ok
+test_malformed_response_is_rejected (__main__.ResponseIdentity.test_malformed_response_is_rejected) ... ok
+test_missing_prerelease_is_rejected (__main__.ResponseIdentity.test_missing_prerelease_is_rejected) ... ok
+test_other_marketing_version_and_platform_are_not_selected (__main__.ResponseIdentity.test_other_marketing_version_and_platform_are_not_selected) ... ok
+test_second_app_page_is_not_ignored (__main__.ResponseIdentity.test_second_app_page_is_not_ignored) ... ok
+test_wrong_app_bundle_is_rejected (__main__.ResponseIdentity.test_wrong_app_bundle_is_rejected) ... ok
+test_wrong_build_identity_is_rejected (__main__.ResponseIdentity.test_wrong_build_identity_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.162s
+
+OK

@@ -1,0 +1,31 @@
+{
+  "jobId": "job_bc56d324e0c2",
+  "exit": 0,
+  "helperSHA256": "0faacba26c5353df8238153e713aa8937b96535b638bdbb0daf890bcfa1f4e84",
+  "receipt": {
+    "appId": "6809559414",
+    "buildBetaDetailId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+    "buildId": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+    "buildNumber": "11201",
+    "bundleId": "com.davidpovarsky.chavrusatext",
+    "expired": false,
+    "internalBuildState": "IN_BETA_TESTING",
+    "internalGroup": {
+      "access": "ALL_BUILDS",
+      "appId": "6809559414",
+      "hasAccessToAllBuilds": true,
+      "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+      "isInternalGroup": true,
+      "name": "חברותא"
+    },
+    "observedAt": "2026-12-01T18:32:02.000229+00:00",
+    "physicalDeviceAcceptance": false,
+    "platform": "IOS",
+    "processingState": "VALID",
+    "requestedInternalGroupId": "04958ecd-edac-4820-b277-8cc626e1ff64",
+    "uploadedDate": "2026-11-09T18:40:04-08:00",
+    "verificationScope": "INTERNAL_GROUP",
+    "verificationState": "VERIFIED",
+    "version": "1.0.0"
+  }
+}
