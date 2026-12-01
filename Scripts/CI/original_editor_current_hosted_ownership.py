@@ -72,7 +72,26 @@ require({key: value for key, value in REVIEW_65BC.items() if key not in SOURCE_F
         == REVIEW['required_source_inputs'][
             'Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json'],
         'Additional source review changes the original ownership or Logging policy')
-SOURCE_REVIEWS = ((REVIEW_SHA256, REVIEW), (REVIEW_65BC_SHA256, REVIEW_65BC))
+# This exact source adds original producer diagnostics/routing controls.  Its
+# successful Debug job has a separate consumer scope; no Release credit follows.
+REVIEW_38D_SHA256 = '658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0'
+review_38d_path = Path(__file__).resolve().with_name('current-hosted-sdk-ownership-review-38d21777.json')
+require(review_38d_path.is_file() and not review_38d_path.is_symlink()
+        and review_38d_path.stat().st_size <= 65536,
+        'Debug ownership source review is absent, aliased or oversized')
+review_38d_bytes = review_38d_path.read_bytes()
+require(hashlib.sha256(review_38d_bytes).hexdigest() == REVIEW_38D_SHA256,
+        'Debug ownership source review changed')
+REVIEW_38D = json.loads(review_38d_bytes)
+require({key: value for key, value in REVIEW_38D.items() if key not in SOURCE_FIELDS}
+        == {key: value for key, value in REVIEW.items() if key not in SOURCE_FIELDS}
+        and REVIEW_38D['required_source_inputs'][
+            'Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json']
+        == REVIEW['required_source_inputs'][
+            'Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json'],
+        'Debug source review changes the original ownership or Logging policy')
+SOURCE_REVIEWS = ((REVIEW_SHA256, REVIEW), (REVIEW_65BC_SHA256, REVIEW_65BC),
+                  (REVIEW_38D_SHA256, REVIEW_38D))
 
 
 def _review_for_source(source_sha):

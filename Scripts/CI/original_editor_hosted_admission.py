@@ -13,6 +13,7 @@ import runpy
 import subprocess
 
 import original_editor_current_hosted_ownership as current_ownership
+import original_editor_debug_job_admission as debug_job
 
 REPOSITORY = 'davidpovarsky/anytype-swift'
 MIRROR_REPOSITORY = 'davidpovarsky/Maktabah'
@@ -208,6 +209,7 @@ def validate_configuration(config):
                 and isinstance(config.get('hosted_receipts'), dict), 'Incomplete exact hosted Release producer facts')
         if config['platform'] == 'iphoneos':
             require(config.get('signing_team_id') == 'NA6HPWARQ2', 'Release SDK changed its original app signing team')
+    debug_job.workflow_conclusion(config)
     return variant
 
 
@@ -238,7 +240,7 @@ def validate_producer_metadata(config, packet, observed):
     require(run.get('id') == config['run_id'] and run.get('run_attempt') == 1
             and run.get('head_sha') == run.get('head_commit', {}).get('id') == config['source_sha']
             and run.get('head_branch') == BRANCH and run.get('path') == WORKFLOW and run.get('event') == 'push'
-            and run.get('status') == 'completed' and run.get('conclusion') == 'success'
+            and run.get('status') == 'completed' and run.get('conclusion') == debug_job.workflow_conclusion(config)
             and all(run.get(key, {}).get('full_name') == REPOSITORY
                     and run[key].get('id') == config['repository_id'] for key in ('repository', 'head_repository')),
             'Original hosted run is not the exact successful owned push')
@@ -285,9 +287,11 @@ def validate_producer_metadata(config, packet, observed):
                 'Original SDK asset was created outside its successful job: ' + role)
     require(packet.get('native_source_sha') == NATIVE_SOURCE and str(packet.get('native_run_id')) == NATIVE_RUN,
             'Hosted SDK packet relabels its actual original native donor')
+    debug_scope = debug_job.producer_proof(config, packet, observed)
     return {'source_repository': REPOSITORY, 'source_release_id': release['id'],
             'source_run_id': config['run_id'], 'source_job_id': config['job_id'],
-            'source_observation': config['producer_observation'], 'native_stageb_qualified': False}
+            'source_observation': config['producer_observation'], 'native_stageb_qualified': False,
+            **debug_scope}
 
 
 def validate_mirror_metadata(config, release, assets):

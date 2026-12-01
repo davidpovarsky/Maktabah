@@ -1,0 +1,12 @@
+test_closure_cannot_promote_scope_change_source_or_lose_private_readback (__main__.DebugPreparationControls.test_closure_cannot_promote_scope_change_source_or_lose_private_readback) ... ok
+test_closure_itself_must_be_exact_published_bytes_and_unaliased (__main__.DebugPreparationControls.test_closure_itself_must_be_exact_published_bytes_and_unaliased) ... ok
+test_explicit_scope_and_original_source_profiles_are_not_mutated (__main__.DebugPreparationControls.test_explicit_scope_and_original_source_profiles_are_not_mutated) ... ok
+test_full_three_or_unqualified_handoff_is_refused_before_network_or_output (__main__.DebugPreparationControls.test_full_three_or_unqualified_handoff_is_refused_before_network_or_output) ... ok
+test_original_constructor_adds_only_explicit_scope_and_owned_paths (__main__.DebugPreparationControls.test_original_constructor_adds_only_explicit_scope_and_owned_paths) ... ok
+test_other_job_source_tree_or_original_asset_cannot_be_prepared (__main__.DebugPreparationControls.test_other_job_source_tree_or_original_asset_cannot_be_prepared) ... ok
+test_scoped_complete_mirror_metadata_closure_passes_without_native_credit (__main__.DebugPreparationControls.test_scoped_complete_mirror_metadata_closure_passes_without_native_credit) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK

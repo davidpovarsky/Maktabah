@@ -1,0 +1,760 @@
+{
+  "actual_logging_images": {
+    "AnytypeOriginalEditor": {
+      "command_count": 141,
+      "cpu_subtype": 0,
+      "cpu_type": 16777228,
+      "dylib_commands": [
+        {
+          "command": 13,
+          "name": "@rpath/AnytypeOriginalEditor.framework/AnytypeOriginalEditor"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libc++.1.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libicucore.A.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libz.1.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Foundation.framework/Foundation"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/UIKit.framework/UIKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Security.framework/Security"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libresolv.9.dylib"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/AppTarget_-256A0C750C206F_PackageProduct.framework/AppTarget_-256A0C750C206F_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/Factory_32A9B87E1196645F_PackageProduct.framework/Factory_32A9B87E1196645F_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/SharedContentManager.framework/SharedContentManager"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/Logger.framework/Logger"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/AnytypeCore.framework/AnytypeCore"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/AmplitudeCore.framework/AmplitudeCore"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/NotificationsCore_5AD5AD79262EBF4_PackageProduct.framework/NotificationsCore_5AD5AD79262EBF4_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/Services.framework/Services"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/ProtobufMessages.framework/ProtobufMessages"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/OriginalEditorSharedFirebase.framework/OriginalEditorSharedFirebase"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/StoreKit.framework/StoreKit"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.framework/SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/SecureService.framework/SecureService"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/NodeMobile.framework/NodeMobile"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/Python.framework/Python"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/ios_system.framework/ios_system"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/files.framework/files"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/text.framework/text"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/tar.framework/tar"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/curl_ios.framework/curl_ios"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/libssh2.framework/libssh2"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/openssl.framework/openssl"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/awk.framework/awk"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/Logging_35C93DA702091ECE_PackageProduct.framework/Logging_35C93DA702091ECE_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libobjc.A.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libSystem.B.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/AVFAudio.framework/AVFAudio"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/AVFoundation.framework/AVFoundation"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/AVKit.framework/AVKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Accelerate.framework/Accelerate"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/ActivityKit.framework/ActivityKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/AlarmKit.framework/AlarmKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/BackgroundTasks.framework/BackgroundTasks"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CarPlay.framework/CarPlay"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Charts.framework/Charts"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Combine.framework/Combine"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Contacts.framework/Contacts"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreData.framework/CoreData"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreImage.framework/CoreImage"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreLocation.framework/CoreLocation"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreMedia.framework/CoreMedia"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreServices.framework/CoreServices"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreText.framework/CoreText"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreTransferable.framework/CoreTransferable"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CryptoKit.framework/CryptoKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/EventKit.framework/EventKit"
+        },
+        {
+          "command": 2147483672,
+          "name": "/System/Library/Frameworks/FileProvider.framework/FileProvider"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/FoundationModels.framework/FoundationModels"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/HealthKit.framework/HealthKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/HomeKit.framework/HomeKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/ImageIO.framework/ImageIO"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Intents.framework/Intents"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/MapKit.framework/MapKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/MetricKit.framework/MetricKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Network.framework/Network"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/PDFKit.framework/PDFKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Photos.framework/Photos"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/PhotosUI.framework/PhotosUI"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/QuartzCore.framework/QuartzCore"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/QuickLook.framework/QuickLook"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/SafariServices.framework/SafariServices"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/TipKit.framework/TipKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/UserNotifications.framework/UserNotifications"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/VisionKit.framework/VisionKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/WebKit.framework/WebKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/WidgetKit.framework/WidgetKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/_MapKit_SwiftUI.framework/_MapKit_SwiftUI"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/_PhotosUI_SwiftUI"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/_StoreKit_SwiftUI.framework/_StoreKit_SwiftUI"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libcompression.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftAVFoundation.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftAccelerate.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCarPlay.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCompression.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftCore.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreAudio.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreImage.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreLocation.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreMIDI.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftDarwin.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftDataDetection.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftDispatch.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftIntents.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftMetal.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftNaturalLanguage.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftOSLog.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftObjectiveC.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftObservation.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftQuartzCore.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftRegexBuilder.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftSpatial.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftSynchronization.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftSystem.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftXPC.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswift_Builtin_float.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswift_Concurrency.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswift_DarwinFoundation1.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswift_DarwinFoundation2.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswift_DarwinFoundation3.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswift_StringProcessing.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftos.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftsimd.dylib"
+        }
+      ],
+      "executable": "AnytypeOriginalEditor",
+      "file_type": 6,
+      "identifier": "org.otzaria.anytype.original-editor",
+      "info_sha256": "461cc43e0570ba3c4088748c8bd8a12e322cb57454542af1b76a41807265fa6b",
+      "load_command_bytes": 14944,
+      "mach_o_header_sha256": "ce93e9c1cfc41445d6ef502f632a2c07fee3ff33706b30d91d630856e4b2dfe5",
+      "path": "Frameworks/AnytypeOriginalEditor.framework/AnytypeOriginalEditor",
+      "sha256": "45071bc19071d69bf92d8b99121d4e582b85bb9fc359a5ccecec56c791053b5b"
+    },
+    "Logger": {
+      "command_count": 52,
+      "cpu_subtype": 0,
+      "cpu_type": 16777228,
+      "dylib_commands": [
+        {
+          "command": 13,
+          "name": "@rpath/Logger.framework/Logger"
+        },
+        {
+          "command": 12,
+          "name": "@rpath/Logging_35C93DA702091ECE_PackageProduct.framework/Logging_35C93DA702091ECE_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Foundation.framework/Foundation"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libobjc.A.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libSystem.B.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/System/Library/Frameworks/Charts.framework/Charts"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Combine.framework/Combine"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreData.framework/CoreData"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/CryptoKit.framework/CryptoKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/ImageIO.framework/ImageIO"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Network.framework/Network"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/PDFKit.framework/PDFKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Security.framework/Security"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/UIKit.framework/UIKit"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/WebKit.framework/WebKit"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libc++.1.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftCore.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreAudio.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftCoreFoundation.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreImage.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftCoreLocation.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftDarwin.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftDispatch.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftMetal.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftOSLog.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftObjectiveC.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftQuartzCore.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftSpatial.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftXPC.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswift_Concurrency.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftos.dylib"
+        },
+        {
+          "command": 2147483672,
+          "name": "/usr/lib/swift/libswiftsimd.dylib"
+        }
+      ],
+      "executable": "Logger",
+      "file_type": 6,
+      "identifier": "logger.Logger",
+      "info_sha256": "74e2c58d1fa3b68b4e9a6aef9b90dda36ebf5ea16e01d822f34b314401e60ae8",
+      "load_command_bytes": 6592,
+      "mach_o_header_sha256": "f77757aaa5b3f6db6bff411ef76d41cd22d4e7194d2961162db77c69a7dbb021",
+      "path": "Frameworks/Logger.framework/Logger",
+      "sha256": "ec6b7846465330e65574be7454194c7856989df829aa9284dd46c88da7173a0b"
+    },
+    "Logging_35C93DA702091ECE_PackageProduct": {
+      "command_count": 22,
+      "cpu_subtype": 0,
+      "cpu_type": 16777228,
+      "dylib_commands": [
+        {
+          "command": 13,
+          "name": "@rpath/Logging_35C93DA702091ECE_PackageProduct.framework/Logging_35C93DA702091ECE_PackageProduct"
+        },
+        {
+          "command": 12,
+          "name": "/System/Library/Frameworks/Foundation.framework/Foundation"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libobjc.A.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libSystem.B.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/libc++.1.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftCore.dylib"
+        },
+        {
+          "command": 12,
+          "name": "/usr/lib/swift/libswiftDarwin.dylib"
+        }
+      ],
+      "executable": "Logging_35C93DA702091ECE_PackageProduct",
+      "file_type": 6,
+      "identifier": "swift-log.Logging",
+      "info_sha256": "130b5930db0893b60d40e07ea9c5c6666d05d3726c4f6979d1c4c668e8c87c65",
+      "load_command_bytes": 3480,
+      "mach_o_header_sha256": "01deb3a13c067df6ca656c4d58292d0d6c5c260926446209f36f503e509bb0f4",
+      "path": "Frameworks/Logging_35C93DA702091ECE_PackageProduct.framework/Logging_35C93DA702091ECE_PackageProduct",
+      "sha256": "9973d658c0e99bebec1d6ee51439baa0c0402f7f5b3379db2d7b1ae1e8aa2c55"
+    }
+  },
+  "actual_whole_run_conclusion": "failure",
+  "app_native_acceptance_granted": false,
+  "apple_signature_or_load_validation_executed": false,
+  "binary_sdk_admitted": false,
+  "bytes": 1549199570,
+  "debug_job_id": 142440544804,
+  "distribution_root": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-sdk-20261201/build/original-editor-hosted-debug-job-38d21777/distribution",
+  "duration_seconds": 33.385,
+  "files": 3297,
+  "free_bytes_after": 6175002624,
+  "free_bytes_before": 8232804352,
+  "native_jobs_launched": 0,
+  "original_archive_asset": {
+    "digest": "sha256:cfef3d006bf1fa2ccd8a0fd90ca5dc97e1b9460dd82617566480695ad7d4e32d",
+    "id": 816189975,
+    "name": "original-sdk-debug-46588607805-38d217775b3e-framework.zip",
+    "size": 492777389,
+    "state": "uploaded"
+  },
+  "original_functions": {
+    "restore_archive_sha256": "525a593692a16fe8c58b85220d1ca2a05811092ca8214d04f9c7bdd13e6920be",
+    "zip_members_sha256": "5c20c9f7f44dadd7ea1f19abb53bad21de563c10d4443e55730ba4f293a1cd90"
+  },
+  "original_qualification_asset": {
+    "digest": "sha256:6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1",
+    "id": 816190743,
+    "name": "original-sdk-debug-46588607805-38d217775b3e-qualification.json",
+    "size": 1815044,
+    "state": "uploaded"
+  },
+  "release_acceptance_granted": false,
+  "run_id": 46588607805,
+  "schema": "otzaria.successful-debug-job-real-restoration/1",
+  "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "status": "ORIGINAL_RESTORE_ARCHIVE_AND_ACTUAL_LOGGING_TOPOLOGY_PASS"
+}

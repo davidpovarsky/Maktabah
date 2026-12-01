@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-sdk-20261201/Scripts/CI/original_editor_current_hosted_ownership.py", line 93, in selector_for_source
+    sha, review = _review_for_source(source_sha)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-sdk-20261201/Scripts/CI/original_editor_current_hosted_ownership.py", line 80, in _review_for_source
+    require(len(matches) == 1, 'Unknown current ownership selector or exact SDK source')
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-sdk-20261201/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
