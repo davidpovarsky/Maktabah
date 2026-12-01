@@ -1,0 +1,46 @@
+{
+  "catalogSourceC": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+  "clean": true,
+  "files": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 419837,
+      "sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5171,
+      "sha256": "b1e350412abcdf776ddb1ccb99da0a4efb4ad8198a4a23a7e5f19baaa002b313"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 26512,
+      "sha256": "f8acfc354da8f446333bb783f8c33d75645c11f27eff4954863ab5144ad9c154"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12598,
+      "sha256": "5f074a6a683ceb8c37d325389534b3708b5ae621611be6d3d3f1ab9ee4793722"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17044,
+      "sha256": "395278ad76d7c47ed6fe0c0c18886ae0fb8c19e0d31e781c4170dac70123b473"
+    },
+    "Tests/HQ/system-integration/release/catalog-save-error-20261201/PREPARED.json": {
+      "bytes": 3409,
+      "sha256": "b7777eaa23203794f8f8ecf66e0db2fa953f3ef21408336d5652112bdc9aaa10"
+    }
+  },
+  "manifestSHA256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c",
+  "metadataSourceA": "89b02fd84c882bded8e3530a2e64b05af5e17713",
+  "nativeAcceptance": false,
+  "published": false,
+  "reviewSHA256": "4739d1339cc1cc7132d4308b06129f86fd542c96cbec5ea632eadfc91f54d898",
+  "sdkAcceptance": false,
+  "status": "R1_CATALOG_ANCHOR_A_COMMITTED_SOURCE_GATE_PENDING",
+  "testflightUploaded": false,
+  "tree": "fadde895768d76e037b51fed852a62aca58eb143",
+  "unchangedProductTrees": {
+    "Maktabah-iOSNativeTests": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  }
+}

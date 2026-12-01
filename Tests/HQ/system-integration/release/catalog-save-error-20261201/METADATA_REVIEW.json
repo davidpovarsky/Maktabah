@@ -1,0 +1,55 @@
+{
+  "catalogSource": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+  "completePriorAttributionPreserved": true,
+  "explicitMergeRowsPreserved": [
+    "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+    "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift"
+  ],
+  "files": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 419837,
+      "sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5171,
+      "sha256": "b1e350412abcdf776ddb1ccb99da0a4efb4ad8198a4a23a7e5f19baaa002b313"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 26512,
+      "sha256": "f8acfc354da8f446333bb783f8c33d75645c11f27eff4954863ab5144ad9c154"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12598,
+      "sha256": "5f074a6a683ceb8c37d325389534b3708b5ae621611be6d3d3f1ab9ee4793722"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17044,
+      "sha256": "395278ad76d7c47ed6fe0c0c18886ae0fb8c19e0d31e781c4170dac70123b473"
+    },
+    "Tests/HQ/system-integration/release/catalog-save-error-20261201/PREPARED.json": {
+      "bytes": 3409,
+      "sha256": "b7777eaa23203794f8f8ecf66e0db2fa953f3ef21408336d5652112bdc9aaa10"
+    }
+  },
+  "nativeAcceptance": false,
+  "originalValidatorsUnchanged": true,
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "executionPaths": 45,
+      "onlyChangedInput": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "otherFieldsExact": true
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "executionPaths": 67,
+      "onlyChangedInput": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "otherFieldsExact": true
+    }
+  },
+  "reviewedAt": "2026-12-01T08:59:12.843512+00:00",
+  "sdkAcceptance": false,
+  "status": "EXACT_SIX_PATH_METADATA_REVIEW_PASS",
+  "testflightUploaded": false
+}

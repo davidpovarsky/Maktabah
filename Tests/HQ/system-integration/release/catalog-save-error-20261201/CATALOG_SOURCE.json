@@ -1,0 +1,23 @@
+{
+  "SDKAcceptance": false,
+  "base": "602fe7bf12db12a155e7fcfa51a96622f9d8cb87",
+  "canonicalRefChanged": false,
+  "catalogAddedBytes": 694,
+  "catalogAfterSHA256": "327d55eb8a311bd23e3e126fab794a18a1057cce18fd699f37289441f5a2e5c4",
+  "catalogBeforeSHA256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d",
+  "catalogSource": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+  "catalogTree": "f89e81c58340f4f122773a80bd47ed9e3e308ba8",
+  "hydration": {
+    "exactTrackedPath": "Source/Localizable.xcstrings",
+    "indexBefore": "S 100644 61fe4e5f53a2c019dca6050e46f442399d241048 0\tSource/Localizable.xcstrings\n",
+    "originalSHA256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d",
+    "source": "602fe7bf12db12a155e7fcfa51a96622f9d8cb87",
+    "sparseConfigurationChanged": false
+  },
+  "nativeAcceptance": false,
+  "originalPreparerSHA256": "5b116452dae1974c64b882c0878b81d249ce6210885b0bc84bea149db44e969d",
+  "root": "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-hosted-signing-review-20261201",
+  "startedAt": "2026-12-01T08:52:39.318063+00:00",
+  "status": "CATALOG_ONLY_SOURCE_COMMITTED",
+  "testflightUploaded": false
+}

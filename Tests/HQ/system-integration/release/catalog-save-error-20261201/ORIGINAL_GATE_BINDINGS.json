@@ -1,0 +1,26 @@
+{
+  "actualWrapperSHA256": "04547f49ac67352c1485b93985466e1be9740edf8b7cd21a9338ec23dd2530f2",
+  "bindings": [
+    [
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-hosted-signing-review-20261201"
+    ],
+    [
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\root-r1-sdk-intake-6f5-20261130\\final-source1",
+      "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r1-catalog-source-anchor-adoption-20261201\\final-source"
+    ],
+    [
+      "6ab5c7ea40482ef9261b5f2bc44a6492ca0ce89b",
+      "89b02fd84c882bded8e3530a2e64b05af5e17713"
+    ],
+    [
+      "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1",
+      "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c"
+    ]
+  ],
+  "nativeAcceptance": false,
+  "originalValidatorSHA256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "originalWrapperSHA256": "c37f0e2d48116cd3d4207f8ce888e4ee0bdbda6c0c185412a9b0fef568be4320",
+  "sdkAcceptance": false,
+  "status": "EXACT_ORIGINAL_GUARD_FOUR_BINDINGS_ONLY"
+}
