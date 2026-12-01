@@ -1607,10 +1607,6 @@
 			isa = PBXBuildFile;
 			fileRef = 5D76C876DACA4FD9E59BA006 /* MaktabahUserDataStorage.swift */;
 		};
-		1C199858BFA7B9F2D6701A06 /* AnnotationValueModels.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
-		};
 		852591D350CD5816547709AC /* LibraryTextSectionWindow.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 1018B99947BD315F54EBCC5D /* LibraryTextSectionWindow.swift */;
@@ -1619,23 +1615,11 @@
 			isa = PBXBuildFile;
 			fileRef = EE13F566B5783ABD938095B5 /* SefariaEmbeddedSharedStorage.swift */;
 		};
-		8A297AD1250FE1C102454298 /* MaktabahAppTheme.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 13DBEC7223ED5A84B5ADD5A2 /* MaktabahAppTheme.swift */;
-		};
 		3A476DF49199D9E61AB10361 /* SystemIntegration.xcstrings in Resources */ = {
 			isa = PBXBuildFile;
 			fileRef = F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */;
 		};
 
-		8650F4896EFD67A2AB7C1DE2 /* AnnotationValueModels.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
-		};
-		FCA6FD3CF6BB92F120B86CD2 /* AnnotationValueModels.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
-		};
 		AA01C1D953C4895459DE0FFA /* LegacyIdentitySharedDatabase.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = FE72462199492BC69C352C51 /* LegacyIdentitySharedDatabase.swift */;
@@ -1852,10 +1836,6 @@
 		DBE43CB413A08A94575F5744 /* AnnotationSortOption.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 717CAC6F1A8AE0029E817A1E /* AnnotationSortOption.swift */;
-		};
-		65340915988FA0D4F3CDC833 /* AnnotationValueModels.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
 		};
 		E99D1316C86C7D9C8E393B83 /* BooksData.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -2353,14 +2333,6 @@
 			isa = PBXBuildFile;
 			fileRef = E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */;
 		};
-		7A8700BE56A1B24D5C3001D4 /* SearchResultRow.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 3B635CB934DC796A49EC57EB /* SearchResultRow.swift */;
-		};
-		A1F332925C937F5DEA071004 /* iOSCustomIbarotTextView.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = E0A13BB1A8FF6A7F4F92E81E /* iOSCustomIbarotTextView.swift */;
-		};
 		2E5BB9DB7A1F53B9CBA34645 /* LibraryCompactTextView.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 2DC550D396FB5A2C8C581267 /* LibraryCompactTextView.swift */;
@@ -2550,10 +2522,6 @@
 			isa = PBXBuildFile;
 			fileRef = 717CAC6F1A8AE0029E817A1E /* AnnotationSortOption.swift */;
 		};
-		71F4E0392D943819EEE9D8BB /* AnnotationValueModels.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
-		};
 		856A0B2BDD0871CC2B10CD6F /* BooksData.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 0BDBB5901D02448C0FAC8B7D /* BooksData.swift */;
@@ -2601,10 +2569,6 @@
 		04805073181CBD28BD646E53 /* SearchResultItem.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 3E4AAFDD9CB6B89D5BDD2017 /* SearchResultItem.swift */;
-		};
-		BA31CEA0BCE1507AC4C0CB37 /* SearchResultRow.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 3B635CB934DC796A49EC57EB /* SearchResultRow.swift */;
 		};
 		C7A46FE7F8BEEBADFF2D06CE /* BackendComposition.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -2986,14 +2950,6 @@
 			isa = PBXBuildFile;
 			fileRef = 586603C8BF835E2222761580 /* SefariaRuntimeManager.swift */;
 		};
-		1C20288E899D45EED6BCBAC6 /* MaktabahAppTheme.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 13DBEC7223ED5A84B5ADD5A2 /* MaktabahAppTheme.swift */;
-		};
-		99DF6810CD5B6BD72C09B544 /* iOSCustomIbarotTextView.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = E0A13BB1A8FF6A7F4F92E81E /* iOSCustomIbarotTextView.swift */;
-		};
 		418FF6C26EDB69DBB8F4A09A /* ChavrusaSefariaBridgeModule.m in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 4B6D8439A1BBFA9ED9AFCE37 /* ChavrusaSefariaBridgeModule.m */;
@@ -3074,29 +3030,9 @@
 			isa = PBXBuildFile;
 			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
 		};
-		6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
-		};
-		D476616A990F312F795935C6 /* CleanedTextResult.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
-		};
-		862B74FF5B754AB74358E6BB /* CleanedTextResult.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
-		};
-		485C6DD7A867A6F3A231561D /* CleanedTextResult.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
-		};
 		D21A44B0B937EEF7ED9762F9 /* LibraryStudyLayoutPreferences.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */;
-		};
-		1B58DB9812FA941C50A7ACD7 /* CleanedTextResult.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
 		};
 		AE4B8FF91EAE0C191823E706 /* LibraryStudyLayoutPreferences.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -3367,10 +3303,6 @@
 			isa = PBXBuildFile;
 			fileRef = 717CAC6F1A8AE0029E817A1E /* AnnotationSortOption.swift */;
 		};
-		52A5724480C1809929E97507 /* AnnotationValueModels.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */;
-		};
 		0815400D8CF64E65732EF6E6 /* BooksData.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 0BDBB5901D02448C0FAC8B7D /* BooksData.swift */;
@@ -3398,10 +3330,6 @@
 		02E637DAD5D22C3B0981CA41 /* CleanedTextKey.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 40F2C994FFD01E6E1D1DA2A0 /* CleanedTextKey.swift */;
-		};
-		E2C43485EDDC439502A9CBC3 /* CleanedTextResult.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 5FC9AB260388890E8F080516 /* CleanedTextResult.swift */;
 		};
 		488583B7375761DD1FF0162E /* ProcessedArabicContent.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -3815,14 +3743,6 @@
 			isa = PBXBuildFile;
 			fileRef = 586603C8BF835E2222761580 /* SefariaRuntimeManager.swift */;
 		};
-		CEE711855CA362284C017392 /* MaktabahAppTheme.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = 13DBEC7223ED5A84B5ADD5A2 /* MaktabahAppTheme.swift */;
-		};
-		B199DE0F593D90652BDCB90C /* iOSCustomIbarotTextView.swift in Sources */ = {
-			isa = PBXBuildFile;
-			fileRef = E0A13BB1A8FF6A7F4F92E81E /* iOSCustomIbarotTextView.swift */;
-		};
 		7C5403D0FBEFA312EC3F5469 /* ChavrusaSefariaBridgeModule.m in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 4B6D8439A1BBFA9ED9AFCE37 /* ChavrusaSefariaBridgeModule.m */;
@@ -3990,6 +3910,50 @@
 		5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 03E443B047837C3883245095 /* LibraryStudyTextContext.swift */;
+		};
+		F54CCB54DEA9848BDEA55BF4 /* Annotation.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 591AC2B1E37F6F099A863F3A /* Annotation.swift */;
+		};
+		BAA99A831D776BE0EF10F607 /* ReaderState.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */;
+		};
+		9CD81ADEC99A03DB71E0DD1B /* Annotation.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 591AC2B1E37F6F099A863F3A /* Annotation.swift */;
+		};
+		1E981991C90B1DE3AECB8256 /* ReaderState.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */;
+		};
+		DE379B41D1F8BDA1FFF2CEF0 /* SearchResultsListView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FF71DBAD781B3745EC5B6D3A /* SearchResultsListView.swift */;
+		};
+		8859C9EDA3854C68FBF7E61E /* MaktabahApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1E5AF75C484D32159891FC54 /* MaktabahApp.swift */;
+		};
+		56A8269342D03099E2A9DE06 /* iOSIbarotTextView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6D55CE5E829F49FFB8432177 /* iOSIbarotTextView.swift */;
+		};
+		BCA2E4DA35BBF1F676CE5914 /* Annotation.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 591AC2B1E37F6F099A863F3A /* Annotation.swift */;
+		};
+		EDB212EBC13606106F0D1113 /* ReaderState.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */;
+		};
+		CC6478A97D3E042BCD8922B9 /* MaktabahApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1E5AF75C484D32159891FC54 /* MaktabahApp.swift */;
+		};
+		1516B61C056C434A578E72E8 /* iOSIbarotTextView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6D55CE5E829F49FFB8432177 /* iOSIbarotTextView.swift */;
 		};
 /* End PBXBuildFile section */
 
@@ -5023,12 +4987,6 @@
 			path = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = "Source/Features/Annotations/Models/AnnotationValueModels.swift";
-			sourceTree = SOURCE_ROOT;
-		};
 		1018B99947BD315F54EBCC5D /* LibraryTextSectionWindow.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -5039,12 +4997,6 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift";
-			sourceTree = SOURCE_ROOT;
-		};
-		13DBEC7223ED5A84B5ADD5A2 /* MaktabahAppTheme.swift */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = "Source/UI/iOS/MaktabahAppTheme.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */ = {
@@ -5895,18 +5847,6 @@
 			path = "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift";
 			sourceTree = SOURCE_ROOT;
 		};
-		3B635CB934DC796A49EC57EB /* SearchResultRow.swift */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = "Source/Features/Search/iOS/SearchResultRow.swift";
-			sourceTree = SOURCE_ROOT;
-		};
-		E0A13BB1A8FF6A7F4F92E81E /* iOSCustomIbarotTextView.swift */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift";
-			sourceTree = SOURCE_ROOT;
-		};
 		2DC550D396FB5A2C8C581267 /* LibraryCompactTextView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -6008,12 +5948,6 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift";
-			sourceTree = SOURCE_ROOT;
-		};
-		5FC9AB260388890E8F080516 /* CleanedTextResult.swift */ = {
-			isa = PBXFileReference;
-			lastKnownFileType = sourcecode.swift;
-			path = "Source/Features/Reader/Models/CleanedTextResult.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */ = {
@@ -6177,6 +6111,36 @@
 			isa = PBXFileReference;
 			lastKnownFileType = text.json.xcstrings;
 			path = "Source/Features/Annotations/Models/Annotation.xcstrings";
+			sourceTree = SOURCE_ROOT;
+		};
+		591AC2B1E37F6F099A863F3A /* Annotation.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Annotations/Models/Annotation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Reader/Models/ReaderState.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FF71DBAD781B3745EC5B6D3A /* SearchResultsListView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Features/Search/iOS/SearchResultsListView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		1E5AF75C484D32159891FC54 /* MaktabahApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/UI/iOS/MaktabahApp.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6D55CE5E829F49FFB8432177 /* iOSIbarotTextView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -8073,10 +8037,8 @@
 				3E50A757BEB21CC47D5DD9EC /* MaktabahUserDataEnvironment.swift */,
 				DE03571127DB2E921A63C123 /* MaktabahUserDataFileLease.swift */,
 				5D76C876DACA4FD9E59BA006 /* MaktabahUserDataStorage.swift */,
-				A302FBBEA8EBBBD59BC7FCCF /* AnnotationValueModels.swift */,
 				1018B99947BD315F54EBCC5D /* LibraryTextSectionWindow.swift */,
 				EE13F566B5783ABD938095B5 /* SefariaEmbeddedSharedStorage.swift */,
-				13DBEC7223ED5A84B5ADD5A2 /* MaktabahAppTheme.swift */,
 				F001020D57DAE10C2E7B85F2 /* SystemIntegration.xcstrings */,
 				27CEA163B60EE5AE993483F7 /* MaktabahIntentsExtension.swift */,
 				F39B8E7D03CB5116971611CD /* AppMode.swift */,
@@ -8217,8 +8179,6 @@
 				3A84E484F01FD8EE307DC74B /* Acronyms.json */,
 				97132EFED155E52894085AE9 /* dictionary.json */,
 				E52EA905232C6EE391013171 /* SefariaOriginalTextReadControl.swift */,
-				3B635CB934DC796A49EC57EB /* SearchResultRow.swift */,
-				E0A13BB1A8FF6A7F4F92E81E /* iOSCustomIbarotTextView.swift */,
 				2DC550D396FB5A2C8C581267 /* LibraryCompactTextView.swift */,
 				EB04D574DEBA9A5C2DE55658 /* ReaderSelectionRangeMapper.swift */,
 				B90E2009D2B05C2985DE7B5D /* ReaderSearchContextCoordinator.swift */,
@@ -8235,7 +8195,6 @@
 				91C508FDD9DDB510B9BE4091 /* MaktabahCompactSourceLinksView.swift */,
 				B6EC1ADDB60E65D026427641 /* MaktabahExtensionViewHost.swift */,
 				03E443B047837C3883245095 /* LibraryStudyTextContext.swift */,
-				5FC9AB260388890E8F080516 /* CleanedTextResult.swift */,
 				FB56144A730A88545241CFC6 /* LibraryStudyLayoutPreferences.swift */,
 				2F36051C133C78F96FE6A247 /* OtzariaDatabaseStorage.swift */,
 				262200D275B93BE95DE11DCF /* ReaderDestinationResolver.swift */,
@@ -8262,6 +8221,11 @@
 				C3A83923CAD26D986E401236 /* Rowi.swift */,
 				8D9581238AD5D798DB29C027 /* TabaqaGroup.swift */,
 				603A4E7222CCE4AB972E41B7 /* Annotation.xcstrings */,
+				591AC2B1E37F6F099A863F3A /* Annotation.swift */,
+				0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */,
+				FF71DBAD781B3745EC5B6D3A /* SearchResultsListView.swift */,
+				1E5AF75C484D32159891FC54 /* MaktabahApp.swift */,
+				6D55CE5E829F49FFB8432177 /* iOSIbarotTextView.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -9276,7 +9240,6 @@
 				94A3D0C76D647D289B857109 /* ActionOccurrenceCoveragePolicy.swift in Sources */,
 				FF6F2C5D88653B72B6978794 /* OtzariaExactOccurrenceOperation.swift in Sources */,
 				621609BD78BD7727EF7ABCE8 /* OtzariaExactOccurrenceModels.swift in Sources */,
-				8650F4896EFD67A2AB7C1DE2 /* AnnotationValueModels.swift in Sources */,
 				AA01C1D953C4895459DE0FFA /* LegacyIdentitySharedDatabase.swift in Sources */,
 				91389C4A26A8D3AD1C60DD51 /* MaktabahUserDataBootstrap.swift in Sources */,
 				E913CD11047BF6B5BF719909 /* MaktabahUserDataEnvironment.swift in Sources */,
@@ -9285,7 +9248,6 @@
 				6359DED80E3E9DF8D8AA3622 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				53F3F4521A5DE9A94E5D929B /* LibraryTextSectionWindow.swift in Sources */,
 				315CB8E4DC1075256E09BA4D /* SefariaOriginalTextReadControl.swift in Sources */,
-				D476616A990F312F795935C6 /* CleanedTextResult.swift in Sources */,
 				8E78E5ABD8A838E741C644C9 /* LibraryCatalogCategoryIdentity.swift in Sources */,
 			);
 		};
@@ -9663,7 +9625,6 @@
 				6D689CE9D7D7418D5F23E4DF /* ActionOccurrenceCoveragePolicy.swift in Sources */,
 				77626BD0CAC8E2428A88F0BB /* OtzariaExactOccurrenceOperation.swift in Sources */,
 				1ECEA89930E2CB726019F133 /* OtzariaExactOccurrenceModels.swift in Sources */,
-				FCA6FD3CF6BB92F120B86CD2 /* AnnotationValueModels.swift in Sources */,
 				D5C26837CECB332DE1E26707 /* LegacyIdentitySharedDatabase.swift in Sources */,
 				4341D61A75965AA2A1956A1A /* MaktabahUserDataBootstrap.swift in Sources */,
 				C9D03389BED206A1A2C28E79 /* MaktabahUserDataEnvironment.swift in Sources */,
@@ -9672,7 +9633,6 @@
 				EE91B8EB577A76BF8BB67836 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				110308554AF3F049726A7B58 /* LibraryTextSectionWindow.swift in Sources */,
 				DAE02CBE9D00C637E82D550D /* SefariaOriginalTextReadControl.swift in Sources */,
-				862B74FF5B754AB74358E6BB /* CleanedTextResult.swift in Sources */,
 				DF28B277690BE25B7E07818A /* LibraryCatalogCategoryIdentity.swift in Sources */,
 			);
 		};
@@ -10347,15 +10307,10 @@
 				9026792C8DE37AB66C5F1BFA /* MaktabahUserDataEnvironment.swift in Sources */,
 				9AC624F7917418397634BC15 /* MaktabahUserDataFileLease.swift in Sources */,
 				0CCD4CFA3707872ADD0F4396 /* MaktabahUserDataStorage.swift in Sources */,
-				1C199858BFA7B9F2D6701A06 /* AnnotationValueModels.swift in Sources */,
 				852591D350CD5816547709AC /* LibraryTextSectionWindow.swift in Sources */,
 				FAF5E4E1C03E6588F67C0414 /* SefariaEmbeddedSharedStorage.swift in Sources */,
-				8A297AD1250FE1C102454298 /* MaktabahAppTheme.swift in Sources */,
 				AAF093308365507F4020DFBC /* SefariaOriginalTextReadControl.swift in Sources */,
-				7A8700BE56A1B24D5C3001D4 /* SearchResultRow.swift in Sources */,
-				A1F332925C937F5DEA071004 /* iOSCustomIbarotTextView.swift in Sources */,
 				2E5BB9DB7A1F53B9CBA34645 /* LibraryCompactTextView.swift in Sources */,
-				6D2AF90C3428CBFF9FC70F14 /* CleanedTextResult.swift in Sources */,
 				0D09E2E0843AD616F4ABDFD8 /* OtzariaDatabaseStorage.swift in Sources */,
 				8F4A5EC8AA3023B014FE7073 /* SpotlightLibraryIdentity.swift in Sources */,
 				9BA6ACD3454EE12BDA59859F /* SpotlightCatalogProjection.swift in Sources */,
@@ -10418,8 +10373,8 @@
 				A6EC9A8D905D8A10E7FA55B3 /* NSAttributedString+Archiving.swift in Sources */,
 				3C0E1C6DEBDC827F72134C40 /* PlatformColor+Hex.swift in Sources */,
 				B39A68D98858AEE179A117A0 /* RandomAccessCollection+Insertion.swift in Sources */,
+				F54CCB54DEA9848BDEA55BF4 /* Annotation.swift in Sources */,
 				DBE43CB413A08A94575F5744 /* AnnotationSortOption.swift in Sources */,
-				65340915988FA0D4F3CDC833 /* AnnotationValueModels.swift in Sources */,
 				E99D1316C86C7D9C8E393B83 /* BooksData.swift in Sources */,
 				00878949F498BC0FA4AB57C9 /* CategoryData.swift in Sources */,
 				7C212F87707222C7D88F3634 /* Muallif.swift in Sources */,
@@ -10429,8 +10384,8 @@
 				609D36DC1C22358EE5180052 /* BackgroundColor.swift in Sources */,
 				CF1CC8B6F3843936DF2222CD /* BookContent.swift in Sources */,
 				9DBE675669E23085267FADD1 /* CleanedTextKey.swift in Sources */,
-				485C6DD7A867A6F3A231561D /* CleanedTextResult.swift in Sources */,
 				F8889269A12FB6ABF50A1270 /* ProcessedArabicContent.swift in Sources */,
+				BAA99A831D776BE0EF10F607 /* ReaderState.swift in Sources */,
 				5DE016A79093654392F44CFE /* TOC.swift in Sources */,
 				308E1AE94F8ECAED9AA89B13 /* TOCNode.swift in Sources */,
 				558D54104BDB40344A143680 /* CopyableResult.swift in Sources */,
@@ -10586,8 +10541,8 @@
 				7D4068EF9D1D3FE4FD38C402 /* NSAttributedString+Archiving.swift in Sources */,
 				42EA34EE655E7882F843C826 /* PlatformColor+Hex.swift in Sources */,
 				51830C0B596D6160428A9CF1 /* RandomAccessCollection+Insertion.swift in Sources */,
+				9CD81ADEC99A03DB71E0DD1B /* Annotation.swift in Sources */,
 				E0E49A6A5A343AFA822C51E8 /* AnnotationSortOption.swift in Sources */,
-				71F4E0392D943819EEE9D8BB /* AnnotationValueModels.swift in Sources */,
 				856A0B2BDD0871CC2B10CD6F /* BooksData.swift in Sources */,
 				522F7F74F3108C30CB31D369 /* CategoryData.swift in Sources */,
 				1B6094089ABA04F2AB387D7A /* Muallif.swift in Sources */,
@@ -10597,13 +10552,13 @@
 				C820D3916CBFD76FE1163023 /* BackgroundColor.swift in Sources */,
 				CF766162A44D63C65DE78D8E /* BookContent.swift in Sources */,
 				4E5A4A812B188FE535F45683 /* CleanedTextKey.swift in Sources */,
-				1B58DB9812FA941C50A7ACD7 /* CleanedTextResult.swift in Sources */,
 				CB7770348573BDD17961864C /* ProcessedArabicContent.swift in Sources */,
+				1E981991C90B1DE3AECB8256 /* ReaderState.swift in Sources */,
 				0BEDF5E1E3C4209261EDB3AC /* TOC.swift in Sources */,
 				8AEAE0AEBA4677BB934F1A70 /* TOCNode.swift in Sources */,
 				5486497AB3F6347624B26E03 /* CopyableResult.swift in Sources */,
 				04805073181CBD28BD646E53 /* SearchResultItem.swift in Sources */,
-				BA31CEA0BCE1507AC4C0CB37 /* SearchResultRow.swift in Sources */,
+				DE379B41D1F8BDA1FFF2CEF0 /* SearchResultsListView.swift in Sources */,
 				C7A46FE7F8BEEBADFF2D06CE /* BackendComposition.swift in Sources */,
 				60A5083B5298EB2DD0E38823 /* BackendCoordinator.swift in Sources */,
 				1FBC82CF090436221E1561D9 /* LegacyIdentityRegistry.swift in Sources */,
@@ -10703,8 +10658,8 @@
 				DD1B3895B27713BA8DD4AA70 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				034AF21B36F56D3E0E2D4752 /* SefariaExpoLifecycleAdapter.swift in Sources */,
 				905ADB6CD3752D0DCDEADE85 /* SefariaRuntimeManager.swift in Sources */,
-				1C20288E899D45EED6BCBAC6 /* MaktabahAppTheme.swift in Sources */,
-				99DF6810CD5B6BD72C09B544 /* iOSCustomIbarotTextView.swift in Sources */,
+				8859C9EDA3854C68FBF7E61E /* MaktabahApp.swift in Sources */,
+				56A8269342D03099E2A9DE06 /* iOSIbarotTextView.swift in Sources */,
 				418FF6C26EDB69DBB8F4A09A /* ChavrusaSefariaBridgeModule.m in Sources */,
 				635A6431F5753966AC44386D /* ChavrusaSefariaBridgeModule.swift in Sources */,
 			);
@@ -10757,8 +10712,8 @@
 				3C939ACFC9D8639C23AC216F /* NSAttributedString+Archiving.swift in Sources */,
 				002EB7BC9449ECC379DB8A5F /* PlatformColor+Hex.swift in Sources */,
 				5AE7DFD2992FEAA57D25B602 /* RandomAccessCollection+Insertion.swift in Sources */,
+				BCA2E4DA35BBF1F676CE5914 /* Annotation.swift in Sources */,
 				A0443D21435D924B0F943672 /* AnnotationSortOption.swift in Sources */,
-				52A5724480C1809929E97507 /* AnnotationValueModels.swift in Sources */,
 				0815400D8CF64E65732EF6E6 /* BooksData.swift in Sources */,
 				DBA3EC485F6599F28A05B29A /* CategoryData.swift in Sources */,
 				4712FF834DED97BF9D5EEB66 /* Muallif.swift in Sources */,
@@ -10768,8 +10723,8 @@
 				11554E9CD4C333FB838E05DD /* BackgroundColor.swift in Sources */,
 				E29EF41CF219BD31996A1EC0 /* BookContent.swift in Sources */,
 				02E637DAD5D22C3B0981CA41 /* CleanedTextKey.swift in Sources */,
-				E2C43485EDDC439502A9CBC3 /* CleanedTextResult.swift in Sources */,
 				488583B7375761DD1FF0162E /* ProcessedArabicContent.swift in Sources */,
+				EDB212EBC13606106F0D1113 /* ReaderState.swift in Sources */,
 				9B6DB25BB72E264175538A45 /* TOC.swift in Sources */,
 				0090C70AD89C0C8E6B0C25F1 /* TOCNode.swift in Sources */,
 				B02C3B869A7A92465705CBE1 /* CopyableResult.swift in Sources */,
@@ -10872,8 +10827,8 @@
 				CD6E28B2B7FB4EFB0F70E255 /* SefariaEmbeddedSharedStorage.swift in Sources */,
 				44020AD6324B439E00656204 /* SefariaExpoLifecycleAdapter.swift in Sources */,
 				FBD5526EC77AAB7916722137 /* SefariaRuntimeManager.swift in Sources */,
-				CEE711855CA362284C017392 /* MaktabahAppTheme.swift in Sources */,
-				B199DE0F593D90652BDCB90C /* iOSCustomIbarotTextView.swift in Sources */,
+				CC6478A97D3E042BCD8922B9 /* MaktabahApp.swift in Sources */,
+				1516B61C056C434A578E72E8 /* iOSIbarotTextView.swift in Sources */,
 				7C5403D0FBEFA312EC3F5469 /* ChavrusaSefariaBridgeModule.m in Sources */,
 				601562BE2A10AB887231BA08 /* ChavrusaSefariaBridgeModule.swift in Sources */,
 			);
