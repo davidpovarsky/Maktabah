@@ -203,6 +203,7 @@ struct SearchResultRow: View {
     var mode: SearchMode = .phrase
     var nearDistance: Int = 10
     @State private var resolvedSnippet: NSAttributedString?
+    @State private var resolvedRequestID: SearchHitResolver.RequestID?
 
     private var isHebrewBackend: Bool {
         item.archive == "Otzaria" || item.archive == "Sefaria" || item.archive == "Zayit" || item.backendLocator != nil
@@ -236,6 +237,9 @@ struct SearchResultRow: View {
     }
 
     var body: some View {
+        let resolver = SearchHitResolver.shared
+        let requestID = resolver.requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
+        let currentSnippet = resolvedRequestID == requestID ? resolvedSnippet : nil
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 if showsBookTitle {
@@ -296,7 +300,7 @@ struct SearchResultRow: View {
                 }
             }
 
-            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? resolvedSnippet ?? SearchHitResolver.shared.cachedSnippet(for: item) {
+            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? currentSnippet ?? resolver.cachedSnippet(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance) {
                 if !isExpanded {
                     Text(AttributedString(snippet))
                         .font(isHebrewBackend || !snippet.string.containsArabicCharacters ? .body : ReaderViewModel.kfgqpc)
@@ -307,26 +311,29 @@ struct SearchResultRow: View {
                 Text("...")
                     .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
                     .foregroundColor(.secondary)
-                    .task(id: item.id) {
-                        do {
-                            try await Task.sleep(for: .seconds(0.05))
-                        } catch {
-                            return
-                        }
-                        guard !keywords.isEmpty else { return }
-                        if let resolved = await SearchHitResolver.shared.resolveSnippet(
-                            for: item,
-                            keywords: keywords,
-                            mode: mode,
-                            nearDistance: nearDistance
-                        ) {
-                            resolvedSnippet = resolved
-                        }
-                    }
             }
         }
         .padding(.vertical, 2)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .task(id: requestID) {
+            resolvedSnippet = nil
+            resolvedRequestID = nil
+            guard !item.hasResolvedSnippet, !keywords.isEmpty else { return }
+            do {
+                try await Task.sleep(for: .seconds(0.05))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled else { return }
+            if let resolved = await resolver.resolveSnippet(
+                for: item, keywords: keywords, mode: mode, nearDistance: nearDistance
+            ) {
+                guard !Task.isCancelled,
+                      resolver.requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance) == requestID else { return }
+                resolvedRequestID = requestID
+                resolvedSnippet = resolved
+            }
+        }
     }
 }
 

@@ -1,0 +1,69 @@
+{
+  "scope": "SOURCE_INTAKE_WITH_EXACT_PREVIOUS_COMPONENT_EVIDENCE_REUSE",
+  "parent": "9e34cb4916cdc9c73c515c96b242dfa52b727198",
+  "donor": "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+  "donor_parents": [
+    "e4982e89c08ac558dea43d34b2ff733715e50916",
+    "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "56213b1928c447652dd55c4fc04dc06c71ae66d0"
+  ],
+  "source_preimages_equal": true,
+  "evidence_rechecked_by_hash": [
+    {
+      "receipt": "docs/hq-integration/otz-pro02-library-20261201/linux-candidate/RESULT.json",
+      "sha256": "1eb058a9c8eb206b42553ecea0ddd735f3bd427696556ffd3a14362dd5f1c460",
+      "bound_files": {
+        "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+        "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+        "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+        "Source/Otzaria/Storage/ITorahSharedContainer.swift": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313",
+        "Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift": "70f679e92cf8fd8c4db63da1fae42857b2ef00a8426708bfaaef6cd86633ef14",
+        "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+      },
+      "scope": "complete-production-storage-source-real-Linux-filesystem-SQLite"
+    },
+    {
+      "receipt": "docs/hq-integration/otz-pro02-study-20261201/google-01/RESULT.json",
+      "sha256": "803155981eb657551867a4d29dde5f80d2d606c894d6122953350828915aca04",
+      "bound_files": {
+        "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "Source/LibraryBackend/LibraryBackendProtocols.swift": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+        "Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+        "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8",
+        "Tests/HQ/otz-pro02-study-20261201/OriginalStudyPresentation.swift": "5a823e2d7a9995490fba070471c4f5f503a146419adf2a073ffc69b644ca0482",
+        "Tests/HQ/otz-pro02-study-20261201/StudyPresentationIndexChecks.swift": "99a809d4d62abbea016cc0a2e0c752e3676027668574a5c1e2a55f958f7ad351",
+        "Tests/HQ/otz-pro02-study-20261201/ProductionGraphCases.swift": "b6f58e8a91315d4fd396f10e9a6fa151eb43ab1dfb675c817b7b3022aecdf3b0",
+        "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3",
+        "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift": "abb95d45c7f9a7d9ffc0a97d9fc97787e3b9aa4696ad5430a2f1a1ede8b7ecf1",
+        "Tests/HQ/otz-pro02-study-20261201/BASELINE.json": "e6627c6a613439b7b7ebe0d06b65a33db2874a4a4b4eae3c0b3a134d2df13843",
+        "Tests/HQ/otz-pro02-study-20261201/run.py": "0ac1176e0abff559bca72881977ab9b6855e14906476171448005dd689f2210f"
+      },
+      "scope": "Original-controller equivalence and actual captured full-v40 metadata component timing"
+    }
+  ],
+  "search_resolver_sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+  "changed_product_paths": [
+    "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+    "Source/Features/Search/iOS/SearchResultsListView.swift",
+    "Source/Features/Search/macOS/OptionSearchVC.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+  ],
+  "native_test_count": 0,
+  "repeated_component_tests": 0,
+  "historical_receipt_relabelled": false,
+  "accepted_scope": {
+    "library": "84 original complete production storage component controls; Linux Foundation/SQLite, not Darwin/native app",
+    "search": "15 original resolver controls; held database/text boundaries; not app or corpus",
+    "study": "10505 assertions,106 graphs, actual captured full-v40 metadata; no hydration/rendering/scroll-memory claim"
+  },
+  "remaining": [
+    "Actual candidate Apple compilation",
+    "Darwin storage locking/migration and full production installation",
+    "Native Search/Study22/original UI and performance",
+    "Combined final source/dependency admission"
+  ]
+}

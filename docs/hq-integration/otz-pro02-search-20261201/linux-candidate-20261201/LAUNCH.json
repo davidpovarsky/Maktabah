@@ -1,0 +1,22 @@
+{
+  "pid": 1066213,
+  "scratch": "/tmp/otz-pro02-search-20261201-linux-n343ion5",
+  "argv": [
+    "python3",
+    "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/retry2/run.py",
+    "run",
+    "--inputs",
+    "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs",
+    "--output",
+    "/tmp/otz-pro02-search-20261201-linux-n343ion5/result",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "--variant",
+    "candidate",
+    "--jobs",
+    "1"
+  ],
+  "platform": "x86_64-unknown-linux-gnu",
+  "toolchain": "Swift 6.4.3",
+  "status": "RUNNING; no result yet"
+}

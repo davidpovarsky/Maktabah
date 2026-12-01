@@ -1,0 +1,85 @@
+{
+  "scope": "Exact SwiftUI SearchResultRow + exact AppKit cell render/resolve methods; explicit enclosing app/model/text boundaries, not full application or UI execution",
+  "inputs": [
+    {
+      "staged": "common/SearchHitResolver.swift",
+      "source": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "bytes": 6303,
+      "full_source_sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "extraction": null
+    },
+    {
+      "staged": "common/SearchResultItem.swift",
+      "source": "Source/Features/Search/Models/SearchResultItem.swift",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "bytes": 6608,
+      "full_source_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "extraction": null
+    },
+    {
+      "staged": "common/SearchMode.swift",
+      "source": "Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "bytes": 729,
+      "full_source_sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "extraction": null
+    },
+    {
+      "staged": "common/OriginalLocatorTypes.swift",
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "bytes": 2945,
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "extraction": "Exact prefix through TextLocator"
+    },
+    {
+      "staged": "common/Boundaries.swift",
+      "source": "Tests/HQ/otz-pro02-search-20261201/Boundaries.swift",
+      "sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "bytes": 4107,
+      "full_source_sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "extraction": null
+    },
+    {
+      "staged": "ios/OriginalSearchResultRow.swift",
+      "source": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "sha256": "3722c1bb35945eb06756af4cda592e9ab1f80f46c811c7f8ae0297f5c9cfd894",
+      "bytes": 6569,
+      "full_source_sha256": "09b0b02fc45046854121489c9e078dbb206880c85076a66cc4cb7d8d41fd6671",
+      "extraction": "Exact complete SearchResultRow plus imports"
+    },
+    {
+      "staged": "ios/UIBoundaries.swift",
+      "source": "Explicit typography/text-property boundaries",
+      "sha256": "7a33193232201e4ee1da1745e736707abbaebadae42e70781b9d6a5018985d36",
+      "bytes": 187,
+      "full_source_sha256": "7a33193232201e4ee1da1745e736707abbaebadae42e70781b9d6a5018985d36",
+      "extraction": null
+    },
+    {
+      "staged": "macos/OriginalOptionSearchHooks.swift",
+      "source": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "sha256": "1c6ae680c80d50934456882cbb18185dc112d8d599f99a3616f79dd01b7879f6",
+      "bytes": 4690,
+      "full_source_sha256": "78e2c421451f86386749f07a4f67f7c4b99478f627cbac92fcc14df3c5d97379",
+      "extraction": "Exact CellTaskBox, tableView viewFor and scheduleSnippetResolution; explicit NSViewController shell"
+    },
+    {
+      "staged": "macos/FtsQueryParser.swift",
+      "source": "Source/Core/SearchEngine/FtsQueryParser.swift",
+      "sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+      "bytes": 6687,
+      "full_source_sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+      "extraction": null
+    },
+    {
+      "staged": "macos/TextBoundaries.swift",
+      "source": "Explicit text dependencies of original FtsQueryParser",
+      "sha256": "cfe9a228b2a365f64d24ad3b01876a89a552a1bc8eb5d45b75f7e3a681dfed5e",
+      "bytes": 131,
+      "full_source_sha256": "cfe9a228b2a365f64d24ad3b01876a89a552a1bc8eb5d45b75f7e3a681dfed5e",
+      "extraction": null
+    }
+  ]
+}

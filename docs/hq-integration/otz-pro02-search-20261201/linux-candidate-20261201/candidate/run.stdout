@@ -1,0 +1,78 @@
+[
+  {
+    "detail" : "",
+    "name" : "identical_request_reuses_original_cache",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "same_result_new_keywords_gets_new_snippet",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "same_result_new_mode_gets_new_snippet",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "same_result_new_distance_gets_new_snippet",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "provider_hit_language_is_part_of_identity",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "provider_hit_backend_is_part_of_identity",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "nil_and_empty_version_do_not_alias",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "locator_fields_do_not_alias_via_delimiters",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "locator_identity_preserves_exact_unicode_bytes",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "keyword_array_boundaries_do_not_alias",
+    "passed" : true
+  },
+  {
+    "detail" : "old=nil; cached=around:fresh:[\"alpha\"]",
+    "name" : "clear_cache_rejects_late_old_publication",
+    "passed" : true
+  },
+  {
+    "detail" : "childCancellation=[true]; result=nil",
+    "name" : "parent_cancellation_reaches_fetch_and_prevents_cache_write",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "already_cancelled_request_cannot_publish_cache_hit",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "missing_content_does_not_poison_retry",
+    "passed" : true
+  },
+  {
+    "detail" : "",
+    "name" : "row_request_identity_changes_on_cache_reset",
+    "passed" : true
+  }
+]
+SUMMARY passed=15 failed=0 total=15

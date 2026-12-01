@@ -29,7 +29,7 @@ struct LibraryStudyCommentaryPane: View {
         }
     }
     private var rows: [LibraryStudySourceBlock] {
-        model.blocks.filter { !model.displayedLinks(for: $0.locator, groups: groupIDs).isEmpty }
+        model.displayedBlocks(groups: groupIDs)
     }
     private var selection: Binding<String> {
         Binding(get: {

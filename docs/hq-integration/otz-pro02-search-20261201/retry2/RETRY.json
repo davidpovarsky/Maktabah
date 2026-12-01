@@ -1,0 +1,27 @@
+{
+  "purpose": "Candidate-only retry after observed host posix_spawn EAGAIN; preserve completed baseline",
+  "inputs_manifest_sha256": "e9928a79c227499ff834e9a6201991cb2bbefc3d7d077f9633fd4030a7c41f1c",
+  "candidate_resolver_sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+  "original_staged_runner_sha256": "9f63f5622c23ae3132287e5e70579d21d25c7d89e8ab49a5332d834d33fba2be",
+  "runner_sha256": "73a25b79613568e351abda840f8569e1281f767bb39b734cad2dc740a0d41746",
+  "runner_bytes": 7304,
+  "argv": [
+    "python3",
+    "retry2/run.py",
+    "run",
+    "--inputs",
+    "inputs",
+    "--output",
+    "<fresh-output>",
+    "--swiftc",
+    "<verified-Apple-swiftc>",
+    "--variant",
+    "candidate",
+    "--jobs",
+    "1"
+  ],
+  "execution_owner": "/root",
+  "actual_execution_status": "PENDING; runner preparation is not a test result",
+  "retained_baseline_result": "Parent observed strict Swift 6 compile success, executable 2 PASS / 12 FAIL. Raw log retention is owned by parent.",
+  "candidate_attempt1_status": "Parent observed five posix_spawn Resource temporarily unavailable (35) errors, no source diagnostics. NOT_COMPILED."
+}

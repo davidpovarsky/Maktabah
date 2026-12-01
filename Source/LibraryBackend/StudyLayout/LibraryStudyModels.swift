@@ -41,6 +41,95 @@ struct LibraryStudyGraph: Hashable, Sendable {
     }
 }
 
+
+/// Reader-owned lookup for presentation and one-way semantic following.
+/// Build once for a published graph and the reader's actual visible block order.
+/// Link offsets retain provider order and duplicate relationship identities.
+struct LibraryStudyPresentationIndex: Sendable {
+    private let links: [LibraryStudyLink]
+    private let sourceLocators: [TextLocator]
+    private let sourcePositions: [TextLocator: Int]
+    private let displayedLinkIndices: [TextLocator: [String: [Int]]]
+    private let firstCoveringRows: [TextLocator: [String: Int]]
+    private let rowsByGroup: [String: [Int]]
+
+    init(graph: LibraryStudyGraph, sourceLocators: [TextLocator]) {
+        self.links = graph.links
+        self.sourceLocators = sourceLocators
+        var positions: [TextLocator: Int] = [:]
+        for (offset, locator) in sourceLocators.enumerated() where positions[locator] == nil {
+            positions[locator] = offset
+        }
+
+        var displayed: [TextLocator: [String: [Int]]] = [:]
+        var covering: [TextLocator: [String: Int]] = [:]
+        for (offset, link) in graph.links.enumerated() {
+            guard let first = link.sourceLocators.compactMap({ positions[$0] }).min() else { continue }
+            let displayLocator = sourceLocators[first]
+            let group = link.groupID
+            displayed[displayLocator, default: [:]][group, default: []].append(offset)
+            for anchor in link.sourceLocators where positions[anchor] != nil {
+                if let previous = covering[anchor]?[group], previous <= first { continue }
+                covering[anchor, default: [:]][group] = first
+            }
+        }
+
+        var rows: [String: [Int]] = [:]
+        // Keep repeated visible locators too: the original fallback selects the
+        // last displayed row before the first occurrence of the active locator.
+        for (offset, locator) in sourceLocators.enumerated() {
+            guard let groups = displayed[locator] else { continue }
+            for group in groups.keys { rows[group, default: []].append(offset) }
+        }
+        sourcePositions = positions
+        displayedLinkIndices = displayed
+        firstCoveringRows = covering
+        rowsByGroup = rows
+    }
+
+    func displayedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
+        guard let row = displayedLinkIndices[locator] else { return [] }
+        var emitted = Set<String>()
+        return groups.flatMap { group -> [LibraryStudyLink] in
+            guard emitted.insert(group).inserted else { return [] }
+            return (row[group] ?? []).map { links[$0] }
+        }
+    }
+
+    func hasDisplayedLinks(for locator: TextLocator, groups: [String]) -> Bool {
+        guard let row = displayedLinkIndices[locator] else { return false }
+        return groups.contains { row[$0]?.isEmpty == false }
+    }
+
+    func paneTarget(for locator: TextLocator?, groups: [String]) -> String? {
+        guard let locator, let position = sourcePositions[locator] else { return nil }
+        var covering: Int?
+        var preceding: Int?
+        var first: Int?
+        var visited = Set<String>()
+        for group in groups where visited.insert(group).inserted {
+            if let row = firstCoveringRows[locator]?[group] {
+                covering = min(covering ?? row, row)
+            }
+            guard let rows = rowsByGroup[group], let firstRow = rows.first else { continue }
+            first = min(first ?? firstRow, firstRow)
+            var lower = 0
+            var upper = rows.count
+            while lower < upper {
+                let middle = lower + (upper - lower) / 2
+                if rows[middle] <= position { lower = middle + 1 }
+                else { upper = middle }
+            }
+            if lower > 0 {
+                let row = rows[lower - 1]
+                preceding = max(preceding ?? row, row)
+            }
+        }
+        guard let row = covering ?? preceding ?? first else { return nil }
+        return sourceLocators[row].persistenceKey
+    }
+}
+
 /// Opt-in batch path. A single section lookup retains every source anchor and
 /// every target covered by a database relationship without N per-verse queries.
 protocol LibraryStudyRelationshipsProviding: LibraryRelationshipsProviding {

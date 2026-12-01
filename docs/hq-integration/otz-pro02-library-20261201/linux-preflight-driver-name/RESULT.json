@@ -1,0 +1,41 @@
+{
+  "boundary": "Original complete storage/DataProfile/Registry/ArtifactStorage; existing AppConfigShim only. Actual Linux Foundation and system SQLite3. Darwin flock and Apple application paths are not exercised.",
+  "darwin_crossprocess_locking_executed": false,
+  "error": "CalledProcessError: Command '['/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver', '--version']' returned non-zero exit status 1.",
+  "finished_at": "2026-12-01T18:28:14.749425+00:00",
+  "host": "development-server",
+  "index_engine_acceptance": false,
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 42358,
+      "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift": {
+      "bytes": 17005,
+      "sha256": "70f679e92cf8fd8c4db63da1fae42857b2ef00a8426708bfaaef6cd86633ef14"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "production_corpus_acceptance": false,
+  "scope": "complete-production-storage-source-real-Linux-filesystem-SQLite",
+  "source_override": false,
+  "started_at": "2026-12-01T18:28:14.706292+00:00",
+  "status": "NOT_ACCEPTED",
+  "ui_acceptance": false
+}

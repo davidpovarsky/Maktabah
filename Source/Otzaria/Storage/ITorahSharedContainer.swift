@@ -298,6 +298,73 @@ enum ITorahSharedContainer: Sendable {
 
     // MARK: - Comprehensive Asset Validation
 
+    /// A missing legacy manifest is allowed; an existing unreadable or
+    /// malformed manifest must never be treated as if it were absent.
+    private static func optionalManifestData(at url: URL) throws -> Data? {
+        do {
+            _ = try FileManager.default.attributesOfItem(atPath: url.path)
+        } catch let error as NSError
+            where error.domain == NSCocoaErrorDomain
+                && (error.code == NSFileNoSuchFileError || error.code == NSFileReadNoSuchFileError) {
+            return nil
+        }
+        // Keep this read outside the missing-path catch: a dangling symlink or
+        // a file removed after the existence check is invalid metadata.
+        return try Data(contentsOf: url)
+    }
+
+    private struct ManifestProfile: Decodable {
+        let profileID: String?
+        let effectiveProfileID: String?
+    }
+
+    private struct DatabaseManifestSize: Decodable {
+        let databaseFileSize: Int64?
+    }
+
+    private struct LexicalManifestSize: Decodable {
+        let size: Int64?
+    }
+
+    private static func manifestMatchesProfile(
+        at url: URL,
+        profileID: String,
+        databaseFileSize: Int64? = nil
+    ) -> Bool {
+        do {
+            guard let data = try optionalManifestData(at: url) else { return true }
+            let decoder = JSONDecoder()
+            let profile = try decoder.decode(ManifestProfile.self, from: data)
+            let declaredProfile = profile.profileID ?? profile.effectiveProfileID
+                ?? OtzariaDataProfileRegistry.productionID
+            if profileID == OtzariaDataProfileRegistry.productionID
+                || profileID == OtzariaDataProfileRegistry.miniTest10ID {
+                guard declaredProfile == profileID else { return false }
+            }
+            if let databaseFileSize,
+               let expectedSize = try decoder.decode(DatabaseManifestSize.self, from: data).databaseFileSize,
+               expectedSize > 0 {
+                guard expectedSize == databaseFileSize else { return false }
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    private static func lexicalManifestMatches(at url: URL, fileSize: Int64) -> Bool {
+        do {
+            guard let data = try optionalManifestData(at: url) else { return true }
+            if let expectedSize = try JSONDecoder().decode(LexicalManifestSize.self, from: data).size {
+                guard expectedSize == fileSize else { return false }
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+
+
     /// Validates an SQLite database file (`seforim.db`).
     ///
     /// Asserts:
@@ -309,6 +376,14 @@ enum ITorahSharedContainer: Sendable {
     ///    verifies manifest's effectiveProfileID matches `profileID`, and file size matches.
     /// 5. If `databaseValidator` hook is registered, executes it.
     static func isDatabaseValid(at url: URL, profileID: String) -> Bool {
+        isDatabaseValid(
+            at: url,
+            profileID: profileID,
+            manifestURL: url.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
+        )
+    }
+
+    private static func isDatabaseValid(at url: URL, profileID: String, manifestURL: URL) -> Bool {
         let fileManager = FileManager.default
         var isDir: ObjCBool = false
         guard fileManager.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue else {
@@ -373,20 +448,8 @@ enum ITorahSharedContainer: Sendable {
         }
         #endif
 
-        // Manifest compatibility check if manifest file exists
-        let manifestURL = url.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
-        if fileManager.fileExists(atPath: manifestURL.path),
-           let data = try? Data(contentsOf: manifestURL),
-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
-            } else if profileID == OtzariaDataProfileRegistry.productionID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
-            }
-            if let expectedSize = json["databaseFileSize"] as? NSNumber, expectedSize.int64Value > 0 {
-                guard expectedSize.int64Value == size else { return false }
-            }
+        guard manifestMatchesProfile(at: manifestURL, profileID: profileID, databaseFileSize: size) else {
+            return false
         }
 
         // Custom validator hook if present
@@ -422,20 +485,9 @@ enum ITorahSharedContainer: Sendable {
             return false
         }
 
-        // Manifest compatibility check if manifest file exists
         let manifestURL = url.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
-        if fileManager.fileExists(atPath: manifestURL.path),
-           let data = try? Data(contentsOf: manifestURL),
-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
-            } else if profileID == OtzariaDataProfileRegistry.productionID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
-            }
-            if let expectedSize = json["databaseFileSize"] as? NSNumber, expectedSize.int64Value > 0 {
-                guard expectedSize.int64Value == size else { return false }
-            }
+        guard manifestMatchesProfile(at: manifestURL, profileID: profileID, databaseFileSize: size) else {
+            return false
         }
 
         #if canImport(SQLite3)
@@ -491,16 +543,7 @@ enum ITorahSharedContainer: Sendable {
         }
 
         let manifestURL = url.appendingPathComponent("otzaria_prebuilt_installation.json")
-        if fileManager.fileExists(atPath: manifestURL.path),
-           let data = try? Data(contentsOf: manifestURL),
-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
-            } else if profileID == OtzariaDataProfileRegistry.productionID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
-            }
-        }
+        guard manifestMatchesProfile(at: manifestURL, profileID: profileID) else { return false }
 
         if let customValidator = searchIndexValidator {
             guard (try? customValidator(url, profileID)) == true else { return false }
@@ -518,6 +561,14 @@ enum ITorahSharedContainer: Sendable {
     /// 4. If `zayit-installation.json` exists in parent directory, verifies profile compatibility.
     /// 5. If `zayitIndexValidator` hook is registered, executes it.
     static func isZayitSearchValid(at url: URL, profileID: String) -> Bool {
+        isZayitSearchValid(
+            at: url,
+            profileID: profileID,
+            manifestURL: url.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
+        )
+    }
+
+    private static func isZayitSearchValid(at url: URL, profileID: String, manifestURL: URL) -> Bool {
         let fileManager = FileManager.default
         var isDir: ObjCBool = false
         guard fileManager.fileExists(atPath: url.path, isDirectory: &isDir), isDir.boolValue else {
@@ -538,18 +589,7 @@ enum ITorahSharedContainer: Sendable {
             return false
         }
 
-        let parent = url.deletingLastPathComponent()
-        let manifestURL = parent.appendingPathComponent("zayit-installation.json")
-        if fileManager.fileExists(atPath: manifestURL.path),
-           let data = try? Data(contentsOf: manifestURL),
-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-            let manifestProfileID = (json["profileID"] as? String) ?? (json["effectiveProfileID"] as? String) ?? OtzariaDataProfileRegistry.productionID
-            if profileID == OtzariaDataProfileRegistry.miniTest10ID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.miniTest10ID else { return false }
-            } else if profileID == OtzariaDataProfileRegistry.productionID {
-                guard manifestProfileID == OtzariaDataProfileRegistry.productionID else { return false }
-            }
-        }
+        guard manifestMatchesProfile(at: manifestURL, profileID: profileID) else { return false }
 
         if let customValidator = zayitIndexValidator {
             guard (try? customValidator(url, profileID)) == true else { return false }
@@ -566,6 +606,10 @@ enum ITorahSharedContainer: Sendable {
     /// 3. If `lexical.db.release.json` marker is present, verifies size / sha256.
     /// 4. If `lexicalValidator` hook is registered, executes it.
     static func isLexicalDatabaseValid(at url: URL) -> Bool {
+        isLexicalDatabaseValid(at: url, markerURL: url.appendingPathExtension("release.json"))
+    }
+
+    private static func isLexicalDatabaseValid(at url: URL, markerURL: URL) -> Bool {
         let fileManager = FileManager.default
         var isDir: ObjCBool = false
         guard fileManager.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue else {
@@ -611,14 +655,7 @@ enum ITorahSharedContainer: Sendable {
         guard quickCheckOK else { return false }
         #endif
 
-        let markerURL = url.appendingPathExtension("release.json")
-        if fileManager.fileExists(atPath: markerURL.path),
-           let data = try? Data(contentsOf: markerURL),
-           let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-            if let expectedSize = json["size"] as? NSNumber {
-                guard expectedSize.int64Value == size else { return false }
-            }
-        }
+        guard lexicalManifestMatches(at: markerURL, fileSize: size) else { return false }
 
         if let customValidator = lexicalValidator {
             guard (try? customValidator(url)) == true else { return false }
@@ -734,11 +771,11 @@ enum ITorahSharedContainer: Sendable {
 
                 try fm.copyItem(at: legacyDB, to: stagingDB)
                 if fm.fileExists(atPath: legacyManifest.path) {
-                    try? fm.copyItem(at: legacyManifest, to: stagingManifest)
+                    try fm.copyItem(at: legacyManifest, to: stagingManifest)
                 }
 
                 // Verify staged copy before promotion
-                guard isDatabaseValid(at: stagingDB, profileID: profileID) else {
+                guard isDatabaseValid(at: stagingDB, profileID: profileID, manifestURL: stagingManifest) else {
                     try? fm.removeItem(at: stagingDB)
                     try? fm.removeItem(at: stagingManifest)
                     continue
@@ -749,10 +786,11 @@ enum ITorahSharedContainer: Sendable {
                     try? fm.removeItem(at: destDB)
                 }
                 try fm.moveItem(at: stagingDB, to: destDB)
+                // The incoming payload must not inherit a rejected destination identity.
+                if fm.fileExists(atPath: destManifest.path) {
+                    try fm.removeItem(at: destManifest)
+                }
                 if fm.fileExists(atPath: stagingManifest.path) {
-                    if fm.fileExists(atPath: destManifest.path) {
-                        try? fm.removeItem(at: destManifest)
-                    }
                     try fm.moveItem(at: stagingManifest, to: destManifest)
                 }
 
@@ -808,6 +846,8 @@ enum ITorahSharedContainer: Sendable {
     private static func migrateZayitSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) {
         let fm = FileManager.default
         let destZayit = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .zayitSearch, profileID: profileID)
+            .appendingPathComponent("zayit-search-index", isDirectory: true)
+        let destManifest = destZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
 
         cleanDanglingStaging(in: destZayit.deletingLastPathComponent())
 
@@ -817,18 +857,25 @@ enum ITorahSharedContainer: Sendable {
 
         for legacyBase in legacyRoots {
             let legacyZayit = OtzariaProfileStorage.applicationSupportRoot(base: legacyBase, component: .zayitSearch, profileID: profileID)
+                .appendingPathComponent("zayit-search-index", isDirectory: true)
+            let legacyManifest = legacyZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
             guard isZayitSearchValid(at: legacyZayit, profileID: profileID) else { continue }
 
             let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
             let stagingZayit = destZayit.deletingLastPathComponent().appendingPathComponent(destZayit.lastPathComponent + ".migrating.\(stagingID)")
+            let stagingManifest = destManifest.appendingPathExtension("migrating.\(stagingID)")
 
             do {
                 try fm.createDirectory(at: destZayit.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try? fm.removeItem(at: stagingZayit)
                 try fm.copyItem(at: legacyZayit, to: stagingZayit)
+                if fm.fileExists(atPath: legacyManifest.path) {
+                    try fm.copyItem(at: legacyManifest, to: stagingManifest)
+                }
 
-                guard isZayitSearchValid(at: stagingZayit, profileID: profileID) else {
+                guard isZayitSearchValid(at: stagingZayit, profileID: profileID, manifestURL: stagingManifest) else {
                     try? fm.removeItem(at: stagingZayit)
+                    try? fm.removeItem(at: stagingManifest)
                     continue
                 }
 
@@ -836,10 +883,17 @@ enum ITorahSharedContainer: Sendable {
                     try? fm.removeItem(at: destZayit)
                 }
                 try fm.moveItem(at: stagingZayit, to: destZayit)
+                if fm.fileExists(atPath: destManifest.path) {
+                    try fm.removeItem(at: destManifest)
+                }
+                if fm.fileExists(atPath: stagingManifest.path) {
+                    try fm.moveItem(at: stagingManifest, to: destManifest)
+                }
                 NSLog("ITorahSharedContainer: Successfully migrated validated Zayit search index (%@) to shared container", profileID)
                 break
             } catch {
                 try? fm.removeItem(at: stagingZayit)
+                try? fm.removeItem(at: stagingManifest)
             }
         }
     }
@@ -873,10 +927,10 @@ enum ITorahSharedContainer: Sendable {
 
                 try fm.copyItem(at: legacyLexical, to: stagingLexical)
                 if fm.fileExists(atPath: legacyMarker.path) {
-                    try? fm.copyItem(at: legacyMarker, to: stagingMarker)
+                    try fm.copyItem(at: legacyMarker, to: stagingMarker)
                 }
 
-                guard isLexicalDatabaseValid(at: stagingLexical) else {
+                guard isLexicalDatabaseValid(at: stagingLexical, markerURL: stagingMarker) else {
                     try? fm.removeItem(at: stagingLexical)
                     try? fm.removeItem(at: stagingMarker)
                     continue
@@ -886,10 +940,10 @@ enum ITorahSharedContainer: Sendable {
                     try? fm.removeItem(at: destLexical)
                 }
                 try fm.moveItem(at: stagingLexical, to: destLexical)
+                if fm.fileExists(atPath: destMarker.path) {
+                    try fm.removeItem(at: destMarker)
+                }
                 if fm.fileExists(atPath: stagingMarker.path) {
-                    if fm.fileExists(atPath: destMarker.path) {
-                        try? fm.removeItem(at: destMarker)
-                    }
                     try fm.moveItem(at: stagingMarker, to: destMarker)
                 }
 

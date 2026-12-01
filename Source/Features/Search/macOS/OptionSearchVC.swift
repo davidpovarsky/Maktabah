@@ -572,7 +572,11 @@ extension OptionSearchVC: NSTableViewDataSource, NSTableViewDelegate {
             cell.textField?.stringValue = item.bookTitle
             return cell
         } else if identifier.rawValue == "Content" {
-            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? SearchHitResolver.shared.cachedSnippet(for: item) {
+            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? SearchHitResolver.shared.cachedSnippet(
+                for: item,
+                keywords: FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode),
+                mode: viewModel.searchMode, nearDistance: viewModel.nearDistance
+            ) {
                 cell.textField?.attributedStringValue = snippet
             } else {
                 scheduleSnippetResolution(for: cell, item: item)
@@ -616,7 +620,12 @@ extension OptionSearchVC: NSTableViewDataSource, NSTableViewDelegate {
     @inline(__always)
     private func scheduleSnippetResolution(for cell: NSTableCellView, item: SearchResultItem) {
         cell.textField?.stringValue = "..."
-        let itemId = item.id
+        let keywords = FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode)
+        let mode = viewModel.searchMode
+        let nearDistance = viewModel.nearDistance
+        let requestID = SearchHitResolver.shared.requestID(
+            for: item, keywords: keywords, mode: mode, nearDistance: nearDistance
+        )
 
         cellTasks.object(forKey: cell)?.task.cancel()
 
@@ -629,18 +638,26 @@ extension OptionSearchVC: NSTableViewDataSource, NSTableViewDelegate {
 
             guard let self, let cell, !Task.isCancelled else { return }
             let currentRow = tableView.row(for: cell)
-            guard currentRow >= 0, currentRow < results.count, results[currentRow].id == itemId else { return }
-
-            let keywords = FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode)
+            guard currentRow >= 0, currentRow < results.count,
+                  SearchHitResolver.shared.requestID(
+                    for: results[currentRow],
+                    keywords: FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode),
+                    mode: viewModel.searchMode, nearDistance: viewModel.nearDistance
+                  ) == requestID else { return }
             if let resolved = await SearchHitResolver.shared.resolveSnippet(
                 for: item,
                 keywords: keywords,
-                mode: viewModel.searchMode,
-                nearDistance: viewModel.nearDistance
+                mode: mode,
+                nearDistance: nearDistance
             ) {
                 guard !Task.isCancelled else { return }
                 let finalRow = tableView.row(for: cell)
-                if finalRow >= 0, finalRow < results.count, results[finalRow].id == itemId {
+                if finalRow >= 0, finalRow < results.count,
+                   SearchHitResolver.shared.requestID(
+                    for: results[finalRow],
+                    keywords: FtsQueryParser.extractKeywords(query: viewModel.query, mode: viewModel.searchMode),
+                    mode: viewModel.searchMode, nearDistance: viewModel.nearDistance
+                   ) == requestID {
                     cell.textField?.attributedStringValue = resolved
                 }
             }
