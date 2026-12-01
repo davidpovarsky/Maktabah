@@ -29,6 +29,8 @@ FILENAMES = {
     'release-simulator': 'Scripts/CI/original-editor-hosted-release-iphonesimulator-20261129.inputs.json',
 }
 ROUTES = 'Scripts/CI/original-editor-hosted-sdk-routes-20261129.json'
+REVIEWED_RUNNER_DESCRIPTOR = 'Scripts/CI/original-sdk-dedicated-runner.inputs.json'
+RUNNER_HELPER = 'Scripts/CI/original_sdk_runner_route.py'
 
 
 def require(value, message):
@@ -93,6 +95,77 @@ def module(root, name, expected=None):
     raw = committed(root, name)
     require(expected is None or digest(raw) == expected, 'Reviewed proposal executable changed: ' + name)
     return runpy.run_path(str(root / name))
+
+
+def reviewed_runner_descriptor(root, expected_sha256, runner):
+    """Read approval from an explicit committed app input, never producer policy."""
+    if expected_sha256 is None:
+        return None
+    require(isinstance(expected_sha256, str) and re.fullmatch('[a-f0-9]{64}', expected_sha256),
+            'An explicit reviewed runner descriptor SHA256 is required')
+    raw = committed(root, REVIEWED_RUNNER_DESCRIPTOR)
+    require(len(raw) <= 64 * 1024 and digest(raw) == expected_sha256,
+            'Committed runner descriptor differs from its reviewed digest')
+    value = json.loads(raw)
+    require(isinstance(value, dict) and encoded(value) == raw,
+            'Reviewed runner descriptor is not canonical JSON bytes')
+    reference = {'path': runner['DESCRIPTOR_PATH'], 'bytes': len(raw),
+                 'sha256': expected_sha256, 'value': value}
+    runner['validate_runner_descriptor'](reference, repository_id=value.get('repository_id'))
+    return reference
+
+
+def bind_runner_observation(variant, observation_raw, values, live, reviewed, hosted, runner):
+    """Bind producer route facts to reviewed registrations and actual API jobs.
+
+    The API supplies the runner identity, labels and explicit group observations.
+    runner_environment remains a producer execution fact, checked against the
+    independent descriptor; it is not presented as a workflow-jobs API field.
+    """
+    observation = json.loads(observation_raw)
+    records = [observation, *(values[key] for key in ('packet', 'release_execution',
+        'production_input', 'debug_producer_context', 'debug_packet') if key in values)]
+    if reviewed is None:
+        hosted['require_matching_runner_routes'](None, *records)
+        return observation_raw, None
+    repository = live.get('run', {}).get('repository', {})
+    require(repository.get('full_name') == hosted['REPOSITORY']
+            and observation.get('repository', {}).get('full_name') == hosted['REPOSITORY']
+            and observation['repository'].get('id') == repository.get('id'),
+            'Reviewed runner route lacks its actual source repository identity')
+    jobs = live.get('jobs', [])
+    require(isinstance(jobs, list) and len(jobs) == len(hosted['VARIANTS'])
+            and all(isinstance(job, dict) for job in jobs)
+            and {job.get('name') for job in jobs}
+                == {scope['job_name'] for scope in hosted['VARIANTS'].values()},
+            'Reviewed runner route lacks the complete actual three-job closure')
+    jobs = {job['name']: job for job in jobs}
+    job_name = hosted['VARIANTS'][variant]['job_name']
+    route = values['packet'].get('runner_route')
+    source_inputs = values.get('source_before', {}).get('source_inputs', {})
+
+    def verify(record, role, observed_job):
+        for job in (jobs[role], observed_job):
+            runner['validate_runner_identity'](record, job, job_name=role,
+                repository_id=repository['id'], reviewed_descriptor=reviewed,
+                source_inputs=source_inputs)
+
+    verify(route, job_name, observation.get('job', {}))
+    if 'runner_route' in observation:
+        hosted['require_matching_runner_routes'](route, observation)
+    if variant != 'debug-simulator':
+        debug_route = values['debug_producer_context'].get('runner_route')
+        hosted['require_matching_runner_routes'](debug_route,
+            values['debug_producer_context'], values['debug_packet'])
+        verify(debug_route, 'original-editor-framework', observation.get('debug_job', {}))
+        hosted['require_matching_runner_routes'](route,
+            values['release_execution'], values['production_input'])
+    if 'runner_route' in observation:
+        return observation_raw, copy.deepcopy(route)
+    # Preserve every original API object. Only this separately validated producer
+    # route is added to the proposed wrapper; source handoff bytes are never edited.
+    observation['runner_route'] = copy.deepcopy(route)
+    return encoded(observation), copy.deepcopy(route)
 
 
 def metadata_roles(directory, value, mirror):
@@ -188,7 +261,8 @@ def private_role_paths(variant, roles):
 
 
 def proposal_config(variant, handoff, closure, value, observation_raw, values,
-                    small, small_identities, binding, hosted, shared, composition):
+                    small, small_identities, binding, hosted, shared, composition,
+                    *, runner_route=None):
     scope = hosted['VARIANTS'][variant]
     observation = json.loads(observation_raw)
     roles = value['roles']
@@ -231,6 +305,11 @@ def proposal_config(variant, handoff, closure, value, observation_raw, values,
         config = copy.deepcopy(values['production_input'])
         require(config['shared_runtime'] == observed_shared,
                 'Retained Release production facts and actual small metadata disagree')
+    hosted['require_matching_runner_routes'](runner_route, observation)
+    if variant != 'debug-simulator':
+        hosted['require_matching_runner_routes'](runner_route, config)
+    if runner_route is not None:
+        config['runner_route'] = copy.deepcopy(runner_route)
     config['shared_runtime']['host_source_equivalence'] = copy.deepcopy(composition['source_review']['pin'])
     config.update({
         'hosted_input_schema': hosted['INPUT_SCHEMA'], 'producer_kind': 'github-actions',
@@ -276,7 +355,8 @@ def verify_product_binding(root, expected_manifest, sdk_source, final_source):
     return proof, {'path': NOTICE, 'bytes': len(notice), 'sha256': digest(notice), 'sdk_source_sha': sdk_source}
 
 
-def prepare(root, source_directory, mirror_directory, expected_closure, expected_manifest, output):
+def prepare(root, source_directory, mirror_directory, expected_closure, expected_manifest, output,
+            *, reviewed_runner_descriptor_sha256=None):
     root, source_directory, mirror_directory = (Path(path).resolve(strict=True)
                                                for path in (root, source_directory, mirror_directory))
     output = Path(output).absolute()
@@ -290,6 +370,8 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
     try:
         mirror = module(root, 'Scripts/CI/SDKPrivateMirror/mirror_qualified_sdk.py', MIRROR_HELPER_SHA256)
         hosted = module(root, 'Scripts/CI/original_editor_hosted_admission.py')
+        runner = module(root, RUNNER_HELPER)
+        reviewed = reviewed_runner_descriptor(root, reviewed_runner_descriptor_sha256, runner)
         sdk = module(root, 'Scripts/CI/hq-original-editor-distribution.py')
         shared = module(root, 'Scripts/CI/original_editor_shared_runtime.py')
         composition = module(root, 'Scripts/CI/original_editor_hanlin_source_composition.py')
@@ -297,7 +379,7 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
             {'path': composition['INPUTS'], 'sha256': composition['INPUT_SHA256']}, composition['SDK_REVISION'])
         # Live authenticated source preflight refuses pending/failed runs before
         # any proposal output directory exists. It performs no mirror upload.
-        handoff, selected, _, _ = mirror['preflight'](source_directory)
+        handoff, selected, _, live_source = mirror['preflight'](source_directory)
         closure, _, closure_pin = validate_mirror_closure(
             mirror_directory, handoff, selected, expected_closure, mirror)
         endpoint = 'repos/' + hosted['MIRROR_REPOSITORY'] + '/releases/' + str(closure['mirror_release_id'])
@@ -314,17 +396,21 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
         final_source = module(root, 'Scripts/CI/final_integration_source.py')
         product, notice = verify_product_binding(root, expected_manifest, handoff['source_sha'], final_source)
         binding = {'manifest': MANIFEST, 'sha256': expected_manifest}
-        configs, files = {}, {}
+        configs, files, observation_bindings = {}, {}, {}
         for variant in FILENAMES:
             value = handoff['variants'][variant]
             values = metadata_roles(source_directory, value, mirror)
             reference = value['producer_observation']
             observation_raw = bounded_bytes(source_directory, reference['filename'],
                 {'bytes': reference['bytes'], 'sha256': reference['sha256']})
+            source_observation_raw = observation_raw
+            observation_raw, runner_route = bind_runner_observation(
+                variant, observation_raw, values, live_source, reviewed, hosted, runner)
             observation = json.loads(observation_raw)
             small, small_ids = exact_small_metadata(mirror_directory, closure, variant, values)
             config = proposal_config(variant, handoff, closure, value, observation_raw, values,
-                                     small, small_ids, binding, hosted, shared, composition)
+                                     small, small_ids, binding, hosted, shared, composition,
+                                     runner_route=runner_route)
             hosted['validate_producer_metadata'](config, values['packet'], observation)
             hosted['validate_mirror_metadata'](config, live_release, live_assets)
             if variant == 'debug-simulator':
@@ -342,6 +428,13 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
             configs[variant] = config
             files[FILENAMES[variant]] = encoded(config)
             files[config['producer_observation']['path']] = observation_raw
+            if reviewed is not None:
+                observation_bindings[variant] = {
+                    'source_handoff': dict(reference),
+                    'proposed_committed_observation': dict(config['producer_observation']),
+                    'runner_route_added': observation_raw != source_observation_raw,
+                    'original_api_objects_changed': False,
+                    'runner_environment_source': 'REVIEWED_PRODUCER_EXECUTION_NOT_REST_API'}
         debug = configs['debug-simulator']
         require(all(config['toolchain'] == debug['toolchain']
                     and config['native_source_tree'] == debug['native_source_tree'] for config in configs.values()),
@@ -362,6 +455,9 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
                 'Generated committed metadata exceeds its bounded JSON input contract')
         require(git(root, 'rev-parse', 'HEAD').decode().strip() == head
                 and not git(root, 'status', '--porcelain'), 'Final source changed during preparation')
+        if reviewed is not None:
+            require(reviewed_runner_descriptor(root, reviewed_runner_descriptor_sha256, runner) == reviewed,
+                    'Reviewed runner descriptor changed during preparation')
         # Recheck actual draft state after all input validation, before output.
         final_live_release = mirror['api'](endpoint)
         for config in configs.values():
@@ -373,6 +469,9 @@ def prepare(root, source_directory, mirror_directory, expected_closure, expected
             'mirror_release_id': closure['mirror_release_id'], 'mirror_closure_asset': closure_pin,
             'final_product_source': product, 'qualified_sdk_notice': notice,
             'files': {name: {'bytes': len(raw), 'sha256': digest(raw)} for name, raw in files.items()},
+            **({'reviewed_runner_descriptor': {'path': REVIEWED_RUNNER_DESCRIPTOR,
+                    'bytes': reviewed['bytes'], 'sha256': reviewed['sha256']},
+                'producer_observation_bindings': observation_bindings} if reviewed is not None else {}),
             'framework_archives_expanded': 0, 'binary_sdk_admitted': False,
             'app_native_acceptance_granted': False, 'signatures_written': 0, 'uploads_executed': 0}
         # No partial proposal can be mistaken for a complete one: receipt last.
@@ -397,10 +496,13 @@ def main():
     parser.add_argument('--mirror', type=Path, required=True)
     parser.add_argument('--mirror-closure-sha256', required=True)
     parser.add_argument('--final-manifest-sha256', required=True)
+    parser.add_argument('--reviewed-runner-descriptor-sha256',
+                        help='Explicit SHA256 of committed ' + REVIEWED_RUNNER_DESCRIPTOR)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     receipt = prepare(args.root, args.source_handoff, args.mirror, args.mirror_closure_sha256,
-                      args.final_manifest_sha256, args.output)
+                      args.final_manifest_sha256, args.output,
+                      reviewed_runner_descriptor_sha256=args.reviewed_runner_descriptor_sha256)
     print(json.dumps(receipt, sort_keys=True))
 
 

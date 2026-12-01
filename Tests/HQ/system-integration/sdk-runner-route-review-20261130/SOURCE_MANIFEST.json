@@ -1,0 +1,133 @@
+{
+  "actualRunnerDescriptorIncluded": false,
+  "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "baseTree": "0b234b3bf524fd5e0b8da588ed4fe68c4bf32aa2",
+  "branch": "codex/system-sdk-runner-route-review-20261130",
+  "canonicalBranchesChanged": false,
+  "files": [
+    {
+      "after": {
+        "bytes": 8685,
+        "git_blob": "a0044d4e405341472a233a39fb05987bc17f48ab",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "5506234c78d5a6932cae4e70ace69b2e9253da5abff674a9ecf19abfafef108e"
+      },
+      "before": null,
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/original_sdk_runner_route.py"
+    },
+    {
+      "after": {
+        "bytes": 47559,
+        "git_blob": "44ec6c707fa2f8974629024d0214ec461100d239",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "93e0d4383540faca7f156b59a2450c1756147c3f1eb4a2c4e78c7b7aefa37a9c"
+      },
+      "before": {
+        "bytes": 45169,
+        "git_blob": "7c9a343be57b4710f3b09a3c8eaec3d9619321e6",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "68dff77647f67bb6ca01c338c69fa810f799dca76cb58e6df56796dd0b2aae7b"
+      },
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/original_editor_hosted_admission.py"
+    },
+    {
+      "after": {
+        "bytes": 75594,
+        "git_blob": "d21d2201d37cd90fc1065c335005640c780971f3",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "cfe04f1a2ddebd4e39d37eaf238fb00a83f3b4720bb869ec942e96097f239a26"
+      },
+      "before": {
+        "bytes": 62234,
+        "git_blob": "71cb45c51be1c0d84c0879cf4e6ef582de678971",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1"
+      },
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/test-original-editor-hosted-admission.py"
+    },
+    {
+      "after": {
+        "bytes": 57995,
+        "git_blob": "ffad36a7ae80c8404c0da11b61c24dcbd1f7dd42",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "d9842c7d2072e4dac7db010c8bd30899a90425188ca941bbe20760ff926dee68"
+      },
+      "before": {
+        "bytes": 57951,
+        "git_blob": "a9cf3e9f7fcac5239b613678a6c28e58fa91b42f",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8"
+      },
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/runtime27-original-editor-native.py"
+    },
+    {
+      "after": {
+        "bytes": 10394,
+        "git_blob": "8abf9dc49a46c8e8f24ddd8c016eff36acd9b740",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "b5cb31875f02985f813ec2863bf02ed27f34a4eae13eedebfdbde6ecda319d5d"
+      },
+      "before": {
+        "bytes": 9989,
+        "git_blob": "05a2a1ee62ba70f919a0491d30c127ed79ec0dad",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9"
+      },
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/test_original_editor_hosted_device_signature.py"
+    },
+    {
+      "after": {
+        "bytes": 30649,
+        "git_blob": "d0b57c8883e9a5ddaee52e83f9fc279579f24837",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "776e701f85ead67d84703bb1a6c8951916017ebffc7157374fe42f8ad7e8ef63"
+      },
+      "before": {
+        "bytes": 24470,
+        "git_blob": "126f7141b6b9f42b9861fe9d16bfac08b12fc286",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e"
+      },
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py"
+    },
+    {
+      "after": {
+        "bytes": 24139,
+        "git_blob": "e78afe76aaa6d0af328e0ca088ec53165732e33d",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "a7a26ca9703d9d7d5edcddef9876205055e057606769b2092606c9f7d3cf3496"
+      },
+      "before": {
+        "bytes": 13856,
+        "git_blob": "26797a68027d0f0fa66ea12a63f18ea8f7029e47",
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "8ba88633289375d0a0a87de82e8055c3804dbdef91e5ac4635dc731039712692"
+      },
+      "ownership": "downstream CI admission and preparation seam",
+      "path": "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py"
+    }
+  ],
+  "nativeAcceptance": false,
+  "schema": "otzaria.sdk-runner-reviewed-source/1",
+  "scope": "Isolated unmerged review custody; seven exact CI sources only",
+  "sdkAdmissionPerformed": false
+}

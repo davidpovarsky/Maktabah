@@ -276,6 +276,7 @@ def runtime_dependency_preflight():
         pending.append(ci / "original_editor_mac_projection.py")
     if sdk_input.get("hosted_input_schema") is not None:
         pending.extend(ci / name for name in ["original_editor_hosted_admission.py",
+            "original_sdk_runner_route.py",
             "restore-original-editor-hosted-distribution.py", "original_editor_local_admission.py",
             "final_integration_source.py", "original_editor_mac_projection.py"])
     checked, imported = {}, set()

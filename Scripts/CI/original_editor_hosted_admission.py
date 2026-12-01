@@ -75,6 +75,7 @@ VARIANTS = {
                            'Compile and qualify the original Release framework and external consumer'],
     },
 }
+_RUNNER_ROUTE_API = None
 
 
 def require(value, message):
@@ -88,6 +89,38 @@ def positive(value):
 
 def hex_digest(value, count=64):
     return isinstance(value, str) and re.fullmatch('[a-f0-9]{' + str(count) + '}', value)
+
+
+def runner_route_api():
+    global _RUNNER_ROUTE_API
+    if _RUNNER_ROUTE_API is None:
+        _RUNNER_ROUTE_API = runpy.run_path(str(Path(__file__).with_name('original_sdk_runner_route.py')))
+    return _RUNNER_ROUTE_API
+
+
+def configured_runner_route(config):
+    if 'runner_route' not in config:
+        return None
+    route = config['runner_route']
+    require(isinstance(route, dict) and route.get('job_name') == config.get('job_name'),
+            'Committed dedicated SDK route is missing or names another job')
+    runner_route_api()['validate_runner_descriptor'](route.get('descriptor'),
+        repository_id=config.get('repository_id'))
+    return route
+
+
+def require_matching_runner_routes(route, *records):
+    require(all(isinstance(record, dict) and (
+        ('runner_route' not in record) if route is None else record.get('runner_route') == route)
+        for record in records), 'Original SDK records disagree on the actual runner route')
+
+
+def validate_job_runner(config, route, job, *, job_name, source_inputs=None):
+    reviewed = configured_runner_route(config)
+    return runner_route_api()['validate_runner_identity'](route, job,
+        job_name=job_name, repository_id=config['repository_id'],
+        reviewed_descriptor=reviewed['descriptor'] if reviewed is not None else None,
+        source_inputs=source_inputs)
 
 
 def exact_asset(value):
@@ -140,6 +173,7 @@ def validate_configuration(config):
             and hex_digest(config.get('source_sha'), 40) and hex_digest(config.get('source_tree'), 40)
             and hex_digest(config.get('native_source_tree'), 40),
             'Unfinalized hosted source/run/job identity')
+    configured_runner_route(config)
     for name in ('archive_sha256', 'distribution_manifest_sha256', 'qualification_sha256',
                  'original_source_sha256', 'hanlin_source_sha256'):
         require(hex_digest(config.get(name)), 'Unfinalized hosted SDK digest: ' + name)
@@ -242,9 +276,11 @@ def validate_producer_metadata(config, packet, observed):
     identity = {'id': config['job_id'], 'run_id': config['run_id'], 'run_attempt': 1,
                 'head_sha': config['source_sha'], 'head_branch': BRANCH, 'name': config['job_name']}
     require(all(job.get(key) == value for key, value in identity.items())
-            and job.get('status') == 'completed' and job.get('conclusion') == 'success'
-            and positive(job.get('runner_id')) and job.get('runner_group_name') == 'GitHub Actions'
-            and 'xcode-27' in job.get('labels', []), 'Original SDK job is not its completed hosted Apple execution')
+            and job.get('status') == 'completed' and job.get('conclusion') == 'success',
+            'Original SDK job is not its completed hosted Apple execution')
+    route = configured_runner_route(config)
+    require_matching_runner_routes(route, packet, observed)
+    validate_job_runner(config, route, job, job_name=config['job_name'])
     for name in variant['required_steps']:
         rows = [row for row in job.get('steps', []) if row.get('name') == name]
         require(len(rows) == 1 and rows[0].get('status') == 'completed' and rows[0].get('conclusion') == 'success',
@@ -284,7 +320,8 @@ def validate_producer_metadata(config, packet, observed):
             'Hosted SDK packet relabels its actual original native donor')
     return {'source_repository': REPOSITORY, 'source_release_id': release['id'],
             'source_run_id': config['run_id'], 'source_job_id': config['job_id'],
-            'source_observation': config['producer_observation'], 'native_stageb_qualified': False}
+            'source_observation': config['producer_observation'], 'native_stageb_qualified': False,
+            **({'runner_route': route} if route is not None else {})}
 
 
 def validate_mirror_metadata(config, release, assets):
@@ -382,6 +419,10 @@ def validate_source_qualification(config, qualification, before, after, original
             and before.get('public_host_contract_sha256') == config['public_host_contract_sha256']
             and config['public_host_contract_sha256'] in api['REVIEWED_PUBLIC_HOST_CONTRACTS'],
             'Exact hosted source, public contract or before/after closure changed')
+    route = configured_runner_route(config)
+    if route is not None:
+        runner_route_api()['validate_runner_descriptor'](route['descriptor'],
+            repository_id=config['repository_id'], source_inputs=before.get('source_inputs', {}))
     transition = before.get('generated_import_source', {}).get('shared_torah_dependency_adoption', {})
     require(transition.get('current_source') == config['source_sha']
             and transition.get('after_revision') == '414e0d3e95d53509381d233a23fcdd28ef24167a'
@@ -446,10 +487,18 @@ def validate_release_qualification(config, qualification, before, after, origina
             and debug_job.get('run_id') == config['run_id'] and debug_job.get('run_attempt') == 1
             and debug_job.get('head_sha') == config['source_sha'] and debug_job.get('head_branch') == BRANCH
             and debug_job.get('status') == 'completed' and debug_job.get('conclusion') == 'success'
-            and positive(debug_job.get('runner_id')) and debug_job.get('runner_group_name') == 'GitHub Actions'
-            and 'xcode-27' in debug_job.get('labels', [])
             and timestamp(debug_job['completed_at']) <= timestamp(observed['job']['started_at']),
             'Release prerequisite is not the same-source completed original Debug job')
+    route = configured_runner_route(config)
+    debug_route = context.get('runner_route')
+    require((route is None) == (debug_route is None),
+            'Release and its original Debug prerequisite use different runner routes')
+    require_matching_runner_routes(debug_route, context, values['debug_packet'])
+    validate_job_runner(config, debug_route, debug_job, job_name='original-editor-framework',
+                        source_inputs=before.get('source_inputs', {}))
+    require_matching_runner_routes(route, execution, production)
+    validate_job_runner(config, route, observed.get('job', {}), job_name=config['job_name'],
+                        source_inputs=before.get('source_inputs', {}))
     for name in VARIANTS['debug-simulator']['required_steps']:
         steps = [row for row in debug_job.get('steps', []) if row.get('name') == name]
         require(len(steps) == 1 and steps[0].get('status') == 'completed' and steps[0].get('conclusion') == 'success',
@@ -579,6 +628,7 @@ def validate_provenance(root, config, qualification, api):
     validate_raw_retention(config, packet, retained, observed)
     return {'producer_kind': 'github-actions', 'artifact_kind': 'private-release-asset',
             'hosted_producer': producer, 'hosted_transport': config['hosted_transport'],
+            **({'runner_route': config['runner_route']} if 'runner_route' in config else {}),
             'native_abi_provenance': heart, 'public_host_contract_sha256': config['public_host_contract_sha256'],
             **({key: config.get(key) for key in ('configuration', 'platform', 'architectures', 'control_sha',
                  'native_source_tree', 'qualification_sha256', 'signing_team_id', 'hosted_execution_sha256', 'hosted_receipts')}

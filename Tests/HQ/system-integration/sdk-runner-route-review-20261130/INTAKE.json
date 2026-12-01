@@ -1,0 +1,108 @@
+{
+  "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "branch": "codex/system-sdk-runner-route-review-20261130",
+  "canonicalWrites": 0,
+  "committedPaths": [
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+    "Scripts/CI/original_editor_hosted_admission.py",
+    "Scripts/CI/original_sdk_runner_route.py",
+    "Scripts/CI/runtime27-original-editor-native.py",
+    "Scripts/CI/test-original-editor-hosted-admission.py",
+    "Scripts/CI/test_original_editor_hosted_device_signature.py",
+    "Tests/HQ/system-integration/sdk-runner-route-review-20261130/CONTROL_MANIFEST.json",
+    "Tests/HQ/system-integration/sdk-runner-route-review-20261130/INTAKE_CONTROLLER.py",
+    "Tests/HQ/system-integration/sdk-runner-route-review-20261130/README.md",
+    "Tests/HQ/system-integration/sdk-runner-route-review-20261130/SOURCE_MANIFEST.json",
+    "Tests/HQ/system-integration/sdk-runner-route-review-20261130/controls-and-review.tar.gz",
+    "Tests/HQ/system-integration/source-review-drafts-20261130/MANIFEST.json",
+    "Tests/HQ/system-integration/source-review-drafts-20261130/README.md",
+    "Tests/HQ/system-integration/source-review-drafts-20261130/r2-r5-source-review-drafts.tar.gz"
+  ],
+  "commonConfigSHA256": "67e513cd867d7e0df6917c918d90ab57b0e550c74049869447324abeaab20707",
+  "controllerSHA256": "6e6bc548133ec05908e5c4045b55cd5114ca01a8f1532849b8061b203bdb03e0",
+  "controlsReplayed": 0,
+  "nativeAcceptance": false,
+  "originURL": "https://github.com/davidpovarsky/Maktabah.git",
+  "packetSHA256": "efaa318886cae472fa0d1ad1eaf5d3bbf5ec433fffde16893b1bd2fd1e21f591",
+  "protectedProductObjects": {
+    ".github/workflows": {
+      "git_object": "8fcabe50971c3bdbe0b96bb068556577d45ef1ab",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "Maktabah-iOSNativeTests": {
+      "git_object": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "Maktabah-iOSUITests": {
+      "git_object": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "Maktabah.xcodeproj": {
+      "git_object": "73096703713035d7d74e50e7b439b83c33f46a0f",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "Podfile": {
+      "git_object": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "Podfile.lock": null,
+    "Source": {
+      "git_object": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+      "kind": "tree",
+      "mode": "040000"
+    },
+    "Vendor": {
+      "git_object": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "kind": "tree",
+      "mode": "040000"
+    }
+  },
+  "protectedRefsAfter": {
+    "codex/system-integration-20261130": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+    "codex/system-stage2-20261130": "99e8ba876ecffd19572bec81935d4fcbec2b0543",
+    "codex/system-stage3-20261130": "8d58be78e452bb5953c722ac2751358638fd55e8",
+    "codex/system-stage4-20261130": "7ddeae47e00f1b7759a3e854288035799b6ab404",
+    "codex/system-stage5-20261130": "278f948e508b2d94e7e73fa10b93f19b32d66ce9",
+    "codex/system-stage6-20261130": "6b1a7b9431325e0c00cc04763011596723a04d96",
+    "codex/system-surfaces-20261130": "6b1a7b9431325e0c00cc04763011596723a04d96"
+  },
+  "protectedRefsBefore": {
+    "codex/system-integration-20261130": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+    "codex/system-stage2-20261130": "99e8ba876ecffd19572bec81935d4fcbec2b0543",
+    "codex/system-stage3-20261130": "8d58be78e452bb5953c722ac2751358638fd55e8",
+    "codex/system-stage4-20261130": "7ddeae47e00f1b7759a3e854288035799b6ab404",
+    "codex/system-stage5-20261130": "278f948e508b2d94e7e73fa10b93f19b32d66ce9",
+    "codex/system-stage6-20261130": "6b1a7b9431325e0c00cc04763011596723a04d96",
+    "codex/system-surfaces-20261130": "6b1a7b9431325e0c00cc04763011596723a04d96"
+  },
+  "protectedRemoteRefsBefore": {
+    "codex/system-integration-20261130": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+    "codex/system-stage2-20261130": "99e8ba876ecffd19572bec81935d4fcbec2b0543",
+    "codex/system-stage3-20261130": "8d58be78e452bb5953c722ac2751358638fd55e8",
+    "codex/system-stage4-20261130": "7ddeae47e00f1b7759a3e854288035799b6ab404",
+    "codex/system-stage5-20261130": "278f948e508b2d94e7e73fa10b93f19b32d66ce9",
+    "codex/system-stage6-20261130": "6b1a7b9431325e0c00cc04763011596723a04d96",
+    "codex/system-surfaces-20261130": "6b1a7b9431325e0c00cc04763011596723a04d96"
+  },
+  "pushURL": "https://github.com/davidpovarsky/Maktabah.git",
+  "schema": "otzaria.sdk-runner-isolated-git-custody/1",
+  "sdkAcceptance": false,
+  "sourceCommit": "e0745937815bf323ae42497c212afac5cdf555fb",
+  "sourceFiles": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": "776e701f85ead67d84703bb1a6c8951916017ebffc7157374fe42f8ad7e8ef63",
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": "a7a26ca9703d9d7d5edcddef9876205055e057606769b2092606c9f7d3cf3496",
+    "Scripts/CI/original_editor_hosted_admission.py": "93e0d4383540faca7f156b59a2450c1756147c3f1eb4a2c4e78c7b7aefa37a9c",
+    "Scripts/CI/original_sdk_runner_route.py": "5506234c78d5a6932cae4e70ace69b2e9253da5abff674a9ecf19abfafef108e",
+    "Scripts/CI/runtime27-original-editor-native.py": "d9842c7d2072e4dac7db010c8bd30899a90425188ca941bbe20760ff926dee68",
+    "Scripts/CI/test-original-editor-hosted-admission.py": "cfe04f1a2ddebd4e39d37eaf238fb00a83f3b4720bb869ec942e96097f239a26",
+    "Scripts/CI/test_original_editor_hosted_device_signature.py": "b5cb31875f02985f813ec2863bf02ed27f34a4eae13eedebfdbde6ecda319d5d"
+  },
+  "status": "SOURCE_COMMITTED_NOT_YET_PUSHED",
+  "worktree": "C:\\Users\\DAVID\\Code\\Maktabah-system-sdk-runner-route-review-20261130"
+}

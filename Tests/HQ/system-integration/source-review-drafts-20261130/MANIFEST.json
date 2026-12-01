@@ -1,0 +1,113 @@
+{
+  "archive": {
+    "bytes": 416188,
+    "path": "r2-r5-source-review-drafts.tar.gz",
+    "sha256": "05c5d7720e96795f59b1cf81115fd972ccb18f5ba89ca62c7dbcb101bf5b1a6d"
+  },
+  "nativeAcceptance": false,
+  "originalManifest": {
+    "bytes": 3030,
+    "contents": {
+      "canonicalWrites": 0,
+      "files": [
+        {
+          "bytes": 226832,
+          "path": "EXACT_HELPERS_AND_PATHS.json",
+          "sha256": "733d7851c470267211069f4723fff69dc8ad54ef4edc7aa05654cc8e0c835e8d"
+        },
+        {
+          "bytes": 418993,
+          "path": "GIT_INTAKE.json",
+          "sha256": "5e0444913d73e26909ceea3bdd8183627cc9d64f7ca2fc8ec2625dfdda91d080"
+        },
+        {
+          "bytes": 756629,
+          "path": "GIT_OBJECTS.json",
+          "sha256": "d51855c6032c8412e5b06dfea8be1c0b7c4016b388d39baeabbb8ff21e7a0cd1"
+        },
+        {
+          "bytes": 128482,
+          "path": "PATH_SCOPES.json",
+          "sha256": "831e8c0d1ef22477783a49ed9149bd319e0cdebe8a7b204b72b9ef1f1ee1d239"
+        },
+        {
+          "bytes": 6718,
+          "path": "README.md",
+          "sha256": "40adcebf23b79be5387539ff026896dc1b268f7a38275b4014e8028a2c95bc6b"
+        },
+        {
+          "bytes": 269758,
+          "path": "RETAINED_EVIDENCE.json",
+          "sha256": "031a39d4636656a1260305aff9fce8d8289ca3d8e2c07342552db4fb38b55290"
+        },
+        {
+          "bytes": 7939,
+          "path": "collect_review_objects.py",
+          "sha256": "0f9d91547229772ede3f20ebe1fb4074ea3c964b94f099641f5cb21b8b335caa"
+        },
+        {
+          "bytes": 52757,
+          "path": "original-source/Scripts/CI/final_integration_source.py",
+          "sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55"
+        },
+        {
+          "bytes": 13771,
+          "path": "original-source/Scripts/CI/prepare-system-phase-source.py",
+          "sha256": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad"
+        },
+        {
+          "bytes": 16416,
+          "path": "original-source/Scripts/CI/reviewed_system_vendor.py",
+          "sha256": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00"
+        },
+        {
+          "bytes": 4861,
+          "path": "plans-attempt1/RESULT.json",
+          "sha256": "b5bd8c6841b1d3fb04f2a47e183e25ec787132b7e8c9dae66ad7ebcf798bedec"
+        },
+        {
+          "bytes": 191733,
+          "path": "plans-attempt1/r2-review-plan.json",
+          "sha256": "1d0712469bc868b1255ed7adedf4a78b081a3600bbc0b99da24458d459dbc4b5"
+        },
+        {
+          "bytes": 220063,
+          "path": "plans-attempt1/r3-review-plan.json",
+          "sha256": "7296469a2a0f2ecd06c1b4942b3e17412c21ade624276290a950754ed103c473"
+        },
+        {
+          "bytes": 252741,
+          "path": "plans-attempt1/r4-review-plan.json",
+          "sha256": "408624a5d09f6b595fc0d43001e13d296d956333baa6c304a7e909020450409a"
+        },
+        {
+          "bytes": 287585,
+          "path": "plans-attempt1/r5-review-plan.json",
+          "sha256": "4ee87de272f153deeedb20a4136da7db3848a27f78c44b95fc957bab1638450e"
+        },
+        {
+          "bytes": 15461,
+          "path": "prepare_review_plans.py",
+          "sha256": "ecc66e718d3cb4ac619e0c583db12cdb827f3ac89ac72ba6ec1fb2df127875b5"
+        },
+        {
+          "bytes": 19241,
+          "path": "review_scopes.py",
+          "sha256": "4ab6a62f0539a0677ae9888b2d9c1f245bdf40869692c48d74ba3a2cc2573586"
+        }
+      ],
+      "nativeExecutions": 0,
+      "schema": "otzaria.phase-source-review-draft-custody/1",
+      "sdkAdmitted": false,
+      "sourceBindingExecuted": false,
+      "testflightUploaded": false
+    },
+    "sha256": "5966be66bf46257461e11e45a5acdf07e15ffbaa04ae8cc0dc477673fbb43ad8"
+  },
+  "releaseAcceptance": false,
+  "schema": "otzaria.unexecuted-source-review-draft-custody/1",
+  "sdkAcceptance": false,
+  "sdkNoticeChanged": false,
+  "sourceBindingExecuted": false,
+  "status": "UNEXECUTED_REVIEW_ONLY"
+}

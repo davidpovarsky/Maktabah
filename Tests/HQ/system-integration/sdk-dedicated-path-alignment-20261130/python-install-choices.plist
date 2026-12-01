@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+  <dict><key>choiceIdentifier</key><string>org.python.Python.PythonFramework-3.12</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>1</integer></dict>
+  <dict><key>choiceIdentifier</key><string>org.python.Python.PythonApplications-3.12</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
+  <dict><key>choiceIdentifier</key><string>org.python.Python.PythonUnixTools-3.12</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
+  <dict><key>choiceIdentifier</key><string>org.python.Python.PythonDocumentation-3.12</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
+  <dict><key>choiceIdentifier</key><string>org.python.Python.PythonProfileChanges-3.12</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
+  <dict><key>choiceIdentifier</key><string>org.python.Python.PythonInstallPip-3.12</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>
+</array>
+</plist>

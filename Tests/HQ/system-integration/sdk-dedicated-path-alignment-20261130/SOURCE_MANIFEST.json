@@ -1,0 +1,25 @@
+{
+  "actualFocusedControls": 22,
+  "canonicalMutation": false,
+  "codeParent": "4f72f06b1123616f90f1e8592db3d7e85885e995",
+  "codePins": {
+    "Scripts/CI/original_sdk_runner_route.py": "a93f6f1476204edb599bd3c7db49236e5a8b9d83b786719cc7568cf5f5457569",
+    "Scripts/CI/test-original-editor-hosted-admission.py": "fe8f1aa3caa5629c34f8908b18bc70a707c588ead407769ccdf81d2b232d29a7"
+  },
+  "codeSource": "c9362147900a037390c2526e082bf86423a650b4",
+  "evidenceFiles": {
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/EVIDENCE_MANIFEST.json": "82d0aba321256a095d7a20b3ea19434c632e84147791defc712ae9b0ee602d4c",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/PLAN.json": "3234ff6d7fcb74d5fb72c8dd68ab022d906ae1dccd0eb494839eef1335c6698f",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/PLAN.md": "16280ac6e790506ea0dd91fd47e19a1a729a9cc2b0da6692e4c75ae32882ec4c",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/README.md": "9d463fa8aedb93ab6d88d43e0371b9a23108b7e50270ca0e44087bcda2761e64",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/REVIEW.json": "6a8b0ffe65b76f0f41f5a695cbfe7a09b5493b8a0d8c6b224ba9f71ace96bd02",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/SOURCE_COMMIT.json": "384594187a83f81382857dd2b81e3e3cbfca24935c4d8a32b305e06f9cec8061",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/python-install-choices.plist": "d955660acb9f4f5d259a3b0221062d6803a727751a0ff98f4a95d39b81cfe7c9",
+    "Tests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/raw-source-and-control-evidence.tar.gz": "bdf453c7e299dc2bc52df556d9a4da285b647eac50fe97c4a9f97503ae5a2fdd"
+  },
+  "inheritedControlsNotRerun": 109,
+  "nativeAcceptance": false,
+  "originalBootstrap": "146fad9061cce1f44d57eb63403bf37ed1147b7d",
+  "schema": "otzaria.dedicated-route-alignment-custody/1",
+  "sdkMappingEvidence": "339c05660c4721bc1349ec1389c586e9593e09e9"
+}
