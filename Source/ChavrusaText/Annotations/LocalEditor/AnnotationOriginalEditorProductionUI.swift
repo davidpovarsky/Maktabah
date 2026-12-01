@@ -516,6 +516,16 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     var canSave: Bool { stage == .editing && !closed }
     var canClose: Bool { stage != .saving }
 
+    #if !MAKTABAH_EXTENSION
+    /// Presentation preference only, bound to this live original source owner.
+    /// It cannot save, close, retire or move the current private draft.
+    func editorPreferenceScope() throws -> AnnotationEditorPreferenceScope {
+        guard canSave, let source else { throw AnnotationEditorSwitchError.unavailable }
+        try source.requireCurrent()
+        return try .init(profileID: source.profileID, documentID: source.annotationUUID.uuidString)
+    }
+    #endif
+
     func begin() async {
         guard !started, !closed else { return }
         started = true
@@ -775,6 +785,12 @@ struct AnnotationOriginalEditorProductionView: View {
                 .background(.bar)
             }
             .toolbar {
+                #if !MAKTABAH_EXTENSION
+                ToolbarItem(placement: .topBarTrailing) {
+                    AnnotationEditorNextOpeningMenu(isEnabled: model.canSave,
+                        scope: { try model.editorPreferenceScope() })
+                }
+                #endif
                 ToolbarItem(placement: .bottomBar) {
                     Button { model.requestMiniApps() } label: {
                         Label("Mini Apps", systemImage: "square.grid.2x2")

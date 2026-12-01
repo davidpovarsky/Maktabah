@@ -24,6 +24,13 @@ No upstream synchronization is performed. Revert these feature changes to remove
 the new preference UI; original annotation records, CloudKit identifiers, SQLite
 schema, exchange history and outbox are never migrated by these changes.
 
+The follow-up adds one next-opening preference menu to the existing expanded
+host toolbar and one scope-provider method on its presentation. That method
+uses the original captured source.requireCurrent(), profileID and annotationUUID.
+The action only changes a UserDefaults preference. Save, Close, discard and
+native capture methods remain unchanged. This makes the ordinary share/receive
+controls reachable again after a user selected automatic Pinkha opening.
+
 ## What is implemented
 
 AnnotationEditorPreferences stores a versioned presentation preference in
@@ -32,6 +39,9 @@ default. A document override uses an existing stable document identifier plus th
 actual profile UUID. A title, book name, local SQL row number or new random
 replacement document identifier is not used. Unknown preference schema bytes are
 kept untouched, and changing a preference cannot select a storage backend.
+Settings exposes plain, Markdown, AsciiDoc and rich preferences; the current
+original annotation host classifies existing notes as plain or rich only.
+Markdown/AsciiDoc document classification remains a Unified Documents SDK gate.
 
 The native chooser is additive to the original annotation sheet. It uses the
 real AnnotationOriginalEditorProductionView through a concrete factory for the
@@ -43,6 +53,9 @@ the real scene/profile mapping. A callback cannot rebind itself to a later
 account. Presentation passes through the original child owner, preserving its
 linked-sync suppression and reinspection after close. A manual choice marks the
 automatic-open attempt before publishing its preference, avoiding a second open.
+Both selection and reset recheck the captured owner. An initially unavailable
+owner remains fail-closed with a localized instruction to close/reopen the note;
+it never adopts a different profile silently.
 Unsaved or dirty quick-editor changes continue to fail the existing
 AnnotationOriginalEditorEntryDraft.requireUnchanged check. They are never saved,
 discarded or flattened merely to satisfy a preference.
@@ -135,7 +148,47 @@ The original expanded host/save/close identifiers and source guards remain.
 | Choice refusal/status | annotation-editor-choice-message |
 | Global preference | annotation-editor-default |
 | Per-type preference | annotation-editor-type-text/plain / annotation-editor-type-text/markdown / annotation-editor-type-text/asciidoc / annotation-editor-type-rich |
+| Expanded host next-opening menu | annotation-editor-next-opening |
+| Use app default on next opening | annotation-editor-next-default |
+| Explicit next-opening editor | annotation-editor-next-local / annotation-editor-next-notebook / annotation-editor-next-pinkha |
 
 Unregistered SDKs, unsaved notes, dirty drafts, unavailable original inspection,
 and a changed profile remain disabled for Pinkha as applicable; their native
 accessibility hints explain why. The existing production status row remains.
+
+## Built-application acceptance source — NOT_RUN
+
+The following tests have been adapted/added but have not been executed on a
+built application by this source worker. Root is the single execution owner.
+No prior production UI receipt covers the changed picker/toolbar interaction.
+
+- ProductionAnnotationEditorAcceptanceTests/testOrdinaryEditorSavesSameAnnotationDiscardsDraftAndRecoversAfterTermination
+  retains canonical row/UUID/revision/body/source assertions. It inspects the
+  actual disabled Pinkha menu option, closes that menu through its original
+  local action before typing, opens the real editor, observes automatic next
+  opening, resets the preference through the live toolbar while an unsaved
+  native fragment remains, and reaches the original share/receive controls.
+- UnifiedAnnotationEditorPreferenceAcceptanceTests/testNativeEditorDefaultsAndTypePreferencesPersistAfterRelaunch
+  sets native Settings choices, terminates/relaunches with unchanged launch
+  arguments/environment and observes the persisted selections in Settings.
+- UnifiedAnnotationEditorPreferenceAcceptanceTests/testUnavailableNotebookChoicePreservesUnsavedOriginalText
+  checks the currently unregistered Notebook option is disabled, then returns
+  to the original local editor and continues the same unsaved Hebrew draft.
+- UnifiedAnnotationEditorPreferenceAcceptanceTests/testHebrewEditorPreferencesRemainInsideNativeSettings
+  checks actual Hebrew Settings controls fit the native window and retains a
+  screenshot/UI tree for RTL visual inspection. It does not assert blanket RTL
+  or accessibility acceptance merely from a Hebrew launch locale.
+
+All use FaithfulReaderUIBase with .realUI, the original readerDetail route and
+Otzaria backend on iPad landscape. None sets a qualification, resume, preference
+override or substitute SDK. The new tests need no external account or HID
+server. The original production journey retains its existing viewport/container
+requirements (FAITHFUL_VIEWPORT_DIRECTORY) and original native SDK dependency.
+Its ordinary-choice baseline is app default Otzaria with no rich-type override;
+the new persistence test restores its changed defaults through actual UI.
+Screenshot/UI-tree attachments use the existing retainNativeEvidence helper.
+
+The remaining scene-invalidation gate must explicitly exercise a menu that was
+opened before a profile/source owner changes, then prove reset cannot mutate the
+old preference. Read-only review found and guarded that callback; pure policy
+tests do not establish native scene-invalidation acceptance.

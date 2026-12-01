@@ -323,6 +323,74 @@
           }
         }
       }
+    },
+    "Applies to the next opening": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies to the next opening"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יחול בפתיחה הבאה"
+          }
+        }
+      }
+    },
+    "Editor for next opening": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editor for next opening"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עורך לפתיחה הבאה"
+          }
+        }
+      }
+    },
+    "Your current draft stays open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current draft stays open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הטיוטה הנוכחית נשארת פתוחה."
+          }
+        }
+      }
+    },
+    "The note owner is unavailable. Close and reopen this note.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note owner is unavailable. Close and reopen this note."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאמת את הבעלות על ההערה. יש לסגור ולפתוח אותה מחדש."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

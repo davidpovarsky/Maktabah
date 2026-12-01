@@ -34,9 +34,8 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         tap(app.buttons["torah-inspector-add-note"])
         let quick = app.textViews["annotation-note-text"]
         XCTAssertTrue(quick.waitForExistence(timeout: 15))
-        let entry = app.buttons["annotation-expanded-editor-open"]
-        XCTAssertTrue(entry.waitForExistence(timeout: 15))
-        XCTAssertFalse(entry.isEnabled, "A new note must first obtain its real saved UUID")
+        try await assertOriginalPinkhaChoiceDisabled(
+            "A new note must first obtain its real saved UUID")
         XCTAssertFalse(app.buttons["annotation-original-editor-open"].exists)
 
         let firstText = "Alpha שלום " + UUID().uuidString
@@ -54,7 +53,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         try editAnnotation(row)
         XCTAssertTrue(quick.waitForExistence(timeout: 15))
         XCTAssertEqual(quick.value as? String, firstText)
-        try await waitForEnabled(entry)
+        try await assertOriginalPinkhaChoiceEnabled()
         let originalPlain = try readCanonicalRow(rowID)
         XCTAssertEqual(originalPlain.preview, firstText)
         XCTAssertNil(originalPlain.body)
@@ -76,14 +75,14 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         attachStorage(cleared, stage: "native-clear-kept-same-uuid")
         try editAnnotation(row)
         XCTAssertTrue(quick.waitForExistence(timeout: 15))
-        try await waitForEnabled(entry)
+        try await assertOriginalPinkhaChoiceEnabled()
         XCTAssertEqual(quick.value as? String, "")
         tap(quick)
         quick.typeText(firstText)
         tap(app.buttons["annotation-save-toolbar"])
         try await waitForAbsence(quick)
         try editAnnotation(row)
-        try await waitForEnabled(entry)
+        try await assertOriginalPinkhaChoiceEnabled()
         let before = try readCanonicalRow(rowID)
         XCTAssertEqual(before.id, originalPlain.id)
         XCTAssertEqual(before.uuid, originalPlain.uuid)
@@ -94,13 +93,15 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         // the canonical row unchanged. No helper resets the body for the test.
         tap(quick)
         quick.typeText(" pending")
-        XCTAssertFalse(entry.isEnabled)
+        try await assertOriginalPinkhaChoiceDisabled(
+            "An unsaved quick-editor draft must block the actual Pinkha option")
+        XCTAssertEqual(quick.value as? String, firstText + " pending")
         tap(app.buttons["annotation-cancel-toolbar"])
         XCTAssertTrue(row.waitForExistence(timeout: 15))
         XCTAssertEqual(try readCanonicalRow(rowID), before)
         try editAnnotation(row)
-        try await waitForEnabled(entry)
-        tap(entry)
+        // Keep this choice once, then verify its automatic next opening below.
+        try await openExpandedEditorFromPicker(resetForNextOpening: false)
         let host = try await expandedHost()
         let first = try await uniqueBody(firstText, in: host)
         // The known single-line body is selected through the actual UITextView.
@@ -131,9 +132,19 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         // Opening normally must restore the actual complete body. The legacy
         // quick Save stays disabled so its secondary preview cannot replace it.
         try editAnnotation(row)
-        try await waitForEnabled(entry)
+        let automaticallyReopened = try await expandedHost()
+        try await assertTwoBodies(firstText, secondText, in: automaticallyReopened)
+        XCTAssertFalse(app.buttons["annotation-expanded-editor-open"].exists)
+        try await resetExpandedPreferenceForNextOpening()
+        XCTAssertEqual(try readCanonicalRow(rowID), saved,
+                       "Changing the next-opening preference cannot save or migrate the live note")
+        tap(app.buttons["annotation-expanded-editor-close"])
+        tap(app.buttons["Discard draft"])
+        try await waitForAbsence(quick)
+        try editAnnotation(row)
+        XCTAssertTrue(quick.waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["annotation-save-toolbar"].isEnabled)
-        tap(entry)
+        try await openExpandedEditorFromPicker(resetForNextOpening: false)
         let reopened = try await expandedHost()
         try await assertTwoBodies(firstText, secondText, in: reopened)
         let discardSuffix = " discarded-" + UUID().uuidString
@@ -141,6 +152,11 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         second.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
         second.typeText(discardSuffix)
         try await requireTypedFragment(discardSuffix, in: reopened)
+        try await resetExpandedPreferenceForNextOpening()
+        try await requireTypedFragment(discardSuffix, in: reopened)
+        XCTAssertEqual(try readCanonicalRow(rowID), saved,
+                       "Resetting the next editor must preserve both the private draft and saved bytes")
+        retainNativeEvidence("unified-editor-preference-reset-keeps-private-native-draft")
         tap(app.buttons["annotation-expanded-editor-close"])
         tap(app.buttons["Discard draft"])
         try await waitForAbsence(quick)
@@ -150,8 +166,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         // Terminate with an actual unsaved native edit, without an SDK resume
         // marker or a prepare-for-test hook. Reopening must use saved SQLite.
         try editAnnotation(row)
-        try await waitForEnabled(entry)
-        tap(entry)
+        try await openExpandedEditorFromPicker()
         let beforeTermination = try await expandedHost()
         try await assertTwoBodies(firstText, secondText, in: beforeTermination)
         let interruptedSuffix = " interrupted-" + UUID().uuidString
@@ -180,9 +195,9 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         let resumedRows = app.buttons.matching(identifier: rowIdentifier)
         XCTAssertEqual(resumedRows.count, 1)
         try editAnnotation(resumedRows.firstMatch)
-        try await waitForEnabled(entry)
+        XCTAssertTrue(quick.waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["annotation-save-toolbar"].isEnabled)
-        tap(entry)
+        try await openExpandedEditorFromPicker()
         let relaunched = try await expandedHost()
         try await assertTwoBodies(firstText, secondText, in: relaunched)
         XCTAssertFalse(relaunched.textViews.matching(NSPredicate(
@@ -212,8 +227,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertTrue(resumedRows.firstMatch.waitForExistence(timeout: 120))
         XCTAssertEqual(try readCanonicalRow(rowID), saved)
         try editAnnotation(resumedRows.firstMatch)
-        try await waitForEnabled(entry)
-        tap(entry)
+        try await openExpandedEditorFromPicker()
         let afterAccountClose = try await expandedHost()
         try await assertTwoBodies(firstText, secondText, in: afterAccountClose)
         XCTAssertEqual(try readCanonicalRow(rowID), saved)
@@ -366,9 +380,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         try editAnnotation(resumed.firstMatch)
         XCTAssertTrue(quick.waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["annotation-save-toolbar"].isEnabled)
-        let entry = app.buttons["annotation-expanded-editor-open"]
-        try await waitForEnabled(entry)
-        tap(entry)
+        try await openExpandedEditorFromPicker()
         let host = try await expandedHost()
         _ = try await uniqueBody(savedText, in: host)
         XCTAssertEqual(try readCanonicalRow(rowID), saved)
@@ -536,6 +548,67 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
     }
 
     @MainActor
+    private func originalPinkhaMenuOption() async throws -> XCUIElement {
+        let chooser = app.buttons["annotation-editor-choice"]
+        XCTAssertTrue(chooser.waitForExistence(timeout: 15))
+        XCTAssertTrue(chooser.isEnabled, "The menu remains available independently of Pinkha")
+        tap(chooser)
+        let pinkha = app.buttons["annotation-editor-option-pinkha"]
+        XCTAssertTrue(pinkha.waitForExistence(timeout: 15))
+        return pinkha
+    }
+
+    @MainActor
+    private func dismissChoiceKeepingOriginalEditor() async throws {
+        // These guard checks occur on a plain quick editor. Choosing its real
+        // local option dismisses the menu without saving or abandoning a draft.
+        let local = app.buttons["annotation-editor-option-local"]
+        XCTAssertTrue(local.exists && local.isEnabled)
+        tap(local)
+        try await waitForAbsence(app.buttons["annotation-editor-option-pinkha"])
+        XCTAssertTrue(app.textViews["annotation-note-text"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["annotation-expanded-editor-host"].exists)
+    }
+
+    @MainActor
+    private func assertOriginalPinkhaChoiceDisabled(_ reason: String) async throws {
+        let pinkha = try await originalPinkhaMenuOption()
+        XCTAssertFalse(pinkha.isEnabled, reason)
+        try await dismissChoiceKeepingOriginalEditor()
+    }
+
+    @MainActor
+    private func assertOriginalPinkhaChoiceEnabled() async throws {
+        let pinkha = try await originalPinkhaMenuOption()
+        try await waitForEnabled(pinkha)
+        try await dismissChoiceKeepingOriginalEditor()
+    }
+
+    @MainActor
+    private func openExpandedEditorFromPicker(resetForNextOpening: Bool = true) async throws {
+        let pinkha = try await originalPinkhaMenuOption()
+        try await waitForEnabled(pinkha)
+        tap(pinkha)
+        _ = try await expandedHost()
+        if resetForNextOpening { try await resetExpandedPreferenceForNextOpening() }
+    }
+
+    @MainActor
+    private func resetExpandedPreferenceForNextOpening() async throws {
+        let host = app.descendants(matching: .any)["annotation-expanded-editor-host"]
+        XCTAssertTrue(host.exists)
+        tap(app.buttons["annotation-editor-next-opening"])
+        let reset = app.buttons["annotation-editor-next-default"]
+        XCTAssertTrue(reset.waitForExistence(timeout: 15))
+        XCTAssertTrue(reset.isEnabled)
+        tap(reset)
+        try await waitForAbsence(reset)
+        XCTAssertTrue(host.exists, "Preference changes must leave the original native editor mounted")
+        XCTAssertTrue(app.buttons["annotation-expanded-editor-save"].isEnabled,
+                      "Preference changes must not save or retire a private draft")
+    }
+
+    @MainActor
     private func waitForAbsence(_ element: XCUIElement) async throws {
         let result = await XCTWaiter.fulfillment(of: [XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == false"), object: element
@@ -626,7 +699,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         var context = try await createAndShareOrdinaryNativeNote(prefix: "Exchange")
         let shared = context.saved
         try editAnnotation(app.buttons[context.rowIdentifier])
-        tap(app.buttons["annotation-expanded-editor-open"])
+        try await openExpandedEditorFromPicker()
         let host = try await expandedHost()
         let discarded = " private-only-" + UUID().uuidString
         let second = try await uniqueBody(context.secondText, in: host)
@@ -818,8 +891,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         let identifier = row.identifier
         let rowID = try XCTUnwrap(Int64(identifier.dropFirst("original-book-annotation-".count)))
         try editAnnotation(row)
-        try await waitForEnabled(app.buttons["annotation-expanded-editor-open"])
-        tap(app.buttons["annotation-expanded-editor-open"])
+        try await openExpandedEditorFromPicker()
         let host = try await expandedHost()
         let body = try await uniqueBody(first, in: host)
         body.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
@@ -944,8 +1016,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
                                               suffix: String) async throws -> OrdinaryNativeExchangeContext {
         var context = original
         try editAnnotation(app.buttons[context.rowIdentifier])
-        try await waitForEnabled(app.buttons["annotation-expanded-editor-open"])
-        tap(app.buttons["annotation-expanded-editor-open"])
+        try await openExpandedEditorFromPicker()
         let host = try await expandedHost()
         let second = try await uniqueBody(context.secondText, in: host)
         second.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
@@ -1048,8 +1119,7 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
         assertReaderHasText()
         try await openAnnotations()
         try editAnnotation(app.buttons[context.rowIdentifier])
-        try await waitForEnabled(app.buttons["annotation-expanded-editor-open"])
-        tap(app.buttons["annotation-expanded-editor-open"])
+        try await openExpandedEditorFromPicker()
         let host = try await expandedHost()
         try await assertTwoBodies(context.firstText, context.secondText, in: host)
         XCTAssertEqual(try readCanonicalRow(context.rowID), context.saved)
@@ -1345,8 +1415,7 @@ extension ProductionAnnotationEditorAcceptanceTests {
                     schema: "otzaria.original.annotation.native-commit.v1").isEmpty,
                     "A new app has no locally invented native-copy mapping")
                 try editAnnotation(row)
-                try await waitForEnabled(app.buttons["annotation-expanded-editor-open"])
-                tap(app.buttons["annotation-expanded-editor-open"])
+                try await openExpandedEditorFromPicker()
                 _ = try await expandedHost()
                 tap(app.buttons["annotation-expanded-editor-save"])
                 XCTAssertTrue(app.staticTexts["Note saved"].waitForExistence(timeout: 120))
