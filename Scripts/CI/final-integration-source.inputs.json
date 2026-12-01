@@ -59,6 +59,16 @@
     "study_workspace_locale": "a30962719873962e18b08fa1ad7a9df6a925fc72",
     "system_r1_exact_toc_acceptance_de926977": "de9269774dca13c8219a067975e18e28ebf6adde",
     "system_r1_original_native_menus_and_acceptance_6f8f7500": "6f8f7500247e3fba240a6e9bb967e14b6547e1c6",
+    "system_r5_background_entity_resolution_2b0e5061": "2b0e50610fd2d8533bdcabc34b0895145e473b1f",
+    "system_r5_original_catalog_identity_0abe864e": "0abe864e447667431caf16592fe613d343829004",
+    "system_r5_original_owner_composition_a4308bb8": "a4308bb8e91a79bfe83dafb35a9ff95d2d6ecd11",
+    "system_r5_original_runtime_namespace_27c4b66d": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+    "system_r5_original_shortcut_catalog_37c0f1eb": "37c0f1eb36d5bcc014993ae561ac3c03282642c4",
+    "system_r5_phase_bound_os_runtime_tests_f615def2": "f615def2d61c35d115fe76f665bc1598660a332e",
+    "system_r5_retained_original_component_6ace315b": "6ace315b2d33a640e322146fdf275aefb80d0470",
+    "system_r5_save_error_catalog_5545cd01": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+    "system_r5_spotlight_preview_metadata_f4198075": "f41980750549b9ab5b76e5976ec5bd16cc3509b0",
+    "system_r5_terminated_host_intent_test_82c65f44": "82c65f445786b3eb5fba86b7b90d64f243af7035",
     "unified_study_anchored_data_48f6e11f": "48f6e11f617e2abca10af3e0c5a8d8602de78970",
     "unified_study_annotation_ui_acceptance_be21d467": "be21d467cbdbb485d32d8dc3733b15e8f1be4a68",
     "unified_study_logical_column_geometry_735b0606": "735b0606724e3564483fc697e77e149c54176371",
@@ -94,12 +104,12 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_source_sha": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
   "application_trees": {
-    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
-    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
-    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+    "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+    "Maktabah.xcodeproj": "d0ce3afe8309bf7e94e5f6e5acf2ca2f27bf9431",
+    "Source": "ca55821cdfbf99681d01ffb5b7ab8ca7812c7bb8",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
   "historical_application_source": "d3da55417a30e9a06b0255e2d0b561955034b260",
@@ -113,18 +123,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 411363,
+      "bytes": 412912,
       "kind": "blob",
       "mode": "100644",
-      "object": "faed5da67ed45a9432570b55e811d29ca56e156b",
-      "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+      "object": "26a0533e46ffef61df5e6fc42007058bb66c51e8",
+      "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
     },
-    "manifest_source": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
-    "purpose": "Preserve the complete prior source-only binding and accepted component/merge provenance; no historical native credit.",
-    "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+    "manifest_source": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+    "purpose": "Retain the complete preceding source review; no historical runtime credit.",
+    "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
   },
   "product_delta": [
     {
@@ -695,6 +705,71 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 13560,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a1265edacecc9ff3c2aaa05be570028412bf82fb",
+        "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2"
+      },
+      "before": null,
+      "component": "system_r5_terminated_host_intent_test_82c65f44",
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10168,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "78ffa19fe7fb62ae8500d0e92590afee7a80998d",
+        "sha256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 23572,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40e701e502621d334fb89e554531d7fea0f8cbec",
+        "sha256": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f"
+      },
+      "before": null,
+      "component": "system_r5_original_runtime_namespace_27c4b66d",
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11046,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "01ab67c17ac03f8c52fee9562a4518b92addb65d",
+        "sha256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3"
+      },
+      "before": null,
+      "component": "system_r5_phase_bound_os_runtime_tests_f615def2",
+      "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5997,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6d679064a38bc765e673e67c3b2e5fb4aba71c84",
+        "sha256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9"
+      },
+      "before": null,
+      "component": "system_r5_phase_bound_os_runtime_tests_f615def2",
+      "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 24140,
         "kind": "blob",
         "mode": "100644",
@@ -721,11 +796,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 679292,
+        "bytes": 995588,
         "kind": "blob",
         "mode": "100644",
-        "object": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
-        "sha256": "a3065d4bcbd857eedc8880c5b5b43466a43212304779f1fa961fcc283ad8a548"
+        "object": "0bd4b537a79504fc6ac1a9a6b0755775863a4c5c",
+        "sha256": "48ecc4e08633a90f65fcbf206ce8c71e1f2f8d9b830b28d610dce79881c762b5"
       },
       "before": {
         "bytes": 602975,
@@ -734,7 +809,7 @@
         "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
         "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
       },
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "system_r5_original_owner_composition_a4308bb8",
       "path": "Maktabah.xcodeproj/project.pbxproj"
     },
     {
@@ -1167,6 +1242,76 @@
           "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
           "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
+        "system_r5_background_entity_resolution_2b0e5061": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_original_catalog_identity_0abe864e": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_original_owner_composition_a4308bb8": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_original_runtime_namespace_27c4b66d": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_original_shortcut_catalog_37c0f1eb": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_phase_bound_os_runtime_tests_f615def2": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_retained_original_component_6ace315b": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_save_error_catalog_5545cd01": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_spotlight_preview_metadata_f4198075": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "system_r5_terminated_host_intent_test_82c65f44": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 5988,
           "kind": "blob",
@@ -1429,6 +1574,58 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 744,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5ebd921cd1a2d9ad539d3470d376024fc7ce0d86",
+        "sha256": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 742,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9fc3bc815fa945aaaf7223860d49c6e05f3f0fe2",
+        "sha256": "6dd0d648bd7211c2dd4f9fd934937ba312f2ccf751ab445c062519c8406c654d"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 764,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8781f2a82f039a1e40ede8ba958cf5919007626b",
+        "sha256": "0d921e0911868ebf616f049f3a9e0abd2ce1558eac0a866cc7988553e821c8bf"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSpotlightPreview.xcscheme"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 758,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d4db4a92030820f2084c75c32e1ce187e6866712",
+        "sha256": "c38dec31056328edbe393d50613fc0d9752345f3b7f2fc321f9d9f8f0b78cd8a"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 1114,
         "kind": "blob",
         "mode": "100644",
@@ -1603,14 +1800,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 16615,
+        "bytes": 12501,
         "kind": "blob",
         "mode": "100644",
-        "object": "e6300aaf0617422995f5b0eafee0021bd584f9b6",
-        "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5"
+        "object": "eb559206bb4899659a433f003a65d93c94029066",
+        "sha256": "44b2adc0b401072615d286bb8294b23783d7d092d686f5f81088139d8beb1cc8"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift"
     },
     {
@@ -1680,11 +1877,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 9699,
+        "bytes": 9791,
         "kind": "blob",
         "mode": "100644",
-        "object": "162b97b6383ad1d116d9f30f06964eec539e76cb",
-        "sha256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc"
+        "object": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
       },
       "before": {
         "bytes": 6216,
@@ -1693,17 +1890,17 @@
         "object": "2f0b3c4c25e4123d604dba9d1f6ca316d66ce2d8",
         "sha256": "4935e1b6cd208951cc6848e46f62b0723c4a9c835eac77229ae756ba8b747987"
       },
-      "component": "original_lifecycle_and_native_batch",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 94272,
+        "bytes": 91657,
         "kind": "blob",
         "mode": "100644",
-        "object": "28651b5a809fe35f9df2a6771c7fee82a996b320",
-        "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+        "object": "466b9551abd61f74af0cf58e9b0fcb383fa973a8",
+        "sha256": "42b597ff9f145155f0c70e1471aefaa73385ded2249f8b97bbe4e1672017cb1d"
       },
       "before": {
         "bytes": 58436,
@@ -1712,27 +1909,8 @@
         "object": "9741ab51c4fb6f8a3fe551bab665e4ef2795df6b",
         "sha256": "4a2b163e60a965f97033b79740d40bc3a82c7eaa8154792d38d3cbbb283a174d"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 82141,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "225377b799d67ca37ece5a2f08e1a6c8aec495be",
-          "sha256": "55cdffbc143511a620613c87cd9915d3e52e3175bb423d53779f2912db354fee"
-        },
-        "before": {
-          "bytes": 58436,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9741ab51c4fb6f8a3fe551bab665e4ef2795df6b",
-          "sha256": "4a2b163e60a965f97033b79740d40bc3a82c7eaa8154792d38d3cbbb283a174d"
-        },
-        "component": "original_lifecycle_and_native_batch",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -1771,6 +1949,19 @@
         "component": "original_file_workshop_receipt",
         "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift"
       }
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3107,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "432ff5e99eddcdb6572457c25323c6457b38de4f",
+        "sha256": "1a26a28de55292592c439b45b212766f6362e2dfeb2f5fda1c2216b57bcb9f6c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -2260,6 +2451,76 @@
           "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
           "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
+        "system_r5_background_entity_resolution_2b0e5061": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_original_catalog_identity_0abe864e": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_original_owner_composition_a4308bb8": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_original_runtime_namespace_27c4b66d": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_original_shortcut_catalog_37c0f1eb": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_phase_bound_os_runtime_tests_f615def2": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_retained_original_component_6ace315b": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_save_error_catalog_5545cd01": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_spotlight_preview_metadata_f4198075": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "system_r5_terminated_host_intent_test_82c65f44": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 21971,
           "kind": "blob",
@@ -2660,6 +2921,19 @@
         "component": "original_file_workshop_receipt",
         "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift"
       }
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4177,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "61128b7a8c5d97b3d8b4dc6cd0ec223a547a682b",
+        "sha256": "0f4b8316515430b15ef901cef509fbb489163d45b0303e2922729a2bdf78f246"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift"
     },
     {
       "adoption": "EXPLICIT_REVIEWED_MERGE",
@@ -3073,6 +3347,76 @@
           "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
         "system_r1_original_native_menus_and_acceptance_6f8f7500": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_background_entity_resolution_2b0e5061": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_original_catalog_identity_0abe864e": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_original_owner_composition_a4308bb8": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_original_runtime_namespace_27c4b66d": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_original_shortcut_catalog_37c0f1eb": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_phase_bound_os_runtime_tests_f615def2": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_retained_original_component_6ace315b": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_save_error_catalog_5545cd01": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_spotlight_preview_metadata_f4198075": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "system_r5_terminated_host_intent_test_82c65f44": {
           "bytes": 86337,
           "kind": "blob",
           "mode": "100644",
@@ -3909,6 +4253,76 @@
           "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
           "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
         },
+        "system_r5_background_entity_resolution_2b0e5061": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_original_catalog_identity_0abe864e": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_original_owner_composition_a4308bb8": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_original_runtime_namespace_27c4b66d": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_original_shortcut_catalog_37c0f1eb": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_phase_bound_os_runtime_tests_f615def2": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_retained_original_component_6ace315b": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_save_error_catalog_5545cd01": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_spotlight_preview_metadata_f4198075": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
+        "system_r5_terminated_host_intent_test_82c65f44": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 38732,
           "kind": "blob",
@@ -4568,6 +4982,76 @@
           "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
           "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
+        "system_r5_background_entity_resolution_2b0e5061": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_original_catalog_identity_0abe864e": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_original_owner_composition_a4308bb8": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_original_runtime_namespace_27c4b66d": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_original_shortcut_catalog_37c0f1eb": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_phase_bound_os_runtime_tests_f615def2": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_retained_original_component_6ace315b": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_save_error_catalog_5545cd01": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_spotlight_preview_metadata_f4198075": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "system_r5_terminated_host_intent_test_82c65f44": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
         "unified_study_anchored_data_48f6e11f": {
           "bytes": 15325,
           "kind": "blob",
@@ -5129,11 +5613,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 84635,
+        "bytes": 84639,
         "kind": "blob",
         "mode": "100644",
-        "object": "204fb0e20659c1970687bd34cda26eb43790a746",
-        "sha256": "66c8a3c517c04aab9ec9f0b3bf171c67f01177c0fef7e9f5e89956b6c3bfa6ff"
+        "object": "154b4ac314614052d4071b294c13e2dbc9104f89",
+        "sha256": "4194efd3b3d4a79bdeaeb36b69f5b656ac5763f86ade197a90e19bd9496dafa6"
       },
       "before": {
         "bytes": 33987,
@@ -5142,27 +5626,8 @@
         "object": "2d683e3649b1ac5b33df74019629f2ea3682d25a",
         "sha256": "a0066002ee649927092278d906d6470e9723a10ea9ef139950605011a6d54182"
       },
-      "component": "unified_study_native_ui_actions_d476c7d6",
-      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 34455,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "064193da95e25f119158af13b4999c955edd54fc",
-          "sha256": "2ffe663ce8f64a435aaa88f2acab23a8869c6cadbd4af006b4bda6d74cd2db3c"
-        },
-        "before": {
-          "bytes": 33987,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2d683e3649b1ac5b33df74019629f2ea3682d25a",
-          "sha256": "a0066002ee649927092278d906d6470e9723a10ea9ef139950605011a6d54182"
-        },
-        "component": "original_lifecycle_and_native_batch",
-        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -5364,6 +5829,383 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 2483,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "245f67731b4355d0bf4e5be24a83701ea71e89fa",
+        "sha256": "6cdc5107466ad124422c73064ac5d9996491ecf90e7dc67b0a39d21842661494"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8334,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dabb12e902f15595f7caec2721b5ca4803a48a4d",
+        "sha256": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3894,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6c86bb3c9bf07ed9417c82b7690cf39f83b345ac",
+        "sha256": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6849,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0c810adcbd75bb3adc9bd21eac8ef76c60524c4c",
+        "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 13680,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "49152a847d491e4f2834573c0ab64183c12ec976",
+        "sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7997,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "df74d2a912571e00af4c64943d73649fe340ee10",
+        "sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43"
+      },
+      "before": null,
+      "component": "system_r5_background_entity_resolution_2b0e5061",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11199,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cbfd2d5210de86ce54d0175fd5c166345313937f",
+        "sha256": "ad0232295d53c619558f6544a1ab5a7c5cc87f33392fafa0d32afc3c958bc2e7"
+      },
+      "before": null,
+      "component": "system_r5_original_shortcut_catalog_37c0f1eb",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3008,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5a5a5861d5fd70eac3fd6b088ca971aef88eb1bf",
+        "sha256": "c0c831041441bda32f50e1a0f20a96e013f43fc53cf0b36f0c6bb829c2b3ae60"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 733,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "839d2004c8cd2a966073ff1e5cf3745bd33c3b23",
+        "sha256": "30810ec0842475583fc7271936e99dbe2ee86d07fe92a5882e1b925eeaad8438"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Package.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14766,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b695cd2e730e81dfadfa838b54e63e668bf08dba",
+        "sha256": "879ab53f957e3f55836235f237cd5026c13244d7fe33abb990c10069594e93e1"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/README.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8676,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e10748b73cdfcff12df6a51b4522f4c03ad87673",
+        "sha256": "fcf7a50f5597df79eb34c51588cc9aebc3782784ef9244437171cfe0226a74dc"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundActionSessionTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7648,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f5409f4adac512f2b2231e1d0e7c5cb418bd267e",
+        "sha256": "d6b1d270cfa026cc44e2e03a4027a04b5f82b6c28a49d3c1affd12f02abba2c0"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundSharedStorageTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10633,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d0d53ce1cd5e0451f444fda863e5188843ae10ee",
+        "sha256": "41f633c77f64ede9a62c5f9c74a9a5ec7a74ffaded48abb7e5929a6311767d59"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-embedded-source-receipt.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1307,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "80a35f08555289eec83f9745c00df1cb3217a448",
+        "sha256": "cb8b39da2d8f50c4c849b9df571b5a39e6ec9a4a1dd38dd5406f42b85ec5ffed"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-receipt.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2559,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "62ad081ea89baefd8e3f404e0fc87904b00c5c0d",
+        "sha256": "9e023dea99912b86c1645633838dd0fe4f238c1008a21d83b14554b39c50494c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3352,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "51d1fb3bb71afd719636dcdd7a334346237bf330",
+        "sha256": "ed08a71608508a79af6f935a0a56ed5821d5f00534509f5d380b92317cc43556"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6671,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "876bad4588c17df40d6909d5585bb8f8f978f0d9",
+        "sha256": "1701176b4ff05c82a3b68c2aaad855d8db439aed5bdbed890c8b5200bdf3fe26"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/background-target-sources.initial.txt"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4514,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "81f30345b91862d62210891347be05f233222a63",
+        "sha256": "3f2649394c77045e0305e4246919fc2d07bf413a62239c88d00c0aa05c70af1a"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-embedded-storage-paths.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6297,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "701aab6db905692f32cc3a5b004c91c55838390e",
+        "sha256": "35e91595b8931f8412321febd706bf8aa309648b077d55ff58cb2282c2ab1217"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-embedded-bundle.py"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4047,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88661c49b588219c05021b124289115e35986f6d",
+        "sha256": "3dc35f66a98b58d9b83829e419be4a6fe94358620c1637eb915385c927a43820"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1880,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "75add20a4d4e4bf1cf90ef06bd20be54f69be21f",
+        "sha256": "75ec22782ede9589b5d23fd0633ecc34d2aacc498e1852150b5d0be134af5141"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-project-allocator.rb"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2164,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d169531707d2c2ed47d97d2444ed259c2f920514",
+        "sha256": "62c3de9940a17413d806765c39d3f271e6fe78d7899ce5296127cc72b2331825"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify-original-embedded-transformer.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4084,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d6266e1d14ccd4ac2c537e54deb89b7578001070",
+        "sha256": "fb360166ba94d0cfcc80033f30a959290fe3a3b22136fa12dbe4e15d0c725e11"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify_sdk.py"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 982,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "38934d17df6c8311e5ad79253286c7b89f322884",
+        "sha256": "db8c94f554ac44bf4b36441231dfa5a76c95526556f1534f3f1b34fd3b6f702c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 468,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bb458d2295b79440c2ad349e82e67ddb707b401a",
+        "sha256": "7d330a16de90517dbaf6e2b96be28563b95b5b83966c4d5d6d740cbe792d8ab9"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2802,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "867ccc6959a26d251f581424d1d533010a4b0911",
+        "sha256": "76a9d5590e94ca9f9f3f2cb96e87cb7c5e14283ad98ec3dfd0b3cb32d65c1c86"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 607,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "597ba98b4bb0f39bebf5e20a06eea93fbd18c132",
+        "sha256": "fde6ecec994624f8dbfbd652adfb97627cbaf526ce3dadea1559aa6a52ccc935"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemStartup.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 636,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dc401399d7c9862c771e0958e0a752b05e47c4de",
+        "sha256": "d1e26ba9d87d9a9d188531e02ceef201f7857409ef6ec9dca0aa7e23c151869f"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahUserDataPreparationView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 107954,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "46591892ca2718b822ca21f6d85868fde893e671",
+        "sha256": "7cf8c034edd613ae2688f510114291b209bffc8eb0812953619b958be2d6323e"
+      },
+      "before": null,
+      "component": "system_r5_original_shortcut_catalog_37c0f1eb",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 8199,
         "kind": "blob",
         "mode": "100644",
@@ -5464,6 +6306,708 @@
       "before": null,
       "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2409,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2bb3f293a76b4030aedb453416378f1358a53ed8",
+        "sha256": "cb126c8ed00383018cc44b9178b6117c3b7243b555fa444bd339cc8dc248fc31"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1472,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4095ad773300498c13fbc07ae1b352bbf5cf5c1a",
+        "sha256": "5b26442e9715b1979a73c4d4e494c827f88072bef4a88a99f50c6a26cb9545c6"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1407,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a0d8ac6a35db5695c6bcda4fca4f8ce571d67034",
+        "sha256": "5d420cc4e1a513dd536c3bb9c73f6e89c5edd22eea4961e6038bb3cb42686710"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 426,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ceffc67b22878e9bab5bbd979b79795bba7a2f81",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/SystemExtension.entitlements"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3039,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "19ec1be5ca119e206b89ac060da4a33702740cdd",
+        "sha256": "8d57a50c4e5a9d2591cf997355e7dffde8ba1eca6e27199f2fc0e498bfc32071"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5538,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9be23bdfb768f81d0e12c368d5b349f43300f222",
+        "sha256": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2459,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88862fe52f98fa8075c2542d0f783b182aa2f1a0",
+        "sha256": "167a5da20321a2843aede4e8da09038eca2af9449e3555aeaa87a9286632bac5"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 791,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "15b35a98191b2e91af02bdd5afd2dda746b46320",
+        "sha256": "e55c4177cffc2cfe642172d6e3a72d4b4294b6fa75a32d521c9a0e9fec4b8c92"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 752,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fbb3c3e245e37059fa9bf0257a63209e63fa154a",
+        "sha256": "21782a25d65e50fbd0b4ade89ca6de42f3a7ade5887ea905f42885df351b7682"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 507,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "596a48adb4dc3ab4adb41fd57d6e00d92ec29e10",
+        "sha256": "7c38025f5c1534802c8e4e3d84d0fe4e8a393a94557b979221d765b399eac40d"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16859,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5beaf07ad9b5152c8582283e0449479c1e033361",
+        "sha256": "8745b019b7085447ae5fc97ab657f7289e6b2923e7c37cccc9d5d82266ac1c27"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11279,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "61b80cc196298630bab571ee73edd2ff323f21f7",
+        "sha256": "102116fbb405766e0d7d3c8721deda2007b6d4e70978b0d3521444f82ef69b28"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3148,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "912be0f60636e89d43dadb87a0016c65af86fda8",
+        "sha256": "a4115d66688e1be84107d5a4559985ca882ce824e29453c95a9e31f70b995451"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3588,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "362fe67a3172577ea96279dd4f5ab6f02b7d3410",
+        "sha256": "c4addcf1fe28dc8a85abe66c85d022325ba22cb4e5ea599f1f86529b0a02ce2c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1524,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40ee47b7754ac8df88e1063268e488e7a1d0a592",
+        "sha256": "52dde677f4c069e7837767fb6a63a4dc6797f1cc2eef38452ae2d1aff98b6fd1"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2123,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6606aed744ce6126af259228f0bd4a42150ede1b",
+        "sha256": "40e507fd477142723023d789db2a2ddc9ed28fad8e117d993ec00ed811badd25"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6681,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "07fc7b44744f62ab8ac09776f93d07c139aeaecf",
+        "sha256": "078cbf4ebce23aa14eee57ac1d7ce4518f5568478d78247eda803dc9cb993a95"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2542,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "09fadc8643f695a54685ca32146bd0e42acffe2f",
+        "sha256": "2b62356040e135f8e05f19bb1773ba661a3ffa298409163e0b44543c55ba4cbf"
+      },
+      "before": null,
+      "component": "system_r5_spotlight_preview_metadata_f4198075",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5847,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "80d64432676255d2effcad6507a8ea6c56bfaa3d",
+        "sha256": "cc1b7cbe33c51c227fe5ac8bae85925e3130f6cb385bbaa24e94dcca563654c7"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2843,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "adc76c12d75bdc7a482b9af3ecbeaa27650fc408",
+        "sha256": "83d60d6ec5c29e58ad1114e093d00187446c8f8f8897d56a507196a3da5d1838"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4016,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bf398639f582ef8e0d24d3edffdab78861ff829f",
+        "sha256": "f1b345d34332beb90b87dbbf18b03006d48d149272b5314aecdca9d595ee7e89"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1246,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "893c431f345bf08a30f45a64e46d0466197e2c55",
+        "sha256": "faa181436bad8d0f136ed68c60d5c3af72f3e6659fe117d736688c2aa9309e2a"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8769,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27d8c52c1e5710a886c7ba693700f60846e50d41",
+        "sha256": "b720b2231a0ce62da5dfcf27078300e9e64f0aa4332347d742628848a363e199"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/README.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 769,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a71c050d7b6feacf45cf96586cecfabe4c983963",
+        "sha256": "dfbd13cc12605c550a225b80c48ebba914d08a52f63034710565b466b643ecd1"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12022,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ac9b11eb4609bae851109a1ad74ba75f952ba469",
+        "sha256": "3280ac11475c64f259ffe66d384a40dafb14d33f64a4b2b55223185c00667a71"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7497,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40498b1a12ef11d14e4b5e2640ce9a38daebc384",
+        "sha256": "f8d6eb9b22e644f1bb2019e135e373441f011e81cf8aded887e710fa1edd2c68"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/README.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3167,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b289ece14050ba49a1882dc8196dbabb53e633ee",
+        "sha256": "c25ebbe48e4757d466c169cf323b2b9141ddef733930cc6b52f241f070857f8d"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2795,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27a89bd1914dca7a3c0751deae0661227de8df82",
+        "sha256": "6568bacc12fa30c646d99a10afdbde399d0764519befd3218ecb763e05f00759"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3910,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5da02b022ce0183377f48182341cdfb9e5cfacd3",
+        "sha256": "c259d73843caf0d1a8235fca63573b965506ab238acc36cc330efd8870e1f676"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7876,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c3aa78d488d5ada95b32ed8098055c3881777b0f",
+        "sha256": "59d54b58b5b25793a15bc8a17252227d0226af679fe8be0afcf8b489b816e909"
+      },
+      "before": null,
+      "component": "system_r5_spotlight_preview_metadata_f4198075",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3294,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "106fd7ba7f59bbc05a20f8590d17341ac4ea61e1",
+        "sha256": "e841911df7e04c37a949581c9e8d8fcc470f4fb42942840328f94519b4fb30a8"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 636,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "280afed1bc364c0326bec1bf8a2df79df43c966e",
+        "sha256": "f23bdbe3a4f434e0eab4b57a3f696cb800f3195b5987d785812ab0ea5db5826a"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2754,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "71cda6b7882758272865e11a5c9feb5b309d0a26",
+        "sha256": "6713693e3b2a68efc27554c352c4f5fd7c0ec507a11cb7c98405a1a62c35abd2"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9030,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "50e9a10f6031158f04e636f714b83a1038f2b191",
+        "sha256": "6ab67e3370da26a49bbec73846eb0e5afd1c000479ba24795be6b1e98ea9d99a"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 683,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "03cfe7f2c1d798241f1b0da05a2713c30b4fb1b4",
+        "sha256": "c642b81f01fe3747429f681da13e67d7016267354b7d75f543eec9ccb0bbe734"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/Intents-Info.plist"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 81,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8481704d13b2fa4a4c789007fd408cff5a675194",
+        "sha256": "9aac94029497ac9f1e3670bf4ce0de0310948f85a1b3dfdebf2c865455203852"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/MaktabahIntentsExtension.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2354,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5ce63e7bcb9162a53e600d624ea0fc15116b3e2d",
+        "sha256": "bb9cfc287dbf35192eff8957e17505b7e09bae459c93a3a9fb185394925add84"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/README.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 426,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ceffc67b22878e9bab5bbd979b79795bba7a2f81",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8337,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d9de58594d41b3f08eabf4544d9b7f13cbb8009f",
+        "sha256": "bdaf531710624ca113ba15e66751dc43b54af10d3ce3ae33822c1af3b19426b2"
+      },
+      "before": null,
+      "component": "system_r5_original_owner_composition_a4308bb8",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 20277,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f79d8b9053630ba4c840640b133fad92a34203f5",
+        "sha256": "7b01a950e89610e7b7e75b313354a0d9a2b3a7585b15889c49e2c00817c31bb6"
+      },
+      "before": null,
+      "component": "system_r5_original_owner_composition_a4308bb8",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6629,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27c7c8d436cb1c88913d02d358b838bb3e0715a8",
+        "sha256": "fe7064e1af88bf6c29eb2861dcc02e9b075d3d4ff3c00d77e9799dad4a4eea56"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12519,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a3b171bf36f5b19e11538413505e64fcc7941394",
+        "sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4755,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ab63022034ea56a146431b66b2da54273318e729",
+        "sha256": "0b176fb9d2a598969427ab7aa3e44fd00d04dc1c7a561c76e321631a537feae6"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1143,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6c2b0fc4f277dc061fba4d3908ab79d7a3e43551",
+        "sha256": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3879,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ddc374eaa1dd927d5c211462e20fb748a4a15071",
+        "sha256": "5045129697e0738f7974098f41615caf9b859243df11c3aa16d17f0e16432e93"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1389,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5e92a7ac186f768b149942df5fb6b12631944de9",
+        "sha256": "f9056747285d2260362443565a19c3646125ba88153df3ff01164860adeac162"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 18371,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6e000796709b9c0182c48a750cc8e4b2aa9c8e25",
+        "sha256": "21c101dd057e7e9df129c10cb67f5f296c4abe5b3cf8d02d09ff8e01ebf3d6b2"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/README.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1405,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bfce0ef4bd5c63d9f40e0a21f73a4d63127fe1b5",
+        "sha256": "e9c066e013433d95a203c75c900653da779586c2079a7ed63ea2511ccc5e77af"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2730,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "05b7d42feb3a93f4dad7c0e935d2b54e76db8d52",
+        "sha256": "eca369d6dff65da5af240bd951a6aaf31232d8bad1776e490dc0d93eb175828c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7611,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "939a3c537bb30131120650beaf8c6ae60c9fd15a",
+        "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2765,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "81ae998521b66d2d235c33ac53494027c918543c",
+        "sha256": "b2265ca7f93132ebb71ec856b698f30835cf37fadb182ae932403f4f78371847"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2610,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cf69086b9ee9250d27f957be9d397c36a6d2c4e9",
+        "sha256": "d720b7ef854b0bc37c1a5c55db10cf5cfe4b3b9ef4881ff4a56df4035bad3849"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3628,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ee63c0fc68ad265429260da900f7a9f4117fcec4",
+        "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14519,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5fb13218c8a3151b6999d19dda6a5b65e8779932",
+        "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -5602,28 +7146,15 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 2995,
+        "bytes": 11014,
         "kind": "blob",
         "mode": "100644",
-        "object": "a21cde6c99407dcd15cc14d9e5dcf0db3b68feb1",
-        "sha256": "e267873f2a325b799d8ba52913186dc57cb11833fc0237b9a0f09aa56f421494"
+        "object": "f3c93361b33dac96f25354b450c19ae31bf5d1ce",
+        "sha256": "608a88a8ebbd43575ce650d37e583a3279a4618de99f8059fb31a5c1b56d13f6"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 619,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "28f47ff375dbcb12cc3d81b68e455e4c8908740c",
-          "sha256": "db1eda45b527d1474f136ae1651c4edf14389624153d0a1e2329782dd9cef404"
-        },
-        "before": null,
-        "component": "hebrew_shortcuts",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings"
-      }
+      "component": "system_r5_original_shortcut_catalog_37c0f1eb",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -5810,11 +7341,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 2668,
+        "bytes": 294,
         "kind": "blob",
         "mode": "100644",
-        "object": "adb2f1d767e5a827f9d49ae7e025267d9c8e29aa",
-        "sha256": "327969eaf71bb33017e1fb0aa46b485e246d2c1a70b5ac6d914ed371f7e45c8c"
+        "object": "cb23ed72c84be5b5c40c6ba4bb5b95b1100ed5d2",
+        "sha256": "7ab94e4005e5409017aa724fa683fc7243e982ded96961510178ff018b436e8b"
       },
       "before": {
         "bytes": 828,
@@ -5823,7 +7354,7 @@
         "object": "76037c268d7cf23acc34c59942062c010af7605c",
         "sha256": "827f1160986abd9b80def9f7fed84e9737f07330beba4f37fffb4eeae351281b"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeIntents.swift"
     },
     {
@@ -5868,14 +7399,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 33297,
+        "bytes": 38416,
         "kind": "blob",
         "mode": "100644",
-        "object": "24591f497bd6b35a9d613bb702fda24143c03701",
-        "sha256": "ea3453a340599eed3a864a90ae453ea33ff42df0de244311eb0957e1d4646390"
+        "object": "9e6fd53cb7bb1bda2f58e6976e346d9079d4ff71",
+        "sha256": "25a37ab9bee674cf9f6e141ada7c44d422b6bdb130a4430dfb56bbdceaee6e6d"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift"
     },
     {
@@ -5971,11 +7502,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 329351,
+        "bytes": 330820,
         "kind": "blob",
         "mode": "100644",
-        "object": "369e8da38bea023a0162c3ba6be8e01ee181aa88",
-        "sha256": "b931b0b7d6f8bfcebfec4f69b245fc21f865743707840e727cfdff4da7b1da23"
+        "object": "9fd8df3e543fcbb9e6285671ea0212eda46d3cb3",
+        "sha256": "0229651565b12d5857eec500e04dcc15a6f144f3445effe9c75621daebe26e70"
       },
       "before": {
         "bytes": 152357,
@@ -5984,27 +7515,8 @@
         "object": "df28f34439dd0d22f1c8d5ad13326adb6ed686f7",
         "sha256": "89a4a7dd90d458dfc91e69c9d840530372b42702182a77864487a5eb30fde93d"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 165493,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c5a28aa73ed43c858297ea350ccf398929be1a74",
-          "sha256": "aa6cf8660287c3db2cca987c4a77509363b44d8c96668b2c92a0c2daa25aac77"
-        },
-        "before": {
-          "bytes": 152357,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "df28f34439dd0d22f1c8d5ad13326adb6ed686f7",
-          "sha256": "89a4a7dd90d458dfc91e69c9d840530372b42702182a77864487a5eb30fde93d"
-        },
-        "component": "wave3_component_source_lifetime",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -7286,6 +8798,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 26215,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3b2493803dc08048d06146c9505c164fba23e14a",
+        "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+      },
+      "before": {
+        "bytes": 25258,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bc1029dfe8b08a5acbe9e4a131da19fb10f98c94",
+        "sha256": "2af554f74d3a0900a94e1ac9129b9518190b7b88742929e8c18b5b5bfb79079a"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Core/Configuration/AppConfig.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 2582,
         "kind": "blob",
         "mode": "100644",
@@ -7301,6 +8832,44 @@
       },
       "component": "release_completion_retained_source_df87ef96",
       "path": "Source/Core/Configuration/NetworkMonitor.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14973,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d528a07b7a1764707b41d4b4222e9e7fc005a1b9",
+        "sha256": "207c4fff7336fbc3bc7fe76c526726c45f45680a2019ae542f34848b548fb6fe"
+      },
+      "before": {
+        "bytes": 14942,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9804cb1132925d130b9045a062ca99d46e907260",
+        "sha256": "dcfbf50da4a828231dcaeb0d83da6eaecbaade6bfc7e47ad691ad026853e87b7"
+      },
+      "component": "system_r5_original_owner_composition_a4308bb8",
+      "path": "Source/Core/Configuration/ReusableFunc.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15187,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3ab957d5e76a9075693251318df51369057c37ac",
+        "sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1"
+      },
+      "before": {
+        "bytes": 14793,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "60eac2518895493b0a12b8c19612945f9ad4dd72",
+        "sha256": "1e8264a73512c96409073f196b16e77d2dd5e37553b5b7f19b62d5df6ec9ebe1"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Core/Configuration/SettingsActions.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -7324,11 +8893,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 28139,
+        "bytes": 28375,
         "kind": "blob",
         "mode": "100644",
-        "object": "78b84bd9f41177a4a4139cd7f7ff3d46269b548c",
-        "sha256": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661"
+        "object": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d",
+        "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138"
       },
       "before": {
         "bytes": 14916,
@@ -7337,17 +8906,36 @@
         "object": "a7d7180ef1b7ba77a40a98d32592365206c1e41f",
         "sha256": "05889b3166b046c6204e216c6ff27464c3dd3cc7cc3749f8242323a07043c1a3"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Core/Database/SQLiteDatabase.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 46867,
+        "bytes": 10296,
         "kind": "blob",
         "mode": "100644",
-        "object": "bc315c39c35c6ff834a8e1abf550f72a343484c6",
-        "sha256": "e6df75428c35436b0ec914042e61588735d1c5262134e47685d4aeb704dd60a2"
+        "object": "96afb9c805fd4ba0d58499fc9f071ede10a16a24",
+        "sha256": "2a83bcb89837b905fcbe1cd651344a449dc3cda920e963d2057cbdc201ff4e5f"
+      },
+      "before": {
+        "bytes": 9143,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5ac71716d2ac203d91f1b903472eb03f0a3a0847",
+        "sha256": "7801941628866198e8b7d100b77ad249fe098c3b53371b956c3f0fc18f09a64a"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Core/TextProcessing/TextViewState.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 48053,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "58db8aceb869a1381b5f417de901751c263f89ac",
+        "sha256": "38c09e439f744ec84d316a950a9024666043b0128401debcf3d2d48ce5a36aa7"
       },
       "before": {
         "bytes": 45760,
@@ -7356,36 +8944,17 @@
         "object": "101c5619549996fa2a0595df68aa59f1d43d04fa",
         "sha256": "a0f9643764f12b3be4ac0e3ac441cfbfe638d7bc1a1cbe9d25acf8265d7e358b"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 46094,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "96fb9890aab0804090247c9b9f8f8700c56de892",
-          "sha256": "0e5f39c024d79eda212650cdc22b44209aa7d323966dc38106b77e8604739f6f"
-        },
-        "before": {
-          "bytes": 45760,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "101c5619549996fa2a0595df68aa59f1d43d04fa",
-          "sha256": "a0f9643764f12b3be4ac0e3ac441cfbfe638d7bc1a1cbe9d25acf8265d7e358b"
-        },
-        "component": "original_lifecycle_and_native_batch",
-        "path": "Source/Features/Annotations/Database/AnnotationRepository.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 15464,
+        "bytes": 16115,
         "kind": "blob",
         "mode": "100644",
-        "object": "aed9c2ab87eaa5360a19f76693b66172a34c8a86",
-        "sha256": "04914cfae6a15589dbc792426e443e69ac7f53af167ea0c36da075784af6a9ea"
+        "object": "ce693e6fcd878763d75db051cde3f5f8f0029c6a",
+        "sha256": "55e46435b6e50b5784859979f7cfcd67b23867494dd4bc8276e72e212a0870b6"
       },
       "before": {
         "bytes": 15022,
@@ -7394,7 +8963,7 @@
         "object": "aed5ca06c5839a1169ac0e41b02967d028047df6",
         "sha256": "9199ee115f394f89a2b70f2d4a224d817b7fd5def7645f7487f0598fbc143e37"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Features/Annotations/Database/AnnotationStore.swift"
     },
     {
@@ -7415,6 +8984,44 @@
       },
       "component": "original_file_workshop_receipt",
       "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6407,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "83e581f3c29e00835e832429eec3f24114b8ad20",
+        "sha256": "77d8002a28805ccfcf2a723658e846be47f1cf127e10be0df98af80583e17927"
+      },
+      "before": {
+        "bytes": 6351,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
+        "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
+      },
+      "component": "system_r5_original_owner_composition_a4308bb8",
+      "path": "Source/Features/Annotations/Models/Annotation.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 22965,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+        "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+      },
+      "before": {
+        "bytes": 17370,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff",
+        "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -7552,6 +9159,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 12697,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c",
+        "sha256": "42b2f11fe75132873283edd8d078691fb7942d65a68794a64392f41e26276d5b"
+      },
+      "before": {
+        "bytes": 12423,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6aa0be08a5a2166463f39df642d97f9671c88697",
+        "sha256": "e6788e02ebc621f26bcab164e84927c4cc99ebb3ed0431acba6e0ee15e7ff858"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 2168,
         "kind": "blob",
         "mode": "100644",
@@ -7605,6 +9231,25 @@
       },
       "component": "release_completion_retained_source_df87ef96",
       "path": "Source/Features/Bookmarks/iOS/iOSSavedResultsView.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14158,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9a81ee066a5776861bc8e8adef6279c37d638516",
+        "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6"
+      },
+      "before": {
+        "bytes": 13048,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "85562d39c9bb9156c313200ffaa163a58c0754cc",
+        "sha256": "76ee7fa9e353f1724842f7c69cddc80b1e68525ea9d932f942b34c9e2f35c2f4"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Features/History/Database/HistoryDatabaseManager.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -7685,11 +9330,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 2855,
+        "bytes": 2947,
         "kind": "blob",
         "mode": "100644",
-        "object": "8d279dd7dec755cbc28016d2a141f70840b1613b",
-        "sha256": "20773b80e20c44e7b010f0f18e17f7d1318fdcbfaf455543c0d18213172025b6"
+        "object": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+        "sha256": "7ad846a822fd869e49656b2ea072329c786fc36b6147e76e46a67b5003da53e0"
       },
       "before": {
         "bytes": 2454,
@@ -7698,7 +9343,7 @@
         "object": "acf5caeac1b0dd994b049e614e0a2d1193a26d34",
         "sha256": "9521a79c8539b82ca51bc4eaa7afafaf9caad7dcfa07a37761e6369619bb3ed9"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Features/Library/Models/CategoryData.swift"
     },
     {
@@ -7799,11 +9444,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 7064,
+        "bytes": 7095,
         "kind": "blob",
         "mode": "100644",
-        "object": "df8ac7f92f7a4cd79bf33b9196c302dc89f71c3f",
-        "sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63"
+        "object": "6f9177419e08ee4b1a4c33c552339d9d155f6514",
+        "sha256": "3b96ccd074ab49dd5dac98ca3f8dec54b4121c9d43bd2c19689c12e0f41cf067"
       },
       "before": {
         "bytes": 6759,
@@ -7812,17 +9457,17 @@
         "object": "d479ce82e470a3e98dc04899718eafb3e1e93f28",
         "sha256": "9cb7b67d1dfb072b3782d9a246c578d8663245bc6a6098967a4a8296db4f3153"
       },
-      "component": "unified_study_native_ui_actions_d476c7d6",
+      "component": "system_r5_original_owner_composition_a4308bb8",
       "path": "Source/Features/Reader/Models/ReaderState.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 14108,
+        "bytes": 14413,
         "kind": "blob",
         "mode": "100644",
-        "object": "cefdba7518894946196c7678a8f108e9e3bc19ae",
-        "sha256": "dce77ecd59eec0456da24804ec20f871f72a053e79c3b56ba66eef03ce37e047"
+        "object": "06ded3529656a0ff88c827df811c106245e5de58",
+        "sha256": "a917c2b5973562ede4a7499ef86f2b5f0c56abdf26a3386c7879f69cd41cf930"
       },
       "before": {
         "bytes": 13404,
@@ -7831,7 +9476,7 @@
         "object": "2338175e3d2ed5f421c91c192957135dde61d00a",
         "sha256": "6a733450e4ff012efad6a78ef003a11b06b64f1184d7d1fb2ce49d885470888f"
       },
-      "component": "wave2_toc_load_generation",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift"
     },
     {
@@ -7856,11 +9501,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 21681,
+        "bytes": 21685,
         "kind": "blob",
         "mode": "100644",
-        "object": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
-        "sha256": "6d753a647a46ac9f347f6305bc45b73b36d7940fa288243f3b5fe131c18d5f48"
+        "object": "61a1b54941481532b35721c9b2d7892faf271cca",
+        "sha256": "b264d38bb41f17607f89c21bcd6166bfc54e9a4c6f397d0627e0c6759c0966e7"
       },
       "before": {
         "bytes": 11292,
@@ -7869,7 +9514,7 @@
         "object": "2f1002c6d131211c72185796042c9e5e7f401cba",
         "sha256": "b4c06e5bd76fb43de4d539d2fcd6bda53c9c3aeda4d5d40ea2d16d3d2ff082ca"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift"
     },
     {
@@ -8027,11 +9672,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 28458,
+        "bytes": 31700,
         "kind": "blob",
         "mode": "100644",
-        "object": "17253985fea692d4fcd6ea217cb2377b458de3e3",
-        "sha256": "a66a98a65601cbc779d9dbfd42887c0e2adf3457bdfdcd4cc4c3bf6c5dd2f528"
+        "object": "04e41ef556b6802e94ddf5e28bcdfb07e2420402",
+        "sha256": "69f1d82555744d15296bd45c9961dc9c0f9edaf57b8acd3a51c42bbba1512e60"
       },
       "before": {
         "bytes": 21061,
@@ -8040,27 +9685,8 @@
         "object": "ba3b1a0bab7e08ebeebca35e18198ce0d18dbcfa",
         "sha256": "8a0efc79f67bbca9ab260beb1cb89d4c6dca12e640ff38ddbb9c88437c825ca5"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 24610,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9400e58154a456b2d4d0ae64722f28b1542ab24d",
-          "sha256": "c703986dcfcdcf12de6e406192c9be2d2a65c70842b7d51928670f222db9fabb"
-        },
-        "before": {
-          "bytes": 21061,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ba3b1a0bab7e08ebeebca35e18198ce0d18dbcfa",
-          "sha256": "8a0efc79f67bbca9ab260beb1cb89d4c6dca12e640ff38ddbb9c88437c825ca5"
-        },
-        "component": "miniapps_original_expanded_editor",
-        "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8217,11 +9843,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 13723,
+        "bytes": 13731,
         "kind": "blob",
         "mode": "100644",
-        "object": "e73621623ecf79e2166a9020677e2cef64ef15db",
-        "sha256": "de5d17979c59d18bf61f899ac6feaf450383f48f5cae5dbdef5ea2d1873d35c8"
+        "object": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+        "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
       },
       "before": {
         "bytes": 10915,
@@ -8230,7 +9856,7 @@
         "object": "0dffa1139c3492834162cdddc52fb3252223eaa8",
         "sha256": "f230a31ddd977dfb3cc24cfb60d38ee0e5302d06b756ba9cc63cdbb9aa2f197c"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift"
     },
     {
@@ -8274,11 +9900,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 22981,
+        "bytes": 23825,
         "kind": "blob",
         "mode": "100644",
-        "object": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
-        "sha256": "826ff7b642ebe62366d44ecb1906ffebcc8e994c2a7d2bbd8d257999540a8f42"
+        "object": "23deacc24ad46f1b01848122c33b74c1d31a3db9",
+        "sha256": "031d31737f17fd22bfc5139677d4b315c587c75dfb261db199c06cff083168a7"
       },
       "before": {
         "bytes": 20065,
@@ -8287,7 +9913,7 @@
         "object": "d8b91be607657bc47476ebe91e013ca7c222c7a1",
         "sha256": "68de873ac09b141c1ecc3e2323707bacf1975f34a04c9e169f385c42d149ac87"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_original_owner_composition_a4308bb8",
       "path": "Source/Features/Search/iOS/SearchResultsListView.swift"
     },
     {
@@ -8350,11 +9976,30 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 38513,
+        "bytes": 1390,
         "kind": "blob",
         "mode": "100644",
-        "object": "884261beb9698e37e0dd9ccc7e37fde5596f0749",
-        "sha256": "81361a0ef82bee0570ff52a679ccce349fa0e4913aba4d1f07a362f6adbdc118"
+        "object": "d3f7b64b88bc2dcdd53868a4834de436da84be2d",
+        "sha256": "242b3d3b48de1e358d0039f15c53980af4a91c06cb5091c1c497b1d37dd2c85b"
+      },
+      "before": {
+        "bytes": 1102,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bd3f3a27709198a179cec84d626459848d4b5de2",
+        "sha256": "8e27e4b827a117d11e17e86cd22d0a8fca98bc94b1fda942d745883b433f6168"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/BackendComposition.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 38947,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bf1fe060b7d962ebb7439c1b088e435fe47f39f1",
+        "sha256": "2bbe10a301d3c1509a57617e805891ecaed55f7c4930981c73b0508f4ae2cf69"
       },
       "before": {
         "bytes": 32158,
@@ -8363,27 +10008,27 @@
         "object": "4d05fc247a4da6fbb45e4e82905e20a54c8f1ff9",
         "sha256": "508838569fe94061c169871f74f9dcebeaa2adf7cc1b19907453b31d3d5f8332"
       },
-      "component": "unified_study_native_ui_actions_d476c7d6",
-      "path": "Source/LibraryBackend/BackendCoordinator.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 33275,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "bd4fa4c47293f6d680e8bd1e73e079092ee0bdca",
-          "sha256": "c3815a44393ecec66c0ab6eece436fb763b3c4527cd7e8d9c1ce2ea9c649b0b4"
-        },
-        "before": {
-          "bytes": 32158,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4d05fc247a4da6fbb45e4e82905e20a54c8f1ff9",
-          "sha256": "508838569fe94061c169871f74f9dcebeaa2adf7cc1b19907453b31d3d5f8332"
-        },
-        "component": "original_lifecycle_and_native_batch",
-        "path": "Source/LibraryBackend/BackendCoordinator.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12151,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+        "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+      },
+      "before": {
+        "bytes": 10587,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "92cc79f4cf7edeec737857a756e43128bc569e84",
+        "sha256": "0b54b8405de81bd73b64584283299b9d463cf5ae5d10754b97257c98f5e642fe"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8426,11 +10071,56 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 6136,
+        "bytes": 1192,
         "kind": "blob",
         "mode": "100644",
-        "object": "a0ee9fc371aa60a27fa418d1674d2ef2058b5235",
-        "sha256": "469a99e702dcd331dca2fd2a55154de8239ef9b5599befcaf398a56b347065df"
+        "object": "96cc0a805ab1c4837a43da252b110e0e89a33028",
+        "sha256": "cc5ffea64f9a798ddd2970ccbbc67bb69f36e8512161bfbe6d395a3b8b6ec1de"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1593,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063",
+        "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/LibraryTextSectionWindow.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14926,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a39466c1fbd0623ec3a12fc6e0e4b4d9e4a5520d",
+        "sha256": "5b30bbe3ad6a49f0b2d61fff0c2fd9d11f0a1ec14f72da5786188347f92cd2d9"
+      },
+      "before": {
+        "bytes": 14834,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c7b291b7de5e4acb6235811f340aad88a7bac59",
+        "sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 13021,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+        "sha256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82"
       },
       "before": {
         "bytes": 3618,
@@ -8439,8 +10129,27 @@
         "object": "a73a064bd0eb67e8efcbfd6bc46a5a7d02d34a19",
         "sha256": "fd6f8558634ef0add0d94086c864f4c862c93aca5df4160863b164033891698d"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/LibraryBackend/QualifiedLocatorStore.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 31553,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a8d7b8b89ca4384c1c76cdd8d4c3e51f88dfd152",
+        "sha256": "381778f91b175d5e39e5bd1f26ee37205ae473ccec2de5ded4ddf9365563881f"
+      },
+      "before": {
+        "bytes": 31526,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9570fc98102237447bd1d65994ab1c8d842e6868",
+        "sha256": "688256496f19fad12dce6cc92e39efabed9a9ce9283d77e026bfebe9235cbe7d"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8458,14 +10167,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 16969,
+        "bytes": 16980,
         "kind": "blob",
         "mode": "100644",
-        "object": "f027f09fb772a300d6a18a066820f5f645d1a723",
-        "sha256": "bacf3a41e8120ab6fd4e8751d121b6ae9d2704278913386b8014634f2f2c3e34"
+        "object": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
+        "sha256": "f47ff98f90cf8ce59fa85074201a72a26fd79cf0cfa551e98a54573de2705ea5"
       },
       "before": null,
-      "component": "unified_study_native_ui_actions_d476c7d6",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift"
     },
     {
@@ -8705,11 +10414,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 413501,
+        "bytes": 414195,
         "kind": "blob",
         "mode": "100644",
-        "object": "61fe4e5f53a2c019dca6050e46f442399d241048",
-        "sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d"
+        "object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+        "sha256": "327d55eb8a311bd23e3e126fab794a18a1057cce18fd699f37289441f5a2e5c4"
       },
       "before": {
         "bytes": 340316,
@@ -8718,27 +10427,8 @@
         "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
         "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/Localizable.xcstrings",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 363557,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "48a2a25209daac0d9479ef6dd167f5cb1a4ed3e6",
-          "sha256": "d24d0b3bd53289859a6a30953d26a515385fc66e93149d56354d742eccd76769"
-        },
-        "before": {
-          "bytes": 340316,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
-          "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
-        },
-        "component": "wave3_original_component_localization",
-        "path": "Source/Localizable.xcstrings"
-      }
+      "component": "system_r5_save_error_catalog_5545cd01",
+      "path": "Source/Localizable.xcstrings"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8762,11 +10452,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 45688,
+        "bytes": 45763,
         "kind": "blob",
         "mode": "100644",
-        "object": "ac2423050cfabc3669d80c52373f75a73224178c",
-        "sha256": "2df9c81e6058235ff8d8c4b41bf9424905fb45e13c4e18d877d0c8ac02fbd144"
+        "object": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97",
+        "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0"
       },
       "before": {
         "bytes": 31084,
@@ -8775,7 +10465,7 @@
         "object": "64bf41582f6a360f4aff620494fc3b71b5eefbc3",
         "sha256": "90916d670e0a58623bce4c60cb09ff2678bbe4f308b50201897b278cf232aaca"
       },
-      "component": "offline_package_observations",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift"
     },
     {
@@ -8864,11 +10554,24 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 71880,
+        "bytes": 2571,
         "kind": "blob",
         "mode": "100644",
-        "object": "9815eb3b6eb8e2abc3ca0b07cdeed6f3a76c45ba",
-        "sha256": "65285328fcb28406f6211c593a83a9dcb88493c6aa3f68ee16f4d20697592507"
+        "object": "ab3b5d6ef84be001df8f3836362b5d533f01446a",
+        "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 78074,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3f7b4371c2167f06be75888631ac81f72bdac782",
+        "sha256": "4651a455c7138164e9b7a8a742a21ec0a2a30c52d46b3d3c66057512bcf21d8f"
       },
       "before": {
         "bytes": 50933,
@@ -8877,27 +10580,40 @@
         "object": "a62aa1b847da66894cd42fea0e3b90bb948bc452",
         "sha256": "61d7627dd9c68513a3a6102b12154f2b11b1ffd4dab7cbfb226563b59ecf2252"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 70887,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d813f2e1deb1bdf0d86d4ef3f790924585816446",
-          "sha256": "f0d698e6be0c988fc67bf6fe0f786cd3ee46243cc10255b1a022c5100d9977f6"
-        },
-        "before": {
-          "bytes": 50933,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a62aa1b847da66894cd42fea0e3b90bb948bc452",
-          "sha256": "61d7627dd9c68513a3a6102b12154f2b11b1ffd4dab7cbfb226563b59ecf2252"
-        },
-        "component": "offline_package_observations",
-        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5676,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c90ed098f80832113a490b08289f1d50391902e2",
+        "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1688,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fdbd8537598f9df5d144e998f5aa4e4db1979fa3",
+        "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c"
+      },
+      "before": {
+        "bytes": 1673,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e307ff135859121d7f5720b52277bc2387796eb9",
+        "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9055,6 +10771,19 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 6642,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b71ce543e1e2cf5c6b54aa6dbc97563cee732a52",
+        "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 3353,
         "kind": "blob",
         "mode": "100644",
@@ -9146,6 +10875,19 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 14797,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "925c0a8834cc38c9503523b9cd1a2fe0d0688b12",
+        "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 4609,
         "kind": "blob",
         "mode": "100644",
@@ -9174,6 +10916,25 @@
       },
       "component": "original_toc_semantic_resolution",
       "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 35869,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "484243f62e4aa3858b4f9c51102b45b8cfa24234",
+        "sha256": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4"
+      },
+      "before": {
+        "bytes": 35675,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "eb689ae87de7f9fa8d360e45a141d5a4aecf23c8",
+        "sha256": "23df24a82b1203b981286ca119c843f3a3add4b3551fbb1d9b96dde5406ae7a9"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9235,11 +10996,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 23174,
+        "bytes": 16844,
         "kind": "blob",
         "mode": "100644",
-        "object": "d8c19519716662f3edc9b06106d96b4ebbf2f785",
-        "sha256": "57b459d6f43bd143236a2616dd9f8298ed48387e727e3903077caa178c5315f3"
+        "object": "1378d3c9e4f792a013e7ade5bbac642bec88a60a",
+        "sha256": "4472b688f8ef8afc9ed81721cb31412e985ce9c428853805f86e6fe8a0326551"
       },
       "before": {
         "bytes": 18852,
@@ -9248,8 +11009,21 @@
         "object": "b008ae8bcd4bbf6d2484005fd678f11cb83435ec",
         "sha256": "192dc8cb8fa041a6f3fd4760d8d2daf00cd72e05209d25ef5c6b5790430d3624"
       },
-      "component": "wave2_retained_library_transaction_retirement",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6348,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6fa25b55afe11b0df9ef9d5080dba83593271162",
+        "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9286,11 +11060,30 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 13447,
+        "bytes": 23322,
         "kind": "blob",
         "mode": "100644",
-        "object": "134b92952f980a0d7821b65329c452a92e64f0b6",
-        "sha256": "eb867ef684f6515c23fc539f26216c7f8c9e5167a40bd9584852434f3dde2ddf"
+        "object": "7105316791422398d19a68623c3a4224ea053c3d",
+        "sha256": "846c645ac89dfa5517f8de13b82a593b7869f1983191e17517344d317ced514b"
+      },
+      "before": {
+        "bytes": 20847,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1d9e6a16c9a5ca556dd9e35c62acf100c370cb74",
+        "sha256": "5a42c4d09d55207eab25d0690c4125da0899037741ecdb12f13e27b92e8b42fc"
+      },
+      "component": "system_r5_original_catalog_identity_0abe864e",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14419,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+        "sha256": "c1452e64fd0ef796730d511f484fba7b6bbba9232860296c6b9d4a8711ffa552"
       },
       "before": {
         "bytes": 12956,
@@ -9299,8 +11092,27 @@
         "object": "be4a438b05376c8d966fd6405636f6e686ba74cb",
         "sha256": "d08aa05deb507b03c870d98f2b2e04197f32cf1c83920026b8336587fc09406f"
       },
-      "component": "library_install_cancel_rollback",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3926,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "32b411cfd89a1c0679805d6d5e65ae31a6882b07",
+        "sha256": "036a8406a2e50403f4a07d8f58f5e9fc8de1b25bef51cb9824e2324077ad1391"
+      },
+      "before": {
+        "bytes": 1546,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "62e9bd9997d39431ae3b74af549d16c4799f2ba5",
+        "sha256": "33c1334bec1b90ef9419006c107cbbb6cdb02dc837a0ae81c5dacaeba1f0a851"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9413,6 +11225,44 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 3559,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5",
+        "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372"
+      },
+      "before": {
+        "bytes": 3536,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c863f39768256dc2f288cf3c34fd0f140bcf92fb",
+        "sha256": "a7468b783f530958641918c23e3d654a31938446f9de0bdbb7211dfc5ab39cfb"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5149,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "26fed7db27d9e7a2adc884e266111b9835542b31",
+        "sha256": "b7c90a0c3820f16cb406c9a758deaccba365377a6ce0ff4429ca27c218c04b1a"
+      },
+      "before": {
+        "bytes": 4958,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cc07d13d74a4dafdcdc92f7d121db3c51a27e22e",
+        "sha256": "a0fbc1b3ddb7a284242b4c7b8c8cf06bab07ef10ceaa2208012618d573d854e2"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 21723,
         "kind": "blob",
         "mode": "100644",
@@ -9485,6 +11335,25 @@
       },
       "component": "release_completion_retained_source_df87ef96",
       "path": "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12064,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b884433b26f316e30e9829242f466061079ddb87",
+        "sha256": "20baf98d7713487a93413538c6f332c0dd7f618567939e10eaa75aa32bb3c8c5"
+      },
+      "before": {
+        "bytes": 12036,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3886b7dd00b44d1954d6f801b80045c2737b14e3",
+        "sha256": "0286f2802bdf7c11f09b0d0f4b7c763d97302f9f157af58f6a77626457827888"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Otzaria/Search/OtzariaTextSearchView.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9668,6 +11537,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 2823,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2fa96c8a6fb61775fa146b1d603c492a54d1dcc9",
+        "sha256": "5580f2050c783044144fb37184aee721edafccec8987f5cd2bda6851bb418082"
+      },
+      "before": {
+        "bytes": 2730,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3d80d8568cc852cc5b4c295cb6282702b053d90f",
+        "sha256": "55a2cd1c479b5251ef5f7d3036d157e677c9268d8990be4ffa196047011642f2"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Sefaria/App/SefariaBackend.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 12572,
         "kind": "blob",
         "mode": "100644",
@@ -9706,6 +11594,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 18271,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "21c2213a37991a13bdbcfc142ebb29ea9539cfd6",
+        "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5"
+      },
+      "before": {
+        "bytes": 18024,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "18830d10bcb5649f3a46e152937d9673da9a9d4b",
+        "sha256": "4e7def3abd4dc574c4a071a289b903a33ccaef0caf413d23f4dadec4ed871055"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 42923,
         "kind": "blob",
         "mode": "100644",
@@ -9721,6 +11628,44 @@
       },
       "component": "release_completion_retained_source_df87ef96",
       "path": "Source/Sefaria/Network/SefariaRemoteStore.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3416,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "37b996010e67239fc2c22ca77214e4472677dcd2",
+        "sha256": "80fdab8d43ddeba9eed2a16741ff37fef51392e911826b4f64c10e9165a0b1a6"
+      },
+      "before": {
+        "bytes": 1350,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "78201577d42bf38566e9d3c3d2c4cd06c5a89fe6",
+        "sha256": "b02e12239eec6980645c55a9dd86529e8448ba51dca00efd099b4931f3e07bcf"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Sefaria/Offline/SefariaOfflinePaths.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10038,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6a23ca48ffd214efbba18b315d7606d44992f3f7",
+        "sha256": "14e2ed434ef92a43cd88db7b1df4d0c8ddb8040e326afccb0fb4418d7a33f516"
+      },
+      "before": {
+        "bytes": 9056,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "000ec782612f8ca7baaf7e9a08b8dacdd77af244",
+        "sha256": "a0e6e3abf5e4d917ea1c68591ce5cea0d48c5f1d92a283634fec4d7c2e321b71"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/Sefaria/Offline/SefariaOfflineStore.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9763,11 +11708,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 31947,
+        "bytes": 35277,
         "kind": "blob",
         "mode": "100644",
-        "object": "e55e2d9416bdc8368e898c055a825a011a1ea059",
-        "sha256": "f33216f75a32f46e220613b31e828d7f024cc8c5312b3d4df0da61dc606f5db3"
+        "object": "2da93955b06a37f2aa755df5b69889684c0ed515",
+        "sha256": "7983f42f4e0fd66e9c71edb085272a3e1bf4677a82c0250d24184cba1084b0b3"
       },
       "before": {
         "bytes": 14409,
@@ -9776,17 +11721,43 @@
         "object": "efd5c651bda5577447b836ee40429cece2dfb429",
         "sha256": "f5c039dd22134182e8c1eda871f6bd4ecaa6b916edf24ca7643ea72a1f907df8"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 7988,
+        "bytes": 3393,
         "kind": "blob",
         "mode": "100644",
-        "object": "54e82dd40f4c5165195b3ef8702709998c90ca72",
-        "sha256": "54bffdc4c8c55c2632897a7691bae936d9efbabd09ac3de61c0482bb948137b3"
+        "object": "862905e7762c5e4c8bebef913219a73708d96ade",
+        "sha256": "faa29a96a7aa120c18c1c405271a9fe846c09aa41504b53c80f699ccb2474e2e"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7028,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7c16f30f49b202ea1d27da24e5b741b034aa8f9a",
+        "sha256": "23178214f26ecf9b2bdfc2ad95d19cf373de6f7cb6a13b7cc13325af01ed5b44"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11067,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f4bf1d937619a638d46185886f34fce2511490d8",
+        "sha256": "2dabdb22eb8d4f1175c7e72dc1b9424e3ac4e484efb7a3be5f00bd7f74c475c6"
       },
       "before": {
         "bytes": 7644,
@@ -9795,7 +11766,7 @@
         "object": "5b57b725a661f58bf133812328e36a30fe44c33b",
         "sha256": "2792d42f3531f7753e6de12ce27fb5cab87ca75be6711b8d99e241e5283e7d83"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
     },
     {
@@ -9884,11 +11855,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 15778,
+        "bytes": 17239,
         "kind": "blob",
         "mode": "100644",
-        "object": "e31beffea5b2f693eada17c631c3223c70fccef7",
-        "sha256": "db4d7e40b7e94d00fd2acc2bee43348d9ee2391f19839ce3afa83dca2c2e71e8"
+        "object": "e39640920cbf36b647c08bdb3502fc3711d15afb",
+        "sha256": "1f55ea1464e9f488a611aa03f13aab46cc1f837e6a02ac7bb2de4089505e4440"
       },
       "before": {
         "bytes": 14660,
@@ -9897,7 +11868,7 @@
         "object": "465c81c9af7c75136898e0afe92fb80b35178d7c",
         "sha256": "1954ba44e312863a2a9c82641eb295365c8294ce86330e5c9e9a862780eb2647"
       },
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "system_r5_original_owner_composition_a4308bb8",
       "path": "Source/UI/iOS/MaktabahApp.swift"
     },
     {
@@ -9998,11 +11969,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 35145,
+        "bytes": 35540,
         "kind": "blob",
         "mode": "100644",
-        "object": "752835667b8e5a7e534e9181412c39c263d0fa36",
-        "sha256": "d05f7ab7e1278988510bb5198aff246038d75e9fd53769f494d82aa82d67c2c3"
+        "object": "643e5db68386846cd3ac208f4534f98dbeffa45f",
+        "sha256": "21a5e56a8633f3bde9560fafb9992403222e85e3de018f08db5f5444aba3f224"
       },
       "before": {
         "bytes": 32842,
@@ -10011,7 +11982,7 @@
         "object": "e7dacac1ef5755f921ad697ae54d2d066952b1ba",
         "sha256": "2f4116739648ca5fe7c0efe08888aff3494dcf4cb3405d9c0fff462e1d4fec20"
       },
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/UI/iOS/Views/iOSMainView.swift"
     },
     {
@@ -10093,11 +12064,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 61208,
+        "bytes": 61239,
         "kind": "blob",
         "mode": "100644",
-        "object": "273d47c792eef5150c64a9342ef6d18786f36741",
-        "sha256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9"
+        "object": "0c0f76fe411a34bab3fcec2f93c46b206bee0645",
+        "sha256": "a66cf584e33b21ddf07ee4c0257d8d4d58761549007b4fdd969be9a0f5b024a8"
       },
       "before": {
         "bytes": 59483,
@@ -10106,27 +12077,8 @@
         "object": "48f703980f11aba3984a010cfb15f97177129f2a",
         "sha256": "edb657fa3afc6bd27b54d0e5e82bbd78e7fede6947b00268f99e6f0470af49eb"
       },
-      "component": "unified_study_native_ui_actions_d476c7d6",
-      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 60088,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2e88624b715c3ef9e6fc8d65fbbbb77877ea1a7e",
-          "sha256": "bc2f3004194727eaf2c7e0f66f4e5055f3b6557d298e1c9f4ae9dec87eda8a2b"
-        },
-        "before": {
-          "bytes": 59483,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "48f703980f11aba3984a010cfb15f97177129f2a",
-          "sha256": "edb657fa3afc6bd27b54d0e5e82bbd78e7fede6947b00268f99e6f0470af49eb"
-        },
-        "component": "original_lifecycle_and_native_batch",
-        "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
-      }
+      "component": "system_r5_original_owner_composition_a4308bb8",
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -10150,11 +12102,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 38402,
+        "bytes": 38489,
         "kind": "blob",
         "mode": "100644",
-        "object": "f8f05f312a67ab7e50577ab382bf3c84590c8d53",
-        "sha256": "252849ada7ce942c1d934e35f5ee486e636ea49f00663308e99bbff37185b60f"
+        "object": "36fce5ef83a1698f2bc1b0ff1c5e8e2444c6c19e",
+        "sha256": "a3d5c773d099e83b4920e07e639734d1763abc11bfcd25f90ace25b019dc6588"
       },
       "before": {
         "bytes": 34057,
@@ -10163,27 +12115,8 @@
         "object": "8e62133937df4349a7d9a3c6ed1d9e17deb0e337",
         "sha256": "26222438075d476c96c34d1b3416a11dbd0630c1664a97c679d509e555850937"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 34371,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "91c3f01f876b5e574a10e7fd81b80130215fbacd",
-          "sha256": "b403cee7173846aa6101c7d771554304285683ec802fbd1f181f6cc6e4ac3b82"
-        },
-        "before": {
-          "bytes": 34057,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8e62133937df4349a7d9a3c6ed1d9e17deb0e337",
-          "sha256": "26222438075d476c96c34d1b3416a11dbd0630c1664a97c679d509e555850937"
-        },
-        "component": "wave2_production_search_observation",
-        "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift"
-      }
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -10245,6 +12178,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 1923,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bbb99fbe9da5cbcadb40d9c24755edebb050d350",
+        "sha256": "00124e27f5fd55269d1a006d556c32240e549d89691f6afcecdd7eae623feb41"
+      },
+      "before": {
+        "bytes": 1715,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7fe21e894681ae63be409463b38191972e9934ad",
+        "sha256": "4888a25d6eee8cd72e66fc2137819d463c9a236d493def65874aa09f9dfebd3b"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 11976,
         "kind": "blob",
         "mode": "100644",
@@ -10264,11 +12216,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 1061,
+        "bytes": 1396,
         "kind": "blob",
         "mode": "100644",
-        "object": "9fb969d36d812ccca1bf905d46cbe6b849c60792",
-        "sha256": "b7c960f94454e99ba9ff43eaec8e84c2fd4b4c8c4c44050d5e82332e95c078e3"
+        "object": "b34cf9523b61f3e72d960ef7183d6fffd70469d3",
+        "sha256": "792609a841e82397e726e0f3aaeadde4852481a0edabdec52902342bb12005e0"
       },
       "before": {
         "bytes": 972,
@@ -10277,7 +12229,7 @@
         "object": "0e9b422df3c67c09309eaa19279e85705dca341e",
         "sha256": "dfc43745124b7c5282274153338c19ca35d1066c1e1cbd90d9ff3b44fc688c0f"
       },
-      "component": "anytype_native_host",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Source/iOS-Info.plist"
     },
     {
@@ -10313,11 +12265,24 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 5809,
+        "bytes": 5519,
         "kind": "blob",
         "mode": "100644",
-        "object": "cac6a68cfbcf7c652f60a25889e2f8625b4e8f82",
-        "sha256": "7576c28d5a967944b4b4d2af340cb566ea0403f4c67f2ed85b831640abe95cad"
+        "object": "c9cf691feac0d3be90fea0846e48ef25a4c0f4d7",
+        "sha256": "c821d61dc6095b3877375a389287f0db1579eba2ba86edefae486360d205562d"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6040,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1696c674ee90e548100eff1cb76578220a0dcecf",
+        "sha256": "820c85afc039a3847cad855ab4c630f1acf18978feecc379999bd259c8508a82"
       },
       "before": {
         "bytes": 5774,
@@ -10326,8 +12291,21 @@
         "object": "3d736ec0312cf622694e079f45ac31ee9de00941",
         "sha256": "cf839401d7b4a576094a19efe0407d9c10098e907ecdbe8a1c37b6f87284ad8a"
       },
-      "component": "reviewed_vendor_semantics_a0e3b05d",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1689,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2a6aa20bee9c784572bb7274f6c4f0c1021a40c2",
+        "sha256": "ae2689cbaf594f7a9d51e21dc62ece06c2b1f568032d274ec36e50d3bd3b3567"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -10371,11 +12349,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 24141,
+        "bytes": 26201,
         "kind": "blob",
         "mode": "100644",
-        "object": "0a5d2c844bb47738590bfc07c50d448d1fc6fc9b",
-        "sha256": "8444dc2ab7fb925cc4718bb1304c632d3a59376d419d94aebf3d3cb0422d8290"
+        "object": "7e1179521a4e7a25154e07023d7a0457b2b0a177",
+        "sha256": "b3f67da13b056e83c61263fcb9c7d288d33788e34d9583dcf5c7cf46cb83e3c0"
       },
       "before": {
         "bytes": 20711,
@@ -10384,17 +12362,160 @@
         "object": "5faa35d1e28431c40937b26840cb97127ba82dc4",
         "sha256": "a79d71a3ccd96831818e35625eb28479d8b876b08c67d951cf46f836a47c7a6e"
       },
-      "component": "reviewed_vendor_semantics_a0e3b05d",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 851,
+        "bytes": 108,
         "kind": "blob",
         "mode": "100644",
-        "object": "c2e1413388c4f30acdb155a020a0a937b7306b0f",
-        "sha256": "3bacf004774ba07f403e7ca205efe01a1952f101a703d85fc987311b99256da4"
+        "object": "7e51de1d7ab8ac0582c493d5ff118aba6ff9aef4",
+        "sha256": "db5ec88d257b5aca9b261f184979f9b68116023206419c89619d384d1054b846"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/.gitattributes"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4864,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c93ba788a0442e12546dccb0cd47f13f5c894f46",
+        "sha256": "89e11d6bce35e1de889a9346c926535a3119722dbc7381ca18a69aaae9f3c554"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_AUTH_OWNERSHIP.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3711,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7f2ba8013b0c213d287cc9715a3c96b42a506f7b",
+        "sha256": "179b772fcd133af2735cf6dcd607f56d39d2b5b6c2f0660a9f163b5198988bb0"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_EXTENSION_COMPATIBILITY.md"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5581,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7302ff4301257252d673ccdc5c1911ada387845b",
+        "sha256": "b01de08ee3609c911729a014473a1a86acd2154074e123fef10c516fa184b650"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-auth-v1.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11797,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fbb7cffcfc2367d383743a72e254c58d3c728ec6",
+        "sha256": "7c2936fdfdc71e41e83531a991797065c95f0c90c1f37094dc38f1ef747f0208"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v2.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3238,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d75dc6232116b5955da0edf3ba790a2395d78f0c",
+        "sha256": "8c3817b507f2b87ee336480014975c74ff6afd626919d712b50c05874f0c0808"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-native-auth-extension-v1.patch"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9128,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4135df46cd543ea32516406934ff14c7f35491a3",
+        "sha256": "3bdc287c8f9ad9079d472fd3e35f3cf9f6e4e908ae886c21245f49ef935566d1"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-native-extension-helpers-v2.patch"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2556,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "90ec5a7be63f0d2e97f6d1cda4382201a915c39a",
+        "sha256": "6bacfd778199941b0a3a72880c0b68d51ccfe1187e03ac5f1db9d6ba573ac034"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2772,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "902f1e8ee9b18ff066859d26c4530f3cb4858dcd",
+        "sha256": "c08762f5186441d3cd4d772bedc6ccb5971891085bfbe8fd58d2ef6caae6542c"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.patch"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 717,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a5ef893c60a6165d18bb679037c6d1dc309574d9",
+        "sha256": "24bc7188ee553d1bb3cca0db64dc79bbdc0ace36a12003c7643dc145e7d0e920"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2237,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2af0c9122f60bfece0d147ccce6c077cb8e92ac5",
+        "sha256": "6f5a1bf84942d0bf0e226cbd27636f9dd276729832ff345e3b45e97885937471"
+      },
+      "before": null,
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 943,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d734299a2fe75a49b2de069caf7af7ba8ef5647f",
+        "sha256": "ec1ec2b42cde8e445eeb75d19c1c746a5df738523cb82400a5d5f7b2b748400c"
       },
       "before": {
         "bytes": 755,
@@ -10403,17 +12524,17 @@
         "object": "9d6c2840673d5a1250d979d84bcde86069e98033",
         "sha256": "6f59be52fb5bf22b13925d8b008d466053161cbc34a4b514257216cd8d75ddb2"
       },
-      "component": "reviewed_vendor_semantics_a0e3b05d",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 8465,
+        "bytes": 9223,
         "kind": "blob",
         "mode": "100644",
-        "object": "e5de21268c550a1575396b9b78dfb0e6cda57086",
-        "sha256": "e8bc3f5b057b7efa2e0ae24c2f75b9305ca4331e36e7e5888f28d2bb2cf381a4"
+        "object": "463fdc5dc0a44324aa83fa6db9c236b68d376e71",
+        "sha256": "7a65c41499eb4dd3d7213ae256f442e7e2ec0ddddf965f29f55b7e6d7e8f4ca0"
       },
       "before": {
         "bytes": 6205,
@@ -10422,8 +12543,27 @@
         "object": "5abb64ffc21de52daab497185c897e0b925441b7",
         "sha256": "2508c9835d1c2177ca1c10e4bfe1b749bb8b1ed5cabd0e685a81768ecce2b852"
       },
-      "component": "reviewed_vendor_semantics_a0e3b05d",
+      "component": "system_r5_retained_original_component_6ace315b",
       "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2278,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6184d0d05aae7dcad4ec292bb7f3c465fdaab658",
+        "sha256": "5098fda46b239b67c52dce2f2d6385a03e5ce4e5684036e59a96dd303cd734c8"
+      },
+      "before": {
+        "bytes": 2071,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6f9a44b08b3b3030ff3473b642e8283477de1aff",
+        "sha256": "abedeb8b3bd8f4adb0fa9d1a38812fd513761c2f4bfc5ef0504cdc551456ed10"
+      },
+      "component": "system_r5_retained_original_component_6ace315b",
+      "path": "Vendor/SefariaMobile/Integration/metro.config.embedded.js"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -10453,7 +12593,9 @@
   ],
   "reviewed_build_input_transition": {
     "after": [
+      "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js",
       "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+      "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js",
       "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
       "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
       "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
@@ -10462,13 +12604,13 @@
     "before": [
       "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
     ],
-    "current_common_sha256": "54cdc06aebc60bd2e6c769ddc1e01c88ba3a79462f27d801b04a2eaaec4380c9",
+    "current_common_sha256": "e3b99aaaff49b37b46ffc7d5a26487ab6c72a4f1fc62a5fd99af04dbab2c399f",
     "field": "embedded_js_overlay_paths",
     "historical_common_sha256": "367149f9f2410551dafb52eb7635206af559940ca77e95082b3318a569553da8"
   },
   "reviewed_vendor_source": {
-    "manifest": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
-    "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34"
+    "manifest": "Scripts/CI/reviewed-system-vendor.inputs.json",
+    "sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
   },
   "schema": "otzaria.integrated-product-source/1",
   "scope": "SOURCE_IDENTITY_ONLY_REQUIRES_NEW_NATIVE_ACCEPTANCE",
