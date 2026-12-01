@@ -6,6 +6,103 @@ import HanlinAgentCore
 import OtzariaActionCore
 @testable import OtzariaHanlinHostAdapter
 
+// The reader fixture supplies source data only. All authorization, validation,
+// discovery, result bounds, cancellation and dispatch remain the original Core.
+private actor CurrentWorkReaderFixture: ActionBackendStatePort, ActionResolverPort, ActionSearchPort,
+    ActionSourceTextPort, ActionTableOfContentsPort, ActionNavigationStructurePort,
+    ActionNavigationItemsPort, ActionVersionListPort, OtzariaHanlinHostAuthority {
+    var binding: OtzariaHanlinBinding
+    var readerCalls: [String] = []
+    var reportReads = 0
+    var unavailableActions = Set<String>()
+    var wrongResultWork = false
+    var oversizedResult = false
+    var sectionEntered = false
+    var holdSection = false
+    var blockedSection: CheckedContinuation<Void, Never>?
+    var sectionObservedCancellation = false
+
+    init(binding: OtzariaHanlinBinding) { self.binding = binding }
+    func current(for session: HanlinHostSession) async throws -> OtzariaHanlinBinding { binding }
+    func current(for context: HanlinHostContext) async throws -> OtzariaHanlinBinding { binding }
+    func snapshot() async throws -> ActionBackendSnapshot { binding.backend }
+    func report(for backend: ActionBackendID) async throws -> ActionBackendReport {
+        reportReads += 1
+        return .init(id: backend, operations: Dictionary(uniqueKeysWithValues: ActionRegistry.implemented.map {
+            ($0, .init(registered: true, supported: true, availableNow: !unavailableActions.contains($0)))
+        }))
+    }
+    func assess(action: String, arguments: ActionObject, invocation: ActionPortInvocation) async throws -> ActionCapabilityAssessment {
+        .init(registered: true, supported: true, availableNow: !unavailableActions.contains(action))
+    }
+    func resolveWork(_ query: ActionResolveWorkQuery, invocation: ActionPortInvocation) async throws -> ActionResolution<ActionWorkRef> {
+        .unique(query.workRef ?? .init(backend: query.backend, workKey: "book:1"))
+    }
+    func resolveReference(_ query: ActionResolveReferenceQuery, invocation: ActionPortInvocation) async throws -> ActionResolution<ActionTextRef> {
+        .unique(.init(backend: query.backend, workKey: query.workRef?.workKey ?? "book:1", position: .legacyLine(0)))
+    }
+    func validateDestination(_ destination: ActionReaderDestination, invocation: ActionPortInvocation) async throws -> ActionReaderDestination {
+        throw ActionPortError.unavailable
+    }
+    func search(_ query: ActionSearchQuery, invocation: ActionPortInvocation) async throws -> ActionSearchPage {
+        .init(hits: [], total: 0, precision: .exact, nextOffset: nil)
+    }
+    func open(_ destination: HanlinHostDestination, binding: OtzariaHanlinBinding) async throws -> HanlinHostNavigationResult {
+        throw HanlinHostError.denied
+    }
+    func section(at locator: ActionTextRef, maximumSegments: Int,
+                 invocation: ActionPortInvocation) async throws -> ActionSourceTextSection {
+        readerCalls.append("reader.getSection")
+        sectionEntered = true
+        if holdSection { await withCheckedContinuation { blockedSection = $0 } }
+        sectionObservedCancellation = Task.isCancelled
+        let output = ActionTextRef(backend: locator.backend,
+            workKey: wrongResultWork ? "book:2" : locator.workKey, position: locator.position,
+            catalogRevision: locator.catalogRevision, dataRevision: locator.dataRevision)
+        let text = oversizedResult ? String(repeating: "x", count: 32_769)
+            : (wrongResultWork ? "FORBIDDEN_READER_WORK" : "בראשית ברא אלהים")
+        return .init(sectionLocator: output, displayRef: "Fixture book 1",
+            segments: [.init(locator: output, sourceText: text)], truncated: false)
+    }
+    func tableOfContents(for work: ActionWorkRef, maximumEntries: Int,
+                         invocation: ActionPortInvocation) async throws -> [ActionSourceSectionEntry] {
+        readerCalls.append("reader.getTOC")
+        return [.init(locator: .init(backend: work.backend, workKey: work.workKey, position: .legacyLine(0)),
+                      title: "Fixture chapter")]
+    }
+    func navigationStructures(for work: ActionWorkRef, invocation: ActionPortInvocation) async throws -> [ActionNavigationStructure] {
+        readerCalls.append("reader.getNavigationStructures")
+        return [.init(id: "fixture-chapters", title: "Chapters")]
+    }
+    func navigationItems(for work: ActionWorkRef, structureID: String?, maximumEntries: Int,
+                         invocation: ActionPortInvocation) async throws -> [ActionSourceSectionEntry] {
+        readerCalls.append("reader.navigationItems")
+        return [.init(locator: .init(backend: work.backend, workKey: work.workKey, position: .legacyLine(0)),
+                      title: "Fixture navigation item")]
+    }
+    func versions(for work: ActionWorkRef, invocation: ActionPortInvocation) async throws -> [ActionTextVersion] {
+        readerCalls.append("reader.listVersions")
+        return [.init(title: "Fixture edition", language: "he", isPrimary: true)]
+    }
+    func replaceReaderContext(_ context: ActionExecutionContext?) {
+        binding = .init(context: binding.context, executionContext: binding.executionContext, backend: binding.backend,
+            catalogRevision: binding.catalogRevision, availableReadActions: binding.availableReadActions,
+            searchExecutionContext: binding.searchExecutionContext, readerExecutionContext: context)
+    }
+    func setUnavailable(_ actions: Set<String>) { unavailableActions = actions }
+    func setWrongResultWork() { wrongResultWork = true }
+    func setOversizedResult() { oversizedResult = true }
+    func suspendSection() { holdSection = true }
+    func releaseSection() { blockedSection?.resume(); blockedSection = nil }
+    func waitForSection() async throws {
+        let deadline = ContinuousClock.now + .seconds(5)
+        while !sectionEntered {
+            guard ContinuousClock.now < deadline else { throw NSError(domain: "ReaderWasNotEntered", code: 1) }
+            try await Task.sleep(for: .milliseconds(5))
+        }
+    }
+}
+
 private actor Fixture: ActionBackendStatePort, ActionResolverPort, ActionSearchPort,
     ActionCatalogAuthorsPort, ActionTableOfContentsPort, OtzariaHanlinNavigationAuthority {
     var binding: OtzariaHanlinBinding
@@ -1110,5 +1207,290 @@ extension OtzariaHanlinHostAdapterTests {
         XCTAssertEqual(result.result.invocationID, call.request.id)
         let cancellations = await assistant.cancelled
         XCTAssertEqual(cancellations, [call.request.id])
+    }
+}
+
+extension OtzariaHanlinHostAdapterTests {
+    private var currentWorkReaderRoutes: [(wire: String, action: String, marker: String)] {
+        [("reader.get-section", "reader.getSection", "בראשית ברא אלהים"),
+         ("reader.get-toc", "reader.getTOC", "Fixture chapter"),
+         ("reader.get-navigation-structures", "reader.getNavigationStructures", "fixture-chapters"),
+         ("reader.navigation-items", "reader.navigationItems", "Fixture navigation item"),
+         ("reader.list-versions", "reader.listVersions", "Fixture edition")]
+    }
+
+    private func currentWorkReaderArguments(_ wire: String, work: String = "book:1") -> String {
+        if wire == "reader.get-section" {
+            return "{\"sectionLocator\":{\"backend\":\"otzaria\",\"workKey\":\"" + work
+                + "\",\"position\":{\"kind\":\"legacyLine\",\"value\":0}},\"maxSegments\":2}"
+        }
+        return "{\"workRef\":{\"backend\":\"otzaria\",\"workKey\":\"" + work + "\"}}"
+    }
+
+    private func currentWorkReaderSetup(grant: Bool = true, searchGrant: Bool = true) async throws
+        -> (CurrentWorkReaderFixture, OtzariaHanlinHostAdapter, HanlinHostSession, HanlinHostCatalog) {
+        let context = HanlinHostContext(namespace: try .init(app: "otzaria", account: "reader-fixture",
+            workspace: "reader-workspace", space: "otzaria"), sceneID: UUID(), generation: UUID(),
+            objectReference: "original-reader-owner", sourceRevision: "original-book-and-configuration")
+        let metadata = ActionExecutionContext(subjectID: "reader-fixture", origin: .internalAI,
+            allowedBackends: [.otzaria], scopes: [.discovery, .navigation], foregroundSceneID: "reader-native-scene")
+        let scope = try OtzariaHanlinCurrentWorkReadScope(workRef: .init(backend: .otzaria, workKey: "book:1"), title: "Fixture book")
+        let binding = OtzariaHanlinBinding(context: context, executionContext: metadata,
+            backend: .init(backend: .otzaria, generation: 93), catalogRevision: .init(93),
+            availableReadActions: OtzariaHanlinHostAdapter.metadataReadActions.union(OtzariaHanlinHostAdapter.currentWorkReadActions),
+            searchExecutionContext: searchGrant ? try scope.searchContext(from: metadata) : nil,
+            readerExecutionContext: grant ? try scope.readContext(from: metadata) : nil)
+        let fixture = CurrentWorkReaderFixture(binding: binding)
+        let core = try ActionExecutor(state: fixture, resolver: fixture, search: fixture)
+        let adapter = try OtzariaHanlinHostAdapter(core: core, authority: fixture)
+        let session = HanlinHostSession(conversationID: UUID(), context: context)
+        return (fixture, adapter, session, try await adapter.catalog(for: context))
+    }
+
+    func testCurrentWorkReaderRequiresSeparateExplicitContentGrant() async throws {
+        for searchGrant in [false, true] {
+            let (fixture, _, _, catalog) = try await currentWorkReaderSetup(grant: false, searchGrant: searchGrant)
+            let names = Set(catalog.tools.map { $0.route.logicalToolID.localToolID.rawValue })
+            XCTAssertTrue(names.isDisjoint(with: Set(currentWorkReaderRoutes.map(\.wire))))
+            XCTAssertEqual(names.contains("search.query"), searchGrant)
+            let calls = await fixture.readerCalls
+            XCTAssertTrue(calls.isEmpty)
+        }
+    }
+
+    func testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope() async throws {
+        let (fixture, _, session, catalog) = try await currentWorkReaderSetup()
+        let binding = try await fixture.current(for: session)
+        let read = try XCTUnwrap(binding.readerExecutionContext)
+        XCTAssertEqual(read, binding.searchExecutionContext)
+        XCTAssertEqual(read.allowedWorkKeys, [.otzaria: ["book:1"]])
+        XCTAssertEqual(read.scopes, [.discovery, .contentRead])
+        XCTAssertFalse(read.scopes.contains(.navigation))
+        XCTAssertEqual(read.maxResultBytes, 32_768)
+        XCTAssertEqual(read.maxActions, 20)
+        XCTAssertTrue(binding.executionContext.contentRights.isEmpty)
+        XCTAssertNil(binding.executionContext.allowedWorkKeys)
+        XCTAssertEqual(OtzariaHanlinHostAdapter.currentWorkReaderActions, Set(currentWorkReaderRoutes.map(\.action)))
+        let registry = try ActionRegistry()
+        for route in currentWorkReaderRoutes {
+            let descriptor = try XCTUnwrap(registry.descriptor(for: route.action))
+            XCTAssertEqual(descriptor.riskTier, 1)
+            XCTAssertFalse(descriptor.mutatesUserData)
+            XCTAssertFalse(OtzariaHanlinHostAdapter.metadataReadActions.contains(route.action))
+        }
+        let names = Set(catalog.tools.map { $0.route.logicalToolID.localToolID.rawValue })
+        XCTAssertEqual(names, Set(currentWorkReaderRoutes.map(\.wire)).union([
+            "system.list-backends", "catalog.resolve-work", "catalog.resolve-reference", "search.query"]))
+        XCTAssertTrue(catalog.tools.allSatisfy { $0.writeGuarantee == .readOnly })
+    }
+
+    func testCurrentWorkReaderDiscoveryReusesOnlyItsExactSharedContext() async throws {
+        let (searchOnly, _, _, _) = try await currentWorkReaderSetup(grant: false)
+        let (reader, _, _, _) = try await currentWorkReaderSetup()
+        let originalReads = await searchOnly.reportReads
+        let readerReads = await reader.reportReads
+        XCTAssertGreaterThan(originalReads, 0)
+        XCTAssertEqual(readerReads, originalReads, "Reader consent must not consume a third discovery action")
+    }
+
+    func testCurrentWorkReaderOnlyGrantDoesNotAuthorizeSearch() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup(searchGrant: false)
+        let names = Set(catalog.tools.map { $0.route.logicalToolID.localToolID.rawValue })
+        XCTAssertFalse(names.contains("search.query"))
+        XCTAssertTrue(Set(currentWorkReaderRoutes.map(\.wire)).isSubset(of: names))
+        let value = try await adapter.execute(invocation(session, catalog,
+            raw: currentWorkReaderArguments("reader.get-section"), toolID: "reader.get-section")) { _ in }
+        XCTAssertEqual(try completedAction(value).status, .completed)
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection"])
+    }
+
+    func testCurrentWorkReaderCatalogSchemaBytesStayStableAcrossDiscovery() async throws {
+        let (_, adapter, session, initial) = try await currentWorkReaderSetup()
+        for _ in 0..<5 {
+            let current = try await adapter.catalog(for: session.context)
+            XCTAssertEqual(current.revision, initial.revision)
+            XCTAssertEqual(current.tools.map(\.route), initial.tools.map(\.route))
+            XCTAssertEqual(current.tools.map(\.descriptor), initial.tools.map(\.descriptor))
+            XCTAssertEqual(current.tools.map(\.originalInputSchemaJSON), initial.tools.map(\.originalInputSchemaJSON))
+        }
+    }
+
+    func testCurrentWorkReaderContextWithoutRightsCannotRead() async throws {
+        let (fixture, adapter, session, oldCatalog) = try await currentWorkReaderSetup()
+        let binding = try await fixture.current(for: session)
+        let original = try XCTUnwrap(binding.readerExecutionContext)
+        let withoutRights = ActionExecutionContext(subjectID: original.subjectID, correlationID: original.correlationID,
+            origin: original.origin, allowedBackends: original.allowedBackends, contentRights: [], scopes: original.scopes,
+            allowedWorkKeys: original.allowedWorkKeys, foregroundSceneID: original.foregroundSceneID,
+            maxActions: original.maxActions, maxResultBytes: original.maxResultBytes)
+        await fixture.replaceReaderContext(withoutRights)
+        let catalog = try await adapter.catalog(for: session.context)
+        XCTAssertTrue(Set(catalog.tools.map { $0.route.logicalToolID.localToolID.rawValue })
+            .isDisjoint(with: Set(currentWorkReaderRoutes.map(\.wire))))
+        let value = try await adapter.execute(invocation(session, oldCatalog,
+            raw: currentWorkReaderArguments("reader.get-section"), toolID: "reader.get-section")) { _ in }
+        guard case .failed = value.result.outcome else { return XCTFail("Missing content rights were inferred") }
+        let calls = await fixture.readerCalls
+        XCTAssertTrue(calls.isEmpty)
+    }
+
+    func testCurrentWorkReaderExecutesAllFiveOriginalCorePorts() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        for route in currentWorkReaderRoutes {
+            let value = try await adapter.execute(invocation(session, catalog,
+                raw: currentWorkReaderArguments(route.wire), toolID: route.wire)) { _ in }
+            let result = try completedAction(value)
+            XCTAssertEqual(result.action, route.action)
+            XCTAssertEqual(result.status, .completed)
+            XCTAssertEqual(result.backendGeneration, 93)
+            XCTAssertEqual(value.effectState, .confirmedNoEffect)
+            XCTAssertTrue(String(decoding: try JSONEncoder().encode(result), as: UTF8.self).contains(route.marker))
+        }
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, currentWorkReaderRoutes.map(\.action))
+    }
+
+    func testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        for route in currentWorkReaderRoutes {
+            let value = try await adapter.execute(invocation(session, catalog,
+                raw: currentWorkReaderArguments(route.wire, work: "book:2"), toolID: route.wire)) { _ in }
+            guard case .failed = value.result.outcome else { return XCTFail("Reader escaped authorized work: " + route.action) }
+        }
+        let calls = await fixture.readerCalls
+        XCTAssertTrue(calls.isEmpty)
+    }
+
+    func testCurrentWorkReaderModelCannotSelectBackendOrAuthority() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        let original = currentWorkReaderArguments("reader.get-section")
+        for raw in [
+            original.replacingOccurrences(of: "otzaria", with: "sefaria"),
+            String(original.dropLast()) + ",\"readerExecutionContext\":\"unrestricted\"}",
+            String(original.dropLast()) + ",\"contentRights\":[\"otzaria\"]}",
+            String(original.dropLast()) + ",\"allowedWorkKeys\":{\"otzaria\":[\"book:2\"]}}"
+        ] {
+            let value = try await adapter.execute(invocation(session, catalog, raw: raw, toolID: "reader.get-section")) { _ in }
+            guard case .failed = value.result.outcome else { return XCTFail("Model supplied reader authority") }
+        }
+        let calls = await fixture.readerCalls
+        XCTAssertTrue(calls.isEmpty)
+    }
+
+    func testCurrentWorkReaderRevocationHidesRoutesAndRejectsOldDescriptor() async throws {
+        let (fixture, adapter, session, oldCatalog) = try await currentWorkReaderSetup()
+        await fixture.replaceReaderContext(nil)
+        let catalog = try await adapter.catalog(for: session.context)
+        let names = Set(catalog.tools.map { $0.route.logicalToolID.localToolID.rawValue })
+        XCTAssertTrue(names.isDisjoint(with: Set(currentWorkReaderRoutes.map(\.wire))))
+        XCTAssertTrue(names.contains("search.query"))
+        for route in currentWorkReaderRoutes {
+            let value = try await adapter.execute(invocation(session, oldCatalog,
+                raw: currentWorkReaderArguments(route.wire), toolID: route.wire)) { _ in }
+            guard case .failed = value.result.outcome else { return XCTFail("Revoked reader descriptor executed") }
+        }
+        let calls = await fixture.readerCalls
+        XCTAssertTrue(calls.isEmpty)
+    }
+
+    func testCurrentWorkReaderAvailabilityRemainsOriginalCoreDecision() async throws {
+        let (fixture, adapter, session, _) = try await currentWorkReaderSetup()
+        await fixture.setUnavailable(["reader.getSection", "reader.getTOC"])
+        let catalog = try await adapter.catalog(for: session.context)
+        let names = Set(catalog.tools.map { $0.route.logicalToolID.localToolID.rawValue })
+        XCTAssertFalse(names.contains("reader.get-section"))
+        XCTAssertFalse(names.contains("reader.get-toc"))
+        XCTAssertTrue(names.contains("reader.list-versions"))
+        XCTAssertTrue(names.contains("catalog.resolve-work"))
+        let calls = await fixture.readerCalls
+        XCTAssertTrue(calls.isEmpty)
+    }
+
+    func testCurrentWorkReaderRejectsResultFromAnotherWork() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        await fixture.setWrongResultWork()
+        let value = try await adapter.execute(invocation(session, catalog,
+            raw: currentWorkReaderArguments("reader.get-section"), toolID: "reader.get-section")) { _ in }
+        guard case .failed = value.result.outcome else { return XCTFail("Foreign source text escaped") }
+        XCTAssertFalse(String(decoding: try JSONEncoder().encode(value), as: UTF8.self).contains("FORBIDDEN_READER_WORK"))
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection"])
+    }
+
+    func testCurrentWorkReaderRetainsOriginal32KiBResultBudget() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        await fixture.setOversizedResult()
+        let value = try await adapter.execute(invocation(session, catalog,
+            raw: currentWorkReaderArguments("reader.get-section"), toolID: "reader.get-section")) { _ in }
+        guard case .failed = value.result.outcome else { return XCTFail("Oversized source text escaped") }
+        let encoded = try JSONEncoder().encode(value)
+        XCTAssertLessThan(encoded.count, 32_768)
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection"])
+    }
+
+    func testCurrentWorkReaderRevocationDuringReadSuppressesResult() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        await fixture.suspendSection()
+        let call = try invocation(session, catalog, raw: currentWorkReaderArguments("reader.get-section"), toolID: "reader.get-section")
+        let work = Task { try await adapter.execute(call) { _ in } }
+        do { try await fixture.waitForSection() }
+        catch { work.cancel(); await fixture.releaseSection(); throw error }
+        await fixture.replaceReaderContext(nil)
+        await fixture.releaseSection()
+        do { _ = try await work.value; XCTFail("Revoked reader result escaped") }
+        catch let error as HanlinHostError { XCTAssertEqual(error, .staleContext) }
+    }
+
+    func testCurrentWorkReaderCancellationReachesOriginalCoreWorker() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        await fixture.suspendSection()
+        let call = try invocation(session, catalog, raw: currentWorkReaderArguments("reader.get-section"), toolID: "reader.get-section")
+        let work = Task { try await adapter.execute(call) { _ in } }
+        do { try await fixture.waitForSection() }
+        catch { work.cancel(); await fixture.releaseSection(); throw error }
+        await adapter.cancel(call.request.id)
+        await fixture.releaseSection()
+        let value = try await work.value
+        guard case .failed(let error) = value.result.outcome else { return XCTFail("Cancelled reader call completed") }
+        XCTAssertEqual(error.code, .cancelled)
+        let cancelled = await fixture.sectionObservedCancellation
+        XCTAssertTrue(cancelled)
+    }
+
+    func testCurrentWorkReaderRejectsForeignIdentityBeforeSourceAccess() async throws {
+        for changedField in ["subject", "correlation", "origin", "scene", "backend"] {
+            let (fixture, adapter, session, _) = try await currentWorkReaderSetup()
+            let binding = try await fixture.current(for: session)
+            let original = try XCTUnwrap(binding.readerExecutionContext)
+            let foreign = ActionExecutionContext(
+                subjectID: changedField == "subject" ? "other-subject" : original.subjectID,
+                correlationID: changedField == "correlation" ? UUID() : original.correlationID,
+                origin: changedField == "origin" ? .mcp : original.origin,
+                allowedBackends: changedField == "backend" ? [.otzaria, .sefaria] : original.allowedBackends,
+                contentRights: original.contentRights, scopes: original.scopes,
+                allowedWorkKeys: original.allowedWorkKeys,
+                foregroundSceneID: changedField == "scene" ? "other-native-scene" : original.foregroundSceneID,
+                maxActions: original.maxActions, maxResultBytes: original.maxResultBytes)
+            await fixture.replaceReaderContext(foreign)
+            do { _ = try await adapter.catalog(for: session.context); XCTFail("Foreign reader identity accepted: " + changedField) }
+            catch let error as HanlinHostError { XCTAssertEqual(error, .denied) }
+            let calls = await fixture.readerCalls
+            XCTAssertTrue(calls.isEmpty)
+        }
+    }
+
+    func testCurrentWorkReaderOriginalSDKDispatcherKeepsSourceAndReadOnlyReceipt() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        let tool = try XCTUnwrap(catalog.tools.first { $0.route.logicalToolID.localToolID.rawValue == "reader.get-section" })
+        let dispatcher = HanlinHostDispatcher(host: adapter)
+        let value = try await dispatcher.dispatch(alias: tool.route.alias,
+            argumentsJSON: currentWorkReaderArguments("reader.get-section"), providerCallID: "fixture-reader-call",
+            runID: UUID(), step: 0, session: session, catalog: catalog, limits: .init(maximumOutputBytes: 65_536))
+        XCTAssertEqual(try completedAction(value).status, .completed)
+        XCTAssertEqual(value.effectState, .confirmedNoEffect)
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection"])
     }
 }

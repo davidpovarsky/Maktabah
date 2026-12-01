@@ -12,22 +12,32 @@ public struct OtzariaHanlinBinding: Sendable, Equatable {
     /// Optional host-issued content authority for search only. Metadata and
     /// navigation keep their original context; model arguments cannot select it.
     public let searchExecutionContext: ActionExecutionContext?
+    /// The same explicit current-work consent may separately authorize the
+    /// original reader's text, contents, navigation and edition queries.
+    /// Only the fixed reader action set below may consume this context.
+    public let readerExecutionContext: ActionExecutionContext?
     public let backend: ActionBackendSnapshot
     public let catalogRevision: HanlinCatalogRevision
     public let availableReadActions: Set<String>
 
     public init(context: HanlinHostContext, executionContext: ActionExecutionContext,
                 backend: ActionBackendSnapshot, catalogRevision: HanlinCatalogRevision,
-                availableReadActions: Set<String>, searchExecutionContext: ActionExecutionContext? = nil) {
+                availableReadActions: Set<String>, searchExecutionContext: ActionExecutionContext? = nil,
+                readerExecutionContext: ActionExecutionContext? = nil) {
         self.context = context; self.executionContext = executionContext
         self.backend = backend; self.catalogRevision = catalogRevision
         self.availableReadActions = availableReadActions
         self.searchExecutionContext = searchExecutionContext
+        self.readerExecutionContext = readerExecutionContext
     }
 
     // This dispatch is a fixed host mapping, never an argument or model field.
     fileprivate func executionContext(for action: String) -> ActionExecutionContext {
-        action == "search.query" ? (searchExecutionContext ?? executionContext) : executionContext
+        if action == "search.query" { return searchExecutionContext ?? executionContext }
+        if OtzariaHanlinHostAdapter.currentWorkReaderActions.contains(action) {
+            return readerExecutionContext ?? executionContext
+        }
+        return executionContext
     }
 }
 
@@ -49,6 +59,12 @@ struct OtzariaHanlinCurrentWorkReadScope: Sendable, Equatable {
     }
 
     func searchContext(from metadata: ActionExecutionContext) throws -> ActionExecutionContext {
+        try readContext(from: metadata)
+    }
+
+    /// This is the original work-scoped content authority, shared by search
+    /// and the fixed read-only reader surface; it never grants navigation.
+    func readContext(from metadata: ActionExecutionContext) throws -> ActionExecutionContext {
         guard metadata.origin == .internalAI, metadata.allowedBackends == [.otzaria],
               metadata.scopes.contains(.discovery),
               let scene = metadata.foregroundSceneID, !scene.isEmpty,
@@ -67,9 +83,10 @@ struct OtzariaHanlinCurrentWorkReadScope: Sendable, Equatable {
 
     func modelInstructions() throws -> String {
         let scope = String(decoding: try JSONEncoder().encode([workRef]), as: UTF8.self)
-        return "The user authorized bounded read-only search of exactly the current Otzaria work for this connection. "
+        return "The user authorized bounded read-only access to exactly the current Otzaria work for this connection. "
             + "Use search.query only with backend \"otzaria\" and scopeWorkRefs " + scope
-            + ". Include this exact scope in every search. Do not read selections, change library data, or infer access to other works. "
+            + ". Include this exact scope in every search. Reader text, table-of-contents, navigation-structure, navigation-item and version queries must use this same work in their workRef or sectionLocator. "
+            + "Do not read selections, change library data, or infer access to other works. "
             + "Catalog metadata actions retain their original public metadata scope."
     }
 }
@@ -149,6 +166,15 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         "system.listBackends", "catalog.listAuthors", "catalog.resolveWork", "catalog.resolveReference",
     ]
 
+    /// Original risk-tier-one actions covered by explicit access to one book.
+    /// Linked works, note operations, navigation and package mutations are not
+    /// part of this grant. ActionCore retains its own schema, rights and budget.
+    public static let currentWorkReaderActions: Set<String> = [
+        "reader.getSection", "reader.getTOC", "reader.getNavigationStructures",
+        "reader.navigationItems", "reader.listVersions",
+    ]
+    public static let currentWorkReadActions = currentWorkReaderActions.union(["search.query"])
+
     // Explicit transport names. Do not sanitize arbitrary untrusted identifiers.
     private static let names: [String: String] = [
         "system.list-backends": "system.listBackends",
@@ -156,6 +182,7 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         "catalog.resolve-work": "catalog.resolveWork",
         "catalog.resolve-reference": "catalog.resolveReference",
         "search.query": "search.query",
+        "reader.get-section": "reader.getSection",
         "reader.get-toc": "reader.getTOC",
         "reader.get-navigation-structures": "reader.getNavigationStructures",
         "reader.navigation-items": "reader.navigationItems",
@@ -182,12 +209,23 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         // A local name allowlist is only this transport's read-only surface.
         let advertised = await core.advertisedActions(for: binding.backend.backend, context: binding.executionContext)
         var actionIDs = Set(advertised.map(\.id))
+        var sharedReadActions: [ActionDescriptor]?
         if let searchContext = binding.searchExecutionContext {
             // Only the fixed search action may use this separately issued grant.
             // Ask the same Core policy/readiness implementation, not a host copy.
             actionIDs.remove("search.query")
             let readActions = await core.advertisedActionsWithExistingSearchPreparation(for: binding.backend.backend, context: searchContext)
             if readActions.contains(where: { $0.id == "search.query" }) { actionIDs.insert("search.query") }
+            if binding.readerExecutionContext == searchContext { sharedReadActions = readActions }
+        }
+        if let readerContext = binding.readerExecutionContext {
+            actionIDs.subtract(Self.currentWorkReaderActions)
+            // One consent issues identical contexts. Reuse only this call's
+            // exact Core projection, without consuming another action budget.
+            let readerActions: [ActionDescriptor]
+            if let sharedReadActions { readerActions = sharedReadActions }
+            else { readerActions = await core.advertisedActions(for: binding.backend.backend, context: readerContext) }
+            actionIDs.formUnion(readerActions.map(\.id).filter(Self.currentWorkReaderActions.contains))
         }
         let catalog = try makeCatalog(binding, advertised: actionIDs)
         // A projection is not a permission grant. Recheck after the Core await.
@@ -359,7 +397,7 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
               value.executionContext.scopes.contains(.discovery),
               value.executionContext.allowedBackends.contains(value.backend.backend),
               value.executionContext.maxResultBytes > 0 else { throw HanlinHostError.denied }
-        if let read = value.searchExecutionContext {
+        for read in [value.searchExecutionContext, value.readerExecutionContext].compactMap({ $0 }) {
             // A separate content context must still belong to this same native
             // subject, scene and invocation budget. Core alone checks its rights.
             guard read.subjectID == value.executionContext.subjectID,
@@ -391,7 +429,11 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
             // Do not reinterpret metadata risk tiers as a parallel permission policy.
             let logical = HanlinLogicalToolID(providerInstanceID: provider,
                 localToolID: try HanlinToolID(validating: wireName))
-            let schemaBytes = try JSONEncoder().encode(descriptor.argumentsSchema)
+            let schemaEncoder = JSONEncoder()
+            // A composed host compares these original schema bytes when
+            // deciding whether the catalog changed. Key order is not a change.
+            schemaEncoder.outputFormatting = [.sortedKeys]
+            let schemaBytes = try schemaEncoder.encode(descriptor.argumentsSchema)
             let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(schemaBytes, defaultDialect: .draft2020_12)
             let title = try LocalizedValue(["en": descriptor.title])
             let alias = "otzaria_" + wireName.replacingOccurrences(of: ".", with: "_")

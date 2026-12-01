@@ -1,0 +1,16 @@
+{
+  "final-swift-test.log": {
+    "raw_sha256": "e26c065846c0f89a4d5f7e085ca691ef3fe36af9839025d674c7fdfa72b28938",
+    "raw_bytes": 22119,
+    "file": "final-swift-test.log.gz",
+    "gzip_sha256": "abb415162f2c00bc57fdc5ab57d911125a861d0da57e9be5a55e42d4e5215333",
+    "gzip_bytes": 3265
+  },
+  "baseline-swift-test.log": {
+    "raw_sha256": "52458586e0d03dd4537283b8f6e2d23b5c08180978a4417500ca6b8aa366e41d",
+    "raw_bytes": 5486,
+    "file": "baseline-swift-test.log.gz",
+    "gzip_sha256": "6d7be6fe726abb9c93d7c893abce4f6f3725b90f8d2cafc896188f57afa243b0",
+    "gzip_bytes": 1166
+  }
+}

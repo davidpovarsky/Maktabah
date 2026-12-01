@@ -60,8 +60,8 @@ private struct OtzariaHanlinChatView: View {
             VStack(spacing: 0) {
                 if let scope = session.currentWorkReadScope {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(String(localized: "Book search: \(scope.title)")).font(.subheadline)
-                        Text(String(localized: "Otzaria. Matching excerpts may be shared with your connected model."))
+                        Text(scope.title).font(.subheadline)
+                        Text(String(localized: "Otzaria. Text and book information may be shared with your connected model."))
                             .font(.caption).foregroundStyle(.secondary)
                         Button(String(localized: "End book access")) { owner.endCurrentWorkReadAccess(sessionID: session.id) }
                             .accessibilityIdentifier("otzaria-hanlin-end-book-access")
@@ -407,10 +407,10 @@ private struct OtzariaHanlinConnectionView: View {
                     Text(scope.title).font(.headline)
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
                     Text(String(localized: "Library: Otzaria")).foregroundStyle(.secondary)
-                    Toggle(String(localized: "Allow search in this book for this chat"), isOn: $allowCurrentWorkRead)
+                    Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
                         .disabled(session.isConnecting)
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
-                    Text(String(localized: "When you send a message, matching excerpts from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."))
+                    Text(String(localized: "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."))
                         .font(.footnote)
                     Text(String(localized: "Connecting with book access reopens this saved conversation. Your messages and draft stay saved."))
                         .font(.footnote)
@@ -420,11 +420,11 @@ private struct OtzariaHanlinConnectionView: View {
                 }
             } else if session.currentWorkReadScope == nil {
                 Section(String(localized: "Book access")) {
-                    Text(String(localized: "Search access is unavailable for the current source."))
+                    Text(String(localized: "Book access is unavailable for the current source."))
                 }
             }
             Section {
-                Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Book search is off unless you allow the displayed book. Book selections are not shared."))
+                Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."))
                 Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
             }
         }

@@ -628,8 +628,9 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let binding = OtzariaHanlinBinding(context: sdkContext, executionContext: metadataContext,
             backend: observed.backend, catalogRevision: .init(observed.backend.generation),
             availableReadActions: OtzariaHanlinHostAdapter.metadataReadActions
-                .union(readScope == nil ? [] : ["search.query"]),
-            searchExecutionContext: try readScope?.searchContext(from: metadataContext))
+                .union(readScope == nil ? [] : OtzariaHanlinHostAdapter.currentWorkReadActions),
+            searchExecutionContext: try readScope?.searchContext(from: metadataContext),
+            readerExecutionContext: try readScope?.readContext(from: metadataContext))
         let session = HanlinHostSession(conversationID: conversationID, context: sdkContext)
         // Replay/cancellation admission belongs to this exact SDK session.
         // Reuse the one original Core, not a process-wide transport budget that
