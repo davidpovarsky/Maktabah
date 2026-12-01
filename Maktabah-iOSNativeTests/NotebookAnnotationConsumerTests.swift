@@ -164,6 +164,63 @@ final class NotebookAnnotationConsumerTests: XCTestCase {
         XCTAssertTrue(local.intents.isEmpty)
     }
 
+    func testCanonicallyEquivalentBaselineCannotReplaceOriginalSourceBytes() async throws {
+        let original = "Caf\u{00e9}"
+        let normalized = "Cafe\u{0301}"
+        XCTAssertEqual(original, normalized, "This exercises Swift's canonical equivalence")
+        XCTAssertNotEqual(Data(original.utf8), Data(normalized.utf8))
+        let fixture = try Fixture(source: original)
+        let local = LocalPort(fixture.initial)
+        let storage = try NotebookAnnotationStorage(local: local, sourceOwner: Scope(fixture), inspected: fixture.initial)
+        let baseline = try await storage.load(documentID: fixture.uuid.uuidString)
+        let changedBaseline = NotebookEditorDocument(documentID: baseline.documentID,
+            projectionID: baseline.projectionID, revision: baseline.revision, title: baseline.title,
+            source: normalized, syntax: baseline.syntax, assetBaseURL: baseline.assetBaseURL,
+            opaqueState: baseline.opaqueState, capabilities: baseline.capabilities)
+        XCTAssertEqual(baseline, changedBaseline, "The SDK value's synthesized equality is insufficient here")
+        do { _ = try await storage.save(changes: .init(source: "new source"), basedOn: changedBaseline); XCTFail("Changed baseline bytes were admitted") }
+        catch NotebookEditorStorageError.conflict(_) {}
+        XCTAssertEqual(local.preparations, 0)
+        XCTAssertTrue(local.intents.isEmpty)
+    }
+
+    func testCanonicallyEquivalentRetryAndAcknowledgementKeepOriginalOperationBytes() async throws {
+        let requested = "Caf\u{00e9}"
+        let normalized = "Cafe\u{0301}"
+        XCTAssertEqual(requested, normalized)
+        XCTAssertNotEqual(Data(requested.utf8), Data(normalized.utf8))
+        let fixture = try Fixture()
+        let local = LocalPort(fixture.initial)
+        local.loseNextAcknowledgement = true
+        let operation = UUID()
+        let normalizedSnapshot = try fixture.saved(source: normalized, mutationID: operation)
+        local.result = .committed(.init(receipt: fixture.receipt(operation, snapshot: normalizedSnapshot),
+                                       snapshot: normalizedSnapshot))
+        let storage = try NotebookAnnotationStorage(local: local, sourceOwner: Scope(fixture), inspected: fixture.initial)
+        let baseline = try await storage.load(documentID: fixture.uuid.uuidString)
+        let changes = NotebookEditorChanges(operationID: operation, source: requested)
+        let normalizedChanges = NotebookEditorChanges(operationID: operation, source: normalized)
+        XCTAssertEqual(changes, normalizedChanges, "The SDK value's synthesized equality is insufficient here")
+        do { _ = try await storage.save(changes: changes, basedOn: baseline); XCTFail("Lost ACK was accepted") }
+        catch FixtureFailure.lostAcknowledgement {}
+        do { _ = try await storage.save(changes: normalizedChanges, basedOn: baseline); XCTFail("A normalized retry replaced the retained operation") }
+        catch NotebookEditorError.unresolvedSave {}
+        XCTAssertEqual(local.intents.count, 1)
+        do { _ = try await storage.save(changes: changes, basedOn: baseline); XCTFail("Normalized acknowledgement bytes were accepted") }
+        catch NotebookEditorError.invalidStorageResponse {}
+        do { _ = try await storage.save(changes: .init(source: "new operation"), basedOn: baseline); XCTFail("The malformed ACK released the operation") }
+        catch NotebookEditorError.unresolvedSave {}
+        let exactSnapshot = try fixture.saved(source: requested, mutationID: operation)
+        local.result = .committed(.init(receipt: fixture.receipt(operation, snapshot: exactSnapshot), snapshot: exactSnapshot))
+        let saved = try await storage.save(changes: changes, basedOn: baseline)
+        XCTAssertEqual(Data(saved.source.utf8), Data(requested.utf8))
+        do { _ = try await storage.save(changes: normalizedChanges, basedOn: baseline); XCTFail("Cached receipt admitted a different exact request") }
+        catch NotebookEditorStorageError.unsupportedProjection {}
+        XCTAssertEqual(local.preparations, 1)
+        XCTAssertEqual(local.intents.count, 3)
+        XCTAssertTrue(local.intents.allSatisfy { $0.mutationID == operation && $0.body.bytes == Data(requested.utf8) })
+    }
+
     func testCommittedReceiptAfterOwnershipLossSuppressesDeliveryAndNeverResubmits() async throws {
         let fixture = try Fixture()
         let scope = Scope(fixture)
@@ -197,10 +254,10 @@ final class NotebookAnnotationConsumerTests: XCTestCase {
         let profile = UUID()
         let initial: AnnotationLocalEditorSnapshot
 
-        init() throws {
+        init(source: String = "original source שלום") throws {
             let row = Annotation(id: 17, bkId: 28, contentId: 2,
                 range: NSRange(location: 4, length: 5), rangeDiacritics: NSRange(location: 6, length: 7),
-                colorHex: "#123456", type: .underline, note: "original source שלום",
+                colorHex: "#123456", type: .underline, note: source,
                 createdAt: 1_700_000_001, context: "Original source context", page: 9, part: 1,
                 ckRecordId: uuid.uuidString, lastModified: nil)
             let canonical = Data("scoped-original-source-witness".utf8)

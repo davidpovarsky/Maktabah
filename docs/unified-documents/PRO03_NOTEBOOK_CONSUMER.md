@@ -6,7 +6,7 @@ The consumer imports the real NotebookKit module/product from notebook-hebrew.
 It uses NotebookEditorView, NotebookEditorSession and NotebookEditorStorage.
 It does not copy a renderer, implement an SDK lookalike or introduce storage.
 
-Pin: e7ac497c3a89d38ea57347814bca2dc7a781ba20.
+Initial implementation pin: e7ac497c3a89d38ea57347814bca2dc7a781ba20.
 Producer documentation/receipt: 7bd605524cc6de136dd632980bbb904056c3cd49,
 Documentation/Notebook-Editor-SDK.md and
 Documentation/Notebook-Editor-SDK-Validation-20261201.json.
@@ -26,6 +26,16 @@ The e7 pin therefore retains the accepted dependency input. This is not an
 assertion that the later NotesSyncKit change failed or should be discarded.
 The accepted producer receipt covers 13 reused native component checks and one
 targeted e7 check, with zero source-readback mismatches. None is rerun here.
+
+For the integration candidate, root subsequently selected
+718d21f2127c0b2e561f807f2ffed81f202e3ca8 after its producer receipt review. The
+downstream Unicode audit independently read e7 through
+650763777e9f96c8dd939fa97cb512a485e4eca8. Original session/source/opaque-identity
+fixes do not change synthesized Equatable on NotebookEditorDocument or
+NotebookEditorChanges, so this provider compares every string in operation,
+baseline and acknowledgement boundaries using exact UTF-8. Optional fields
+retain nil versus empty; opaque state stays byte-exact Data. Package pin and
+dependency changes remain root's separate integration work.
 
 Committed package lockfile: Packages/NotebookKit/Package.resolved.
 
@@ -93,6 +103,10 @@ after an unknown outcome, a stale source/revision remains unresolved: the
 original replayLocked may have found a historical receipt whose head was later
 superseded. That result is never reinterpreted as proof that no commit happened.
 No new mutation ID or newer baseline is substituted for the unresolved request.
+The fresh-stale refusal assumes the genuine SDK allocated a fresh operation ID.
+An unresolved operation must never be transplanted into a new storage instance;
+the captured provider/session remains alive until reconciliation or an accepted
+checkpoint/recovery contract supplies equivalent authority and receipt state.
 
 Returned receipts are checked against mutation ID, namespace, annotation UUID,
 revision and payload digest. A completedWithoutOwnership receipt is still a
@@ -115,8 +129,8 @@ by a gesture or treated as ordinary successful content acknowledgement.
 The newer producer session API resolveCommittedSave(operationID:currentDocument:
 draftPolicy:) was inspected read-only at 662e32f1558381c695cf993606681b2bc74f7c3b.
 It requires an authoritative current snapshot and an explicit reconciliation
-choice; a historical receipt alone is insufficient. The current e7 pin is not
-silently lifted, and this adapter cannot use the new API to bypass a retired
+choice; a historical receipt alone is insufficient. The consumer does not
+silently consume that later resolution API, and cannot use it to bypass a retired
 source owner. A safe same-account recovery/draft handoff remains a required
 follow-up contract and UI gate for that rare outcome.
 
@@ -127,7 +141,7 @@ pending the complete shared draft/export contract.
 
 ## New acceptance — NOT_RUN
 
-Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift adds nine consumer
+Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift adds eleven consumer
 checks using genuine NotebookKit contract types and narrow injected original
 host-operation fixtures. They cover original identity/opaque witness, exact
 Markdown/AsciiDoc bytes and unknown fields, unsupported native formats, UTF-8
@@ -135,6 +149,10 @@ preview/body limits, exact pending-operation retry, retired owners, superseded
 heads after uncertain outcomes, foreign/title refusal and suppressed-delivery
 commits without resubmission. The fixtures record calls; they are not a database or proof of
 durable SQLite behavior. No producer EditorSDKTests are repeated.
+The two additional downstream Unicode cases prove that a canonically equivalent
+but byte-different baseline, pending retry, cached retry or acknowledgement cannot
+substitute for the original operation. A malformed acknowledgement retains the
+original intent until a byte-exact result arrives.
 
 The actual application test is:
 
