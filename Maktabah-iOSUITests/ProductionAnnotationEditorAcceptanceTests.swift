@@ -257,6 +257,119 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
     }
 
 
+    /// New consumer journey. NotebookKit supplies the actual original editor;
+    /// the only SQLite access by this test is the original read-only observer.
+    @MainActor
+    func testOrdinaryNotebookEditorSavesExactSourceAndReopensSameAnnotation() async throws {
+        for key in ["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION", "OTZARIA_ORIGINAL_EDITOR_PROCESS_RESUME"] {
+            XCTAssertNil(ProcessInfo.processInfo.environment[key])
+        }
+        XCTAssertTrue(isPad)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchReader(scenario: "readerDetail", backend: "otzaria", language: "en", recordViewport: true)
+        XCTAssertFalse(app.launchArguments.contains("-smokeBypassBootstrap"))
+        XCTAssertNil(app.launchEnvironment["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION"])
+        XCTAssertNil(app.launchEnvironment["OTZARIA_ANNOTATION_ACCEPTANCE_DATABASE"])
+        assertReaderHasText()
+        let initialViewport = try viewport()
+        try await openAnnotations()
+        let previous = Set(annotationRows().allElementsBoundByIndex.map(\.identifier))
+        tap(app.navigationBars["Annotations"].buttons["Close"])
+        tap(try originalStudyToolsActionInWindow())
+        tap(app.segmentedControls["torah-inspector-tools"].buttons["Notes"])
+        tap(app.buttons["torah-inspector-add-note"])
+        let quick = app.textViews["annotation-note-text"]
+        XCTAssertTrue(quick.waitForExistence(timeout: 15))
+        let original = "Notebook original תורה " + UUID().uuidString
+        tap(quick)
+        quick.typeText(original)
+        tap(app.buttons["annotation-save-toolbar"])
+        try await waitForAbsence(quick)
+        tap(app.buttons["torah-inspector-close"])
+        try await openAnnotations()
+        let row = try await newAnnotationRow(previous: previous)
+        let identifier = row.identifier
+        let rowID = try XCTUnwrap(Int64(identifier.dropFirst("original-book-annotation-".count)))
+        let before = try readCanonicalRow(rowID, expectedBodyFormat: "markdown")
+        XCTAssertNil(before.body)
+        try editAnnotation(row)
+        XCTAssertTrue(quick.waitForExistence(timeout: 15))
+        tap(app.buttons["annotation-editor-choice"])
+        let notebook = app.buttons["annotation-editor-option-notebook"]
+        try await waitForEnabled(notebook)
+        tap(notebook)
+        let host = app.descendants(matching: .any)["annotation-notebook-editor-host"]
+        XCTAssertTrue(host.waitForExistence(timeout: 30))
+        XCTAssertFalse(app.descendants(matching: .any)["annotation-expanded-editor-host"].exists)
+        let source = app.buttons["annotation-notebook-editor-source"]
+        XCTAssertTrue(source.waitForExistence(timeout: 15))
+        XCTAssertFalse(source.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        tap(source)
+        let sourceContext = app.staticTexts["annotation-notebook-editor-source-context"]
+        XCTAssertTrue(sourceContext.waitForExistence(timeout: 15))
+        XCTAssertFalse(sourceContext.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        retainNativeEvidence("notebook-original-torah-source-display")
+        tap(source)
+        let body = try await uniqueBody(original, in: host)
+        let savedSource = original + "\nSecond original source line שלום"
+        tap(body)
+        body.typeKey("a", modifierFlags: .command)
+        body.typeText(savedSource)
+        let save = app.buttons["annotation-notebook-editor-save"]
+        try await waitForEnabled(save)
+        retainNativeEvidence("notebook-original-editor-consumer-before-canonical-save")
+        tap(save)
+        let status = app.staticTexts["annotation-notebook-editor-status"]
+        let savedStatus = await XCTWaiter.fulfillment(of: [XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND label == %@", "Note saved"), object: status
+        )], timeout: 30)
+        XCTAssertEqual(savedStatus, .completed)
+        let saved = try readCanonicalRow(rowID, expectedBodyFormat: "markdown")
+        XCTAssertEqual(saved.id, before.id)
+        XCTAssertEqual(saved.uuid, before.uuid)
+        XCTAssertEqual(saved.revision, before.revision + 1)
+        XCTAssertEqual(saved.body, Data(savedSource.utf8))
+        XCTAssertEqual(saved.preview, savedSource)
+        attachStorage(saved, stage: "notebook-source-saved-with-original-cas")
+        tap(app.buttons["annotation-notebook-editor-close"])
+        try await waitForAbsence(quick)
+        tap(app.navigationBars["Annotations"].buttons["Close"])
+
+        let arguments = app.launchArguments, environment = app.launchEnvironment
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 15))
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
+        XCTAssertEqual(app.launchArguments, arguments)
+        XCTAssertEqual(app.launchEnvironment, environment)
+        assertReaderHasText()
+        try await openAnnotations()
+        XCTAssertEqual(Set(annotationRows().allElementsBoundByIndex.map(\.identifier)), previous.union([identifier]))
+        try editAnnotation(app.buttons[identifier])
+        XCTAssertTrue(host.waitForExistence(timeout: 30), "The saved per-note choice must open original Notebook")
+        let reopened = try await uniqueBody(savedSource, in: host)
+        XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), saved)
+        let unsaved = savedSource + "\nPrivate draft only"
+        tap(reopened)
+        reopened.typeKey("a", modifierFlags: .command)
+        reopened.typeText(unsaved)
+        try await requireTypedFragment("Private draft only", in: host)
+        tap(app.buttons["annotation-editor-next-opening"])
+        tap(app.buttons["annotation-editor-next-default"])
+        XCTAssertTrue(host.exists)
+        try await requireTypedFragment("Private draft only", in: host)
+        retainNativeEvidence("notebook-original-cold-open-and-preserved-private-draft")
+        tap(app.buttons["annotation-notebook-editor-close"])
+        tap(app.buttons["Discard draft"])
+        try await waitForAbsence(quick)
+        XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), saved)
+        tap(app.navigationBars["Annotations"].buttons["Close"])
+        let finalViewport = try viewport()
+        XCTAssertEqual(finalViewport.source, initialViewport.source)
+        XCTAssertEqual(finalViewport.object, initialViewport.object)
+        XCTAssertEqual(finalViewport.offset, initialViewport.offset, accuracy: 1)
+    }
+
     @MainActor
     func testOrdinaryPreparationConvertsSavedNoteOnceAndReopensNativeBodyAfterColdLaunch() async throws {
         for key in ["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION", "OTZARIA_ORIGINAL_EDITOR_PROCESS_RESUME"] {
@@ -1219,7 +1332,8 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
     }
 
     @MainActor
-    private func readCanonicalRow(_ rowID: Int64) throws -> CanonicalRow {
+    private func readCanonicalRow(_ rowID: Int64,
+                                  expectedBodyFormat: String = "anytype.native-protobuf-archive") throws -> CanonicalRow {
         let container: URL
         let databaseURL: URL
         if pairedProduction != nil {
@@ -1312,12 +1426,17 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
             XCTAssertEqual(envelope["deletionState"] as? String, "active")
             XCTAssertEqual(envelope["textPreview"] as? String, preview)
             let rich = try XCTUnwrap(envelope["richBody"] as? [String: Any])
-            XCTAssertEqual(rich["format"] as? String, "anytype.native-protobuf-archive")
+            XCTAssertEqual(rich["format"] as? String, expectedBodyFormat)
             XCTAssertEqual(rich["formatVersion"] as? Int, 1)
             let richEncoded = try XCTUnwrap(rich["bytesBase64"] as? String)
             let richBytes = try XCTUnwrap(Data(base64Encoded: richEncoded))
             XCTAssertEqual(richBytes.base64EncodedString(), richEncoded)
-            XCTAssertEqual(richBytes.prefix(8), Data([0x41, 0x54, 0x4f, 0x53, 0x4e, 0x41, 0x50, 0]))
+            if expectedBodyFormat == "anytype.native-protobuf-archive" {
+                XCTAssertEqual(richBytes.prefix(8), Data([0x41, 0x54, 0x4f, 0x53, 0x4e, 0x41, 0x50, 0]))
+            } else {
+                XCTAssertTrue(["markdown", "asciidoc"].contains(expectedBodyFormat))
+                XCTAssertNotNil(String(data: richBytes, encoding: .utf8))
+            }
             XCTAssertEqual(sourceDigest?.count, 64)
             XCTAssertNotNil(mutationID.flatMap(UUID.init(uuidString:)))
             payload = bytes

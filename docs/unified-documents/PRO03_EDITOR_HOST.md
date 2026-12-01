@@ -39,9 +39,9 @@ default. A document override uses an existing stable document identifier plus th
 actual profile UUID. A title, book name, local SQL row number or new random
 replacement document identifier is not used. Unknown preference schema bytes are
 kept untouched, and changing a preference cannot select a storage backend.
-Settings exposes plain, Markdown, AsciiDoc and rich preferences; the current
-original annotation host classifies existing notes as plain or rich only.
-Markdown/AsciiDoc document classification remains a Unified Documents SDK gate.
+Settings exposes plain, Markdown, AsciiDoc and rich preferences. The original
+annotation host recognizes saved Notebook Markdown/AsciiDoc source formats;
+other shared document classification remains a Unified Documents SDK gate.
 
 The native chooser is additive to the original annotation sheet. It uses the
 real AnnotationOriginalEditorProductionView through a concrete factory for the
@@ -61,6 +61,8 @@ AnnotationOriginalEditorEntryDraft.requireUnchanged check. They are never saved,
 discarded or flattened merely to satisfy a preference.
 
 The factory registry has no Notebook substitute and no editor-present Boolean.
+The actual NotebookKit factory and original local-CAS adapter are documented in
+PRO03_NOTEBOOK_CONSUMER.md and require that pinned module to be linked.
 A new original SDK must provide a concrete host factory before its choice is
 available. Each factory must declare supported presentation modes. The existing
 Pinkha integration currently advertises full-screen iOS only.
@@ -171,9 +173,10 @@ No prior production UI receipt covers the changed picker/toolbar interaction.
 - UnifiedAnnotationEditorPreferenceAcceptanceTests/testNativeEditorDefaultsAndTypePreferencesPersistAfterRelaunch
   sets native Settings choices, terminates/relaunches with unchanged launch
   arguments/environment and observes the persisted selections in Settings.
-- UnifiedAnnotationEditorPreferenceAcceptanceTests/testUnavailableNotebookChoicePreservesUnsavedOriginalText
-  checks the currently unregistered Notebook option is disabled, then returns
-  to the original local editor and continues the same unsaved Hebrew draft.
+- UnifiedAnnotationEditorPreferenceAcceptanceTests/testSavedIdentityRequirementPreservesUnsavedOriginalText
+  checks the actually linked Notebook option still cannot bypass the saved UUID
+  requirement, then returns to the original local editor and continues the same
+  unsaved Hebrew draft.
 - UnifiedAnnotationEditorPreferenceAcceptanceTests/testHebrewEditorPreferencesRemainInsideNativeSettings
   checks actual Hebrew Settings controls fit the native window and retains a
   screenshot/UI tree for RTL visual inspection. It does not assert blanket RTL

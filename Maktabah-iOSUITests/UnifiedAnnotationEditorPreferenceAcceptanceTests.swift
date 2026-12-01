@@ -33,11 +33,11 @@ final class UnifiedAnnotationEditorPreferenceAcceptanceTests: FaithfulReaderUIBa
     func testNativeEditorDefaultsAndTypePreferencesPersistAfterRelaunch() async throws {
         try launchOrdinaryReader()
         try openOriginalSettings()
-        try await selectPreference("annotation-editor-default", title: "Pinkha / Anytype")
+        try await selectPreference("annotation-editor-default", title: "Notebook")
 
         try revealTypePreferences()
         try await selectPreference("annotation-editor-type-text/plain", title: "Otzaria")
-        try await selectPreference("annotation-editor-type-text/markdown", title: "Pinkha / Anytype")
+        try await selectPreference("annotation-editor-type-text/markdown", title: "Notebook")
         retainNativeEvidence("unified-editor-native-settings-before-cold-launch")
         closeOriginalSettings()
 
@@ -52,15 +52,14 @@ final class UnifiedAnnotationEditorPreferenceAcceptanceTests: FaithfulReaderUIBa
         assertReaderHasText()
 
         try openOriginalSettings()
-        try await assertNativeSelection("annotation-editor-default", title: "Pinkha / Anytype")
+        try await assertNativeSelection("annotation-editor-default", title: "Notebook")
         try revealTypePreferences()
         try await assertNativeSelection("annotation-editor-type-text/plain", title: "Otzaria")
-        try await assertNativeSelection("annotation-editor-type-text/markdown", title: "Pinkha / Anytype")
+        try await assertNativeSelection("annotation-editor-type-text/markdown", title: "Notebook")
         retainNativeEvidence("unified-editor-native-settings-persisted-after-cold-launch")
 
         // Restore the ordinary test application's choices using its actual UI.
-        // Settings persistence is not a claim that Markdown documents are
-        // already classified by the pending Unified Documents SDK adapter.
+        // Settings persistence alone is not a cross-application storage gate.
         try await selectPreference("annotation-editor-type-text/markdown", title: "Use app default")
         try await selectPreference("annotation-editor-type-text/plain", title: "Use app default", towardsBottom: false)
         try await selectPreference("annotation-editor-default", title: "Otzaria", towardsBottom: false)
@@ -68,7 +67,7 @@ final class UnifiedAnnotationEditorPreferenceAcceptanceTests: FaithfulReaderUIBa
     }
 
     @MainActor
-    func testUnavailableNotebookChoicePreservesUnsavedOriginalText() async throws {
+    func testSavedIdentityRequirementPreservesUnsavedOriginalText() async throws {
         try launchOrdinaryReader()
         tap(try originalStudyToolsActionInWindow())
         let tools = app.segmentedControls["torah-inspector-tools"]
@@ -89,7 +88,7 @@ final class UnifiedAnnotationEditorPreferenceAcceptanceTests: FaithfulReaderUIBa
         let notebook = app.buttons["annotation-editor-option-notebook"]
         XCTAssertTrue(notebook.waitForExistence(timeout: 15))
         XCTAssertFalse(notebook.isEnabled,
-                       "An unregistered original Notebook SDK must not expose a substitute editor")
+                       "The linked original Notebook editor still requires an existing saved UUID")
         let pinkha = app.buttons["annotation-editor-option-pinkha"]
         XCTAssertTrue(pinkha.exists)
         XCTAssertFalse(pinkha.isEnabled, "The original saved-note guard still applies")

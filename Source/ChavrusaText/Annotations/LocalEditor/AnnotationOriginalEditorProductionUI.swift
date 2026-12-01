@@ -99,9 +99,16 @@ struct AnnotationOriginalEditorProductionEntry: View {
     private var entryError: String? {
         do {
             try draft().requireUnchanged(annotation)
-            guard workspace != nil, availability.allowsExpansion, inspected != nil else {
+            guard workspace != nil, availability.allowsExpansion, let inspected else {
                 throw AnnotationOriginalEditorUIError.unavailable
             }
+            #if canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            if NotebookAnnotationProjection.documentType(in: inspected) != nil {
+                return String(localized: "This note uses Notebook source. Use Notebook to edit it.",
+                              table: "UnifiedAnnotationEditors")
+            }
+            #endif
+            _ = try AnnotationOriginalEditorMount.nativeBody(in: inspected)
             return nil
         } catch { return error.localizedDescription }
     }
@@ -328,8 +335,12 @@ struct AnnotationOriginalEditorProductionEntry: View {
                 availability = .plain
                 return
             }
+            var formats = try AnnotationOriginalEditorMount.supportedFormats
+            #if canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            formats.formUnion(try NotebookAnnotationProjection.supportedFormats)
+            #endif
             let local = try AnnotationStore.shared.makeLocalAnnotationEditor(
-                annotation: annotation, supportedFormats: AnnotationOriginalEditorMount.supportedFormats
+                annotation: annotation, supportedFormats: formats
             )
             inspection = local
             defer { local.retire() }
@@ -348,14 +359,28 @@ struct AnnotationOriginalEditorProductionEntry: View {
                   snapshot.annotation.tags.map({ Array($0.utf8) }) == annotation.tags.map({ Array($0.utf8) }) else {
                 throw AnnotationOriginalEditorUIError.changed
             }
-            let native = try AnnotationOriginalEditorMount.nativeBody(in: snapshot)
+            let hasOriginalNativeBody: Bool
+            let hasRichBody: Bool
+            #if canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            if NotebookAnnotationProjection.documentType(in: snapshot) != nil {
+                _ = try NotebookAnnotationProjection.source(in: snapshot)
+                hasOriginalNativeBody = false
+                hasRichBody = true
+            } else {
+                hasOriginalNativeBody = try AnnotationOriginalEditorMount.nativeBody(in: snapshot) != nil
+                hasRichBody = hasOriginalNativeBody
+            }
+            #else
+            hasOriginalNativeBody = try AnnotationOriginalEditorMount.nativeBody(in: snapshot) != nil
+            hasRichBody = hasOriginalNativeBody
+            #endif
             inspected = snapshot
             linkedState = try await local.linkedState(snapshot: snapshot)
-            availability = native == nil ? .plain : .rich
+            availability = hasRichBody ? .rich : .plain
             // Resume only this unchanged, visible annotation in its original
             // scene/profile. A different editor/account owner is never stolen.
             if automaticallyResume && scenePhase == .active && !childPresented,
-               availability == .rich, linkedState?.links.isEmpty == false,
+               hasOriginalNativeBody, availability == .rich, linkedState?.links.isEmpty == false,
                automaticAttempt != snapshot.version?.mutationID,
                linkedState?.unresolvedReconciliationLinks.isEmpty == true,
                !(linkedState?.deliveries.contains(where: {
