@@ -2,7 +2,8 @@
 """Run the real app-hosted menu cases and original Embedded source capture.
 
 This fills the existing R27 input dependency before its exact-products handoff.
-The original 134 UI cases and two separate UI oracles execute later unchanged.
+The original UI cohorts retain every case and both separate UI oracles;
+the two new saved-position UI cases are additionally required by the manifest.
 """
 import json
 import os
@@ -16,8 +17,8 @@ import sys
 import uuid
 
 from runtime27_hosted_inputs import (
-    BUNDLE, TARGET, MENU_CASES, ORACLE_CASE, V40_RELEASE, V40_DATABASE_SHA256,
-    digest, immutable_app_inputs, projected_test_run, require,
+    BUNDLE, TARGET, MENU_CASES, MENU_COMMENTARY_CASE, ORACLE_CASE, V40_RELEASE, V40_DATABASE_SHA256,
+    digest, immutable_app_inputs, original_menu_commentary_input, projected_test_run, require,
 )
 import runtime27_interruption
 import runtime27_release_handoff as handoff
@@ -141,7 +142,12 @@ class Producer:
 
     def test(self, original, label, cases):
         destination = PRODUCTS / ("R27-original-hosted-" + label + ".xctestrun")
-        projection = projected_test_run(original, destination, PRODUCTS, APP, str(uuid.uuid4()))
+        commentary = None
+        if MENU_COMMENTARY_CASE in cases:
+            commentary = original_menu_commentary_input(ROOT, self.report.get("installed_corpus", {}))
+            handoff.write_json(OUT / (label + "-commentary-source-input.json"), commentary)
+        projection = projected_test_run(original, destination, PRODUCTS, APP, str(uuid.uuid4()),
+                                        commentary_locator_json=commentary["locator_json"] if commentary else None)
         handoff.write_json(OUT / (label + "-test-inputs.json"), projection)
         (OUT / destination.name).write_bytes(destination.read_bytes())
         result = OUT / (label + ".xcresult")

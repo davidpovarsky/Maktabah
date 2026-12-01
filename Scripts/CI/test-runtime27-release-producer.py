@@ -4,11 +4,17 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import plistlib
 import runpy
+import sys
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNTIME_CONTROLS = ROOT / "Tests/HQ/system-integration/runtime"
+sys.path.insert(0, str(RUNTIME_CONTROLS))
+system_fixture = runpy.run_path(str(RUNTIME_CONTROLS / "test_runtime_policy.py"))
+hanlin_fixture = runpy.run_path(str(RUNTIME_CONTROLS / "test_hanlin_runtime.py"))
 producer = runpy.run_path(str(ROOT / "Scripts/CI/runtime27-release.py"))
 gate = runpy.run_path(str(ROOT / "Scripts/CI/verify-runtime27-release-gate.py"))
 dependency_fixture = runpy.run_path(str(ROOT / "Scripts/CI/test-runtime27-release-gate.py"))["dependency_fixture"]
@@ -19,7 +25,7 @@ class ReleaseProducerTests(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.root = Path(self.folder.name)
-        self.sha = "a" * 40
+        self.sha = system_fixture["REVISION"]
         self.manifest = json.loads((ROOT / "Scripts/CI/runtime27-release-manifest.json").read_text(encoding="utf-8"))
         self.save("Scripts/CI/runtime27-release-manifest.json", self.manifest)
         self.manifest_sha = hashlib.sha256((self.root / "Scripts/CI/runtime27-release-manifest.json").read_bytes()).hexdigest()
@@ -77,7 +83,107 @@ class ReleaseProducerTests(unittest.TestCase):
             data_path = ("build/artifacts/production-native-fixture-install.json" if production
                          else "build/artifacts/miniTest10-native-fixture-install-" + required["device_size"] + ".json")
             self.save(data_path, data)
+        self.prepare_synthetic_system_surfaces()
         self.persist_runners()
+
+    def prepare_synthetic_system_surfaces(self):
+        """Reuse original policy fixtures against this actual phase, never execute UI.
+
+        Do not invoke the older fixture's setUp: it intentionally freezes R5.
+        Every record here stays in this test's disposable temporary directory.
+        """
+        control = system_fixture["PhasePolicyControls"]()
+        control.repo = ROOT
+        control.build = self.root / "build"
+        control.output = control.build / system_fixture["policy"].OUTPUT
+        control.result = control.fixture()
+        self.system_control = control
+        if control.result["plan"]["phase"] == "R6":
+            self.add_synthetic_hanlin_records()
+        system_fixture["write"](control.output / "RESULT.json", control.result)
+
+    def add_synthetic_hanlin_records(self):
+        """Complete the positive verifier input; this is not TLS/native evidence."""
+        control = self.system_control
+        policy, rules = system_fixture["policy"], hanlin_fixture["evidence"]
+        device = system_fixture["DEVICE"]
+        scope = "SYNTHETIC POLICY CONTROL ONLY; NEVER NATIVE OR TLS EXECUTION"
+        fixture_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+        origin = "https://127.0.0.1:4443"
+        owner = hanlin_fixture["owner"](ROOT)
+        transport = {"version": 1, "sourceRevision": self.sha, "simulatorUDID": device,
+            "productTLSChanges": False, "privateKeysRetained": False,
+            "fixtureID": fixture_id, "origin": origin, "fixtureScope": scope,
+            "freshOwner": control.retain("synthetic-r6/owner.json", owner),
+            "actualDevice": control.retain("synthetic-r6/device.json", {"devices": {
+                owner["runtimeIdentifier"]: [{"udid": device, "state": "Booted",
+                    "deviceTypeIdentifier": owner["deviceTypeIdentifier"],
+                    "name": owner["creation"]["command"][3]}]}}),
+            "trustCommand": control.retain("synthetic-r6/trust.json", {
+                "fixtureScope": scope, "status": "FINISHED", "exitCode": 0,
+                "command": ["xcrun", "simctl", "keychain", device, "add-root-cert", "SYNTHETIC.pem"]})}
+        for name in ("ca", "serverCertificate"):
+            transport[name] = control.retain("synthetic-r6/" + name + ".pem",
+                b"-----BEGIN CERTIFICATE-----\nSYNTHETIC CONTROL; NOT A VALID CERTIFICATE\n")
+        language = json.loads(policy.read_record(control.build, control.result["language"]))
+        language.update(r6SystemUI={}, systemLabels={})
+        for index, (relative, keys) in enumerate(rules.SYSTEM_UI_CATALOGS.items()):
+            values = {key: "סינתטי: " + key for key in keys.values()}
+            language["r6SystemUI"][relative] = control.retain(
+                f"synthetic-r6/labels-{index}.plist", plistlib.dumps(values))
+            language["systemLabels"].update({label: values[key] for label, key in keys.items()})
+        control.replace_retained(control.result["language"], language)
+        control.result["hanlinTransport"] = control.retain("synthetic-r6/transport.json", transport)
+        control.result["hanlinFixtureCleaned"] = True
+        for index, (required, case) in enumerate(zip(control.result["plan"]["cases"], control.result["cases"])):
+            if required["phase"] != "R6":
+                continue
+            incoming = json.loads(policy.read_record(control.build, case["runtimeInput"]))
+            fixture = {"version": 1, "fixtureID": fixture_id, "caseID": required["id"],
+                "sourceRevision": self.sha, "simulatorUDID": device, "origin": origin,
+                "sourceSHA256": incoming["source"]["sourceSHA256"], "token": f"synthetic-case-{index}",
+                "question": "Synthetic verifier question", "modelID": "synthetic-model", "fixtureScope": scope}
+            name = required["selector"].removeprefix(rules.CASE_PREFIX)
+            deadline = "IncompleteLimitedAndExpired" in name
+            unavailable = "UnavailableAndDisabled" in name
+            cancelled = "StopsTransport" in name or "UserCancel" in name
+            scenarios = (["eof", "length", "oversize", "stall"] if deadline else [] if unavailable
+                         else ["stop", "stall"] if "StopsTransport" in name
+                         else ["stall"] if "UserCancel" in name else ["stop"])
+            raw = json.dumps({"model": fixture["modelID"], "stream": True, "max_tokens": 1024,
+                "messages": [{"role": "system", "content": scope}, {"role": "user", "content":
+                    "Question:\n" + fixture["question"] + "\n\nPassage reference:\nsynthetic\n\nPassage:\n"
+                    + incoming["source"]["text"]}]}).encode()
+            requests, events = [], []
+            for request_index, scenario in enumerate(scenarios):
+                started = 100 if deadline and scenario == "stall" else 10 + 10 * request_index
+                ended = 125 if deadline and scenario == "stall" else started + 1
+                requests.append({"scenario": scenario, "startedMonotonic": started, "endedMonotonic": ended,
+                    "status": "CLIENT_DISCONNECTED" if scenario == "stall" else
+                              "INTENTIONAL_EOF_WITHOUT_FINISH" if scenario == "eof" else "FINISH_SENT",
+                    "retainedRequest": control.retain(f"synthetic-r6/{index}/request-{request_index}.json", raw),
+                    "requestSHA256": hashlib.sha256(raw).hexdigest(),
+                    "sourceSHA256": fixture["sourceSHA256"],
+                    "questionSHA256": hashlib.sha256(fixture["question"].encode()).hexdigest(),
+                    "tlsVersion": "TLSv1.3", "fixtureScope": scope})
+            if deadline:
+                events = [{"name": "before-deadline-expiration", "monotonicSeconds": 100,
+                           "requestCount": 3, "activeRequests": 0},
+                          {"name": "after-deadline-expiration", "monotonicSeconds": 125,
+                           "requestCount": 4, "activeRequests": 0, "callerElapsedSeconds": 25}]
+            elif unavailable:
+                events = [{"name": "after-unavailable-invocation"}, {"name": "after-disabled-invocation"}]
+            elif cancelled:
+                events = [{"name": "before-native-cancel", "monotonicSeconds": requests[-1]["endedMonotonic"] - 0.5}]
+            elif "SnippetToggle" in name:
+                events = [{"name": event, "monotonicSeconds": 20 + offset, "requestCount": 1, "activeRequests": 0}
+                          for offset, event in enumerate(("before-snippet-toggle", "after-snippet-toggle"))]
+            incoming["hanlin"] = fixture
+            control.replace_retained(case["runtimeInput"], incoming)
+            case["hanlinObservation"] = control.retain(f"synthetic-r6/{index}/observation.json", {
+                "fixtureScope": scope, "fixtureID": fixture_id, "token": fixture["token"],
+                "caseID": required["id"], "activeRequests": 0, "refusals": [],
+                "modelAttemptCount": len(requests), "requests": requests, "events": events})
 
     def binaries(self, configuration):
         prefix = f"build/{'ReleaseDerivedData' if configuration == 'Release' else 'DerivedData'}/Build/Products/{configuration}-iphonesimulator/"
@@ -109,9 +215,35 @@ class ReleaseProducerTests(unittest.TestCase):
 
     def test_complete_synthetic_producer_payload_reaches_unchanged_real_evidence_checks(self):
         result = self.check()
-        self.assertEqual(result["required_ui_passed"], 134)
+        self.assertEqual(result["required_ui_passed"], 136)
         self.assertEqual(result["separate_oracle_executed"], 2)
         self.assertEqual(len(result["configurations"]), 5)
+
+    def test_missing_system_surface_evidence_cannot_borrow_the_complete_original_matrix(self):
+        (self.system_control.output / "RESULT.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.check()
+
+    def test_malformed_system_surface_evidence_remains_blocking(self):
+        control = self.system_control
+        original = copy.deepcopy(control.result)
+        for mutate in (lambda value: value.update(status="FAIL"),
+                       lambda value: value.update(sourceRevision="2" * 40),
+                       lambda value: value["cases"].pop()):
+            value = copy.deepcopy(original)
+            mutate(value)
+            system_fixture["write"](control.output / "RESULT.json", value)
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                self.check()
+        system_fixture["write"](control.output / "RESULT.json", original)
+        case = next(row for row in control.result["cases"]
+                    if row["id"] == control.result["plan"]["cases"][-1]["id"])
+        record = case["summary"]
+        summary = json.loads(system_fixture["policy"].read_record(control.build, record))
+        control.replace_retained(record, {**summary, "skippedTests": 1})
+        system_fixture["write"](control.output / "RESULT.json", control.result)
+        with self.assertRaises(ValueError):
+            self.check()
 
     def test_partial_and_stale_matrix_rejected_before_acceptance(self):
         for field, value in [("fullMatrixAcceptance", False), ("appSHA", "f" * 40),
@@ -197,9 +329,9 @@ class ReleaseProducerTests(unittest.TestCase):
 
     def test_current_manifest_names_real_compilable_target_declarations(self):
         manifest = producer["load_manifest"](ROOT)
-        self.assertEqual(sum(len(row["required_ui_cases"]) for row in manifest["configurations"]), 134)
+        self.assertEqual(sum(len(row["required_ui_cases"]) for row in manifest["configurations"]), 136)
         self.assertEqual({row["id"]: len(row["required_ui_cases"]) for row in manifest["configurations"]},
-                         {"ipad11-native": 80, "ipad13-native": 34, "ipad13-largest-text": 1,
+                         {"ipad11-native": 82, "ipad13-native": 34, "ipad13-largest-text": 1,
                           "iphone-native": 18, "ipad13-production-release": 1})
         self.assertEqual(sum(len(row.get("required_oracle_cases", [])) for row in manifest["configurations"]), 2)
         self.assertEqual(manifest["prepared_source_requirements"][0]["path"],

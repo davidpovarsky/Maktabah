@@ -1,5 +1,7 @@
 """Portable negative controls only; these never represent native XCTest runs."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import plistlib
 import runpy
@@ -13,7 +15,9 @@ import uuid
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "Scripts/CI"))
 from runtime27_hosted_inputs import (
-    BUNDLE, TARGET, immutable_app_inputs, projected_test_run, publish_projection,
+    BUNDLE, TARGET, MENU_CASES, MENU_COMMENTARY_ENV, MENU_SOURCE_INPUTS,
+    V40_RELEASE, V40_DATABASE_BYTES, V40_DATABASE_SHA256,
+    immutable_app_inputs, original_menu_commentary_input, projected_test_run, publish_projection,
 )
 
 
@@ -33,15 +37,100 @@ class HostedInputControls(unittest.TestCase):
             "EnvironmentVariables": {"ORIGINAL_FIELD": "unchanged"}, "IsUITestBundle": False}
         self.document = {TARGET: self.target, "__xctestrun_metadata__": {"FormatVersion": 1}}
 
-    def project(self, document=None, namespace=None):
+    def project(self, document=None, namespace=None, *, commentary_locator_json=None):
         original = self.products / "original.xctestrun"
         raw = plistlib.dumps(document or self.document)
         original.write_bytes(raw)
         destination = self.products / (str(uuid.uuid4()) + ".xctestrun")
         result = projected_test_run(original, destination, self.products, self.app,
-                                    namespace or str(uuid.uuid4()))
+                                    namespace or str(uuid.uuid4()), commentary_locator_json=commentary_locator_json)
         self.assertEqual(original.read_bytes(), raw)
         return result, plistlib.loads(destination.read_bytes())
+
+    def test_all_original_and_new_hosted_menu_cases_are_required(self):
+        self.assertEqual(MENU_CASES, (
+            "SystemMenuNativeAcceptanceTests/testEveryOriginalCatalogNodeSurvivesProductionLazyExpansion",
+            "SystemMenuNativeAcceptanceTests/testOriginalReaderTOCRebuildsAndRejectsRetiredTabLease",
+            "SystemMenuNativeAcceptanceTests/testTwoRealScenesRouteNativeCommandsOnlyToFocusedReader",
+            "SystemMenuNativeAcceptanceTests/testActualReaderAbsenceDisablesReaderAndTabCommands",
+            "SystemMenuNativeAcceptanceTests/testOriginalSavedPositionsRemainDistinctAndDeletedBookmarkCannotNavigate",
+            "SystemMenuNativeAcceptanceTests/testOriginalCommentaryMenuRetiresAfterSameTabPassageABA",
+        ))
+
+    @staticmethod
+    def admitted_corpus():
+        # Portable admission-shape fixture only; never an installed-app claim.
+        return {"release_id": V40_RELEASE, "bytes": V40_DATABASE_BYTES,
+                "sha256": V40_DATABASE_SHA256, "book_count": 8259,
+                "native_installation": {"path": "portable-control-not-native.json"}}
+
+    def test_retained_original_exact_line_and_next_unit_supply_only_inputs(self):
+        value = original_menu_commentary_input(ROOT, self.admitted_corpus())
+        self.assertEqual(json.loads(value["locator_json"]),
+                         {"backend": "otzaria", "workKey": "book:1",
+                          "position": {"kind": "legacyLine", "integer": 1182}})
+        self.assertEqual(value["recorded_relationship"]["linkID"], 7899758)
+        self.assertEqual(value["reading_unit"]["unitID"], "toc:39")
+        self.assertEqual(value["next_reading_unit"],
+                         {"unitID": "toc:40", "unitStartLineIndex": 1189, "unitEndLineIndex": 1212})
+        self.assertEqual({row["path"]: row["sha256"] for row in value["source_evidence"]},
+                         MENU_SOURCE_INPUTS)
+        self.assertFalse(value["native_acceptance"])
+
+    def test_wrong_or_missing_native_corpus_admission_cannot_supply_commentary(self):
+        for key, value in (("release_id", 1), ("bytes", 1), ("sha256", "f" * 64),
+                           ("book_count", 10), ("native_installation", None)):
+            corpus = self.admitted_corpus()
+            corpus[key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "actual full-v40"):
+                original_menu_commentary_input(ROOT, corpus)
+        with self.assertRaisesRegex(ValueError, "actual full-v40"):
+            original_menu_commentary_input(ROOT, {})
+
+    def test_changed_retained_source_witness_is_rejected(self):
+        root = self.products / "witness-mutation"
+        for name in MENU_SOURCE_INPUTS:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((ROOT / name).read_bytes())
+        first = root / next(iter(MENU_SOURCE_INPUTS))
+        first.write_bytes(first.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "source witness changed"):
+            original_menu_commentary_input(root, self.admitted_corpus())
+
+    def test_original_commentary_input_is_forwarded_without_rewriting_other_host_inputs(self):
+        value = original_menu_commentary_input(ROOT, self.admitted_corpus())
+        original = copy.deepcopy(self.document)
+        result, output = self.project(commentary_locator_json=value["locator_json"])
+        target = output[TARGET]
+        target.pop("CommandLineArguments")
+        target["EnvironmentVariables"].pop("OTZARIA_SYSTEM_MENU_NATIVE_ACCEPTANCE")
+        self.assertEqual(target["EnvironmentVariables"].pop(MENU_COMMENTARY_ENV), value["locator_json"])
+        self.assertEqual(output, original)
+        self.assertEqual(result["commentary_locator_sha256"],
+                         hashlib.sha256(value["locator_json"].encode()).hexdigest())
+
+    def test_inherited_commentary_override_is_rejected(self):
+        self.target["EnvironmentVariables"][MENU_COMMENTARY_ENV] = '{"untrusted":"inherited"}'
+        with self.assertRaisesRegex(ValueError, "inherited native acceptance"):
+            self.project()
+
+    def test_wrong_backend_root_or_malformed_commentary_input_is_rejected(self):
+        valid = {"backend": "otzaria", "workKey": "book:1",
+                 "position": {"kind": "legacyLine", "integer": 1182}}
+        invalid = [
+            {**valid, "backend": "sefaria"},
+            {**valid, "workKey": "Genesis"},
+            {**valid, "position": {"kind": "canonicalRef", "string": "Genesis 38"}},
+            {**valid, "position": {"kind": "legacyLine", "integer": 0}},
+            {**valid, "position": {"kind": "legacyLine", "integer": True}},
+            {**valid, "extra": "unreviewed"},
+        ]
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.project(commentary_locator_json=json.dumps(value))
+        with self.assertRaises(ValueError):
+            self.project(commentary_locator_json="not-json")
 
     def test_only_host_arguments_and_one_environment_key_change(self):
         original = copy.deepcopy(self.document)
