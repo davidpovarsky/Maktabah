@@ -611,6 +611,297 @@ final class MiniAppsAnnotationAcceptanceTests: FaithfulReaderUIBase {
             "The separate rich note must not change the first original note")
     }
 
+
+    /// One real two-app invocation. Only empty destination folders are prepared
+    /// by XCTest; Settings and the security-scoped Files picker move the real
+    /// database. No callback, result, receipt, or annotation fixture is injected.
+    @MainActor
+    func testPendingTextStudioResultResumesAfterOriginalAnnotationFolderReturns() async throws {
+        executionTimeAllowance = 480
+        XCTAssertTrue(isPad)
+        XCTAssertEqual(ProcessInfo.processInfo.environment["MINIAPPS_NATIVE_PRODUCER_BUNDLE"],
+                       "com.itorah.hanlinminiapps")
+        let shared = URL(fileURLWithPath: try XCTUnwrap(
+            ProcessInfo.processInfo.environment["MINIAPPS_NATIVE_SHARED_GROUP"]
+        )).appendingPathComponent("MiniAppsBridge/v1", isDirectory: true)
+        // The owning runner supplies simctl's exact source data container.
+        // Its original metadata must identify this app before creating folders.
+        let container = URL(fileURLWithPath: try XCTUnwrap(
+            ProcessInfo.processInfo.environment["MINIAPPS_RECOVERY_SOURCE_CONTAINER"]))
+            .standardizedFileURL.resolvingSymlinksInPath()
+        let metadata = try XCTUnwrap(try PropertyListSerialization.propertyList(
+            from: Data(contentsOf: container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")),
+            options: [], format: nil) as? [String: Any])
+        XCTAssertEqual(metadata["MCMMetadataIdentifier"] as? String, "com.davidpovarsky.chavrusatext")
+        guard metadata["MCMMetadataIdentifier"] as? String == "com.davidpovarsky.chavrusatext" else {
+            throw error("The recovery fixture requires the actual source app's data container")
+        }
+        let documents = container.appendingPathComponent("Documents", isDirectory: true)
+        let token = "MiniApps-Recovery-" + UUID().uuidString
+        let originalFolder = documents.appendingPathComponent(token + "-A", isDirectory: true)
+        let otherFolder = documents.appendingPathComponent(token + "-B", isDirectory: true)
+        for folder in [originalFolder, otherFolder] {
+            XCTAssertFalse(FileManager.default.fileExists(atPath: folder.path))
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: folder.path).isEmpty)
+        }
+        let originalDatabase = originalFolder.appendingPathComponent("Annotations.sqlite").path
+        let otherDatabase = otherFolder.appendingPathComponent("Annotations.sqlite").path
+
+        let producer = XCUIApplication(bundleIdentifier: "com.itorah.hanlinminiapps")
+        producer.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        producer.launch()
+        XCTAssertTrue(producer.wait(for: .runningForeground, timeout: 30))
+        try await requireNativeCondition(timeout: 30) {
+            guard let data = try? Data(contentsOf: shared.appendingPathComponent("catalog.json")),
+                  let value = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let items = value["items"] as? [[String: Any]] else { return false }
+            return items.contains { $0["id"] as? String == "nativeapp.textstudio" }
+        }
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchReader(scenario: "readerDetail", backend: "otzaria", language: "en", recordViewport: true)
+        XCTAssertFalse(app.launchArguments.contains("-smokeBypassBootstrap"))
+        assertReaderHasText()
+        let sourcePID = try recoverySourceProcessID()
+        let sourceDisplayName = try XCTUnwrap(app.label.isEmpty ? nil : app.label)
+        try await recoveryChooseAnnotationFolder(originalFolder, sourceDisplayName: sourceDisplayName)
+        XCTAssertEqual(try recoverySourceProcessID(), sourcePID)
+        assertReaderHasText()
+
+        try await openAnnotations()
+        let priorRows = Set(annotationRows().allElementsBoundByIndex.map(\.identifier))
+        tap(app.navigationBars["Annotations"].buttons["Close"])
+        tap(try originalStudyToolsActionInWindow())
+        let tools = app.segmentedControls["torah-inspector-tools"]
+        XCTAssertTrue(tools.waitForExistence(timeout: 15))
+        tap(tools.buttons["Notes"])
+        tap(app.buttons["torah-inspector-add-note"])
+        let note = app.textViews["annotation-note-text"]
+        XCTAssertTrue(note.waitForExistence(timeout: 15))
+        let originalText = "Original recovery note שלום " + UUID().uuidString
+        tap(note); note.typeText(originalText)
+        tap(app.buttons["annotation-save-toolbar"])
+        try await requireNativeCondition(timeout: 30) { !note.exists }
+        tap(app.buttons["torah-inspector-close"])
+        try await openAnnotations()
+        try await requireNativeCondition(timeout: 15) {
+            self.annotationRows().allElementsBoundByIndex.filter { !priorRows.contains($0.identifier) }.count == 1
+        }
+        let row = try XCTUnwrap(annotationRows().allElementsBoundByIndex.first { !priorRows.contains($0.identifier) })
+        let rowID = try XCTUnwrap(Int64(row.identifier.dropFirst("original-book-annotation-".count)))
+        editAnnotation(row)
+        XCTAssertTrue(note.waitForExistence(timeout: 15))
+        XCTAssertEqual(note.value as? String, originalText)
+
+        let before = Set(try records(in: shared).map { $0.request.id })
+        tap(app.buttons["otzaria-note-miniapps"])
+        try await openActualTextStudio(producer)
+        let pending = try XCTUnwrap(try records(in: shared).first { !before.contains($0.request.id) })
+        XCTAssertEqual(pending.request.appID, "nativeapp.textstudio")
+        XCTAssertEqual(pending.request.operation, "insert")
+        XCTAssertEqual(pending.request.source.documentText, originalText)
+        XCTAssertNil(pending.result)
+        XCTAssertFalse(pending.acknowledged)
+        let document = try JSONDecoder().decode(Document.self,
+            from: Data(try XCTUnwrap(pending.request.source.metadata["otzaria.annotation.v1"]).utf8))
+        XCTAssertEqual(document.profile, originalDatabase)
+        XCTAssertEqual(document.annotationID, rowID)
+        XCTAssertEqual(pending.request.source.documentID, document.annotationUUID)
+        let baseline = try savedMiniAppsLaunchState(rowID: rowID, databasePath: originalDatabase)
+        XCTAssertEqual(try recoveryReceiptCount(requestID: pending.request.id, databasePath: originalDatabase), 0)
+        let returnedText = "Recovered MiniApps שלום " + UUID().uuidString
+        let insertion = pending.request.source.selection?.location ?? (originalText as NSString).length
+        XCTAssertEqual(pending.request.source.selection?.length ?? 0, 0)
+        guard insertion >= 0, insertion <= (originalText as NSString).length else {
+            throw error("The original request must retain its actual insertion point")
+        }
+        let expected = (originalText as NSString).replacingCharacters(
+            in: NSRange(location: insertion, length: 0), with: returnedText)
+        try typeActualStudioResult(returnedText, producer: producer)
+
+        // Keep the actual producer draft open while the user selects another
+        // annotation folder. The original migration moves the saved note to B.
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
+        XCTAssertEqual(try recoverySourceProcessID(), sourcePID)
+        XCTAssertTrue(note.waitForExistence(timeout: 15))
+        tap(app.buttons["annotation-cancel-toolbar"])
+        XCTAssertTrue(app.navigationBars["Annotations"].waitForExistence(timeout: 15))
+        tap(app.navigationBars["Annotations"].buttons["Close"])
+        try await recoveryChooseAnnotationFolder(otherFolder, sourceDisplayName: sourceDisplayName)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: originalDatabase))
+        XCTAssertEqual(try savedMiniAppsLaunchState(rowID: rowID, databasePath: otherDatabase), baseline)
+        producer.activate()
+        XCTAssertTrue(producer.wait(for: .runningForeground, timeout: 30))
+        XCTAssertEqual(producer.textViews["miniapps.textstudio.editor"].value as? String, returnedText)
+        try await returnActualStudioResult(producer)
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60))
+        XCTAssertEqual(try recoverySourceProcessID(), sourcePID)
+        let wrongLibrary = app.alerts["Mini Apps"]
+        XCTAssertTrue(wrongLibrary.waitForExistence(timeout: 30))
+        XCTAssertTrue(wrongLibrary.staticTexts["Open the original library to receive this Mini App result."].exists)
+        let delivered = try XCTUnwrap(try records(in: shared).first { $0.request.id == pending.request.id })
+        XCTAssertEqual(delivered.result?.status, "success")
+        XCTAssertEqual(delivered.result?.items.compactMap(\.text).joined(separator: "\n"), returnedText)
+        XCTAssertFalse(delivered.acknowledged)
+        XCTAssertEqual(try savedMiniAppsLaunchState(rowID: rowID, databasePath: otherDatabase), baseline)
+        XCTAssertEqual(try recoveryReceiptCount(requestID: pending.request.id, databasePath: otherDatabase), 0)
+        retainScreenshot(app, named: "miniapps-recovery-wrong-library-kept-real-result")
+        tap(wrongLibrary.buttons["OK"])
+        try await requireNativeCondition(timeout: 15) { !wrongLibrary.exists }
+
+        // No new callback URL or process restart clears the suppression state.
+        try await recoveryForeground(expectedPID: sourcePID)
+        XCTAssertFalse(wrongLibrary.waitForExistence(timeout: 2),
+                       "Unchanged wrong-library context must not repeat the error")
+        XCTAssertFalse(try XCTUnwrap(try records(in: shared).first { $0.request.id == pending.request.id }).acknowledged)
+        XCTAssertEqual(try savedMiniAppsLaunchState(rowID: rowID, databasePath: otherDatabase), baseline)
+        let foreignReceiptCount = try recoveryReceiptCount(requestID: pending.request.id, databasePath: otherDatabase)
+        XCTAssertEqual(foreignReceiptCount, 0)
+        let negativeEvidence: [String: Any] = [
+            "requestID": pending.request.id.uuidString, "sourcePID": sourcePID,
+            "originalDatabase": originalDatabase, "foreignDatabase": otherDatabase,
+            "foreignReceiptCount": foreignReceiptCount,
+            "foreignAnnotationUnchanged": try savedMiniAppsLaunchState(rowID: rowID, databasePath: otherDatabase) == baseline,
+            "acknowledged": try XCTUnwrap(try records(in: shared).first { $0.request.id == pending.request.id }).acknowledged
+        ]
+        let negative = XCTAttachment(data: try JSONSerialization.data(withJSONObject: negativeEvidence, options: [.sortedKeys]),
+                                     uniformTypeIdentifier: "public.json")
+        negative.name = "miniapps-recovery-actual-wrong-library-sqlite"
+        negative.lifetime = .keepAlways; add(negative)
+
+        try await recoveryChooseAnnotationFolder(originalFolder, sourceDisplayName: sourceDisplayName)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: otherDatabase),
+                       "The original Settings migration moves the same database back to A")
+        try await recoveryForeground(expectedPID: sourcePID)
+        try await requireNativeCondition(timeout: 60) {
+            (try? self.records(in: shared).first { $0.request.id == pending.request.id }?.acknowledged) == true
+        }
+        XCTAssertTrue(note.waitForExistence(timeout: 30))
+        XCTAssertEqual(note.value as? String, expected)
+        let receipt = try persistedReceipt(requestID: pending.request.id, databasePath: originalDatabase)
+        XCTAssertEqual(receipt.annotationID, rowID)
+        XCTAssertEqual(receipt.annotationUUID, document.annotationUUID)
+        XCTAssertEqual(receipt.note, expected)
+        XCTAssertEqual(receipt.count, 1)
+        attachReceipt(receipt, requestID: pending.request.id, name: "miniapps-recovery-original-library-durable-commit")
+        retainScreenshot(app, named: "miniapps-recovery-original-library-same-process")
+
+        let saved = try savedMiniAppsLaunchState(rowID: rowID, databasePath: originalDatabase)
+        try await recoveryForeground(expectedPID: sourcePID)
+        XCTAssertFalse(wrongLibrary.waitForExistence(timeout: 2))
+        let repeated = try persistedReceipt(requestID: pending.request.id, databasePath: originalDatabase)
+        XCTAssertEqual(repeated.count, 1)
+        XCTAssertEqual(repeated.resultJSON, receipt.resultJSON)
+        XCTAssertEqual(repeated.note, expected)
+        XCTAssertEqual(try savedMiniAppsLaunchState(rowID: rowID, databasePath: originalDatabase), saved,
+                       "Repeated foreground must not append or mutate an already committed result")
+        XCTAssertEqual(Set(try records(in: shared).map { $0.request.id }), before.union([pending.request.id]))
+        attachReceipt(repeated, requestID: pending.request.id, name: "miniapps-recovery-repeated-foreground-one-receipt")
+        retainScreenshot(app, named: "miniapps-recovery-repeated-foreground-unchanged")
+    }
+
+    @MainActor
+    private func recoverySourceProcessID() throws -> Int {
+        let description = app.debugDescription
+        let range = try XCTUnwrap(description.range(of: #"pid:\s*[0-9]+"#, options: .regularExpression))
+        return try XCTUnwrap(Int(description[range].dropFirst(4).trimmingCharacters(in: .whitespaces)))
+    }
+
+    @MainActor
+    private func recoveryForeground(expectedPID: Int) async throws {
+        XCUIDevice.shared.press(.home)
+        try await requireNativeCondition(timeout: 15) {
+            self.app.state == .runningBackground || self.app.state == .runningBackgroundSuspended
+        }
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30))
+        XCTAssertEqual(try recoverySourceProcessID(), expectedPID,
+                       "Recovery must use the original living coordinator, never a new process")
+    }
+
+    @MainActor
+    private func recoveryChooseAnnotationFolder(_ folder: URL, sourceDisplayName: String) async throws {
+        // The original Search tab exposes the shared Settings toolbar; the
+        // Library tab restores the existing reader without a launch scenario.
+        tap(findTabButton(hebrew: "חיפוש", english: "Search"))
+        let settings = app.buttons["main-settings-button"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 15) && settings.isHittable)
+        tap(settings)
+        let choose = app.buttons["Choose Annotations Folder…"]
+        for _ in 0..<6 {
+            if choose.exists && choose.isHittable { break }
+            let forms = app.collectionViews.allElementsBoundByIndex.filter(\.isHittable)
+            let lists = forms.isEmpty ? app.tables.allElementsBoundByIndex.filter(\.isHittable) : forms
+            XCTAssertEqual(lists.count, 1, "Scroll only the visible original Settings form")
+            try XCTUnwrap(lists.count == 1 ? lists.first : nil).swipeUp()
+        }
+        XCTAssertTrue(choose.exists && choose.isHittable && choose.isEnabled)
+        tap(choose)
+        let chooseFolder = app.alerts.buttons["Choose Folder"]
+        XCTAssertTrue(chooseFolder.waitForExistence(timeout: 15) && chooseFolder.isHittable)
+        tap(chooseFolder)
+
+        // Reuse the native Files-provider route exercised by the original
+        // annotation export acceptance; only the folder target differs.
+        let browse = app.buttons["Browse"]
+        if browse.waitForExistence(timeout: 3), browse.isHittable { tap(browse) }
+        let onDevice = app.buttons["On My iPad"]
+        let onDeviceText = app.staticTexts["On My iPad"]
+        if onDevice.waitForExistence(timeout: 5), onDevice.isHittable { tap(onDevice) }
+        else {
+            XCTAssertTrue(onDeviceText.exists && onDeviceText.isHittable)
+            tap(onDeviceText)
+        }
+        for name in [sourceDisplayName, folder.lastPathComponent] {
+            let predicate = NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ",")
+            try await requireNativeCondition(timeout: 15) {
+                self.app.cells.matching(predicate).allElementsBoundByIndex.contains(where: \.isHittable)
+                    || self.app.buttons.matching(predicate).allElementsBoundByIndex.contains(where: \.isHittable)
+            }
+            let cells = app.cells.matching(predicate).allElementsBoundByIndex.filter(\.isHittable)
+            let folders = cells.isEmpty ? app.buttons.matching(predicate).allElementsBoundByIndex.filter(\.isHittable) : cells
+            XCTAssertEqual(folders.count, 1, "Require the exact original Files-provider folder \(name)")
+            tap(try XCTUnwrap(folders.count == 1 ? folders.first : nil))
+        }
+        let open = app.buttons["Open"]
+        XCTAssertTrue(open.waitForExistence(timeout: 15) && open.isHittable && open.isEnabled)
+        tap(open)
+        try await requireNativeCondition(timeout: 30) {
+            self.app.staticTexts[folder.path].exists
+                && FileManager.default.fileExists(atPath: folder.appendingPathComponent("Annotations.sqlite").path)
+        }
+        retainScreenshot(app, named: "miniapps-recovery-selected-" + folder.lastPathComponent)
+        tap(app.buttons["settings-done-button"])
+        tap(findTabButton(hebrew: "ספר", english: "Library"))
+    }
+
+    private func recoveryReceiptCount(requestID: UUID, databasePath: String) throws -> Int64 {
+        var handle: OpaquePointer?
+        guard sqlite3_open_v2(databasePath, &handle, SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX, nil) == SQLITE_OK,
+              let database = handle else { throw error("Cannot inspect the actual recovery database") }
+        defer { sqlite3_close(database) }
+        XCTAssertEqual(sqlite3_db_readonly(database, "main"), 1)
+        var schema: OpaquePointer?
+        guard sqlite3_prepare_v2(database,
+            "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='miniapps_result_receipts';",
+            -1, &schema, nil) == SQLITE_OK, let schema else { throw error("Cannot inspect original receipt schema") }
+        defer { sqlite3_finalize(schema) }
+        guard sqlite3_step(schema) == SQLITE_ROW else { throw error("Cannot read original receipt schema") }
+        let tables = sqlite3_column_int64(schema, 0)
+        if tables == 0 { return 0 }
+        XCTAssertEqual(tables, 1)
+        var statement: OpaquePointer?
+        guard sqlite3_prepare_v2(database, "SELECT COUNT(*) FROM miniapps_result_receipts WHERE request_id = ?;",
+            -1, &statement, nil) == SQLITE_OK, let statement else { throw error("Cannot inspect original result receipts") }
+        defer { sqlite3_finalize(statement) }
+        let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+        XCTAssertEqual(sqlite3_bind_text(statement, 1, requestID.uuidString, -1, transient), SQLITE_OK)
+        guard sqlite3_step(statement) == SQLITE_ROW else { throw error("Cannot count original result receipts") }
+        return sqlite3_column_int64(statement, 0)
+    }
+
     private struct NativeContext: Decodable {
         struct Node: Decodable { let id: String; let bodyText: String? }
         let documentText: String
