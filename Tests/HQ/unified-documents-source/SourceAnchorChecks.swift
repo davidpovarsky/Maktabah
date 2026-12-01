@@ -219,8 +219,15 @@ private enum SourceAnchorChecks {
 
         try check("no-quote-search-rebinding-and-no-cross-work-or-backend-match") {
             let anchor = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: try Fixture.metadata())
-            try requireIssue(.quoteMismatch) {
+            // A two-unit insertion places the old start inside the emoji. The
+            // boundary guard must reject it before quotation comparison.
+            try requireIssue(.invalidUTF16Boundary) {
                 _ = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(text: "xx" + Fixture.text), variant: .withoutDiacritics)
+            }
+            // This insertion leaves both old boundaries valid, so the distinct
+            // byte-exact quotation check must reject it without searching.
+            try requireIssue(.quoteMismatch) {
+                _ = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(text: "prefix " + Fixture.text), variant: .withoutDiacritics)
             }
             for locator in [TextLocator(backend: .otzaria, workKey: "book:18", position: .legacyLine(43)),
                             TextLocator(backend: .sefaria, workKey: "book:17", position: .legacyLine(43)),
