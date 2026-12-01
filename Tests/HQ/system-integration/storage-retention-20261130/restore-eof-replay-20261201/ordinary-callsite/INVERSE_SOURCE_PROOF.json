@@ -1,0 +1,37 @@
+{
+  "allOtherFunctionBodiesUnchanged": true,
+  "files": {
+    "RESTORE_CALLSITE.patch": {
+      "bytes": 1675,
+      "sha256": "8f0405a1137d5f02c790b27661b3cee290cee72adde13a584649031e5ee4520c"
+    },
+    "controller.py": {
+      "bytes": 31514,
+      "sha256": "f2918814e4eceeee54d737f5f5219e1f368d580c7bd02f1aedc1ad3f563279b4"
+    },
+    "restore_stream.py": {
+      "bytes": 7514,
+      "sha256": "4b64937994bfc66960961d0fa1cb3a57288de509cd68f6f8be444d5a81e9f6e2"
+    }
+  },
+  "freshArchiveIdentityArgument": "uploaded, already equal to the unchanged original READBACK",
+  "functionCount": 14,
+  "futureScopeRule": "Keep that scope original literals and source pins; include exact restore_stream.py in own_code_hashes and derived plan; retain all original fresh source/owner/capacity/native/fsync/index retirement gates.",
+  "generalCallsiteExecuted": false,
+  "genericStream3b809Unchanged": true,
+  "helperQualifiedByActualNativeRestore": {
+    "entries": 2681,
+    "resultSHA256": "9070afa1af9a402efc9a19f2998a30b52e7b9a0e40a2f27bbd2d351270d297de",
+    "verifiedSHA256": "0e23178b3a27d578f3179c245f07e12f3b1e25373f35844e8a4fdb0bae514c45"
+  },
+  "inverseByteEquality": true,
+  "modifiedFunctions": [
+    "own_code_hashes",
+    "archive_and_restore"
+  ],
+  "nativeAppAcceptance": false,
+  "newTestsExecuted": 0,
+  "originalControllerSHA256": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+  "schema": "otzaria.ordinary-restore-callsite-inverse/1",
+  "uploadAndReadbackCallSitesUnchanged": true
+}

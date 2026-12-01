@@ -1,0 +1,53 @@
+--- original895.execute
++++ replay-only.replay_execute
+@@ -1,4 +1,4 @@
+-def execute(plan_path, expected_sha):
++def replay_execute(plan_path, expected_sha):
+     plan_path = pathlib.Path(plan_path).resolve()
+     if not str(plan_path).startswith(str(STATE) + '/plan-') or sha256_file(plan_path) != expected_sha:
+         raise RuntimeError('exact reviewed plan path/hash required')
+@@ -20,7 +20,7 @@
+         'state': 'RUNNING', 'originalDeletions': [], 'nativeOrSigningAcceptance': False,
+         'transport': transport.current_binding(),
+         'ciphertextDurabilityPolicy': durability.current_binding(),
+-        'allocationWindowHandbackAllowed': False}
++        'allocationWindowHandbackAllowed': False, 'existingObjectReplay': replay_binding()}
+     save_json(attempt / 'RUNNING.json', record)
+     try:
+         current = index()
+@@ -28,25 +28,8 @@
+         durability.check_index(current)
+         current['transport'] = transport.current_binding()
+         current['ciphertextDurabilityPolicy'] = durability.current_binding()
+-        if current['capsule'] is None:
+-            if sha256_file(plan['directoryMetadata']) != plan['directoryMetadataSHA256']:
+-                raise RuntimeError('original parent metadata changed')
+-            parents = read_json(plan['directoryMetadata'])
+-            if current_manifest(PARENTS, True) != parents:
+-                raise RuntimeError('original parent directories changed before their capsule')
+-            capsule = archive_and_restore(attempt, 'directory-metadata', PARENTS, parents,
+-                plan['directoryMetadataSHA256'], capsule=True)
+-            with maintenance_locks():
+-                # Native capsule restoration contains only these four owned directories.
+-                restored = pathlib.Path(capsule['restore'])
+-                qualified_restore(restored, PARENTS, parents, True)
+-                unopened(restored)
+-                current['capsule'] = {k: capsule[k] for k in ('remote', 'archive', 'sourceManifestSHA256', 'extractIntoRelativeToNewContainer', 'transport', 'ciphertextDurability', 'ciphertextDurabilityPolicy')}
+-                current['capsule']['receipt'] = str(attempt / 'directory-metadata/VERIFIED.json')
+-                update_index(current)
+-                shutil.rmtree(restored)
+-                restored.parent.rmdir()
+-        verified = archive_and_restore(attempt, 'products', plan['units'], expected, plan['sourceManifestSHA256'])
++        require_initial_index()
++        verified = restore_existing(attempt, 'products', plan['units'], expected, plan['sourceManifestSHA256'])
+         with maintenance_locks():
+             ownership(plan['units'], open_files=True)
+             if current_manifest(plan['units']) != expected:
+@@ -62,6 +45,7 @@
+             pending['transport'] = transport.current_binding()
+             pending['ciphertextDurability'] = verified['ciphertextDurability']
+             pending['ciphertextDurabilityPolicy'] = durability.current_binding()
++            pending['existingObjectReplay'] = replay_binding()
+             current['batches'].append(pending)
+             update_index(current)  # Durable recovery pointer precedes every source unlink.
+             record['freeBeforeRetirementBytes'] = free_bytes()

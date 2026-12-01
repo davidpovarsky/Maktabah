@@ -1,0 +1,36 @@
+{
+  "codeDirectory": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/code-restore-replay-e62b3ea0",
+  "missingActualRemoteReceiptDeniesHandback": true,
+  "nativeExecuteEntry": {
+    "bytes": 1072,
+    "sha256": "cc79a25a772a1d09c6c784e1c2bc2757b428fb3eed7dc5aa0867fb55e9a48ff9"
+  },
+  "nativeStageSource": {
+    "bytes": 4721,
+    "sha256": "30f659e52734c4307447eb9dc5ba493237bba9c3cad3382f3c86e7849822eab8"
+  },
+  "noMacReplayInPreparation": true,
+  "noNewTransportQualification": true,
+  "noRemotePut": true,
+  "originalMaintenanceLockSeconds": 120,
+  "originalRestoreSeconds": 900,
+  "priorInputsAndFailedResultRemainUnchanged": true,
+  "replayExternalCeilingSeconds": 1800,
+  "replayOneAttemptOnlyAfterActualStagePassAndSettlement": true,
+  "reviewedReplayPlan": "faff834a7f60df569993e0560ba52f6094ac2fbdf7211aede5b587751c6bb081",
+  "schema": "otzaria.restore-replay-launch/1",
+  "sourceFunctionsUnchangedFrom": "9f0d615baaeb3dbba24be65ccbdfe80601fb060e9a1a55d68bd28f23ac1f556a",
+  "stageAdmissionBytes": 2181300224,
+  "stageCompressedBytes": 10808,
+  "stageOneAttempt": true,
+  "stagePayloadBytes": 35958,
+  "stageSeconds": 60,
+  "stageSettlementReservedSeconds": 15,
+  "stageTotalSeconds": 90,
+  "unchangedFunctionAndClassCount": 13,
+  "windowsEvidenceDirectory": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-scope01-restore-replay-stage4",
+  "windowsStageSource": {
+    "bytes": 23617,
+    "sha256": "9193d0bd84afb48ae0ec1f83e67a03e046511ba3280b84963578523284e707b2"
+  }
+}

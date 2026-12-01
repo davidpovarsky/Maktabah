@@ -1,0 +1,32 @@
+{
+  "allOtherControllerBytesUnchanged": true,
+  "capsuleReuploadAuthorized": false,
+  "controllerSHA256": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+  "existingCompatibilityProof": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e/RESULT.json",
+    "sha256": "a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a"
+  },
+  "existingDurabilityProof": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/RESULT.json",
+    "sha256": "4a5e04abf948fc907527e3e1d7b70972db9ac1b42e25455e43779670f3de04ae"
+  },
+  "existingIndexValidationUnchanged": true,
+  "moduleHashes": {
+    "controller.py": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+    "gc_archive_transport.py": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+    "gc_cipher_durability.py": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "nativeOrSigningAcceptance": false,
+  "onlyBehaviorChange": "Bind the already validated in-memory index before adding its first capsule; existing index validation stays unchanged.",
+  "originalPreparedPlan": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-55fc1d5e71ed42498c406dbfd2570e1f/PLAN.json",
+    "sha256": "f2fba0ce4472f34082f9f1b2f88c8a7aa2eb291ab6d89a9587d021470722022e"
+  },
+  "priorControllerSHA256": "3dcc7cb7c02dac0472ebfefaf5646d9f46da782478e4b042b419570d97d1b454",
+  "schema": "otzaria.native-index-initialization-correction/1",
+  "scope": 1,
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/original-debug-pre-guide-fix-evidence.Vul2dhoz/Products",
+  "state": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130"
+}

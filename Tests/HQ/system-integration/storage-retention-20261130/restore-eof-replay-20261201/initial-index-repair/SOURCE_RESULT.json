@@ -1,0 +1,19 @@
+{
+  "bindingSHA256": "64489dd8d74ea7b3d611e4214e9b48fffb7da48e36d4d7b0daa03f78da19a5c4",
+  "capsuleReuploads": 0,
+  "controllerSHA256": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+  "directGuardConditions": 7,
+  "existingIndexValidationUnchanged": true,
+  "expectedPlanSHA256": "eb03a9e0e75602c03d953605da9dc63e34f302c6e566071c7a81e47d268b857e",
+  "macOperations": 0,
+  "nativeTestsExecuted": 0,
+  "otherControllerByteAndASTIdentity": true,
+  "packetBytes": 28894,
+  "packetSHA256": "af5ad4e9debb2dd3b4cbed541d1e6bb130bb67271682f807ca783ff573b6c8c3",
+  "patchBytes": 542,
+  "patchSHA256": "d88b95879e30b0261435d094e1afe4ec980bfd56e54118900a940b73d62d8e8f",
+  "schema": "otzaria.native-initial-index-source-correction/1",
+  "stagedSourceBytes": 107787,
+  "status": "SOURCE_CORRECTION_AND_INDEX_TRANSITION_CONTROLS_PASS",
+  "testBoundary": "Only current_binding returns an explicit component fixture; actual source-defined index guards executed. No I/O/native/transport proof."
+}

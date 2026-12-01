@@ -1,0 +1,21 @@
+--- accepted_adopt_v2.py
++++ adopt_existing_capsule_v3.py
+@@ -43,13 +43,15 @@
+     path = pathlib.Path(path)
+     need(path.resolve(strict=True) == path, 'Pinned record has a linked or absent path')
+     before = path.stat()
++    immutable = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid,
++                           s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+     need(stat.S_ISREG(before.st_mode) and before.st_uid == 501 and before.st_nlink == 1
+          and before.st_size <= maximum, 'Pinned record type, owner or size differs')
+     with path.open('rb') as handle:
+-        need(os.fstat(handle.fileno()) == before, 'Pinned record changed before read')
++        need(immutable(os.fstat(handle.fileno())) == immutable(before), 'Pinned record changed before read')
+         raw = handle.read(maximum + 1)
+-        need(os.fstat(handle.fileno()) == before, 'Pinned record changed during read')
+-    need(path.stat() == before and len(raw) <= maximum
++        need(immutable(os.fstat(handle.fileno())) == immutable(before), 'Pinned record changed during read')
++    need(immutable(path.stat()) == immutable(before) and len(raw) <= maximum
+          and hashlib.sha256(raw).hexdigest() == expected_sha, 'Pinned record bytes differ')
+     return json.loads(raw)
+ 

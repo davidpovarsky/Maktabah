@@ -1,0 +1,33 @@
+{
+  "files": {
+    "FAILED_ATTEMPT_PROJECTION.json": {
+      "bytes": 6988,
+      "sha256": "a9d2123caffdf2a0b79ca038dd063f02d112bca070f6b8d4766a481348408d2a"
+    },
+    "REPLAY_EXECUTE.patch": {
+      "bytes": 3266,
+      "sha256": "ef2d4ce38ce110870923e03d1b5fcdf03ce1cbba3ababe0c8ef3e9efe6d7e926"
+    },
+    "REPLAY_PLAN.json": {
+      "bytes": 4453,
+      "sha256": "faff834a7f60df569993e0560ba52f6094ac2fbdf7211aede5b587751c6bb081"
+    },
+    "RESTORE_PUMP.patch": {
+      "bytes": 4479,
+      "sha256": "fe71d8127a2519ff87b7225955271793d5ba90d972918b42dece7143e7bdceb2"
+    },
+    "replay_existing_products.py": {
+      "bytes": 23991,
+      "sha256": "e62b3ea0513231a4d15a7f315ebcf524304ca560f84cfa505eaab38ebc3284f3"
+    },
+    "restore_stream.py": {
+      "bytes": 7514,
+      "sha256": "4b64937994bfc66960961d0fa1cb3a57288de509cd68f6f8be444d5a81e9f6e2"
+    }
+  },
+  "noMacExecution": true,
+  "noNewTestExecution": true,
+  "originalRetirementBlockByteIdenticalExceptProvenance": true,
+  "pythonSyntax": "PASS",
+  "schema": "otzaria.restore-replay-source-freeze/1"
+}

@@ -1,0 +1,114 @@
+{
+  "admissionReserveBytes": 1073741824,
+  "admittedAtPreparation": true,
+  "archiveLayout": {
+    "capsule": "Products/...; extract into newContainer last",
+    "productBatch": "contents of Products; extract into newContainer/Products"
+  },
+  "at": "2026-11-30T21:46:00.738442+00:00",
+  "birthtime": "Recorded as provenance; no birthtime restoration claim. Inode/ctime qualify source stability only.",
+  "ciphertextDurabilityPolicy": {
+    "beforeAndAfterCipherIdentityRequired": true,
+    "fileAndParentsFsyncRequired": true,
+    "mappingOwner": "Original pinned rclone backend encode/decode --json",
+    "moduleSHA256": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+    "nativeOrSigningAcceptance": false,
+    "originalPlaintextReadbackAndNativeRestoreRequired": true,
+    "schema": "otzaria.native-cipher-durability-policy/1",
+    "syntheticProof": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/RESULT.json",
+      "sha256": "4a5e04abf948fc907527e3e1d7b70972db9ac1b42e25455e43779670f3de04ae"
+    }
+  },
+  "controllerHashes": {
+    "controller.py": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+    "gc_archive_transport.py": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+    "gc_cipher_durability.py": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "directoryMetadata": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/ORIGINAL_PARENT_METADATA.json",
+  "directoryMetadataSHA256": "c6c9c99b80bbaf293cb79e1bd6ad3a9f063c48e21107e4efa255332d1dfae0ae",
+  "entries": 2681,
+  "freeAtPreparationBytes": 3556196352,
+  "inFlightFloorBytes": 536870912,
+  "indivisibleLargeBatch": true,
+  "logicalBytes": 1648563776,
+  "maximumSmallBatchLogicalBytes": 134217728,
+  "metadataContract": [
+    "exact paths",
+    "file SHA256/bytes",
+    "symlink literals",
+    "mode",
+    "uid/gid",
+    "mtimeNS",
+    "flags",
+    "xattrs",
+    "extended ACL"
+  ],
+  "nativeOrSigningAcceptance": false,
+  "preparedSourcePlan": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-55fc1d5e71ed42498c406dbfd2570e1f/PLAN.json",
+    "sha256": "f2fba0ce4472f34082f9f1b2f88c8a7aa2eb291ab6d89a9587d021470722022e"
+  },
+  "preservedDescriptors": [
+    "Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+  ],
+  "preservedUnqualifiedUnits": {
+    "GeneratedInfoPlistDotEnv.h": "Original top-level generated header descriptor; retained beside the original xctestrun."
+  },
+  "requestedMaximumLogicalBytes": null,
+  "restorationBudgetBytes": 1711210496,
+  "schemaVersion": 1,
+  "source": "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/original-debug-pre-guide-fix-evidence.Vul2dhoz/Products",
+  "sourceAssociation": {
+    "note": "The directory label is not source/run evidence. This plan establishes exact artifact recovery only.",
+    "revision": null,
+    "run": null,
+    "status": "UNKNOWN"
+  },
+  "sourceGuidanceSHA256": {
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/AGENTS.md": "a746df4023f31a5ec05c8e03f9df3374c6f7ea2bde1f2bbb53805bbbedff4d62",
+    "/Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/source/PROJECT_AGENT_GUIDANCE.md": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+  },
+  "sourceInventorySHA256": "4afc017dfad664f02e59273fd543b76ea7a4dbf96afebca34c92dd300b01ecce",
+  "sourceManifest": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-55fc1d5e71ed42498c406dbfd2570e1f/SOURCE_MANIFEST.json",
+  "sourceManifestSHA256": "95b2475b9b593ee8a7641bc766f092b59c358e008146dfb59d82f76f2e0cdc96",
+  "state": "PREPARED_NO_TRANSFER_OR_DELETION",
+  "toolHashes": {
+    "rclone": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+    "tar": "ad4e73ac2e00b3d69969b2e8da466f08c7968a51f424380ecb4d9ff6779b28b9"
+  },
+  "transport": {
+    "backend": "Original rclone crypt over existing Google Cloud SFTP",
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "nativeOrSigningAcceptance": false,
+    "nativeReadbackProof": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e/RESULT.json",
+      "sha256": "a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a"
+    },
+    "publicEnvironment": {
+      "RCLONE_CONFIG_DEV_ARCHIVE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_SFTP_DISABLE_HASHCHECK": "true",
+      "RCLONE_SFTP_HOST": "100.90.102.126",
+      "RCLONE_SFTP_SSH": "/usr/bin/ssh -T -o BatchMode=yes -o ConnectTimeout=12 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ControlMaster=no -o ControlPath=none development-server",
+      "RCLONE_SFTP_USER": "d_povarsky"
+    },
+    "qualifiedOwners": {
+      "configPath": "/Users/m1/.config/rclone/rclone.conf",
+      "cryptSectionOpaqueSHA256": "3bc79d29c26d851f0603be7f66ea9f459cc90408bebafed353d8ac3540335be0",
+      "fullConfigSHA256": "f7745eac27cb01c9e7d127c33e191ae157e184722cde46421a14f7e705594fc6",
+      "knownHostsSHA256": "2c3d42cdce9e97afa08480bc44aa167ec72aa038ff919db2f14af9a93d38ac50",
+      "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+      "sshConfigSHA256": "cedde70dea9c5c62551c8bace030a25f69dc882ba57437e66f9ccfe68690a9e0",
+      "streamOwnerSHA256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    "restoreInstruction": "Set this exact process environment before original rclone cat/get. The unchanged persistent dev_archive_crypt default is Drive, not this object store.",
+    "schema": "otzaria.original-products-explicit-transport/1",
+    "vault": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130"
+  },
+  "units": [
+    "Debug-iphonesimulator"
+  ]
+}

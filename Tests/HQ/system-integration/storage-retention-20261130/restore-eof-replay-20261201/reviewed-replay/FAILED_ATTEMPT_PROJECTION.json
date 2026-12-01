@@ -1,0 +1,216 @@
+{
+  "absenceReconciliation": {
+    "Debug-iphonesimulator": {
+      "expectedEntriesAbsentCount": 0,
+      "expectedEntriesPresentCount": 2681,
+      "unitAbsent": false
+    }
+  },
+  "allocationWindowHandbackAllowed": true,
+  "error": {
+    "message": "archive pipe did not settle with a verified EOF",
+    "type": "RuntimeError"
+  },
+  "executionSettlement": {
+    "allocationWindowHandbackAllowed": true,
+    "localSSHExitAloneProvesRemoteCompletion": false,
+    "objects": [
+      {
+        "allocationWindowHandbackAllowed": true,
+        "name": "products",
+        "ownedGroups": [
+          4110,
+          4137,
+          4215,
+          4355,
+          4397,
+          4438,
+          4487,
+          4489,
+          6455,
+          6515,
+          6540,
+          6554,
+          6835,
+          6836
+        ],
+        "records": [
+          {
+            "name": "transport-remote-identity",
+            "ownedGroups": [
+              4110
+            ],
+            "sha256": "17bc807f57368549046cdea4576f760f4cd62a09239c1845bed1c8a5da01da18",
+            "state": "PASS"
+          },
+          {
+            "name": "UPLOAD",
+            "ownedGroups": [
+              4487,
+              4489
+            ],
+            "sha256": "60e3c5a43b286974db9f4a16c56efb9e45d651e8d16b7857452a608c9e9e420d",
+            "state": "PASS"
+          },
+          {
+            "name": "READBACK",
+            "ownedGroups": [
+              6554
+            ],
+            "sha256": "0fe7263d3da7cedb3e8dc5d8d6557290e3aff597db5eea02a141c09571278fb0",
+            "state": "PASS"
+          },
+          {
+            "name": "RESTORE",
+            "ownedGroups": [
+              6835,
+              6836
+            ],
+            "sha256": "25d88853e82c1354272e7f2678cce4802960398d20aef5ba780b24df7e6c16f7",
+            "state": "FAILED"
+          },
+          {
+            "name": "CIPHER_MAP",
+            "ownedGroups": [
+              6455
+            ],
+            "sha256": "be258d271fd371dfd7afbd5004de33c41cc1f80780b37fbb56c1227d22996caa",
+            "state": "PASS"
+          },
+          {
+            "name": "CIPHER_UNMAP",
+            "ownedGroups": [
+              6515
+            ],
+            "sha256": "b62ed6949e3d4d933b449104654f2eebd40d0b96a25b7d65006efc698fa547b9",
+            "state": "PASS"
+          },
+          {
+            "name": "CIPHER_OBSERVE",
+            "ownedGroups": [
+              6540
+            ],
+            "sha256": "9b1edb8a2ca588cb103b874a97eacecff82de351dc9883ea06bd151226ad87ef",
+            "state": "PASS"
+          },
+          {
+            "name": "absence-0",
+            "ownedGroups": [
+              4137
+            ],
+            "sha256": "bfe8adffa46d61e89cd5048d9779240b09ef2ad86b49f901b9a48d9a580fd026",
+            "state": "PASS"
+          },
+          {
+            "name": "absence-1",
+            "ownedGroups": [
+              4215
+            ],
+            "sha256": "19eb8c876e73e69467bc4c3fc1451397290a7e0d62cdeaa4fcbca59785e20688",
+            "state": "PASS"
+          },
+          {
+            "name": "absence-2",
+            "ownedGroups": [
+              4355
+            ],
+            "sha256": "d134d03ae879f334a30a5b255a720d5228d20f82bc7c86d7716eac37610f79a6",
+            "state": "PASS"
+          },
+          {
+            "name": "absence-3",
+            "ownedGroups": [
+              4397
+            ],
+            "sha256": "15d172ad4a3588e7ec0013d57150bb6d70b304cda2f7755add50f2111b702461",
+            "state": "PASS"
+          },
+          {
+            "name": "absence-4",
+            "ownedGroups": [
+              4438
+            ],
+            "sha256": "5e66ed869c0011daba47056592dc9f34ddaa401714156b663a4cce044593404e",
+            "state": "PASS"
+          }
+        ],
+        "remainingGroups": [],
+        "remoteCommands": [
+          {
+            "launched": true,
+            "name": "CIPHER_OBSERVE",
+            "remoteWorkReturned": true,
+            "response": {
+              "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_OBSERVE.stdout",
+              "sha256": "5fe5bd475d80be2cf80ee74227530d7dc2af5f9e7cccd3bc91bf50d9ccc68360"
+            }
+          }
+        ],
+        "remoteDescriptorWorkReturned": true,
+        "signalsSentByTransport": 0
+      }
+    ],
+    "schema": "otzaria.native-archive-execution-settlement/1"
+  },
+  "files": {
+    "ATTEMPT.json": {
+      "bytes": 2789,
+      "sha256": "6b5c02d3c8a04e8542025e0d10c5531c51540955e8e207dc4b17c477fc192e6f"
+    },
+    "CIPHER_OBSERVATION.json": {
+      "bytes": 11002,
+      "sha256": "71e0308d878ddb1380d3d3a6076b71bf6f2f2cb2ffecab7e371eaab405e6a8ce"
+    },
+    "CIPHER_OBSERVE.json": {
+      "bytes": 11325,
+      "sha256": "9b1edb8a2ca588cb103b874a97eacecff82de351dc9883ea06bd151226ad87ef"
+    },
+    "CIPHER_OBSERVE.stdout": {
+      "bytes": 5497,
+      "sha256": "5fe5bd475d80be2cf80ee74227530d7dc2af5f9e7cccd3bc91bf50d9ccc68360"
+    },
+    "READBACK.json": {
+      "bytes": 831,
+      "sha256": "0fe7263d3da7cedb3e8dc5d8d6557290e3aff597db5eea02a141c09571278fb0"
+    },
+    "RESTORE.json": {
+      "bytes": 1354,
+      "sha256": "25d88853e82c1354272e7f2678cce4802960398d20aef5ba780b24df7e6c16f7"
+    },
+    "UPLOAD.json": {
+      "bytes": 1616,
+      "sha256": "60e3c5a43b286974db9f4a16c56efb9e45d651e8d16b7857452a608c9e9e420d"
+    }
+  },
+  "finishedAt": "2026-12-01T01:56:58.883115+00:00",
+  "freeBytes": 4546355200,
+  "originalDeletions": [],
+  "restoreIdentity": {
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/native-restore": {
+      "ctimeNS": 1796090187575936500,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 94491008,
+      "mode": 16832,
+      "mtimeNS": 1796090187575936500,
+      "size": 96,
+      "uid": 501
+    },
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/native-restore/Products": {
+      "ctimeNS": 1796090218448034000,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 94491009,
+      "mode": 16832,
+      "mtimeNS": 1796090218448034000,
+      "size": 96,
+      "uid": 501
+    }
+  },
+  "result": {
+    "bytes": 255862,
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/RESULT.json",
+    "sha256": "b698a5071464c2d4d1038cedb40d34a6004c58ff2d6c5ae4ef624472ebdc84b1"
+  },
+  "state": "FAILED_OR_PARTIAL_PRESERVE_REMAINING_SOURCE"
+}

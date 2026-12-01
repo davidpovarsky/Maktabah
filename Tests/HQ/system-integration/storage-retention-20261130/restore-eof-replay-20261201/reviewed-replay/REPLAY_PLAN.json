@@ -1,0 +1,71 @@
+{
+  "allOriginalGenericTransportModulesUnchanged": true,
+  "archive": {
+    "bytes": 466882560,
+    "sha256": "52ff8826667a2d03dae9776051d1363b9cb2543dc8d05d9d15ab6c08c7ed9dfa"
+  },
+  "externalCeilingSeconds": 1800,
+  "failedAttempt": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/RESULT.json",
+    "sha256": "b698a5071464c2d4d1038cedb40d34a6004c58ff2d6c5ae4ef624472ebdc84b1"
+  },
+  "failedScratchCleanup": {
+    "allEntriesSubsetOfOriginalExpectedPaths": true,
+    "containerInode": 94491008,
+    "device": 16777232,
+    "freshFullNativeManifestRetained": true,
+    "noNewCleanupOfSourceCapsuleOrIndex": true,
+    "originalFrozenEntryUnlinkOwner": true,
+    "originalProductsRemovedByScratchCleanup": 0,
+    "rootInode": 94491009,
+    "scope": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/native-restore/Products",
+    "unopenedAndBothLocksRequired": true
+  },
+  "freshRestoreCommands": 1,
+  "handback": "Original local groups + actual remote helper returned/closed descriptors; missing proof denies handback",
+  "inFlightFloorBytes": 536870912,
+  "knownLimit": "EPIPE operation was not recorded in the failed pump; no claim about exact padding byte boundary",
+  "maintenanceLockSeconds": 120,
+  "nativeOrSigningAcceptance": false,
+  "newOriginalReadbackCommands": 0,
+  "newUploads": 0,
+  "originalCodeHashes": {
+    "controller.py": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+    "gc_archive_transport.py": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+    "gc_cipher_durability.py": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "originalPlan": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/PLAN.json",
+    "sha256": "eb03a9e0e75602c03d953605da9dc63e34f302c6e566071c7a81e47d268b857e"
+  },
+  "originalReserveBytes": 1073741824,
+  "originalSourcePreservedUntil": "Full original manifest + fresh native restore + exact ciphertext fsync + durable original index/delete intent",
+  "primaryContractReferences": [
+    "https://github.com/libarchive/libarchive/blob/master/tar/read.c",
+    "https://github.com/libarchive/libarchive/blob/master/tar/bsdtar.1"
+  ],
+  "priorFailureRemainsFailure": true,
+  "proofReuse": "Exact bytes copied with original command timestamps/PIDs; explicit origin references, no new execution claim",
+  "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-products/legacy-products-01/95b2475b9b593ee8a7641bc766f092b59c358e008146dfb59d82f76f2e0cdc96/b66349ddb4504ba0973ecdc9f3238f4f/products.tar.gz",
+  "replayMetadataAdmissionBytes": 2164260864,
+  "replaySourceHashes": {
+    "replay_existing_products.py": "e62b3ea0513231a4d15a7f315ebcf524304ca560f84cfa505eaab38ebc3284f3",
+    "restore_stream.py": "4b64937994bfc66960961d0fa1cb3a57288de509cd68f6f8be444d5a81e9f6e2"
+  },
+  "restoreBudgetBytes": 1711210496,
+  "restoreSeconds": 900,
+  "reusedProofHashes": {
+    "CIPHER_MAP.json": "be258d271fd371dfd7afbd5004de33c41cc1f80780b37fbb56c1227d22996caa",
+    "CIPHER_MAP.stdout": "db628672a1fdb773ca6151eac1995ebf770c7e14a1675dc8867b810ccd8eaa9f",
+    "CIPHER_OBSERVATION.json": "71e0308d878ddb1380d3d3a6076b71bf6f2f2cb2ffecab7e371eaab405e6a8ce",
+    "CIPHER_OBSERVE.json": "9b1edb8a2ca588cb103b874a97eacecff82de351dc9883ea06bd151226ad87ef",
+    "CIPHER_OBSERVE.stdout": "5fe5bd475d80be2cf80ee74227530d7dc2af5f9e7cccd3bc91bf50d9ccc68360",
+    "CIPHER_UNMAP.json": "b62ed6949e3d4d933b449104654f2eebd40d0b96a25b7d65006efc698fa547b9",
+    "CIPHER_UNMAP.stdout": "3ba6092a6d80bfaf846d40d20e229c2b4ed69fd06016297c222489a40d468e10",
+    "READBACK.json": "0fe7263d3da7cedb3e8dc5d8d6557290e3aff597db5eea02a141c09571278fb0",
+    "UPLOAD.json": "60e3c5a43b286974db9f4a16c56efb9e45d651e8d16b7857452a608c9e9e420d"
+  },
+  "schema": "otzaria.exact-scope01-restore-replay-plan/1"
+}

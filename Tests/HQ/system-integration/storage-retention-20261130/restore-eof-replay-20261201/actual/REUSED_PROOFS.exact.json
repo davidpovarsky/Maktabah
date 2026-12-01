@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-01T02:18:42.933188+00:00",
+  "existingObjectReplay": {
+    "archive": {
+      "bytes": 466882560,
+      "sha256": "52ff8826667a2d03dae9776051d1363b9cb2543dc8d05d9d15ab6c08c7ed9dfa"
+    },
+    "existingRemote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-products/legacy-products-01/95b2475b9b593ee8a7641bc766f092b59c358e008146dfb59d82f76f2e0cdc96/b66349ddb4504ba0973ecdc9f3238f4f/products.tar.gz",
+    "newUploads": 0,
+    "preservedFailure": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/RESULT.json",
+      "sha256": "b698a5071464c2d4d1038cedb40d34a6004c58ff2d6c5ae4ef624472ebdc84b1"
+    },
+    "reviewedPlan": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/code-restore-replay-e62b3ea0/REPLAY_PLAN.json",
+      "sha256": "faff834a7f60df569993e0560ba52f6094ac2fbdf7211aede5b587751c6bb081"
+    },
+    "schema": "otzaria.existing-products-restore-replay/1",
+    "sourceHashes": {
+      "replay_existing_products.py": "e62b3ea0513231a4d15a7f315ebcf524304ca560f84cfa505eaab38ebc3284f3",
+      "restore_stream.py": "4b64937994bfc66960961d0fa1cb3a57288de509cd68f6f8be444d5a81e9f6e2"
+    },
+    "unchangedOriginalPlan": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/PLAN.json",
+      "sha256": "eb03a9e0e75602c03d953605da9dc63e34f302c6e566071c7a81e47d268b857e"
+    }
+  },
+  "newFullReadbackCommands": 0,
+  "newUploads": 0,
+  "records": [
+    {
+      "name": "UPLOAD.json",
+      "sha256": "60e3c5a43b286974db9f4a16c56efb9e45d651e8d16b7857452a608c9e9e420d",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/UPLOAD.json"
+    },
+    {
+      "name": "READBACK.json",
+      "sha256": "0fe7263d3da7cedb3e8dc5d8d6557290e3aff597db5eea02a141c09571278fb0",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/READBACK.json"
+    },
+    {
+      "name": "CIPHER_MAP.json",
+      "sha256": "be258d271fd371dfd7afbd5004de33c41cc1f80780b37fbb56c1227d22996caa",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_MAP.json"
+    },
+    {
+      "name": "CIPHER_MAP.stdout",
+      "sha256": "db628672a1fdb773ca6151eac1995ebf770c7e14a1675dc8867b810ccd8eaa9f",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_MAP.stdout"
+    },
+    {
+      "name": "CIPHER_UNMAP.json",
+      "sha256": "b62ed6949e3d4d933b449104654f2eebd40d0b96a25b7d65006efc698fa547b9",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_UNMAP.json"
+    },
+    {
+      "name": "CIPHER_UNMAP.stdout",
+      "sha256": "3ba6092a6d80bfaf846d40d20e229c2b4ed69fd06016297c222489a40d468e10",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_UNMAP.stdout"
+    },
+    {
+      "name": "CIPHER_OBSERVE.json",
+      "sha256": "9b1edb8a2ca588cb103b874a97eacecff82de351dc9883ea06bd151226ad87ef",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_OBSERVE.json"
+    },
+    {
+      "name": "CIPHER_OBSERVE.stdout",
+      "sha256": "5fe5bd475d80be2cf80ee74227530d7dc2af5f9e7cccd3bc91bf50d9ccc68360",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_OBSERVE.stdout"
+    },
+    {
+      "name": "CIPHER_OBSERVATION.json",
+      "sha256": "71e0308d878ddb1380d3d3a6076b71bf6f2f2cb2ffecab7e371eaab405e6a8ce",
+      "source": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/CIPHER_OBSERVATION.json"
+    }
+  ]
+}

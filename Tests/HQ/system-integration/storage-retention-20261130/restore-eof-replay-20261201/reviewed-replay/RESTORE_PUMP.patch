@@ -1,0 +1,79 @@
+--- original3b809.stream
++++ restoration-only.restore_stream
+@@ -1,9 +1,17 @@
+-def stream(output, name, producer_argv, consumer_argv=None, seconds=OPERATION_SECONDS):
+-    """Native producer -> counted/hashed bounded pipe -> native consumer.
++def restore_stream(output, name, producer_argv, consumer_argv, expected_stream, seconds=OPERATION_SECONDS):
++    """Restore only: preserve full producer EOF after the extractor closes input.
+ 
+-    Read-back has no consumer and stores no archive. Every child is in its own
+-    owned process group. Failure kills/joins only those groups before returning.
++    A closed extractor pipe is not success. Both original children must exit zero,
++    every producer byte must be counted/hashed, and the stream must equal the
++    already uploaded/readback-verified object before this operation can pass.
++    Native content and metadata qualification remains the caller's next gate.
+     """
++    if name != 'RESTORE' or consumer_argv is None:
++        raise RuntimeError('restoration specialization requires an extractor')
++    if (set(expected_stream) != {'bytes', 'sha256'} or
++            not isinstance(expected_stream['bytes'], int) or expected_stream['bytes'] <= 0 or
++            not isinstance(expected_stream['sha256'], str) or len(expected_stream['sha256']) != 64):
++        raise RuntimeError('exact previously verified input stream required')
+     output = pathlib.Path(output)
+     record_path = output / (name + '.json')
+     record = {'schemaVersion': 1, 'startedAt': now(), 'producer': producer_argv,
+@@ -35,22 +43,41 @@
+         def pump():
+             h = hashlib.sha256()
+             count = 0
++            input_eof = False
++            extractor_closed = False
++            bytes_after_observed_close = 0
+             try:
+                 with producer.stdout:
+                     while True:
+                         block = producer.stdout.read(64 * 1024)
+                         if not block:
++                            input_eof = True
+                             break
+                         h.update(block)
+                         count += len(block)
+-                        if consumer is not None:
+-                            consumer.stdin.write(block)
+-                if consumer is not None:
++                        if extractor_closed:
++                            bytes_after_observed_close += len(block)
++                        else:
++                            try:
++                                consumer.stdin.write(block)
++                            except BrokenPipeError:
++                                # The archive format may end before the producer
++                                # pipe. Keep draining; exit codes and full hash
++                                # remain independent mandatory gates below.
++                                extractor_closed = True
++                                pump_result['extractorInputClosed'] = {
++                                    'operation': 'write', 'observedAtInputBytes': count}
++                try:
+                     consumer.stdin.close()
+-                pump_result.update({'eof': True, 'bytes': count, 'sha256': h.hexdigest()})
++                except BrokenPipeError:
++                    extractor_closed = True
++                    pump_result.setdefault('extractorInputClosed', {
++                        'operation': 'close', 'observedAtInputBytes': count})
+             except BaseException as error:
+                 pump_result['error'] = {'type': type(error).__name__, 'message': str(error)}
+             finally:
++                pump_result.update({'eof': input_eof, 'bytes': count, 'sha256': h.hexdigest(),
++                    'bytesReadAfterObservedExtractorClose': bytes_after_observed_close})
+                 finished.set()
+ 
+         thread = threading.Thread(target=pump, name='owned-archive-stream', daemon=True)
+@@ -76,6 +103,8 @@
+             raise RuntimeError('original archive producer or consumer failed')
+         if pump_result['bytes'] <= 0:
+             raise RuntimeError('empty archive stream is not a successful backup')
++        if {'bytes': pump_result['bytes'], 'sha256': pump_result['sha256']} != expected_stream:
++            raise RuntimeError('complete restore input differs from verified archive bytes')
+         record.update({'state': 'PASS', **pump_result})
+         return {'bytes': pump_result['bytes'], 'sha256': pump_result['sha256']}
+     except BaseException as error:

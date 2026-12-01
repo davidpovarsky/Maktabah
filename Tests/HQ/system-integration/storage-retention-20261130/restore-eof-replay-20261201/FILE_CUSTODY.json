@@ -1,0 +1,274 @@
+{
+  "base": "c29a67d6e561238cf432480e8627f0c83858c5a1",
+  "bytes": 356958,
+  "fileCount": 44,
+  "files": [
+    {
+      "bytes": 23991,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\replay_existing_products.py",
+      "path": "reviewed-replay/replay_existing_products.py",
+      "sha256": "e62b3ea0513231a4d15a7f315ebcf524304ca560f84cfa505eaab38ebc3284f3"
+    },
+    {
+      "bytes": 7514,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\restore_stream.py",
+      "path": "reviewed-replay/restore_stream.py",
+      "sha256": "4b64937994bfc66960961d0fa1cb3a57288de509cd68f6f8be444d5a81e9f6e2"
+    },
+    {
+      "bytes": 4453,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\REPLAY_PLAN.json",
+      "path": "reviewed-replay/REPLAY_PLAN.json",
+      "sha256": "faff834a7f60df569993e0560ba52f6094ac2fbdf7211aede5b587751c6bb081"
+    },
+    {
+      "bytes": 4479,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\RESTORE_PUMP.patch",
+      "path": "reviewed-replay/RESTORE_PUMP.patch",
+      "sha256": "fe71d8127a2519ff87b7225955271793d5ba90d972918b42dece7143e7bdceb2"
+    },
+    {
+      "bytes": 3266,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\REPLAY_EXECUTE.patch",
+      "path": "reviewed-replay/REPLAY_EXECUTE.patch",
+      "sha256": "ef2d4ce38ce110870923e03d1b5fcdf03ce1cbba3ababe0c8ef3e9efe6d7e926"
+    },
+    {
+      "bytes": 1075,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\SOURCE_FREEZE.json",
+      "path": "reviewed-replay/SOURCE_FREEZE.json",
+      "sha256": "f742914c1b8761f7bf427fd56e19d934aebe19b340b6a410b5ca434f562e86ad"
+    },
+    {
+      "bytes": 23617,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\stage_restore_replay_windows.py",
+      "path": "reviewed-replay/stage_restore_replay_windows.py",
+      "sha256": "9193d0bd84afb48ae0ec1f83e67a03e046511ba3280b84963578523284e707b2"
+    },
+    {
+      "bytes": 4721,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\NATIVE_REPLAY_STAGE.py",
+      "path": "reviewed-replay/NATIVE_REPLAY_STAGE.py",
+      "sha256": "30f659e52734c4307447eb9dc5ba493237bba9c3cad3382f3c86e7849822eab8"
+    },
+    {
+      "bytes": 1072,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\execute_restore_replay.py",
+      "path": "reviewed-replay/execute_restore_replay.py",
+      "sha256": "cc79a25a772a1d09c6c784e1c2bc2757b428fb3eed7dc5aa0867fb55e9a48ff9"
+    },
+    {
+      "bytes": 1592,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\LAUNCH_PLAN.json",
+      "path": "reviewed-replay/LAUNCH_PLAN.json",
+      "sha256": "3c65dca5b5705e912590d8dbb21372a7fc5124f9a35ff985acc13f6fd4ef9f13"
+    },
+    {
+      "bytes": 13256,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\LAUNCH_DELTA.patch",
+      "path": "reviewed-replay/LAUNCH_DELTA.patch",
+      "sha256": "8248372a41eea61a9d695b6be744c4dbb694743773d4c7ac3a948124f8c04a81"
+    },
+    {
+      "bytes": 27719,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\pipe_controls.py",
+      "path": "reviewed-replay/pipe_controls.py",
+      "sha256": "e6fed890b4cc584b70fe37b4178927551dcfc703fbeee247b036913fd7da5ce8"
+    },
+    {
+      "bytes": 3317,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\PIPE_CONTROLS_RESULT.json",
+      "path": "reviewed-replay/PIPE_CONTROLS_RESULT.json",
+      "sha256": "c0ec51b05ff5571a84a8ead2564115d5a14ebf3531ffb9c8006949e4f86048ac"
+    },
+    {
+      "bytes": 3872,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\PIPE_CONTROLS_TOOL_RECEIPT.json",
+      "path": "reviewed-replay/PIPE_CONTROLS_TOOL_RECEIPT.json",
+      "sha256": "d34c3d312b630abb31299496744ab0b693c9cc08f2b5587923c4387efa770ad2"
+    },
+    {
+      "bytes": 47112,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\ACTUAL_REPLAY_PROJECTION.raw.json",
+      "path": "reviewed-replay/ACTUAL_REPLAY_PROJECTION.json",
+      "sha256": "42fdb96158785cd2aa39dc828dd06ed01fdc25d44aa325a4e84eb4e9a90a8ff1"
+    },
+    {
+      "bytes": 1961,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\actual_replay_projection.py",
+      "path": "reviewed-replay/actual_replay_projection.py",
+      "sha256": "cadd01b1cc99579dad35e07f9adb966a32fde169b77240690b4201c21db5f136"
+    },
+    {
+      "bytes": 6988,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v4-restore-replay\\FAILED_ATTEMPT_PROJECTION.json",
+      "path": "reviewed-replay/FAILED_ATTEMPT_PROJECTION.json",
+      "sha256": "a9d2123caffdf2a0b79ca038dd063f02d112bca070f6b8d4766a481348408d2a"
+    },
+    {
+      "bytes": 31514,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v5-ordinary-restore-drain\\controller.py",
+      "path": "ordinary-callsite/controller.py",
+      "sha256": "f2918814e4eceeee54d737f5f5219e1f368d580c7bd02f1aedc1ad3f563279b4"
+    },
+    {
+      "bytes": 7514,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v5-ordinary-restore-drain\\restore_stream.py",
+      "path": "ordinary-callsite/restore_stream.py",
+      "sha256": "4b64937994bfc66960961d0fa1cb3a57288de509cd68f6f8be444d5a81e9f6e2"
+    },
+    {
+      "bytes": 1675,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v5-ordinary-restore-drain\\RESTORE_CALLSITE.patch",
+      "path": "ordinary-callsite/RESTORE_CALLSITE.patch",
+      "sha256": "8f0405a1137d5f02c790b27661b3cee290cee72adde13a584649031e5ee4520c"
+    },
+    {
+      "bytes": 1520,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v5-ordinary-restore-drain\\INVERSE_SOURCE_PROOF.json",
+      "path": "ordinary-callsite/INVERSE_SOURCE_PROOF.json",
+      "sha256": "a6b0f1b3b4e51e95173963ebb4cfc2a2b1410c293d5626b29281c54e6695d73d"
+    },
+    {
+      "bytes": 31433,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v2-index-init\\controller.py",
+      "path": "initial-index-repair/controller.py",
+      "sha256": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0"
+    },
+    {
+      "bytes": 542,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v2-index-init\\INITIAL_INDEX_BINDING.patch",
+      "path": "initial-index-repair/INITIAL_INDEX_BINDING.patch",
+      "sha256": "d88b95879e30b0261435d094e1afe4ec980bfd56e54118900a940b73d62d8e8f"
+    },
+    {
+      "bytes": 2209,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v2-index-init\\SOURCE_BINDING.json",
+      "path": "initial-index-repair/SOURCE_BINDING.json",
+      "sha256": "64489dd8d74ea7b3d611e4214e9b48fffb7da48e36d4d7b0daa03f78da19a5c4"
+    },
+    {
+      "bytes": 1002,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v2-index-init\\SOURCE_RESULT.json",
+      "path": "initial-index-repair/SOURCE_RESULT.json",
+      "sha256": "65b481c5e5242adbc58e44f9fff13c535d79cec2bbfeba24531d306e1b08ce24"
+    },
+    {
+      "bytes": 6486,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v2-index-init\\EXPECTED_PLAN.exact.json",
+      "path": "initial-index-repair/EXPECTED_PLAN.exact.json",
+      "sha256": "eb03a9e0e75602c03d953605da9dc63e34f302c6e566071c7a81e47d268b857e"
+    },
+    {
+      "bytes": 13551,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\adopt_existing_capsule_v2.py",
+      "path": "retained-capsule-adoption/adopt_existing_capsule_v2.py",
+      "sha256": "ca215f1493ecb62beb0838ed7f10ade82378878d9e41d98757b134febbd9a6a6"
+    },
+    {
+      "bytes": 13775,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\adopt_existing_capsule_v3.py",
+      "path": "retained-capsule-adoption/adopt_existing_capsule_v3.py",
+      "sha256": "c5d42e0c8d6dadd64444d6a04cefac871bdfd8c2fcdd13b73d4866e2e58bf8d2"
+    },
+    {
+      "bytes": 1290,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\READ_IDENTITY.patch",
+      "path": "retained-capsule-adoption/READ_IDENTITY.patch",
+      "sha256": "ea94d9620100d548b3375cb306d451a250856d7c8ecf414787e21acff6d4f38d"
+    },
+    {
+      "bytes": 2777,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\READ_IDENTITY_PLAN.json",
+      "path": "retained-capsule-adoption/READ_IDENTITY_PLAN.json",
+      "sha256": "ef1acd128e580566a1cdfb9206f7562035fceeff72749103115420495a58946f"
+    },
+    {
+      "bytes": 1570,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\READ_IDENTITY_ENTRY.patch",
+      "path": "retained-capsule-adoption/READ_IDENTITY_ENTRY.patch",
+      "sha256": "f37594d1fc829cbef0db97094cd4d98e29708692508101f007faf0bbcfa18336"
+    },
+    {
+      "bytes": 3276,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\READ_IDENTITY_NATIVE_STAGE.patch",
+      "path": "retained-capsule-adoption/READ_IDENTITY_NATIVE_STAGE.patch",
+      "sha256": "7e3634f7e425c7b88373f8e54749d5b133ae2d5b57b35902bd29b270af8a5d6c"
+    },
+    {
+      "bytes": 1326,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\v3-capsule-adoption\\adopt_scope01_read_identity_entry.py",
+      "path": "retained-capsule-adoption/adopt_scope01_read_identity_entry.py",
+      "sha256": "6a40c9e5d13af97078a8e4822f7522f96e76268f4a2aa69c616b75a4a7321bf6"
+    },
+    {
+      "bytes": 3246,
+      "origin": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-scope01-restore-replay-stage4\\RESULT.json",
+      "path": "actual/source-stage.RESULT.json",
+      "sha256": "5418077a45a846b8d8431775673a12e8fbbd3ac02d76425de828cef07c5a1efb"
+    },
+    {
+      "bytes": 1515,
+      "origin": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/RESTORE.json",
+      "path": "actual/RESTORE.exact.json",
+      "sha256": "7f9a849552908c122bf525f8acbbea3acca649c3ac54e56cd5d8b7c0e9b45f30"
+    },
+    {
+      "bytes": 13737,
+      "origin": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/CIPHER_DURABILITY.json",
+      "path": "actual/CIPHER_DURABILITY.exact.json",
+      "sha256": "009e87bee3368d8a6e1841f10e2b58c2f8cadba8123cae2aaac8910a5fa543b0"
+    },
+    {
+      "bytes": 5287,
+      "origin": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/REUSED_PROOFS.json",
+      "path": "actual/REUSED_PROOFS.exact.json",
+      "sha256": "4819676925e24e0c6155424e29700b6b380c6a51c20c9d1f6a2e1adb21359ba6"
+    },
+    {
+      "bytes": 1768,
+      "origin": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/FAILED_RESTORE_CLEANUP.json",
+      "path": "actual/FAILED_RESTORE_CLEANUP.exact.json",
+      "sha256": "a4fbbddb7fd7969427ed1c4a340864f377657050438f8a0ab1077b9772c61bfa"
+    },
+    {
+      "bytes": 2006,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\CUSTODY_COPY_PREWRITE_FAILURE.json",
+      "path": "actual/custody-copy-prewrite-failure.json",
+      "sha256": "a881c712a2bfc6c4f463d43fab660a440f8f7b8f9869ec33d0b58289e94a0a77"
+    },
+    {
+      "bytes": 1862,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\CUSTODY_COPY_PRECISION_FAILURE.json",
+      "path": "actual/custody-copy-precision-failure.json",
+      "sha256": "47c758ca3f6ee4d24f23652085891dc04abef9c4b02cddcec0537fd17011ab13"
+    },
+    {
+      "bytes": 3697,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\CUSTODY_PROJECTION_PRECISION_REVIEW.json",
+      "path": "actual/custody-projection-precision-review.json",
+      "sha256": "61a7120d8012bcc1339cd93b6879a92f8d5e2ed0991c41c3b1d79192883b298a"
+    },
+    {
+      "bytes": 3157,
+      "origin": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\CUSTODY_COPY_WINDOWS_DECODING_FAILURE.json",
+      "path": "actual/custody-copy-windows-decoding-failure.json",
+      "sha256": "e0420eafd239c13de5158c90f85806f06f0c76294aa57c2fad6188e80c0cc51d"
+    },
+    {
+      "bytes": 14460,
+      "origin": "exact existing Git workflow declarations",
+      "path": "PUSH_TRIGGER_REVIEW.json",
+      "sha256": "29ead30c8b0a3669398e02e7512cd6ada9a7b63859444367612c45e82c13418f"
+    },
+    {
+      "bytes": 4758,
+      "origin": "authored factual custody explanation",
+      "path": "README.md",
+      "sha256": "d1592189667e7b8afd6f101b46c5cbe045acf617f8159a0de542479675838a40"
+    }
+  ],
+  "macMutationsInCustodyStep": 0,
+  "nativeAppAcceptance": false,
+  "schema": "otzaria.restore-replay-git-custody/1"
+}

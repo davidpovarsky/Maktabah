@@ -1,0 +1,328 @@
+{
+  "archive": {
+    "bytes": 466882560,
+    "sha256": "52ff8826667a2d03dae9776051d1363b9cb2543dc8d05d9d15ab6c08c7ed9dfa"
+  },
+  "at": "2026-12-01T02:19:23.166688+00:00",
+  "cipherRelativePath": "r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/g717prrqo0uckt58rqjqrblk6k/v83rk1q206vrkkdba71tcrnk8berpdp45gj06qqsnn97qeika6jg/qpmjnpc35d6c74kelrduog72uuf2bntc678ecbrse2jmk12cfc69vgvar7p27n1m7o7s7gt7hsp75fs5o3rgp6s907d5611liemv9lm9uqljn9tea3j66nj5e0nlgo4n/ro6obbav107kmtononj6kldrt2pg1p999nhuukdj77i4ga3gt1s6ptt0n1umq2cm54hd6at39ap62/fv84mnl69lvsoin3kkbphnm9rk",
+  "cipherSnapshot": {
+    "cipherIdentity": {
+      "st_ctime_ns": 1796090135475736163,
+      "st_dev": 2049,
+      "st_gid": 1003,
+      "st_ino": 11805171,
+      "st_mode": 33204,
+      "st_mtime_ns": 1796089951000000000,
+      "st_nlink": 1,
+      "st_size": 466996592,
+      "st_uid": 1001
+    },
+    "cipherRelativePath": "r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/g717prrqo0uckt58rqjqrblk6k/v83rk1q206vrkkdba71tcrnk8berpdp45gj06qqsnn97qeika6jg/qpmjnpc35d6c74kelrduog72uuf2bntc678ecbrse2jmk12cfc69vgvar7p27n1m7o7s7gt7hsp75fs5o3rgp6s907d5611liemv9lm9uqljn9tea3j66nj5e0nlgo4n/ro6obbav107kmtononj6kldrt2pg1p999nhuukdj77i4ga3gt1s6ptt0n1umq2cm54hd6at39ap62/fv84mnl69lvsoin3kkbphnm9rk",
+    "directories": [
+      {
+        "identity": {
+          "st_dev": 2049,
+          "st_gid": 0,
+          "st_ino": 1101,
+          "st_mode": 16877,
+          "st_uid": 0
+        },
+        "path": "/mnt"
+      },
+      {
+        "identity": {
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 787126,
+          "st_mode": 17917,
+          "st_uid": 1000
+        },
+        "path": "/mnt/development"
+      },
+      {
+        "identity": {
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 1643668,
+          "st_mode": 17856,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796076178298331625,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 1643669,
+          "st_mode": 17856,
+          "st_mtime_ns": 1796076178298331625,
+          "st_nlink": 3,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796088287690841647,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 1643670,
+          "st_mode": 17856,
+          "st_mtime_ns": 1796088287690841647,
+          "st_nlink": 4,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796088287797849401,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 11554647,
+          "st_mode": 17917,
+          "st_mtime_ns": 1796088287797849401,
+          "st_nlink": 3,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt/r5vhdklvj9dv9m19i6tmrqdl9o"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796088287903857083,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 11554648,
+          "st_mode": 17917,
+          "st_mtime_ns": 1796088287903857083,
+          "st_nlink": 3,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt/r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796088288009864764,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 11554649,
+          "st_mode": 17917,
+          "st_mtime_ns": 1796088288009864764,
+          "st_nlink": 3,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt/r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/g717prrqo0uckt58rqjqrblk6k"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796089952215456666,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 11554650,
+          "st_mode": 17917,
+          "st_mtime_ns": 1796089952215456666,
+          "st_nlink": 4,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt/r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/g717prrqo0uckt58rqjqrblk6k/v83rk1q206vrkkdba71tcrnk8berpdp45gj06qqsnn97qeika6jg"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796089952321464347,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 11805169,
+          "st_mode": 17917,
+          "st_mtime_ns": 1796089952321464347,
+          "st_nlink": 3,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt/r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/g717prrqo0uckt58rqjqrblk6k/v83rk1q206vrkkdba71tcrnk8berpdp45gj06qqsnn97qeika6jg/qpmjnpc35d6c74kelrduog72uuf2bntc678ecbrse2jmk12cfc69vgvar7p27n1m7o7s7gt7hsp75fs5o3rgp6s907d5611liemv9lm9uqljn9tea3j66nj5e0nlgo4n"
+      },
+      {
+        "identity": {
+          "st_ctime_ns": 1796089952428472101,
+          "st_dev": 2049,
+          "st_gid": 1003,
+          "st_ino": 11805170,
+          "st_mode": 17917,
+          "st_mtime_ns": 1796089952428472101,
+          "st_nlink": 2,
+          "st_size": 4096,
+          "st_uid": 1001
+        },
+        "path": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt/r5vhdklvj9dv9m19i6tmrqdl9o/085lu2hsrvaqbb7mnn12hco15jupmlmnu3tua50vj3ss5mu19am0/g717prrqo0uckt58rqjqrblk6k/v83rk1q206vrkkdba71tcrnk8berpdp45gj06qqsnn97qeika6jg/qpmjnpc35d6c74kelrduog72uuf2bntc678ecbrse2jmk12cfc69vgvar7p27n1m7o7s7gt7hsp75fs5o3rgp6s907d5611liemv9lm9uqljn9tea3j66nj5e0nlgo4n/ro6obbav107kmtononj6kldrt2pg1p999nhuukdj77i4ga3gt1s6ptt0n1umq2cm54hd6at39ap62"
+      }
+    ],
+    "markerIdentity": {
+      "st_ctime_ns": 1796076178298331625,
+      "st_dev": 2049,
+      "st_gid": 1003,
+      "st_ino": 1643671,
+      "st_mode": 33152,
+      "st_mtime_ns": 1796076178298331625,
+      "st_nlink": 1,
+      "st_size": 351,
+      "st_uid": 1001
+    },
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c"
+  },
+  "ciphertextDurabilityPolicy": {
+    "beforeAndAfterCipherIdentityRequired": true,
+    "fileAndParentsFsyncRequired": true,
+    "mappingOwner": "Original pinned rclone backend encode/decode --json",
+    "moduleSHA256": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+    "nativeOrSigningAcceptance": false,
+    "originalPlaintextReadbackAndNativeRestoreRequired": true,
+    "schema": "otzaria.native-cipher-durability-policy/1",
+    "syntheticProof": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/durability-cc07744d/RESULT.json",
+      "sha256": "4a5e04abf948fc907527e3e1d7b70972db9ac1b42e25455e43779670f3de04ae"
+    }
+  },
+  "moduleSHA256": "cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b",
+  "nativeOrSigningAcceptance": false,
+  "observation": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/CIPHER_OBSERVATION.json",
+    "sha256": "71e0308d878ddb1380d3d3a6076b71bf6f2f2cb2ffecab7e371eaab405e6a8ce"
+  },
+  "plaintextValidation": [
+    {
+      "name": "UPLOAD",
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/UPLOAD.json",
+      "sha256": "60e3c5a43b286974db9f4a16c56efb9e45d651e8d16b7857452a608c9e9e420d"
+    },
+    {
+      "name": "READBACK",
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/READBACK.json",
+      "sha256": "0fe7263d3da7cedb3e8dc5d8d6557290e3aff597db5eea02a141c09571278fb0"
+    },
+    {
+      "name": "RESTORE",
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/RESTORE.json",
+      "sha256": "7f9a849552908c122bf525f8acbbea3acca649c3ac54e56cd5d8b7c0e9b45f30"
+    }
+  ],
+  "remote": "dev_archive_crypt:archives/Maktabah-Otzaria/closed-products/legacy-products-01/95b2475b9b593ee8a7641bc766f092b59c358e008146dfb59d82f76f2e0cdc96/b66349ddb4504ba0973ecdc9f3238f4f/products.tar.gz",
+  "remoteFsync": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/CIPHER_FSYNC.stdout",
+    "sha256": "049ee7ad1a010a025cbc3401cbde1777e3bd6f96a6b17042d1ca13e91f6ebf48"
+  },
+  "retiredSources": 0,
+  "schema": "otzaria.cipher-after-full-plaintext-validation/1",
+  "settlement": {
+    "allocationWindowHandbackAllowed": true,
+    "ownedGroups": [
+      4487,
+      4489,
+      6455,
+      6515,
+      6540,
+      6554,
+      16295,
+      16296,
+      16532
+    ],
+    "records": [
+      {
+        "name": "CIPHER_MAP",
+        "ownedGroups": [
+          6455
+        ],
+        "sha256": "be258d271fd371dfd7afbd5004de33c41cc1f80780b37fbb56c1227d22996caa",
+        "state": "PASS"
+      },
+      {
+        "name": "CIPHER_UNMAP",
+        "ownedGroups": [
+          6515
+        ],
+        "sha256": "b62ed6949e3d4d933b449104654f2eebd40d0b96a25b7d65006efc698fa547b9",
+        "state": "PASS"
+      },
+      {
+        "name": "CIPHER_OBSERVE",
+        "ownedGroups": [
+          6540
+        ],
+        "sha256": "9b1edb8a2ca588cb103b874a97eacecff82de351dc9883ea06bd151226ad87ef",
+        "state": "PASS"
+      },
+      {
+        "name": "UPLOAD",
+        "ownedGroups": [
+          4487,
+          4489
+        ],
+        "sha256": "60e3c5a43b286974db9f4a16c56efb9e45d651e8d16b7857452a608c9e9e420d",
+        "state": "PASS"
+      },
+      {
+        "name": "READBACK",
+        "ownedGroups": [
+          6554
+        ],
+        "sha256": "0fe7263d3da7cedb3e8dc5d8d6557290e3aff597db5eea02a141c09571278fb0",
+        "state": "PASS"
+      },
+      {
+        "name": "RESTORE",
+        "ownedGroups": [
+          16295,
+          16296
+        ],
+        "sha256": "7f9a849552908c122bf525f8acbbea3acca649c3ac54e56cd5d8b7c0e9b45f30",
+        "state": "PASS"
+      },
+      {
+        "name": "CIPHER_FSYNC",
+        "ownedGroups": [
+          16532
+        ],
+        "sha256": "8e1cfe1d531cb31966650f124627ae5c926fce278d4b93354f8c00af1eb33118",
+        "state": "PASS"
+      }
+    ],
+    "remainingGroups": [],
+    "signalsSentByTransport": 0
+  },
+  "status": "EXACT_CIPHER_DURABLE_AFTER_PLAINTEXT_PASS",
+  "synthetic": false,
+  "transport": {
+    "backend": "Original rclone crypt over existing Google Cloud SFTP",
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "nativeOrSigningAcceptance": false,
+    "nativeReadbackProof": {
+      "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e/RESULT.json",
+      "sha256": "a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a"
+    },
+    "publicEnvironment": {
+      "RCLONE_CONFIG_DEV_ARCHIVE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_SFTP_DISABLE_HASHCHECK": "true",
+      "RCLONE_SFTP_HOST": "100.90.102.126",
+      "RCLONE_SFTP_SSH": "/usr/bin/ssh -T -o BatchMode=yes -o ConnectTimeout=12 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ControlMaster=no -o ControlPath=none development-server",
+      "RCLONE_SFTP_USER": "d_povarsky"
+    },
+    "qualifiedOwners": {
+      "configPath": "/Users/m1/.config/rclone/rclone.conf",
+      "cryptSectionOpaqueSHA256": "3bc79d29c26d851f0603be7f66ea9f459cc90408bebafed353d8ac3540335be0",
+      "fullConfigSHA256": "f7745eac27cb01c9e7d127c33e191ae157e184722cde46421a14f7e705594fc6",
+      "knownHostsSHA256": "2c3d42cdce9e97afa08480bc44aa167ec72aa038ff919db2f14af9a93d38ac50",
+      "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+      "sshConfigSHA256": "cedde70dea9c5c62551c8bace030a25f69dc882ba57437e66f9ccfe68690a9e0",
+      "streamOwnerSHA256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    "restoreInstruction": "Set this exact process environment before original rclone cat/get. The unchanged persistent dev_archive_crypt default is Drive, not this object store.",
+    "schema": "otzaria.original-products-explicit-transport/1",
+    "vault": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130"
+  }
+}

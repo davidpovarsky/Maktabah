@@ -1,0 +1,28 @@
+{
+  "schema": "otzaria.custody-copy-prewrite-failure/1",
+  "job": {
+    "id": "job_feb27dea6feb",
+    "type": "job_result",
+    "source": "exec@host_7ec8382e82747448",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_7ec8382e82747448",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796092055.1971598,
+    "started_at": "2026-12-01T02:27:35.278250+00:00",
+    "finished_at": "2026-12-01T02:27:38.484850+00:00",
+    "duration_s": 3.21,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "#< CLIXML\r\nTraceback (most recent call last):\r\n  File \"C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\retain_restore_custody.py\", line 32, in <module>\r\n    assert len(b)==item['reference']['bytes'] and hashlib.sha256(b).hexdigest()==item['reference']['sha256']\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n<Objs Version=\"1.1.0.1\" xmlns=\"http://schemas.microsoft.com/powershell/2004/04\"><Obj S=\"progress\" RefId=\"0\"><TN RefId=\"0\"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S=\"progress\" RefId=\"1\"><TNRef RefId=\"0\" /><MS><I64 N=\"SourceId\">2</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>"
+  },
+  "classification": "Exact JSON reserialization did not match original bytes; assertion ran before creating the custody directory. Original remote replay result remains PASS. Corrected copier uses read-back raw bytes and retains this failed copy attempt."
+}

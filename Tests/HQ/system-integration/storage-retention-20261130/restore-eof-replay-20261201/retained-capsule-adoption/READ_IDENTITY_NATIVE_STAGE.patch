@@ -1,0 +1,39 @@
+--- accepted_native_stager.py
++++ one_versioned_helper_stager.py
+@@ -2,7 +2,8 @@
+ STATE=pathlib.Path("/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130")
+ CODE=STATE/"code-gc-durable-895164a2"
+ PROOF=STATE.parent/"gc-native-transport-20261130"
+-expected={'controller.py': '895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0', 'gc_archive_transport.py': '4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586', 'gc_cipher_durability.py': 'cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b', 'native_metadata.py': '4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4', 'stream_control.py': '3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5', 'SOURCE_BINDING.json': '64489dd8d74ea7b3d611e4214e9b48fffb7da48e36d4d7b0daa03f78da19a5c4', 'adopt_existing_capsule.py': 'ca215f1493ecb62beb0838ed7f10ade82378878d9e41d98757b134febbd9a6a6'}
++expected={'adopt_existing_capsule_v3.py': 'c5d42e0c8d6dadd64444d6a04cefac871bdfd8c2fcdd13b73d4866e2e58bf8d2'}
++prior={'controller.py': '895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0', 'gc_archive_transport.py': '4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586', 'gc_cipher_durability.py': 'cc07744de64dc2d97b39485e63316c96ab6297fe22f84d701a97c9199f4c237b', 'native_metadata.py': '4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4', 'stream_control.py': '3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5', 'SOURCE_BINDING.json': '64489dd8d74ea7b3d611e4214e9b48fffb7da48e36d4d7b0daa03f78da19a5c4', 'adopt_existing_capsule.py': 'ca215f1493ecb62beb0838ed7f10ade82378878d9e41d98757b134febbd9a6a6'}
+ sha=lambda raw:hashlib.sha256(raw).hexdigest()
+ def physical(p):
+  assert p.resolve(strict=True)==p and all(not x.is_symlink() for x in [p,*p.parents])
+@@ -22,7 +23,11 @@
+  values={name:value.encode("utf-8") for name,value in packet.items()}
+  assert sum(map(len,values.values()))<=128*1024
+  assert {name:sha(value) for name,value in values.items()}==expected
+- plan=json.loads(values["SOURCE_BINDING.json"])
++ physical(CODE)
++ assert CODE.stat().st_uid==501 and {p.name for p in CODE.iterdir()}==set(prior)
++ for name,digest in prior.items():
++  p=CODE/name;physical(p);assert p.is_file() and p.stat().st_uid==501 and sha(p.read_bytes())==digest
++ plan=json.loads((CODE/"SOURCE_BINDING.json").read_bytes())
+  preserved={}
+  for key in ("originalPreparedPlan","existingCompatibilityProof","existingDurabilityProof"):
+   original=pathlib.Path(plan[key]["path"]);physical(original)
+@@ -32,12 +37,11 @@
+   physical(path);f=path.open("r+");held.append(f);fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  result["freeBeforeBytes"]=free()
+  assert result["freeBeforeBytes"]>=2*1024**3+32*1024**2+256*1024
+- assert not os.path.lexists(CODE)
++ assert all(not os.path.lexists(CODE/name) for name in expected)
+  source=pathlib.Path(plan["source"]);physical(source);assert source.is_dir()
+  if PROOF.exists():
+   physical(PROOF);assert PROOF.is_dir() and PROOF.stat().st_uid==501
+  else:PROOF.mkdir(mode=0o700)
+- CODE.mkdir(mode=0o700)
+  for name,value in values.items():
+   with (CODE/name).open("xb") as f:
+    f.write(value);f.flush();os.fsync(f.fileno())

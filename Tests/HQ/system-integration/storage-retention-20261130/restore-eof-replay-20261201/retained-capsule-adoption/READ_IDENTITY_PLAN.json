@@ -1,0 +1,61 @@
+{
+  "adoption": {
+    "deletions": 0,
+    "locks": "Unchanged 120-second two-maintenance-lock guard plus exact scope owner lock",
+    "metadataAdmissionBytes": 2148532224,
+    "missingOrUnsettledResultMeansHandback": false,
+    "newPlanDerivations": 0,
+    "outerSeconds": 300,
+    "uploads": 0
+  },
+  "controllerSHA256": "895164a2f577af636d36a290a717e912f5da9bb965139ecd8c7a42b90bb5fcd0",
+  "diagnosis": "Full stat_result equality observed changed on first PLAN read; subsequent exact hash/identity projection retained eb03 and atime at that failed-read epoch. No before snapshot from the failed call is claimed.",
+  "exactExistingPlan": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/PLAN.json",
+    "sha256": "eb03a9e0e75602c03d953605da9dc63e34f302c6e566071c7a81e47d268b857e"
+  },
+  "files": {
+    "READ_IDENTITY.patch": {
+      "bytes": 1290,
+      "sha256": "ea94d9620100d548b3375cb306d451a250856d7c8ecf414787e21acff6d4f38d"
+    },
+    "READ_IDENTITY_ENTRY.patch": {
+      "bytes": 1570,
+      "sha256": "f37594d1fc829cbef0db97094cd4d98e29708692508101f007faf0bbcfa18336"
+    },
+    "READ_IDENTITY_NATIVE_STAGE.patch": {
+      "bytes": 3276,
+      "sha256": "7e3634f7e425c7b88373f8e54749d5b133ae2d5b57b35902bd29b270af8a5d6c"
+    },
+    "adopt_scope01_read_identity_entry.py": {
+      "bytes": 1326,
+      "sha256": "6a40c9e5d13af97078a8e4822f7522f96e76268f4a2aa69c616b75a4a7321bf6"
+    },
+    "stage_read_identity_windows.py": {
+      "bytes": 23009,
+      "sha256": "9f0d615baaeb3dbba24be65ccbdfe80601fb060e9a1a55d68bd28f23ac1f556a"
+    }
+  },
+  "macOperationsExecuted": 0,
+  "onlyHelperChange": "Compare dev, ino, mode, uid, gid, nlink, size, mtime_ns, ctime_ns; exclude access time only. Every other helper AST node is unchanged.",
+  "operationOrder": [
+    "Stage only the exact new helper beside all seven hash-matching original files, no overwrite",
+    "One original bounded metadata adoption using the existing plan",
+    "Only actual adoption success permits original Products execution"
+  ],
+  "preservedHelperSHA256": "ca215f1493ecb62beb0838ed7f10ade82378878d9e41d98757b134febbd9a6a6",
+  "priorAdoptionJob": "job_df10550504da",
+  "priorOutcome": "Refused while reading exact PLAN, before locks/new adoption directory/index publication",
+  "schema": "otzaria.capsule-read-identity-continuation/1",
+  "stage": {
+    "maximumSeconds": 90,
+    "packetBytes": 4749,
+    "sameOriginalWindowsFunctionsAndNonliteralAST": true,
+    "sourceBytes": 13775
+  },
+  "versionedHelper": {
+    "bytes": 13775,
+    "name": "adopt_existing_capsule_v3.py",
+    "sha256": "c5d42e0c8d6dadd64444d6a04cefac871bdfd8c2fcdd13b73d4866e2e58bf8d2"
+  }
+}

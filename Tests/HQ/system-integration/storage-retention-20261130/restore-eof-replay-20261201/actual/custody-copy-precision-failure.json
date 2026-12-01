@@ -1,0 +1,28 @@
+{
+  "schema": "otzaria.custody-copy-precision-failure/1",
+  "job": {
+    "id": "job_bc78e28b83d5",
+    "type": "job_result",
+    "source": "exec@host_7ec8382e82747448",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_7ec8382e82747448",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796092353.8293543,
+    "started_at": "2026-12-01T02:32:33.918580+00:00",
+    "finished_at": "2026-12-01T02:32:37.226917+00:00",
+    "duration_s": 3.31,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "#< CLIXML\r\nTraceback (most recent call last):\r\n  File \"C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-durability-review-20261201\\scope01\\retain_restore_custody_v2.py\", line 36, in <module>\r\n    assert json.loads(b)==item['value']\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n<Objs Version=\"1.1.0.1\" xmlns=\"http://schemas.microsoft.com/powershell/2004/04\"><Obj S=\"progress\" RefId=\"0\"><TN RefId=\"0\"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S=\"progress\" RefId=\"1\"><TNRef RefId=\"0\" /><MS><I64 N=\"SourceId\">2</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>"
+  },
+  "classification": "Comparison detected rounded nanosecond integers in the prior in-memory JS projection before creating the repository directory. Recovered original Python stdout and raw receipts are exact; no original Mac acceptance changed."
+}

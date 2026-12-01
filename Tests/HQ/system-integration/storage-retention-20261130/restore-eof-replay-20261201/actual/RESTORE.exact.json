@@ -1,0 +1,51 @@
+{
+  "bytes": 466882560,
+  "bytesReadAfterObservedExtractorClose": 0,
+  "consumer": [
+    "/usr/bin/tar",
+    "--mac-metadata",
+    "--fflags",
+    "--xattrs",
+    "--acls",
+    "-xpf",
+    "-",
+    "-C",
+    "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/products/native-restore/Products"
+  ],
+  "eof": true,
+  "exitCodes": [
+    0,
+    0
+  ],
+  "extractorInputClosed": {
+    "observedAtInputBytes": 466882560,
+    "operation": "close"
+  },
+  "finishedAt": "2026-12-01T02:19:17.632848+00:00",
+  "freeAfterBytes": 3778965504,
+  "freeBeforeBytes": 5515304960,
+  "ownedPIDs": [
+    16295,
+    16296
+  ],
+  "producer": [
+    "/Users/m1/.local/bin/rclone",
+    "cat",
+    "dev_archive_crypt:archives/Maktabah-Otzaria/closed-products/legacy-products-01/95b2475b9b593ee8a7641bc766f092b59c358e008146dfb59d82f76f2e0cdc96/b66349ddb4504ba0973ecdc9f3238f4f/products.tar.gz"
+  ],
+  "pump": {
+    "bytes": 466882560,
+    "bytesReadAfterObservedExtractorClose": 0,
+    "eof": true,
+    "extractorInputClosed": {
+      "observedAtInputBytes": 466882560,
+      "operation": "close"
+    },
+    "sha256": "52ff8826667a2d03dae9776051d1363b9cb2543dc8d05d9d15ab6c08c7ed9dfa"
+  },
+  "schemaVersion": 1,
+  "seconds": 900,
+  "sha256": "52ff8826667a2d03dae9776051d1363b9cb2543dc8d05d9d15ab6c08c7ed9dfa",
+  "startedAt": "2026-12-01T02:18:46.374574+00:00",
+  "state": "PASS"
+}

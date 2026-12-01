@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-01T02:18:38.356863+00:00",
+  "existingArchive": {
+    "bytes": 466882560,
+    "sha256": "52ff8826667a2d03dae9776051d1363b9cb2543dc8d05d9d15ab6c08c7ed9dfa"
+  },
+  "failure": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/RESULT.json",
+    "sha256": "b698a5071464c2d4d1038cedb40d34a6004c58ff2d6c5ae4ef624472ebdc84b1"
+  },
+  "finishedAt": "2026-12-01T02:18:42.915765+00:00",
+  "freeAfterBytes": 5515747328,
+  "freeBeforeBytes": 3859480576,
+  "manifest": {
+    "path": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-2e3a3c8648f24505af4d4ce634a63fef/FAILED_RESTORE_MANIFEST.json",
+    "sha256": "ca11f86a47f733b25df4906ff671b4716df51fdf8be9e7b66440ae2c7f76d705"
+  },
+  "observedFreeBytesChange": 1656266752,
+  "originalProductsRemoved": 0,
+  "reason": "Reproducible failed extraction only; complete known object retained",
+  "removedEntries": 2683,
+  "root": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-01-controller-20261130/plan-gc-durable-8956e39e698a4c6785f146f2fdf3c113/attempt-0370e1ddc0e54fbabb03ddcf7b191ccd/products/native-restore/Products",
+  "rootIdentity": {
+    "bytes": 96,
+    "ctimeNS": 1796090218448034006,
+    "device": 16777232,
+    "gid": 20,
+    "inode": 94491009,
+    "mode": 16832,
+    "mtimeNS": 1796090218448034006,
+    "nlink": 3,
+    "uid": 501
+  },
+  "schema": "otzaria.reconstructible-failed-restore-cleanup/1",
+  "state": "EXACT_FAILED_SCRATCH_REMOVED"
+}

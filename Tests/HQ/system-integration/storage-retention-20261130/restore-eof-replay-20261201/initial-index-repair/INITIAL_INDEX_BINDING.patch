@@ -1,0 +1,11 @@
+--- scope01-qualified-controller.py
++++ scope01-index-init-controller.py
+@@ -397,6 +397,8 @@
+         current = index()
+         transport.check_index(current)
+         durability.check_index(current)
++        current['transport'] = transport.current_binding()
++        current['ciphertextDurabilityPolicy'] = durability.current_binding()
+         if current['capsule'] is None:
+             if sha256_file(plan['directoryMetadata']) != plan['directoryMetadataSHA256']:
+                 raise RuntimeError('original parent metadata changed')
