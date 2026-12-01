@@ -1,0 +1,234 @@
+{
+  "original_receipt_sha256": "49f6f607522df73661e9aa68c6cc454649338cea8d9d54d9a7b96b6911248ce7",
+  "changed_locations_only": true,
+  "differences": [
+    {
+      "index": 27,
+      "kind": "module_cache",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-87f26c/ModuleCache",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/ModuleCache"
+    },
+    {
+      "index": 34,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/BackendTransitionAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/BackendTransitionAcceptanceTests.swift"
+    },
+    {
+      "index": 35,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/BookHistoryScopeAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/BookHistoryScopeAcceptanceTests.swift"
+    },
+    {
+      "index": 36,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/Build8401SevenDefectsAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/Build8401SevenDefectsAcceptanceTests.swift"
+    },
+    {
+      "index": 37,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/Build8601ThreeRegressionsAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/Build8601ThreeRegressionsAcceptanceTests.swift"
+    },
+    {
+      "index": 38,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/DeepLinkedCommentaryAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/DeepLinkedCommentaryAcceptanceTests.swift"
+    },
+    {
+      "index": 39,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/FaithfulReaderUIAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/FaithfulReaderUIAcceptanceTests.swift"
+    },
+    {
+      "index": 40,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/GlobalSearchNativeAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/GlobalSearchNativeAcceptanceTests.swift"
+    },
+    {
+      "index": 41,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/HanlinConsumerAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/HanlinConsumerAcceptanceTests.swift"
+    },
+    {
+      "index": 42,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/HighlightAnnotationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/HighlightAnnotationAcceptanceTests.swift"
+    },
+    {
+      "index": 43,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/HistoryLocalizationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/HistoryLocalizationAcceptanceTests.swift"
+    },
+    {
+      "index": 44,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/MaktabahUITestBase.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/MaktabahUITestBase.swift"
+    },
+    {
+      "index": 45,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/MiniAppsAnnotationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/MiniAppsAnnotationAcceptanceTests.swift"
+    },
+    {
+      "index": 46,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeAnnotationSelectionAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeAnnotationSelectionAcceptanceTests.swift"
+    },
+    {
+      "index": 47,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift"
+    },
+    {
+      "index": 48,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift"
+    },
+    {
+      "index": 49,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeHistoryRecordAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeHistoryRecordAcceptanceTests.swift"
+    },
+    {
+      "index": 50,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeLibraryTOCComponentAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeLibraryTOCComponentAcceptanceTests.swift"
+    },
+    {
+      "index": 51,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativePublicSearchContinuationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativePublicSearchContinuationAcceptanceTests.swift"
+    },
+    {
+      "index": 52,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeReaderTabAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeReaderTabAcceptanceTests.swift"
+    },
+    {
+      "index": 53,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeRoutingAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeRoutingAcceptanceTests.swift"
+    },
+    {
+      "index": 54,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeSavedResultsAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSavedResultsAcceptanceTests.swift"
+    },
+    {
+      "index": 55,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeSearchContinuationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSearchContinuationAcceptanceTests.swift"
+    },
+    {
+      "index": 56,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeSearchEntryAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSearchEntryAcceptanceTests.swift"
+    },
+    {
+      "index": 57,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeSefariaSurfaceAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSefariaSurfaceAcceptanceTests.swift"
+    },
+    {
+      "index": 58,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeSiriAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeSiriAcceptanceTests.swift"
+    },
+    {
+      "index": 59,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeStudySheetAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeStudySheetAcceptanceTests.swift"
+    },
+    {
+      "index": 60,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeWorkspaceComponentAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeWorkspaceComponentAcceptanceTests.swift"
+    },
+    {
+      "index": 61,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/NativeWorkspaceSelectionAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/NativeWorkspaceSelectionAcceptanceTests.swift"
+    },
+    {
+      "index": 62,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/OriginalEditorAnnotationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/OriginalEditorAnnotationAcceptanceTests.swift"
+    },
+    {
+      "index": 63,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/ProductionAnnotationEditorAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/ProductionAnnotationEditorAcceptanceTests.swift"
+    },
+    {
+      "index": 64,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/ProductionOtzariaAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/ProductionOtzariaAcceptanceTests.swift"
+    },
+    {
+      "index": 65,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/PullNavigationAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/PullNavigationAcceptanceTests.swift"
+    },
+    {
+      "index": 66,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/R27NativeInteractionAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/R27NativeInteractionAcceptanceTests.swift"
+    },
+    {
+      "index": 67,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/SefariaEmbeddedAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/SefariaEmbeddedAcceptanceTests.swift"
+    },
+    {
+      "index": 68,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/Sidebar11201AcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/Sidebar11201AcceptanceTests.swift"
+    },
+    {
+      "index": 69,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/StudyLayoutAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/StudyLayoutAcceptanceTests.swift"
+    },
+    {
+      "index": 70,
+      "kind": "source_location",
+      "before": "/Users/m1/builds/otzaria-unified-study-release-20261129/ui-test-apple-typecheck-6859735/Sources/iPadTabBarAcceptanceTests.swift",
+      "after": "/Users/m1/builds/Maktabah-otz-pro02-20261201/native-reader-uitest-typecheck-db9e537207-attempt1/Sources/iPadTabBarAcceptanceTests.swift"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "at": "2026-12-01T21:31:49.684269+00:00",
+  "previous": "8b341699add750b4292be6e290ada7d34d7d7c29",
+  "head": "3d915d1668b93de2819d666463370b20d5f5171a",
+  "parents": [
+    "8b341699add750b4292be6e290ada7d34d7d7c29",
+    "31b158fa6f87c76a15f6c007d0c9bb0c5b115036",
+    "ff761fb0a9498cda86ccc6a20f4f081ce9f9f5dd"
+  ],
+  "original_commits": [
+    "31b158fa6f87c76a15f6c007d0c9bb0c5b115036",
+    "ff761fb0a9498cda86ccc6a20f4f081ce9f9f5dd"
+  ],
+  "source_tree": "dd05d5864a90262ade49fe5f3338d5f8b83e3a34",
+  "storage_sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390",
+  "source_paths": [
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+  ],
+  "ui_product_vendor_project_workflows_unchanged": true,
+  "status": ""
+}
