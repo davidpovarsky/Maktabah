@@ -1,0 +1,26 @@
+{
+  "name": "psalms35-rashi",
+  "url": "https://www.sefaria.org/api/v3/texts/Psalms%2035?version=english%7CThe+Rashi+Ketuvim+by+Rabbi+Shraga+Silverstein&version=source&fill_in_missing_segments=0&return_format=text_only",
+  "status": 200,
+  "bytes": 29686,
+  "sha256": "786d5916a0f44be048b2660dd6a079709916d8af0688e7a96f23fd27a8c04ea0",
+  "observedAt": "2026-11-26T23:49:11.364297+00:00",
+  "versionTitle": "The Rashi Ketuvim by Rabbi Shraga Silverstein",
+  "language": "en",
+  "versions": [
+    {
+      "versionTitle": "The Rashi Ketuvim by Rabbi Shraga Silverstein",
+      "language": "en",
+      "isSource": false,
+      "segments": 28,
+      "license": "CC-BY"
+    },
+    {
+      "versionTitle": "Miqra according to the Masorah",
+      "language": "he",
+      "isSource": true,
+      "segments": 28,
+      "license": "CC-BY-SA"
+    }
+  ]
+}

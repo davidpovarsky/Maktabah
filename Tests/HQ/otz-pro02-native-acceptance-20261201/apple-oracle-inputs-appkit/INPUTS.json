@@ -1,0 +1,260 @@
+{
+  "appleOracleExecuted": false,
+  "closedFiles": [
+    {
+      "bytes": 32419,
+      "path": "LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "bytes": 12572,
+      "path": "SefariaModels.swift",
+      "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+    },
+    {
+      "bytes": 22303,
+      "path": "SefariaDTOs.swift",
+      "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+    },
+    {
+      "bytes": 14329,
+      "path": "String+Arabic.swift",
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+    },
+    {
+      "bytes": 1266,
+      "path": "ProcessedArabicContent.swift",
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "bytes": 12565,
+      "path": "OriginalReaderBodyPipeline.swift",
+      "sha256": "2779b0413071fcc4fb25f39350a8ab53c796787f9caa460e22269e8e6173525b"
+    },
+    {
+      "bytes": 17644,
+      "path": "OriginalReaderTextCleaning.swift",
+      "sha256": "4d8fe8ab28feb3eb6c7421e74803fec7e48825169252e7be7f5220b1817c6e6f"
+    },
+    {
+      "bytes": 793,
+      "path": "OriginalReaderBodyDependencies.swift",
+      "sha256": "e11b263d695a9a884c31b4da4374097864ebb133f196abc5d1569b96b2758810"
+    },
+    {
+      "bytes": 4594,
+      "path": "OriginalAttributedPublication.swift.txt",
+      "sha256": "996595a40eb21871926295e682428aae8649835d91d2c44d532e7c0e1061850f"
+    },
+    {
+      "bytes": 29652,
+      "path": "psalms35-jps1917.json",
+      "sha256": "fdf3636978eb8c561d183939e44ae6ed9d8bb6c5962460f1d8c9aed2f6b2e8e5"
+    },
+    {
+      "bytes": 871,
+      "path": "psalms35-jps1917-receipt.json",
+      "sha256": "16eae6a51077b8c36a92fe08ff4670e0cd0d509257ccc1b6d7e229eade852c42"
+    },
+    {
+      "bytes": 29686,
+      "path": "psalms35-rashi.json",
+      "sha256": "786d5916a0f44be048b2660dd6a079709916d8af0688e7a96f23fd27a8c04ea0"
+    },
+    {
+      "bytes": 843,
+      "path": "psalms35-rashi-receipt.json",
+      "sha256": "9d604e0a804797c4dbab58473b7cc0ed8902559cbea67083a40eb96f4302d635"
+    },
+    {
+      "bytes": 29143,
+      "path": "psalms35-koren.json",
+      "sha256": "547b7394d5437541632f0ed6012899e3d0e1f32bddc7b05fae6cbf35cb04eb53"
+    },
+    {
+      "bytes": 786,
+      "path": "psalms35-koren-receipt.json",
+      "sha256": "945555ba81fbe8df8321cb8c239b8e49b853704048640b580d0f2b2f0f555f7c"
+    },
+    {
+      "bytes": 87140,
+      "path": "original-search-context-oracle.json",
+      "sha256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890"
+    },
+    {
+      "bytes": 9796,
+      "path": "OriginalReaderEditionOracle.swift",
+      "sha256": "82fae7ec6c5a0267043a990ba71106d70a18875820bd8db2e76a019706161d4f"
+    }
+  ],
+  "exactFragments": [
+    {
+      "byteOffset": 188,
+      "bytes": 3964,
+      "end": "/// ArabicTextRenderer.swift - NEW FILE",
+      "sha256": "33820e523cf99e24ba101799070e8175d7cc8ab2fb6fc561ecac472f126ea32d",
+      "source": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "struct ArabicRenderResult {"
+    },
+    {
+      "byteOffset": 5946,
+      "bytes": 2162,
+      "end": "    func applyAnnotations(",
+      "sha256": "b8e199e1be77f9475e0a60da6ebd3dc7d00a126d5a79ec2f99f5e1957ea4e7db",
+      "source": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "        private func buildProcessedArabicContent("
+    },
+    {
+      "byteOffset": 16204,
+      "bytes": 6105,
+      "end": null,
+      "sha256": "46854010efc59a204a0c9dcfdfef9bec5598a01f6833b0cd240ba035edcc8d91",
+      "source": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "struct HonorificReplacementResult {"
+    },
+    {
+      "byteOffset": 0,
+      "bytes": 17642,
+      "end": "    func replaceKutubCodes(",
+      "sha256": "39c3893766350d117d9e3ac182163845f0b17abe4f250dfd3981024a0129e320",
+      "source": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "start": "//\n//  String+TextCleaning.swift"
+    },
+    {
+      "byteOffset": 191,
+      "bytes": 365,
+      "end": "    static func registerSingleFont(",
+      "sha256": "3f32c64902489cb4f0b7daef1b471c50dca82482259a957e397831cb5ad2b818",
+      "source": "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "start": "enum ArabicFont: String, CaseIterable {"
+    },
+    {
+      "byteOffset": 440,
+      "bytes": 187,
+      "end": "    // MARK: - lineHeight",
+      "sha256": "bdbc38dd09608fb4fff21c98ae5a941ac78b466b1aae292819d482bf9eebeeac",
+      "source": "Source/Core/Configuration/UserDefaults.swift",
+      "start": "    var textViewFontName: String {"
+    },
+    {
+      "byteOffset": 12626,
+      "bytes": 49,
+      "end": "        static let backgroundColorLight",
+      "sha256": "3cb116b6370493b8c9396edfc6fdbd7c7d67aae2aa6dc1884017e65f93d1a1fb",
+      "source": "Source/Core/Configuration/UserDefaults.swift",
+      "start": "        static let fontName = \"textViewFontName\""
+    },
+    {
+      "byteOffset": 321,
+      "bytes": 113,
+      "end": "/// State untuk satu instance viewer",
+      "sha256": "f4f45ad0c8d4e4fa672346e00c96af412737b3873c744a0cca805a83cb4c56c3",
+      "source": "Source/Features/Reader/Models/ReaderState.swift",
+      "start": "struct CleanedTextResult {"
+    },
+    {
+      "byteOffset": 9840,
+      "bytes": 4594,
+      "end": "    private func applyAnnotation(",
+      "sha256": "996595a40eb21871926295e682428aae8649835d91d2c44d532e7c0e1061850f",
+      "source": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "start": "    private func createAttributedString("
+    }
+  ],
+  "extractionBoundary": "Original Reader content-processing methods and source/display range mapping are byte-identical. Only standalone access wrappers are added. Original attributed publication is retained for review. This is not an application or renderer/UI acceptance.",
+  "nativeUIExecuted": false,
+  "originalSearchContextSHA256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890",
+  "rawResponsesAndReceipts": [
+    {
+      "bytes": 29652,
+      "path": "psalms35-jps1917.json",
+      "sha256": "fdf3636978eb8c561d183939e44ae6ed9d8bb6c5962460f1d8c9aed2f6b2e8e5"
+    },
+    {
+      "bytes": 871,
+      "path": "psalms35-jps1917-receipt.json",
+      "sha256": "16eae6a51077b8c36a92fe08ff4670e0cd0d509257ccc1b6d7e229eade852c42"
+    },
+    {
+      "bytes": 29686,
+      "path": "psalms35-rashi.json",
+      "sha256": "786d5916a0f44be048b2660dd6a079709916d8af0688e7a96f23fd27a8c04ea0"
+    },
+    {
+      "bytes": 843,
+      "path": "psalms35-rashi-receipt.json",
+      "sha256": "9d604e0a804797c4dbab58473b7cc0ed8902559cbea67083a40eb96f4302d635"
+    },
+    {
+      "bytes": 29143,
+      "path": "psalms35-koren.json",
+      "sha256": "547b7394d5437541632f0ed6012899e3d0e1f32bddc7b05fae6cbf35cb04eb53"
+    },
+    {
+      "bytes": 786,
+      "path": "psalms35-koren-receipt.json",
+      "sha256": "945555ba81fbe8df8321cb8c239b8e49b853704048640b580d0f2b2f0f555f7c"
+    }
+  ],
+  "schema": 1,
+  "sourceFiles": {
+    "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift": {
+      "bytes": 4642,
+      "sha256": "880c439d6d53efbd15bfdbe573c6f3f3436fb8eaf00be37ce025c304968b73c1"
+    },
+    "Source/ChavrusaText/Testing/ReaderRenderedHighlightInspector.swift": {
+      "bytes": 6746,
+      "sha256": "bdfa1b65d109e82317c5c52d4e447e7d8863b5d722fc77c464108a453ab2a5ef"
+    },
+    "Source/Core/Configuration/Typhography/ArabicFont.swift": {
+      "bytes": 3112,
+      "sha256": "479a02ccc379c1d08e850f0dd4350b84368db84ab8a1c154ae53a8c052b3cd83"
+    },
+    "Source/Core/Configuration/UserDefaults.swift": {
+      "bytes": 13671,
+      "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311"
+    },
+    "Source/Core/TextProcessing/ArabicTextRenderer.swift": {
+      "bytes": 22309,
+      "sha256": "54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39"
+    },
+    "Source/Core/TextProcessing/String+Arabic.swift": {
+      "bytes": 14329,
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+    },
+    "Source/Core/TextProcessing/String+TextCleaning.swift": {
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    "Source/Features/Reader/Models/ProcessedArabicContent.swift": {
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    "Source/Features/Reader/Models/ReaderState.swift": {
+      "bytes": 7064,
+      "sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63"
+    },
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 14955,
+      "sha256": "2b5a1f9a4c0e2644e1249f7922a41c6af5dbd6b21a64177f27980ca6537ad7b2"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 12572,
+      "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+    },
+    "Source/Sefaria/Network/SefariaDTOs.swift": {
+      "bytes": 22303,
+      "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+    },
+    "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+      "bytes": 61208,
+      "sha256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9"
+    }
+  },
+  "sourceRevision": "bd00d8d5812c2c59442c001811986c864efe9939",
+  "status": "STAGED_ORIGINAL_APPLE_CONTENT_ORACLE_NOT_EXECUTED"
+}
