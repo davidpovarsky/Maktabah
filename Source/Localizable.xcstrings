@@ -16551,6 +16551,62 @@
           }
         }
       }
+    },
+    "Prepare note draft": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعداد مسودة ملاحظة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare note draft"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הכנת טיוטת הערה"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siapkan draf catatan"
+          }
+        }
+      }
+    },
+    "The note draft could not be opened for the original reader selection.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح مسودة الملاحظة للتحديد الأصلي في القارئ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note draft could not be opened for the original reader selection."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לפתוח את טיוטת ההערה עבור הבחירה המקורית בקורא."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draf catatan tidak dapat dibuka untuk teks asli yang dipilih di pembaca."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
