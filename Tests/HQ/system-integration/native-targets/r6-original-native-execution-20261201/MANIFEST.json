@@ -1,0 +1,271 @@
+{
+  "actualSourceSHA": "ab51181245787acc06210bc3c1ee1e27615021ff",
+  "currentActualCompilerInvocations": 1,
+  "currentNativeCompilerExitCode": null,
+  "currentNativeJob": "job_d8a38942d800",
+  "currentNativeStatus": "REFUSED_OR_PARTIAL_NATIVE_COMPONENT_RETAINED",
+  "evidenceBranchOnly": "codex/otzaria-r6-source-preparation-evidence-20261130",
+  "fullNativeAcceptance": false,
+  "historicalActualCompilerInvocations": 3,
+  "intentsComponentCompilePassed": false,
+  "largeOriginalLogsAndXcresults": "Retained unchanged at original Mac scopes; original receipt-bound identities are packaged.",
+  "receiptPreparationActualInvocations": 1,
+  "receiptPreparationReplays": 0,
+  "records": [
+    {
+      "bytes": 8464,
+      "name": "historical/first-cap/MAC_RESULT.json",
+      "sha256": "8ca62fb08e0aaf99112a3da91afe2d85efdbad8a368d2f7e809d48095c072234",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-attempt2\\ACTUAL_MAC_RESULT.json"
+    },
+    {
+      "bytes": 1119,
+      "name": "historical/first-cap/WINDOWS_RESULT.json",
+      "sha256": "e17b014b645a34cb76fe606d4ba6accc9e20fce2635a48de3e9a3cee8baf7331",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-attempt2\\RESULT.json"
+    },
+    {
+      "bytes": 14183,
+      "name": "historical/prebuild-source-binding-failure/MAC_RESULT.json",
+      "sha256": "7aa7d785a37fe6afda96e2abb7b40608f328c1372e09b9c2fa60974c9181562b",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt2\\ACTUAL_MAC_RESULT.json"
+    },
+    {
+      "bytes": 1120,
+      "name": "historical/prebuild-source-binding-failure/WINDOWS_RESULT.json",
+      "sha256": "fb8683a62d6453496de7c1e3ac763be1c4101862901a6f61f61b5479b9794a30",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt2\\RESULT.json"
+    },
+    {
+      "bytes": 11356,
+      "name": "historical/second-cap/MAC_RESULT.json",
+      "sha256": "ace54fd432c8046b625c154e979f749a030cc7c8f76073eb7f205b712599248d",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt1\\ACTUAL_MAC_RESULT.json"
+    },
+    {
+      "bytes": 1120,
+      "name": "historical/second-cap/WINDOWS_RESULT.json",
+      "sha256": "ca7bd195ad589f20bfe27456f6e039fedba4eeb5cda23a13ecfb91a4c46f804a",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt1\\RESULT.json"
+    },
+    {
+      "bytes": 16059,
+      "name": "native-continuation/actual/MAC_RESULT.json",
+      "sha256": "f444f137fe0623da5d50537d885c9add651e54d424b4483fb1fd9cbb5059d6e6",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt3\\ACTUAL_MAC_RESULT.json"
+    },
+    {
+      "bytes": 1120,
+      "name": "native-continuation/actual/WINDOWS_RESULT.json",
+      "sha256": "1774fcf6e86493416a9d441d0d24a4a3c7a220ad9448a66b1be04062161c01ea",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt3\\RESULT.json"
+    },
+    {
+      "bytes": 539,
+      "name": "native-continuation/actual/ssh.stderr.log",
+      "sha256": "7af9284befb012a0ce24e72088b3936c853af2bbc011701eebac6486f80c2eac",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt3\\ssh.stderr.log"
+    },
+    {
+      "bytes": 16738,
+      "name": "native-continuation/actual/ssh.stdout.log",
+      "sha256": "3c395115ffee3298d08a1187ff1ab67b0deeed4e03713af0a0bc49c9755ccd79",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-incremental-attempt3\\ssh.stdout.log"
+    },
+    {
+      "bytes": 7278,
+      "name": "native-continuation/source/FREEZE.json",
+      "sha256": "c801139914b591918e6094fae8c740b9970fd12e686eae725f10d2d1b30ecaea",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\FREEZE.json"
+    },
+    {
+      "bytes": 8828,
+      "name": "native-continuation/source/ORIGINAL_RECEIPT_PREPARATION.json",
+      "sha256": "436d4a3cc9fe4c6e7b638301533f5fa0150f0f26a68bfaf6d11836bf4d1e771a",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\ORIGINAL_RECEIPT_PREPARATION.json"
+    },
+    {
+      "bytes": 15698,
+      "name": "native-continuation/source/PARTIAL_REUSE_PLAN.json",
+      "sha256": "9fe51aee71845826a91616a4eaf545203820234b43c1ccd39ff689e7486dcc08",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\PARTIAL_REUSE_PLAN.json"
+    },
+    {
+      "bytes": 65396,
+      "name": "native-continuation/source/PLAN.json",
+      "sha256": "458bc599d943b8ddcb9b69e32ff56f7a9f351a6d1b236ebffc3f37bfb4da7319",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\PLAN.json"
+    },
+    {
+      "bytes": 39392,
+      "name": "native-continuation/source/PLAN_DELTA.patch",
+      "sha256": "3e62cca82784c980c17d1e901aea5b2093f80dfa4f34e663c4a4501e200e9936",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\PLAN_DELTA.patch"
+    },
+    {
+      "bytes": 12929,
+      "name": "native-continuation/source/SOURCE_DELTA.patch",
+      "sha256": "b2e95bc5419cef6a2b1cf22f895029d2b556cae85b11c04e42eca028928bac35",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\SOURCE_DELTA.patch"
+    },
+    {
+      "bytes": 5170,
+      "name": "native-continuation/source/TRANSPORT_DELTA.patch",
+      "sha256": "e31b6da9bf4cf533901e83c95163e2bd1e86cc17d249467e5f84ac2c4ea0348a",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\TRANSPORT_DELTA.patch"
+    },
+    {
+      "bytes": 48979,
+      "name": "native-continuation/source/native_intents_component.py",
+      "sha256": "90690814b16814387b8644d648a882e4de9a4f343a0792d516612b2225ec58ec",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\intents-first-build-review\\v5-three-prior-scopes-original-receipts\\native_intents_component.py"
+    },
+    {
+      "bytes": 6201,
+      "name": "original-provenance-diagnosis/ACTUAL_FIELD_COMPARISON.json",
+      "sha256": "766ecb3cfccc1a9783dede4467c68a66a5e5b4619f8a14e115ac65464e71d007",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\ACTUAL_FIELD_COMPARISON.json"
+    },
+    {
+      "bytes": 3325,
+      "name": "original-provenance-diagnosis/ACTUAL_FIRST_ERROR.json",
+      "sha256": "df710503a40004cb91634414e3ccefcfe5ef7391ba3ab7b13c31490613847b1a",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\ACTUAL_FIRST_ERROR.json"
+    },
+    {
+      "bytes": 3596,
+      "name": "original-receipt-preparation/COMPACT_CUSTODY.json",
+      "sha256": "5c88b422d69d377405bae2823c4f038263b559704938201aedeb2934382ead6a",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\COMPACT_CUSTODY.json"
+    },
+    {
+      "bytes": 9875,
+      "name": "original-receipt-preparation/actual/ACTUAL_MAC_RESULT.json",
+      "sha256": "902f50e347d92d9b3d5e51354e96d52400d59019d4a07060a83d0693ca1cbc57",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\ACTUAL_MAC_RESULT.json"
+    },
+    {
+      "bytes": 198,
+      "name": "original-receipt-preparation/actual/AUTH_ORIGINAL_VERIFY.json",
+      "sha256": "9b3b847351a5c1019ce43adab24946c8085ea0467703f7a26f9909cbedbee7d6",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\AUTH_ORIGINAL_VERIFY.json"
+    },
+    {
+      "bytes": 203,
+      "name": "original-receipt-preparation/actual/NATIVE_ORIGINAL_VERIFY.json",
+      "sha256": "012a1c562c49749de809df85ef57109291534b874614ef8302a22f1419c72a48",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\NATIVE_ORIGINAL_VERIFY.json"
+    },
+    {
+      "bytes": 2566,
+      "name": "original-receipt-preparation/actual/NEW_auth_receipt.json",
+      "sha256": "b071b3761730a58d38141844a266fe47be5b21ff7485926c553b5e59f3af9050",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\NEW_auth_receipt.json"
+    },
+    {
+      "bytes": 7873,
+      "name": "original-receipt-preparation/actual/NEW_native_receipt.json",
+      "sha256": "e8e19a964186f489286b2c215c60fbf2e24d4deff1b8bff3f1706fe6d24bcc15",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\NEW_native_receipt.json"
+    },
+    {
+      "bytes": 2566,
+      "name": "original-receipt-preparation/actual/OLD_auth_receipt.json",
+      "sha256": "ebef6f56af672f9f44885810eb0b0495940dfc670ad3404b2ae1c25c018e0ec9",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\OLD_auth_receipt.json"
+    },
+    {
+      "bytes": 7873,
+      "name": "original-receipt-preparation/actual/OLD_native_receipt.json",
+      "sha256": "2062e8eb0c107c69376207e5119e0b659c805969a654612969e7748128defa8d",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\OLD_native_receipt.json"
+    },
+    {
+      "bytes": 407,
+      "name": "original-receipt-preparation/actual/ORIGINAL_VERIFICATION_RESULT.json",
+      "sha256": "a833a724b26b1dae0febeea7ee7515fc5f3209863040d7719efa480c539d2457",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\ORIGINAL_VERIFICATION_RESULT.json"
+    },
+    {
+      "bytes": 332,
+      "name": "original-receipt-preparation/actual/PREPARATION_STARTED.json",
+      "sha256": "9371f108e25927ff65fa3ee9a16e5703397fd0a270bdf23dd8af9856847caace",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\PREPARATION_STARTED.json"
+    },
+    {
+      "bytes": 345,
+      "name": "original-receipt-preparation/actual/PREPARATION_TERMINAL.json",
+      "sha256": "f73ea8443d356374f3eda2d8033fbcd6bb23904c3ffa53e0ab8fa6576be093f4",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\PREPARATION_TERMINAL.json"
+    },
+    {
+      "bytes": 1792,
+      "name": "original-receipt-preparation/actual/PROTECTED_PARTIAL_METADATA_AFTER.json",
+      "sha256": "727fdb0ac2a6ea4da3b22a0c3d42d7df81e0890410aaebd56b16656d54b49df0",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\PROTECTED_PARTIAL_METADATA_AFTER.json"
+    },
+    {
+      "bytes": 1132,
+      "name": "original-receipt-preparation/actual/RESULT.json",
+      "sha256": "89cf4e7fe719ebaa4f57e1969b86962f756904a77ecc4a2f9e8a2e9115513cac",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\RESULT.json"
+    },
+    {
+      "bytes": 0,
+      "name": "original-receipt-preparation/actual/ssh.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\ssh.stderr.log"
+    },
+    {
+      "bytes": 10344,
+      "name": "original-receipt-preparation/actual/ssh.stdout.log",
+      "sha256": "5a09eb9ac5574bc3cbdca1628ba258a563299e886c2632bfb3182d0abe2e50ed",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-rebind-attempt1\\ssh.stdout.log"
+    },
+    {
+      "bytes": 946,
+      "name": "original-receipt-preparation/source/EXPECTED_RECEIPT_DELTA.patch",
+      "sha256": "fb373a18fd0f2c0527a84611418b2941e78a1c14173d517eb91385b51cabd720",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\EXPECTED_RECEIPT_DELTA.patch"
+    },
+    {
+      "bytes": 12622,
+      "name": "original-receipt-preparation/source/FREEZE.json",
+      "sha256": "8aa862fe6d34e9d9fdb470009c15ca88007fd09f1977875928fd04b6fd75354d",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\FREEZE.json"
+    },
+    {
+      "bytes": 1273,
+      "name": "original-receipt-preparation/source/ORIGINAL_WRITER_SLICES.json",
+      "sha256": "886b1fe44dd4c90b521b8894bae111f01837f3fc2c745690a98b2adbc13a5d6c",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\ORIGINAL_WRITER_SLICES.json"
+    },
+    {
+      "bytes": 23588,
+      "name": "original-receipt-preparation/source/PLAN.json",
+      "sha256": "5356a6016f236e21d9f11602f722c0cdb607d7a8050fc7a6a2d1ad559b29da2b",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\PLAN.json"
+    },
+    {
+      "bytes": 3921,
+      "name": "original-receipt-preparation/source/REVIEWED_CORRECTIONS.patch",
+      "sha256": "c8c518213441194dd3163de2e4094d39bef2e4a0342fa9a0f114a844e5b4b37e",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\REVIEWED_CORRECTIONS.patch"
+    },
+    {
+      "bytes": 33828,
+      "name": "original-receipt-preparation/source/original_overlay_receipt_rebind.py",
+      "sha256": "f6ef89a6313bfa9bf040358c8f157e1953911c07a61e21ed7dbc19051393e683",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\original_overlay_receipt_rebind.py"
+    },
+    {
+      "bytes": 7911,
+      "name": "original-receipt-preparation/source/original_receipt_generation.rb",
+      "sha256": "bccdd249493099cc8842db412c4cc7828e09a3e63454d779cf8354d79511105f",
+      "sourcePath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\native-overlay-provenance-review-20261201\\receipt-refresh-v3\\original_receipt_generation.rb"
+    }
+  ],
+  "runtimeAcceptance": false,
+  "schema": "otzaria.r6-original-intents-and-overlay-evidence/1",
+  "testFlightAcceptance": false
+}
