@@ -1,0 +1,43 @@
+{
+  "sourceAnchor": "60a4abac0ffe27cba45ad45ab139e6869f2afa76",
+  "producerDependency": "3fe336115a244ce8a3e7ade1510f94a35de6f248",
+  "artifacts": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-hanlin-notes-consumer-20261201",
+  "members": {
+    "LOCALIZATION.json": {
+      "bytes": 779,
+      "sha256": "1690a1727420cd534ae6b7784d1346cb81310d4f91597491811c3cd0976ab73b"
+    },
+    "README.md": {
+      "bytes": 10346,
+      "sha256": "b57181643f0cf5208f79baf12c4b7d78a4e9b956944a46353bd13cc4e783748c"
+    },
+    "SOURCE-INPUTS.json": {
+      "bytes": 1709,
+      "sha256": "c592028eed03d96c9302e7d0909483a785d4fbe556faa88a5f6dfb002ca96eb7"
+    },
+    "consumer-attempt-01-RESULT.json": {
+      "bytes": 14797,
+      "sha256": "a6e60f0e6278ab39588cd0f8d5bd14a3685fe24591c0d54c05c562526f290466"
+    },
+    "consumer-attempt-01-compile.log.gz": {
+      "bytes": 1064,
+      "sha256": "83205d3d8fbb7635f17e16f4cfcc9dba27ba0c738712e84cf87d8de67bd8f459",
+      "decompressed": {
+        "bytes": 5154,
+        "sha256": "a2eed70267f7a3c34e1ae9befda13fe0c616daae67baf1e57b2518874c74c6ef"
+      }
+    },
+    "consumer-attempt-02-RESULT.json": {
+      "bytes": 18002,
+      "sha256": "e2b23c0b108cd7eade97f89485416bab091ca093c0ed60d4e3414e530441d4a0"
+    },
+    "consumer-attempt-02-tests.log": {
+      "bytes": 1207,
+      "sha256": "33db0f30dbf793736b5323bcf70c9088df9d86756ce41c1695c010467e24add7"
+    },
+    "whole-file-parse-01-RESULT.json": {
+      "bytes": 1964,
+      "sha256": "d1e5abeb74aaa5a3ca187de251a2bd3e4d6fe0ba639002694326e6307d4e0003"
+    }
+  }
+}

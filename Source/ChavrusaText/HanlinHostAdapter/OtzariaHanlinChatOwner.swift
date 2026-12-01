@@ -4,6 +4,7 @@ import Observation
 import SwiftUI
 import HanlinHostContracts
 import HanlinAgentCore
+import OtzariaActionCore
 import OtzariaUIRouting
 
 /// A source click retains one original host identity through actual dismissal.
@@ -43,6 +44,7 @@ final class OtzariaHanlinChatOwner {
     @ObservationIgnored private var host: OtzariaHanlinHostAdapter?
     @ObservationIgnored private var presentedSceneID: String?
     @ObservationIgnored private var pendingNavigation: OtzariaHanlinNavigationHandoff?
+    @ObservationIgnored private var pendingNoteDraft: (sessionID: UUID, consume: @MainActor () async throws -> ActionResult)?
     @ObservationIgnored private var pendingHistory: (namespace: HanlinConversationNamespace, id: UUID)?
     private struct ReadReopen {
         let originalSessionID: UUID
@@ -135,6 +137,9 @@ final class OtzariaHanlinChatOwner {
                 onNavigate: { [weak self] url in
                     guard let self else { throw HanlinHostError.staleContext }
                     try await self.queueNavigation(url, sessionID: sessionID)
+                }, onPrepareNoteDraft: { [weak self] text in
+                    guard let self else { throw HanlinHostError.staleContext }
+                    try self.queueNoteDraft(text, sessionID: sessionID)
                 })
             try nativeSession.beginStudyChatPresentation(sessionID)
             host = prepared.host; presentation = value; presentedSceneID = nil; isPresented = true
@@ -181,7 +186,7 @@ final class OtzariaHanlinChatOwner {
 
     private func queueNavigation(_ url: URL, sessionID: UUID) async throws {
         try validate(sessionID)
-        guard pendingNavigation == nil, pendingHistory == nil, pendingReadReopen == nil, navigationTask == nil,
+        guard pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil, pendingReadReopen == nil, navigationTask == nil,
               let host, let presentation else { throw HanlinHostError.duplicateInvocation }
         let destination = HanlinHostDestination(context: presentation.identity.context, objectReference: url.absoluteString)
         let response = try await host.open(destination)
@@ -195,6 +200,22 @@ final class OtzariaHanlinChatOwner {
         requestClose(sessionID: sessionID, preservingContinuation: true)
     }
 
+    /// A native user action captures the actual original selection while this
+    /// exact chat still owns its sheet. No SDK permission follows dismissal.
+    private func queueNoteDraft(_ proposedText: String, sessionID: UUID) throws {
+        try validate(sessionID)
+        guard pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil,
+              pendingReadReopen == nil, navigationTask == nil,
+              let presentation, let manager, !presentation.isStreaming, !presentation.isConnecting else {
+            throw HanlinHostError.duplicateInvocation
+        }
+        let consume = try composition.captureHanlinNoteDraftContinuation(proposedText: proposedText,
+            manager: manager, session: presentation.identity)
+        try validate(sessionID)
+        pendingNoteDraft = (sessionID, consume)
+        requestClose(sessionID: sessionID, preservingContinuation: true)
+    }
+
     func history() throws -> [OtzariaHanlinConversationSummary] {
         guard let presentation else { throw HanlinHostError.staleContext }
         try validate(presentation.id)
@@ -202,7 +223,7 @@ final class OtzariaHanlinChatOwner {
     }
 
     func selectHistory(_ id: UUID) throws {
-        guard let presentation, pendingNavigation == nil, pendingHistory == nil, pendingReadReopen == nil,
+        guard let presentation, pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil, pendingReadReopen == nil,
               navigationTask == nil else { throw HanlinHostError.staleContext }
         try validate(presentation.id)
         let namespace = presentation.identity.context.namespace
@@ -225,7 +246,7 @@ final class OtzariaHanlinChatOwner {
         try validate(sessionID)
         guard let presentation, let manager, !presentation.isConfigured,
               !presentation.isConnecting, !presentation.isStreaming,
-              pendingNavigation == nil, pendingHistory == nil, pendingReadReopen == nil,
+              pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil, pendingReadReopen == nil,
               navigationTask == nil else { throw HanlinHostError.denied }
         let consent = try composition.makeHanlinCurrentWorkReadConsent(manager: manager,
             session: presentation.identity, displayedScope: displayedScope, configurationID: request.id) { [weak self] in
@@ -243,7 +264,7 @@ final class OtzariaHanlinChatOwner {
         guard let presentation, presentation.id == sessionID, presentation.currentWorkReadScope != nil else { return }
         do {
             try validate(sessionID)
-            guard pendingNavigation == nil, pendingHistory == nil, pendingReadReopen == nil,
+            guard pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil, pendingReadReopen == nil,
                   navigationTask == nil else { throw HanlinHostError.staleContext }
             pendingReadReopen = .init(originalSessionID: sessionID, namespace: presentation.identity.context.namespace,
                 conversationID: presentation.identity.conversationID, consent: nil, connection: nil)
@@ -267,6 +288,7 @@ final class OtzariaHanlinChatOwner {
         guard let presentation, sessionID == nil || presentation.id == sessionID else { return }
         if !preservingContinuation {
             pendingNavigation?.cancel(); pendingNavigation = nil; pendingHistory = nil
+            pendingNoteDraft = nil
             pendingReadReopen?.consent?.revoke(); pendingReadReopen = nil
         }
         connectionAfterMount = nil
@@ -293,6 +315,30 @@ final class OtzariaHanlinChatOwner {
         nativeSession?.finishStudyChatPresentation(sessionID)
         presentation = nil; host = nil; isPresented = false; presentedSceneID = nil
         connectionAfterMount = nil
+        if let noteDraft = pendingNoteDraft {
+            pendingNoteDraft = nil
+            guard !retired, noteDraft.sessionID == sessionID, navigationTask == nil,
+                  pendingNavigation == nil, pendingHistory == nil, pendingReadReopen == nil else { return }
+            navigationTask = Task { @MainActor [weak self] in
+                guard let self else { return }
+                defer { self.navigationTask = nil }
+                do {
+                    try Task.checkCancellation()
+                    guard !self.retired else { throw HanlinHostError.staleContext }
+                    let result = try await noteDraft.consume()
+                    try Task.checkCancellation()
+                    guard !self.retired, result.status == .completed else { throw HanlinHostError.resultMismatch }
+                    // The original unsaved editor is now visible. Only its
+                    // ordinary user-operated Save may persist an Annotation.
+                } catch {
+                    if !self.retired {
+                        self.manager?.alertMessage = .init(title: String(localized: "Prepare note draft"),
+                            message: String(localized: "The note draft could not be opened for the original reader selection."))
+                    }
+                }
+            }
+            return
+        }
         if let readReopen = pendingReadReopen {
             pendingReadReopen = nil
             guard !retired, readReopen.originalSessionID == sessionID else {
@@ -347,6 +393,7 @@ final class OtzariaHanlinChatOwner {
         if let presentation { nativeSession?.finishStudyChatPresentation(presentation.id) }
         navigationTask?.cancel(); navigationTask = nil
         pendingNavigation?.cancel(); pendingNavigation = nil; pendingHistory = nil
+        pendingNoteDraft = nil
         pendingReadReopen?.consent?.revoke(); pendingReadReopen = nil; connectionAfterMount = nil
         requestClose()
     }

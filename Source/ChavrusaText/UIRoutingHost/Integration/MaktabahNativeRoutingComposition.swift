@@ -173,12 +173,22 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
     }
     private var commentaryInvocations: [UUID: CommentaryInvocation] = [:]
 
+    /// Ephemeral transport of the original SceneSession producer's callbacks.
+    /// It adds no note owner, persistence or authority outside the native call.
+    private typealias HanlinNoteDraftPreparation = (
+        sceneID: UIStableID, session: MaktabahNativeSceneSession,
+        observation: HanlinSourceObservation, deadline: UInt64,
+        handOff: @MainActor () throws -> Void,
+        validateSelection: @MainActor () throws -> Void
+    )
+
     private final class NoteDraftInvocation {
         let sceneID: UIStableID
         let context: ActionExecutionContext
         let observation: HanlinSourceObservation
         let request: ActionNoteDraftRequest
         let readerToolSource: MaktabahNativeReaderToolSource?
+        let hanlinPreparation: HanlinNoteDraftPreparation?
         var observedReceipt: UISceneReceipt?
         var binding: MaktabahNativeNoteDraftBinding?
         var command: UISceneCommand?
@@ -186,9 +196,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         var receipt: UISceneReceipt?
         var cleanup: (@MainActor () -> Void)?
         init(sceneID: UIStableID, context: ActionExecutionContext, observation: HanlinSourceObservation,
-             request: ActionNoteDraftRequest, readerToolSource: MaktabahNativeReaderToolSource? = nil) {
+             request: ActionNoteDraftRequest, readerToolSource: MaktabahNativeReaderToolSource? = nil,
+             hanlinPreparation: HanlinNoteDraftPreparation? = nil) {
             self.sceneID = sceneID; self.context = context; self.observation = observation; self.request = request
             self.readerToolSource = readerToolSource
+            self.hanlinPreparation = hanlinPreparation
         }
     }
     private var noteDraftInvocations: [UUID: NoteDraftInvocation] = [:]
@@ -825,6 +837,63 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let intent = PublicNavigationSpecV2(destination: UIDestinationID(rawValue: "native.reader")!,
             backend: active.binding.backend.backend, content: content, presentation: .currentTab)
         return try NativePublicNavigationURLV2.encode(intent, registry: registry)
+    }
+
+    /// The user explicitly chooses one displayed prose part as an editable
+    /// proposal. Only the original renderer supplies its locator and selection.
+    /// The returned one-use continuation grants no SDK read/write authority.
+    func captureHanlinNoteDraftContinuation(proposedText: String, manager: iOSNavigationManager,
+        session: HanlinHostSession) throws -> @MainActor () async throws -> ActionResult {
+        try Task.checkCancellation()
+        guard !proposedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              proposedText.unicodeScalars.count <= 10_000, proposedText.utf8.count <= 32_768 else {
+            throw HanlinHostError.invalidArguments
+        }
+        let (sceneID, entry, active) = try hanlinRegistration(for: session.context)
+        guard active.session == session, active.navigation == nil,
+              entry.managerID == ObjectIdentifier(manager), contexts[sceneID] == nil else {
+            throw HanlinHostError.staleContext
+        }
+        let end = deadline()
+        let captured = try entry.session.captureHanlinNoteDraftSelection(sessionID: session.id)
+        let (afterScene, afterEntry, afterActive) = try hanlinRegistration(for: session.context)
+        guard afterScene == sceneID, afterEntry.session === entry.session,
+              afterEntry.managerID == entry.managerID, afterActive.session == session,
+              afterActive.observed == active.observed, afterActive.navigation == nil,
+              captured.request.locator.backend == active.observed.backend.backend,
+              captured.request.selectedText != nil, captured.request.proposedText == nil else {
+            throw HanlinHostError.staleContext
+        }
+        let preparation: HanlinNoteDraftPreparation = (
+            sceneID, entry.session, active.observed, end,
+            {
+                try Task.checkCancellation()
+                guard SystemActionClock().now() < end else { throw UIRouteError(.unavailable, "deadline_exceeded") }
+                try captured.handOff()
+            },
+            {
+                try Task.checkCancellation()
+                guard SystemActionClock().now() < end else { throw UIRouteError(.unavailable, "deadline_exceeded") }
+                try captured.validateSelection()
+            }
+        )
+        var available = true
+        return { [weak self, weak manager] in
+            guard available else { throw HanlinHostError.duplicateInvocation }
+            available = false
+            try Task.checkCancellation()
+            guard let self, let manager, let current = self.scenes[sceneID],
+                  current.managerID == ObjectIdentifier(manager), current.session === preparation.session,
+                  current.hanlin == nil, current.session.studyChatPresentationID == nil,
+                  self.contexts[sceneID] == nil,
+                  SystemActionClock().now() < end,
+                  try self.hanlinSource(sceneID: sceneID, entry: current) == preparation.observation else {
+                throw HanlinHostError.staleContext
+            }
+            return try await self.prepareNoteDraft(locator: captured.request.locator,
+                selectedText: captured.request.selectedText, proposedText: proposedText,
+                manager: manager, continuing: nil, hanlinPreparation: preparation)
+        }
     }
 
     /// Called only after the original chat sheet has actually dismissed. The
@@ -2906,8 +2975,9 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
     }
 
     private func prepareNoteDraft(locator: ActionTextRef, selectedText: String?, proposedText: String?,
-                                  manager: iOSNavigationManager, continuing: SemanticJourneyInvocation?) async throws -> ActionResult {
-        let end = deadline(), managerID = ObjectIdentifier(manager)
+                                  manager: iOSNavigationManager, continuing: SemanticJourneyInvocation?,
+                                  hanlinPreparation: HanlinNoteDraftPreparation? = nil) async throws -> ActionResult {
+        let end = hanlinPreparation?.deadline ?? deadline(), managerID = ObjectIdentifier(manager)
         let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
             try await waitForMount(managerID: managerID)
         }
@@ -2916,17 +2986,29 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
               !noteDraftInvocations.values.contains(where: { $0.sceneID == sceneID }),
               entry.session.canPrepareNoteDraft() else { throw UIRouteError(.unavailable, "exact_note_selection_unavailable") }
         let observed = try hanlinSource(sceneID: sceneID, entry: entry)
+        if let captured = hanlinPreparation {
+            guard continuing == nil, captured.sceneID == sceneID, captured.session === entry.session,
+                  captured.observation == observed, entry.hanlin == nil,
+                  entry.session.studyChatPresentationID == nil else { throw ActionPortError.staleState }
+        }
         let localContext = context(sceneID: sceneID, origin: .inApp, snapshot: observed.backend)
         let draft = ActionNoteDraftRequest(locator: locator, selectedText: selectedText, proposedText: proposedText)
         var arguments: ActionObject = ["locator": try .encoded(locator)]
         if let selectedText { arguments["selectedText"] = .string(selectedText) }
         if let proposedText { arguments["proposedText"] = .string(proposedText) }
+        let remainingMilliseconds: Int?
+        if hanlinPreparation != nil {
+            let now = SystemActionClock().now()
+            guard now < end, (end - now) / 1_000_000 > 0 else { throw UIRouteError(.unavailable, "deadline_exceeded") }
+            remainingMilliseconds = Int(min((end - now) / 1_000_000, 5_000))
+        } else { remainingMilliseconds = nil }
         let localRequest = ActionRequest(action: "notes.prepareDraft", arguments: arguments,
             expectedBackend: locator.backend, expectedGeneration: observed.backend.generation,
-            requestedPresentation: .foreground)
+            requestedPresentation: .foreground, deadlineMs: remainingMilliseconds)
         let (request, context) = try semanticJourneyInvocation(continuing, fallback: localRequest,
             context: localContext, sceneID: sceneID, observed: observed)
-        let pending = NoteDraftInvocation(sceneID: sceneID, context: context, observation: observed, request: draft)
+        let pending = NoteDraftInvocation(sceneID: sceneID, context: context, observation: observed, request: draft,
+            hanlinPreparation: hanlinPreparation)
         noteDraftInvocations[request.requestId] = pending
         defer {
             let cleanup = pending.cleanup; pending.cleanup = nil
@@ -2951,10 +3033,19 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
               try hanlinSource(sceneID: pending.sceneID, entry: entry) == pending.observation else {
             throw ActionPortError.staleState
         }
-        try pending.readerToolSource?.handOff(invocation)
         let sourceFence: (@MainActor () throws -> Void)?
-        if let source = pending.readerToolSource { sourceFence = { try source.validateSelection() } }
+        if let captured = pending.hanlinPreparation {
+            guard pending.readerToolSource == nil, captured.sceneID == pending.sceneID,
+                  captured.session === entry.session, captured.observation == pending.observation else {
+                throw ActionPortError.staleState
+            }
+            sourceFence = captured.validateSelection
+        } else if let source = pending.readerToolSource { sourceFence = { try source.validateSelection() } }
         else { sourceFence = nil }
+        try pending.readerToolSource?.handOff(invocation)
+        // The original producer must run at this synchronous sink, after Core
+        // admission awaits and immediately before original retainNoteDraft.
+        try pending.hanlinPreparation?.handOff()
         let retained = try entry.session.retainNoteDraft(draft, sourceFence: sourceFence)
         do {
             try issue(context, sceneID: pending.sceneID)

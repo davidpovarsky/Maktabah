@@ -325,6 +325,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private let validateOwner: @MainActor () throws -> Void
     @ObservationIgnored private let onClose: @MainActor () -> Void
     @ObservationIgnored private let onNavigate: @MainActor (URL) async throws -> Void
+    @ObservationIgnored private let onPrepareNoteDraft: @MainActor (String) throws -> Void
     @ObservationIgnored private let onConnectionConfigured: @MainActor (UUID) throws -> Void
     @ObservationIgnored private let onRequestReadConnection: @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void
     @ObservationIgnored private let sourceDestination: @MainActor (OtzariaHanlinSourceRequest) throws -> URL?
@@ -353,6 +354,9 @@ final class OtzariaHanlinChatSession: Identifiable {
     /// per actual completed part; the mapping is transient and never replayed.
     @ObservationIgnored private var liveConversationInteractions: [PresentationPartKey: HanlinHostInteractionOrigin] = [:]
     @ObservationIgnored private var completedSourceRuns = Set<UUID>()
+    /// A native note proposal is offered only after this consumer has drained
+    /// an actually completed response. History never recreates this admission.
+    @ObservationIgnored private var completedNoteMessages = Set<UUID>()
     @ObservationIgnored private let store: OtzariaHanlinScopedConversationStore
     @ObservationIgnored private var historyRevision: UInt64?
     @ObservationIgnored private var storageFailed = false
@@ -376,9 +380,11 @@ final class OtzariaHanlinChatSession: Identifiable {
          sourceDestination: @escaping @MainActor (OtzariaHanlinSourceRequest) throws -> URL?,
          validateOwner: @escaping @MainActor () throws -> Void,
          onClose: @escaping @MainActor () -> Void,
-         onNavigate: @escaping @MainActor (URL) async throws -> Void) throws {
+         onNavigate: @escaping @MainActor (URL) async throws -> Void,
+         onPrepareNoteDraft: @escaping @MainActor (String) throws -> Void = { _ in throw HanlinHostError.denied }) throws {
         self.identity = identity; self.host = host; self.store = store; self.sourceDestination = sourceDestination
         self.validateOwner = validateOwner; self.onClose = onClose; self.onNavigate = onNavigate
+        self.onPrepareNoteDraft = onPrepareNoteDraft
         self.currentWorkReadOffer = currentWorkReadOffer; self.currentWorkReadScope = currentWorkReadScope
         self.requiredConfigurationID = requiredConfigurationID
         self.onConnectionConfigured = onConnectionConfigured; self.onRequestReadConnection = onRequestReadConnection
@@ -853,8 +859,10 @@ final class OtzariaHanlinChatSession: Identifiable {
                 // controls only after this consumer drains that completed run.
                 try self.admitSourceControls(messageID: answerID, runID: sourceRunID, agent: agent)
                 try self.admitConversationControls(messageID: answerID, runID: sourceRunID, agent: agent)
+                self.completedNoteMessages.insert(answerID)
                 OtzariaHanlinConnectionDiagnostic.record(.streamFinished)
             } catch {
+                self.completedNoteMessages.remove(answerID)
                 self.revokeSourceControls(messageID: answerID)
                 self.revokeConversationControls(messageID: answerID)
                 if let interaction { self.revokeConversationControls(origin: interaction.origin) }
@@ -995,6 +1003,45 @@ final class OtzariaHanlinChatSession: Identifiable {
         }) {
             agent?.revokeInteraction(value)
             liveConversationInteractions[key] = nil
+        }
+    }
+
+    /// The proposal is exactly one displayed prose part, never an OpenUI
+    /// payload or a model-supplied locator/selection. The native producer owns
+    /// the actual reader selection when the user activates this control.
+    private func noteDraftText(messageID: UUID, partID: String) -> String? {
+        guard completedNoteMessages.contains(messageID),
+              let state = messageStates[messageID],
+              let message = messages.first(where: { $0.id == messageID && $0.role == "assistant" }),
+              let part = OpenUIInlineParts.split(message.content, identity: state.identity,
+                catalogs: state.profile.catalogs.map(\.reference), isStreaming: false).first(where: { $0.id == partID }),
+              part.isComplete, case .markdown(let text) = part.payload,
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              text.unicodeScalars.count <= 10_000, text.utf8.count <= 32_768 else { return nil }
+        return text
+    }
+
+    func canPrepareNoteDraft(messageID: UUID, partID: String) -> Bool {
+        !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
+            && operation == nil && sourceNavigation == nil
+            && noteDraftText(messageID: messageID, partID: partID) != nil
+    }
+
+    func requestNoteDraft(messageID: UUID, partID: String) {
+        do {
+            try Task.checkCancellation()
+            guard canPrepareNoteDraft(messageID: messageID, partID: partID) else { throw HanlinHostError.denied }
+            try validateOwner()
+            guard canPrepareNoteDraft(messageID: messageID, partID: partID),
+                  let text = noteDraftText(messageID: messageID, partID: partID) else { throw HanlinHostError.staleContext }
+            // Preserve the unsent original composer and capability attachments
+            // before the owner's synchronous revoke and actual sheet dismissal.
+            isNavigating = true
+            defer { if !closed { isNavigating = false } }
+            try checkpoint()
+            try onPrepareNoteDraft(text)
+        } catch {
+            if !closed { errorMessage = String(localized: "The note draft could not be opened for the original reader selection.") }
         }
     }
 
@@ -1148,6 +1195,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         draft = ""; messages.removeAll(); messageStates.removeAll(); activities.removeAll(); reasoning.removeAll(); sources.removeAll()
         pendingHostResults.removeAll()
         pendingSourceReceipts.removeAll(); completedSourceRuns.removeAll()
+        completedNoteMessages.removeAll()
         restoredCatalogSources.removeAll()
         draftCapabilities.removeAll(); messageCapabilities.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false
