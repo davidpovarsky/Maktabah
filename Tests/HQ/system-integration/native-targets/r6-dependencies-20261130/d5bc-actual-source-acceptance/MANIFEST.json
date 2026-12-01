@@ -1,0 +1,264 @@
+{
+  "actual": {
+    "TestFlight": false,
+    "hanlinFiles": 959,
+    "macroTrustUpdates": 0,
+    "nativeBuilds": 0,
+    "originalHanlinVerifyOnlyInvocations": 1,
+    "originalResolverInvocations": 1,
+    "originalSourceGateInvocations": 1,
+    "packagePins": 23,
+    "runtimeAcceptance": false,
+    "sdkAcceptance": false,
+    "sourceInputs": 1305,
+    "verificationResolverInvocations": 0
+  },
+  "archive": {
+    "bytes": 143255,
+    "name": "d5bc-actual-source-acceptance.tar.gz",
+    "sha256": "5dd522439de28e85747001c65e3f297cb5ee8cf9bc5c307d32b3fdd9caa096f6"
+  },
+  "evidenceBranchBaseProductSource": "6b1a7b9431325e0c00cc04763011596723a04d96",
+  "fileCount": 37,
+  "files": [
+    {
+      "bytes": 26942,
+      "path": "source/d5b_original_resolution.py",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-resolver-review\\v3-ab511\\d5b_original_resolution.py",
+      "sha256": "44e4414ca1006d3b49c1e010fc4e22698a0ee8fe77d3b7aa769769bf07851cc6"
+    },
+    {
+      "bytes": 26557,
+      "path": "source/d5b_original_PLAN.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-resolver-review\\v3-ab511\\PLAN.json",
+      "sha256": "9a4e843dab1f96204a635c3f6781e3d03e19978096e191e8da866b202e76cb3c"
+    },
+    {
+      "bytes": 30710,
+      "path": "source/d5b_verify_completed_resolution.py",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-verification-review\\v2-plan-facts\\d5b_verify_completed_resolution.py",
+      "sha256": "4ff04dc7966b709f7e563d317bc8d6b25f904bb411d9884625661db7c8f56a2d"
+    },
+    {
+      "bytes": 33177,
+      "path": "source/d5b_verification_PLAN.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-verification-review\\v2-plan-facts\\PLAN.json",
+      "sha256": "c6fae7ff1e5f9da73f3abb81bdf47a27e75e7b46c3152d85693cbf9ccf9eab76"
+    },
+    {
+      "bytes": 33595,
+      "path": "source/d5c_original_acceptance.py",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\d5c_original_acceptance.py",
+      "sha256": "18bfbd156bfa71a7e7b6c5b403575567f522900e9210554182a6ddcde9eda483"
+    },
+    {
+      "bytes": 29638,
+      "path": "source/d5c_PLAN.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\PLAN.json",
+      "sha256": "4099e0e83b498368ecf050fda72ed53db746087906044febc8d8243878096f5d"
+    },
+    {
+      "bytes": 1812,
+      "path": "actual/d5b_attempt1_REFUSED.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-ab511-attempt1\\ACTUAL_MAC_RESULT.json",
+      "sha256": "d022a4300fff1348a1b22c4f190e1f6aa3c64c74db192ac686d05c0893dddf11"
+    },
+    {
+      "bytes": 1082,
+      "path": "actual/d5b_attempt1_WINDOWS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-ab511-attempt1\\RESULT.json",
+      "sha256": "3a73f538f2913b4fefb32b52f374e8afe2266aaf88f2a6b51396c5f6c9df2bd3"
+    },
+    {
+      "bytes": 1133,
+      "path": "actual/d5b_attempt2_REFUSED.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-ab511-attempt2\\ACTUAL_MAC_RESULT.json",
+      "sha256": "3b0422f989726b0b29ec9890214500bec04a9eedefbad1fa2f2acc94b873f1a2"
+    },
+    {
+      "bytes": 1084,
+      "path": "actual/d5b_attempt2_WINDOWS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-ab511-attempt2\\RESULT.json",
+      "sha256": "f98c4f486d2041314423882480523fec41257cbb58fc864494329b86ba50201d"
+    },
+    {
+      "bytes": 8021,
+      "path": "actual/d5b_attempt3_POSTCHECK_FAILED.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-ab511-attempt3\\ACTUAL_MAC_RESULT.json",
+      "sha256": "b1869aaab183782aee83099f37a24995efecc44e5a89f27da15b1e602f5a4ff4"
+    },
+    {
+      "bytes": 1084,
+      "path": "actual/d5b_attempt3_WINDOWS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-ab511-attempt3\\RESULT.json",
+      "sha256": "215ead6b0227a3b3867f03ab171bb2e5d84ded6f0e6813e51a0a5dbd4a57320f"
+    },
+    {
+      "bytes": 14227,
+      "path": "actual/d5b_verification_PASS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-verification-ab511-attempt1\\ACTUAL_MAC_RESULT.json",
+      "sha256": "36e99bf1a84dae697907275c0bd7641e76b66ee52ea704636df14be0befa2c98"
+    },
+    {
+      "bytes": 1097,
+      "path": "actual/d5b_verification_WINDOWS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5b-verification-ab511-attempt1\\RESULT.json",
+      "sha256": "95f2773af9164d6b89cadc4963f6acd97a5118d9c3ee38516d5df4c9c7805948"
+    },
+    {
+      "bytes": 16476,
+      "path": "actual/d5c_PASS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\RESULT.json",
+      "sha256": "9f78b63e640f00ed6eedf201601ef576e21c4662a5d68ef5b8169fa3f3b6254e"
+    },
+    {
+      "bytes": 1111,
+      "path": "actual/d5c_WINDOWS.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-ab511-attempt1\\RESULT.json",
+      "sha256": "74617d7b51d515218df6f746f5f659cf5fd32571fb3ab9e89f55e5046b7c9ec2"
+    },
+    {
+      "bytes": 5494,
+      "path": "actual/d5c_CLOSED_CUSTODY.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\RESULT.json",
+      "sha256": "9ea89bba7d32be77174a0976a9b336c9b60ba3709edf6a517575051101144836"
+    },
+    {
+      "bytes": 13484,
+      "path": "source/EXISTING_INPUT_BASELINE.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-component-native-plan-20261201\\EXISTING_INPUT_BASELINE.json",
+      "sha256": "ac03d7b0a2ff11f403322c87c85f80b7159de9133606cc8e63361cc1ae61511a"
+    },
+    {
+      "bytes": 6745,
+      "path": "original-d5c-outputs/actual-inputs.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\actual-inputs.json",
+      "sha256": "8cf3854bcb3a93fe6ee5f2aecd8874ea2765d9c49ec26fe8e31309d7ec12ff3d"
+    },
+    {
+      "bytes": 154161,
+      "path": "original-d5c-outputs/actual-source-inputs.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\actual-source-inputs.json",
+      "sha256": "78566e2a51c2188f4778b3e9effc08726a1b1e72e37c9ee378150e3407ab6e48"
+    },
+    {
+      "bytes": 2618,
+      "path": "original-d5c-outputs/generated-privacy.diff",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\generated-privacy.diff",
+      "sha256": "2f496cd81580a43548668ef59cbaa0510222396bbb6c978ce0919c0faf41ae4e"
+    },
+    {
+      "bytes": 147908,
+      "path": "original-d5c-outputs/hanlin-sdk-inputs.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\hanlin-sdk-inputs.json",
+      "sha256": "235781895f3708e942aba5c23e9615af6df1ecb301adf5a833a078097f4dc98a"
+    },
+    {
+      "bytes": 527,
+      "path": "original-d5c-outputs/hanlin-verify-only-INTENT.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\hanlin-verify-only-INTENT.json",
+      "sha256": "54b3ad99d2178cb2f833760b9dce3e10b1a839d1dcb1dfeadee75cbefe3b3319"
+    },
+    {
+      "bytes": 492,
+      "path": "original-d5c-outputs/hanlin-verify-only-STARTED.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\hanlin-verify-only-STARTED.json",
+      "sha256": "fa2e363f7dac58e0e6153b13b059ba88ae5bf1d585182d8b2e299be05ae7fc26"
+    },
+    {
+      "bytes": 421,
+      "path": "original-d5c-outputs/hanlin-verify-only-TERMINAL.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\hanlin-verify-only-TERMINAL.json",
+      "sha256": "4ae0904e316dc86565fe24d08e3d77bb89c78325b804d46aa13f880df17bc57a"
+    },
+    {
+      "bytes": 0,
+      "path": "original-d5c-outputs/hanlin-verify-only.stderr.log",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\hanlin-verify-only.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 813,
+      "path": "original-d5c-outputs/hanlin-verify-only.stdout.log",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\hanlin-verify-only.stdout.log",
+      "sha256": "1b6d17a47baf8c721e2adeeb1f4e3d0a89fa0131d98fe423d1ab4b01b476a325"
+    },
+    {
+      "bytes": 433,
+      "path": "original-d5c-outputs/original-source-acceptance-INTENT.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\original-source-acceptance-INTENT.json",
+      "sha256": "40d4732eadab6d1fc58c8d6ef8b3608e286b05f869585ee425388105dcd7b1af"
+    },
+    {
+      "bytes": 307,
+      "path": "original-d5c-outputs/original-source-acceptance-TERMINAL.json",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\original-source-acceptance-TERMINAL.json",
+      "sha256": "be654618d42938448a0edb1ede2cff02a6ccfd47fb4bfdb8cb98fbcfa10a190c"
+    },
+    {
+      "bytes": 877,
+      "path": "original-d5c-outputs/privacy-dependency-inputs/33b0e074f273f588a64ba5632909c6a8cf1f16db8e4cd84c6978bd222dfd65bd.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-dependency-inputs\\33b0e074f273f588a64ba5632909c6a8cf1f16db8e4cd84c6978bd222dfd65bd.xcprivacy",
+      "sha256": "33b0e074f273f588a64ba5632909c6a8cf1f16db8e4cd84c6978bd222dfd65bd"
+    },
+    {
+      "bytes": 855,
+      "path": "original-d5c-outputs/privacy-dependency-inputs/5b7fe979423dede3e08afc29a42f00f6086275dc548a84c29774235863eed3ef.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-dependency-inputs\\5b7fe979423dede3e08afc29a42f00f6086275dc548a84c29774235863eed3ef.xcprivacy",
+      "sha256": "5b7fe979423dede3e08afc29a42f00f6086275dc548a84c29774235863eed3ef"
+    },
+    {
+      "bytes": 1482,
+      "path": "original-d5c-outputs/privacy-dependency-inputs/b9c360b5bb58ddb18eab5282ea4c8145e1f7ad0de14563916ab9a5a420fe4f38.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-dependency-inputs\\b9c360b5bb58ddb18eab5282ea4c8145e1f7ad0de14563916ab9a5a420fe4f38.xcprivacy",
+      "sha256": "b9c360b5bb58ddb18eab5282ea4c8145e1f7ad0de14563916ab9a5a420fe4f38"
+    },
+    {
+      "bytes": 776,
+      "path": "original-d5c-outputs/privacy-dependency-inputs/d3559c988dff940d4f758f37a0ba1863208304e33ab0b97c0e3dd5d3762f5f1d.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-dependency-inputs\\d3559c988dff940d4f758f37a0ba1863208304e33ab0b97c0e3dd5d3762f5f1d.xcprivacy",
+      "sha256": "d3559c988dff940d4f758f37a0ba1863208304e33ab0b97c0e3dd5d3762f5f1d"
+    },
+    {
+      "bytes": 1233,
+      "path": "original-d5c-outputs/privacy-dependency-inputs/f81b5cf8f043662712eca9e9785767264cf190025fe7bdb49777296c068de53c.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-dependency-inputs\\f81b5cf8f043662712eca9e9785767264cf190025fe7bdb49777296c068de53c.xcprivacy",
+      "sha256": "f81b5cf8f043662712eca9e9785767264cf190025fe7bdb49777296c068de53c"
+    },
+    {
+      "bytes": 1386,
+      "path": "original-d5c-outputs/privacy-generated.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-generated.xcprivacy",
+      "sha256": "e6946e8876416f5a802dcad79e6c629416788175e0fa078d46accfdc73752fc5"
+    },
+    {
+      "bytes": 1132,
+      "path": "original-d5c-outputs/privacy-original.xcprivacy",
+      "retainedOriginal": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\privacy-original.xcprivacy",
+      "sha256": "39380ce07cfe093fee32ef7d99c7d1cf86d3565b8fe860ecb0f8497c23c585a1"
+    },
+    {
+      "bytes": 1241,
+      "derivedFrom": "actual/d5b_verification_PASS.json",
+      "path": "actual/EXACT_METADATA_TRANSITION.json",
+      "sha256": "2cc8adda0fdc55f4d5dcd1a2e533e2d20bd3ab9d23e5924ec7b76ae0294c96fc"
+    }
+  ],
+  "historicalFailuresRetained": true,
+  "privateRetainedOriginals": [
+    {
+      "bytes": 3254354,
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\ALLOCATION_BASELINE.json.gz",
+      "sha256": "acc0d9a74ec4c69f25655cf46c88520d1734620b360d09b5363d462cae13695f"
+    },
+    {
+      "bytes": 21059,
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\r6-dependencies-20261130\\d5c-closed-evidence-custody1\\raw\\PROTECTED_GLOBAL_STATE_BEFORE.json",
+      "sha256": "d0aa41eeb36dd04b0ba0a9a9a7a921ce02f4d1e8527d355b5630482dd77b0d66"
+    }
+  ],
+  "schema": "otzaria.r6-d5bc-actual-custody/1",
+  "sourceAndProductBranchChanges": 0,
+  "sourceSHA": "ab51181245787acc06210bc3c1ee1e27615021ff",
+  "status": "ACTUAL_D5B_AND_D5C_PASS_NO_NATIVE_ACCEPTANCE"
+}
