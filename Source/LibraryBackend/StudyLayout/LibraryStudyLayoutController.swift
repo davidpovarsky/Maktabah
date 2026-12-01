@@ -33,6 +33,7 @@ final class LibraryStudyLayoutController {
     private(set) var sourceText = ""
     @ObservationIgnored let repository = LibraryStudyRepository()
     @ObservationIgnored private var nativeAnchors: [String: OtzariaLineAnchor] = [:]
+    @ObservationIgnored private var presentationIndex: LibraryStudyPresentationIndex?
 
     static func key(for reader: ReaderViewModel) -> String {
         let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
@@ -61,6 +62,7 @@ final class LibraryStudyLayoutController {
         requestKey = key
         sourceText = reader.contentText
         blocks = []; graph = nil; groups = []; nativeAnchors = [:]
+        presentationIndex = nil
         error = nil; linksError = nil; isLoading = true; isLoadingLinks = false
         repository.invalidate()
         let generation = BackendCoordinator.shared.generation
@@ -136,6 +138,7 @@ final class LibraryStudyLayoutController {
             do {
                 let result = try await repository.graph(for: section)
                 guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key else { return }
+                presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
                 graph = result
                 let grouped = Dictionary(grouping: result.links, by: \.groupID)
                 groups = grouped.compactMap { id, links in
@@ -174,18 +177,18 @@ final class LibraryStudyLayoutController {
     /// A range relationship is printed once, at its first real source anchor.
     /// Its complete coverage remains available to semantic scroll synchronization.
     func displayedLinks(for locator: TextLocator, groups: [String]) -> [LibraryStudyLink] {
-        links(for: locator, groups: groups).filter { link in
-            blocks.first(where: { link.sourceLocators.contains($0.locator) })?.locator == locator
-        }
+        guard graph != nil else { return [] }
+        return presentationIndex?.displayedLinks(for: locator, groups: groups) ?? []
+    }
+
+    func displayedBlocks(groups: [String]) -> [LibraryStudySourceBlock] {
+        guard graph != nil, let presentationIndex else { return [] }
+        return blocks.filter { presentationIndex.hasDisplayedLinks(for: $0.locator, groups: groups) }
     }
 
     func paneTarget(for locator: TextLocator?, groups: [String]) -> String? {
-        guard let locator, let index = blocks.firstIndex(where: { $0.locator == locator }) else { return nil }
-        let rows = blocks.enumerated().filter { !displayedLinks(for: $0.element.locator, groups: groups).isEmpty }
-        if let covering = rows.first(where: { row in
-            displayedLinks(for: row.element.locator, groups: groups).contains { $0.sourceLocators.contains(locator) }
-        }) { return covering.element.id }
-        return rows.last(where: { $0.offset <= index })?.element.id ?? rows.first?.element.id
+        guard graph != nil else { return nil }
+        return presentationIndex?.paneTarget(for: locator, groups: groups)
     }
 
     func restoreOriginalReader(_ reader: ReaderViewModel) {

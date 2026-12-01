@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "source_base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "status": "PASS",
+  "receipt_original_mtime_utc": "2026-12-01T18:29:53.191804+00:00",
+  "files": {
+    "RESULT.json": {
+      "bytes": 13393,
+      "sha256": "803155981eb657551867a4d29dde5f80d2d606c894d6122953350828915aca04"
+    },
+    "toolchain.stdout.log": {
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    },
+    "toolchain.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run.stdout.log": {
+      "bytes": 5486,
+      "sha256": "16b63d076d5576c48e0457330ccf13c466c2cac773c3b9b9310d7b37899ddf6c"
+    },
+    "run.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "transport_note": "Sentinel outer exec timed out at 60 seconds; the already-running bounded Python runner was retained and completed once, compile exit 0 and execution exit 0. No relaunch.",
+  "full_app_acceptance": "NOT_RUN"
+}

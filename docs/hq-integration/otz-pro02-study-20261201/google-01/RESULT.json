@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "at": "2026-12-01T18:28:14.423468+00:00",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "7.0.0-1018-gcp"
+  },
+  "compiled_sources": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+    "Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8",
+    "Tests/HQ/otz-pro02-study-20261201/OriginalStudyPresentation.swift": "5a823e2d7a9995490fba070471c4f5f503a146419adf2a073ffc69b644ca0482",
+    "Tests/HQ/otz-pro02-study-20261201/StudyPresentationIndexChecks.swift": "99a809d4d62abbea016cc0a2e0c752e3676027668574a5c1e2a55f958f7ad351",
+    "Tests/HQ/otz-pro02-study-20261201/ProductionGraphCases.swift": "b6f58e8a91315d4fd396f10e9a6fa151eb43ab1dfb675c817b7b3022aecdf3b0"
+  },
+  "inspected_sources": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift": "abb95d45c7f9a7d9ffc0a97d9fc97787e3b9aa4696ad5430a2f1a1ede8b7ecf1",
+    "Tests/HQ/otz-pro02-study-20261201/BASELINE.json": "e6627c6a613439b7b7ebe0d06b65a33db2874a4a4b4eae3c0b3a134d2df13843",
+    "Tests/HQ/otz-pro02-study-20261201/run.py": "0ac1176e0abff559bca72881977ab9b6855e14906476171448005dd689f2210f"
+  },
+  "native_ui_executed": false,
+  "prior_suites_reexecuted": false,
+  "source_inverse": {
+    "status": "PASS",
+    "restored_original_sha256": {
+      "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift": "52384a13a18409831478a9d929058c7d5adbce57d92e111ac37453f63b6e8295"
+    },
+    "original_method_sha256": "1405ca703a057cc07e7906140e94ac1172dfe117f8f9266fbd5d6bb87a205f7b",
+    "scope": "Mechanical exact-diff proof; not a runtime assertion"
+  },
+  "original_data": {
+    "status": "PASS",
+    "archive_sha256": "01deb2d513fb67fb20eee21d66997559737c01c881ac4f8a4ec8ecc19366aad6",
+    "original_members_sha256": {
+      "complete-pinned-workloads.json": "1eb82b9e8fd1b8d3a16ea274181da4f1331ce7b338557b64d6cec13874471fa1",
+      "installed-sql-memberships.json": "df459bf697c39603e3e0e7e750f217ecf15ed53ae7d5f3e27ab3b12451db170a"
+    },
+    "database_sha256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "targets": [
+      {
+        "bookID": 107,
+        "requestedCount": 100,
+        "completeRelationshipCount": 100,
+        "anchoredOccurrenceCount": 104,
+        "selectableWorkCount": 46,
+        "sourceLineIndices": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "rawMembershipSHA256": "eff5c916c09e3e195c5a10806f4b3085ab13cb19ebc721b0c22f3f19dd14aa2e"
+      },
+      {
+        "bookID": 6,
+        "requestedCount": 500,
+        "completeRelationshipCount": 500,
+        "anchoredOccurrenceCount": 564,
+        "selectableWorkCount": 171,
+        "sourceLineIndices": [
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ],
+        "rawMembershipSHA256": "16c0e819068590b1f97d9d3d76c8a6c912c2c8dab066e16c9311077df0e0e83d"
+      },
+      {
+        "bookID": 1,
+        "requestedCount": 2000,
+        "completeRelationshipCount": 2006,
+        "anchoredOccurrenceCount": 2185,
+        "selectableWorkCount": 307,
+        "sourceLineIndices": [
+          1158,
+          1159,
+          1160,
+          1161,
+          1162,
+          1163,
+          1164,
+          1165,
+          1166,
+          1167,
+          1168,
+          1169,
+          1170,
+          1171,
+          1172,
+          1173,
+          1174,
+          1175,
+          1176,
+          1177,
+          1178,
+          1179,
+          1180,
+          1181,
+          1182,
+          1183,
+          1184,
+          1185,
+          1186,
+          1187,
+          1188
+        ],
+        "rawMembershipSHA256": "66e81fc0c19a813ae5171dc045206898d2be6393be385f5bb6e62ba9966820c2"
+      }
+    ],
+    "input": "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-20261201/google-01/complete-pinned-workloads.json",
+    "original_service_reexecuted": false,
+    "scope": "Reused authentic captured metadata; independently matched complete original SQL memberships"
+  },
+  "toolchain": {
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "error": null,
+    "seconds": 0.14282973700028379,
+    "stdout_sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile": {
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-j1",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "-O",
+      "-Xfrontend",
+      "-strict-concurrency=complete",
+      "/mnt/development/projects/otz-pro02-20261201/study/Source/LibraryBackend/LibraryBackendModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/Source/Sefaria/Domain/SefariaModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/Tests/HQ/otz-pro02-study-20261201/OriginalStudyPresentation.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/Tests/HQ/otz-pro02-study-20261201/StudyPresentationIndexChecks.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/Tests/HQ/otz-pro02-study-20261201/ProductionGraphCases.swift",
+      "-o",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-20261201/google-01/study-presentation-index"
+    ],
+    "exit_code": 0,
+    "error": null,
+    "seconds": 57.61391564900987,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "run": {
+    "command": [
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-20261201/google-01/study-presentation-index",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-20261201/google-01/complete-pinned-workloads.json"
+    ],
+    "exit_code": 0,
+    "error": null,
+    "seconds": 40.81297849699331,
+    "stdout_sha256": "16b63d076d5576c48e0457330ccf13c466c2cac773c3b9b9310d7b37899ddf6c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed": {
+    "assertions": 10505,
+    "benchmarks": [
+      {
+        "baseline_minimum_full_graph_membership_checks_per_sweep": 4900,
+        "baseline_query_sweep_median_seconds": 0.013906217,
+        "book_id": 107,
+        "complete_relationship_count": 100,
+        "index_build_seconds": 0.000328878,
+        "indexed_query_sweep_median_seconds": 0.000336821,
+        "original_anchored_occurrences": 104,
+        "projected_graph_links": 100,
+        "query_speedup_ratio": 41.28666858657863,
+        "raw_membership_sha256": "eff5c916c09e3e195c5a10806f4b3085ab13cb19ebc721b0c22f3f19dd14aa2e",
+        "requested_relationship_count": 100,
+        "samples": [
+          {
+            "baseline_seconds": 0.013084689,
+            "checksum": "11013656258947601117",
+            "indexed_seconds": 0.000413422,
+            "round": 0
+          },
+          {
+            "baseline_seconds": 0.012367934,
+            "checksum": "11013656258947601117",
+            "indexed_seconds": 0.000327958,
+            "round": 1
+          },
+          {
+            "baseline_seconds": 0.013906217,
+            "checksum": "11013656258947601117",
+            "indexed_seconds": 0.00035493,
+            "round": 2
+          },
+          {
+            "baseline_seconds": 0.014393971,
+            "checksum": "11013656258947601117",
+            "indexed_seconds": 0.000336821,
+            "round": 3
+          },
+          {
+            "baseline_seconds": 0.014515855,
+            "checksum": "11013656258947601117",
+            "indexed_seconds": 0.000281643,
+            "round": 4
+          }
+        ],
+        "scope": "In-process metadata lookup; all original memberships, no native rendering or hydration",
+        "selected_works_for_component_probe": 46,
+        "visible_source_positions_for_component_probe": 7
+      },
+      {
+        "baseline_minimum_full_graph_membership_checks_per_sweep": 392000,
+        "baseline_query_sweep_median_seconds": 0.570190168,
+        "book_id": 6,
+        "complete_relationship_count": 500,
+        "index_build_seconds": 0.002378429,
+        "indexed_query_sweep_median_seconds": 0.004985066,
+        "original_anchored_occurrences": 564,
+        "projected_graph_links": 500,
+        "query_speedup_ratio": 114.3796627767817,
+        "raw_membership_sha256": "16c0e819068590b1f97d9d3d76c8a6c912c2c8dab066e16c9311077df0e0e83d",
+        "requested_relationship_count": 500,
+        "samples": [
+          {
+            "baseline_seconds": 0.565946012,
+            "checksum": "12537166479103103552",
+            "indexed_seconds": 0.004985066,
+            "round": 0
+          },
+          {
+            "baseline_seconds": 0.715458232,
+            "checksum": "12537166479103103552",
+            "indexed_seconds": 0.005327756,
+            "round": 1
+          },
+          {
+            "baseline_seconds": 0.566380408,
+            "checksum": "12537166479103103552",
+            "indexed_seconds": 0.004710151,
+            "round": 2
+          },
+          {
+            "baseline_seconds": 0.695907139,
+            "checksum": "12537166479103103552",
+            "indexed_seconds": 0.004831183,
+            "round": 3
+          },
+          {
+            "baseline_seconds": 0.570190168,
+            "checksum": "12537166479103103552",
+            "indexed_seconds": 0.007001395,
+            "round": 4
+          }
+        ],
+        "scope": "In-process metadata lookup; all original memberships, no native rendering or hydration",
+        "selected_works_for_component_probe": 171,
+        "visible_source_positions_for_component_probe": 28
+      },
+      {
+        "baseline_minimum_full_graph_membership_checks_per_sweep": 1927766,
+        "baseline_query_sweep_median_seconds": 2.972789785,
+        "book_id": 1,
+        "complete_relationship_count": 2006,
+        "index_build_seconds": 0.009550597,
+        "indexed_query_sweep_median_seconds": 0.008760358,
+        "original_anchored_occurrences": 2185,
+        "projected_graph_links": 2006,
+        "query_speedup_ratio": 339.3456962603583,
+        "raw_membership_sha256": "66e81fc0c19a813ae5171dc045206898d2be6393be385f5bb6e62ba9966820c2",
+        "requested_relationship_count": 2000,
+        "samples": [
+          {
+            "baseline_seconds": 3.219322215,
+            "checksum": "8844286198331620244",
+            "indexed_seconds": 0.009749636,
+            "round": 0
+          },
+          {
+            "baseline_seconds": 2.870717418,
+            "checksum": "8844286198331620244",
+            "indexed_seconds": 0.00867145,
+            "round": 1
+          },
+          {
+            "baseline_seconds": 3.036717031,
+            "checksum": "8844286198331620244",
+            "indexed_seconds": 0.008760358,
+            "round": 2
+          },
+          {
+            "baseline_seconds": 2.972789785,
+            "checksum": "8844286198331620244",
+            "indexed_seconds": 0.008964523,
+            "round": 3
+          },
+          {
+            "baseline_seconds": 2.556562241,
+            "checksum": "8844286198331620244",
+            "indexed_seconds": 0.00649548,
+            "round": 4
+          }
+        ],
+        "scope": "In-process metadata lookup; all original memberships, no native rendering or hydration",
+        "selected_works_for_component_probe": 307,
+        "visible_source_positions_for_component_probe": 31
+      }
+    ],
+    "equivalence_graph_cases": 106,
+    "native_ui_executed": false,
+    "production_metadata_cases": 3,
+    "production_text_hydrated": false,
+    "scope": "Original-controller equivalence and actual captured full-v40 metadata component timing",
+    "sqlite_service_reexecuted": false,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}
