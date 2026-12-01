@@ -1,0 +1,268 @@
+{
+  "from_commit": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+  "from_phase": "R3",
+  "path_count": 31,
+  "paths": [
+    {
+      "after_mode": "100644",
+      "after_object": "bf5f83b0158783d09f5e63043185db0ce0bd1eda",
+      "before_mode": "100644",
+      "before_object": "a2af0c623c07cb50e377785ee382c77f3f6d2ed6",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "8781f2a82f039a1e40ede8ba958cf5919007626b",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSpotlightPreview.xcscheme",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "df74d2a912571e00af4c64943d73649fe340ee10",
+      "before_mode": "100644",
+      "before_object": "ff4818fb1fceecb7a65c5a49f58822e240dd1aee",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "9bee742a3a1b74687fcae21eaffa07b2a03635f0",
+      "before_mode": "100644",
+      "before_object": "464a89d4e68a0f99b6d169a3f195ed9841ed7b90",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "09fadc8643f695a54685ca32146bd0e42acffe2f",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "80d64432676255d2effcad6507a8ea6c56bfaa3d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "adc76c12d75bdc7a482b9af3ecbeaa27650fc408",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "bf398639f582ef8e0d24d3edffdab78861ff829f",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "893c431f345bf08a30f45a64e46d0466197e2c55",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "27d8c52c1e5710a886c7ba693700f60846e50d41",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/README.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "a71c050d7b6feacf45cf96586cecfabe4c983963",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "ac9b11eb4609bae851109a1ad74ba75f952ba469",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "40498b1a12ef11d14e4b5e2640ce9a38daebc384",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/README.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "b289ece14050ba49a1882dc8196dbabb53e633ee",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "27a89bd1914dca7a3c0751deae0661227de8df82",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "5da02b022ce0183377f48182341cdfb9e5cfacd3",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "c3aa78d488d5ada95b32ed8098055c3881777b0f",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "106fd7ba7f59bbc05a20f8590d17341ac4ea61e1",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "280afed1bc364c0326bec1bf8a2df79df43c966e",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "71cda6b7882758272865e11a5c9feb5b309d0a26",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "50e9a10f6031158f04e636f714b83a1038f2b191",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "282594a26c5b8a31f1208c28e3becf5b4b4da977",
+      "before_mode": "100644",
+      "before_object": "6e24e971f6d9cffb693d801d4181078a39e29380",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "58cf78806f21e38482ec5ecfc7188f156000c074",
+      "before_mode": "100644",
+      "before_object": "f7f12bfca8676fe109d1d2dde1951e5dcf15912d",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "9e6fd53cb7bb1bda2f58e6976e346d9079d4ff71",
+      "before_mode": "100644",
+      "before_object": "24591f497bd6b35a9d613bb702fda24143c03701",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "9fd8df3e543fcbb9e6285671ea0212eda46d3cb3",
+      "before_mode": "100644",
+      "before_object": "369e8da38bea023a0162c3ba6be8e01ee181aa88",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "96cc0a805ab1c4837a43da252b110e0e89a33028",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "a39466c1fbd0623ec3a12fc6e0e4b4d9e4a5520d",
+      "before_mode": "100644",
+      "before_object": "4521c32781278ce9216f96d7479056c439b3c845",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7105316791422398d19a68623c3a4224ea053c3d",
+      "before_mode": "100644",
+      "before_object": "798ea96eca64a6d403b9857dd0f302bb2240df59",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "a55996963b8671673a8a0d6b6c4547867a505eb7",
+      "before_mode": "100644",
+      "before_object": "e5f7227f4cdc92f166a0c9bdf6c4315f8cb99a9a",
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "643e5db68386846cd3ac208f4534f98dbeffa45f",
+      "before_mode": "100644",
+      "before_object": "97c6b4c35949dc80c79e28ca2f0792c19fa4a9ed",
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "b34cf9523b61f3e72d960ef7183d6fffd70469d3",
+      "before_mode": "100644",
+      "before_object": "9fb969d36d812ccca1bf905d46cbe6b849c60792",
+      "path": "Source/iOS-Info.plist",
+      "status": "M"
+    }
+  ],
+  "product_roots": [
+    "Source",
+    "Vendor",
+    "Maktabah.xcodeproj",
+    "Maktabah-iOSUITests"
+  ],
+  "qualification": "READ_ONLY_EXACT_GIT_OBJECT_INVENTORY_NO_REPLAY",
+  "raw_git_diff_bytes": 5246,
+  "raw_git_diff_sha256": "146e16d91510522e2a5a47511dd41420a7c3f366182d7f96e674c21e98c78c96",
+  "rename_detection": false,
+  "schema": "otzaria.original-stage-product-delta/1",
+  "to_commit": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
+  "to_phase": "R4"
+}

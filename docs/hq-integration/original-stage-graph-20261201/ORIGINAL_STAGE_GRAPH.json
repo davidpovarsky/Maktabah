@@ -1,0 +1,859 @@
+{
+  "agent": "/root/intents_extensions",
+  "conversation": "OTZ-PRO-01",
+  "graph_nodes": [
+    {
+      "actual_git_parents": [
+        "22ff243b99419343dabdb5ba873ff66ecaa5a26d"
+      ],
+      "actual_parent_all_path_delta": [
+        {
+          "after_mode": "100644",
+          "after_object": "743e71cb34173be3dd9848ec64e9d795b655e6ce",
+          "before_mode": "000000",
+          "before_object": null,
+          "path": "Tests/HQ/system-integration/signing/existing-selection-evidence-20261130/README.md",
+          "status": "A"
+        },
+        {
+          "after_mode": "100644",
+          "after_object": "0cc223a056b116468827f93445d71846975d85ba",
+          "before_mode": "000000",
+          "before_object": null,
+          "path": "Tests/HQ/system-integration/signing/existing-selection-evidence-20261130/existing-selection-evidence.tar.gz",
+          "status": "A"
+        },
+        {
+          "after_mode": "100644",
+          "after_object": "6cfce4ace571a76b83757a6f8b416378ff5ba031",
+          "before_mode": "000000",
+          "before_object": null,
+          "path": "Tests/HQ/system-integration/signing/existing-selection-evidence-20261130/manifest.json",
+          "status": "A"
+        }
+      ],
+      "original_in_tree_manifest": {
+        "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+        "binds_this_tip": false,
+        "bytes": 412912,
+        "git_locator": "cfda7f576b19c4507597c1bd48f36747b3627e81:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "product_delta_count": 372,
+        "qualification": "STALE_BINDING_NOT_A_GATE_FOR_THIS_TIP",
+        "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+      },
+      "phase": "R1",
+      "product_trees": {
+        "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+        "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+        "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+        "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+      },
+      "source_commit": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+      "subject": "test: retain existing signing selection and source evidence"
+    },
+    {
+      "actual_git_parents": [
+        "43bba4eb5363a661c8f3e17b6874d88acacdcf7f"
+      ],
+      "actual_parent_all_path_delta": [
+        {
+          "after_mode": "100644",
+          "after_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+          "before_mode": "100644",
+          "before_object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+          "path": "Source/Localizable.xcstrings",
+          "status": "M"
+        }
+      ],
+      "original_in_tree_manifest": {
+        "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+        "binds_this_tip": false,
+        "bytes": 412912,
+        "git_locator": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "product_delta_count": 372,
+        "qualification": "STALE_BINDING_NOT_A_GATE_FOR_THIS_TIP",
+        "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+      },
+      "phase": "R2",
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
+        "Source": "74fe79c2c9159d5db520b46a837a6588c3a24644",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "source_commit": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+      "subject": "Localize the existing annotation save-error title"
+    },
+    {
+      "actual_git_parents": [
+        "58537ec07b00f49b2e02a1808e7d5059304142af"
+      ],
+      "actual_parent_all_path_delta": [
+        {
+          "after_mode": "100644",
+          "after_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+          "before_mode": "100644",
+          "before_object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+          "path": "Source/Localizable.xcstrings",
+          "status": "M"
+        }
+      ],
+      "original_in_tree_manifest": {
+        "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+        "binds_this_tip": false,
+        "bytes": 412912,
+        "git_locator": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "product_delta_count": 372,
+        "qualification": "STALE_BINDING_NOT_A_GATE_FOR_THIS_TIP",
+        "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+      },
+      "phase": "R3",
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "a670f86e8645acf01d9533037d2054908709a7f0",
+        "Source": "5d573fe02c4b68e3d1c1efff8c6c037dd5620106",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "source_commit": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+      "subject": "Localize the existing annotation save-error title"
+    },
+    {
+      "actual_git_parents": [
+        "957107eab12ffb4ade7783b1d98a26a6f0486c42"
+      ],
+      "actual_parent_all_path_delta": [
+        {
+          "after_mode": "100644",
+          "after_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+          "before_mode": "100644",
+          "before_object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+          "path": "Source/Localizable.xcstrings",
+          "status": "M"
+        }
+      ],
+      "original_in_tree_manifest": {
+        "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+        "binds_this_tip": false,
+        "bytes": 412912,
+        "git_locator": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "product_delta_count": 372,
+        "qualification": "STALE_BINDING_NOT_A_GATE_FOR_THIS_TIP",
+        "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+      },
+      "phase": "R4",
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "eecf39f1a32589fb99b858a9dc32fbf04d62a13b",
+        "Source": "90dc2d387db7bfc1739ea1d0e8dd58a508858b5b",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "source_commit": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
+      "subject": "Localize the existing annotation save-error title"
+    },
+    {
+      "actual_git_parents": [
+        "a4308bb8e91a79bfe83dafb35a9ff95d2d6ecd11"
+      ],
+      "actual_parent_all_path_delta": [
+        {
+          "after_mode": "100644",
+          "after_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+          "before_mode": "100644",
+          "before_object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+          "path": "Source/Localizable.xcstrings",
+          "status": "M"
+        }
+      ],
+      "original_in_tree_manifest": {
+        "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+        "binds_this_tip": false,
+        "bytes": 412912,
+        "git_locator": "5545cd01d840d6e8fa54cd29b661df3b581b8e36:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "product_delta_count": 372,
+        "qualification": "STALE_BINDING_NOT_A_GATE_FOR_THIS_TIP",
+        "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+      },
+      "phase": "R5",
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "d0ce3afe8309bf7e94e5f6e5acf2ca2f27bf9431",
+        "Source": "ca55821cdfbf99681d01ffb5b7ab8ca7812c7bb8",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "source_commit": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+      "subject": "Localize the existing annotation save-error title"
+    },
+    {
+      "actual_git_parents": [
+        "b66711f582362e8264661b590b5d137eabef3d08"
+      ],
+      "actual_parent_all_path_delta": [
+        {
+          "after_mode": "100644",
+          "after_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+          "before_mode": "100644",
+          "before_object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+          "path": "Source/Localizable.xcstrings",
+          "status": "M"
+        }
+      ],
+      "original_in_tree_manifest": {
+        "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+        "binds_this_tip": false,
+        "bytes": 412912,
+        "git_locator": "119da35656b330d98c171520fcd3212cc034c20a:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "product_delta_count": 372,
+        "qualification": "STALE_BINDING_NOT_A_GATE_FOR_THIS_TIP",
+        "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+      },
+      "phase": "R6",
+      "product_trees": {
+        "Maktabah-iOSUITests": "5c5af8209285adcb2322411b8f6e30684ca48501",
+        "Maktabah.xcodeproj": "98256e761bfbd409be94ae2f2525103f64915367",
+        "Source": "1a9814ce642d315e63502604b94bc338b30008d1",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "source_commit": "119da35656b330d98c171520fcd3212cc034c20a",
+      "subject": "fix(localization): translate shared annotation save error in R6"
+    }
+  ],
+  "intake_constraints": [
+    "The six source tips are immutable product snapshots. None of the five adjacent pairs is an ancestor relation.",
+    "Actual Git parents and their full path deltas are recorded separately; cherry-picking the tip commits alone does not import a stage.",
+    "Use exact before/after object IDs for conflict-preserving review on the receiving integration tree. Preserve peer-owned changes; do not replace a whole tree based on stage numbering.",
+    "Original in-tree manifests at all six tips bind 85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f and do not qualify these tips.",
+    "R2-R6 prepared carrier manifests bind exact original product tips and have retained f518 verifier PASS receipts. Metadata carriers are provenance records, not additional graph nodes.",
+    "Product scope follows the original manifest four roots. Tests/HQ, Scripts/CI and docs are not included in the product delta inventories; prepared receipt locators are listed separately.",
+    "No source synthesis, patch application, preparer rerun, source-gate rerun, native execution, signing, or TestFlight upload occurred in this audit.",
+    "New additive R1/R3/R4 patches and later receiving integration trees are excluded. Original source receipts do not automatically qualify a composed receiving tree."
+  ],
+  "observed_at": "2026-12-01T19:39:27.525037+00:00",
+  "operations": {
+    "git_read_only": true,
+    "native_executions": 0,
+    "preparer_reruns": 0,
+    "signatures_created": 0,
+    "source_edits": 0,
+    "source_gate_reruns": 0,
+    "testflight_uploaded": false
+  },
+  "ordered_snapshot_edges": [
+    {
+      "ancestry_exit": 1,
+      "exclusive_commit_counts": {
+        "left": 2,
+        "right": 78
+      },
+      "from_commit": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+      "from_phase": "R1",
+      "inventory": {
+        "bytes": 33725,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/original-stage-graph-20261201/r1-to-r2-product-delta.json",
+        "sha256": "089ff34923efd604e086697296a6b513074ce41b582254aa120681cbb79fe60e"
+      },
+      "merge_base": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "previous_tip_is_ancestor": false,
+      "product_path_count": 114,
+      "relation": "ORDERED_PRODUCT_SNAPSHOT_COMPARISON_NOT_PARENT_EDGE",
+      "status_counts": {
+        "A": 64,
+        "M": 50
+      },
+      "to_commit": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+      "to_phase": "R2"
+    },
+    {
+      "ancestry_exit": 1,
+      "exclusive_commit_counts": {
+        "left": 9,
+        "right": 33
+      },
+      "from_commit": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+      "from_phase": "R2",
+      "inventory": {
+        "bytes": 7251,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/original-stage-graph-20261201/r2-to-r3-product-delta.json",
+        "sha256": "3f423e8975bf6c56f39cb9b1f78c894a3da6d9d48989613bc51eb14d87326c85"
+      },
+      "merge_base": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+      "previous_tip_is_ancestor": false,
+      "product_path_count": 23,
+      "relation": "ORDERED_PRODUCT_SNAPSHOT_COMPARISON_NOT_PARENT_EDGE",
+      "status_counts": {
+        "A": 15,
+        "M": 8
+      },
+      "to_commit": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+      "to_phase": "R3"
+    },
+    {
+      "ancestry_exit": 1,
+      "exclusive_commit_counts": {
+        "left": 9,
+        "right": 25
+      },
+      "from_commit": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+      "from_phase": "R3",
+      "inventory": {
+        "bytes": 9602,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/original-stage-graph-20261201/r3-to-r4-product-delta.json",
+        "sha256": "66a516659be70cfb40fb98ef4362a6c632e9daca276194b7c3f82b62ce900d06"
+      },
+      "merge_base": "596443798b2a54539bf5c9ee55948a78cd8d3403",
+      "previous_tip_is_ancestor": false,
+      "product_path_count": 31,
+      "relation": "ORDERED_PRODUCT_SNAPSHOT_COMPARISON_NOT_PARENT_EDGE",
+      "status_counts": {
+        "A": 19,
+        "M": 12
+      },
+      "to_commit": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
+      "to_phase": "R4"
+    },
+    {
+      "ancestry_exit": 1,
+      "exclusive_commit_counts": {
+        "left": 9,
+        "right": 83
+      },
+      "from_commit": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
+      "from_phase": "R4",
+      "inventory": {
+        "bytes": 13314,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/original-stage-graph-20261201/r4-to-r5-product-delta.json",
+        "sha256": "d7a9eb4b712de9929b68b2a72f8c6c904600e10770393cc45568244032fc27f7"
+      },
+      "merge_base": "290c8a86d97025ccc4504c5e8b92875ea505f569",
+      "previous_tip_is_ancestor": false,
+      "product_path_count": 42,
+      "relation": "ORDERED_PRODUCT_SNAPSHOT_COMPARISON_NOT_PARENT_EDGE",
+      "status_counts": {
+        "A": 18,
+        "M": 24
+      },
+      "to_commit": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+      "to_phase": "R5"
+    },
+    {
+      "ancestry_exit": 1,
+      "exclusive_commit_counts": {
+        "left": 4,
+        "right": 7
+      },
+      "from_commit": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+      "from_phase": "R5",
+      "inventory": {
+        "bytes": 8884,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/original-stage-graph-20261201/r5-to-r6-product-delta.json",
+        "sha256": "ce40d28092771feae0b1274fe122f726639f76a7f3bf75c0e262fd80cd7dc7ad"
+      },
+      "merge_base": "45622786c57526d9707d80385bcb8a325f70c369",
+      "previous_tip_is_ancestor": false,
+      "product_path_count": 28,
+      "relation": "ORDERED_PRODUCT_SNAPSHOT_COMPARISON_NOT_PARENT_EDGE",
+      "status_counts": {
+        "A": 19,
+        "M": 9
+      },
+      "to_commit": "119da35656b330d98c171520fcd3212cc034c20a",
+      "to_phase": "R6"
+    }
+  ],
+  "prepared_binding_receipts_not_graph_nodes": [
+    {
+      "manifest": {
+        "application_source_sha": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+        "bytes": 470081,
+        "git_locator": "690ac89c00c18bd7c8f8aa234ae398035b592b4b:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R2/Scripts/CI/final-integration-source.inputs.json",
+        "product_delta_count": 457,
+        "sha256": "27354d7deca628f78b70db0b68b3b496526b0a670c2f1ba674a2ecbea3db2f93"
+      },
+      "metadata_carrier_not_graph_node": "690ac89c00c18bd7c8f8aa234ae398035b592b4b",
+      "phase": "R2",
+      "preparation": {
+        "bytes": 118239,
+        "git_locator": "690ac89c00c18bd7c8f8aa234ae398035b592b4b:Tests/HQ/system-integration/release/phase-source/r2-prepared.json",
+        "native_test_tree": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R2/Tests/HQ/system-integration/release/phase-source/r2-prepared.json",
+        "separate_review_sha256": "49270ccb645a84759f3c5adb10a76d377128cda50ac2271fbe63945b7e666105",
+        "sha256": "a470a33343a4f2de92a05b88d7aef93f65651bb60c3c61001091659b3a7cf26e",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+      },
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
+        "Source": "74fe79c2c9159d5db520b46a837a6588c3a24644",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "read_only_binding_checks": {
+        "carrier_product_trees_equal_source": true,
+        "manifest_bound_to_source_tip": true,
+        "manifest_product_trees_equal_git_source": true,
+        "manifest_worktree_equals_carrier_blob": true,
+        "preparation_bound_to_source_tip": true,
+        "preparation_manifest_hash_matches_bytes": true,
+        "preparation_product_trees_equal_git_source": true,
+        "preparation_worktree_equals_carrier_blob": true
+      },
+      "retained_gate": {
+        "bytes": 602,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R2/original-verifier-v1/RESULT.json",
+        "result": {
+          "error": null,
+          "finished_at": "2026-12-01T18:49:43.455092+00:00",
+          "head": "690ac89c00c18bd7c8f8aa234ae398035b592b4b",
+          "manifest_sha256": "27354d7deca628f78b70db0b68b3b496526b0a670c2f1ba674a2ecbea3db2f93",
+          "native_executions": 0,
+          "original_result_sha256": "50ab570ff64bccd132be2e56cbe5b1195a6776e56b7603296a52656e9085be01",
+          "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+          "phase": "R2",
+          "pid": 1087630,
+          "signatures_created": 0,
+          "started_at": "2026-12-01T18:42:02.465730+00:00",
+          "status": "PASS",
+          "testflight_uploaded": false
+        },
+        "sha256": "7e584d462cb583acbef90557b983698e860537652e2549d8524e351cdf4f686c"
+      },
+      "retained_original_verifier_result": {
+        "application_source_sha": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+        "bytes": 84658,
+        "native_stageb_qualified": false,
+        "new_native_build_required": true,
+        "new_runtime_acceptance_required": true,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R2/original-verifier-v1/ORIGINAL_RESULT.json",
+        "sha256": "50ab570ff64bccd132be2e56cbe5b1195a6776e56b7603296a52656e9085be01"
+      },
+      "retained_receipt_read_checks": {
+        "retained_gate_carrier_matches": true,
+        "retained_gate_manifest_matches": true,
+        "retained_gate_pass": true,
+        "retained_original_result_hash_matches": true,
+        "retained_original_result_manifest_matches": true,
+        "retained_original_result_source_matches": true
+      },
+      "source_commit": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464"
+    },
+    {
+      "manifest": {
+        "application_source_sha": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+        "bytes": 479730,
+        "git_locator": "cf72ccf6c07b5425a06ee909279b90a24c90b0af:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R3/Scripts/CI/final-integration-source.inputs.json",
+        "product_delta_count": 474,
+        "sha256": "c8247d8143568aa9dfc4535861839d1d9ad5268a5385f0499c74f0395fe40760"
+      },
+      "metadata_carrier_not_graph_node": "cf72ccf6c07b5425a06ee909279b90a24c90b0af",
+      "phase": "R3",
+      "preparation": {
+        "bytes": 138745,
+        "git_locator": "cf72ccf6c07b5425a06ee909279b90a24c90b0af:Tests/HQ/system-integration/release/phase-source/r3-prepared.json",
+        "native_test_tree": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R3/Tests/HQ/system-integration/release/phase-source/r3-prepared.json",
+        "separate_review_sha256": "f73ba6dc086ac29c1b8f3af2a4417f678d7448dc38e5d235b4d8d66ac060a2ca",
+        "sha256": "51888a68ebf325eba64ee94af5aeff3a46e312dc1860d674676dcb7cd3cd15a3",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+      },
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "a670f86e8645acf01d9533037d2054908709a7f0",
+        "Source": "5d573fe02c4b68e3d1c1efff8c6c037dd5620106",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "read_only_binding_checks": {
+        "carrier_product_trees_equal_source": true,
+        "manifest_bound_to_source_tip": true,
+        "manifest_product_trees_equal_git_source": true,
+        "manifest_worktree_equals_carrier_blob": true,
+        "preparation_bound_to_source_tip": true,
+        "preparation_manifest_hash_matches_bytes": true,
+        "preparation_product_trees_equal_git_source": true,
+        "preparation_worktree_equals_carrier_blob": true
+      },
+      "retained_gate": {
+        "bytes": 602,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R3/original-verifier-v1/RESULT.json",
+        "result": {
+          "error": null,
+          "finished_at": "2026-12-01T18:50:31.850171+00:00",
+          "head": "cf72ccf6c07b5425a06ee909279b90a24c90b0af",
+          "manifest_sha256": "c8247d8143568aa9dfc4535861839d1d9ad5268a5385f0499c74f0395fe40760",
+          "native_executions": 0,
+          "original_result_sha256": "6af63f510538948ab4c1a114e4e65f82846be5f4c5fa1883baac8b4b1cc1d275",
+          "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+          "phase": "R3",
+          "pid": 1090248,
+          "signatures_created": 0,
+          "started_at": "2026-12-01T18:42:46.681621+00:00",
+          "status": "PASS",
+          "testflight_uploaded": false
+        },
+        "sha256": "c47f7ad89f49fa2b06388c2bad9332f3db32ccdb2442a1855d730555e3b1205e"
+      },
+      "retained_original_verifier_result": {
+        "application_source_sha": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+        "bytes": 86069,
+        "native_stageb_qualified": false,
+        "new_native_build_required": true,
+        "new_runtime_acceptance_required": true,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R3/original-verifier-v1/ORIGINAL_RESULT.json",
+        "sha256": "6af63f510538948ab4c1a114e4e65f82846be5f4c5fa1883baac8b4b1cc1d275"
+      },
+      "retained_receipt_read_checks": {
+        "retained_gate_carrier_matches": true,
+        "retained_gate_manifest_matches": true,
+        "retained_gate_pass": true,
+        "retained_original_result_hash_matches": true,
+        "retained_original_result_manifest_matches": true,
+        "retained_original_result_source_matches": true
+      },
+      "source_commit": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3"
+    },
+    {
+      "manifest": {
+        "application_source_sha": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
+        "bytes": 489922,
+        "git_locator": "989b22117c736f58b8fd28ce3a335a8e1e965901:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R4/Scripts/CI/final-integration-source.inputs.json",
+        "product_delta_count": 493,
+        "sha256": "d74bfc169ff4fbe86338a142d3353203dccc77c62f511d1f77e692406b3011ea"
+      },
+      "metadata_carrier_not_graph_node": "989b22117c736f58b8fd28ce3a335a8e1e965901",
+      "phase": "R4",
+      "preparation": {
+        "bytes": 164594,
+        "git_locator": "989b22117c736f58b8fd28ce3a335a8e1e965901:Tests/HQ/system-integration/release/phase-source/r4-prepared.json",
+        "native_test_tree": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R4/Tests/HQ/system-integration/release/phase-source/r4-prepared.json",
+        "separate_review_sha256": "4c63ac6952efa600d53becbd6a789cbc105dd65d4cac2fd0ff20d7dace2f50be",
+        "sha256": "1083cb0aa746a98cb69a0de10230d61716ea737ae484c90c9d5179bb2f78804e",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+      },
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "eecf39f1a32589fb99b858a9dc32fbf04d62a13b",
+        "Source": "90dc2d387db7bfc1739ea1d0e8dd58a508858b5b",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "read_only_binding_checks": {
+        "carrier_product_trees_equal_source": true,
+        "manifest_bound_to_source_tip": true,
+        "manifest_product_trees_equal_git_source": true,
+        "manifest_worktree_equals_carrier_blob": true,
+        "preparation_bound_to_source_tip": true,
+        "preparation_manifest_hash_matches_bytes": true,
+        "preparation_product_trees_equal_git_source": true,
+        "preparation_worktree_equals_carrier_blob": true
+      },
+      "retained_gate": {
+        "bytes": 602,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R4/original-verifier-v1/RESULT.json",
+        "result": {
+          "error": null,
+          "finished_at": "2026-12-01T18:50:26.713587+00:00",
+          "head": "989b22117c736f58b8fd28ce3a335a8e1e965901",
+          "manifest_sha256": "d74bfc169ff4fbe86338a142d3353203dccc77c62f511d1f77e692406b3011ea",
+          "native_executions": 0,
+          "original_result_sha256": "449bb217cf10421178c061f9725b6999f53e11c148868bfe6b6132da92f50d90",
+          "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+          "phase": "R4",
+          "pid": 1089151,
+          "signatures_created": 0,
+          "started_at": "2026-12-01T18:42:33.469594+00:00",
+          "status": "PASS",
+          "testflight_uploaded": false
+        },
+        "sha256": "acf61db9f67d4a027e65e89fac1c0d4666c56ac979362a8f0b4b14889872efe5"
+      },
+      "retained_original_verifier_result": {
+        "application_source_sha": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
+        "bytes": 87679,
+        "native_stageb_qualified": false,
+        "new_native_build_required": true,
+        "new_runtime_acceptance_required": true,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R4/original-verifier-v1/ORIGINAL_RESULT.json",
+        "sha256": "449bb217cf10421178c061f9725b6999f53e11c148868bfe6b6132da92f50d90"
+      },
+      "retained_receipt_read_checks": {
+        "retained_gate_carrier_matches": true,
+        "retained_gate_manifest_matches": true,
+        "retained_gate_pass": true,
+        "retained_original_result_hash_matches": true,
+        "retained_original_result_manifest_matches": true,
+        "retained_original_result_source_matches": true
+      },
+      "source_commit": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd"
+    },
+    {
+      "manifest": {
+        "application_source_sha": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+        "bytes": 495639,
+        "git_locator": "c337e4ce3934b99293ee9949a6b867062f69354f:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R5/Scripts/CI/final-integration-source.inputs.json",
+        "product_delta_count": 513,
+        "sha256": "76e4543b6ac389988370cb44299cf0b0279b9c799504f745ab4584d2a78eba51"
+      },
+      "metadata_carrier_not_graph_node": "c337e4ce3934b99293ee9949a6b867062f69354f",
+      "phase": "R5",
+      "preparation": {
+        "bytes": 187507,
+        "git_locator": "c337e4ce3934b99293ee9949a6b867062f69354f:Tests/HQ/system-integration/release/phase-source/r5-prepared.json",
+        "native_test_tree": "aa036bca3b08fe6870402989565b7209b92f6f71",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R5/Tests/HQ/system-integration/release/phase-source/r5-prepared.json",
+        "separate_review_sha256": "679b73e6fd2ad2f71836403d98a2624b948656b516412ea21031aaa8f16644fe",
+        "sha256": "8c378a269a37912e50f920d59f357a5e7ad044c4d0f500d886e1552f33f4a28a",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+      },
+      "product_trees": {
+        "Maktabah-iOSUITests": "4bf2506087f4a727bb15c8a24af056ab22180801",
+        "Maktabah.xcodeproj": "d0ce3afe8309bf7e94e5f6e5acf2ca2f27bf9431",
+        "Source": "ca55821cdfbf99681d01ffb5b7ab8ca7812c7bb8",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "read_only_binding_checks": {
+        "carrier_product_trees_equal_source": true,
+        "manifest_bound_to_source_tip": true,
+        "manifest_product_trees_equal_git_source": true,
+        "manifest_worktree_equals_carrier_blob": true,
+        "preparation_bound_to_source_tip": true,
+        "preparation_manifest_hash_matches_bytes": true,
+        "preparation_product_trees_equal_git_source": true,
+        "preparation_worktree_equals_carrier_blob": true
+      },
+      "retained_gate": {
+        "bytes": 602,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R5/original-verifier-v1/RESULT.json",
+        "result": {
+          "error": null,
+          "finished_at": "2026-12-01T18:50:35.316155+00:00",
+          "head": "c337e4ce3934b99293ee9949a6b867062f69354f",
+          "manifest_sha256": "76e4543b6ac389988370cb44299cf0b0279b9c799504f745ab4584d2a78eba51",
+          "native_executions": 0,
+          "original_result_sha256": "645381801ffab941e0c19300f47b43ae36906c3ab09f7719e9ba58ac7d8333a3",
+          "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+          "phase": "R5",
+          "pid": 1089785,
+          "signatures_created": 0,
+          "started_at": "2026-12-01T18:42:40.122381+00:00",
+          "status": "PASS",
+          "testflight_uploaded": false
+        },
+        "sha256": "8f2510247db17081cb5dc0df532c4c7c6a53c19f1cff631e51db2a495681c4f3"
+      },
+      "retained_original_verifier_result": {
+        "application_source_sha": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+        "bytes": 89498,
+        "native_stageb_qualified": false,
+        "new_native_build_required": true,
+        "new_runtime_acceptance_required": true,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r2-r5-otzpro01/R5/original-verifier-v1/ORIGINAL_RESULT.json",
+        "sha256": "645381801ffab941e0c19300f47b43ae36906c3ab09f7719e9ba58ac7d8333a3"
+      },
+      "retained_receipt_read_checks": {
+        "retained_gate_carrier_matches": true,
+        "retained_gate_manifest_matches": true,
+        "retained_gate_pass": true,
+        "retained_original_result_hash_matches": true,
+        "retained_original_result_manifest_matches": true,
+        "retained_original_result_source_matches": true
+      },
+      "source_commit": "5545cd01d840d6e8fa54cd29b661df3b581b8e36"
+    },
+    {
+      "manifest": {
+        "application_source_sha": "119da35656b330d98c171520fcd3212cc034c20a",
+        "bytes": 494622,
+        "git_locator": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2:Scripts/CI/final-integration-source.inputs.json",
+        "integration_base": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R6/Scripts/CI/final-integration-source.inputs.json",
+        "product_delta_count": 532,
+        "sha256": "10fc2deacb920d1fb2aa780c0347d25e3552113a3ffbdc7dab6d60c76612d6f4"
+      },
+      "metadata_carrier_not_graph_node": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "phase": "R6",
+      "preparation": {
+        "bytes": 199868,
+        "git_locator": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2:Tests/HQ/system-integration/release/phase-source/r6-prepared.json",
+        "native_test_tree": "12028b4810e0e3e18defd3f637e4d8c9cf689434",
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/R6/Tests/HQ/system-integration/release/phase-source/r6-prepared.json",
+        "separate_review_sha256": "c9158f006a57b61b3985da9c6930dcc2e39469b671267abef8e6bfbff9cee119",
+        "sha256": "71286e2db2b749a327c279af0ca64d032aeadb2898ac7ee9bf4dc739c726f095",
+        "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+      },
+      "product_trees": {
+        "Maktabah-iOSUITests": "5c5af8209285adcb2322411b8f6e30684ca48501",
+        "Maktabah.xcodeproj": "98256e761bfbd409be94ae2f2525103f64915367",
+        "Source": "1a9814ce642d315e63502604b94bc338b30008d1",
+        "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      },
+      "read_only_binding_checks": {
+        "carrier_product_trees_equal_source": true,
+        "manifest_bound_to_source_tip": true,
+        "manifest_product_trees_equal_git_source": true,
+        "manifest_worktree_equals_carrier_blob": true,
+        "preparation_bound_to_source_tip": true,
+        "preparation_manifest_hash_matches_bytes": true,
+        "preparation_product_trees_equal_git_source": true,
+        "preparation_worktree_equals_carrier_blob": true
+      },
+      "retained_gate": {
+        "bytes": 1040,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r6-otzpro01/original-verifier-v2/RESULT.json",
+        "result": {
+          "additional_product_objects_verified": 532,
+          "evidence_path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r6-otzpro01/original-verifier-v2",
+          "finished_at": "2026-12-01T18:27:40.277896+00:00",
+          "head": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+          "manifest_sha256": "10fc2deacb920d1fb2aa780c0347d25e3552113a3ffbdc7dab6d60c76612d6f4",
+          "native_executions": 0,
+          "native_stageb_qualified": false,
+          "new_native_build_required": true,
+          "new_runtime_acceptance_required": true,
+          "original_result_sha256": "59b557112d654a51f6827011f9155f0d89455ee6603c034f45d14f995a4dc39b",
+          "pid": 1057836,
+          "preparer_reruns": 0,
+          "source_sha": "119da35656b330d98c171520fcd3212cc034c20a",
+          "started_at": "2026-12-01T18:25:19.555637+00:00",
+          "status": "PASS",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55"
+        },
+        "sha256": "556697184654086277f7a4d278853a3f77673f064d494ea7a0091ec6e8388314"
+      },
+      "retained_original_verifier_result": {
+        "application_source_sha": "119da35656b330d98c171520fcd3212cc034c20a",
+        "bytes": 91246,
+        "native_stageb_qualified": false,
+        "new_native_build_required": true,
+        "new_runtime_acceptance_required": true,
+        "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/r6-otzpro01/original-verifier-v2/ORIGINAL_RESULT.json",
+        "sha256": "59b557112d654a51f6827011f9155f0d89455ee6603c034f45d14f995a4dc39b"
+      },
+      "retained_receipt_read_checks": {
+        "retained_gate_carrier_matches": true,
+        "retained_gate_manifest_matches": true,
+        "retained_gate_pass": true,
+        "retained_original_result_hash_matches": true,
+        "retained_original_result_manifest_matches": true,
+        "retained_original_result_source_matches": true
+      },
+      "source_commit": "119da35656b330d98c171520fcd3212cc034c20a"
+    }
+  ],
+  "product_roots": [
+    "Source",
+    "Vendor",
+    "Maktabah.xcodeproj",
+    "Maktabah-iOSUITests"
+  ],
+  "r1_historical_context": {
+    "aa40_context": "OTZ-PRO03 new intermediate root, not an original R1 manifest carrier",
+    "current_cfda_f518_gate": "NO_KNOWN_RECEIPT",
+    "historical_objects": [
+      {
+        "actual_git_parents": [
+          "602fe7bf12db12a155e7fcfa51a96622f9d8cb87"
+        ],
+        "commit": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+        "label": "historical_catalog",
+        "manifest": {
+          "application_source_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+          "git_locator": "122df2d2b908695ea7b302b3721fb9c21da3ce80:Scripts/CI/final-integration-source.inputs.json",
+          "sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa"
+        },
+        "object_available_in_private_read_repository": true,
+        "product_trees": {
+          "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+          "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+          "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
+          "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+        }
+      },
+      {
+        "actual_git_parents": [
+          "122df2d2b908695ea7b302b3721fb9c21da3ce80"
+        ],
+        "commit": "89b02fd84c882bded8e3530a2e64b05af5e17713",
+        "label": "historical_metadata",
+        "manifest": {
+          "application_source_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+          "git_locator": "89b02fd84c882bded8e3530a2e64b05af5e17713:Scripts/CI/final-integration-source.inputs.json",
+          "sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c"
+        },
+        "object_available_in_private_read_repository": true,
+        "product_trees": {
+          "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+          "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+          "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
+          "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+        }
+      },
+      {
+        "actual_git_parents": [
+          "89b02fd84c882bded8e3530a2e64b05af5e17713"
+        ],
+        "commit": "099c0a3aa033758f22891c92efccd4b3871e02c2",
+        "label": "historical_published_custody",
+        "manifest": {
+          "application_source_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+          "git_locator": "099c0a3aa033758f22891c92efccd4b3871e02c2:Scripts/CI/final-integration-source.inputs.json",
+          "sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c"
+        },
+        "object_available_in_private_read_repository": true,
+        "product_trees": {
+          "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+          "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+          "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
+          "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+        }
+      },
+      {
+        "actual_git_parents": [
+          "099c0a3aa033758f22891c92efccd4b3871e02c2"
+        ],
+        "commit": "47fd32c143cb8b61006a9179b272fda35ce48db5",
+        "label": "later_ci_only",
+        "manifest": {
+          "application_source_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+          "git_locator": "47fd32c143cb8b61006a9179b272fda35ce48db5:Scripts/CI/final-integration-source.inputs.json",
+          "sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c"
+        },
+        "object_available_in_private_read_repository": true,
+        "product_trees": {
+          "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+          "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+          "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
+          "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+        }
+      }
+    ],
+    "parent_reported_gate": {
+      "finished_utc": "2026-12-01T09:11:53Z",
+      "job": "job_f541144073b6",
+      "product_rows": 372,
+      "qualified_carrier": "89b02fd84c882bded8e3530a2e64b05af5e17713",
+      "result_prefix": "697bf088",
+      "status": "PASS",
+      "verifier_sha256_prefix": "51284c1a"
+    },
+    "parent_reported_manifest_sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c",
+    "provenance": "Parent root supplied historical carrier/gate scope; local Git objects checked when available. Historical Windows gate receipt was not reread in this audit.",
+    "windows_worktree": "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-hosted-signing-review-20261201"
+  },
+  "read_repository": "/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git",
+  "repository": "davidpovarsky/Maktabah",
+  "schema": "otzaria.original-stage-source-graph-handoff/1",
+  "status": "READ_ONLY_SOURCE_GRAPH_AND_RETAINED_RECEIPT_RECOVERY"
+}

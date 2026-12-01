@@ -1,0 +1,932 @@
+{
+  "from_commit": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "from_phase": "R1",
+  "path_count": 114,
+  "paths": [
+    {
+      "after_mode": "100644",
+      "after_object": "a1265edacecc9ff3c2aaa05be570028412bf82fb",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "78ffa19fe7fb62ae8500d0e92590afee7a80998d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "40e701e502621d334fb89e554531d7fea0f8cbec",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "01ab67c17ac03f8c52fee9562a4518b92addb65d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6d679064a38bc765e673e67c3b2e5fb4aba71c84",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+      "before_mode": "100644",
+      "before_object": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d4db4a92030820f2084c75c32e1ce187e6866712",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "154b4ac314614052d4071b294c13e2dbc9104f89",
+      "before_mode": "100644",
+      "before_object": "204fb0e20659c1970687bd34cda26eb43790a746",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "245f67731b4355d0bf4e5be24a83701ea71e89fa",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "dabb12e902f15595f7caec2721b5ca4803a48a4d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6c86bb3c9bf07ed9417c82b7690cf39f83b345ac",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "0c810adcbd75bb3adc9bd21eac8ef76c60524c4c",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "49152a847d491e4f2834573c0ab64183c12ec976",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "ff4818fb1fceecb7a65c5a49f58822e240dd1aee",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "cbfd2d5210de86ce54d0175fd5c166345313937f",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "3f10d423d4eb853a84208e7e9bd65f4754827929",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "839d2004c8cd2a966073ff1e5cf3745bd33c3b23",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Package.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "b695cd2e730e81dfadfa838b54e63e668bf08dba",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/README.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "e10748b73cdfcff12df6a51b4522f4c03ad87673",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundActionSessionTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "f5409f4adac512f2b2231e1d0e7c5cb418bd267e",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Tests/BackgroundSharedStorageTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d0d53ce1cd5e0451f444fda863e5188843ae10ee",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-embedded-source-receipt.json",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "80a35f08555289eec83f9745c00df1cb3217a448",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/20261130-receipt.json",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "62ad081ea89baefd8e3f404e0fc87904b00c5c0d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/LibraryTextSectionWindowVerification.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "51d1fb3bb71afd719636dcdd7a334346237bf330",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "876bad4588c17df40d6909d5585bb8f8f978f0d9",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/background-target-sources.initial.txt",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "81f30345b91862d62210891347be05f233222a63",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-embedded-storage-paths.js",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "701aab6db905692f32cc3a5b004c91c55838390e",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-embedded-bundle.py",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "88661c49b588219c05021b124289115e35986f6d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "75add20a4d4e4bf1cf90ef06bd20be54f69be21f",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-project-allocator.rb",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d169531707d2c2ed47d97d2444ed259c2f920514",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify-original-embedded-transformer.js",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d6266e1d14ccd4ac2c537e54deb89b7578001070",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify_sdk.py",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "bb458d2295b79440c2ad349e82e67ddb707b401a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "3c21ebc3e1a2af39345ea2e9102fa990a1577c3a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "597ba98b4bb0f39bebf5e20a06eea93fbd18c132",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemStartup.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "dc401399d7c9862c771e0958e0a752b05e47c4de",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahUserDataPreparationView.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "3a75cc62a7fa89607915e8a12c66db6ff07b26af",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "03cfe7f2c1d798241f1b0da05a2713c30b4fb1b4",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/Intents-Info.plist",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "8481704d13b2fa4a4c789007fd408cff5a675194",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/MaktabahIntentsExtension.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "5ce63e7bcb9162a53e600d624ea0fc15116b3e2d",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/README.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "ceffc67b22878e9bab5bbd979b79795bba7a2f81",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "deecff66d33c946c8945863e2956aa6399d81f6b",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7fd6de51ce28c69f8b00fa6b25702caf6821d444",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "c1ee08d6bd07ca19c4cc7eb9ef5137208ef78dd0",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/README.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "939a3c537bb30131120650beaf8c6ae60c9fd15a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "81ae998521b66d2d235c33ac53494027c918543c",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "085f87c2ec582a2cd65a888f7b16391b6b9f4fe8",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "ee63c0fc68ad265429260da900f7a9f4117fcec4",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "5fb13218c8a3151b6999d19dda6a5b65e8779932",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "65421391b369a89cb65e14472be3e8b7355de58d",
+      "before_mode": "100644",
+      "before_object": "a21cde6c99407dcd15cc14d9e5dcf0db3b68feb1",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "cb23ed72c84be5b5c40c6ba4bb5b95b1100ed5d2",
+      "before_mode": "100644",
+      "before_object": "adb2f1d767e5a827f9d49ae7e025267d9c8e29aa",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeIntents.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "3b2493803dc08048d06146c9505c164fba23e14a",
+      "before_mode": "100644",
+      "before_object": "bc1029dfe8b08a5acbe9e4a131da19fb10f98c94",
+      "path": "Source/Core/Configuration/AppConfig.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "3ab957d5e76a9075693251318df51369057c37ac",
+      "before_mode": "100644",
+      "before_object": "60eac2518895493b0a12b8c19612945f9ad4dd72",
+      "path": "Source/Core/Configuration/SettingsActions.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d",
+      "before_mode": "100644",
+      "before_object": "78b84bd9f41177a4a4139cd7f7ff3d46269b548c",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "96afb9c805fd4ba0d58499fc9f071ede10a16a24",
+      "before_mode": "100644",
+      "before_object": "5ac71716d2ac203d91f1b903472eb03f0a3a0847",
+      "path": "Source/Core/TextProcessing/TextViewState.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "800d1323c9302f5217e00ad42f2ff7353ce5dcf4",
+      "before_mode": "100644",
+      "before_object": "bc315c39c35c6ff834a8e1abf550f72a343484c6",
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "b43e6f1e1e32e82ebf1563843618b00a46086e12",
+      "before_mode": "100644",
+      "before_object": "aed9c2ab87eaa5360a19f76693b66172a34c8a86",
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "20fc56426172f8a9d27cdc31e796a7f59970e192",
+      "before_mode": "100644",
+      "before_object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c",
+      "before_mode": "100644",
+      "before_object": "6aa0be08a5a2166463f39df642d97f9671c88697",
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "9a81ee066a5776861bc8e8adef6279c37d638516",
+      "before_mode": "100644",
+      "before_object": "85562d39c9bb9156c313200ffaa163a58c0754cc",
+      "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+      "before_mode": "100644",
+      "before_object": "8d279dd7dec755cbc28016d2a141f70840b1613b",
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6f9177419e08ee4b1a4c33c552339d9d155f6514",
+      "before_mode": "100644",
+      "before_object": "df8ac7f92f7a4cd79bf33b9196c302dc89f71c3f",
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "06ded3529656a0ff88c827df811c106245e5de58",
+      "before_mode": "100644",
+      "before_object": "cefdba7518894946196c7678a8f108e9e3bc19ae",
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "61a1b54941481532b35721c9b2d7892faf271cca",
+      "before_mode": "100644",
+      "before_object": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+      "before_mode": "100644",
+      "before_object": "e73621623ecf79e2166a9020677e2cef64ef15db",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d3f7b64b88bc2dcdd53868a4834de436da84be2d",
+      "before_mode": "100644",
+      "before_object": "bd3f3a27709198a179cec84d626459848d4b5de2",
+      "path": "Source/LibraryBackend/BackendComposition.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "bf1fe060b7d962ebb7439c1b088e435fe47f39f1",
+      "before_mode": "100644",
+      "before_object": "884261beb9698e37e0dd9ccc7e37fde5596f0749",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+      "before_mode": "100644",
+      "before_object": "92cc79f4cf7edeec737857a756e43128bc569e84",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/LibraryBackend/LibraryTextSectionWindow.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "4521c32781278ce9216f96d7479056c439b3c845",
+      "before_mode": "100644",
+      "before_object": "1c7b291b7de5e4acb6235811f340aad88a7bac59",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+      "before_mode": "100644",
+      "before_object": "a0ee9fc371aa60a27fa418d1674d2ef2058b5235",
+      "path": "Source/LibraryBackend/QualifiedLocatorStore.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "a8d7b8b89ca4384c1c76cdd8d4c3e51f88dfd152",
+      "before_mode": "100644",
+      "before_object": "9570fc98102237447bd1d65994ab1c8d842e6868",
+      "path": "Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
+      "before_mode": "100644",
+      "before_object": "f027f09fb772a300d6a18a066820f5f645d1a723",
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+      "before_mode": "100644",
+      "before_object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+      "path": "Source/Localizable.xcstrings",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97",
+      "before_mode": "100644",
+      "before_object": "ac2423050cfabc3669d80c52373f75a73224178c",
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "562a08b03736e8c30b1bfbe1a34db705ef9e6f41",
+      "before_mode": "100644",
+      "before_object": "9815eb3b6eb8e2abc3ca0b07cdeed6f3a76c45ba",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "b71ce543e1e2cf5c6b54aa6dbc97563cee732a52",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "484243f62e4aa3858b4f9c51102b45b8cfa24234",
+      "before_mode": "100644",
+      "before_object": "eb689ae87de7f9fa8d360e45a141d5a4aecf23c8",
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "1378d3c9e4f792a013e7ade5bbac642bec88a60a",
+      "before_mode": "100644",
+      "before_object": "d8c19519716662f3edc9b06106d96b4ebbf2f785",
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6fa25b55afe11b0df9ef9d5080dba83593271162",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "798ea96eca64a6d403b9857dd0f302bb2240df59",
+      "before_mode": "100644",
+      "before_object": "1d9e6a16c9a5ca556dd9e35c62acf100c370cb74",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+      "before_mode": "100644",
+      "before_object": "134b92952f980a0d7821b65329c452a92e64f0b6",
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "32b411cfd89a1c0679805d6d5e65ae31a6882b07",
+      "before_mode": "100644",
+      "before_object": "62e9bd9997d39431ae3b74af549d16c4799f2ba5",
+      "path": "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5",
+      "before_mode": "100644",
+      "before_object": "c863f39768256dc2f288cf3c34fd0f140bcf92fb",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "26fed7db27d9e7a2adc884e266111b9835542b31",
+      "before_mode": "100644",
+      "before_object": "cc07d13d74a4dafdcdc92f7d121db3c51a27e22e",
+      "path": "Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2fa96c8a6fb61775fa146b1d603c492a54d1dcc9",
+      "before_mode": "100644",
+      "before_object": "3d80d8568cc852cc5b4c295cb6282702b053d90f",
+      "path": "Source/Sefaria/App/SefariaBackend.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "21c2213a37991a13bdbcfc142ebb29ea9539cfd6",
+      "before_mode": "100644",
+      "before_object": "18830d10bcb5649f3a46e152937d9673da9a9d4b",
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "37b996010e67239fc2c22ca77214e4472677dcd2",
+      "before_mode": "100644",
+      "before_object": "78201577d42bf38566e9d3c3d2c4cd06c5a89fe6",
+      "path": "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6a23ca48ffd214efbba18b315d7606d44992f3f7",
+      "before_mode": "100644",
+      "before_object": "000ec782612f8ca7baaf7e9a08b8dacdd77af244",
+      "path": "Source/Sefaria/Offline/SefariaOfflineStore.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2da93955b06a37f2aa755df5b69889684c0ed515",
+      "before_mode": "100644",
+      "before_object": "e55e2d9416bdc8368e898c055a825a011a1ea059",
+      "path": "Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "862905e7762c5e4c8bebef913219a73708d96ade",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7c16f30f49b202ea1d27da24e5b741b034aa8f9a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "f4bf1d937619a638d46185886f34fce2511490d8",
+      "before_mode": "100644",
+      "before_object": "54e82dd40f4c5165195b3ef8702709998c90ca72",
+      "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "e5f7227f4cdc92f166a0c9bdf6c4315f8cb99a9a",
+      "before_mode": "100644",
+      "before_object": "e31beffea5b2f693eada17c631c3223c70fccef7",
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "97c6b4c35949dc80c79e28ca2f0792c19fa4a9ed",
+      "before_mode": "100644",
+      "before_object": "752835667b8e5a7e534e9181412c39c263d0fa36",
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "36fce5ef83a1698f2bc1b0ff1c5e8e2444c6c19e",
+      "before_mode": "100644",
+      "before_object": "f8f05f312a67ab7e50577ab382bf3c84590c8d53",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "bbb99fbe9da5cbcadb40d9c24755edebb050d350",
+      "before_mode": "100644",
+      "before_object": "7fe21e894681ae63be409463b38191972e9934ad",
+      "path": "Source/ZayitSearch/ZayitSearchReaderNavigationAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "c9cf691feac0d3be90fea0846e48ef25a4c0f4d7",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "1696c674ee90e548100eff1cb76578220a0dcecf",
+      "before_mode": "100644",
+      "before_object": "cac6a68cfbcf7c652f60a25889e2f8625b4e8f82",
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2a6aa20bee9c784572bb7274f6c4f0c1021a40c2",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7e1179521a4e7a25154e07023d7a0457b2b0a177",
+      "before_mode": "100644",
+      "before_object": "0a5d2c844bb47738590bfc07c50d448d1fc6fc9b",
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7e51de1d7ab8ac0582c493d5ff118aba6ff9aef4",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/.gitattributes",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "c93ba788a0442e12546dccb0cd47f13f5c894f46",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_AUTH_OWNERSHIP.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7f2ba8013b0c213d287cc9715a3c96b42a506f7b",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_EXTENSION_COMPATIBILITY.md",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "7302ff4301257252d673ccdc5c1911ada387845b",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-auth-v1.json",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "fbb7cffcfc2367d383743a72e254c58d3c728ec6",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v2.json",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d75dc6232116b5955da0edf3ba790a2395d78f0c",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-native-auth-extension-v1.patch",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "4135df46cd543ea32516406934ff14c7f35491a3",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-native-extension-helpers-v2.patch",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "90ec5a7be63f0d2e97f6d1cda4382201a915c39a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "902f1e8ee9b18ff066859d26c4530f3cb4858dcd",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.patch",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "a5ef893c60a6165d18bb679037c6d1dc309574d9",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2af0c9122f60bfece0d147ccce6c077cb8e92ac5",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d734299a2fe75a49b2de069caf7af7ba8ef5647f",
+      "before_mode": "100644",
+      "before_object": "c2e1413388c4f30acdb155a020a0a937b7306b0f",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "463fdc5dc0a44324aa83fa6db9c236b68d376e71",
+      "before_mode": "100644",
+      "before_object": "e5de21268c550a1575396b9b78dfb0e6cda57086",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6184d0d05aae7dcad4ec292bb7f3c465fdaab658",
+      "before_mode": "100644",
+      "before_object": "6f9a44b08b3b3030ff3473b642e8283477de1aff",
+      "path": "Vendor/SefariaMobile/Integration/metro.config.embedded.js",
+      "status": "M"
+    }
+  ],
+  "product_roots": [
+    "Source",
+    "Vendor",
+    "Maktabah.xcodeproj",
+    "Maktabah-iOSUITests"
+  ],
+  "qualification": "READ_ONLY_EXACT_GIT_OBJECT_INVENTORY_NO_REPLAY",
+  "raw_git_diff_bytes": 19042,
+  "raw_git_diff_sha256": "5eb54e708460b9f776f5fbb9ce4b793b0700ea3642d1e510f831e357db41eca7",
+  "rename_detection": false,
+  "schema": "otzaria.original-stage-product-delta/1",
+  "to_commit": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+  "to_phase": "R2"
+}

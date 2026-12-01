@@ -1,0 +1,244 @@
+{
+  "from_commit": "5545cd01d840d6e8fa54cd29b661df3b581b8e36",
+  "from_phase": "R5",
+  "path_count": 28,
+  "paths": [
+    {
+      "after_mode": "100644",
+      "after_object": "0eebaf28815211eadb12c784a88ecb080b8e920a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "6603b6978374b0416735f0a5d435cefbf1773ab8",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "458592652e83fa240f235909b7c09af5eca39047",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "efb4fdad3e577130f5ec79cdc1c4bb695b52b22b",
+      "before_mode": "100644",
+      "before_object": "a1265edacecc9ff3c2aaa05be570028412bf82fb",
+      "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2136f75382436cbe9db1a293258fa6881c0c60fa",
+      "before_mode": "100644",
+      "before_object": "40e701e502621d334fb89e554531d7fea0f8cbec",
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "fa20330d78c910ee5008e153bc694a8bd966b9e4",
+      "before_mode": "100644",
+      "before_object": "0bd4b537a79504fc6ac1a9a6b0755775863a4c5c",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "0e22a02899f0dca87894cc1bdc738b2099325eed",
+      "before_mode": "100644",
+      "before_object": "e9513d8443a221e5d485c4dbcbda6b85465e710d",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2255220cea7787dc5835a19e2dc20ee4ee0262f5",
+      "before_mode": "100644",
+      "before_object": "445678e30bec6c829575421be83b344b9c70f2fa",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "95caf2ad39e3b71407cd018ca181cbd20b8b0391",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "5b745a338a4eb2eb79862b089f1bb11ac65d7ddf",
+      "before_mode": "100644",
+      "before_object": "154b4ac314614052d4071b294c13e2dbc9104f89",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "2905f47f3e01ec4fbb20be65865b7643ea958380",
+      "before_mode": "100644",
+      "before_object": "46591892ca2718b822ca21f6d85868fde893e671",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "e543c1b678f8ecc89ab115764bf1e16c97c22015",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d8240e28f84bb278121306cea958f0d626d096ff",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "27a33e5a667cb84e67d5b76030d1e8abaaf62427",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "fe89b37d05132f66c9d53986fb2e75d79b17d440",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "761f01f4077f65a9a3c7ad4c2406a1c776fe3f3f",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "c0a83497b43522818b72717ff9f4fd558430a8b4",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "45370f4ffb4ff4747fd72aad640130523db6adeb",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "95d76d3095e652d3d4fbbb1e84f6ba011fb21426",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "18622bf2344bf4cb38fa57d22608bffce85ff3cb",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "d6888d55824646b8af1008e37f2f448e37eead31",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "dab3363165ee4faa98ad709e7e4c34c3aa84cc0c",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "e2b9467b57e0c43afd1e5c178030a804db2f9b98",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "833a58903de05f50a20b471dd3f0b5501b8b790a",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "17bd4be4c14d69983e05fa76518f69e8531b7692",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "1a7a768a12015029313f8b36ea341606230d95bd",
+      "before_mode": "100644",
+      "before_object": "61b80cc196298630bab571ee73edd2ff323f21f7",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "status": "M"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "82835ef32589115615d270bf977198ab46868daa",
+      "before_mode": "000000",
+      "before_object": null,
+      "path": "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
+      "status": "A"
+    },
+    {
+      "after_mode": "100644",
+      "after_object": "89cfbdc0ab4bcffa52b9df840b0e723ded8ebb97",
+      "before_mode": "100644",
+      "before_object": "f79d8b9053630ba4c840640b133fad92a34203f5",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+      "status": "M"
+    }
+  ],
+  "product_roots": [
+    "Source",
+    "Vendor",
+    "Maktabah.xcodeproj",
+    "Maktabah-iOSUITests"
+  ],
+  "qualification": "READ_ONLY_EXACT_GIT_OBJECT_INVENTORY_NO_REPLAY",
+  "raw_git_diff_bytes": 4963,
+  "raw_git_diff_sha256": "61663263f7590709dc5068b1f54a4f7ef5d32e48354cee02909374b5350f9d70",
+  "rename_detection": false,
+  "schema": "otzaria.original-stage-product-delta/1",
+  "to_commit": "119da35656b330d98c171520fcd3212cc034c20a",
+  "to_phase": "R6"
+}
