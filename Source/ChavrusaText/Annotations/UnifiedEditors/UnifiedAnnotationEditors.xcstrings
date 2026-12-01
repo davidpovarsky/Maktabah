@@ -391,6 +391,125 @@
           }
         }
       }
+    },
+    "Notebook could not open this note.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notebook could not open this note."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notebook לא הצליח לפתוח את ההערה."
+          }
+        }
+      }
+    },
+    "Earlier changes were saved. Your newer draft remains open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier changes were saved. Your newer draft remains open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינויים הקודמים נשמרו. הטיוטה החדשה יותר נשארת פתוחה."
+          }
+        }
+      }
+    },
+    "The note could not be saved. Your draft remains open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note could not be saved. Your draft remains open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לשמור את ההערה. הטיוטה נשארת פתוחה."
+          }
+        }
+      }
+    },
+    "The save outcome is unresolved. Keep this draft open and retry when available.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save outcome is unresolved. Keep this draft open and retry when available."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוצאת השמירה אינה ידועה. יש להשאיר את הטיוטה פתוחה ולנסות שוב כשהשמירה תהיה זמינה."
+          }
+        }
+      }
+    },
+    "The note could not be closed safely.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note could not be closed safely."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לסגור את ההערה בבטחה."
+          }
+        }
+      }
+    },
+    "This note uses Notebook source. Use Notebook to edit it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This note uses Notebook source. Use Notebook to edit it."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הערה זו שמורה בפורמט של Notebook. יש לערוך אותה באמצעות Notebook."
+          }
+        }
+      }
+    },
+    "The save committed, but this editor no longer owns the note. Your draft remains open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save committed, but this editor no longer owns the note. Your draft remains open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השמירה הושלמה, אך העורך הזה כבר אינו מורשה לגשת להערה. הטיוטה שלך נשארת פתוחה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

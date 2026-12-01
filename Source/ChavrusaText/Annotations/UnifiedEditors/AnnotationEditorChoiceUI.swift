@@ -48,6 +48,10 @@ final class AnnotationEditorViewRegistry {
         #if canImport(AnytypeOriginalEditor)
         let original = AnnotationOriginalPinkhaViewFactory()
         factories[original.editor] = original
+        #if canImport(NotebookKit)
+        let notebook = NotebookAnnotationViewFactory()
+        factories[notebook.editor] = notebook
+        #endif
         #endif
     }
 
@@ -83,6 +87,9 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
         guard presentationModes.contains(request.mode) else { return .unsupportedContent }
         do { try request.validateSavedDraft() }
         catch { return .draftTransferUnavailable }
+        guard let inspected = request.inspected else { return .sourceUnavailable }
+        do { _ = try AnnotationOriginalEditorMount.nativeBody(in: inspected) }
+        catch { return .unsupportedContent }
         return .available
     }
 
@@ -123,7 +130,12 @@ struct AnnotationEditorChoiceRow: View {
     private var profileID: UUID? {
         workspace?.mappingOwnershipObservation()?.projection.profileID
     }
-    private var documentType: String { allowsOriginalPlain ? "text/plain" : "rich" }
+    private var documentType: String {
+        #if canImport(NotebookKit)
+        if let inspected, let type = NotebookAnnotationProjection.documentType(in: inspected) { return type }
+        #endif
+        return allowsOriginalPlain ? "text/plain" : "rich"
+    }
     private var preferred: AnnotationEditorKind {
         preferences.editor(for: documentType, scope: scope)
     }
