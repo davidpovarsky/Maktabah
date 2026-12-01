@@ -1,0 +1,24 @@
+test_missing_or_null_truncation_metadata_cannot_enable_observation (__main__.TransportSourceControls.test_missing_or_null_truncation_metadata_cannot_enable_observation) ... 
+  test_missing_or_null_truncation_metadata_cannot_enable_observation (__main__.TransportSourceControls.test_missing_or_null_truncation_metadata_cannot_enable_observation) (metadata='missing') ... FAIL
+  test_missing_or_null_truncation_metadata_cannot_enable_observation (__main__.TransportSourceControls.test_missing_or_null_truncation_metadata_cannot_enable_observation) (metadata='null') ... FAIL
+
+======================================================================
+FAIL: test_missing_or_null_truncation_metadata_cannot_enable_observation (__main__.TransportSourceControls.test_missing_or_null_truncation_metadata_cannot_enable_observation) (metadata='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\sdk-scaleway-fallback-20261201\sdk-sentinel-transport-v1\verify_transport_source.py", line 160, in test_missing_or_null_truncation_metadata_cannot_enable_observation
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_or_null_truncation_metadata_cannot_enable_observation (__main__.TransportSourceControls.test_missing_or_null_truncation_metadata_cannot_enable_observation) (metadata='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\sdk-scaleway-fallback-20261201\sdk-sentinel-transport-v1\verify_transport_source.py", line 160, in test_missing_or_null_truncation_metadata_cannot_enable_observation
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=2)

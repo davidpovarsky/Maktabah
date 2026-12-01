@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-01T20:16:06.612970+00:00",
+  "command": [
+    "C:\\ProgramData\\SentinelX\\.venv\\Scripts\\python.exe",
+    "verify_transport_source.py",
+    "TransportSourceControls.test_missing_or_null_truncation_metadata_cannot_enable_observation"
+  ],
+  "returncode": 1,
+  "expected_failure": "Missing/null output_truncated incorrectly admitted by f909 source",
+  "input_sha256": {
+    "sentinel_transport.py": "f90983afaac6d7fbaceb7e490fe086c7497ab35b4aa3f146a2d764fa5d09b919",
+    "verify_transport_source.py": "61188f102ed33d0ef7e619de1440abddf8e555458391af9d5f97b97f0abdc5ae"
+  },
+  "log_sha256": "393aee16594c6807df93c9a60ed9ccbf0d93c351fa43df65527ebaf0926ebf18",
+  "scope": "PURE IN-MEMORY TRANSPORT CONTROL; no live or SDK execution"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "otzaria.sdk-sentinel-transport.source-validation/1",
+  "source_only": true,
+  "actual_run_staging_created": false,
+  "listener_started": false,
+  "sdk_acceptance": false,
+  "started_at": "2026-12-01T20:10:07.640196+00:00",
+  "finished_at": "2026-12-01T20:10:07.963202+00:00",
+  "command": [
+    "C:\\ProgramData\\SentinelX\\.venv\\Scripts\\python.exe",
+    "verify_transport_source.py"
+  ],
+  "returncode": 0,
+  "tests": 11,
+  "log": "focused-controls-2.log",
+  "log_sha256": "0a492f2589e01abfe00629e06899b5aec335e6ba1d95cea45ae29f9970cdb50a",
+  "input_sha256": {
+    "sentinel_transport.py": "f90983afaac6d7fbaceb7e490fe086c7497ab35b4aa3f146a2d764fa5d09b919",
+    "verify_transport_source.py": "67fce3919fe1271d47fdbb91c6f8bb43c5e277a74ad0202621ef9a81d78908d4",
+    "PLAN.md": "4913fb5be69a17dba33ac099af3e37562dc42e20c3898dc0dfd8725d9c76b852"
+  },
+  "scope": "SOURCE_AND_PURE_TRANSPORT_CONTRACT_ONLY; no SDK/native qualification"
+}

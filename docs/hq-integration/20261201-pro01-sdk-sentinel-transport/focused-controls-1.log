@@ -1,0 +1,31 @@
+test_actual_terminal_matching_job_is_required_for_transport_return (__main__.TransportSourceControls.test_actual_terminal_matching_job_is_required_for_transport_return) ... ERROR
+test_command_bounds_cannot_be_widened (__main__.TransportSourceControls.test_command_bounds_cannot_be_widened) ... ok
+test_complete_file_publication_never_overwrites_an_existing_attempt (__main__.TransportSourceControls.test_complete_file_publication_never_overwrites_an_existing_attempt) ... ok
+test_duplicate_json_base64_empty_and_oversized_packets_are_rejected (__main__.TransportSourceControls.test_duplicate_json_base64_empty_and_oversized_packets_are_rejected) ... ok
+test_exact_five_names_and_exact_bytes_hashes_are_required (__main__.TransportSourceControls.test_exact_five_names_and_exact_bytes_hashes_are_required) ... ok
+test_five_original_source_hashes_and_all_nontransport_statements_are_preserved (__main__.TransportSourceControls.test_five_original_source_hashes_and_all_nontransport_statements_are_preserved) ... ok
+test_launch_uses_exact_physical_python_and_unchanged_bootstrap_bytes (__main__.TransportSourceControls.test_launch_uses_exact_physical_python_and_unchanged_bootstrap_bytes) ... ok
+test_no_observe_after_unknown_bootstrap_and_no_second_launch (__main__.TransportSourceControls.test_no_observe_after_unknown_bootstrap_and_no_second_launch) ... ok
+test_only_fixed_mac_target_and_positive_exact_integer_identity_are_allowed (__main__.TransportSourceControls.test_only_fixed_mac_target_and_positive_exact_integer_identity_are_allowed) ... ok
+test_running_timeout_cancelled_truncated_or_mismatched_job_is_unknown (__main__.TransportSourceControls.test_running_timeout_cancelled_truncated_or_mismatched_job_is_unknown) ... ok
+test_source_validation_never_creates_process_network_or_actual_run_directory (__main__.TransportSourceControls.test_source_validation_never_creates_process_network_or_actual_run_directory) ... ok
+
+======================================================================
+ERROR: test_actual_terminal_matching_job_is_required_for_transport_return (__main__.TransportSourceControls.test_actual_terminal_matching_job_is_required_for_transport_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\sdk-scaleway-fallback-20261201\sdk-sentinel-transport-v1\verify_transport_source.py", line 122, in test_actual_terminal_matching_job_is_required_for_transport_return
+    self.assertEqual(adapter.classify_terminal(launch, notification),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\sdk-scaleway-fallback-20261201\sdk-sentinel-transport-v1\sentinel_transport.py", line 200, in classify_terminal
+    validate_launch_reply(launch_reply)
+  File "C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\sdk-scaleway-fallback-20261201\sdk-sentinel-transport-v1\sentinel_transport.py", line 192, in validate_launch_reply
+    need(isinstance(reply, dict) and reply.get("ok") is True
+  File "C:\Users\DAVID\Code\Maktabah-system-integration-evidence-20261130\sdk-scaleway-fallback-20261201\sdk-sentinel-transport-v1\sentinel_transport.py", line 50, in need
+    raise ValueError(reason)
+ValueError: Missing actual bound Sentinel launch job
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.103s
+
+FAILED (errors=1)

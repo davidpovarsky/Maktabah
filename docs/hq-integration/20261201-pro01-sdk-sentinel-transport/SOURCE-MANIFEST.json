@@ -1,0 +1,100 @@
+{
+  "agent_id": "agent-1bc3befa808f4657ab2d63361e3df739",
+  "conversation_id": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "execution": {
+    "actual_publication_sha256": null,
+    "actual_run_id": null,
+    "actual_run_staging_created": false,
+    "listener_started": false,
+    "native_allocation_granted": false,
+    "publisher_invoked": false,
+    "root_owns_future_publication_authenticated_transport_and_native_queue": true,
+    "route_or_registration_changed": false,
+    "sdk_acceptance": false,
+    "sdk_or_native_tests_run": false
+  },
+  "files": {
+    "PLAN.md": {
+      "bytes": 11469,
+      "sha256": "4913fb5be69a17dba33ac099af3e37562dc42e20c3898dc0dfd8725d9c76b852"
+    },
+    "SOURCE-VALIDATION-2.json": {
+      "bytes": 972,
+      "sha256": "dbb9efcfbe8a62e795d59b9489890c56d2dac94ed25ba258dda36ed8e01a1907"
+    },
+    "SOURCE-VALIDATION-3.json": {
+      "bytes": 1021,
+      "sha256": "3bbd0a348ac9b3096744c9d12c1c11bf94f70729646f277084b0ac87817841ad"
+    },
+    "SOURCE-VALIDATION.json": {
+      "bytes": 3571,
+      "sha256": "950320256b6a657a653394c7243e449ef477737fad2a4765f16349d639c12903"
+    },
+    "TRUNCATION-INVERSE-RED.json": {
+      "bytes": 766,
+      "sha256": "65446186543a1c097f625dd1bb855e48e85e7f9414a3cc565b92befcb4d856b6"
+    },
+    "focused-controls-1.log": {
+      "bytes": 3534,
+      "sha256": "8c9fcdd6bcd53c05249d84d1ef74c8cbd033bb63eedb367a27bd5d0034d2f7c1"
+    },
+    "focused-controls-2.log": {
+      "bytes": 2037,
+      "sha256": "0a492f2589e01abfe00629e06899b5aec335e6ba1d95cea45ae29f9970cdb50a"
+    },
+    "focused-controls-3.log": {
+      "bytes": 2214,
+      "sha256": "1da5244154bb0ad6e33b82ec1ea39f0f716e9e733cada69fa1435941209ece69"
+    },
+    "sentinel_transport.py": {
+      "bytes": 21744,
+      "sha256": "022ad323aba9ebc6c391c730d4e13376f4a5e5c4ec66e76f8e578cdeb547faa4"
+    },
+    "source-cli-1.log": {
+      "bytes": 910,
+      "sha256": "a55a1154d00eed8bcada56535326e937e0a7e6bf37661f9141b610c95946d681"
+    },
+    "truncation-inverse-red.log": {
+      "bytes": 2092,
+      "sha256": "393aee16594c6807df93c9a60ed9ccbf0d93c351fa43df65527ebaf0926ebf18"
+    },
+    "verify_transport_source.py": {
+      "bytes": 10084,
+      "sha256": "61188f102ed33d0ef7e619de1440abddf8e555458391af9d5f97b97f0abdc5ae"
+    }
+  },
+  "focused_controls": {
+    "prior_logs_retained": true,
+    "receipt": "SOURCE-VALIDATION-3.json",
+    "receipt_sha256": "3bbd0a348ac9b3096744c9d12c1c11bf94f70729646f277084b0ac87817841ad",
+    "status": "PASS",
+    "tests": 12,
+    "truncation_inverse_red": "TRUNCATION-INVERSE-RED.json"
+  },
+  "new_reviewed_transport_adapter": true,
+  "only_original_ast_change": "ssh function body delegates to external transport; no source file mutation",
+  "original_top_level_statements_preserved": 32,
+  "originals_unchanged_sha256": {
+    "listener-launch-v1/PLAN.md": "c2164f2c361b3416b90b9581babd6aaf4ae4286bd053d0827a299abf0bfe8eba",
+    "listener-launch-v1/launch_debug_windows.py": "e1fbcc1d2d573136ad52393ef6e25a87cf7bfcf3011d7758ea7f138a1fdd20d1",
+    "listener-launch-v1/listener_bootstrap.py": "d4d314ee8f50b220954b73a2781ec468f01ea02f3ca85ebfe94686eff53f8781",
+    "listener-owner-v2/listener_owner.py": "31d2a01c91d55974e27c354a11d8509a1985036743552e004df810ceeb7ff05b",
+    "publication-source-v1/publish_dedicated.py": "bf241c59925f22a5500c56d04264b11dcbb7470f61aa0e0d32bd0ff4c14b70c7"
+  },
+  "review": {
+    "actual_retained_timeout_basis": "Root fetched Mac job_f37a8ff3b652: script_run status timeout, exit_code -1, untruncated output; current terminal classifier rejects. This is not a future exec transport test.",
+    "peer": "/root/intents_extensions verified final source hashes; no additional concrete source defect; review closed",
+    "root": "Explicit output_truncated is False correction reviewed; no other concrete issue on root pass"
+  },
+  "reviewed_source_sha256": {
+    "PLAN.md": "4913fb5be69a17dba33ac099af3e37562dc42e20c3898dc0dfd8725d9c76b852",
+    "sentinel_transport.py": "022ad323aba9ebc6c391c730d4e13376f4a5e5c4ec66e76f8e578cdeb547faa4",
+    "verify_transport_source.py": "61188f102ed33d0ef7e619de1440abddf8e555458391af9d5f97b97f0abdc5ae"
+  },
+  "run_id": "chat-2505e890ee2f4b2ab9b2c9c9d948b242",
+  "schema": "otzaria.original-sdk.sentinel-transport-source-packet/1",
+  "sdk_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d",
+  "sealed_at": "2026-12-01T20:19:40.478078+00:00",
+  "source_directory": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\sdk-scaleway-fallback-20261201\\sdk-sentinel-transport-v1",
+  "status": "SOURCE_REVIEWED_FUTURE_EXECUTION_NOT_RUN"
+}

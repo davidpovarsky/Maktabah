@@ -1,0 +1,82 @@
+{
+  "schema": "otzaria.sdk-sentinel-transport.source-validation/1",
+  "source_only": true,
+  "actual_run_staging_created": false,
+  "listener_started": false,
+  "sdk_acceptance": false,
+  "runs": [
+    {
+      "label": "source-cli",
+      "command": [
+        "C:\\ProgramData\\SentinelX\\.venv\\Scripts\\python.exe",
+        "sentinel_transport.py",
+        "--validate-source"
+      ],
+      "started_at": "2026-12-01T20:08:42.701809+00:00",
+      "finished_at": "2026-12-01T20:08:42.864583+00:00",
+      "returncode": 0,
+      "log": "source-cli-1.log",
+      "log_sha256": "a55a1154d00eed8bcada56535326e937e0a7e6bf37661f9141b610c95946d681",
+      "input_sha256": {
+        "sentinel_transport.py": "f90983afaac6d7fbaceb7e490fe086c7497ab35b4aa3f146a2d764fa5d09b919",
+        "verify_transport_source.py": "93806554cfe86dfe3ba804b466a20e82a9587c957102b171785e0c8548ba67ac",
+        "PLAN.md": "4913fb5be69a17dba33ac099af3e37562dc42e20c3898dc0dfd8725d9c76b852"
+      },
+      "scope": "SOURCE_AND_PURE_TRANSPORT_CONTRACT_ONLY; no SDK/native qualification",
+      "source_validation": {
+        "changed_function_body_only": "ssh",
+        "listenerStarted": false,
+        "originals": {
+          "listener-launch-v1/PLAN.md": {
+            "bytes": 4901,
+            "sha256": "c2164f2c361b3416b90b9581babd6aaf4ae4286bd053d0827a299abf0bfe8eba"
+          },
+          "listener-launch-v1/launch_debug_windows.py": {
+            "bytes": 10010,
+            "sha256": "e1fbcc1d2d573136ad52393ef6e25a87cf7bfcf3011d7758ea7f138a1fdd20d1"
+          },
+          "listener-launch-v1/listener_bootstrap.py": {
+            "bytes": 5881,
+            "sha256": "d4d314ee8f50b220954b73a2781ec468f01ea02f3ca85ebfe94686eff53f8781"
+          },
+          "listener-owner-v2/listener_owner.py": {
+            "bytes": 25884,
+            "sha256": "31d2a01c91d55974e27c354a11d8509a1985036743552e004df810ceeb7ff05b"
+          },
+          "publication-source-v1/publish_dedicated.py": {
+            "bytes": 10686,
+            "sha256": "bf241c59925f22a5500c56d04264b11dcbb7470f61aa0e0d32bd0ff4c14b70c7"
+          }
+        },
+        "publicationAttempted": false,
+        "sdkAcceptance": false,
+        "status": "SOURCE_ONLY_TRANSPORT_SEAM_VERIFIED",
+        "unchanged_top_level_statement_count": 32
+      }
+    },
+    {
+      "label": "focused-controls",
+      "command": [
+        "C:\\ProgramData\\SentinelX\\.venv\\Scripts\\python.exe",
+        "verify_transport_source.py"
+      ],
+      "started_at": "2026-12-01T20:08:42.871753+00:00",
+      "finished_at": "2026-12-01T20:08:43.255566+00:00",
+      "returncode": 1,
+      "log": "focused-controls-1.log",
+      "log_sha256": "8c9fcdd6bcd53c05249d84d1ef74c8cbd033bb63eedb367a27bd5d0034d2f7c1",
+      "input_sha256": {
+        "sentinel_transport.py": "f90983afaac6d7fbaceb7e490fe086c7497ab35b4aa3f146a2d764fa5d09b919",
+        "verify_transport_source.py": "93806554cfe86dfe3ba804b466a20e82a9587c957102b171785e0c8548ba67ac",
+        "PLAN.md": "4913fb5be69a17dba33ac099af3e37562dc42e20c3898dc0dfd8725d9c76b852"
+      },
+      "scope": "SOURCE_AND_PURE_TRANSPORT_CONTRACT_ONLY; no SDK/native qualification",
+      "tests": 11
+    }
+  ],
+  "input_sha256": {
+    "sentinel_transport.py": "f90983afaac6d7fbaceb7e490fe086c7497ab35b4aa3f146a2d764fa5d09b919",
+    "verify_transport_source.py": "93806554cfe86dfe3ba804b466a20e82a9587c957102b171785e0c8548ba67ac",
+    "PLAN.md": "4913fb5be69a17dba33ac099af3e37562dc42e20c3898dc0dfd8725d9c76b852"
+  }
+}
