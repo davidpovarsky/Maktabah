@@ -24,7 +24,7 @@ The selection/backend, pull/TOC, continuous-contact and pending-fetch cases are 
 
 Exact editions JPS→Rashi→Koren→JPS from real search pages; all actual TextKit body bytes, independently mapped focus range, exact version/title/language, same tab/group UUID.
 
-Expected oracle: `5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093`. Status: **AUTHORED_NATIVE_NOT_RUN**. Backend switching, native user selection→annotation UTF16, selected TOC row, gesture boundaries, retired action refusal, target glyph viewport.
+Expected oracle: `5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093`. Status: **AUTHORED_NATIVE_NOT_RUN**. **Not covered by this selector:** Backend switching, native user selection→annotation UTF16, selected TOC row, gesture boundaries, retired action refusal, target glyph viewport.
 
 ### `SefariaFullSearchContextAcceptanceTests/testExactSefariaEditionSurvivesNativeTextModesAndColdSessionRestore`
 
