@@ -1,0 +1,131 @@
+{
+  "app_native_acceptance_granted": false,
+  "closure_verification": {
+    "framework_zip": {
+      "bytes": 621,
+      "filename": "ZIP_VERIFICATION.json",
+      "sha256": "c9d09eeb6749440274f68e4f406bb890ca243c527d52f8e85ee4bfc4cacebee0"
+    },
+    "raw_file_closure": {
+      "bytes": 191160,
+      "filename": "RAW_VERIFICATION.json",
+      "sha256": "f96411277c02106393993597c4278e1f246d3348280aa7835978bd7c6df8291f"
+    },
+    "source_git_objects": {
+      "bytes": 13092,
+      "filename": "SOURCE_REVIEW_38D_GIT_OBJECTS.json",
+      "sha256": "aac99bae36e37ca42e9e5bfc65bd9d750ad49420c80004880376ef0bfe3d2f94"
+    }
+  },
+  "run_id": 46588607805,
+  "schema": "otzaria.successful-debug-job-source-handoff/1",
+  "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "source_tree": "d1eb1c9a9b0745c72e24c2614026261abc74c277",
+  "status": "EXACT_SUCCESSFUL_DEBUG_JOB_BYTES_NO_APP_OR_RELEASE_ACCEPTANCE",
+  "successful_debug_job_scope": {
+    "app_native_acceptance_granted": false,
+    "archive_accepted": false,
+    "job_conclusion": "success",
+    "release_device_accepted": false,
+    "release_simulator_accepted": false,
+    "schema": "otzaria.successful-debug-job-consumer-scope/1",
+    "status": "EXACT_SUCCESSFUL_DEBUG_JOB_ONLY",
+    "workflow_conclusion": "failure"
+  },
+  "variants": {
+    "debug-simulator": {
+      "final_asset": {
+        "digest": "sha256:8db3e271e371214c36645efeeef73055c7f65db773ceb5be623b1120e494bd70",
+        "id": 816196940,
+        "name": "original-sdk-debug-46588607805-38d217775b3e-FINAL.json",
+        "size": 8947,
+        "state": "uploaded"
+      },
+      "job_id": 142440544804,
+      "packet_asset": {
+        "digest": "sha256:14fbe4446708cba4d0ea5c8b942b3c8782d52fe7885aacdc1280475b431657f8",
+        "id": 816196836,
+        "name": "original-sdk-debug-46588607805-38d217775b3e-PACKET.json",
+        "size": 8075,
+        "state": "uploaded"
+      },
+      "producer_observation": {
+        "bytes": 861468,
+        "filename": "AUTHENTICATED_PRODUCER_OBSERVATION.json",
+        "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+      },
+      "roles": {
+        "framework_archive": {
+          "digest": "sha256:cfef3d006bf1fa2ccd8a0fd90ca5dc97e1b9460dd82617566480695ad7d4e32d",
+          "id": 816189975,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-framework.zip",
+          "size": 492777389,
+          "state": "uploaded"
+        },
+        "framework_distribution": {
+          "digest": "sha256:a2fad72d9935d59e99f42591f55f06a6be93469ef0454ad5c7bef0f8f4991916",
+          "id": 816190654,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-framework_distribution.json",
+          "size": 1595863,
+          "state": "uploaded"
+        },
+        "hanlin_source": {
+          "digest": "sha256:1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c",
+          "id": 816190978,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-hanlin_source.json",
+          "size": 843237,
+          "state": "uploaded"
+        },
+        "original_source": {
+          "digest": "sha256:567a003b883073de5a51e22affac296c096ba2d1a5e743627f7ffe43bc187fae",
+          "id": 816190864,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-original_source.json",
+          "size": 16036,
+          "state": "uploaded"
+        },
+        "packet": {
+          "digest": "sha256:14fbe4446708cba4d0ea5c8b942b3c8782d52fe7885aacdc1280475b431657f8",
+          "id": 816196836,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-PACKET.json",
+          "size": 8075,
+          "state": "uploaded"
+        },
+        "public_host_contract": {
+          "digest": "sha256:e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+          "id": 816191369,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-public_host_contract.json",
+          "size": 36363,
+          "state": "uploaded"
+        },
+        "qualification": {
+          "digest": "sha256:6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1",
+          "id": 816190743,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-qualification.json",
+          "size": 1815044,
+          "state": "uploaded"
+        },
+        "raw_output_retention": {
+          "digest": "sha256:7a505110848df7d8c05abaa11e9eba5203e6bcf0f624ea3790cdf00d7795a4f9",
+          "id": 816196696,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-RETENTION.json",
+          "size": 747,
+          "state": "uploaded"
+        },
+        "source_after": {
+          "digest": "sha256:e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec",
+          "id": 816191253,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-source_after.json",
+          "size": 443191,
+          "state": "uploaded"
+        },
+        "source_before": {
+          "digest": "sha256:e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec",
+          "id": 816191126,
+          "name": "original-sdk-debug-46588607805-38d217775b3e-source_before.json",
+          "size": 443191,
+          "state": "uploaded"
+        }
+      }
+    }
+  }
+}
