@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "finished_at": "2026-12-01T20:36:37.926462+00:00",
+  "duration_seconds": 6.5786570829999995,
+  "returncode": 0,
+  "stdout": "{\"variant\": \"candidate\", \"compile_exit\": 0, \"run_exit\": 0, \"passed\": 15, \"failed\": 0}\n",
+  "stderr": "",
+  "runner_sha256": "73a25b79613568e351abda840f8569e1281f767bb39b734cad2dc740a0d41746",
+  "baseline_repeated": false,
+  "native_ui_executed": false
+}
