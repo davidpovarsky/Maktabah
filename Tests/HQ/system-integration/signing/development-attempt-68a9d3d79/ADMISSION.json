@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "observedUnix": 1796027795.057246,
+  "sourceCommit": "68a9d3d79755b263b61c5ba8565098ef98694959",
+  "stage": "/Users/m1/builds/otzaria-system-integration-20261130/native-r3",
+  "files": {
+    "Maktabah.xcodeproj/project.pbxproj": "439b5411237ab89106ef2d73ca89ad38263ca189c18143ba234a287085b98890",
+    "Maktabah.xcworkspace/contents.xcworkspacedata": "d27bfdb7fb6d0dc873c287f7c4b84c161de200fec99b9a0fb11eec850896eb3f",
+    "Podfile": "46233d34117a2197c7aaa1e5ca3d702b7f3b80af51b6e4d39be3948a6e5bffb4",
+    "Podfile.lock": "4e63e82347c59ff7812b9f0d361e8739818d6bff3d7ec78c2e800fce3f4525ff",
+    "Pods/Manifest.lock": "4e63e82347c59ff7812b9f0d361e8739818d6bff3d7ec78c2e800fce3f4525ff",
+    "Pods/Pods.xcodeproj/project.pbxproj": "cf17d6943a950219f699061b72d3412bd7b2097616699c25bfe1e8282c356184",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "68fbbe8f7082c7b00f5d13a845af2c9a0324918c4e830e96312acb09d36d23a0",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": "426ee2ae36aeca793cb3d2194810d99c46dbceeb9b5d589defdf1693a92abdf1",
+    "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+  },
+  "gitStatus": "M Maktabah.xcodeproj/project.pbxproj\n M Source/PrivacyInfo.xcprivacy\n?? .xcode.env\n?? .xcode.env.local\n?? GoogleService-Info.plist\n?? Maktabah.xcworkspace/\n?? Podfile.lock\n?? app.json\n?? babel.config.js\n?? metro.config.js\n?? node_modules\n?? package.json",
+  "gitDiffSHA256": "9ceee8197cffcc91c8a1932833b14078bf321a30504009eb57611036086a8b02",
+  "nativeProcesses": [],
+  "diskFreeBytes": 6126632960,
+  "estimatedIncrementalBytes": 547930112,
+  "osMarginBytes": 1073741824,
+  "existingCachedSizes": {
+    "Build/Intermediates.noindex/Maktabah.build/Debug-iphoneos/MaktabahSystemIntents.build": 89210880,
+    "Build/Products/Debug-iphoneos/MaktabahSystemIntents.appex": 117645312
+  },
+  "admitted": true,
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "sdk": "27.0"
+}

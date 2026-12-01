@@ -82,7 +82,15 @@
     "docs/hq-integration/reader-full-v32-ui-observation-20261123/FullV32ObservationCatalog.swift",
     "tools/verify_xcresult_zero_skips.py",
     "Scripts/CI/runtime27-final-source-composition.inputs.json",
-    "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json"
+    "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py",
+    "Tests/HQ/system-integration/runtime/run_phase.py",
+    "Tests/HQ/system-integration/runtime/foreign_host.py",
+    "Tests/HQ/system-integration/runtime/selected-methods.json",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+    "Scripts/CI/system-phase-workflow-deadline.py",
+    "Tests/HQ/system-integration/runtime/prepare_runtime_input.py",
+    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",

@@ -125,7 +125,15 @@
     "Scripts/CI/study-ui-pending-sql.py",
     "Scripts/CI/study-ui-pending-execution.py",
     "Scripts/CI/reader-v40-perbook-mode-performance.py",
-    "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift"
+    "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py",
+    "Tests/HQ/system-integration/runtime/run_phase.py",
+    "Tests/HQ/system-integration/runtime/foreign_host.py",
+    "Tests/HQ/system-integration/runtime/selected-methods.json",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+    "Scripts/CI/system-phase-workflow-deadline.py",
+    "Tests/HQ/system-integration/runtime/prepare_runtime_input.py",
+    "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",

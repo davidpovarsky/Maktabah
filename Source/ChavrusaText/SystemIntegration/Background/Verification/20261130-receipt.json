@@ -1,0 +1,34 @@
+{
+  "baseline": "914ac2e359a9430999638235dc99e74f4fd951ff",
+  "date": "2026-11-30",
+  "checks": [
+    {
+      "kind": "Windows Swift package execution",
+      "toolchain": "Swift 6.3.3",
+      "tests": 14,
+      "passed": 14,
+      "sourceJob": "job_6a277776d45c"
+    },
+    {
+      "kind": "Apple SDK typing",
+      "toolchain": "Apple Swift 6.4 / iPhoneOS 27.0",
+      "applicationExtensionAPI": true,
+      "sourceJob": "job_6b643e57b9a9",
+      "scope": "Production background service, intents, models, identity bridge, bookmark owner and offline paths; provider SDK boundaries. Earlier path source before extension cache isolation; final reproducible verifier must be run on integrated source."
+    },
+    {
+      "kind": "Darwin Swift package execution",
+      "toolchain": "Apple Swift 6.4",
+      "tests": 14,
+      "passed": 14,
+      "sourceJob": "job_6b643e57b9a9",
+      "includes": "Darwin same-volume rename, no second corpus, conflicting source retention, interrupted receipt recovery, tombstones."
+    }
+  ],
+  "pending": [
+    "Full extension target build/link and embedded native module runtime",
+    "Cold AppIntents/Share/QuickLook execution against installed original data",
+    "Shared Embedded JavaScript data-path audit",
+    "Device acceptance and phased TestFlight delivery"
+  ]
+}

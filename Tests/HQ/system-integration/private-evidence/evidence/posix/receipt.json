@@ -1,0 +1,13 @@
+{
+  "sourceCheckpoint": "dcf8029573a5bada425942efe18730f001bf3bf3",
+  "mainOnlyBase": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+  "inputArchiveSHA256": "cb3e2ae829e7fc72251f85965b41b78a9afaad77d86cb30d2824fbec62ed90df",
+  "selector": "PrivateTransport.test_actual_pipe_downloader_checks_size_digest_and_exit",
+  "testSHA256": "72eede9cfdaf6878abd9db93d5fc493c31498a20642822922a2e29c0c049caa7",
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "exitCode": 1,
+  "durationSeconds": 0.123,
+  "scope": "Only the unchanged original POSIX pipe component; no service download, native build, simulator or acceptance",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "9d4bcc6971d53da85e4fe62da7cacc0286bab4a43e10bf081ec0b4a8c7c411c0"
+}

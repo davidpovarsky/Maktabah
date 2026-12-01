@@ -299,25 +299,29 @@ final class BackendCoordinator {
     private let defaults: UserDefaults
     private let sessionSnapshots: (any BackendSnapshotStaging)?
     private var activeSessionSnapshots: (any BackendSnapshotStaging)? {
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !MAKTABAH_EXTENSION
         sessionSnapshots ?? BackendNavigationAdapter.shared
         #else
         sessionSnapshots
         #endif
     }
 
-    init(defaults: UserDefaults = .standard, sessionSnapshots: (any BackendSnapshotStaging)? = nil) {
+    /// An explicit initial backend creates a service-local authority without
+    /// reading launch overrides, persisting a selection, or publishing a switch.
+    /// Foreground callers retain their original defaults-based behavior.
+    init(defaults: UserDefaults = .standard, sessionSnapshots: (any BackendSnapshotStaging)? = nil,
+         initialBackend: BackendID? = nil) {
         self.defaults = defaults
         self.sessionSnapshots = sessionSnapshots
         let args = ProcessInfo.processInfo.arguments
         let argBackend: BackendID? = {
-            if let idx = args.firstIndex(where: { $0 == "-smokeBackend" || $0 == "-preferredBackend" }),
+            if initialBackend == nil, let idx = args.firstIndex(where: { $0 == "-smokeBackend" || $0 == "-preferredBackend" }),
                idx + 1 < args.count {
                 return BackendID(rawValue: args[idx + 1])
             }
             return nil
         }()
-        let committed = argBackend ?? defaults.string(forKey: Self.selectionDefaultsKey)
+        let committed = initialBackend ?? argBackend ?? defaults.string(forKey: Self.selectionDefaultsKey)
             .flatMap(BackendID.init(rawValue:))
         let initial = committed ?? .otzaria
         activeBackendID = initial
@@ -463,7 +467,7 @@ final class BackendCoordinator {
                 try await performTwoPhaseSwitchAsync(to: backendID, beforeCommit: beforeCommit, publish: publish)
             }
         }
-        #if canImport(UIKit)
+        #if canImport(UIKit) && !MAKTABAH_EXTENSION
         let resolver = ChavrusaTextTargetBackendBookResolver.shared
         if backendID != .otzaria, !resolver.hasPreparedCatalog(for: backendID) {
             try await resolver.withTargetCatalog(in: backendID) { try await commit() }
@@ -886,7 +890,7 @@ final class BackendCoordinator {
         let task = Task<T, Error> { try await operation() }
         inFlightCancellations[id] = { task.cancel() }
         defer { inFlightCancellations.removeValue(forKey: id) }
-        let result = try await task.value
+        let result = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
         try validate(requestGeneration)
         return result
     }

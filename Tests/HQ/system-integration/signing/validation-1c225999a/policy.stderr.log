@@ -1,0 +1,23 @@
+test_absent_manifest_preserves_main_only_export_options (test_signing_policy.SigningPolicyTests) ... ok
+test_actual_settings_parser_rejects_a_correct_sibling_block (test_signing_policy.SigningPolicyTests) ... ok
+test_another_phase_or_incomplete_record_cannot_drive_export (test_signing_policy.SigningPolicyTests) ... ok
+test_app_store_metadata_accepts_the_exact_existing_identity (test_signing_policy.SigningPolicyTests) ... ok
+test_cleanup_preserves_preexisting_and_changed_files (test_signing_policy.SigningPolicyTests) ... ok
+test_cleanup_rejects_symlink_or_unowned_paths (test_signing_policy.SigningPolicyTests) ... ok
+test_cli_plan_and_export_use_the_same_source_bound_manifest (test_signing_policy.SigningPolicyTests) ... ok
+test_development_ad_hoc_enterprise_and_expired_are_rejected (test_signing_policy.SigningPolicyTests) ... ok
+test_enabled_capability_is_not_group_association (test_signing_policy.SigningPolicyTests) ... ok
+test_export_preserves_main_mapping_and_pins_every_current_extension (test_signing_policy.SigningPolicyTests) ... ok
+test_export_rejects_automatic_or_extra_phase_mapping (test_signing_policy.SigningPolicyTests) ... ok
+test_phase_plan_covers_only_the_targets_present (test_signing_policy.SigningPolicyTests) ... ok
+test_plan_rejects_duplicate_target_and_variable_injection (test_signing_policy.SigningPolicyTests) ... ok
+test_plan_rejects_entitlement_path_escape (test_signing_policy.SigningPolicyTests) ... ok
+test_plan_rejects_mutated_source_entitlements (test_signing_policy.SigningPolicyTests) ... ok
+test_signed_entitlements_require_exact_groups_and_profile_authority (test_signing_policy.SigningPolicyTests) ... ok
+test_uuid_and_malformed_groups_cannot_enter_shell_arguments (test_signing_policy.SigningPolicyTests) ... ok
+test_wrong_team_bundle_and_certificate_are_independent_failures (test_signing_policy.SigningPolicyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.152s
+
+OK

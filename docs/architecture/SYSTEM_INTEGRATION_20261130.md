@@ -75,3 +75,20 @@ Root is the only writer to the integration worktree and shared PBX/hooks/entitle
 ## Current verified limits
 
 At plan creation no stage in this wave is released. Baseline full app/archive acceptance is pending. Existing SDK producer 46322771839 completed with failure and skipped Release; its final console status is FAIL_PACKET_RETENTION. Root is inspecting retained diagnostic evidence and preserving the other release owner's work. This is not a new-feature compile result.
+
+## R2 root integration ownership recorded before original-source edits
+
+- Source/UI/iOS/MaktabahApp.swift: gate normal catalog/database setup on the original shared user-data bootstrap, retry a recoverable failure, refresh the original annotation owner on activation, and publish only presentation preferences.
+- Source/UI/iOS/MaktabahAppTheme.swift: move the existing theme extensions unchanged from MaktabahApp.swift so compact system UI can reuse them without the app entry point.
+- Source/Core/TextProcessing/TextViewState.swift: reload its existing stored display fields for a reused extension process, preserving the same defaults and notifications.
+- Source/UI/iOS/Views/iOSMainView.swift: propagate the original identity owner's now-throwing allocation in the diagnostic Genesis opener.
+- SystemIntegration/Common: downstream process presentation projection and native retry view. Data locations and credentials stay with their original owners.
+- Maktabah.xcodeproj/project.pbxproj and Podfile: actual native extension targets, explicit original source/resource membership, App Intents ExtensionKit embedding and complete React/Expo dependency integration.
+
+
+The existing MaktabahNativeIntents package association and navigation intent
+identities remain intact. Its one AppShortcutsProvider moves to the owned
+Background/Intents module and now offers seven actual background operations.
+The original navigation capabilities remain available through their existing
+deep links and intent types. All new tiles use the central localized system
+catalog; spoken phrases use Apple's AppShortcuts table.

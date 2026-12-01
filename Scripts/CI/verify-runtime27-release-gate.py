@@ -75,7 +75,8 @@ def verify_final_push_receipts(run, root, tested_sha, manifest_sha, application_
     return authority
 
 
-def verify(run, root, expected_sha, manifest, manifest_sha, application_trees, now=None, reuse_proof=None, *, required_inputs):
+def verify(run, root, expected_sha, manifest, manifest_sha, application_trees, now=None, reuse_proof=None, *,
+           required_inputs, private_system_evidence_root=None):
     require(manifest.get("full_release_acceptance_required") is True and manifest.get("configurations"), "Missing full release requirements")
     require(re.fullmatch(r"[a-f0-9]{40}", expected_sha) is not None, "Missing exact candidate SHA")
     require(run.get("status") == "completed" and run.get("conclusion") == "success", "UI acceptance run did not complete successfully")
@@ -94,13 +95,15 @@ def verify(run, root, expected_sha, manifest, manifest_sha, application_trees, n
     age = ((now or datetime.now(timezone.utc)) - completed).total_seconds()
     require(0 <= age <= manifest["max_age_hours"] * 3600, "Stale/future acceptance result")
     checked = verify_artifact_evidence(root, tested_sha, manifest, manifest_sha, application_trees,
-                                       required_inputs=required_inputs)
+                                       required_inputs=required_inputs,
+                                       private_system_evidence_root=private_system_evidence_root)
     return {"status": "RELEASE_UI_GATE_PASS", "checkout_sha": expected_sha, "tested_checkout_sha": tested_sha,
             "bounded_reuse_proof": reuse_proof, **checked,
             "database_effect_claim": "NONE; actual data report and real UI assertions checked separately"}
 
 
-def verify_artifact_evidence(root, tested_sha, manifest, manifest_sha, application_trees, *, required_inputs, result=None):
+def verify_artifact_evidence(root, tested_sha, manifest, manifest_sha, application_trees, *,
+                             required_inputs, result=None, private_system_evidence_root=None):
     """Validate real files independently of the later GitHub completion check.
 
     The producer may check an in-memory candidate payload before publishing it.
@@ -172,8 +175,16 @@ def verify_artifact_evidence(root, tested_sha, manifest, manifest_sha, applicati
         if required["data_profile"] == "production":
             require(data.get("bookCount", 0) >= 7000 and data.get("extractedBytes", 0) >= 1_500_000_000,
                     "Production UI gate lacks full real corpus evidence")
+    system_surfaces = None
+    if (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+        system_policy = runpy.run_path(str(ROOT / "Tests/HQ/system-integration/runtime/runtime_policy.py"))
+        hosted_guard = runpy.run_path(str(ROOT / "Scripts/CI/verify-hosted-native-xctest.py"))["verify"]
+        system_surfaces = system_policy["verify_result"](
+            private_system_evidence_root if private_system_evidence_root is not None else root,
+            ROOT, tested_sha, GUARD["verify"], hosted_guard)
     return {"required_ui_passed": passed, "separate_oracle_executed": oracle_executed,
-            "configurations": sorted(required_configs), "release_manifest_sha256": manifest_sha}
+            "configurations": sorted(required_configs), "release_manifest_sha256": manifest_sha,
+            **({"system_surfaces": system_surfaces} if system_surfaces is not None else {})}
 
 
 
@@ -293,8 +304,13 @@ def main():
             manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
             trees = {path: subprocess.check_output(["git", "rev-parse", "HEAD:" + path], text=True).strip()
                      for path in ["Source", "Vendor", "Maktabah.xcodeproj"]}
+            private_system_root = None
+            if (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+                phase = runpy.run_path(str(ROOT / "Scripts/CI/system_phase_private_evidence.py"))
+                private_system_root = phase["restore_for_gate"](ROOT, destination, run)
             verified = verify(run, destination, args.expected_sha, manifest, manifest_sha, trees, reuse_proof=reuse,
-                              required_inputs=candidate_dependency_requirements())
+                              required_inputs=candidate_dependency_requirements(),
+                              private_system_evidence_root=private_system_root)
             build = json.loads(read(destination, "hq-stage2/result.json").read_text())
             lock = read(destination, "hq-stage2/resolved-Podfile.lock")
             require(sha256(lock) == build["native_context"]["pod_lock_sha256"], "UI Podfile.lock bytes missing/mismatched")

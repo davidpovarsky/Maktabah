@@ -1,0 +1,52 @@
+{
+  "status": "ORIGINAL_READ_DEPENDENCY_CLOSURE_PREPARED_NATIVE_RETRY_PENDING",
+  "diagnosticSource": "4c3aea0f6b6904ce4502976051964a8ee988819d",
+  "nativeLogSHA256": "25ad90b9494c4fe0a5d5f4bc9be744bb77ecb9bfcc8e9ad857ff72c0662a46cf",
+  "actualCompilerIssues": [
+    "ReaderDestinationResolver at ActionBackendCoordinatorFacade.swift:536",
+    "OtzariaDatabaseStorage at ActionLiveBackendBridge.swift:139,259,355 and ActionLiveOccurrenceCounter.swift:102"
+  ],
+  "addedOriginalResolver": {
+    "path": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+    "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+    "bodyChanged": false
+  },
+  "movedOriginalStorage": {
+    "from": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+    "to": "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+    "originalDeclarationIncludingFoundationImportSHA256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f",
+    "declarationAndAllMethodsUnchanged": true,
+    "remainingInstallerBodyUnchanged": true,
+    "originalMembershipsInheritedFrom": "OtzariaDatabaseInstaller.swift"
+  },
+  "alreadyLinkedOriginalDependencies": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67"
+  },
+  "producerSourceLocationUpdates": [
+    "Tests/HQ/latest-multipart/run_apple.py capacity projection path only",
+    "Scripts/CI/library-v40-focused-native.py adds relocated owner to exact source inventory"
+  ],
+  "historicalManifestPolicy": {
+    "path": "Tests/HQ/latest-multipart/SOURCE_INPUTS.json",
+    "modified": false,
+    "preexistingCurrentHeadMismatches": [
+      "OtzariaBootstrapAdapter.swift",
+      "OtzariaDatabaseBootstrapService.swift",
+      "OtzariaDatabaseDownloader.swift",
+      "OtzariaDatabaseInstaller.swift",
+      "OtzariaLibraryReleaseClient.swift",
+      "OtzariaDatabaseAccessController.swift"
+    ],
+    "note": "This historical profile already predates current source. No old receipt or manifest is relabeled as current acceptance; original 37 controls remain unchanged."
+  },
+  "newStore": false,
+  "newResolver": false,
+  "newDownloadOrMutationIntent": false,
+  "nativeBuildClaim": false,
+  "runtimeClaim": false
+}

@@ -4,6 +4,7 @@ import Foundation
 final class SefariaBackend {
     static let shared = SefariaBackend()
 
+    let sharedStorageIsReady: Bool
     let remote: SefariaRemoteStore
     let offline: SefariaOfflineStore
     let packages: SefariaPackageManager
@@ -15,6 +16,7 @@ final class SefariaBackend {
     private init() {
         let client = SefariaHTTPClient()
         let paths = SefariaOfflinePaths()
+        sharedStorageIsReady = paths.sharedStorageIsReady
         let remote = SefariaRemoteStore(client: client)
         let offline = SefariaOfflineStore(paths: paths)
         let updates = SefariaUpdateManager(configuration: .production, client: client, paths: paths)

@@ -3,7 +3,8 @@ import Foundation
 /// Stable negative IDs for old Maktabah APIs. Canonical persistence remains TextLocator.
 final class LegacyIdentityRegistry: @unchecked Sendable {
     static let shared = LegacyIdentityRegistry()
-    private let lock = NSLock()
+    private let lock = NSRecursiveLock()
+    private var sharedDatabase: LegacyIdentitySharedDatabase?
     private let defaults: UserDefaults
     private let mapKey = "qualifiedLocatorSurrogates.v1"
     private let locatorKey = "qualifiedLocatorReverse.v1"
@@ -33,12 +34,16 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
         nextID = (storedMap.values.min() ?? 0) - 1
     }
 
-    func id(for locator: TextLocator) -> Int {
-        id(for: locator, title: nil)
+    func id(for locator: TextLocator) throws -> Int {
+        try id(for: locator, title: nil)
     }
 
-    func id(for locator: TextLocator, title: String?) -> Int {
+    func id(for locator: TextLocator, title: String?) throws -> Int {
         lock.lock(); defer { lock.unlock() }
+        if let sharedDatabase { return try sharedDatabase.id(for: locator, title: title) }
+        #if MAKTABAH_EXTENSION
+        throw MaktabahUserDataStorageError.notPrepared
+        #else
         if let title = title, titles[locator.persistenceKey] != title {
             titles[locator.persistenceKey] = title
             mutationGeneration &+= 1
@@ -52,10 +57,12 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
         mutationGeneration &+= 1
         schedulePersistenceLocked()
         return next
+        #endif
     }
 
     func register(title: String, for locator: TextLocator) {
         lock.lock(); defer { lock.unlock() }
+        if let sharedDatabase { try? sharedDatabase.register(title: title, for: locator); return }
         guard titles[locator.persistenceKey] != title else { return }
         titles[locator.persistenceKey] = title
         mutationGeneration &+= 1
@@ -64,22 +71,38 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
 
     func title(for locator: TextLocator) -> String? {
         lock.lock(); defer { lock.unlock() }
+        if let sharedDatabase { return try? sharedDatabase.title(for: locator) }
         return titles[locator.persistenceKey]
     }
 
     func title(for id: Int) -> String? {
         lock.lock(); defer { lock.unlock() }
+        if let sharedDatabase { return try? sharedDatabase.title(for: id) }
         guard let locator = reverse[id] else { return nil }
         return titles[locator.persistenceKey]
     }
 
     func locator(for id: Int) -> TextLocator? {
         lock.lock(); defer { lock.unlock() }
+        if let sharedDatabase { return try? sharedDatabase.locator(for: id) }
         return reverse[id]
+    }
+
+    /// Activate before catalog/reader publication. The main app imports its
+    /// original IDs once; an extension can only open that prepared authority.
+    func activateSharedStorage(at url: URL, mayMigrate: Bool) throws {
+        lock.lock(); defer { lock.unlock() }
+        if sharedDatabase != nil { return }
+        if mayMigrate { flush() }
+        sharedDatabase = try LegacyIdentitySharedDatabase(url: url, mayMigrate: mayMigrate,
+            map: map, reverse: reverse, titles: titles)
+        persistenceScheduled = false
+        persistedGeneration = mutationGeneration
     }
 
     func flush() {
         let snapshot: ([String: Int], [Int: TextLocator], [String: String], UInt64)? = lock.synchronized {
+            guard sharedDatabase == nil else { return nil }
             guard mutationGeneration > persistedGeneration else {
                 persistenceScheduled = false
                 return nil
@@ -104,7 +127,7 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
 
     private func persistPendingChanges() {
         let snapshot: ([String: Int], [Int: TextLocator], [String: String], UInt64)? = lock.synchronized {
-            guard persistenceScheduled, mutationGeneration > persistedGeneration else { return nil }
+            guard sharedDatabase == nil, persistenceScheduled, mutationGeneration > persistedGeneration else { return nil }
             return (map, reverse, titles, mutationGeneration)
         }
         guard let snapshot else { return }
@@ -119,6 +142,8 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
     }
 
     private func persist(_ snapshot: ([String: Int], [Int: TextLocator], [String: String], UInt64)) {
+        lock.lock(); defer { lock.unlock() }
+        guard sharedDatabase == nil else { return }
         defaults.set(snapshot.0, forKey: mapKey)
         defaults.set(snapshot.2, forKey: titleKey)
         let storedReverse = Dictionary(uniqueKeysWithValues: snapshot.1.map { (String($0.key), $0.value) })
@@ -126,6 +151,12 @@ final class LegacyIdentityRegistry: @unchecked Sendable {
             defaults.set(data, forKey: locatorKey)
         }
         lock.synchronized { persistenceBatchCount += 1 }
+    }
+}
+
+private extension NSRecursiveLock {
+    func synchronized<T>(_ body: () throws -> T) rethrows -> T {
+        lock(); defer { unlock() }; return try body()
     }
 }
 

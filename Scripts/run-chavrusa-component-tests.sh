@@ -42,6 +42,7 @@ swiftc -parse-as-library \
   "${REPO_ROOT}/Source/LibraryBackend/LegacyIdentityRegistry.swift" \
   "${REPO_ROOT}/Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift" \
   "${REPO_ROOT}/Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift" \
+  "${REPO_ROOT}/Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift" \
   "${REPO_ROOT}/Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift" \
   "${REPO_ROOT}/Source/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift" \
   "${REPO_ROOT}/tools/test_chavrusa_text_components.swift" \

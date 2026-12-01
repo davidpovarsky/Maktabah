@@ -9,6 +9,12 @@
 
 import Foundation
 
+#if MAKTABAH_EXTENSION
+#if !canImport(React) || !canImport(Expo) || !canImport(React_RCTAppDelegate) || !canImport(ReactAppDependencyProvider)
+#error("System extension hosts must link the original React, Expo and ReactAppDependencyProvider products.")
+#endif
+#endif
+
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -57,6 +63,7 @@ final class SefariaExpoLifecycleAdapter {
         #endif
     }
 
+    #if !MAKTABAH_EXTENSION
     @discardableResult
     func application(
         _ application: UIApplication,
@@ -93,14 +100,64 @@ final class SefariaExpoLifecycleAdapter {
         #endif
     }
 
+    #endif
+
+    /// Starts the same original Hermes factory without UIApplication, UIWindow
+    /// or scene activation. Both process-only intents and extensions use this.
+    /// RPC readiness is still proved by SefariaRuntimeManager's live handshake.
+    func ensureHeadlessHostStarted() throws {
+        #if canImport(UIKit) && canImport(React) && canImport(Expo)
+        guard !isHostActive else { return }
+        try SefariaEmbeddedSharedStorage.prepareForRuntime()
+        _ = ChavrusaSefariaBridgeModule.shared
+        let delegate = ChavrusaReactNativeDelegate()
+        #if canImport(ReactAppDependencyProvider)
+        delegate.dependencyProvider = RCTAppDependencyProvider()
+        #endif
+        let factory = ExpoReactNativeFactory(delegate: delegate)
+        reactNativeDelegate = delegate
+        reactNativeFactory = factory
+        // This original API creates the real React/Hermes host without a view.
+        // The embedded entry point registers its RPC bridge directly; mounting
+        // a surface would enter ExpoReactDelegate's UIApplication fallback.
+        factory.rootViewFactory.initializeReactHost(launchOptions: nil)
+        isHostActive = true
+        #else
+        throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
+                              message: "The original Sefaria runtime is not linked in this process.")
+        #endif
+    }
+
     /// Initializes and mounts the React Native / Expo Hermes runtime if not already active.
     func ensureHostStarted() {
+        #if MAKTABAH_EXTENSION
+        // The calling runtime still requires its verified transport handshake.
+        // A missing linked host cannot be turned into successful readiness.
+        try? ensureHeadlessHostStarted()
+        #else
         #if canImport(UIKit) && canImport(React)
         if isHostActive {
+            #if canImport(Expo)
+            // A process-only main-app caller may have initialized the engine
+            // earlier. Bind that same factory when the foreground UI requests
+            // an original surface; never create a second runtime.
+            if let factory = reactNativeFactory as? ExpoReactNativeFactory {
+                ExpoKVCSupport.configureTargetedDelegateKVC()
+                let appDelegate = (UIApplication.shared.delegate as? ExpoAppDelegate)
+                    ?? (MaktabahApp.sharedAppDelegate as? ExpoAppDelegate)
+                appDelegate?.bindReactNativeFactory(factory)
+            }
+            #endif
             return
         }
 
         #if canImport(Expo)
+        // Source paths must be admitted before React eagerly imports the facade.
+        do { try SefariaEmbeddedSharedStorage.prepareForRuntime() }
+        catch {
+            NSLog("[SefariaEmbedded] Original shared library preparation is pending.")
+            return
+        }
         // Ensure shared bridge module is instantiated and registered with RPC bridge
         _ = ChavrusaSefariaBridgeModule.shared
 
@@ -170,6 +227,7 @@ final class SefariaExpoLifecycleAdapter {
         previousKeyWindow?.makeKey()
         #endif
         #endif
+        #endif
     }
 
     #if canImport(UIKit)
@@ -199,6 +257,11 @@ final class SefariaExpoLifecycleAdapter {
     #else
 
     var isStarted: Bool { true }
+
+    func ensureHeadlessHostStarted() throws {
+        throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
+                              message: "The original Sefaria runtime requires UIKit.")
+    }
 
     func ensureHostStarted() {
         // Portable host fallback

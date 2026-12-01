@@ -630,13 +630,14 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         try await require("reader.getSection", backend: locator.backend, invocation: invocation)
         try await requireSourceWork(for: native, invocation: invocation)
         let section = try await provenSection(at: native, invocation: invocation)
-        let segments = try section.segments.prefix(maximumSegments).map { segment in
+        let window = try LibraryTextSectionWindow.make(section: section, focus: native, maximumSegments: maximumSegments)
+        let segments = try window.segments.map { segment in
             ActionSourceTextSegment(locator: try ActionAppIdentityBridge.actionRef(segment.locator),
                                     sourceText: segment.sourceText)
         }
         return try .init(sectionLocator: ActionAppIdentityBridge.actionRef(section.locator),
                          displayRef: section.displayRef, segments: segments,
-                         truncated: section.segments.count > maximumSegments)
+                         truncated: window.isTruncated)
     }
 
     func validate(_ ref: ActionTextRef, invocation: ActionPortInvocation) async throws -> ActionTextRef {

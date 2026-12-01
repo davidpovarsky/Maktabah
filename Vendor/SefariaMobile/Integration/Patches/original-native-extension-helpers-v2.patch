@@ -1,0 +1,202 @@
+--- a/react-native/React/Views/ScrollView/RCTScrollView.m
++++ b/react-native/React/Views/ScrollView/RCTScrollView.m
+@@ -311,5 +311,5 @@
+ 
+   CGFloat contentDiff = 0;
+-  if ([[UIApplication sharedApplication] sendAction:@selector(reactUpdateResponderOffsetForScrollView:)
++  if ([RCTSharedApplication() sendAction:@selector(reactUpdateResponderOffsetForScrollView:)
+                                                  to:nil
+                                                from:self
+--- a/react-native/React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm
++++ b/react-native/React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm
+@@ -12,4 +12,5 @@
+ #import <React/RCTConstants.h>
+ #import <React/RCTScrollEvent.h>
++#import <React/RCTUtils.h>
+ 
+ #import <react/featureflags/ReactNativeFeatureFlags.h>
+@@ -205,5 +206,5 @@
+ 
+   CGFloat contentDiff = 0;
+-  if ([[UIApplication sharedApplication] sendAction:@selector(reactUpdateResponderOffsetForScrollView:)
++  if ([RCTSharedApplication() sendAction:@selector(reactUpdateResponderOffsetForScrollView:)
+                                                  to:nil
+                                                from:self
+--- a/AppAuth/Sources/AppAuth/iOS/OIDExternalUserAgentIOSCustomBrowser.m
++++ b/AppAuth/Sources/AppAuth/iOS/OIDExternalUserAgentIOSCustomBrowser.m
+@@ -24,4 +24,5 @@
+ 
+ #import <UIKit/UIKit.h>
++#import <React/RCTUtils.h>
+ 
+ #import "OIDAuthorizationRequest.h"
+@@ -133,4 +134,6 @@
+ - (BOOL)presentExternalUserAgentRequest:(nonnull id<OIDExternalUserAgentRequest>)request
+                                 session:(nonnull id<OIDExternalUserAgentSession>)session {
++  UIApplication *application = RCTSharedApplication();
++  if (application == nil) { return NO; }
+   // If the app store URL is set, checks if the app is installed and if not opens the app store.
+   if (_appStoreURL && _canOpenURLScheme) {
+@@ -145,6 +148,6 @@
+     NSString *testURLString = [NSString stringWithFormat:@"%@://example.com", _canOpenURLScheme];
+     NSURL *testURL = [NSURL URLWithString:testURLString];
+-    if (![[UIApplication sharedApplication] canOpenURL:testURL]) {
+-      [[UIApplication sharedApplication] openURL:_appStoreURL options:@{} completionHandler:nil];
++    if (![application canOpenURL:testURL]) {
++      [application openURL:_appStoreURL options:@{} completionHandler:nil];
+       return NO;
+     }
+@@ -154,6 +157,6 @@
+   NSURL *requestURL = [request externalUserAgentRequestURL];
+   requestURL = _URLTransformation(requestURL);
+-  BOOL willOpen = [[UIApplication sharedApplication] canOpenURL:requestURL];
+-  [[UIApplication sharedApplication] openURL:requestURL options:@{} completionHandler:nil];
++  BOOL willOpen = [application canOpenURL:requestURL];
++  [application openURL:requestURL options:@{} completionHandler:nil];
+   return willOpen;
+ }
+--- a/expo-modules-core/ios/ReactDelegates/ExpoReactDelegate.swift
++++ b/expo-modules-core/ios/ReactDelegates/ExpoReactDelegate.swift
+@@ -4,4 +4,6 @@
+  An extensible react instance creation delegate. This class will loop through each `ExpoReactDelegateHandler` to determine the winner to create the instance.
+  */
++import React
++
+ @objc(EXReactDelegate)
+ public class ExpoReactDelegate: NSObject {
+@@ -24,6 +26,6 @@
+       .first(where: { _ in true })
+       ?? {
+-        guard let appDelegate = (UIApplication.shared.delegate as? (any ReactNativeFactoryProvider)) ??
+-          ((UIApplication.shared.delegate as? NSObject)?.value(forKey: "_expoAppDelegate") as? (any ReactNativeFactoryProvider)) else {
++        guard let appDelegate = (RCTSharedApplication()?.delegate as? (any ReactNativeFactoryProvider)) ??
++          ((RCTSharedApplication()?.delegate as? NSObject)?.value(forKey: "_expoAppDelegate") as? (any ReactNativeFactoryProvider)) else {
+           return reactNativeFactory.recreateRootView(withBundleURL: nil, moduleName: moduleName, initialProps: initialProperties, launchOptions: launchOptions)
+         }
+--- a/expo-modules-core/ios/Legacy/EXUtilities.m
++++ b/expo-modules-core/ios/Legacy/EXUtilities.m
+@@ -3,4 +3,5 @@
+ #import <ExpoModulesCore/EXDefines.h>
+ #import <ExpoModulesCore/EXUtilities.h>
++#import <React/RCTUtils.h>
+ 
+ @interface EXUtilities ()
+@@ -47,5 +48,5 @@
+   }
+ 
+-  UIViewController *controller = [[[UIApplication sharedApplication] keyWindow] rootViewController];
++  UIViewController *controller = [[RCTSharedApplication() keyWindow] rootViewController];
+   UIViewController *presentedController = controller.presentedViewController;
+ 
+--- a/expo-constants/ios/EXConstantsService.m
++++ b/expo-constants/ios/EXConstantsService.m
+@@ -6,4 +6,5 @@
+ 
+ #import <ExpoModulesCore/EXUtilities.h>
++#import <React/RCTUtils.h>
+ #import <EXConstants/EXConstantsService.h>
+ #import <EXConstants/EXConstantsInstallationIdProvider.h>
+@@ -65,5 +66,5 @@
+   __block CGSize statusBarSize;
+   [EXUtilities performSynchronouslyOnMainThread:^{
+-    statusBarSize = [UIApplication sharedApplication].statusBarFrame.size;
++    statusBarSize = RCTSharedApplication().statusBarFrame.size;
+   }];
+   return MIN(statusBarSize.width, statusBarSize.height);
+--- a/expo-keep-awake/ios/KeepAwakeModule.swift
++++ b/expo-keep-awake/ios/KeepAwakeModule.swift
+@@ -2,4 +2,5 @@
+ 
+ import ExpoModulesCore
++import React
+ 
+ public final class KeepAwakeModule: Module {
+@@ -9,5 +10,12 @@
+     Name("ExpoKeepAwake")
+ 
+-    AsyncFunction("activate") { (tag: String) -> Bool in
++    AsyncFunction("activate") { (tag: String) throws -> Bool in
++      #if os(iOS) || os(tvOS)
++      if RCTRunningInAppExtension() {
++        throw NSError(domain: "ExpoKeepAwake", code: 1, userInfo: [
++          NSLocalizedDescriptionKey: "Keeping the application awake is unavailable in app extensions."
++        ])
++      }
++      #endif
+       if self.activeTags.isEmpty {
+         setActivated(true)
+@@ -28,5 +36,5 @@
+       #if os(iOS) || os(tvOS)
+       return DispatchQueue.main.sync {
+-        return UIApplication.shared.isIdleTimerDisabled
++        return RCTSharedApplication()?.isIdleTimerDisabled ?? false
+       }
+       #elseif os(macOS)
+@@ -52,5 +60,5 @@
+   #if os(iOS) || os(tvOS)
+   DispatchQueue.main.async {
+-    UIApplication.shared.isIdleTimerDisabled = activated
++    RCTSharedApplication()?.isIdleTimerDisabled = activated
+   }
+   #endif
+--- a/GoogleSignIn/GoogleSignIn/Sources/GIDEMMErrorHandler.m
++++ b/GoogleSignIn/GoogleSignIn/Sources/GIDEMMErrorHandler.m
+@@ -19,4 +19,5 @@
+ 
+ #import <UIKit/UIKit.h>
++#import <React/RCTUtils.h>
+ 
+ #import "GoogleSignIn/Sources/GIDSignInStrings.h"
+@@ -151,5 +152,5 @@
+ #if __IPHONE_OS_VERSION_MAX_ALLOWED >= 150000
+   if (@available(iOS 15, *)) {
+-    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
++    for (UIScene *scene in RCTSharedApplication().connectedScenes) {
+       if ([scene isKindOfClass:[UIWindowScene class]] &&
+           scene.activationState == UISceneActivationStateForegroundActive) {
+@@ -162,5 +163,5 @@
+ #if __IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_15_0
+     if (@available(iOS 13, *)) {
+-      for (UIWindow *window in UIApplication.sharedApplication.windows) {
++      for (UIWindow *window in RCTSharedApplication().windows) {
+         if (window.isKeyWindow) {
+           return window;
+@@ -169,5 +170,5 @@
+     } else {
+ #if __IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_13_0
+-      return UIApplication.sharedApplication.keyWindow;
++      return RCTSharedApplication().keyWindow;
+ #endif  // __IPHONE_OS_VERSION_MIN_REQUIRED < __IPHONE_13_0
+     }
+@@ -268,5 +269,5 @@
+ 
+ - (void)openURL:(NSURL *)url {
+-  [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
++  [RCTSharedApplication() openURL:url options:@{} completionHandler:nil];
+ }
+ 
+--- a/react-native-apple-authentication/ios/RNAppleAuthentication/RNAppleAuthASAuthorizationDelegates.m
++++ b/react-native-apple-authentication/ios/RNAppleAuthentication/RNAppleAuthASAuthorizationDelegates.m
+@@ -45,5 +45,5 @@
+         // visionOS
+         UIWindow *window = nil;
+-        NSSet<UIScene *> *connectedScenes = [UIApplication sharedApplication].connectedScenes;
++        NSSet<UIScene *> *connectedScenes = RCTSharedApplication().connectedScenes;
+         for (UIScene *scene in connectedScenes) {
+             if (scene.activationState == UISceneActivationStateForegroundActive && [scene isKindOfClass:[UIWindowScene class]]) {
+@@ -58,5 +58,5 @@
+         // Apple Auth not supported until iOS13 anyway, so the solution above should be using avaliable APIs (13+)
+         // iPadOS optimal solution also relies on using activation state vs just using last connected Scene
+-        return [[UIApplication sharedApplication] keyWindow];
++        return [RCTSharedApplication() keyWindow];
+     #endif
+ #endif
+--- a/react-native-inappbrowser-reborn/ios/RNInAppBrowser.m
++++ b/react-native-inappbrowser-reborn/ios/RNInAppBrowser.m
+@@ -396,5 +396,5 @@
+ - (UIWindow *)presentationAnchorForWebAuthenticationSession:(ASWebAuthenticationSession *)session API_AVAILABLE(ios(13.0))
+ {
+-  return UIApplication.sharedApplication.keyWindow;
++  return RCTSharedApplication().keyWindow;
+ }
+ #pragma clang diagnostic pop

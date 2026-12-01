@@ -97,6 +97,12 @@ final class AnnotationStore: Sendable {
         }
     }
 
+    /// Called on app activation after an extension committed through this same repository.
+    func reloadAfterExternalChanges() {
+        clearAllCaches()
+        emit(.treeInvalidated)
+    }
+
     // MARK: - Loading Annotations
 
     func loadAnnotations(bkId: Int, contentId: Int) -> [Annotation] {

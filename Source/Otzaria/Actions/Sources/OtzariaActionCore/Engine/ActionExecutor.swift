@@ -14,10 +14,11 @@ public actor ActionExecutor {
     private var ledger: [RequestKey: Entry] = [:]
     private var budgets: [BudgetKey: Int] = [:]
     private var resultBytes = 0
+    private var nativeInvocations: [BudgetKey: NativeInvocation] = [:]
     private let maxRetainedResultBytes = 4 * 1024 * 1024
 
     private struct RequestKey: Hashable { let subject: String; let id: UUID }
-    private struct BudgetKey: Hashable { let subject: String; let correlation: UUID }
+    private struct BudgetKey: Hashable, Sendable { let subject: String; let correlation: UUID }
     private struct Authority: Equatable {
         let origin: ActionOrigin
         let allowed: Set<ActionBackendID>
@@ -34,11 +35,19 @@ public actor ActionExecutor {
             correlation = context.correlationID; bytes = context.maxResultBytes
         }
     }
+    private struct NativeInvocation {
+        let authority: Authority
+        var calls = 0
+        var workers = 0
+        var retirementRequested = false
+        var foreignUsage = false
+    }
     private struct Entry {
         let request: ActionRequest
         let authority: Authority
         var result: ActionResult?
         var snapshot: ActionBackendSnapshot?
+        var retainedResultBytes = 0
     }
 
     public init(state: any ActionBackendStatePort, resolver: any ActionResolverPort, search: any ActionSearchPort,
@@ -59,6 +68,8 @@ public actor ActionExecutor {
 
     public func execute(_ request: ActionRequest, context: ActionExecutionContext) async -> ActionResult {
         let key = RequestKey(subject: context.subjectID, id: request.requestId)
+        var nativeInvocation: BudgetKey?
+        defer { endNativeCall(nativeInvocation) }
         do {
             try Task.checkCancellation()
             let action = try ActionValidation.request(request, registry: registry)
@@ -83,11 +94,14 @@ public actor ActionExecutor {
             if let existing {
                 guard try equivalent(existing.request, request), existing.authority == Authority(context) else { throw ActionEngineFailure(.failed, "request_replay_conflict") }
                 guard existing.result != nil else { throw ActionEngineFailure(.unavailable, "request_in_progress") }
+                nativeInvocation = try beginNativeInvocation(context,
+                    budget: .init(subject: context.subjectID, correlation: context.correlationID), isNewBudget: false)
             } else {
                 guard ledger.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
                 let budget = BudgetKey(subject: context.subjectID, correlation: context.correlationID)
                 guard budgets[budget, default: 0] < context.maxActions else { throw ActionEngineFailure(.failed, "action_budget_exceeded") }
                 guard budgets[budget] != nil || budgets.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
+                nativeInvocation = try beginNativeInvocation(context, budget: budget, isNewBudget: budgets[budget] == nil)
                 budgets[budget, default: 0] += 1
                 ledger[key] = Entry(request: request, authority: Authority(context))
             }
@@ -97,6 +111,7 @@ public actor ActionExecutor {
                 return result
             }
             workers += 1
+            beginNativeWorker(nativeInvocation)
             let duration = UInt64(request.deadlineMs ?? 5_000) * 1_000_000
             let (sum, overflow) = clock.now().addingReportingOverflow(duration)
             let deadline = overflow ? UInt64.max : sum
@@ -104,20 +119,94 @@ public actor ActionExecutor {
             do {
                 result = try await ActionDeadline.run(until: deadline, clock: clock, operation: { [self] in
                     try await perform(action, context: context, deadline: deadline, cached: existing)
-                }, onWorkerFinished: { [weak self] in await self?.workerFinished() })
+                }, onWorkerFinished: { [weak self, nativeInvocation] in
+                    await self?.workerFinished(nativeInvocation: nativeInvocation)
+                })
             } catch { result = failure(request, error: error) }
             let safe = checkedResult(result, request: request, context: context)
             if existing == nil {
                 let cost = (try? JSONEncoder().encode(safe).count) ?? 0
                 if resultBytes + cost <= maxRetainedResultBytes {
                     resultBytes += cost; ledger[key]?.result = safe
+                    ledger[key]?.retainedResultBytes = cost
                 } else { ledger[key]?.result = failure(request, error: ActionEngineFailure(.unavailable, "result_budget_exceeded")) }
             }
             return safe
         } catch { return failure(request, error: error) }
     }
 
-    private func workerFinished() { workers -= 1 }
+    /// Native process adapters close each one-shot invocation after receiving
+    /// its result. Durable write replay belongs to the original data store.
+    /// Retirement never cancels or releases an original worker prematurely.
+    public func finishNativeInvocation(_ context: ActionExecutionContext) {
+        let key = BudgetKey(subject: context.subjectID, correlation: context.correlationID)
+        guard context.origin == .appIntent, context.foregroundSceneID == nil,
+              !context.scopes.contains(.navigation), var owner = nativeInvocations[key],
+              owner.authority == Authority(context), !owner.foreignUsage else { return }
+        owner.retirementRequested = true
+        nativeInvocations[key] = owner
+        retireNativeInvocationIfReady(key)
+    }
+
+    private func beginNativeInvocation(_ context: ActionExecutionContext, budget: BudgetKey,
+                                       isNewBudget: Bool) throws -> BudgetKey? {
+        guard context.origin == .appIntent, context.foregroundSceneID == nil,
+              !context.scopes.contains(.navigation) else {
+            // A foreign caller sharing a correlation keeps its original quota.
+            if var owner = nativeInvocations[budget] {
+                owner.foreignUsage = true; nativeInvocations[budget] = owner
+            }
+            return nil
+        }
+        let authority = Authority(context)
+        if var owner = nativeInvocations[budget] {
+            guard owner.authority == authority, !owner.retirementRequested else {
+                throw ActionEngineFailure(.unavailable, "native_invocation_closed")
+            }
+            owner.calls += 1; nativeInvocations[budget] = owner
+        } else {
+            // A native adapter cannot acquire a preexisting foreign budget.
+            guard isNewBudget else { return nil }
+            nativeInvocations[budget] = .init(authority: authority, calls: 1)
+        }
+        return budget
+    }
+
+    private func beginNativeWorker(_ key: BudgetKey?) {
+        guard let key, var owner = nativeInvocations[key] else { return }
+        owner.workers += 1; nativeInvocations[key] = owner
+    }
+
+    private func endNativeCall(_ key: BudgetKey?) {
+        guard let key, var owner = nativeInvocations[key] else { return }
+        owner.calls -= 1; nativeInvocations[key] = owner
+        retireNativeInvocationIfReady(key)
+    }
+
+    private func workerFinished(nativeInvocation key: BudgetKey? = nil) {
+        workers -= 1
+        guard let key, var owner = nativeInvocations[key] else { return }
+        owner.workers -= 1; nativeInvocations[key] = owner
+        retireNativeInvocationIfReady(key)
+    }
+
+    private func retireNativeInvocationIfReady(_ key: BudgetKey) {
+        guard let owner = nativeInvocations[key], owner.retirementRequested,
+              owner.calls == 0, owner.workers == 0, !owner.foreignUsage else { return }
+        // Match the full adapter-owned authority; another origin, work grant or
+        // credential context must retain its own original entries and budget.
+        guard !ledger.contains(where: {
+            $0.key.subject == key.subject && $0.value.authority.correlation == key.correlation
+                && $0.value.authority != owner.authority
+        }) else { return }
+        let owned = ledger.filter { $0.key.subject == key.subject && $0.value.authority == owner.authority }
+        for (requestKey, entry) in owned {
+            resultBytes -= entry.retainedResultBytes
+            ledger.removeValue(forKey: requestKey)
+        }
+        budgets.removeValue(forKey: key)
+        nativeInvocations.removeValue(forKey: key)
+    }
 
     /// UI-only preparation. No descriptor advertisement is a commit grant.
     /// Content preparations are minted ONLY inside validated reader.open below.

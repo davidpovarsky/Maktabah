@@ -62,6 +62,7 @@ extension Annotation {
 // MARK: - Cross-Backend Title Resolution
 
 extension Annotation {
+#if !MAKTABAH_EXTENSION
     var resolvedBookTitle: String {
         let locator = backendLocator ?? (bkId < 0 ? LegacyIdentityRegistry.shared.locator(for: bkId) : nil)
         if let locator {
@@ -96,6 +97,7 @@ extension Annotation {
         }
         return "ספר לא מזוהה (\(bkId))"
     }
+#endif
 
     static func extractOtzariaBookId(from workKey: String) -> Int? {
         if workKey.hasPrefix("book:") {
@@ -105,6 +107,7 @@ extension Annotation {
     }
 }
 
+#if !MAKTABAH_EXTENSION
 enum CrossBackendAnnotationResolver {
     static func annotations(
         forBookID bookID: Int,
@@ -177,3 +180,4 @@ enum CrossBackendAnnotationResolver {
         return (output.lowercased(), offsets)
     }
 }
+#endif

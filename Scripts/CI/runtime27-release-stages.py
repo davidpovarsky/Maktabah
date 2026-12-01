@@ -277,8 +277,14 @@ def production_stage(args, run_logged, controller):
         # The original runner still independently requires the complete native
         # matrix, provisions via the exact Debug app, and upgrades its same UDID
         # and ordinary data container to the freshly built Release binary.
+        production_budget = PRODUCTION_BUDGET_SECONDS
+        if (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+            additional = runpy.run_path(str(ROOT / "Tests/HQ/system-integration/runtime/runtime_policy.py"))["orchestration_budget"](ROOT)
+            production_budget += additional["additionalSeconds"]
+            report["system_surface_orchestration_budget"] = additional
+        report["production_driver_budget_seconds"] = production_budget
         code = run_logged([sys.executable, "Scripts/CI/run-faithful-production-release.py"],
-                          "release-production-driver.log", PRODUCTION_BUDGET_SECONDS,
+                          "release-production-driver.log", production_budget,
                           interrupt_controller=controller)
         require(code == 0, "Original full-corpus Release acceptance failed")
         report["original_products_after_production"] = transfer.verify_products(ROOT, build_receipt)
@@ -381,7 +387,15 @@ def main():
     try:
         if args.stage == "native":
             return native_stage(args, runtime["run_logged"], controller)
-        return production_stage(args, runtime["run_logged"], controller)
+        result = production_stage(args, runtime["run_logged"], controller)
+        if result == 0 and (ROOT / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+            phase = module("system_phase_private_evidence.py")
+            require(selected_private, "System phases retain their full evidence privately")
+            code = runtime["run_logged"](
+                [sys.executable, "Scripts/CI/system_phase_private_evidence.py", "publish"],
+                "private-system-publication.log", phase["PUBLICATION_SECONDS"], interrupt_controller=controller)
+            require(code == 0, "Private system evidence publication did not complete")
+        return result
     except BaseException as error:
         if isinstance(error, KeyboardInterrupt):
             controller.mark_interrupted(error)

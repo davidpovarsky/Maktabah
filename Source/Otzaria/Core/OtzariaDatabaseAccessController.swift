@@ -36,6 +36,7 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         let url: URL?
         let source: Source?
         let revision: UInt64
+        var sharedSelectionRevision: UUID? = nil
     }
 
     // All selection publications use this owner. Readers never observe a URL
@@ -45,17 +46,23 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
     private var selectedURL: URL?
     private var selectedSource: Source?
     private var selectionRevision: UInt64 = 0
+    private var selectedBookmarkRevision: UUID?
 
     var currentURL: URL? { selectionObservation().url }
     var source: Source? { selectionObservation().source }
 
     func selectionObservation() -> SelectionObservation {
+        let sharedRevision = bookmarkStore.observedSelectionRevision()
         selectionLock.lock(); defer { selectionLock.unlock() }
-        return .init(url: selectedURL, source: selectedSource, revision: selectionRevision)
+        let isCurrent = selectedBookmarkRevision == sharedRevision
+        return .init(url: isCurrent ? selectedURL : nil, source: isCurrent ? selectedSource : nil,
+                     revision: selectionRevision, sharedSelectionRevision: sharedRevision)
     }
 
     private func publishSelection(url: URL?, source: Source?) {
+        let sharedRevision = bookmarkStore.observedSelectionRevision()
         selectionLock.lock(); defer { selectionLock.unlock() }
+        selectedBookmarkRevision = sharedRevision
         selectedURL = url
         selectedSource = source
         selectionRevision &+= 1
@@ -93,7 +100,12 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
     }
 
     func restoreIfNeeded() throws -> URL? {
+        // Import the original owner selection once; extensions require its
+        // shared record. A changed cross-process revision invalidates a lease.
+        _ = try bookmarkStore.currentSelectionRevision()
         if let currentURL { return currentURL }
+        scopedAccess?.stop()
+        scopedAccess = nil
 
         ITorahSharedContainer.migrateLegacyDataIfNeeded()
 
@@ -164,9 +176,9 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         try verifyExistsAndIsReadable(url)
         try validateManagedDatabaseForRestore(at: url)
 
+        try bookmarkStore.forget()
         scopedAccess?.stop()
         scopedAccess = nil
-        bookmarkStore.forget()
         publishSelection(url: url, source: .managedInternal)
 
         let defaults = UserDefaults.standard
@@ -177,11 +189,14 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         return url
     }
 
-    func clearSelection(deleteManagedInternalDatabase: Bool = false) {
+    @discardableResult
+    func clearSelection(deleteManagedInternalDatabase: Bool = false) -> Bool {
+        // Keep the original selected source if the shared tombstone cannot be
+        // committed; a cleared UI must not resurrect a stale external bookmark.
+        do { try bookmarkStore.forget() } catch { return false }
         scopedAccess?.stop()
         scopedAccess = nil
         publishSelection(url: nil, source: nil)
-        bookmarkStore.forget()
         let defaults = UserDefaults.standard
         defaults.set(false, forKey: legacySelectionKey)
         defaults.set(false, forKey: managedSelectionKey)
@@ -194,6 +209,7 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
                 try? FileManager.default.removeItem(at: managedURL)
             }
         }
+        return true
     }
 
     private func markExternalSelection() {

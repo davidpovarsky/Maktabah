@@ -1,0 +1,280 @@
+{
+  "schema": "maktabah.native-extension-overlays/2",
+  "packageLockSHA256": "181335ac7cc6aaa5a62cf80744bb73c6df8d384ef06654f54bfecc3e7f4a8ec2",
+  "packages": {
+    "react-native": {
+      "origin": "npm",
+      "path": "react-native",
+      "version": "0.81.6",
+      "manifestSHA256": "27c8a3e9d083973ab23e1d300c36f1549d9096ddce27333fdf429e3cfb655352"
+    },
+    "expo-modules-core": {
+      "origin": "npm",
+      "path": "expo-modules-core",
+      "version": "3.0.30",
+      "manifestSHA256": "3a82321af932334fb7fc4976b49786ddfcf30fbc4fe067924775d2491c9e12d6"
+    },
+    "expo-constants": {
+      "origin": "npm",
+      "path": "expo/node_modules/expo-constants",
+      "version": "18.0.13",
+      "manifestSHA256": "f2c2c394a1228bd984efcfc87ab327892ee5550ae0a479b1d2e8e09da1690825"
+    },
+    "expo-keep-awake": {
+      "origin": "npm",
+      "path": "expo/node_modules/expo-keep-awake",
+      "version": "15.0.8",
+      "manifestSHA256": "7ec52ff590320bc2c878a4a2c360d71def577601789e807227e49ad22d921792"
+    },
+    "react-native-apple-authentication": {
+      "origin": "npm",
+      "path": "@invertase/react-native-apple-authentication",
+      "version": "2.5.1",
+      "manifestSHA256": "dfbb71afb5c3bd78d0ed854873bf8612a881a20922e7f70507154f6c06173669"
+    },
+    "react-native-inappbrowser-reborn": {
+      "origin": "npm",
+      "path": "react-native-inappbrowser-reborn",
+      "version": "3.7.0",
+      "manifestSHA256": "b6f10819765b32371573803e5ef898e57c7b07cc6f9003bb88cd3c92ffd07d35"
+    },
+    "AppAuth": {
+      "origin": "cocoapods",
+      "path": "AppAuth",
+      "version": "2.1.0",
+      "podspecChecksum": "3a08d0739dfbebc98104f5baa69d23201122bfd9"
+    },
+    "GoogleSignIn": {
+      "origin": "cocoapods",
+      "path": "GoogleSignIn",
+      "version": "9.2.0",
+      "podspecChecksum": "476a90b19668644a619caf79bd373f9f75a783ac"
+    }
+  },
+  "supportingFiles": [
+    {
+      "path": "React/Base/RCTUtils.h",
+      "sha256": "bcf1f67e79db23bac334a06a5b1a247ed408a1b56db504ea74a05843af6b31db",
+      "package": "react-native"
+    },
+    {
+      "path": "React/Base/RCTUtils.mm",
+      "sha256": "03af61a1c57fe4d1d260f63a683f362336946e876ea8c5d8514c9486e900cd63",
+      "package": "react-native"
+    }
+  ],
+  "files": [
+    {
+      "package": "react-native",
+      "path": "React/Views/ScrollView/RCTScrollView.m",
+      "podTarget": "React-Core",
+      "inputSHA256": "89ec3515b9f9488bc2f093d34c09c383cc380bb240420e7078e6ea62c44e8149",
+      "replacements": [
+        {
+          "before": "[[UIApplication sharedApplication] sendAction:@selector(reactUpdateResponderOffsetForScrollView:)",
+          "after": "[RCTSharedApplication() sendAction:@selector(reactUpdateResponderOffsetForScrollView:)",
+          "occurrences": 1
+        }
+      ],
+      "outputSHA256": "74c01f045e34f64257839692316ad819343ed67f47d809eb179e25cf62fc4a7b",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "react-native",
+      "path": "React/Fabric/Mounting/ComponentViews/ScrollView/RCTScrollViewComponentView.mm",
+      "podTarget": "React-RCTFabric",
+      "inputSHA256": "44016d7627431067edf374b9abf19936b9ec0766f496198e0cf5b70876c19121",
+      "replacements": [
+        {
+          "before": "#import <React/RCTScrollEvent.h>",
+          "after": "#import <React/RCTScrollEvent.h>\n#import <React/RCTUtils.h>",
+          "occurrences": 1
+        },
+        {
+          "before": "[[UIApplication sharedApplication] sendAction:@selector(reactUpdateResponderOffsetForScrollView:)",
+          "after": "[RCTSharedApplication() sendAction:@selector(reactUpdateResponderOffsetForScrollView:)",
+          "occurrences": 1
+        }
+      ],
+      "outputSHA256": "8d7506cf0f0b9e9a5e4c67276aeb543dd5c75a8d6d9060436d8428afa111dfa7",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "AppAuth",
+      "path": "Sources/AppAuth/iOS/OIDExternalUserAgentIOSCustomBrowser.m",
+      "podTarget": "AppAuth",
+      "buildDependencies": [
+        "React-Core"
+      ],
+      "inputSHA256": "f563710976b6ea0241fa5c68cb98cb1d8f8e128e44b1cb7685bb6ab38bc020d2",
+      "replacements": [
+        {
+          "before": "#import <UIKit/UIKit.h>",
+          "after": "#import <UIKit/UIKit.h>\n#import <React/RCTUtils.h>",
+          "occurrences": 1
+        },
+        {
+          "before": "  // If the app store URL is set, checks if the app is installed and if not opens the app store.",
+          "after": "  UIApplication *application = RCTSharedApplication();\n  if (application == nil) { return NO; }\n  // If the app store URL is set, checks if the app is installed and if not opens the app store.",
+          "occurrences": 1
+        },
+        {
+          "before": "[UIApplication sharedApplication]",
+          "after": "application",
+          "occurrences": 4
+        }
+      ],
+      "outputSHA256": "47c71fbeb003dc9d1874579eb54659003d4a9af01a5a24dc00cc35594918d9b1",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation.",
+      "headerSearchPaths": [
+        "$(PODS_ROOT)/Headers/Public/React-Core"
+      ]
+    },
+    {
+      "package": "expo-modules-core",
+      "path": "ios/ReactDelegates/ExpoReactDelegate.swift",
+      "podTarget": "ExpoModulesCore",
+      "inputSHA256": "25509adb960dd0936fd914cc2c796f30da40a98503ddbcf3954b96ad05177285",
+      "replacements": [
+        {
+          "before": "@objc(EXReactDelegate)",
+          "after": "import React\n\n@objc(EXReactDelegate)",
+          "occurrences": 1
+        },
+        {
+          "before": "UIApplication.shared.delegate",
+          "after": "RCTSharedApplication()?.delegate",
+          "occurrences": 2
+        }
+      ],
+      "outputSHA256": "6e990c5bd82126feacc97529265d49e3136bc07a27f7866192e18d1b68ef268a",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "expo-modules-core",
+      "path": "ios/Legacy/EXUtilities.m",
+      "podTarget": "ExpoModulesCore",
+      "inputSHA256": "1279bcfa6b0486945787dd04e3dfba82dc47774ee5f82e1fd5e974242b5440c8",
+      "replacements": [
+        {
+          "before": "#import <ExpoModulesCore/EXUtilities.h>",
+          "after": "#import <ExpoModulesCore/EXUtilities.h>\n#import <React/RCTUtils.h>",
+          "occurrences": 1
+        },
+        {
+          "before": "[UIApplication sharedApplication]",
+          "after": "RCTSharedApplication()",
+          "occurrences": 1
+        }
+      ],
+      "outputSHA256": "a2e07b5fd1e529fba5fa80437abbfb623b47b932a930f51ec6a29cc546360fa3",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "expo-constants",
+      "path": "ios/EXConstantsService.m",
+      "podTarget": "EXConstants",
+      "inputSHA256": "f7e86464a15d248044a43c6a716292c6b7b13a0859bd661984ac5b3062a40ca8",
+      "replacements": [
+        {
+          "before": "#import <ExpoModulesCore/EXUtilities.h>",
+          "after": "#import <ExpoModulesCore/EXUtilities.h>\n#import <React/RCTUtils.h>",
+          "occurrences": 1
+        },
+        {
+          "before": "[UIApplication sharedApplication]",
+          "after": "RCTSharedApplication()",
+          "occurrences": 1
+        }
+      ],
+      "outputSHA256": "c823cfb1ced41b59f3eeb51f473a7a76221755fad82914107676366f75c3bb80",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "expo-keep-awake",
+      "path": "ios/KeepAwakeModule.swift",
+      "podTarget": "ExpoKeepAwake",
+      "inputSHA256": "05fd9abc13bee519de4647250253d2ff8fe8d3a6745d6b11495717f0c447845e",
+      "replacements": [
+        {
+          "before": "import ExpoModulesCore",
+          "after": "import ExpoModulesCore\nimport React",
+          "occurrences": 1
+        },
+        {
+          "before": "    AsyncFunction(\"activate\") { (tag: String) -> Bool in",
+          "after": "    AsyncFunction(\"activate\") { (tag: String) throws -> Bool in\n      #if os(iOS) || os(tvOS)\n      if RCTRunningInAppExtension() {\n        throw NSError(domain: \"ExpoKeepAwake\", code: 1, userInfo: [\n          NSLocalizedDescriptionKey: \"Keeping the application awake is unavailable in app extensions.\"\n        ])\n      }\n      #endif",
+          "occurrences": 1
+        },
+        {
+          "before": "return UIApplication.shared.isIdleTimerDisabled",
+          "after": "return RCTSharedApplication()?.isIdleTimerDisabled ?? false",
+          "occurrences": 1
+        },
+        {
+          "before": "UIApplication.shared.isIdleTimerDisabled = activated",
+          "after": "RCTSharedApplication()?.isIdleTimerDisabled = activated",
+          "occurrences": 1
+        }
+      ],
+      "outputSHA256": "a642e85b12fba7e183c24f13143f009f1029ac5e165fcb101004f2a84cf17337",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "GoogleSignIn",
+      "path": "GoogleSignIn/Sources/GIDEMMErrorHandler.m",
+      "podTarget": "GoogleSignIn",
+      "buildDependencies": [
+        "React-Core"
+      ],
+      "inputSHA256": "c850fe47b4a7c573821bb5b773afeb8cb0db67cebc00ec9dfea90355f50eae1b",
+      "replacements": [
+        {
+          "before": "#import <UIKit/UIKit.h>",
+          "after": "#import <UIKit/UIKit.h>\n#import <React/RCTUtils.h>",
+          "occurrences": 1
+        },
+        {
+          "before": "UIApplication.sharedApplication",
+          "after": "RCTSharedApplication()",
+          "occurrences": 4
+        }
+      ],
+      "outputSHA256": "fcfe7e85c86c43ec1e74e9ff0a4572ffb2f63f204b165dab24bd4285d12bb7c7",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation.",
+      "headerSearchPaths": [
+        "$(PODS_ROOT)/Headers/Public/React-Core"
+      ]
+    },
+    {
+      "package": "react-native-apple-authentication",
+      "path": "ios/RNAppleAuthentication/RNAppleAuthASAuthorizationDelegates.m",
+      "podTarget": "RNAppleAuthentication",
+      "inputSHA256": "6723e063a21afd445f35c6a947cd415324e5bc2df28581d016f2993f44f4fef7",
+      "replacements": [
+        {
+          "before": "[UIApplication sharedApplication]",
+          "after": "RCTSharedApplication()",
+          "occurrences": 2
+        }
+      ],
+      "outputSHA256": "87aacb51f39d07d825e6ebccdf55c44eefe5b604a5fccd3840516c94bae5ae38",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    },
+    {
+      "package": "react-native-inappbrowser-reborn",
+      "path": "ios/RNInAppBrowser.m",
+      "podTarget": "RNInAppBrowser",
+      "inputSHA256": "bcc2cb75bf3dff3d89408342984f096c8839a190da62601dc3cccc57d7147531",
+      "replacements": [
+        {
+          "before": "UIApplication.sharedApplication",
+          "after": "RCTSharedApplication()",
+          "occurrences": 1
+        }
+      ],
+      "outputSHA256": "2bcf2f8d1c0724be042544f1c9ce93a79b8ce91a10a9a8423395b823b0c7aaf2",
+      "reason": "Use the original React Native extension-aware application helper; preserve the normal app singleton and original provider implementation."
+    }
+  ]
+}

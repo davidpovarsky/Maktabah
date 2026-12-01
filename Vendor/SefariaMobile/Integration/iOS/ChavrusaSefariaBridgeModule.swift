@@ -66,6 +66,10 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
         return true
     }
 
+    override func constantsToExport() -> [AnyHashable: Any]! {
+        SefariaEmbeddedSharedStorage.bridgeConstants
+    }
+
     override func supportedEvents() -> [String]! {
         return ["onSefariaRPCRequest"]
     }
@@ -110,6 +114,7 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
     // MARK: - SefariaJSTransport (Swift -> JS)
 
     func sendToJS(jsonString: String) async throws {
+        try Task.checkCancellation()
         if let custom = customExecutor {
             try await custom(jsonString)
             return
@@ -123,18 +128,30 @@ final class ChavrusaSefariaBridgeModule: RCTEventEmitter, SefariaJSTransport, @u
             )
         }
 
-        await MainActor.run {
+        try await MainActor.run {
+            try Task.checkCancellation()
             self.sendEvent(withName: "onSefariaRPCRequest", body: jsonString)
         }
     }
 
     // MARK: - JS -> Native Callbacks
 
+    /// Called on React's JS thread. Only reads the original RPC admission lock.
+    @objc func isOriginalTextRequestActive(_ jsonString: String) -> NSNumber {
+        NSNumber(value: SefariaJSRPCBridge.shared.isOriginalTextRequestActive(jsonString))
+    }
+
     /// React invokes this blocking method on its JS thread. It only consumes a
     /// fixed, already-admitted native ticket under closed one-way source locks.
     /// Never dispatch synchronously to MainActor or execute JS from this method.
     @objc func claimOriginalSemanticNavigation(_ jsonString: String) -> NSNumber {
-        NSNumber(value: SefariaEmbeddedSemanticHandoffs.shared.claim(jsonString))
+        #if MAKTABAH_EXTENSION
+        // Background hosts have no reader surface and cannot consume a UI
+        // handoff. Keep the original exported callback contract fail-closed.
+        return NSNumber(value: false)
+        #else
+        return NSNumber(value: SefariaEmbeddedSemanticHandoffs.shared.claim(jsonString))
+        #endif
     }
 
     @objc func deliverResponse(_ jsonString: String) {
@@ -214,6 +231,7 @@ final class ChavrusaSefariaBridgeModule: NSObject, SefariaJSTransport, @unchecke
     }
 
     func sendToJS(jsonString: String) async throws {
+        try Task.checkCancellation()
         if let custom = customExecutor {
             try await custom(jsonString)
             return

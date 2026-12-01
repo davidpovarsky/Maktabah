@@ -163,6 +163,23 @@ class TextViewState: @unchecked Sendable {
     }
 
     // MARK: - Public Methods
+    /// Reload the same original preferences after a system host imports the
+    /// app's presentation snapshot. Existing observers see only actual changes.
+    func reloadStoredPreferences() {
+        let savedSize = defaults.textViewFontSize
+        let size = savedSize > 0 ? CGFloat(savedSize) : 19.0
+        if showHarakat != defaults.textViewShowHarakat { showHarakat = defaults.textViewShowHarakat }
+        if lineHeight != defaults.lineHeight { lineHeight = defaults.lineHeight }
+        if fontSize != size { fontSize = size }
+        if fontName != defaults.textViewFontName { fontName = defaults.textViewFontName }
+        if backgroundColorIndex != defaults.textViewBackgroundColorLight {
+            backgroundColorIndex = defaults.textViewBackgroundColorLight
+        }
+        if clickableAnnotation != defaults.enableAnnotationClick { clickableAnnotation = defaults.enableAnnotationClick }
+        if readerTextMode != defaults.libraryReaderTextMode { readerTextMode = defaults.libraryReaderTextMode }
+        if enhancedUnderline != defaults.textViewEnhancedUnderline { enhancedUnderline = defaults.textViewEnhancedUnderline }
+    }
+
     func toggleHarakat() {
         showHarakat.toggle()
     }

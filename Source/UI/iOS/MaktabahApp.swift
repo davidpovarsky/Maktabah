@@ -1,6 +1,7 @@
 import CloudKit
 import SwiftUI
 
+#if !MAKTABAH_EXTENSION
 #if canImport(Expo)
 import Expo
 typealias MaktabahAppDelegateBase = ExpoAppDelegate
@@ -27,22 +28,34 @@ struct MaktabahApp: App {
     }
 
     @AppStorage("useDefaultTheme") private var useDefaultTheme: Bool = false
+    @State private var userDataPreparationError: String?
     @StateObject private var otzariaApp = OtzariaAppContainer()
     @StateObject private var otzariaNavigation = OtzariaIntegratedNavigationState()
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
 
     init() {
-        BackendComposition.registerAll()
-        MaktabahNativeRoutingComposition.shared.installIntentDependency()
-        // Native acceptance launches exercise isolated Otzaria bootstrap/search
-        // paths and must not be blocked by unrelated first-launch setup.
+        // Keep isolated original corpus diagnostics independent of user-data migration.
         if OtzariaNativeBootstrapAcceptanceRunner.isRequested
             || OtzariaCorpusAcceptanceRunner.isRequested
             || SharedTorahDataDiagnosticRunner.isRequested {
+            BackendComposition.registerAll()
+            MaktabahNativeRoutingComposition.shared.installIntentDependency()
             return
         }
+        do {
+            try MaktabahUserDataBootstrap.prepareMainApp()
+        } catch {
+            _userDataPreparationError = State(initialValue: error.localizedDescription)
+            return
+        }
+        finishApplicationSetup()
+    }
 
+    private func finishApplicationSetup() {
+        BackendComposition.registerAll()
+        MaktabahNativeRoutingComposition.shared.installIntentDependency()
         AppConfig.initializeMode()
+        MaktabahSystemStartup.prepareLibraryStorage()
         ArabicFont.registerCustomFonts()
         UserFontManager.shared.registerUserFonts()
         let cloudKitRestorationKey = "cloudKitCapabilityRestored.v1"
@@ -58,6 +71,17 @@ struct MaktabahApp: App {
         _ = WidgetUpdateCoordinator.shared
         // CoreDatabaseBootstrap.run()
         setupGlobalAppearances()
+        MaktabahSystemDefaults.startPublishing()
+    }
+
+    private func retryUserDataPreparation() {
+        do {
+            try MaktabahUserDataBootstrap.prepareMainApp()
+            finishApplicationSetup()
+            userDataPreparationError = nil
+        } catch {
+            userDataPreparationError = error.localizedDescription
+        }
     }
 
     private func setupGlobalAppearances() {
@@ -100,6 +124,9 @@ struct MaktabahApp: App {
                     .task {
                         await OtzariaCorpusAcceptanceRunner.runIfRequested()
                     }
+            } else if let userDataPreparationError {
+                MaktabahUserDataPreparationView(message: userDataPreparationError,
+                                                retry: retryUserDataPreparation)
             } else {
                 iOSBootstrapView()
                     .environmentObject(otzariaApp)
@@ -111,6 +138,7 @@ struct MaktabahApp: App {
                     .onChange(of: scenePhase) { _, newPhase in
                         switch newPhase {
                         case .active:
+                            AnnotationStore.shared.reloadAfterExternalChanges()
                             HistoryViewModel.shared.reloadFromDatabase()
                             CloudKitSyncManager.shared.fetchChanges()
                             CloudKitSyncManager.shared.retryAllPendingOperations()
@@ -336,6 +364,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 }
+#endif
 #endif
 
 extension View {
