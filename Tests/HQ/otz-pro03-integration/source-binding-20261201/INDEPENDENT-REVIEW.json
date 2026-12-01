@@ -1,0 +1,140 @@
+{
+  "schema": "otzaria.pro03.independent-source-binding-review/1",
+  "reviewer": "OTZ-PRO-03-MiniApps",
+  "scope": "READ_ONLY_SOURCE_AND_GIT_OBJECT_REVIEW_NO_PREPARER_OR_VALIDATOR_EXECUTION",
+  "source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "preparer": {
+    "path": "Tests/HQ/otz-pro03-integration/source-binding-20261201/prepare.py",
+    "bytes": 15034,
+    "sha256": "d92355d8ff081ecc96c9a3c90f0474b8b7644ccab1c0d248a98ed2c8f43a3b4a"
+  },
+  "review": {
+    "path": "Tests/HQ/otz-pro03-integration/source-binding-20261201/REVIEW.json",
+    "bytes": 25385,
+    "sha256": "d21b7d3ec39c26bb5af710d73c5ed1179f7fb2ca6567048fa8bce2e0011fdb73"
+  },
+  "original_validator_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "decision": "NO_BLOCKING_FINDING_FOR_EXACT_REVIEWED_SOURCE_ONLY_PREPARATION",
+  "independent_git_observations": {
+    "status": "READ_ONLY_REVIEW",
+    "source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "product_paths": 23,
+    "native_test_paths": 1,
+    "ancestry": {
+      "otz_pro03_hanlin_localization_eb2641ba": 0,
+      "otz_pro03_hanlin_saved_catalog_6c3f0348": 0,
+      "otz_pro03_hanlin_source_view_aa40ef6f": 0,
+      "otz_pro03_library_9c0ca956": 0,
+      "otz_pro03_live_menus_27d4ea5b": 0,
+      "otz_pro03_miniapps_native_6be93b3f": 0,
+      "otz_pro03_miniapps_recovery_294e9651": 0,
+      "otz_pro03_original_sdk_notice_25933187": 0,
+      "otz_pro03_search_e671155e": 0,
+      "otz_pro03_study22_e4982e89": 0,
+      "otz_pro03_study_index_56213b19": 0
+    },
+    "object_and_patch_errors": [],
+    "accepted_historical_component_count": 93,
+    "added_component_count": 11,
+    "accepted_name_overlap": [],
+    "historical_rows": 372,
+    "result_rows": 375,
+    "row_set_matches_planned_union": true,
+    "historical_rows_removed": [],
+    "explicit_rows": [
+      {
+        "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "new_transition_changes_path": false,
+        "historical_patch_still_exact": true,
+        "after_still_exact": true,
+        "old_parent_keys": 93,
+        "old_parent_keys_complete": true
+      },
+      {
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+        "new_transition_changes_path": false,
+        "historical_patch_still_exact": true,
+        "after_still_exact": true,
+        "old_parent_keys": 93,
+        "old_parent_keys_complete": true
+      },
+      {
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
+        "new_transition_changes_path": false,
+        "historical_patch_still_exact": true,
+        "after_still_exact": true,
+        "old_parent_keys": 93,
+        "old_parent_keys_complete": true
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "new_transition_changes_path": true,
+        "historical_patch_still_exact": false,
+        "after_still_exact": false,
+        "old_parent_keys": 93,
+        "old_parent_keys_complete": true
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+        "new_transition_changes_path": false,
+        "historical_patch_still_exact": true,
+        "after_still_exact": true,
+        "old_parent_keys": 93,
+        "old_parent_keys_complete": true
+      }
+    ],
+    "preserved_fields_sha256": {
+      "hanlin_source": "e9284673095481cfce772612cb7beed8f08da148d61c7b438c261d6b4a451e00",
+      "historical_application_source": "c624be7f6048b61ec7b14a549cb3303fda3e581fabd7ba276e59f1b5f106a364",
+      "historical_control_source": "11e3be5b3691b0576701f6868efc4fe85562456e2d00dc456f2dd5184162c435",
+      "integration_base": "7e0b627b33051a7a94238186234c5b5617f74c985002b2ff60b05f354706d43f",
+      "native_qualified": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "preserved_build_inputs_canonical_sha256": "61dccfde744576ba257b955d556e990efc15cfce0437ec2955844354c7033743",
+      "preserved_historical_receipts": "4526bbe720a3dc2274752498bacb54faa0248e27419584be482cb2bb6c639493",
+      "product_roots": "06ea7ebe1ef81c50d16783a5427f1c8fa5366b1e508df03958468dcb9374bdd2",
+      "reviewed_build_input_transition": "41a5328b2c29ce55bb8a27a03a35c487d06202f9b4f5391c0771cd3153b3c91e",
+      "reviewed_vendor_source": "88e05254590abdec7b3fc139968a420390c8cc63aa9ed5b711ec10e03d245e35",
+      "schema": "c615e7af72c1e476371511370281e5b2033d706a6ab2463d1de94d685a187d27",
+      "scope": "8dbec0f13347141406f5ef3436c9cd1278ab6a4e678b9ddf8bc34037857b84f1",
+      "swift_ai_sdk_source": "6344a2966db335ac9b7d88085c0a0eab2f4be030ca195601aaddab0991271e5e"
+    }
+  },
+  "profiles": [
+    {
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "input_count": 45,
+      "self_input": false,
+      "metadata_inputs": [
+        "Scripts/CI/hq-stage2-focused-apple.inputs.json"
+      ],
+      "selector_and_corpus_fields_preserved_by_preparer": true,
+      "profile_input_hashes_evaluated_after_updated_build_metadata": true
+    },
+    {
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "input_count": 67,
+      "self_input": false,
+      "metadata_inputs": [
+        "Scripts/CI/hq-stage2-focused-apple.inputs.json"
+      ],
+      "selector_and_corpus_fields_preserved_by_preparer": true,
+      "profile_input_hashes_evaluated_after_updated_build_metadata": true
+    }
+  ],
+  "materialization": {
+    "registered_count": 98,
+    "materialized_present": 76,
+    "missing": 22,
+    "current_mode_or_byte_mismatches": [],
+    "working_status": "?? Tests/HQ/otz-pro03-integration/\n"
+  },
+  "scope_findings": [
+    "Only five declared source metadata files are changed; registered missing original inputs are materialized byte-for-byte with Git mode.",
+    "All 93 original accepted components remain; the 11 new component names are disjoint and ancestral.",
+    "No original historical row path is removed. Four unaffected explicit merges retain full patches; MiniApps coordinator adopts its exact descendant component object and original reviewed row remains in the immutable prior-manifest chain.",
+    "Vendor and app project trees unchanged. Original admission validator, receipts, source notices except separately reviewed source URL, SDK artifact/resource declarations, selectors, corpus identities, workload and acceptance booleans are not relaxed.",
+    "Both observation profiles include the BUILD file after writing its new metadata. Neither profile includes itself or the other, so the reviewed order creates no hash cycle.",
+    "No preparation, original-validator call, native test, compiler, provider, SDK admission, runtime, signing or release was performed by this review."
+  ],
+  "remaining_gate": "Root executes reviewed preparer, commits five metadata files with identical product trees, then runs original committed-byte validator; all actual SDK/native/release gates remain independent."
+}

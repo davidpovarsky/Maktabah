@@ -1,0 +1,101 @@
+{
+  "schema": "otzaria.pro03.combined-source-preparation/1",
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+  "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "application_trees": {
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933"
+  },
+  "native_test_tree": "7716bc2919099242f83d3d760750516dca291729",
+  "review_sha256": "d21b7d3ec39c26bb5af710d73c5ed1179f7fb2ca6567048fa8bce2e0011fdb73",
+  "preparer_sha256": "d92355d8ff081ecc96c9a3c90f0474b8b7644ccab1c0d248a98ed2c8f43a3b4a",
+  "original_validator_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "previous_manifest_sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152",
+  "manifest_sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe",
+  "accepted_components_preserved": 93,
+  "added_components": {
+    "otz_pro03_hanlin_localization_eb2641ba": "eb2641ba1a6126ae84dc1c061eb1df67a2ae2f0e",
+    "otz_pro03_hanlin_saved_catalog_6c3f0348": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+    "otz_pro03_hanlin_source_view_aa40ef6f": "aa40ef6f7813b66380d64717a5d3d67b63231163",
+    "otz_pro03_library_9c0ca956": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "otz_pro03_live_menus_27d4ea5b": "27d4ea5b3b2de8fbe0d43ea37934fb1c1cb776d0",
+    "otz_pro03_miniapps_native_6be93b3f": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+    "otz_pro03_miniapps_recovery_294e9651": "294e965112ba635a25986441569921e162b2f2c1",
+    "otz_pro03_original_sdk_notice_25933187": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "otz_pro03_search_e671155e": "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
+    "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0"
+  },
+  "complete_product_delta_count": 375,
+  "reviewed_product_changes": [
+    "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings",
+    "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+    "Source/Features/Search/iOS/SearchResultsListView.swift",
+    "Source/Features/Search/macOS/OptionSearchVC.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+    "Source/Localizable.xcstrings",
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+  ],
+  "reviewed_native_test_changes": [
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift"
+  ],
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12610,
+      "sha256": "3a0a75e72bb282ed67059d2a6d1246a1ca2d66b2c752909e0f99a89d1b5ae155",
+      "input_count": 45
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17056,
+      "sha256": "1aac2de78dde149d50be1730e992df71effdd1136aefefb98fa5864de2f8446a",
+      "input_count": 67
+    }
+  },
+  "metadata": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 393462,
+      "sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5171,
+      "sha256": "916659c777ad51600931d082bf92d7de303853a48685d870f77b3d225312c090"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 24713,
+      "sha256": "058eaf46e94f4a57f5aaa51b4b9279e1848f391415e39c2cc6c1aa391c815e7e"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12610,
+      "sha256": "3a0a75e72bb282ed67059d2a6d1246a1ca2d66b2c752909e0f99a89d1b5ae155"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17056,
+      "sha256": "1aac2de78dde149d50be1730e992df71effdd1136aefefb98fa5864de2f8446a"
+    }
+  },
+  "native_ui_executed": 0,
+  "provider_live_executed": 0,
+  "sdk_admission_granted": false,
+  "performance_acceptance": false,
+  "physical_device_executed": 0,
+  "testflight_uploaded": false,
+  "next_gate": "Commit metadata with identical product trees, then run the original committed-byte source verifier and separately admit the genuine SDK/build/runtime routes."
+}

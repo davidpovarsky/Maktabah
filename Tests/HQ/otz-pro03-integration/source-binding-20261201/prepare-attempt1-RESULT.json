@@ -1,0 +1,27 @@
+{
+  "source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/Tests/HQ/otz-pro03-integration/source-binding-20261201/prepare.py",
+    "--root",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201",
+    "--review",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/Tests/HQ/otz-pro03-integration/source-binding-20261201/REVIEW.json",
+    "--review-sha256",
+    "d21b7d3ec39c26bb5af710d73c5ed1179f7fb2ca6567048fa8bce2e0011fdb73"
+  ],
+  "started": 1796155690.794762,
+  "finished": 1796155767.123687,
+  "exit_code": 0,
+  "logs": {
+    "stdout.log": {
+      "bytes": 5433,
+      "sha256": "10a5128f189ac5e8694c834230e25e916c4a08ad4c1e98e8e09a90c66b007302"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "native_executions": 0
+}

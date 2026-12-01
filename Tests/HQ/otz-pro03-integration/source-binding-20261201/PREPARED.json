@@ -1,0 +1,323 @@
+{
+  "accepted_components_preserved": 93,
+  "added_components": {
+    "otz_pro03_hanlin_localization_eb2641ba": "eb2641ba1a6126ae84dc1c061eb1df67a2ae2f0e",
+    "otz_pro03_hanlin_saved_catalog_6c3f0348": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+    "otz_pro03_hanlin_source_view_aa40ef6f": "aa40ef6f7813b66380d64717a5d3d67b63231163",
+    "otz_pro03_library_9c0ca956": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "otz_pro03_live_menus_27d4ea5b": "27d4ea5b3b2de8fbe0d43ea37934fb1c1cb776d0",
+    "otz_pro03_miniapps_native_6be93b3f": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+    "otz_pro03_miniapps_recovery_294e9651": "294e965112ba635a25986441569921e162b2f2c1",
+    "otz_pro03_original_sdk_notice_25933187": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "otz_pro03_search_e671155e": "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
+    "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0"
+  },
+  "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "application_trees": {
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "complete_product_delta_count": 375,
+  "manifest_sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe",
+  "materialized_original_inputs": [
+    {
+      "object": {
+        "bytes": 12675,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "095d64f64d1d55251bb21a23a783e2a8ed05d188",
+        "sha256": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c"
+      },
+      "path": ".github/workflows/otzaria-reader-groups-full-v32.yml"
+    },
+    {
+      "object": {
+        "bytes": 1426,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "af33d35d77c75faee3ebaa2f813ada59933f443b",
+        "sha256": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
+      },
+      "path": "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json"
+    },
+    {
+      "object": {
+        "bytes": 8755,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d574ac5a10edec5befc4c52ddc92ece30728988a",
+        "sha256": "ba59641e131cc9ee625ecd5b042b516ac5d971333e635edda9b533ea29105e70"
+      },
+      "path": "docs/hq-integration/reader-full-v32-ui-observation-20261123/FullV32ObservationCatalog.swift"
+    },
+    {
+      "object": {
+        "bytes": 1277,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c144a913532141d3b116f6a9196e7e23e2bcdc36",
+        "sha256": "a410f359a935622a73de478470e5710f1a2b44418f6c796adf2c112cb7b34f19"
+      },
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/psalms35-default-response-receipt.json"
+    },
+    {
+      "object": {
+        "bytes": 29198,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ebae749938600335036d7f75583abb737d054571",
+        "sha256": "c785026ced58b9af868ce50181463fd0bfafa7d96b7f9f3c1bb710aba5e0ae90"
+      },
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/psalms35-default-response.json"
+    },
+    {
+      "object": {
+        "bytes": 21902,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ee40f7f4281d4a8c0de796dd01165ceccfbf6347",
+        "sha256": "288876d0fcb903298bc0b4c9bcfe95047f4f520ea0ce9476fe008650baa3e224"
+      },
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-mode-ui/sefaria-inspector-default-mode-oracle.json"
+    },
+    {
+      "object": {
+        "bytes": 73525,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cecdde2553da7607ef1f913489308b15cad5ebf6",
+        "sha256": "53694dd13202791d02b223a03c88d9c550bd840749884fc576d15928aef4dff6"
+      },
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-v40/ORACLE.json"
+    },
+    {
+      "object": {
+        "bytes": 13154,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2008acbb488b5e4c8da203bc450e158f32f3b8b6",
+        "sha256": "7405ed55ebf521d8dcaf991003fbe80e0d5ac5ff1e293a0912d8628c7cecfec4"
+      },
+      "path": "docs/hq-integration/wave2-20261127/library/settings-receipts/POST_UPDATE_RECEIPT.schema.json"
+    },
+    {
+      "object": {
+        "bytes": 19714,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "30ae9a3573159a0481d3a07b9c21ff6b6c3cf8d7",
+        "sha256": "d8c92dbfe2c5daac1356da1651b82ba3ec2e8338691f2c40f309edf2f2595bb3"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift"
+    },
+    {
+      "object": {
+        "bytes": 31753,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ddd7d2936c927544982144b567a932bc8612ab89",
+        "sha256": "e0ea195c23e0e0ce55069ee2d9fe43cd64afd2f4d1699d8be978f60fa21d369b"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/FullV40ObservationCatalog.swift"
+    },
+    {
+      "object": {
+        "bytes": 5776,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c6e86e6bc25de7fca60c053112f1a2b8a38f41f",
+        "sha256": "1338243211da7c121cd4de84dd46a9e1e22e4c4dfb6519ca50ee78c57a915053"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/continuous-pull/TEST_CONTRACT.md"
+    },
+    {
+      "object": {
+        "bytes": 2402,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "00525a8def93e6b3ad9304ed07a98131c3f903c6",
+        "sha256": "c2614ea17cd6f64dbc1a1283a70a40da62bbb1708c40f61d63b17c258671899b"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/MEMBERSHIP_MATERIALIZATION.json"
+    },
+    {
+      "object": {
+        "bytes": 195938,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d2f6db59afbf47f19f0bb41852a5ef2fac563f7b",
+        "sha256": "6602ef9aaeda19f4c0734aa8858988ab0c91964b1ea304b6b5a12c984ae2053b"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/SELECTED_CANDIDATES.json"
+    },
+    {
+      "object": {
+        "bytes": 2319,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ae1b78975bb5706258e53cd4be941bb087695d21",
+        "sha256": "970998c728f6096054c0005aa93ef5c23a299c341b48052d47588fdb707f47e4"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/TORAH_INSPECTOR_CORE_CANONICAL_BLOBS.json"
+    },
+    {
+      "object": {
+        "bytes": 1000741,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aaf52792c69f08fc0b39d9c1fbde7ff50cdea183",
+        "sha256": "efd18aad0afa12b31355c5b449bc96cec3c2a0249bfa48e6286935859a73c01e"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch01-recovered-v40/DISCOVERY.json"
+    },
+    {
+      "object": {
+        "bytes": 4865018,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2d2ea2833255e23f83f14babfe94ac78c0a1f23c",
+        "sha256": "5ad7a7d05ed0dfce0b8d334f59f80a9dd31ba7ce9ea38cdfbb7cfd4d2b9c548a"
+      },
+      "path": "docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch02-recovered-v40/DISCOVERY.json"
+    },
+    {
+      "object": {
+        "bytes": 9024,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "446f086bc1296f335ef28648293e7b6996c78cc9",
+        "sha256": "a39e5e93bf63b212725b9b903c543e6af527d253f35b608db38475dec3910978"
+      },
+      "path": "docs/hq-integration/wave2-20261127/search/native-context/TEST_CONTRACT.md"
+    },
+    {
+      "object": {
+        "bytes": 87140,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bdd766d81366f5050bd8ca9ed9b9f886c4b16e8d",
+        "sha256": "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890"
+      },
+      "path": "docs/hq-integration/wave2-20261127/search/native-context/sefaria-native-source-oracle.json"
+    },
+    {
+      "object": {
+        "bytes": 12631,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bb36b89e261c6cf858c139a2a9548a6df86c0ae6",
+        "sha256": "31314411c5b5679dc36e9a2190229d1e5c275749bbb039398725df374614c1cd"
+      },
+      "path": "docs/hq-integration/wave2-20261127/search/post-update-ui/TEST_CONTRACT.md"
+    },
+    {
+      "object": {
+        "bytes": 2735,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9fdd6261626445e3bd2803721a7cf356d20df425",
+        "sha256": "557a8627a14f6c918251b5e53f32bf16e049421d574ed84f31b545bfa0c5cd6c"
+      },
+      "path": "docs/hq-integration/wave2-20261127/search/production-ui-contract.json"
+    },
+    {
+      "object": {
+        "bytes": 1390,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1d581547d3ff455e3f366c50a3f79414dd9296c1",
+        "sha256": "e7b68681b47f881f13bd33b3af8ba457c591b2b5b2c18cd418ba073837b80f3b"
+      },
+      "path": "docs/hq-integration/wave2-20261127/v40-source-identity/RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 4021,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ea9808f4b0d2846d9094078a039f0703d2b756c8",
+        "sha256": "ed50a21d76b79e56b649392d0e8974c7c4ff1f51d4b18e229e28a97db9861a38"
+      },
+      "path": "docs/hq-integration/wave2-20261127/v40-source-identity/query_v40_chapter_identity.py"
+    }
+  ],
+  "metadata": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 393462,
+      "sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5171,
+      "sha256": "916659c777ad51600931d082bf92d7de303853a48685d870f77b3d225312c090"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 24713,
+      "sha256": "058eaf46e94f4a57f5aaa51b4b9279e1848f391415e39c2cc6c1aa391c815e7e"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12610,
+      "sha256": "3a0a75e72bb282ed67059d2a6d1246a1ca2d66b2c752909e0f99a89d1b5ae155"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17056,
+      "sha256": "1aac2de78dde149d50be1730e992df71effdd1136aefefb98fa5864de2f8446a"
+    }
+  },
+  "native_test_tree": "7716bc2919099242f83d3d760750516dca291729",
+  "native_ui_executed": 0,
+  "next_gate": "Commit metadata with identical product trees, then run the original committed-byte source verifier and separately admit the genuine SDK/build/runtime routes.",
+  "original_validator_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "performance_acceptance": false,
+  "physical_device_executed": 0,
+  "preparer_sha256": "d92355d8ff081ecc96c9a3c90f0474b8b7644ccab1c0d248a98ed2c8f43a3b4a",
+  "previous_manifest_sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152",
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12610,
+      "input_count": 45,
+      "sha256": "3a0a75e72bb282ed67059d2a6d1246a1ca2d66b2c752909e0f99a89d1b5ae155"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17056,
+      "input_count": 67,
+      "sha256": "1aac2de78dde149d50be1730e992df71effdd1136aefefb98fa5864de2f8446a"
+    }
+  },
+  "provider_live_executed": 0,
+  "review_sha256": "d21b7d3ec39c26bb5af710d73c5ed1179f7fb2ca6567048fa8bce2e0011fdb73",
+  "reviewed_native_test_changes": [
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift"
+  ],
+  "reviewed_product_changes": [
+    "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift",
+    "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings",
+    "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+    "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+    "Source/Features/Search/iOS/SearchResultsListView.swift",
+    "Source/Features/Search/macOS/OptionSearchVC.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+    "Source/Localizable.xcstrings",
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift"
+  ],
+  "schema": "otzaria.pro03.combined-source-preparation/1",
+  "sdk_admission_granted": false,
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+  "testflight_uploaded": false
+}

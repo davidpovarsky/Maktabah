@@ -1,0 +1,605 @@
+{
+  "added_components": {
+    "otz_pro03_hanlin_localization_eb2641ba": "eb2641ba1a6126ae84dc1c061eb1df67a2ae2f0e",
+    "otz_pro03_hanlin_saved_catalog_6c3f0348": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+    "otz_pro03_hanlin_source_view_aa40ef6f": "aa40ef6f7813b66380d64717a5d3d67b63231163",
+    "otz_pro03_library_9c0ca956": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "otz_pro03_live_menus_27d4ea5b": "27d4ea5b3b2de8fbe0d43ea37934fb1c1cb776d0",
+    "otz_pro03_miniapps_native_6be93b3f": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+    "otz_pro03_miniapps_recovery_294e9651": "294e965112ba635a25986441569921e162b2f2c1",
+    "otz_pro03_original_sdk_notice_25933187": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "otz_pro03_search_e671155e": "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
+    "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0"
+  },
+  "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "application_trees": {
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "native_acceptance_granted": false,
+  "native_test_changes": [
+    {
+      "after": {
+        "bytes": 32122,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cf5c08dd036d0e13a9acc7560dc01b66c50d3b83",
+        "sha256": "cd39fa74b84547b4da8ede1e93566e57596f1fe9a99f44b2b440a5b75bc90609"
+      },
+      "before": {
+        "bytes": 21618,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "03ce121725c41b60580dce2a65614c2f2235a40d",
+        "sha256": "1160ef8be44f8ed8a65e92c2421a63d6edd51ccb74925d2e20b92e654117b8a2"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "path": "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift"
+    }
+  ],
+  "native_test_tree": "7716bc2919099242f83d3d760750516dca291729",
+  "preserved_trees": {
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "previous_application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "previous_manifest_sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152",
+  "product_changes": [
+    {
+      "after": {
+        "bytes": 133350,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ab176fde73d155743ead2236b1723925976929af",
+        "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184"
+      },
+      "before": {
+        "bytes": 114262,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "47d2233dfe368e1aa06defcc9efa223eed3a2726",
+        "sha256": "b6b00a796aea01ea016bff70731fc71b8fbc63fa4e7667fc5e1f1481df54a296"
+      },
+      "component": "otz_pro03_miniapps_native_6be93b3f",
+      "patch": {
+        "bytes": 20077,
+        "sha256": "45662785b55c3e9ebb35d6f731aea5392c42cff30778e3ad67be96a8b776e964"
+      },
+      "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+      "reason": "Original A-to-B-to-A folder recovery XCTest; actual Apple source typecheck, zero native test executions."
+    },
+    {
+      "after": {
+        "bytes": 137427,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+        "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+      },
+      "before": {
+        "bytes": 109715,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0",
+        "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
+      },
+      "component": "otz_pro03_study22_e4982e89",
+      "patch": {
+        "bytes": 28808,
+        "sha256": "54731b7c34e36d447f2e1a1ec19b4769e99a0ebd2d7ba2cd77c688a4f24fac47"
+      },
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "reason": "Original Study22 UI cases and genuine observation contract. Native acceptance remains open."
+    },
+    {
+      "after": {
+        "bytes": 28792,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "752fb5ef89ea473106aff2e7db18f2d456a00162",
+        "sha256": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c"
+      },
+      "before": {
+        "bytes": 24140,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b6e5ed936fe9298cd4a88bcc2925ce855b640912",
+        "sha256": "dcf46950d3f321a1fec144aa252091e50164af55aa7b43eae6038b583503bc68"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "patch": {
+        "bytes": 6098,
+        "sha256": "a39b60c93939f13010c09660c6f73f8d47839b8b5a61fc63e026c4a3085c177d"
+      },
+      "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+      "reason": "Original live menu discovery and current Core routing plus original acceptance cases; no alternate providers."
+    },
+    {
+      "after": {
+        "bytes": 20637,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cc61d94038a1f48b76fe32e4c8de796287811e58",
+        "sha256": "717aed6092a3702434b25ede17e8eb889f3a0e8c66e2d412cfb6e4fe7b2933c3"
+      },
+      "before": {
+        "bytes": 20633,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0221731379ee8614c346eee6893f043442b74a25",
+        "sha256": "f556bfb86ae0aba27c0894ac7181ebba93ee141a4fcfd2cfd61e8019ce6184da"
+      },
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "patch": {
+        "bytes": 1236,
+        "sha256": "5f649e6f16b66e19351d06bd91e4e7cf10b5e18b581c6153441050fae07f79b3"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+      "reason": "Original scoped read connection, correlated live SDK/Core sources and verified restored public-catalog navigation. Saved content grants are never restored; actual-provider/native gate remains open."
+    },
+    {
+      "after": {
+        "bytes": 58050,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4736a8af5374e5ac3a884987a5ad3dd0a1515d14",
+        "sha256": "e4db6b5ab3f7d75a9d7ae491fe7abd0a81981be96bdd1b71eb38e19813dc963c"
+      },
+      "before": {
+        "bytes": 47254,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e9513d8443a221e5d485c4dbcbda6b85465e710d",
+        "sha256": "d409df3984820713f3eb7155a6593a72daba24a3865c15e53ccfabb328d1d3b0"
+      },
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "patch": {
+        "bytes": 19376,
+        "sha256": "073d80813837b4e520f072dafcd2f09be4d89076c686188a89d745c248882f00"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "reason": "Original scoped read connection, correlated live SDK/Core sources and verified restored public-catalog navigation. Saved content grants are never restored; actual-provider/native gate remains open."
+    },
+    {
+      "after": {
+        "bytes": 30465,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0526398475949a206479abe1826b5344501f6e34",
+        "sha256": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b"
+      },
+      "before": {
+        "bytes": 30166,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "445678e30bec6c829575421be83b344b9c70f2fa",
+        "sha256": "b39a9d3ac1b1c54178f9cfe3076cc2dc2de0cce306c937cd6376d37e3ec679b0"
+      },
+      "component": "otz_pro03_hanlin_source_view_aa40ef6f",
+      "patch": {
+        "bytes": 6699,
+        "sha256": "e170420d3ec431c645a35253e5aebfa7e8870b2759d12ad7fae8e167d695dbf9"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "reason": "Original OpenUI callbacks and source controls with exact current message, part and session identity."
+    },
+    {
+      "after": {
+        "bytes": 46090,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fcc4310c3d3aaf10392974f2fc4430a0afa1727a",
+        "sha256": "9032fe8c1939def659fa71f87eee29b3ab326aa24f2a56d8c6b4620e5c28a95f"
+      },
+      "before": {
+        "bytes": 34558,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5a5a30cfbb61bd18ac9d986a78a1a33388fef4bb",
+        "sha256": "d2eb5d928c52194ccbe9d1afe083c1d25f97137c27ff784ed46f1bce61a6c1f7"
+      },
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "patch": {
+        "bytes": 18324,
+        "sha256": "32d9531d322d37b399ee9b35322fa2b9c24b45d3c913f3993d2c30d1c62af69c"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+      "reason": "Original scoped read connection, correlated live SDK/Core sources and verified restored public-catalog navigation. Saved content grants are never restored; actual-provider/native gate remains open."
+    },
+    {
+      "after": {
+        "bytes": 41677,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ff69cc53d95a8b3d3d25bf11c728b5c82bc4d1d8",
+        "sha256": "ecdc0ff311eabcefd4383895bbea808418cd6908041edfddd31fdfc4563067a1"
+      },
+      "before": {
+        "bytes": 39958,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+        "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+      },
+      "component": "otz_pro03_miniapps_recovery_294e9651",
+      "patch": {
+        "bytes": 5258,
+        "sha256": "cea3b951efd6513ec1f7f0c3b3d40481f46bf290ec99b195f3259e58e0a5f737"
+      },
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "reason": "Original same-request callback retry only after canonical annotation folder returns; original persistence and CAS retained."
+    },
+    {
+      "after": {
+        "bytes": 10256,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c6106e7f85d201f28f35accbefc3a02beea504e7",
+        "sha256": "653c6d443cfd8c8d9ccab8884d91bc90a89db6115befaed6b807db41b3f6dc18"
+      },
+      "before": {
+        "bytes": 8199,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7f7257ae4215f2e263030b530794f99c165d72e4",
+        "sha256": "009c7f0d96ccf71af15a6dcfb2a44eda5fd501d40d89484591ad5e6ab61668a1"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "patch": {
+        "bytes": 2785,
+        "sha256": "b7d5075b0fb1b4f3429d24a60e8724c8b9f2bbc9c6038fd690208fe21f2752d3"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "reason": "Original live menu discovery and current Core routing plus original acceptance cases; no alternate providers."
+    },
+    {
+      "after": {
+        "bytes": 26147,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d64582f9d5579c16dc6d943bda3f46ecc2283282",
+        "sha256": "cd2df17dae1563c2be70c5b545692af7786b28627e3403864597559b1dda0dd8"
+      },
+      "before": {
+        "bytes": 12578,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "222b9141440755dd26eb43425a154031d31b6aed",
+        "sha256": "f9fa415a5ff335d3cb41e278da44d2d1cfca7806bc627d6084cf69b3877e66dc"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "patch": {
+        "bytes": 14697,
+        "sha256": "1641a7efd8e54606b9511e689248504c3dc11a3b267b9a3d80a5ea207026b680"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift",
+      "reason": "Original live menu discovery and current Core routing plus original acceptance cases; no alternate providers."
+    },
+    {
+      "after": {
+        "bytes": 5350,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f439d349c0ed42da7ad7ffa9d5641706ca779573",
+        "sha256": "7dc53e768b9a22f02e63f6fd75b9f2a57227c6452c57f9c9aaf1ae47d40843bb"
+      },
+      "before": {
+        "bytes": 3073,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5ff0acfa05c1f47b20911c3f9d3eb79a802ed370",
+        "sha256": "d0afee77357ff12aad33aaa677bacdc23db38a2ce99fae8b84174e33136063f6"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "patch": {
+        "bytes": 2868,
+        "sha256": "c4c32b048005fcedeb6acd7dd3129aab093f3e817f283ed664954aba77a24be1"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift",
+      "reason": "Original live menu discovery and current Core routing plus original acceptance cases; no alternate providers."
+    },
+    {
+      "after": {
+        "bytes": 9571,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "77f097fd0fa4094d95a15138e8568c72d769fd0b",
+        "sha256": "bafc40e701942420f545d2c66c9ed0b2e6e8dbd166420d9823ba6aad7d460247"
+      },
+      "before": {
+        "bytes": 7990,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "23c1ca6f5fb44f8a655bd1a8b01794858d2d3b99",
+        "sha256": "02cf2c4f1474413e1e94df84689c3d27db53211560fb4b8cf45ea1549a2cdf5b"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "patch": {
+        "bytes": 5347,
+        "sha256": "8fbab1892ad30b4e0b9d85121952b70df01030570d879a8433ef4cb06af530cc"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift",
+      "reason": "Original live menu discovery and current Core routing plus original acceptance cases; no alternate providers."
+    },
+    {
+      "after": {
+        "bytes": 30535,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c9ab3a600222385143f540e405c68d3c768eccbd",
+        "sha256": "44092aad4a8d3d9f2a24f085a96aa6015e1387f2368a43e3715bbee948b37013"
+      },
+      "before": {
+        "bytes": 24297,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "367b635a379c925d28e232f2227222cc36638e5c",
+        "sha256": "c0e73173e42e914d5840b92d3ad3febe813e05c65f6001ddd55af8d4d2cd7165"
+      },
+      "component": "otz_pro03_live_menus_27d4ea5b",
+      "patch": {
+        "bytes": 6976,
+        "sha256": "0a985e0a59458eaf048a15da0fc3bb6c77a8e27782a296b171950407f31abd21"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings",
+      "reason": "Original live menu discovery and current Core routing plus original acceptance cases; no alternate providers."
+    },
+    {
+      "after": {
+        "bytes": 1251,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "66ee6cb29433c766aec9e84c2e4de3aebea93ec0",
+        "sha256": "ace914a40322dd9b38dc78f24912e9b7136165023bf8494ca2de0759e11a580b"
+      },
+      "before": {
+        "bytes": 1251,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e9e21d7d30a63fdaea5de4a6570afbd65a572790",
+        "sha256": "3393ed66bedc8a74f197c710237af565d802f6b8e71ca3748c96bd47682cff83"
+      },
+      "component": "otz_pro03_original_sdk_notice_25933187",
+      "patch": {
+        "bytes": 1296,
+        "sha256": "0745f133ed294e38e270f6dd8ad3717e5377954340d13745733351f0551bd68f"
+      },
+      "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
+      "reason": "Only original Anytype source URL75a-to38d for separately admitted actual Debug SDK bytes; all license text and other source notices retained."
+    },
+    {
+      "after": {
+        "bytes": 328927,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "995ffd4f98cba7f047bc9c22f7b332b9cf3ce72f",
+        "sha256": "d79d9b0020edfbf552100f4b94ced8df545db62182bd838155043339d4cf4ed5"
+      },
+      "before": {
+        "bytes": 329351,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "369e8da38bea023a0162c3ba6be8e01ee181aa88",
+        "sha256": "b931b0b7d6f8bfcebfec4f69b245fc21f865743707840e727cfdff4da7b1da23"
+      },
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "patch": {
+        "bytes": 4414,
+        "sha256": "d968c85e43731187f912d6908f90e06dd4825bdb53555419a1f22b458fa764f4"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "reason": "Original scoped read connection, correlated live SDK/Core sources and verified restored public-catalog navigation. Saved content grants are never restored; actual-provider/native gate remains open."
+    },
+    {
+      "after": {
+        "bytes": 6303,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9cf2a6f85b9c9bfd235a6d9816b877383abacfb0",
+        "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93"
+      },
+      "before": {
+        "bytes": 2763,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "16b2706f4f4a2e38303eb0635f041c67adbd88ed",
+        "sha256": "1956eebbae45bcd7c22550b4ffed6daba1c5ba3ed6c4336e1dbf7ec5a6fa87b4"
+      },
+      "component": "otz_pro03_search_e671155e",
+      "patch": {
+        "bytes": 6446,
+        "sha256": "2a1a63a2fe94df5af9fc082c5853b2319656fc1cca05a9b3076481a7e903bf4e"
+      },
+      "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "reason": "Original resolver request identity, cancellation and generation safety; fifteen portable controls retain their fixture boundary."
+    },
+    {
+      "after": {
+        "bytes": 23463,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ffafc7945e802eb44e22bb9606eb024637bbdb7c",
+        "sha256": "09b0b02fc45046854121489c9e078dbb206880c85076a66cc4cb7d8d41fd6671"
+      },
+      "before": {
+        "bytes": 22981,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
+        "sha256": "826ff7b642ebe62366d44ecb1906ffebcc8e994c2a7d2bbd8d257999540a8f42"
+      },
+      "component": "otz_pro03_search_e671155e",
+      "patch": {
+        "bytes": 3771,
+        "sha256": "e62aa5d72aae5c00677d952f879bb82f5e4fc0acb7f8c2ed336e86dbfeb5018e"
+      },
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "reason": "Original resolver request identity, cancellation and generation safety; fifteen portable controls retain their fixture boundary."
+    },
+    {
+      "after": {
+        "bytes": 27730,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4320a4d262e1b5c49e64fb55b22dd338d9473e12",
+        "sha256": "78e2c421451f86386749f07a4f67f7c4b99478f627cbac92fcc14df3c5d97379"
+      },
+      "before": {
+        "bytes": 26726,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2d2a5651b8030872c4494a1a72e0ef64ac5254fe",
+        "sha256": "eaf3d69061a30fd30994d24a6e83894a70780ea2ba81d996bde2435d470322e0"
+      },
+      "component": "otz_pro03_search_e671155e",
+      "patch": {
+        "bytes": 3819,
+        "sha256": "571d8cc804ea602c082a250c5fc7a80e45193a1520e714b93b7d94efa9130777"
+      },
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "reason": "Original resolver request identity, cancellation and generation safety; fifteen portable controls retain their fixture boundary."
+    },
+    {
+      "after": {
+        "bytes": 5840,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "42be16115cb543d1149764a6034ca20797731a66",
+        "sha256": "abb95d45c7f9a7d9ffc0a97d9fc97787e3b9aa4696ad5430a2f1a1ede8b7ecf1"
+      },
+      "before": {
+        "bytes": 5889,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9c08afe84f8f5dfcabf3249295c68e2a1fcd7934",
+        "sha256": "52384a13a18409831478a9d929058c7d5adbce57d92e111ac37453f63b6e8295"
+      },
+      "component": "otz_pro03_study_index_56213b19",
+      "patch": {
+        "bytes": 744,
+        "sha256": "61aa0ac146b0f8de61137be7f2d6ae8bb897e56bac81b995ab0fa321e8257dbe"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "reason": "Original Study presentation index retains full ranges, ordering and duplicate identity;10505 actual component assertions, no UI performance claim."
+    },
+    {
+      "after": {
+        "bytes": 10719,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e6593af941d0ac07407575a5bfb24cbb3c808d5b",
+        "sha256": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3"
+      },
+      "before": {
+        "bytes": 10678,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "200c870553724537b07437ff3a91ab5347b12f7f",
+        "sha256": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d"
+      },
+      "component": "otz_pro03_study_index_56213b19",
+      "patch": {
+        "bytes": 3549,
+        "sha256": "909f60dc962df1dc13570c16ceee901fea8efd03d46030a852302f785f14997f"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "reason": "Original Study presentation index retains full ranges, ordering and duplicate identity;10505 actual component assertions, no UI performance claim."
+    },
+    {
+      "after": {
+        "bytes": 11402,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8b61de38436e4a74597ae40e52804a2a9974628d",
+        "sha256": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8"
+      },
+      "before": {
+        "bytes": 7367,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d16aee19cf7a100630c3afb3807f72e2bce441b8",
+        "sha256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc"
+      },
+      "component": "otz_pro03_study_index_56213b19",
+      "patch": {
+        "bytes": 4801,
+        "sha256": "6cde80a1578264998addc65dfed1cb5f4de57a69c8f7077dd55790865f058972"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "reason": "Original Study presentation index retains full ranges, ordering and duplicate identity;10505 actual component assertions, no UI performance claim."
+    },
+    {
+      "after": {
+        "bytes": 419684,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c14e8f15a957390984c90df0a88f5ab601ebce3a",
+        "sha256": "2069a8802b1a5034a7f381db76ef360d09eed972dac6cf241c33d09c4036b7fb"
+      },
+      "before": {
+        "bytes": 413501,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+        "sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d"
+      },
+      "component": "otz_pro03_hanlin_localization_eb2641ba",
+      "patch": {
+        "bytes": 6692,
+        "sha256": "5f9b1119b25ecfc13321086b04b0b488877ea2916bef0cb9d3d22bebcd006e49"
+      },
+      "path": "Source/Localizable.xcstrings",
+      "reason": "Five Hanlin connection labels in the existing four-language localization catalog."
+    },
+    {
+      "after": {
+        "bytes": 43364,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "77fd7b451474fc0386ecb26802697170b021df42",
+        "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313"
+      },
+      "before": {
+        "bytes": 42358,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8df9fc1232e154fae2787f4dbddf199c7f00494c",
+        "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67"
+      },
+      "component": "otz_pro03_library_9c0ca956",
+      "patch": {
+        "bytes": 17386,
+        "sha256": "0d2072afbd5f677cd737d70dcd06dd80a05c30446f3b275511510355e28d24f3"
+      },
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "reason": "Original strict metadata validation and canonical staged Zayit identity;84 component controls. Partial-promotion and failed-session retry findings remain open with the existing owner."
+    }
+  ],
+  "product_roots": [
+    "Source",
+    "Vendor",
+    "Maktabah.xcodeproj",
+    "Maktabah-iOSUITests"
+  ],
+  "schema": "otzaria.pro03.reviewed-source-transition/1",
+  "scope": "SOURCE_IDENTITY_ONLY_REQUIRES_NEW_NATIVE_ACCEPTANCE",
+  "scope_notes": [
+    "Root independently reviewed every new product patch and source custody before this plan.",
+    "Historical source and native receipts retain their original source and scope.",
+    "Final shared merger/publisher remains Unified Documents PRO03.",
+    "Library partial promotion/retry follow-up remains open under OTZ-PRO02.",
+    "Original136+2 menu metadata and strict Debug SDK admission remain independent pending CI inputs."
+  ],
+  "unchanged_admission_inputs": {
+    "Scripts/CI/final-integration-source.inputs.json": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152",
+    "Scripts/CI/final_integration_source.py": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "10b646b1b36ffa9673fc28e0ad17c917cf17ff61512ed577eaa83936298f3805",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": "faefa181ff44e5ea29964fc794e38d56768987948cd06d1a1aa79f1fe94d8182",
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": "6b646eae85cd709a40436899058784e90b3e8d514c515e2a24e4b0ecec435215",
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": "7e536cf701f9ac4fcadd32be1802db1c0e02ba9dab219393631a538b156ccb82"
+  },
+  "validator_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+}

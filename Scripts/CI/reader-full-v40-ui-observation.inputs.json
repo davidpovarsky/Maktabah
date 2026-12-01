@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
   "application_trees": {
-    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933",
     "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "catalog_compiled_sources": [
@@ -132,11 +132,11 @@
     "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5",
     "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec",
     "Scripts/CI/hq-original-editor-distribution.py": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "10b646b1b36ffa9673fc28e0ad17c917cf17ff61512ed577eaa83936298f3805",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "916659c777ad51600931d082bf92d7de303853a48685d870f77b3d225312c090",
     "Scripts/CI/hq-stage2-focused-apple.py": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
-    "Scripts/CI/library-v40-focused-native.py": "6eb5768fe51a5c3339b107c839afd84e70cb02d093176cd166107b71beddaff0",
+    "Scripts/CI/library-v40-focused-native.py": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89",
     "Scripts/CI/mac-prepared-inputs.py": "38f403c94b4289ec43e13bbb97d7ce9b288a353e710e4a406a50f05dcc08a6c9",
     "Scripts/CI/native-cohort-artifacts.py": "cf7092191b7058041fe894673380865c9048bab15e224a027b34687123082b03",
     "Scripts/CI/prepare-faithful-ipad-fixtures.py": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d",
@@ -146,7 +146,7 @@
     "Scripts/CI/reader-full-v40-ui-observation.py": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317",
     "Scripts/CI/reader-groups100-focused-native.inputs.json": "da0298893d193c57cebcf2e798c6a45f494e72aa17c4cc8db677f0ab91989914",
     "Scripts/CI/reader-groups100-focused-native.py": "6c0402fcd55617d3250adad84290c08c22dacddab7775c7620de8e1b0c363186",
-    "Scripts/CI/reader-v40-natural-inspector-catalog.py": "9d9892ffa03b2d3bc79676607a86de0f229942befd5f37ff1d54828c850487e4",
+    "Scripts/CI/reader-v40-natural-inspector-catalog.py": "9119a6201cb7d148957cd2d64fba4846ef0bed24afca2ee49f0313743f2b44af",
     "Scripts/CI/reader-v40-perbook-mode-performance.py": "02aea7270400acfab92f2d474a7367f6412e349d909f9eec3da746e2bb247100",
     "Scripts/CI/runtime27-final-source-composition.inputs.json": "36d14ddf2b9c7cb594e0cc982acb1f0d8e69b808d3c5868876b9fe79d2c994b0",
     "Scripts/CI/runtime27-url-delivery.py": "16b506e585ef4a111cae9cc7cb767fc58e70a73fdfbb4598f80214ed298f5a80",

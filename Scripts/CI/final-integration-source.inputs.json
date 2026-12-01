@@ -42,6 +42,17 @@
     "original_rich_miniapps": "3d9d0452e7e1337b96343597c92c9af75197bbda",
     "original_sefaria_versions": "823fa496304369675f7505b93fd5bef27376d135",
     "original_toc_semantic_resolution": "131366472aa02da4bc3d99a783fba69a4f40175c",
+    "otz_pro03_hanlin_localization_eb2641ba": "eb2641ba1a6126ae84dc1c061eb1df67a2ae2f0e",
+    "otz_pro03_hanlin_saved_catalog_6c3f0348": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+    "otz_pro03_hanlin_source_view_aa40ef6f": "aa40ef6f7813b66380d64717a5d3d67b63231163",
+    "otz_pro03_library_9c0ca956": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+    "otz_pro03_live_menus_27d4ea5b": "27d4ea5b3b2de8fbe0d43ea37934fb1c1cb776d0",
+    "otz_pro03_miniapps_native_6be93b3f": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+    "otz_pro03_miniapps_recovery_294e9651": "294e965112ba635a25986441569921e162b2f2c1",
+    "otz_pro03_original_sdk_notice_25933187": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "otz_pro03_search_e671155e": "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
+    "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0",
     "palette_localized_title": "2d8b09a08ba826988626f001317bf985923ca162",
     "reader_annotations_presentation": "bb82aaf3d7b1e8056ecc2bcdcebfdc20cd09691c",
     "reader_cancellation": "00612813b5dda017a61f5a5b8c37efb10d750fbc",
@@ -94,11 +105,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
   "application_trees": {
-    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933",
     "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
@@ -113,18 +124,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 411363,
+      "bytes": 412912,
       "kind": "blob",
       "mode": "100644",
-      "object": "faed5da67ed45a9432570b55e811d29ca56e156b",
-      "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+      "object": "26a0533e46ffef61df5e6fc42007058bb66c51e8",
+      "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
     },
-    "manifest_source": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
-    "purpose": "Preserve the complete prior source-only binding and accepted component/merge provenance; no historical native credit.",
-    "sha256": "7d4809449ca704de4f43ec7938ad4baf65932a43b925b87fbb09874b3688d6fd"
+    "manifest_source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "purpose": "Preserve every prior accepted component, reviewed merge and historical receipt; this new binding grants source identity only.",
+    "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
   },
   "product_delta": [
     {
@@ -282,28 +293,15 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 114262,
+        "bytes": 133350,
         "kind": "blob",
         "mode": "100644",
-        "object": "47d2233dfe368e1aa06defcc9efa223eed3a2726",
-        "sha256": "b6b00a796aea01ea016bff70731fc71b8fbc63fa4e7667fc5e1f1481df54a296"
+        "object": "ab176fde73d155743ead2236b1723925976929af",
+        "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 101981,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cf9d885328b105a2959ed02f02d91427fb240c4c",
-          "sha256": "d90a6f983e1078954df2f78025f3dd56922a8536b55760cb84b94284ce6e6e3a"
-        },
-        "before": null,
-        "component": "original_phone_picker_acceptance",
-        "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift"
-      }
+      "component": "otz_pro03_miniapps_native_6be93b3f",
+      "path": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -643,66 +641,27 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 109715,
+        "bytes": 137427,
         "kind": "blob",
         "mode": "100644",
-        "object": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0",
-        "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
+        "object": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+        "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
       },
       "before": null,
-      "component": "unified_study_original_presentation_native_ui_46ff0188",
-      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 99055,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9443e5f7a93507ad1a702e8bb6d6948864376afd",
-          "sha256": "c6bfe982aef2a433e7f9741db37069c2dd3067dd004c21b1490097b770533cc2"
-        },
-        "before": null,
-        "component": "unified_study_provider_order_and_native_acceptance_1372dd51",
-        "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
-        "previous_source_attribution": {
-          "adoption": "UNCHANGED_COMPONENT_OBJECT",
-          "after": {
-            "bytes": 66107,
-            "kind": "blob",
-            "mode": "100644",
-            "object": "7d808f34eb1769c459e498a7ffb0d18aefd2c281",
-            "sha256": "de7e1c4ff96bcaa4a9cc520a5236e68dd9f5668a4a61fcf38a8fcff230936b6d"
-          },
-          "before": null,
-          "component": "unified_study_annotation_ui_acceptance_be21d467",
-          "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
-          "previous_source_attribution": {
-            "adoption": "UNCHANGED_COMPONENT_OBJECT",
-            "after": {
-              "bytes": 39337,
-              "kind": "blob",
-              "mode": "100644",
-              "object": "f2eb228c995514d40c08156f03b9d3b35cfdba95",
-              "sha256": "65c597eb5c59f88022d64ba9ab96aab532b28dc95b4e8a5c088cd81e545806e4"
-            },
-            "before": null,
-            "component": "unified_study_provider_ui_acceptance_16e978d5",
-            "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
-          }
-        }
-      }
+      "component": "otz_pro03_study22_e4982e89",
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 24140,
+        "bytes": 28792,
         "kind": "blob",
         "mode": "100644",
-        "object": "b6e5ed936fe9298cd4a88bcc2925ce855b640912",
-        "sha256": "dcf46950d3f321a1fec144aa252091e50164af55aa7b43eae6038b583503bc68"
+        "object": "752fb5ef89ea473106aff2e7db18f2d456a00162",
+        "sha256": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c"
       },
       "before": null,
-      "component": "system_r1_exact_toc_acceptance_de926977",
+      "component": "otz_pro03_live_menus_27d4ea5b",
       "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift"
     },
     {
@@ -1047,6 +1006,83 @@
           "mode": "100644",
           "object": "f206d6b087dfc07a0d0e65bda4c198e2a8b1dbae",
           "sha256": "5512565a7da55281e3c4dbb2fa090670022103c19c34644e693b1775d1af8cb4"
+        },
+        "otz_pro03_hanlin_localization_eb2641ba": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_hanlin_saved_catalog_6c3f0348": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_hanlin_source_view_aa40ef6f": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_library_9c0ca956": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_live_menus_27d4ea5b": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_miniapps_native_6be93b3f": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_miniapps_recovery_294e9651": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_original_sdk_notice_25933187": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_search_e671155e": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_study22_e4982e89": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_study_index_56213b19": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
         "palette_localized_title": {
           "bytes": 5988,
@@ -2141,6 +2177,83 @@
           "object": "6707ce8c6c6907698ade66192d2edd82ea57b7e7",
           "sha256": "cae0446fcac749d9cab5fef3e627c0b5a59e54953cace627e01eeaa9972d5a69"
         },
+        "otz_pro03_hanlin_localization_eb2641ba": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_hanlin_saved_catalog_6c3f0348": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_hanlin_source_view_aa40ef6f": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_library_9c0ca956": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_live_menus_27d4ea5b": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_miniapps_native_6be93b3f": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_miniapps_recovery_294e9651": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_original_sdk_notice_25933187": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_search_e671155e": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_study22_e4982e89": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "otz_pro03_study_index_56213b19": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "palette_localized_title": {
           "bytes": 21873,
           "kind": "blob",
@@ -2960,6 +3073,83 @@
           "object": "74f4fb173e123bc322bb75b8ac746ae049131282",
           "sha256": "517baf0bdb8900127ae5e3bd58a5bed8d8fe4cfc7494890acba431c18685bbce"
         },
+        "otz_pro03_hanlin_localization_eb2641ba": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_hanlin_saved_catalog_6c3f0348": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_hanlin_source_view_aa40ef6f": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_library_9c0ca956": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_live_menus_27d4ea5b": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_miniapps_native_6be93b3f": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_miniapps_recovery_294e9651": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_original_sdk_notice_25933187": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_search_e671155e": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_study22_e4982e89": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
+        "otz_pro03_study_index_56213b19": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
         "palette_localized_title": {
           "bytes": 54697,
           "kind": "blob",
@@ -3360,11 +3550,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 20633,
+        "bytes": 20637,
         "kind": "blob",
         "mode": "100644",
-        "object": "0221731379ee8614c346eee6893f043442b74a25",
-        "sha256": "f556bfb86ae0aba27c0894ac7181ebba93ee141a4fcfd2cfd61e8019ce6184da"
+        "object": "cc61d94038a1f48b76fe32e4c8de796287811e58",
+        "sha256": "717aed6092a3702434b25ede17e8eb889f3a0e8c66e2d412cfb6e4fe7b2933c3"
       },
       "before": {
         "bytes": 20221,
@@ -3373,17 +3563,17 @@
         "object": "880911a12cdbd6bec23db7f8c75c2857d60dbdbb",
         "sha256": "2fbf538c29d4c243e455cd7e126f9676d9a3ae84879764706284f8e2e7742706"
       },
-      "component": "unified_study_native_ui_actions_d476c7d6",
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
       "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 47254,
+        "bytes": 58050,
         "kind": "blob",
         "mode": "100644",
-        "object": "e9513d8443a221e5d485c4dbcbda6b85465e710d",
-        "sha256": "d409df3984820713f3eb7155a6593a72daba24a3865c15e53ccfabb328d1d3b0"
+        "object": "4736a8af5374e5ac3a884987a5ad3dd0a1515d14",
+        "sha256": "e4db6b5ab3f7d75a9d7ae491fe7abd0a81981be96bdd1b71eb38e19813dc963c"
       },
       "before": {
         "bytes": 38814,
@@ -3392,36 +3582,17 @@
         "object": "28167e2212c50df668df96ba8ae96fbcda69109d",
         "sha256": "249135ca8ff3936f10f7ab599d447eaab77367c55b3cddc9e6a1d31c6962d012"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 39156,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7a618b24bb80735849df8abd6abc5e016ddabefa",
-          "sha256": "e7a1e129af84b8e1cf17db239d4cf82f0255fc491329d9391e8fb0e26b3dabb9"
-        },
-        "before": {
-          "bytes": 38814,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "28167e2212c50df668df96ba8ae96fbcda69109d",
-          "sha256": "249135ca8ff3936f10f7ab599d447eaab77367c55b3cddc9e6a1d31c6962d012"
-        },
-        "component": "hanlin_full_history_checkpoint",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
-      }
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 30166,
+        "bytes": 30465,
         "kind": "blob",
         "mode": "100644",
-        "object": "445678e30bec6c829575421be83b344b9c70f2fa",
-        "sha256": "b39a9d3ac1b1c54178f9cfe3076cc2dc2de0cce306c937cd6376d37e3ec679b0"
+        "object": "0526398475949a206479abe1826b5344501f6e34",
+        "sha256": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b"
       },
       "before": {
         "bytes": 22959,
@@ -3430,27 +3601,8 @@
         "object": "9956c8d5d4b9d618b9bb10e45cd347ac2dc91379",
         "sha256": "0e0c2837474533513762d37639bd5e49a0a44eb943c03da865460546b0b24c28"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 23961,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a191e19028a2af3df0aaedb4e0a56fde6f6c22c4",
-          "sha256": "10eefcc1607ec97f31e1bc06661228592f0fdb0d7cc964df55b5866111ef8a3a"
-        },
-        "before": {
-          "bytes": 22959,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9956c8d5d4b9d618b9bb10e45cd347ac2dc91379",
-          "sha256": "0e0c2837474533513762d37639bd5e49a0a44eb943c03da865460546b0b24c28"
-        },
-        "component": "wave3_retained_user_integration_29a",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
-      }
+      "component": "otz_pro03_hanlin_source_view_aa40ef6f",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -3474,11 +3626,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 34558,
+        "bytes": 46090,
         "kind": "blob",
         "mode": "100644",
-        "object": "5a5a30cfbb61bd18ac9d986a78a1a33388fef4bb",
-        "sha256": "d2eb5d928c52194ccbe9d1afe083c1d25f97137c27ff784ed46f1bce61a6c1f7"
+        "object": "fcc4310c3d3aaf10392974f2fc4430a0afa1727a",
+        "sha256": "9032fe8c1939def659fa71f87eee29b3ab326aa24f2a56d8c6b4620e5c28a95f"
       },
       "before": {
         "bytes": 24385,
@@ -3487,673 +3639,21 @@
         "object": "66bd4dabf501e26d08e6bab22657bbc562330422",
         "sha256": "7f762523d0cde1ba938e1f161309472090f804c2d8af48cdf3e02f1e998926c1"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 25004,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0409e7184870287fd9de265aef0c0a9ff28b2823",
-          "sha256": "20bdafd3772670d8067ad7141df8e8f233ff89bde8d002af97cc74270818815d"
-        },
-        "before": {
-          "bytes": 24385,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "66bd4dabf501e26d08e6bab22657bbc562330422",
-          "sha256": "7f762523d0cde1ba938e1f161309472090f804c2d8af48cdf3e02f1e998926c1"
-        },
-        "component": "hanlin_original_read_adapter",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift"
-      }
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift"
     },
     {
-      "adoption": "EXPLICIT_REVIEWED_MERGE",
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 39958,
+        "bytes": 41677,
         "kind": "blob",
         "mode": "100644",
-        "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-        "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        "object": "ff69cc53d95a8b3d3d25bf11c728b5c82bc4d1d8",
+        "sha256": "ecdc0ff311eabcefd4383895bbea808418cd6908041edfddd31fdfc4563067a1"
       },
       "before": null,
-      "component_objects": {
-        "anytype_native_host": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "app_intent_scoped_discovery": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "command_palette_accessibility": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "empty_note": null,
-        "full_v40_occurrence_diagnostic": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "guided_native_visibility": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "guided_navigation_core": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "guided_navigation_native": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "guided_navigation_receipt_source": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_containing_reader_admission": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_full_history_checkpoint": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_native_metadata_session": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_observed_source_and_history": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_original_read_adapter": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_original_source_9565": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hanlin_source_notice_9565": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "hebrew_highlight_utf16": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "hebrew_shortcuts": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "library": null,
-        "library_install_cancel_rollback": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "managed_database_identity": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "miniapps": {
-          "bytes": 19883,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e274bc2da6c5bec6462a03503e8522c9f65d7e06",
-          "sha256": "1b1d8bfe4ff3c805aabbd5762e4199d81db09d651509979798b7019f80ebff8f"
-        },
-        "miniapps_compact_note_presentation": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "miniapps_hebrew_rtl": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "miniapps_original_expanded_editor": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "miniapps_save_confirmation": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "native_reader_menu_label": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "native_share": null,
-        "navigation_items": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "navigation_structures": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "normal_editor": null,
-        "offline_package_observations": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "original_account_exchange_ui": {
-          "bytes": 19883,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e274bc2da6c5bec6462a03503e8522c9f65d7e06",
-          "sha256": "1b1d8bfe4ff3c805aabbd5762e4199d81db09d651509979798b7019f80ebff8f"
-        },
-        "original_catalog_authors": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "original_explicit_save": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "original_file_workshop_receipt": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "original_license_texts": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "original_lifecycle_and_native_batch": {
-          "bytes": 19883,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e274bc2da6c5bec6462a03503e8522c9f65d7e06",
-          "sha256": "1b1d8bfe4ff3c805aabbd5762e4199d81db09d651509979798b7019f80ebff8f"
-        },
-        "original_phone_picker_acceptance": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "original_rich_miniapps": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "original_sefaria_versions": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "original_toc_semantic_resolution": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "palette_localized_title": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "reader_annotations_presentation": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "reader_cancellation": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "reader_designkit_modifier": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "reader_html_performance": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "reader_related_refs_topics": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "reader_related_sources": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "reader_source_actions": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "release_completion_retained_source_df87ef96": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "reviewed_hanlin_consumer_bd6b7906": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "reviewed_vendor_semantics_a0e3b05d": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "safari_toolbar_localization": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "shared_original_account_exchange_ui": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "stable_native_group_segments": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "study_workspace_locale": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "system_r1_exact_toc_acceptance_de926977": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "system_r1_original_native_menus_and_acceptance_6f8f7500": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_anchored_data_48f6e11f": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "unified_study_annotation_ui_acceptance_be21d467": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_logical_column_geometry_735b0606": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_native_ui_actions_d476c7d6": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_original_presentation_native_ui_46ff0188": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_provider_order_and_native_acceptance_1372dd51": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_provider_ui_acceptance_16e978d5": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "unified_study_reader_locale_dd12809e": {
-          "bytes": 39958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
-          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
-        },
-        "universal_link_transport": {
-          "bytes": 30093,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
-          "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
-        },
-        "wave1_original_guided_journeys": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_debug_release_phase_identity": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_full_v40_reader_observations": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_library_transaction_rollback": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_original_localized_toc_observers": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_original_phone_restoration_observer": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_original_search_dynamic_type_offline_revalidation": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_original_sefaria_mobile_structure_titles": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_production_search_observation": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_retained_library_transaction_retirement": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave2_toc_load_generation": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_annotation_surface_observation": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_bounded_history_observer": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_component_source_lifetime": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_component_target_membership": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_miniapps_durable_launch_context": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "wave3_miniapps_return_context": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_original_component_localization": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_original_settings_components": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_original_tab_selection_owner": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_original_toc_library_components": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_original_toc_library_observation": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_public_https_native_transport": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        },
-        "wave3_retained_user_integration_29a": {
-          "bytes": 37347,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fdd90a9febf5128d4cd1fff310dadc067a419c6",
-          "sha256": "eacb55cc993be5bc14e1b0b6d77f8a048e1a2ffb487eb3ba9f05e98926bba2cd"
-        },
-        "wave3_system_intent_localization": {
-          "bytes": 38732,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
-          "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
-        }
-      },
-      "patch": {
-        "bytes": 41032,
-        "sha256": "6fba511ec70632f2860f45cd133b629311918655924a08cf20149c948af8a7ea"
-      },
-      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
-      "reason": "Transfer actual native file bytes through the shared Bridge and original native attachment API; retain bounded bytes and exact callback without replacing rich file blocks with private URL strings. Use one documented aggregate adapter budget derived from the original 8 MiB expanded archive bound; retain the original 1 MiB compressed archive and full payload gates without a new count cap. Present committed private returned files through original UIActivityViewController after ACK/relaunch, reconstructing current Documents paths and rejecting arbitrary note URLs or escaped files. Preserve legacy text format. Wave 3 adopts the exact source-reviewed d18b6a0e object to retain durable Anytype launch identity and the original live context across warm/cold returns. Existing five lifetime and revision guards remain; current integrated native acceptance is still required. The current source-only binding retains that historical rationale and records the exact subsequent integrated object and historical-to-current patch at dd12809e43fe8f972ff33560a326e8e1f9621952; all previous and new source-component objects remain explicit. This metadata does not claim SDK, native editor, UI, or release acceptance."
+      "component": "otz_pro03_miniapps_recovery_294e9651",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -4448,6 +3948,83 @@
           "mode": "100644",
           "object": "d31632706b84525087f044a46642dd9fa7a5dcb4",
           "sha256": "d7edfd5d5d1f8e570f0ec9e79f4b1f2839a879836acc5a9fd4f542ce680cdbc2"
+        },
+        "otz_pro03_hanlin_localization_eb2641ba": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_hanlin_saved_catalog_6c3f0348": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_hanlin_source_view_aa40ef6f": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_library_9c0ca956": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_live_menus_27d4ea5b": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_miniapps_native_6be93b3f": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_miniapps_recovery_294e9651": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_original_sdk_notice_25933187": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_search_e671155e": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_study22_e4982e89": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_study_index_56213b19": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "palette_localized_title": {
           "bytes": 15325,
@@ -5364,27 +4941,27 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 8199,
+        "bytes": 10256,
         "kind": "blob",
         "mode": "100644",
-        "object": "7f7257ae4215f2e263030b530794f99c165d72e4",
-        "sha256": "009c7f0d96ccf71af15a6dcfb2a44eda5fd501d40d89484591ad5e6ab61668a1"
+        "object": "c6106e7f85d201f28f35accbefc3a02beea504e7",
+        "sha256": "653c6d443cfd8c8d9ccab8884d91bc90a89db6115befaed6b807db41b3f6dc18"
       },
       "before": null,
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "otz_pro03_live_menus_27d4ea5b",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 12578,
+        "bytes": 26147,
         "kind": "blob",
         "mode": "100644",
-        "object": "222b9141440755dd26eb43425a154031d31b6aed",
-        "sha256": "f9fa415a5ff335d3cb41e278da44d2d1cfca7806bc627d6084cf69b3877e66dc"
+        "object": "d64582f9d5579c16dc6d943bda3f46ecc2283282",
+        "sha256": "cd2df17dae1563c2be70c5b545692af7786b28627e3403864597559b1dda0dd8"
       },
       "before": null,
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "otz_pro03_live_menus_27d4ea5b",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift"
     },
     {
@@ -5403,14 +4980,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 3073,
+        "bytes": 5350,
         "kind": "blob",
         "mode": "100644",
-        "object": "5ff0acfa05c1f47b20911c3f9d3eb79a802ed370",
-        "sha256": "d0afee77357ff12aad33aaa677bacdc23db38a2ce99fae8b84174e33136063f6"
+        "object": "f439d349c0ed42da7ad7ffa9d5641706ca779573",
+        "sha256": "7dc53e768b9a22f02e63f6fd75b9f2a57227c6452c57f9c9aaf1ae47d40843bb"
       },
       "before": null,
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "otz_pro03_live_menus_27d4ea5b",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuReader.swift"
     },
     {
@@ -5442,27 +5019,27 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 7990,
+        "bytes": 9571,
         "kind": "blob",
         "mode": "100644",
-        "object": "23c1ca6f5fb44f8a655bd1a8b01794858d2d3b99",
-        "sha256": "02cf2c4f1474413e1e94df84689c3d27db53211560fb4b8cf45ea1549a2cdf5b"
+        "object": "77f097fd0fa4094d95a15138e8568c72d769fd0b",
+        "sha256": "bafc40e701942420f545d2c66c9ed0b2e6e8dbd166420d9823ba6aad7d460247"
       },
       "before": null,
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "otz_pro03_live_menus_27d4ea5b",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 24297,
+        "bytes": 30535,
         "kind": "blob",
         "mode": "100644",
-        "object": "367b635a379c925d28e232f2227222cc36638e5c",
-        "sha256": "c0e73173e42e914d5840b92d3ad3febe813e05c65f6001ddd55af8d4d2cd7165"
+        "object": "c9ab3a600222385143f540e405c68d3c768eccbd",
+        "sha256": "44092aad4a8d3d9f2a24f085a96aa6015e1387f2368a43e3715bbee948b37013"
       },
       "before": null,
-      "component": "system_r1_original_native_menus_and_acceptance_6f8f7500",
+      "component": "otz_pro03_live_menus_27d4ea5b",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/SystemMenus.xcstrings"
     },
     {
@@ -5516,8 +5093,8 @@
         "bytes": 1251,
         "kind": "blob",
         "mode": "100644",
-        "object": "e9e21d7d30a63fdaea5de4a6570afbd65a572790",
-        "sha256": "3393ed66bedc8a74f197c710237af565d802f6b8e71ca3748c96bd47682cff83"
+        "object": "66ee6cb29433c766aec9e84c2e4de3aebea93ec0",
+        "sha256": "ace914a40322dd9b38dc78f24912e9b7136165023bf8494ca2de0759e11a580b"
       },
       "before": {
         "bytes": 461,
@@ -5526,27 +5103,8 @@
         "object": "e38aa3324e13cf2f6232b13f229032d777c498eb",
         "sha256": "5cea6e55c53f66fa69e4899d2f41721b3988bcf4f4a3ccb51dfccbe5443534b5"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 1251,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "41d320a27cb66c402b6807664e6df56423e8146f",
-          "sha256": "663ab8b92a95e53065d9e27e1a5a60afceb4a6a50cfb484e0195e5e98f6db0e3"
-        },
-        "before": {
-          "bytes": 461,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e38aa3324e13cf2f6232b13f229032d777c498eb",
-          "sha256": "5cea6e55c53f66fa69e4899d2f41721b3988bcf4f4a3ccb51dfccbe5443534b5"
-        },
-        "component": "wave3_retained_user_integration_29a",
-        "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
-      }
+      "component": "otz_pro03_original_sdk_notice_25933187",
+      "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -5971,11 +5529,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 329351,
+        "bytes": 328927,
         "kind": "blob",
         "mode": "100644",
-        "object": "369e8da38bea023a0162c3ba6be8e01ee181aa88",
-        "sha256": "b931b0b7d6f8bfcebfec4f69b245fc21f865743707840e727cfdff4da7b1da23"
+        "object": "995ffd4f98cba7f047bc9c22f7b332b9cf3ce72f",
+        "sha256": "d79d9b0020edfbf552100f4b94ced8df545db62182bd838155043339d4cf4ed5"
       },
       "before": {
         "bytes": 152357,
@@ -5984,27 +5542,8 @@
         "object": "df28f34439dd0d22f1c8d5ad13326adb6ed686f7",
         "sha256": "89a4a7dd90d458dfc91e69c9d840530372b42702182a77864487a5eb30fde93d"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 165493,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c5a28aa73ed43c858297ea350ccf398929be1a74",
-          "sha256": "aa6cf8660287c3db2cca987c4a77509363b44d8c96668b2c92a0c2daa25aac77"
-        },
-        "before": {
-          "bytes": 152357,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "df28f34439dd0d22f1c8d5ad13326adb6ed686f7",
-          "sha256": "89a4a7dd90d458dfc91e69c9d840530372b42702182a77864487a5eb30fde93d"
-        },
-        "component": "wave3_component_source_lifetime",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
-      }
+      "component": "otz_pro03_hanlin_saved_catalog_6c3f0348",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8236,6 +7775,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 6303,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9cf2a6f85b9c9bfd235a6d9816b877383abacfb0",
+        "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93"
+      },
+      "before": {
+        "bytes": 2763,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "16b2706f4f4a2e38303eb0635f041c67adbd88ed",
+        "sha256": "1956eebbae45bcd7c22550b4ffed6daba1c5ba3ed6c4336e1dbf7ec5a6fa87b4"
+      },
+      "component": "otz_pro03_search_e671155e",
+      "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 5237,
         "kind": "blob",
         "mode": "100644",
@@ -8274,11 +7832,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 22981,
+        "bytes": 23463,
         "kind": "blob",
         "mode": "100644",
-        "object": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
-        "sha256": "826ff7b642ebe62366d44ecb1906ffebcc8e994c2a7d2bbd8d257999540a8f42"
+        "object": "ffafc7945e802eb44e22bb9606eb024637bbdb7c",
+        "sha256": "09b0b02fc45046854121489c9e078dbb206880c85076a66cc4cb7d8d41fd6671"
       },
       "before": {
         "bytes": 20065,
@@ -8287,7 +7845,7 @@
         "object": "d8b91be607657bc47476ebe91e013ca7c222c7a1",
         "sha256": "68de873ac09b141c1ecc3e2323707bacf1975f34a04c9e169f385c42d149ac87"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "otz_pro03_search_e671155e",
       "path": "Source/Features/Search/iOS/SearchResultsListView.swift"
     },
     {
@@ -8327,6 +7885,25 @@
         "component": "wave2_original_search_dynamic_type_offline_revalidation",
         "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift"
       }
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 27730,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4320a4d262e1b5c49e64fb55b22dd338d9473e12",
+        "sha256": "78e2c421451f86386749f07a4f67f7c4b99478f627cbac92fcc14df3c5d97379"
+      },
+      "before": {
+        "bytes": 26726,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2d2a5651b8030872c4494a1a72e0ef64ac5254fe",
+        "sha256": "eaf3d69061a30fd30994d24a6e83894a70780ea2ba81d996bde2435d470322e0"
+      },
+      "component": "otz_pro03_search_e671155e",
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8523,41 +8100,28 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 5889,
+        "bytes": 5840,
         "kind": "blob",
         "mode": "100644",
-        "object": "9c08afe84f8f5dfcabf3249295c68e2a1fcd7934",
-        "sha256": "52384a13a18409831478a9d929058c7d5adbce57d92e111ac37453f63b6e8295"
+        "object": "42be16115cb543d1149764a6034ca20797731a66",
+        "sha256": "abb95d45c7f9a7d9ffc0a97d9fc97787e3b9aa4696ad5430a2f1a1ede8b7ecf1"
       },
       "before": null,
-      "component": "unified_study_native_ui_actions_d476c7d6",
+      "component": "otz_pro03_study_index_56213b19",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 10678,
+        "bytes": 10719,
         "kind": "blob",
         "mode": "100644",
-        "object": "200c870553724537b07437ff3a91ab5347b12f7f",
-        "sha256": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d"
+        "object": "e6593af941d0ac07407575a5bfb24cbb3c808d5b",
+        "sha256": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3"
       },
       "before": null,
-      "component": "unified_study_provider_order_and_native_acceptance_1372dd51",
-      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 10988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2c29f8e50c62f9f2415eb61b29da49b0a25a8c36",
-          "sha256": "89f737b7acdb59ba3133fa0aba82b9941779184f5da1b822293dbf6b95b652fd"
-        },
-        "before": null,
-        "component": "unified_study_native_ui_actions_d476c7d6",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"
-      }
+      "component": "otz_pro03_study_index_56213b19",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8614,28 +8178,15 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 7367,
+        "bytes": 11402,
         "kind": "blob",
         "mode": "100644",
-        "object": "d16aee19cf7a100630c3afb3807f72e2bce441b8",
-        "sha256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc"
+        "object": "8b61de38436e4a74597ae40e52804a2a9974628d",
+        "sha256": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8"
       },
       "before": null,
-      "component": "unified_study_provider_order_and_native_acceptance_1372dd51",
-      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6630,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "662f89e5ef88becf1eab0dbdb7960a168386c769",
-          "sha256": "f99b7187b985d33ccf754c353298da6d3a32f9e9740b7d5c5eb830538b1ce3cd"
-        },
-        "before": null,
-        "component": "unified_study_anchored_data_48f6e11f",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift"
-      }
+      "component": "otz_pro03_study_index_56213b19",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -8705,11 +8256,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 413501,
+        "bytes": 419684,
         "kind": "blob",
         "mode": "100644",
-        "object": "61fe4e5f53a2c019dca6050e46f442399d241048",
-        "sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d"
+        "object": "c14e8f15a957390984c90df0a88f5ab601ebce3a",
+        "sha256": "2069a8802b1a5034a7f381db76ef360d09eed972dac6cf241c33d09c4036b7fb"
       },
       "before": {
         "bytes": 340316,
@@ -8718,27 +8269,8 @@
         "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
         "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/Localizable.xcstrings",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 363557,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "48a2a25209daac0d9479ef6dd167f5cb1a4ed3e6",
-          "sha256": "d24d0b3bd53289859a6a30953d26a515385fc66e93149d56354d742eccd76769"
-        },
-        "before": {
-          "bytes": 340316,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
-          "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
-        },
-        "component": "wave3_original_component_localization",
-        "path": "Source/Localizable.xcstrings"
-      }
+      "component": "otz_pro03_hanlin_localization_eb2641ba",
+      "path": "Source/Localizable.xcstrings"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -9504,6 +9036,25 @@
       },
       "component": "release_completion_retained_source_df87ef96",
       "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 43364,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "77fd7b451474fc0386ecb26802697170b021df42",
+        "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313"
+      },
+      "before": {
+        "bytes": 42358,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8df9fc1232e154fae2787f4dbddf199c7f00494c",
+        "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67"
+      },
+      "component": "otz_pro03_library_9c0ca956",
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
