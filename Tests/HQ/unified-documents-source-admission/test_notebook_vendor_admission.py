@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Focused actual-Git controls for the one additive original Notebook intake.
+
+Run the ENTIRE entrypoint as the worktree owner (ubuntu on Google). All mutation
+controls use a new isolated local clone under --evidence-directory. Neither the
+source worktree nor a peer SDK is edited. No SDK or app build/test is invoked.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+
+def command(root, *args, data=None, env=None):
+    return subprocess.check_output(["git", *args], cwd=root, input=data,
+                                   env=env, stderr=subprocess.PIPE, timeout=90)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source-root", required=True, type=Path)
+    parser.add_argument("--evidence-directory", required=True, type=Path)
+    args = parser.parse_args()
+    source = args.source_root.resolve(strict=True)
+    evidence = args.evidence_directory.resolve()
+    evidence.mkdir(parents=True, exist_ok=False)
+    source_sha = command(source, "rev-parse", "HEAD").decode().strip()
+    fixture = evidence / "isolated-git-fixture"
+    subprocess.run(["git", "clone", "--shared", "--no-checkout", str(source), str(fixture)],
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=90)
+    command(fixture, "update-ref", "--no-deref", "HEAD", source_sha)
+    command(fixture, "sparse-checkout", "init", "--cone")
+    command(fixture, "sparse-checkout", "set", "Scripts/CI", "Vendor")
+    command(fixture, "read-tree", "-mu", "HEAD")
+    module_path = fixture / "Scripts/CI/final_integration_source.py"
+    module = runpy.run_path(str(module_path))
+    sdk = fixture / module["NOTEBOOK_GITLINK"]
+    subprocess.run(["git", "clone", "--shared", "--no-checkout",
+                    str(source / module["NOTEBOOK_GITLINK"]), str(sdk)],
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=90)
+    command(sdk, "remote", "set-url", "origin", module["NOTEBOOK_REPOSITORY"])
+    command(sdk, "checkout", "--detach", module["NOTEBOOK_PIN"])
+    reference = {"manifest": module["NOTEBOOK_REVIEW_PATH"], "sha256": module["NOTEBOOK_REVIEW_SHA256"]}
+    results = []
+    started = datetime.now(timezone.utc).isoformat()
+
+    def record(name, passed, detail):
+        row = {"name": name, "passed": passed, "detail": detail}
+        results.append(row)
+        with (evidence / "cases.jsonl").open("a") as log:
+            log.write(json.dumps(row, sort_keys=True) + "\n")
+        print(json.dumps(row, sort_keys=True), flush=True)
+
+    def gate(source_revision=source_sha, ref=reference):
+        return module["verify_reviewed_vendor"](fixture, source_revision, ref)
+
+    def reject(name, operation, required_message):
+        try:
+            operation()
+        except RuntimeError as error:
+            record(name, required_message in str(error), str(error))
+        except Exception as error:
+            record(name, False, "Wrong failure: " + repr(error))
+        else:
+            record(name, False, "Invalid input was admitted")
+
+    # The one full positive is the NEW source transition, including all original
+    # predecessor validations. It does not rerun any historical native suite.
+    accepted = gate()
+    assert accepted["native_qualified"] is False
+    assert accepted["new_metro_bundle_required"] is False
+    assert accepted["producer_inputs_changed_from_predecessor"] is False
+    assert accepted["vendor_tree"] == module["NOTEBOOK_REVIEW_TREE"]
+    predecessor = accepted["historical_predecessor"]
+    assert predecessor["application_source_sha"] == module["HANLIN_REVIEW_SOURCE"]
+    assert predecessor["vendor_tree"] == module["HANLIN_REVIEW_TREE"]
+    assert predecessor["native_qualified"] is False
+    assert predecessor["new_metro_bundle_required"] is True
+    (evidence / "accepted-source-identity.json").write_text(json.dumps(accepted, sort_keys=True, indent=2) + "\n")
+    record("exact-additive-original-sdk-source", True,
+           "New source identity only; complete historical predecessor retained at its original SHA")
+
+    previous = module["vendor_entries"](fixture, module["HANLIN_REVIEW_SOURCE"])
+    existing = next(path for path, entry in sorted(previous.items()) if entry["mode"] == "100644")
+
+    def mutation(name, path, mode=None, raw=None, object_id=None):
+        index = evidence / ("index-" + name)
+        env = dict(os.environ, GIT_INDEX_FILE=str(index))
+        command(fixture, "read-tree", source_sha, env=env)
+        if mode is None:
+            command(fixture, "update-index", "--force-remove", path, env=env)
+        else:
+            if object_id is None:
+                object_id = command(fixture, "hash-object", "-w", "--stdin", data=raw).decode().strip()
+            command(fixture, "update-index", "--add", "--cacheinfo", mode + "," + object_id + "," + path, env=env)
+        tree = command(fixture, "write-tree", env=env).decode().strip()
+        return command(fixture, "-c", "user.name=PRO-03 source gate checks", "-c", "user.email=pro-03@localhost",
+                       "commit-tree", tree, "-p", source_sha, "-m", "Rejected fixture: " + name).decode().strip()
+
+    def reject_commit(name, revision, message, declared=None):
+        command(fixture, "update-ref", "HEAD", revision, source_sha)
+        try:
+            reject(name, lambda: gate(declared or revision), message)
+        finally:
+            command(fixture, "update-ref", "HEAD", source_sha, revision)
+
+    for name, path, mode, raw, object_id in [
+        ("changed-original-vendor-content", existing, "100644", b"changed original input\n", None),
+        ("changed-original-vendor-mode", existing, "100755", None, previous[existing]["object"]),
+        ("removed-original-vendor-input", existing, None, None, None),
+        ("additional-unreviewed-vendor-input", "Vendor/unreviewed-pro03-fixture.txt", "100644", b"extra\n", None),
+        ("removed-notebook-gitlink", module["NOTEBOOK_GITLINK"], None, None, None),
+        ("wrong-notebook-gitlink-pin", module["NOTEBOOK_GITLINK"], "160000", None, "e7ac497c3a89d38ea57347814bca2dc7a781ba20"),
+        ("notebook-gitlink-replaced-by-file", module["NOTEBOOK_GITLINK"], "100644", b"copied SDK is not a gitlink\n", None),
+    ]:
+        revision = mutation(name, path, mode, raw, object_id)
+        reject_commit(name, revision, "Current Vendor tree differs")
+
+    bad_head = mutation("head-drift", existing, "100644", b"head only drift\n")
+    reject_commit("declared-source-cannot-hide-actual-head-drift", bad_head, "Current Vendor tree differs", declared=source_sha)
+
+    modules = (fixture / ".gitmodules").read_bytes()
+    for name, raw in [
+        ("wrong-canonical-submodule-url", modules.replace(module["NOTEBOOK_REPOSITORY"].encode(), b"https://example.invalid/copied-sdk.git")),
+        ("duplicate-submodule-section", modules + module["NOTEBOOK_GITMODULES_ADDITION"]),
+        ("changed-existing-submodule-url", modules.replace(b"https://github.com/Sefaria/Sefaria-Mobile.git", b"https://example.invalid/changed-original.git")),
+    ]:
+        revision = mutation(name, ".gitmodules", "100644", raw)
+        reject_commit(name, revision, "submodule declaration changed beyond")
+
+    old_reference = {"manifest": module["HANLIN_REVIEW_PATH"], "sha256": module["HANLIN_REVIEW_SHA256"]}
+    reject("old-reference-cannot-downgrade-new-checkout", lambda: gate(module["HANLIN_REVIEW_SOURCE"], old_reference),
+           "Missing exact additive Notebook review")
+    reject("old-public-hanlin-entry-keeps-original-tree-predicate",
+           lambda: module["verify_hanlin_vendor"](fixture, module["HANLIN_REVIEW_SOURCE"], old_reference),
+           "Current Vendor tree differs from the exact Hanlin source")
+
+    review = module["load_notebook_vendor_review"](fixture, reference)
+    old_origin = command(sdk, "config", "--get", "remote.origin.url").decode().strip()
+    command(sdk, "remote", "set-url", "origin", "https://example.invalid/foreign-sdk.git")
+    try:
+        reject("actual-sdk-origin-must-be-canonical", lambda: module["verify_notebook_sdk_checkout"](fixture, review),
+               "origin differs")
+    finally:
+        command(sdk, "remote", "set-url", "origin", old_origin)
+
+    command(sdk, "checkout", "--detach", "e7ac497c3a89d38ea57347814bca2dc7a781ba20")
+    try:
+        reject("actual-sdk-checkout-must-match-current-pin", lambda: module["verify_notebook_sdk_checkout"](fixture, review),
+               "not its own exact original Git checkout")
+    finally:
+        command(sdk, "checkout", "--detach", module["NOTEBOOK_PIN"])
+
+    package = "Packages/NotebookKit/Package.swift"
+    original = (sdk / package).read_bytes()
+    command(sdk, "update-index", "--assume-unchanged", package)
+    (sdk / package).write_bytes(original + b"\n// hidden dirty source fixture\n")
+    try:
+        reject("actual-package-bytes-checked-despite-index-assume-unchanged",
+               lambda: module["verify_notebook_sdk_checkout"](fixture, review), "Actual source bytes or mode differ")
+    finally:
+        (sdk / package).write_bytes(original)
+        command(sdk, "update-index", "--no-assume-unchanged", package)
+
+    untracked = sdk / "Packages/NotebookKit/Sources/NotebookKit/Pro03UnreviewedFixture.swift"
+    assert not untracked.exists()
+    untracked.write_text("// untracked source must not enter a pinned SDK build\n")
+    try:
+        reject("untracked-nested-sdk-source-is-rejected", lambda: module["verify_notebook_sdk_checkout"](fixture, review),
+               "dirty or untracked nested source")
+    finally:
+        untracked.unlink()
+
+    original = (fixture / existing).read_bytes()
+    command(fixture, "update-index", "--assume-unchanged", existing)
+    (fixture / existing).write_bytes(original + b"\nchanged preserved input\n")
+    try:
+        reject("actual-preserved-vendor-bytes-cannot-hide-behind-index-flags", gate,
+               "Actual source bytes or mode differ")
+    finally:
+        (fixture / existing).write_bytes(original)
+        command(fixture, "update-index", "--no-assume-unchanged", existing)
+
+    # Recheck clean identity without rerunning the positive acceptance route.
+    assert command(fixture, "rev-parse", "HEAD").decode().strip() == source_sha
+    assert not command(fixture, "status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none")
+    assert not command(sdk, "status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none")
+    assert command(source, "rev-parse", "HEAD").decode().strip() == source_sha
+    receipt = {"owner": "PRO-03-source-anchors", "source_sha": source_sha,
+               "verifier_sha256": hashlib.sha256(module_path.read_bytes()).hexdigest(),
+               "review_sha256": reference["sha256"], "started_at": started,
+               "finished_at": datetime.now(timezone.utc).isoformat(),
+               "passed": sum(row["passed"] for row in results), "failed": sum(not row["passed"] for row in results),
+               "cases": results, "native_qualified": False,
+               "scope": "additive source-admission controls only; no SDK, app, UI or release acceptance"}
+    (evidence / "receipt.json").write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n")
+    print(json.dumps({key: receipt[key] for key in ("source_sha", "passed", "failed", "native_qualified")}), flush=True)
+    return 0 if not receipt["failed"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
