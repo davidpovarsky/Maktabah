@@ -1,0 +1,1442 @@
+{
+  "scope": "portable original target metadata and generated source closure only",
+  "started_at": "2026-12-01T22:04:45.454162+00:00",
+  "finished_at": "2026-12-01T22:05:00.493657+00:00",
+  "base_commit": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+  "head_commit_at_validation": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+  "identity_reference_commit": "c337e4ce3934b99293ee9949a6b867062f69354f",
+  "validator_sha256": "81d2b0cc41059f6084aa21a174d90fcb686cf47de7824973b997a21b68981b45",
+  "product_sha256": {
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "85ee19f98e27b4ff3c10d73ce876f42430b249be2352e8d87c449b3c1112aefa",
+    "Maktabah.xcodeproj/project.pbxproj": "7eeef77c5689995048618976967cba5513b73af4b44ba45198e7a831e4efcec2",
+    "Source/ChavrusaText/SystemIntegration/Share/Resources/Read/InfoPlist.xcstrings": "a96f9f5ca2147e4319cbb5a4ff897be48838f560d8ad354bcc3f9b5c01953603",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme": "6dd0d648bd7211c2dd4f9fd934937ba312f2ccf751ab445c062519c8406c654d"
+  },
+  "original_bindings_sha256": {
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "b213af69c12174d600aa1b4494bb41b46d5c3be68f11efbbf9fe5ac37d970398",
+    "Maktabah.xcodeproj/project.pbxproj": "d2351d7e6d68ecc3bb009711667012b0b3904e42792c5aac102a0de1e509b2f7",
+    "Scripts/CI/system-integration-targets.py": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+    "Scripts/CI/system-integration-project.py": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124",
+    "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist": "3fa41c7f1d8c1e42a9bf299ad1b35713ec55520d39e9f1da3c7d63c613832a2d",
+    "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift": "167a5da20321a2843aede4e8da09038eca2af9449e3555aeaa87a9286632bac5",
+    "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c",
+    "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+  },
+  "checks": [
+    {
+      "name": "manifest retains original schema and app/engine/target metadata",
+      "outcome": "PASS",
+      "detail": {
+        "engine_sources": 148,
+        "target_specific_sources": 18,
+        "unique_source_union": 165
+      }
+    },
+    {
+      "name": "existing Share bundle and profile identity reused",
+      "outcome": "PASS",
+      "detail": {
+        "name": "MaktabahShare",
+        "kind": "app-extension",
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.Share",
+        "profileKey": "SHARE",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "swiftObjCInteropMode": "objc"
+      }
+    },
+    {
+      "name": "original Share activation and read-only principal retained",
+      "outcome": "PASS",
+      "detail": {
+        "NSExtensionPointIdentifier": "com.apple.share-services",
+        "NSExtensionPrincipalClass": "$(PRODUCT_MODULE_NAME).MaktabahShareViewController",
+        "NSExtensionAttributes": {
+          "NSExtensionActivationRule": {
+            "NSExtensionActivationSupportsText": true,
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 1,
+            "NSExtensionActivationSupportsWebPageWithMaxCount": 1
+          },
+          "NSExtensionJavaScriptPreprocessingFile": "SharePreprocessing"
+        }
+      }
+    },
+    {
+      "name": "three original App Groups preserved without registration changes",
+      "outcome": "PASS",
+      "detail": {
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "registry_operations": 0
+      }
+    },
+    {
+      "name": "read Share display names reuse exact original translations",
+      "outcome": "PASS",
+      "detail": {
+        "en": "Otzaria",
+        "he": "אוצריא",
+        "ar": "أوتساريا",
+        "id": "Otzaria"
+      }
+    },
+    {
+      "name": "original generator, project helper and Pods integration unchanged",
+      "outcome": "PASS",
+      "detail": {
+        "Scripts/CI/system-integration-targets.py": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+        "Scripts/CI/system-integration-project.py": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124",
+        "Scripts/CI/system-extension-pods.rb": "31eafb7558d917a71d5bd7f387dae36930643e61dd8e48bc1d5cc25100d3bfd4"
+      }
+    },
+    {
+      "name": "actual generated sources equal original read-only Action closure",
+      "outcome": "PASS",
+      "detail": {
+        "source_count": 165,
+        "original_action_equal": true,
+        "native_compilation": "NOT_RUN"
+      }
+    },
+    {
+      "name": "actual resources preserve original assets, fonts and Safari preprocessing",
+      "outcome": "PASS",
+      "detail": {
+        "resource_count": 15,
+        "asset_catalog_identity": "original Git tree; no fabricated file SHA"
+      }
+    },
+    {
+      "name": "actual packages, engine framework and Sefaria resource phase retained",
+      "outcome": "PASS",
+      "detail": {
+        "packages": [
+          "MaktabahBackgroundCore",
+          "OtzariaActionCore",
+          "TorahInspectorCore",
+          "ZIPFoundation",
+          "libzstd"
+        ],
+        "original_engine_framework": "A66D97DEDCA91106E55F05E3"
+      }
+    },
+    {
+      "name": "Debug and Release use original extension settings and Share identity",
+      "outcome": "PASS",
+      "detail": {
+        "Debug": {
+          "INFOPLIST_FILE": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.Share",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_SHARE_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "TARGETED_DEVICE_FAMILY": "1,2"
+        },
+        "Release": {
+          "INFOPLIST_FILE": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.Share",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_SHARE_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "TARGETED_DEVICE_FAMILY": "1,2"
+        }
+      }
+    },
+    {
+      "name": "real app dependency, product embedding and shared scheme registered",
+      "outcome": "PASS",
+      "detail": {
+        "target_id": "FA8F239DCEBD598462DDE4FA",
+        "app_id": "F30576DD2FA46222005732C6",
+        "embedded": true
+      }
+    },
+    {
+      "name": "all existing project objects and schemes preserved byte-for-byte",
+      "outcome": "PASS",
+      "detail": {
+        "added_objects": 204,
+        "additive_parent_memberships": 5,
+        "all_preexisting_bytes_preserved": true,
+        "original_schemes_unchanged": true,
+        "preserved_original_duplicate_ids": {
+          "240682637A5169A63619E577": 2,
+          "FB254BD29A50C530E907662A": 2,
+          "FDB5242B5960EB1507BD74A6": 2,
+          "3373C7B02164CDBB77BFFF48": 2,
+          "C2CCE35AFE445BF8BEF37C5F": 2
+        }
+      }
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "source_and_resource_inventory": [
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+      "git_type": "blob",
+      "git_object": "fe5593bf2c47ea70002c3debd2a36648ecc48c6b",
+      "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+      "git_type": "blob",
+      "git_object": "da1faba53fa3f37cb85187313b53f2b0ed6af489",
+      "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "git_type": "blob",
+      "git_object": "da917c920dd08ecd57ec20af3fa8def7c8b7f69a",
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "git_type": "blob",
+      "git_object": "5eb92b8cad2b405833dd33cadfbb65638ea5b588",
+      "sha256": "97f05de4dcb3ce774b3ac6f881ab352501695793f861bb0efdcb42f5b54cf8af"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+      "git_type": "blob",
+      "git_object": "823728ac8f5b376836d0ec8b49a0cd55f420b2cc",
+      "sha256": "880c439d6d53efbd15bfdbe573c6f3f3436fb8eaf00be37ce025c304968b73c1"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "git_type": "blob",
+      "git_object": "49152a847d491e4f2834573c0ab64183c12ec976",
+      "sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+      "git_type": "blob",
+      "git_object": "38934d17df6c8311e5ad79253286c7b89f322884",
+      "sha256": "db8c94f554ac44bf4b36441231dfa5a76c95526556f1534f3f1b34fd3b6f702c"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+      "git_type": "blob",
+      "git_object": "bb458d2295b79440c2ad349e82e67ddb707b401a",
+      "sha256": "7d330a16de90517dbaf6e2b96be28563b95b5b83966c4d5d6d740cbe792d8ab9"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift",
+      "git_type": "blob",
+      "git_object": "3c21ebc3e1a2af39345ea2e9102fa990a1577c3a",
+      "sha256": "e66ba68f347b17a6684b5c651568431e6dc429f068a2f0a5ab6bea6c89af4d9f"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "git_type": "blob",
+      "git_object": "2bb3f293a76b4030aedb453416378f1358a53ed8",
+      "sha256": "cb126c8ed00383018cc44b9178b6117c3b7243b555fa444bd339cc8dc248fc31"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "git_type": "blob",
+      "git_object": "19ec1be5ca119e206b89ac060da4a33702740cdd",
+      "sha256": "8d57a50c4e5a9d2591cf997355e7dffde8ba1eca6e27199f2fc0e498bfc32071"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "git_type": "blob",
+      "git_object": "9be23bdfb768f81d0e12c368d5b349f43300f222",
+      "sha256": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "git_type": "blob",
+      "git_object": "88862fe52f98fa8075c2542d0f783b182aa2f1a0",
+      "sha256": "167a5da20321a2843aede4e8da09038eca2af9449e3555aeaa87a9286632bac5"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "git_type": "blob",
+      "git_object": "f7c5d934291812f40947aea1661c3bc911ed6dc7",
+      "sha256": "1a55e95cd638bed5c7babe2c3c0e4e1b0131fd505133f759ca9ccba7e48e863a"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "git_type": "blob",
+      "git_object": "8439e9b0ff28d0db391ee9fa637b5f817f97e085",
+      "sha256": "ba1b07dab505c847cb4f31bc8749268d293bd12834179edb3d87e83ec61b99b0"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+      "git_type": "blob",
+      "git_object": "912be0f60636e89d43dadb87a0016c65af86fda8",
+      "sha256": "a4115d66688e1be84107d5a4559985ca882ce824e29453c95a9e31f70b995451"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+      "git_type": "blob",
+      "git_object": "cfd216ba496b90a6df1e4b449405319a190d2efa",
+      "sha256": "9e7c89a8c7412ec76aa3b1ca656f25aa7ce9f0c5a9003d5b403e665d97b4feaa"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "git_type": "blob",
+      "git_object": "939a3c537bb30131120650beaf8c6ae60c9fd15a",
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "git_type": "blob",
+      "git_object": "085f87c2ec582a2cd65a888f7b16391b6b9f4fe8",
+      "sha256": "d8fa1639bd4b171e89f86161e266cd0536e744cf0032eda438f897027558bf70"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "git_type": "blob",
+      "git_object": "ee63c0fc68ad265429260da900f7a9f4117fcec4",
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "role": "source",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+      "git_type": "blob",
+      "git_object": "5fb13218c8a3151b6999d19dda6a5b65e8779932",
+      "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/AppCoordinator/AppMode.swift",
+      "git_type": "blob",
+      "git_object": "94d33faeb56009411baed949035f1fa502d3c2d2",
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Configuration/AppConfig.swift",
+      "git_type": "blob",
+      "git_object": "3b2493803dc08048d06146c9505c164fba23e14a",
+      "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "git_type": "blob",
+      "git_object": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Configuration/Typhography/ArabicFont.swift",
+      "git_type": "blob",
+      "git_object": "211c4ae6cb38946665660ffbf7e0a2e6f95a1934",
+      "sha256": "479a02ccc379c1d08e850f0dd4350b84368db84ab8a1c154ae53a8c052b3cd83"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Configuration/UserDefaults.swift",
+      "git_type": "blob",
+      "git_object": "bc68cbfc0eb120e2a9fa08cbee54e2b47c794994",
+      "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "git_type": "blob",
+      "git_object": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d",
+      "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+      "git_type": "blob",
+      "git_object": "dd0b62d6a0a7cfd49b3b692d01bb0db9abe95a8e",
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Database/ZstdDecompressor.swift",
+      "git_type": "blob",
+      "git_object": "208f91ecea7f9bc86e8a00f8f7eff8a50cb5c069",
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "git_type": "blob",
+      "git_object": "7020b603661ce81cb7c91616741b395d2aec60da",
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/Models/NotificationName.swift",
+      "git_type": "blob",
+      "git_object": "95bf37d9e804afcd8dd23e48e93534f07f4edd2d",
+      "sha256": "1d1bb7666ba61bc10c5f23aecb9cda559e4f0c1bf5a0cff5b2d15e688a79d9d0"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+      "git_type": "blob",
+      "git_object": "a5ff801ccab6431800ab68d6367431c9f4556db2",
+      "sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/SearchEngine/SearchMode.swift",
+      "git_type": "blob",
+      "git_object": "60e757d67309fcee32f4818178a739b1c8630f3b",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "git_type": "blob",
+      "git_object": "40412e8c32d30930a085b46e78f3575f7a1da693",
+      "sha256": "54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "git_type": "blob",
+      "git_object": "fe53891934e35365933489dbe8b08b68c6979918",
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/String+Search.swift",
+      "git_type": "blob",
+      "git_object": "1953f80cbf8380db44524a5172d3cda906327a3f",
+      "sha256": "b85e4e6696e4f44da8184e4758b2eaa74d09bf153f07f87dab02a9c4520ae960"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "git_type": "blob",
+      "git_object": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "git_type": "blob",
+      "git_object": "b859125ebc4f805bebb2e0446933dfb44c7d2bc4",
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "git_type": "blob",
+      "git_object": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29",
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/TextStorage.swift",
+      "git_type": "blob",
+      "git_object": "95bd270fb267e9c1c048bcc45d4f3f819de75906",
+      "sha256": "620c71722785d0bbc4ec5ce8fe60a0ba243a64d93ac525560ed5149440dc97d4"
+    },
+    {
+      "role": "source",
+      "path": "Source/Core/TextProcessing/TextViewState.swift",
+      "git_type": "blob",
+      "git_object": "96afb9c805fd4ba0d58499fc9f071ede10a16a24",
+      "sha256": "2a83bcb89837b905fcbe1cd651344a449dc3cda920e963d2057cbdc201ff4e5f"
+    },
+    {
+      "role": "source",
+      "path": "Source/Extensions/Color+Hex.swift",
+      "git_type": "blob",
+      "git_object": "e4dd2dde6ed00d01df189297c05a30dc8729cbd4",
+      "sha256": "56064477e3d1076256313728862d2491723dd397a18c471344d6ac150cb95a78"
+    },
+    {
+      "role": "source",
+      "path": "Source/Extensions/NSAttributedString+Archiving.swift",
+      "git_type": "blob",
+      "git_object": "79c987e8ce5238bfa6411f3a6293f319c86f70aa",
+      "sha256": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8"
+    },
+    {
+      "role": "source",
+      "path": "Source/Extensions/PlatformColor+Hex.swift",
+      "git_type": "blob",
+      "git_object": "77d754e3630bf6799f3e924ff2ea39cf26aa6321",
+      "sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06"
+    },
+    {
+      "role": "source",
+      "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+      "git_type": "blob",
+      "git_object": "fe4c53dffda6edbf3ef556405bda76807b5d04c4",
+      "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "git_type": "blob",
+      "git_object": "20fc56426172f8a9d27cdc31e796a7f59970e192",
+      "sha256": "37bf4d00b0326bf8b5442da93aab7125e9af9217fce71a9ce99be370d208a5b7"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "git_type": "blob",
+      "git_object": "376c4a751cfa537fb157596f01fab8ef67fb7d95",
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "git_type": "blob",
+      "git_object": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "git_type": "blob",
+      "git_object": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+      "sha256": "7ad846a822fd869e49656b2ea072329c786fc36b6147e76e46a67b5003da53e0"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Library/Models/Muallif.swift",
+      "git_type": "blob",
+      "git_object": "1c2509db2b678a062ff2fa9d347630af2cffada2",
+      "sha256": "f9458564559606e07784a2377354f777876a896793c633260ee88220ce64071a"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Narrator/Models/Rowi.swift",
+      "git_type": "blob",
+      "git_object": "968994386343e20d2ec30d717772de102f3fff6d",
+      "sha256": "2ebde6ddadb2326601c3b9166a999004b0b9539fa7155834d23ddff752fecd95"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Narrator/Models/TabaqaGroup.swift",
+      "git_type": "blob",
+      "git_object": "141ce6ea715d548304f3336b31d7e664d4c26350",
+      "sha256": "049f12cc7edb8c31633a5f68e9026dc33d0f94083157eb67f7683ce417a39696"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Cache/BookPageCache.swift",
+      "git_type": "blob",
+      "git_object": "c7540a5ac13671d72973acc0ee93fd1d977b9eb9",
+      "sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/BackgroundColor.swift",
+      "git_type": "blob",
+      "git_object": "efd0e06796a67869f254adc78f87e897294be425",
+      "sha256": "e4787d1d7354d0ebb40e536e7995c3647819abeb3424a8d0f8a0d8f09372edaf"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/BookContent.swift",
+      "git_type": "blob",
+      "git_object": "3c2e22e2ea62791baf4358ed7ebb9a88bd0aa333",
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/CleanedTextKey.swift",
+      "git_type": "blob",
+      "git_object": "bc8ae190bc7f0a4137da8e3d65e2912cca5e7cb0",
+      "sha256": "1ff574a78bfc2cf661b6c80e4f98333cc1fa666e54ee4d3a209b8c50ae477673"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/ProcessedArabicContent.swift",
+      "git_type": "blob",
+      "git_object": "1b4150a1782a596b0f63d974931e04ceba5d1de1",
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "git_type": "blob",
+      "git_object": "6f9177419e08ee4b1a4c33c552339d9d155f6514",
+      "sha256": "3b96ccd074ab49dd5dac98ca3f8dec54b4121c9d43bd2c19689c12e0f41cf067"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/TOC.swift",
+      "git_type": "blob",
+      "git_object": "142876f716f486643edb03e8c7cf46182bfe6a83",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Reader/Models/TOCNode.swift",
+      "git_type": "blob",
+      "git_object": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "git_type": "blob",
+      "git_object": "fcd8e53a09eb2a5c0bc9c51352576c8b7ef7b110",
+      "sha256": "569676fc0c4c78d08871b21bb61925d59ec70bc55aa70460b4aa704681795ff4"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "git_type": "blob",
+      "git_object": "2eed19f58dae86205bfd01b838db77a5ad1129ba",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "role": "source",
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "git_type": "blob",
+      "git_object": "23deacc24ad46f1b01848122c33b74c1d31a3db9",
+      "sha256": "031d31737f17fd22bfc5139677d4b315c587c75dfb261db199c06cff083168a7"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/BackendComposition.swift",
+      "git_type": "blob",
+      "git_object": "d3f7b64b88bc2dcdd53868a4834de436da84be2d",
+      "sha256": "242b3d3b48de1e358d0039f15c53980af4a91c06cb5091c1c497b1d37dd2c85b"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "git_type": "blob",
+      "git_object": "bf1fe060b7d962ebb7439c1b088e435fe47f39f1",
+      "sha256": "2bbe10a301d3c1509a57617e805891ecaed55f7c4930981c73b0508f4ae2cf69"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "git_type": "blob",
+      "git_object": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "git_type": "blob",
+      "git_object": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "git_type": "blob",
+      "git_object": "c303ba82bb82c5596a2fa923ed77756551fc4203",
+      "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "git_type": "blob",
+      "git_object": "59173d54ed1be62eb25e6f1100771d8b10fb7547",
+      "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/LibraryTextSectionWindow.swift",
+      "git_type": "blob",
+      "git_object": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063",
+      "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/QualifiedLocatorStore.swift",
+      "git_type": "blob",
+      "git_object": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+      "sha256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "git_type": "blob",
+      "git_object": "b913b645b8a9492409e9c6c66cc1a14b7d1b559e",
+      "sha256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "git_type": "blob",
+      "git_object": "22ecfc21645bc9a242b5db99a7140888d1bd416a",
+      "sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "git_type": "blob",
+      "git_object": "d16aee19cf7a100630c3afb3807f72e2bce441b8",
+      "sha256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc"
+    },
+    {
+      "role": "source",
+      "path": "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "git_type": "blob",
+      "git_object": "0877e2f4ac2810086bf9fe7c47683e027be7e401",
+      "sha256": "97cfded34af7770f867aee160b321c8feb53ab7990524f0b59328afa7754b4aa"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "git_type": "blob",
+      "git_object": "fb926a06364e9e05b966c2077e950d3e58384fd3",
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "git_type": "blob",
+      "git_object": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97",
+      "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "git_type": "blob",
+      "git_object": "193466880eeb3f3b29e645d3634acc1a70d306ec",
+      "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift",
+      "git_type": "blob",
+      "git_object": "e7720d8f646f1636342eca6e6d66a099f80621fd",
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "git_type": "blob",
+      "git_object": "92719b8baf92e84a5d0f48ada75a5ece07348adc",
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "git_type": "blob",
+      "git_object": "484243f62e4aa3858b4f9c51102b45b8cfa24234",
+      "sha256": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "git_type": "blob",
+      "git_object": "98321f5c22f8755c3e49581960370692f649afa8",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+      "git_type": "blob",
+      "git_object": "6fa25b55afe11b0df9ef9d5080dba83593271162",
+      "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "git_type": "blob",
+      "git_object": "798ea96eca64a6d403b9857dd0f302bb2240df59",
+      "sha256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "git_type": "blob",
+      "git_object": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+      "sha256": "c1452e64fd0ef796730d511f484fba7b6bbba9232860296c6b9d4a8711ffa552"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "git_type": "blob",
+      "git_object": "81f5707dd0d93676cad97220b3a582b528cf8892",
+      "sha256": "cd813cd219f84f3a6cabbb926cb9217197ef5c20b1bda28a36aa2df486395823"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "git_type": "blob",
+      "git_object": "d7c8fd55da61a251eb175434778a6d4ff6e403ff",
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "git_type": "blob",
+      "git_object": "fdf96bf2363cd3f5c3bdf2dbb8ec773f8ad52641",
+      "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+      "git_type": "blob",
+      "git_object": "4e3e258660e40493fefaee374160f19d71d6d58e",
+      "sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+      "git_type": "blob",
+      "git_object": "32b411cfd89a1c0679805d6d5e65ae31a6882b07",
+      "sha256": "036a8406a2e50403f4a07d8f58f5e9fc8de1b25bef51cb9824e2324077ad1391"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "git_type": "blob",
+      "git_object": "2306860208660129d6e03337d03e60910a5110ee",
+      "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "git_type": "blob",
+      "git_object": "440b95a9b609efac3bc0ef5bdac63821783d4393",
+      "sha256": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift",
+      "git_type": "blob",
+      "git_object": "6dff84daabc8d7caa57726ddffb74b6383794517",
+      "sha256": "70a4b9ffe2d99c416c6856a99121f1cdee34504c2913fa88a7702322a9b9031d"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift",
+      "git_type": "blob",
+      "git_object": "3546883fba185e53fb8a912d72bed98ec4fe3ea2",
+      "sha256": "cd1fd6bf29f7b5c8adf97a8cb0466836e51d60b65da12a177257da62c2aa846c"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift",
+      "git_type": "blob",
+      "git_object": "999d635b07cb3634933cf3b4e59e0eeb1ce9986b",
+      "sha256": "42c897fb095720e08b2580fe45e25135e4496887af444018697ad93ccb9c6fab"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+      "git_type": "blob",
+      "git_object": "67bf5064caff54ed5125c0328dee41f8ed1ac755",
+      "sha256": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "git_type": "blob",
+      "git_object": "4b350f51d8238fc8ba5dae4e293e56f746a56573",
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "git_type": "blob",
+      "git_object": "ca907a0e58b3674950375c8e523293a833d25bf8",
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "git_type": "blob",
+      "git_object": "eef85d886c5b8f01dac4072b1c0335474af736e3",
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Debug/OtzariaFileLogger.swift",
+      "git_type": "blob",
+      "git_object": "afead5090be564ca0bd561ef71155ae9f3bf0b1d",
+      "sha256": "f2f5214d3c45f2ba8da632e5ff9331ccac4d43c80cb5da0c3940b6f1b0111904"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Debug/OtzariaPerformanceTelemetry.swift",
+      "git_type": "blob",
+      "git_object": "9fb661addcde14700003b025979fc759bfe2801a",
+      "sha256": "aad0e640bd6b0c60783c1d2599c0970aaec061e7800c1037b9471eb063261878"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "git_type": "blob",
+      "git_object": "0444ea876504aa95c90e51f1c20b9e3e9220e3c2",
+      "sha256": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Domain/OtzariaRepositories.swift",
+      "git_type": "blob",
+      "git_object": "6e79710cbc17bb66843ae78d8eac073b795a34df",
+      "sha256": "98f8af34658671991caefef36973b4ebbb300c3f446e2f61845df4864a048439"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+      "git_type": "blob",
+      "git_object": "7fd78194c52b8e6d3a8705af759ff4db87d7da91",
+      "sha256": "ba469fd3bda902397b4170ffe79d341591354e737bae3b6845ce1e8d099d759f"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "git_type": "blob",
+      "git_object": "de2ec378932276e0d0ec7e08cc0bfeccb497e3fe",
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "git_type": "blob",
+      "git_object": "2c6c645e783c3a0c762967fa039f98c9fb020558",
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "git_type": "blob",
+      "git_object": "901959a884e787e718ca7bb8d919bc8cb0a264d3",
+      "sha256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift",
+      "git_type": "blob",
+      "git_object": "b53c955de767ce5c2a92f048c71dd3e0bda38d65",
+      "sha256": "3ce11b05dd1b9a020bf9e2ab7411036e5d69147112f829d3ddfb4e3ae2435579"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+      "git_type": "blob",
+      "git_object": "e60563ae7540468a061f931a4cf207093e6680a5",
+      "sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift",
+      "git_type": "blob",
+      "git_object": "b3605a0b9a362f4c92888ac07b6031f90d385665",
+      "sha256": "c47fb3eb526523cd47b3b4e4733e064013261c541df1e8126af24311648b5440"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "git_type": "blob",
+      "git_object": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5",
+      "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "git_type": "blob",
+      "git_object": "97d71f716ae34bf15e224651f9f16aca009bdda1",
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "git_type": "blob",
+      "git_object": "202f5d48a9f5f5dbce68657f56a827e803bbf3aa",
+      "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+      "git_type": "blob",
+      "git_object": "d6aebcaf61f143a70088a412850ea81686452dc3",
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+      "git_type": "blob",
+      "git_object": "234f582bca7aa749ad7b0f5d2b7ca9115b734413",
+      "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+      "git_type": "blob",
+      "git_object": "409f509520987905f228991a5fd405945396e6d6",
+      "sha256": "4aa3f23b6d620005e35168e6f6e8914012246fed455d80eeb265346b695d22f9"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaExactOccurrenceModels.swift",
+      "git_type": "blob",
+      "git_object": "076041c2abc7e82e711a29c4c2c20afafa1f10b4",
+      "sha256": "8ec1e4a4f834b84e12001e600109fd660e4a38bdcb4a48c3a584da14c2a3fc78"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaExactOccurrenceOperation.swift",
+      "git_type": "blob",
+      "git_object": "503de6da4698f6b40675df0ac09e208e10138756",
+      "sha256": "6b3ada4ad48a7f0b93d274e673bb94c95e0ea51cf9f4321edec297851cd6001c"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaIndexFileLogger.swift",
+      "git_type": "blob",
+      "git_object": "59367970d6738dac6b758b93a74354064319e910",
+      "sha256": "18958480f302d5521af404a1c68a6374588f4849b02e2d6aeb34b89230dfd557"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+      "git_type": "blob",
+      "git_object": "805cab3b71a4266777eecc26d250cccf7d4005b9",
+      "sha256": "1c880104e6390108af2a1576078c0290bac5b71b102c818aa57da9e85879c3e8"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift",
+      "git_type": "blob",
+      "git_object": "4b21b39abc9628b8f007c49d9cebaa21d22a212d",
+      "sha256": "51ba13a30cf33d7a3c274531a44f2a3eb8098c42614e7ffd5a306e714b805c5e"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+      "git_type": "blob",
+      "git_object": "769972067b0d866a0914a9c8e511ff30f791161d",
+      "sha256": "79479fc08ea1e5ee4048a722fea1c0809a51cba545022aef188ccd9d44496924"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaSearchIndexingPolicy.swift",
+      "git_type": "blob",
+      "git_object": "1ea7bf92f110205f81661b0d89e69342df59f729",
+      "sha256": "81ba4a78ac2e7446c026d97c56e19f7e240cbe11d93e2e51b450f393d1251e15"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "git_type": "blob",
+      "git_object": "7fdf7740fd0e4bcddcabd529bc0589310d927ff3",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "git_type": "blob",
+      "git_object": "22f3980075810cec64fa1e4d52198e5ae2dfa2b2",
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift",
+      "git_type": "blob",
+      "git_object": "af5eacbd314306e836e9aa153cbd2cb55c2dd5e9",
+      "sha256": "72076785cbad55847681725bcef3ca038d0e714911026fbe16d70b365cc3ac6d"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift",
+      "git_type": "blob",
+      "git_object": "fa0d5964d3462ae1cbaf2dc4014a7d1e04062965",
+      "sha256": "be4e560a8f2482bbf98f59540c40b7ff76872ec7c3adca135fcd3ef68c354d83"
+    },
+    {
+      "role": "source",
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "git_type": "blob",
+      "git_object": "8df9fc1232e154fae2787f4dbddf199c7f00494c",
+      "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/App/SefariaBackend.swift",
+      "git_type": "blob",
+      "git_object": "2fa96c8a6fb61775fa146b1d603c492a54d1dcc9",
+      "sha256": "5580f2050c783044144fb37184aee721edafccec8987f5cd2bda6851bb418082"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Cache/SefariaDiskCache.swift",
+      "git_type": "blob",
+      "git_object": "0b79e1e5890ae7514a7adbf956ae583246f4ad2c",
+      "sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "git_type": "blob",
+      "git_object": "91acd0ee14b93d3ba661d262b267e522b1e44956",
+      "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "git_type": "blob",
+      "git_object": "c8bbd55bf027d0df363436a55c51142055edea84",
+      "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Downloads/SefariaBundleDownloadService.swift",
+      "git_type": "blob",
+      "git_object": "4a4e9ba9a8f24902d0f7b5b562519e69be5ae0b6",
+      "sha256": "36ce31bbfd44ae58438f9b4ee0c8cf0758ad1308da16d4fedfd6a628e112f2ae"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "git_type": "blob",
+      "git_object": "21c2213a37991a13bdbcfc142ebb29ea9539cfd6",
+      "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Downloads/SefariaPackagePolicy.swift",
+      "git_type": "blob",
+      "git_object": "037c2a52f732d1fe72c442440e053711ada57e60",
+      "sha256": "1d601a8a035b135e6ca85ea2a86bb6f5c19d7ea32792626b494aad56b5c466fe"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Downloads/SefariaUpdateManager.swift",
+      "git_type": "blob",
+      "git_object": "71c133033f02adf258309e4a785e433d7b7cc4fb",
+      "sha256": "f20c6b0850a0f5394aff5c3074c957ce48a6774a22fc0ffe18920d16e57a3a8d"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "git_type": "blob",
+      "git_object": "b11caf953f373918d3e17e5741a8e94e343eeeb5",
+      "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "git_type": "blob",
+      "git_object": "0e2e6d99e014809bc4066f10da6a16f6d3a8537f",
+      "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "git_type": "blob",
+      "git_object": "e275c2dba66fe7adb10920fa533b2adb349c915d",
+      "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "git_type": "blob",
+      "git_object": "736244c3242b1f483f38b2d606408d45a19bca1f",
+      "sha256": "b5f574b845861c68aa80bb38befa8703217b9628be199fc4132f6a9d5d184395"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Offline/SefariaArchiveValidator.swift",
+      "git_type": "blob",
+      "git_object": "27a5a202b6066c4b7eec07841414aff2a1b56677",
+      "sha256": "f3d96447e09d190682da075e7c4c162d6f228e6a5ee9b8bcb1d842c2bf746c85"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "git_type": "blob",
+      "git_object": "af1669b5b857b0ab28002d05f748d0e35eafdcba",
+      "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Offline/SefariaOfflineNavigationStore.swift",
+      "git_type": "blob",
+      "git_object": "6e82ffab056da47ce3574ed54bf3504f1db152ba",
+      "sha256": "536d263487855155e8a20e9e4a68f55b402bdcfcc017bda78e830ab7c7b97010"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+      "git_type": "blob",
+      "git_object": "37b996010e67239fc2c22ca77214e4472677dcd2",
+      "sha256": "80fdab8d43ddeba9eed2a16741ff37fef51392e911826b4f64c10e9165a0b1a6"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Offline/SefariaOfflineStore.swift",
+      "git_type": "blob",
+      "git_object": "6a23ca48ffd214efbba18b315d7606d44992f3f7",
+      "sha256": "14e2ed434ef92a43cd88db7b1df4d0c8ddb8040e326afccb0fb4418d7a33f516"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+      "git_type": "blob",
+      "git_object": "ae080407eb6cea7aea92e76840d5abfc6257058d",
+      "sha256": "9e5fb6bdaad8f76130725529fcf1121c2360d589b5715ef1d33138f9cef1aa64"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Reading/SefariaHybridNavigationStore.swift",
+      "git_type": "blob",
+      "git_object": "f9fcc64b6c4b0c03d4cd0c730fc2d3137314bc67",
+      "sha256": "4cb3827881b30d90c27bdbecb008ee1d87915cee3997a48d579113aa3238d1b6"
+    },
+    {
+      "role": "source",
+      "path": "Source/Sefaria/Reading/SefariaHybridStore.swift",
+      "git_type": "blob",
+      "git_object": "ada50907b254d49f5918691ee7723a2c63505df2",
+      "sha256": "8895e9035525cb8511ab0967a2a579e28c5b177559e7387bd111b77fbcb51cd5"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedCatalogAdapter.swift",
+      "git_type": "blob",
+      "git_object": "55b1ab3c14b5c11f16b902627d02720584717f03",
+      "sha256": "11814f843587dd858dc6f94d4770c487ff694c32add20083a732315ad95ac096"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedDownloadAdapter.swift",
+      "git_type": "blob",
+      "git_object": "65fdcf5e6ef53f27a527acdeeb61ac59043fd875",
+      "sha256": "65f4cde45819405e5e69644ac40c2d4772894d6a3784875f504c0ac17d6f484e"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedNavigationAdapter.swift",
+      "git_type": "blob",
+      "git_object": "2993252e22ca93ea96c99fd3b44ff658f24287ee",
+      "sha256": "bb9f06fb97100295f873f3f39cc39e89229569d5550aa2aca7440ace00375594"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift",
+      "git_type": "blob",
+      "git_object": "74f4504d36619d72109cff99f16a7aa2f6492516",
+      "sha256": "e0d508225147e802191148e071937790dd714b637b9e48008e99a78a0e8b2aad"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift",
+      "git_type": "blob",
+      "git_object": "40dc8879807cee72d2e0665e5330112433242a1f",
+      "sha256": "def20c64e07ad28cc742c064039e2ce4f3552df70a348197272e1de28815031b"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift",
+      "git_type": "blob",
+      "git_object": "5f2785f19a05bd61859338a769fa6c6121d36c93",
+      "sha256": "e7be1f84e47a538fea01b6ca8cf751bc8dbcf5034fff0c1e86180217a815a73f"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/App/SefariaMobileEmbeddedBackend.swift",
+      "git_type": "blob",
+      "git_object": "328be747f191b14f0dd34f9f201f38fceec43b2a",
+      "sha256": "f2a0c9c31a276231b9f69e5cc5536a98bb77132f0d01f244c8c65a5d2d53b326"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift",
+      "git_type": "blob",
+      "git_object": "2da93955b06a37f2aa755df5b69889684c0ed515",
+      "sha256": "7983f42f4e0fd66e9c71edb085272a3e1bf4677a82c0250d24184cba1084b0b3"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift",
+      "git_type": "blob",
+      "git_object": "862905e7762c5e4c8bebef913219a73708d96ade",
+      "sha256": "faa29a96a7aa120c18c1c405271a9fe846c09aa41504b53c80f699ccb2474e2e"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Bridge/SefariaRPCModels.swift",
+      "git_type": "blob",
+      "git_object": "478db71cbf52e0e42839b6417e3e3569129e42b0",
+      "sha256": "897ffe28dda75bc0c0b12924e5a21c8b417044e48038cdfc0d72d9a5953c88ce"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
+      "git_type": "blob",
+      "git_object": "7c16f30f49b202ea1d27da24e5b741b034aa8f9a",
+      "sha256": "23178214f26ecf9b2bdfc2ad95d19cf373de6f7cb6a13b7cc13325af01ed5b44"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+      "git_type": "blob",
+      "git_object": "f4bf1d937619a638d46185886f34fce2511490d8",
+      "sha256": "2dabdb22eb8d4f1175c7e72dc1b9424e3ac4e484efb7a3be5f00bd7f74c475c6"
+    },
+    {
+      "role": "source",
+      "path": "Source/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift",
+      "git_type": "blob",
+      "git_object": "0ee1ab5796be7ba4b787c67c110b722b6d004892",
+      "sha256": "f30721479d00651416844ce13863825e263e22e7ac3df6cd146e9e0b880b2634"
+    },
+    {
+      "role": "source",
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "git_type": "blob",
+      "git_object": "e5f7227f4cdc92f166a0c9bdf6c4315f8cb99a9a",
+      "sha256": "24758a5c8a201c9b1276c7e41870697bfe448859d2d6f09fd9b10807e929551a"
+    },
+    {
+      "role": "source",
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "git_type": "blob",
+      "git_object": "0c0f76fe411a34bab3fcec2f93c46b206bee0645",
+      "sha256": "a66cf584e33b21ddf07ee4c0257d8d4d58761549007b4fdd969be9a0f5b024a8"
+    },
+    {
+      "role": "source",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m",
+      "git_type": "blob",
+      "git_object": "d734299a2fe75a49b2de069caf7af7ba8ef5647f",
+      "sha256": "ec1ec2b42cde8e445eeb75d19c1c746a5df738523cb82400a5d5f7b2b748400c"
+    },
+    {
+      "role": "source",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift",
+      "git_type": "blob",
+      "git_object": "463fdc5dc0a44324aa83fa6db9c236b68d376e71",
+      "sha256": "7a65c41499eb4dd3d7213ae256f442e7e2ec0ddddf965f29f55b7e6d7e8f4ca0"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Assets.xcassets",
+      "git_type": "tree",
+      "git_object": "028b10cf293e3de6aaa643b2fcc8fa262df8bd71"
+    },
+    {
+      "role": "resource",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "git_type": "blob",
+      "git_object": "464a89d4e68a0f99b6d169a3f195ed9841ed7b90",
+      "sha256": "58b5dc3ffeeb4601f42cbd1edf0c84f6d723f634f609f4f71e4fd492ec467a2c"
+    },
+    {
+      "role": "resource",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Read/InfoPlist.xcstrings",
+      "git_type": "new_blob",
+      "sha256": "a96f9f5ca2147e4319cbb5a4ff897be48838f560d8ad354bcc3f9b5c01953603"
+    },
+    {
+      "role": "resource",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
+      "git_type": "blob",
+      "git_object": "596a48adb4dc3ab4adb41fd57d6e00d92ec29e10",
+      "sha256": "7c38025f5c1534802c8e4e3d84d0fe4e8a393a94557b979221d765b399eac40d"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+      "git_type": "blob",
+      "git_object": "d9bfb73ef254bf06086f745d1f11a02e46c9ae6b",
+      "sha256": "f10e13ed2650eb5e9a034b067f498092d34787e633cdd88cef59811e8afa8276"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+      "git_type": "blob",
+      "git_object": "254181052c3cdf97debc5f45d489aa4bd4e9c36b",
+      "sha256": "24e3f78cbc0bcf7d8e63552712fdcc165ccad30771c4fd6842cb4089a70e74f7"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+      "git_type": "blob",
+      "git_object": "9fda577ba528d7bd09c633b1ea2472e4c3de301d",
+      "sha256": "fb1a5e8fc4837994c73c115e6ef37e951de923b1a45c2889ddc045ec807bcda1"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+      "git_type": "blob",
+      "git_object": "bb650a24edd6aded9dc9b6c6fc7191f5d7875f67",
+      "sha256": "db229c0b427bd24bbc2aee0b6bd5629c019cbd1b1e1540672d2bc62bff3e53cd"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "git_type": "blob",
+      "git_object": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+      "git_type": "blob",
+      "git_object": "016ba0b9ecbf5337036bc7526e9422801964c5e7",
+      "sha256": "99d036853b6bebb0e4f0943e9a315c255a0ab74da5c946999c208b2acce4eb8b"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Localizable.xcstrings",
+      "git_type": "blob",
+      "git_object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+      "sha256": "327d55eb8a311bd23e3e126fab794a18a1057cce18fd699f37289441f5a2e5c4"
+    },
+    {
+      "role": "resource",
+      "path": "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+      "git_type": "blob",
+      "git_object": "63546b09c0bf1592e52503a532619adfe14935d8",
+      "sha256": "511264cad1ff3a89dc7c3a2fe58cb430d31acf40eb689d88e1ae2e8b0571a658"
+    },
+    {
+      "role": "resource",
+      "path": "Source/PrivacyInfo.xcprivacy",
+      "git_type": "blob",
+      "git_object": "c86c62cc12e3ceadea279ff9948a8891a0860577",
+      "sha256": "39380ce07cfe093fee32ef7d99c7d1cf86d3565b8fe860ecb0f8497c23c585a1"
+    },
+    {
+      "role": "resource",
+      "path": "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+      "git_type": "blob",
+      "git_object": "69f3a454ac13eb4e1848d25bd219c1c5250e1d60",
+      "sha256": "cb101c9feb87394b133098bf569bd9af167babce0f83ab3b151e2599c665389f"
+    },
+    {
+      "role": "resource",
+      "path": "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+      "git_type": "blob",
+      "git_object": "4f5d4955d53fd1d4be6ab5d2fea36ad7859d8ab9",
+      "sha256": "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69"
+    }
+  ],
+  "native_tests_executed": 0,
+  "native_builds_executed": 0,
+  "signing_or_registry_operations": 0,
+  "remaining": [
+    "source-bound Apple target build and Pods closure",
+    "read-versus-save runtime admission owned separately",
+    "real Safari Action and read Share journeys",
+    "actual Notes activation payload and accessibility observation",
+    "real Notes Action and read Share journeys",
+    "App Groups/profile acceptance on authorized Apple environment"
+  ],
+  "outcome": "PASS"
+}

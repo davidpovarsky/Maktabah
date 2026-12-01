@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-01T21:59:50.612550+00:00",
+  "command": [
+    "python3",
+    "Scripts/CI/system-integration-targets.py",
+    "--root",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShare"
+  ],
+  "generator_sha256": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+  "helper_sha256": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124",
+  "manifest_sha256": "85ee19f98e27b4ff3c10d73ce876f42430b249be2352e8d87c449b3c1112aefa",
+  "native_tests_executed": 0,
+  "returncode": 0,
+  "finished_at": "2026-12-01T22:00:46.806162+00:00",
+  "log_sha256": "31541adeecab9c22d6b66ce84ddd5b799318c9e2f661f1a88cd37830b2fe38bd",
+  "original_schemes_unchanged": true,
+  "git_status": " M Maktabah.xcodeproj/project.pbxproj\n M Source/ChavrusaText/SystemIntegration/Targets/targets.json\n?? Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme\n?? Source/ChavrusaText/SystemIntegration/Share/Resources/Read/\n",
+  "diff_stat": " Maktabah.xcodeproj/project.pbxproj                 | 1135 ++++++++++++++++++++\n .../SystemIntegration/Targets/targets.json         |   53 +\n 2 files changed, 1188 insertions(+)\n",
+  "outcome": "PASS"
+}

@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-12-01T22:05:00.660652+00:00",
+  "command": [
+    "python3",
+    "Scripts/CI/system-integration-targets.py",
+    "--root",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShare"
+  ],
+  "before": {
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "85ee19f98e27b4ff3c10d73ce876f42430b249be2352e8d87c449b3c1112aefa",
+    "Source/ChavrusaText/SystemIntegration/Share/Resources/Read/InfoPlist.xcstrings": "a96f9f5ca2147e4319cbb5a4ff897be48838f560d8ad354bcc3f9b5c01953603",
+    "Maktabah.xcodeproj/project.pbxproj": "7eeef77c5689995048618976967cba5513b73af4b44ba45198e7a831e4efcec2",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme": "6dd0d648bd7211c2dd4f9fd934937ba312f2ccf751ab445c062519c8406c654d",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme": "c38dec31056328edbe393d50613fc0d9752345f3b7f2fc321f9d9f8f0b78cd8a"
+  },
+  "generator_sha256": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+  "native_tests_executed": 0,
+  "returncode": 0,
+  "finished_at": "2026-12-01T22:05:59.728039+00:00",
+  "after": {
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "85ee19f98e27b4ff3c10d73ce876f42430b249be2352e8d87c449b3c1112aefa",
+    "Source/ChavrusaText/SystemIntegration/Share/Resources/Read/InfoPlist.xcstrings": "a96f9f5ca2147e4319cbb5a4ff897be48838f560d8ad354bcc3f9b5c01953603",
+    "Maktabah.xcodeproj/project.pbxproj": "7eeef77c5689995048618976967cba5513b73af4b44ba45198e7a831e4efcec2",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme": "6dd0d648bd7211c2dd4f9fd934937ba312f2ccf751ab445c062519c8406c654d",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme": "c38dec31056328edbe393d50613fc0d9752345f3b7f2fc321f9d9f8f0b78cd8a"
+  },
+  "same_bytes": true,
+  "log_sha256": "31541adeecab9c22d6b66ce84ddd5b799318c9e2f661f1a88cd37830b2fe38bd",
+  "outcome": "PASS"
+}

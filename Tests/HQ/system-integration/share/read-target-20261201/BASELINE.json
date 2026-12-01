@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-01T21:58:06.767252+00:00",
+  "command": [
+    "python3",
+    "Scripts/CI/system-integration-targets.py",
+    "--root",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShare"
+  ],
+  "before": {
+    "Maktabah.xcodeproj/project.pbxproj": "d2351d7e6d68ecc3bb009711667012b0b3904e42792c5aac102a0de1e509b2f7",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme": "c38dec31056328edbe393d50613fc0d9752345f3b7f2fc321f9d9f8f0b78cd8a"
+  },
+  "generator_sha256": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+  "helper_sha256": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124",
+  "native_tests_executed": 0,
+  "returncode": 0,
+  "finished_at": "2026-12-01T21:58:48.058961+00:00",
+  "after": {
+    "Maktabah.xcodeproj/project.pbxproj": "d2351d7e6d68ecc3bb009711667012b0b3904e42792c5aac102a0de1e509b2f7",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984",
+    "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme": "c38dec31056328edbe393d50613fc0d9752345f3b7f2fc321f9d9f8f0b78cd8a"
+  },
+  "same_bytes": true,
+  "git_status": "",
+  "log_sha256": "296bb11368a93f72d9ff16bfbb61dbf4266db720ea50c202661e674d9976bb67",
+  "outcome": "PASS"
+}

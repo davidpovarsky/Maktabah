@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-01T21:59:39.868639+00:00",
+  "baseline": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+  "contract": "Original R3 contains a shipping read-only MaktabahShare target",
+  "outcome": "RED",
+  "original_manifest_target_names": [
+    "MaktabahSystemIntents",
+    "MaktabahAction"
+  ],
+  "original_project_error": "Native target not found: MaktabahShare",
+  "native_tests_executed": 0
+}

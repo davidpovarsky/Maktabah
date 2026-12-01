@@ -1,0 +1,108 @@
+{
+  "recorded_at": "2026-12-01T22:12:31.540725+00:00",
+  "conversation": "OTZ-PRO-01",
+  "agent": "/root/intents_extensions",
+  "product_commit": "66bbcac6da6919ad7977112038ad6f90e4872ced",
+  "base": "744dc7b7cb053e9e9a947fc1a4e415db9ccfaaa3",
+  "branch": "otz/pro01-r3-read-share-target-20261201",
+  "remote_evidence_directory": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-R3ReadShare-evidence",
+  "records": [
+    {
+      "name": "BASELINE-ATTEMPT-1.json",
+      "bytes": 358,
+      "sha256": "2cb8654dc35ed992698000b522565bc443ef764fe9231c0767f101170dc55f69"
+    },
+    {
+      "name": "BASELINE.json",
+      "bytes": 1514,
+      "sha256": "4e3a01e25341d2876ed516c1310e3b7941dd39207aa28dc5b06e6939c7f5150d"
+    },
+    {
+      "name": "BASELINE-MISSING-SHARE.json",
+      "bytes": 407,
+      "sha256": "4f16217fa60d40dab7b3608028e337a487232f98bc1b16c116ad06b5899c0323"
+    },
+    {
+      "name": "EDIT.json",
+      "bytes": 3554,
+      "sha256": "6f44a83d1ed3e9d5de6bc5cd983a2e7c46e160cab7680488770ed9f19e92d2ab"
+    },
+    {
+      "name": "GENERATION-01.json",
+      "bytes": 1221,
+      "sha256": "ef55074e63daff6dc4e3519e11d317511c0597259b0e6ef48acf5390f3d52152"
+    },
+    {
+      "name": "VALIDATION-01.json",
+      "bytes": 58509,
+      "sha256": "417a0cef03c33edf526780a4c51cb4ad1466e7e5b3dcd2160017115b20e592a9"
+    },
+    {
+      "name": "VALIDATION-RUN-01.json",
+      "bytes": 591,
+      "sha256": "c66beceb98349b7de9df4e032ef7c79389fcd443c076897ef21355cda0a878fd"
+    },
+    {
+      "name": "verify_read_share_target-v1.py",
+      "bytes": 22622,
+      "sha256": "c1781db3d77a05921d45e1f82dad19f8fdaf4f0eace8584e8e1bef7932da16e4"
+    },
+    {
+      "name": "BASELINE-OBJECT-DUPLICATES.json",
+      "bytes": 8412,
+      "sha256": "cb0fcb3d4b6036b2ed28c40c559bb44de2d35ef804bdaef4f0de2654791f6340"
+    },
+    {
+      "name": "VALIDATION-02.json",
+      "bytes": 58910,
+      "sha256": "1a623dbfa4a8a41c9359a0ae9f271a5c2f75c5fcf35d138a91e584d3831324ce"
+    },
+    {
+      "name": "VALIDATION-RUN-02.json",
+      "bytes": 591,
+      "sha256": "e2138bcfe4f6586a195b4fd05bc83c149028b43ea65e71603bf7b39a8daa3621"
+    },
+    {
+      "name": "GENERATION-IDEMPOTENCE.json",
+      "bytes": 2263,
+      "sha256": "8798df4b476be9f0a79da4db9d1f14a7bcf9ebabde2930e1b33b38ec5705827b"
+    },
+    {
+      "name": "baseline-generation.log",
+      "bytes": 130,
+      "sha256": "296bb11368a93f72d9ff16bfbb61dbf4266db720ea50c202661e674d9976bb67"
+    },
+    {
+      "name": "generation-01.log",
+      "bytes": 147,
+      "sha256": "31541adeecab9c22d6b66ce84ddd5b799318c9e2f661f1a88cd37830b2fe38bd"
+    },
+    {
+      "name": "generation-idempotence.log",
+      "bytes": 147,
+      "sha256": "31541adeecab9c22d6b66ce84ddd5b799318c9e2f661f1a88cd37830b2fe38bd"
+    },
+    {
+      "name": "validation-01.log",
+      "bytes": 203,
+      "sha256": "b929f81eb836fa775ee1b8ab482446955e77595cd7292390a5c5225f21269667"
+    },
+    {
+      "name": "validation-02.log",
+      "bytes": 104,
+      "sha256": "959e8795c1cc6e9c9c5100941500c7a3025d65e22c8f9655b48ae7ec7344a64c"
+    },
+    {
+      "name": "PRODUCT-COMMIT.json",
+      "bytes": 2253,
+      "sha256": "b540d5fbc23341bcd3f2e72c6e2cf683694324a3618544538f465b14ec546a99"
+    }
+  ],
+  "jobs": {
+    "baseline_generator": "job_6a0c5adb2065",
+    "target_generator": "job_fd9768d1502c",
+    "initial_validator": "job_cd4476556058",
+    "final_validator_and_idempotence": "job_1c3a3fafab79"
+  },
+  "qualification": "metadata and source membership only; native_tests_executed=0; native_builds_executed=0"
+}
