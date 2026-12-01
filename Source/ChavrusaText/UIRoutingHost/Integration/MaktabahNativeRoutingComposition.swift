@@ -811,16 +811,8 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         guard active.session == session, event.call.session == session, event.result.context == session.context else {
             throw HanlinHostError.staleContext
         }
-        guard event.call.logicalToolID.localToolID.rawValue == "catalog.resolve-reference",
-              event.result.effectState == .confirmedNoEffect,
-              case .completed(let contents) = event.result.result.outcome else { return nil }
-        guard contents.count == 1, case .text(let text) = contents[0] else { throw HanlinHostError.resultMismatch }
-        let result = try JSONDecoder().decode(ActionResult.self, from: Data(text.utf8))
-        guard result.requestId == event.resultID, result.action == "catalog.resolveReference",
-              result.status == .completed, result.backend == active.binding.backend.backend,
-              result.backendGeneration == active.binding.backend.generation,
-              let locator = try result.data?["locator"]?.decoded(as: ActionTextRef.self),
-              locator.backend == active.binding.backend.backend else { throw HanlinHostError.resultMismatch }
+        guard let locator = try OtzariaHanlinSourceReceipt.locator(from: event,
+            session: session, binding: active.binding) else { return nil }
         let native = try ActionAppIdentityBridge.appLocator(locator)
         let resolved = ReaderDestinationResolver.resolve(locator: native)
         let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),

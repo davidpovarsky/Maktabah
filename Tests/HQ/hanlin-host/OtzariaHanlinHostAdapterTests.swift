@@ -1494,3 +1494,158 @@ extension OtzariaHanlinHostAdapterTests {
         XCTAssertEqual(calls, ["reader.getSection"])
     }
 }
+
+extension OtzariaHanlinHostAdapterTests {
+    private func sourceReceiptFixture(wire: String = "reader.get-section", grant: Bool = true) async throws
+        -> (CurrentWorkReaderFixture, HanlinHostSession, HanlinHostResultEvent) {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup(grant: grant, searchGrant: grant)
+        let tool = try XCTUnwrap(catalog.tools.first { $0.route.logicalToolID.localToolID.rawValue == wire })
+        let arguments = wire == "catalog.resolve-reference" ? #"{"text":"Fixture reference"}"#
+            : currentWorkReaderArguments(wire)
+        let event = try await HanlinHostDispatcher(host: adapter).dispatchEvent(alias: tool.route.alias,
+            argumentsJSON: arguments, providerCallID: "original-source-call", runID: UUID(), step: 1,
+            session: session, catalog: catalog, limits: .init(maximumOutputBytes: 65_536))
+        return (fixture, session, event)
+    }
+
+    /// Hostile receipt fixtures alter one boundary after a real original Core
+    /// execution. They are rejection controls, not a simulated source engine.
+    private func changedSourceEvent(_ original: HanlinHostResultEvent,
+        call: HanlinHostCallIdentity? = nil, outcome: HanlinToolOutcome? = nil,
+        effect: HanlinHostEffectState? = nil) throws -> HanlinHostResultEvent {
+        let call = call ?? original.call
+        return try .init(resultID: original.resultID, call: call,
+            result: .init(result: .init(invocationID: call.invocationID, logicalToolID: call.logicalToolID,
+                outcome: outcome ?? original.result.result.outcome, completedAt: .now),
+                effectState: effect ?? original.result.effectState, context: call.session.context))
+    }
+
+    private func changedSourceJSON(_ original: HanlinHostResultEvent,
+                                   change: (inout [String: Any]) throws -> Void) throws -> HanlinHostResultEvent {
+        guard case .completed(let contents) = original.result.result.outcome,
+              case .text(let text) = try XCTUnwrap(contents.first) else { throw HanlinHostError.resultMismatch }
+        var value = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+        try change(&value)
+        let raw = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
+        return try changedSourceEvent(original, outcome: .completed([.text(String(decoding: raw, as: UTF8.self))]))
+    }
+
+    func testSourceReceiptGetSectionUsesOriginalCoreLocatorAndDispatcherIdentity() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        let locator = try XCTUnwrap(OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: binding))
+        XCTAssertEqual(locator, .init(backend: .otzaria, workKey: "book:1", position: .legacyLine(0)))
+        XCTAssertEqual(event.call.providerCallID, "original-source-call")
+        XCTAssertEqual(try completedAction(event.result).requestId, event.resultID)
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection"])
+    }
+
+    func testSourceReceiptOriginalResolverRemainsAvailableWithoutContentGrant() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let binding = await fixture.binding
+        XCTAssertNotNil(try OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: binding))
+        XCTAssertNil(binding.readerExecutionContext)
+    }
+
+    func testSourceReceiptDoesNotInventDestinationForOtherReaderResults() async throws {
+        for route in currentWorkReaderRoutes where route.wire != "reader.get-section" {
+            let (fixture, session, event) = try await sourceReceiptFixture(wire: route.wire)
+            let binding = await fixture.binding
+            XCTAssertEqual(try completedAction(event.result).status, .completed)
+            XCTAssertNil(try OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: binding), route.wire)
+        }
+    }
+
+    func testSourceReceiptRejectsForeignProviderWithSameToolName() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        let call = HanlinHostCallIdentity(session: session, runID: event.call.runID, step: event.call.step,
+            providerCallID: event.call.providerCallID, invocationID: event.call.invocationID,
+            logicalToolID: .init(providerInstanceID: try .init(validating: "other.provider"),
+                localToolID: event.call.logicalToolID.localToolID))
+        let forged = try changedSourceEvent(event, call: call)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: forged, session: session, binding: binding)) {
+            XCTAssertEqual($0 as? HanlinHostError, .resultMismatch)
+        }
+    }
+
+    func testSourceReceiptRejectsDifferentSessionOrSourceGeneration() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        let foreign = HanlinHostSession(conversationID: session.conversationID, context: session.context)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: event, session: foreign, binding: binding)) {
+            XCTAssertEqual($0 as? HanlinHostError, .staleContext)
+        }
+        let context = HanlinHostContext(namespace: binding.context.namespace, sceneID: binding.context.sceneID,
+            generation: UUID(), objectReference: binding.context.objectReference, sourceRevision: binding.context.sourceRevision)
+        let changed = OtzariaHanlinBinding(context: context, executionContext: binding.executionContext,
+            backend: binding.backend, catalogRevision: binding.catalogRevision,
+            availableReadActions: binding.availableReadActions, readerExecutionContext: binding.readerExecutionContext)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: changed)) {
+            XCTAssertEqual($0 as? HanlinHostError, .staleContext)
+        }
+    }
+
+    func testSourceReceiptRejectsMismatchedCoreEnvelope() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        let changes: [(String, Any)] = [
+            ("apiVersion", 2), ("requestId", UUID().uuidString), ("action", "reader.getTOC"),
+            ("status", "ui_queued"), ("backend", "sefaria"), ("backendGeneration", 94),
+            ("effects", ["unexpected-effect"]),
+            ("error", ["code": "failure", "message": "Must not be a successful source", "retryable": false])
+        ]
+        for (key, value) in changes {
+            let forged = try changedSourceJSON(event) { $0[key] = value }
+            XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: forged, session: session, binding: binding), key)
+        }
+    }
+
+    func testSourceReceiptRejectsWithdrawnReaderConsentAndSearchOnlyGrant() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        await fixture.replaceReaderContext(nil)
+        let binding = await fixture.binding
+        XCTAssertNotNil(binding.searchExecutionContext)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: binding)) {
+            XCTAssertEqual($0 as? HanlinHostError, .denied)
+        }
+    }
+
+    func testSourceReceiptRejectsForeignWorkEvenInsideWellFormedReceipt() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        for replacement in ["book:2", "book:01", "arbitrary"] {
+            let forged = try changedSourceJSON(event) {
+                var data = try XCTUnwrap($0["data"] as? [String: Any])
+                var locator = try XCTUnwrap(data["sectionLocator"] as? [String: Any])
+                locator["workKey"] = replacement; data["sectionLocator"] = locator; $0["data"] = data
+            }
+            XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: forged, session: session, binding: binding))
+        }
+    }
+
+    func testSourceReceiptFailureAndUncertainEffectsNeverCreateControls() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        for effect in [HanlinHostEffectState.notDispatched, .confirmedCommitted, .uncertain] {
+            let changed = try changedSourceEvent(event, effect: effect)
+            XCTAssertNil(try OtzariaHanlinSourceReceipt.locator(from: changed, session: session, binding: binding))
+        }
+        let failed = try changedSourceEvent(event, outcome: .failed(.init(code: .cancelled, userMessage: "Stopped")))
+        XCTAssertNil(try OtzariaHanlinSourceReceipt.locator(from: failed, session: session, binding: binding))
+    }
+
+    func testSourceReceiptRejectsExtraContentMalformedOrOversizedJSON() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture()
+        let binding = await fixture.binding
+        let outcomes: [HanlinToolOutcome] = [
+            .completed([]), .completed([.text("{}"), .text("extra")]), .completed([.structured(.object([:]))]),
+            .completed([.text("not JSON")]), .completed([.text(String(repeating: " ", count: 32_769))])
+        ]
+        for outcome in outcomes {
+            let changed = try changedSourceEvent(event, outcome: outcome)
+            XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: changed, session: session, binding: binding))
+        }
+    }
+}

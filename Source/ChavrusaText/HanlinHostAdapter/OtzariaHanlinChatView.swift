@@ -176,8 +176,8 @@ private struct OtzariaHanlinChatView: View {
         }
         .environment(\.openURL, OpenURLAction { url in
             if url.scheme?.lowercased() == "maktabah" {
-                session.requestNavigation(url)
-                return .handled
+                // Native destinations require the exact source row below.
+                return .discarded
             }
             return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
         })
@@ -267,23 +267,27 @@ private struct OtzariaHanlinChatView: View {
                                         switch part.payload {
                                         case .markdown(let text): HanlinMarkdownView(text: text)
                                         case .openUI:
-                                            OpenUIBlock(part: part, state: state) { _ in
-                                                // Native actions are not advertised by this read-only host.
-                                                // Local renderer state uses the original message state owner.
-                                                throw HanlinHostError.denied
+                                            OpenUIBlock(part: part, state: state) { action in
+                                                try await session.performPresentationAction(action)
                                             }
                                         }
                                     }
                                 ForEach(session.sources.filter { $0.messageID == message.id }) { source in
                                     Button {
-                                        session.requestNavigation(source.destination)
+                                        session.requestNavigation(source)
                                     } label: {
                                         Label(String(localized: "Open source"), systemImage: "book")
                                     }
-                                    .disabled(session.isStreaming || session.isNavigating)
+                                    .disabled(!session.canOpenSource(source))
                                     .accessibilityIdentifier("otzaria-hanlin-source-" + source.id.uuidString)
                                 }
                             }
+                            .environment(\.openURL, OpenURLAction { url in
+                                if url.scheme?.lowercased() == "maktabah" {
+                                    return session.requestNavigation(url, messageID: message.id) ? .handled : .discarded
+                                }
+                                return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
+                            })
                         }
                         .id(message.id)
                     }

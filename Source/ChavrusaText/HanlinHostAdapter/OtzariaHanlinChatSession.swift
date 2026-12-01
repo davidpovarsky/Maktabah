@@ -312,6 +312,16 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private let onRequestReadConnection: @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void
     @ObservationIgnored private let sourceDestination: @MainActor (HanlinHostResultEvent) throws -> URL?
     @ObservationIgnored private var pendingHostResults: [String: HanlinHostResultEvent] = [:]
+    @ObservationIgnored private var pendingSourceReceipts: [UUID: HanlinHostResultEvent] = [:]
+    /// Ephemeral UI bindings to the original SDK's admitted receipt. History
+    /// retains the label/destination only and never restores this authority.
+    private struct LiveSource {
+        let link: OtzariaHanlinSourceLink
+        let event: HanlinHostResultEvent
+        let origin: HanlinHostInteractionOrigin
+    }
+    @ObservationIgnored private var liveSources: [UUID: LiveSource] = [:]
+    @ObservationIgnored private var completedSourceRuns = Set<UUID>()
     @ObservationIgnored private let store: OtzariaHanlinScopedConversationStore
     @ObservationIgnored private var historyRevision: UInt64?
     @ObservationIgnored private var storageFailed = false
@@ -322,6 +332,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private var composedHost: OtzariaHanlinComposedHost?
     @ObservationIgnored private var currentToolReferences: [HanlinSkillToolReference] = []
     @ObservationIgnored private var operation: Task<Void, Never>?
+    @ObservationIgnored private var sourceNavigation: Task<Void, Error>?
     @ObservationIgnored private var closed = false
 
     init(identity: HanlinHostSession, host: OtzariaHanlinHostAdapter,
@@ -526,6 +537,12 @@ final class OtzariaHanlinChatSession: Identifiable {
                 session.onRunCompletion = { [weak self] completion in
                     OtzariaHanlinConnectionDiagnostic.observeRunCompletion(completion,
                         matchingSession: self.map { completion.session == $0.identity } ?? false)
+                    guard let self, !self.closed, completion.session == self.identity else { return }
+                    if case .completed = completion.outcome {
+                        self.completedSourceRuns.insert(completion.runID)
+                    } else {
+                        self.revokeSourceControls(runID: completion.runID)
+                    }
                 }
                 session.onSessionInvalidated = { [weak self] _ in
                     OtzariaHanlinConnectionDiagnostic.record(.sessionInvalidated, flags: [.closed: self?.closed ?? true])
@@ -708,6 +725,8 @@ final class OtzariaHanlinChatSession: Identifiable {
         OtzariaHanlinConnectionDiagnostic.beginStreamObservation()
         OtzariaHanlinConnectionDiagnostic.record(.sendCheckpointed)
         pendingHostResults.removeAll()
+        pendingSourceReceipts.removeAll()
+        completedSourceRuns.removeAll()
         isStreaming = true
         errorMessage = nil
         operation = Task { @MainActor [weak self] in
@@ -733,19 +752,35 @@ final class OtzariaHanlinChatSession: Identifiable {
                 let instructions = OpenUICatalogs.instructions(for: profile)
                     + "\nUse only the host's current advertised catalog. " + readInstructions
                     + " Do not invent citations or application actions."
+                    + " The host adds an Open source control for successful catalog.resolveReference and reader.getSection receipts."
+                    + " An optional original OpenUI Button may use {type: \"open_source\", params: {resultID: \"the exact requestId of that successful receipt in this answer\"}} as its action."
+                    + " The host resolves the destination; do not generate application URLs or emit tool, note, or write actions."
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpening)
                 let stream = try await agent.stream(messages: history, systemPrompt: instructions,
                     modelReference: model, maxSteps: 8, presentationReference: profile.profile.reference.key)
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpened)
+                var sourceRunID: UUID?
                 for try await event in stream {
                     try Task.checkCancellation()
                     try await self.requireCurrent()
                     guard event.session == self.identity else { throw HanlinHostError.staleContext }
+                    if let sourceRunID {
+                        guard sourceRunID == event.runID else { throw HanlinHostError.resultMismatch }
+                    } else { sourceRunID = event.runID }
                     try self.receive(event.event, messageID: answerID, runID: event.runID)
                     try self.checkpoint()
                 }
+                try Task.checkCancellation()
+                try await self.requireCurrent()
+                guard let sourceRunID, self.completedSourceRuns.remove(sourceRunID) != nil else {
+                    throw HanlinHostError.staleContext
+                }
+                // Producer completion can precede buffered tool events. Admit
+                // controls only after this consumer drains that completed run.
+                try self.admitSourceControls(messageID: answerID, runID: sourceRunID, agent: agent)
                 OtzariaHanlinConnectionDiagnostic.record(.streamFinished)
             } catch {
+                self.revokeSourceControls(messageID: answerID)
                 OtzariaHanlinConnectionDiagnostic.record(.streamFailed,
                     reason: OtzariaHanlinConnectionDiagnostic.reason(for: error))
                 if !self.closed {
@@ -759,6 +794,8 @@ final class OtzariaHanlinChatSession: Identifiable {
                 self.activities[index].status = String(localized: "Stopped")
             }
             self.pendingHostResults.removeAll()
+            self.pendingSourceReceipts.removeAll()
+            self.completedSourceRuns.removeAll()
             if !self.closed { self.historyChanged() }
         }
     }
@@ -801,7 +838,12 @@ final class OtzariaHanlinChatSession: Identifiable {
             if let original = pendingHostResults.removeValue(forKey: resultKey), !isError,
                let destination = try sourceDestination(original) {
                 guard sources.count < 256 else { throw HanlinHostError.outputLimitExceeded }
+                guard original.call.runID == runID, original.call.providerCallID == callID,
+                      !sources.contains(where: { $0.id == original.resultID }) else {
+                    throw HanlinHostError.resultMismatch
+                }
                 sources.append(.init(id: original.resultID, messageID: messageID, destination: destination))
+                pendingSourceReceipts[original.resultID] = original
                 OtzariaHanlinConnectionDiagnostic.record(.sourceLinkCreated)
             }
         case .toolOutputDenied(let callID, _):
@@ -819,19 +861,125 @@ final class OtzariaHanlinChatSession: Identifiable {
 
     func stop() {
         operation?.cancel()
+        sourceNavigation?.cancel()
         assistantHost?.finishRequest()
         assistantConsent.revoke()
     }
 
-    func requestNavigation(_ url: URL) {
-        guard !closed, !isStreaming, !isConnecting, !isNavigating, operation == nil else { return }
-        isNavigating = true
-        operation = Task { @MainActor [weak self] in
-            guard let self else { return }
-            defer { self.operation = nil; self.isNavigating = false }
-            do { try await self.requireCurrent(); try await self.onNavigate(url) }
-            catch { if !self.closed { self.errorMessage = String(localized: "This source could not be opened in the original window.") } }
+    private func admitSourceControls(messageID: UUID, runID: UUID, agent: HanlinAgentSession) throws {
+        for link in sources where link.messageID == messageID {
+            guard let event = pendingSourceReceipts[link.id], event.call.runID == runID,
+                  event.call.session == identity else { throw HanlinHostError.resultMismatch }
+            let origin = try agent.admitHostResultInteraction(event, messageID: messageID)
+            liveSources[link.id] = .init(link: link, event: event, origin: origin)
         }
+    }
+
+    private func revokeSourceControls(runID: UUID? = nil, messageID: UUID? = nil) {
+        for (id, source) in liveSources.filter({
+            (runID == nil || $0.value.event.call.runID == runID)
+                && (messageID == nil || $0.value.link.messageID == messageID)
+        }) {
+            agent?.revokeInteraction(source.origin)
+            liveSources[id] = nil
+        }
+        if let runID { completedSourceRuns.remove(runID) }
+    }
+
+    func canOpenSource(_ source: OtzariaHanlinSourceLink) -> Bool {
+        !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
+            && operation == nil && sourceNavigation == nil
+            && liveSources[source.id]?.link == source && sources.contains(source)
+    }
+
+    /// A URL rendered in prose has no authority. It must name an existing live
+    /// source of this exact row; the receipt supplies the eventual destination.
+    @discardableResult
+    func requestNavigation(_ url: URL, messageID: UUID) -> Bool {
+        guard let source = sources.first(where: {
+            $0.messageID == messageID && $0.destination.absoluteString == url.absoluteString && canOpenSource($0)
+        }) else { return false }
+        requestNavigation(source)
+        return true
+    }
+
+    func requestNavigation(_ source: OtzariaHanlinSourceLink) {
+        do {
+            let task = try beginSourceNavigation(source)
+            Task { @MainActor [weak self] in
+                do { try await task.value }
+                catch { self?.sourceNavigationFailed() }
+            }
+        } catch { sourceNavigationFailed() }
+    }
+
+    private func sourceNavigationFailed() {
+        if !closed { errorMessage = String(localized: "This source could not be opened in the original window.") }
+    }
+
+    private func beginSourceNavigation(_ link: OtzariaHanlinSourceLink) throws -> Task<Void, Error> {
+        guard canOpenSource(link), let source = liveSources[link.id], let agent else {
+            throw HanlinHostError.denied
+        }
+        isNavigating = true
+        let task = Task { @MainActor [weak self] in
+            guard let self else { throw HanlinHostError.staleContext }
+            defer { self.sourceNavigation = nil; self.isNavigating = false }
+            try await self.requireCurrent()
+            guard self.liveSources[link.id]?.link == link else { throw HanlinHostError.staleContext }
+            try agent.admitInteraction(source.origin)
+            guard let destination = try self.sourceDestination(source.event) else {
+                throw HanlinHostError.resultMismatch
+            }
+            try Task.checkCancellation()
+            // The original owner queues one host.open and performs Core's native
+            // transition after actual sheet dismissal. No presented claim here.
+            try await self.onNavigate(destination)
+        }
+        sourceNavigation = task
+        return task
+    }
+
+    /// Original OpenUI supplies the message/part identity and invokes this only
+    /// for a user action. Neither a model URL nor arbitrary tool arguments are
+    /// forwarded: the live receipt for this message remains the sole source.
+    func performPresentationAction(_ action: PresentationAction) async throws -> PresentationValue {
+        guard try JSONEncoder().encode(action).count <= 65_536,
+              action.name == "action", action.identity.appID == identity.context.namespace.app,
+              action.identity.conversationID == identity.conversationID,
+              let state = messageStates[action.identity.messageID], state.identity == action.identity,
+              let message = messages.first(where: { $0.id == action.identity.messageID && $0.role == "assistant" }),
+              OpenUIInlineParts.split(message.content, identity: state.identity,
+                  catalogs: state.profile.catalogs.map(\.reference), isStreaming: isStreaming).contains(where: {
+                    guard $0.id == action.partID, $0.isComplete else { return false }
+                    if case .openUI = $0.payload { return true }; return false
+                  }),
+              Set(action.parameters.keys).isSubset(of: ["kind", "event"]),
+              action.parameters["kind"] == nil || action.parameters["kind"] == .string("action"),
+              let event = action.parameters["event"]?.object,
+              Set(event.keys).isSubset(of: ["type", "params", "humanFriendlyMessage", "formName", "formState"]),
+              let parameters = event["params"]?.object else { throw HanlinHostError.denied }
+        let source: OtzariaHanlinSourceLink?
+        switch event["type"]?.string {
+        case "open_source":
+            guard Set(parameters.keys) == ["resultID"], let raw = parameters["resultID"]?.string,
+                  let id = UUID(uuidString: raw) else { throw HanlinHostError.invalidArguments }
+            source = liveSources[id]?.link
+        case "open_url":
+            guard Set(parameters.keys) == ["url"], let url = parameters["url"]?.string else {
+                throw HanlinHostError.invalidArguments
+            }
+            source = liveSources.values.first(where: {
+                $0.link.messageID == message.id && $0.link.destination.absoluteString == url
+            })?.link
+        default: throw HanlinHostError.denied
+        }
+        guard let source, source.messageID == message.id else { throw HanlinHostError.denied }
+        let task = try beginSourceNavigation(source)
+        try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: { task.cancel() }
+        return .object(["status": .string("queued")])
     }
 
     func close() { onClose() }
@@ -847,6 +995,8 @@ final class OtzariaHanlinChatSession: Identifiable {
         if !storageFailed { try? checkpoint() }
         store.revoke()
         operation?.cancel(); operation = nil
+        sourceNavigation?.cancel(); sourceNavigation = nil
+        revokeSourceControls()
         let prior = agent
         let priorHost = composedHost
         agent = nil; model = nil
@@ -854,6 +1004,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         capabilityCatalog.removeAll(); currentToolReferences.removeAll()
         draft = ""; messages.removeAll(); messageStates.removeAll(); activities.removeAll(); reasoning.removeAll(); sources.removeAll()
         pendingHostResults.removeAll()
+        pendingSourceReceipts.removeAll(); completedSourceRuns.removeAll()
         draftCapabilities.removeAll(); messageCapabilities.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false
         Task { await priorHost?.revoke(); await prior?.invalidate() }

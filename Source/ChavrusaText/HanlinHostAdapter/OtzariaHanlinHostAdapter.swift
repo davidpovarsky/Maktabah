@@ -41,6 +41,54 @@ public struct OtzariaHanlinBinding: Sendable, Equatable {
     }
 }
 
+/// Extracts navigation content only from an original, correlated Core receipt.
+/// This value does not authorize navigation: the live SDK interaction and the
+/// native owner must both be current again when the user activates a source.
+enum OtzariaHanlinSourceReceipt {
+    static func locator(from event: HanlinHostResultEvent, session: HanlinHostSession,
+                        binding: OtzariaHanlinBinding) throws -> ActionTextRef? {
+        guard binding.context == session.context, event.call.session == session,
+              event.result.context == session.context else { throw HanlinHostError.staleContext }
+        let action: String
+        let field: String
+        switch event.call.logicalToolID.localToolID.rawValue {
+        case "catalog.resolve-reference": (action, field) = ("catalog.resolveReference", "locator")
+        case "reader.get-section": (action, field) = ("reader.getSection", "sectionLocator")
+        // Work metadata, edition lists and prose have no section destination.
+        default: return nil
+        }
+        let backendName = binding.backend.backend == .sefariaEmbedded
+            ? "sefaria-embedded" : binding.backend.backend.rawValue
+        guard event.call.logicalToolID.providerInstanceID.rawValue == "otzaria.actioncore." + backendName,
+              !event.call.providerCallID.isEmpty, event.call.step >= 0,
+              binding.availableReadActions.contains(action) else { throw HanlinHostError.resultMismatch }
+        guard event.result.effectState == .confirmedNoEffect,
+              case .completed(let contents) = event.result.result.outcome else { return nil }
+        let context = binding.executionContext(for: action)
+        guard contents.count == 1, case .text(let text) = contents[0],
+              text.utf8.count <= context.maxResultBytes else { throw HanlinHostError.resultMismatch }
+        let result = try JSONDecoder().decode(ActionResult.self, from: Data(text.utf8))
+        guard result.apiVersion == 1, result.requestId == event.resultID, result.action == action,
+              result.status == .completed, result.error == nil,
+              result.effects?.isEmpty != false,
+              result.backend == binding.backend.backend,
+              result.backendGeneration == binding.backend.generation,
+              let locator = try result.data?[field]?.decoded(as: ActionTextRef.self),
+              locator.backend == binding.backend.backend else { throw HanlinHostError.resultMismatch }
+        if action == "reader.getSection" {
+            // A past read receipt cannot survive withdrawal of the exact work
+            // grant. Do not fall back to metadata or a search-only context.
+            guard let read = binding.readerExecutionContext,
+                  read.scopes.contains(.contentRead), read.contentRights.contains(locator.backend),
+                  read.allowedBackends.contains(locator.backend),
+                  read.allowedWorkKeys == [locator.backend: [locator.workKey]] else {
+                throw HanlinHostError.denied
+            }
+        }
+        return locator
+    }
+}
+
 /// One original Otzaria work, confirmed by the native reader owner. A license
 /// string, opening a chat, selection text, or model argument never constructs
 /// this permission. The explicit native connection consent is its issuer.
