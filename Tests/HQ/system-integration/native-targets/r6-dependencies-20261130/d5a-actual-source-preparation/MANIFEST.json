@@ -1,0 +1,212 @@
+{
+  "D5Admission": false,
+  "MacOnlyRetainedFullRecords": [
+    "D5A original index stage/flags inventories",
+    "D5A original source/donor/shared-parent snapshots",
+    "D5A CONSUMED_SOURCE_AFTER.json.gz",
+    "D5A original Hanlin 959-file receipt, logs and command receipts"
+  ],
+  "SDKAcceptance": false,
+  "archive": {
+    "bytes": 124381,
+    "path": "d5a-actual-source-preparation.tar.gz",
+    "sha256": "9aecbdd16cddc5c2dd1b0d4b0eb391bfad0a792535bbed7148150fc95506c0e9"
+  },
+  "attempts": [
+    {
+      "MacResultSHA256": "cc04cbad8697fd7f02bbec6eb418389b8f2be453d7ae7dd774d198c6a631d932",
+      "WindowsResultSHA256": "552fb72fa0bfc8665d34893c577be29a4a83f92449014761754e8c6fd652728a",
+      "directory": "d5a-attempt1",
+      "job": "job_f38c217acbb0",
+      "maximumChargedBytesObserved": 0,
+      "settled": true,
+      "status": "REFUSED_OR_PARTIAL_D5A_RETAINED",
+      "workerInvoked": false
+    },
+    {
+      "MacResultSHA256": "39eebaf7d882f3867d9e1b917de10b7e5ee78db902b31c8fa923ea857a3ed5a6",
+      "WindowsResultSHA256": "34a1da0af55054e72882909e612d6c534d995cc7c7e0105f3abbbb9a3eaa2166",
+      "directory": "d5a-attempt2",
+      "job": "job_fbfc99f8cbb3",
+      "maximumChargedBytesObserved": 6426624,
+      "settled": true,
+      "status": "D5A_ORIGINAL_LOCAL_SOURCE_AND_WORKSPACE_LOCK_READY",
+      "workerInvoked": true
+    }
+  ],
+  "historicalFreezesUnchanged": true,
+  "nativeAcceptance": false,
+  "recordedAt": "2026-12-01T00:53:30.548473+00:00",
+  "records": [
+    {
+      "archiveMode": "0644",
+      "bytes": 419,
+      "path": "custody/packet-assembly-refusal-note.json",
+      "sha256": "feb596d61af4970ed476dc621d149886885c80757f69769195a31055a1259cf8"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1150,
+      "path": "custody/packet-assembly-stat-observation.json",
+      "sha256": "d9161f9c691561e01eb591dc09618aaad81145a9f2fe7a28c299a6570258dc5d"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 892,
+      "path": "d5a-attempt1/ACTUAL_MAC_RESULT.json",
+      "sha256": "cc04cbad8697fd7f02bbec6eb418389b8f2be453d7ae7dd774d198c6a631d932"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1083,
+      "path": "d5a-attempt1/RESULT.json",
+      "sha256": "552fb72fa0bfc8665d34893c577be29a4a83f92449014761754e8c6fd652728a"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 614,
+      "path": "d5a-attempt1/STARTED.json",
+      "sha256": "64d58c7572c59a99e48160acd97c3261ce88559285fbf521d3b81d6de25f2d28"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 20303,
+      "path": "d5a-attempt1/TRANSPORT_PAYLOAD.zlib",
+      "sha256": "9a2af8458945376d6dec6f65e7fbf1013211dcc456be31922487aec129c33b0a"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 663,
+      "path": "d5a-attempt1/ssh.stderr.log",
+      "sha256": "24e1c71309a551745dd7268a59d409febffaf4dc9d3b42566c3c8bcefcd81dc4"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1034,
+      "path": "d5a-attempt1/ssh.stdout.log",
+      "sha256": "5301705f27071b3b1eae9ed86cf98e791e0412e687bc6abce150b1e4072d88c5"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 5489,
+      "path": "d5a-attempt2/ACTUAL_MAC_RESULT.json",
+      "sha256": "39eebaf7d882f3867d9e1b917de10b7e5ee78db902b31c8fa923ea857a3ed5a6"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1100,
+      "path": "d5a-attempt2/RESULT.json",
+      "sha256": "34a1da0af55054e72882909e612d6c534d995cc7c7e0105f3abbbb9a3eaa2166"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 614,
+      "path": "d5a-attempt2/STARTED.json",
+      "sha256": "7120c34d8efaa4efa22184430cc54ba64e771c2e7dfed1df152d43e180320d84"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 20303,
+      "path": "d5a-attempt2/TRANSPORT_PAYLOAD.zlib",
+      "sha256": "9a2af8458945376d6dec6f65e7fbf1013211dcc456be31922487aec129c33b0a"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 0,
+      "path": "d5a-attempt2/ssh.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 5799,
+      "path": "d5a-attempt2/ssh.stdout.log",
+      "sha256": "cacb8ab42cae8c4d915e1b76b01c0eb4b3939e5305583fd02b7c2be7bbc9eb24"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 557,
+      "path": "d5a-source-expansion-review/CONTINUATION_ATTEMPT2.patch",
+      "sha256": "c37ef49f68a777ba0736f1c03bc77a7bb1e1b0bf61f6f12da53e060705b7e48c"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1111,
+      "path": "d5a-source-expansion-review/CONTINUATION_ATTEMPT2_REVIEW.json",
+      "sha256": "b6efe3a557b24ce4d993d937bcc2b11fbb6413012daaa3747058d95e3fb57ade"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 32069,
+      "path": "d5a-source-expansion-review/CONTROLLER_DELTA.patch",
+      "sha256": "c8c8f5be87993f80bab908ae14f9a873ed0e961fcf4bcc36cc7ffa4e511c501b"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1040,
+      "path": "d5a-source-expansion-review/FREEZE.json",
+      "sha256": "0e7ad911d0e3fbc32cf2e31ddbd976db03cd8f92f2dd66b534cc3d2630fee771"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 14467,
+      "path": "d5a-source-expansion-review/PLAN.json",
+      "sha256": "66d79db694c32fd098ae1f3edb23cae3ffdadc023f333f695d321c4ecd816702"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 20339,
+      "path": "d5a-source-expansion-review/PLAN_DELTA.patch",
+      "sha256": "35d9e57485c3e5b8ad297b58dc3b54e1541251f6a23710cda4ddfdc3597c2626"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1983,
+      "path": "d5a-source-expansion-review/SOURCE_ASSEMBLY.json",
+      "sha256": "4f2116aef352508c818c30b136b5423ef1193d18347fd00ca529f6eb5fbe841f"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 5005,
+      "path": "d5a-source-expansion-review/TRANSPORT_DELTA.patch",
+      "sha256": "3d88a272af866577f5cc6ff921120653457f76631624f5f390421092fe04ad64"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 823,
+      "path": "d5a-source-expansion-review/TRANSPORT_FREEZE.json",
+      "sha256": "41d62351883ec700e19c3e264d3af275bbce66744c8bafa4a99e4d8751a7c158"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 20303,
+      "path": "d5a-source-expansion-review/TRANSPORT_PAYLOAD.zlib",
+      "sha256": "9a2af8458945376d6dec6f65e7fbf1013211dcc456be31922487aec129c33b0a"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 1090,
+      "path": "d5a-source-expansion-review/TRANSPORT_REVIEW.json",
+      "sha256": "b2c3bd86126fbf838ff174756ee343189963ee397d1b23406fefdec4ff485804"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 26016,
+      "path": "d5a-source-expansion-review/d5a_source_expansion.py",
+      "sha256": "98b16666c1415bb7bdef8a0e0386ff3369c887e9d871973e52f25cbb9f074631"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 31596,
+      "path": "d5a-source-expansion-review/launch_d5a_source_windows.ps1",
+      "sha256": "4cf1ce724714227010f634043f2d4619c1a62c8ef42aa8a7c9225db185b00521"
+    },
+    {
+      "archiveMode": "0644",
+      "bytes": 31596,
+      "path": "d5a-source-expansion-review/launch_d5a_source_windows_attempt2.ps1",
+      "sha256": "cce2199edde0ef82862a7c5cc7dc1dd3e14b1c4fcd4ddb10b98ea992c232a4c2"
+    }
+  ],
+  "schema": "otzaria.r6-d5a-actual-source-preparation-custody/1",
+  "sourceSHA": "6b1a7b9431325e0c00cc04763011596723a04d96"
+}
