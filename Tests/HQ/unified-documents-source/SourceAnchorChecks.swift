@@ -91,10 +91,18 @@ private enum Fixture {
 private enum SourceAnchorChecks {
     static func main() throws {
         var passed = 0
+        var failures: [String] = []
         func check(_ name: String, _ body: () throws -> Void) throws {
-            try body()
-            passed += 1
-            print("PASS \(name)")
+            FileHandle.standardError.write(Data("START \(name)\n".utf8))
+            do {
+                try body()
+                passed += 1
+                FileHandle.standardError.write(Data("PASS \(name)\n".utf8))
+            } catch {
+                let failure = "\(name): \(error)"
+                failures.append(failure)
+                FileHandle.standardError.write(Data("FAIL \(failure)\n".utf8))
+            }
         }
 
         try check("original-witness-export-retains-all-metadata-and-no-new-schema") {
@@ -219,8 +227,15 @@ private enum SourceAnchorChecks {
 
         try check("no-quote-search-rebinding-and-no-cross-work-or-backend-match") {
             let anchor = OtzariaSourceAnchorBridge.project(annotationUUID: Fixture.uuid, metadata: try Fixture.metadata())
-            try requireIssue(.quoteMismatch) {
+            // A two-unit insertion places the old start inside the emoji. The
+            // boundary guard must reject it before quotation comparison.
+            try requireIssue(.invalidUTF16Boundary) {
                 _ = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(text: "xx" + Fixture.text), variant: .withoutDiacritics)
+            }
+            // This insertion leaves both old boundaries valid, so the distinct
+            // byte-exact quotation check must reject it without searching.
+            try requireIssue(.quoteMismatch) {
+                _ = try OtzariaSourceAnchorBridge.match(anchor, against: Fixture.source(text: "prefix " + Fixture.text), variant: .withoutDiacritics)
             }
             for locator in [TextLocator(backend: .otzaria, workKey: "book:18", position: .legacyLine(43)),
                             TextLocator(backend: .sefaria, workKey: "book:17", position: .legacyLine(43)),
@@ -273,7 +288,15 @@ private enum SourceAnchorChecks {
             let registry = try Fixture.registry()
             let url = try navigation.publicURL(registry: registry)
             let decoded = try NativePublicNavigationURLV2.decode(url, registry: registry)
-            try require(decoded.content == destination, "Original destination/revisions lost")
+            try require(decoded.content == navigation.intent.content, "Public identity destination changed")
+            try require(decoded.content?.sectionLocator.catalogRevision == nil && decoded.content?.sectionLocator.dataRevision == nil &&
+                decoded.content?.focusLocator?.catalogRevision == nil && decoded.content?.focusLocator?.dataRevision == nil,
+                "Provider revisions entered the public route")
+            try require(navigation.nativeDestination == destination && navigation.selection.reference == match.reference,
+                "Native provider destination/revisions lost")
+            try require(OtzariaSourceAnchorBridge.sameSourceIdentity(decoded.content!.sectionLocator, destination.sectionLocator) &&
+                OtzariaSourceAnchorBridge.sameSourceIdentity(decoded.content!.focusLocator!, match.reference),
+                "Public route changed stable source identity")
             try require(navigation.selection.range == match.range && navigation.intent.presentation == .newTab, "Native selection or presentation lost")
             try require(url.scheme == "maktabah" && url.path == "/v2/native.reader", "Invented route namespace")
         }
@@ -291,8 +314,10 @@ private enum SourceAnchorChecks {
         }
 
         let receipt: [String: Any] = ["suite": "PRO-03 Otzaria source-anchor focused checks", "passed": passed,
-            "failed": 0, "scope": "native source projection and codec composition; no live UI, database migration or SDK acceptance"]
+            "failed": failures.count, "failures": failures,
+            "scope": "native source projection and codec composition; no live UI, database migration or SDK acceptance"]
         let receiptBytes = try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
-        print(String(decoding: receiptBytes, as: UTF8.self))
+        FileHandle.standardOutput.write(receiptBytes + Data([0x0A]))
+        guard failures.isEmpty else { throw CheckFailure(description: "\(failures.count) focused case(s) failed") }
     }
 }
