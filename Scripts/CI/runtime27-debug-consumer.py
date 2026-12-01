@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+"""Explicit, bounded Debug consumers of the original successful SDK job.
+
+This composes original producers and guards. It cannot certify Native116,
+Study22, Release, a device/archive, or a TestFlight product. No GitHub identity
+is invented for a coordinated local execution.
+"""
+import argparse
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import runpy
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+CI = ROOT / "Scripts/CI"
+if str(CI) not in sys.path:
+    sys.path.insert(0, str(CI))
+import original_editor_debug_job_admission as debug_job
+import runtime27_interruption
+import runtime27_release_handoff as handoff
+from runtime27_hosted_inputs import immutable_app_inputs
+
+SCHEMA = "otzaria.explicit-debug-consumer/1"
+SELECTION_SCHEMA = "otzaria.explicit-debug-selection/1"
+PRODUCTS = "build/DerivedData/Build/Products"
+APP = PRODUCTS + "/Debug-iphonesimulator/Maktabah.app"
+SDK_EVIDENCE = "build/hq-stage2/original-editor"
+BUILD_RESULT = "build/hq-stage2/result.json"
+FORBIDDEN_ENV = ("FAITHFUL_RUNTIME27_RELEASE_MANIFEST", "FAITHFUL_RELEASE_XCTESTRUN",
+                 "FAITHFUL_DIAGNOSTIC_CASES", "FAITHFUL_RUNTIME27_MANIFEST")
+NO_CREDIT = {"full_native116_acceptance": False, "study22_acceptance": False,
+             "full_release_acceptance": False, "release_device_accepted": False,
+             "archive_accepted": False, "testflight_upload": False}
+
+
+def require(value, reason):
+    if not value:
+        raise RuntimeError(reason)
+
+
+def module(root, name):
+    return runpy.run_path(str(Path(root) / "Scripts/CI" / name))
+
+
+def digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def capture(root, *command):
+    return subprocess.check_output(command, cwd=root, text=True, timeout=120).strip()
+
+
+def owned(root, name, prefix):
+    require(isinstance(name, str) and name.startswith(prefix) and "\\" not in name
+            and not Path(name).is_absolute() and ".." not in Path(name).parts
+            and Path(name).as_posix() == name, "Unsafe owned input/output path")
+    path = Path(root) / name
+    require(path.resolve() == path, "Aliased owned input/output path")
+    return path
+
+
+def committed_json(root, name, prefix="Scripts/CI/"):
+    path = owned(root, name, prefix)
+    require(path.is_file(), "Missing exact committed input: " + name)
+    raw = path.read_bytes()
+    require(raw == subprocess.check_output(["git", "show", "HEAD:" + name], cwd=root, timeout=90),
+            "Input differs from committed bytes: " + name)
+    return json.loads(raw)
+
+
+def debug_environment(environment):
+    require(not any(environment.get(key) for key in FORBIDDEN_ENV),
+            "Explicit Debug cannot borrow Release, transferred or preselected matrix inputs")
+    require(environment.get("VALIDATING_BASELINE") in (None, "", "false"), "Baseline is not Debug acceptance")
+    require(environment.get("CONFIGURATION") in (None, "", "Debug")
+            and environment.get("PLATFORM_NAME") in (None, "", "iphonesimulator"),
+            "Only Debug iphonesimulator is admitted")
+
+
+@contextlib.contextmanager
+def environment(values):
+    before = {key: os.environ.get(key) for key in values}
+    os.environ.update(values)
+    try:
+        yield
+    finally:
+        for key, value in before.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+def selected_debug(root, admission):
+    debug_environment(os.environ)
+    require(os.environ.get("ORIGINAL_EDITOR_HOSTED_ADMISSION") in (None, "", admission),
+            "Explicit Debug SDK conflicts with inherited admission")
+    api = module(root, "hq-original-editor-distribution.py")
+    hosted = module(root, "original_editor_hosted_admission.py")
+    path = hosted["select_admission"](root, admission, api)
+    config = read(path)
+    require(debug_job.FIELD in config and debug_job.workflow_conclusion(config) == "failure",
+            "Explicit Debug requires the original validated successful_debug_job_scope")
+    return config
+
+
+def source_context(root, admission, *, current_build=False):
+    selected_debug(root, admission)
+    # The original current_app_source invokes the complete, committed original
+    # source gate. The existing native driver also checks generated projection,
+    # current product trees, original history and every execution input byte.
+    with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": admission}):
+        original = module(root, "runtime27-original-editor-native.py")
+        source = original["source_context"](require_current_build=current_build)
+    source["reviewed_driver_inputs"] = handoff.reviewed_driver_inputs(root)
+    return source
+
+
+def debug_context(root, admission, *, current_build=True):
+    require(sys.platform == "darwin", "Actual Apple tools and native products are required")
+    source = source_context(root, admission, current_build=current_build)
+    runtime_id = os.environ.get("FAITHFUL_RUNTIME27_IDENTIFIER")
+    require(runtime_id, "Explicit original SDK-matched runtime is required")
+    runtimes = json.loads(capture(root, "xcrun", "simctl", "list", "runtimes", "-j"))["runtimes"]
+    matches = [row for row in runtimes if row.get("isAvailable") and row.get("identifier") == runtime_id]
+    require(len(matches) == 1, "The exact selected native runtime is unavailable")
+    runtime = matches[0]
+    sdk = capture(root, "xcrun", "--sdk", "iphonesimulator", "--show-sdk-version")
+    require(sdk.split(".")[0] == "27" and runtime["version"].split(".")[:2] == sdk.split(".")[:2]
+            and (runtime.get("buildversion") or runtime.get("buildVersion")),
+            "Debug requires the actual SDK-matched OS27 runtime and build")
+    return {"schema": SCHEMA, "execution_origin": "EXPLICIT_COORDINATED_LOCAL_DEBUG",
+            "checkout_sha": source["checkout_sha"], "source": source,
+            "configuration": "Debug", "platform": "iphonesimulator",
+            "xcode": capture(root, "xcodebuild", "-version"),
+            "swift": capture(root, "xcrun", "swiftc", "--version"), "sdk": sdk,
+            "runtime": {"identifier": runtime_id, "version": runtime["version"],
+                        "build": runtime.get("buildversion") or runtime.get("buildVersion")}, **NO_CREDIT}
+
+
+def validate_build_binding(build, context, config, admission, admission_sha, raw, raw_sha, plan):
+    """Cross-bind actual original receipts; caller assertions grant no admission."""
+    require(build.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+            and build.get("checkout_sha") == context["checkout_sha"]
+            and build.get("application_source_sha") == context["source"]["application_source_sha"]
+            and all(build.get("application_trees", {}).get(key) == context["source"]["application_trees"][key]
+                    for key in ("Source", "Vendor", "Maktabah.xcodeproj")),
+            "Require the genuine matching original app/UI build")
+    require("original_editor_routes" not in build, "Single Debug cannot consume or fabricate full-three routes")
+    admitted = build.get("original_editor_distribution", {})
+    require(raw.get("schema") == 3 and all(admitted.get(key) == value for key, value in raw.items())
+            and admitted.get("admission_path") == admission
+            and admitted.get("admission_sha256") == admission_sha
+            and admitted.get("source_sha") == config["source_sha"]
+            and admitted.get("hosted_producer", {}).get(debug_job.FIELD) == config[debug_job.FIELD],
+            "Build is not bound to the exact original single-admission receipt")
+    require(plan.get("receipt_sha256") == raw_sha and plan.get("configuration") == "Debug"
+            and plan.get("platform") == "iphonesimulator" and plan.get("source_sha") == config["source_sha"],
+            "Original app target plan does not bind this Debug admission")
+    require(build.get("xcode") == context["xcode"] and build.get("swift") == context["swift"]
+            and build.get("sdk_version") == context["sdk"], "Actual app and current Apple toolchain differ")
+    require(build.get("simulator_embedded_data_profile") == "miniTest10",
+            "Original cold native journeys require the build-time miniTest10 profile")
+    return admitted
+
+
+def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None):
+    """Re-enter original admission, signatures, source/ABI and embedding checks."""
+    root, evidence = Path(root), Path(evidence)
+    require(evidence.resolve() == evidence and evidence.is_relative_to(root / "build")
+            and not evidence.exists(), "Retain the previous SDK verification attempt")
+    context = context or debug_context(root, admission)
+    config = selected_debug(root, admission)
+    raw_path = root / SDK_EVIDENCE / "distribution-admission.json"
+    raw = read(raw_path)
+    build = read(root / BUILD_RESULT)
+    admitted = validate_build_binding(build, context, config, admission, digest(root / admission),
+                                     raw, digest(raw_path), read(root / SDK_EVIDENCE / "app-target-plan.json"))
+    info = root / APP / "Info.plist"
+    require(digest(info) == build.get("built_app_info_sha256")
+            and plistlib.loads(info.read_bytes()).get("OtzariaDefaultDataProfile") == "miniTest10",
+            "Actual built app lost its original embedded native profile")
+    evidence.mkdir(parents=True)
+    api = module(root, "hq-original-editor-distribution.py")
+    # A fabricated local JSON receipt is insufficient: repeat the original
+    # authenticated provenance, exact exported inventory and binary signatures.
+    fresh = api["admit"](root, admission, evidence, swift=context["swift"], sdk=context["sdk"])
+    require(fresh.get("schema") == 3 and fresh.get("admission_path") == admission
+            and all(raw.get(key) == value for key, value in fresh.items()),
+            "Original build admission differs from freshly verified original SDK provenance")
+    api["require_unchanged"](root, admitted)
+    embedding = root / SDK_EVIDENCE / "app-embedding.json"
+    embedding_bytes = embedding.read_bytes()
+    (evidence / "app-embedding.json").write_bytes(embedding_bytes)
+    verification = api["verify_built_app"](root, admitted, root / APP, evidence, after_ui=after_ui)
+    require(embedding.read_bytes() == embedding_bytes, "Original embedding receipt changed during verification")
+    row = {"path": raw_path.relative_to(root).as_posix(), "sha256": digest(raw_path),
+           "evidence": SDK_EVIDENCE, "admission_path": admission,
+           "admission_sha256": digest(root / admission), "scope": SCHEMA,
+           "build_receipt_sha256": digest(root / BUILD_RESULT), **NO_CREDIT}
+    result = {"schema": SCHEMA, "status": "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED",
+              "binding": row, "verification": verification, "context": context, **NO_CREDIT}
+    handoff.write_json(evidence / "RESULT.json", result)
+    return row, admitted, result
+
+
+def product_fingerprint(root):
+    root = Path(root)
+    products = root / PRODUCTS
+    runs = list(products.glob("Maktabah-iOS_iphonesimulator*-arm64.xctestrun"))
+    require(len(runs) == 1, "Missing/ambiguous original UI xctestrun")
+    paths = [root / APP, products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app", runs[0]]
+    inventory = handoff.inventory(root, paths)
+    handoff.original_xctestrun(root, {"products": inventory})
+    return inventory
+
+
+def hosted_product_fingerprint(root):
+    """Use the original hosted build's exact plug-in/signature-storage rule."""
+    root = Path(root)
+    products = root / PRODUCTS
+    runs = list(products.glob("Maktabah-iOS_iphonesimulator*-arm64.xctestrun"))
+    require(len(runs) == 1, "Missing/ambiguous original UI xctestrun")
+    return {"app": immutable_app_inputs(root / APP),
+            "ui": handoff.inventory(root, [products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app", runs[0]])}
+
+
+def selection_contract(root, name):
+    selected = committed_json(root, name)
+    require(set(selected) == {"schema", "device", "case_ids"} and selected["schema"] == SELECTION_SCHEMA,
+            "Use a reviewed bounded Debug selection, not a Release/Native acceptance manifest")
+    device = selected["device"]
+    sizes = {"ipad11": "11", "ipad13": "13", "iphone": "phone"}
+    require(device in sizes, "Unsupported native device scope")
+    requested = selected["case_ids"]
+    require(isinstance(requested, list) and requested and len(set(requested)) == len(requested)
+            and all(isinstance(case, str) and re.fullmatch(r"\w+/test\w+", case) for case in requested),
+            "Select exact unique original test methods")
+    require(not any(case.startswith(("MiniAppsAnnotationAcceptanceTests/", "HanlinLiveProviderAcceptanceTests/",
+                                     "OriginalEditorAnnotationAcceptanceTests/")) for case in requested),
+            "This selection requires its separate original live/producer/receipt driver")
+    original = committed_json(root, "docs/hq-integration/runtime27/R27_CASES.json", "docs/hq-integration/runtime27/")
+    release = committed_json(root, "Scripts/CI/runtime27-release-manifest.json")
+    cohorts = [row for row in release["configurations"] if row["device_size"] == sizes[device]
+               and row["data_profile"] == "miniTest10" and "content_size" not in row]
+    require(len(cohorts) == 1, "Missing original device/oracle contract")
+    cohort = cohorts[0]
+    rows = {row["case_id"]: row for row in original["cases"] + original.get("supplemental_cases", [])
+            if row["device"] == device}
+    allowed = set(rows) | set(cohort["required_ui_cases"])
+    require(set(requested) <= allowed, "Selection is absent from the current original native source contract")
+    oracles = list(cohort.get("required_oracle_cases", []))
+    cases = requested + [case for case in oracles if case not in requested]
+    native = module(root, "runtime27.py")
+    original_groups = native["execution_groups"](original)
+    matched = [group for group in original_groups if set(requested) & set(group["case_ids"])]
+    require(len(matched) <= 1, "Keep one original native cohort per bounded attempt; do not collapse its interaction services")
+    group = matched[0] if matched else {"label": sizes[device], "size": sizes[device], "hid_comparison": False}
+    require(group["size"] == sizes[device], "Original native cohort belongs to another device")
+    needs_hid = bool(original.get("hid_comparison") and group.get("hid_comparison", True))
+    # The original release interaction predicate also covers Study additions
+    # that were not members of the historical Native116 catalog.
+    needs_hid = needs_hid or module(root, "runtime27-release.py")["requires_native_hid"](cases)
+    declarations = module(root, "verify-faithful-xctest.py")["validate_selections"](
+        cases, Path(root) / "Maktabah-iOSUITests")
+    require(declarations["status"] == "DECLARATIONS_MATCH",
+            "Selected methods are absent from this exact checkout: " + json.dumps(declarations, sort_keys=True))
+    catalog = [{"case_id": case, "device": device, "status": "NOT_RUN",
+                "oracle": rows.get(case, {}).get("oracle", "Unchanged original method assertions and device oracle")}
+               for case in cases]
+    contract = {"schema_version": 1, "cases": catalog, "execution_case_ids": cases,
+                "execution_groups": [{"label": group["label"], "size": sizes[device], "case_ids": cases,
+                                      "hid_comparison": needs_hid}], "hid_comparison": needs_hid,
+                "diagnostic_only": True, "required_nonzero_cases": len(cases),
+                "scope": "EXPLICIT_FOCUSED_DEBUG_UI_ONLY", "selection_input_sha256": digest(Path(root) / name),
+                "required_original_oracle_cases": oracles, **NO_CREDIT}
+    native["execution_groups"](contract)
+    return contract
+
+
+def require_fresh_matrix(root, groups):
+    artifacts = Path(root) / "build/artifacts"
+    require(not (artifacts / "faithful-ipad-matrix.json").exists(), "Retain the previous native matrix before another attempt")
+    for group in groups:
+        label = group["label"]
+        for folder, pattern in [(artifacts, "result-" + label + ".xcresult"),
+                                (artifacts, "test-simulator-" + label + ".log"),
+                                (artifacts / "runtime27", "verified-" + label + "*")]:
+            require(not list(folder.glob(pattern)), "Native evidence from a previous attempt must not be overwritten")
+
+
+def validate_matrix_result(report, contract, matrix, context):
+    groups = contract["execution_groups"]
+    devices = matrix.get("devices", [])
+    require(matrix.get("appSHA") == context["checkout_sha"] and matrix.get("configuration") == "Debug"
+            and matrix.get("selectedRuntimeIdentifier") == context["runtime"]["identifier"]
+            and matrix.get("fullMatrixAcceptance") is False
+            and matrix.get("diagnosticCases") == contract["execution_case_ids"],
+            "Original matrix identity or bounded selection changed")
+    require(len(devices) == len(groups) and {d["label"] for d in devices} == {g["label"] for g in groups}
+            and all(d.get("status") == "EXECUTED_PASS" and d.get("ownedSimulatorCleanup") == "PASS"
+                    and d.get("runtime", {}).get("identifier") == context["runtime"]["identifier"]
+                    and d.get("runtime", {}).get("version") == context["runtime"]["version"]
+                    and (d.get("runtime", {}).get("buildversion") or d.get("runtime", {}).get("buildVersion"))
+                        == context["runtime"]["build"] for d in devices),
+            "Actual native device/runtime/cleanup acceptance is incomplete")
+    require(report.get("executed_ui_pass") == len(contract["execution_case_ids"])
+            and all(report.get(key) == 0 for key in ("executed_ui_fail", "executed_ui_skip", "ui_not_run")),
+            "Every selected method and original oracle must pass with zero skips")
+
+
+class Consumer:
+    def __init__(self, args):
+        self.args = args
+        self.output = ROOT / "build/artifacts/runtime27-debug-consumer" / args.operation
+        require(not self.output.exists(), "Retain the previous bounded Debug attempt")
+        self.output.mkdir(parents=True)
+        self.original = module(ROOT, "runtime27.py")
+        self.original["OUT"].mkdir(parents=True, exist_ok=True)
+        self.controller = runtime27_interruption.InterruptController().install()
+        self.report = {"schema": SCHEMA, "status": "FAIL", "operation": args.operation,
+                       "native_cases_executed": 0, "configuration": "Debug", **NO_CREDIT}
+
+    def run(self, command, label, timeout):
+        name = "explicit-debug-" + self.args.operation + "-" + label + ".log"
+        require(not (self.original["OUT"] / name).exists(), "Previous command evidence must be retained")
+        record = {"command": command, "timeout_seconds": timeout, "log": str((self.original["OUT"] / name).relative_to(ROOT))}
+        self.report.setdefault("commands", []).append(record)
+        self.write()
+        start = time.monotonic()
+        code = self.original["run_logged"](command, name, timeout, interrupt_controller=self.controller)
+        record.update(exit_code=code, elapsed_seconds=time.monotonic() - start,
+                      log_sha256=digest(self.original["OUT"] / name))
+        self.write()
+        require(code == 0, "Original producer failed: " + label)
+
+    def write(self):
+        self.controller.apply_metadata(self.report)
+        handoff.write_json(self.output / "RESULT.json", self.report)
+
+    def execute(self):
+        args = self.args
+        context = debug_context(ROOT, args.debug_admission, current_build=args.operation != "build")
+        self.report["context_before"] = context
+        if args.operation == "build":
+            require(not (ROOT / BUILD_RESULT).exists(), "Retain the original app build attempt before rebuilding")
+            command = [sys.executable, "Scripts/CI/hq-stage2-focused-apple.py", "--build-for-testing",
+                       "--derived-data", "build/DerivedData", "--simulator-data-profile", "miniTest10",
+                       "--original-editor-admission", args.debug_admission]
+            for name in ("prepared_inputs_manifest", "prepared_inputs_sha256", "compiler_capacity_plans"):
+                if getattr(args, name):
+                    command += ["--" + name.replace("_", "-"), getattr(args, name)]
+            self.run(command, "original-app-build", 7200)
+            self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after")[2]
+            self.report["products_after"] = product_fingerprint(ROOT)
+            self.report["status"] = "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"
+            return
+        self.report["sdk_before"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-before", context=context)[2]
+        before = product_fingerprint(ROOT)
+        self.report["products_before"] = before
+        if args.operation == "hosted":
+            self.report["hosted_immutable_before"] = hosted_product_fingerprint(ROOT)
+            self.run([sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py", "--debug-admission", args.debug_admission],
+                     "original-hosted-menus-and-study-inputs", 7200)
+            hosted = read(ROOT / "build/artifacts/runtime27-hosted/RESULT.json")
+            require(hosted.get("status") == "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+                    and hosted.get("debug_consumer_scope") == SCHEMA and hosted.get("owned_cleanup") == "PASS",
+                    "Original hosted menu/Embedded source capture is incomplete")
+            self.report["original_hosted_result_sha256"] = digest(ROOT / "build/artifacts/runtime27-hosted/RESULT.json")
+        elif args.operation == "matrix":
+            contract = selection_contract(ROOT, args.selection)
+            require_fresh_matrix(ROOT, contract["execution_groups"])
+            selected = self.output / "selection.json"
+            handoff.write_json(selected, contract)
+            self.report["selection"] = contract
+            # The original matrix always stages Study source-oracle inputs;
+            # those original helpers refuse missing or changed provider receipts.
+            if contract["required_original_oracle_cases"]:
+                prototype = ROOT / handoff.PRODUCT_ROOTS[1]
+                require(prototype.is_dir(), "Build the unchanged original Safari prototype oracle before this cohort")
+                self.report["prototype_before"] = handoff.inventory(ROOT, [prototype])
+            if contract["hid_comparison"]:
+                require(not (self.original["OUT"] / "hid-tools.json").exists(), "Retain the previous original HID preparation")
+                self.run([sys.executable, "Scripts/CI/runtime27-hid.py", "prepare", "--out",
+                          str(self.original["OUT"] / "hid-tools.json")], "original-hid-prepare", 360)
+            with environment({"VALIDATING_BASELINE": "false", "FAITHFUL_RUNTIME27_MANIFEST": str(selected)}):
+                try:
+                    self.run([sys.executable, "Scripts/CI/run-faithful-ipad-matrix.py"], "original-matrix", 16200)
+                finally:
+                    self.original["collect_cases"](self.report, contract)
+            matrix = read(ROOT / "build/artifacts/faithful-ipad-matrix.json")
+            validate_matrix_result(self.report, contract, matrix, context)
+            self.report["native_cases_executed"] = len(contract["execution_case_ids"])
+            self.report["original_matrix_sha256"] = digest(ROOT / "build/artifacts/faithful-ipad-matrix.json")
+            if contract["required_original_oracle_cases"]:
+                require(handoff.inventory(ROOT, [prototype]) == self.report["prototype_before"], "Original prototype changed during UI")
+        elif args.operation == "miniapps":
+            committed_json(ROOT, args.miniapps_inputs)
+            with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": args.debug_admission,
+                              "OTZARIA_MINIAPPS_PRODUCER_INPUTS": args.miniapps_inputs}):
+                driver = module(ROOT, "otzaria-miniapps-native.py")
+                require(not driver["OUT"].exists(), "Retain the original MiniApps attempt")
+                require_fresh_matrix(ROOT, driver["GROUPS"])
+                original = module(ROOT, "run-current-miniapps-native.py")
+                original["require_existing_build"](ROOT, driver["source_context"]())
+                original["preserve_original_build_audits"](ROOT, self.output)
+                code, result = original["run_original_functions"](driver)
+                self.report["original_miniapps"] = result
+                outcome = read(driver["OUT"] / "result.json")
+                require(code == 0 and outcome.get("status") == "ACTUAL_TWO_APP_CONSUMER_UI_EXECUTED_PASS",
+                        "Original MiniApps producer/wire/image-origin/three-case acceptance failed")
+                self.report["native_cases_executed"] = len(driver["SELECTORS"])
+                self.report["original_miniapps_result_sha256"] = digest(driver["OUT"] / "result.json")
+        self.report["products_after"] = product_fingerprint(ROOT)
+        if args.operation == "hosted":
+            self.report["hosted_immutable_after"] = hosted_product_fingerprint(ROOT)
+            require(self.report["hosted_immutable_after"] == self.report["hosted_immutable_before"],
+                    "Hosted build changed original app code/resources/UI products outside the original plug-in/signature rule")
+        else:
+            require(self.report["products_after"] == before, "Actual original app/UI/xctestrun products changed")
+        after = debug_context(ROOT, args.debug_admission)
+        require(after == context, "Actual source/toolchain/runtime context changed")
+        self.report["context_after"] = after
+        self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after", after_ui=True, context=after)[2]
+        self.report["status"] = "EXPLICIT_BOUNDED_DEBUG_CONSUMER_PASS"
+
+
+def arguments(argv=None):
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("operation", choices=["build", "hosted", "matrix", "miniapps"])
+    parser.add_argument("--debug-admission", required=True)
+    parser.add_argument("--selection")
+    parser.add_argument("--miniapps-inputs")
+    parser.add_argument("--prepared-inputs-manifest")
+    parser.add_argument("--prepared-inputs-sha256")
+    parser.add_argument("--compiler-capacity-plans")
+    args = parser.parse_args(argv)
+    require(bool(args.selection) == (args.operation == "matrix"), "Only matrix requires an exact committed selection")
+    require(bool(args.miniapps_inputs) == (args.operation == "miniapps"), "Only MiniApps requires its original committed producer inputs")
+    require(bool(args.prepared_inputs_manifest) == bool(args.prepared_inputs_sha256), "Prepared reuse needs its exact capture and digest")
+    require(args.operation == "build" or not (args.prepared_inputs_manifest or args.compiler_capacity_plans),
+            "Build preparation inputs cannot change native consumer selection")
+    return args
+
+
+def main(argv=None):
+    args = arguments(argv)
+    debug_environment(os.environ)
+    consumer = Consumer(args)
+    try:
+        consumer.execute()
+    except BaseException as error:
+        consumer.report.update(status="FAIL", error={"type": type(error).__name__, "message": str(error)})
+    finally:
+        consumer.write()
+        consumer.controller.restore()
+    print(json.dumps({key: consumer.report[key] for key in ("status", "operation", "native_cases_executed", *NO_CREDIT)}, indent=2))
+    return 0 if consumer.report["status"] in {"EXPLICIT_BOUNDED_DEBUG_CONSUMER_PASS", "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"} else 1
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    raise SystemExit(main())

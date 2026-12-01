@@ -1,0 +1,105 @@
+{
+  "schema": "otzaria.explicit-debug-consumer.portable-controls/1",
+  "status": "34_PORTABLE_BOUNDARY_CONTROLS_PASS",
+  "base": "2ded7016f2b04d04ccfb81eb788ed7757931e20c",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "PORTABLE_CONTROLS_FAIL",
+      "test_count": 27,
+      "exit_code": 1,
+      "elapsed_seconds": 0.7307470700034173,
+      "log": "build/debug-consumer-controls-20261201/attempt1/unittest.log",
+      "log_sha256": "6914405d331f4c289316f4fb47ec61d018289b80fbf4f6703552b9d17b90297c",
+      "receipt": "build/debug-consumer-controls-20261201/attempt1/RESULT.json",
+      "receipt_sha256": "72b5b1b246ff609fa873bdcade2421a817f9b074fae3fd7aad65a5dffdc36e8e",
+      "tested_source_sha256": {
+        "Scripts/CI/runtime27-debug-consumer.py": "2cd0600c3ba94d05e3cae75cdad79570da86521631a4816de2e13480b1040efc",
+        "Scripts/CI/original-editor-hosted-tests.py": "2dac3b12fa8b625729315e5f25ea891be816a6031879834c85ad3d8f08402f68",
+        "Scripts/CI/runtime27-hosted-source-inputs.py": "cca288267f5e2e3d1c7402a828bb0ccea40708e2731dd47bde928783ee42ace1",
+        "Scripts/CI/test-runtime27-debug-consumer.py": "b0df3f5f9fb1e87540fa307763bf4056897aab8c83ce65cddc5f7dc826231f6d"
+      }
+    },
+    {
+      "attempt": 2,
+      "status": "PORTABLE_CONTROLS_PASS",
+      "test_count": 32,
+      "exit_code": 0,
+      "elapsed_seconds": 2.091926355002215,
+      "log": "build/debug-consumer-controls-20261201/attempt2/unittest.log",
+      "log_sha256": "e06251ef3fcd457c36cd245d9ed13e6d56a63cb6f36ccc55241c30d7d756fb7c",
+      "receipt": "build/debug-consumer-controls-20261201/attempt2/RESULT.json",
+      "receipt_sha256": "af1bf1a0ad3f3fd3c489fe17ebb8381469e59593533ae862ed151be4ce5c6eb1",
+      "tested_source_sha256": {
+        "Scripts/CI/runtime27-debug-consumer.py": "71addca0a07e52eebf64687debd149c47df23280e80adf0cbf3579c96eedf343",
+        "Scripts/CI/original-editor-hosted-tests.py": "2dac3b12fa8b625729315e5f25ea891be816a6031879834c85ad3d8f08402f68",
+        "Scripts/CI/runtime27-hosted-source-inputs.py": "cca288267f5e2e3d1c7402a828bb0ccea40708e2731dd47bde928783ee42ace1",
+        "Scripts/CI/test-runtime27-debug-consumer.py": "e9ace4f99b1f8d8ae6f54dcd979060f898abea7b37ea50a081c9fd22e43a82f9"
+      }
+    },
+    {
+      "attempt": 3,
+      "status": "PORTABLE_CONTROLS_PASS",
+      "test_count": 34,
+      "exit_code": 0,
+      "elapsed_seconds": 1.0101044129987713,
+      "log": "build/debug-consumer-controls-20261201/attempt3/unittest.log",
+      "log_sha256": "d5f4f30d45eab3d20857fafc63e528ea171fe5ecfa7916420aece403b7dbc45d",
+      "receipt": "build/debug-consumer-controls-20261201/attempt3/RESULT.json",
+      "receipt_sha256": "fb25f7d44bb21b35551bbeef002d6ce3dbb566e63e212a8cfc8613f92ca25814",
+      "tested_source_sha256": {
+        "Scripts/CI/original-editor-hosted-tests.py": "2dac3b12fa8b625729315e5f25ea891be816a6031879834c85ad3d8f08402f68",
+        "Scripts/CI/runtime27-debug-consumer.py": "8f191f4dedb46332f37fb1f7bd542f15c2951f3fc8af159649e139e923f7b2d0",
+        "Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json": "5f873eb36f9d458e3c7d4aa2447518e842e21440026875dca173cf747334bb44",
+        "Scripts/CI/runtime27-debug-hanlin-phone.inputs.json": "66bf7f1d81ae6cf7a6da3ffdb203f29e681a1726de9e136b70f6f3ad6be2c3ff",
+        "Scripts/CI/runtime27-debug-study-ipad.inputs.json": "c96eeeaac79b175ff6be51fc6d53193ca51c3046540ebc99b8d77a43bee0e690",
+        "Scripts/CI/runtime27-hosted-source-inputs.py": "cca288267f5e2e3d1c7402a828bb0ccea40708e2731dd47bde928783ee42ace1",
+        "Scripts/CI/test-runtime27-debug-consumer.py": "a2b3eb370316d21f3ba944bff1f251112be213d2c298de915ffc52c9a16b47ab",
+        "docs/hq-integration/otz-pro03-debug-consumer-20261201/DEBUG_CONSUMER.md": "1f021b9e42fec5417952131ab26c6f1e066747da5f623c2c0c0fa48cbc5449e5"
+      }
+    }
+  ],
+  "first_failure": "One actual declaration-discovery control could not find Swift in default Google PATH; retained, no parser substitution",
+  "toolchain": "Python3.12.3; actual existing Swift6.4.3 x86_64-unknown-linux-gnu",
+  "formatting_after_controls": [
+    {
+      "path": "Scripts/CI/original-editor-hosted-tests.py",
+      "before": "2dac3b12fa8b625729315e5f25ea891be816a6031879834c85ad3d8f08402f68",
+      "after": "8f89c5a9eed84d346a3a596e969783c05440aeaf5e465f4d03fe00a1cbfcc5d8",
+      "only_removed_extra_EOF_blank_line": true,
+      "ast_unchanged": true
+    },
+    {
+      "path": "Scripts/CI/runtime27-hosted-source-inputs.py",
+      "before": "cca288267f5e2e3d1c7402a828bb0ccea40708e2731dd47bde928783ee42ace1",
+      "after": "411dbb9a856429f15a2f6f87c8976d8ffe94d0782cc8816da97fb3263e63b4eb",
+      "only_removed_extra_EOF_blank_line": true,
+      "ast_unchanged": true
+    }
+  ],
+  "current_source_selector_verification": {
+    "status": "DECLARATIONS_MATCH",
+    "path": "build/debug-consumer-controls-20261201/current-source-selectors.json",
+    "sha256": "45c6b36009092ce9a1c2228b4077473d1a4bc94a9ccd64d692ea4d6a9a097583",
+    "source_tree": "802752cca4241c02294b882a004be13b306f2933",
+    "unique_method_count": 6,
+    "elapsed_seconds": 6.567100295011187,
+    "scope": "CURRENT_COMMITTED_UI_SWIFT_AST_DECLARATIONS_ONLY"
+  },
+  "final_source_sha256": {
+    "Scripts/CI/original-editor-hosted-tests.py": "8f89c5a9eed84d346a3a596e969783c05440aeaf5e465f4d03fe00a1cbfcc5d8",
+    "Scripts/CI/runtime27-debug-consumer.py": "8f191f4dedb46332f37fb1f7bd542f15c2951f3fc8af159649e139e923f7b2d0",
+    "Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json": "5f873eb36f9d458e3c7d4aa2447518e842e21440026875dca173cf747334bb44",
+    "Scripts/CI/runtime27-debug-hanlin-phone.inputs.json": "66bf7f1d81ae6cf7a6da3ffdb203f29e681a1726de9e136b70f6f3ad6be2c3ff",
+    "Scripts/CI/runtime27-debug-study-ipad.inputs.json": "c96eeeaac79b175ff6be51fc6d53193ca51c3046540ebc99b8d77a43bee0e690",
+    "Scripts/CI/runtime27-hosted-source-inputs.py": "411dbb9a856429f15a2f6f87c8976d8ffe94d0782cc8816da97fb3263e63b4eb",
+    "Scripts/CI/test-runtime27-debug-consumer.py": "a2b3eb370316d21f3ba944bff1f251112be213d2c298de915ffc52c9a16b47ab",
+    "docs/hq-integration/otz-pro03-debug-consumer-20261201/DEBUG_CONSUMER.md": "1f021b9e42fec5417952131ab26c6f1e066747da5f623c2c0c0fa48cbc5449e5"
+  },
+  "app_builds_executed": 0,
+  "native_cases_executed": 0,
+  "full_native116_acceptance": false,
+  "study22_acceptance": false,
+  "full_release_acceptance": false,
+  "signing_acceptance": false
+}

@@ -5,6 +5,7 @@ This fills the existing R27 input dependency before its exact-products handoff.
 The original UI cohorts retain every case and both separate UI oracles;
 the two new saved-position UI cases are additionally required by the manifest.
 """
+import argparse
 import json
 import os
 import plistlib
@@ -36,12 +37,15 @@ def module(name):
 
 
 class Producer:
-    def __init__(self):
+    def __init__(self, *, debug_admission=None):
         require(sys.platform == "darwin", "Execute only against actual Apple native products")
         require(not OUT.exists(), "Keep the previous hosted attempt and its raw results")
         OUT.mkdir(parents=True)
         self.controller = runtime27_interruption.InterruptController().install()
         self.report = {"status": "FAIL", "native_ui_acceptance": False, "full_release_acceptance": False}
+        self.debug_admission = debug_admission
+        if debug_admission is not None:
+            self.report["debug_consumer_scope"] = module("runtime27-debug-consumer.py")["SCHEMA"]
         self.udid = None
         self.projected = False
         self.before_project_sha256 = None
@@ -184,16 +188,23 @@ class Producer:
         return found
 
     def execute(self):
-        context = handoff.context(ROOT)
+        debug = module("runtime27-debug-consumer.py") if self.debug_admission is not None else None
+        context = (debug["debug_context"](ROOT, self.debug_admission) if debug is not None else handoff.context(ROOT))
         self.report["context"] = context
         build = handoff.read_json(ROOT / "build/hq-stage2/result.json")
         require(build.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
                 and build.get("checkout_sha") == context["checkout_sha"], "Require the original successful same-source UI build")
         original_pack(PARTIAL, ROOT)
-        route = build["original_editor_routes"]
-        sdk = module("original_editor_sdk_routes.py")
-        self.report["sdk_before"] = sdk["verify"](ROOT, route["path"], "Debug", "iphonesimulator", APP,
-                                                  route_sha256=route["sha256"])
+        if debug is not None:
+            self.report["sdk_before"] = debug["verify_debug_sdk"](
+                ROOT, self.debug_admission, OUT / "debug-sdk-before", context=context)[2]
+            projection_arguments = ["--debug-admission", self.debug_admission]
+        else:
+            route = build["original_editor_routes"]
+            sdk = module("original_editor_sdk_routes.py")
+            self.report["sdk_before"] = sdk["verify"](ROOT, route["path"], "Debug", "iphonesimulator", APP,
+                                                      route_sha256=route["sha256"])
+            projection_arguments = ["--routes", route["path"], "--routes-sha256", route["sha256"]]
         self.run(["codesign", "--verify", "--deep", "--strict", str(APP)], "verify-original-app-signature", 120)
         before_entitlements = self.app_entitlements("original-app-entitlements")
         before = immutable_app_inputs(APP)
@@ -205,8 +216,8 @@ class Producer:
         self.before_project_sha256 = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
         self.projected = True
         self.run([sys.executable, "Scripts/CI/original-editor-hosted-tests.py", "prepare", "--evidence",
-                  str((OUT / "project-projection").relative_to(ROOT)), "--routes", route["path"],
-                  "--routes-sha256", route["sha256"]], "prepare-original-hosted-imports", 180)
+                  str((OUT / "project-projection").relative_to(ROOT)), *projection_arguments],
+                 "prepare-original-hosted-imports", 180)
         self.run(["xcodebuild", "build-for-testing", "-workspace", "Maktabah.xcworkspace", "-scheme", TARGET,
             "-clonedSourcePackagesDirPath", "build/SourcePackages", "-configuration", "Debug",
             "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", "build/DerivedData",
@@ -247,8 +258,14 @@ class Producer:
         handoff.write_json(context_path, captured_context)
         self.report["oracle"] = module("study-layout-source-oracle.py")["seal"](
             PARTIAL, captures[0], context_path, ROOT / "build/study-layout-source-oracle", ROOT)
-        self.report["sdk_after"] = sdk["verify"](ROOT, route["path"], "Debug", "iphonesimulator", APP,
-                                                 route_sha256=route["sha256"], after_ui=True)
+        if debug is not None:
+            self.report["sdk_after"] = debug["verify_debug_sdk"](
+                ROOT, self.debug_admission, OUT / "debug-sdk-after", after_ui=True)[2]
+            require(debug["debug_context"](ROOT, self.debug_admission) == context,
+                    "Actual Debug source/toolchain/runtime context changed during hosted execution")
+        else:
+            self.report["sdk_after"] = sdk["verify"](ROOT, route["path"], "Debug", "iphonesimulator", APP,
+                                                     route_sha256=route["sha256"], after_ui=True)
         require(immutable_app_inputs(APP) == before and original_ui[0].read_bytes() == ui_bytes,
                 "Original app/UI products changed during actual native execution")
         self.report.update(status="ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS", menu_cases=list(MENU_CASES),
@@ -292,7 +309,10 @@ class Producer:
 
 
 def main():
-    producer = Producer()
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("--debug-admission")
+    args = parser.parse_args()
+    producer = Producer(debug_admission=args.debug_admission)
     try:
         producer.execute()
     except BaseException as error:

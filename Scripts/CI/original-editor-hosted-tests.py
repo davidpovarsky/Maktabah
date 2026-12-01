@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 
@@ -60,11 +61,17 @@ def project_path():
     return path
 
 
-def prepare(route_path, route_sha, evidence):
+def prepare(route_path, route_sha, evidence, *, debug_admission=None):
     require(sys.platform == "darwin", "This projection must inspect Apple's real generated project")
     require(not evidence.exists(), "Retain the existing attempt; do not overwrite evidence")
-    row, admitted = routes.admitted_route(
-        ROOT, route_path, route_sha, "Debug", "iphonesimulator")
+    if debug_admission is not None:
+        require(not route_path and not route_sha, "Single Debug cannot use full-three routes")
+        debug = runpy.run_path(str(ROOT / "Scripts/CI/runtime27-debug-consumer.py"))
+        row, admitted, debug_proof = debug["verify_debug_sdk"](
+            ROOT, debug_admission, evidence.with_name(evidence.name + "-debug-sdk"))
+    else:
+        row, admitted = routes.admitted_route(
+            ROOT, route_path, route_sha, "Debug", "iphonesimulator")
     project = project_path()
     raw = project.read_bytes()
     before = parsed(project)
@@ -159,6 +166,11 @@ def prepare(route_path, route_sha, evidence):
         "tests_executed": 0, "ordinary_ui_credit": False,
         "backup": str(backup.relative_to(ROOT)),
     }
+    if debug_admission is not None:
+        receipt.update(debug_consumer_scope=debug["SCHEMA"],
+                       debug_admission_path=debug_admission,
+                       debug_admission_sha256=debug_proof["binding"]["admission_sha256"],
+                       full_three_route_accepted=False, full_release_acceptance=False)
     publish_projection(project, raw, altered, evidence / "projection.json", receipt)
     return receipt
 
@@ -225,12 +237,17 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--routes")
     parser.add_argument("--routes-sha256")
+    parser.add_argument("--debug-admission")
     args = parser.parse_args()
     evidence = routes.owned(ROOT, args.evidence, "build/")
     if args.command == "prepare":
-        require(args.routes and args.routes_sha256, "Exact admitted routes are required")
-        result = prepare(args.routes, args.routes_sha256, evidence)
+        if args.debug_admission is not None:
+            require(not args.routes and not args.routes_sha256, "Select one explicit SDK admission mechanism")
+        else:
+            require(args.routes and args.routes_sha256, "Exact admitted routes are required")
+        result = prepare(args.routes, args.routes_sha256, evidence, debug_admission=args.debug_admission)
     else:
-        require(not args.routes and not args.routes_sha256, "Restore uses its retained exact receipt")
+        require(not args.routes and not args.routes_sha256 and args.debug_admission is None,
+                "Restore uses its retained exact receipt")
         result = restore(evidence)
     print(json.dumps(result, sort_keys=True, indent=2))
