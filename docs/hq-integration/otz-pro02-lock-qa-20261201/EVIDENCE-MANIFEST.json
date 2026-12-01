@@ -1,0 +1,62 @@
+{
+  "PACKAGE-READBACK.json": {
+    "bytes": 374,
+    "sha256": "0908d2a020215b360f0fc90968349663d3a75b8347fa73ceb2ebb5eda54cc88f"
+  },
+  "PACKET.json": {
+    "bytes": 2166,
+    "sha256": "3bc24c13c69db34254b146130062bdf3ba4aa6b47f7cf0997f507a6ad461a37e"
+  },
+  "PREPARATION.json": {
+    "bytes": 1193,
+    "sha256": "1bbade0e1eb2493b60be18666cec23017b637086c1862fe2afa27cb69dcfcf1c"
+  },
+  "REVIEW.md": {
+    "bytes": 6847,
+    "sha256": "e5b95c9d23a6fabbcb989d3acfa40606ac59cf0892d38cd76f1f488fcb0928e6"
+  },
+  "WORKSPACE-SIZES.json": {
+    "bytes": 1988,
+    "sha256": "9be92384781a8d2565da5fc03791f0b337479c102632ca72b36224c8aeadf92a"
+  },
+  "portable-shape-v1/EXECUTION.json": {
+    "bytes": 3538,
+    "sha256": "0e1b8d9f08cf8c04d9f7993bb2f8231af64047f92064907edade523d78cd2772"
+  },
+  "portable-shape-v1/compile.stderr.log": {
+    "bytes": 569,
+    "sha256": "62517a5bee0f61669e90f7d8a248b1c71e44cc9e94168ff84cf9e64fdd13038a"
+  },
+  "portable-shape-v1/compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "portable-shape-v2/EXECUTION.json": {
+    "bytes": 4323,
+    "sha256": "013bc20fe8eb101cf991dd162647412c7949e020355928494cbdf9fd440bb2be"
+  },
+  "portable-shape-v2/compile.stderr.log": {
+    "bytes": 573,
+    "sha256": "adc3d99ad3bd651351e74b0f8b932524cac66d3dd83e5fda880f1aebef6e3a04"
+  },
+  "portable-shape-v2/compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "portable-shape-v2/executable-refusal.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "portable-shape-v2/executable-refusal.stdout.log": {
+    "bytes": 88,
+    "sha256": "05a16f1ff29682669aaf082b2b430606caa8d440720df1dbb4a538a588e4691e"
+  },
+  "portable-shape-v2/runner-refusal.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "portable-shape-v2/runner-refusal.stdout.log": {
+    "bytes": 81,
+    "sha256": "2533da725de951281815dd155112a32a1356ddc3b3310430d847889f95a00805"
+  }
+}
