@@ -252,6 +252,23 @@ class PrivateInventoryControls(unittest.TestCase):
             paths.private_directory(shared / "bad", fixture_metadata)
         self.assertFalse((shared / "bad").exists())
 
+    def test_private_restore_parent_replacement_during_metadata_is_rejected(self):
+        parent = self.root / "private-parent"
+        parent.mkdir(mode=0o700)
+        destination = parent / "restore-probe"
+        preserved = self.root / "preserved-test-parent"
+        def replace_named_parent(path):
+            if path == destination:
+                parent.rename(preserved)
+                parent.mkdir(mode=0o700)
+                destination.mkdir(mode=0o700)
+            return fixture_metadata(path)
+        with self.assertRaisesRegex(ReviewError, "PRIVATE_NAMED_PARENT_CHANGED"):
+            paths.private_directory(destination, replace_named_parent)
+        self.assertNotEqual(destination.stat().st_ino, (preserved / "restore-probe").stat().st_ino)
+        self.assertEqual(list(destination.iterdir()), [])
+        self.assertEqual(list((preserved / "restore-probe").iterdir()), [])
+
     def test_archive_member_escape_substitution_missing_and_duplicate_are_rejected(self):
         rows = [{"path": "/scope/file", "kind": "file"}]
         def archive(names):

@@ -380,15 +380,31 @@ def private_directory(path, metadata):
          and value.st_uid == os.geteuid() and stat.S_IMODE(value.st_mode) == 0o700
          and metadata(parent)["aclEntries"] == 0, "PRIVATE_OWNED_PARENT_REQUIRED")
     parent_fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    child_fd = None
     try:
         need(identity(os.fstat(parent_fd)) == identity(value), "PRIVATE_PARENT_OPEN_CHANGED")
         os.mkdir(path.name, mode=0o700, dir_fd=parent_fd)  # Exclusive; no reuse.
+        created = os.stat(path.name, dir_fd=parent_fd, follow_symlinks=False)
+        need(stat.S_ISDIR(created.st_mode) and created.st_uid == os.geteuid()
+             and stat.S_IMODE(created.st_mode) == 0o700, "PRIVATE_CREATED_DIRECTORY_REQUIRED")
+        child_fd = os.open(path.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                           dir_fd=parent_fd)
+        need(identity(os.fstat(child_fd)) == identity(created), "PRIVATE_CHILD_OPEN_CHANGED")
         os.fsync(parent_fd)
+        need(metadata(path)["aclEntries"] == 0, "PRIVATE_DESTINATION_ACL_REQUIRED")
+        named_parent = parent.lstat()
+        need(parent.resolve(strict=True) == parent
+             and (named_parent.st_dev, named_parent.st_ino, named_parent.st_uid,
+                  named_parent.st_gid, named_parent.st_mode)
+             == (value.st_dev, value.st_ino, value.st_uid, value.st_gid, value.st_mode),
+             "PRIVATE_NAMED_PARENT_CHANGED")
+        need(identity(os.fstat(child_fd)) == identity(created)
+             and identity(os.stat(path.name, dir_fd=parent_fd, follow_symlinks=False)) == identity(created)
+             and identity(path.lstat()) == identity(created), "PRIVATE_NAMED_CHILD_CHANGED")
     finally:
+        if child_fd is not None:
+            os.close(child_fd)
         os.close(parent_fd)
-    value = path.lstat()
-    need(value.st_uid == os.geteuid() and stat.S_IMODE(value.st_mode) == 0o700
-         and metadata(path)["aclEntries"] == 0, "PRIVATE_DESTINATION_REQUIRED")
     return path
 
 
