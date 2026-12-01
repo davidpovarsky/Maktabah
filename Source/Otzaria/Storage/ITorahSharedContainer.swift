@@ -702,9 +702,12 @@ enum ITorahSharedContainer: Sendable {
         }
 
         let isSameDirectory = legacyRoots.contains { $0.standardizedFileURL.path == destinationRoot.standardizedFileURL.path }
-        if isSameDirectory {
+        if isSameDirectory && !hasPendingMigration(profileID: profileID, sharedRoot: destinationRoot) {
             return
         }
+        // A matching legacy root must not bypass source-independent recovery.
+        // Keep the no-record fast return, and never use the destination as a source.
+        legacyRoots.removeAll { $0.standardizedFileURL.path == destinationRoot.standardizedFileURL.path }
 
         let completed = ITorahStorageLock.withLock(name: "migration-\(profileID)") {
             // Evaluate every component even when an earlier one needs a retry.
@@ -828,6 +831,23 @@ enum ITorahSharedContainer: Sendable {
         catch { return true } // An unreadable record must not authorize cleanup.
     }
 
+    /// Only inspect known private record paths; the same-root no-record path
+    /// must not perform corpus validation or staging cleanup.
+    private static func hasPendingMigration(profileID: String, sharedRoot: URL) -> Bool {
+        var payloads = [
+            OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .database, profileID: profileID)
+                .appendingPathComponent("seforim.db"),
+            OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .otzariaSearch, profileID: profileID),
+            OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .zayitSearch, profileID: profileID)
+                .appendingPathComponent("zayit-search-index", isDirectory: true)
+        ]
+        if profileID == OtzariaDataProfileRegistry.productionID {
+            payloads.append(sharedRoot.appendingPathComponent(otzariaNamespace, isDirectory: true)
+                .appendingPathComponent("SearchResources", isDirectory: true).appendingPathComponent("lexical.db"))
+        }
+        return payloads.contains { migrationMayHavePendingRecord(for: $0) }
+    }
+
     private static func migrationPaths(
         for record: MigrationPendingRecord, kind: MigrationAssetKind,
         profileID: String, destinationPayload: URL, destinationMetadata: URL?
@@ -914,9 +934,12 @@ enum ITorahSharedContainer: Sendable {
     }
 
     /// Reject unknown members before any recovery mutation. In a completed
-    /// publication, missing previous members can be interrupted cleanup.
+    /// publication, missing previous members can be interrupted cleanup. The
+    /// optional directory-size relaxation is read-only admission for recovery;
+    /// it grants no retirement authority before canonical candidate validation.
     private static func migrationPublicationState(
-        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?,
+        allowPublishedDirectoryRetirement: Bool = false
     ) throws -> MigrationPublicationState {
         let staged = try migrationFileIdentity(at: paths.stagedPayload)
         let destination = try migrationFileIdentity(at: paths.destinationPayload)
@@ -925,9 +948,23 @@ enum ITorahSharedContainer: Sendable {
         let metadataBackup = try paths.metadataBackup.flatMap { try migrationFileIdentity(at: $0) }
         let metadataMatches = try migrationMetadataMatches(at: paths.destinationMetadata,
                                                            identity: destinationMetadata, bytes: metadata)
+        let published = destination == record.incomingPayload
+        let knownPublishedDirectoryBackup: Bool
+        if allowPublishedDirectoryRetirement, published, metadataMatches, staged == nil,
+           let backup, let previous = record.previousPayload,
+           backup.type == FileAttributeType.typeDirectory.rawValue,
+           previous.type == FileAttributeType.typeDirectory.rawValue,
+           backup.device == previous.device, backup.inode == previous.inode {
+            // Recursive retirement can change a directory's size without
+            // changing the recorded local object. Never use this for rollback.
+            knownPublishedDirectoryBackup = true
+        } else {
+            knownPublishedDirectoryBackup = false
+        }
         guard staged == nil || staged == record.incomingPayload,
               destination == nil || destination == record.incomingPayload || destination == record.previousPayload,
-              backup == nil || (record.previousPayload != nil && backup == record.previousPayload),
+              backup == nil || (record.previousPayload != nil
+                && (backup == record.previousPayload || knownPublishedDirectoryBackup)),
               metadataBackup == nil || (record.previousMetadata != nil && metadataBackup == record.previousMetadata),
               !(staged != nil && destination == record.incomingPayload),
               !(record.previousPayload != nil && destination == record.previousPayload && backup == record.previousPayload),
@@ -936,7 +973,6 @@ enum ITorahSharedContainer: Sendable {
               destinationMetadata == nil || destinationMetadata == record.previousMetadata || metadataMatches else {
             throw migrationFailure("Conflicting transaction member; all files retained")
         }
-        let published = destination == record.incomingPayload
         if published {
             guard metadataMatches else { throw migrationFailure("Published payload has conflicting identity") }
         } else {
@@ -1034,10 +1070,12 @@ enum ITorahSharedContainer: Sendable {
     }
 
     private static func retireCompletedMigration(
-        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?,
+        allowPublishedDirectoryRetirement: Bool = false
     ) throws {
         let fm = FileManager.default
-        let state = try migrationPublicationState(record, paths: paths, metadata: metadata)
+        let state = try migrationPublicationState(record, paths: paths, metadata: metadata,
+                                                 allowPublishedDirectoryRetirement: allowPublishedDirectoryRetirement)
         guard state.destinationPayload == record.incomingPayload, state.metadataMatchesIncoming,
               try readMigrationRecord(at: paths.record) == record else {
             throw migrationFailure("Cannot retire an unverified transaction")
@@ -1094,15 +1132,23 @@ enum ITorahSharedContainer: Sendable {
             let paths = try migrationPaths(for: record, kind: kind, profileID: profileID,
                                            destinationPayload: destinationPayload, destinationMetadata: destinationMetadata)
             let metadata = try retainedMigrationMetadata(record, paths: paths)
-            let state = try migrationPublicationState(record, paths: paths, metadata: metadata)
+            let state = try migrationPublicationState(record, paths: paths, metadata: metadata,
+                                                     allowPublishedDirectoryRetirement: true)
             let candidate = state.stagedPayload == record.incomingPayload ? paths.stagedPayload
                 : (state.destinationPayload == record.incomingPayload ? paths.destinationPayload : nil)
             guard let candidate, validatePendingMigrationCandidate(candidate, record: record, paths: paths) else {
                 try restorePreviousMigrationPair(record, paths: paths, metadata: metadata)
                 throw migrationFailure("Incoming candidate failed recovery validation; record retained")
             }
-            try continueMigrationPublication(record, paths: paths, metadata: metadata)
-            try retireCompletedMigration(record, paths: paths, metadata: metadata)
+            if state.destinationPayload == record.incomingPayload {
+                // Only the successfully validated canonical pair authorizes
+                // resuming retirement of its same-object directory backup.
+                try retireCompletedMigration(record, paths: paths, metadata: metadata,
+                                             allowPublishedDirectoryRetirement: true)
+            } else {
+                try continueMigrationPublication(record, paths: paths, metadata: metadata)
+                try retireCompletedMigration(record, paths: paths, metadata: metadata)
+            }
             return .recovered
         } catch {
             NSLog("ITorahSharedContainer: Pending migration retained for %@: %@",
