@@ -1,0 +1,73 @@
+name: Original full-v40 installer and retained UI in one private job
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact published source including final UI profile and qualified SDK admissions
+        required: true
+        type: string
+      reserved_other_bytes:
+        description: Explicit reservation for other disk growth; zero means no other concurrent growth
+        required: true
+        default: '0'
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: original-full-v40-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-full-v40:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    env:
+      EXPECTED_CHECKOUT_SHA: ${{ inputs.expected_sha }}
+      V40_RESERVED_OTHER_BYTES: ${{ inputs.reserved_other_bytes }}
+      ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
+      ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MAKTABAH_OWNER_VERIFICATION_KEY: ${{ secrets.MAKTABAH_OWNER_VERIFICATION_KEY || vars.MAKTABAH_OWNER_VERIFICATION_KEY }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the original owner's pinned verification dependency
+        run: python3 -m pip install cryptography==43.0.3
+      - name: Admit actual job and frozen original inputs before private downloads
+        id: admission
+        run: python3 Scripts/CI/current_full_v40_hosted.py prepare
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Use Rust only when the exact original HQ source requests it
+        if: ${{ steps.admission.outputs.rebuild_zayit == 'true' }}
+        uses: dtolnay/rust-toolchain@stable
+      - name: Ensure the original catalog compiler's zstd prerequisite
+        run: |
+          if ! brew --prefix zstd >/dev/null 2>&1; then
+            brew install zstd
+          fi
+      - name: Select the genuine qualified SDK and installed matching runtime
+        run: >-
+          python3 Scripts/CI/select-runtime27-toolchain.py --github-env
+          --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION"
+          --report build/artifacts/current-full-v40-hosted/toolchain-selection.json
+      - name: Build once and admit each unchanged native phase within the real job budget
+        run: python3 Scripts/CI/current_full_v40_hosted.py execute
+      - name: Retain all observed original and nested SDK evidence privately, including failures
+        if: ${{ always() }}
+        run: python3 Scripts/CI/current_full_v40_hosted.py retain

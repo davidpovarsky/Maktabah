@@ -1,0 +1,140 @@
+{
+  "schema": "otzaria.independent-miniapps-owner-input-route-source-review/1",
+  "status": "CLEAR",
+  "reviewed_at_utc": "2026-11-30 03:58:24 UTC",
+  "reviewer": "ChatGPT built-in subagent /root/wave3_ui",
+  "base_source": "97ed7adc89be7ae809ed05b9f2661291ee69d616",
+  "reviewed_commit": "64718996f9f42214dffca801ec03f004bc53896c",
+  "actual_oracle_head": "64718996f9f42214dffca801ec03f004bc53896c",
+  "actual_oracle_tracked_worktree_clean": true,
+  "source_readback_job": "job_9d1bb470610746a78d8f5482795e458c",
+  "scope": "Read-only source and existing evidence review; no controls or native work rerun.",
+  "source_inputs": {
+    ".github/workflows/otzaria-current-miniapps-native.yml": {
+      "bytes": 5350,
+      "sha256": "a9f0b93dc1b4cad9c9cd193b26ee24d6425fde87d4043a65643f312ca8bd307e"
+    },
+    "Scripts/CI/miniapps_private_input_routes.py": {
+      "bytes": 6989,
+      "sha256": "01e9d4abf2a37b769cebf9f3f37c2b95adb1241cd731b9db06d158454ceb5bb6"
+    },
+    "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-final-completion.inputs.json": {
+      "bytes": 1348,
+      "sha256": "c453305e5bf2dee43ffa61d29eed27365c46ec9cb7c40826e8843fe3851a1dab"
+    },
+    "Scripts/CI/restore-miniapps-private-producer.py": {
+      "bytes": 9739,
+      "sha256": "a04affb437e9b826d4075a8e2827e3e851b82b0a7a694c295256bd8999dd406b"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 13525,
+      "sha256": "a0f7051a0fc925b343972057346990506a8171bf17e33437847266a68e8594a3"
+    },
+    "Scripts/CI/test-retain-current-miniapps-final-evidence.py": {
+      "bytes": 17304,
+      "sha256": "170f2a1e859f0ce0f6ba88d3d79d7f092a437f48b59a667521fd278741523277"
+    },
+    "Scripts/CI/test_miniapps_private_input_routes.py": {
+      "bytes": 15672,
+      "sha256": "1a7b1bc142496516ae690248975f8fb249e790f0ded1995dc3cb1ab93568ea91"
+    }
+  },
+  "source_inputs_match_actual_control_receipt": true,
+  "actual_control_evidence": {
+    "directory": "docs/hq-integration/miniapps-owner-input-route-20261130/attempt1",
+    "result_sha256": "e089c926b0ca94db748613289f816b2f700c241ceded4f7f0160d55f7694ae0e",
+    "log_sha256": "619494aba394d5cfad96ee38563cf73f73c641b1509869ab8897d200e6bbb179",
+    "runner_sha256": "bb87aa98657ffb5e998c716df9de10721b4a61cb7f7cbcacba0ec97677a86771",
+    "observed_individual_passes": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "execution_host": "Oracle Linux; real isolated Git/filesystem with explicit Apple-host/GitHub metadata doubles",
+    "reviewer_executions": 0
+  },
+  "preserved_original_inputs": {
+    "Scripts/CI/miniapps-local-producer.py": {
+      "same": true,
+      "sha256": "ab0add5c7d80a11a17d625a44da49934cf0653a8250573f6f23ecce084f39cb9"
+    },
+    "Scripts/CI/miniapps-producer-preparation-9565a9e4.json": {
+      "same": true,
+      "sha256": "5d55d59324aaa09b91ebe525563418e6eab88c3669f4b722a36c82d4f1a48b7c"
+    },
+    "Scripts/CI/miniapps-source-equivalence-9565-9bcdecfc.json": {
+      "same": true,
+      "sha256": "415b927e5ddca90b31e5edf15c1939a77a1455e44f9a980ca549b5ebb789f67f"
+    },
+    "Scripts/CI/miniapps_producer_routes.py": {
+      "same": true,
+      "sha256": "92c194e38f32b650caf1392fc50695cd11af50ef7f1881d010babfd57d0022a7"
+    },
+    "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json": {
+      "same": true,
+      "sha256": "f2cdb1b63b5a84eccfebee11e13ee544b30bfe5bdf903a8f449de461011fb328"
+    },
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "same": true,
+      "sha256": "f474de60511b8dd6447965af03c8b9182868dcb1a8c0f6bb4f7ce5170009d358"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "same": true,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/retain-current-miniapps-final-evidence.py": {
+      "same": true,
+      "sha256": "22429480ea6dd5e4ed094bc9572b2777819d5fce72a821e6521f3539254898c7"
+    }
+  },
+  "preserved_product_trees": {
+    "Maktabah-iOSUITests": {
+      "tree": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+      "unchanged": true
+    },
+    "Maktabah.xcodeproj": {
+      "tree": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+      "unchanged": true
+    },
+    "MiniApps": {
+      "tree": "46a3fd8a407f0c7baf078e82314821024e940f63",
+      "unchanged": true
+    },
+    "Source": {
+      "tree": "228f464233945698e7f36740b00ba35ae9a30b56",
+      "unchanged": true
+    },
+    "Vendor": {
+      "tree": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "unchanged": true
+    }
+  },
+  "reviewed_boundaries": [
+    "The standard hosted config remains exact f2cdb1b6. The new final config is checked as a literal one-path byte substitution only; producer origin, manifest digest, private draft/assets,9565/9bc source and reviewed preparation/equivalence pins remain exact.",
+    "Explicit runner_route and selected config must agree in the workflow, current runner and direct restorer. Unknown, mismatched and unselected final routes refuse.",
+    "The final adapter authenticates the existing exact manual repository/run/attempt/source/workflow and complete one-job response using unchanged22429480 identity and5ecd77 transport. Exact requested final labels and observed active runner identity remain mandatory.",
+    "Actual Darwin/arm64, UID/EUID501, pwd-backed m1 account/home, canonical non-symlink owned writable/searchable home and destination ownership are required. HOME alone cannot admit the route; no extra hostname restriction was introduced.",
+    "The current runner admits final identity before creating preparation output or hydrating source. The restorer repeats admission before private release/asset access or destination creation.",
+    "All added execution-source bytes are exact committed files and part of the route receipt. The old workflow/retainer identity proof remains present. Post-build run_existing_build requires the exact same prepared source/owner/job/input receipt.",
+    "Stable identity fields are compared across preparation/build/native; transient Actions step/status snapshots are not embedded in that equality. An active current job is freshly required each time.",
+    "Original private packet/download predicates, original producer validation, original build reuse and error/collection behavior remain unchanged. Existing inputs are reused only if exact; downloads do not overwrite concurrently appearing files.",
+    "The downloaded historical producer evidence is not rewritten. Source-only route admission explicitly grants no MiniApps/native/SDK/Release/TestFlight acceptance."
+  ],
+  "material_findings": [],
+  "remaining_execution_prerequisites": [
+    "Fresh authenticated actual final-completion job and registered-label/queue admission at execution time.",
+    "Qualified SDK/configs, final source/owner approval, matching actual toolchain, and job-specific capacity.",
+    "Actual original MiniApps execution and private evidence retention; the39 portable controls do not supply native acceptance."
+  ],
+  "actions": {
+    "production_source_edits": 0,
+    "tests_rerun": 0,
+    "GitHub_or_private_asset_requests": 0,
+    "downloads": 0,
+    "mac_actions": 0,
+    "native_cases_executed": 0,
+    "SDK_builds": 0,
+    "runner_registrations": 0,
+    "workflow_dispatches": 0,
+    "signing_operations": 0
+  }
+}

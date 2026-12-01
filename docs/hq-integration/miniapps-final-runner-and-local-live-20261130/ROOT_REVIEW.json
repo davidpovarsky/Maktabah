@@ -1,0 +1,47 @@
+{
+  "schema": "otzaria.root-source-review/1",
+  "at_utc": "2026-11-30T03:00:16.355518+00:00",
+  "status": "ADOPTED_REVIEWED_SOURCE_PENDING_SDK_FINAL_BINDINGS_AND_REGISTERED_WORKFLOW",
+  "reviewer": "root",
+  "donor": "e491ab86d1208f2da048c311cf6075be3ac908aa",
+  "base": "bcb77efeca0be22c018f7e4c5a4dff8d6e496ccf",
+  "adoption": "00259cdfa1ab83e9481b3f957c750a29acf7f345",
+  "source_handoff_sha256": "9aa8067e8d4982dbbf6b8a0199053a6e9449d615ceac583e65dbf71e0603d03a",
+  "independent_reviews": {
+    "LIVE_REUSE_SOURCE_REVIEW.json": "c3e121ee6f6f3658ed9de6118c8f2375afe2049a37c1325d396999a3f9386b87",
+    "MINIAPPS_ROUTE_SOURCE_REVIEW.json": "3b0c5aa856967fa9177bbac4067697dd474b3edce4c8620f3440339dc68d6159"
+  },
+  "focused_controls_reused": {
+    "passed": 10,
+    "failed": 0,
+    "sha256": "af57bb861d3b98ae4dae856459ca2ae475b8b27a74b1117c9ed3cdbbc38c8261",
+    "boundary": "actual Git/filesystem/Bash; explicit GitHub API double"
+  },
+  "reviewed_invariants": [
+    "Root read complete adapter and workflow delta. Original transport pinned byte-for-byte; original identity/inventory/Publisher/Parts/archive remain called.",
+    "Explicit manual final-completion route requires exact source, authenticated one-job attempt, dedicated labels/current runner, original native build and three cases unchanged.",
+    "Original output and source/job identity are revalidated after archive before private index; no native success is inferred.",
+    "A later local Hanlin Live process is permitted only with intact complete original prepared workspace and exact source; product-only tar is insufficient."
+  ],
+  "workflow_registry_observation": {
+    "at_utc": "2026-11-30T02:53:43.819882+00:00",
+    "miniapps": "404_NOT_REGISTERED",
+    "runtime27": "active",
+    "testflight": "active",
+    "effect": "MiniApps workflow_dispatch discoverability remains an explicit execution precondition; no standard push dispatch substituted."
+  },
+  "initial_review_wrapper": "Cherry-pick succeeded; file read refused unmaterialized sparse documentation. Resume verifies exact committed blobs; no source correction or test rerun.",
+  "product_trees": {
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+  },
+  "final_source_bindings_written": false,
+  "runner_registered": false,
+  "native_commands": 0,
+  "workflow_dispatches": 0,
+  "provider_calls": 0,
+  "tests_rerun": 0
+}

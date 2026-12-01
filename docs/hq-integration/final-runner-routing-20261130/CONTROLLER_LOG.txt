@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-final-runner-routing-artifacts-20261130/verify-routing.py", line 204, in <module>
+    result = run(root.resolve(strict=True), output.absolute(), json.loads(observation.read_bytes()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-final-runner-routing-artifacts-20261130/verify-routing.py", line 189, in run
+    require(completed.returncode == 0 and b'Ran 2 tests' in completed.stdout
+  File "/home/ubuntu/otzaria-wave3-final-runner-routing-artifacts-20261130/verify-routing.py", line 47, in require
+    raise RuntimeError(message)
+RuntimeError: Focused routing controls failed

@@ -1,0 +1,93 @@
+{
+  "schema": "otzaria.testflight-processing-waiter-source-review/1",
+  "status": "SOURCE_REVIEW_WITH_SCOPE_LIMITS",
+  "reviewed_at": "2026-11-30T03:20:02.873Z",
+  "reviewer": "/root/wave2_library",
+  "source": {
+    "commit": "0e8a4996ffdd6c249c5a5332470a28263b88b867",
+    "path": "Scripts/CI/wait-for-testflight-build.py",
+    "bytes": 6542,
+    "sha256": "471af69fd3fbed792e7c4b30781bac01bd471f24c2f7b7a12c501aab961fefe2"
+  },
+  "method": "Read immutable Git blob only. No import or execution of the helper, no controls, no native tools, no Apple/GitHub requests.",
+  "findings": [
+    {
+      "id": "processing-is-not-distribution",
+      "priority": "scope",
+      "lines": [
+        85,
+        87,
+        135,
+        139
+      ],
+      "finding": "VALID is the sole success condition. expired is recorded but does not affect success; no beta-group, tester, internal-group membership, export-compliance or tester-availability query appears.",
+      "consequence": "The helper can support a processing-complete statement only. It does not itself prove an unexpired build is available to intended internal testers.",
+      "action": "Keep the existing processing receipt scope explicit; owner should independently establish required tester availability before claiming delivery."
+    },
+    {
+      "id": "identity-relies-on-server-filters",
+      "priority": "source_boundary",
+      "lines": [
+        50,
+        88
+      ],
+      "finding": "The helper requires one server-filtered app; sends app ID and requested build number filters; then locally checks included marketing version and IOS. It does not compare returned app bundleId or attributes.version with the request. It records the requested identities and returns the first matching row; next pages and ambiguous multiple matches are not checked.",
+      "consequence": "The exact selected build ID is recorded, but the helper's local identity proof relies on successful server filter semantics.",
+      "action": "Preserve exact app/version/build identity in any final authenticated observation; any source change belongs to the assigned owner."
+    },
+    {
+      "id": "terminal-json-not-universal",
+      "priority": "diagnostic",
+      "lines": [
+        47,
+        111,
+        147,
+        168
+      ],
+      "finding": "FAILED/INVALID and hard HTTP failures write terminal JSON; timeout writes PROCESSING_TIMEOUT. Key/JWT setup errors, malformed JSON/schema and result-write failures are not all covered by a terminal-receipt finalizer. App-count RuntimeError is treated as transient until timeout.",
+      "consequence": "Some failures may leave no final JSON or an earlier file; absence or stale output cannot be treated as successful processing.",
+      "action": "Read actual process exit and receipt identity/timestamp together; retain raw error evidence if the final JSON is absent."
+    }
+  ],
+  "observed_control_flow": {
+    "processing_valid": {
+      "exit": 0,
+      "receipt_written": true
+    },
+    "processing_failed_or_invalid": {
+      "exit": 1,
+      "receipt_written": true
+    },
+    "hard_http_failure": {
+      "state": "API_FAILURE",
+      "exit": 1,
+      "receipt_written": true
+    },
+    "transient_http": "429 and status >=500 are retried",
+    "transient_query": "OSError and RuntimeError are retried",
+    "timeout": {
+      "default_seconds": 5400,
+      "interval_seconds": 30,
+      "per_request_timeout_seconds": 45,
+      "state": "PROCESSING_TIMEOUT",
+      "exit": 2,
+      "receipt_written": true
+    },
+    "deadline_note": "Deadline is checked after a query; it is not a strict wall-clock cutoff on an in-flight pair of requests."
+  },
+  "activity": {
+    "source_reads": 1,
+    "helper_imports": 0,
+    "helper_executions": 0,
+    "tests": 0,
+    "native_commands": 0,
+    "apple_requests": 0,
+    "github_requests": 0,
+    "source_edits": 0
+  },
+  "acceptance": {
+    "testflight_uploaded": false,
+    "processing_valid_observed": false,
+    "tester_availability_observed": false
+  }
+}

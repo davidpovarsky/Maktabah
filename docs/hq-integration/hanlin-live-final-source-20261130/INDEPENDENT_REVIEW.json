@@ -1,0 +1,51 @@
+{
+  "schema": "otzaria.source-independent-review/1",
+  "reviewed_at": "2026-11-30T02:07:12.662616+00:00",
+  "reviewer": "root",
+  "source_commit": "271a9a2cb2819f9abaeab89b32a794fc25815843",
+  "integration_base": "72e1d346e0e2e07b0ee5c6957d0c9f6b98f8863f",
+  "status": "SOURCE_REVIEW_PASS",
+  "scope": "EXPLICIT_CURRENT_PRODUCT_SOURCE_ADMISSION_ONLY",
+  "runtime_sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0",
+  "original_verifier_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+  "findings": [
+    "Entire narrow production diff reviewed. Default historical four-tree route remains unchanged.",
+    "Explicit --final-product-source calls the complete unchanged committed final_integration_source.verify with the exact focused-input manifest reference.",
+    "Actual original verifier success construction at line473 supplies build_input_sha256 from committed focused-input bytes; this contract was independently inspected rather than inferred from the synthetic control double.",
+    "Before/after selected proof, exact focused-input hash, expected immutable checkout and retained-build comparison remain required.",
+    "Original model, native selector/assertions, SDK validation, credential stdin handling and cleanup are unchanged.",
+    "Agent 20/20 source-control evidence reused without redundant execution. Fifteen new controls include a clearly synthetic final-verifier double; five original retained-build controls are unchanged.",
+    "Actual unchanged verifier rejection of current stale bindings is retained; no current source qualification is claimed.",
+    "No provider request, credential value read, native build/test or upload occurred for this adoption."
+  ],
+  "product_trees_before_after": {
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+  },
+  "final_bindings_unchanged_sha256": {
+    "Scripts/CI/final-integration-source.inputs.json": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "5a5179f8c819734afd2dafa80d552266c1efb4efb8bbcc6194cab99a4ce0ebb0",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": "c8a74947f04d8308835d27eed3fb562c517bbe8365a13ca902ae0be8d33627cf"
+  },
+  "reviewed_evidence": {
+    "RESULT.json": {
+      "bytes": 1801,
+      "sha256": "e9225280d35b65f5f170d237e157a10135b8dc15c6e25750cc9d65562192d19a"
+    },
+    "SOURCE_PRESERVATION.json": {
+      "bytes": 1309,
+      "sha256": "7ade2467eaa90e391957046beaf7049fe376658da8ac78e32566a38a6f5146cd"
+    },
+    "CURRENT_STALE_PROFILE_REFUSAL.json": {
+      "bytes": 682,
+      "sha256": "87893ab534b1c1bf757f7f593f73818bf8f8a4c2f070da5752f83db00b397b92"
+    },
+    "SOURCE_HANDOFF.json": {
+      "bytes": 4561,
+      "sha256": "5cb746442b508a652a2b0b41f65b0e90d3ef87e3dae7ef2a927e79539d918b2c"
+    }
+  }
+}

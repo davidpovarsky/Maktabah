@@ -1,0 +1,147 @@
+{
+  "schema": "otzaria.independent-v40-hosted-source-review/1",
+  "status": "CLEAR_AFTER_NARROW_PREPARATION_PROVENANCE_CORRECTION",
+  "reviewer": "root/wave2_library",
+  "recorded_at": "2026-11-30T04:28:21.549Z",
+  "base_source": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "reviewed_scope": "Explicit hosted Debug SDK input selection for the original full-v40 driver; read-only independent source/diff/control-evidence review.",
+  "current_source_inputs": {
+    "Scripts/CI/library_v40_hosted_source.py": {
+      "bytes": 7200,
+      "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+    },
+    "Scripts/CI/library-v40-focused-native.py": {
+      "bytes": 25687,
+      "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+    },
+    "Scripts/CI/test_library_v40_hosted_source.py": {
+      "bytes": 21258,
+      "sha256": "78b2e115f59097be11fc14f1d0c5ebf2ce36437c30f7f9895527309b03d844f6"
+    }
+  },
+  "original_driver": {
+    "bytes": 24369,
+    "sha256": "6eb5768fe51a5c3339b107c839afd84e70cb02d093176cd166107b71beddaff0"
+  },
+  "independent_original_guard_comparison": {
+    "Scripts/CI/final_integration_source.py": {
+      "base_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+      "current_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+      "equal": true,
+      "matches_control_receipt": true
+    },
+    "Scripts/CI/original_editor_mac_projection.py": {
+      "base_sha256": "0e6080141d07fa91ba5f2b014443c6bd865971ec778ff0dd46c2fa11fc40978c",
+      "current_sha256": "0e6080141d07fa91ba5f2b014443c6bd865971ec778ff0dd46c2fa11fc40978c",
+      "equal": true,
+      "matches_control_receipt": true
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "base_sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+      "current_sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+      "equal": true,
+      "matches_control_receipt": true
+    },
+    "Scripts/run-otzaria-native-bootstrap-acceptance.sh": {
+      "base_sha256": "62d88c5c8c6ad1e2e05a290bb2d6c398db677b3389cd28edf38766ad66ae8f10",
+      "current_sha256": "62d88c5c8c6ad1e2e05a290bb2d6c398db677b3389cd28edf38766ad66ae8f10",
+      "equal": true,
+      "matches_control_receipt": true
+    }
+  },
+  "reviewed_boundaries": [
+    {
+      "boundary": "Explicit committed source selection",
+      "finding": "The opt-in flag requires both exact committed hosted route and Debug admission filenames. The helper, selected inputs and route/admission implementation files are unaliased and equal to HEAD bytes; arbitrary or partial selectors fail.",
+      "source": "library_v40_hosted_source.py:15-54; library-v40-focused-native.py:64-86"
+    },
+    {
+      "boundary": "Actual same-checkout app and SDK admission",
+      "finding": "The selected admission binds the full final manifest and build-input digest, actual successful same-HEAD app build, exact generated route digest, Debug/iphonesimulator variant and matching built SDK identity. The unchanged admitted_route function also checks the complete route catalog, native source, team and original admission-file digest.",
+      "source": "library_v40_hosted_source.py:57-105; original_editor_sdk_routes.py:253-281"
+    },
+    {
+      "boundary": "Full final product and projection predicates",
+      "finding": "The original final_integration_source.verify executes first. The original projection verifier still requires the current successful build and exact canonical project/SDK admission; no retained prior preparation substitutes for that current build.",
+      "source": "library-v40-focused-native.py:128-160; original_editor_mac_projection.py:92-183"
+    },
+    {
+      "boundary": "After-UI/source/image closure",
+      "finding": "Both pre-run and post-run build contexts invoke the unchanged full SDK app verifier with after_ui=True and exact route hash. Complete native images and app binary witnesses must remain equal. The final source_context rechecks original inputs and all added current-hosted inputs against HEAD and against the initial closure.",
+      "source": "library-v40-focused-native.py:152-159,274,336-339,379-387"
+    },
+    {
+      "boundary": "Legacy behavior",
+      "finding": "Without --final-product-source, the original runtime27-original-editor.inputs.json selection and native flow remain. Only the explicit flag adds current selection/provenance; no default route rewrite.",
+      "source": "library-v40-focused-native.py:141-147,198-231"
+    },
+    {
+      "boundary": "Corpus, capacity, deadlines and simulator ownership",
+      "finding": "The exact original source diff leaves metadata/corpus/archive identity, SQL/count/quick-check admission, cancel/install/resume/relaunch flow, owned UUID checks, cleanup and all deadlines unchanged. WORK_BYTES remains24000000000, default OS margin2000000000, plus explicit concurrent reservations; no reduced capacity path.",
+      "source": "Original driver24369B/6eb5768f versus current25687B/fb5944eb; unchanged original bootstrap shell62d88c5c"
+    },
+    {
+      "boundary": "Truthful hosted/process provenance",
+      "finding": "Hosted identity remains a strict process-environment record, explicitly authenticated_job_admission=false. A separately authenticated workflow wrapper is still required. Native local and hosted kinds are preserved; source-preparation now has a neutral local kind and reports actual host_system.",
+      "source": "library_v40_hosted_source.py:108-132"
+    }
+  ],
+  "finding_history": [
+    {
+      "id": "V40-PREPARE-HOST-KIND",
+      "original_helper_sha256": "a447b0116f1f29bbbccd697255cadfdd4e2423269869797e07b0a166d1c30b47",
+      "issue": "A real Linux --prepare-only invocation was permitted but nested execution_context.kind claimed local-mac.",
+      "disposition": "FIXED_AND_REVIEWED",
+      "correction": "Only a platform import, neutral source-preparation kind for non-hosted preparation, and actual platform.system() metadata when prepare_only were added. Native/hosted selection and acceptance predicates are unchanged.",
+      "controls": "One new preparation control plus the directly affected existing provenance control; original15-control receipt and source preimages retained."
+    }
+  ],
+  "evidence": {
+    "first_run": {
+      "path": "docs/hq-integration/v40-hosted-source-route-20261130/attempt1/RESULT.json",
+      "sha256": "2f3552f86e38dc61cd73854a9016f0e764fc476c60bc687fc32429bbb23c165d",
+      "bytes": 3991,
+      "tests_run": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log_sha256": "b6e94357a2859057345647b8d0c3aea1e96196ac5d9b723d0758567c78fbacca",
+      "runner_sha256": "13c5ceb78989430bd7b647afd9758f37872d83c345876a7e6ed71a57aed1da76",
+      "source_scope": "Original helper a447b011 and tests3da464cc; not relabelled to corrected bytes."
+    },
+    "provenance_followup": {
+      "path": "docs/hq-integration/v40-hosted-source-route-20261130/attempt2/RESULT.json",
+      "sha256": "21ea0b9a1d622f7dfa86742a0bca9718e2122e86721bee4ecb28c71fd317d23c",
+      "bytes": 2593,
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log_sha256": "92acc6700777cd0993f3bfc5decdbf1d390b5a77b0b010d1842cbdf365431d9c",
+      "runner_sha256": "25ede6ebac46a1f9554ee0308c2d119d76ccf5bcd97e331dd381f1d23dcd33ba",
+      "scope": "Only new Linux preparation provenance and directly affected original hosted/native provenance; no route/native suite replay."
+    },
+    "final_handoff": {
+      "path": "docs/hq-integration/v40-hosted-source-route-20261130/SOURCE_HANDOFF.json",
+      "bytes": 6273,
+      "sha256": "393caa6303c68b474487ea33675cb99ee9a2f39470442ccd4f829960b3dc91cb"
+    },
+    "method": "Read actual helper, whole changed driver, source diff from genuine Oracle Git base, original route/projection functions, complete control source/runner/raw logs, and exact local/Oracle receipt hashes. No production/test module imported or executed by reviewer."
+  },
+  "control_limitations": [
+    "Real temporary Git/filesystem and original generated-route receipt validator execute in controls; prior qualified SDK catalogue is an explicit double.",
+    "The actual projection control reproduces the old admission digest refusal and passes that boundary with the selected input, then stops at the intentionally absent next original app-target proof. It grants no app/projection acceptance.",
+    "Driver-order and after-UI-call controls use explicit doubles for full final-source/native verifier stages; they do not run native images, full-v40 corpus or the SDK.",
+    "Historical15 and focused2 are separate source-bound executions, not a new full17-case run.",
+    "Actual SDK qualification, committed final admissions/source bindings, real same-checkout app build, authenticated workflow identity, capacity and native full-v40 execution remain prerequisites."
+  ],
+  "reviewer_tests_executed": 0,
+  "native_commands": 0,
+  "network_or_corpus_requests": 0,
+  "credential_actions": 0,
+  "sdk_producer_actions": 0,
+  "sdk_qualification": false,
+  "v40_native_acceptance": false,
+  "release114_acceptance": false,
+  "testflight_upload": false
+}

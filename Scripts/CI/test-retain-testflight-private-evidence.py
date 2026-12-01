@@ -138,7 +138,7 @@ class TestFlightBoundaries(unittest.TestCase):
             self.assertEqual(context['build_number'], '9001')
             self.assertEqual(context['runner_kind'], 'SELF_HOSTED_OWNER_MAC')
 
-    def test_isolated_route_binds_labels_to_explicit_input_and_same_current_runner(self):
+    def test_system_integration_route_binds_labels_to_explicit_input_and_same_current_runner(self):
         event = {'inputs': {**self.event['inputs'], 'runner_route': 'system-integration'}}
         job = {**self.job, 'labels': sorted(MOD.SYSTEM_LABELS)}
         context = self.identity(event=event, jobs=[job])
@@ -146,6 +146,22 @@ class TestFlightBoundaries(unittest.TestCase):
         cases = [dict(event=self.event, jobs=[job]),
                  dict(event=event, jobs=[self.job]),
                  dict(event=event, jobs=[{**job, 'labels': sorted(MOD.SYSTEM_LABELS | {'xcode-27'})}]),
+                 dict(event=event, jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),
+                 dict(event=event, jobs=[{**job, 'run_attempt': 2}]),
+                 dict(event=event, jobs=[{**job, 'head_sha': 'a' * 40}]),
+                 dict(event={'inputs': {**self.event['inputs'], 'runner_route': 'arbitrary'}})]
+        for index, case in enumerate(cases):
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.identity(**case)
+
+    def test_final_completion_route_binds_labels_to_explicit_input_and_same_current_runner(self):
+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'final-completion'}}
+        job = {**self.job, 'labels': sorted(MOD.FINAL_LABELS)}
+        context = self.identity(event=event, jobs=[job])
+        self.assertEqual(context['runner_route'], 'final-completion')
+        cases = [dict(event=self.event, jobs=[job]),
+                 dict(event=event, jobs=[self.job]),
+                 dict(event=event, jobs=[{**job, 'labels': sorted(MOD.FINAL_LABELS | {'xcode-27'})}]),
                  dict(event=event, jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),
                  dict(event=event, jobs=[{**job, 'run_attempt': 2}]),
                  dict(event=event, jobs=[{**job, 'head_sha': 'a' * 40}]),

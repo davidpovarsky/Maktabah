@@ -20,6 +20,7 @@ spec.loader.exec_module(GEN)
 HOSTED = runpy.run_path(str(HERE.parent / 'original_editor_hosted_admission.py'))
 COMPOSITION = runpy.run_path(str(HERE.parent / 'original_editor_hanlin_source_composition.py'))
 SHARED = runpy.run_path(str(HERE.parent / 'original_editor_shared_runtime.py'))
+CURRENT = SHARED['current_ownership']
 
 
 class MetadataFixture:
@@ -33,7 +34,8 @@ class MetadataFixture:
         self.roles['public_host_contract']['digest'] = 'sha256:' + HOSTED['PUBLIC_CONTRACT']
         self.value = {'roles': self.roles, 'job_id': {'debug-simulator': 201,
             'release-device': 202, 'release-simulator': 203}[variant]}
-        self.handoff = {'source_sha': 'a' * 40, 'source_tree': 'b' * 40, 'run_id': 204}
+        self.handoff = {'source_sha': CURRENT.REVIEW['sdk_source_sha'],
+                        'source_tree': CURRENT.REVIEW['sdk_source_tree'], 'run_id': 204}
         self.closure = {'mirror_release_id': 205, 'mirror_tag_name': 'synthetic-private-metadata-only',
             'mirror_target_commitish': 'c' * 40,
             'assets': {str(pin['id']): {'mirror': {**pin, 'id': pin['id'] + 1000,
@@ -46,7 +48,7 @@ class MetadataFixture:
         owner_files['AI_HLY/SyntheticPrivateInput.dat'] = 'e' * 64
         self.owner = {'hanlin_package_files': owner_files,
             'hanlin_source_revision': COMPOSITION['SDK_REVISION'],
-            'shared_host_products': list(SHARED['CURRENT_PRODUCTS']), 'shared_swift_ai_sdk_revision': 'f' * 40}
+            'shared_host_products': list(CURRENT.IMPLEMENTATION_MODULES), 'shared_swift_ai_sdk_revision': 'f' * 40}
         self.values = {'hanlin_source': {'files': copy.deepcopy(owner_files),
                                        'revision': COMPOSITION['SDK_REVISION']},
             'qualification': {'shared_runtime_ownership': self.owner,
@@ -57,7 +59,7 @@ class MetadataFixture:
         self.small = {member: {'module_maps': ['Clang/Maps/synthetic.modulemap'],
                               'header_search_paths': ['Clang/Packages/synthetic']}}
         self.small_ids = {member: {'bytes': 123, 'sha256': '8' * 64}}
-        self.shared = {'CURRENT_PRODUCTS': list(SHARED['CURRENT_PRODUCTS']), 'PODS': {'SyntheticPod': ('synthetic', '1.0')}}
+        self.shared = {'current_ownership': CURRENT, 'PODS': {'SyntheticPod': ('synthetic', '1.0')}}
         self.composition = dict(COMPOSITION)
         subset = COMPOSITION['shared_projection'](owner_files)
         self.composition['source_review'] = {
@@ -66,7 +68,8 @@ class MetadataFixture:
                        'shared_sha256_map_digest': COMPOSITION['map_identity'](subset)['canonical_sha256']}}
         if variant != 'debug-simulator':
             self.values['production_input'] = {
-                'schema': HOSTED['PRODUCTION_SCHEMA'], 'source_sha': 'a' * 40, 'control_sha': 'a' * 40,
+                'schema': HOSTED['PRODUCTION_SCHEMA'], 'source_sha': self.handoff['source_sha'],
+                'control_sha': self.handoff['source_sha'],
                 'native_source_tree': '9' * 40, 'run_id': '204', 'run_attempt': 1,
                 'status': 'SYNTHETIC_PROTOCOL_CONTROL_NO_QUALIFICATION',
                 'toolchain': {'xcode': 'Xcode 27.0\nBuild version 27A266a',
@@ -77,7 +80,7 @@ class MetadataFixture:
                                                  'bytes': 33, 'sha256': '6' * 64}},
                 'original_preserved_sentinel': {'unmodified': ['exact', 'original', 'facts']},
                 'shared_runtime': {'kind': 'original-shared-implementations/1',
-                    'host_products': list(SHARED['CURRENT_PRODUCTS']), 'host_pod_versions': {'SyntheticPod': '1.0'},
+                    'host_products': list(CURRENT.IMPLEMENTATION_MODULES), 'host_pod_versions': {'SyntheticPod': '1.0'},
                     'hanlin_revision': COMPOSITION['SDK_REVISION'], 'swift_ai_revision': 'f' * 40,
                     'clang_manifest_sha256': '8' * 64, 'clang_roots': self.small[member]},
             }
@@ -98,6 +101,28 @@ class PreparationControls(unittest.TestCase):
                 config = fixture.proposal()
                 self.assertEqual(HOSTED['validate_configuration'](config), HOSTED['VARIANTS'][variant])
                 self.assertEqual(config['producer_observation']['sha256'], GEN.digest(fixture.observation))
+                self.assertEqual(config[CURRENT.FIELD], CURRENT.SELECTOR)
+                self.assertEqual(config['shared_runtime']['host_products'], CURRENT.IMPLEMENTATION_MODULES)
+
+    def test_current_selector_cannot_be_emitted_for_a_future_source_or_tree(self):
+        for variant in GEN.FILENAMES:
+            for field in ('source_sha', 'source_tree'):
+                with self.subTest(variant=variant, field=field):
+                    fixture = MetadataFixture(variant)
+                    fixture.handoff[field] = 'a' * 40
+                    original = copy.deepcopy(fixture.values)
+                    with self.assertRaisesRegex(RuntimeError, 'Unknown current ownership selector or exact SDK source'):
+                        fixture.proposal()
+                    self.assertEqual(fixture.values, original)
+
+    def test_selector_is_a_copy_and_original_release_input_has_no_added_host_fields(self):
+        fixture = MetadataFixture('release-device')
+        original = copy.deepcopy(fixture.values['production_input'])
+        config = fixture.proposal()
+        self.assertNotIn(CURRENT.FIELD, original)
+        self.assertEqual(fixture.values['production_input'], original)
+        config[CURRENT.FIELD]['source_review_sha256'] = '0' * 64
+        self.assertEqual(fixture.proposal()[CURRENT.FIELD], CURRENT.SELECTOR)
 
     def test_debug_xcode_comes_from_actual_preflight_shape(self):
         fixture = MetadataFixture('debug-simulator')

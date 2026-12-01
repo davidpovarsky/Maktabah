@@ -1,0 +1,91 @@
+{
+  "actual_job": "job_74a260060235",
+  "actual_test_invocations": 1,
+  "additional_test_invocations": 0,
+  "application_source_changed": false,
+  "diagnostic_reported": "DIAGNOSTIC_ABORTED_AFTER_TEST_START",
+  "native_acceptance_granted": false,
+  "original_source": "151060023534e3ce81bd3e54566359ceb35c851c",
+  "original_test_reported": "PASS_ONE_TEST_ZERO_FAILURES",
+  "original_test_source_changed": false,
+  "parent": "d505ad1a747a802582bc907a5e7194acdbb1d67a",
+  "private_raw": {
+    "archive": {
+      "bytes": 63034769,
+      "path": "/mnt/development/projects/evidence/otzaria-voiceover-stream-20261130-attempt4/RAW_PACKET.tar.gz",
+      "sha256": "077789f56c1720f0a1acb99792c3bcdc3fd12ae55de1ddee993bad3bd727b6f7"
+    },
+    "file_index": {
+      "bytes": 416428,
+      "path": "/mnt/development/projects/evidence/otzaria-voiceover-stream-20261130-attempt4/FILE_INDEX.json",
+      "sha256": "671eec0bee8592189c91878081160eeacd4082ed8915cdf4f685431081205699"
+    },
+    "free_bytes_before": 1850040320,
+    "full_extraction": false,
+    "native_tests_rerun": 0,
+    "observed_at": "2026-11-30T02:38:26.664156+00:00",
+    "outcomes": {
+      "application_native_qualified": false,
+      "original_diagnostic": "DIAGNOSTIC_ABORTED_AFTER_TEST_START",
+      "original_test_observed": "PASSED_REPORTED_BY_ORIGINAL_XCTEST_WITH_UTTERANCE_ATTACHMENT",
+      "release114_qualified": false,
+      "testflight_uploaded": false
+    },
+    "public_upload": false,
+    "raw_source_deleted": false,
+    "regular_files": 1440,
+    "schema": "otzaria.private-raw-retention-readback/1",
+    "source": "/Users/m1/builds/otzaria-voiceover-stream-1510600-20261130-attempt4",
+    "status": "PASS_EXACT_PRIVATE_ORACLE_ARCHIVE_READBACK",
+    "target": "/mnt/development/projects/evidence/otzaria-voiceover-stream-20261130-attempt4",
+    "target_device": 2064,
+    "transport": "EXISTING_PINNED_SCALEWAY_MAC_SSH_ALIAS",
+    "uncompressed_bytes": 230985757
+  },
+  "release114_acceptance_granted": false,
+  "root_next_step": "Use this observed simulator capability evidence when running the unchanged original Release114 app acceptance against the eventual qualified app. Do not rerun this independent diagnostic or relabel its abort.",
+  "schema": "otzaria.voiceover-diagnostic-handoff/1",
+  "scope": "EVIDENCE_ONLY_ORIGINAL_FIXTURE_OBSERVED_PASS_WITH_FINALIZATION_ABORT",
+  "sdk_acceptance_granted": false,
+  "setup_attempts_with_zero_tests": [
+    1,
+    2,
+    3
+  ],
+  "source_file_pins": {
+    "attempt4/ANALYSIS_SOURCE.py": {
+      "bytes": 6534,
+      "sha256": "08bf011c3dbcdbb8b156064af412f6075e49df73d81ba41671c659d55847e82f"
+    },
+    "attempt4/LAUNCH.json": {
+      "bytes": 1751,
+      "sha256": "fca21f5420839d7298516d82901eb6c99b5f958c838ebdb4b3787400881c1a37"
+    },
+    "attempt4/MAC_RAW_RETENTION.json": {
+      "bytes": 1043,
+      "sha256": "7057bd69d0a782aedd2d01d9675a1984e6eb9629aa1fab00c31262e763c9200b"
+    },
+    "attempt4/OBSERVED_ORIGINAL_TEST_RESULT.json": {
+      "bytes": 11665,
+      "sha256": "eb3405c782caef492160d0b84d18d1f9135a63d608e86f4c436507bb73e9ce54"
+    },
+    "attempt4/RAW_RETENTION.json": {
+      "bytes": 1396,
+      "sha256": "699d83a57b3b0d6de8303767ff6d3414ccf6ce7ff13a39f2be1b8363b9e9d5a5"
+    },
+    "attempt4/RESULT.json": {
+      "bytes": 32564,
+      "sha256": "7c3ff8d466a8918d721ad9357fd6688a8b8d3e90d793540f70c78da3542b29da"
+    },
+    "attempt4/SUPERVISOR_RESULT.json": {
+      "bytes": 1240,
+      "sha256": "96d3bb1ea14d5c2d12b044ea28f941ed7f98e6089f5294bdc0b3db7ad1bb1773"
+    },
+    "attempt4/XCRESULT_READER_OBSERVATION.json": {
+      "bytes": 1146,
+      "sha256": "620a773a4ca7cecb34a25fe68ebb4e118f791e0b30c6ba5d8a5ac5561ef76101"
+    }
+  },
+  "testflight_uploaded": false,
+  "xcresult_complete": false
+}

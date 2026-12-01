@@ -1,0 +1,185 @@
+{
+  "schema": "otzaria.cloudkit-schema-source-and-auth-handoff/1",
+  "status": "SOURCE_READY_AUTHENTICATION_BLOCKED_NO_DEPLOYMENT",
+  "reviewed_at": "2026-11-30T03:27:56.432Z",
+  "reviewer": "/root/wave2_library",
+  "source": {
+    "repository": "davidpovarsky/Maktabah",
+    "commit": "0e8a4996ffdd6c249c5a5332470a28263b88b867"
+  },
+  "target": {
+    "team_id": "NA6HPWARQ2",
+    "container_id": "iCloud.com.davidpovarsky.chavrusatext",
+    "database_scope": "Existing original private database and record identity; no data migration or record writes in the schema handoff."
+  },
+  "exact_delta": {
+    "baseline_source": "85829917c1e1b9e4782176e3e663c039e86dc973",
+    "baseline_schema_sha256": "f8def9575b067b7df381bca416a1574112c29d6e230038261ad5559913519579",
+    "baseline_bytes": 1088,
+    "baseline_custom_fields": 35,
+    "candidate_path": "CloudKit/ChavrusaText.ckdb",
+    "candidate_sha256": "ea158f42c47ea859ff013f6dd6b98c662ad9eb865087a816cee5f5947b685695",
+    "candidate_bytes": 1151,
+    "candidate_custom_fields": 37,
+    "additions": {
+      "Annotation.otzariaEnvelope": "ASSET",
+      "Annotation.otzariaEnvelopeMetadata": "STRING"
+    },
+    "field_counts": {
+      "Annotation": {
+        "before": 16,
+        "after": 18
+      },
+      "SearchFolder": {
+        "before": 3,
+        "after": 3
+      },
+      "SearchResult": {
+        "before": 9,
+        "after": 9
+      },
+      "ReadingEntry": {
+        "before": 7,
+        "after": 7
+      }
+    },
+    "removed_fields": [],
+    "changed_existing_fields": [],
+    "record_types_changed": false,
+    "index_or_grant_changes_in_candidate": false,
+    "live_server_schema_state": "Not established by this review. The retained live export failed before producing a schema; source count 35 is not a new live production observation."
+  },
+  "exact_source_files": {
+    "Scripts/CI/verify-cloudkit-production-schema.py": {
+      "bytes": 4826,
+      "sha256": "b680861074ad084d6541572deaa6e015e5aa15f4064f4fc6f00a5a7dbb75c08f"
+    },
+    "Scripts/CI/test-cloudkit-rich-envelope-schema.py": {
+      "bytes": 7379,
+      "sha256": "639162ae8ec067f566566748d5f06356bdb85b38de2cc79e0585a35583d61192"
+    }
+  },
+  "workflow": {
+    "path": ".github/workflows/cloudkit-schema.yml",
+    "bytes": 7133,
+    "sha256": "18fbe94d583c84f6f2e9924f5ffd1e4615fd691e6edef7e0e5d80ee7c876ec3a",
+    "trigger": "workflow_dispatch",
+    "operations": [
+      "verify-production",
+      "import-development"
+    ],
+    "runner": "macos-26",
+    "production_deploy_operation_present": false,
+    "development_readback_present": false,
+    "secrets": [
+      "APPLE_TEAM_ID",
+      "CLOUDKIT_MANAGEMENT_TOKEN"
+    ],
+    "source_guard_note": "The existing workflow checks out the selected workflow ref and has no expected-SHA input. Bind the actual workflow/run head SHA and file hashes to the reviewed source before crediting its outcome."
+  },
+  "retained_validation": {
+    "path": "docs/hq-integration/release-completion-20261129/cloudkit-rich-envelope-schema/LOCAL_CONTROLS.json",
+    "bytes": 17024,
+    "sha256": "d04a238f75e3b1a618736b7cd09ab68fee34fc12b25bf5c482134ca3014bf828",
+    "status": "PASS",
+    "tests_run": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "refusal_observations": 46,
+    "scope": "LOCAL_SCHEMA_COMPATIBILITY_AND_REFUSAL_CONTROLS_ONLY",
+    "rerun": false
+  },
+  "retained_auth_failure": {
+    "preparation_path": "docs/hq-integration/release-completion-20261129/cloudkit-rich-envelope-schema/PREPARATION.json",
+    "bytes": 1609,
+    "sha256": "53dceb0ddbe576e591b179cf202e1e0a12436fddcf24e743240fb44708174b9b",
+    "job_id": 141338265142,
+    "observed_error": "Session has expired or is invalid. A new management token may be required.",
+    "outcome": "FAIL_BEFORE_SCHEMA_EXPORT",
+    "run_id": 46260321927,
+    "source": "a6fc23cd6c6e0ac485c08aea43619fdda3ddec3a",
+    "url": "https://github.com/davidpovarsky/Maktabah/actions/runs/46260321927"
+  },
+  "later_auth_checkpoint": {
+    "path": "docs/hq-integration/delivery-checkpoint-20261130/APPLE_STATE.json",
+    "bytes": 7801,
+    "sha256": "ffe6a8ee46cbc59adbb57122acdac12d361b884921a7477e474074aab0150b79",
+    "observation": "Browser authentication request was cancelled; no new sign-in request or successful authentication observed."
+  },
+  "token_metadata_file": "AUTH_METADATA.json",
+  "auth_requirement": {
+    "schema_management": "A currently valid CloudKit Management Token for the authorized user/team NA6HPWARQ2, supplied through the existing secret/approved secure credential path; this review neither reads nor transports the value.",
+    "production_deployment": "An authenticated CloudKit Console account with production-edit/administrator privileges for the exact container.",
+    "limitation": "Secret presence and its creation/update timestamps do not prove validity or the specific expiry/revocation cause. The existing Apple response is retained verbatim as expired or invalid; no new token validation request was issued.",
+    "manual_step_state": "The previous browser sign-in was cancelled. No new browser/login/token request is opened here; root owns any future user handoff after reviewing this prepared source/effect packet."
+  },
+  "gates": [
+    {
+      "order": 1,
+      "name": "Bind exact source and current identity",
+      "requirement": "Confirm the reviewed checkout and schema/verifier/workflow hashes, target team/container and authorized credential channel. Retain command provenance without credentials."
+    },
+    {
+      "order": 2,
+      "name": "Export current development and production",
+      "requirement": "Fresh authenticated exports must succeed into separate new files. Compare their full pending changes, including other record types, indexes and grants, against the intended two-field scope before any mutation. Do not assume the historic source baseline is current server state."
+    },
+    {
+      "order": 3,
+      "name": "Development validation/import",
+      "requirement": "Run the original validate-schema command and require success; then original import-schema --environment development --validate for the reviewed candidate only. Retain both exits/logs."
+    },
+    {
+      "order": 4,
+      "name": "Development readback and genuine sync",
+      "requirement": "Export development again; run the unchanged 37-field verifier and inspect the full schema delta. Require the original genuine CloudKit sync acceptance on the qualified app/account fixture. Retained local/component controls do not satisfy that service gate."
+    },
+    {
+      "order": 5,
+      "name": "Production deployment",
+      "requirement": "In CloudKit Console select the exact team/container and Deploy Schema Changes. Review pending changes and deploy only the two intended Annotation additions. Any other pending schema change requires reconciliation with its owner. This is not a reset and copies no records."
+    },
+    {
+      "order": 6,
+      "name": "Production readback",
+      "requirement": "Fresh production export must succeed and the original verifier must report Annotation18, SearchFolder3, SearchResult9, ReadingEntry7, total37 with exact types. Retain the deployment observation, source/run identity, raw exports/hashes and command results before marking deployment verified."
+    }
+  ],
+  "verifier_boundary": "The original verifier enforces exact custom-field sets/types/counts within its four required records and ignores CloudKit system fields. It does not attest all other record types, indexes or grants; the separate full pending-diff review remains necessary for the exact two-field deployment.",
+  "command_handoff": "READY_TO_RUN.md",
+  "primary_sources": [
+    {
+      "url": "https://developer.apple.com/icloud/ck-tool/",
+      "claim": "Management token prerequisite and original export/import commands."
+    },
+    {
+      "url": "https://developer.apple.com/icloud/cloudkit/automating/",
+      "claim": "Management token is scoped to team/user; private-data user authentication is a separate capability."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/cloudkit/deploying-an-icloud-container-s-schema.md",
+      "claim": "Development-to-production deployment, production-edit privilege, review of pending changes, and schema-only effect."
+    }
+  ],
+  "activity": {
+    "component_tests_run": 0,
+    "native_commands": 0,
+    "cloudkit_api_requests": 0,
+    "browser_actions": 0,
+    "secret_values_accessed": 0,
+    "github_secret_metadata_reads": 1,
+    "schema_imports": 0,
+    "production_deployments": 0,
+    "other_owner_changes": 0,
+    "public_documentation_reads": true
+  },
+  "acceptance": {
+    "development_imported": false,
+    "production_deployed": false,
+    "production_exported": false,
+    "production_verified": false,
+    "live_sync_accepted": false,
+    "testflight_uploaded": false
+  }
+}

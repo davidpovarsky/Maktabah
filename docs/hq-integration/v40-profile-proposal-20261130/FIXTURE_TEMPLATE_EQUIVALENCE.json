@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria.full-v40.profile-fixture-template-equivalence/1",
+  "status": "EXACT_IMMUTABLE_TEMPLATE_AND_CASE_BODY_EQUIVALENCE",
+  "observed_at": "2026-11-30T04:54:22.590325+00:00",
+  "test_source": {
+    "path": "Scripts/CI/test_prepare_reader_full_v40_profile.py",
+    "bytes": 17131,
+    "sha256": "e047ca9736a84f99d86f8679d5f2d5e8c8d5feaad336834dc4b0f07d239842aa"
+  },
+  "original_test_preimage": {
+    "path": "docs/hq-integration/v40-profile-proposal-20261130/attempt1/TEST_SOURCE_PREIMAGE.py",
+    "bytes": 17039,
+    "sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4"
+  },
+  "exact_loader_only_inverse": true,
+  "all_twelve_case_bodies_unchanged": true,
+  "immutable_template": {
+    "source": "ad3c776ee6e70a16a6e38eff91a6228008dff5db",
+    "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+    "git_blob": "10083766e43ee401f7bc8f203d70792224806ba7",
+    "bytes": 8410,
+    "sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41"
+  },
+  "new_loader_executed_by_module_import": true,
+  "current_actual_profile_unchanged": true,
+  "generator_sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9",
+  "original_controls_result_sha256": "726ebbfda520c15203861e26f1627c1c73a95860145bd7440caf89b8253a51ba",
+  "original_controls_relabelled": false,
+  "tests_rerun": 0,
+  "actual_profile_generated": false,
+  "native_cases_executed": 0,
+  "SDK_builds": 0,
+  "network_requests": 0,
+  "reason": "The later authorized integration-profile freeze must not change the input template of these source controls. Load the same original d513 bytes from their immutable Git object; all test bodies and generator bytes remain exact."
+}

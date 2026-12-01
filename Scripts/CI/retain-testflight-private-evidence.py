@@ -25,6 +25,7 @@ JOB = 'build-sign-and-upload'
 PROFILES = {'production', 'miniTest10'}
 OWNER_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-final-20261124', 'xcode-27'}
 SYSTEM_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-system-integration-20261130'}
+FINAL_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-release-completion-20261130'}
 PRIVATE_SUFFIXES = {'.mobileprovision', '.provisionprofile', '.keychain', '.keychain-db', '.cer', '.crt', '.csr', '.der', '.p7b', '.p7c'}
 PRIVATE_COMPONENTS = {'credentials', 'signing', 'certificates', 'profiles', 'provisioning profiles',
                       'private_keys', 'keychains', 'keychain', 'chavrusatext-asc-keys'}
@@ -50,7 +51,7 @@ def identity(root, environment, run, jobs, event):
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()
     inputs = event.get('inputs', {})
     runner_route = inputs.get('runner_route') or 'standard'
-    require(runner_route in {'standard', 'system-integration'}, 'Unknown TestFlight runner route')
+    require(runner_route in {'standard', 'system-integration', 'final-completion'}, 'Unknown TestFlight runner route')
     profile = environment.get('DATA_PROFILE')
     ref = environment.get('GITHUB_REF', '')
     expected_input = inputs.get('expected_sha') or environment.get('GITHUB_SHA')
@@ -83,6 +84,7 @@ def identity(root, environment, run, jobs, event):
     labels = {label.casefold() for label in job.get('labels', []) if isinstance(label, str)}
     # Keep the standard owner predicate intact; the isolated route is exact and opt-in.
     runner_matches_route = (labels == SYSTEM_LABELS if runner_route == 'system-integration'
+                            else labels == FINAL_LABELS if runner_route == 'final-completion'
                             else OWNER_LABELS.issubset(labels))
     require(type(job.get('id')) is int and job['id'] > 0 and job.get('run_id') == numbers['GITHUB_RUN_ID']
             and job.get('run_attempt') == numbers['GITHUB_RUN_ATTEMPT'] and job.get('head_sha') == head

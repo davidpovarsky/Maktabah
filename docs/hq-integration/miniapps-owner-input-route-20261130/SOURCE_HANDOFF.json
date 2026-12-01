@@ -1,0 +1,75 @@
+{
+  "SDK_builds": 0,
+  "base_source": "97ed7adc89be7ae809ed05b9f2661291ee69d616",
+  "branch": "codex/otzaria-miniapps-owner-mac-route-20261130-wave1",
+  "downloads": 0,
+  "evidence": [
+    {
+      "bytes": 6140,
+      "path": "docs/hq-integration/miniapps-owner-input-route-20261130/attempt1/CONTROLS.log",
+      "sha256": "619494aba394d5cfad96ee38563cf73f73c641b1509869ab8897d200e6bbb179"
+    },
+    {
+      "bytes": 6256,
+      "path": "docs/hq-integration/miniapps-owner-input-route-20261130/attempt1/RESULT.json",
+      "sha256": "e089c926b0ca94db748613289f816b2f700c241ceded4f7f0160d55f7694ae0e"
+    },
+    {
+      "bytes": 3832,
+      "path": "docs/hq-integration/miniapps-owner-input-route-20261130/attempt1/CONTROLS_RUNNER.py",
+      "sha256": "bb87aa98657ffb5e998c716df9de10721b4a61cb7f7cbcacba0ec97677a86771"
+    }
+  ],
+  "miniapps_native_acceptance": false,
+  "native_cases_executed": 0,
+  "network_requests": 0,
+  "original_hosted_input_sha256": "f2cdb1b63b5a84eccfebee11e13ee544b30bfe5bdf903a8f449de461011fb328",
+  "owner_identity_observation": {
+    "bytes": 480,
+    "path": "OWNER_SSH_IDENTITY.json",
+    "scope": "Existing pinned-SSH login, not actual future GitHub Actions identity",
+    "sha256": "8b833acc1e1a38413a4ad236471351a9cee4ca1db01fdf16cad072c300e9e948"
+  },
+  "runner_registrations": 0,
+  "schema": "otzaria.miniapps-owner-input-source-handoff/1",
+  "sdk_acceptance": false,
+  "source_files": [
+    {
+      "bytes": 6989,
+      "path": "Scripts/CI/miniapps_private_input_routes.py",
+      "sha256": "01e9d4abf2a37b769cebf9f3f37c2b95adb1241cd731b9db06d158454ceb5bb6"
+    },
+    {
+      "bytes": 15672,
+      "path": "Scripts/CI/test_miniapps_private_input_routes.py",
+      "sha256": "1a7b1bc142496516ae690248975f8fb249e790f0ded1995dc3cb1ab93568ea91"
+    },
+    {
+      "bytes": 9739,
+      "path": "Scripts/CI/restore-miniapps-private-producer.py",
+      "sha256": "a04affb437e9b826d4075a8e2827e3e851b82b0a7a694c295256bd8999dd406b"
+    },
+    {
+      "bytes": 13525,
+      "path": "Scripts/CI/run-current-miniapps-native.py",
+      "sha256": "a0f7051a0fc925b343972057346990506a8171bf17e33437847266a68e8594a3"
+    },
+    {
+      "bytes": 17304,
+      "path": "Scripts/CI/test-retain-current-miniapps-final-evidence.py",
+      "sha256": "170f2a1e859f0ce0f6ba88d3d79d7f092a437f48b59a667521fd278741523277"
+    },
+    {
+      "bytes": 1348,
+      "path": "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-final-completion.inputs.json",
+      "sha256": "c453305e5bf2dee43ffa61d29eed27365c46ec9cb7c40826e8843fe3851a1dab"
+    },
+    {
+      "bytes": 5350,
+      "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+      "sha256": "a9f0b93dc1b4cad9c9cd193b26ee24d6425fde87d4043a65643f312ca8bd307e"
+    }
+  ],
+  "status": "SOURCE_AND_PORTABLE_CONTROLS_READY_REQUIRES_INDEPENDENT_REVIEW_AND_ACTUAL_NATIVE",
+  "testflight_upload": false
+}

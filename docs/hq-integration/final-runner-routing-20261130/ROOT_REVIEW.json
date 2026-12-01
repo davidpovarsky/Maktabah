@@ -1,0 +1,36 @@
+{
+  "schema": "otzaria.final-runner-root-review/1",
+  "at": "2026-11-30T02:40:43.515178+00:00",
+  "reviewer": "root",
+  "status": "SOURCE_REVIEW_PASS",
+  "base": "fe110713d0822994eb594a6e75b08a0e5349a059",
+  "routing_commit": "ac382acb91eb874ae29f8e6c36cf4b4b649365e4",
+  "build_route_commit": "9d7756dd18a57bece5edceba422c04eaf74cd887",
+  "product_trees_unchanged": {
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+  },
+  "final_source_binding_objects_unchanged": {
+    "Scripts/CI/final-integration-source.inputs.json": "4790274124f01143caa7a276c5d28782c5867eb8",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "a4bf1227b869efa62ba211daa7af8bc7a8f3a2b5",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": "469c402c5caae064775a96ae4e2e49c56fc2c112"
+  },
+  "reviewed_production_diff": "Complete routing workflows and both private retention identity functions; exact one-argument MiniApps preparation bridge",
+  "findings": [
+    "Explicit final-completion route preserves all default selectors and every non-routing workflow value. Original source, SDK, native, signing, retention and release gates remain required.",
+    "Actual worker registration is not inferred from Actions job selectors; the committed contract requires fresh authenticated registered-label and exact queued-job readback before listening.",
+    "Dedicated label set omits the old shared and generic xcode-27 labels, as required by observed selector collisions.",
+    "Private retention binds source, exact run/attempt/job, actual current runner identity, and explicit route; historical predicates remain on the default route.",
+    "Existing 11 R27 and12 TestFlight controls plus15 new refusal variants are reused; no redundant execution. Service metadata in these controls is explicitly synthetic.",
+    "Original first-controller wrong-count failure is retained separately from the actual11/11 successful suite it invoked.",
+    "Full original routes plus miniTest10 prepare matching MiniApps and Hanlin Live products. This is not original R27 producer/native/production acceptance.",
+    "MiniApps dedicated-worker selector and exact local Live reuse/retention operational boundaries remain assigned follow-up work; neither runner registration nor native execution is claimed."
+  ],
+  "native_executions": 0,
+  "registrations": 0,
+  "workflow_dispatches": 0,
+  "testflight_uploads": 0
+}

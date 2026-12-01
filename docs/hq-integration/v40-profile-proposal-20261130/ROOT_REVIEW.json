@@ -1,0 +1,46 @@
+{
+  "actual_controls": {
+    "each_actual_pass_matched_to_receipt": true,
+    "raw_log_sha256": "d8b42b501324f772790c6695b4a830c80447cb9c4012f2ebdd9c6594da175a12",
+    "result_sha256": "726ebbfda520c15203861e26f1627c1c73a95860145bd7440caf89b8253a51ba",
+    "scope": "Real isolated Git ancestry, product trees and committed source bytes. Actual unchanged v40 load_core/source_context(require_frozen=True) executes. Prior full-final-source/SDK qualification is an explicitly named double in synthetic test repositories; production calls remain mandatory.",
+    "tests_run": 12
+  },
+  "actual_profile_generated": false,
+  "actual_profile_unchanged_and_unfinalized": true,
+  "adopted_source": "58184d2b038bb11480eed890b06ab3121e37a3e4",
+  "all_twelve_case_bodies_byte_equal": true,
+  "before": "16ecd00cebed29727cf86368da66668434f14839",
+  "donor": "8aa36c5f90ffdbc1377c2bea8c6a38d324722f8f",
+  "exact_loader_only_inverse": true,
+  "executed_test_sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4",
+  "final_test_sha256": "e047ca9736a84f99d86f8679d5f2d5e8c8d5feaad336834dc4b0f07d239842aa",
+  "fixed_input_contract": {
+    "extension_count": 29,
+    "original_paths": 67,
+    "sha256": "50cb6ae296ceb4f0078f7a0883d52974027a590dba491317f4c933fef7221fd7",
+    "unique_total": 93
+  },
+  "generator_sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9",
+  "independent_reviews": {
+    "FIXTURE_FOLLOWUP_REVIEW.json": "ad33e9fba583b00632ddddbbe2ba983bbe2da5446302627036f23314ba182dcc",
+    "SOURCE_REVIEW.json": "7c19d6d09386a888a4142ea22100744d396fd81ead9596f452db170c111ce9aa"
+  },
+  "new_loader": "TEMPLATE = subprocess.check_output([\n    'git', '-C', str(ROOT), 'show',\n    'ad3c776ee6e70a16a6e38eff91a6228008dff5db:' + PROFILE])\n",
+  "product_trees_preserved": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "review_method": "Root read complete generator, executed control source, raw result/log/runner, final handoff/equivalence and both independent reviews; checked actual original final_source ROOTS/result and SDK loaders; independently verified immutable Git donor, one-loader inverse, original byte pins and all product trees. No generator/native/test re-execution.",
+  "reviewed_at": "2026-11-30T04:59:13.160504+00:00",
+  "schema": "otzaria.full-v40-profile-proposal-root-review/1",
+  "sdk_qualification": false,
+  "status": "CLEAR_FOR_PROPOSAL_ONLY_SOURCE_INTEGRATION",
+  "template_git_blob": "10083766e43ee401f7bc8f203d70792224806ba7",
+  "template_sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41",
+  "testflight_upload": false,
+  "v40_native_acceptance": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "otzaria.root-sdk65-failure-review/1",
+  "reviewed_at": "2026-11-30T04:04:05.866587+00:00",
+  "root_source_before": "f3266b94036c390e1d5f99f857e781e9e077ec7b",
+  "small_handoff_sha256": "7f03d8b46609c9f469c217ea8d8cc0a18945e4740fe3431621a665187b2232e2",
+  "root_observations": {
+    "GitHub_jobs_observed_utc": "2026-11-30T03:50:26Z",
+    "run_terminal_metadata_observed_utc": "2026-11-30T03:52:03.655713Z",
+    "run_status": "completed",
+    "conclusion": "failure",
+    "updated_at": "2026-11-30T03:41:28Z",
+    "debug_job_id": 141602713511,
+    "debug_step7": "failure",
+    "diagnostic_steps8_9": "success",
+    "release_job_id": 141616768218,
+    "release_conclusion": "skipped"
+  },
+  "root_source_review": [
+    "Read exact65bc hosted_sdk_job.py, original run_hosted_framework_acceptance.py launch boundary and consumer_failure_capture.py path-only stdout/stderr addition",
+    "Original launch30seconds and subsequent nonce20seconds remain unchanged; no console wait option or timeout adaptation inferred",
+    "Observer and terminal receipt are different scopes; deeper app/simulator/host cause remains unknown"
+  ],
+  "actual_boundary": {
+    "status": "FAIL",
+    "phase": "ACTUAL_EXTERNAL_RESOURCE_RUNTIME",
+    "error_type": "TimeoutExpired",
+    "error": "Command '['xcrun', 'simctl', 'launch', '--stdout=/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/application.stdout.log', '--stderr=/Users/runner/work/anytype-swift/anytype-swift/candidate/build/hosted-sdk-evidence/consumer-failure-capture/consumer-en/application.stderr.log', '--terminate-running-process', 'B49C996A-7124-44D7-8BBF-77E86F34DF98', 'org.otzaria.acceptance.original-editor', '--original-editor-nonce', 'B5AE0959-9B34-4399-B2B4-F7789C575496', '-AppleLanguages', '(en)', '-AppleLocale', 'en_US']' timed out after 30 seconds",
+    "original_framework_build": "PASS",
+    "external_consumer_build": "PASS",
+    "verified_runtime_observations_count": 0,
+    "original_app_runtime": "NOT_RUN",
+    "native_editor_ui_tests": 0,
+    "source_after_error": "Command '['git', '-C', '/Users/runner/work/anytype-swift/anytype-swift/candidate/build/reviewed-sdk-base', 'ls-tree', '-r', '-z', 'HEAD:Anytype/Sources']' timed out after 60 seconds",
+    "terminal_controller_status": "FAIL",
+    "terminal_controller_phase": "ORIGINAL_FULL_FRAMEWORK_AND_EXTERNAL_CONSUMER",
+    "full_sdk_accepted": false,
+    "release_device_accepted": false,
+    "editor_ui_accepted": false,
+    "qualification_asset_present": false,
+    "qualification_input_present": false,
+    "explanation": "The observed original failure is a 30-second English external-consumer launch timeout before any verified English/Hebrew observation. The secondary source-after Git timeout is recorded separately. No deeper app, dyld, simulator, memory, storage or provider cause is inferred."
+  },
+  "coordination": "Existing SDK owner has two agents investigating logs and first-boot readiness per Study13 update03:56UTC. No competing source fix, producer or watcher. New raw intake is paused before execution pending existing-owner locator.",
+  "no_credit": [
+    "No current EN/HE runtime observations",
+    "No SDK qualification or Release acceptance",
+    "No mirror/admission generation",
+    "No new app/native or TestFlight"
+  ],
+  "raw_readback_performed": false
+}

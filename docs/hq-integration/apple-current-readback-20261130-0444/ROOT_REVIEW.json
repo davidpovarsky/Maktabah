@@ -1,0 +1,37 @@
+{
+  "actual_job": "job_5827c89aafa5",
+  "browser_login": false,
+  "identity_checks": "App query returned exactly the known app and bundle; latest five build attributes and included marketing version/platform preserved; beta-group inventory unpaginated and complete.",
+  "latest_observed_build": {
+    "appVersion": "1.0.0",
+    "expired": false,
+    "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+    "platform": "IOS",
+    "processingState": "VALID",
+    "uploadedDate": "2026-11-09T18:40:04-08:00",
+    "version": "11201"
+  },
+  "new_archive": false,
+  "new_ipa": false,
+  "new_upload": false,
+  "observed_at": "2026-11-30T04:44:57.816281+00:00",
+  "observed_internal_group_configuration": [
+    {
+      "hasAccessToAllBuilds": true,
+      "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+      "isInternalGroup": true,
+      "name": "חברותא"
+    }
+  ],
+  "private_material_or_token_exported": false,
+  "receipt_bytes": 2461,
+  "receipt_sha256": "7b6a51be2c6ed78e92620d27cadfab681e6795dad6b707be4f100df4311db1c8",
+  "remote_receipt": "/Users/m1/builds/otzaria-release-resume-20261129/asc-current-builds-20261130-0446.json",
+  "reviewed_at": "2026-11-30T04:47:27.776413+00:00",
+  "schema": "otzaria.current-apple-readback-root-review/1",
+  "scope_limit": "Successful ASC read authentication does not establish a new archive, upload capability, current CloudKit management authentication or acceptance of a future build. Internal group all-build access is observed configuration, not a future-build delivery receipt.",
+  "source_before": "ef1ef768f14cc0b772348f66c017be4f4a416320",
+  "status": "CURRENT_READ_ONLY_APPLE_STATE_OBSERVED",
+  "transport": "Pinned BatchMode SSH to existing m1 Mac; existing signing env helper; local OpenSSL authentication; three Apple GET requests",
+  "writes_to_apple": 0
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "otzaria.v40-hosted-source-route-handoff/1",
+  "base_source": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "branch": "codex/otzaria-v40-hosted-source-20261130",
+  "scope": "Explicit current hosted Debug admission selection for the original integrated full-v40 driver; legacy default and original native acceptance remain unchanged.",
+  "source_inputs": {
+    "Scripts/CI/library_v40_hosted_source.py": {
+      "bytes": 7200,
+      "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+    },
+    "Scripts/CI/library-v40-focused-native.py": {
+      "bytes": 25687,
+      "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+    },
+    "Scripts/CI/test_library_v40_hosted_source.py": {
+      "bytes": 21258,
+      "sha256": "78b2e115f59097be11fc14f1d0c5ebf2ce36437c30f7f9895527309b03d844f6"
+    }
+  },
+  "invocation": {
+    "env": {
+      "ORIGINAL_EDITOR_HOSTED_ROUTES": "Scripts/CI/original-editor-hosted-sdk-routes-20261129.json",
+      "ORIGINAL_EDITOR_HOSTED_ADMISSION": "Scripts/CI/original-editor-hosted-debug-20261129.inputs.json"
+    },
+    "argv_template": [
+      "python3",
+      "Scripts/CI/library-v40-focused-native.py",
+      "--expected-sha",
+      "<actual immutable checkout H>",
+      "--reserved-other-bytes",
+      "<measured concurrent owner reservation>",
+      "--final-product-source"
+    ],
+    "flag_type": "boolean explicit opt-in",
+    "legacy_default": "No flag retains the original runtime27-original-editor.inputs.json selection.",
+    "execution_provenance": "Actual source-preparation host platform is recorded; native local and GitHub invocation kinds remain distinct. GitHub environment is process environment only. A future workflow wrapper independently authenticates its actual job; this helper grants no job admission."
+  },
+  "preserved": {
+    "original_verifiers": [
+      "final_integration_source.verify",
+      "original_editor_mac_projection.verify(require_current_build=True)",
+      "original_editor_sdk_routes.verify(Debug,iphonesimulator,after_ui=True)"
+    ],
+    "full_v40_capacity_floor_bytes": 26000000000,
+    "concurrent_reservations": "Additional to the original 26,000,000,000-byte default floor; original shell's separate 22-GiB post-install check remains unchanged.",
+    "original_dataset_release_id": 455390662,
+    "native_flow": "Original cancel/install-resume/restore process, corpus/SQL/counts, UUID, cleanup, image and before/after source checks remain unchanged.",
+    "product_trees": {
+      "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+      "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+      "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+      "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+    }
+  },
+  "remaining_execution_prerequisites": [
+    "Genuine qualified SDK variants, exact final product/NOTICE and final-source bindings, committed hosted admission/route inputs, and authorized immutable execution checkout",
+    "Actual same-checkout app build with original SDK routes and fresh post-build capacity admission",
+    "Separately reviewed private same-job workflow/retention identity before any ephemeral hosted execution",
+    "Separate retained UI profile freeze and exact historical natural-oracle source; installer source repair does not freeze those inputs"
+  ],
+  "native_cases_executed": 0,
+  "sdk_builds": 0,
+  "network_requests": 0,
+  "downloads": 0,
+  "workflow_dispatches": 0,
+  "sdk_qualification": false,
+  "v40_native_acceptance": false,
+  "release114_acceptance": false,
+  "testflight_upload": false,
+  "first_run_controls": {
+    "actual_job": "job_ed1465353f8649c695b7abbb525c3b7c",
+    "result": "attempt1/RESULT.json",
+    "result_sha256": "2f3552f86e38dc61cd73854a9016f0e764fc476c60bc687fc32429bbb23c165d",
+    "raw_log": "attempt1/CONTROLS.log",
+    "raw_log_sha256": "b6e94357a2859057345647b8d0c3aea1e96196ac5d9b723d0758567c78fbacca",
+    "runner": "attempt1/CONTROLS_RUNNER.py",
+    "runner_sha256": "13c5ceb78989430bd7b647afd9758f37872d83c345876a7e6ed71a57aed1da76",
+    "tests_run": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "Real isolated Git/filesystem, actual original route-receipt validator and actual original projection admission guard. Prior SDK catalogue and unrelated final/native verifier stages are explicit doubles.",
+    "coverage": [
+      "Exact committed two-selector route and actual same-checkout successful Debug build",
+      "Unchanged full final-source binding and actual generated admission receipt",
+      "Refusals for altered, aliased, wrong-source, wrong-variant and digest-mismatched input",
+      "Before/after closure with legitimate later runtime proof retained for the original SDK verifier",
+      "Exact original native AST inverse and constants; truthful process-environment provenance"
+    ],
+    "source_scope": "Original a447b011 helper and 3da464cc test preimages are retained under attempt1/inputs. The unchanged driver is fb5944eb. This receipt is not relabelled as an execution of the corrected helper.",
+    "unchanged_region_reuse": "Removing exactly the platform import and prepare-only provenance additions restores the complete original helper bytes a447b011. All route/admission/native selection logic and driver bytes are unchanged; affected provenance is separately executed in attempt2."
+  },
+  "provenance_followup": {
+    "actual_job": "job_7f9a1403a5304d768a6a5f2393b4bddb",
+    "result": "attempt2/RESULT.json",
+    "result_sha256": "21ea0b9a1d622f7dfa86742a0bca9718e2122e86721bee4ecb28c71fd317d23c",
+    "raw_log": "attempt2/CONTROLS.log",
+    "raw_log_sha256": "92acc6700777cd0993f3bfc5decdbf1d390b5a77b0b010d1842cbdf365431d9c",
+    "runner": "attempt2/CONTROLS_RUNNER.py",
+    "runner_sha256": "25ede6ebac46a1f9554ee0308c2d119d76ccf5bcd97e331dd381f1d23dcd33ba",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "New Linux prepare-only provenance control and the directly affected original hosted/native provenance regression. Source preparation records a neutral kind and actual host platform; actual hosted/native identity semantics remain unchanged."
+  }
+}

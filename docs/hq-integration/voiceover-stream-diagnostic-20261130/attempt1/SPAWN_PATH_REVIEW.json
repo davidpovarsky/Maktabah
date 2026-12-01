@@ -1,0 +1,81 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "help",
+        "spawn"
+      ],
+      "returncode": 0,
+      "stderr": "Spawn a process by executing a given executable on a device.\nUsage: simctl spawn [-w | --wait-for-debugger] [-s | --standalone] [-a <arch> | --arch=<arch>] [--checked-allocations] <device> <path to executable> [<argv 1> <argv 2> ... <argv n>]\n-w    Start the process suspended.\n-s    Use a NULL mach bootstrap port, meaning the process cannot connect to other services and does not require a booted device. (deprecated)\n-a    Specify an architecture (x86_64 or arm64) to use when spawning a universal binary.\n--checked-allocations Spawns the process with checked allocations enabled (if supported).\n\nThe path to the executable is searched using the following rules:\n   <path> contains no / characters: search the device's $PATH. This is similar to how most shells work, but searches the device's path instead of the host's path.\n   <path> starts with /: Assume a literal path to the binary. This must start from the host's root.\n   <path> contains non-leading / characters: search relative to the current directory first, then relative to the device's $SIMULATOR_ROOT.\n\nIf you want to set environment variables in the resulting environment, set them in the calling environment with a SIMCTL_CHILD_ prefix.\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/usr/bin/log"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/usr/bin/log: Mach-O universal binary with 2 architectures: [arm64e:Mach-O 64-bit executable arm64e] [arm64e.x1:Mach-O 64-bit executable arm64e.x1]\n/usr/bin/log (for architecture arm64e):\tMach-O 64-bit executable arm64e\n/usr/bin/log (for architecture arm64e.x1):\tMach-O 64-bit executable arm64e.x1\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "vtool",
+        "-show-build",
+        "/usr/bin/log"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/usr/bin/log (architecture arm64e):\nLoad command 11\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n/usr/bin/log (architecture arm64e.x1):\nLoad command 11\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/bin/log"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/bin/log: Mach-O 64-bit executable arm64\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "vtool",
+        "-show-build",
+        "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/bin/log"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/bin/log:\nLoad command 11\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n"
+    }
+  ],
+  "correction": "Use the literal host-absolute path to the log executable under the exact selected runtimeRoot; verify its thin arm64 executable header and IOSSIMULATOR build platform before creating a simulator.",
+  "finding": "The failed absolute /usr/bin/log path selected the host macOS binary. The installed simctl documentation requires host-root literal resolution for an absolute path. The observed runtimeRoot/usr/bin/log is the actual thin arm64 iOS Simulator executable.",
+  "historical_voiceover_root_cause": "NOT_ESTABLISHED",
+  "original_test_invocations": 0,
+  "raw_observation_sha256": "3311835089753cf81b762eead444dfc906e0a598be73cf71fbe449ad8395a308",
+  "runtime_log": {
+    "bytes": 363792,
+    "exists": true,
+    "is_symlink": false,
+    "mach_header": [
+      4277009103,
+      16777228,
+      0,
+      2,
+      30,
+      4912,
+      2097285,
+      0
+    ],
+    "path": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/bin/log",
+    "resolved": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/bin/log",
+    "sha256": "a60ba5b22386803f309af7f4d852fb42943c069f3b4095ab0d13d382beb1980f"
+  },
+  "schema": "otzaria.voiceover-simulator-log-path-review/1",
+  "scope": "READ_ONLY_DIAGNOSIS_OF_INSTRUMENTATION_FAILURE",
+  "unchanged": "All five original fixture files, original assertions, selector and at-most-one actual XCTest invocation remain unchanged. Marker proof is still required before XCTest."
+}

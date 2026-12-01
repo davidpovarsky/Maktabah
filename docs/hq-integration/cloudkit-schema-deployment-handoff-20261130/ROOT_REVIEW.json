@@ -1,0 +1,39 @@
+{
+  "schema": "otzaria.root-cloudkit-handoff-review/1",
+  "reviewed_at": "2026-11-30T03:36:20.255676+00:00",
+  "root_before": "048073ad8b989bd7db8c1347f90a3b8371bd7c69",
+  "donor": "9b9bea7b2b93698ef1ded27b04882603ab370d9a",
+  "adoption": "c9de7a384cea3bab24c127895e6559b9eab95ade",
+  "method": "Read complete handoff, prepared commands, metadata and exact source diff; independently compared current Git source bytes and digests. No API/schema/native execution.",
+  "source_records": {
+    "CloudKit/ChavrusaText.ckdb": {
+      "bytes": 1151,
+      "sha256": "ea158f42c47ea859ff013f6dd6b98c662ad9eb865087a816cee5f5947b685695"
+    },
+    "Scripts/CI/verify-cloudkit-production-schema.py": {
+      "bytes": 4826,
+      "sha256": "b680861074ad084d6541572deaa6e015e5aa15f4064f4fc6f00a5a7dbb75c08f"
+    },
+    "Scripts/CI/test-cloudkit-rich-envelope-schema.py": {
+      "bytes": 7379,
+      "sha256": "639162ae8ec067f566566748d5f06356bdb85b38de2cc79e0585a35583d61192"
+    },
+    ".github/workflows/cloudkit-schema.yml": {
+      "bytes": 7133,
+      "sha256": "18fbe94d583c84f6f2e9924f5ffd1e4615fd691e6edef7e0e5d80ee7c876ec3a"
+    }
+  },
+  "auth_state": "Retained Apple session failure and unchanged token metadata; browser login cancelled. No fresh success observed. Specific token invalidity cause not established.",
+  "command_source_scope": "Prepared commands retain reviewed source0e8a4996. Actual execution must bind chosen final checkout and verify these unchanged files before applying.",
+  "requirements": [
+    "Fresh authenticated development and production exports and full pending-difference review",
+    "Original development validate/import, fresh readback and genuine sync acceptance",
+    "Console production deployment with authorized production-edit account",
+    "Fresh production export and unchanged37field verifier"
+  ],
+  "acceptance": {
+    "development_imported": false,
+    "production_deployed": false,
+    "live_sync_accepted": false
+  }
+}

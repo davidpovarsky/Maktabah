@@ -10,27 +10,36 @@ on:
         description: Exact current source to build and exercise with the original MiniApps producer
         required: true
         type: string
+      runner_route:
+        description: Use the isolated final-completion Mac runner only after its registration and queue checks
+        required: false
+        type: choice
+        default: standard
+        options:
+          - standard
+          - final-completion
 
 permissions:
   actions: read
   contents: read
 
 concurrency:
-  group: otzaria-current-miniapps-${{ github.sha }}
+  group: otzaria-current-miniapps-${{ github.sha }}${{ inputs.runner_route == 'final-completion' && '-final-completion' || '' }}
   cancel-in-progress: false
 
 jobs:
   original-three-cases:
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON(inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
     timeout-minutes: 360
     permissions:
       actions: read
       contents: write
     env:
       EXPECTED_CHECKOUT_SHA: ${{ inputs.expected_sha || github.sha }}
+      MINIAPPS_RUNNER_ROUTE: ${{ inputs.runner_route || 'standard' }}
       ORIGINAL_EDITOR_HOSTED_ROUTES: Scripts/CI/original-editor-hosted-sdk-routes-20261129.json
       ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-20261129.inputs.json
-      OTZARIA_MINIAPPS_PRODUCER_INPUTS: Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json
+      OTZARIA_MINIAPPS_PRODUCER_INPUTS: ${{ inputs.runner_route == 'final-completion' && 'Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-final-completion.inputs.json' || 'Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc-hosted.inputs.json' }}
     steps:
       - name: Checkout the immutable current candidate
         id: checkout
@@ -45,6 +54,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, pathlib, re, subprocess
+          if os.environ['MINIAPPS_RUNNER_ROUTE'] not in {'standard', 'final-completion'}:
+              raise RuntimeError('Unknown MiniApps runner route')
           head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert re.fullmatch(r'[a-f0-9]{40}', head)
           assert head == os.environ['EXPECTED_CHECKOUT_SHA'] == os.environ['GITHUB_SHA']
@@ -82,7 +93,7 @@ jobs:
       - name: Build the current app and UI runner once with the original miniTest10 profile
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --simulator-data-profile miniTest10
+        run: python3 Scripts/CI/hq-stage2-focused-apple.py --build-for-testing --derived-data build/DerivedData --original-editor-routes --simulator-data-profile miniTest10
       - name: Execute and collect the unchanged original three native cases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,4 +102,9 @@ jobs:
         if: ${{ always() && steps.fresh_workspace.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 Scripts/CI/retain-current-miniapps-evidence.py
+        run: |
+          case "$MINIAPPS_RUNNER_ROUTE" in
+            standard) python3 Scripts/CI/retain-current-miniapps-evidence.py ;;
+            final-completion) python3 Scripts/CI/retain-current-miniapps-final-evidence.py ;;
+            *) echo "Unknown MiniApps runner route" >&2; exit 64 ;;
+          esac

@@ -1,0 +1,56 @@
+{
+  "schema": "otzaria.voiceover-root-review/1",
+  "at": "2026-11-30T02:46:57.595747+00:00",
+  "reviewer": "root",
+  "status": "SOURCE_AND_EVIDENCE_SCOPE_REVIEWED",
+  "adoptions": [
+    {
+      "donor": "b69358454477818f24727eb7399aed06c0e19cf7",
+      "adopted": "c0177ed17e80050f57d571e7327199161ff43ab3"
+    },
+    {
+      "donor": "309bc4df8b1dbd1cd7f08befd55cef8bfb5b1d63",
+      "adopted": "3250f2d218c783ab3402396c85bb6529661c8a6c"
+    },
+    {
+      "donor": "f9784d9dc5579598bb85d0eca25530c8473da66a",
+      "adopted": "87433f9cd2132e86fa371846d6b3518acb3f708f"
+    },
+    {
+      "donor": "d505ad1a747a802582bc907a5e7194acdbb1d67a",
+      "adopted": "082d976ed54e2a6fde8eddc2f3489d33ca86d85d"
+    },
+    {
+      "donor": "8f5c25afaca7bde4deaac78d19a33642e1746c9b",
+      "adopted": "0f39bb69fe4486343d4b0bf114762687d6c8547e"
+    }
+  ],
+  "unchanged_product_trees": {
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+  },
+  "source_file_sha256": {
+    "Scripts/CI/voiceover-stream-diagnostic.py": "ec17728afcccb0171cd5ec4dc79288bc2e936df0efd6f1ef1cc35aedcda62d2b",
+    "Scripts/CI/voiceover-stream-marker.c": "cc3176e7f368577c42223f45da50a6317018c02a3735b6f10c098e4f70e5d0ed",
+    "Scripts/CI/voiceover-stream.inputs.json": "bdb7c726761d9020aeed9502acb43ba0cdd7f904e1fa57a1aad343290126dd83"
+  },
+  "observed_result_sha256": "eb3405c782caef492160d0b84d18d1f9135a63d608e86f4c436507bb73e9ce54",
+  "findings": [
+    "Original five fixture files remain byte-exact from1510600 and before/after equal. Instrumentation is outside original app/test targets.",
+    "Reviewed original diagnostic source and incremental runtime-path, filtered identity-bound readiness, and quiet-stream correction. No original test assertion, selector or source changed.",
+    "Attempts1,2,3 retain zero actual XCTest invocations and their individual setup failures. Attempt4 is the sole original invocation.",
+    "Actual original XCTest stdout and Session reported one PASS at02:26:17.719Z; original39-byte keepAlways attachment and independently captured VoiceOver operations corroborate genuine system utterances.",
+    "A later20s du capacity-observation timeout terminated xcodebuild during result finalization. The original controller remains aborted, exit-15, and xcresult final metadata is absent. No metadata was synthesized or acceptance promoted.",
+    "Full private raw archive077789f5 and1,440-file index were independently verified by the executing lane on Mac and the separate Oracle evidence volume. No new full extraction or test replay by root.",
+    "The cause of the earlier Code3 failure is not established. This diagnostic observation does not qualify current app, SDK, Release114 or TestFlight; original final-app acceptance remains required."
+  ],
+  "activity": {
+    "new_native_executions": 0,
+    "registrations": 0,
+    "provider_calls": 0,
+    "uploads": 0
+  }
+}

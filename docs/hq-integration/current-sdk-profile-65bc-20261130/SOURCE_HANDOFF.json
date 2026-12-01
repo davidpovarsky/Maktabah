@@ -1,0 +1,230 @@
+{
+  "actual_refusal_subcases": 104,
+  "app_acceptance_granted": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "errors": 6,
+      "failures": 0,
+      "input_test_source": {
+        "bytes": 21388,
+        "sha256": "3966b6a518f72cefde1192fb30a21535f6679384b88d51dbf6a4061b202edbb8"
+      },
+      "log": {
+        "bytes": 16215,
+        "sha256": "086ec35c82b5bf3bbf7176bd9f2ec79f0981d712d9ea90f41ca6cae0d8be351f"
+      },
+      "passed_case_names": [
+        "test_01_exact_two_profiles_preserve_original_policy_and_source_records",
+        "test_02_selectors_require_exact_pair_and_return_independent_values",
+        "test_09_new_review_file_requires_exact_regular_bounded_bytes",
+        "test_10_even_rehashed_source_fixture_cannot_change_original_ownership_policy",
+        "test_11_all_three_generator_variants_choose_only_exact_new_profile_without_rewriting_facts",
+        "test_12_all_unaffected_validation_bodies_and_original_consumer_files_stay_exact",
+        "test_current_profile_cannot_admit_an_unfinished_or_failed_whole_run",
+        "test_current_profile_does_not_bypass_original_native_or_resource_gates",
+        "test_current_workflow_control_step_must_be_actual_unique_success",
+        "test_original_source_native_and_resource_checks_accept_only_with_current_profile",
+        "test_all_three_constructed_shapes_match_existing_hosted_consumer",
+        "test_current_selector_cannot_be_emitted_for_a_future_source_or_tree",
+        "test_selector_is_a_copy_and_original_release_input_has_no_added_host_fields",
+        "test_release_producer_facts_and_original_receipt_paths_preserved",
+        "test_full_original_runtime_and_generator_inverses"
+      ],
+      "refusal_subcases_actually_executed": 0,
+      "result": {
+        "bytes": 2388,
+        "sha256": "a987d489cc6078ac447a084c97ff8599f707762226e28d62201db4df2f9896db"
+      },
+      "status": "FAIL",
+      "tests": 21
+    },
+    {
+      "attempt": 2,
+      "errors": 0,
+      "failures": 1,
+      "input_test_source": {
+        "bytes": 22303,
+        "sha256": "fb30ce5eb27a5cd4fe288d8b5fd8a636bbc43060cb9f068d2b4ea6982ae55b58"
+      },
+      "log": {
+        "bytes": 2240,
+        "sha256": "fa99bc5db52f57cf95186447bd4a4b22166230a8ff9316e4814c9bcdaf4badcb"
+      },
+      "passed_case_names": [
+        "test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity",
+        "test_04_both_sources_require_explicit_selector_and_keep_historical_default",
+        "test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence",
+        "test_06_source_distribution_and_app_proofs_cannot_cross_review_digests",
+        "test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces"
+      ],
+      "refusal_subcases_actually_executed": 104,
+      "result": {
+        "bytes": 2182,
+        "sha256": "be7260266eb589d085825f1d7a1fa271273d06ef08ad724af7c840aabfc0b643"
+      },
+      "status": "FAIL",
+      "tests": 6
+    },
+    {
+      "attempt": 3,
+      "errors": 0,
+      "failures": 0,
+      "input_test_source": {
+        "bytes": 23580,
+        "sha256": "c1aeb9b5402c1133a15db4095b2bed801a3498774bdb7a7c4534fb256dbab56a"
+      },
+      "log": {
+        "bytes": 296,
+        "sha256": "894b57a0a0090050ba92e57b738b4e1d9a0c2499b684aa297d527412709ef161"
+      },
+      "passed_case_names": [
+        "test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images"
+      ],
+      "refusal_subcases_actually_executed": 0,
+      "result": {
+        "bytes": 2166,
+        "sha256": "884ed80a0cf159cd4d4251ab4a1379892c9be8f3a18a9b6c97aed3a9a37cb5f9"
+      },
+      "status": "PASS",
+      "tests": 1
+    }
+  ],
+  "base": "27c6dbcdbc1591037039c45cc921065dec17a58a",
+  "canonical_bd9_review_unchanged": true,
+  "files": {
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+      "bytes": 24799,
+      "sha256": "65b1801e4258a8eaf7553ce13896caebcf86715b8de5ee9cd9357a58446b6c56"
+    },
+    "Scripts/CI/current-hosted-sdk-ownership-review-65bc46aa.json": {
+      "bytes": 8078,
+      "sha256": "73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756"
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "bytes": 21887,
+      "sha256": "14d6e37696db3a474af9cd9799ee33dd174839c4537a605ccf6c6415334498bc"
+    },
+    "Scripts/CI/test_current_hosted_source_profiles.py": {
+      "bytes": 23580,
+      "sha256": "c1aeb9b5402c1133a15db4095b2bed801a3498774bdb7a7c4534fb256dbab56a"
+    },
+    "Scripts/CI/test_shared_host_product_scope.py": {
+      "bytes": 33075,
+      "sha256": "30f5768c7b12afbf2282658d9d5cf9a7e553ce803ee23690da1c524eab761b20"
+    }
+  },
+  "final_bindings_generated": false,
+  "first_attempt_metadata_limit": "The first receipt records 104 planned subcases as a constant; its six fixture errors mean those subcases did not execute then. The actual 104 executed and passed in attempt two.",
+  "historical_baseline_only": {
+    "canonical_129_receipt": "docs/hq-integration/current-hosted-logging-adoption-20261130/controls/FINAL-CONTROLS.json",
+    "composition_35_receipt": "docs/hq-integration/current-hosted-ownership-composition-20261130/COMPOSITION_RESULT.json",
+    "not_claimed_to_test_the_new_whole_helper": true,
+    "unchanged_predicate_bodies_and_drivers_compared_by_new_focused_control": true
+  },
+  "hosted_admission_configs_generated": false,
+  "independent_consumer_source_review": {
+    "path": "docs/hq-integration/sdk-source-profile-65bc-independent-review-20261130/CONSUMER_FOLLOWUP_REVIEW.json",
+    "sha256": "0ce967d5794c6f612b1fb7240b17d397223019cdd0c4a3853e18cc60f5397b22"
+  },
+  "independent_profile_review": {
+    "path": "docs/hq-integration/sdk-source-profile-65bc-independent-review-20261130/SOURCE_REVIEW.json",
+    "sha256": "8470f8d184dd9e7b17fe0c0918f00788e02c6cf65fdcf8a6cc7e25f665a3cb4c"
+  },
+  "independent_reviews_adopted_separately_by_root": true,
+  "native_acceptance_granted": false,
+  "native_commands": 0,
+  "new_network_operations": 0,
+  "observed_utc": "2026-11-30T03:24:34.653733+00:00",
+  "only_explicit_reviewed_source_pairs_eligible": true,
+  "preserved_files": {
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+      "bytes": 15338,
+      "sha256": "2725136ec5ad6882136523c1a93fbdf2eb61666fca66d49d7f1a7e6ab2d856eb"
+    },
+    "Scripts/CI/current-hosted-sdk-ownership-review.json": {
+      "bytes": 4964,
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d"
+    },
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 209079,
+      "sha256": "4dc9fbeb212b248cfc3b464d688b1b5e08ee6d647012571bd5c696c406ddfa15"
+    },
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 51638,
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    "Scripts/CI/hq-original-editor-app-target.rb": {
+      "bytes": 27195,
+      "sha256": "a0ad920b80c118421d0405c9b64b31f13caff012495f4d4e5a789baf6d53b8bc"
+    },
+    "Scripts/CI/hq-original-editor-ruby-context.rb": {
+      "bytes": 9680,
+      "sha256": "7e565a53dce6b54cde0bc097c5081c698ac661b35be57e26809ec8b8b5fae719"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 4889,
+      "sha256": "5a5179f8c819734afd2dafa80d552266c1efb4efb8bbcc6194cab99a4ce0ebb0"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 21851,
+      "sha256": "c8a74947f04d8308835d27eed3fb562c517bbe8365a13ca902ae0be8d33627cf"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45784,
+      "sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a"
+    },
+    "Scripts/CI/original_editor_shared_product_ownership.rb": {
+      "bytes": 3111,
+      "sha256": "247827007abf2049ccc93a08e2bea4aebd687cabe4293b941f66fef52a68410b"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 27643,
+      "sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e"
+    },
+    "Scripts/CI/test_original_editor_current_hosted_ownership.py": {
+      "bytes": 27891,
+      "sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a"
+    }
+  },
+  "product_trees_preserved": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "release_acceptance_granted": false,
+  "reuse_basis": "All production/profile/imported fixture inputs are exact across attempts. Unchanged successful method bodies and their used helpers were compared. Only six failed setup cases and then one negative reuse assertion repeated.",
+  "schema": "otzaria.exact-source-profile-adoption/1",
+  "sdk_acceptance_granted": false,
+  "sdk_source": "65bc46aa427e2b82852205678425ee80911728ec",
+  "sdk_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+  "source_review_sha256": "73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756",
+  "status": "PASS_SOURCE_ONLY_21_CASE_COVERAGE_WITH_PRESERVED_FAILED_ATTEMPTS",
+  "unfinished_or_failed_whole_run_remains_refused": true,
+  "unique_passing_case_count": 21,
+  "unique_passing_cases": {
+    "test_01_exact_two_profiles_preserve_original_policy_and_source_records": 1,
+    "test_02_selectors_require_exact_pair_and_return_independent_values": 1,
+    "test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity": 2,
+    "test_04_both_sources_require_explicit_selector_and_keep_historical_default": 2,
+    "test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence": 2,
+    "test_06_source_distribution_and_app_proofs_cannot_cross_review_digests": 2,
+    "test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces": 2,
+    "test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images": 3,
+    "test_09_new_review_file_requires_exact_regular_bounded_bytes": 1,
+    "test_10_even_rehashed_source_fixture_cannot_change_original_ownership_policy": 1,
+    "test_11_all_three_generator_variants_choose_only_exact_new_profile_without_rewriting_facts": 1,
+    "test_12_all_unaffected_validation_bodies_and_original_consumer_files_stay_exact": 1,
+    "test_all_three_constructed_shapes_match_existing_hosted_consumer": 1,
+    "test_current_profile_cannot_admit_an_unfinished_or_failed_whole_run": 1,
+    "test_current_profile_does_not_bypass_original_native_or_resource_gates": 1,
+    "test_current_selector_cannot_be_emitted_for_a_future_source_or_tree": 1,
+    "test_current_workflow_control_step_must_be_actual_unique_success": 1,
+    "test_full_original_runtime_and_generator_inverses": 1,
+    "test_original_source_native_and_resource_checks_accept_only_with_current_profile": 1,
+    "test_release_producer_facts_and_original_receipt_paths_preserved": 1,
+    "test_selector_is_a_copy_and_original_release_input_has_no_added_host_fields": 1
+  }
+}

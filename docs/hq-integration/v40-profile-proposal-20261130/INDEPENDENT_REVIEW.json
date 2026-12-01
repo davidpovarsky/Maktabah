@@ -1,0 +1,171 @@
+{
+  "schema": "otzaria.independent-full-v40-profile-proposal-source-review/1",
+  "status": "CLEAR_NO_BLOCKING_SOURCE_FINDING",
+  "reviewed_at_utc": "2026-11-30T04:50:46.688237+00:00",
+  "reviewer": "/root/wave2_library",
+  "implementation_owner": "/root/wave3_ui",
+  "base_source": "734ee587667b1c80054ce6c0407c303f9463403d",
+  "source": {
+    "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/Scripts/CI/prepare-reader-full-v40-profile.py",
+    "bytes": 14132,
+    "sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9"
+  },
+  "controls_source": {
+    "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/Scripts/CI/test_prepare_reader_full_v40_profile.py",
+    "bytes": 17039,
+    "sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4"
+  },
+  "scope": "Read-only independent source and existing real-Git control evidence review. No generator invocation, test replay, native execution, SDK action, corpus transfer, credential action or workflow dispatch.",
+  "findings": [],
+  "source_assessment": [
+    {
+      "boundary": "Exact product and execution identity",
+      "source_lines": [
+        61,
+        90,
+        173,
+        204
+      ],
+      "assessment": "The selected execution checkout must be canonical, clean including untracked files/submodules and exactly E. P must be an E ancestor, with identical Source, Vendor, Maktabah.xcodeproj and Maktabah-iOSUITests trees. Every execution input is a unique committed regular blob, non-symlink, non-hardlinked, byte equal to E; source cleanliness and bytes are rechecked after qualification and original proposal validation."
+    },
+    {
+      "boundary": "Original profile semantics",
+      "source_lines": [
+        187,
+        209
+      ],
+      "assessment": "The historical unfinalized profile is pinned by its complete SHA256 d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41. The proposal changes only application_source_sha, application_trees, input_sha256, execution_input_paths and source_status. Original selected cases, corpus hashes/counts, 20 reader opens, 10 forced relaunches, natural at-least 100/500/2000 workloads, exact-count reporting, performance policy, installation policy, catalog targets and native-executed fields remain intact."
+    },
+    {
+      "boundary": "Literal closure extension and no digest cycle",
+      "source_lines": [
+        93,
+        106,
+        191,
+        200
+      ],
+      "assessment": "The controller AST is read, not executed for its extension. Exactly one literal tuple of29 unique strings is required and its canonical list bytes must equal the fixed50cb6ae2 digest. All67 original paths remain in original order;26 previously absent paths append, producing93. The original profile and approval registry are not self-pinned. The generator itself is pinned as an ordinary execution input, permitting later profile and owner-registry commits without a reverse digest dependency."
+    },
+    {
+      "boundary": "Genuine final-source and three-route prerequisite",
+      "source_lines": [
+        109,
+        143
+      ],
+      "assessment": "Both exact hosted selectors are mandatory. The committed HQ input must bind the precise final-source manifest. The unchanged final_integration_source.verify and original_editor_sdk_routes.load are called directly; output must match P, all four product trees, manifest and HQ input digests. The exact Debug simulator, Release device and Release simulator catalogue is required; every admission must be a recorded committed input with its actual digest and the same exact app_source_binding. This is source-catalogue validation and cannot fabricate a successful SDK producer."
+    },
+    {
+      "boundary": "Original verifier preserved",
+      "source_lines": [
+        160,
+        170,
+        224,
+        239
+      ],
+      "assessment": "All four original gate source hashes are pinned. The original v40 module is loaded unchanged and only its in-process INPUTS locator points to the fresh external proposal. Original load_core and source_context(require_frozen=True) run against the real checkout. The expected-checkout selector is set only to the explicit reviewed E and restored afterward; a conflicting existing value refuses. No original body or tracked profile is rewritten."
+    },
+    {
+      "boundary": "Fresh external output and truthful failure",
+      "source_lines": [
+        184,
+        186,
+        210,
+        239
+      ],
+      "assessment": "Output must be a fresh canonical directory outside the checkout. Candidate and receipt use exclusive creation. Original actual profile and all input bytes are rechecked after validation. Any failure is recorded as FAILED_NO_PROFILE_ACCEPTANCE and rethrown; success remains SOURCE_PROFILE_PROPOSAL_ONLY_REQUIRES_REVIEW_AND_COMMIT, with native/SDK/network/dispatch acceptance absent."
+    }
+  ],
+  "original_gate_pins": {
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 51638,
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.py": {
+      "bytes": 84518,
+      "sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 8410,
+      "sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.py": {
+      "bytes": 33328,
+      "sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317"
+    }
+  },
+  "extension": {
+    "sha256": "50cb6ae296ceb4f0078f7a0883d52974027a590dba491317f4c933fef7221fd7",
+    "literal_count": 29,
+    "preserved_original_paths": 67,
+    "new_paths": 26,
+    "union_paths": 93,
+    "overlaps": [
+      "Scripts/CI/runtime27_interruption.py",
+      "Scripts/CI/library-v40-focused-native.py",
+      "docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/TORAH_INSPECTOR_CORE_CANONICAL_BLOBS.json"
+    ],
+    "profile_self_pin": false,
+    "registry_self_pin": false
+  },
+  "existing_control_evidence": {
+    "receipt": {
+      "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/docs/hq-integration/v40-profile-proposal-20261130/attempt1/RESULT.json",
+      "bytes": 3828,
+      "sha256": "726ebbfda520c15203861e26f1627c1c73a95860145bd7440caf89b8253a51ba"
+    },
+    "raw_log": {
+      "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/docs/hq-integration/v40-profile-proposal-20261130/attempt1/CONTROLS.log",
+      "bytes": 2091,
+      "sha256": "d8b42b501324f772790c6695b4a830c80447cb9c4012f2ebdd9c6594da175a12"
+    },
+    "runner": {
+      "path": "/workspace/scratch/be6ce13610e6/wave3-v40-profile-proposal-20261130/docs/hq-integration/v40-profile-proposal-20261130/attempt1/CONTROLS_RUNNER.py",
+      "bytes": 3355,
+      "sha256": "91a21004f9f10a9317874e882116cb3157b24843349dfc43e33117201b119b0e"
+    },
+    "actual_oracle_read": "/home/ubuntu/otzaria-wave3-v40-profile-preparation-20261130/docs/hq-integration/v40-profile-proposal-20261130/attempt1",
+    "independent_authenticated_read_job": "job_872874c2ba8945eead4aa74f4aa4a540",
+    "status": "PASS",
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "started_at": "2026-11-30T04:48:26.564684+00:00",
+    "finished_at": "2026-11-30T04:48:31.697410+00:00",
+    "scope": "Actual isolated Git ancestry/trees/source bytes and the actual original v40/v32 frozen-source validator. Prior complete final-source and SDK qualification are explicit doubles in synthetic repositories. The production qualified_source wiring is separately exercised with explicit verifier doubles and mismatched product, missing route, app-binding and selector refusals. No genuine integration profile is generated by these tests.",
+    "test_ids": [
+      "v40_profile_proposal_actual.ProfileProposal.test_actual_original_validator_refuses_changed_proposal_pin",
+      "v40_profile_proposal_actual.ProfileProposal.test_committed_missing_or_aliased_input_refuses",
+      "v40_profile_proposal_actual.ProfileProposal.test_conflicting_expected_checkout_environment_is_not_overridden",
+      "v40_profile_proposal_actual.ProfileProposal.test_descendant_product_tree_drift_refuses",
+      "v40_profile_proposal_actual.ProfileProposal.test_dirty_or_semantically_changed_profile_refuses",
+      "v40_profile_proposal_actual.ProfileProposal.test_existing_alias_or_in_checkout_output_refuses",
+      "v40_profile_proposal_actual.ProfileProposal.test_original_predicate_source_cannot_be_substituted",
+      "v40_profile_proposal_actual.ProfileProposal.test_other_checkout_and_nonancestor_product_refuse_before_output",
+      "v40_profile_proposal_actual.ProfileProposal.test_production_verifier_wiring_and_wrong_product_route_refusals",
+      "v40_profile_proposal_actual.ProfileProposal.test_real_original_frozen_source_validation_preserves_actual_profile",
+      "v40_profile_proposal_actual.ProfileProposal.test_source_change_during_prior_qualification_refuses",
+      "v40_profile_proposal_actual.ProfileProposal.test_unreviewed_and_self_referencing_extensions_refuse"
+    ],
+    "reviewer_reran_controls": false
+  },
+  "limitations": [
+    "This review does not establish any successful SDK qualification, real final admission, native v40 install/UI/performance result or TestFlight outcome.",
+    "The actual profile remains untouched and unfinalized. The real generator must wait for committed genuine three-variant SDK admissions and final product/source bindings; its output still requires root review and a separate commit.",
+    "The W1 workflow/controller is separately under review. Its time/space/drain corrections may change execution-input bytes while the exact fixed29-path extension remains unchanged; final profile generation must use the actually committed corrected files.",
+    "Existing12 controls are credited only to the exact c5836f4e/6e5c0a90 source hashes and their explicitly stated synthetic qualification scope."
+  ],
+  "actions": {
+    "production_edits": 0,
+    "test_executions": 0,
+    "native_commands": 0,
+    "network_corpus_requests": 0,
+    "sdk_downloads": 0,
+    "workflow_dispatches": 0,
+    "actual_profile_generated": false
+  }
+}

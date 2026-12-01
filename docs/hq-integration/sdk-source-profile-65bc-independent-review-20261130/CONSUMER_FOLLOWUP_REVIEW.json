@@ -1,0 +1,53 @@
+{
+  "schema": "otzaria.independent-two-profile-consumer-source-review/1",
+  "status": "CLEAR_SOURCE_ONLY",
+  "reviewed_at": "2026-11-30T03:18:41.716Z",
+  "reviewer": "/root/wave2_library",
+  "scope": "Read-only complete production diff for exact bd9/65bc profile selection. Focused controls remain with W3; none were run by this reviewer.",
+  "files": [
+    {
+      "path": "Scripts/CI/original_editor_current_hosted_ownership.py",
+      "baseline_sha256": "2f14469f4b26439508e4c49230398f9cdc52bde02b2f2259c6a1f10debf9e752",
+      "sha256": "14d6e37696db3a474af9cd9799ee33dd174839c4537a605ccf6c6415334498bc",
+      "bytes": 21887
+    },
+    {
+      "path": "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+      "baseline_sha256": "f9ab95955b517cf902afad5a4306bd1920e356506b4f0d9e643903e695d0379f",
+      "sha256": "65b1801e4258a8eaf7553ce13896caebcf86715b8de5ee9cd9357a58446b6c56",
+      "bytes": 24799
+    }
+  ],
+  "profiles": [
+    {
+      "source_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d"
+    },
+    {
+      "source_sha": "65bc46aa427e2b82852205678425ee80911728ec",
+      "sha256": "73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756"
+    }
+  ],
+  "checks": [
+    "The canonical bd9 constants/file remain unchanged. The sole additional file has a hard-coded digest and the original regular-file, non-symlink and 65,536-byte checks.",
+    "Both source reviews must agree on every non-source field and the original Logging seal record. The only variable fields are source SHA, source tree and required source records.",
+    "The finite source/selector lookups require exactly one match; the generator requires the exact source/tree pair. Missing selectors for either current source and all unknown/cross-profile combinations remain refused.",
+    "validate_source uses the chosen review's full record set. source_binding derives the matching review digest from the exact identity source. Distribution and app proofs propagate that digest, preserving exact previous-proof equality and after-UI binding.",
+    "The existing profile, package-lock, real image, load-edge, declaration, symbol, 12-link/13-module/14-namespace and after-UI predicates remain. Changed distribution/app statements only propagate the selected digest or replace the old single source equality with the explicit finite lookup.",
+    "The generator's sole production change replaces copied bd9 SELECTOR with selector_for_source(handoff source SHA, handoff source tree). No producer receipt, qualification or source metadata is rewritten."
+  ],
+  "findings": [],
+  "activity": {
+    "tests_executed": 0,
+    "native_commands": 0,
+    "network_requests": 0,
+    "source_edits": 0
+  },
+  "limits": {
+    "sdk_acceptance_granted": false,
+    "app_acceptance_granted": false,
+    "release_acceptance_granted": false,
+    "testflight_uploaded": false,
+    "focused_control_results": "Owned and pending from W3 at the time of this review."
+  }
+}

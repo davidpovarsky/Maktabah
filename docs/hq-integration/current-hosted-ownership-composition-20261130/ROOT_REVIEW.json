@@ -1,0 +1,39 @@
+{
+  "schema": "otzaria.root-current-hosted-ownership-adoption/1",
+  "at_utc": "2026-11-30T03:15:45.428284+00:00",
+  "status": "SOURCE_COMPOSITION_ADOPTED_NO_NATIVE_OR_SDK_ACCEPTANCE",
+  "base": "bcde59b3d2ad31c2a75a5197366ae01652dad2fb",
+  "donor": "27c6dbcdbc1591037039c45cc921065dec17a58a",
+  "adoption": "be97c9f9c4a8101f08aa75a10b42dc66621eb319",
+  "canonical_source": "54365005d203732bbb3d92d309cdb4ad2ba61e6b",
+  "source_handoff_sha256": "cbffa86d96415e3636a56c5de9ee21005bd488a4e3fd269648b681da0b21c987",
+  "independent_review_sha256": "48787df93dddc2fb385d972a3b7b10e0d7ce8834d8ceb82d9bcf5484ce6b7cd3",
+  "actual_controls_reused": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "result_sha256": "d3e4107a481b54f189ee1faeee2e1d8d225a4fb2019443280def7495e1fb1936",
+    "scope": "real committed source review; explicitly synthetic distribution and symbol commands"
+  },
+  "root_review": [
+    "Root previously read canonical current-ownership helper and independently verified original Ruby exact12 direct-link contract.",
+    "Read complete new generator diff and source handoff; exact selector is copied and selected(config,owner) must succeed before proposal return.",
+    "Committed canonical source/dependency/test/evidence blobs hash-verified against the source handoff after adoption.",
+    "13 genuine producer implementation facts are retained; returned plan has12 direct host links plus13 implementations. Full14-namespace Logging/single-provider/topology and after-UI obligations remain.",
+    "Exact65bc new producer is rejected by this bd9-only profile and requires the separate currently prepared reviewed followup."
+  ],
+  "canonical_129_tests_rerun": false,
+  "new_tests_by_root": 0,
+  "native_commands": 0,
+  "sdk_acceptance": false,
+  "final_bindings_generated": false,
+  "product_trees": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "default_workflow_registration": "PR7 registered manual-only default workflow435186389; release workflowe551 remains byte-identical."
+}

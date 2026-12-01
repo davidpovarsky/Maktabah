@@ -1,0 +1,12 @@
+test_all_nested_hq_and_original_artifacts_are_retained (test_current_full_v40_hosted.PrivateRetention.test_all_nested_hq_and_original_artifacts_are_retained) ... ok
+test_hosted_metadata_uses_the_same_exact_root_alias_mode_and_credential_guards (test_current_full_v40_hosted.PrivateRetention.test_hosted_metadata_uses_the_same_exact_root_alias_mode_and_credential_guards) ... ok
+test_incomplete_private_upload_never_claims_complete_or_retries (test_current_full_v40_hosted.PrivateRetention.test_incomplete_private_upload_never_claims_complete_or_retries) ... ok
+test_nested_alias_escape_and_credential_path_refused (test_current_full_v40_hosted.PrivateRetention.test_nested_alias_escape_and_credential_path_refused) ... ok
+test_original_transfer_primitives_preserve_failed_receipts_and_private_closure (test_current_full_v40_hosted.PrivateRetention.test_original_transfer_primitives_preserve_failed_receipts_and_private_closure) ... ok
+test_unverified_owned_process_drain_blocks_inventory_publication (test_current_full_v40_hosted.PrivateRetention.test_unverified_owned_process_drain_blocks_inventory_publication) ... ok
+test_original_sources_and_deadlines_are_unchanged (test_current_full_v40_hosted.SourceAndIdentity.test_original_sources_and_deadlines_are_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.209s
+
+OK

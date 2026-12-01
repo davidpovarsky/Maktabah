@@ -1,0 +1,10 @@
+test_actual_nonzero_child_receipt_is_unchanged (test_current_full_v40_hosted.ProcessOwnership.test_actual_nonzero_child_receipt_is_unchanged) ... ok
+test_actual_portable_nested_child_drained_unrelated_group_untouched (test_current_full_v40_hosted.ProcessOwnership.test_actual_portable_nested_child_drained_unrelated_group_untouched) ... ok
+test_drain_margin_refuses_further_groups_without_signalling (test_current_full_v40_hosted.ProcessOwnership.test_drain_margin_refuses_further_groups_without_signalling) ... ok
+test_reused_pid_or_foreign_group_member_never_admitted_for_signal (test_current_full_v40_hosted.ProcessOwnership.test_reused_pid_or_foreign_group_member_never_admitted_for_signal) ... ok
+test_late_ui_refusal_preserves_completed_prior_receipts_and_starts_no_ui (test_current_full_v40_hosted.BudgetAndFilesystem.test_late_ui_refusal_preserves_completed_prior_receipts_and_starts_no_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.314s
+
+OK

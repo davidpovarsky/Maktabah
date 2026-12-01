@@ -1,0 +1,158 @@
+test_01_exact_two_profiles_preserve_original_policy_and_source_records (__main__.ProfileSelectionControls.test_01_exact_two_profiles_preserve_original_policy_and_source_records) ... ok
+test_02_selectors_require_exact_pair_and_return_independent_values (__main__.ProfileSelectionControls.test_02_selectors_require_exact_pair_and_return_independent_values) ... ok
+test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity (__main__.ProfileSelectionControls.test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity) ... ERROR
+test_04_both_sources_require_explicit_selector_and_keep_historical_default (__main__.ProfileSelectionControls.test_04_both_sources_require_explicit_selector_and_keep_historical_default) ... ERROR
+test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence (__main__.ProfileSelectionControls.test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence) ... ERROR
+test_06_source_distribution_and_app_proofs_cannot_cross_review_digests (__main__.ProfileSelectionControls.test_06_source_distribution_and_app_proofs_cannot_cross_review_digests) ... ERROR
+test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces (__main__.ProfileSelectionControls.test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces) ... ERROR
+test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images (__main__.ProfileSelectionControls.test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images) ... ERROR
+test_09_new_review_file_requires_exact_regular_bounded_bytes (__main__.ProfileSelectionControls.test_09_new_review_file_requires_exact_regular_bounded_bytes) ... ok
+test_10_even_rehashed_source_fixture_cannot_change_original_ownership_policy (__main__.ProfileSelectionControls.test_10_even_rehashed_source_fixture_cannot_change_original_ownership_policy) ... ok
+test_11_all_three_generator_variants_choose_only_exact_new_profile_without_rewriting_facts (__main__.ProfileSelectionControls.test_11_all_three_generator_variants_choose_only_exact_new_profile_without_rewriting_facts) ... ok
+test_12_all_unaffected_validation_bodies_and_original_consumer_files_stay_exact (__main__.ProfileSelectionControls.test_12_all_unaffected_validation_bodies_and_original_consumer_files_stay_exact) ... ok
+test_current_profile_cannot_admit_an_unfinished_or_failed_whole_run (__main__.main.<locals>.AdditionalSourceOriginalGateControls.test_current_profile_cannot_admit_an_unfinished_or_failed_whole_run) ... ok
+test_current_profile_does_not_bypass_original_native_or_resource_gates (__main__.main.<locals>.AdditionalSourceOriginalGateControls.test_current_profile_does_not_bypass_original_native_or_resource_gates) ... ok
+test_current_workflow_control_step_must_be_actual_unique_success (__main__.main.<locals>.AdditionalSourceOriginalGateControls.test_current_workflow_control_step_must_be_actual_unique_success) ... ok
+test_original_source_native_and_resource_checks_accept_only_with_current_profile (__main__.main.<locals>.AdditionalSourceOriginalGateControls.test_original_source_native_and_resource_checks_accept_only_with_current_profile) ... ok
+test_all_three_constructed_shapes_match_existing_hosted_consumer (profile_generator_fixture.PreparationControls.test_all_three_constructed_shapes_match_existing_hosted_consumer) ... ok
+test_current_selector_cannot_be_emitted_for_a_future_source_or_tree (profile_generator_fixture.PreparationControls.test_current_selector_cannot_be_emitted_for_a_future_source_or_tree) ... ok
+test_selector_is_a_copy_and_original_release_input_has_no_added_host_fields (profile_generator_fixture.PreparationControls.test_selector_is_a_copy_and_original_release_input_has_no_added_host_fields) ... ok
+test_release_producer_facts_and_original_receipt_paths_preserved (profile_generator_fixture.PreparationControls.test_release_producer_facts_and_original_receipt_paths_preserved) ... ok
+test_full_original_runtime_and_generator_inverses (profile_existing_scope.ProductScopeControls.test_full_original_runtime_and_generator_inverses) ... ok
+
+======================================================================
+ERROR: test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity (__main__.ProfileSelectionControls.test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 111, in test_03_cross_profile_and_unknown_selectors_cannot_borrow_source_identity
+    f = self.fixture()
+        ^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 67, in fixture
+    return retarget(canonical.Fixture(self.root / name), review or current.REVIEW_65BC)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 54, in retarget
+    fixture.admitted[current.FIELD] = current.validate_source(fixture.config, fixture.before, fixture.owner)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 213, in validate_source
+    if not selected(config, owner):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 107, in selected
+    require(config.get('source_sha') == review['sdk_source_sha']
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
+
+======================================================================
+ERROR: test_04_both_sources_require_explicit_selector_and_keep_historical_default (__main__.ProfileSelectionControls.test_04_both_sources_require_explicit_selector_and_keep_historical_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 130, in test_04_both_sources_require_explicit_selector_and_keep_historical_default
+    f = self.fixture(str(index), review)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 67, in fixture
+    return retarget(canonical.Fixture(self.root / name), review or current.REVIEW_65BC)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 54, in retarget
+    fixture.admitted[current.FIELD] = current.validate_source(fixture.config, fixture.before, fixture.owner)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 213, in validate_source
+    if not selected(config, owner):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 107, in selected
+    require(config.get('source_sha') == review['sdk_source_sha']
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
+
+======================================================================
+ERROR: test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence (__main__.ProfileSelectionControls.test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 142, in test_05_every_new_required_input_is_checked_byte_blob_hash_and_presence
+    f = self.fixture()
+        ^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 67, in fixture
+    return retarget(canonical.Fixture(self.root / name), review or current.REVIEW_65BC)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 54, in retarget
+    fixture.admitted[current.FIELD] = current.validate_source(fixture.config, fixture.before, fixture.owner)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 213, in validate_source
+    if not selected(config, owner):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 107, in selected
+    require(config.get('source_sha') == review['sdk_source_sha']
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
+
+======================================================================
+ERROR: test_06_source_distribution_and_app_proofs_cannot_cross_review_digests (__main__.ProfileSelectionControls.test_06_source_distribution_and_app_proofs_cannot_cross_review_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 158, in test_06_source_distribution_and_app_proofs_cannot_cross_review_digests
+    f = self.fixture()
+        ^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 67, in fixture
+    return retarget(canonical.Fixture(self.root / name), review or current.REVIEW_65BC)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 54, in retarget
+    fixture.admitted[current.FIELD] = current.validate_source(fixture.config, fixture.before, fixture.owner)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 213, in validate_source
+    if not selected(config, owner):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 107, in selected
+    require(config.get('source_sha') == review['sdk_source_sha']
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
+
+======================================================================
+ERROR: test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces (__main__.ProfileSelectionControls.test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 172, in test_07_new_profile_keeps_twelve_links_thirteen_modules_and_fourteen_namespaces
+    f = self.fixture()
+        ^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 67, in fixture
+    return retarget(canonical.Fixture(self.root / name), review or current.REVIEW_65BC)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 54, in retarget
+    fixture.admitted[current.FIELD] = current.validate_source(fixture.config, fixture.before, fixture.owner)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 213, in validate_source
+    if not selected(config, owner):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 107, in selected
+    require(config.get('source_sha') == review['sdk_source_sha']
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
+
+======================================================================
+ERROR: test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images (__main__.ProfileSelectionControls.test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 192, in test_08_after_ui_proof_cannot_move_between_reviewed_sources_with_equal_images
+    f = self.fixture(review=current.REVIEW)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 67, in fixture
+    return retarget(canonical.Fixture(self.root / name), review or current.REVIEW_65BC)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/test_current_hosted_source_profiles.py", line 54, in retarget
+    fixture.admitted[current.FIELD] = current.validate_source(fixture.config, fixture.before, fixture.owner)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 213, in validate_source
+    if not selected(config, owner):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 107, in selected
+    require(config.get('source_sha') == review['sdk_source_sha']
+  File "/home/ubuntu/otzaria-wave3-current-sdk-profile-65bc-20261130/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Unknown current ownership selector or exact SDK source
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.467s
+
+FAILED (errors=6)

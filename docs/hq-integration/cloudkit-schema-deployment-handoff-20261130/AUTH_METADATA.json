@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-11-30T03:25:02.496824+00:00",
+  "repository": "davidpovarsky/Maktabah",
+  "requested_secret_name": "CLOUDKIT_MANAGEMENT_TOKEN",
+  "operation": "GET secret metadata only; no secret value is returned by this endpoint",
+  "exit_code": 0,
+  "metadata": {
+    "name": "CLOUDKIT_MANAGEMENT_TOKEN",
+    "created_at": "2026-09-08T20:05:11Z",
+    "updated_at": "2026-09-08T20:05:11Z"
+  }
+}

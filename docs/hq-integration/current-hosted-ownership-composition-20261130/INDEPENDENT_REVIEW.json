@@ -1,0 +1,179 @@
+{
+  "schema": "otzaria.independent-current-ownership-composition-review/1",
+  "status": "CLEAR_READ_ONLY_SOURCE_REVIEW",
+  "reviewer": "/root/wave1_engines",
+  "reviewed_commit": "27c6dbcdbc1591037039c45cc921065dec17a58a",
+  "parent": "bcb77efeca0be22c018f7e4c5a4dff8d6e496ccf",
+  "canonical_commit": "54365005d203732bbb3d92d309cdb4ad2ba61e6b",
+  "source_handoff": {
+    "path": "docs/hq-integration/current-hosted-ownership-composition-20261130/SOURCE_HANDOFF.json",
+    "bytes": 16452,
+    "sha256": "cbffa86d96415e3636a56c5de9ee21005bd488a4e3fd269648b681da0b21c987"
+  },
+  "canonical_six_source_files": {
+    "Scripts/CI/current-hosted-sdk-ownership-review.json": {
+      "bytes": 4964,
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d",
+      "equal_to_canonical": true
+    },
+    "Scripts/CI/fixtures/current-hosted-ownership/Original-Package.resolved": {
+      "bytes": 17755,
+      "sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583",
+      "equal_to_canonical": true
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "bytes": 19235,
+      "sha256": "2f14469f4b26439508e4c49230398f9cdc52bde02b2f2259c6a1f10debf9e752",
+      "equal_to_canonical": true
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 45784,
+      "sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a",
+      "equal_to_canonical": true
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 27643,
+      "sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e",
+      "equal_to_canonical": true
+    },
+    "Scripts/CI/test_original_editor_current_hosted_ownership.py": {
+      "bytes": 27891,
+      "sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a",
+      "equal_to_canonical": true
+    }
+  },
+  "generator": {
+    "path": "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+    "bytes": 24756,
+    "sha256": "f9ab95955b517cf902afad5a4306bd1920e356506b4f0d9e643903e695d0379f",
+    "previous_sha256": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e",
+    "inverse_to_previous_exact": true,
+    "reviewed_delta": "Read canonical current_ownership; require all13 original implementation modules; deep-copy the exact selector; call selected(config, owner) before returning the proposal. No other production generator change."
+  },
+  "controls_source": {
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+      "bytes": 15338,
+      "sha256": "2725136ec5ad6882136523c1a93fbdf2eb61666fca66d49d7f1a7e6ab2d856eb"
+    },
+    "Scripts/CI/test_shared_host_product_scope.py": {
+      "bytes": 33032,
+      "sha256": "fd15908f67ab3f6c521dde2ae6621e75717e89bf7d8b8f528c2575eb64b95f8a"
+    }
+  },
+  "checks": [
+    {
+      "name": "Exact reviewed selector and future-source refusal",
+      "result": "CLEAR",
+      "details": "Generator always adds the exact copied current selector and requires the unchanged selected(config, owner). That predicate requires bd9 exact source SHA and tree, GitHub producer/repository/schema and attempt1. Different source or tree fails before proposal return. No future-source allowlist or silent fallback was introduced."
+    },
+    {
+      "name": "Original producer facts",
+      "result": "CLEAR",
+      "details": "Debug and both Release configurations retain13 original shared_host_products. The existing Release path copies the original production_input before transport additions and still requires its original shared_runtime facts equal the independently observed metadata; the new controls assert original input immutability."
+    },
+    {
+      "name": "PBX plan boundary",
+      "result": "CLEAR",
+      "details": "Canonical validate_provider validates13 implementation modules but returns12 direct host_products plus implementation_modules13 and the source/profile ownership proof. Unchanged hq-original-editor-distribution prepare copies these12 direct products to app-target-plan. Original Ruby still asserts exactly the same12, including identical Release plan membership."
+    },
+    {
+      "name": "Complete original current ownership",
+      "result": "CLEAR",
+      "details": "Canonical validate_profile requires exact sets for13 module declarations/counts plusLogging, one pinned swift-log owner, actual scanned image/hash ties and both strong Logger/editor load edges. verify_app_modules checks the complete union of every selected symbol in all images against its single expected provider for each of14 namespaces. After-UI reuse requires the same admission/profile binding and exact image/topology closure."
+    },
+    {
+      "name": "Historical behavior",
+      "result": "CLEAR",
+      "details": "Canonical six files are exact543. Historical default Logging->Logger, old12-product route, source/Clang/Hanlin predicates, device/signing routes and original Ruby remain represented by unchanged canonical code. This review did not relabel any historical receipt or failed producer as accepted."
+    },
+    {
+      "name": "Focused actual controls",
+      "result": "CLEAR_READ_EXISTING_RESULT",
+      "details": "Read authenticated existing35-test result, invocation and raw log. Original23 scope and10 generator test names remain;2 new generator controls cover all3 variants with wrong source/tree, selector copy independence and unmodified original Release input. No control was reexecuted by this reviewer."
+    }
+  ],
+  "actual_existing_controls": {
+    "result": {
+      "path": "docs/hq-integration/current-hosted-ownership-composition-20261130/COMPOSITION_RESULT.json",
+      "bytes": 2967,
+      "sha256": "d3e4107a481b54f189ee1faeee2e1d8d225a4fb2019443280def7495e1fb1936"
+    },
+    "log": {
+      "path": "docs/hq-integration/current-hosted-ownership-composition-20261130/COMPOSITION_LOG.txt",
+      "bytes": 5998,
+      "sha256": "ab9443be569b12932f1bf5bf3d60886df98aa9c4ae8881d6cd6ed2bced6093e1"
+    },
+    "invocation": {
+      "path": "docs/hq-integration/current-hosted-ownership-composition-20261130/COMPOSITION_INVOCATION.json",
+      "bytes": 649,
+      "sha256": "ed42e3a3bf009ca7cf99e69db0f3f96914e87da4dbcd6c0c97ea5e582eb2cc55",
+      "returncode": 0
+    },
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "SYNTHETIC_DISTRIBUTION_AND_SYMBOL_COMMANDS_WITH_REAL_COMMITTED_SOURCE_REVIEW_NO_NATIVE_CREDIT",
+    "synthetic_inputs_not_native_acceptance": true
+  },
+  "preserved_product_trees": {
+    "Source": {
+      "before": "228f464233945698e7f36740b00ba35ae9a30b56",
+      "after": "228f464233945698e7f36740b00ba35ae9a30b56",
+      "equal": true
+    },
+    "Vendor": {
+      "before": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "after": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "equal": true
+    },
+    "Maktabah.xcodeproj": {
+      "before": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+      "after": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+      "equal": true
+    },
+    "Maktabah-iOSUITests": {
+      "before": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+      "after": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+      "equal": true
+    },
+    "MiniApps": {
+      "before": "46a3fd8a407f0c7baf078e82314821024e940f63",
+      "after": "46a3fd8a407f0c7baf078e82314821024e940f63",
+      "equal": true
+    }
+  },
+  "preserved_original_ruby": {
+    "Scripts/CI/hq-original-editor-app-target.rb": {
+      "sha256": "a0ad920b80c118421d0405c9b64b31f13caff012495f4d4e5a789baf6d53b8bc",
+      "byte_equal_to_parent": true
+    },
+    "Scripts/CI/hq-original-editor-ruby-context.rb": {
+      "sha256": "7e565a53dce6b54cde0bc097c5081c698ac661b35be57e26809ec8b8b5fae719",
+      "byte_equal_to_parent": true
+    },
+    "Scripts/CI/original_editor_shared_product_ownership.rb": {
+      "sha256": "247827007abf2049ccc93a08e2bea4aebd687cabe4293b941f66fef52a68410b",
+      "byte_equal_to_parent": true
+    }
+  },
+  "new_65bc_profile": {
+    "source": "65bc46aa427e2b82852205678425ee80911728ec",
+    "tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+    "admitted_by_this_commit": false,
+    "requires_separate_explicit_source_review": true,
+    "prepared_separately_profile_sha256": "73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756",
+    "this_review_does_not_adopt_that_followup": true
+  },
+  "findings": [],
+  "source_edits": 0,
+  "test_executions": 0,
+  "native_commands": 0,
+  "network_provider_calls": 0,
+  "archive_reads": 0,
+  "producer_dispatches": 0,
+  "sdk_qualified": false,
+  "host_qualified": false,
+  "release_qualified": false,
+  "testflight_uploaded": false
+}

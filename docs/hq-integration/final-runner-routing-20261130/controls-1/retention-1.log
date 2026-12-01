@@ -1,0 +1,16 @@
+test_alias_into_excluded_success_handoff_is_refused (__main__.R27Boundaries.test_alias_into_excluded_success_handoff_is_refused) ... ok
+test_all_three_exact_release_jobs_have_distinct_correct_identity (__main__.R27Boundaries.test_all_three_exact_release_jobs_have_distinct_correct_identity) ... ok
+test_authenticated_job_alias_attempt_and_runner_mismatches_are_refused (__main__.R27Boundaries.test_authenticated_job_alias_attempt_and_runner_mismatches_are_refused) ... ok
+test_exact_raw_roots_include_original_editor_evidence_and_exclude_handoffs (__main__.R27Boundaries.test_exact_raw_roots_include_original_editor_evidence_and_exclude_handoffs) ... ok
+test_execution_and_reviewed_transport_bytes_are_required_before_loading (__main__.R27Boundaries.test_execution_and_reviewed_transport_bytes_are_required_before_loading) ... ok
+test_full_raw_transport_preserves_failure_and_uploads_closure_last (__main__.R27Boundaries.test_full_raw_transport_preserves_failure_and_uploads_closure_last) ... ok
+test_isolated_owner_route_preserves_exact_job_source_attempt_and_worker (__main__.R27Boundaries.test_isolated_owner_route_preserves_exact_job_source_attempt_and_worker) ... ok
+test_mid_retention_job_change_prevents_a_false_final_closure (__main__.R27Boundaries.test_mid_retention_job_change_prevents_a_false_final_closure) ... ok
+test_miniapps_identity_push_probe_and_foreign_checkout_are_refused (__main__.R27Boundaries.test_miniapps_identity_push_probe_and_foreign_checkout_are_refused) ... ok
+test_real_wrapped_jobs_shape_paginates_the_exact_run_attempt (__main__.R27Boundaries.test_real_wrapped_jobs_shape_paginates_the_exact_run_attempt) ... ok
+test_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused (__main__.R27Boundaries.test_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.470s
+
+OK

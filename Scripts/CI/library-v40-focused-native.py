@@ -61,7 +61,7 @@ def command(args, timeout=90, check=True):
         raise RuntimeError("Command failed: " + repr(args) + "\n" + result.stderr[-4000:])
     return result
 
-def source_context(expected, *, allow_build_projection=False):
+def source_context(expected, *, allow_build_projection=False, final_product_source=False):
     require(re.fullmatch(r"[0-9a-f]{40}", expected), "Canonical selected source SHA required")
     require(command(["git", "rev-parse", "HEAD"]).stdout.strip() == expected, "Checkout changed")
     changed = command(["git", "diff", "--name-only", "--ignore-submodules=none", "HEAD", "--"]).stdout.splitlines()
@@ -73,12 +73,16 @@ def source_context(expected, *, allow_build_projection=False):
             names.append(name)
         else:
             require(not allow_build_projection, "Final integrated source admission is required: " + name)
+    if final_product_source:
+        names.append("Scripts/CI/library_v40_hosted_source.py")
     result = {}
     for name in names:
         path = ROOT / name
         committed = subprocess.check_output(["git", "-C", str(ROOT), "show", "HEAD:" + name], timeout=30)
         require(path.read_bytes() == committed, "Input differs from committed source: " + name)
         result[name] = witness(path)
+    if final_product_source:
+        result.update(runpy.run_path(str(ROOT / "Scripts/CI/library_v40_hosted_source.py"))["source_inputs"](ROOT))
     return result
 
 def metadata_context():
@@ -121,7 +125,7 @@ def metadata_context():
     require(provenance["db_schema"]["db_schema_version"] == 7, "Original schema provenance differs")
     return release, manifest, stats, provenance
 
-def qualified_build_context(app):
+def qualified_build_context(app, *, final_product_source=False):
     path = ROOT / "build/hq-stage2/result.json"
     build = json.loads(path.read_bytes())
     require(build.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
@@ -134,8 +138,13 @@ def qualified_build_context(app):
             "Explicit final integrated source profile required")
     source = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))["verify"](
         ROOT, ROOT / source_binding["manifest"], source_binding["sha256"])
+    admission = ROOT / "Scripts/CI/runtime27-original-editor.inputs.json"
+    selected = None
+    if final_product_source:
+        admission, selected = runpy.run_path(str(ROOT / "Scripts/CI/library_v40_hosted_source.py"))["selected_admission"](
+            ROOT, build, source)
     projection = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_mac_projection.py"))["verify"](
-        ROOT, source, ROOT / "Scripts/CI/runtime27-original-editor.inputs.json", require_current_build=True)
+        ROOT, source, admission, require_current_build=True)
     require(projection.get("current_product_build_verified") is True,
             "Generated source requires the current final successful app build")
     routes = build.get("original_editor_routes")
@@ -144,8 +153,11 @@ def qualified_build_context(app):
         ROOT, routes["path"], "Debug", "iphonesimulator", app,
         route_sha256=routes["sha256"], after_ui=True)
     images = runpy.run_path(str(ROOT / "Scripts/CI/mac-prepared-inputs.py"))["code_images"](ROOT)
-    return {"build_receipt": witness(path), "final_source": source, "generated_projection": projection,
-            "qualified_sdk_route": verified, "complete_native_images": images}
+    result = {"build_receipt": witness(path), "final_source": source, "generated_projection": projection,
+              "qualified_sdk_route": verified, "complete_native_images": images}
+    if selected is not None:
+        result["current_hosted_input"] = selected
+    return result
 
 def bounded(args, log, timeout, env, report, out):
     with log.open("w") as stream:
@@ -186,6 +198,8 @@ def inspect_database(final, stats, provenance):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--expected-sha", required=True)
+    parser.add_argument("--final-product-source", action="store_true",
+                        help="Select only the actual current build's committed hosted Debug SDK admission")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--reserved-other-bytes", type=int)
     parser.add_argument("--os-margin-bytes", type=int, default=DEFAULT_OS_MARGIN_BYTES)
@@ -210,7 +224,11 @@ def main():
     bundle_id = None
     before_source = None
     try:
-        before_source = source_context(args.expected_sha, allow_build_projection=not args.prepare_only)
+        before_source = source_context(args.expected_sha, allow_build_projection=not args.prepare_only,
+                                       final_product_source=args.final_product_source)
+        if args.final_product_source:
+            report.update(runpy.run_path(str(ROOT / "Scripts/CI/library_v40_hosted_source.py"))["execution_context"](
+                args.expected_sha, prepare_only=args.prepare_only))
         report["inputs_before"] = before_source
         release, manifest, stats, provenance = metadata_context()
         report["official_metadata"] = {"release_id": release["id"], "archive": manifest,
@@ -253,7 +271,7 @@ def main():
                         "Selected release asset identity changed: " + asset["name"])
             (out / "observed-selected-release.json").write_bytes(raw)
             app = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
-            report["build_before"] = qualified_build_context(app)
+            report["build_before"] = qualified_build_context(app, final_product_source=args.final_product_source)
             info = plistlib.loads((app / "Info.plist").read_bytes())
             bundle_id = info["CFBundleIdentifier"]
             binary = app / info["CFBundleExecutable"]
@@ -317,7 +335,7 @@ def main():
                    "installation_manifest": witness(final.parent / "seforim-installation.json")})
             report["app_binary_after"] = witness(binary)
             require(report["app_binary_before"] == report["app_binary_after"], "App changed during acceptance")
-            report["build_after"] = qualified_build_context(app)
+            report["build_after"] = qualified_build_context(app, final_product_source=args.final_product_source)
             require(report["build_before"] == report["build_after"], "Original SDK/image qualification changed")
             report["status"] = "ORIGINAL_INTEGRATED_V40_NATIVE_PASS"
             success = True
@@ -360,7 +378,8 @@ def main():
                 success = False
         if before_source is not None:
             try:
-                report["inputs_after"] = source_context(args.expected_sha, allow_build_projection=not args.prepare_only)
+                report["inputs_after"] = source_context(args.expected_sha, allow_build_projection=not args.prepare_only,
+                                                       final_product_source=args.final_product_source)
                 require(before_source == report["inputs_after"], "Source changed during acceptance")
             except Exception as error:
                 report["status"] = "FAILED"

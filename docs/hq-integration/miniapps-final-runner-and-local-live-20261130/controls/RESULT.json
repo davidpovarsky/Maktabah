@@ -1,0 +1,49 @@
+{
+  "actual_bash_dispatch": true,
+  "actual_git_and_filesystem": true,
+  "command": [
+    "runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "python3",
+    "Scripts/CI/test-retain-current-miniapps-final-evidence.py"
+  ],
+  "completed_utc": "2026-11-30T02:45:59.221184+00:00",
+  "credentials_read": false,
+  "exit_code": 0,
+  "inputs": {
+    ".github/workflows/otzaria-current-miniapps-native.yml": {
+      "bytes": 5213,
+      "sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/retain-current-miniapps-final-evidence.py": {
+      "bytes": 10055,
+      "sha256": "22429480ea6dd5e4ed094bc9572b2777819d5fce72a821e6521f3539254898c7"
+    },
+    "Scripts/CI/test-retain-current-miniapps-evidence.py": {
+      "bytes": 14671,
+      "sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1"
+    },
+    "Scripts/CI/test-retain-current-miniapps-final-evidence.py": {
+      "bytes": 16871,
+      "sha256": "c5eb0aa67c4efae2dbd197b240ba9e4506d64e2de44b8aa4a664db96e439040f"
+    }
+  },
+  "native_execution": false,
+  "runner_registered": false,
+  "schema": "otzaria.miniapps-final-runner-controls/1",
+  "sdk_qualification": false,
+  "service_boundary": "EXPLICIT_GITHUB_API_DOUBLE",
+  "source_head": "9d7756dd18a57bece5edceba422c04eaf74cd887",
+  "start_utc": "2026-11-30T02:45:58.504022+00:00",
+  "status": "PASS_FOCUSED_SOURCE_CONTROLS",
+  "stderr_sha256": "e4feb0ef6a570bfb6a359d02a13eff048e6a790cff8296724211eda31acce0c0",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests_executed": 10,
+  "workflow_dispatched": false
+}

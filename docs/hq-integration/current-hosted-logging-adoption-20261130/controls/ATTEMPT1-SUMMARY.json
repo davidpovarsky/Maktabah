@@ -1,0 +1,15 @@
+{
+  "errors": 0,
+  "evidence_kind": "OBSERVED_TOOL_RESULT_SUMMARY",
+  "expected_test_regex": "step did not pass",
+  "failure_scope": "One test method, four missing/skipped/failure/duplicate step subcases: original gate raised RuntimeError correctly; expected test regex did not match original error text.",
+  "failures": 4,
+  "native_commands": 0,
+  "observed_error": "Required original SDK step did not succeed: Verify current and historical ownership controls",
+  "outcome": "FAIL",
+  "schema": "otzaria.portable-control-attempt-summary/1",
+  "sdk_acceptance_granted": false,
+  "test_source_sha256": "154b53647fd365516d35b5e954a4ba81fae2ac44367858bade12fe20fe3c867a",
+  "tests_run": 27,
+  "tool_chunk_id": "834071"
+}

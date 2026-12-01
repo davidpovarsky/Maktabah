@@ -1,0 +1,75 @@
+{
+  "SDK_builds": 0,
+  "actual_integration_profile_generated": false,
+  "actual_profile_unchanged": true,
+  "base_source": "734ee587667b1c80054ce6c0407c303f9463403d",
+  "controls_log_sha256": "d8b42b501324f772790c6695b4a830c80447cb9c4012f2ebdd9c6594da175a12",
+  "downloads": 0,
+  "errors": 0,
+  "failures": 0,
+  "finished_at": "2026-11-30T04:48:31.697410+00:00",
+  "host_system": "Linux",
+  "native_cases_executed": 0,
+  "network_requests": 0,
+  "original_inputs": {
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 51638,
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.py": {
+      "bytes": 84518,
+      "sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 8410,
+      "sha256": "d51304b5ea126a71522cb19f16403f797d26e12a97fe858b5076f90dd878aa41"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.py": {
+      "bytes": 33328,
+      "sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317"
+    }
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "release114_acceptance": false,
+  "required_extension_contract_sha256": "50cb6ae296ceb4f0078f7a0883d52974027a590dba491317f4c933fef7221fd7",
+  "schema": "otzaria.full-v40.profile-proposal-controls/1",
+  "scope": "Real isolated Git ancestry, product trees and committed source bytes. Actual unchanged v40 load_core/source_context(require_frozen=True) executes. Prior full-final-source/SDK qualification is an explicitly named double in synthetic test repositories; production calls remain mandatory.",
+  "sdk_qualification": false,
+  "setup_error": null,
+  "skipped": 0,
+  "source_inputs": {
+    "Scripts/CI/prepare-reader-full-v40-profile.py": {
+      "bytes": 14132,
+      "sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9"
+    },
+    "Scripts/CI/test_prepare_reader_full_v40_profile.py": {
+      "bytes": 17039,
+      "sha256": "6e5c0a908083231f586ba43ca71f7089034230fedc9b866f55a261d9d777efa4"
+    }
+  },
+  "source_inputs_unchanged": true,
+  "started_at": "2026-11-30T04:48:26.564684+00:00",
+  "status": "PASS",
+  "test_ids": [
+    "v40_profile_proposal_actual.ProfileProposal.test_actual_original_validator_refuses_changed_proposal_pin",
+    "v40_profile_proposal_actual.ProfileProposal.test_committed_missing_or_aliased_input_refuses",
+    "v40_profile_proposal_actual.ProfileProposal.test_conflicting_expected_checkout_environment_is_not_overridden",
+    "v40_profile_proposal_actual.ProfileProposal.test_descendant_product_tree_drift_refuses",
+    "v40_profile_proposal_actual.ProfileProposal.test_dirty_or_semantically_changed_profile_refuses",
+    "v40_profile_proposal_actual.ProfileProposal.test_existing_alias_or_in_checkout_output_refuses",
+    "v40_profile_proposal_actual.ProfileProposal.test_original_predicate_source_cannot_be_substituted",
+    "v40_profile_proposal_actual.ProfileProposal.test_other_checkout_and_nonancestor_product_refuse_before_output",
+    "v40_profile_proposal_actual.ProfileProposal.test_production_verifier_wiring_and_wrong_product_route_refusals",
+    "v40_profile_proposal_actual.ProfileProposal.test_real_original_frozen_source_validation_preserves_actual_profile",
+    "v40_profile_proposal_actual.ProfileProposal.test_source_change_during_prior_qualification_refuses",
+    "v40_profile_proposal_actual.ProfileProposal.test_unreviewed_and_self_referencing_extensions_refuse"
+  ],
+  "testflight_upload": false,
+  "tests_run": 12,
+  "v40_native_acceptance": false,
+  "workflow_dispatches": 0
+}

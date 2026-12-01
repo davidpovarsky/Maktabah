@@ -1,0 +1,44 @@
+{
+  "base": "fe110713d0822994eb594a6e75b08a0e5349a059",
+  "control_result": {
+    "path": "docs/hq-integration/final-runner-routing-20261130/controls-2/RESULT.json",
+    "sha256": "a29845d0d9dccc32a4c6ff3fd564e2835ac48d8aef55508bc65ad68159534f59"
+  },
+  "dispatches": 0,
+  "native_executions": 0,
+  "r1_reused_commit": "4748aa8e9b54fe721d9b98772d5457a7e0a9546c",
+  "registrations": 0,
+  "source_files": {
+    ".github/workflows/ios-testflight.yml": {
+      "bytes": 63848,
+      "sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc"
+    },
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "bytes": 52779,
+      "sha256": "d36ddc890b7d1b4d9516ca3b1d59e264439630f9cd93ef044393a1febbee139a"
+    },
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "bytes": 17238,
+      "sha256": "3022dbad595c41ea28f6dc8d7f5aa25992e7ff98bb2f528a751b67d79138c24f"
+    },
+    "Scripts/CI/retain-testflight-private-evidence.py": {
+      "bytes": 20570,
+      "sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1"
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "bytes": 14822,
+      "sha256": "21a3aa52e531bb3170b857ea76c9861f201abec98b9de2b42b41dd84d453a68e"
+    },
+    "Scripts/CI/test-retain-testflight-private-evidence.py": {
+      "bytes": 16677,
+      "sha256": "7c3149b71c0d8557698049d2b686c2176ad51a8f0f5e3c9f2d5cbbc5194d8113"
+    }
+  },
+  "unchanged_product_trees": {
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  }
+}

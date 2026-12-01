@@ -1,0 +1,62 @@
+{
+  "schema": "otzaria.root-capacity-and-source-applicability/1",
+  "at_utc": "2026-11-30T03:05:32.942858+00:00",
+  "status": "PRESERVATION_REQUIRED_NO_RECLAIM_CREDIT",
+  "source": "b5aa7a9fc8ac22979f3b57491b99db0a36b437cf",
+  "donor": "ae88d30677cae6bd8fd5f874295e9179ad0d5923",
+  "adoption": "65ca1c294c5ba298db6257e0b27b068b66a51449",
+  "reviewed_evidence": {
+    "CAPACITY_REVIEW.json": "d8a35d801cd32fd1d8251c620746e7b6f205fc7bc5dc5c25afded0861dfbde2a",
+    "README.md": "4c45e8e605b104f0e034de574b9f30eb02c2d761d9d879b7293373d4290423f2"
+  },
+  "decisions": [
+    "Root read complete capacity/source/provenance review; exact protected simulator and unique state remain preserved.",
+    "Fresh-v40 installer26GB floor remains original; retained-route7GiB is conditional on authenticated successful exact-UDID original installation.",
+    "No current installed-v40 locator established; staged Swift service evidence cannot substitute."
+  ],
+  "other_owner_service_helper": {
+    "commit": "6859735ed250e20f928c140c4e8cd7f11ce9c855",
+    "applicability": {
+      "source": "b5aa7a9fc8ac22979f3b57491b99db0a36b437cf",
+      "equal": 22,
+      "total": 25,
+      "differences": [
+        {
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "expected_study_sha256": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+          "root_sha256": null,
+          "equal": false
+        },
+        {
+          "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+          "expected_study_sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+          "root_sha256": "ec9d9744791bf7909aa390b5ee0c8ea37e40841289132d175dee440599606e2e",
+          "equal": false
+        },
+        {
+          "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+          "expected_study_sha256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361",
+          "root_sha256": "1275d24bfb66e1f4463682a4e5d60de05994aef4ad05962734457d2e51d29193",
+          "equal": false
+        }
+      ]
+    },
+    "original_compile_errors_read": {
+      "attempt1_sha256": "a49c856e8fc362946cee56befb1f1b4e27c33cad318b61e0af4455dc8d1f04d1",
+      "attempt2_sha256": "da070ad815d85a568cefab596febeb68951095faf9d9a87b8108e5354491a142"
+    },
+    "decision": "Two additional source-list entries fix the distinct Study provider dependency. Root lacks LibraryStudyModels and does not contain those Study type references. Do not import nonexistent inputs or attribute Study native service results to root changed provider/line-source bytes. No product merge or duplicate compile."
+  },
+  "product_trees": {
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+  },
+  "native_jobs": 0,
+  "tests_rerun": 0,
+  "data_copied": 0,
+  "files_deleted": 0,
+  "simulators_modified": 0
+}

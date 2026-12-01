@@ -1,0 +1,63 @@
+{
+  "SDK_builds": 0,
+  "base_source": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "controls_log_sha256": "92acc6700777cd0993f3bfc5decdbf1d390b5a77b0b010d1842cbdf365431d9c",
+  "downloads": 0,
+  "errors": 0,
+  "failures": 0,
+  "finished_at": "2026-11-30T04:26:04.456189+00:00",
+  "host_system": "Linux",
+  "native_cases_executed": 0,
+  "network_requests": 0,
+  "original_verifier_inputs": {
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 51638,
+      "sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117"
+    },
+    "Scripts/CI/original_editor_mac_projection.py": {
+      "bytes": 11458,
+      "sha256": "0e6080141d07fa91ba5f2b014443c6bd865971ec778ff0dd46c2fa11fc40978c"
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    "Scripts/run-otzaria-native-bootstrap-acceptance.sh": {
+      "bytes": 7614,
+      "sha256": "62d88c5c8c6ad1e2e05a290bb2d6c398db677b3389cd28edf38766ad66ae8f10"
+    }
+  },
+  "prior_result_relabelled": false,
+  "prior_result_sha256": "2f3552f86e38dc61cd73854a9016f0e764fc476c60bc687fc32429bbb23c165d",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "release114_acceptance": false,
+  "schema": "otzaria.v40-hosted-source-provenance-followup/1",
+  "scope": "Only corrected Linux prepare-only provenance and the directly affected original hosted/native provenance control. Existing 15-control receipt remains bound to its original source bytes.",
+  "sdk_qualification": false,
+  "skipped": 0,
+  "source_inputs": {
+    "Scripts/CI/library-v40-focused-native.py": {
+      "bytes": 25687,
+      "sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89"
+    },
+    "Scripts/CI/library_v40_hosted_source.py": {
+      "bytes": 7200,
+      "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+    },
+    "Scripts/CI/test_library_v40_hosted_source.py": {
+      "bytes": 21258,
+      "sha256": "78b2e115f59097be11fc14f1d0c5ebf2ce36437c30f7f9895527309b03d844f6"
+    }
+  },
+  "source_inputs_unchanged": true,
+  "started_at": "2026-11-30T04:26:04.355269+00:00",
+  "status": "PASS",
+  "test_ids": [
+    "v40_hosted_provenance_actual.CurrentV40Route.test_linux_prepare_only_reports_source_preparation_and_actual_host",
+    "v40_hosted_provenance_actual.CurrentV40Route.test_hosted_provenance_is_truthful_and_never_claims_authenticated_job_admission"
+  ],
+  "testflight_upload": false,
+  "tests_run": 2,
+  "v40_native_acceptance": false,
+  "workflow_dispatches": 0
+}

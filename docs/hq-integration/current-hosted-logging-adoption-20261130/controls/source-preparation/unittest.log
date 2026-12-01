@@ -1,0 +1,24 @@
+test_01_real_shallow_checkout_hydrates_full_history_without_source_changes (__main__.SourcePreparation.test_01_real_shallow_checkout_hydrates_full_history_without_source_changes) ... ok
+test_02_complete_local_objects_are_reused_with_origin_offline (__main__.SourcePreparation.test_02_complete_local_objects_are_reused_with_origin_offline) ... ok
+test_03_verification_does_not_fetch_missing_history (__main__.SourcePreparation.test_03_verification_does_not_fetch_missing_history) ... ok
+test_04_dirty_tracked_source_is_preserved_and_refused (__main__.SourcePreparation.test_04_dirty_tracked_source_is_preserved_and_refused) ... ok
+test_05_untracked_source_is_preserved_and_refused (__main__.SourcePreparation.test_05_untracked_source_is_preserved_and_refused) ... ok
+test_06_changed_committed_parent_gitlink_is_refused (__main__.SourcePreparation.test_06_changed_committed_parent_gitlink_is_refused) ... ok
+test_07_changed_staged_gitlink_is_preserved_and_refused (__main__.SourcePreparation.test_07_changed_staged_gitlink_is_preserved_and_refused) ... ok
+test_08_wrong_checkout_refused_without_reset (__main__.SourcePreparation.test_08_wrong_checkout_refused_without_reset) ... ok
+test_09_wrong_origin_refused_before_fetch (__main__.SourcePreparation.test_09_wrong_origin_refused_before_fetch) ... ok
+test_10_missing_blob_in_present_commit_requires_explicit_refetch (__main__.SourcePreparation.test_10_missing_blob_in_present_commit_requires_explicit_refetch) ... ok
+test_11_forged_original_source_proof_is_refused (__main__.SourcePreparation.test_11_forged_original_source_proof_is_refused) ... ok
+test_12_real_fetch_failure_preserves_source_and_failure (__main__.SourcePreparation.test_12_real_fetch_failure_preserves_source_and_failure) ... ok
+test_13_wrong_reviewed_tree_is_refused (__main__.SourcePreparation.test_13_wrong_reviewed_tree_is_refused) ... ok
+test_14_assume_unchanged_does_not_hide_changed_actual_bytes (__main__.SourcePreparation.test_14_assume_unchanged_does_not_hide_changed_actual_bytes) ... ok
+test_15_original_preparer_mutation_is_refused (__main__.SourcePreparation.test_15_original_preparer_mutation_is_refused) ... ok
+test_16_unreviewed_explicit_composition_pin_is_refused (__main__.SourcePreparation.test_16_unreviewed_explicit_composition_pin_is_refused) ... ok
+test_17_committed_review_cannot_be_replaced_in_working_tree (__main__.SourcePreparation.test_17_committed_review_cannot_be_replaced_in_working_tree) ... ok
+test_18_legacy_routes_do_not_touch_git_or_network (__main__.SourcePreparation.test_18_legacy_routes_do_not_touch_git_or_network) ... ok
+test_19_complete_producer_tree_does_not_fetch_its_ancestors (__main__.SourcePreparation.test_19_complete_producer_tree_does_not_fetch_its_ancestors) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.771s
+
+OK

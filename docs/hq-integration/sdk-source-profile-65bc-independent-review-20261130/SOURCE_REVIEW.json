@@ -1,0 +1,149 @@
+{
+  "schema": "otzaria.independent-sdk-source-profile-review/1",
+  "status": "CLEAR_SOURCE_ONLY",
+  "reviewed_at": "2026-11-30T03:17:00Z",
+  "reviewer": "/root/wave2_library",
+  "scope": "Bounded independent read-only review of the exact 65bc profile and its applicability to the existing producer source collection and canonical consumer predicates.",
+  "source": {
+    "repository": "davidpovarsky/anytype-swift",
+    "sha": "65bc46aa427e2b82852205678425ee80911728ec",
+    "tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+    "published_observation_at": "2026-11-30T03:15:44.886314+00:00"
+  },
+  "inputs": {
+    "proposed_profile": {
+      "path": "current-hosted-sdk-ownership-review-65bc46aa.json",
+      "bytes": 8078,
+      "sha256": "73b5192ed0c5ed10c5cacce80196f5132a72827e7c4168522893bdccc0f1e756"
+    },
+    "applicability_receipt": {
+      "path": "SOURCE_PROFILE_APPLICABILITY.json",
+      "bytes": 14477,
+      "sha256": "8f71ce293dbd6031458bc85fea72d1306ad8281576e19220fbaa280c7e323818"
+    },
+    "canonical_profile": {
+      "path": "Scripts/CI/current-hosted-sdk-ownership-review.json",
+      "bytes": 4964,
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d",
+      "source_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+      "source_tree": "e4fbbb1136db3ad0576088124f67cf619bc7ff20"
+    },
+    "canonical_consumer": {
+      "commit": "54365005d203732bbb3d92d309cdb4ad2ba61e6b",
+      "path": "Scripts/CI/original_editor_current_hosted_ownership.py",
+      "bytes": 19235,
+      "sha256": "2f14469f4b26439508e4c49230398f9cdc52bde02b2f2259c6a1f10debf9e752"
+    },
+    "producer_source_collection": {
+      "path": "Tools/OriginalEditor/hosted_framework_profile.py",
+      "bytes": 24226,
+      "sha256": "efd13658da77b049c55fc990c97150f8239629fa5f4480d09cb6544ce4e7cdf2",
+      "function": "source_observation",
+      "function_sha256": "1eb0d4cda6672fd3d96a2bbe53bd52f397bbd03ed2f9d054c85e51609f883c6e",
+      "lines": [
+        256,
+        353
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "Independent published identity and Git records",
+      "result": "CLEAR",
+      "details": "Existing Windows Git objects yielded all 26 exact byte counts, Git blob IDs and SHA256 values. The authenticated exact-commit API response confirms the same published SHA/tree. No workflow-run poll was performed."
+    },
+    {
+      "name": "Canonical profile preservation",
+      "result": "CLEAR",
+      "details": "Only sdk_source_sha, sdk_source_tree and required_source_inputs differ. All other 14 profile fields compare equal. All 13 original required paths remain; 11 records are unchanged, while hosted_sdk_job.py and CONTROL_ADAPTATION.json have explicitly bound updates."
+    },
+    {
+      "name": "Complete new source input coverage",
+      "result": "CLEAR",
+      "details": "The 13 additional records bind the reviewed device/cancellation helpers, two fixtures, three profiles/preflight records and Release caller. The actual source_observation selects every tracked Tools/OriginalEditor file and the exact hosted workflow, requires regular non-symlink files, matches each working file to HEAD's Git blob, and records the same three fields used by validate_source."
+    },
+    {
+      "name": "Preserved original gates",
+      "result": "CLEAR",
+      "details": "The original 12 direct Host links, 13 SDK implementation modules, 14 implementation-plus-Logging namespaces, exact swift-log pin, package-lock and Logging seal identity remain equal. Explicit source/tree/selector, all input records, producer identity, successful ownership evidence, declarations/counts, actual image/load topology, distribution bytes, app linkage and after-UI proof remain mandatory in the canonical functions. This review does not replace those gates."
+    },
+    {
+      "name": "Product and original control provenance",
+      "result": "CLEAR",
+      "details": "Anytype/Sources, Anytype/Resources, Modules, OriginalEditorFramework and Anytype.xcodeproj Git trees are identical between bd9 and 65bc. Existing BD9_COMPOSITION_PASS.json bytes were authenticated; its 19 original-control inverse results were reused as retained evidence, not rerun."
+    },
+    {
+      "name": "Honest acceptance scope",
+      "result": "CLEAR",
+      "details": "All source-profile acceptance flags remain false. The retained three-export/fifteen-refusal native fixture is distinct from complete SDK, app, Release and TestFlight acceptance. The in-progress run observation in the applicability receipt is retained at its original timestamp and was not promoted."
+    }
+  ],
+  "findings": [],
+  "integration_requirement": {
+    "owner": "/root/wave3_ui",
+    "state": "Source integration required separately",
+    "details": "The unchanged canonical helper accepts only the bd9 profile. An explicit, independently reviewed two-profile selection must bind the exact 65bc digest/SHA/tree and propagate that chosen digest through source, distribution, app and reuse proofs. Unknown sources or inferred generic profiles must stay refused."
+  },
+  "unchanged_profile_field_count": 14,
+  "required_input_count": 26,
+  "original_required_input_count": 13,
+  "additional_required_input_count": 13,
+  "changed_original_input_paths": [
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json",
+    "Tools/OriginalEditor/hosted_sdk_job.py"
+  ],
+  "original_product_trees": {
+    "Anytype/Sources": {
+      "before": "51f4bc0d1ab6c77c8429d66e805db66d4f656a4a",
+      "after": "51f4bc0d1ab6c77c8429d66e805db66d4f656a4a",
+      "equal": true
+    },
+    "Anytype/Resources": {
+      "before": "0827010674c089cfe9846e592e1d801e9d3f7a9b",
+      "after": "0827010674c089cfe9846e592e1d801e9d3f7a9b",
+      "equal": true
+    },
+    "Modules": {
+      "before": "87d2b635914a7389dd7efc104df06be85eb5ee2e",
+      "after": "87d2b635914a7389dd7efc104df06be85eb5ee2e",
+      "equal": true
+    },
+    "OriginalEditorFramework": {
+      "before": "b06d88ecd6486e852d8fd4b2938d5858b767521a",
+      "after": "b06d88ecd6486e852d8fd4b2938d5858b767521a",
+      "equal": true
+    },
+    "Anytype.xcodeproj": {
+      "before": "53b0301eeb0548126c5c5872a3c6dec9c76dac91",
+      "after": "53b0301eeb0548126c5c5872a3c6dec9c76dac91",
+      "equal": true
+    }
+  },
+  "original_control_receipt": {
+    "path": "Tools/OriginalEditor/HostedSDK/device-a0e-evidence/BD9_COMPOSITION_PASS.json",
+    "sha256": "bfc00401fb2522fb32597ca097aa03350233812e656b1baa64f3a52022555ecb",
+    "bytes": 3013,
+    "original_control_inverses": 19,
+    "rerun": false
+  },
+  "observation_artifact": "INDEPENDENT_GIT_OBSERVATION.json",
+  "activity": {
+    "code_tests_executed": 0,
+    "native_commands_executed": 0,
+    "builds": 0,
+    "archives_downloaded": 0,
+    "workflow_run_polls": 0,
+    "producer_writes": 0,
+    "mirror_writes": 0,
+    "signature_or_key_operations": 0,
+    "review_document_writes_only": true
+  },
+  "limits": {
+    "sdk_acceptance_granted": false,
+    "host_acceptance_granted": false,
+    "native_acceptance_granted": false,
+    "release_acceptance_granted": false,
+    "testflight_uploaded": false
+  },
+  "transport_note": "An initial PowerShell transport invocation returned no observable output and was not credited. The subsequent direct Python read-only invocation returned the complete authenticated observation retained here."
+}

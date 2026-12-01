@@ -1,0 +1,85 @@
+{
+  "application_or_sdk_or_release_acceptance": false,
+  "authorized_next_diagnostic": "One unchanged original five-file fixture, with a continuous owned-simulator unified log stream and a fresh captured marker before XCTest. No test starts if the stream cannot prove readiness.",
+  "conclusion": "The retained system archive begins after the moveForward error and its cleanup. Later compose failures and VoiceOver-off observations cannot establish the earlier cause. No application defect, supported repair or physical-only requirement is proved by these records.",
+  "filtered_log": {
+    "bytes": 763101,
+    "causal_for_prior_failure": false,
+    "compose_failure_messages": 443,
+    "first_timestamp": "2026-11-29 13:00:53.274635+0000",
+    "last_timestamp": "2026-11-29 13:04:50.875295+0000",
+    "messages": 545,
+    "path": "voiceover-filtered-log.json",
+    "sha256": "3dacdf19499dc58c2ca55fb4c5ef251e818601390012f1c74df237dc0874e18b"
+  },
+  "new_native_executions_in_this_postmortem": 0,
+  "original_archive": {
+    "bytes": 33887558,
+    "sha256": "af731d13410b02a9349a629ffb4abfdb6c0a542f4ec27709edcb485b38ba30a1"
+  },
+  "original_five_git_blobs_independently_rechecked": {
+    "repository_worktree": "/home/ubuntu/otzaria-release-completion-20261129",
+    "sentinel_job": "f2c1bbc0689442d998aeb977c813a4a0"
+  },
+  "original_fixture_files": [
+    {
+      "bytes": 295,
+      "git_blob": "9c058b1cbd7ee67ad2299b8c8c36f951aaeae361",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift",
+      "sha256": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054"
+    },
+    {
+      "bytes": 1293,
+      "git_blob": "c3386e6655b8b11292be3f5d269556db5c74c76a",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift",
+      "sha256": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f"
+    },
+    {
+      "bytes": 13548,
+      "git_blob": "540b01251b7499d439c6fe5996e92fbf4b5e414d",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj",
+      "sha256": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e"
+    },
+    {
+      "bytes": 135,
+      "git_blob": "919434a6254f0e9651f402737811be6634a03e9c",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4638,
+      "git_blob": "b2f3e52affc1c35b731d8ff2cd7a73b0089318d5",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme",
+      "sha256": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+    }
+  ],
+  "original_fixture_source": "151060023534e3ce81bd3e54566359ceb35c851c",
+  "original_results_modified": false,
+  "original_run": 46264697965,
+  "original_run_source": "5baed21aa74ad2deb523b7c81145277afe6bccf4",
+  "retained_mac_root": "/Users/m1/builds/otzaria-voiceover-postmortem-46264697965-20261130",
+  "schema": "otzaria.original-voiceover-retained-postmortem/1",
+  "session_log": {
+    "bytes": 160359,
+    "date_utc": "2026-11-29",
+    "disable_finished": "13:00:27.709",
+    "disable_started": "13:00:22.570",
+    "enable_finished": "13:00:19.272",
+    "enable_started": "13:00:10.132",
+    "error": "Failed to send moveForward command",
+    "error_code": 3,
+    "error_domain": "AXVoiceOverAutomationErrorDomain",
+    "issue_recorded": "13:00:28.516",
+    "move_forward_started": "13:00:19.277",
+    "move_forward_wait_returned": "13:00:22.558",
+    "original_test_source_line": 20,
+    "sha256": "e278d3ed301fe72555d87bc2fc53d990483908d1dc4dcfdc6ecbea85ca6c73b2"
+  },
+  "status": "NO_CAUSAL_SYSTEM_LOG_WINDOW_RETAINED",
+  "system_logarchive": {
+    "info_plist_sha256": "b9262cc8e75fed25ea8fceb65f7ae7cd02a9504686cf7221a6c8f8ec8b4a96d7",
+    "oldest_wall_time_nanoseconds": 1795957253000000000,
+    "oldest_wall_time_utc": "2026-11-29T13:00:53Z",
+    "starts_after_original_failure": true
+  }
+}

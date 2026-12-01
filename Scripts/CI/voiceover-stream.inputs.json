@@ -1,0 +1,42 @@
+{
+  "native_application_qualified": false,
+  "original_failed_run": 45805582119,
+  "original_failed_runtime": "27.2",
+  "original_failed_runtime_build": "24B8117",
+  "original_fixture_files": [
+    {
+      "bytes": 295,
+      "git_blob": "9c058b1cbd7ee67ad2299b8c8c36f951aaeae361",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/App/VoiceOverHostProbeApp.swift",
+      "sha256": "a7d44f077d06422a22deced6b257f04f26c34ed552add9550d845827ca7b8054"
+    },
+    {
+      "bytes": 1293,
+      "git_blob": "c3386e6655b8b11292be3f5d269556db5c74c76a",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/UITests/VoiceOverHostProbeUITests.swift",
+      "sha256": "b2aed1bfc62675dcb4697cf50dd03c25a931605905c9d428c5de5d9da658bc6f"
+    },
+    {
+      "bytes": 13548,
+      "git_blob": "540b01251b7499d439c6fe5996e92fbf4b5e414d",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.pbxproj",
+      "sha256": "87f41fca32c39117936249a3e39b0441191e7b6a0fa087b6618c7fc5da5cf19e"
+    },
+    {
+      "bytes": 135,
+      "git_blob": "919434a6254f0e9651f402737811be6634a03e9c",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 4638,
+      "git_blob": "b2f3e52affc1c35b731d8ff2cd7a73b0089318d5",
+      "path": "Tests/Diagnostics/NativeSpeechToolchain/VoiceOverHostProbe.xcodeproj/xcshareddata/xcschemes/VoiceOverHostProbe.xcscheme",
+      "sha256": "bdc62ed7ce44137a6ff7308aa66c0a7f806d01e875c31efa9677e0749c5f019a"
+    }
+  ],
+  "original_source": "151060023534e3ce81bd3e54566359ceb35c851c",
+  "requested_runtime": "27.0",
+  "requested_runtime_build": "24A434",
+  "schema": "otzaria.original-voiceover-fixture/1"
+}

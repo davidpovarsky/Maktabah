@@ -1,0 +1,41 @@
+{
+  "observed_utc": "2026-11-30T01:41:04.282879+00:00",
+  "paths": [
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private/source-pointer.json",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private/development-mnemonic.private",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private/producer-repository",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private/consumer-repository",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private/evidence/producer/stop.json",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private/evidence/consumer/stop.json",
+      "symlink": false
+    }
+  ],
+  "read_only": true
+}

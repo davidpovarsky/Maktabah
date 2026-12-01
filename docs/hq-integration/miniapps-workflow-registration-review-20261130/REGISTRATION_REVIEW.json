@@ -1,0 +1,341 @@
+{
+  "schema": "otzaria.miniapps.workflow-registration-assessment/1",
+  "status": "READ_ONLY_ASSESSMENT_COMPLETE_NO_REGISTRATION_OR_DISPATCH",
+  "observed_at_utc": "2026-11-30 03:07:26 UTC",
+  "repository": {
+    "full_name": "davidpovarsky/Maktabah",
+    "id": 1280062128,
+    "private": false,
+    "default_branch": "dev",
+    "default_branch_sha": "9859c754545aed8c34b311b63490778a51db5d7e",
+    "branch_protected_flag": false,
+    "rule_set_admission": "Authenticated classic protection returned Branch not protected (404); effective dev rules and repository/inherited rulesets were both empty at 03:07:57 UTC. Recheck before a later merge if the branch state changes."
+  },
+  "registry_observation": {
+    "observed_at_utc": "2026-11-30T03:04:30.0677722Z",
+    "endpoint": "repos/davidpovarsky/Maktabah/actions/workflows/otzaria-current-miniapps-native.yml",
+    "exit_code": 1,
+    "response": "gh: Not Found (HTTP 404)\n{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflows#get-a-workflow\",\"status\":\"404\"}"
+  },
+  "default_workflow_observation": {
+    "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+    "ref": "dev",
+    "http_status": 404,
+    "meaning": "Exact path absent on the observed default branch."
+  },
+  "reviewed_candidate": {
+    "source_sha": "b5aa7a9fc8ac22979f3b57491b99db0a36b437cf",
+    "workflow": {
+      "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+      "bytes": 5213,
+      "sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99"
+    },
+    "retainer": {
+      "path": "Scripts/CI/retain-current-miniapps-final-evidence.py",
+      "bytes": 10055,
+      "sha256": "22429480ea6dd5e4ed094bc9572b2777819d5fce72a821e6521f3539254898c7"
+    }
+  },
+  "primary_documentation": [
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow",
+      "retrieval_ref": "turn861391838view0",
+      "findings": [
+        "Manual triggering requires workflow_dispatch and default-branch presence.",
+        "CLI --ref chooses a different branch; REST accepts ref and configured inputs."
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch",
+      "retrieval_ref": "turn474890953view1",
+      "findings": [
+        "The documented manual event prerequisite is presence on the default branch.",
+        "Dispatch source SHA is the selected branch/tag tip.",
+        "The same page also describes dispatch of an already-run workflow against other refs. That does not make the existing heavy discovery push a final-route invocation."
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event",
+      "retrieval_ref": "turn861391838view2",
+      "findings": [
+        "The workflow can be addressed by filename or registered ID.",
+        "ref is a branch or tag name; inputs must be declared by the workflow.",
+        "The endpoint creates an execution event, not a replacement for committing the workflow definition."
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushbranchestagsbranches-ignoretags-ignore",
+      "retrieval_ref": "turn131104906search0",
+      "findings": [
+        "Push branch filters select matching refs; when path filters also exist, both conditions must hold."
+      ]
+    },
+    {
+      "url": "https://cli.github.com/manual/gh_workflow_run",
+      "retrieval_ref": "turn199795208view0",
+      "findings": [
+        "The --ref option selects the branch or tag containing the workflow version to execute. Default-branch registration and the selected execution version may therefore differ without changing the selected run's source identity."
+      ]
+    }
+  ],
+  "current_trigger_behavior": {
+    "push_branch": "codex/otzaria-current-miniapps-native-20261129",
+    "push_route": "standard",
+    "push_runner": "xcode-27",
+    "manual_inputs": {
+      "expected_sha": {
+        "required": true,
+        "type": "string"
+      },
+      "runner_route": {
+        "required": false,
+        "type": "choice",
+        "default": "standard",
+        "options": [
+          "standard",
+          "final-completion"
+        ]
+      }
+    },
+    "final_runner_labels": [
+      "self-hosted",
+      "macOS",
+      "ARM64",
+      "otzaria-release-completion-20261130"
+    ],
+    "job_id": "original-three-cases",
+    "exact_checkout_assertion": "HEAD == EXPECTED_CHECKOUT_SHA == GITHUB_SHA",
+    "final_retention_requires": [
+      "workflow_dispatch",
+      "event.inputs.runner_route == final-completion",
+      "event.inputs.expected_sha == actual source SHA",
+      "exact workflow path, repository and current run/attempt",
+      "one actual original-three-cases job with exact source and registered runner identity/labels"
+    ],
+    "consequence": "Creating/pushing the discovery branch starts standard/xcode-27 without the required manual final-completion input. It is not an acceptable substitute for the final manual route."
+  },
+  "proposed_smallest_documented_change": {
+    "action": "One-file infrastructure PR from an isolated branch based on the fresh default-branch commit.",
+    "proposed_branch": "codex/register-current-miniapps-workflow-20261130",
+    "base_branch": "dev",
+    "observed_base_sha": "9859c754545aed8c34b311b63490778a51db5d7e",
+    "change": "Add the 5,136-byte manual-only registration copy at the exact workflow path. It removes only the original three-line discovery push block; the full reviewed workflow_dispatch inputs and job body remain byte-identical.",
+    "content_sha256": "f09701906f729fa6a325ba87e09ac17c07835dbaacdb18d1773b02c45b9e8931",
+    "changed_paths": [
+      ".github/workflows/otzaria-current-miniapps-native.yml"
+    ],
+    "unchanged": [
+      "all product trees",
+      "all original test/native predicates",
+      "all private retention code",
+      "all current source/SDK/admission configurations",
+      "default branch identity",
+      "runner labels and event/job/source guards",
+      "workflow_dispatch inputs, complete job body, permissions and retention/source guards"
+    ],
+    "prohibited_shortcuts": [
+      "Do not create the PR from the full completion branch, which would bring unrelated product/history changes.",
+      "Do not select the existing discovery push branch for registration.",
+      "Do not substitute no-op/stub jobs or a dispatcher workflow.",
+      "Do not merely enable an absent workflow registry record.",
+      "Do not dispatch against dev or omit final-completion while intending the isolated final route."
+    ],
+    "consequences": {
+      "new_workflow_on_pr_or_dev_merge": "The default-branch copy is workflow_dispatch-only, so no PR or push event starts it. Actual release-ref workflow remains e551, selected explicitly at later manual dispatch.",
+      "existing_pr_workflow": "Jules PR Review has an unfiltered pull_request trigger, including opened/synchronize/reopened/ready_for_review. It is eligible to run on ubuntu-latest and uses the existing Jules reviewer integration.",
+      "notification_followon": "Live Activity Bridge subscribes to Jules PR Review in_progress/completed lifecycle events and may run its existing notification action.",
+      "existing_native_workflows": "All sixteen default-branch trigger blocks were read at the exact observed commit. None of the Apple/build/search-native routes matches this isolated one-file PR/dev merge; the reviewed code does not imply global Actions settings or actual job success.",
+      "manual_default_branch": "The copied workflow becomes available from dev; the intended actual run must explicitly select the fully prepared release branch because this one-file PR does not install current helper/config dependencies on dev.",
+      "no_execution_claim": "No PR, branch, merge, registration, runner action or workflow dispatch was performed."
+    },
+    "registration_bytes": 5136,
+    "actual_release_ref_workflow": {
+      "bytes": 5213,
+      "sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99"
+    },
+    "only_removed_block": "  push:\n    branches:\n      - codex/otzaria-current-miniapps-native-20261129\n",
+    "exact_inverse_proof": "Reinsert only the 77-byte original push block immediately after on:\\n; the complete 5,213-byte e551 workflow is restored byte-for-byte."
+  },
+  "required_later_checks": [
+    "Refresh dev HEAD and repository merge/rules/check requirements; keep the isolated diff exactly one added workflow.",
+    "Before merge, verify the 5,136-byte f097 manual-only registration hash and its exact inverse to e551; preserve the full original input and job bodies.",
+    "After merge, read the f097 file from dev and require the exact registered workflow path, ID and active state.",
+    "Freeze the intended published release branch at the genuine final source SHA with all qualified inputs and the unchanged 5,213-byte e551 execution workflow; verify --ref names that branch.",
+    "Verify the isolated final runner registration and queue ownership separately; registration of a workflow does not register or allocate a runner.",
+    "Only then dispatch this workflow with ref=<frozen release branch>, expected_sha=<that full SHA>, runner_route=final-completion.",
+    "Observe the actual returned/new run identity once and bind event=workflow_dispatch, exact head_sha, workflow path, run/attempt and inputs. Verify the one original-three-cases job and its actual runner labels/identity.",
+    "Retain the original source/job/evidence checks and one completion watcher; successful registry creation does not imply build/native/TestFlight acceptance."
+  ],
+  "default_workflow_trigger_inventory": [
+    {
+      "path": ".github/workflows/cloudkit-schema.yml",
+      "git_blob": "f486b4c3e60573e05b23f51be88116a6d7703114",
+      "bytes": 3541,
+      "triggers": "on:\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "git_blob": "f66d591f6f5d1efab2e54e615a2e2526a7426589",
+      "bytes": 2290,
+      "triggers": "on:\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/ios-build-data-profile.yml",
+      "git_blob": "75e2c8e3a5c7d4c46f47043eea8f1c28d94809c7",
+      "bytes": 18432,
+      "triggers": "on:\n  workflow_dispatch:\n    inputs:\n      data_profile:\n        description: Data profile to embed as the app default\n        required: true\n        default: production\n        type: choice\n        options:\n          - production\n          - miniTest10\n"
+    },
+    {
+      "path": ".github/workflows/ios-build.yml",
+      "git_blob": "921677f11d2408fd5b9898338a49a32dbf7eb7cc",
+      "bytes": 36549,
+      "triggers": "on:\n  workflow_dispatch:\n    inputs:\n      run_heavy_otzaria_acceptance:\n        description: Run the real production Swift download, resume, extraction and activation acceptance\n        required: false\n        default: false\n        type: boolean\n      run_corpus_acceptance:\n        description: Reindex the native-downloaded corpus (only when indexing semantics changed)\n        required: false\n        default: false\n        type: boolean\n"
+    },
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "git_blob": "0c996e99c7ed49bbb45ff9f4732ccd392161f739",
+      "bytes": 35991,
+      "triggers": "on:\n  workflow_dispatch:\n    inputs:\n      data_profile:\n        description: Data profile to embed as the app default\n        required: true\n        default: production\n        type: choice\n        options:\n          - production\n          - miniTest10\n      upload_to_testflight:\n        description: Validate and upload the exported IPA to App Store Connect/TestFlight\n        required: true\n        type: boolean\n        default: true\n"
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "git_blob": "6480211b5809d278e6c22296f8d305490dfa2b38",
+      "bytes": 1923,
+      "triggers": "on:\n  workflow_run:\n    workflows:\n      - \"Apply ChavrusaText CloudKit Schema\"\n      - \"CodeQL Advanced\"\n      - \"iOS Build Data Profile IPA\"\n      - \"iOS Build\"\n      - \"Build Signed ChavrusaText iOS IPA and Upload to TestFlight\"\n      - \"Build miniTest10 Data Profile\"\n      - \"Build Otzaria Search Artifacts\"\n      - \"Otzaria Search Gates\"\n      - \"Jules PR Review\"\n      - \"Release Maktabah\"\n      - \"Swift Playgrounds Shared UI POC\"\n      - \"Upstream merge diagnostic 2026-09-04\"\n      - \"Upstream semantic merge and validation 2026-09-04\"\n      - \"Upstream resolved fast validation 2026-09-04\"\n      - \"Upstream resolved full validation 2026-09-04\"\n      - \"Build Zayit Demo Data\"\n      - \"Build Zayit Production Search Data\"\n      - \"Zayit Search Gates\"\n    types:\n      - in_progress\n      - completed\n"
+    },
+    {
+      "path": ".github/workflows/mini-test10-data-profile.yml",
+      "git_blob": "eac8e681ad95c9ee9f63892d44d33f91e9abf51e",
+      "bytes": 21198,
+      "triggers": "on:\n  workflow_call:\n    inputs:\n      publish_release:\n        description: Publish the immutable miniTest10 release\n        required: true\n        type: boolean\n  workflow_dispatch:\n    inputs:\n      publish_release:\n        description: Publish the immutable miniTest10 release\n        required: true\n        type: boolean\n        default: true\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-search-artifacts.yml",
+      "git_blob": "7bf9302317cea46c7c96bf0fe22b6cece560b6a6",
+      "bytes": 16690,
+      "triggers": "on:\n  workflow_call:\n    inputs:\n      publish_release:\n        description: Publish verified package as a dedicated public data release\n        required: true\n        type: boolean\n      existing_release_tag:\n        description: Verify an existing artifact release without rebuilding the corpus\n        required: false\n        type: string\n        default: \"\"\n      repair_manifest_layout:\n        description: Republish an existing package with corrected extracted-file metadata\n        required: false\n        type: boolean\n        default: false\n  workflow_dispatch:\n    inputs:\n      publish_release:\n        description: Publish verified package as a dedicated public data release\n        required: true\n        type: boolean\n        default: true\n      existing_release_tag:\n        description: Verify an existing artifact release without rebuilding the corpus\n        required: false\n        type: string\n        default: \"\"\n      repair_manifest_layout:\n        description: Republish an existing package with corrected extracted-file metadata\n        required: false\n        type: boolean\n        default: false\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "git_blob": "dcdd412516277a93a40a4a05facaa066e08df687",
+      "bytes": 40607,
+      "triggers": "on:\n  workflow_dispatch:\n    inputs:\n      build_search_artifacts:\n        description: Run the full-corpus prebuilt search artifact workflow\n        required: true\n        type: boolean\n        default: false\n      publish_release:\n        description: Publish the verified artifact as a public data release\n        required: true\n        type: boolean\n        default: true\n      verify_release_tag:\n        description: Verify an existing prebuilt release without rebuilding the corpus\n        required: false\n        type: string\n        default: \"\"\n      repair_manifest_layout:\n        description: Republish an existing package with corrected extracted-file metadata\n        required: false\n        type: boolean\n        default: false\n  push:\n    branches:\n      - \"codex/otzaria-search-upgrade-clean\"\n    paths: &otzaria_paths\n      - \"Source/Otzaria/**\"\n      - \"Source/iOS/MaktabahApp.swift\"\n      - \"Source/iOS/Managers/BootstrapManager.swift\"\n      - \"Source/iOS/Views/Bootstrap/BootstrapView.swift\"\n      - \"Source/iOS/Views/iPadLayout.swift\"\n      - \"Source/View/CoreDownloadProgressView.swift\"\n      - \"Source/Managers/App Config/ZstdShim.swift\"\n      - \"Maktabah.xcodeproj/project.pbxproj\"\n      - \"Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\"\n      - \"Vendor/OtzariaSearchEngine/**\"\n      - \"Vendor/OtzariaBootstrapTests/**\"\n      - \"Vendor/ZayitSearchPort/**\"\n      - \"Scripts/CI/**\"\n      - \"Scripts/run-otzaria-corpus-acceptance.sh\"\n      - \"Scripts/run-otzaria-native-bootstrap-acceptance.sh\"\n      - \".github/workflows/otzaria-search-gates.yml\"\n      - \".github/workflows/ios-build.yml\"\n  pull_request:\n    paths: *otzaria_paths\n  schedule:\n    - cron: \"17 4 * * 1\"\n"
+    },
+    {
+      "path": ".github/workflows/pr-review.yml",
+      "git_blob": "81e87e46c562fe413e6b23417d60896e940cb7b8",
+      "bytes": 1270,
+      "triggers": "on:\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "git_blob": "daf1a1e1c9b64ca7290d3f70423b5c807c75fc70",
+      "bytes": 19724,
+      "triggers": "on:\n  push:\n    tags:\n      - \"v*\"\n      - \"V*\"\n  workflow_dispatch:\n    inputs:\n      tag:\n        description: \"Tag to release (e.g., v1.0.0)\"\n        required: true\n        type: string\n      skip_deployment:\n        description: \"Skip deploying appcast to GitHub Pages\"\n        required: false\n        type: boolean\n        default: false\n"
+    },
+    {
+      "path": ".github/workflows/upstream-resolved-fast-validation-2026-09-04.yml",
+      "git_blob": "1d55892031d421b8693bde96939a1778b73c0295",
+      "bytes": 9801,
+      "triggers": "on:\n  workflow_dispatch:\n  push:\n    branches:\n      - codex/upstream-main-sync-2026-09-04-resolved\n    paths:\n      - .github/workflows/upstream-resolved-fast-validation-2026-09-04.yml\n      - Maktabah.xcodeproj/**\n      - Source/**\n"
+    },
+    {
+      "path": ".github/workflows/upstream-resolved-validation-2026-09-04.yml",
+      "git_blob": "0d82a42666742e55876c9af18bafc9da65d5e44d",
+      "bytes": 11358,
+      "triggers": "on:\n  workflow_dispatch:\n  push:\n    branches:\n      - codex/upstream-main-sync-2026-09-04-resolved\n    paths:\n      - .github/workflows/upstream-resolved-validation-2026-09-04.yml\n      - Maktabah.xcodeproj/**\n      - Source/**\n      - Vendor/**\n      - Scripts/**\n"
+    },
+    {
+      "path": ".github/workflows/zayit-demo-data.yml",
+      "git_blob": "2f16c0c46fb51e38519afed877a900813717ca84",
+      "bytes": 15098,
+      "triggers": "on:\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/zayit-production-data.yml",
+      "git_blob": "62c4151fb72846305e66952f39d79d886f12d6d7",
+      "bytes": 19133,
+      "triggers": "on:\n  workflow_dispatch:\n    inputs:\n      source_commit:\n        description: Exact Maktabah commit containing the builder/schema\n        required: true\n        type: string\n      publish_release:\n        description: Publish the verified package as GitHub Release assets\n        required: true\n        type: boolean\n        default: true\n  push:\n    branches:\n      - codex/search-data-unification-parity\n"
+    },
+    {
+      "path": ".github/workflows/zayit-search-gates.yml",
+      "git_blob": "3639099e7907cf063717543862f0d6d753d8de67",
+      "bytes": 6691,
+      "triggers": "on:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"Vendor/ZayitSearchPort/**\"\n      - \".github/workflows/zayit-search-gates.yml\"\n  push:\n    paths:\n      - \"Vendor/ZayitSearchPort/**\"\n      - \".github/workflows/zayit-search-gates.yml\"\n"
+    }
+  ],
+  "limitations": [
+    "This is a source/documentation/metadata assessment, not an experiment proving eventual GitHub indexing latency.",
+    "The default-branch prerequisite is the documented supported route; the source consequences are reasoned from the exact observed YAML.",
+    "A transient connector read failure for ios-build.yml was corrected by one exact read. The workflows-registry connector endpoint was unsupported, so the actual HTTP404 was obtained through the existing authenticated Windows gh GET."
+  ],
+  "operations": {
+    "github_get_only": true,
+    "default_branch_mutations": 0,
+    "branches_created": 0,
+    "pull_requests_created": 0,
+    "workflow_dispatches": 0,
+    "runners_registered": 0,
+    "builds_or_tests": 0,
+    "source_edits": 0
+  },
+  "branch_rules_observation": {
+    "observed_at_utc": "2026-11-30T03:07:57.1922045Z",
+    "method": "GET",
+    "records": [
+      {
+        "endpoint": "repos/davidpovarsky/Maktabah/branches/dev/protection",
+        "exit_code": 1,
+        "response": "gh: Branch not protected (HTTP 404)\n{\"message\":\"Branch not protected\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"404\"}"
+      },
+      {
+        "endpoint": "repos/davidpovarsky/Maktabah/rules/branches/dev",
+        "exit_code": 0,
+        "response": "[]"
+      },
+      {
+        "endpoint": "repos/davidpovarsky/Maktabah/rulesets?includes_parents=true&per_page=100",
+        "exit_code": 0,
+        "response": "[]"
+      }
+    ]
+  },
+  "applicable_default_branch_instructions": {
+    "source_sha": "9859c754545aed8c34b311b63490778a51db5d7e",
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "git_blob": "038187dcd600e05df1bff4d3981d861b92c3e315",
+        "url": "https://github.com/davidpovarsky/Maktabah/blob/9859c754545aed8c34b311b63490778a51db5d7e/AGENTS.md"
+      },
+      {
+        "path": "PROJECT_AGENT_GUIDANCE.md",
+        "git_blob": "2b1a2d7f1ad0ab0926274cb1cfe9ad1bddec908a",
+        "url": "https://github.com/davidpovarsky/Maktabah/blob/9859c754545aed8c34b311b63490778a51db5d7e/PROJECT_AGENT_GUIDANCE.md"
+      }
+    ],
+    "absent": [
+      {
+        "path": ".github/AGENTS.md",
+        "http_status": 404
+      },
+      {
+        "path": ".github/workflows/AGENTS.md",
+        "http_status": 404
+      }
+    ],
+    "requirements": [
+      "Read root AGENTS and PROJECT_AGENT_GUIDANCE together; the user's current request has priority.",
+      "Keep the change minimal and additive, preserve upstream/app boundaries and protect secrets.",
+      "Older default-branch instructions require explicit CI and automatic-trigger authorization and prefer manual workflows.",
+      "Use one long-lived completion watcher for an authorized run."
+    ],
+    "authorization_resolution": "The user authorized complete implementation and delivery. Root narrowed this registration to a manual-only default-branch copy, adding no automatic trigger. Current authorization covers the necessary one-file infrastructure PR preparation; no instruction changes or repeated permission request are required. This lane performs read-only review only.",
+    "proposed_instruction_edits": []
+  },
+  "proposal_revision": {
+    "supersedes_draft_sha256": "2a0cf86b484cab31c3ae73c31b41503d24f196dab3711befc457c82b1843244c",
+    "reason": "Root narrowed default-branch registration to manual-only; remove only the original discovery push block. Actual release-ref workflow remains unchanged.",
+    "root_approved_manual_registration_sha256": "f09701906f729fa6a325ba87e09ac17c07835dbaacdb18d1773b02c45b9e8931"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "actual_receipts": {
+    "CLOUDKIT_SECRET_METADATA.json": {
+      "bytes": 214,
+      "sha256": "2ab8b3fff6d4e24e72a09f55189850465b30e4d3dbef422f825b9388c64f4f31"
+    },
+    "REGISTRY_READBACK.json": {
+      "bytes": 1203,
+      "sha256": "c4b9c8306f11324381ea5ce41443e6e14b4800d1e77384fa04397a4c746ea634"
+    },
+    "RELEASE_SOURCE_PUBLICATION.json": {
+      "bytes": 576,
+      "sha256": "7293de63830ad8ee7cb7d0be0a39ee75e98ea0e4231da5c9f45ced132236516e"
+    },
+    "ROOT_MERGE.json": {
+      "bytes": 1266,
+      "sha256": "ecbe59889ca1e2b47577cc4ff0e1fbbf2a8314d215cace7593e12a434ba0c7b7"
+    }
+  },
+  "apple_last_actual_readback": {
+    "app_id": "6809559414",
+    "at_utc": "2026-11-30T04:44:57.816281+00:00",
+    "expired": false,
+    "latest_build": "1.0.0(11201)",
+    "new_upload_by_this_team": false,
+    "processing_state": "VALID",
+    "receipt": "docs/hq-integration/apple-current-readback-20261130-0444/ASC_CURRENT.json"
+  },
+  "at_utc": "2026-11-30T05:14:51.927071+00:00",
+  "cloudkit": {
+    "cancelled_browser_login_not_reopened": true,
+    "development_and_production_exports": "NOT_RUN",
+    "existing_local_stores_checked": "See cloudkit-local-credential-review-20261130; no alternative established in scoped checked stores",
+    "existing_secret_metadata_unchanged": true,
+    "last_actual_management_auth": "EXPIRED_OR_INVALID"
+  },
+  "current_sdk_observation": {
+    "attempt": 1,
+    "conclusion": "failure",
+    "external_owner_reports_stale_not_proof_of_live_job": true,
+    "newer_qualified_handoff_found": false,
+    "observed_at_utc": "2026-11-30T05:08:16+00:00",
+    "observer": "/root/wave3_ui",
+    "repository_in_progress_runs": 0,
+    "repository_queued_runs": 0,
+    "run_id": 46344236369,
+    "source": "65bc46aa427e2b82852205678425ee80911728ec",
+    "status": "completed",
+    "unpublished_external_work_not_assessed": true,
+    "updated_at": "2026-11-30T03:41:28Z"
+  },
+  "default_merge": "0fb345999ded39a2d68e91e348d449bd06b2408c",
+  "exact_release_and_default_workflow_bytes_equal": true,
+  "implementation_adoption": "cb7064cc42138c2dbf2a10726d27eeb918f13ee2",
+  "implementation_root_review": "docs/hq-integration/full-v40-hosted-20261130/ROOT_REVIEW.json",
+  "manual_only": true,
+  "native_dispatched_by_registration": false,
+  "new_archive_or_ipa": false,
+  "new_testflight_upload": false,
+  "normal_merge_without_policy_or_rule_change": true,
+  "preserved_original_failed_check": {
+    "conclusion": "failure",
+    "job": 141645938105,
+    "observed_annotation": "Unable to resolve action `bismillah-100/jules-pr-reviewer`, not found",
+    "phase": "Set up job",
+    "run": 46357824667,
+    "source_or_native_review_executed": false
+  },
+  "profile_generator_adoption": "58184d2b038bb11480eed890b06ab3121e37a3e4",
+  "published_release_source": "ad663a12619c6e9938d4369f5a42248e0fb54137",
+  "registered_path": ".github/workflows/otzaria-current-full-v40-native.yml",
+  "registered_workflow_id": 435262841,
+  "registration_head": "f0585dfa119f763b35a5cd4bc3ae6ce21980ce2f",
+  "registration_parent": "b1cffd2021aa0ed1730a7dd756f442abad0334e4",
+  "registration_pr": 8,
+  "remaining_release_sequence": [
+    "Qualified three-variant SDK and private mirror",
+    "NOTICE and final source bindings",
+    "Frozen93-input original v40 profile and actual-source owner approval",
+    "Admitted original full-v40 and current engine/UI acceptance",
+    "Valid CloudKit management authentication and actual schema/sync validation",
+    "Original full Release acceptance",
+    "Signed archive and IPA",
+    "Actual TestFlight upload then Apple VALID/nonexpired/internal availability readback"
+  ],
+  "schema": "otzaria.full-v40-registration-root-review/1",
+  "status": "MANUAL_WORKFLOW_REGISTERED_RELEASE_PREREQUISITES_OPEN",
+  "tasks_completed": false
+}

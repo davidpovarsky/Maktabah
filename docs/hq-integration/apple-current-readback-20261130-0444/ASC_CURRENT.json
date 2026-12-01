@@ -1,0 +1,72 @@
+{
+  "schema": "otzaria.app-store-current-readback/1",
+  "observedAtUTC": "2026-11-30T04:44:57.816281+00:00",
+  "appId": "6809559414",
+  "bundleId": "com.davidpovarsky.chavrusatext",
+  "builds": [
+    {
+      "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+      "version": "11201",
+      "uploadedDate": "2026-11-09T18:40:04-08:00",
+      "expired": false,
+      "processingState": "VALID",
+      "appVersion": "1.0.0",
+      "platform": "IOS"
+    },
+    {
+      "id": "3ad95949-abf0-46d4-afa5-62609dd80dea",
+      "version": "11001",
+      "uploadedDate": "2026-11-09T15:34:25-08:00",
+      "expired": false,
+      "processingState": "VALID",
+      "appVersion": "1.0.0",
+      "platform": "IOS"
+    },
+    {
+      "id": "3e2f77e7-b9e5-452b-b268-84a0908b1e2a",
+      "version": "10901",
+      "uploadedDate": "2026-11-09T12:33:24-08:00",
+      "expired": false,
+      "processingState": "VALID",
+      "appVersion": "1.0.0",
+      "platform": "IOS"
+    },
+    {
+      "id": "00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe",
+      "version": "10701",
+      "uploadedDate": "2026-11-09T07:09:49-08:00",
+      "expired": false,
+      "processingState": "VALID",
+      "appVersion": "1.0.0",
+      "platform": "IOS"
+    },
+    {
+      "id": "97bff7e2-0fe6-457a-9db0-bf32794e88c2",
+      "version": "10601",
+      "uploadedDate": "2026-11-09T00:29:49-08:00",
+      "expired": false,
+      "processingState": "VALID",
+      "appVersion": "1.0.0",
+      "platform": "IOS"
+    }
+  ],
+  "build_query_scope": "Latest five builds sorted by uploadedDate; raw returned identities preserved",
+  "betaGroups": [
+    {
+      "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+      "name": "חברותא",
+      "isInternalGroup": true,
+      "hasAccessToAllBuilds": true
+    }
+  ],
+  "writes_to_apple": 0,
+  "credential_setup": "Existing m1 apple-signing env helper; local OpenSSL authentication only",
+  "credential_or_jwt_values_printed": false,
+  "browser_login": false,
+  "new_upload_by_this_read": false,
+  "get_endpoints": [
+    "/v1/apps?filter%5BbundleId%5D=com.davidpovarsky.chavrusatext&fields%5Bapps%5D=name%2CbundleId",
+    "/v1/builds?filter%5Bapp%5D=6809559414&sort=-uploadedDate&fields%5Bbuilds%5D=version%2CuploadedDate%2CprocessingState%2Cexpired%2CpreReleaseVersion&fields%5BpreReleaseVersions%5D=version%2Cplatform&include=preReleaseVersion&limit=5",
+    "/v1/apps/6809559414/betaGroups?fields%5BbetaGroups%5D=name%2CisInternalGroup%2ChasAccessToAllBuilds&limit=200"
+  ]
+}

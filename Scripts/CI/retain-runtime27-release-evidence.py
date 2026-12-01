@@ -26,6 +26,7 @@ JOBS = {'runtime27': ('build', 'Release build and prototype'),
         'runtime27-release-production': ('production', 'Release production upgrade and final acceptance')}
 HQ_EVIDENCE = ('original-editor', 'original-editor-release-simulator', 'original-editor-release-device')
 SYSTEM_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-system-integration-20261130'}
+FINAL_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-release-completion-20261130'}
 
 
 def require(value, reason):
@@ -50,7 +51,7 @@ def identity(root, environment, run, jobs, event):
     selected = environment.get('GITHUB_JOB')
     inputs = event.get('inputs', {})
     runner_route = inputs.get('runner_route') or 'standard'
-    require(runner_route in {'standard', 'system-integration'}, 'Unknown R27 runner route')
+    require(runner_route in {'standard', 'system-integration', 'final-completion'}, 'Unknown R27 runner route')
     require(environment.get('GITHUB_ACTIONS') == 'true'
             and environment.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
             and environment.get('GITHUB_REPOSITORY') == REPOSITORY
@@ -79,11 +80,11 @@ def identity(root, environment, run, jobs, event):
     matches = [job for job in jobs if job.get('name') == job_name]
     require(len(matches) == 1, 'Current R27 job identity is missing or ambiguous')
     job = matches[0]
-    if runner_route == 'system-integration':
+    if runner_route in {'system-integration', 'final-completion'}:
         # Repository self-hosted workers use their own runner group, not GitHub Actions.
         # Bind the explicit route to this exact authenticated job and current worker.
         labels = {label.casefold() for label in job.get('labels', []) if isinstance(label, str)}
-        runner_matches_route = (labels == SYSTEM_LABELS and bool(environment.get('RUNNER_NAME'))
+        runner_matches_route = (labels == (SYSTEM_LABELS if runner_route == 'system-integration' else FINAL_LABELS) and bool(environment.get('RUNNER_NAME'))
                                 and job.get('runner_name') == environment['RUNNER_NAME'])
     else:
         runner_matches_route = (job.get('runner_group_name') == 'GitHub Actions'

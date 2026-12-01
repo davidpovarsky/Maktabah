@@ -1,0 +1,142 @@
+{
+  "anytype": {
+    "genuine_creator": {
+      "case": "TestOtzariaOriginalNetworkPeer",
+      "new_identity_allowed_by_original_creator": true,
+      "path": "Tools/OriginalEditor/NativeNetworkAcceptance/original_network_peer_test.go",
+      "performed": false,
+      "read_revision": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803",
+      "repository": "davidpovarsky/anytype-swift",
+      "required_environment": [
+        "OTZARIA_ORIGINAL_NETWORK_ROOT",
+        "OTZARIA_ORIGINAL_NETWORK_PHASE"
+      ],
+      "sha256": "c4d3a15086150c0a0aa6f1653d07d503daf75b63c32c3766d5266aea2b547a68"
+    },
+    "historical_fixture_locator": "/Users/m1/builds/anytype-original-network-acceptance-20261125/run-1-private",
+    "historical_fixture_present_at_exact_locator": false,
+    "historical_roundtrip": {
+      "binary_sha256": "9881c5b969f4862298e768513232c32e5e33329100169597c12b2daccd5df4e4",
+      "job_id": "job_e8f0acde2861",
+      "reused_as_current": false,
+      "source": "c7e9935eb36a47f73d04cf72ea45472d3f2a8a70",
+      "status": "PASSED_ACTUAL_ORIGINAL_TWO_PROCESS_ROUNDTRIP"
+    },
+    "new_fixture_if_needed": "New explicitly owned private QA identity after current native product/helper-overlay qualification; never relabel historical PASS or blindly replace a failed partial identity",
+    "nov27_fixture": "/Users/m1/builds/otzaria-wave1-anytype-20261127/network-fixture-private",
+    "nov27_missing_peer_inputs": [
+      "annotation_uuid",
+      "producer-repository",
+      "consumer-repository"
+    ],
+    "nov27_peer_reuse_eligible": false,
+    "nov27_pointer_sha256": "e8354615476e8dd2cd43e85c2c36cacad8df3cb3c2b45afbe8f1a2806ed1a94c",
+    "revision_phase": {
+      "arguments": [
+        "--binary",
+        "--binary-sha256",
+        "--source-manifest",
+        "--fixture",
+        "--phase"
+      ],
+      "case": "TestOtzariaOriginalNetworkRevisionPeer",
+      "path": "Tools/OriginalEditor/NativeNetworkAcceptance/run_revision_peers.py",
+      "performed": false,
+      "requires_complete_existing_or_new_genuine_fixture": true,
+      "roles": [
+        "producer",
+        "consumer",
+        "producer-reopen",
+        "consumer-reopen"
+      ],
+      "sha256": "c920a4428bbd9ca4996478903d6df5b8c1790acdf4c75bfbef9457518c0fb1e0"
+    },
+    "same_account_two_processes_is_two_account_acl_acceptance": false,
+    "search_scope_exhaustive": false,
+    "verified_relocation_found_in_bounded_lookup": false
+  },
+  "bounds": {
+    "accounts_created": 0,
+    "credential_transfers": 0,
+    "credential_values_read": false,
+    "database_reads": 0,
+    "fixture_mutations": 0,
+    "native_tests_executed": 0,
+    "provider_requests": 0,
+    "sdk_qualification": false,
+    "testflight_uploaded": false
+  },
+  "evidence_files": {
+    "HANLIN_CREDENTIAL_NAME_METADATA.json": {
+      "bytes": 457,
+      "sha256": "206f63d0e0f778c3cd3ee1af11af5738dfb63e1c4c15a9ab582f3b1922d76ac2"
+    },
+    "MAC_BOUNDED_RETENTION_LOOKUP.json": {
+      "bytes": 5391,
+      "sha256": "61247879c23927777cf686161bf04b4973f50ee751b9a525f3bba1da65919b8b"
+    },
+    "MAC_NOV25_RETAINED_FIXTURE_PATHS.json": {
+      "bytes": 1304,
+      "sha256": "e749e013cabd8a0e88c33d9464ed55878cf8404e401fd64c00363a1a29eceb08"
+    },
+    "MAC_NOV27_REQUIRED_PEER_INPUTS.json": {
+      "bytes": 1162,
+      "sha256": "5779e46d8c805a3417e4768e6289fc1f52797c495f50eab92fa5991472dd093c"
+    },
+    "MAC_NOV27_STOP_AND_PROVENANCE.json": {
+      "bytes": 2184,
+      "sha256": "792b03a2fc063f666ef44c0a450168f8fe4bfbdf8ca2cf0f4d06b2c8efd153b1"
+    },
+    "METADATA_LOOKUP_FAILURE.json": {
+      "bytes": 1102,
+      "sha256": "a6012058b71837a7e8cd7912db6f360cb449f311e9029f306bf83310ab414676"
+    },
+    "SOURCE_INPUTS.json": {
+      "bytes": 7331,
+      "sha256": "e1b2e0f5d62869cd9108d2080a0c0d942460e6bc94b5fb561e668157b3404251"
+    }
+  },
+  "hanlin_live": {
+    "credential_name_metadata": {
+      "actions_secret_metadata": {
+        "exit_code": 1,
+        "http_status": 404,
+        "name": "OTZARIA_LIVE_GEMINI_API_KEY",
+        "name_present": false,
+        "repository": "davidpovarsky/Maktabah",
+        "value_read": false
+      },
+      "local_credential_name_metadata": {
+        "metadata_exit": 0,
+        "name": "GEMINI_API_KEY",
+        "name_present": true,
+        "source": "HKCU\\Environment",
+        "value_read": false
+      },
+      "observed_utc": "2026-11-30T01:44:10.508049+00:00"
+    },
+    "entrypoint_source_change_prepared_separately": true,
+    "live_provider_acceptance": false,
+    "model_availability_checked": false,
+    "original_driver": "Scripts/CI/runtime27-hanlin-live.py",
+    "original_driver_sha256": "e3d6adb319bea4f3b9866e64eb24447cd394d615d1a044ac9065b3202b858beb",
+    "private_reuse_entrypoint": [
+      "python3",
+      "Scripts/CI/runtime27-hanlin-live.py",
+      "--api-key-stdin",
+      "--final-product-source"
+    ],
+    "remaining_requirements": [
+      "Qualified current SDK and root product/NOTICE freeze",
+      "Three committed final source binding files",
+      "Current actual matching Debug app/XCTestRun",
+      "Owned private stdin credential handoff only after admission; no legacy public-cache workflow"
+    ],
+    "required_existing_build": "Actual admitted Debug Maktabah.app and its original XCTestRun at the same immutable checkout; before/after original SDK routes and original build/image proofs",
+    "selected_original_case": "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderUsesCanonicalCoreAndRevokesReadConsent",
+    "source_model_constant": "gemini-3.5-flash-lite"
+  },
+  "schema": "otzaria.network-readiness-metadata-only.v1",
+  "source_base": "c53817b0ea084567dc968d114ef38ee74e19bfde",
+  "status": "SOURCE_AND_LOCATORS_REVIEWED_EXECUTION_DEFERRED"
+}

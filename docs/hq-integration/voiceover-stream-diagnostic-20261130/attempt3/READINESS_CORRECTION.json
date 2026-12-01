@@ -1,0 +1,25 @@
+{
+  "actual_prior_scope_projection_receipt": "19ae02babcfb2a10fff59f2ef067cf185b6819d75c86a8ba4ef1e2e7abdfd770",
+  "attempt3_status": "DIAGNOSTIC_NOT_RUN",
+  "conclusion": "The instrumentation depended on an unrelated filtered record before it would emit its own readiness marker. A quiet subscription therefore could not demonstrate readiness. The observed running process alone never established a ready subscription.",
+  "correction": "Allow at most3 genuine readiness emissions directly. Only an actual captured nonce matching subsystem, original child PID, executable path and original child Simulator UUID establishes subscription and readiness. The same final marker obligation and one unchanged original XCTest limit remain.",
+  "driver_after_sha256": "ec17728afcccb0171cd5ec4dc79288bc2e936df0efd6f1ef1cc35aedcda62d2b",
+  "driver_before_sha256": "51d3af88e5183b37d05db7e5a3fb044024be4a6d21235111dfdc18bb4f8da169",
+  "extra_bootstrap_cycle": false,
+  "native_acceptance_granted": false,
+  "observed": {
+    "owned_delete_returncode": 0,
+    "owned_shutdown_returncode": 0,
+    "readiness_marker_emissions": 0,
+    "stream_stderr_bytes": 0,
+    "stream_stdout_bytes": 0,
+    "subscription_record_wait_seconds": 45
+  },
+  "original_assertions_unchanged": true,
+  "original_five_files_unchanged": true,
+  "predicate_sha256": "4ee9187594710f7cc03ef905de11a8d7fe5c45dae9d36ec8af9abce9ac7b11a5",
+  "predicate_unchanged": true,
+  "prior_original_xctest_invocations": 0,
+  "schema": "otzaria.voiceover-quiet-stream-readiness-correction/1",
+  "scope_projection_reexecuted": false
+}

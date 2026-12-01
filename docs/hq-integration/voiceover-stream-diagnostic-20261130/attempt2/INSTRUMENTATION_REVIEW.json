@@ -1,0 +1,28 @@
+{
+  "attempt2_status": "DIAGNOSTIC_NOT_RUN",
+  "correction": [
+    "Observe a real structured filtered subscription record first.",
+    "Emit at most3 genuine fresh nonce probes; record every emission and observation.",
+    "Require exact subsystem, emitted nonce, executable path and child PID in the actual log, plus original child SIMULATOR_UDID matching the created device.",
+    "Capture only the marker, VoiceOver/Accessibility/AXRuntime, original probe/runner/testmanagerd, and explicit target bundle/service lifecycle.",
+    "Keep original five fixture files and at-most-one actual XCTest invocation unchanged."
+  ],
+  "driver_sha256": "51d3af88e5183b37d05db7e5a3fb044024be4a6d21235111dfdc18bb4f8da169",
+  "final_filter_coverage_sha256": "19ae02babcfb2a10fff59f2ef067cf185b6819d75c86a8ba4ef1e2e7abdfd770",
+  "first_record_utc": "2026-11-30T01:55:50.759656Z",
+  "historical_root_cause": "NOT_ESTABLISHED",
+  "marker_finished_utc": "2026-11-30T01:55:50.365608Z",
+  "marker_sha256": "cc3176e7f368577c42223f45da50a6317018c02a3735b6f10c098e4f70e5d0ed",
+  "native_test_acceptance": false,
+  "ordering_finding": "The marker had finished before the first actual stream record. Popen alone did not establish log subscription startup.",
+  "prior_coverage_refinement_preserved": "Initial scope coverage and its target omission observation remain in the private Oracle attempt2 evidence; no actual XCTest ran during the projections.",
+  "reviewed_source_before_observed_target_terms": "1679deecb8b0e16e1f5642a12f50e7a57059cc4d7123cb2ddce166654b36aa11",
+  "schema": "otzaria.voiceover-instrumentation-continuation-review/1",
+  "scope": "CORRECT_CAPTURE_STARTUP_VOLUME_AND_PROVE_OWN_SIMULATOR",
+  "scope_refinement": [
+    "Historical read-only coverage identified actual VoiceOver executable vot and com.apple.VoiceOverTouch service.",
+    "Exact original bundle mentions in AppIntents/XPC lifecycle are included without selecting unrelated app traffic."
+  ],
+  "test_invocations_before_continuation": 0,
+  "volume_finding": "The original unrestricted debug capture retained142277370B in this startup interval. Most records were unrelated runtime/widget boot traffic."
+}

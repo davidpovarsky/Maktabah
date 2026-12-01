@@ -1,0 +1,78 @@
+{
+  "bounded_retention_lookup": [
+    {
+      "checked_files": [
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/controller-v1/candidate.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/fresh-process-census.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/owned-processes.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/receipt.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/sentinel-execution.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/candidate.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/global-preservation-0.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/global-preservation-1.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/global-preservation-2.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/process-proof-owned-processes.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/process-proof.original.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/process-proof-r1/owned-processes.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/process-proof-r1/receipt.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/process-proof-r2/owned-processes.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/process-proof-r2/receipt.json",
+        "/Users/m1/builds/otzaria-cache-retirement-20261128/process-proof-r2/sentinel-execution.original.json"
+      ],
+      "matching_files": [],
+      "reader": "bounded Python fallback after rg unavailable",
+      "root": "/Users/m1/builds/otzaria-cache-retirement-20261128",
+      "skipped": [
+        {
+          "path": "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/after-manifest.json",
+          "reason": "over2MiB"
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/before-manifest.json",
+          "reason": "over2MiB"
+        },
+        {
+          "path": "/Users/m1/builds/otzaria-cache-retirement-20261128/execution-r1/original-inputs/global-preservation-3.original.json",
+          "reason": "over2MiB"
+        }
+      ],
+      "total_bytes_read": 727271,
+      "truncated": false
+    },
+    {
+      "checked_files": [
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/copy-index.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/controller-v1/peer-source-review.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/final-selected-scope-process-census.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/fresh-open-handles-0.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/fresh-open-handles-1.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/fresh-selected-scope-process-census.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/owned-processes.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/receipt.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/sentinel-execution.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/1-release-device.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/10-CURRENT_CONSUMER.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/11-AUDIT_SUMMARY.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/2-release-simulator.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/3-RESULT.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/4-ACTUAL_SENTINEL_NOTIFICATION.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/5-AUDITOR.original.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/6-RECOVERY_BINDING.json",
+        "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/7-GITHUB_OBSERVATIONS.original.json"
+      ],
+      "matching_files": [],
+      "reader": "bounded Python fallback after rg unavailable",
+      "root": "/Users/m1/builds/otzaria-release-expansions-retirement-20261128",
+      "skipped": [
+        {
+          "path": "/Users/m1/builds/otzaria-release-expansions-retirement-20261128/execution-r1/original-inputs/0-debug-simulator.json",
+          "reason": "over2MiB"
+        }
+      ],
+      "total_bytes_read": 4205440,
+      "truncated": false
+    }
+  ],
+  "no_binary_or_database_read": true,
+  "observed_utc": "2026-11-30T01:44:58.601835+00:00"
+}

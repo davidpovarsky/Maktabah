@@ -1,0 +1,127 @@
+{
+  "dependency_module_owners": {
+    "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+  },
+  "direct_host_link_products": [
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "historical_default_unchanged": {
+    "Logging": "Logger"
+  },
+  "host_acceptance_granted": false,
+  "logger_manifest_sha256": "14beaca123a13e4e84aa8d788b55f2d4ee8e3ffe88903ce58a4883b7fb41baf2",
+  "logging_profile_schema": "otzaria.current-hosted-logging-product/1",
+  "native_acceptance_granted": false,
+  "original_package_lock": {
+    "bytes": 17755,
+    "sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583"
+  },
+  "required_debug_control_step": "Verify current and historical ownership controls",
+  "required_source_inputs": {
+    ".github/workflows/otzaria-current-original-sdk.yml": {
+      "bytes": 5973,
+      "git_blob": "4b934f59fd751a03027dc24076a4e64d27ef9552",
+      "sha256": "f7d6b2d17903190562384d14b0621ae6217e653d915c5300c3fc5b4aeab560c1"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_ownership.py": {
+      "bytes": 7131,
+      "git_blob": "05ffbdce4eae6ce714fa390762d8c5b61bd34f79",
+      "sha256": "87e6cbe89f8b340ca792caabbd775f1ecbe993c4e1209e85b1a43d55483ed221"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 90508,
+      "git_blob": "33deb82c03b3dc8115768af5fa8b494a5fb36a83",
+      "sha256": "add8bf7324d0da560b952a2e317c70f35f1e6c0a0afad904ad6c466fa5281985"
+    },
+    "Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json": {
+      "bytes": 2223,
+      "git_blob": "bebbb148fd912755b612b9ee40b83662bcaea8eb",
+      "sha256": "d99aadab87b584ed72362aa60309fb05875c0213d9a90aca452eebdc4c00f559"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_current_logging_ownership.py": {
+      "bytes": 11847,
+      "git_blob": "9e409477f812ea009ac816afd5f3db9ce0b2d546",
+      "sha256": "dcca058701008b5fed7599c806a210f9d17289090cb911596a97b9a35a8a4af6"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_private_asset_names.py": {
+      "bytes": 6156,
+      "git_blob": "d580ad6a716f1108289e7c3d37b6328e8a2e928d",
+      "sha256": "09a0c6065703227c7383e148404e589bad3966f5663bbb997b1d0a7b8fde3dc4"
+    },
+    "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py": {
+      "bytes": 18807,
+      "git_blob": "9dafabe15afb8ab439cc4b0b63ba0246dea135ba",
+      "sha256": "222007868b4f524774da7e90043e857c521017689804fd2de6853db30a2298cf"
+    },
+    "Tools/OriginalEditor/SharedRuntime/test_shared_runtime_ownership.py": {
+      "bytes": 8622,
+      "git_blob": "68f59d90778b4b8211d7ea8c29f6aad794e823d5",
+      "sha256": "53932b3e02b7da3246203ac0a1ea00568643dc0681d3fe63d785b9f882100e91"
+    },
+    "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py": {
+      "bytes": 18596,
+      "git_blob": "4c870094b1213a167f8bc951fcf1a2440113b263",
+      "sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1"
+    },
+    "Tools/OriginalEditor/hosted_logging_ownership.py": {
+      "bytes": 7641,
+      "git_blob": "3476cfaeef0146f611b18be8977429307ae7415f",
+      "sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4"
+    },
+    "Tools/OriginalEditor/hosted_private_transport.py": {
+      "bytes": 14337,
+      "git_blob": "74140d9b32080fe30bc30352d8ac595fd0c7a518",
+      "sha256": "a9ca608e0dd6d8a7b09bd731d11096996286dd13c14cbc72724c1e528341421d"
+    },
+    "Tools/OriginalEditor/hosted_release_job.py": {
+      "bytes": 17506,
+      "git_blob": "e475f57b1b0e49f1c577895d398b9afa8e5e8730",
+      "sha256": "4cb80abe287981e46484488c758289678b9097e6b6215c23123ad343d3e03ae2"
+    },
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 25385,
+      "git_blob": "cc247e7dd20b0d768c3c65739b12882a814d1fd3",
+      "sha256": "298cdfd311cd1cdaee23f3f8bb4d299fc94e907d78545432df01ef3cf4300219"
+    }
+  },
+  "schema": "otzaria.current-hosted-ownership-source-review/1",
+  "sdk_acceptance_granted": false,
+  "sdk_implementation_modules": [
+    "AI_Hanlin",
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "sdk_source_sha": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "sdk_source_tree": "e4fbbb1136db3ad0576088124f67cf619bc7ff20",
+  "status": "REVIEWED_SOURCE_PROFILE_ONLY",
+  "swift_log_package": {
+    "identity": "swift-log",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/apple/swift-log.git",
+    "state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "version": "1.6.2"
+    }
+  }
+}

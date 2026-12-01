@@ -1,0 +1,40 @@
+{
+  "schema": "otzaria.root-manual-workflow-registration/1",
+  "status": "REGISTERED_ACTIVE_EXACT_MANUAL_DEFAULT_COPY_EXECUTION_GATES_REMAIN",
+  "at_utc": "2026-11-30T03:14:52.089405+00:00",
+  "reviewer": "root",
+  "evidence_donor": "ee07f64cf8187c8db95e70e1b835fc942ba1bc11",
+  "evidence_adoption": "808c097dd4aa5bdb13972fb90701811050855789",
+  "reviewed_source_report_sha256": "910d3d909ea4f8fb97492b37d08464e8261e2fe95f032f3c4f37fbf3953e358d",
+  "pull_request": "https://github.com/davidpovarsky/Maktabah/pull/7",
+  "head": "2ad6e1d6bf61807e57d8a8133b3c46505d90b40e",
+  "merge": "b1cffd2021aa0ed1730a7dd756f442abad0334e4",
+  "default_registration_sha256": "f09701906f729fa6a325ba87e09ac17c07835dbaacdb18d1773b02c45b9e8931",
+  "execution_workflow_sha256": "e551d23a0430dfaa21ab09e6170d75adae9141114f8effa07f685f4809601f99",
+  "root_review": [
+    "Read full default AGENTS and project guidance and relevant board. Manual-only registration adds no automatic trigger.",
+    "Read all16 trigger blocks, source/inverse evidence, and official GitHub manual default-branch and selected-ref documentation.",
+    "GitHub immutable compare and file readback proved one new107-line file with exact5136B registration contents.",
+    "Merge used expected head SHA; actual default file/hash and workflow435186389 active state read back.",
+    "Existing Jules review failed before code review at setup due missing external action. No success inferred, no review workflow or required branch rule altered."
+  ],
+  "original_jules_failure_preserved": {
+    "run_id": 46345395858,
+    "job_id": 141606381802,
+    "conclusion": "failure",
+    "reason": "Unable to resolve action bismillah-100/jules-pr-reviewer, not found",
+    "server_required_rule_observed": false
+  },
+  "product_trees": {
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "MiniApps": "46a3fd8a407f0c7baf078e82314821024e940f63"
+  },
+  "runner_registered": false,
+  "native_dispatches": 0,
+  "builds": 0,
+  "final_bindings_written": false,
+  "required_later": "Qualified SDK, exact final product/input source, fresh dedicated runner/queue/capacity checks, explicit final-completion dispatch on frozen release ref."
+}

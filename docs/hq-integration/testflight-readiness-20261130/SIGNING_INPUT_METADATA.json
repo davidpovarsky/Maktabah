@@ -1,0 +1,190 @@
+{
+  "schema": "otzaria.testflight-signing-input-metadata-preflight/1",
+  "status": "REQUIRED_REPOSITORY_INPUT_NAMES_PRESENT",
+  "reviewer": "/root/wave1_engines",
+  "source": {
+    "commit": "0e8a4996ffdd6c249c5a5332470a28263b88b867",
+    "path": ".github/workflows/ios-testflight.yml",
+    "sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc"
+  },
+  "required_signing_and_upload_secrets": [
+    {
+      "name": "APPLE_TEAM_ID",
+      "source_lines": [
+        52
+      ],
+      "present": true,
+      "updated_at": "2026-09-07T16:44:04Z"
+    },
+    {
+      "name": "APPLE_CERTIFICATE_P12_B64",
+      "source_lines": [
+        715
+      ],
+      "present": true,
+      "updated_at": "2026-09-07T16:44:18Z"
+    },
+    {
+      "name": "APPLE_CERTIFICATE_PASSWORD",
+      "source_lines": [
+        716
+      ],
+      "present": true,
+      "updated_at": "2026-09-07T18:07:58Z"
+    },
+    {
+      "name": "ASC_KEY_P8",
+      "source_lines": [
+        591
+      ],
+      "present": true,
+      "updated_at": "2026-09-07T16:44:19Z"
+    },
+    {
+      "name": "ASC_KEY_ID",
+      "source_lines": [
+        592
+      ],
+      "present": true,
+      "updated_at": "2026-09-07T16:44:15Z"
+    },
+    {
+      "name": "ASC_ISSUER_ID",
+      "source_lines": [
+        593
+      ],
+      "present": true,
+      "updated_at": "2026-09-07T16:44:17Z"
+    }
+  ],
+  "required_approval_input": {
+    "name": "MAKTABAH_OWNER_VERIFICATION_KEY",
+    "source_line": 78,
+    "expression": "secrets.MAKTABAH_OWNER_VERIFICATION_KEY || vars.MAKTABAH_OWNER_VERIFICATION_KEY",
+    "secret_present": false,
+    "repository_variable_present": true,
+    "variable_updated_at": "2026-11-26T00:09:28Z",
+    "fallback_satisfies_name_presence": true
+  },
+  "github_environment": {
+    "workflow_environment_declarations": [],
+    "environment_specific_required_names_identified": [],
+    "unresolved_environment_specific_context": false
+  },
+  "excluded_nonblocking_refresh_inputs": {
+    "names": [
+      "NOTIFY_DEVICE_ID",
+      "NOTIFY_DEVICE_TOKEN"
+    ],
+    "reason": "Consumed only by continue-on-error Live Activity refresh steps; outside the necessary signing/upload/approval credential presence check. No metadata request for these names."
+  },
+  "runtime_provided_input": {
+    "name": "github.token",
+    "kind": "Actions runtime token with workflow-declared permissions; not a repository secret-name requirement"
+  },
+  "missing_required_names": [],
+  "snapshot": {
+    "repository": "davidpovarsky/Maktabah",
+    "observed_start_utc": "2026-11-30T03:27:37.179195+00:00",
+    "observed_end_utc": "2026-11-30T03:27:38.062456+00:00",
+    "scope": "One bounded signing-input metadata snapshot; exact names and timestamps only",
+    "observations": [
+      {
+        "kind": "secret",
+        "requested_fields": [
+          "name",
+          "updatedAt"
+        ],
+        "status": "AUTHENTICATED_METADATA_ONLY",
+        "exit_code": 0,
+        "records": [
+          {
+            "name": "APPLE_TEAM_ID",
+            "present": true,
+            "updated_at": "2026-09-07T16:44:04Z"
+          },
+          {
+            "name": "APPLE_CERTIFICATE_P12_B64",
+            "present": true,
+            "updated_at": "2026-09-07T16:44:18Z"
+          },
+          {
+            "name": "APPLE_CERTIFICATE_PASSWORD",
+            "present": true,
+            "updated_at": "2026-09-07T18:07:58Z"
+          },
+          {
+            "name": "ASC_KEY_P8",
+            "present": true,
+            "updated_at": "2026-09-07T16:44:19Z"
+          },
+          {
+            "name": "ASC_KEY_ID",
+            "present": true,
+            "updated_at": "2026-09-07T16:44:15Z"
+          },
+          {
+            "name": "ASC_ISSUER_ID",
+            "present": true,
+            "updated_at": "2026-09-07T16:44:17Z"
+          },
+          {
+            "name": "MAKTABAH_OWNER_VERIFICATION_KEY",
+            "present": false,
+            "updated_at": null
+          }
+        ]
+      },
+      {
+        "kind": "variable",
+        "requested_fields": [
+          "name",
+          "updatedAt"
+        ],
+        "status": "AUTHENTICATED_METADATA_ONLY",
+        "exit_code": 0,
+        "records": [
+          {
+            "name": "MAKTABAH_OWNER_VERIFICATION_KEY",
+            "present": true,
+            "updated_at": "2026-11-26T00:09:28Z"
+          }
+        ]
+      }
+    ],
+    "value_fields_requested": false,
+    "credential_values_output": false,
+    "credential_writes": 0,
+    "apple_requests": 0,
+    "native_commands": 0
+  },
+  "prior_receipt_reuse": {
+    "existing_mac_apple_receipts_cover_repository_input_presence": false,
+    "bounded_source_filename_lookup": "Committed docs/hq-integration at exact0e8; no matching TestFlight signing-input metadata receipt identified. Unrelated Hanlin credential-lifecycle receipts were not opened."
+  },
+  "limitations": [
+    "Presence and updated_at do not reveal or validate credential values, key permissions, certificate contents, or value correctness.",
+    "The original workflow's actual API authentication, signing import, entitlement checks and owner-verification gates remain required at execution.",
+    "No credential export, copy, creation, update, rotation or value field was requested."
+  ],
+  "actions": {
+    "bounded_metadata_snapshot_count": 1,
+    "metadata_cli_reads": 2,
+    "requested_cli_json_fields": [
+      "name",
+      "updatedAt"
+    ],
+    "credential_value_fields_requested": false,
+    "credential_values_output": false,
+    "credential_writes": 0,
+    "new_apple_requests": 0,
+    "native_commands": 0,
+    "source_edits": 0,
+    "watchers": 0,
+    "builds": 0,
+    "uploads": 0
+  },
+  "sdk_acceptance_granted": false,
+  "signing_acceptance_granted": false,
+  "testflight_uploaded": false
+}

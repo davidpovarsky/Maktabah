@@ -1,0 +1,73 @@
+{
+  "schema": "otzaria.root-testflight-readiness-review/1",
+  "reviewed_at": "2026-11-30T03:36:52.177430+00:00",
+  "root_source_before": "233bb4445101e0e0b738440db2af48189934b3d8",
+  "reviewed_source": "0e8a4996ffdd6c249c5a5332470a28263b88b867",
+  "method": "Root read the full assessment, independent waiter source review, and bounded signing metadata. Compared all relevant current Git source files byte-for-byte by SHA256 and byte count. No workflow/source change or test rerun needed.",
+  "evidence_sha256": {
+    "assessment": "2b13c87d9cb64c7b682f0abab576d82d0ef66c39dfcf41a7e6f851f12b060c92",
+    "waiter_review": "0f63a9dd45c1fba01b026eaae1cbe7ddf54c6194be60235517aa661a0d229e56",
+    "signing_input_metadata": "f2639e0fd610cb3cac2bc8f929322da193c212f0743cb59225bff0288f2be135"
+  },
+  "source_records": [
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "bytes": 63848,
+      "sha256": "2f32c083c8b6e74e7b7cfa93a822f07e0fb3382157e1fa24f0371dc837e707dc"
+    },
+    {
+      "path": "Scripts/CI/wait-for-testflight-build.py",
+      "bytes": 6542,
+      "sha256": "471af69fd3fbed792e7c4b30781bac01bd471f24c2f7b7a12c501aab961fefe2",
+      "independent_review": {
+        "path": "/workspace/scratch/be6ce13610e6/wave2-testflight-wait-review-20261130/SOURCE_REVIEW.json",
+        "bytes": 4008,
+        "sha256": "0f63a9dd45c1fba01b026eaae1cbe7ddf54c6194be60235517aa661a0d229e56"
+      }
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "Scripts/CI/app-store-connect-provisioning.py",
+      "bytes": 8932,
+      "sha256": "506a10aba5061089419b9bd76976490b132e056804c46369a0dd93fc8473953b"
+    },
+    {
+      "path": "Scripts/CI/verify-ios-signing-entitlements.py",
+      "bytes": 5572,
+      "sha256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a"
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "bytes": 20570,
+      "sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1"
+    }
+  ],
+  "decision": "Existing workflow retains original signing/archive/export/IPA/validation/upload/processing/private-retention gates. Current buildnumber formula already advances beyond last known11201 when next fresh run is113attempt1;11301 is an expectation, not a reserved number or fresh Apple maximum.",
+  "required_input_names_present": true,
+  "credential_validity_established": false,
+  "post_upload_readback_required": [
+    "Exact uploaded version, buildnumber, source/run and Apple build ID",
+    "VALID processing state",
+    "expired=false",
+    "Actual internal group availability for the new build"
+  ],
+  "waiter_scope": "Unchanged waiter establishes VALID for the selected build; it does not itself establish nonexpiry or internal-group delivery. Any missing terminal JSON or malformed API response is an actual failure to investigate.",
+  "unmet_release_dependencies": [
+    "Genuine qualified Debug and both Release SDK artifacts",
+    "Final product binding and original current native/UI/performance/service gates",
+    "CloudKit authentication and schema deployment",
+    "Capacity and original archive/export/signing/upload checks"
+  ],
+  "actual_execution": {
+    "native_tests": 0,
+    "apple_calls": 0,
+    "secret_value_access": 0,
+    "signing": false,
+    "new_upload": false,
+    "new_delivery": false
+  }
+}

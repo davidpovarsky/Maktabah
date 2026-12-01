@@ -1,0 +1,71 @@
+{
+  "schema": "otzaria.independent-full-v40-workflow-initial-source-review/1",
+  "status": "CORRECTIONS_REQUIRED_BEFORE_FINAL_REVIEW",
+  "reviewer": "/root/wave2_library",
+  "owner": "/root/wave1_engines",
+  "reviewed_at_utc": "2026-11-30T04:54:05.463785+00:00",
+  "source": {
+    "current_full_v40_hosted.py": {
+      "bytes": 34573,
+      "sha256": "0e160cb11c96a100b1b4bb506f9aef30afb2ecb1471981262e58559becbbdae7"
+    },
+    "retain-current-full-v40-evidence.py": {
+      "bytes": 10561,
+      "sha256": "642dfbbafd0bd81e06734bc231f3e59befb478a0f3b1f9fe79da91d18b606405"
+    },
+    "otzaria-current-full-v40-native.yml": {
+      "sha256": "8613cadf5f123acc53501c77bdd3ae98c7a5db4be3aab738be80c0c8501ed5ae"
+    },
+    "test_current_full_v40_hosted.py": {
+      "sha256": "2b54c04ab4f6381ff1bc21288b140e35911109ebef31f623e4483072a74d3427"
+    }
+  },
+  "findings": [
+    {
+      "id": "W2-V40-01",
+      "boundary": "Aggregate owned-process drain",
+      "location": "current_full_v40_hosted.py:306-390",
+      "finding": "After the nominal drain limit, the loop still calls admitted_groups and its15-second ps before each refused group; a large group set can exceed the final margin. A drain exception enters drain again through supervised, resetting the allowance.",
+      "required_change": "One absolute cleanup deadline shared by normal and exceptional paths; stop new per-group probes after expiry, bound remaining ps calls and preserve an unverified status without claiming a stable closure."
+    },
+    {
+      "id": "W2-V40-02",
+      "boundary": "Original outcome scope",
+      "location": "current_full_v40_hosted.py:563-574",
+      "finding": "The wrapper introduces full_v40_ui_acceptance=True from ORIGINAL_UI_OBSERVATIONS_COMPLETE_METRICS_REVIEW_REQUIRED plus natural gate MET. The untouched original gate explicitly leaves full_performance_acceptance and full_row_rendering_acceptance false.",
+      "required_change": "Record original observations and natural workload completion with their original statuses; retain broad acceptance fields false and explicit metrics-review limitation."
+    },
+    {
+      "id": "W2-V40-03",
+      "boundary": "Build-phase capacity admission",
+      "location": "current_full_v40_hosted.py:470-476,514-535",
+      "finding": "The phase-space call excludes build, so the later installer floor does not protect prior SDK restoration and app build allocation. Original HQ only records a free-space observation in its Zayit substage.",
+      "required_change": "An explicit truthful build-space admission before build allocation, tied to selected actual inputs and a declared workspace allowance plus external/OS/private-retention reservations. No fabricated measured build peak."
+    },
+    {
+      "id": "W2-V40-04",
+      "boundary": "Control compatibility with accepted source repair",
+      "location": "test_current_full_v40_hosted.py:150-165",
+      "finding": "Whole installer bytes are compared to efb765ba even though the integrated branch already carries the separately reviewed required --final-product-source repair fb5944eb. The historical old-base controls do not establish that this assertion passes after integration.",
+      "required_change": "Pin the accepted current source repair or its recorded narrow inverse while retaining the unchanged native deadline, corpus and floor assertions; keep prior controls at their actual source hashes."
+    }
+  ],
+  "clear_boundaries": [
+    "Authenticated manual one-job standard xcode-27 identity, source/ref/run/attempt/runner labels and actual job.started_at are checked directly. The elapsed budget includes earlier setup and states that combined worst-case completion is not guaranteed.",
+    "Original install and retained same-UDID UI commands are selected with their original arguments, source receipts, canonical8 Core files and native deadlines intact.",
+    "Private retainer uses the exact original5ecd transfer primitives. Complete nested HQ evidence joins complete artifacts with compatible mode/link/credential-name rows; DerivedData is excluded.",
+    "Original terminal files and source inventory are uploaded before the raw closure; exact draft/asset readbacks, unchanged inventory and current source/job recheck precede a final index. No public cache or Actions artifact is configured.",
+    "Live retention supervisor log and command receipt are outside the archive roots. Incomplete retention never promotes native outcomes."
+  ],
+  "original_transfer_sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f",
+  "controls_reexecuted": 0,
+  "native_commands": 0,
+  "sdk_downloads": 0,
+  "corpus_downloads": 0,
+  "workflow_dispatches": 0,
+  "limitations": [
+    "This is a historical initial source review, not approval of the subsequently corrected candidate.",
+    "Actual24-control and intermediate5-control receipts were reported by the implementation owner but are not credited by this file; they will be read at final review with exact source hashes.",
+    "No successful SDK, full-v40 install/UI, performance or release acceptance is established."
+  ]
+}

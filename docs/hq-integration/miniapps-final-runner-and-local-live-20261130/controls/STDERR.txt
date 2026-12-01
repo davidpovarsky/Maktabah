@@ -1,0 +1,15 @@
+test_actions_jobs_wrapped_complete_single_job_response_is_mandatory (__main__.FinalMiniAppsTests.test_actions_jobs_wrapped_complete_single_job_response_is_mandatory) ... ok
+test_all_three_execution_files_must_match_real_committed_source (__main__.FinalMiniAppsTests.test_all_three_execution_files_must_match_real_committed_source) ... ok
+test_changed_adapter_after_archive_cannot_publish_final_index (__main__.FinalMiniAppsTests.test_changed_adapter_after_archive_cannot_publish_final_index) ... ok
+test_changed_job_after_archive_cannot_publish_final_index (__main__.FinalMiniAppsTests.test_changed_job_after_archive_cannot_publish_final_index) ... ok
+test_existing_retention_is_never_replaced (__main__.FinalMiniAppsTests.test_existing_retention_is_never_replaced) ... ok
+test_final_adapter_retains_original_exact_failed_outputs_without_live_private_or_cache (__main__.FinalMiniAppsTests.test_final_adapter_retains_original_exact_failed_outputs_without_live_private_or_cache) ... ok
+test_final_identity_adds_actual_job_without_removing_original_run_checks (__main__.FinalMiniAppsTests.test_final_identity_adds_actual_job_without_removing_original_run_checks) ... ok
+test_job_identity_cannot_select_generic_foreign_duplicate_or_completed_workers (__main__.FinalMiniAppsTests.test_job_identity_cannot_select_generic_foreign_duplicate_or_completed_workers) ... ok
+test_other_route_event_source_or_original_owner_is_refused (__main__.FinalMiniAppsTests.test_other_route_event_source_or_original_owner_is_refused) ... ok
+test_workflow_opt_in_preserves_default_and_dispatches_only_literal_retainer_commands (__main__.FinalMiniAppsTests.test_workflow_opt_in_preserves_default_and_dispatches_only_literal_retainer_commands) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.529s
+
+OK

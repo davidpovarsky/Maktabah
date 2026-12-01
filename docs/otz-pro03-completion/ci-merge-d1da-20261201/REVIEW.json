@@ -1,0 +1,34 @@
+{
+  "scope": "Intermediate OTZ integration only; not SDK/native/release acceptance",
+  "reviewedAt": "2026-12-01T18:51:09.533996+00:00",
+  "base": "6be93b3f8e9267ef02a7add9efbe8ffc3c981ed8",
+  "merge": "d1da43ebe5dde0ab4f375cf67bb455c41a97026b",
+  "sourceProductTreeDelta": [],
+  "releaseManifest134Plus2Preserved": true,
+  "changedRouteControls": {
+    "runtimeRetention": 12,
+    "testflightRetention": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "canonicalSDKProfileFiles": "Exact d1da multi-profile source; prior receipts reusable only for unchanged input bytes",
+  "finalPublisher": "Unified Documents PRO-03 per Asana1221070302784871",
+  "sourceHashes": {
+    ".github/workflows/ios-testflight.yml": "2c75e95c37deba70b6e46640f225c3658952780f2d7077798727c011269673ef",
+    ".github/workflows/sefaria-embedded-validation.yml": "b173bf93ea440f2bbe8cbb02d97afa0303efc9b96f1ba07f1794ac98da336a1e",
+    "Scripts/CI/retain-runtime27-release-evidence.py": "dcdc3af07b0f45c685b185ce4edccb0875ed12130c922ef690520710b208a0ae",
+    "Scripts/CI/retain-testflight-private-evidence.py": "751a1c04b19019ef66e54ef4a221265e5bfa2d6889256c3c78ab0987a845ed5c",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": "552feb11e16cf5370635485df8b00b51937808b386ec126aed21c303d6dbcffb",
+    "Scripts/CI/test-retain-testflight-private-evidence.py": "96fb95bc02bd80fce175bc3edf388a070535c2879f2bb5255db4d723a7ebfc5e"
+  },
+  "resolutionAttemptHistory": [
+    {
+      "attempt": 1,
+      "result": "Resolver IndexError before route changes; four exact canonical files written; no tests run or commit"
+    },
+    {
+      "attempt": 2,
+      "result": "Resolved ten conflicts; reviewed union preserves both routes; no product/source loss"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-30T02:11:37.302945+00:00",
+  "attempt2": {
+    "bytes": 142277370,
+    "excluded_bytes": 142146143,
+    "first_retained_timestamp": "2026-11-30 02:55:50.840657+0100",
+    "last_retained_timestamp": "2026-11-30 02:56:05.380170+0100",
+    "observed_target_addition_bytes": 0,
+    "observed_target_addition_records": 0,
+    "records": 85800,
+    "retained_bytes": 131227,
+    "retained_records": 84,
+    "retained_subsystems": {
+      "com.apple.Accessibility": 84
+    },
+    "stream_sha256": "e3782cf5ea9c9379b907d741f4d62b9a78a14f40baaefa93921713e0e330716e"
+  },
+  "base_coverage_sha256": "6c5f07de0327ad609b7a64c863b41b6bc0025cf219b8fef2d05d1119619d2699",
+  "driver_sha256": "51d3af88e5183b37d05db7e5a3fb044024be4a6d21235111dfdc18bb4f8da169",
+  "fixture_invocations": 0,
+  "historical_noncausal_log": {
+    "added_observed_original_bundle_or_voiceover_service_records": 19,
+    "excluded_counts_by_process": {
+      "calaccessd": 97,
+      "deviceaccessd": 155,
+      "featureaccessd": 6,
+      "voicebankingd": 123
+    },
+    "known_voiceover_accessibility_records": 136,
+    "missed_known_voiceover_accessibility_records": 0,
+    "records": 545,
+    "retained_records": 164,
+    "sha256": "3dacdf19499dc58c2ca55fb4c5ef251e818601390012f1c74df237dc0874e18b"
+  },
+  "native_test_acceptance": false,
+  "predicate": "subsystem == \"org.otzaria.diagnostics.voiceover-stream\"\nOR subsystem CONTAINS[c] \"accessibility\"\nOR subsystem CONTAINS[c] \"voiceover\"\nOR subsystem CONTAINS[c] \"axruntime\"\nOR process == \"VoiceOverHostProbe\" OR process == \"VoiceOverHostProbeUITests-Runner\"\nOR process == \"testmanagerd\" OR process == \"voiceoverd\" OR process == \"VoiceOver\" OR process == \"AccessibilityUIServer\"\nOR process == \"VoiceOverTouch\"\nOR process == \"vot\"\nOR senderImagePath CONTAINS[c] \"/Accessibility\"\nOR senderImagePath CONTAINS[c] \"/VoiceOver\"\nOR senderImagePath CONTAINS[c] \"/AXRuntime\"\nOR composedMessage CONTAINS[c] \"AXVoiceOverAutomation\"\nOR composedMessage CONTAINS[c] \"com.apple.VoiceOverTouch\"\nOR composedMessage CONTAINS[c] \"org.otzaria.diagnostics.voiceover-host\"\nOR ((subsystem == \"com.apple.xpc\" OR subsystem == \"com.apple.xpc.transaction\"\n     OR subsystem == \"com.apple.runningboard\" OR subsystem == \"com.apple.FrontBoard\"\n     OR subsystem == \"com.apple.launchservices\" OR process == \"SpringBoard\"\n     OR process == \"backboardd\" OR process == \"launchd_sim\")\n    AND (composedMessage CONTAINS[c] \"VoiceOverHostProbe\"\n         OR composedMessage CONTAINS[c] \"voiceoverd\"\n         OR composedMessage CONTAINS[c] \"VoiceOverTouch\"\n         OR composedMessage CONTAINS[c] \"AccessibilityUIServer\"\n         OR composedMessage CONTAINS[c] \"com.apple.accessibility\"))",
+  "predicate_sha256": "4ee9187594710f7cc03ef905de11a8d7fe5c45dae9d36ec8af9abce9ac7b11a5",
+  "projection_scope": "Exact documented log predicate fields mapped to existing ndjson records; not an invocation of the Apple log evaluator. Future native parser/readiness must pass before XCTest.",
+  "schema": "otzaria.voiceover-readonly-filter-coverage/1",
+  "status": "RETAINED_SCOPE_PROJECTION_COMPLETE"
+}

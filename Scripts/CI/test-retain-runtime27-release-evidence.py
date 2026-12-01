@@ -123,7 +123,7 @@ class R27Boundaries(unittest.TestCase):
             self.assertEqual(context['workflow_path'], MOD.WORKFLOW)
             self.assertEqual(context['execution_inputs'][MOD.TRANSPORT]['sha256'], MOD.TRANSPORT_SHA256)
 
-    def test_isolated_owner_route_preserves_exact_job_source_attempt_and_worker(self):
+    def test_system_integration_owner_route_preserves_exact_job_source_attempt_and_worker(self):
         event = {'inputs': {**self.event['inputs'], 'runner_route': 'system-integration'}}
         environment = {**self.environment, 'RUNNER_NAME': 'synthetic-dedicated-owner-mac'}
         job = {**self.job, 'runner_group_name': 'Default',
@@ -134,6 +134,28 @@ class R27Boundaries(unittest.TestCase):
         self.assertEqual(context['runner_group_name'], 'Default')
         cases = [dict(event=self.event), dict(jobs=[self.job]),
                  dict(jobs=[{**job, 'labels': sorted(MOD.SYSTEM_LABELS | {'xcode-27'})}]),
+                 dict(jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),
+                 dict(jobs=[{**job, 'run_attempt': 2}]),
+                 dict(jobs=[{**job, 'head_sha': 'a' * 40}]),
+                 dict(environment=self.environment),
+                 dict(event={'inputs': {**self.event['inputs'], 'runner_route': 'arbitrary'}})]
+        for index, case in enumerate(cases):
+            arguments = dict(event=event, environment=environment, jobs=[job])
+            arguments.update(case)
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.identity(**arguments)
+
+    def test_final_completion_owner_route_preserves_exact_job_source_attempt_and_worker(self):
+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'final-completion'}}
+        environment = {**self.environment, 'RUNNER_NAME': 'synthetic-dedicated-owner-mac'}
+        job = {**self.job, 'runner_group_name': 'Default',
+               'runner_name': environment['RUNNER_NAME'], 'labels': sorted(MOD.FINAL_LABELS)}
+        context = self.identity(event=event, environment=environment, jobs=[job])
+        self.assertEqual(context['runner_route'], 'final-completion')
+        self.assertEqual(context['runner_name'], environment['RUNNER_NAME'])
+        self.assertEqual(context['runner_group_name'], 'Default')
+        cases = [dict(event=self.event), dict(jobs=[self.job]),
+                 dict(jobs=[{**job, 'labels': sorted(MOD.FINAL_LABELS | {'xcode-27'})}]),
                  dict(jobs=[{**job, 'runner_name': 'foreign-owner-worker'}]),
                  dict(jobs=[{**job, 'run_attempt': 2}]),
                  dict(jobs=[{**job, 'head_sha': 'a' * 40}]),

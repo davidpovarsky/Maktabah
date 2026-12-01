@@ -1,0 +1,26 @@
+{
+  "scope": "READ_ONLY_RETAINED_EVIDENCE_VALIDATION_BEFORE_FINAL_PACKET_WRITE",
+  "product_source_changes": 0,
+  "controls_reexecuted": 0,
+  "native_commands": 0,
+  "attempts": [
+    {
+      "job_id": "script_job_7fecbe61e3f44d079816cd4cf66298b6",
+      "status": "FAILED_METADATA_ASSEMBLY_ASSUMPTION",
+      "line": 98,
+      "predicate": "retained log ends with unittest OK",
+      "actual": "The original 18-control driver appends its exact JSON receipt after OK.",
+      "correction": "Verify the unittest count and appended JSON equality; retain the original bytes."
+    },
+    {
+      "job_id": "script_job_fc0acf6d1c9c4742a25369faa0e67e92",
+      "status": "FAILED_METADATA_ASSEMBLY_ASSUMPTION",
+      "line": 112,
+      "predicate": "wrapper log_sha256 equals separate unittest.log",
+      "actual": "The unchanged source-preparation driver writes unittest.log separately and prints a summary; the wrapper hashes that summary.",
+      "correction": "Verify the retained unittest log and all result inputs separately, then verify the recorded stdout digest from the exact unchanged print statement and retained RESULT. No recreated raw-log claim."
+    }
+  ],
+  "final_assembly_job": "script_job_4a12b70b7299450b8a851e21df7d6d8b",
+  "final_assembly_status": "PASS_SOURCE_COMPOSITION_ONLY"
+}

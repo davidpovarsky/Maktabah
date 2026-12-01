@@ -1,0 +1,102 @@
+{
+  "acceptance_limits": [
+    "No native116 or Release114 acceptance",
+    "No physical iPad acceptance",
+    "No full row rendering or full performance acceptance",
+    "Original UI observations require metric review",
+    "Opportunistic hosted budget; no worst-case completion guarantee"
+  ],
+  "actual_profile_modified": false,
+  "base_commit": "efb765baf793dfc3f81b8fc14e19a3623c3c3838",
+  "branch": "codex/otzaria-full-v40-hosted-20261130-wave1",
+  "canonical_core_files": {
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/Models.swift": {
+      "bytes": 24592,
+      "sha256": "59a0c8639c8c778c67ff9c60db4b979e3ba7a39dff4c3fb669a54ae23dc113a0"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/ProviderProtocols.swift": {
+      "bytes": 510,
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/TorahInspectorCoordinator.swift": {
+      "bytes": 461,
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/TorahInspectorRepository.swift": {
+      "bytes": 17499,
+      "sha256": "519828f3d602811758d2698e00a06567b41d31d465b143175441f08873300040"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/TorahReaderScrollStateMachine.swift": {
+      "bytes": 3444,
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/TorahRelatedDocumentsAccessError.swift": {
+      "bytes": 355,
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/TorahSourceTransfer.swift": {
+      "bytes": 3410,
+      "sha256": "994da5da2cb6b163083c7f3dea20cfe74c781211eea0f144b394a6d047affc97"
+    },
+    "Tests/HQ/full-v40-hosted/TorahInspectorCore-23db/TorahToolSelectorStateMachine.swift": {
+      "bytes": 2005,
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    }
+  },
+  "existing_transport_modified": false,
+  "future_prerequisites": [
+    "Actual qualified three-variant SDK admissions and exact private Maktabah mirror",
+    "Actual final product/source bindings and frozen original93-input UI profile",
+    "Actual-H owner approval through original verifier",
+    "Manual workflow registration on default branch",
+    "Owner-reviewed positive build_workspace_bytes derived from actual retained evidence",
+    "Actual one-job source, runner, time and per-phase disk admission"
+  ],
+  "native_executed": false,
+  "original_runtime_drivers_modified": false,
+  "portable_control": {
+    "Scripts/CI/test_current_full_v40_hosted.py": {
+      "bytes": 38536,
+      "sha256": "ecb6c4cdd6d328c4931f31caaadd4691089b826d300fe21ea0437267b4e3f3a3"
+    }
+  },
+  "product_trees_before": {
+    "Maktabah-iOSNativeTests": "2e8b47fb335ed5b9d2b64f7e54514b4390b07f05",
+    "Maktabah-iOSUITests": "0a3d5b475c2e72d52d973a66a1e078ba2031db13",
+    "Maktabah.xcodeproj": "bbe4319cbc3e33f7453a431554b51dd4497132fc",
+    "Source": "228f464233945698e7f36740b00ba35ae9a30b56",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "production_files": {
+    ".github/workflows/otzaria-current-full-v40-native.yml": {
+      "bytes": 3225,
+      "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62"
+    },
+    "Scripts/CI/current_full_v40_hosted.py": {
+      "bytes": 40822,
+      "sha256": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a"
+    },
+    "Scripts/CI/retain-current-full-v40-evidence.py": {
+      "bytes": 11066,
+      "sha256": "4cdd1404c69f1429fc51918de97f39e828caec968ecc52547088f36710a86987"
+    }
+  },
+  "profile_required_inputs": {
+    "bytes": 1871,
+    "sha256": "50cb6ae296ceb4f0078f7a0883d52974027a590dba491317f4c933fef7221fd7"
+  },
+  "reviewed_installer_dependency": {
+    "installer_sha256": "fb5944eb461e3c4141e273af072c6d0da496cf9753da87793e1469e995a52d89",
+    "published_commit": "ad3c776ee6e70a16a6e38eff91a6228008dff5db",
+    "source_helper_sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+  },
+  "schema": "otzaria.full-v40-hosted.source-handoff/1",
+  "sdk_admissions_generated": false,
+  "status": "REVIEWED_SOURCE_PORTABLE_CONTROLS_ONLY",
+  "validation_history": {
+    "bytes": 6747,
+    "sha256": "fa6514eb18b6076ea4248e05bcdc92aa91f17a82aac57d7ee67e8d9f6f67233c"
+  },
+  "workflow_dispatched": false,
+  "workflow_registered": false
+}
