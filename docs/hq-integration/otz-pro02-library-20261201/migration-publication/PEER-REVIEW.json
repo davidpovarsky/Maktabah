@@ -1,0 +1,129 @@
+{
+  "kind": "SOURCE_ONLY_LIBRARY_MIGRATION_SAFETY_REVIEW_NO_TEST_RERUN",
+  "reviewer": "OTZ-PRO-03-MiniApps",
+  "commit": "9c0ca95609a7b0f77baa5d3188eca91bf97f4232",
+  "parent": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "verified_identical_at": [
+    "339b0c88b4d5e6977f352cfd1c0ae682a632c6c2",
+    "3072b7e00d8f73611456126536cf45a617223636"
+  ],
+  "production_source": {
+    "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313"
+  },
+  "scope": "Read original production source, the complete ManifestControls.swift, original acceptance report, mutation-lock callers, and pre-change source. No source edits or tests executed.",
+  "validation_findings": [
+    {
+      "result": "Repair correctly rejects existing unreadable/malformed JSON and invalid types for consulted profile/size fields in five original validation paths.",
+      "evidence": "optionalManifestData, manifestMatchesProfile, lexicalManifestMatches; full/startup database, Otzaria index, Zayit index, lexical marker."
+    },
+    {
+      "result": "Absent legacy manifests, empty legacy objects, nullable optional profile/size fields intentionally remain accepted; this is not a complete modern manifest schema admission.",
+      "evidence": "Production optional Codable fields/defaults and ManifestControls cases205–267."
+    },
+    {
+      "result": "Staging validation now uses its own incoming metadata; metadata copy errors propagate; canonical Zayit child path is corrected.",
+      "evidence": "DB772–780, Zayit848–878, lexical928–935."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MIGRATION_PAIR_PARTIAL_PROMOTION",
+      "priority": "HIGH",
+      "classification": "Retained nontransactional DB/lexical promotion flow, now also used for canonical Zayit payload and its newly staged metadata; do not describe every part as newly introduced by this commit.",
+      "condition": "Destination metadata removal throws after payload promotion.",
+      "sequence": [
+        "Validate incoming original payload and its staged metadata.",
+        "Remove the existing shared payload without retaining a rollback copy.",
+        "Move the incoming staged payload to the final shared path.",
+        "Attempt to remove the rejected destination manifest/marker; this throws.",
+        "Catch removes staged incoming metadata, but does not restore the previous shared payload or undo the new payload promotion."
+      ],
+      "observed_from_source": {
+        "database": "ITorahSharedContainer.swift785–802",
+        "zayit": "ITorahSharedContainer.swift882–896",
+        "lexical": "ITorahSharedContainer.swift939–954"
+      },
+      "resulting_state": "New incoming payload at final path plus rejected old destination metadata. The incoming staged metadata copy is deleted. The previous shared payload has been removed. Legacy source data and metadata are copied, not moved, and remain intact; this is not a claim of loss of every copy.",
+      "related_boundary": "If destination metadata deletion succeeds but staging metadata move throws, the final payload can remain without metadata. The legacy-absence validation policy may then accept the payload on a later startup without restoring the modern identity.",
+      "runtime_reproduction": "NOT_RUN; source control-flow result, not a new runtime failure receipt.",
+      "smallest_new_control": "Use an owned non-empty destination manifest directory whose nested content cannot be removed by the normal test user, while its parent permits payload replacement. Verify actual removeItem failure and shared payload/identity consistency. Restore owned fixture permissions for cleanup. This proposed fixture must itself prove the intended filesystem error, not assume chmod000 on a regular file prevents unlink."
+    },
+    {
+      "id": "FAILED_MIGRATION_MARKED_COMPLETE_IN_PROCESS",
+      "priority": "HIGH",
+      "classification": "Existing unchanged session behavior; not a newly introduced session-lock implementation.",
+      "evidence": "migrateLegacyDataIfNeeded686–691 and716–727; component migration catch blocks swallow errors; all migration functions return Void.",
+      "result": "After failed component migration, the profile is still inserted into migratedProfilesThisSession. A second call in the same process returns before retry even after the blocking filesystem condition is repaired. This statement concerns migration retries, not every possible installer/UI repair path.",
+      "same_code_sha256_before_after": "495f39af651a5ed4ac5c596de588c5034ea3e56965b2a7d485000e1b7e6f51f7",
+      "smallest_new_control": "After the first proven metadata publication/removal failure, remove the fixture impediment and call the original migration entry point again in the same process. Require coherent recovery without relaunch."
+    },
+    {
+      "id": "EXISTING_LOCK_SCOPE_AND_ERROR_BOUNDARY",
+      "priority": "MEDIUM",
+      "classification": "Pre-existing lock implementation and lock naming; not modified by9c0ca956.",
+      "evidence": "ITorahStorageLock.withLock1008–1028; tryWithLock986–1005; migration entry716.",
+      "facts": [
+        "Per-name NSLock serializes same-name callers within a process.",
+        "On Darwin, withLock ignores directory-creation errors, executes the body when open fails, and ignores flock(LOCK_EX)'s return status. Cross-process protection is therefore not guaranteed on those failures.",
+        "tryWithLock fails closed when open/flock cannot establish ownership, but migration does not use that API.",
+        "On Linux, the Darwin file-lock branch is absent; the 84 controls therefore do not verify Darwin cross-process flock.",
+        "Migration holds migration-<profile> only; database installation uses database-mutation-<profile>, search installation uses database-mutation plus otzaria-search-mutation, Zayit installation uses zayit-search-mutation, lexical installation uses lexical-db-mutation.",
+        "Some original search read/readiness paths acquire migration then database then search locks. This does not make the separate installers acquire migration ownership."
+      ],
+      "concrete_implication": "Different named locks do not exclude simultaneous migration and installation of the same final asset. If a migrating process observes an installer's temporarily missing/replaced payload or identity, its recovery can mutate that final asset while the installer owns only its component lock. No such interleaving was executed in this review.",
+      "same_lock_enum_sha256_before_after": "1b67ecc46ad9097813cad0ec08b35d20b099cc829eb7efb7b9cbb04eafab02eb",
+      "caller_evidence": [
+        {
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+          "lines": "232,328",
+          "sha256": "57b459d6f43bd143236a2616dd9f8298ed48387e727e3903077caa178c5315f3"
+        },
+        {
+          "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
+          "lines": "293–294,316–317",
+          "sha256": "76a27d56d8a97688689b0e4cdb0a98a759aed9206f32280715727c825342d811"
+        },
+        {
+          "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+          "lines": "166,665–683",
+          "sha256": "494d54697abc65d6fc9a8342905f3b626278b230701b86932bf2eddd3da13edf"
+        },
+        {
+          "path": "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+          "lines": "119",
+          "sha256": "1c880104e6390108af2a1576078c0290bac5b71b102c818aa57da9e85879c3e8"
+        },
+        {
+          "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+          "lines": "211–213",
+          "sha256": "79479fc08ea1e5ee4048a722fea1c0809a51cba545022aef188ccd9d44496924"
+        }
+      ]
+    }
+  ],
+  "existing_evidence": {
+    "controls_path": "Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift",
+    "controls_sha256": "70f679e92cf8fd8c4db63da1fae42857b2ef00a8426708bfaaef6cd86633ef14",
+    "acceptance_path": "docs/hq-integration/otz-pro02-library-20261201/ACCEPTANCE.md",
+    "acceptance_sha256": "f7f41dc3fcbb549c63f13e3007782f412f7f42be48fd4e634750843b59d6ffd1",
+    "historical_original": "38PASS/46FAIL/0SKIP",
+    "historical_candidate": "84PASS/0FAIL/0SKIP",
+    "rerun": false,
+    "coverage": "Real ordinary-user Linux Foundation/SQLite filesystem validation and successful DB/Zayit recovery. Successful migration control checks original legacy source preservation.",
+    "not_covered": [
+      "Failure during destination metadata removal",
+      "Failure during staging metadata final publication",
+      "Rollback preservation of a previously present shared payload",
+      "Same-process retry after a failed migration",
+      "Darwin cross-process lock failure/admission",
+      "Concurrent mutation under different named locks",
+      "Native app or production corpus acceptance"
+    ]
+  },
+  "recommendation": "Send this bounded follow-up to the existing PRO02 storage owner. Preserve the accepted malformed-metadata controls; add only targeted failure/retry evidence for these uncovered paths. No broad storage refactor is proposed by this review.",
+  "new_tests_executed": 0,
+  "source_modified": false,
+  "native_acceptance_granted": false,
+  "recorded_at": "2026-12-01T19:42:51.224625+00:00"
+}
