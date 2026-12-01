@@ -1,0 +1,122 @@
+{
+  "kind": "ACTUAL_SOURCE_LIFETIME_AND_GUARDS_WITH_ORIGINAL_COORDINATOR",
+  "at_utc": "2026-12-01T20:00:59.212934+00:00",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "base": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "source_sha256": "8f34eecbfa2b3a2bc0c8140ed3a66b84018eb9a83cf0c9ea09d62a8ada4a24c4",
+  "boundary_facades": [
+    "ReaderViewModel publication readiness",
+    "BackendCoordinator state",
+    "annotation stale error",
+    "callback carrier (not UIKit)"
+  ],
+  "not_executed": [
+    "SwiftUI/UIKit product typecheck",
+    "native menus/sheets",
+    "full app",
+    "production provider text",
+    "historical79",
+    "historical1447"
+  ],
+  "wiring_review": {
+    "kind": "STATIC_WIRING_ONLY_NOT_UI_EXECUTION",
+    "checks": {
+      "native_textblock_identity_bound_to_captured_owner": true,
+      "body_captures_owner": true,
+      "observes_published_token": true,
+      "observes_publication_readiness": true,
+      "observes_source_readiness": true,
+      "sheet_carries_original_owner": true,
+      "three_selection_actions_use_captured_owner_id": true,
+      "no_callback_reacquires_current_state_id": true
+    },
+    "passed": true
+  },
+  "compiler": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "seconds": 0.10586476800381206,
+    "stdout_sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-j1",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "-Xfrontend",
+      "-strict-concurrency=complete",
+      "-O",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/LibraryBackendModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/LibraryBackendProtocols.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/SefariaModels.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/LibraryStudyTextContext.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/ReaderContentLoadCoordinator.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/ReaderInitialContentRequest.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/ReaderBackendPagingCoordinator.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/baseline-envelope.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/candidate-envelope.swift",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/inputs/StudyLifetimeChecks.swift",
+      "-o",
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/study-lifetime-checks"
+    ],
+    "exit_code": 0,
+    "seconds": 24.991461055993568,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution": {
+    "argv": [
+      "/mnt/development/projects/otz-pro02-20261201/study/build/otz-pro02-study-lifetime-20261201/google-02/study-lifetime-checks"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0174320899968734,
+    "stdout_sha256": "b3f535370ac3c0c760452c99958c53ed717c01476e946d7472bd6f0065982a62",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports": {
+    "baseline": {
+      "checks": 43,
+      "passed": 19,
+      "failed": 24,
+      "failed_ids": [
+        "harmless_refresh_preserves_owner",
+        "same_text_B_rejects_A_annotation",
+        "same_text_B_rejects_A_selection",
+        "same_text_A_B_A_old_annotation_rejected",
+        "same_text_A_B_A_old_selection_rejected",
+        "old_annotation_after_fresh_activation_rejected",
+        "coalesced_A_B_A_old_action_rejected",
+        "inflight_old_annotation_rejected",
+        "inflight_new_action_not_authorized",
+        "failed_load_old_annotation_rejected",
+        "failed_load_new_action_not_authorized",
+        "recovery_old_action_stays_rejected",
+        "source_mode_pending_rejects_old_selection",
+        "source_mode_complete_rejects_old_selection",
+        "readiness_false_rejects_action",
+        "observed_readiness_failure_cannot_revive_action",
+        "source_readiness_observed_false_cannot_revive_action",
+        "retired_instance_cannot_be_reactivated",
+        "old_annotation_after_retirement_stays_rejected",
+        "coordinator_invalidation_rejects_old_publication",
+        "observed_text_change_cannot_revive_action",
+        "observed_backend_transition_cannot_revive",
+        "another_reader_cannot_borrow_lifetime",
+        "legacy_harmless_refresh_preserves_owner"
+      ]
+    },
+    "candidate": {
+      "checks": 43,
+      "passed": 43,
+      "failed": 0,
+      "failed_ids": []
+    }
+  },
+  "status": "PASS"
+}
