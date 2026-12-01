@@ -64,6 +64,12 @@ Attempt 3 on `80ab741248a9fd2b19fcf7cffcfcb305df8454c3` confirmed that the insta
 
 The original package manifests remain unchanged. The current isolated harness declares macOS 15 and supplies `-Xswiftc -target -Xswiftc <native-arch>-apple-macosx15.0` through the supported native build backend. The compiler's reported target, backend options and verbose build commands are retained in evidence and included in the reuse fingerprint. Acceptance requires checking the **actual dependency frontend target**, followed by all focused cases; the target diagnostic alone is not a pass. This does not change the separate iOS app deployment target or qualify the original package on an older macOS release.
 
+### Locator token fidelity correction
+
+Attempt 4 on `d9fd4a8b0fe8c6622f66037fc6c7b4f86e43b2f1` compiled and linked the original packages and ran the checks, then failed the retained assertion for the raw legacy-line token `43.0`. The original strict action parser intentionally classifies mathematically integral decimal/exponent tokens as integers. Its typed `.integer(43)` result therefore does not establish the original persistence token spelling. This was an adapter admission error; the complete imported and source bytes were still retained.
+
+The adapter now checks the raw `position.integer` token after the original bounded parser has validated the JSON. Only that typed native field must match the decimal spelling emitted for its original integer value. Unknown fields, nested values and arbitrary numeric representations remain opaque and byte-preserved. The focused case retains the original rejection, adds exponent and inexact-fraction negatives, and positively checks an escaped native field name alongside unknown decimal/nested JSON. No original parser or SDK code is changed. Native acceptance of this correction remains pending until the changed-input run completes.
+
 ## Integration still owned by the parent operation
 
 1. PRO-02 freezes the shared provenance attachment contract and its byte-preserving storage behavior.

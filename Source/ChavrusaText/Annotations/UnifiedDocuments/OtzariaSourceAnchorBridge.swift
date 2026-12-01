@@ -224,15 +224,19 @@ enum OtzariaSourceAnchorBridge {
 
     private static func decodeOriginalLocator(_ bytes: Data) throws -> TextLocator {
         // Validate the exact original JSON tree before Foundation's typed decode.
-        // In particular, a duplicate key or fractional legacy line must not be
-        // normalized into an apparently valid original persistence locator.
+        // This rejects duplicate keys and mathematically fractional values.
+        // The core parser deliberately treats 43.0/4.3e1 as integer values, so
+        // the original persistence field needs an additional token check below.
         let fields = try ActionWireCodec.decodeObject(bytes)
         guard let position = fields["position"]?.object, let kind = position["kind"]?.string else {
             throw OtzariaSourceAnchorIssue.invalidOriginalField("backendLocator")
         }
         switch kind {
         case "legacyLine":
-            guard let line = position["integer"]?.integer, line >= 0 else {
+            guard let line = position["integer"]?.integer, line >= 0,
+                  let rawPosition = originalFieldToken("position", in: Array(bytes)[...]),
+                  let rawLine = originalFieldToken("integer", in: rawPosition),
+                  rawLine.elementsEqual(String(line).utf8) else {
                 throw OtzariaSourceAnchorIssue.invalidOriginalField("backendLocator.position")
             }
         case "canonicalRef":
@@ -249,6 +253,72 @@ enum OtzariaSourceAnchorBridge {
         }
         _ = try ActionAppIdentityBridge.actionRef(locator)
         return locator
+    }
+
+    /// Locates one value token in JSON that the original bounded strict parser
+    /// has ALREADY validated. It does not parse or normalize an alternative JSON
+    /// model. Only the native position.integer token is interpreted; unknown
+    /// fields, their numeric spellings and the complete original bytes survive.
+    private static func originalFieldToken(_ name: String, in bytes: ArraySlice<UInt8>) -> ArraySlice<UInt8>? {
+        var index = bytes.startIndex
+        func whitespace() {
+            while index < bytes.endIndex, [UInt8(32), 9, 10, 13].contains(bytes[index]) { index += 1 }
+        }
+        func string() -> Bool {
+            guard index < bytes.endIndex, bytes[index] == 34 else { return false }
+            index += 1
+            while index < bytes.endIndex {
+                let byte = bytes[index]
+                index += 1
+                if byte == 34 { return true }
+                if byte == 92 {
+                    guard index < bytes.endIndex else { return false }
+                    index += 1
+                }
+            }
+            return false
+        }
+        func value() -> Bool {
+            guard index < bytes.endIndex else { return false }
+            if bytes[index] == 34 { return string() }
+            if bytes[index] == 123 || bytes[index] == 91 {
+                var depth = 0
+                repeat {
+                    guard index < bytes.endIndex else { return false }
+                    let byte = bytes[index]
+                    if byte == 34 {
+                        guard string() else { return false }
+                        continue
+                    }
+                    if byte == 123 || byte == 91 { depth += 1 }
+                    if byte == 125 || byte == 93 { depth -= 1 }
+                    index += 1
+                } while depth > 0
+                return true
+            }
+            let start = index
+            while index < bytes.endIndex, ![UInt8(32), 9, 10, 13, 44, 93, 125].contains(bytes[index]) { index += 1 }
+            return index > start
+        }
+        whitespace()
+        guard index < bytes.endIndex, bytes[index] == 123 else { return nil }
+        index += 1
+        while index < bytes.endIndex {
+            whitespace()
+            let keyStart = index
+            guard string(), let key = try? JSONDecoder().decode(String.self, from: Data(bytes[keyStart..<index])) else { return nil }
+            whitespace()
+            guard index < bytes.endIndex, bytes[index] == 58 else { return nil }
+            index += 1
+            whitespace()
+            let start = index
+            guard value() else { return nil }
+            if key == name { return bytes[start..<index] }
+            whitespace()
+            guard index < bytes.endIndex, bytes[index] == 44 else { return nil }
+            index += 1
+        }
+        return nil
     }
 
     private static func isUTF16Boundary(_ index: Int, in text: NSString) -> Bool {
