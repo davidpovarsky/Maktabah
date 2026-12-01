@@ -1,0 +1,11 @@
+{
+  "previous_source_inspection": "native-font-source-closure.json",
+  "actual_result": "apple-native3-actual-result/result/RESULT.json",
+  "actual_result_sha256": "16a5f03111a519eab13cfd87acbbfa7a33bd15d336042092d3200805bf8164e1",
+  "actual_toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "actual_platform": "macOS-27.0-arm64-arm-64bit",
+  "original_Api": "NSFont.withSize",
+  "resolution": "Original full renderer and TextStorage compiled against actual Apple SDK; unchanged call resolves successfully. No source/SDK shim was used.",
+  "compilation_scope": "42 Swift component inputs, not entire app",
+  "runtime_status": "12PASS1FAIL; separate equal-body fixture diagnostic remains open"
+}

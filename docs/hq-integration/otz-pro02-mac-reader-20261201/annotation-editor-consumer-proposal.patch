@@ -1,0 +1,41 @@
+--- a/Source/UI/macOS/TextView/IbarotTextView.swift
++++ b/Source/UI/macOS/TextView/IbarotTextView.swift
+@@ -882,14 +882,27 @@
+         _ annotation: Annotation,
+         displayedRange: NSRange
+     ) {
++        guard let owner = captureAnnotationActionOwner(), annotationActionIsCurrent(owner) else { return }
+         let editor = AnnotationEditorVC()
+         editor.annotation = annotation
++        editor.validatePersistence = { [weak self] in
++            guard self?.annotationActionIsCurrent(owner) == true else {
++                ReusableFunc.showAlert(
++                    title: "Error",
++                    message: String(localized: "The source has changed. This action was not applied. Your note remains open."),
++                    style: .warning
++                )
++                return false
++            }
++            return true
++        }
+ 
+         let pop = NSPopover()
+         pop.contentViewController = editor
+         pop.behavior = .transient
+ 
+-        editor.onSave = { [weak pop] updated in
++        editor.onSave = { [weak self, weak pop] updated in
++            guard self?.annotationActionIsCurrent(owner) == true else { return }
+             do {
+                 if updated.id == nil {
+                     try AnnotationStore.shared.addAnnotation(updated)
+@@ -902,7 +915,8 @@
+             pop?.performClose(nil)
+         }
+ 
+-        editor.onDelete = { [weak pop] id in
++        editor.onDelete = { [weak self, weak pop] id in
++            guard self?.annotationActionIsCurrent(owner) == true else { return }
+             do {
+                 try AnnotationStore.shared.deleteAnnotation(id: id)
+             } catch {

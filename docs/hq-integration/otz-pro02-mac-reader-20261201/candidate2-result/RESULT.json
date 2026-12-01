@@ -1,0 +1,150 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "variant": "candidate",
+  "scope": "Actual original Reader methods, edition owner, AppKit search handoff/legacy state methods, original coordinator/models/cache. Controlled provider, catalog, archive and native sink boundaries. macOS Foundation branches enabled as MAC_READER_BOUNDARY; not Apple SDK or production acceptance.",
+  "manifest_sha256": "e9a49fb4ab7568c1cb402092b414a22e40e41e2b4ffa8918139ec67f9a89bf2a",
+  "runner_sha256": "f20bfba893b0fcc5c51235723e394b2baf81d0adf6bcf308d16b36e73e699c5e",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "toolchain_exit": 0,
+  "toolchain_status": "completed",
+  "compile_argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-j",
+    "1",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-result/ModuleCache",
+    "-D",
+    "MAC_READER_BOUNDARY",
+    "-D",
+    "MAC_READER_CANDIDATE",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/BookContent.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/BookPageCache.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/Boundaries.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/CarrierHooks.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/LegacyIdentityRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/LibraryBackendModels.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/LibraryBackendProtocols.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/LibraryStudyLayoutPreferences.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalContentAdapter.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalControllerHooks.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalFetchByID.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalMacState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalReaderMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalReaderOwner.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/OriginalSearchHook.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/ReaderContentLoadCoordinator.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/ReaderDestinationResolver.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/ReaderInitialContentRequest.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/ReaderScrollTarget.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/ReaderState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/RegressionMain.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/SearchMode.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/SearchResultItem.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/SefariaRef.swift",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/SerialTaskQueue.swift",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-result/regression"
+  ],
+  "compile_exit": 0,
+  "compile_status": "completed",
+  "run_exit": 0,
+  "run_status": "completed",
+  "binary_sha256": "2699e6e23bd9ebcebb016696aa525d9597179f822ea9bc5521dbbbd75ca4cf59",
+  "checks": [
+    {
+      "passed": true,
+      "name": "control: original backend publisher retains edition A"
+    },
+    {
+      "passed": true,
+      "name": "control: existing mac state captures optional edition"
+    },
+    {
+      "passed": true,
+      "name": "mac snapshot preserves exact focus locator"
+    },
+    {
+      "passed": true,
+      "name": "same-ID AppKit result applies exact B"
+    },
+    {
+      "passed": true,
+      "name": "same-ID unqualified AppKit result returns to provider default"
+    },
+    {
+      "passed": true,
+      "name": "backend restoration applies saved exact edition"
+    },
+    {
+      "passed": true,
+      "name": "backend restoration avoids unqualified archive row"
+    },
+    {
+      "passed": true,
+      "name": "backend font/harakat redraw retains owning exact body"
+    },
+    {
+      "passed": true,
+      "name": "control: legacy restore still publishes and returns synchronously"
+    },
+    {
+      "passed": true,
+      "name": "A\u2192B\u2192A returns only the latest original invocation publication"
+    },
+    {
+      "passed": true,
+      "name": "latest receipt retains its actual issued token"
+    },
+    {
+      "passed": true,
+      "name": "old invocation cannot cancel a completed replacement"
+    },
+    {
+      "passed": true,
+      "name": "late cancellation of A preserves B's original issued request"
+    },
+    {
+      "passed": true,
+      "name": "replacement B finishes after unrelated cancelled cleanup"
+    },
+    {
+      "passed": true,
+      "name": "cancelled awaited invocation cannot return native presentation authority"
+    },
+    {
+      "passed": true,
+      "name": "failed exact edition produces no native publication or silent default"
+    },
+    {
+      "passed": true,
+      "name": "old numeric snapshot completes the original resolver-to-section task handoff"
+    },
+    {
+      "passed": true,
+      "name": "numeric snapshot retains exact registered segment focus"
+    },
+    {
+      "passed": true,
+      "name": "original initial handoff requests one real selected-edition section"
+    },
+    {
+      "passed": true,
+      "name": "equal bytes do not revive previous edition's native receipt"
+    },
+    {
+      "passed": true,
+      "name": "equal-text exact\u2192default has its own retained publication"
+    },
+    {
+      "passed": true,
+      "name": "a publication cannot authorize a second reader with identical source"
+    }
+  ],
+  "passed": 22,
+  "failed": 0
+}

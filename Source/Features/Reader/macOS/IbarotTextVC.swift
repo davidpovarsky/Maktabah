@@ -26,6 +26,9 @@ class IbarotTextVC: NSViewController {
 
     private let defaultFontSize: CGFloat = 18.0
     private var pendingRestoreTask: Task<Void, Never>?
+    private var pendingBackendInvocation: ReaderInitialContentRequest?
+    private var pendingBackendSelection: NSRange?
+    private var pendingBackendScrollPosition: CGPoint?
 
     // MARK: - Window Title Properties
 
@@ -71,7 +74,12 @@ class IbarotTextVC: NSViewController {
 
     private func bindContentPayload() {
         viewModel.onPayloadChanged = { [weak self] payload in
-            guard let self, !payload.text.isEmpty else { return }
+            guard let self else { return }
+            if payload.content == nil, viewModel.currentBook?.backendLocator != nil {
+                textView.clearBackendPresentation()
+                return
+            }
+            guard !payload.text.isEmpty else { return }
             let options = IbarotTextOptions(
                 content: payload.content,
                 color: NSColor.header,
@@ -375,6 +383,7 @@ class IbarotTextVC: NSViewController {
     // MARK: - State Management
 
     func clearUI() {
+        cancelPendingBackendPresentation()
         textView.string.removeAll()
         sidebarVC?.cleanUpOutlineView()
         viewModel.cleanUpState()
@@ -448,6 +457,12 @@ extension IbarotTextVC {
         _ book: BooksData,
         loadContent: Bool = true
     ) async throws {
+        cancelPendingBackendPresentation()
+        if book.backendLocator != nil {
+            didChangeBook(book: book)
+            loadContent ? viewModel.loadInitialContent() : viewModel.loadTOC(book: book)
+            return
+        }
         do {
             try await viewModel.connectBookWithBundleFallback(book)
             didChangeBook(book: book)
@@ -469,6 +484,7 @@ extension IbarotTextVC {
     }
 
     func handleDelegate(_ contentId: Int, fromResults: Bool = false) {
+        cancelPendingBackendPresentation()
         guard currentBook != nil else {
             Task { @MainActor in
                 textView?.string = "Konten tidak ditemukan"
@@ -480,6 +496,7 @@ extension IbarotTextVC {
     }
 
     func openAnnotation(_ annotation: Annotation) async throws {
+        cancelPendingBackendPresentation()
         let bkId = annotation.bkId
         let contentId = annotation.contentId
         guard let book = LibraryDataManager.shared.getBook([bkId]).first else {
@@ -487,6 +504,13 @@ extension IbarotTextVC {
                 title: String(localized: .Library.bookNotFound(bkId)),
                 message: String(localized: .Library.bookMissingOnAnnotationClick)
             )
+            return
+        }
+
+        if book.backendLocator != nil {
+            didChangeBook(book: book)
+            guard let load = beginBackendSelection(contentId, book: book) else { return }
+            await awaitBackendPresentation(load, annotation: annotation)
             return
         }
 
@@ -513,6 +537,7 @@ extension IbarotTextVC {
     }
 
     func openHistory(book: BooksData, contentId: Int?) async throws {
+        cancelPendingBackendPresentation()
         pendingRestoreTask?.cancel()
         pendingRestoreTask = nil
 
@@ -534,6 +559,13 @@ extension IbarotTextVC: SidebarDelegate {
 
     func didSelectItem(_ id: Int, title: String) {
         lastSelectedContentIdFromSidebar = id
+        if let book = currentBook, book.backendLocator != nil {
+            cancelPendingBackendPresentation()
+            guard let load = beginBackendSelection(id, book: book) else { return }
+            startBackendPresentation(load, selection: nil, query: nil, mode: nil,
+                nearDistance: 10, scrollPosition: nil, tocTitle: title)
+            return
+        }
         handleDelegate(id)
 
         if !title.isEmpty {
@@ -557,7 +589,95 @@ extension IbarotTextVC: LibraryDelegate {
 // MARK: - OptionSearchDelegate
 
 extension IbarotTextVC: OptionSearchDelegate {
+    func didSelectBackendResult(_ result: SearchResultItem, book: BooksData,
+                                query: String, mode: SearchMode?, nearDistance: Int) async {
+        guard let locator = result.backendLocator, let work = book.backendLocator,
+              locator.backend == work.backend, locator.workKey == work.workKey else { return }
+        cancelPendingBackendPresentation()
+        didChangeBook(book: book)
+        guard let load = viewModel.beginMacBackendContent(book: book, locator: locator,
+            versionIntent: .init(searchBackend: locator.backend,
+                title: result.versionTitle, language: result.resultLanguage)) else { return }
+        await awaitBackendPresentation(load, query: query, mode: mode, nearDistance: nearDistance)
+    }
+
+    private func beginBackendSelection(_ contentId: Int, book: BooksData) -> MacReaderContentLoad? {
+        guard let work = book.backendLocator,
+              let resolved = ReaderDestinationResolver.resolve(contentID: contentId, in: work,
+                registeredLocator: LegacyIdentityRegistry.shared.locator(for: contentId)) else { return nil }
+        return viewModel.beginMacBackendContent(book: book,
+            locator: resolved.focusLocator ?? resolved.sectionLocator, versionIntent: .preserve)
+    }
+
+    private func awaitBackendPresentation(_ load: MacReaderContentLoad, query: String? = nil,
+                                          mode: SearchMode? = nil, nearDistance: Int = 10,
+                                          annotation: Annotation? = nil) async {
+        let task = startBackendPresentation(load, selection: nil, query: query,
+            mode: mode, nearDistance: nearDistance, scrollPosition: nil, annotation: annotation)
+        // These typed routes issue their section task directly. Retain that
+        // exact task even if cancellation precedes the layout-settle await.
+        let contentTask = load.isCurrent(in: viewModel) ? viewModel.backendLoadTask : nil
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            contentTask?.cancel()
+            load.invocation.invalidate()
+            task.cancel()
+        }
+    }
+
+    private func cancelPendingBackendPresentation() {
+        guard let request = pendingBackendInvocation else { return }
+        let contentTask = request.isCurrent ? viewModel.backendLoadTask : nil
+        pendingRestoreTask?.cancel()
+        contentTask?.cancel()
+        request.invalidate()
+        pendingBackendInvocation = nil
+        pendingBackendSelection = nil
+        pendingBackendScrollPosition = nil
+        pendingRestoreTask = nil
+    }
+
+    @discardableResult
+    private func startBackendPresentation(_ load: MacReaderContentLoad,
+                                          selection: NSRange?, query: String?, mode: SearchMode?,
+                                          nearDistance: Int, scrollPosition: CGPoint?,
+                                          annotation: Annotation? = nil, tocTitle: String? = nil) -> Task<Void, Never> {
+        pendingRestoreTask?.cancel()
+        pendingBackendInvocation?.invalidate()
+        pendingBackendInvocation = load.invocation
+        pendingBackendSelection = selection
+        pendingBackendScrollPosition = scrollPosition
+        let task = Task { @MainActor [weak self] in
+            guard let self else { load.invocation.invalidate(); return }
+            defer {
+                if Task.isCancelled { load.cancel(in: viewModel) }
+                if pendingBackendInvocation === load.invocation {
+                    pendingBackendInvocation = nil
+                    pendingBackendSelection = nil
+                    pendingBackendScrollPosition = nil
+                    pendingRestoreTask = nil
+                }
+            }
+            await waitForSearchLayoutSettle()
+            guard !Task.isCancelled, pendingBackendInvocation === load.invocation,
+                  let publication = await viewModel.completeMacBackendContent(load),
+                  !Task.isCancelled, pendingBackendInvocation === load.invocation else { return }
+            _ = await textView.restoreBackendPresentation(publication, selection: selection,
+                query: query, mode: mode, nearDistance: nearDistance, scrollPosition: scrollPosition,
+                annotation: annotation, tocTitle: tocTitle)
+        }
+        pendingRestoreTask = task
+        return task
+    }
+
     func didSelectResult(for id: Int, highlightText: String, mode: SearchMode?, nearDistance: Int) async {
+        if let book = currentBook, book.backendLocator != nil {
+            cancelPendingBackendPresentation()
+            guard let load = beginBackendSelection(id, book: book) else { return }
+            await awaitBackendPresentation(load, query: highlightText, mode: mode, nearDistance: nearDistance)
+            return
+        }
         if viewModel.currentContentId != id { handleDelegate(id) }
         await textDelegate?.highlightAndScrollToText(highlightText, mode: mode, nearDistance: nearDistance)
     }
@@ -620,7 +740,10 @@ extension IbarotTextVC: TarjamahBDelegate {
 
 extension IbarotTextVC: ReaderStateComponent {
     func updateState(_ state: inout ReaderState) {
-        if let textView, let ts = textView.textStorage, ts.length > 0 {
+        if pendingBackendInvocation != nil {
+            state.selectedRange = pendingBackendSelection
+            state.scrollPosition = pendingBackendScrollPosition
+        } else if let textView, let ts = textView.textStorage, ts.length > 0 {
             state.selectedRange = textView.selectedRange()
 
             if pendingRestoreTask == nil, let scrollView = textView.enclosingScrollView {
@@ -654,6 +777,19 @@ extension IbarotTextVC: ReaderStateComponent {
     func restore(from state: ReaderState) {
         guard state.hasContent, let book = state.currentBook
         else { clearUI(); return }
+
+        if book.backendLocator != nil {
+            cancelPendingBackendPresentation()
+            libraryVC?.dataVM.viewModel.selectedBookName = book.book
+            if libraryVC?.dataVM.isSetupComplete == true {
+                libraryVC?.dataVM.restoreSelection(byBookName: book.book)
+            }
+            guard let load = viewModel.beginMacBackendRestore(from: state) else { return }
+            startBackendPresentation(load, selection: state.selectedRange, query: state.searchQuery,
+                mode: state.searchModeRaw.flatMap(SearchMode.init(rawValue:)),
+                nearDistance: state.searchNearDistance ?? 10, scrollPosition: state.scrollPosition)
+            return
+        }
 
         try? viewModel.bookConnection.connect(archive: book.archive)
 
@@ -704,6 +840,7 @@ extension IbarotTextVC: ReaderStateComponent {
     }
 
     func cleanUpState() {
+        cancelPendingBackendPresentation()
         pendingRestoreTask?.cancel()
         pendingRestoreTask = nil
         clearUI()

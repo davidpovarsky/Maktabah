@@ -1,0 +1,1236 @@
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+index c3f5946521..363824dcb9 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+@@ -108,6 +108,13 @@ extension ReaderViewModel {
+         guard contentRequestIsCurrent(request, book: book) else { return }
+         backendLoadTask?.cancel()
+         guard contentRequestIsCurrent(request, book: book) else { return }
++        #if os(macOS)
++        // Retire the previous native body before this original invocation suspends.
++        contentPayload = ContentRenderPayload(bookId: book.id, text: "")
++        guard contentRequestIsCurrent(request, book: book) else { return }
++        onPayloadChanged?(contentPayload)
++        guard contentRequestIsCurrent(request, book: book) else { return }
++        #endif
+         backendLoadTask = Task { @MainActor [weak self] in
+             defer { if Task.isCancelled { request.invalidate() } }
+             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+@@ -178,6 +185,11 @@ extension ReaderViewModel {
+                     self.contentText = error.localizedDescription
+                     guard self.contentRequestIsCurrent(request, book: book) else { return }
+                     self.state = .error(error.localizedDescription)
++                    #if os(macOS)
++                    guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
++                    self.onError?(error)
++                    guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
++                    #endif
+                     request.invalidate()
+                     return
+                 }
+@@ -239,6 +251,12 @@ extension ReaderViewModel {
+         guard contentRequestIsCurrent(request, book: book) else { return }
+         state = .loading
+         guard contentRequestIsCurrent(request, book: book) else { return }
++        #if os(macOS)
++        contentPayload = ContentRenderPayload(bookId: book.id, text: "")
++        guard contentRequestIsCurrent(request, book: book) else { return }
++        onPayloadChanged?(contentPayload)
++        guard contentRequestIsCurrent(request, book: book) else { return }
++        #endif
+         let scrollTarget: ReaderScrollTarget? = pendingReaderScrollTarget == .top ? .top : (pendingReaderScrollTarget == .bottom ? .bottom : nil)
+         guard let token = contentLoadCoordinator.beginRequest(continuing: request,
+             backend: effectiveSection.backend,
+@@ -313,6 +331,11 @@ extension ReaderViewModel {
+                 self.contentText = error.localizedDescription
+                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                 self.state = .error(error.localizedDescription)
++                #if os(macOS)
++                guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
++                self.onError?(error)
++                guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
++                #endif
+                 if self.contentRequestIsCurrent(request, book: book) { self.backendLoadTask = nil }
+                 request.invalidate()
+                 return
+@@ -371,37 +394,4 @@ extension ReaderViewModel {
+         }
+     }
+ 
+-    #if os(macOS)
+-    /// Connects to book archive with bundle fallback (macOS only)
+-    func connectBookWithBundleFallback(_ book: BooksData) async throws {
+-        guard AppConfig.isUsingBundleMode else {
+-            try bookConnection.connect(archive: book.archive)
+-            return
+-        }
+-
+-        guard !BookArchiveIntegrator.shared.isBookIntegrated(book) else {
+-            try bookConnection.connect(archive: book.archive)
+-            return
+-        }
+-
+-        let confirmed = await BookIntegrateModalCenter.shared
+-            .presentAndWaitForConfirmation(book: book)
+-        guard confirmed else { throw CancellationError() }
+-
+-        defer {
+-            Task { @MainActor in
+-                BookIntegrateModalCenter.shared.dismiss()
+-            }
+-        }
+-
+-        try await BookArchiveIntegrator.shared.ensureBookIntegrated(
+-            book,
+-            onIntegrating: {
+-                await BookIntegrateModalCenter.shared.showIntegrating()
+-            }
+-        )
+-
+-        try bookConnection.connect(archive: book.archive)
+-    }
+-    #endif
+ }
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift
+index 82245e5e39..a1b2e1795d 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift
+@@ -26,13 +26,135 @@ struct ContentRenderPayload: Equatable, Sendable {
+     }
+ }
+ 
++/// A retained original invocation, including its existing resolver handoff.
++/// The selected tuple is captured before any suspension.
++struct MacReaderContentLoad: Sendable {
++    let invocation: ReaderInitialContentRequest
++    let version: LibraryTextVersionSelection?
++
++    @MainActor
++    func isCurrent(in reader: ReaderViewModel) -> Bool {
++        guard let book = reader.currentBook else { return false }
++        return invocation.isCurrent
++            && invocation.source.reader == ObjectIdentifier(reader)
++            && invocation.source.book == ObjectIdentifier(book)
++            && invocation.source.bookLocator == book.backendLocator
++            && invocation.source.backendGeneration == BackendCoordinator.shared.generation
++            && reader.selectedTextVersion == version
++    }
++
++    @MainActor
++    func cancel(in reader: ReaderViewModel) {
++        let task = isCurrent(in: reader) ? reader.backendLoadTask : nil
++        invocation.invalidate()
++        task?.cancel()
++    }
++}
++
++/// Actual published content, not the desired edition or a sampled current token.
++/// The native renderer captures this at the original payload callback.
++struct MacReaderContentPublication: Sendable {
++    let token: ReaderContentRequestToken
++    let version: LibraryTextVersionSelection?
++    let content: BookContent
++    private let readerID: ObjectIdentifier
++    private let bookID: ObjectIdentifier
++    private let backendGeneration: UInt64
++    private let destination: LibraryReaderDestination?
++    var focusLocator: TextLocator? { destination?.focusLocator }
++
++    @MainActor
++    init?(reader: ReaderViewModel, token: ReaderContentRequestToken,
++          version: LibraryTextVersionSelection?, content: BookContent) {
++        guard let book = reader.currentBook, book.backendLocator != nil else { return nil }
++        self.token = token; self.version = version; self.content = content
++        readerID = ObjectIdentifier(reader); bookID = ObjectIdentifier(book)
++        backendGeneration = BackendCoordinator.shared.generation
++        destination = reader.currentDestination
++        // updateContentState emits its payload before updating numeric IDs/state.
++        guard isCurrent(in: reader, requiresCompletedContent: false) else { return nil }
++    }
++
++    @MainActor
++    func isCurrent(in reader: ReaderViewModel, requiresCompletedContent: Bool = true) -> Bool {
++        guard let book = reader.currentBook,
++              readerID == ObjectIdentifier(reader), bookID == ObjectIdentifier(book),
++              backendGeneration == BackendCoordinator.shared.generation,
++              BackendCoordinator.shared.activeBackendID == token.backend,
++              reader.selectedTextVersion == version, reader.loadedBackendTextVersion == version,
++              reader.loadedBackendContentToken == token,
++              reader.currentDestination == destination,
++              reader.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: book.backendLocator),
++              reader.backendSection?.locator == token.sectionLocator,
++              content.backendLocator == token.sectionLocator,
++              content.nash.utf8.elementsEqual(reader.contentText.utf8) else { return false }
++        return !requiresCompletedContent
++            || (reader.hasCurrentBackendContent && reader.currentContentId == content.id)
++    }
++}
++
+ extension ReaderViewModel {
++    /// Backend-only entry point. The existing synchronous archive restore below
++    /// remains the owner for legacy books.
++    @MainActor
++    func beginMacBackendContent(book: BooksData, locator: TextLocator? = nil,
++                                initialContentID: Int? = nil,
++                                versionIntent: LibraryTextVersionIntent) -> MacReaderContentLoad? {
++        guard let work = book.backendLocator,
++              locator.map({ $0.backend == work.backend && $0.workKey == work.workKey }) ?? true else { return nil }
++        currentBook = book
++        applyTextVersion(versionIntent)
++        let request = locator.map { makeBackendContentRequest(locator: $0) }
++            ?? makeInitialContentRequest(initialContentId: initialContentID)
++        guard let request else { return nil }
++        let load = MacReaderContentLoad(invocation: request, version: selectedTextVersion)
++        if let locator { loadBackendContent(locator, continuing: request) }
++        else { loadInitialContent(initialContentId: initialContentID, continuing: request) }
++        return load.isCurrent(in: self) ? load : nil
++    }
++
++    @MainActor
++    func beginMacBackendRestore(from state: ReaderState) -> MacReaderContentLoad? {
++        guard state.hasContent, let book = state.currentBook else { return nil }
++        return beginMacBackendContent(book: book, locator: state.currentLocator,
++            initialContentID: state.currentID, versionIntent: .init(selection: state.selectedTextVersion))
++    }
++
++    @MainActor
++    func completeMacBackendContent(_ load: MacReaderContentLoad) async -> MacReaderContentPublication? {
++        // The original initial resolver may hand off once to its section task.
++        // Await those actual tasks; never poll, renew the invocation or adopt a
++        // different request's subsequently current token.
++        for _ in 0..<2 {
++            guard !Task.isCancelled, load.isCurrent(in: self),
++                  let state = load.invocation.state else { return nil }
++            if state.phase == .completed { break }
++            guard let task = backendLoadTask else { return nil }
++            await withTaskCancellationHandler {
++                await task.value
++            } onCancel: {
++                load.invocation.invalidate()
++                task.cancel()
++            }
++        }
++        guard !Task.isCancelled, load.isCurrent(in: self),
++              let state = load.invocation.state, state.phase == .completed,
++              let issuedToken = state.token, let content = contentPayload.content,
++              let publication = MacReaderContentPublication(reader: self, token: issuedToken,
++                  version: load.version, content: content),
++              publication.isCurrent(in: self) else { return nil }
++        return publication
++    }
++
+     // MARK: - State Management
+ 
+     func updateState(_ state: inout ReaderState) {
+         state.edit {
+             $0.currentBook = currentBook
+             $0.selectedTextVersion = selectedTextVersion
++            $0.currentLocator = currentBook?.backendLocator == nil ? nil
++                : (currentDestination?.focusLocator ?? currentDestination?.sectionLocator
++                    ?? backendSection?.locator ?? currentBook?.backendLocator)
+             $0.currentPage = currentPage
+             $0.currentID = currentID
+             $0.currentPart = currentPart
+@@ -93,6 +215,18 @@ extension ReaderViewModel {
+     }
+ 
+     func refreshCurrentPage(keepScrollPosition: Bool = true) {
++        if currentBook?.backendLocator != nil {
++            guard let token = loadedBackendContentToken, let content = contentPayload.content,
++                  let publication = MacReaderContentPublication(reader: self, token: token,
++                      version: loadedBackendTextVersion, content: content),
++                  publication.isCurrent(in: self) else { return }
++            contentPayload = ContentRenderPayload(bookId: currentBook?.id, text: content.nash,
++                content: content, keepScrollPosition: keepScrollPosition)
++            onPayloadChanged?(contentPayload)
++            guard publication.isCurrent(in: self) else { return }
++            onContentChanged?(content)
++            return
++        }
+         guard let currentBook, let currentID,
+               let content = bookConnection.getContent(
+                   bkid: "\(currentBook.id)",
+diff --git a/Source/Features/Reader/ViewModel/ReaderViewModel.swift b/Source/Features/Reader/ViewModel/ReaderViewModel.swift
+index 4306110cae..f86231edd4 100644
+--- a/Source/Features/Reader/ViewModel/ReaderViewModel.swift
++++ b/Source/Features/Reader/ViewModel/ReaderViewModel.swift
+@@ -69,7 +69,14 @@ class ReaderViewModel: ViewModelBase {
+     var nativeReaderDestinationWillChange: (@MainActor (LibraryReaderDestination?) -> Void)?
+     #endif
+     var searchText: String = ""
+-    var currentLocator: TextLocator? { readerState.currentLocator }
++    var currentLocator: TextLocator? {
++        #if os(iOS)
++        readerState.currentLocator
++        #else
++        currentBook?.backendLocator == nil ? nil
++            : (currentDestination?.sectionLocator ?? backendSection?.locator ?? currentBook?.backendLocator)
++        #endif
++    }
+     var navigationItems: [LibraryNavigationItem] = []
+     var backendRenderModel: LibraryReaderRenderModel?
+     var selectedSegmentLocator: TextLocator?
+diff --git a/Source/Features/Reader/macOS/IbarotTextVC.swift b/Source/Features/Reader/macOS/IbarotTextVC.swift
+index 1cedad4692..a04ed7c989 100644
+--- a/Source/Features/Reader/macOS/IbarotTextVC.swift
++++ b/Source/Features/Reader/macOS/IbarotTextVC.swift
+@@ -26,6 +26,9 @@ class IbarotTextVC: NSViewController {
+ 
+     private let defaultFontSize: CGFloat = 18.0
+     private var pendingRestoreTask: Task<Void, Never>?
++    private var pendingBackendInvocation: ReaderInitialContentRequest?
++    private var pendingBackendSelection: NSRange?
++    private var pendingBackendScrollPosition: CGPoint?
+ 
+     // MARK: - Window Title Properties
+ 
+@@ -71,7 +74,12 @@ class IbarotTextVC: NSViewController {
+ 
+     private func bindContentPayload() {
+         viewModel.onPayloadChanged = { [weak self] payload in
+-            guard let self, !payload.text.isEmpty else { return }
++            guard let self else { return }
++            if payload.content == nil, viewModel.currentBook?.backendLocator != nil {
++                textView.clearBackendPresentation()
++                return
++            }
++            guard !payload.text.isEmpty else { return }
+             let options = IbarotTextOptions(
+                 content: payload.content,
+                 color: NSColor.header,
+@@ -375,6 +383,7 @@ class IbarotTextVC: NSViewController {
+     // MARK: - State Management
+ 
+     func clearUI() {
++        cancelPendingBackendPresentation()
+         textView.string.removeAll()
+         sidebarVC?.cleanUpOutlineView()
+         viewModel.cleanUpState()
+@@ -448,6 +457,12 @@ extension IbarotTextVC {
+         _ book: BooksData,
+         loadContent: Bool = true
+     ) async throws {
++        cancelPendingBackendPresentation()
++        if book.backendLocator != nil {
++            didChangeBook(book: book)
++            loadContent ? viewModel.loadInitialContent() : viewModel.loadTOC(book: book)
++            return
++        }
+         do {
+             try await viewModel.connectBookWithBundleFallback(book)
+             didChangeBook(book: book)
+@@ -469,6 +484,7 @@ extension IbarotTextVC {
+     }
+ 
+     func handleDelegate(_ contentId: Int, fromResults: Bool = false) {
++        cancelPendingBackendPresentation()
+         guard currentBook != nil else {
+             Task { @MainActor in
+                 textView?.string = "Konten tidak ditemukan"
+@@ -480,6 +496,7 @@ extension IbarotTextVC {
+     }
+ 
+     func openAnnotation(_ annotation: Annotation) async throws {
++        cancelPendingBackendPresentation()
+         let bkId = annotation.bkId
+         let contentId = annotation.contentId
+         guard let book = LibraryDataManager.shared.getBook([bkId]).first else {
+@@ -490,6 +507,13 @@ extension IbarotTextVC {
+             return
+         }
+ 
++        if book.backendLocator != nil {
++            didChangeBook(book: book)
++            guard let load = beginBackendSelection(contentId, book: book) else { return }
++            await awaitBackendPresentation(load, annotation: annotation)
++            return
++        }
++
+         pendingRestoreTask?.cancel()
+         pendingRestoreTask = nil
+ 
+@@ -513,6 +537,7 @@ extension IbarotTextVC {
+     }
+ 
+     func openHistory(book: BooksData, contentId: Int?) async throws {
++        cancelPendingBackendPresentation()
+         pendingRestoreTask?.cancel()
+         pendingRestoreTask = nil
+ 
+@@ -534,6 +559,13 @@ extension IbarotTextVC: SidebarDelegate {
+ 
+     func didSelectItem(_ id: Int, title: String) {
+         lastSelectedContentIdFromSidebar = id
++        if let book = currentBook, book.backendLocator != nil {
++            cancelPendingBackendPresentation()
++            guard let load = beginBackendSelection(id, book: book) else { return }
++            startBackendPresentation(load, selection: nil, query: nil, mode: nil,
++                nearDistance: 10, scrollPosition: nil, tocTitle: title)
++            return
++        }
+         handleDelegate(id)
+ 
+         if !title.isEmpty {
+@@ -557,7 +589,95 @@ extension IbarotTextVC: LibraryDelegate {
+ // MARK: - OptionSearchDelegate
+ 
+ extension IbarotTextVC: OptionSearchDelegate {
++    func didSelectBackendResult(_ result: SearchResultItem, book: BooksData,
++                                query: String, mode: SearchMode?, nearDistance: Int) async {
++        guard let locator = result.backendLocator, let work = book.backendLocator,
++              locator.backend == work.backend, locator.workKey == work.workKey else { return }
++        cancelPendingBackendPresentation()
++        didChangeBook(book: book)
++        guard let load = viewModel.beginMacBackendContent(book: book, locator: locator,
++            versionIntent: .init(searchBackend: locator.backend,
++                title: result.versionTitle, language: result.resultLanguage)) else { return }
++        await awaitBackendPresentation(load, query: query, mode: mode, nearDistance: nearDistance)
++    }
++
++    private func beginBackendSelection(_ contentId: Int, book: BooksData) -> MacReaderContentLoad? {
++        guard let work = book.backendLocator,
++              let resolved = ReaderDestinationResolver.resolve(contentID: contentId, in: work,
++                registeredLocator: LegacyIdentityRegistry.shared.locator(for: contentId)) else { return nil }
++        return viewModel.beginMacBackendContent(book: book,
++            locator: resolved.focusLocator ?? resolved.sectionLocator, versionIntent: .preserve)
++    }
++
++    private func awaitBackendPresentation(_ load: MacReaderContentLoad, query: String? = nil,
++                                          mode: SearchMode? = nil, nearDistance: Int = 10,
++                                          annotation: Annotation? = nil) async {
++        let task = startBackendPresentation(load, selection: nil, query: query,
++            mode: mode, nearDistance: nearDistance, scrollPosition: nil, annotation: annotation)
++        // These typed routes issue their section task directly. Retain that
++        // exact task even if cancellation precedes the layout-settle await.
++        let contentTask = load.isCurrent(in: viewModel) ? viewModel.backendLoadTask : nil
++        await withTaskCancellationHandler {
++            await task.value
++        } onCancel: {
++            contentTask?.cancel()
++            load.invocation.invalidate()
++            task.cancel()
++        }
++    }
++
++    private func cancelPendingBackendPresentation() {
++        guard let request = pendingBackendInvocation else { return }
++        let contentTask = request.isCurrent ? viewModel.backendLoadTask : nil
++        pendingRestoreTask?.cancel()
++        contentTask?.cancel()
++        request.invalidate()
++        pendingBackendInvocation = nil
++        pendingBackendSelection = nil
++        pendingBackendScrollPosition = nil
++        pendingRestoreTask = nil
++    }
++
++    @discardableResult
++    private func startBackendPresentation(_ load: MacReaderContentLoad,
++                                          selection: NSRange?, query: String?, mode: SearchMode?,
++                                          nearDistance: Int, scrollPosition: CGPoint?,
++                                          annotation: Annotation? = nil, tocTitle: String? = nil) -> Task<Void, Never> {
++        pendingRestoreTask?.cancel()
++        pendingBackendInvocation?.invalidate()
++        pendingBackendInvocation = load.invocation
++        pendingBackendSelection = selection
++        pendingBackendScrollPosition = scrollPosition
++        let task = Task { @MainActor [weak self] in
++            guard let self else { load.invocation.invalidate(); return }
++            defer {
++                if Task.isCancelled { load.cancel(in: viewModel) }
++                if pendingBackendInvocation === load.invocation {
++                    pendingBackendInvocation = nil
++                    pendingBackendSelection = nil
++                    pendingBackendScrollPosition = nil
++                    pendingRestoreTask = nil
++                }
++            }
++            await waitForSearchLayoutSettle()
++            guard !Task.isCancelled, pendingBackendInvocation === load.invocation,
++                  let publication = await viewModel.completeMacBackendContent(load),
++                  !Task.isCancelled, pendingBackendInvocation === load.invocation else { return }
++            _ = await textView.restoreBackendPresentation(publication, selection: selection,
++                query: query, mode: mode, nearDistance: nearDistance, scrollPosition: scrollPosition,
++                annotation: annotation, tocTitle: tocTitle)
++        }
++        pendingRestoreTask = task
++        return task
++    }
++
+     func didSelectResult(for id: Int, highlightText: String, mode: SearchMode?, nearDistance: Int) async {
++        if let book = currentBook, book.backendLocator != nil {
++            cancelPendingBackendPresentation()
++            guard let load = beginBackendSelection(id, book: book) else { return }
++            await awaitBackendPresentation(load, query: highlightText, mode: mode, nearDistance: nearDistance)
++            return
++        }
+         if viewModel.currentContentId != id { handleDelegate(id) }
+         await textDelegate?.highlightAndScrollToText(highlightText, mode: mode, nearDistance: nearDistance)
+     }
+@@ -620,7 +740,10 @@ extension IbarotTextVC: TarjamahBDelegate {
+ 
+ extension IbarotTextVC: ReaderStateComponent {
+     func updateState(_ state: inout ReaderState) {
+-        if let textView, let ts = textView.textStorage, ts.length > 0 {
++        if pendingBackendInvocation != nil {
++            state.selectedRange = pendingBackendSelection
++            state.scrollPosition = pendingBackendScrollPosition
++        } else if let textView, let ts = textView.textStorage, ts.length > 0 {
+             state.selectedRange = textView.selectedRange()
+ 
+             if pendingRestoreTask == nil, let scrollView = textView.enclosingScrollView {
+@@ -655,6 +778,19 @@ extension IbarotTextVC: ReaderStateComponent {
+         guard state.hasContent, let book = state.currentBook
+         else { clearUI(); return }
+ 
++        if book.backendLocator != nil {
++            cancelPendingBackendPresentation()
++            libraryVC?.dataVM.viewModel.selectedBookName = book.book
++            if libraryVC?.dataVM.isSetupComplete == true {
++                libraryVC?.dataVM.restoreSelection(byBookName: book.book)
++            }
++            guard let load = viewModel.beginMacBackendRestore(from: state) else { return }
++            startBackendPresentation(load, selection: state.selectedRange, query: state.searchQuery,
++                mode: state.searchModeRaw.flatMap(SearchMode.init(rawValue:)),
++                nearDistance: state.searchNearDistance ?? 10, scrollPosition: state.scrollPosition)
++            return
++        }
++
+         try? viewModel.bookConnection.connect(archive: book.archive)
+ 
+         if AppConfig.isUsingBundleMode,
+@@ -704,6 +840,7 @@ extension IbarotTextVC: ReaderStateComponent {
+     }
+ 
+     func cleanUpState() {
++        cancelPendingBackendPresentation()
+         pendingRestoreTask?.cancel()
+         pendingRestoreTask = nil
+         clearUI()
+diff --git a/Source/Features/Search/macOS/OptionSearchPopover.swift b/Source/Features/Search/macOS/OptionSearchPopover.swift
+index 8863c422cb..06a19ef375 100644
+--- a/Source/Features/Search/macOS/OptionSearchPopover.swift
++++ b/Source/Features/Search/macOS/OptionSearchPopover.swift
+@@ -48,14 +48,22 @@ enum OptionSearchPopover {
+         pop.show(relativeTo: sender.bounds, of: sender, preferredEdge: .maxY)
+         vc.compactButton()
+ 
+-        vc.onSelectedItem = { [weak delegate] id, query, mode, nearDistance in
+-            Task {
+-                await delegate?.didSelectResult(
+-                    for: id,
+-                    highlightText: query,
+-                    mode: mode,
+-                    nearDistance: Int(nearDistance) ?? 10
+-                )
++        if let reader = delegate as? IbarotTextVC {
++            // Preserve the original rich result through the existing Reader route.
++            // The numeric callback must not deliver the same selection again.
++            vc.itemDelegate = reader
++            vc.onSelectedItem = nil
++        } else {
++            vc.itemDelegate = nil
++            vc.onSelectedItem = { [weak delegate] id, query, mode, nearDistance in
++                Task {
++                    await delegate?.didSelectResult(
++                        for: id,
++                        highlightText: query,
++                        mode: mode,
++                        nearDistance: Int(nearDistance) ?? 10
++                    )
++                }
+             }
+         }
+ 
+diff --git a/Source/Features/Search/macOS/OptionSearchVC.swift b/Source/Features/Search/macOS/OptionSearchVC.swift
+index 4320a4d262..aaf0f4561d 100644
+--- a/Source/Features/Search/macOS/OptionSearchVC.swift
++++ b/Source/Features/Search/macOS/OptionSearchVC.swift
+@@ -703,13 +703,19 @@ extension OptionSearchVC: LibraryViewDelegate {
+         }
+ 
+         // Penggunaan Task sudah benar di sini, tidak perlu Task.detached lagi
+-        await delegate?.didSelectBook(for: bookData, loadContent: false)
+-        await itemDelegate?.didSelectResult(
+-            for: book.bookId,
+-            highlightText: searchText,
+-            mode: viewModel.searchMode,
+-            nearDistance: viewModel.nearDistance
+-        )
++        if book.backendLocator != nil, bookData.backendLocator != nil,
++           let reader = itemDelegate as? IbarotTextVC {
++            await reader.didSelectBackendResult(book, book: bookData, query: searchText,
++                mode: viewModel.searchMode, nearDistance: viewModel.nearDistance)
++        } else {
++            await delegate?.didSelectBook(for: bookData, loadContent: false)
++            await itemDelegate?.didSelectResult(
++                for: book.bookId,
++                highlightText: searchText,
++                mode: viewModel.searchMode,
++                nearDistance: viewModel.nearDistance
++            )
++        }
+         onSelectedItem?(
+             book.bookId,
+             searchField.stringValue,
+diff --git a/Source/UI/macOS/TextView/IbarotTextView.swift b/Source/UI/macOS/TextView/IbarotTextView.swift
+index e3b24ec57d..52e03221b2 100644
+--- a/Source/UI/macOS/TextView/IbarotTextView.swift
++++ b/Source/UI/macOS/TextView/IbarotTextView.swift
+@@ -32,9 +32,71 @@ class IbarotTextView: NSTextView {
+     private var annotationCancellable: AnyCancellable?
+     private let taskQueue = SerialTaskQueue()
+ 
++    private struct BackendRenderReceipt: Sendable {
++        let publication: MacReaderContentPublication
++        let task: Task<Void, Never>
++    }
++    private var queuedBackendRender: BackendRenderReceipt?
++    private var renderedBackendPublication: MacReaderContentPublication?
++    private var renderedBackendIdentity: UUID?
++
++    private enum AnnotationActionOwner: Sendable {
++        case legacy
++        case backend(MacReaderContentPublication, UUID)
++    }
++
++    private func captureAnnotationActionOwner() -> AnnotationActionOwner? {
++        guard viewModel?.currentBook?.backendLocator != nil else { return .legacy }
++        guard let publication = renderedBackendPublication, let identity = renderedBackendIdentity,
++              let reader = viewModel, publication.isCurrent(in: reader),
++              currentRenderResult?.sourceText.utf8.elementsEqual(publication.content.nash.utf8) == true else { return nil }
++        return .backend(publication, identity)
++    }
++
++    private func annotationActionIsCurrent(_ owner: AnnotationActionOwner) -> Bool {
++        switch owner {
++        case .legacy:
++            return viewModel?.currentBook?.backendLocator == nil
++        case let .backend(publication, identity):
++            guard let reader = viewModel else { return false }
++            return renderedBackendIdentity == identity
++                && renderedBackendPublication?.token == publication.token
++                && publication.isCurrent(in: reader)
++                && currentRenderResult?.sourceText.utf8.elementsEqual(publication.content.nash.utf8) == true
++        }
++    }
++
++    private struct AnnotationMenuSelection {
++        let owner: AnnotationActionOwner
++        let displayedRange: NSRange
++        let sourceRange: NSRange
++    }
++
++    private func annotationMenuSelectionIsCurrent(_ selection: AnnotationMenuSelection) -> Bool {
++        guard annotationActionIsCurrent(selection.owner) else { return false }
++        if case .backend = selection.owner {
++            return selectedRange() == selection.displayedRange
++                && sourceRange(forDisplayedRange: selection.displayedRange) == selection.sourceRange
++        }
++        return true
++    }
++
++    private func menuSelection(from sender: NSView) -> AnnotationMenuSelection? {
++        var current: NSView? = sender
++        while let view = current {
++            if let selection = view.enclosingMenuItem?.representedObject as? AnnotationMenuSelection {
++                return selection
++            }
++            current = view.superview
++        }
++        return nil
++    }
++
+     override var string: String {
+         didSet {
+             currentRenderResult = nil
++            renderedBackendPublication = nil
++            renderedBackendIdentity = nil
+             let attributedString = NSMutableAttributedString(
+                 string: string,
+                 attributes: state.defaultAttributes
+@@ -90,10 +152,10 @@ class IbarotTextView: NSTextView {
+     }
+ 
+     override func clicked(onLink link: Any, at charIndex: Int) {
+-        guard state.clickableAnnotation else { return }
++        guard state.clickableAnnotation, let owner = captureAnnotationActionOwner() else { return }
+ 
+         DispatchQueue.main.async { [weak self] in
+-            guard let self else { return }
++            guard let self, annotationActionIsCurrent(owner) else { return }
+             // single click → tampilkan popover
+             if let urlStr = link as? String,
+                let id = Int64(urlStr),
+@@ -326,23 +388,26 @@ class IbarotTextView: NSTextView {
+         }
+     }
+ 
+-    private func insertRemovedLinks(removedLinks: [(range: NSRange, value: Any)]) {
+-        guard state.clickableAnnotation, !annotations.isEmpty,
++    private func insertRemovedLinks(removedLinks: [(range: NSRange, value: Any)],
++                                    owner: AnnotationActionOwner?) {
++        guard let owner, annotationActionIsCurrent(owner), state.clickableAnnotation, !annotations.isEmpty,
+               let ts = textStorage, !removedLinks.isEmpty
+         else { return }
+ 
+-        DispatchQueue.main.async { [weak ts] in
+-            guard let ts else { return }
++        DispatchQueue.main.async { [weak self, weak ts] in
++            guard let self, let ts, annotationActionIsCurrent(owner) else { return }
+             ts.beginEditing()
++            defer { ts.endEditing() }
+             for linkInfo in removedLinks {
++                guard annotationActionIsCurrent(owner) else { return }
+                 guard linkInfo.range.location + linkInfo.range.length <= ts.length else { continue }
+                 ts.addAttribute(.link, value: linkInfo.value, range: linkInfo.range)
+             }
+-            ts.endEditing()
+         }
+     }
+ 
+     override func menu(for event: NSEvent) -> NSMenu? {
++        let owner = captureAnnotationActionOwner()
+         var removedLinks: [(range: NSRange, value: Any)] = []
+ 
+         let pointInView = convert(event.locationInWindow, from: nil)
+@@ -351,18 +416,21 @@ class IbarotTextView: NSTextView {
+         removeAnnotationsLinks(clickedCharIndex: clickedCharIndex, removedLinks: &removedLinks)
+ 
+         defer {
+-            insertRemovedLinks(removedLinks: removedLinks)
++            insertRemovedLinks(removedLinks: removedLinks, owner: owner)
+         }
+ 
+         guard let menu = super.menu(for: event),
++              let owner, annotationActionIsCurrent(owner),
+               contentKey() != nil, selectedRange().length > 0
+         else {
+             return menu
+         }
+ 
+         let filtered = filterMenuItems(menu)
+-        let groupA = buildHighlightGroup()
+-        let editItems = buildNoteItem(clickedCharIndex: clickedCharIndex)
++        let selection = AnnotationMenuSelection(owner: owner, displayedRange: selectedRange(),
++            sourceRange: sourceRange(forDisplayedRange: selectedRange()))
++        let groupA = buildHighlightGroup(selection: selection)
++        let editItems = buildNoteItem(clickedCharIndex: clickedCharIndex, owner: owner)
+         let categorized = categorizeMenuItems(filtered)
+ 
+         menu.removeAllItems()
+@@ -434,19 +502,20 @@ class IbarotTextView: NSTextView {
+             accessibilityDescription: nil
+         )
+ 
+-    private func buildNoteItem(clickedCharIndex: Int?) -> [NSMenuItem] {
++    private func buildNoteItem(clickedCharIndex: Int?, owner: AnnotationActionOwner) -> [NSMenuItem] {
+         guard bkId != nil, contentId != nil else { return [] }
+         var extraItems: [NSMenuItem] = []
+ 
+         let displayedSelection = selectedRange()
+         if let found = findAnnotationAtLocationOrSelection(clickedCharIndex: clickedCharIndex, displayedSelection: displayedSelection) {
+             if let noteId = found.existing.id {
+-                extraItems.append(buildEditNoteItem(noteId: noteId, charIndex: found.charIndex, annotation: found.existing))
++                extraItems.append(buildEditNoteItem(noteId: noteId, charIndex: found.charIndex, annotation: found.existing, owner: owner))
+             }
+-            extraItems.append(buildDeleteItem(found.existing))
++            extraItems.append(buildDeleteItem(found.existing, owner: owner))
+         } else {
+             let noteItem = NSMenuItem(title: String(localized: .Annotation.addNote), action: #selector(annotateSelection(_:)), keyEquivalent: "")
+             noteItem.image = quoteImage
++            noteItem.representedObject = owner
+             noteItem.target = self
+             extraItems.append(noteItem)
+         }
+@@ -549,12 +618,19 @@ class IbarotTextView: NSTextView {
+         let noteId: Int64
+         let charIndex: Int
+         let annotation: Annotation
++        let owner: AnnotationActionOwner
++    }
++
++    private struct DeleteMenuItemContext {
++        let id: Int64?
++        let owner: AnnotationActionOwner
+     }
+ 
+     private func buildEditNoteItem(
+         noteId: Int64,
+         charIndex: Int,
+-        annotation: Annotation
++        annotation: Annotation,
++        owner: AnnotationActionOwner
+     ) -> NSMenuItem {
+         let item = NSMenuItem(
+             title: String(localized: .Annotation.editNote),
+@@ -565,12 +641,12 @@ class IbarotTextView: NSTextView {
+             systemSymbolName: "quote.bubble",
+             accessibilityDescription: ""
+         )
+-        item.representedObject = NoteMenuItemContext(noteId: noteId, charIndex: charIndex, annotation: annotation)
++        item.representedObject = NoteMenuItemContext(noteId: noteId, charIndex: charIndex, annotation: annotation, owner: owner)
+         item.target = self
+         return item
+     }
+ 
+-    private func buildDeleteItem(_ annotation: Annotation) -> NSMenuItem {
++    private func buildDeleteItem(_ annotation: Annotation, owner: AnnotationActionOwner) -> NSMenuItem {
+         let title =
+             annotation.note == nil
+                 ? String(localized: .Annotation.deleteHighlight) : String(localized: .Annotation.deleteHighlightNote)
+@@ -584,7 +660,7 @@ class IbarotTextView: NSTextView {
+             systemSymbolName: "trash",
+             accessibilityDescription: nil
+         )
+-        item.representedObject = annotation.id as Any
++        item.representedObject = DeleteMenuItemContext(id: annotation.id, owner: owner)
+         item.target = self
+ 
+         return item
+@@ -663,18 +739,9 @@ class IbarotTextView: NSTextView {
+     }
+ 
+     @objc private func deleteAnnotationMenuItem(_ sender: NSMenuItem) {
+-        guard let idAny = sender.representedObject else { return }
+-        let id: Int64? = if let i = idAny as? Int64 {
+-            i
+-        } else if let i = idAny as? Int {
+-            Int64(i)
+-        } else {
+-            nil
+-        }
+-
+-        guard let annId = id else { return }
+-
+-        onDeleteAnnotation?(annId)
++        guard let context = sender.representedObject as? DeleteMenuItemContext,
++              annotationActionIsCurrent(context.owner), let id = context.id else { return }
++        onDeleteAnnotation?(id)
+     }
+ 
+     // MARK: - applyHighlightWithColor
+@@ -684,11 +751,14 @@ class IbarotTextView: NSTextView {
+         with color: NSColor,
+         mode: AnnotationMode
+     ) throws {
++        guard let owner = captureAnnotationActionOwner() else { return }
+         defer {
+-            if selectedRange.length > 0 {
+-                setSelectedRange(NSRange(location: selectedRange.location, length: 0))
++            if annotationActionIsCurrent(owner) {
++                if selectedRange.length > 0 {
++                    setSelectedRange(NSRange(location: selectedRange.location, length: 0))
++                }
++                colorMenuView.reloadColors()
+             }
+-            colorMenuView.reloadColors()
+         }
+ 
+         guard selectedRange.length > 0 else { return }
+@@ -732,6 +802,10 @@ class IbarotTextView: NSTextView {
+     }
+ 
+     @IBAction func annotateSelection(_ sender: Any?) {
++        if let item = sender as? NSMenuItem, let owner = item.representedObject as? AnnotationActionOwner {
++            guard annotationActionIsCurrent(owner) else { return }
++        }
++        guard captureAnnotationActionOwner() != nil else { return }
+         let displayedSelection = selectedRange()
+         let selection = sourceRange(forDisplayedRange: displayedSelection)
+         guard selection.location != NSNotFound,
+@@ -857,6 +931,7 @@ class IbarotTextView: NSTextView {
+ 
+     @objc private func showNoteFromMenu(_ sender: NSMenuItem) {
+         if let context = sender.representedObject as? NoteMenuItemContext {
++            guard annotationActionIsCurrent(context.owner) else { return }
+             let charRange = NSRange(location: context.charIndex, length: 1)
+             presentAnnotationEditor(context.annotation, displayedRange: charRange)
+         }
+@@ -942,13 +1017,39 @@ class IbarotTextView: NSTextView {
+ }
+ 
+ extension IbarotTextView: TextViewRenderable {
++    /// The original backend loader emits an empty payload before suspension.
++    /// Cancel its predecessor's queue before removing the visible native body.
++    func clearBackendPresentation() {
++        taskQueue.cancelAll()
++        queuedBackendRender = nil
++        renderedBackendPublication = nil
++        renderedBackendIdentity = nil
++        footnoteRanges = []
++        if let scrollView = enclosingScrollView {
++            ReusableFunc.closeProgressWindow(scrollView.contentView)
++        }
++        string = ""
++    }
++
+     func loadIbarotText(
+         _ text: String,
+         options: IbarotTextOptions = .init()
+     ) {
+         guard let scrollView = enclosingScrollView else { return }
++        let backendPublication: MacReaderContentPublication?
++        if let content = options.content, content.backendLocator != nil {
++            guard let reader = viewModel, let token = reader.loadedBackendContentToken,
++                  let publication = MacReaderContentPublication(reader: reader, token: token,
++                      version: reader.loadedBackendTextVersion, content: content) else { return }
++            backendPublication = publication
++        } else {
++            backendPublication = nil
++        }
+         ReusableFunc.showProgressWindow(scrollView.contentView)
+         taskQueue.cancelAll()
++        queuedBackendRender = nil
++        renderedBackendPublication = nil
++        renderedBackendIdentity = nil
+ 
+         var scrollPercentage: CGFloat = 0
+         var visibleRect: NSRect = .zero
+@@ -960,7 +1061,7 @@ extension IbarotTextView: TextViewRenderable {
+         let targetBkId = options.content != nil ? bkId : (viewModel?.currentBook?.id ?? bkId)
+         let targetContentId = options.content?.id ?? (viewModel?.currentContentId ?? contentId)
+ 
+-        taskQueue.enqueue { [weak self] in
++        let renderTask = taskQueue.enqueue { [weak self] in
+             guard let self, !Task.isCancelled else { return }
+ 
+             let renderResult = renderer.render(
+@@ -978,17 +1079,34 @@ extension IbarotTextView: TextViewRenderable {
+             }
+ 
+             await MainActor.run { [weak self] in
+-                defer { ReusableFunc.closeProgressWindow(scrollView.contentView) }
+                 guard let self, !Task.isCancelled else { return }
++                if let publication = backendPublication {
++                    guard let reader = viewModel, publication.isCurrent(in: reader),
++                          renderResult.sourceText.utf8.elementsEqual(publication.content.nash.utf8) else { return }
++                }
++                defer { ReusableFunc.closeProgressWindow(scrollView.contentView) }
+                 applyRenderedContent(
+                     renderResult: renderResult,
+                     options: options,
+                     scrollPercentage: scrollPercentage,
+                     visibleRect: visibleRect,
+-                    scrollView: scrollView
++                    scrollView: scrollView,
++                    validating: {
++                        guard let publication = backendPublication else { return true }
++                        guard let reader = self.viewModel else { return false }
++                        return !Task.isCancelled && publication.isCurrent(in: reader)
++                    }
+                 )
++                if let publication = backendPublication,
++                   let reader = viewModel, publication.isCurrent(in: reader) {
++                    renderedBackendPublication = publication
++                    renderedBackendIdentity = UUID()
++                }
+             }
+         }
++        if let publication = backendPublication {
++            queuedBackendRender = BackendRenderReceipt(publication: publication, task: renderTask)
++        }
+     }
+ 
+     @MainActor
+@@ -997,22 +1115,28 @@ extension IbarotTextView: TextViewRenderable {
+         options: IbarotTextOptions,
+         scrollPercentage: CGFloat,
+         visibleRect: NSRect,
+-        scrollView: NSScrollView
++        scrollView: NSScrollView,
++        validating isCurrent: (() -> Bool)? = nil
+     ) {
+-        guard let textStorage else { return }
++        guard isCurrent?() ?? true, let textStorage else { return }
+ 
+         currentRenderResult = renderResult
+         footnoteRanges = renderResult.footnoteRanges
+         let finalAttributedString = NSMutableAttributedString(attributedString: renderResult.attributedString)
+ 
+         textStorage.beginEditing()
+-        textStorage.setAttributedString(finalAttributedString)
+-        renderer.applyAnnotations(
+-            annotations, to: textStorage,
+-            showHarakat: state.showHarakat,
+-            replacementEvents: renderResult.replacementEvents
+-        )
++        if isCurrent?() ?? true {
++            textStorage.setAttributedString(finalAttributedString)
++        }
++        if isCurrent?() ?? true {
++            renderer.applyAnnotations(
++                annotations, to: textStorage,
++                showHarakat: state.showHarakat,
++                replacementEvents: renderResult.replacementEvents
++            )
++        }
+         textStorage.endEditing()
++        guard isCurrent?() ?? true else { return }
+ 
+         if options.keepScrollPosition == true {
+             scrollView.restoreScrollPosition(percentage: scrollPercentage, originX: visibleRect.origin.x)
+@@ -1021,45 +1145,170 @@ extension IbarotTextView: TextViewRenderable {
+         }
+     }
+ 
++    /// This awaits the task that actually applied the original attributed text.
++    /// A completed section fetch or equal source bytes alone are insufficient.
++    @MainActor
++    private func awaitBackendRender(_ publication: MacReaderContentPublication) async -> Bool {
++        guard let reader = viewModel, publication.isCurrent(in: reader),
++              let receipt = queuedBackendRender, receipt.publication.token == publication.token else { return false }
++        await withTaskCancellationHandler {
++            await receipt.task.value
++        } onCancel: {
++            receipt.task.cancel()
++        }
++        return !Task.isCancelled && !receipt.task.isCancelled
++            && publication.isCurrent(in: reader)
++            && renderedBackendPublication?.token == publication.token
++            && currentRenderResult?.sourceText.utf8.elementsEqual(publication.content.nash.utf8) == true
++    }
++
++    @MainActor
++    private final class BackendPresentationOutcome { var applied = false }
++
++    /// Original AppKit presentation, sequenced after the matching original
++    /// render task. The legacy TextViewRenderable entry points remain unchanged.
++    @MainActor
++    func restoreBackendPresentation(_ publication: MacReaderContentPublication,
++                                    selection: NSRange?, query: String?, mode: SearchMode?,
++                                    nearDistance: Int, scrollPosition: CGPoint?,
++                                    annotation: Annotation? = nil, tocTitle: String? = nil) async -> Bool {
++        guard await awaitBackendRender(publication), !Task.isCancelled else { return false }
++        let outcome = BackendPresentationOutcome()
++        let task = taskQueue.enqueue { [weak self] in
++            guard !Task.isCancelled else { return }
++            await MainActor.run { [weak self] in
++                guard let self, let reader = viewModel, let storage = textStorage,
++                      let rendered = currentRenderResult else { return }
++                let isCurrent = {
++                    !Task.isCancelled && publication.isCurrent(in: reader)
++                        && self.renderedBackendPublication?.token == publication.token
++                        && self.currentRenderResult?.sourceText.utf8.elementsEqual(publication.content.nash.utf8) == true
++                }
++                guard isCurrent() else { return }
++                if let selection, selection.location != NSNotFound, selection.location >= 0,
++                   selection.length >= 0, selection.location <= storage.length,
++                   selection.length <= storage.length - selection.location {
++                    setSelectedRange(selection)
++                    guard isCurrent() else { return }
++                    if window?.isKeyWindow == true { window?.makeFirstResponder(self) }
++                }
++                guard isCurrent() else { return }
++                let focusRange = reader.backendRenderModel?.renderedSegment(for: publication.focusLocator).map {
++                    rendered.displayedRange(forSourceRange: $0.visualRange)
++                }.flatMap { range -> NSRange? in
++                    guard range.location != NSNotFound, range.location >= 0, range.length > 0,
++                          range.location <= storage.length, range.length <= storage.length - range.location else { return nil }
++                    return range
++                }
++                var matches: [NSRange] = []
++                if let query, !query.isEmpty {
++                    guard isCurrent() else { return }
++                    matches = storage.highlightSearchText(searchText: query, mode: mode,
++                        baseColor: .highlightText, nearDistance: nearDistance)
++                }
++                guard isCurrent() else { return }
++                let target = focusRange.map { focus in
++                    matches.first { NSIntersectionRange($0, focus).length > 0 } ?? focus
++                } ?? matches.first
++                if let target { scrollAndShowFindIndicator(for: target, validating: isCurrent) }
++                guard isCurrent() else { return }
++                if let annotation, annotation.bkId == reader.currentBook?.id,
++                   annotation.contentId == publication.content.id {
++                    let range = displayedRange(for: annotation)
++                    guard range.location != NSNotFound, range.location >= 0, range.length >= 0,
++                          range.location <= storage.length, range.length <= storage.length - range.location else { return }
++                    scrollAndShowFindIndicator(for: range, validating: isCurrent)
++                }
++                guard isCurrent() else { return }
++                if let tocTitle, !tocTitle.isEmpty {
++                    if let range = storage.string.findTOCMatchingRange(title: tocTitle) {
++                        scrollAndShowFindIndicator(for: range, validating: isCurrent)
++                    } else if isCurrent() {
++                        scrollToBeginningOfDocument(nil)
++                    }
++                }
++                guard isCurrent() else { return }
++                if let scrollPosition { applyBackendScrollPosition(scrollPosition, validating: isCurrent) }
++                guard isCurrent() else { return }
++                outcome.applied = true
++            }
++        }
++        await withTaskCancellationHandler {
++            await task.value
++        } onCancel: {
++            task.cancel()
++        }
++        return outcome.applied && !Task.isCancelled && !task.isCancelled
++    }
++
++    @MainActor
++    private func applyBackendScrollPosition(_ position: CGPoint, validating isCurrent: () -> Bool) {
++        guard isCurrent(), let scrollView = enclosingScrollView,
++              position.y > 0, let tlm = textLayoutManager else { return }
++        let viewportHeight = max(scrollView.contentView.bounds.height, 400)
++        let targetY = position.y + viewportHeight
++        tlm.enumerateTextLayoutFragments(from: tlm.documentRange.location, options: [.ensuresLayout]) { fragment in
++            fragment.layoutFragmentFrame.maxY < targetY
++        }
++        guard isCurrent() else { return }
++        scrollView.contentView.layoutSubtreeIfNeeded()
++        guard isCurrent() else { return }
++        scrollView.contentView.scroll(to: NSPoint(x: .zero, y: max(0, position.y)))
++        guard isCurrent() else { return }
++        scrollView.reflectScrolledClipView(scrollView.contentView)
++        guard isCurrent() else { return }
++        tlm.textViewportLayoutController.layoutViewport()
++    }
++
+     @MainActor
+     func highlightAndScrollToAnns(_ ann: Annotation) async {
++        guard let owner = captureAnnotationActionOwner() else { return }
+         taskQueue.enqueue { [weak self] in
+             guard let self, !Task.isCancelled else { return }
+             await MainActor.run { [weak self] in
+-                guard let self else { return }
++                guard let self, !Task.isCancelled, annotationActionIsCurrent(owner) else { return }
+                 let r = displayedRange(for: ann)
+-                scrollAndShowFindIndicator(for: r)
++                scrollAndShowFindIndicator(for: r, validating: {
++                    !Task.isCancelled && self.annotationActionIsCurrent(owner)
++                })
+             }
+         }
+     }
+ 
+     @MainActor
+     func highlightAndScrollToText(_ searchText: String, mode: SearchMode?, nearDistance: Int) async {
++        guard let owner = captureAnnotationActionOwner() else { return }
+         taskQueue.enqueue { [weak self] in
+             guard let self, !Task.isCancelled else { return }
+             await MainActor.run { [weak self] in
+-                guard let self, let firstRange = textStorage?.highlightSearchText(
++                guard let self, !Task.isCancelled, annotationActionIsCurrent(owner),
++                      let firstRange = textStorage?.highlightSearchText(
+                     searchText: searchText,
+                     mode: mode,
+                     baseColor: .highlightText,
+                     nearDistance: nearDistance
+                 ).first else { return }
+-                scrollAndShowFindIndicator(for: firstRange)
++                scrollAndShowFindIndicator(for: firstRange, validating: {
++                    !Task.isCancelled && self.annotationActionIsCurrent(owner)
++                })
+             }
+         }
+     }
+ 
+     @MainActor
+     func scrollToTOC(title: String) async {
++        guard let owner = captureAnnotationActionOwner() else { return }
+         taskQueue.enqueue { [weak self] in
+             guard let self, !Task.isCancelled else { return }
+             await MainActor.run { [weak self] in
+-                guard let self else { return }
++                guard let self, !Task.isCancelled, annotationActionIsCurrent(owner) else { return }
+                 guard let text = textStorage?.string else { return }
+ 
+                 if let range = text.findTOCMatchingRange(title: title) {
+-                    scrollAndShowFindIndicator(for: range)
+-                } else {
++                    scrollAndShowFindIndicator(for: range, validating: {
++                        !Task.isCancelled && self.annotationActionIsCurrent(owner)
++                    })
++                } else if !Task.isCancelled, annotationActionIsCurrent(owner) {
+                     scrollToBeginningOfDocument(nil)
+                 }
+             }
+@@ -1067,10 +1316,18 @@ extension IbarotTextView: TextViewRenderable {
+     }
+ 
+     func scrollTo(_ scrollPos: CGPoint) async {
++        guard let owner = captureAnnotationActionOwner() else { return }
+         await taskQueue.enqueue { [weak self] in
+             guard let self else { return }
+             await MainActor.run { [weak self] in
+-                guard let self, let scrollView = enclosingScrollView,
++                guard let self, !Task.isCancelled, annotationActionIsCurrent(owner) else { return }
++                if case .backend = owner {
++                    applyBackendScrollPosition(scrollPos, validating: {
++                        !Task.isCancelled && self.annotationActionIsCurrent(owner)
++                    })
++                    return
++                }
++                guard let scrollView = enclosingScrollView,
+                       scrollPos.y > 0, let tlm = textLayoutManager
+                 else { return }
+ 
+@@ -1089,11 +1346,16 @@ extension IbarotTextView: TextViewRenderable {
+         }.value
+     }
+ 
+-    private func scrollAndShowFindIndicator(for range: NSRange) {
++    private func scrollAndShowFindIndicator(for range: NSRange, validating isCurrent: (() -> Bool)? = nil) {
++        guard isCurrent?() ?? true else { return }
+         textLayoutManager?.ensureLayout(for: range)
++        guard isCurrent?() ?? true else { return }
+         scrollRangeToVisible(range)
++        guard isCurrent?() ?? true else { return }
+         enclosingScrollView?.contentView.layoutSubtreeIfNeeded()
++        guard isCurrent?() ?? true else { return }
+         textLayoutManager?.textViewportLayoutController.layoutViewport()
++        guard isCurrent?() ?? true else { return }
+         showFindIndicator(for: range)
+     }
+ }
+@@ -1102,8 +1364,22 @@ extension IbarotTextView {
+     // MARK: - buildHighlightGroup (pengganti)
+ 
+     /// Mengembalikan satu NSMenuItem dengan view horizontal (warna + underline).
+-    func buildHighlightGroup() -> [NSMenuItem] {
+-        [colorMenuItem, .separator()]
++    private func buildHighlightGroup(selection: AnnotationMenuSelection) -> [NSMenuItem] {
++        if case .backend = selection.owner {
++            // A retained menu must never acquire a later edition's selection.
++            // Keep its original palette controls, with a distinct captured owner.
++            let palette = AnnotationColorMenuView(target: self)
++            let frame = palette.frame
++            palette.frame = NSRect(x: 16, y: frame.origin.y, width: frame.width, height: frame.height)
++            palette.colorAction = #selector(menuDidSelectColor(_:))
++            palette.underlineAction = #selector(menuDidSelectUnderline(_:))
++            let item = NSMenuItem()
++            item.view = palette
++            item.representedObject = selection
++            return [item, .separator()]
++        }
++        colorMenuItem.representedObject = selection
++        return [colorMenuItem, .separator()]
+     }
+ 
+     // MARK: - Actions dari AnnotationColorMenuView
+@@ -1111,8 +1387,11 @@ extension IbarotTextView {
+     /// Dipanggil saat tombol warna ditekan di menu.
+     /// sender.tag = index warna di UserDefaults.recentHighlightColors
+     @objc func menuDidSelectColor(_ sender: NSButton) {
++        guard let selection = menuSelection(from: sender),
++              annotationMenuSelectionIsCurrent(selection) else { return }
+         // Tutup menu dulu
+         dismissMenu(sender)
++        guard annotationMenuSelectionIsCurrent(selection) else { return }
+ 
+         let colors = UserDefaults.standard.recentHighlightColors
+         guard sender.tag < colors.count else { return }
+@@ -1123,7 +1402,10 @@ extension IbarotTextView {
+ 
+     /// Dipanggil saat tombol underline ditekan di menu.
+     @objc func menuDidSelectUnderline(_ sender: NSButton) {
++        guard let selection = menuSelection(from: sender),
++              annotationMenuSelectionIsCurrent(selection) else { return }
+         dismissMenu(sender)
++        guard annotationMenuSelectionIsCurrent(selection) else { return }
+         underlineSelection(sender)
+     }
+ 

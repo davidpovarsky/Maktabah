@@ -1,0 +1,11 @@
+{
+  "previous_source_sha256": "e06e3f0952ab6e8f0c48da0f6ed59627c667caca83205a7d07245e503964a128",
+  "current_source_sha256": "da393ec0874b6615a2f01d784d33e1ce4542357fb75087a2537db76e742f9ed3",
+  "diff_sha256": "15f0589eb98a442c975b718abe17d97905f9fe5399ae5fee58003a47c22afafb",
+  "original_queue": "Source/Core/SearchEngine/SerialTaskQueue.swift",
+  "queue_sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375",
+  "reason": "Revalidate immediately after the awaited completion Boolean before enqueue, so an obsolete presentation cannot adopt replacement render work as its queue predecessor.",
+  "between_check_and_enqueue": "Same MainActor synchronous segment; original SerialTaskQueue enqueue only takes its Mutex and creates/stores Task, with no callback or suspension. Other TextView queue callers are MainActor. Concurrent cancellation can retire/cancel the retained A source; it cannot insert a future B render between those instructions.",
+  "queued_mutation": "Existing immutable publication/current-native-body checks remain inside MainActor and between selection, first-responder, highlighting and guarded scroll operations. New source checks in native apply bracket text storage calls and stop post-callback annotation/scroll work. Original renderer and queue unchanged.",
+  "execution": "Source review only. Native2 remains immutable NOT_RUN; successor not yet dispatched."
+}

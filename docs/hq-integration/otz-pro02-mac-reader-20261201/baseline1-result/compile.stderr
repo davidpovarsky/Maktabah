@@ -1,0 +1,12 @@
+macro expansion @ObservationTracked:2:42: error: cannot find type 'OtzariaLineAnchor' in scope
+`- /mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/baseline1-inputs/baseline/OriginalReaderOwner.swift:115:54: note: expanded code originates here
+113 |     var searchViewModel = SearchViewModelBoundary()
+114 |     var onError: ((Error) -> Void)?
+115 |     var otzariaSelectedLineAnchor: OtzariaLineAnchor?
+    +--- macro expansion @ObservationTracked ---------------------------
+    |1 | @ObservationIgnored
+    |2 | private  var _otzariaSelectedLineAnchor: OtzariaLineAnchor?
+    |  |                                          `- error: cannot find type 'OtzariaLineAnchor' in scope
+    +-------------------------------------------------------------------
+116 |     let bookConnection = LegacyConnectionBoundary()
+117 |     let historyVM = HistoryBoundary()

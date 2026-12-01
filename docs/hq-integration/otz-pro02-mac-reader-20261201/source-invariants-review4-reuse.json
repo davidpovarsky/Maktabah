@@ -1,0 +1,19 @@
+{
+  "reuses": "source-invariants-review3.json",
+  "unchanged_product_files": [
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "Source/Features/Reader/macOS/IbarotTextVC.swift",
+    "Source/Features/Search/macOS/OptionSearchPopover.swift",
+    "Source/Features/Search/macOS/OptionSearchVC.swift"
+  ],
+  "only_changed": "Source/UI/macOS/TextView/IbarotTextView.swift",
+  "only_delta": "review4-queue-fence-only.patch",
+  "reason": "The eight preserved-source comparisons do not depend on the added native queue pre-enqueue guard. No unaffected runtime suite rerun.",
+  "runtime_receipts_reused": [
+    "candidate2 22/22",
+    "candidate3 15/15",
+    "candidate4 25/25"
+  ]
+}

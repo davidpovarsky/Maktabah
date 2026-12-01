@@ -1,0 +1,14 @@
+{
+  "source": "NativeQueueMain.swift only",
+  "reason": "Actual native4 diagnostic proves bodyEquality false solely due original U+202A explicit en vs U+202B default he metadata; all ownership/default predicates passed. Use local exact-he edition in this one equal-byte case, matching unchanged held default he metadata. Actual product renderer, providers, 41 compiled sources and runner remain unchanged.",
+  "original13_assertions": "verbatim unchanged",
+  "diagnostic_witnesses": "retained",
+  "previous_main_sha256": "1b741dca55fbfc191af29de8edeffe5c0a4d65350e011f2da0744d7fa30bbecb",
+  "main_sha256": "685e9144df09e0674914a8d66f46a5d344d4172ef3add065ef4ae590cbe4a5a4",
+  "patch_sha256": "7529c9543f66c8ae946ec734cf15d4ef1aa5ac5679dbf342ebf4e528606716ac",
+  "actual_native4_result_sha256": "0c5cd05387e5f8e2a3d40bbd1cbb1a9de15a1268a0400d34d857c912d71c92f8",
+  "native3_native4": "Historical12/13 receipts preserved",
+  "only_declared_input_changed": [
+    "NativeQueueMain.swift"
+  ]
+}

@@ -1,0 +1,15 @@
+--- a/NativeQueueMain.swift
++++ b/NativeQueueMain.swift
+@@ -180,7 +180,11 @@
+         await provider.useSameBody(true)
+         let equalReader=ReaderViewModel(book:book)
+         let (equalPresenter,equalView,equalScroll)=surface(equalReader)
+-        let equalA=equalReader.beginMacBackendContent(book:book,locator:focus,versionIntent:.exact(a))!
++        // This case requires equal rendered bytes, including original bidi controls.
++        // Match the held provider's default "he" source metadata while preserving
++        // explicit selection versus nil/default request and distinct original tokens.
++        let equalVersion=LibraryTextVersionSelection(title:"Edition A",language:"he")
++        let equalA=equalReader.beginMacBackendContent(book:book,locator:focus,versionIntent:.exact(equalVersion))!
+         let equalPubA=await equalReader.completeMacBackendContent(equalA)!
+         await equalView.regressionAwaitQueuedRender()
+         let equalOwner=equalView.regressionCaptureActionOwner()
