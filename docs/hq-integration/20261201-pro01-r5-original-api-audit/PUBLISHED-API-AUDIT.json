@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "agent": "OTZ-PRO-01 / intents_extensions",
+  "scope": "Read-only published existing-note API audit; no product edits, tests, native dispatch, or owner messages.",
+  "published_maktabah": "3114f2e0510961b53d87801fc6aaa7e5d4292ec5",
+  "published_sdk": "2918b61e2fd394eb029513bacc457cdfebda64a7",
+  "published": [
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift",
+      "git_blob": "9413755cb5b0347e7775656086a89a2d75f65a0d",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+      "git_blob": "28651b5a809fe35f9df2a6771c7fee82a996b320",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "git_blob": "162b97b6383ad1d116d9f30f06964eec539e76cb",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+      "git_blob": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift",
+      "git_blob": "45836c8b9e741a291beefe7117937d2ff6131cae",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "git_blob": "77d68a09c7252be302be17c1a51d92f5fe9bc29e",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "git_blob": "bc315c39c35c6ff834a8e1abf550f72a343484c6",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/Features/Annotations/Database/AnnotationRepository.swift"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "git_blob": "aed9c2ab87eaa5360a19f76693b66172a34c8a86",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Source/Features/Annotations/Database/AnnotationStore.swift"
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "git_blob": "c365cc0a655a39618d7d6e91bb32f6f799a944e8",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/3114f2e0510961b53d87801fc6aaa7e5d4292ec5/Maktabah.xcodeproj/project.pbxproj"
+    }
+  ],
+  "owner_tasks": [
+    {
+      "task": "1221057340829918",
+      "modified_at": "2026-12-01T21:27:20.922Z",
+      "last_story": "1221075055047741",
+      "delivered_response_after_request": false
+    },
+    {
+      "task": "1221057624104943",
+      "modified_at": "2026-12-01T14:40:31.810Z",
+      "last_story": "1221058460733293",
+      "scope": "8 scenarios / 25 checks on component doubles only; not extension editor acceptance"
+    }
+  ],
+  "decision": "Existing rich CAS is implemented. An extension-safe original plain or rich editor consumer cannot yet be connected through these published boundaries without adding owner-side API/module closure or fabricating an editor/workspace.",
+  "existing_cas": {
+    "api": "AnnotationStore.makeLocalAnnotationEditor(annotation:supportedFormats:) -> Session.read() -> Session.prepareSave(snapshot:mutationID:body:textPreview:editorRevision:) -> Session.save(intent)",
+    "access": "Internal Swift symbols compiled in the original Maktabah module, not public exports of UnifiedDocumentsSDK.",
+    "owner": "Original repository connection, stable saved UUID or explicitly registered original alias, session ID, one-way retirement; no invented UUID.",
+    "cas": "Same original SQLite transaction compares source witness, revision and version, then writes original row, sync_pending, ledger, linked outbox and readback.",
+    "idempotency": "Mutation ID and exact original intent digest; exact replay only, mismatched intent conflicts, newer source/version refuses.",
+    "cancellation": "Cancels and permanently retires owner before commit. A committed result is preserved as committed or completedWithoutOwnership; no rollback claim or fresh-ID retry.",
+    "formats": "Required RichBody in exact declared supported format/version; no nil-body/plain update overload. Original mount declares only actual AnytypeOriginalEditorSnapshot format/version.",
+    "limits": "textPreview <=8192 UTF8 bytes and no NUL; editorRevision <=512 UTF8 bytes. Archive ceiling 1MiB plus fixed/header framing. Full rich archive remains authoritative.",
+    "preservation": "Unknown/unsupported envelope or incompatible native format refuses. Native-backfill preserveOriginalText path needs real closed native capture and is not a general plain update."
+  },
+  "plain_missing": {
+    "published_guard": "AnnotationLocalEditorPersistence.requirePlainWrite(database:annotationID:originalRecordID:) only checks current identity and refuses rich/unknown envelope.",
+    "published_update": "AnnotationRepository.updateAnnotationRow then UPDATE ... WHERE id = ?, replaces tags and queues upload; no expectedRevision, original source witness or mutationID.",
+    "needed": "Original owner API for plain existing-note prepare/read and same-transaction conditional save with stable mutationID, exact source/version checks, original queue/publication and unchanged-content refusal. Do not synthesize a rich format or use textPreview as full note."
+  },
+  "rich_missing": {
+    "mount": "AnnotationOriginalEditorMount.openLocalAnnotation uses genuine native factory and archive capture but requires concrete AnnotationOriginalEditorSourceObservation.",
+    "source_owner": "Observation initializer requires StudyWorkspaceNavigationAdapter.mappingOwnershipObservation coverage liveNativeSetters, original scene epoch/profile/source and live event subscriptions. The background extension has no such existing owner.",
+    "ui_guard": "Original iOSAnnotationEditorSheet excludes original rich production entry under !MAKTABAH_EXTENSION.",
+    "needed": "Owner-supported extension source lifetime / factory independent of a main scene, plus exact original AnytypeOriginalEditor module/framework/resource/extension target closure; actual native acceptance remains separate.",
+    "sdk_distinction": "UnifiedDocumentsSDK 0.1.2 read/projection/prepareTextEdit/apply operates on real borrowed native account/Space objects and conditional native PATCH. It is not local annotation CAS or the original AnytypeOriginalEditor UI module.",
+    "artifact_limit": "No AnytypeOriginalEditor path in exact2918 recursive GitHub tree; this does not assert that no separately delivered framework exists. Current owner notes still describe native/renderer work as separate pending gates."
+  },
+  "consumer_context": {
+    "ref": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+    "files": [
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+        "sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40"
+      },
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+        "sha256": "078cbf4ebce23aa14eee57ac1d7ce4518f5568478d78247eda803dc9cb993a95"
+      },
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+        "sha256": "f9056747285d2260362443565a19c3646125ba88153df3ff01164860adeac162"
+      },
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+        "sha256": "d720b7ef854b0bc37c1a5c55db10cf5cfe4b3b9ef4881ff4a56df4035bad3849"
+      },
+      {
+        "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+        "sha256": "69f1d82555744d15296bd45c9961dc9c0f9edaf57b8acd3a51c42bbba1512e60"
+      }
+    ],
+    "target_gap": "Current Share and SystemIntents include local models/storage policy/tag projection, but neither Session, Persistence, native mount/source observation, original editor resources nor AnytypeOriginalEditor package; engine-sources has none.",
+    "ownership_after_boundary": [
+      "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+      "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift"
+    ],
+    "shared_coordination": "Exact target membership through targets.json and unchanged generator, and additive original action/entity contract if exposed in Shortcuts. No editor/storage/ledger implementation changes in our scope.",
+    "consumer_flow": "Resolve canonical existing note -> capture original session/snapshot -> retain draft and mutationID -> mount original compact editor -> prepare exact original conditional intent -> save once -> publish actual receipt; retire on host removal and preserve draft/content on refusal. Never route createNote as edit."
+  },
+  "tests_run": 0,
+  "native_dispatches": 0,
+  "source_writes": 0,
+  "recorded_at_utc": "2026-12-01T22:28:41.176502+00:00"
+}

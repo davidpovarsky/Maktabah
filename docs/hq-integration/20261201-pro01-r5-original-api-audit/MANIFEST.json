@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-01T22:49:12.254993+00:00",
+  "conversation_id": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "parent": "c337e4ce3934b99293ee9949a6b867062f69354f",
+  "branch": "otz/pro01-r5-original-api-audit-20261201",
+  "kind": "EVIDENCE_ONLY_ORIGINAL_OWNER_DEPENDENCY",
+  "files": {
+    "HANDOFF.md": {
+      "bytes": 3890,
+      "sha256": "9639681f4a683003383d6e9bf174d92e581c5379285ba400ef35e4c84cbf5a5d"
+    },
+    "PUBLISHED-API-AUDIT.json": {
+      "bytes": 10381,
+      "sha256": "5645a55af3b6f557073ceb743111bf39d09924ed2da33f8a5e8970d8e7556f1d"
+    }
+  },
+  "product_changes": 0,
+  "tests_run": 0,
+  "native_runs": 0,
+  "task_complete": false
+}
