@@ -1685,6 +1685,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     private var visible: [UIDestinationID: NativeSurfaceWitness.Evidence] = [:]
     @ObservationIgnored private var visibilityChecks: [UIDestinationID: @MainActor () -> NativeSurfaceWitness.Evidence?] = [:]
     private(set) var studyChatPresentationID: UUID?
+    @ObservationIgnored private var studyChatPresentationRevision: UInt64? = 0
     private var hasOriginalWorkspacePresentation: Bool {
         guard let workspacePresentation else { return false }
         return MaktabahNativeWorkspacePresentationBinding.Parent.allCases.contains {
@@ -2225,6 +2226,122 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
     }
 
+    /// Capture only the original selection under this exact live Hanlin sheet.
+    /// The consumer calls handOff synchronously at the existing note sink,
+    /// after actual chat dismissal and immediately before retainNoteDraft.
+    /// Only the original unsaved-editor path may then use validateSelection.
+    func captureHanlinNoteDraftSelection(sessionID: UUID) throws -> (
+        request: ActionNoteDraftRequest,
+        handOff: @MainActor () throws -> Void,
+        validateSelection: @MainActor () throws -> Void
+    ) {
+        try Task.checkCancellation()
+        guard mounted, foreground, command == nil, noteDraftBinding == nil,
+              studyChatPresentationID == sessionID,
+              let chatRevision = studyChatPresentationRevision,
+              let editorRevision = readerToolEditorPublicationRevision,
+              let owner = noteEditorOwner else {
+            throw UIRouteError(.unavailable, "hanlin_note_original_selection_unavailable")
+        }
+        let manager = bindings.manager
+        let lifetime = MaktabahNativeComponentSourceObservation { [weak self] in
+            _ = self?.mounted; _ = self?.foreground
+        }
+        // Retain the existing root/window/workspace and presentation histories
+        // before callback-bearing selection reads. Never recapture after dismissal.
+        let validatePreparation = try captureHistoryReaderWindow()
+        guard owner.current == nil, !owner.presentationActive,
+              isStudyChatContextReady(allowing: sessionID) else {
+            throw UIRouteError(.unavailable, "hanlin_note_original_selection_unavailable")
+        }
+        let (reader, selected, range, text) =
+            try MaktabahNativeNoteDraftBinding.sourceSelection(manager: manager, owner: owner)
+        let locator = try ActionAppIdentityBridge.actionRef(selected)
+        let selection = try MaktabahNativeReaderToolSelection(manager: manager, owner: owner, locator: locator)
+        let snippet = try ActionNoteDraftSelection.validate(.init(locator: locator),
+            observedLocator: locator, sourceText: text, originalRange: range)
+        guard owner.reader === reader, reader.selectedSegmentRange == range,
+              reader.contentText.utf8.elementsEqual(text.utf8) else {
+            throw UIRouteError(.staleState, "hanlin_note_original_selection_changed")
+        }
+        let request = ActionNoteDraftRequest(locator: locator, selectedText: snippet, proposedText: nil)
+        let validateSource: @MainActor () throws -> Void = { [weak self, weak manager, weak owner] in
+            try Task.checkCancellation()
+            try lifetime.validate()
+            try selection.validate()
+            guard let self, let manager, let owner, self.mounted, self.foreground,
+                  self.studyChatPresentationRevision == chatRevision,
+                  self.bindings.manager === manager, self.noteEditorOwner === owner else {
+                throw UIRouteError(.staleState, "hanlin_note_original_owner_changed")
+            }
+            try lifetime.validate()
+            try Task.checkCancellation()
+        }
+        try validatePreparation()
+        try validateSource()
+        guard studyChatPresentationID == sessionID,
+              readerToolEditorPublicationRevision == editorRevision,
+              noteDraftBinding == nil, command == nil,
+              owner.current == nil, !owner.presentationActive,
+              isStudyChatContextReady(allowing: sessionID) else {
+            throw UIRouteError(.staleState, "hanlin_note_original_capture_changed")
+        }
+        try validatePreparation()
+        try validateSource()
+        guard studyChatPresentationID == sessionID,
+              readerToolEditorPublicationRevision == editorRevision,
+              noteDraftBinding == nil, command == nil else {
+            throw UIRouteError(.staleState, "hanlin_note_original_capture_changed")
+        }
+
+        enum Phase: Equatable { case retained, checking, handedOff, checkingSelection, retired }
+        var phase = Phase.retained
+        @MainActor func check(from expected: Phase, during checking: Phase, then completed: Phase,
+                              _ validate: @MainActor () throws -> Void) throws {
+            guard phase == expected else {
+                phase = .retired
+                throw UIRouteError(.staleState, "hanlin_note_original_capture_retired")
+            }
+            phase = checking
+            do {
+                try validate()
+                try Task.checkCancellation()
+                guard phase == checking else {
+                    throw UIRouteError(.staleState, "hanlin_note_original_capture_retired")
+                }
+                phase = completed
+            } catch {
+                phase = .retired
+                throw error
+            }
+        }
+        let handOff: @MainActor () throws -> Void = { [weak self, weak owner] in
+            try check(from: .retained, during: .checking, then: .handedOff) {
+                try validatePreparation()
+                try validateSource()
+                guard let self, let owner, self.studyChatPresentationID == nil,
+                      self.readerToolEditorPublicationRevision == editorRevision,
+                      self.noteDraftBinding == nil, self.command == nil,
+                      owner.current == nil, !owner.presentationActive, self.isPresentationReady else {
+                    throw UIRouteError(.staleState, "hanlin_note_original_handoff_changed")
+                }
+                try validatePreparation()
+                try validateSource()
+                guard self.studyChatPresentationID == nil,
+                      self.readerToolEditorPublicationRevision == editorRevision,
+                      self.noteDraftBinding == nil, self.command == nil else {
+                    throw UIRouteError(.staleState, "hanlin_note_original_handoff_changed")
+                }
+            }
+        }
+        let validateSelection: @MainActor () throws -> Void = {
+            try check(from: .handedOff, during: .checkingSelection, then: .handedOff) {
+                try validateSource()
+            }
+        }
+        return (request, handOff, validateSelection)
+    }
+
     func canPrepareNoteDraft() -> Bool {
         guard mounted, foreground, isPresentationReady, noteDraftBinding == nil,
               let owner = noteEditorOwner, owner.current == nil,
@@ -2274,6 +2391,12 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     func beginStudyChatPresentation(_ id: UUID) throws {
         guard mounted, foreground, isPresentationReady else {
             throw UIRouteError(.unavailable, "native_presentation_in_progress")
+        }
+        // Dismissal may preserve a captured selection; another chat never can.
+        // Advance before publication even if nativeStateChanged later fails.
+        if let revision = studyChatPresentationRevision {
+            let (next, overflow) = revision.addingReportingOverflow(1)
+            studyChatPresentationRevision = overflow ? nil : next
         }
         studyChatPresentationID = id
         do { try nativeStateChanged() }
@@ -2937,6 +3060,18 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
     private func captureHistoryReaderWindow(searchPresentation: @escaping @MainActor () throws -> Void,
         annotationPresentation: @escaping @MainActor () throws -> Void) throws -> @MainActor () throws -> Void {
+        // Subscribe to the ORIGINAL owners before any binding or projection
+        // callback. A→B→A cannot renew the retained window/workspace lifetime.
+        guard let originalWindowSource = windowSource,
+              let originalWindowRevision = windowSourceRevision,
+              let source = workspaceProjectionSource, source.isAuthoritative,
+              let searchRevision = searchPresentationPublicationRevision else {
+            throw UIRouteError(.unavailable, "history_reader_window_owner_unavailable")
+        }
+        let searchOwner = searchPresentationOwner
+        let ownerObservation = NativeComponentSourceObservation(publications: [
+            originalWindowSource.nativePublication, try source.originalPublication()
+        ]) {}
         let originalWindow = try retainOriginalWindowObservation()
         _ = try originalWindow.validate()
         let manager = bindings.manager
@@ -2945,7 +3080,6 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
               let rootRevision = root.selectionRevision, let settingsRevision = root.settingsRevision,
               let modeRevision = manager.nativeModePresentationRevision,
               let bookRevision = manager.selectedBookPresentationRevision,
-              let source = workspaceProjectionSource, source.isAuthoritative,
               let workspace = try source.read(), workspace.attached, !workspace.isSwitching,
               let mapping = workspace.mappingOwnershipObservation(),
               mapping.coverage == .liveNativeSetters, mapping.scene == sceneID.rawValue,
@@ -2964,15 +3098,17 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             _ = manager.activeReaderViewModel?.isPopoverPresented
             _ = manager.activeReaderViewModel?.readerInspectorVisible
             _ = DonationManager.shared.showDonationSheet
+            _ = bindings.sidebar?.overview.blocksRouting
             _ = workspace.attached; _ = workspace.isSwitching
             _ = workspace.mappingOwnershipSource.event
         }
-        let validate: @MainActor () throws -> Void = { [weak self, weak manager, weak workspace] in
+        let validate: @MainActor () throws -> Void = { [weak self, weak manager, weak workspace, weak originalWindowSource] in
+            try ownerObservation.validate()
             try searchPresentation()
             try annotationPresentation()
             _ = try originalWindow.validate()
             try observation.validate()
-            guard let self, let manager, let workspace, self.mounted,
+            guard let self, let manager, let workspace, let originalWindowSource, self.mounted,
                   self.bindings.manager === manager, self.bindings.rootPublications === root,
                   root.selectionRevision == rootRevision, root.settingsRevision == settingsRevision,
                   self.bindings.selectedTab.wrappedValue == selected,
@@ -2994,6 +3130,27 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             _ = try originalWindow.validate()
             try searchPresentation()
             try annotationPresentation()
+            // The last original presentation getter can synchronously change
+            // another owner. Finish with passive latches and scalar identities;
+            // invoking another getter here would open the same gap again.
+            try ownerObservation.validate()
+            try observation.validate()
+            guard self.mounted,
+                  self.bindings.manager === manager, self.bindings.rootPublications === root,
+                  self.windowSource === originalWindowSource,
+                  self.windowSourceRevision == originalWindowRevision,
+                  self.workspaceProjectionSource === source, source.isAuthoritative,
+                  root.selectionRevision == rootRevision, root.settingsRevision == settingsRevision,
+                  manager.currentMode == selected.appMode,
+                  manager.nativeModePresentationRevision == modeRevision,
+                  manager.selectedBookPresentationRevision == bookRevision,
+                  self.searchPresentationPublicationRevision == searchRevision,
+                  self.searchPresentationOwner == searchOwner,
+                  workspace.attached, !workspace.isSwitching,
+                  mapping.source.event.phase == .available,
+                  mapping.source.event.epoch == mapping.epoch else {
+                throw UIRouteError(.staleState, "history_reader_window_owner_changed")
+            }
         }
         try validate()
         return validate
