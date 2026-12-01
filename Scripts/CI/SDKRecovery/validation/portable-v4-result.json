@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-SDKRecoveryHelpers/Scripts/CI/SDKRecovery/test_recovery_helpers.py"
+  ],
+  "baselineRED": "01ab3b44cd4f6d3ea40599d2542d0a65e49dda94b4d61e29198a21f5e728ab9d",
+  "exitCode": 0,
+  "finishedAt": "2026-12-01T23:29:21.757692+00:00",
+  "fixturesOnly": true,
+  "nativeExecuted": false,
+  "schema": "otzaria.sdk-recovery-portable-controls/1",
+  "sourceFiles": {
+    "README.md": "2a10513e253a2aa3c280af8fde14bf70814ffcad09abad0acfabed560fc16247",
+    "debug_registration_review.py": "53e8e6402d97760174b9d0a74420943aaf673e2cbf8b206066f8dd63638394db",
+    "python_shared_paths.py": "f95974d166cbf836da5e47db0c53d35b9c0de22a3cbe6f4e94c3684d54eba282",
+    "source_inputs.py": "9688d356e0ab98dc41bd9ade556197c06516d2c8eaa9a60506f540e8b62a7380",
+    "test_recovery_helpers.py": "f1b0d5a11e18d77301269bdadc367a28cdd19b0c97ba4e992e9f637d99e73e20"
+  },
+  "startedAt": "2026-12-01T23:29:21.383606+00:00",
+  "stderrSHA256": "2af928f38f820cd54e4138edb2dd95afc955f9dfc1be0b5f6be1e88fd46ce4c9",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

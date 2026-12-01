@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "bytes": 1113,
+      "path": "portable-v1-result.json",
+      "sha256": "0588b989fa8458992384903a873355d5215f28a3f077690da6d01683b0ee5ac8"
+    },
+    {
+      "bytes": 2754,
+      "path": "portable-v1-stderr.log",
+      "sha256": "7c67af668ac9addfe0615d201675019fbd78f5f3ba2859f79d1f26c8aff21543"
+    },
+    {
+      "bytes": 1113,
+      "path": "portable-v2-result.json",
+      "sha256": "c474f1f4b81e5d51455920e6f985d5e9dd80509502424f9b5d78d682fa26a3c9"
+    },
+    {
+      "bytes": 3156,
+      "path": "portable-v2-stderr.log",
+      "sha256": "393c2057568db4c3e9f8cda871cb7bfcf753841a12288b8709b90d60f8c7263b"
+    },
+    {
+      "bytes": 1347,
+      "path": "portable-v3-result.json",
+      "sha256": "2f02ec933beb64c8bf2f73e43ed3691d4216dcd1bca088b78b5346dc1b5e794f"
+    },
+    {
+      "bytes": 3309,
+      "path": "portable-v3-stderr.log",
+      "sha256": "37803eaa9557c8384ce496081b0fbdf6fbd0ddda264ef24d1bde40cc741a0d58"
+    },
+    {
+      "bytes": 1198,
+      "path": "portable-v4-result.json",
+      "sha256": "31e009b5064a036ba895e4a4e49929af3d4e7ecf4eab9f43202faf1973d20638"
+    },
+    {
+      "bytes": 3488,
+      "path": "portable-v4-stderr.log",
+      "sha256": "2af928f38f820cd54e4138edb2dd95afc955f9dfc1be0b5f6be1e88fd46ce4c9"
+    },
+    {
+      "bytes": 351,
+      "path": "BASELINE_RED.json",
+      "sha256": "01ab3b44cd4f6d3ea40599d2542d0a65e49dda94b4d61e29198a21f5e728ab9d"
+    },
+    {
+      "bytes": 4591,
+      "path": "SOURCE_REVIEW.json",
+      "sha256": "13eb410d14dc4f3b04861cc412aed949a0a13300173be5f05ed8c74ad4404a4c"
+    },
+    {
+      "bytes": 810,
+      "path": "SOURCE_REVIEW_RECORD.json",
+      "sha256": "50bbb0818877537a361720a6a5f9bf84e03086e2b765cc3d331f58bd3b0257f5"
+    },
+    {
+      "bytes": 1699,
+      "path": "PEER_REVIEW.json",
+      "sha256": "72698d853f14f660c2a4d8b0a85943a5746fa8fe3757f1d52ea36f0fc17ca24e"
+    },
+    {
+      "bytes": 2937,
+      "path": "REPORT.json",
+      "sha256": "7c59e8f84283b9947aedce536f99a555fa01de5c775b04509b1d8b9449da2a7c"
+    }
+  ],
+  "schema": "otzaria.sdk-recovery-helper-evidence-manifest/1",
+  "sourceCommit": "77b6dbcc097d8318b16a4cbb549e7872b39c0899"
+}

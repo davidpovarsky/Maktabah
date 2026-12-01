@@ -1,0 +1,61 @@
+{
+  "SDKAcceptance": false,
+  "SYS_R6_completed": false,
+  "actualInstallerInvocations": 0,
+  "actualListenerInvocations": 0,
+  "actualMacCalls": 0,
+  "actualNativeBackupInvocations": 0,
+  "actualPortableControls": {
+    "failed": 0,
+    "finishedAt": "2026-12-01T23:29:21.757692+00:00",
+    "passed": 20,
+    "receiptSHA256": "31e009b5064a036ba895e4a4e49929af3d4e7ecf4eab9f43202faf1973d20638"
+  },
+  "actualRegistrarInvocations": 0,
+  "base": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+  "branch": "otz/pro01-sdk-recovery-helpers-20261201",
+  "existingSourceChanges": 0,
+  "initialSourceCommit": "985ce3215849a27823fb3ac9ab61ce99c38b265b",
+  "nativePrivateRestoreStatus": "NOT_RUN",
+  "newFilesOnly": true,
+  "originalInputCustodySHA256": "daec741487a911dfdc05574c0d796a03fdc9986f606fd25471b4406ad657bb38",
+  "originalOwnerSourcesUnchanged": true,
+  "owner": "OTZ-PRO-01 / hanlin_native",
+  "pendingLiveInputs": [
+    "actual effective installer USER/HOME/shell and exact CA path with retained provenance",
+    "current shared-path/installer custody and native signature/default choices",
+    "actual registered package metadata and receipt locations",
+    "separate coordinated private-backup/installation allocation and native restore proof",
+    "original retained WORK/native checkout qualified retirement where required",
+    "fresh authenticated repository/runner inventory and official payload closure",
+    "reviewed one-role live controller/private transport preserving original lifetime/kernel/EPERM guards",
+    "genuine observed replacement positive ID, successor descriptor/owner/source and fresh push/attempt1"
+  ],
+  "privateContentsInThisCommit": false,
+  "publicationOwner": "root",
+  "recordedAt": "2026-12-01T23:31:27.346590+00:00",
+  "retainedHistoricalFailures": [
+    "v1 public inventory shape failure",
+    "985 private-directory replacement RED",
+    "all original SDK expired adapter/UNKNOWN/EPERM/failed source-run receipts remain unchanged"
+  ],
+  "schema": "otzaria.sdk-recovery-helper-handoff/1",
+  "sourceCommit": "77b6dbcc097d8318b16a4cbb549e7872b39c0899",
+  "sourceFileHashes": {
+    "README.md": "2a10513e253a2aa3c280af8fde14bf70814ffcad09abad0acfabed560fc16247",
+    "debug_registration_review.py": "53e8e6402d97760174b9d0a74420943aaf673e2cbf8b206066f8dd63638394db",
+    "python_shared_paths.py": "f95974d166cbf836da5e47db0c53d35b9c0de22a3cbe6f4e94c3684d54eba282",
+    "source_inputs.py": "9688d356e0ab98dc41bd9ade556197c06516d2c8eaa9a60506f540e8b62a7380",
+    "test_recovery_helpers.py": "f1b0d5a11e18d77301269bdadc367a28cdd19b0c97ba4e992e9f637d99e73e20"
+  },
+  "sourceReviewFunctionsRemainEquivalent": [
+    "descriptor_reference",
+    "public_inventory",
+    "observe_supplied_inventory",
+    "protected_unchanged",
+    "pre_registration_review",
+    "successor_review",
+    "source_review"
+  ],
+  "sourceReviewProducerSHA256": "83457b7aeeb1b5769da4807a1686e93793b80d97369e705cffe24a4f44e6a625"
+}

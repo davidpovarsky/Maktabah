@@ -1,0 +1,17 @@
+{
+  "baselineREDReceived": "01ab3b44cd4f6d3ea40599d2542d0a65e49dda94b4d61e29198a21f5e728ab9d",
+  "candidateResultReceived": "31e009b5064a036ba895e4a4e49929af3d4e7ecf4eab9f43202faf1973d20638",
+  "correctedFunctionReviewedSHA256": "f95974d166cbf836da5e47db0c53d35b9c0de22a3cbe6f4e94c3684d54eba282",
+  "finalFinding": "Review CLOSED. Original parent fd and newly created no-follow child fd survive metadata callbacks; final physical named-parent identity and child fd/parent-relative/named identity equality reject substitution. Directory kind and exclusive creation remain mandatory; both fds close in finally. No remaining concrete blocker in this delta. SafeArgumentParser and save_private hardenings also reviewed.",
+  "initialFindings": "No blocking source defect in constrained archive/restore or source-only registration boundary. Current status/busy/version are excluded from identity projection and cannot serve as idle/lease admission; native restore remains NOT_RUN.",
+  "initialReviewedSources": {
+    "debug_registration_review.py": "83457b7aeeb1b5769da4807a1686e93793b80d97369e705cffe24a4f44e6a625",
+    "python_shared_paths.py": "48686519332927cb007e42666ffff160ed09d06ea8bbb7077a90ce0bc2a6ae53",
+    "source_inputs.py": "70c4bd7fd7cc6021fe9b3c6bf1bf22aacab67317887215c7e233b0f02bb1b0cc"
+  },
+  "intermediateFinding": "In 985ce321's new private_directory tail, closing the parent fd before callback-bearing metadata and checking only uid/mode/ACL could accept a replacement named parent/child.",
+  "nativeExecution": false,
+  "reviewer": "/root/security_acceptance",
+  "scope": "Read-only source review; no test, edit, Mac or native operation by reviewer",
+  "testsRerunByReviewer": 0
+}

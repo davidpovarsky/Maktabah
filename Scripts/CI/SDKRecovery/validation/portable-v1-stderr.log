@@ -1,0 +1,28 @@
+test_alias_ancestor_and_hardlinked_sensitive_input_are_refused (__main__.PrivateInventoryControls.test_alias_ancestor_and_hardlinked_sensitive_input_are_refused) ... ok
+test_archive_member_escape_substitution_missing_and_duplicate_are_rejected (__main__.PrivateInventoryControls.test_archive_member_escape_substitution_missing_and_duplicate_are_rejected) ... ok
+test_bounds_and_absence_revalidation_fail_closed (__main__.PrivateInventoryControls.test_bounds_and_absence_revalidation_fail_closed) ... ok
+test_exact_links_profiles_nested_versions_and_absent_facts (__main__.PrivateInventoryControls.test_exact_links_profiles_nested_versions_and_absent_facts) ... ok
+test_external_ca_or_unknown_context_cannot_expand_backup_scope (__main__.PrivateInventoryControls.test_external_ca_or_unknown_context_cannot_expand_backup_scope) ... ok
+test_matched_version_symlink_or_profile_symlink_blocks_scope (__main__.PrivateInventoryControls.test_matched_version_symlink_or_profile_symlink_blocks_scope) ... ok
+test_no_native_backup_or_original_process_calls_from_portable_fixture (__main__.PrivateInventoryControls.test_no_native_backup_or_original_process_calls_from_portable_fixture) ... ok
+test_permission_denial_and_changed_content_never_become_absence (__main__.PrivateInventoryControls.test_permission_denial_and_changed_content_never_become_absence) ... ok
+test_private_output_is_exclusive_and_never_writes_source (__main__.PrivateInventoryControls.test_private_output_is_exclusive_and_never_writes_source) ... ok
+setUpClass (__main__.SourceAndRegistrationControls) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.SourceAndRegistrationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-SDKRecoveryHelpers/Scripts/CI/SDKRecovery/test_recovery_helpers.py", line 43, in setUpClass
+    cls.baseline = debug.public_inventory(cls.api)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-SDKRecoveryHelpers/Scripts/CI/SDKRecovery/debug_registration_review.py", line 54, in public_inventory
+    need(isinstance(row, dict) and set(row) == {"id", "name", "os", "status", "busy", "labels"},
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-SDKRecoveryHelpers/Scripts/CI/SDKRecovery/source_inputs.py", line 38, in need
+    raise ReviewError(code)
+source_inputs.ReviewError: PUBLIC_RUNNER_FIELDS_DIFFER
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.093s
+
+FAILED (errors=1)

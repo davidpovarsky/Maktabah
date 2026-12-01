@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-SDKRecoveryHelpers/Scripts/CI/SDKRecovery/debug_registration_review.py",
+    "--static-review",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/r6-otzpro01/python31210-source-preparation-20261201/static-review",
+    "--original-inputs",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/r6-otzpro01/sdk-recovery-helpers-20261201/original-inputs"
+  ],
+  "exitCode": 0,
+  "macCalls": 0,
+  "nativeCalls": 0,
+  "recordedAt": "2026-12-01T23:22:05.064470+00:00",
+  "reviewSHA256": "13eb410d14dc4f3b04861cc412aed949a0a13300173be5f05ed8c74ad4404a4c",
+  "sourceSHA256": "83457b7aeeb1b5769da4807a1686e93793b80d97369e705cffe24a4f44e6a625"
+}
