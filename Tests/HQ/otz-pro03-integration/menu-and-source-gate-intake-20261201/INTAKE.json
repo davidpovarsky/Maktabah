@@ -1,0 +1,34 @@
+{
+  "controls_reexecuted_here": 0,
+  "counts": {
+    "configurations": 5,
+    "hosted_menu": 6,
+    "separate_oracles": 2,
+    "ui": 136
+  },
+  "eight_original_postimages_equal": true,
+  "eight_preimages_equal": true,
+  "full_committed_byte_gate": "PENDING",
+  "menu_donor": "1cd50ae9d684698abc3725729f53cbb128cf0c4d",
+  "menu_intake": "9fd63dab3a17664d704560d34084ac055e2f4998",
+  "native_executions": 0,
+  "original_owner_portable_controls": 92,
+  "original_source_gate": {
+    "historical_predicates_preserved": true,
+    "modules": {
+      "Scripts/CI/final_integration_source.py": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+      "Scripts/CI/reviewed_system_vendor.py": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00"
+    },
+    "prior_r1_module_sha256": "51284c1a43b6c2e1dbf2f82f9c86dcf60939ceda5863c9c4171984be53f85117",
+    "source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+    "system_vendor_ancestor_required": false
+  },
+  "schema": "otzaria.pro03.menu-and-original-source-gate-intake/1",
+  "source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "study_hash_transition": {
+    "after": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+    "before": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283",
+    "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+    "reason": "Exact previously intaken original e498 Study22 object; selectors remain original."
+  }
+}
