@@ -1,0 +1,16 @@
+[
+  {
+    "asset_id": 782993890,
+    "attempt": 1,
+    "content_length": "137608236",
+    "content_range": "bytes 0-137608235/137608236",
+    "etag": "\"0x8DF4963156BE44D\"",
+    "finished_at": "2026-12-01T19:30:17.309424+00:00",
+    "http_status": 206,
+    "last_modified": "Mon, 23 Nov 2026 13:10:01 GMT",
+    "outcome": "COMPLETE_HTTP_PAYLOAD",
+    "requested_offset": 0,
+    "requested_range": "bytes=0-137608235",
+    "started_at": "2026-12-01T19:30:00.128953+00:00"
+  }
+]

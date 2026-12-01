@@ -1,0 +1,95 @@
+{
+  "app_installation": false,
+  "available_before_bytes": 23711666176,
+  "compressed": {
+    "assembled_duplicate_created": false,
+    "bytes": 2129902636,
+    "sha256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+    "verification": "Read back ordered verified parts before decompression"
+  },
+  "current_manifest_sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+  "current_release_metadata_sha256": "8dcae0995a1c463043639f708b66615c41289e135674d0f2eee6d8cde74cea53",
+  "decoded_bytes": 4294967296,
+  "decoder_command": [
+    "/usr/bin/zstd",
+    "-d",
+    "-q",
+    "-M128MB",
+    "-c"
+  ],
+  "decoder_version": "*** Zstandard CLI (64-bit) v1.5.5, by Yann Collet ***",
+  "elapsed_seconds": 540.9969792800111,
+  "host": "development-server",
+  "index_rebuild": false,
+  "native_ui": false,
+  "new_public_payload_bytes": 1974262828,
+  "original_installation_sidecar_present": false,
+  "parts": [
+    {
+      "asset_id": 782942221,
+      "identity": {
+        "bytes": 1992294400,
+        "ctime_ns": "1796153400127239572",
+        "device": 2049,
+        "inode": "1930653",
+        "mtime_ns": "1796153390308528054"
+      },
+      "name": "seforim-schema7.db.zst.part-000",
+      "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/public-recovery/seforim-schema7.db.zst.part-000",
+      "reused_original_prefix_bytes": 155639808,
+      "sha256": "91a9985084e5217b661664c3b53c357aaf354498752bf9f7c55d93581dcc9c33",
+      "size": 1992294400,
+      "url": "https://github.com/Otzaria/SeforimLibrary/releases/download/v40-20261123094345/seforim-schema7.db.zst.part-000"
+    },
+    {
+      "asset_id": 782993890,
+      "identity": {
+        "bytes": 137608236,
+        "ctime_ns": "1796153417897527304",
+        "device": 2049,
+        "inode": "1930670",
+        "mtime_ns": "1796153416771445702"
+      },
+      "name": "seforim-schema7.db.zst.part-001",
+      "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/public-recovery/seforim-schema7.db.zst.part-001",
+      "reused_original_prefix_bytes": 0,
+      "sha256": "a5469c776bae891d49dfcf33986474416b56ee739c4b0fba37ef7eb9ec53af1a",
+      "size": 137608236,
+      "url": "https://github.com/Otzaria/SeforimLibrary/releases/download/v40-20261123094345/seforim-schema7.db.zst.part-001"
+    }
+  ],
+  "phase": "DECODING_ORIGINAL_DATABASE",
+  "pid": 1191489,
+  "required_available_bytes": 8900885548,
+  "retained_prefix": {
+    "bytes": 155639808,
+    "ctime_ns": "1796152507544558569",
+    "device": 2049,
+    "inode": "1929207",
+    "mtime_ns": "1796152507544558569",
+    "observed_at": "2026-12-01T19:15:50.341768+00:00",
+    "path": "/mnt/development/projects/otz-pro02-20261201/library/build/production-v40/seforim-schema7.db.zst.partial",
+    "preserved_original_prefix": true,
+    "receiver_pid_quiescent": true,
+    "sha256": "346f0d61d1496d69772e57ab5043e5d03445c789db559debfc7143d8da00ea89",
+    "status": "QUIESCENT_RECEIVED_PREFIX_AWAITING_ORIGINAL_RANGE_PROOF",
+    "windows_range_proof": {
+      "bytes": 155639808,
+      "elapsed_seconds": 0.878315,
+      "expected_sha256": "346f0d61d1496d69772e57ab5043e5d03445c789db559debfc7143d8da00ea89",
+      "finished_at": "2026-12-01T19:16:40.0616650Z",
+      "original_full_sha256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+      "schema": "otz-pro02.retained-v40-prefix/1",
+      "sha256": "346f0d61d1496d69772e57ab5043e5d03445c789db559debfc7143d8da00ea89",
+      "source": "C:\\Users\\DAVID\\Code\\Maktabah-unified-study-full-v40-20261129\\seforim-schema7.db.zst",
+      "source_bytes": 2129902636,
+      "source_full_hash_repeated": false,
+      "source_last_write_ticks": "639315941459506787",
+      "started_at": "2026-12-01T19:16:39.1715799Z",
+      "status": "PASS_EXACT_ORIGINAL_FIRST_PART_PREFIX"
+    }
+  },
+  "schema": "otz-pro02.original-v40-range-recovery/1",
+  "started_at": "2026-12-01T19:21:48.411269+00:00",
+  "status": "STARTED_NOT_ACCEPTED"
+}
