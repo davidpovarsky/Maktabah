@@ -1,0 +1,179 @@
+{
+  "schema": "otzaria.r1-dedicated-sdk-source-intake/1",
+  "started": "2026-12-01T00:08:34.135737+00:00",
+  "base": "aaf6c204e75893f0b27b3059f6664ff61578ea79",
+  "incoming": "0ae8500cdf3d22adfef1909e69c6f82827f0e606",
+  "expectedTree": "242a7181fd3512b402916a8d6f1f044298f45a33",
+  "branch": "codex/system-r1-dedicated-sdk-intake-20261201",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "aaf6c204e75893f0b27b3059f6664ff61578ea79\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "--no-optional-locks",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "rev-parse",
+        "refs/heads/codex/system-integration-20261130"
+      ],
+      "returncode": 0,
+      "stdout": "cfda7f576b19c4507597c1bd48f36747b3627e81\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "show-ref",
+        "--verify",
+        "--quiet",
+        "refs/heads/codex/system-r1-dedicated-sdk-intake-20261201"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "rev-parse",
+        "0ae8500cdf3d22adfef1909e69c6f82827f0e606^{commit}"
+      ],
+      "returncode": 0,
+      "stdout": "0ae8500cdf3d22adfef1909e69c6f82827f0e606\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "diff",
+        "--name-only",
+        "aaf6c204e75893f0b27b3059f6664ff61578ea79",
+        "242a7181fd3512b402916a8d6f1f044298f45a33"
+      ],
+      "returncode": 0,
+      "stdout": "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py\nScripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py\nScripts/CI/original_editor_hosted_admission.py\nScripts/CI/original_sdk_runner_route.py\nScripts/CI/runtime27-original-editor-native.py\nScripts/CI/test-original-editor-hosted-admission.py\nScripts/CI/test_original_editor_hosted_device_signature.py\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/EVIDENCE_MANIFEST.json\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/PLAN.json\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/PLAN.md\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/README.md\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/REVIEW.json\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/SOURCE_COMMIT.json\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/SOURCE_MANIFEST.json\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/python-install-choices.plist\nTests/HQ/system-integration/sdk-dedicated-path-alignment-20261130/raw-source-and-control-evidence.tar.gz\nTests/HQ/system-integration/sdk-runner-route-review-20261130/CONTROL_MANIFEST.json\nTests/HQ/system-integration/sdk-runner-route-review-20261130/INTAKE.json\nTests/HQ/system-integration/sdk-runner-route-review-20261130/INTAKE_CONTROLLER.py\nTests/HQ/system-integration/sdk-runner-route-review-20261130/README.md\nTests/HQ/system-integration/sdk-runner-route-review-20261130/SOURCE_MANIFEST.json\nTests/HQ/system-integration/sdk-runner-route-review-20261130/controls-and-review.tar.gz\nTests/HQ/system-integration/source-review-drafts-20261130/MANIFEST.json\nTests/HQ/system-integration/source-review-drafts-20261130/README.md\nTests/HQ/system-integration/source-review-drafts-20261130/r2-r5-source-review-drafts.tar.gz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "diff",
+        "--name-only",
+        "0ae8500cdf3d22adfef1909e69c6f82827f0e606",
+        "242a7181fd3512b402916a8d6f1f044298f45a33",
+        "--",
+        "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+        "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+        "Scripts/CI/original_editor_hosted_admission.py",
+        "Scripts/CI/original_sdk_runner_route.py",
+        "Scripts/CI/runtime27-original-editor-native.py",
+        "Scripts/CI/test-original-editor-hosted-admission.py",
+        "Scripts/CI/test_original_editor_hosted_device_signature.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "switch",
+        "-c",
+        "codex/system-r1-dedicated-sdk-intake-20261201"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'codex/system-r1-dedicated-sdk-intake-20261201'\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "merge",
+        "--no-ff",
+        "--no-commit",
+        "0ae8500cdf3d22adfef1909e69c6f82827f0e606"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Automatic merge went well; stopped before committing as requested\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "write-tree"
+      ],
+      "returncode": 0,
+      "stdout": "242a7181fd3512b402916a8d6f1f044298f45a33\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "rev-parse",
+        "MERGE_HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "0ae8500cdf3d22adfef1909e69c6f82827f0e606\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-sdk-intake-6f5-20261130",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 2,
+      "stdout": "Scripts/CI/original_editor_hosted_admission.py:658: new blank line at EOF.\n",
+      "stderr": ""
+    }
+  ],
+  "nativeAcceptance": false,
+  "SDKAcceptance": false,
+  "TestFlight": false,
+  "status": "FAILED_RETAINED_FOR_INSPECTION",
+  "error": "Traceback (most recent call last):\n  File \"C:\\ProgramData\\SentinelX\\uploads\\maktabah\\root-r1-dedicated-merge-20261201.py\", line 33, in <module>\n    git(\"diff\",\"--cached\",\"--check\")\n  File \"C:\\ProgramData\\SentinelX\\uploads\\maktabah\\root-r1-dedicated-merge-20261201.py\", line 18, in git\n    if p.returncode not in ok: raise RuntimeError(\"Git command failed; see retained command record\")\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Git command failed; see retained command record\n",
+  "finished": "2026-12-01T00:08:41.324617+00:00"
+}

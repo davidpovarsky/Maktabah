@@ -1,0 +1,35 @@
+{
+  "schema": "otzaria.r1-dedicated-sdk-merge-custody/1",
+  "at": "2026-12-01T00:16:36.889410+00:00",
+  "source": "96fdf7d3ae54b0c784b65e609a7f563fa6833ffb",
+  "files": [
+    {
+      "path": "MERGE_ATTEMPT.json",
+      "bytes": 7386,
+      "sha256": "102dd421ce3269dcf4cce238488aeb5ffd281174e71406870edd67f30d20accc"
+    },
+    {
+      "path": "MERGE_RESULT.json",
+      "bytes": 53982,
+      "sha256": "9478ed20a1247a66d543a014615340aaa7d56292d26d24cd8ab706e8c199d6cd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1166,
+      "sha256": "e2db4f5d10f34891569835bb9e05792c3d95d5ddc49e2d9d88bb7e77a962bbed"
+    },
+    {
+      "path": "merge.py",
+      "bytes": 3909,
+      "sha256": "ecb5099b29d54dce322f46dab30c46bdbd9b7429731a1256dff1249249b8b0bc"
+    },
+    {
+      "path": "merge_continuation.py",
+      "bytes": 3754,
+      "sha256": "9e81d661792e76d374af5f9bca69ba7926e7c8053f7a2f609b80543adf74facb"
+    }
+  ],
+  "nativeAcceptance": false,
+  "SDKAcceptance": false,
+  "TestFlight": false
+}
