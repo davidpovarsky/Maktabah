@@ -190,6 +190,14 @@ struct MaktabahCompactShareView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    // Saving retains the original read/copy action in this same host.
+                    if saveNote != nil, let finish {
+                        Button(MaktabahShareCopy.copySource) {
+                            if let text = model.returnedText { finish(text) }
+                        }
+                        .disabled(model.returnedText == nil)
+                        .accessibilityIdentifier("system-share-use-source")
+                    }
                     if let addFavorite {
                         Button(MaktabahShareCopy.addFavorite, systemImage: "star", action: addFavorite)
                             .accessibilityIdentifier("system-share-add-favorite")

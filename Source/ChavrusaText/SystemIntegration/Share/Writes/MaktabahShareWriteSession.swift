@@ -86,6 +86,7 @@ final class MaktabahShareWriteSession {
 
     func hostDidDisappear() {
         cancelPreparation()
+        favoriteTask?.cancel()
         reader.cancelAll()
         // The original save owner checks cancellation before COMMIT. An
         // initiated write retains its actual outcome; dismissal is no rollback.

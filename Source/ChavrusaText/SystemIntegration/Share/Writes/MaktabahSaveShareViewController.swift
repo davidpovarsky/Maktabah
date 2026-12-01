@@ -20,6 +20,8 @@ final class MaktabahSaveShareViewController: UIViewController {
                 self?.cancel()
             }, saved: { [weak self] _ in
                 self?.complete()
+            }, finish: { [weak self] text in
+                self?.complete(text: text)
             }), in: self)
         inputTask = Task { [weak self, weak session] in
             guard let self, let session, let context = extensionContext else { return }
@@ -48,6 +50,20 @@ final class MaktabahSaveShareViewController: UIViewController {
         session?.hostDidDisappear()
         extensionContext?.cancelRequest(withError:
             NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError))
+    }
+
+    private func complete(text: String) {
+        guard !didFinish, let session, session.draft == nil, !session.isBusy else { return }
+        didFinish = true
+        inputTask?.cancel()
+        session.hostDidDisappear()
+        // The explicit original Copy Source action authorizes this export.
+        UIPasteboard.general.string = text
+        let item = NSExtensionItem()
+        item.attributedTitle = NSAttributedString(string: MaktabahShareCopy.source)
+        item.attributedContentText = NSAttributedString(string: text)
+        item.attachments = [NSItemProvider(object: text as NSString)]
+        extensionContext?.completeRequest(returningItems: [item])
     }
 
     private func complete() {

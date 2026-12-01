@@ -6,9 +6,10 @@ struct MaktabahSaveShareView: View {
     @Bindable var session: MaktabahShareWriteSession
     let cancel: () -> Void
     let saved: @MainActor (ActionUserDataMutationReceipt) -> Void
+    let finish: (String) -> Void
 
     var body: some View {
-        MaktabahCompactShareView(model: session.reader, cancel: cancel,
+        MaktabahCompactShareView(model: session.reader, cancel: cancel, finish: finish,
             saveNote: { session.prepareNote() },
             addFavorite: { session.addFavorite(onSaved: saved) })
         .disabled(session.isBusy)
