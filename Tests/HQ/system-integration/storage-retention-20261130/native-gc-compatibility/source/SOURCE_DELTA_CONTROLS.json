@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-30T23:41:05.090972+00:00",
+  "boundary": "Synthetic malformed config bytes only; original tool/read boundaries explicitly replaced. No remote or native execution.",
+  "cases": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "newSHA256": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+  "oldSHA256": "87be07b3d22d53483c571ff01c631f797bd9569b79cce0e55d2150a91144eec2",
+  "onlyChangedDefinition": "local_inputs",
+  "originalNativeOwnersUnchanged": true,
+  "priorTwelvePurePolicyControlsSHA256": "c05f1643ab963b5e9210156300eef62cc93e6c1043f4f5675bc362365f49cbb3",
+  "privateConfigRead": false,
+  "schema": "otzaria.transport-config-error-controls/1",
+  "status": "FOUR_REDACTION_BOUNDARIES_PASS",
+  "unchangedDefinitions": [
+    "bounded_read",
+    "check_index",
+    "current_binding",
+    "derive_plan",
+    "digest",
+    "group_settlement",
+    "install",
+    "install_environment",
+    "original_tools",
+    "physical",
+    "proof_bytes",
+    "qualify",
+    "remote_identity",
+    "same_owners",
+    "validate_derived_plan"
+  ]
+}

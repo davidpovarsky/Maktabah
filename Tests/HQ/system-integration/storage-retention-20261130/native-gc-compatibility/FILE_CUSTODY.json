@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "bytes": 28857,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\controller.py",
+      "relativePath": "source/controller.py",
+      "sha256": "50672d1b7f0ea3e6a9a6aedfbdb5d151f36382d842860c1af48ecc19fa7c0b17"
+    },
+    {
+      "bytes": 20600,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\gc_archive_transport.py",
+      "relativePath": "source/gc_archive_transport.py",
+      "sha256": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586"
+    },
+    {
+      "bytes": 12982,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\native_metadata.py",
+      "relativePath": "source/native_metadata.py",
+      "sha256": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4"
+    },
+    {
+      "bytes": 10047,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\stream_control.py",
+      "relativePath": "source/stream_control.py",
+      "sha256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+    },
+    {
+      "bytes": 4857,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\PLAN.json",
+      "relativePath": "source/PLAN.json",
+      "sha256": "d173969fdc2a44e645c9b734ecb7b160be029528a11fa701e31b04c6eb8d310b"
+    },
+    {
+      "bytes": 22341,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\native_gc_windows_plain.py",
+      "relativePath": "source/native_gc_windows_plain.py",
+      "sha256": "a0ce5e326897f2831ab3b91659ab489de6625862ba555d2e9feea102e0378693"
+    },
+    {
+      "bytes": 1516,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\LAUNCH_PLAN.json",
+      "relativePath": "source/LAUNCH_PLAN.json",
+      "sha256": "f0d261d98339994e7d0a77e86fb1333dfd0d44bb61941da93d477c47cf14d250"
+    },
+    {
+      "bytes": 1224,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\LAUNCH_SOURCE_REVIEW.json",
+      "relativePath": "source/LAUNCH_SOURCE_REVIEW.json",
+      "sha256": "260032b9dbda3e21e644b7b3f4ea04d34974b575ed0a969d708b64a723b99bea"
+    },
+    {
+      "bytes": 1058,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\SOURCE_DELTA_CONTROLS.json",
+      "relativePath": "source/SOURCE_DELTA_CONTROLS.json",
+      "sha256": "eb71c68b9af9720982a10063287bc9c70e8275c12fa7e214e33f5a896a1b1ce1"
+    },
+    {
+      "bytes": 1773,
+      "originalPath": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v2\\SOURCE_CONTROLS.json",
+      "relativePath": "source/RETAINED_V2_SOURCE_CONTROLS.json",
+      "sha256": "c05f1643ab963b5e9210156300eef62cc93e6c1043f4f5675bc362365f49cbb3"
+    },
+    {
+      "bytes": 2160,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-source-stage1\\RESULT.json",
+      "relativePath": "receipts/WINDOWS_STAGE_RESULT.json",
+      "sha256": "99b7fca6cbda30e8f9687c8153f3374bbc8c46aadd591238b3cd18008556fb82"
+    },
+    {
+      "bytes": 1288,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-compatibility1\\RESULT.json",
+      "relativePath": "receipts/WINDOWS_COMPATIBILITY_RESULT.json",
+      "sha256": "f82898350dc17a222d91152ff415801fa15e9fae17e5081751fe3dfbb9832831"
+    },
+    {
+      "bytes": 4482,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-compatibility1\\MAC_RESULT.exact.json",
+      "relativePath": "receipts/MAC_RESULT.exact.json",
+      "sha256": "a64cd5c6b0dafcfa37220ffeffa43da54af5af668f3615806031f8b5aa22423a"
+    },
+    {
+      "bytes": 648,
+      "originalPath": "C:\\Users\\DAVID\\Code\\Maktabah-system-integration-evidence-20261130\\native-gc-compatibility1\\01-mac-qualification.TERMINAL.json",
+      "relativePath": "receipts/WINDOWS_QUALIFICATION_TERMINAL.json",
+      "sha256": "91aaad609f0d91fe95348b465bd188773f79e1429e4d6c3d0ef7675246eb1282"
+    },
+    {
+      "bytes": 2220,
+      "relativePath": "PUSH_TRIGGER_REVIEW.json",
+      "sha256": "6edf37f0270f56fb23118c2315fcd4f2e3e3e15c8cfe8fb1393b3a50fe721e34"
+    },
+    {
+      "bytes": 1061,
+      "relativePath": "README.md",
+      "sha256": "003aaec6476c78b14188b46f04b32f1f08fddf2f9910ef4c3995b2908c4008d5"
+    }
+  ],
+  "nativeAppAcceptance": false,
+  "originalSourcesRetired": 0,
+  "productsTransferred": 0,
+  "rawPrivateLogsCopied": false,
+  "schema": "otzaria.actual-native-crypt-compatibility-custody/1",
+  "sourceHeadBefore": "dbbb880f3fa96458bc5ac6531805441e748fd868"
+}

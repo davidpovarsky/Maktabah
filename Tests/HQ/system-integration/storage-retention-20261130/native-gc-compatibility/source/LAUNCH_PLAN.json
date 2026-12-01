@@ -1,0 +1,25 @@
+{
+  "configurationChanges": false,
+  "driveAPI": false,
+  "planSHA256": "d173969fdc2a44e645c9b734ecb7b160be029528a11fa701e31b04c6eb8d310b",
+  "productsUpload": false,
+  "qualification": {
+    "behavior": "Pin exact staged sources then execute existing controller qualification; original120s maintenance wait,150s operation; exact raw Mac RESULT copied to Windows, both local JobObject and Mac proof required for handback.",
+    "oneOwnedSSHCommandSeconds": 300,
+    "totalWindowsSeconds": 330
+  },
+  "remoteFailure": "Never infer remote settlement solely from SSH exit or local job termination. If exact Mac final proof or explicit pre-worker refusal is absent, handback remains false.",
+  "retirement": false,
+  "reuse": "Exact original v8 stdin-blocked assigned JobObject worker/run/settlement definitions",
+  "schema": "otzaria.native-transport-launch-plan/1",
+  "source": "C:\\ProgramData\\SentinelX\\uploads\\system-native-gc-transport-review-20261130\\v3\\native_gc_windows_plain.py",
+  "sourceSHA256": "a0ce5e326897f2831ab3b91659ab489de6625862ba555d2e9feea102e0378693",
+  "stage": {
+    "behavior": "Pin all five reviewed files; acquire both existing maintenance locks nonblocking; verify original scope05 plan and fresh capacity; write exact source to new directory with full readback/fsync. No compiler/import/remote backend call.",
+    "nativeProjectPayload": false,
+    "newMacSourceBytes": 77343,
+    "oneOwnedSSHCommandSeconds": 60,
+    "totalWindowsSeconds": 90
+  },
+  "status": "READY_NOT_EXECUTED"
+}

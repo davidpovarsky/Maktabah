@@ -1,0 +1,82 @@
+{
+  "amendment": {
+    "derivedPlan": "Only controllerHashes, preparedSourcePlan reference, and explicit transport are added/updated; every original source/metadata/ownership/capacity/provenance field must remain equal.",
+    "exactOriginalFunctionsChanged": [
+      "archive_and_restore",
+      "execute",
+      "own_code_hashes",
+      "update_index"
+    ],
+    "initialProductsExecuteAuthorizedByThisPlan": false,
+    "nativeMetadataAndStreamOwnersUnchanged": true,
+    "noReuploadOrOverwriteOnUnknownFailure": true,
+    "receiptBindings": [
+      "ATTEMPT.json",
+      "VERIFIED.json",
+      "RUNNING/RESULT",
+      "INDEX.json",
+      "Products.archive-index.json",
+      "each capsule and batch"
+    ],
+    "restoreInstructions": "Set the recorded public process-only environment before original rclone cat/get. The unchanged persistent crypt default points to Drive, not this SFTP object."
+  },
+  "at": "2026-11-30T23:41:05.092492+00:00",
+  "codeHashes": {
+    "controller.py": "50672d1b7f0ea3e6a9a6aedfbdb5d151f36382d842860c1af48ecc19fa7c0b17",
+    "gc_archive_transport.py": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+    "native_metadata.py": "4560cb655f892cae8327f60f6e5e01f7f32ec340b7c3f79d00fa305d7a68f3d4",
+    "stream_control.py": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "compatibility": {
+    "action": "qualify-transport through original controller stream-owner.lock and exact original two maintenance locks",
+    "admissionBytes": 2181038080,
+    "codeDirectory": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/code-gc-v3-4f8b1a8e",
+    "monitoring": "Original run/stream process ownership and failure settlement are unchanged. Native cat stores no payload and retains original512MiB in-flight floor; config-location explicitly uses2GiB floor.32MiB evidence bound checked before final receipt.",
+    "noAutomaticRetry": true,
+    "operationAllowanceSeconds": 150,
+    "originalCatStreamSeconds": 45,
+    "originalConfigLocationSeconds": 15,
+    "originalMaintenanceWaitSeconds": 120,
+    "outerTransportAllowanceSeconds": 300,
+    "output": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/gc-native-transport-20261130/readback-4f8b1a8e",
+    "ownedEvidenceMaximumBytes": 33554432,
+    "payloadDownloadedToDisk": false,
+    "readOnlyRemote": true,
+    "remoteMarkerReadSeconds": 25,
+    "syntheticBytes": 2208,
+    "syntheticSHA256": "7b0305c05670dfe7c817c76364bb059b67c220dc0a80a3fbb2bc37f36317330f",
+    "windowsActualSyntheticResultSHA256": "609d8887c75a6ea2e28e907c470b008d45f3dd043dd7a81bf3e77aca60e3bca9"
+  },
+  "currentScope": "Scope05 original native Products first; scope06-15 and01-04 remain separately prepared and do not execute automatically.",
+  "evidence": {
+    "configurationErrorControlsSHA256": "eb71c68b9af9720982a10063287bc9c70e8275c12fa7e214e33f5a896a1b1ce1",
+    "controllerDiffSHA256": "03a8e5903140363527e1a00726de8f580de2597eb57b8c431ce07129cd75e338",
+    "priorPlanSHA256": "18360fc74510ed6887eb536df952d9ed6dc9906a890b5440dc56ab5e9f6948d2",
+    "sourceControlsSHA256": "c05f1643ab963b5e9210156300eef62cc93e6c1043f4f5675bc362365f49cbb3",
+    "sourceDeltaSHA256": "63c44e51cb0e8303765a7703b562e2506869c16549a99a46358e8b9aaef77cbf"
+  },
+  "existingPlansUnchanged": true,
+  "nativeOrSigningAcceptance": false,
+  "originalScope05PlanPath": "/Users/m1/builds/otzaria-system-integration-20261130/verification/storage-20261130/legacy-products-05-controller-20261130/plan-3435061bbffa440a8795d550e7e05233/PLAN.json",
+  "originalScope05PlanSHA256": "688bdc53a4f0ed930ed0f6741d65c8b5a1ca38ad09855f03e2b77f6c623f8a13",
+  "retirementPerformed": false,
+  "schema": "otzaria.original-products-gc-transport-plan/1",
+  "status": "SOURCE_READY_NOT_EXECUTED",
+  "transport": {
+    "driveAPICalls": 0,
+    "mandatoryFullPlaintextSHA256AndNativeRestoreRetained": true,
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "optionalBackendHashesDisabled": true,
+    "persistentConfigChanges": false,
+    "publicEnvironment": {
+      "RCLONE_CONFIG_DEV_ARCHIVE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+      "RCLONE_SFTP_DISABLE_HASHCHECK": "true",
+      "RCLONE_SFTP_HOST": "100.90.102.126",
+      "RCLONE_SFTP_SSH": "/usr/bin/ssh -T -o BatchMode=yes -o ConnectTimeout=12 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ControlMaster=no -o ControlPath=none development-server",
+      "RCLONE_SFTP_USER": "d_povarsky"
+    },
+    "secretsCopied": false,
+    "vault": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130"
+  }
+}

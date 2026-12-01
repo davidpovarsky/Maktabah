@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-30T23:38:26.350704+00:00",
+  "boundary": "Pure policy controls supplied an exact retained original plan, POSIX path semantics, and a component-only binding; no Mac/remote/native/source deletion executed. Initial Windows Path separator failure is retained; production source unchanged.",
+  "changedOriginalFunctions": [
+    "archive_and_restore",
+    "execute",
+    "own_code_hashes",
+    "update_index"
+  ],
+  "controllerSourceSHA256": "50672d1b7f0ea3e6a9a6aedfbdb5d151f36382d842860c1af48ecc19fa7c0b17",
+  "nativeRuntimeAcceptance": false,
+  "networkCalls": 0,
+  "originalControllerSHA256": "1794d80431fcd33211443a1c433dca61e8e273e031e942ebf747aa2ed2c5eba2",
+  "originalStreamAndNativeMetadataByteIdentical": true,
+  "policyCases": [
+    "Exact original native plan accepted",
+    "Reject changed original source",
+    "Reject changed original restorationBudgetBytes",
+    "Reject changed original sourceManifestSHA256",
+    "Reject changed original metadataContract",
+    "Reject changed original inFlightFloorBytes",
+    "Reject changed original admissionReserveBytes",
+    "Reject wrong prepared receipt",
+    "Reject another backend binding",
+    "Reject modified original native metadata owner",
+    "Unrelated whole-config refresh does not change original owners",
+    "Crypt owner change rejected"
+  ],
+  "schema": "otzaria.native-transport-source-controls/1",
+  "status": "SOURCE_AND_PURE_POLICY_CONTROLS_PASS",
+  "transportSourceSHA256": "87be07b3d22d53483c571ff01c631f797bd9569b79cce0e55d2150a91144eec2",
+  "unchangedOriginalFunctions": [
+    "authenticated_absence",
+    "current_manifest",
+    "index",
+    "maintenance_locks",
+    "ownership",
+    "prepare",
+    "qualified_restore",
+    "read_json",
+    "unit_groups",
+    "unopened"
+  ]
+}

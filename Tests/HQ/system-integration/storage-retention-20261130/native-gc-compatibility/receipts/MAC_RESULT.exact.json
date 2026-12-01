@@ -1,0 +1,112 @@
+{
+  "allocationWindowHandbackAllowed": true,
+  "elapsedSeconds": 7.814,
+  "finishedAt": "2026-11-30T23:50:54.567373+00:00",
+  "freeBytes": 8533331968,
+  "localInputsAfter": {
+    "configPath": "/Users/m1/.config/rclone/rclone.conf",
+    "cryptSectionOpaqueSHA256": "3bc79d29c26d851f0603be7f66ea9f459cc90408bebafed353d8ac3540335be0",
+    "fullConfigSHA256": "f7745eac27cb01c9e7d127c33e191ae157e184722cde46421a14f7e705594fc6",
+    "knownHostsSHA256": "2c3d42cdce9e97afa08480bc44aa167ec72aa038ff919db2f14af9a93d38ac50",
+    "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+    "sshConfigSHA256": "cedde70dea9c5c62551c8bace030a25f69dc882ba57437e66f9ccfe68690a9e0",
+    "streamOwnerSHA256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "localInputsBefore": {
+    "configPath": "/Users/m1/.config/rclone/rclone.conf",
+    "cryptSectionOpaqueSHA256": "3bc79d29c26d851f0603be7f66ea9f459cc90408bebafed353d8ac3540335be0",
+    "fullConfigSHA256": "f7745eac27cb01c9e7d127c33e191ae157e184722cde46421a14f7e705594fc6",
+    "knownHostsSHA256": "2c3d42cdce9e97afa08480bc44aa167ec72aa038ff919db2f14af9a93d38ac50",
+    "rcloneSHA256": "da7c43d491e41966f4af7f5f4ac34f7dac2c8866e3675393ef0316ebc57ccd42",
+    "sshConfigSHA256": "cedde70dea9c5c62551c8bace030a25f69dc882ba57437e66f9ccfe68690a9e0",
+    "streamOwnerSHA256": "3b809d6a568fb513fbe20f056b98eda79a0f39a66522a970c851d009a0b3ace5"
+  },
+  "maximumOperationSeconds": 150,
+  "nativeMetadataAcceptance": false,
+  "ownedEvidenceBytesBeforeFinalReceipt": 4902,
+  "publicEnvironment": {
+    "RCLONE_CONFIG_DEV_ARCHIVE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+    "RCLONE_CRYPT_REMOTE": ":sftp:/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130/crypt",
+    "RCLONE_SFTP_DISABLE_HASHCHECK": "true",
+    "RCLONE_SFTP_HOST": "100.90.102.126",
+    "RCLONE_SFTP_SSH": "/usr/bin/ssh -T -o BatchMode=yes -o ConnectTimeout=12 -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ControlMaster=no -o ControlPath=none development-server",
+    "RCLONE_SFTP_USER": "d_povarsky"
+  },
+  "qualifierSHA256": "4f8b1a8e275681424c2fde00a57a7b8287aa2f19622f934c7568b3ea1015c586",
+  "readback": {
+    "bytes": 2208,
+    "sha256": "7b0305c05670dfe7c817c76364bb059b67c220dc0a80a3fbb2bc37f36317330f"
+  },
+  "remoteIdentity": {
+    "cryptIdentity": {
+      "st_ctime_ns": 1796080003354498725,
+      "st_dev": 2049,
+      "st_gid": 1003,
+      "st_ino": 1643670,
+      "st_mode": 17856,
+      "st_mtime_ns": 1796080003354498725,
+      "st_nlink": 3,
+      "st_size": 4096,
+      "st_uid": 1001
+    },
+    "host": "development-server",
+    "markerIdentity": {
+      "st_ctime_ns": 1796076178298331625,
+      "st_dev": 2049,
+      "st_gid": 1003,
+      "st_ino": 1643671,
+      "st_mode": 33152,
+      "st_mtime_ns": 1796076178298331625,
+      "st_nlink": 1,
+      "st_size": 351,
+      "st_uid": 1001
+    },
+    "markerSHA256": "75be5c2d75c33fb9f0cfe54f6cf7d67e29ff5a059438271f165c7b6f1b00e08c",
+    "ownerUID": 1001,
+    "readOnly": true,
+    "vault": "/mnt/development/archives/Maktabah-Otzaria-system-integration-20261130"
+  },
+  "remoteWrites": 0,
+  "retiredSources": 0,
+  "schema": "otzaria.mac-existing-crypt-readback/1",
+  "settlement": {
+    "allocationWindowHandbackAllowed": true,
+    "ownedGroups": [
+      21250,
+      21258,
+      21273
+    ],
+    "records": [
+      {
+        "name": "original-config-location",
+        "ownedGroups": [
+          21250
+        ],
+        "sha256": "b2f6982919999b10c91edb8bdf125f8e6522a93776af3691f705ad2ce1a4d04a",
+        "state": "PASS"
+      },
+      {
+        "name": "transport-remote-identity",
+        "ownedGroups": [
+          21258
+        ],
+        "sha256": "4ed12d12b7beb7e4a061abab68a77ce74188f901374977e236003420140e18f2",
+        "state": "PASS"
+      },
+      {
+        "name": "SYNTHETIC_READBACK",
+        "ownedGroups": [
+          21273
+        ],
+        "sha256": "513ff51c2cb7c5caaee7a8210ed0001275eb3a9f7b88a0a283c1e68916cd330b",
+        "state": "PASS"
+      }
+    ],
+    "remainingGroups": [],
+    "signalsSentByTransport": 0
+  },
+  "startedAt": "2026-11-30T23:50:46.753620+00:00",
+  "status": "MAC_ORIGINAL_CRYPT_SYNTHETIC_READBACK_PASS",
+  "syntheticRemote": "dev_archive_crypt:evidence/Maktabah-Otzaria/synthetic-fallback-roundtrip3-20261130/probe.bin",
+  "windowsSyntheticResultSHA256": "609d8887c75a6ea2e28e907c470b008d45f3dd043dd7a81bf3e77aca60e3bca9"
+}
