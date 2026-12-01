@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "at": "2026-12-01T20:33:22.414201+00:00",
+  "head": "18978dc640b71a58b8f9c6cec235d5dfc512dd0e",
+  "base": "f2f648bcfc21cecadc9ca56d90c0bdb1562c1500",
+  "source_files": [
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11",
+      "bytes": 7166,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69",
+      "bytes": 7685,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "97e6248969ab8940facd8bae0c3a2a96938b85773776a1394da04df3b24267a6",
+      "bytes": 84824,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "cb3e605c15b862ce71034d991549c974e210096fb9bf9509f351fec09ebf8e51",
+      "bytes": 1369,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2",
+      "bytes": 7443,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "25aaafcec754770ace829ce02397f440f1e1763c2037aed4e55bed5e5e95b3c1",
+      "bytes": 22123,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "def9ddcb4206ed8a25ba5d7fa8413e6bd8ff0f3e7c72cad4f1180a8a8b99a024",
+      "bytes": 3984,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "3426f66def6ff9e28ac37a23936c0653732e987a641a8cb5b04f554eb5dcd9cc",
+      "bytes": 4837,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "12b165951042d9ea72284a1851ce2763e60de0d92e1bdbbc287f83364e4f7d57",
+      "bytes": 18854,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "429b2e98c40e327d2007d564e2d8979fd63666f0d2d89b09e47ccfb420afdd62",
+      "bytes": 38769,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+      "bytes": 8248,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "3cd6a842ec2b8d6708616fee4d392fc3bbf9098a5258ae14aa40758fe756e7f2",
+      "bytes": 14910,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
+      "owner_commit": "cf71c754ff610086265fa8db5d6a45101db5ac75",
+      "sha256": "c6c151d5e0d081eaec24d80e365bf2a6700e6cacbe1e5bb2c10108fb2b3f041a",
+      "bytes": 13580,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "c8d798653f109affa7ac1d316228a8b61db55a106aad928346415fe9e2faa93c",
+      "bytes": 12021,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c",
+      "bytes": 6197,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003",
+      "bytes": 57096,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "1940d6314ff98fb7ff652ed5497dfbf59583dc651e2dea1b55f4005bfe8ec56b",
+      "bytes": 5791,
+      "byte_identical": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "owner_commit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "sha256": "e82ddf9bba3716233cd24a5a73143075e49f72cc4b282e0d89d77016095f7ba5",
+      "bytes": 38751,
+      "byte_identical": true
+    }
+  ],
+  "receipt_files": [
+    {
+      "path": "docs/hq-integration/otz-pro02-editions-20261201/candidate-linux-attempt4/RESULT.json",
+      "sha256": "ecbde11ea9720d3989bddab8de254e43a763d2c27f23832956a15bbcc26fc011",
+      "bytes": 15111
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-study-lifetime-20261201/google-02/RESULT.json",
+      "sha256": "64ad4c99e43bbeaa7c7152daf9812ecdb0bd6209dfac8967b267f0cddc874b37",
+      "bytes": 5533
+    },
+    {
+      "path": "docs/hq-integration/otz-pro02-study-lifetime-20261201/refresh-02/RESULT.json",
+      "sha256": "8ce66007fe47df59937fbb54594d5504426844189356e58d5a644e7682d09fe3",
+      "bytes": 4681
+    }
+  ],
+  "edition_source_manifest_sha256": "977ebd0f1e9daf95ad8dfc128c445793a1eef1cdec72bb8446bd89289f209424",
+  "runtime_tests_reexecuted": false,
+  "native_ui_executed": false
+}

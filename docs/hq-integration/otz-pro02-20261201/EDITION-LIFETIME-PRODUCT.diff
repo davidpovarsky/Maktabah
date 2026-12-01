@@ -1,0 +1,960 @@
+diff --git a/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift b/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift
+index 628723f1df..62b8042d97 100644
+--- a/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift
++++ b/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift
+@@ -60,6 +60,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
+     let nearDistance: Int?
+     let highlightTerms: [String]?
+     let studyLayout: LibraryStudyLayoutPreferences?
++    let selectedTextVersion: LibraryTextVersionSelection?
+ 
+     init(
+         id: UUID = UUID(),
+@@ -79,7 +80,8 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
+         searchModeRaw: Int? = nil,
+         nearDistance: Int? = nil,
+         highlightTerms: [String]? = nil,
+-        studyLayout: LibraryStudyLayoutPreferences? = nil
++        studyLayout: LibraryStudyLayoutPreferences? = nil,
++        selectedTextVersion: LibraryTextVersionSelection? = nil
+     ) {
+         self.id = id
+         self.bookId = bookId
+@@ -99,6 +101,7 @@ struct iOSReaderTabSession: Codable, Equatable, Sendable {
+         self.nearDistance = nearDistance
+         self.highlightTerms = highlightTerms
+         self.studyLayout = studyLayout?.normalized(for: backendLocator ?? locator)
++        self.selectedTextVersion = selectedTextVersion
+     }
+ }
+ 
+diff --git a/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift b/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift
+index c67b8bb6ae..05b22b9cc0 100644
+--- a/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift
++++ b/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift
+@@ -26,7 +26,8 @@ struct ReaderDocumentTab: Codable, Equatable, Identifiable, Sendable {
+             contentId: s.contentId, locator: s.locator, page: s.page, part: s.part, scrollPosition: s.scrollPosition,
+             selectedRange: s.selectedRange, expandedNodeIDs: s.expandedNodeIDs, sidebarScrollPosition: s.sidebarScrollPosition,
+             isSidebarCollapsed: s.isSidebarCollapsed, searchText: s.searchText, searchModeRaw: s.searchModeRaw,
+-            nearDistance: s.nearDistance, highlightTerms: s.highlightTerms, studyLayout: s.studyLayout))
++            nearDistance: s.nearDistance, highlightTerms: s.highlightTerms, studyLayout: s.studyLayout,
++            selectedTextVersion: s.selectedTextVersion))
+     }
+ }
+ 
+diff --git a/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift b/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift
+index 204fb0e206..383b58f139 100644
+--- a/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift
++++ b/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift
+@@ -1134,12 +1134,14 @@ final class StudyWorkspaceNavigationAdapter {
+             state.selectedRange = vm.fetchSelectedRange?() ?? state.selectedRange
+             return ReaderDocumentTab(backend: backend, session: .init(
+                 id: tab.id, bookId: tab.book.id, bookTitle: tab.book.title, backendLocator: tab.book.backendLocator,
+-                contentId: vm.currentID ?? tab.initialContentId ?? state.currentID, locator: vm.currentLocator ?? state.currentLocator,
++                contentId: vm.currentID ?? tab.initialContentId ?? state.currentID,
++                locator: vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator,
+                 page: vm.currentPage ?? state.currentPage, part: vm.currentPart ?? state.currentPart,
+                 scrollPosition: state.scrollPosition, selectedRange: state.selectedRange, expandedNodeIDs: state.expandedNodeIDs,
+                 sidebarScrollPosition: state.sidebarScrollPosition, isSidebarCollapsed: state.isSidebarCollapsed,
+                 searchText: vm.searchText, searchModeRaw: vm.searchMode?.rawValue, nearDistance: vm.nearDistance,
+-                highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout))
++                highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout,
++                selectedTextVersion: vm.selectedTextVersion))
+         }
+     }
+ 
+@@ -1155,6 +1157,7 @@ final class StudyWorkspaceNavigationAdapter {
+             throw StudyWorkspaceError.backendMismatch
+         }
+         let vm = ReaderViewModel(book: book)
++        vm.applyTextVersion(.init(selection: state.selectedTextVersion))
+         vm.recordHistory = false
+         vm.readerState.scrollPosition = state.scrollPosition
+         vm.readerState.selectedRange = state.selectedRange
+diff --git a/Source/Features/Reader/Models/OpenBookOptions.swift b/Source/Features/Reader/Models/OpenBookOptions.swift
+index 3c37955bbc..e78fd9453a 100644
+--- a/Source/Features/Reader/Models/OpenBookOptions.swift
++++ b/Source/Features/Reader/Models/OpenBookOptions.swift
+@@ -17,6 +17,7 @@ struct OpenBookOptions {
+     var nearDistance: Int = 10
+     var targetAnnotation: Annotation?
+     var highlightTerms: [String]?
++    var textVersionIntent: LibraryTextVersionIntent
+ 
+     init(
+         contentId: Int? = nil,
+@@ -27,7 +28,8 @@ struct OpenBookOptions {
+         searchMode: SearchMode? = nil,
+         nearDistance: Int = 10,
+         targetAnnotation: Annotation? = nil,
+-        highlightTerms: [String]? = nil
++        highlightTerms: [String]? = nil,
++        textVersionIntent: LibraryTextVersionIntent = .preserve
+     ) {
+         self.contentId = contentId
+         self.searchEvent = searchEvent
+@@ -38,5 +40,6 @@ struct OpenBookOptions {
+         self.nearDistance = nearDistance
+         self.targetAnnotation = targetAnnotation
+         self.highlightTerms = highlightTerms
++        self.textVersionIntent = textVersionIntent
+     }
+ }
+diff --git a/Source/Features/Reader/Models/ReaderState.swift b/Source/Features/Reader/Models/ReaderState.swift
+index df8ac7f92f..d280c5f739 100644
+--- a/Source/Features/Reader/Models/ReaderState.swift
++++ b/Source/Features/Reader/Models/ReaderState.swift
+@@ -23,6 +23,8 @@ struct ReaderState: Codable {
+     var currentBook: BooksData?
+     /// Non-legacy backends: canonical locator for the currently displayed text unit.
+     var currentLocator: TextLocator?
++    /// nil retains the provider default in existing snapshots.
++    var selectedTextVersion: LibraryTextVersionSelection?
+     var currentPage: Int?
+     var currentID: Int?
+     var currentPart: Int?
+@@ -75,6 +77,7 @@ struct ReaderState: Codable {
+     init() {
+         currentBook = nil
+         currentLocator = nil
++        selectedTextVersion = nil
+         currentPage = nil
+         currentID = nil
+         currentPart = nil
+@@ -94,6 +97,7 @@ struct ReaderState: Codable {
+ 
+     enum CodingKeys: String, CodingKey {
+         case currentBook, currentLocator, currentPage, currentID, currentPart, currentRowi
++        case selectedTextVersion
+         case isSidebarCollapsed, expandedNodeIDs, sidebarScrollPosition
+         case authorDisplayMode, scrollPosition, selectedRange, studyLayout
+         case authorTarjamahResults, authorRowiMode, authorSearchQuery
+@@ -104,6 +108,7 @@ struct ReaderState: Codable {
+         let container = try decoder.container(keyedBy: CodingKeys.self)
+         currentBook = try container.decodeIfPresent(BooksData.self, forKey: .currentBook)
+         currentLocator = try container.decodeIfPresent(TextLocator.self, forKey: .currentLocator)
++        selectedTextVersion = try container.decodeIfPresent(LibraryTextVersionSelection.self, forKey: .selectedTextVersion)
+         currentPage = try container.decodeIfPresent(Int.self, forKey: .currentPage)
+         currentID = try container.decodeIfPresent(Int.self, forKey: .currentID)
+         currentPart = try container.decodeIfPresent(Int.self, forKey: .currentPart)
+@@ -139,6 +144,7 @@ extension ReaderState: Equatable {
+     static func == (lhs: ReaderState, rhs: ReaderState) -> Bool {
+         lhs.currentBook?.id == rhs.currentBook?.id
+             && lhs.currentLocator == rhs.currentLocator
++            && lhs.selectedTextVersion == rhs.selectedTextVersion
+             && lhs.currentID == rhs.currentID
+             && lhs.currentPage == rhs.currentPage
+             && lhs.currentPart == rhs.currentPart
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+index ef01292745..c3f5946521 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+@@ -45,7 +45,10 @@ extension ReaderViewModel {
+                 source: contentRequestSource(book: book, input: input, originalDestination: currentDestination)) else { return nil }
+         // The actual book owner is @Observable. One-way invalidation detects a
+         // book A→B→A even before the first original section token is issued.
+-        withObservationTracking { _ = self.currentBook } onChange: { [weak request] in request?.invalidate() }
++        withObservationTracking {
++            _ = self.currentBook
++            _ = self.selectedTextVersion
++        } onChange: { [weak request] in request?.invalidate() }
+         guard contentRequestIsCurrent(request, book: book) else { return nil }
+         return request
+     }
+@@ -243,11 +246,17 @@ extension ReaderViewModel {
+             sectionLocator: effectiveSection,
+             scrollTarget: scrollTarget
+         ), contentRequestIsCurrent(request, book: book) else { return }
++        let version = selectedTextVersion
+         backendLoadTask = Task { @MainActor [weak self] in
+             defer { if Task.isCancelled { request.invalidate() } }
+             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+             do {
+-                let section = try await BackendCoordinator.shared.section(at: effectiveSection)
++                let section: LibraryTextSection
++                if let version {
++                    section = try await BackendCoordinator.shared.section(at: effectiveSection, version: version)
++                } else {
++                    section = try await BackendCoordinator.shared.section(at: effectiveSection)
++                }
+                 try Task.checkCancellation()
+                 guard self.contentRequestIsCurrent(request, book: book),
+                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
+@@ -261,7 +270,7 @@ extension ReaderViewModel {
+                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                 let content = MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
+                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+-                if let bookID = self.currentBook?.id { BookPageCache.shared.set(bookId: bookID, content: content) }
++                guard self.retainBackendContent(content, version: version, token: token) else { return }
+                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                 // The original publisher checks this same retained source
+                 // between its existing fields/callbacks. A replacement cannot
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift
+index 1b1d4b0520..df2727371a 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift
+@@ -7,6 +7,7 @@ import Foundation
+ 
+ extension ReaderViewModel {
+     func saveCurrentState() {
++        readerState.selectedTextVersion = selectedTextVersion
+         if let scroll = fetchScrollPosition?() {
+             readerState.scrollPosition = scroll
+         }
+@@ -79,6 +80,8 @@ extension ReaderViewModel {
+             nearDistance: searchViewModel.nearDistance
+         )
+         annotationEvent = nil
++        applyTextVersion(.init(searchBackend: result.backendLocator?.backend,
++            title: result.versionTitle, language: result.resultLanguage))
+         if let locator = result.backendLocator {
+             let resolved = ReaderDestinationResolver.resolve(locator: locator)
+             loadBackendContent(resolved.destination)
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift
+index 54e37c4745..82245e5e39 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift
+@@ -32,6 +32,7 @@ extension ReaderViewModel {
+     func updateState(_ state: inout ReaderState) {
+         state.edit {
+             $0.currentBook = currentBook
++            $0.selectedTextVersion = selectedTextVersion
+             $0.currentPage = currentPage
+             $0.currentID = currentID
+             $0.currentPart = currentPart
+diff --git a/Source/Features/Reader/ViewModel/ReaderViewModel.swift b/Source/Features/Reader/ViewModel/ReaderViewModel.swift
+index 1d7a9d8ca2..4306110cae 100644
+--- a/Source/Features/Reader/ViewModel/ReaderViewModel.swift
++++ b/Source/Features/Reader/ViewModel/ReaderViewModel.swift
+@@ -16,7 +16,15 @@ import Synchronization
+ class ReaderViewModel: ViewModelBase {
+     // MARK: - Shared State
+ 
+-    var currentBook: BooksData?
++    var currentBook: BooksData? {
++        didSet {
++            let previous = oldValue?.backendLocator
++            let current = currentBook?.backendLocator
++            guard previous?.backend != current?.backend || previous?.workKey != current?.workKey
++                || (current == nil && oldValue?.id != currentBook?.id) else { return }
++            if !applyTextVersion(.providerDefault) { invalidateBackendTextContent() }
++        }
++    }
+     var currentPage: Int?
+     var currentPart: Int?
+     var currentHeRef: String?
+@@ -87,6 +95,75 @@ class ReaderViewModel: ViewModelBase {
+     var backendLoadTask: Task<Void, Never>?
+     let contentLoadCoordinator = ReaderContentLoadCoordinator()
+ 
++    // MARK: - Selected text edition
++
++    private(set) var selectedTextVersion: LibraryTextVersionSelection?
++    private(set) var loadedBackendTextVersion: LibraryTextVersionSelection?
++    private(set) var loadedBackendContentToken: ReaderContentRequestToken?
++    @ObservationIgnored private var loadedBackendBookContent: BookContent?
++
++    /// Every actual choice change retires the original invocation, including
++    /// A→B→A before section resolution or while the renderer is suspended.
++    @discardableResult
++    func applyTextVersion(_ intent: LibraryTextVersionIntent) -> Bool {
++        let selection = intent.resolved(preserving: selectedTextVersion)
++        guard selection != selectedTextVersion else { return false }
++        selectedTextVersion = selection
++        invalidateBackendTextContent()
++        #if os(iOS)
++        readerState.selectedTextVersion = selection
++        #endif
++        return true
++    }
++
++    private func invalidateBackendTextContent() {
++        contentLoadCoordinator.invalidate()
++        backendLoadTask?.cancel()
++        backendLoadTask = nil
++        loadedBackendBookContent = nil
++        loadedBackendTextVersion = nil
++        loadedBackendContentToken = nil
++    }
++
++    private func canRetainBackendContent(version: LibraryTextVersionSelection?,
++                                         token: ReaderContentRequestToken) -> Bool {
++        selectedTextVersion == version
++            && contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: currentBook?.backendLocator)
++    }
++
++    /// Keep exact-edition raw content with its real reader owner. The shared
++    /// raw cache remains the provider-default namespace; no locator is changed.
++    @discardableResult
++    func retainBackendContent(_ content: BookContent, version: LibraryTextVersionSelection?,
++                              token: ReaderContentRequestToken) -> Bool {
++        guard canRetainBackendContent(version: version, token: token) else { return false }
++        loadedBackendBookContent = content
++        loadedBackendTextVersion = version
++        guard canRetainBackendContent(version: version, token: token) else { return false }
++        loadedBackendContentToken = token
++        guard canRetainBackendContent(version: version, token: token) else { return false }
++        if version == nil, let bookID = currentBook?.id {
++            BookPageCache.shared.set(bookId: bookID, content: content)
++        }
++        return canRetainBackendContent(version: version, token: token)
++    }
++
++    private var matchingBackendBookContent: BookContent? {
++        guard let token = loadedBackendContentToken, let content = loadedBackendBookContent,
++              canRetainBackendContent(version: loadedBackendTextVersion, token: token),
++              backendSection?.locator == token.sectionLocator,
++              content.backendLocator == token.sectionLocator,
++              content.id == currentContentId, content.nash == contentText else { return nil }
++        return content
++    }
++
++    /// Study ranges and selection lifetimes may attest only a completed
++    /// original publication, never the desired edition of an in-flight load.
++    var hasCurrentBackendContent: Bool {
++        guard case .loaded = state else { return false }
++        return matchingBackendBookContent != nil
++    }
++
+     enum PendingReaderScrollTarget: Equatable {
+         case top
+         case bottom
+@@ -230,6 +307,7 @@ class ReaderViewModel: ViewModelBase {
+     }
+ 
+     var currentBookContent: BookContent? {
++        if selectedTextVersion != nil { return matchingBackendBookContent }
+         guard let bkId = currentBook?.id else { return nil }
+         return BookPageCache.shared.get(bookId: bkId, contentId: currentContentId)
+     }
+@@ -355,6 +433,8 @@ class ReaderViewModel: ViewModelBase {
+         // Sync to state
+         readerState.currentBook = currentBook
+         guard isCurrent?() ?? true else { return }
++        readerState.selectedTextVersion = selectedTextVersion
++        guard isCurrent?() ?? true else { return }
+         readerState.currentID = content.id
+         guard isCurrent?() ?? true else { return }
+         readerState.currentPart = content.part
+diff --git a/Source/LibraryBackend/BackendCoordinator.swift b/Source/LibraryBackend/BackendCoordinator.swift
+index 884261beb9..6f3331b8f0 100644
+--- a/Source/LibraryBackend/BackendCoordinator.swift
++++ b/Source/LibraryBackend/BackendCoordinator.swift
+@@ -44,6 +44,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
+         let nearDistance: Int?
+         let highlightTerms: [String]?
+         let studyLayout: LibraryStudyLayoutPreferences?
++        let selectedTextVersion: LibraryTextVersionSelection?
+         let retainedBook: (any AnyObject & Sendable)?
+ 
+         init(
+@@ -65,6 +66,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
+             nearDistance: Int? = nil,
+             highlightTerms: [String]? = nil,
+             studyLayout: LibraryStudyLayoutPreferences? = nil,
++            selectedTextVersion: LibraryTextVersionSelection? = nil,
+             retainedBook: (any AnyObject & Sendable)? = nil
+         ) {
+             self.id = id
+@@ -85,6 +87,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
+             self.nearDistance = nearDistance
+             self.highlightTerms = highlightTerms
+             self.studyLayout = studyLayout
++            self.selectedTextVersion = selectedTextVersion
+             self.retainedBook = retainedBook
+         }
+ 
+@@ -107,6 +110,7 @@ struct PreparedBackendTransition: Sendable, Equatable {
+             lhs.nearDistance == rhs.nearDistance &&
+             lhs.highlightTerms == rhs.highlightTerms &&
+             lhs.studyLayout == rhs.studyLayout &&
++            lhs.selectedTextVersion == rhs.selectedTextVersion &&
+             lhs.retainedBook === rhs.retainedBook
+         }
+     }
+diff --git a/Source/LibraryBackend/LibraryBackendProtocols.swift b/Source/LibraryBackend/LibraryBackendProtocols.swift
+index c303ba82bb..eb32cd3d6b 100644
+--- a/Source/LibraryBackend/LibraryBackendProtocols.swift
++++ b/Source/LibraryBackend/LibraryBackendProtocols.swift
+@@ -15,6 +15,36 @@ struct LibraryTextVersionSelection: Hashable, Codable, Sendable {
+     let language: String
+ }
+ 
++/// A navigation command distinguishes leaving a tab's choice alone from
++/// explicitly returning to the provider default. Only the resolved optional
++/// selection is stored in the existing reader/session owners.
++enum LibraryTextVersionIntent: Equatable, Sendable {
++    case preserve
++    case providerDefault
++    case exact(LibraryTextVersionSelection)
++
++    init(selection: LibraryTextVersionSelection?) {
++        self = selection.map(Self.exact) ?? .providerDefault
++    }
++
++    init(searchBackend: BackendID?, title: String?, language: String?) {
++        if searchBackend == .sefaria, let title, !title.isEmpty,
++           let language, !language.isEmpty {
++            self = .exact(.init(title: title, language: language))
++        } else {
++            self = .providerDefault
++        }
++    }
++
++    func resolved(preserving current: LibraryTextVersionSelection?) -> LibraryTextVersionSelection? {
++        switch self {
++        case .preserve: current
++        case .providerDefault: nil
++        case .exact(let selection): selection
++        }
++    }
++}
++
+ protocol LibraryVersionedTextProviding: LibraryTextProviding {
+     func section(at locator: TextLocator, version: LibraryTextVersionSelection) async throws -> LibraryTextSection
+ }
+diff --git a/Source/LibraryBackend/MaktabahBackendAdapter.swift b/Source/LibraryBackend/MaktabahBackendAdapter.swift
+index 1c7b291b7d..5b31a4be03 100644
+--- a/Source/LibraryBackend/MaktabahBackendAdapter.swift
++++ b/Source/LibraryBackend/MaktabahBackendAdapter.swift
+@@ -110,7 +110,8 @@ enum MaktabahBackendAdapter {
+         // The in-flight section load observes this preference before publishing.
+         // Never replace its destination with the previously displayed section.
+         if case .loading = reader.state { return }
+-        guard let section = reader.backendSection else { return }
++        guard reader.hasCurrentBackendContent, let section = reader.backendSection else { return }
++        let version = reader.loadedBackendTextVersion
+         reader.backendLoadTask?.cancel()
+         let token = reader.contentLoadCoordinator.beginRequest(
+             backend: section.locator.backend, workKey: section.locator.workKey,
+@@ -128,7 +129,7 @@ enum MaktabahBackendAdapter {
+                 reader.backendRenderModel = model
+                 reader.selectedSegmentLocator = nil
+                 let content = content(from: section, renderModel: model)
+-                if let bookID = reader.currentBook?.id { BookPageCache.shared.set(bookId: bookID, content: content) }
++                guard reader.retainBackendContent(content, version: version, token: token) else { return }
+                 reader.updateContentState(with: content)
+             } catch is CancellationError {
+                 return
+diff --git a/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift b/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift
+index a2c6985102..18c12da431 100644
+--- a/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift
++++ b/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift
+@@ -31,49 +31,64 @@ struct LibraryStudyAnnotatedText: View {
+     var body: some View {
+         let _ = catalog.revision
+         let annotations = LibraryStudyAnnotationActions.annotations(context: context, reader: reader)
+-        LibraryStudyTextBlock(text: context.text, locator: context.locator, fontSize: fontSize,
+-            annotations: annotations,
+-            selectedSourceRange: selected ? NSRange(location: 0, length: context.text.utf16.count) : nil,
+-            highlightTerms: highlightTerms,
+-            accessibilityIdentifier: "reader-study-text-\(context.locator.persistenceKey)|fragment:\(context.fragmentRange.location):\(context.fragmentRange.length)",
+-            onAddAnnotation: { locator, range, mode, source, color in
+-                perform {
+-                    try requireCurrent(locator: locator, source: source)
+-                    let draft = try LibraryStudyAnnotationActions.draft(context: context, fragmentRange: range,
+-                        reader: reader, mode: mode, color: color)
+-                    _ = try LibraryStudyAnnotationActions.save(draft)
+-                    reader.loadAnnotations()
+-                }
+-            }, onTapAnnotation: { locator, id in
+-                perform {
+-                    try requireCurrent(locator: locator, source: context.text)
+-                    guard annotations.contains(where: { $0.id == id }),
+-                          let original = AnnotationStore.shared.loadAnnotationById(id) else { throw LibraryStudyAnnotationActions.stale(context) }
+-                    editing = Editing(annotation: original, lifetimeID: lifetime.id)
+-                }
+-            }, onDeleteAnnotation: { locator, id in
+-                perform {
+-                    try requireCurrent(locator: locator, source: context.text)
+-                    guard annotations.contains(where: { $0.id == id }) else { throw LibraryStudyAnnotationActions.stale(context) }
+-                    try AnnotationStore.shared.deleteAnnotation(id: id)
+-                    LibraryStudyAnnotationActions.changed(); reader.loadAnnotations()
+-                }
+-            }, onTapCharacter: { locator, index in
+-                guard isCurrent, locator == context.locator, index >= 0, index < context.text.utf16.count else { return }
+-                onTap?(context.fragmentRange.location + index)
+-            }, selectionActions: selectionActions)
+-            .onAppear { lifetime.activate(context: context, reader: reader) }
+-            .onChange(of: context) { _, value in lifetime.activate(context: value, reader: reader); editing = nil }
+-            .onDisappear { lifetime.retire(); editing = nil }
++        let owner = lifetime
++        let publication = reader.loadedBackendContentToken
++        let publicationIsCurrent = reader.hasCurrentBackendContent
++        let sourceReady = sourceIsCurrent()
++        Group {
++            LibraryStudyTextBlock(text: context.text, locator: context.locator, fontSize: fontSize,
++                annotations: annotations,
++                selectedSourceRange: selected ? NSRange(location: 0, length: context.text.utf16.count) : nil,
++                highlightTerms: highlightTerms,
++                accessibilityIdentifier: "reader-study-text-\(context.locator.persistenceKey)|fragment:\(context.fragmentRange.location):\(context.fragmentRange.length)",
++                onAddAnnotation: { locator, range, mode, source, color in
++                    perform {
++                        try requireCurrent(owner: owner, locator: locator, source: source)
++                        let draft = try LibraryStudyAnnotationActions.draft(context: context, fragmentRange: range,
++                            reader: reader, mode: mode, color: color)
++                        _ = try LibraryStudyAnnotationActions.save(draft)
++                        reader.loadAnnotations()
++                    }
++                }, onTapAnnotation: { locator, id in
++                    perform {
++                        try requireCurrent(owner: owner, locator: locator, source: context.text)
++                        guard annotations.contains(where: { $0.id == id }),
++                              let original = AnnotationStore.shared.loadAnnotationById(id) else { throw LibraryStudyAnnotationActions.stale(context) }
++                        editing = Editing(annotation: original, owner: owner, lifetimeID: owner.id)
++                    }
++                }, onDeleteAnnotation: { locator, id in
++                    perform {
++                        try requireCurrent(owner: owner, locator: locator, source: context.text)
++                        guard annotations.contains(where: { $0.id == id }) else { throw LibraryStudyAnnotationActions.stale(context) }
++                        try AnnotationStore.shared.deleteAnnotation(id: id)
++                        LibraryStudyAnnotationActions.changed(); reader.loadAnnotations()
++                    }
++                }, onTapCharacter: { locator, index in
++                    guard isCurrent(owner), locator == context.locator, index >= 0, index < context.text.utf16.count else { return }
++                    onTap?(context.fragmentRange.location + index)
++                }, selectionActions: { locator, range, source, textView in
++                    selectionActions(owner: owner, locator: locator, range: range, source: source, textView: textView)
++                })
++                // A retained native menu must not acquire a new coordinator parent
++                // after the same document is published under another request.
++                .id(ObjectIdentifier(owner))
++        }
++            .onAppear { refreshLifetime() }
++            .onChange(of: context) { _, _ in refreshLifetime() }
++            .onChange(of: ObjectIdentifier(reader)) { _, _ in refreshLifetime() }
++            .onChange(of: publication) { _, _ in refreshLifetime() }
++            .onChange(of: publicationIsCurrent) { _, _ in refreshLifetime() }
++            .onChange(of: sourceReady) { _, _ in refreshLifetime() }
++            .onDisappear { owner.retire(); editing = nil }
+             .sheet(item: $editing) { value in
+                 iOSAnnotationEditorSheet(annotation: value.annotation, onSave: { edited in
+-                    try requireCurrent(locator: context.locator, source: context.text)
+-                    guard lifetime.id == value.lifetimeID else { throw LibraryStudyAnnotationActions.stale(context) }
++                    try requireCurrent(owner: value.owner, locator: context.locator, source: context.text)
++                    guard value.owner.id == value.lifetimeID else { throw LibraryStudyAnnotationActions.stale(context) }
+                     try LibraryStudyAnnotationActions.update(edited, original: value.annotation)
+                     reader.loadAnnotations()
+                 }, onDelete: { id in
+-                    try requireCurrent(locator: context.locator, source: context.text)
+-                    guard lifetime.id == value.lifetimeID, id == value.annotation.id,
++                    try requireCurrent(owner: value.owner, locator: context.locator, source: context.text)
++                    guard value.owner.id == value.lifetimeID, id == value.annotation.id,
+                           AnnotationStore.shared.loadAnnotationById(id) == value.annotation else { throw LibraryStudyAnnotationActions.stale(context) }
+                     try AnnotationStore.shared.deleteAnnotation(id: id)
+                     LibraryStudyAnnotationActions.changed(); reader.loadAnnotations()
+@@ -86,12 +101,26 @@ struct LibraryStudyAnnotatedText: View {
+             } message: { Text(errorMessage ?? "") }
+     }
+ 
+-    private var isCurrent: Bool {
+-        lifetime.matches(context: context, reader: reader) && sourceIsCurrent()
++    private func refreshLifetime() {
++        guard !isCurrent(lifetime) else { return }
++        lifetime.retire()
++        editing = nil
++        // Keep the retired native view identity while blocked. A replacement
++        // must already own a qualified publication before it can appear.
++        guard sourceIsCurrent() else { return }
++        let next = Lifetime()
++        next.activate(context: context, reader: reader)
++        guard next.matches(context: context, reader: reader) else { return }
++        lifetime = next
++    }
++
++    private func isCurrent(_ owner: Lifetime) -> Bool {
++        guard sourceIsCurrent() else { owner.retire(); return false }
++        return owner.matches(context: context, reader: reader)
+     }
+ 
+-    private func requireCurrent(locator: TextLocator, source: String) throws {
+-        guard isCurrent, locator == context.locator,
++    private func requireCurrent(owner: Lifetime, locator: TextLocator, source: String) throws {
++        guard isCurrent(owner), locator == context.locator,
+               LibraryStudyTextRanges.sameBytes(source, context.text) else { throw LibraryStudyAnnotationActions.stale(context) }
+     }
+ 
+@@ -100,16 +129,16 @@ struct LibraryStudyAnnotatedText: View {
+         catch { errorMessage = error.localizedDescription; ReaderAnnotationRefreshCoordinator.shared.recordError(error) }
+     }
+ 
+-    private func selectionActions(locator: TextLocator, range: NSRange, source: String,
++    private func selectionActions(owner: Lifetime, locator: TextLocator, range: NSRange, source: String,
+                                   textView: UITextView) -> [UIMenuElement] {
+-        guard isCurrent, locator == context.locator, LibraryStudyTextRanges.sameBytes(source, context.text),
++        guard isCurrent(owner), locator == context.locator, LibraryStudyTextRanges.sameBytes(source, context.text),
+               let selection = LibraryStudySelectionDraft(context: context, fragmentRange: range) else { return [] }
+-        let lifetimeID = lifetime.id
++        let lifetimeID = owner.id
+         let miniApps = UIAction(title: String(localized: "Mini Apps"), image: UIImage(systemName: "square.grid.2x2"),
+                                identifier: .init("study-miniapps")) { [weak textView] _ in
+-            guard let textView, textView.window != nil, lifetime.id == lifetimeID else { return }
++            guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
+             perform {
+-                try requireCurrent(locator: locator, source: source)
++                try requireCurrent(owner: owner, locator: locator, source: source)
+                 guard let documentRange = context.documentRange(forFragmentRange: range) else { throw LibraryStudyAnnotationActions.stale(context) }
+                 let draft = try LibraryStudyAnnotationActions.draft(context: context, fragmentRange: range,
+                     reader: reader, mode: .highlight, color: UserDefaults.standard.recentHighlightColors.first ?? .yellow)
+@@ -119,9 +148,9 @@ struct LibraryStudyAnnotatedText: View {
+         }
+         let share = UIAction(title: String(localized: "Share with Reference"), image: UIImage(systemName: "square.and.arrow.up"),
+                              identifier: .init("study-share-reference")) { [weak textView] _ in
+-            guard let textView, textView.window != nil, lifetime.id == lifetimeID else { return }
++            guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
+             perform {
+-                try requireCurrent(locator: locator, source: source)
++                try requireCurrent(owner: owner, locator: locator, source: source)
+                 let controller = UIActivityViewController(activityItems: [selection.referencedText], applicationActivities: nil)
+                 controller.popoverPresentationController?.sourceView = textView
+                 controller.popoverPresentationController?.sourceRect = textView.bounds
+@@ -135,9 +164,9 @@ struct LibraryStudyAnnotatedText: View {
+             result.append(UIAction(title: String(localized: "Study chat"), image: UIImage(systemName: "bubble.left.and.text.bubble.right"),
+                                    identifier: .init("study-hanlin"),
+                                    attributes: selection.composerText.utf8.count <= 32_768 ? [] : [.disabled]) { [weak textView] _ in
+-                guard let textView, textView.window != nil, lifetime.id == lifetimeID else { return }
++                guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
+                 perform {
+-                    try requireCurrent(locator: locator, source: source)
++                    try requireCurrent(owner: owner, locator: locator, source: source)
+                     hanlinOwner.openStudySelection(selection)
+                 }
+             })
+@@ -148,32 +177,61 @@ struct LibraryStudyAnnotatedText: View {
+     private struct Editing: Identifiable {
+         let id = UUID()
+         let annotation: Annotation
++        let owner: Lifetime
+         let lifetimeID: UUID
+     }
+ 
++    /// One publication, captured once. Retired callbacks can never be rearmed
++    /// by a later equal-text publication or by a new view's activation.
+     @MainActor
+     private final class Lifetime {
+         private(set) var id = UUID()
+         private var active = false
++        private var retired = false
+         private var context: LibraryStudyTextContext?
++        private var readerID: ObjectIdentifier?
++        private var backendToken: ReaderContentRequestToken?
+         private var generation: UInt64 = 0
+         private var bookID: Int?
+         private var contentID: Int = 0
+         private var readerText = ""
+ 
+         func activate(context: LibraryStudyTextContext, reader: ReaderViewModel) {
++            guard !active, !retired else { return }
++            if let bookLocator = reader.currentBook?.backendLocator {
++                guard reader.hasCurrentBackendContent, let token = reader.loadedBackendContentToken,
++                      reader.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: bookLocator)
++                else { retire(); return }
++                backendToken = token
++            }
+             id = UUID(); active = true; self.context = context
++            readerID = ObjectIdentifier(reader)
+             generation = BackendCoordinator.shared.generation
+             bookID = reader.currentBook?.id; contentID = reader.currentContentId; readerText = reader.contentText
+         }
+ 
+-        func retire() { active = false; id = UUID() }
++        func retire() {
++            guard !retired else { return }
++            active = false; retired = true; id = UUID()
++        }
+ 
+         func matches(context: LibraryStudyTextContext, reader: ReaderViewModel) -> Bool {
+-            active && self.context == context && generation == BackendCoordinator.shared.generation
+-                && BackendCoordinator.shared.activeBackendID == context.locator.backend
+-                && !BackendCoordinator.shared.isTransitioning && bookID == reader.currentBook?.id
+-                && contentID == reader.currentContentId && LibraryStudyTextRanges.sameBytes(readerText, reader.contentText)
++            guard active, !retired else { return false }
++            guard self.context == context, readerID == ObjectIdentifier(reader),
++                  generation == BackendCoordinator.shared.generation,
++                  BackendCoordinator.shared.activeBackendID == context.locator.backend,
++                  !BackendCoordinator.shared.isTransitioning, bookID == reader.currentBook?.id,
++                  contentID == reader.currentContentId, LibraryStudyTextRanges.sameBytes(readerText, reader.contentText)
++            else { retire(); return false }
++            if let backendToken {
++                guard reader.hasCurrentBackendContent, reader.loadedBackendContentToken == backendToken,
++                      reader.contentLoadCoordinator.canApplyContent(token: backendToken,
++                          currentBookLocator: reader.currentBook?.backendLocator)
++                else { retire(); return false }
++            } else if reader.currentBook?.backendLocator != nil {
++                retire(); return false
++            }
++            return true
+         }
+     }
+ }
+diff --git a/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift b/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift
+index e6593af941..5b72786782 100644
+--- a/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift
++++ b/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift
+@@ -37,7 +37,15 @@ final class LibraryStudyLayoutController {
+ 
+     static func key(for reader: ReaderViewModel) -> String {
+         let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
+-        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(reader.contentText.hashValue)|\(BackendCoordinator.shared.generation)"
++        let edition = (try? JSONEncoder().encode(reader.selectedTextVersion.map { [$0.title, $0.language] }))?.base64EncodedString() ?? ""
++        let currentToken = reader.contentLoadCoordinator.currentRequestToken()?.id.uuidString ?? ""
++        let publishedToken = reader.loadedBackendContentToken?.id.uuidString ?? ""
++        let failure: String
++        if case .error(let message) = reader.state { failure = Data(message.utf8).base64EncodedString() }
++        else { failure = "" }
++        // Read observable publication/readiness values as well as the original
++        // token. Equal-text editions still wake the host's existing task.
++        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(reader.contentText.hashValue)|\(BackendCoordinator.shared.generation)|\(edition)|\(currentToken)|\(publishedToken)|\(reader.hasCurrentBackendContent)|\(failure)"
+     }
+ 
+     func isCurrent(_ reader: ReaderViewModel) -> Bool {
+@@ -65,6 +73,14 @@ final class LibraryStudyLayoutController {
+         presentationIndex = nil
+         error = nil; linksError = nil; isLoading = true; isLoadingLinks = false
+         repository.invalidate()
++        if reader.currentBook?.backendLocator != nil, !reader.hasCurrentBackendContent {
++            if case .error(let message) = reader.state {
++                error = message
++                isLoading = false
++            }
++            return
++        }
++        let sourceVersion = reader.selectedTextVersion
+         let generation = BackendCoordinator.shared.generation
+         let contentID = reader.currentContentId
+         let bookID = reader.currentBook?.id
+@@ -73,13 +89,17 @@ final class LibraryStudyLayoutController {
+         let nativeMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
+         do {
+             let section: LibraryTextSection
+-            if let existing = reader.backendSection {
++            if let existing = reader.backendSection, reader.hasCurrentBackendContent {
+                 section = existing
+             } else {
+                 guard let bookID else { throw LibraryBackendError.invalidResponse("Missing reader book") }
+                 let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
+                     ?? TextLocator(backend: .otzaria, workKey: "book:\(bookID)", position: .legacyLine(contentID))
+-                section = try await BackendCoordinator.shared.section(at: locator)
++                if let sourceVersion {
++                    section = try await BackendCoordinator.shared.section(at: locator, version: sourceVersion)
++                } else {
++                    section = try await BackendCoordinator.shared.section(at: locator)
++                }
+             }
+             try Task.checkCancellation()
+             var nativeUnit: OtzariaReadingUnit?
+@@ -136,7 +156,7 @@ final class LibraryStudyLayoutController {
+             isLoading = false
+             isLoadingLinks = true
+             do {
+-                let result = try await repository.graph(for: section)
++                let result = try await repository.graph(for: section, sourceVersion: sourceVersion)
+                 guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key else { return }
+                 presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
+                 graph = result
+diff --git a/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift b/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift
+index dc7a4229b4..d6fc8dec48 100644
+--- a/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift
++++ b/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift
+@@ -28,11 +28,11 @@ final class LibraryStudyRepository {
+         texts.removeAll()
+     }
+ 
+-    func graph(for section: LibraryTextSection) async throws -> LibraryStudyGraph {
++    func graph(for section: LibraryTextSection, sourceVersion: LibraryTextVersionSelection? = nil) async throws -> LibraryStudyGraph {
+         try Task.checkCancellation()
+         let generation = await currentGeneration()
+         let requestEpoch = epoch
+-        let key = GraphKey(section: section.locator, anchors: section.segments.map(\.locator))
++        let key = GraphKey(section: section.locator, anchors: section.segments.map(\.locator), sourceVersion: sourceVersion)
+         if let cached = graphs.value(for: key) {
+             try await validate(generation: generation, epoch: requestEpoch)
+             return cached
+@@ -90,7 +90,11 @@ final class LibraryStudyRepository {
+         } onCancel: { task.cancel() }
+     }
+ 
+-    private struct GraphKey: Hashable { let section: TextLocator; let anchors: [TextLocator] }
++    private struct GraphKey: Hashable {
++        let section: TextLocator
++        let anchors: [TextLocator]
++        let sourceVersion: LibraryTextVersionSelection?
++    }
+     private struct TextKey: Hashable { let targets: [TextLocator]; let version: LibraryTextVersionSelection? }
+ }
+ 
+diff --git a/Source/UI/iOS/Managers/iOSNavigationManager.swift b/Source/UI/iOS/Managers/iOSNavigationManager.swift
+index 120516355b..3a5be6b98b 100644
+--- a/Source/UI/iOS/Managers/iOSNavigationManager.swift
++++ b/Source/UI/iOS/Managers/iOSNavigationManager.swift
+@@ -287,7 +287,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
+         nearDistance: Int = 10,
+         targetAnnotation: Annotation? = nil,
+         recordHistory: Bool = true,
+-        highlightTerms: [String]? = nil
++        highlightTerms: [String]? = nil,
++        textVersionIntent: LibraryTextVersionIntent = .preserve
+     ) {
+         let options = OpenBookOptions(
+             contentId: initialContentId,
+@@ -305,7 +306,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
+             searchMode: searchMode,
+             nearDistance: nearDistance,
+             targetAnnotation: targetAnnotation,
+-            highlightTerms: highlightTerms
++            highlightTerms: highlightTerms,
++            textVersionIntent: textVersionIntent
+         )
+         openBook(book, options: options)
+     }
+@@ -768,7 +770,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
+         nearDistance: Int = 10,
+         targetAnnotation: Annotation? = nil,
+         recordHistory: Bool = true,
+-        highlightTerms: [String]? = nil
++        highlightTerms: [String]? = nil,
++        textVersionIntent: LibraryTextVersionIntent = .preserve
+     ) {
+         let options = OpenBookOptions(
+             contentId: initialContentId,
+@@ -779,7 +782,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
+             searchMode: searchMode,
+             nearDistance: nearDistance,
+             targetAnnotation: targetAnnotation,
+-            highlightTerms: highlightTerms
++            highlightTerms: highlightTerms,
++            textVersionIntent: textVersionIntent
+         )
+         presentReader(book, options: options)
+     }
+@@ -797,6 +801,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+             activeTabId = openTabs[existingTabIndex].id
+             // Update initialContentId if provided, so the reader can jump to it
+             let updatedTab = openTabs[existingTabIndex]
++            let editionChanged = updatedTab.viewModel.applyTextVersion(options.textVersionIntent)
+             updatedTab.viewModel.recordHistory = updatedTab.viewModel.recordHistory || options.recordHistory
+             updatedTab.viewModel.needsScrollRestore = true
+             if let terms = options.highlightTerms {
+@@ -819,18 +824,30 @@ class iOSNavigationManager: BackendSwitchParticipant {
+                 }
+                 updatedTab.viewModel.annotationEvent = options.annotationEvent
+ 
+-                if !isSameContent {
+-                    updatedTab.viewModel.fetchContentById(contentId)
++                if !isSameContent || editionChanged {
++                    if isSameContent, let destination = updatedTab.viewModel.currentDestination {
++                        updatedTab.viewModel.loadBackendContent(destination)
++                    } else {
++                        updatedTab.viewModel.fetchContentById(contentId)
++                    }
+                 }
+ 
+                 openTabs[existingTabIndex] = updatedTab
+             } else {
++                if editionChanged {
++                    if let destination = updatedTab.viewModel.currentDestination {
++                        updatedTab.viewModel.loadBackendContent(destination)
++                    } else {
++                        updatedTab.viewModel.loadInitialContent()
++                    }
++                }
+                 updatedTab.viewModel.searchEvent = options.searchEvent
+                 updatedTab.viewModel.annotationEvent = options.annotationEvent
+                 openTabs[existingTabIndex] = updatedTab
+             }
+         } else {
+             let viewModel = ReaderViewModel(book: book)
++            viewModel.applyTextVersion(options.textVersionIntent)
+             viewModel.recordHistory = options.recordHistory
+             viewModel.searchEvent = options.searchEvent
+             viewModel.annotationEvent = options.annotationEvent
+@@ -969,6 +986,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+                         nearDistance: tabSession.nearDistance,
+                         highlightTerms: tabSession.highlightTerms,
+                         studyLayout: tabSession.studyLayout,
++                        selectedTextVersion: tabSession.selectedTextVersion,
+                         retainedBook: resolvedBook
+                     ))
+                 }
+@@ -1013,6 +1031,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+                 }
+ 
+                 let viewModel = ReaderViewModel(book: book)
++                viewModel.applyTextVersion(.init(selection: staged.selectedTextVersion))
+                 viewModel.recordHistory = false
+                 viewModel.needsScrollRestore = true
+                 if let pos = staged.scrollPosition { viewModel.readerState.scrollPosition = pos }
+@@ -1128,7 +1147,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+                 bookTitle: tab.book.title,
+                 backendLocator: tab.book.backendLocator,
+                 contentId: vm.currentID ?? tab.initialContentId ?? state.currentID ?? (vm.currentContentId > 0 ? vm.currentContentId : nil),
+-                locator: vm.currentLocator ?? state.currentLocator,
++                locator: vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator,
+                 page: vm.currentPage ?? state.currentPage,
+                 part: vm.currentPart ?? state.currentPart,
+                 scrollPosition: state.scrollPosition ?? vm.fetchScrollPosition?(),
+@@ -1140,7 +1159,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
+                 searchModeRaw: vm.searchMode?.rawValue,
+                 nearDistance: vm.nearDistance,
+                 highlightTerms: vm.highlightTerms,
+-                studyLayout: state.studyLayout
++                studyLayout: state.studyLayout,
++                selectedTextVersion: vm.selectedTextVersion
+             )
+         }
+     }
+@@ -1167,6 +1187,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+             )
+ 
+             let viewModel = ReaderViewModel(book: validBook)
++            viewModel.applyTextVersion(.init(selection: tabSession.selectedTextVersion))
+             viewModel.recordHistory = false
+             viewModel.needsScrollRestore = true
+             if let pos = tabSession.scrollPosition {
+diff --git a/Source/UI/iOS/Managers/iOSReaderSessionManager.swift b/Source/UI/iOS/Managers/iOSReaderSessionManager.swift
+index 4f4bd2003e..08d95eeebf 100644
+--- a/Source/UI/iOS/Managers/iOSReaderSessionManager.swift
++++ b/Source/UI/iOS/Managers/iOSReaderSessionManager.swift
+@@ -128,7 +128,8 @@ final class iOSReaderSessionManager: @unchecked Sendable {
+             searchModeRaw: legacyState.searchModeRaw,
+             nearDistance: legacyState.searchNearDistance,
+             highlightTerms: nil,
+-            studyLayout: legacyState.studyLayout
++            studyLayout: legacyState.studyLayout,
++            selectedTextVersion: legacyState.selectedTextVersion
+         )
+ 
+         return iOSReaderSession(
+diff --git a/Source/ZayitSearch/UnifiedSearchSessionController.swift b/Source/ZayitSearch/UnifiedSearchSessionController.swift
+index ed8c186c08..11716123fe 100644
+--- a/Source/ZayitSearch/UnifiedSearchSessionController.swift
++++ b/Source/ZayitSearch/UnifiedSearchSessionController.swift
+@@ -631,6 +631,8 @@ final class UnifiedSearchSessionController {
+             return
+         }
+ 
++        let textVersionIntent = LibraryTextVersionIntent(searchBackend: item.backendLocator?.backend,
++            title: item.versionTitle, language: item.resultLanguage)
+         if let book = resolveBook(from: item) {
+             let shouldRecord = UserDefaults.standard.recordSearchHistory
+             let targetContentId: Int
+@@ -650,7 +652,8 @@ final class UnifiedSearchSessionController {
+                 searchMode: mode,
+                 nearDistance: dist,
+                 recordHistory: shouldRecord,
+-                highlightTerms: item.highlightTerms
++                highlightTerms: item.highlightTerms,
++                textVersionIntent: textVersionIntent
+             )
+             return
+         }
+@@ -679,7 +682,8 @@ final class UnifiedSearchSessionController {
+                         searchMode: self.searchModeForReader,
+                         nearDistance: self.nearDistanceForReader,
+                         recordHistory: shouldRecord,
+-                        highlightTerms: item.highlightTerms
++                        highlightTerms: item.highlightTerms,
++                        textVersionIntent: textVersionIntent
+                     )
+                 }
+             }
