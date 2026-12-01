@@ -34,7 +34,7 @@ protocol AnnotationEditorViewFactory {
     var editor: AnnotationEditorKind { get }
     var presentationModes: Set<AnnotationEditorPresentationMode> { get }
     func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability
-    func makeContent(for request: AnnotationEditorViewRequest) throws -> AnyView
+    func makePresentation(for request: AnnotationEditorViewRequest) throws -> AnnotationEditorHostedPresentation
 }
 
 /// Registration requires a concrete factory for the original editor.
@@ -77,7 +77,7 @@ final class AnnotationEditorViewRegistry {
 @MainActor
 private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory {
     let editor = AnnotationEditorKind.pinkha
-    let presentationModes: Set<AnnotationEditorPresentationMode> = [.fullScreen]
+    let presentationModes = Set(AnnotationEditorPresentationMode.allCases)
 
     func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability {
         guard request.annotation.id != nil else { return .savedNoteRequired }
@@ -93,16 +93,19 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
         return .available
     }
 
-    func makeContent(for request: AnnotationEditorViewRequest) throws -> AnyView {
+    func makePresentation(for request: AnnotationEditorViewRequest) throws -> AnnotationEditorHostedPresentation {
         try request.requireCurrentOwner()
         try request.validateSavedDraft()
         guard availability(for: request) == .available,
               let inspected = request.inspected, let workspace = request.workspace else {
             throw AnnotationEditorSwitchError.unavailable
         }
-        return AnyView(AnnotationOriginalEditorProductionView(model: .init(
-            annotation: request.annotation, inspected: inspected, workspace: workspace
-        )))
+        let model = AnnotationOriginalEditorProductionPresentation(
+            annotation: request.annotation, inspected: inspected, workspace: workspace)
+        return try AnnotationEditorHostedPresentation(editor: editor, request: request,
+            retireUnopened: { model.retire() }) {
+                AnnotationOriginalEditorProductionView(model: model)
+            }
     }
 }
 #endif
@@ -112,6 +115,13 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
 @MainActor
 struct AnnotationEditorChoiceRow: View {
     @Environment(\.exact9401Workspace) private var workspace
+    @Environment(\.annotationEditorScenePresenter) private var presenter
+    @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(AnnotationEditorPresentationPreference.storageKey)
+    private var preferredPresentation = AnnotationEditorPresentationMode.fullScreen.rawValue
+    @State private var selectedPresentation: AnnotationEditorPresentationMode?
     let annotation: Annotation
     let inspected: AnnotationLocalEditorSnapshot?
     let isReady: Bool
@@ -139,14 +149,33 @@ struct AnnotationEditorChoiceRow: View {
     private var preferred: AnnotationEditorKind {
         preferences.editor(for: documentType, scope: scope)
     }
+    private var presentationMode: AnnotationEditorPresentationMode {
+        let requested = selectedPresentation
+            ?? AnnotationEditorPresentationMode(rawValue: preferredPresentation) ?? .fullScreen
+        // iPhone cannot open an independent window. Keep the preference intact
+        // and use the existing full-screen host on this device only.
+        return requested == .window && !supportsMultipleWindows ? .fullScreen : requested
+    }
     private var request: AnnotationEditorViewRequest {
         .init(annotation: annotation, workspace: workspace, owner: expectedOwner,
-              inspected: inspected, isReady: isReady, mode: .fullScreen,
+              inspected: inspected, isReady: isReady, mode: presentationMode,
               validateSavedDraft: validateSavedDraft)
     }
 
     var body: some View {
         ThemeSection {
+            Picker(selection: Binding(
+                get: { presentationMode }, set: { selectedPresentation = $0 }
+            )) {
+                ForEach(AnnotationEditorPresentationMode.allCases, id: \.self) { mode in
+                    Text(mode.localizedTitle).tag(mode)
+                        .disabled(mode == .window && !supportsMultipleWindows)
+                }
+            } label: {
+                Text("Open editor in", tableName: "UnifiedAnnotationEditors")
+            }
+            .accessibilityIdentifier("annotation-editor-presentation")
+
             Menu {
                 ForEach(AnnotationEditorKind.allCases) { editor in
                     Button { choose(editor, rememberForNote: true) } label: {
@@ -202,10 +231,15 @@ struct AnnotationEditorChoiceRow: View {
         guard preferences.storageIsSupported,
               (try? request.requireCurrentOwner()) != nil else { return false }
         if editor == .local { return allowsOriginalPlain }
+        if presentationMode != .fullScreen && presenter?.canPresent != true { return false }
         return registry.factory(for: editor)?.availability(for: request) == .available
     }
 
     private func availabilityHint(_ editor: AnnotationEditorKind) -> String {
+        if editor != .local, presentationMode != .fullScreen, presenter?.canPresent != true {
+            return String(localized: "An editor is already open. Return to it before opening another note.",
+                          table: "UnifiedAnnotationEditors")
+        }
         if editor == .local {
             return allowsOriginalPlain ? "" : String(
                 localized: "Use a rich editor for this note.", table: "UnifiedAnnotationEditors")
@@ -247,13 +281,31 @@ struct AnnotationEditorChoiceRow: View {
             // The original dirty-draft guard is deliberately preserved. A
             // preference change never saves a note merely to pass this check.
             try validateSavedDraft()
-            let content = try factory.makeContent(for: request)
+            let presentation = try factory.makePresentation(for: request)
+            var delivered = false
+            defer { if !delivered { presentation.abandonBeforePresentation() } }
+            if presentationMode != .fullScreen && presenter?.canPresent != true {
+                throw AnnotationEditorSwitchError.unavailable
+            }
             // Publishing a manual preference also changes the task identity.
             // Mark this exact attempt first so that task cannot present twice.
             if let scope { automaticAttempt = attemptID(for: editor, scope: scope) }
             if rememberForNote, let scope { try preferences.setEditor(editor, for: scope) }
             message = nil
-            present(content)
+            if presentation.mode == .fullScreen {
+                // Keep the existing full-screen sheet's lifecycle unchanged.
+                present(presentation.content)
+            } else {
+                guard let presenter else { throw AnnotationEditorSwitchError.unavailable }
+                try presenter.present(presentation)
+                if presentation.mode == .window {
+                    openWindow(id: AnnotationEditorDetachedWindow.sceneID, value: presentation.id)
+                }
+                // The quick draft was validated unchanged at this very tap.
+                // The actual model is now held by the original reader scene.
+                dismiss()
+            }
+            delivered = true
         } catch {
             message = String(localized: "Keep editing here, or save your changes before opening this editor.",
                              table: "UnifiedAnnotationEditors")

@@ -747,6 +747,10 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
 @MainActor
 struct AnnotationOriginalEditorProductionView: View {
     @Environment(\.dismiss) private var dismiss
+    #if !MAKTABAH_EXTENSION
+    @Environment(\.annotationRetainedEditor) private var retainedPresentation
+    @Environment(\.annotationRetainedEditorClose) private var closeRetainedPresentation
+    #endif
     let model: AnnotationOriginalEditorProductionPresentation
     @State private var showDiscardConfirmation = false
 
@@ -846,7 +850,7 @@ struct AnnotationOriginalEditorProductionView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
                         if model.canSave { showDiscardConfirmation = true }
-                        else { model.close(); dismiss() }
+                        else { closeOriginalEditor() }
                     } label: {
                         Text("Close", tableName: "OriginalAnnotationEditor")
                     }
@@ -869,7 +873,7 @@ struct AnnotationOriginalEditorProductionView: View {
                 Text("Discard this draft?", tableName: "OriginalAnnotationEditor"),
                 isPresented: $showDiscardConfirmation, titleVisibility: .visible
             ) {
-                Button(role: .destructive) { model.close(); dismiss() } label: {
+                Button(role: .destructive) { closeOriginalEditor() } label: {
                     Text("Discard draft", tableName: "OriginalAnnotationEditor")
                 }
                 Button(role: .cancel) {} label: {
@@ -880,7 +884,22 @@ struct AnnotationOriginalEditorProductionView: View {
             }
         }
         .task { await model.begin() }
-        .onDisappear { model.retire() }
+        .onDisappear {
+            #if !MAKTABAH_EXTENSION
+            if retainedPresentation == nil { model.retire() }
+            #else
+            model.retire()
+            #endif
+        }
+    }
+
+    private func closeOriginalEditor() {
+        guard model.canClose else { return }
+        model.close()
+        #if !MAKTABAH_EXTENSION
+        if let closeRetainedPresentation { closeRetainedPresentation(); return }
+        #endif
+        dismiss()
     }
 }
 

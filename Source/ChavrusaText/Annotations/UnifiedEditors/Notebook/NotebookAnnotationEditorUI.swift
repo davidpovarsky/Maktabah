@@ -8,7 +8,7 @@ import NotebookKit
 @MainActor
 struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
     let editor = AnnotationEditorKind.notebook
-    let presentationModes: Set<AnnotationEditorPresentationMode> = [.fullScreen]
+    let presentationModes = Set(AnnotationEditorPresentationMode.allCases)
 
     func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability {
         guard request.annotation.id != nil else { return .savedNoteRequired }
@@ -23,7 +23,7 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
         return .available
     }
 
-    func makeContent(for request: AnnotationEditorViewRequest) throws -> AnyView {
+    func makePresentation(for request: AnnotationEditorViewRequest) throws -> AnnotationEditorHostedPresentation {
         try request.requireCurrentOwner()
         try request.validateSavedDraft()
         guard availability(for: request) == .available,
@@ -38,8 +38,12 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
                 supportedFormats: NotebookAnnotationProjection.supportedFormats)
             try source.bindLocal(local)
             let storage = try NotebookAnnotationStorage(local: local, sourceOwner: source, inspected: inspected)
-            return AnyView(NotebookAnnotationEditorView(model: .init(annotation: request.annotation,
-                storage: storage, lifetime: lifetime)))
+            let model = NotebookAnnotationEditorPresentation(annotation: request.annotation,
+                storage: storage, lifetime: lifetime)
+            return try AnnotationEditorHostedPresentation(editor: editor, request: request,
+                retireUnopened: { model.retire() }) {
+                    NotebookAnnotationEditorView(model: model)
+                }
         } catch {
             lifetime.retire()
             source.retire()
@@ -135,6 +139,8 @@ final class NotebookAnnotationEditorPresentation {
 @MainActor
 struct NotebookAnnotationEditorView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.annotationRetainedEditor) private var retainedPresentation
+    @Environment(\.annotationRetainedEditorClose) private var closeRetainedPresentation
     let model: NotebookAnnotationEditorPresentation
     @State private var confirmingDiscard = false
     @State private var closeFailed = false
@@ -222,11 +228,17 @@ struct NotebookAnnotationEditorView: View {
         }
         .interactiveDismissDisabled(model.session.hasUnsavedChanges || !model.canClose)
         .task { await model.begin() }
-        .onDisappear { model.retire() }
+        .onDisappear {
+            if retainedPresentation == nil { model.retire() }
+        }
     }
 
     private func close(discardingDraft: Bool = false) {
-        do { try model.close(discardingDraft: discardingDraft); dismiss() }
+        do {
+            try model.close(discardingDraft: discardingDraft)
+            if let closeRetainedPresentation { closeRetainedPresentation() }
+            else { dismiss() }
+        }
         catch { closeFailed = true }
     }
 }
