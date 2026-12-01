@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "ended_at": "2026-12-01T20:22:58.616400+00:00",
+  "wall_seconds": 18.03113075,
+  "returncode": 0,
+  "stdout": "ORIGINAL_READER_ORACLE_BYTES 10697 SHA256 5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093 UI_EXECUTED false\n",
+  "stderr": "",
+  "packet_sha256": "49c97dc7fb6fac7365748035ce8f4ebefcb330e3d61f4c7ba2e8640735a11f64",
+  "inputs_sha256": "a72e7aa7d9490c15984331bf4ef37c123c8f9521c353c5cb3bbe87dd700e1022",
+  "closed_files_verified": 17,
+  "files": [
+    {
+      "path": "SHA256SUMS",
+      "bytes": 408,
+      "sha256": "4ae19918261c8a77bba7b761098ad417c68620f998217aa8fc5812652c1395dd"
+    },
+    {
+      "path": "compile-command.txt",
+      "bytes": 1581,
+      "sha256": "6e5e5705523e9a79af18d4c5203ea63ed46ed9a0a33fbd292d0c6e1c065d8456",
+      "text": "xcrun swiftc -swift-version 6 -strict-concurrency=complete -parse-as-library -enable-bare-slash-regex -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macosx15.0 /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/LibraryBackendModels.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/SefariaModels.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/SefariaDTOs.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/String+Arabic.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/ProcessedArabicContent.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderBodyPipeline.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderTextCleaning.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderBodyDependencies.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderEditionOracle.swift -o /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/apple-run01/original-reader-edition-oracle \n"
+    },
+    {
+      "path": "compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "original-reader-edition-oracle",
+      "bytes": 1706496,
+      "sha256": "368ae79831a418b9a985784677898403829325455b22a4d5250ce89a1fe4f264"
+    },
+    {
+      "path": "original-reader-editions-oracle.json",
+      "bytes": 10697,
+      "sha256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093"
+    },
+    {
+      "path": "run.log",
+      "bytes": 125,
+      "sha256": "8c780298a3c73b2729fa858fa86b1b049754876e2a65281564945e1a2f08ee77",
+      "text": "ORIGINAL_READER_ORACLE_BYTES 10697 SHA256 5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093 UI_EXECUTED false\n"
+    },
+    {
+      "path": "sdk-version.txt",
+      "bytes": 5,
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "text": "27.0\n"
+    },
+    {
+      "path": "swift-version.txt",
+      "bytes": 128,
+      "sha256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc",
+      "text": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    }
+  ],
+  "native_ui_executed": false
+}

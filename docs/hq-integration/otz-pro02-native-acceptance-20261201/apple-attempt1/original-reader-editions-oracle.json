@@ -1,0 +1,286 @@
+{
+  "bodyScope" : "Complete original content pipeline displayText; actual native UITextView is independently measured by XCTest.",
+  "inputManifestSHA256" : "a72e7aa7d9490c15984331bf4ef37c123c8f9521c353c5cb3bbe87dd700e1022",
+  "originalSearchContextSHA256" : "759e939ff99a27b58e3ddea7505855ff18ca8b80416bf1e12f3d24440cf66890",
+  "platform" : "Version 27.0 (Build 26A428)",
+  "preferenceInvariantVariants" : 6,
+  "schema" : 1,
+  "sections" : [
+    {
+      "language" : "en",
+      "modes" : {
+        "both" : {
+          "displayBody" : {
+            "sha256" : "1b8d0e9aefaa941dff8d7a9c267c2665e99ce2ebb0ae103786978765d99dafbc",
+            "utf8Bytes" : 7599,
+            "utf16Length" : 5328
+          },
+          "displayFocusRange" : {
+            "length" : 196,
+            "location" : 3053
+          },
+          "displayReferenceInHebrewUI" : "תהילים ל״ה",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : true,
+          "sourceBody" : {
+            "sha256" : "1b8d0e9aefaa941dff8d7a9c267c2665e99ce2ebb0ae103786978765d99dafbc",
+            "utf8Bytes" : 7599,
+            "utf16Length" : 5328
+          },
+          "sourceFocusRange" : {
+            "length" : 196,
+            "location" : 3053
+          }
+        },
+        "source" : {
+          "displayBody" : {
+            "sha256" : "e5f1bc264d3b38b0700f6f8a3ac9c1eb54456524077d0d4917a4bde42827117a",
+            "utf8Bytes" : 4482,
+            "utf16Length" : 2323
+          },
+          "displayFocusRange" : {
+            "length" : 90,
+            "location" : 1332
+          },
+          "displayReferenceInHebrewUI" : "תהילים ל״ה",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : false,
+          "sourceBody" : {
+            "sha256" : "e5f1bc264d3b38b0700f6f8a3ac9c1eb54456524077d0d4917a4bde42827117a",
+            "utf8Bytes" : 4482,
+            "utf16Length" : 2323
+          },
+          "sourceFocusRange" : {
+            "length" : 90,
+            "location" : 1332
+          }
+        },
+        "translation" : {
+          "displayBody" : {
+            "sha256" : "14fe8674b046825bdb4eb6c0caef712bc9d701d2a453ccdb17dbcb6b5c27eee8",
+            "utf8Bytes" : 3143,
+            "utf16Length" : 3031
+          },
+          "displayFocusRange" : {
+            "length" : 103,
+            "location" : 1738
+          },
+          "displayReferenceInHebrewUI" : "Psalms 35",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : true,
+          "sourceBody" : {
+            "sha256" : "14fe8674b046825bdb4eb6c0caef712bc9d701d2a453ccdb17dbcb6b5c27eee8",
+            "utf8Bytes" : 3143,
+            "utf16Length" : 3031
+          },
+          "sourceFocusRange" : {
+            "length" : 103,
+            "location" : 1738
+          }
+        }
+      },
+      "requestURL" : "https://www.sefaria.org/api/v3/texts/Psalms%2035?version=english%7CThe+Holy+Scriptures%3A+A+New+Translation+%28JPS+1917%29&version=source&fill_in_missing_segments=0&return_format=text_only",
+      "response" : {
+        "bytes" : 29652,
+        "path" : "psalms35-jps1917.json",
+        "sha256" : "fdf3636978eb8c561d183939e44ae6ed9d8bb6c5962460f1d8c9aed2f6b2e8e5"
+      },
+      "responseReceipt" : {
+        "bytes" : 871,
+        "path" : "psalms35-jps1917-receipt.json",
+        "sha256" : "16eae6a51077b8c36a92fe08ff4670e0cd0d509257ccc1b6d7e229eade852c42"
+      },
+      "sectionLocator" : "sefaria|Psalms|ref:Psalms 35",
+      "segmentCount" : 28,
+      "sourceVersionLanguage" : "he",
+      "sourceVersionTitle" : "Miqra according to the Masorah",
+      "stableID" : "sefaria|Psalms|ref:Psalms 35:17|The Holy Scriptures: A New Translation (JPS 1917)|en",
+      "versionTitle" : "The Holy Scriptures: A New Translation (JPS 1917)"
+    },
+    {
+      "language" : "en",
+      "modes" : {
+        "both" : {
+          "displayBody" : {
+            "sha256" : "8b32efc0b138d8a75c7f8d745f7a205bf05281b82e61597d99bfafda2559f75d",
+            "utf8Bytes" : 7852,
+            "utf16Length" : 5577
+          },
+          "displayFocusRange" : {
+            "length" : 215,
+            "location" : 3206
+          },
+          "displayReferenceInHebrewUI" : "תהילים ל״ה",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : true,
+          "sourceBody" : {
+            "sha256" : "8b32efc0b138d8a75c7f8d745f7a205bf05281b82e61597d99bfafda2559f75d",
+            "utf8Bytes" : 7852,
+            "utf16Length" : 5577
+          },
+          "sourceFocusRange" : {
+            "length" : 215,
+            "location" : 3206
+          }
+        },
+        "source" : {
+          "displayBody" : {
+            "sha256" : "e5f1bc264d3b38b0700f6f8a3ac9c1eb54456524077d0d4917a4bde42827117a",
+            "utf8Bytes" : 4482,
+            "utf16Length" : 2323
+          },
+          "displayFocusRange" : {
+            "length" : 90,
+            "location" : 1332
+          },
+          "displayReferenceInHebrewUI" : "תהילים ל״ה",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : false,
+          "sourceBody" : {
+            "sha256" : "e5f1bc264d3b38b0700f6f8a3ac9c1eb54456524077d0d4917a4bde42827117a",
+            "utf8Bytes" : 4482,
+            "utf16Length" : 2323
+          },
+          "sourceFocusRange" : {
+            "length" : 90,
+            "location" : 1332
+          }
+        },
+        "translation" : {
+          "displayBody" : {
+            "sha256" : "56142c93515946fcd6f8397b3a72c5e030886b6414dd2a8bc43ba9f46fb60a88",
+            "utf8Bytes" : 3396,
+            "utf16Length" : 3280
+          },
+          "displayFocusRange" : {
+            "length" : 122,
+            "location" : 1891
+          },
+          "displayReferenceInHebrewUI" : "Psalms 35",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : true,
+          "sourceBody" : {
+            "sha256" : "56142c93515946fcd6f8397b3a72c5e030886b6414dd2a8bc43ba9f46fb60a88",
+            "utf8Bytes" : 3396,
+            "utf16Length" : 3280
+          },
+          "sourceFocusRange" : {
+            "length" : 122,
+            "location" : 1891
+          }
+        }
+      },
+      "requestURL" : "https://www.sefaria.org/api/v3/texts/Psalms%2035?version=english%7CThe+Rashi+Ketuvim+by+Rabbi+Shraga+Silverstein&version=source&fill_in_missing_segments=0&return_format=text_only",
+      "response" : {
+        "bytes" : 29686,
+        "path" : "psalms35-rashi.json",
+        "sha256" : "786d5916a0f44be048b2660dd6a079709916d8af0688e7a96f23fd27a8c04ea0"
+      },
+      "responseReceipt" : {
+        "bytes" : 843,
+        "path" : "psalms35-rashi-receipt.json",
+        "sha256" : "9d604e0a804797c4dbab58473b7cc0ed8902559cbea67083a40eb96f4302d635"
+      },
+      "sectionLocator" : "sefaria|Psalms|ref:Psalms 35",
+      "segmentCount" : 28,
+      "sourceVersionLanguage" : "he",
+      "sourceVersionTitle" : "Miqra according to the Masorah",
+      "stableID" : "sefaria|Psalms|ref:Psalms 35:17|The Rashi Ketuvim by Rabbi Shraga Silverstein|en",
+      "versionTitle" : "The Rashi Ketuvim by Rabbi Shraga Silverstein"
+    },
+    {
+      "language" : "en",
+      "modes" : {
+        "both" : {
+          "displayBody" : {
+            "sha256" : "26366cb87202ff7380d45b850f4b48352e440ad0d4f7358cc5059d2ef8ce62a0",
+            "utf8Bytes" : 7459,
+            "utf16Length" : 5188
+          },
+          "displayFocusRange" : {
+            "length" : 194,
+            "location" : 2910
+          },
+          "displayReferenceInHebrewUI" : "תהילים ל״ה",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : true,
+          "sourceBody" : {
+            "sha256" : "26366cb87202ff7380d45b850f4b48352e440ad0d4f7358cc5059d2ef8ce62a0",
+            "utf8Bytes" : 7459,
+            "utf16Length" : 5188
+          },
+          "sourceFocusRange" : {
+            "length" : 194,
+            "location" : 2910
+          }
+        },
+        "source" : {
+          "displayBody" : {
+            "sha256" : "e5f1bc264d3b38b0700f6f8a3ac9c1eb54456524077d0d4917a4bde42827117a",
+            "utf8Bytes" : 4482,
+            "utf16Length" : 2323
+          },
+          "displayFocusRange" : {
+            "length" : 90,
+            "location" : 1332
+          },
+          "displayReferenceInHebrewUI" : "תהילים ל״ה",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : false,
+          "sourceBody" : {
+            "sha256" : "e5f1bc264d3b38b0700f6f8a3ac9c1eb54456524077d0d4917a4bde42827117a",
+            "utf8Bytes" : 4482,
+            "utf16Length" : 2323
+          },
+          "sourceFocusRange" : {
+            "length" : 90,
+            "location" : 1332
+          }
+        },
+        "translation" : {
+          "displayBody" : {
+            "sha256" : "07e9b722a863a0ea0549dc56b6a5eb1e97afad7d70e9d981fc2661972a16ecc4",
+            "utf8Bytes" : 3003,
+            "utf16Length" : 2891
+          },
+          "displayFocusRange" : {
+            "length" : 101,
+            "location" : 1595
+          },
+          "displayReferenceInHebrewUI" : "Psalms 35",
+          "focusLocator" : "sefaria|Psalms|ref:Psalms 35:17",
+          "isMultiLanguage" : true,
+          "sourceBody" : {
+            "sha256" : "07e9b722a863a0ea0549dc56b6a5eb1e97afad7d70e9d981fc2661972a16ecc4",
+            "utf8Bytes" : 3003,
+            "utf16Length" : 2891
+          },
+          "sourceFocusRange" : {
+            "length" : 101,
+            "location" : 1595
+          }
+        }
+      },
+      "requestURL" : "https://www.sefaria.org/api/v3/texts/Psalms%2035?version=english%7CThe+Koren+Jerusalem+Bible&version=source&fill_in_missing_segments=0&return_format=text_only",
+      "response" : {
+        "bytes" : 29143,
+        "path" : "psalms35-koren.json",
+        "sha256" : "547b7394d5437541632f0ed6012899e3d0e1f32bddc7b05fae6cbf35cb04eb53"
+      },
+      "responseReceipt" : {
+        "bytes" : 786,
+        "path" : "psalms35-koren-receipt.json",
+        "sha256" : "945555ba81fbe8df8321cb8c239b8e49b853704048640b580d0f2b2f0f555f7c"
+      },
+      "sectionLocator" : "sefaria|Psalms|ref:Psalms 35",
+      "segmentCount" : 28,
+      "sourceVersionLanguage" : "he",
+      "sourceVersionTitle" : "Miqra according to the Masorah",
+      "stableID" : "sefaria|Psalms|ref:Psalms 35:17|The Koren Jerusalem Bible|en",
+      "versionTitle" : "The Koren Jerusalem Bible"
+    }
+  ],
+  "sourceRevision" : "bd00d8d5812c2c59442c001811986c864efe9939",
+  "status" : "ORIGINAL_APPLE_READER_CONTENT_ORACLE_ONLY_NOT_UI",
+  "uiExecuted" : false
+}

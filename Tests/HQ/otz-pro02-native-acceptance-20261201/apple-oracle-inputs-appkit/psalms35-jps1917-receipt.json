@@ -1,0 +1,26 @@
+{
+  "name": "psalms35-jps1917",
+  "url": "https://www.sefaria.org/api/v3/texts/Psalms%2035?version=english%7CThe+Holy+Scriptures%3A+A+New+Translation+%28JPS+1917%29&version=source&fill_in_missing_segments=0&return_format=text_only",
+  "status": 200,
+  "bytes": 29652,
+  "sha256": "fdf3636978eb8c561d183939e44ae6ed9d8bb6c5962460f1d8c9aed2f6b2e8e5",
+  "observedAt": "2026-11-26T23:49:11.360944+00:00",
+  "versionTitle": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "language": "en",
+  "versions": [
+    {
+      "versionTitle": "The Holy Scriptures: A New Translation (JPS 1917)",
+      "language": "en",
+      "isSource": false,
+      "segments": 28,
+      "license": "Public Domain"
+    },
+    {
+      "versionTitle": "Miqra according to the Masorah",
+      "language": "he",
+      "isSource": true,
+      "segments": 28,
+      "license": "CC-BY-SA"
+    }
+  ]
+}

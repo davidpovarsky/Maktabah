@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-01T20:32:34.556398+00:00",
+  "status": "ORIGINAL_APPLE_ORACLE_PASS_NATIVE_UI_AUTHORED_NOT_RUN",
+  "sourceBaseline": "bd00d8d5812c2c59442c001811986c864efe9939",
+  "reviewedProductCommit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+  "selectors": [
+    "SefariaFullSearchContextAcceptanceTests/testThreeActualSefariaEditionsOpenDistinctNativeReaderBodiesAtExactFocus",
+    "SefariaFullSearchContextAcceptanceTests/testExactSefariaEditionSurvivesNativeTextModesAndColdSessionRestore"
+  ],
+  "appleOraclePackage": {
+    "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/original-reader-edition-oracle-appkit.tar.gz",
+    "bytes": 51221,
+    "sha256": "49c97dc7fb6fac7365748035ce8f4ebefcb330e3d61f4c7ba2e8640735a11f64",
+    "inputManifestSHA256": "a72e7aa7d9490c15984331bf4ef37c123c8f9521c353c5cb3bbe87dd700e1022",
+    "requiresSimulator": false,
+    "requiresAppleSDKAndRuntime": true
+  },
+  "nativeUIExecuted": false,
+  "appleOracleExecuted": true,
+  "xctestAppleTypechecked": false,
+  "original79SourceControlsRerun": false,
+  "defaultInspectorFileEdited": true,
+  "supersededUnexecutedCapsule": {
+    "path": "Tests/HQ/otz-pro02-native-acceptance-20261201/superseded-uikit-only-wrapper-inputs.tar.gz",
+    "bytes": 50322,
+    "sha256": "e2fae70c2ff14b7e24a9704cabefac2eaee04229b7b37d92f555841fc430e2c8"
+  },
+  "pending": [
+    "Root-owned XCTest SDK compile and original-app two-selector native acceptance",
+    "Root-owned native execution of the corrected original default Inspector selector",
+    "Separate group-switch/default-tab/viewport/macOS/physical acceptance outside the narrow selectors"
+  ],
+  "correctedExistingSelector": "SefariaInspectorModeAcceptanceTests/testSameTabInspectorHonorsSourceTranslationAndBothAcrossCloseAndReopen",
+  "appleOracleResult": {
+    "bytes": 10697,
+    "sha256": "5a25694bb7806438d0a8f4d251e6b04867ef59aa6acd5020d5df91f477828093",
+    "rootJob": "job_7a29bedb6e52",
+    "returncode": 0,
+    "compilerDiagnosticsBytes": 0,
+    "inputFilesVerified": 17,
+    "nativeUIExecuted": false
+  },
+  "integrationSourceRebind": "18978dc640b71a58b8f9c6cec235d5dfc512dd0e"
+}

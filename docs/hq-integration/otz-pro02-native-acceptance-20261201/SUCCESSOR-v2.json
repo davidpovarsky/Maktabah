@@ -1,0 +1,58 @@
+{
+  "kind": "bounded-native-acceptance-successor-v2",
+  "baseCommit": "bad1f5250e9320c6c7d41d8c938def7331edbacd",
+  "createdAt": "2026-12-01T20:49:59.138025+00:00",
+  "sourceChanges": "Original-control readiness and canonical palette Button identity; explicit viewport boundary only",
+  "inputs": [
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "bytes": 222322,
+      "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922"
+    },
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "bytes": 67074,
+      "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b"
+    }
+  ],
+  "checks": {
+    "googleSwiftSyntaxOnly": [
+      {
+        "file": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-frontend",
+          "-parse",
+          "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "file": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-frontend",
+          "-parse",
+          "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "diffCheckExit": 0,
+    "entireOriginalGlobalSearchPrefixUnchanged": true,
+    "originalGlobalSearchPrefixBytes": 196969,
+    "originalGlobalSearchPrefixSHA256": "054a6cdaf282164a0b1995e89b31619def32c026e1537a177895afc201fd86da",
+    "allBad1DeepLinkedBytesPreservedExceptTwoExplicitSetupChangesAndNewSetupHelper": true,
+    "allBad1GlobalSearchBytesPreservedExceptTwoExplicitScopeMetadataFields": true,
+    "historicalDefaultOracleUnchanged": true
+  },
+  "appleXCTestSDKTypecheck": "NOT_RUN",
+  "originalAppUI": "NOT_RUN",
+  "targetFocusViewportPlacement": "OPEN_NOT_PROVEN",
+  "originalAppleOracleReexecuted": false,
+  "historical79ControlsRerun": false
+}

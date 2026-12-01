@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-01T20:34:29.560564+00:00",
+  "closedInputChecks": 40,
+  "globalSearchOriginalPrefixBytesPreserved": 196969,
+  "globalSearchOriginalSHA256": "054a6cdaf282164a0b1995e89b31619def32c026e1537a177895afc201fd86da",
+  "globalSearchCandidateSHA256": "5e74c43f55b9ea09c8016f26941b645454025976fb65b53786618f820607d041",
+  "defaultInspectorOriginalSHA256": "e7c993c6b9da1a05640b5791884c0202ad6b6377efa5c9e27bcfcf69da1ea5b7",
+  "defaultInspectorCandidateSHA256": "a94e6b4b58bfae7ad3058cdd199f31a150b872d68080c91117741778b2d89905",
+  "originalDefaultOracleAndAssertionsPreserved": [
+    "private func oracle() throws -> Oracle {",
+    "private func setMode(",
+    "private func openInspector(",
+    "private func closeInspector(",
+    "assertQuote: all original bytes/assertions retained plus one nil-edition assertion",
+    "existing complete default Inspector test body"
+  ],
+  "uiFrontendParseExit": 0,
+  "uiFrontendParseOutput": "",
+  "appleRunScriptSyntaxExit": 0,
+  "appleRunScriptSyntaxOutput": "",
+  "diffCheckExit": 0,
+  "diffCheckOutput": "",
+  "nativeUIExecuted": false,
+  "xctestAppleTypechecked": false,
+  "appleOracleExecutedByRoot": true,
+  "original79SourceControlsRerun": false,
+  "diffCheckScope": "Original tracked UI diff before adding closed evidence",
+  "finalAuthoredCodeWhitespaceExit": 0,
+  "fullStagedWhitespaceExit": 2,
+  "fullStagedWhitespaceOutput": "Tests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalAttributedPublication.swift.txt:104: new blank line at EOF.\nTests/HQ/otz-pro02-native-acceptance-20261201/apple-oracle-inputs-appkit/OriginalReaderBodyDependencies.swift:30: new blank line at EOF.\ndocs/hq-integration/otz-pro02-native-acceptance-20261201/apple-attempt1/compile-command.txt:1: trailing whitespace.\n+xcrun swiftc -swift-version 6 -strict-concurrency=complete -parse-as-library -enable-bare-slash-regex -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macosx15.0 /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/LibraryBackendModels.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/SefariaModels.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/SefariaDTOs.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/String+Arabic.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/ProcessedArabicContent.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderBodyPipeline.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderTextCleaning.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderBodyDependencies.swift /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/oracle-inputs/OriginalReaderEditionOracle.swift -o /Users/m1/builds/Maktabah-otz-pro02-20261201/original-reader-edition-oracle-appkit-attempt1/apple-run01/original-reader-edition-oracle \n",
+  "sealedArtifactWhitespaceDisposition": "Preserve byte-identical extracted original inputs and executed raw command. No gate or whitespace configuration changed."
+}

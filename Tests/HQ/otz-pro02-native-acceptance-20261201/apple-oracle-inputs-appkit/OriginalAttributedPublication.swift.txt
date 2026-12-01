@@ -1,0 +1,104 @@
+    private func createAttributedString(
+        from content: ProcessedArabicContent,
+        color: PlatformColor,
+        isMultiLanguage: Bool
+    ) -> NSAttributedString {
+        var baseAttributes = state.defaultAttributes
+
+        if !isMultiLanguage {
+            let rtlStyle = (state.paragraphStyle.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+            rtlStyle.alignment = .right
+            rtlStyle.baseWritingDirection = .rightToLeft
+            baseAttributes[.paragraphStyle] = rtlStyle
+        } else {
+            baseAttributes.removeValue(forKey: .paragraphStyle)
+        }
+
+        let attributedString = NSMutableAttributedString(
+            string: content.displayText,
+            attributes: baseAttributes
+        )
+
+        if isMultiLanguage {
+            applyMultiLanguageParagraphStyles(to: attributedString, displayText: content.displayText)
+        }
+
+        if !content.footnoteRanges.isEmpty {
+            applyFootnotes(to: attributedString, ranges: content.footnoteRanges)
+        }
+
+        let highlightAttributes: [NSAttributedString.Key: Any] = [.foregroundColor: color]
+        applyRanges(ranges: content.coloredRanges, attributes: highlightAttributes, to: attributedString)
+        applyRanges(ranges: content.importedHeaderRanges, attributes: highlightAttributes, to: attributedString)
+
+        #if canImport(UIKit)
+        if !content.ligatureRanges.isEmpty {
+            applyLigatureFallbacks(to: attributedString, ligatureRanges: content.ligatureRanges)
+        }
+        #endif
+
+        return attributedString
+    }
+
+    private func applyMultiLanguageParagraphStyles(to attributedString: NSMutableAttributedString, displayText: String) {
+        let ltrStyle = (state.paragraphStyle.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+        ltrStyle.alignment = .left
+        ltrStyle.baseWritingDirection = .leftToRight
+
+        let rtlStyle = (state.paragraphStyle.mutableCopy() as? NSMutableParagraphStyle) ?? NSMutableParagraphStyle()
+        rtlStyle.alignment = .right
+        rtlStyle.baseWritingDirection = .rightToLeft
+
+        let nsString = displayText as NSString
+        let fullRange = NSRange(location: 0, length: nsString.length)
+
+        nsString.enumerateSubstrings(in: fullRange, options: .byParagraphs) { substring, substringRange, _, _ in
+            guard let substring else { return }
+            let style = (substring.hasPrefix("\u{202A}") || substring.hasPrefix("\u{202D}")) ? ltrStyle : rtlStyle
+            attributedString.addAttribute(.paragraphStyle, value: style, range: substringRange)
+        }
+    }
+
+    private func applyFootnotes(to attributedString: NSMutableAttributedString, ranges: [NSRange]) {
+        let baseFont = state.currentFont
+        let smallerFont = baseFont.withSize(baseFont.pointSize - 2)
+        #if os(macOS)
+        let footnoteColor = PlatformColor.secondaryLabelColor
+        #else
+        let footnoteColor = PlatformColor.secondaryLabel
+        #endif
+        let footnoteAttributes: [NSAttributedString.Key: Any] = [
+            .foregroundColor: footnoteColor,
+            .font: smallerFont,
+        ]
+        applyRanges(ranges: ranges, attributes: footnoteAttributes, to: attributedString)
+    }
+
+    private func applyRanges(ranges: [NSRange], attributes: [NSAttributedString.Key: Any], to attributedString: NSMutableAttributedString) {
+        for range in ranges where range.location + range.length <= attributedString.length {
+            attributedString.addAttributes(attributes, range: range)
+        }
+    }
+
+    #if canImport(UIKit)
+    private func applyLigatureFallbacks(to attributedString: NSMutableAttributedString, ligatureRanges: [NSRange]) {
+        let baseFont = state.currentFont
+        let ctFont = baseFont as CTFont
+        let fallbackFontName = "Lateef"
+        let fallbackFont = UIFont(name: fallbackFontName, size: baseFont.pointSize) ?? baseFont
+
+        for range in ligatureRanges where range.location + range.length <= attributedString.length {
+            let nsString = attributedString.string as NSString
+            let length = range.length
+            var unichars = [unichar](repeating: 0, count: length)
+            var glyphs = [CGGlyph](repeating: 0, count: length)
+            nsString.getCharacters(&unichars, range: range)
+
+            let hasGlyph = CTFontGetGlyphsForCharacters(ctFont, unichars, &glyphs, length)
+            if !hasGlyph {
+                attributedString.addAttribute(.font, value: fallbackFont, range: range)
+            }
+        }
+    }
+    #endif
+
