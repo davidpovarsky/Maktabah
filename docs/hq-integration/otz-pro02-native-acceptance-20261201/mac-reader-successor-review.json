@@ -1,0 +1,246 @@
+{
+  "status": "SEVEN_PATH_SOURCE_REVIEW_COMPLETE_NO_FURTHER_FINDINGS_SHARED_EDITOR_GATE_OPEN",
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "reviewedSnapshot": "review3",
+  "reviewMode": "independent read-only source/delta review; exact snapshots reconstructed from retained patches",
+  "sourcePins": [
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "sha256": "5e4a0aec1761fe1370ff2b13140e002709c9eed724cb8ad398400d6eebbe6e55",
+      "bytes": 22378,
+      "unchangedFromReview2": true,
+      "verified": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "bytes": 11932,
+      "unchangedFromReview2": true,
+      "verified": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "bytes": 19073,
+      "unchangedFromReview2": true,
+      "verified": true
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "bytes": 30521,
+      "unchangedFromReview2": true,
+      "verified": true
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "sha256": "1cf25ba8fee6065ce2e35ec513fa6d53eb68034c45a61e7f3dd8677765021e09",
+      "bytes": 2499,
+      "unchangedFromReview2": true,
+      "verified": true
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7",
+      "bytes": 28083,
+      "unchangedFromReview2": true,
+      "verified": true
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "sha256": "e06e3f0952ab6e8f0c48da0f6ed59627c667caca83205a7d07245e503964a128",
+      "bytes": 55516,
+      "unchangedFromReview2": false,
+      "verified": true
+    }
+  ],
+  "evidencePins": [
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/review2-source-manifest.json",
+      "bytes": 1873,
+      "sha256": "5d77ca5ef7e00275276f481d921a4e9bc8a5d44faac1caf8cb9a10c7af804215"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/review2-product.patch",
+      "bytes": 59407,
+      "sha256": "353cc9cb27eab4ad1970155ffa7b0258c19ffd323fe024f80ad56d2cfdf1baeb"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/review3-source-manifest.json",
+      "bytes": 1679,
+      "sha256": "d1416f5f2aa737e1c7acc00b776d4bd1a184c3b1c1bc5a672b79ae5187f4d954"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/review3-product.patch",
+      "bytes": 59498,
+      "sha256": "b55c9d23327ddc080bf25143805eea4e1fa19a5c7d00cb6600df9ba2ec35cfcf"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-job.stdout",
+      "bytes": 86,
+      "sha256": "813b8a325c42f8cddd01709543a0ab89efb19a24ccbfb8830ae3ce18846b49ac"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-job.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs/INPUTS.json",
+      "bytes": 11081,
+      "sha256": "ccdd620192d67e28ca40f838dc22fa8b0fb246d5f3386d295f1bfc4be0345781"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs/candidate/Boundaries.swift",
+      "bytes": 12524,
+      "sha256": "5c6884484a17c0b9c29f209ee08040756d8fbc5df9728e54a3bf5e5a2f470fdb"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-job.stdout",
+      "bytes": 86,
+      "sha256": "b85ad3b6c8848de5469c33de558d8b56fd80746fc03f606155bb5b458607decb"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-job.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/INPUTS.json",
+      "bytes": 11073,
+      "sha256": "f0ff97b89a5a2a8ef019fc087b05e457c425c0e5f34c8b5ea402f09c1d4e86cb"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/candidate/Boundaries.swift",
+      "bytes": 12620,
+      "sha256": "bf329a467d1a6114aa6caceb88f26a315e826aa58dd06a688f0f0e4b0166b4df"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/candidate/OriginalControllerHooks.swift",
+      "bytes": 7085,
+      "sha256": "d0c47ab3ce8a1600d66f91f0b6686ba17dd9aaf3df1188b1cd5a85ed7fbdc39a"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate4-inputs/candidate/RegressionMain.swift",
+      "bytes": 13069,
+      "sha256": "d62a54f5b5846c4151e02a66b50a17199aca5120f7d01b729f895d1442d0084a"
+    }
+  ],
+  "unchangedOriginalSupport": [
+    {
+      "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 34785,
+      "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 14108,
+      "sha256": "dce77ecd59eec0456da24804ec20f871f72a053e79c3b56ba66eef03ce37e047"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Search.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 18788,
+      "sha256": "b85e4e6696e4f44da8184e4758b2eaa74d09bf153f07f87dab02a9c4520ae960"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationEditorVC.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 7049,
+      "sha256": "874a983fa134b3956684d67625db3c77967a55a8ea9ac401fe9100d930d34635"
+    }
+  ],
+  "resolution": [
+    {
+      "finding": "R1-F1",
+      "status": "SOURCE_ADDRESSED_REVIEW2",
+      "evidence": "both original backend entries emit clear payload; original controller cancels queue and clears body immediately; both caught Errors reach original onError with ownership checks before and after"
+    },
+    {
+      "finding": "R1-F2",
+      "status": "SOURCE_ADDRESSED_REVIEW2",
+      "evidence": "original popover uses itemDelegate once for IbarotTextVC, nil numeric closure; nonreader numeric fallback and onCleanUp closure retained"
+    },
+    {
+      "finding": "R1-F3",
+      "status": "PARTIALLY_ADDRESSED_SHARED_EDITOR_GATE_OPEN",
+      "evidence": "native publication plus per-render UUID qualifies links, retained note/delete contexts and queued mutations; distinct backend palettes retain exact displayed/source ranges; review3 Add Note uses same selection; original existing editor onSave/onDelete still unqualified and still unconditionally dismiss"
+    },
+    {
+      "finding": "R1-F4",
+      "status": "SOURCE_ADDRESSED_REVIEW2",
+      "evidence": "actual owned task captured/cancelled before invocation invalidation; candidate4 source runs original layout wait with held cancellation and newer B preservation"
+    },
+    {
+      "finding": "R1-F5",
+      "status": "SOURCE_ADDRESSED_REVIEW2",
+      "evidence": "older helper MainActor closures validate retained owner/cancellation; backend annotation/TOC/numeric result callers await original publication and actual render receipt"
+    },
+    {
+      "finding": "R2-F1",
+      "status": "SOURCE_ADDRESSED_REVIEW3",
+      "evidence": "Add Note carries AnnotationMenuSelection and validates exact original displayed/source range; direct keyboard action keeps current invocation behavior"
+    },
+    {
+      "finding": "R2-F2",
+      "status": "SOURCE_ADDRESSED_REVIEW3",
+      "evidence": "tocTitle string fallback only executes when focusRange == nil, so canonical semantic focus is not overwritten by localized label"
+    }
+  ],
+  "portableEvidence": {
+    "candidate3": {
+      "observedReceipt": {
+        "compile_exit": 0,
+        "run_exit": 0,
+        "passed": 15,
+        "failed": 0
+      },
+      "scope": "focused source route/payload/error/popover proof with held native sink; distinct sealed inputs"
+    },
+    "candidate4": {
+      "observedReceipt": {
+        "compile_exit": 0,
+        "run_exit": 0,
+        "passed": 25,
+        "failed": 0
+      },
+      "scope": "retained original invocation controls plus actual original layout-settle cancellation source; real AppKit replaced by explicit NativeSinkBoundary"
+    },
+    "review3Delta": "only IbarotTextView changed from review2; two source fixes reviewed, not runtime executed; no fixture/native equivalence asserted"
+  },
+  "remainingGates": [
+    {
+      "gate": "original macOS annotation editor Save/Delete preflight",
+      "status": "OPEN_SHARED_OWNER_COORDINATION",
+      "requirement": "reject retained stale source before persistence AND before unconditional dismissal, preserving unsaved editor; original consumer handles error feedback",
+      "proposalCommit": "e4c00e7b9730b5ef8db27fbd9c04a7037464c9c3",
+      "proposalSHA256": "f9549216f122bcc51515632a8294b4440400ac188510802c561000f043f84c08"
+    },
+    {
+      "gate": "actual original AppKit queue/renderer/action completion",
+      "status": "NOT_RUN_AT_REVIEW_FREEZE",
+      "owner": "root Apple executor; reader preparing exact original source capsule"
+    },
+    {
+      "gate": "original-app UI edition/search/restore and viewport acceptance",
+      "status": "AUTHORED_NATIVE_NOT_RUN",
+      "viewport": "NOT_PROVEN",
+      "note": "37-file XCTest SDK compile PASS is a separate root-owned source validation, not UI execution"
+    }
+  ],
+  "reviewerExecutions": {
+    "productEdits": 0,
+    "nativeJobs": 0,
+    "testReruns": 0,
+    "sourceReviews": "read-only; output only own docs"
+  },
+  "preserved": [
+    "review1/review2/review3 product snapshots",
+    "all historical oracle/SDK/portable receipts",
+    "original provider/renderer/store/schema",
+    "synchronous legacy restore",
+    "old79 source checks without rerun"
+  ]
+}
