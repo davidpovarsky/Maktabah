@@ -18,9 +18,9 @@ struct OtzariaSourceAnchorNavigation: Sendable, Equatable {
     /// revisions remain intact and the focus must be the segment just compared.
     init(selection: OtzariaSourceAnchorMatch, destination: ActionReaderDestination) throws {
         let focus = destination.focusLocator ?? destination.sectionLocator
-        guard focus == selection.reference,
+        guard OtzariaSourceAnchorBridge.sameNativeReference(focus, selection.reference),
               destination.sectionLocator.backend == focus.backend,
-              destination.sectionLocator.workKey == focus.workKey else {
+              destination.sectionLocator.workKey.utf8.elementsEqual(focus.workKey.utf8) else {
             throw OtzariaSourceAnchorIssue.destinationMismatch
         }
         let presentation: PublicNavigationSpecV2.Presentation =

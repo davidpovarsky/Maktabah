@@ -33,7 +33,7 @@ Import delegates to `TorahAnnotationEnvelopeCodec`. The result retains the exact
 
 The old annotation schema does not persist a separate authoritative chapter/paragraph identity in every row. A canonical reference can already carry it; otherwise the existing live TOC/resolver must supply it. This adapter does not guess one from a display title or page number. Legacy annotations with no `backendLocator` remain intact and explicitly unresolved.
 
-`match` compares a stored candidate with an `ActionSourceTextSegment` obtained through the original admitted source provider. It checks backend/work/position, the selected text variant, UTF-16 bounds and surrogate boundaries, then compares quotation bytes. Repeated or shifted text is not silently rebound to another occurrence. The returned reference keeps the provider's actual catalog and data revisions. The comparison is not a durable lease; host generation, rights and source checks still apply at execution.
+`match` compares a stored candidate with an `ActionSourceTextSegment` obtained through the original admitted source provider. It checks backend/work/position, the selected text variant, UTF-16 bounds and surrogate boundaries, then compares quotation bytes. Work keys, canonical-reference strings and provider revision tokens are compared by exact UTF-8 bytes; Swift's canonical-equivalence String equality does not authorize a different opaque token. Repeated or shifted text is not silently rebound to another occurrence. The returned reference keeps the provider's actual catalog and data revisions. The comparison is not a durable lease; host generation, rights and source checks still apply at execution.
 
 `OtzariaSourceAnchorNavigation` composes the matched reference with an original `ActionReaderDestination` and uses `NativePublicNavigationURLV2`. Its native destination and selection preserve independently supplied section and segment revisions. The public V2 identity DTO deliberately omits those local provider revisions, as required by the original public schema. The public V2 URL reaches the section/segment; **it does not serialize the selected word range**. The native match retains that range separately. An app-level follow-up must bind it to the original reader's local selection path after fresh source validation, without exporting private `RouteSpec` state or treating imported revisions as authority.
 
@@ -41,7 +41,7 @@ The old annotation schema does not persist a separate authoritative chapter/para
 
 The only test owner for these new cases is `PRO-03-source-anchors`. The runner builds the existing Actions, UIRouting and ChavrusaUIRoutingHost packages and compiles the full original model, envelope and app identity bridge files together with the two new files. No model stubs or copies are used, and no old test suites run.
 
-The 16 focused cases cover unchanged metadata and unknown fields, exact envelope bytes, unsupported versions, missing/future locators, invalid UTF-8, duplicate/fractional locator JSON, range overflow, Hebrew/emoji UTF-16 selection, distinct diacritic ranges, stale or cross-source text, surrogate splits, byte-exact quotation, semantic references, tombstones, and original V2 route composition/revision retention.
+The 18 available focused cases cover unchanged metadata and unknown fields, exact envelope bytes, unsupported versions, missing/future locators, invalid UTF-8, duplicate/fractional locator JSON, range overflow, Hebrew/emoji UTF-16 selection, distinct diacritic ranges, stale or cross-source text, surrogate splits, byte-exact quotation and opaque identity/revision tokens, semantic references, tombstones, and original V2 route composition/revision retention.
 
 The release coordinator must reserve an isolated Apple runner before invoking:
 
@@ -52,7 +52,7 @@ python3 Tests/HQ/unified-documents-source/run_checks.py \
   --evidence-directory /absolute/owned/new/source-anchor-checks
 ```
 
-The runner records the exact compiled input hashes, original package source/resource hashes, compiler/SDK, a combined fingerprint, build log and receipt. Supply `--reuse-receipt /absolute/accepted/receipt.json` for an already accepted identical fingerprint. Evidence/build directories are preserved for the existing Development Archive process.
+The runner records the exact compiled input hashes, original package source/resource hashes, compiler/SDK, selected case names, a combined fingerprint, build log and receipt. Repeat `--case exact-case-name` to execute only changed or affected gates. Unknown, empty and duplicate selections fail before compiler dispatch and independently in the native driver. Omitting selection runs all declared cases. Supply `--reuse-receipt /absolute/accepted/receipt.json` only for an already accepted identical input/toolchain/case-selection fingerprint. Evidence/build directories are preserved for the existing Development Archive process.
 
 At initial handoff, native compilation is pending: Google has no Swift executable. A passing focused receipt does not establish app target membership, SDK wiring, cross-app acceptance, live UI behavior, device testing, data migration safety or release acceptance.
 
@@ -71,6 +71,10 @@ Attempt 4 on `d9fd4a8b0fe8c6622f66037fc6c7b4f86e43b2f1` compiled and linked the 
 The adapter now checks the raw `position.integer` token after the original bounded parser has validated the JSON. Only that typed native field must match the decimal spelling emitted for its original integer value. Unknown fields, nested values and arbitrary numeric representations remain opaque and byte-preserved. The focused case retains the original rejection, adds exponent and inexact-fraction negatives, and positively checks an escaped native field name alongside unknown decimal/nested JSON. No original parser or SDK code is changed.
 
 Attempt 5 reached a stale-text fixture whose two-character prefix put its old start inside an emoji; the test now separately requires the original UTF-16 boundary rejection and a byte-exact quotation rejection with valid boundaries. Attempt 6 exposed a real adapter error: the full revision-bearing native destination was sent to the original public V2 schema, which correctly rejected local revision fields. The corrected adapter retains that full destination locally and constructs only the permitted public identity DTO. The focused driver now reports every independent case immediately and fails after collecting all errors. Native acceptance remains pending until that changed-input run completes.
+
+Attempt 7 on `86c59ed2a7dacd88e68a7d4c34350f0f86f53da3` passed all 16 then-existing cases against the actual original packages on Xcode 27 / Swift 6.4, with dependency frontends targeting macOS 15. Receipt SHA256: `08e3e2e88e49859b920b83623ef9eb7d148219ace13e05debe2494ca0874aff6`; fingerprint: `7b92c647001f26f97860f63d18b4211034426635dc3b6dad79598dd36b8fc804`. That receipt stays attributed to that original source.
+
+A subsequent review found that the adapter still used canonical-equivalence equality for opaque source identifiers and revisions. Its correction changes only those local comparisons, with two new negative cases and affected positive checks. The next native run selects those affected gates; unchanged codec/export/range behavior retains the explicit source-86 baseline evidence above. The baseline receipt is not relabelled as a run on the new source, and the selected run must not be reported as an 18-case full-suite run.
 
 ## Integration still owned by the parent operation
 
