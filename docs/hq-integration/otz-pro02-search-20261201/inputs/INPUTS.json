@@ -1,0 +1,110 @@
+{
+  "base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "scope": "Original resolver and result/mode/locator types; held database and text transformation boundaries",
+  "inputs": [
+    {
+      "variant": "baseline",
+      "source": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "staged": "baseline/SearchHitResolver.swift",
+      "full_source_sha256": "1956eebbae45bcd7c22550b4ffed6daba1c5ba3ed6c4336e1dbf7ec5a6fa87b4",
+      "sha256": "1956eebbae45bcd7c22550b4ffed6daba1c5ba3ed6c4336e1dbf7ec5a6fa87b4",
+      "bytes": 2763,
+      "extraction": null
+    },
+    {
+      "variant": "baseline",
+      "source": "Source/Features/Search/Models/SearchResultItem.swift",
+      "staged": "baseline/SearchResultItem.swift",
+      "full_source_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "bytes": 6608,
+      "extraction": null
+    },
+    {
+      "variant": "baseline",
+      "source": "Source/Core/SearchEngine/SearchMode.swift",
+      "staged": "baseline/SearchMode.swift",
+      "full_source_sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "bytes": 729,
+      "extraction": null
+    },
+    {
+      "variant": "baseline",
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "staged": "baseline/OriginalLocatorTypes.swift",
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "bytes": 2945,
+      "extraction": "Exact original prefix through TextLocator; no rewritten declaration"
+    },
+    {
+      "variant": "baseline",
+      "source": "Tests/HQ/otz-pro02-search-20261201/Boundaries.swift",
+      "staged": "baseline/Boundaries.swift",
+      "sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "bytes": 4107,
+      "test_boundary": true
+    },
+    {
+      "variant": "baseline",
+      "source": "Tests/HQ/otz-pro02-search-20261201/RegressionMain.swift",
+      "staged": "baseline/RegressionMain.swift",
+      "sha256": "2992e93406ce1ae43cdde550c3f9e4c872ceef9d595beadc8f1241060c0f633c",
+      "bytes": 7955,
+      "test_boundary": true
+    },
+    {
+      "variant": "candidate",
+      "source": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "staged": "candidate/SearchHitResolver.swift",
+      "full_source_sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93",
+      "bytes": 6303,
+      "extraction": null
+    },
+    {
+      "variant": "candidate",
+      "source": "Source/Features/Search/Models/SearchResultItem.swift",
+      "staged": "candidate/SearchResultItem.swift",
+      "full_source_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "bytes": 6608,
+      "extraction": null
+    },
+    {
+      "variant": "candidate",
+      "source": "Source/Core/SearchEngine/SearchMode.swift",
+      "staged": "candidate/SearchMode.swift",
+      "full_source_sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "bytes": 729,
+      "extraction": null
+    },
+    {
+      "variant": "candidate",
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "staged": "candidate/OriginalLocatorTypes.swift",
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "bytes": 2945,
+      "extraction": "Exact original prefix through TextLocator; no rewritten declaration"
+    },
+    {
+      "variant": "candidate",
+      "source": "Tests/HQ/otz-pro02-search-20261201/Boundaries.swift",
+      "staged": "candidate/Boundaries.swift",
+      "sha256": "82c6def18a5735043ab13f0bb7cd28ea370e4947dc71e3602e94bfcd93a6c0e8",
+      "bytes": 4107,
+      "test_boundary": true
+    },
+    {
+      "variant": "candidate",
+      "source": "Tests/HQ/otz-pro02-search-20261201/RegressionMain.swift",
+      "staged": "candidate/RegressionMain.swift",
+      "sha256": "2992e93406ce1ae43cdde550c3f9e4c872ceef9d595beadc8f1241060c0f633c",
+      "bytes": 7955,
+      "test_boundary": true
+    }
+  ]
+}

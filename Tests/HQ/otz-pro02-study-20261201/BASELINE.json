@@ -1,0 +1,9 @@
+{
+  "base": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "source": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+  "source_sha256": "cdaf53b87ad566221ac92caf29d6aea4802eda1fa4070ef51ace86dda143626d",
+  "source_block_sha256": "b39603ca5e81aa5a33cc9fffd8a24c1d73f0b824b4f2bed719a64161c7fe10d8",
+  "exact_methods_sha256": "1405ca703a057cc07e7906140e94ac1172dfe117f8f9266fbd5d6bb87a205f7b",
+  "oracle_sha256": "5a823e2d7a9995490fba070471c4f5f503a146419adf2a073ffc69b644ca0482",
+  "scope": "Exact original source block plus links/displayedLinks/paneTarget bodies; only enclosing read-only test struct differs"
+}

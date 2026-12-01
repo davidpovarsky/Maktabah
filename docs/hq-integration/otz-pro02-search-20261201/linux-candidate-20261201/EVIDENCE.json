@@ -1,0 +1,46 @@
+{
+  "platform": "x86_64-unknown-linux-gnu",
+  "swift": "6.4.3",
+  "scope": "Original resolver and result/mode/locator types; held database and text transformation boundaries",
+  "inputs_manifest_sha256": "e9928a79c227499ff834e9a6201991cb2bbefc3d7d077f9633fd4030a7c41f1c",
+  "runner_sha256": "73a25b79613568e351abda840f8569e1281f767bb39b734cad2dc740a0d41746",
+  "binary_sha256": "7a6ea4dc21f46922471a7e94462c85e8dfe86c8d26b5112d5c5ee5546a1fa863",
+  "raw_artifact_location": "/tmp/otz-pro02-search-20261201-linux-n343ion5",
+  "files": [
+    {
+      "path": "runner.log",
+      "bytes": 86,
+      "sha256": "813b8a325c42f8cddd01709543a0ab89efb19a24ccbfb8830ae3ce18846b49ac"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 4320,
+      "sha256": "56d88ae56b51b5eebafe94a7e82ceb2e0748e9ee470854da1ed1284ffee1f7d9"
+    },
+    {
+      "path": "toolchain.txt",
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    },
+    {
+      "path": "candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/run.stdout",
+      "bytes": 1716,
+      "sha256": "4a402d1bee43d5a6cb7fe7c5fae2725bee490d69d167583c0bee4f64f2fc5e4b"
+    },
+    {
+      "path": "candidate/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
