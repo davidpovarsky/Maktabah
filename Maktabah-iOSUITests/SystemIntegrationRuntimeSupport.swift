@@ -24,11 +24,21 @@ struct SystemIntegrationRuntimeInput: Decodable {
     }
     struct ReadActions: Decodable, Equatable {
         struct Identity: Decodable, Equatable { let backend: String; let workKey: String; let locator: String }
+        struct Compact: Decodable, Equatable {
+            let locator: String
+            let mode: String
+            let rawSourceSHA256: String
+            let text: String
+            let sourceSHA256: String
+            let projectedText: String
+            let projectedSHA256: String
+        }
         struct Text: Decodable, Equatable {
             let locator: String
             let resolvedLocator: String
             let text: String
             let sourceSHA256: String
+            let compact: Compact?
         }
         struct Catalog: Decodable, Equatable {
             let offset: Int
@@ -134,8 +144,30 @@ struct SystemIntegrationRuntimeInput: Decodable {
             for text in [actions.contents.read, actions.related.read] {
                 XCTAssertFalse(text.text.isEmpty)
                 XCTAssertEqual(sha256(Data(text.text.utf8)), text.sourceSHA256)
+                if let compact = text.compact {
+                    XCTAssertEqual(compact.mode, "source")
+                    XCTAssertFalse(compact.locator.isEmpty)
+                    XCTAssertFalse(compact.text.isEmpty)
+                    XCTAssertEqual(sha256(Data(compact.text.utf8)), compact.sourceSHA256)
+                    XCTAssertEqual(sha256(Data(compact.projectedText.utf8)), compact.projectedSHA256)
+                }
             }
             XCTAssertEqual(sha256(Data(actions.rawWitnessJSON.utf8)), actions.rawWitnessSHA256)
+            if actions.contents.read.compact != nil || actions.related.read.compact != nil {
+                struct OriginalSections: Decodable {
+                    let contentsSection: LibraryTextSection
+                    let relatedSection: LibraryTextSection
+                }
+                let sections = try JSONDecoder().decode(OriginalSections.self, from: Data(actions.rawWitnessJSON.utf8))
+                for (read, section) in [(actions.contents.read, sections.contentsSection),
+                                        (actions.related.read, sections.relatedSection)] {
+                    guard let compact = read.compact else { continue }
+                    let matches = section.segments.filter { $0.locator.persistenceKey == compact.locator }
+                    XCTAssertEqual(matches.count, 1, "Compact identity must name one actual original segment.")
+                    let original = try XCTUnwrap(matches.first)
+                    XCTAssertEqual(sha256(Data(original.sourceText.utf8)), compact.rawSourceSHA256)
+                }
+            }
             struct Original: Decodable { let readActions: ReadActions? }
             let original = try JSONDecoder().decode(Original.self,
                 from: Data(contentsOf: URL(fileURLWithPath: input.provenance.path)))
@@ -289,7 +321,7 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         return host
     }
 
-    enum ShareSurface { case action, save }
+    enum ShareSurface { case action, read, save }
 
     @MainActor
     func openShareSurface(_ surface: ShareSurface) throws {
@@ -298,9 +330,21 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
             share.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
         }
         try XCTUnwrap(share.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
-        let title = try label(surface == .action ? "actionTitle" : "saveTitle")
+        let titleKey: String
+        switch surface {
+        case .action: titleKey = "actionTitle"
+        case .save: titleKey = "saveTitle"
+        case .read:
+            let labels = try XCTUnwrap(runtimeInput).language.labels
+            let admitted = ["readTitle", "saveTitle"].filter { labels[$0] != nil }
+            guard admitted.count == 1, let key = admitted.first else {
+                throw SystemIntegrationRuntimeFailure.condition("Require one actual admitted Share principal.")
+            }
+            titleKey = key
+        }
+        let title = try label(titleKey)
         let target = safari.buttons.matching(NSPredicate(format: "label == %@", title))
-        if !target.firstMatch.waitForExistence(timeout: 5), surface == .save {
+        if !target.firstMatch.waitForExistence(timeout: 5), surface != .action {
             // Native More is the standard list of installed Share extensions.
             // Ambiguous controls fail with a hierarchy instead of a guessed tap.
             let more = safari.buttons.matching(NSPredicate(format: "label == %@", try label("more", system: true)))
@@ -317,8 +361,10 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         }
         try XCTUnwrap(target.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
         _ = try element("system-share-query", timeout: 40)
-        if surface == .save {
-            XCTAssertTrue(safari.descendants(matching: .any)["system-share-save-root"].exists)
+        let root = titleKey == "saveTitle" ? "system-share-save-root" : "system-share-root"
+        XCTAssertTrue(safari.descendants(matching: .any)[root].exists)
+        if titleKey != "saveTitle" {
+            XCTAssertFalse(safari.descendants(matching: .any)["system-share-save-root"].exists)
         }
         requireHostTerminated("native extension opened")
         try assertHebrewSurface()
