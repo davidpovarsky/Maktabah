@@ -1,0 +1,36 @@
+{
+  "actual_successful_debug_job_id": 142440544804,
+  "actual_whole_workflow_conclusion": "failure",
+  "anonymous_release_http_status": 404,
+  "app_native_acceptance_granted": false,
+  "audit_asset": {
+    "digest": "sha256:904888b25891919c73a31ef7c509cb09e5305f7141f78e180c600a860ae20374",
+    "id": 819070961,
+    "name": "DEBUG_CONSUMER_TRANSPORT_AUDIT.zip",
+    "size": 1473667,
+    "state": "uploaded"
+  },
+  "binary_sdk_admitted": false,
+  "closure_asset": {
+    "digest": "sha256:c9ed7db8faa77e4e2d60c22e9b5d4cc5987c06e14b7f2aa9453478ae98ca145c",
+    "id": 819053108,
+    "name": "DEBUG_MIRROR_CLOSURE.json",
+    "size": 17902,
+    "state": "uploaded"
+  },
+  "code_commit": "98cc8383a5d6f3ba2ab1adfee9edce6dc3d98574",
+  "metadata_files_restored": 42,
+  "metadata_root": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/completed-private-mirror",
+  "mirror_release_id": 465371587,
+  "mirror_tag_name": "otzaria-sdk-debug-job-38d217775b3e-run46588607805",
+  "mirror_target_commitish": "1f7d95ee3137284dadfcae9976417673739445e9",
+  "native_jobs_launched": 0,
+  "release_acceptance_granted": false,
+  "schema": "otzaria.successful-debug-job-private-mirror-retention/1",
+  "source_assets_mirrored": 11,
+  "source_files_deleted": 0,
+  "source_repository": "davidpovarsky/anytype-swift",
+  "source_run_id": 46588607805,
+  "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "status": "COMPLETE_AUTHENTICATED_MIRROR_AND_RESTORED_METADATA"
+}
