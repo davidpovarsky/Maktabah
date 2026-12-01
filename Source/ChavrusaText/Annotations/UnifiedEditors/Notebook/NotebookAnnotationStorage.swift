@@ -89,7 +89,7 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
         guard !busy else { throw NotebookEditorError.busy }
         guard pending == nil else { throw NotebookEditorError.unresolvedSave }
         try requireCurrent()
-        guard documentID == initialSnapshot.annotationUUID.uuidString else {
+        guard Self.sameText(documentID, initialSnapshot.annotationUUID.uuidString) else {
             throw NotebookEditorStorageError.notFound
         }
         busy = true
@@ -114,7 +114,8 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
         guard !busy else { throw NotebookEditorError.busy }
         if let acknowledged, acknowledged.changes.operationID == changes.operationID {
             guard pending == nil else { throw NotebookEditorError.unresolvedSave }
-            guard acknowledged.changes == changes, acknowledged.baseline == baseline else {
+            guard Self.sameChanges(acknowledged.changes, changes),
+                  Self.sameDocument(acknowledged.baseline, baseline) else {
                 throw NotebookEditorStorageError.unsupportedProjection
             }
             do { try requireCurrent() }
@@ -130,7 +131,8 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
         if let pending {
             // The SDK retains exactly this operation after an unknown outcome.
             // Do not turn owner retirement into a definitive no-write response.
-            guard pending.changes == changes, pending.baseline == baseline else {
+            guard Self.sameChanges(pending.changes, changes),
+                  Self.sameDocument(pending.baseline, baseline) else {
                 throw NotebookEditorError.unresolvedSave
             }
             guard committedWithoutDelivery == nil else {
@@ -144,7 +146,7 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
         } else {
             do { try requireCurrent() }
             catch { throw NotebookEditorStorageError.permissionDenied }
-            guard let snapshot, let current, baseline == current else {
+            guard let snapshot, let current, Self.sameDocument(baseline, current) else {
                 throw NotebookEditorStorageError.conflict(currentRevision: current?.revision)
             }
             guard changes.title == nil, let changedSource = changes.source else {
@@ -210,11 +212,11 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
             // revision or old opaque bytes. Retain the SDK draft and operation.
             throw NotebookAnnotationDeliveryError.committedWithoutOwnership
         }
-        guard saved.documentID == baseline.documentID,
-              saved.projectionID == baseline.projectionID,
+        guard Self.sameText(saved.documentID, baseline.documentID),
+              Self.sameText(saved.projectionID, baseline.projectionID),
               saved.syntax == baseline.syntax,
-              saved.title == baseline.title,
-              saved.source == (operation.changes.source ?? baseline.source) else {
+              Self.sameText(saved.title, baseline.title),
+              Self.sameText(saved.source, operation.changes.source ?? baseline.source) else {
             throw NotebookEditorError.invalidStorageResponse
         }
         snapshot = committedSnapshot
@@ -233,6 +235,39 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
     func retire() {
         sourceOwner.retire()
         local.retire()
+    }
+
+    // The original SDK's value types retain synthesized Equatable. Swift String
+    // equality folds canonically equivalent Unicode; that cannot authorize a
+    // different operation, baseline or acknowledged source at this boundary.
+    private static func sameText(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.utf8.elementsEqual(rhs.utf8)
+    }
+
+    private static func sameOptionalText(_ lhs: String?, _ rhs: String?) -> Bool {
+        switch (lhs, rhs) {
+        case (nil, nil): true
+        case (.some(let lhs), .some(let rhs)): sameText(lhs, rhs)
+        default: false
+        }
+    }
+
+    private static func sameChanges(_ lhs: NotebookEditorChanges, _ rhs: NotebookEditorChanges) -> Bool {
+        lhs.operationID == rhs.operationID
+            && sameOptionalText(lhs.source, rhs.source)
+            && sameOptionalText(lhs.title, rhs.title)
+    }
+
+    private static func sameDocument(_ lhs: NotebookEditorDocument, _ rhs: NotebookEditorDocument) -> Bool {
+        sameText(lhs.documentID, rhs.documentID)
+            && sameText(lhs.projectionID, rhs.projectionID)
+            && sameText(lhs.revision, rhs.revision)
+            && sameText(lhs.title, rhs.title)
+            && sameText(lhs.source, rhs.source)
+            && lhs.syntax == rhs.syntax
+            && sameOptionalText(lhs.assetBaseURL?.absoluteString, rhs.assetBaseURL?.absoluteString)
+            && lhs.opaqueState == rhs.opaqueState
+            && lhs.capabilities == rhs.capabilities
     }
 
     private func validateReceipt(_ receipt: AnnotationExchangeCommit, operation: Pending) throws {
