@@ -41,10 +41,105 @@ public struct OtzariaHanlinBinding: Sendable, Equatable {
     }
 }
 
-/// Extracts navigation content only from an original, correlated Core receipt.
-/// This value does not authorize navigation: the live SDK interaction and the
-/// native owner must both be current again when the user activates a source.
+/// A live SDK action and an explicit native click on saved public metadata
+/// have different provenance. Neither value is a native navigation grant.
+enum OtzariaHanlinSourceRequest: Sendable {
+    case live(HanlinHostResultEvent)
+    case restoredCatalog(OtzariaHanlinRestoredCatalogSource)
+}
+
+/// Historical correlation only. This cannot reconstruct an SDK event, origin,
+/// read grant or execution lease. Only the checked extractor below issues it.
+struct OtzariaHanlinRestoredCatalogSource: Sendable, Equatable {
+    let resultID: UUID
+    let call: HanlinHostCallIdentity
+    let locator: ActionTextRef
+
+    fileprivate init(resultID: UUID, call: HanlinHostCallIdentity, locator: ActionTextRef) {
+        self.resultID = resultID; self.call = call; self.locator = locator
+    }
+}
+
+/// Extracts a public locator from correlated original Core/SDK receipts. Live
+/// controls still require SDK admission; restored catalog metadata is eligible
+/// only for a NEW user-triggered native request, validated by the current Core.
 enum OtzariaHanlinSourceReceipt {
+    static func restoredCatalog(resultID: UUID, providerCallID: String, alias: String,
+                                resultJSON: String, record: HanlinConversationRecord,
+                                session: HanlinHostSession) throws -> OtzariaHanlinRestoredCatalogSource {
+        guard alias == "otzaria_catalog_resolve_reference", !providerCallID.isEmpty,
+              providerCallID.utf8.count <= 256, resultJSON.utf8.count <= 262_144 else {
+            throw HanlinHostError.resultMismatch
+        }
+        let result = try JSONDecoder().decode(ActionResult.self, from: Data(resultJSON.utf8))
+        guard result.apiVersion == 1, result.requestId == resultID,
+              result.action == "catalog.resolveReference", result.status == .completed,
+              result.error == nil, result.effects?.isEmpty != false,
+              let backend = result.backend, result.backendGeneration != nil,
+              let locator = try result.data?["locator"]?.decoded(as: ActionTextRef.self),
+              locator.backend == backend else { throw HanlinHostError.resultMismatch }
+        try record.validate()
+        guard record.namespace == session.context.namespace, record.conversationID == session.conversationID else {
+            throw HanlinHostError.staleContext
+        }
+        let identities = record.entries.compactMap { entry -> (HanlinTranscriptEntry, HanlinHostCallIdentity)? in
+            guard case .hostResultIdentity(let id, let call) = entry.payload, id == resultID else { return nil }
+            return (entry, call)
+        }
+        guard identities.count == 1, let (identity, call) = identities.first else {
+            throw HanlinHostError.resultMismatch
+        }
+        let backendName = backend == .sefariaEmbedded ? "sefaria-embedded" : backend.rawValue
+        guard call.providerCallID == providerCallID,
+              call.logicalToolID.providerInstanceID.rawValue == "otzaria.actioncore." + backendName,
+              call.logicalToolID.localToolID.rawValue == "catalog.resolve-reference" else {
+            throw HanlinHostError.resultMismatch
+        }
+        let calls = record.entries.filter { entry in
+            guard entry.runID == call.runID, entry.step == call.step,
+                  case .toolCall(let id, let name, let arguments) = entry.payload else { return false }
+            return id == providerCallID && name == alias && arguments == .null
+        }
+        let results = record.entries.compactMap { entry -> (HanlinTranscriptEntry, HanlinHostExecutionResult)? in
+            guard entry.runID == call.runID, entry.step == call.step,
+                  case .toolResult(let id, let receipt) = entry.payload,
+                  id == providerCallID else { return nil }
+            return (entry, receipt)
+        }
+        guard calls.count == 1, let pending = calls.first, pending.sequence < identity.sequence,
+              results.count == 1, let (completed, receipt) = results.first,
+              completed.sequence > identity.sequence,
+              receipt.context == call.session.context,
+              receipt.result.invocationID == call.invocationID,
+              receipt.result.logicalToolID == call.logicalToolID,
+              receipt.effectState == .confirmedNoEffect,
+              case .completed(let contents) = receipt.result.outcome, contents.isEmpty else {
+            throw HanlinHostError.resultMismatch
+        }
+        // Interrupted output is display-only. A persisted finish is historical
+        // evidence, never the live producer/consumer admission used by the SDK.
+        let run = record.entries.filter { $0.runID == call.runID }
+        guard run.contains(where: {
+            if case .finished = $0.payload { return $0.sequence > completed.sequence }; return false
+        }), !run.contains(where: {
+            switch $0.payload { case .cancelled, .failed: return true; default: return false }
+        }) else { throw HanlinHostError.denied }
+        return .init(resultID: resultID, call: call, locator: locator)
+    }
+
+    static func locator(from saved: OtzariaHanlinRestoredCatalogSource, session: HanlinHostSession,
+                        binding: OtzariaHanlinBinding) throws -> ActionTextRef {
+        guard binding.context == session.context,
+              saved.call.session.context.namespace == session.context.namespace,
+              saved.call.session.conversationID == session.conversationID else { throw HanlinHostError.staleContext }
+        // Deliberately use the CURRENT binding, not the historical generation
+        // or read consent. Core revalidates the public locator at native commit.
+        guard saved.locator.backend == binding.backend.backend,
+              binding.executionContext.allowedBackends.contains(saved.locator.backend),
+              binding.executionContext.scopes.contains(.navigation) else { throw HanlinHostError.denied }
+        return saved.locator
+    }
+
     static func locator(from event: HanlinHostResultEvent, session: HanlinHostSession,
                         binding: OtzariaHanlinBinding) throws -> ActionTextRef? {
         guard binding.context == session.context, event.call.session == session,

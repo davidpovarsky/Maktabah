@@ -1,0 +1,47 @@
+{
+  "phase": "green",
+  "exit_code": 0,
+  "elapsed_seconds": 18.50270104408264,
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "test",
+    "--scratch-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/hh",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinHostAdapterTests/testSavedSource"
+  ],
+  "expected_tests": [
+    "testSavedSourceButtonStopsDuringOperationsAndOwnerRevocation",
+    "testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority",
+    "testSavedSourceLiveProseStillRequiresExactMessageAndURL",
+    "testSavedSourceNativeButtonRemainsAvailableWithoutSDK",
+    "testSavedSourceProseCannotActivateHistoricalCatalog",
+    "testSavedSourceReaderContentCannotBecomeCatalogMetadata",
+    "testSavedSourceRejectsForeignConversationAndStaleCurrentBinding",
+    "testSavedSourceRejectsForeignRunStepInvocationProviderAndContext",
+    "testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput",
+    "testSavedSourceRejectsMissingOrConflictingCoreProvenance",
+    "testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult"
+  ],
+  "passed_tests": [
+    "testSavedSourceButtonStopsDuringOperationsAndOwnerRevocation",
+    "testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority",
+    "testSavedSourceLiveProseStillRequiresExactMessageAndURL",
+    "testSavedSourceNativeButtonRemainsAvailableWithoutSDK",
+    "testSavedSourceProseCannotActivateHistoricalCatalog",
+    "testSavedSourceReaderContentCannotBecomeCatalogMetadata",
+    "testSavedSourceRejectsForeignConversationAndStaleCurrentBinding",
+    "testSavedSourceRejectsForeignRunStepInvocationProviderAndContext",
+    "testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput",
+    "testSavedSourceRejectsMissingOrConflictingCoreProvenance",
+    "testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult"
+  ],
+  "failed_tests": [],
+  "warnings": 0,
+  "log_sha256": "5fb6846ee9416b32cf6c56eacac838e607f0cbfff3d815dc8083fe11cfe57b31",
+  "verified": true
+}

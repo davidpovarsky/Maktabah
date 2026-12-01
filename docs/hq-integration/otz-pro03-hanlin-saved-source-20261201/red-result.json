@@ -1,0 +1,27 @@
+{
+  "phase": "red",
+  "exit_code": 1,
+  "elapsed_seconds": 111.72163510322571,
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "test",
+    "--scratch-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/hh",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinHostAdapterTests/testSavedSourceNativeButtonRemainsAvailableWithoutSDK"
+  ],
+  "expected_tests": [
+    "testSavedSourceNativeButtonRemainsAvailableWithoutSDK"
+  ],
+  "passed_tests": [],
+  "failed_tests": [
+    "testSavedSourceNativeButtonRemainsAvailableWithoutSDK"
+  ],
+  "warnings": 0,
+  "log_sha256": "7e8effaf589909559fc55ef68f80d72de461c5f4fb8d322a734e021f2692a0f7",
+  "verified": true
+}

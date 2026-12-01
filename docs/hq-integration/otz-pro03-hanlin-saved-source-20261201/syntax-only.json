@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "boundary": "Syntax parse only. No Apple SDK typecheck or native acceptance.",
+  "sources": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "e4db6b5ab3f7d75a9d7ae491fe7abd0a81981be96bdd1b71eb38e19813dc963c",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift": "717aed6092a3702434b25ede17e8eb889f3a0e8c66e2d412cfb6e4fe7b2933c3",
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": "d79d9b0020edfbf552100f4b94ced8df545db62182bd838155043339d4cf4ed5"
+  }
+}

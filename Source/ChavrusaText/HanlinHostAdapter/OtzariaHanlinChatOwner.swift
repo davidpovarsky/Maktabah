@@ -125,9 +125,9 @@ final class OtzariaHanlinChatOwner {
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.requestReadConnection(request, displayedScope: scope, sessionID: sessionID)
                 },
-                sourceDestination: { [weak self] event in
+                sourceDestination: { [weak self] request in
                     guard let self else { throw HanlinHostError.staleContext }
-                    return try self.composition.hanlinSourceDestination(event, session: identity)
+                    return try self.composition.hanlinSourceDestination(request, session: identity)
                 }, validateOwner: { [weak self] in
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.validate(sessionID)

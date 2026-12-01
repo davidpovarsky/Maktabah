@@ -310,7 +310,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private let onNavigate: @MainActor (URL) async throws -> Void
     @ObservationIgnored private let onConnectionConfigured: @MainActor (UUID) throws -> Void
     @ObservationIgnored private let onRequestReadConnection: @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void
-    @ObservationIgnored private let sourceDestination: @MainActor (HanlinHostResultEvent) throws -> URL?
+    @ObservationIgnored private let sourceDestination: @MainActor (OtzariaHanlinSourceRequest) throws -> URL?
     @ObservationIgnored private var pendingHostResults: [String: HanlinHostResultEvent] = [:]
     @ObservationIgnored private var pendingSourceReceipts: [UUID: HanlinHostResultEvent] = [:]
     /// Ephemeral UI bindings to the original SDK's admitted receipt. History
@@ -321,6 +321,13 @@ final class OtzariaHanlinChatSession: Identifiable {
         let origin: HanlinHostInteractionOrigin
     }
     @ObservationIgnored private var liveSources: [UUID: LiveSource] = [:]
+    private struct RestoredCatalogSource {
+        let link: OtzariaHanlinSourceLink
+        let receipt: OtzariaHanlinRestoredCatalogSource
+    }
+    /// Public metadata only, recovered from the original store. This map never
+    /// restores SDK interaction admission or enables OpenUI/prose actions.
+    @ObservationIgnored private var restoredCatalogSources: [UUID: RestoredCatalogSource] = [:]
     @ObservationIgnored private var completedSourceRuns = Set<UUID>()
     @ObservationIgnored private let store: OtzariaHanlinScopedConversationStore
     @ObservationIgnored private var historyRevision: UInt64?
@@ -342,7 +349,7 @@ final class OtzariaHanlinChatSession: Identifiable {
          requiredConfigurationID: UUID? = nil,
          onConnectionConfigured: @escaping @MainActor (UUID) throws -> Void = { _ in },
          onRequestReadConnection: @escaping @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void = { _, _ in throw HanlinHostError.denied },
-         sourceDestination: @escaping @MainActor (HanlinHostResultEvent) throws -> URL?,
+         sourceDestination: @escaping @MainActor (OtzariaHanlinSourceRequest) throws -> URL?,
          validateOwner: @escaping @MainActor () throws -> Void,
          onClose: @escaping @MainActor () -> Void,
          onNavigate: @escaping @MainActor (URL) async throws -> Void) throws {
@@ -378,6 +385,21 @@ final class OtzariaHanlinChatSession: Identifiable {
                 return value
             }
             for (id, snapshot) in history.presentations { messageStates[id] = MessageOpenUIStateStore(snapshot: snapshot) }
+            if let record = try store.load(identity.conversationID, namespace: identity.context.namespace) {
+                for source in history.sources {
+                    let receipts = history.activities.compactMap { activity -> OtzariaHanlinRestoredCatalogSource? in
+                        guard activity.messageID == source.messageID, !activity.isActive,
+                              activity.name == "otzaria_catalog_resolve_reference",
+                              let result = activity.result else { return nil }
+                        return try? OtzariaHanlinSourceReceipt.restoredCatalog(resultID: source.id,
+                            providerCallID: activity.id, alias: activity.name, resultJSON: result,
+                            record: record, session: identity)
+                    }
+                    if receipts.count == 1, let receipt = receipts.first {
+                        restoredCatalogSources[source.id] = .init(link: source, receipt: receipt)
+                    }
+                }
+            }
         }
         for state in messageStates.values { observe(state) }
     }
@@ -836,7 +858,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                 .hasOriginalResult: pendingHostResults[resultKey] != nil, .toolFailed: isError,
             ])
             if let original = pendingHostResults.removeValue(forKey: resultKey), !isError,
-               let destination = try sourceDestination(original) {
+               let destination = try sourceDestination(.live(original)) {
                 guard sources.count < 256 else { throw HanlinHostError.outputLimitExceeded }
                 guard original.call.runID == runID, original.call.providerCallID == callID,
                       !sources.contains(where: { $0.id == original.resultID }) else {
@@ -889,7 +911,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     func canOpenSource(_ source: OtzariaHanlinSourceLink) -> Bool {
         !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
             && operation == nil && sourceNavigation == nil
-            && liveSources[source.id]?.link == source && sources.contains(source)
+            && sources.contains(source)
+            && (liveSources[source.id]?.link == source || restoredCatalogSources[source.id]?.link == source)
     }
 
     /// A URL rendered in prose has no authority. It must name an existing live
@@ -897,7 +920,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     @discardableResult
     func requestNavigation(_ url: URL, messageID: UUID) -> Bool {
         guard let source = sources.first(where: {
-            $0.messageID == messageID && $0.destination.absoluteString == url.absoluteString && canOpenSource($0)
+            $0.messageID == messageID && $0.destination.absoluteString == url.absoluteString
+                && liveSources[$0.id]?.link == $0 && canOpenSource($0)
         }) else { return false }
         requestNavigation(source)
         return true
@@ -918,17 +942,29 @@ final class OtzariaHanlinChatSession: Identifiable {
     }
 
     private func beginSourceNavigation(_ link: OtzariaHanlinSourceLink) throws -> Task<Void, Error> {
-        guard canOpenSource(link), let source = liveSources[link.id], let agent else {
-            throw HanlinHostError.denied
-        }
+        guard canOpenSource(link) else { throw HanlinHostError.denied }
+        let live = liveSources[link.id]
+        let restored = restoredCatalogSources[link.id]
         isNavigating = true
         let task = Task { @MainActor [weak self] in
             guard let self else { throw HanlinHostError.staleContext }
             defer { self.sourceNavigation = nil; self.isNavigating = false }
             try await self.requireCurrent()
-            guard self.liveSources[link.id]?.link == link else { throw HanlinHostError.staleContext }
-            try agent.admitInteraction(source.origin)
-            guard let destination = try self.sourceDestination(source.event) else {
+            let request: OtzariaHanlinSourceRequest
+            if let live {
+                guard self.liveSources[link.id]?.link == link, let agent = self.agent else {
+                    throw HanlinHostError.staleContext
+                }
+                try agent.admitInteraction(live.origin)
+                request = .live(live.event)
+            } else if let restored {
+                guard self.restoredCatalogSources[link.id]?.link == link,
+                      self.restoredCatalogSources[link.id]?.receipt == restored.receipt else {
+                    throw HanlinHostError.staleContext
+                }
+                request = .restoredCatalog(restored.receipt)
+            } else { throw HanlinHostError.denied }
+            guard let destination = try self.sourceDestination(request) else {
                 throw HanlinHostError.resultMismatch
             }
             try Task.checkCancellation()
@@ -1005,6 +1041,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         draft = ""; messages.removeAll(); messageStates.removeAll(); activities.removeAll(); reasoning.removeAll(); sources.removeAll()
         pendingHostResults.removeAll()
         pendingSourceReceipts.removeAll(); completedSourceRuns.removeAll()
+        restoredCatalogSources.removeAll()
         draftCapabilities.removeAll(); messageCapabilities.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false
         Task { await priorHost?.revoke(); await prior?.invalidate() }

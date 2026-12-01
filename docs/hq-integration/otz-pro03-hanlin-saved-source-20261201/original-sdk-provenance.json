@@ -1,0 +1,21 @@
+{
+  "hanlin_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "sources": {
+    "sdk9bc:ConversationStore": {
+      "git_blob": "c2f3ecec54184c5aff29d58b037dccd05e6cbd5b",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/9bcdecfc829d446a773a78b249e894e204b1bcaa/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinConversationStore.swift"
+    },
+    "sdk9bc:HostEvents": {
+      "git_blob": "eb0f2ff80be6f7c999cf9a40fcc327e94ba4b5a8",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/9bcdecfc829d446a773a78b249e894e204b1bcaa/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostEvents.swift"
+    },
+    "sdk9bc:HostIntegration": {
+      "git_blob": "99ac76dd17204176df3a9d56b5b1a235707db1e8",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/9bcdecfc829d446a773a78b249e894e204b1bcaa/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift"
+    },
+    "sdk9bc:HanlinAgentSession": {
+      "git_blob": "09048fd681e386e0a8dfaed647c54ec83eaf3761",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/blob/9bcdecfc829d446a773a78b249e894e204b1bcaa/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift"
+    }
+  }
+}

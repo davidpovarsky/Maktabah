@@ -803,16 +803,21 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         return .queued(requestID: destination.requestID, context: destination.context)
     }
 
-    /// Derive a source button only from the original SDK's correlated Core
-    /// receipt. Use R's existing section/focus resolver and the public codec;
-    /// model prose never manufactures a trusted locator or private route.
-    func hanlinSourceDestination(_ event: HanlinHostResultEvent, session: HanlinHostSession) throws -> URL? {
+    /// Live controls carry their original SDK/Core receipt; a saved catalog
+    /// button supplies checked public metadata for a NEW native request. Both
+    /// use the current owner, original section/focus resolver and public codec.
+    func hanlinSourceDestination(_ request: OtzariaHanlinSourceRequest, session: HanlinHostSession) throws -> URL? {
         let (_, _, active) = try hanlinRegistration(for: session.context)
-        guard active.session == session, event.call.session == session, event.result.context == session.context else {
-            throw HanlinHostError.staleContext
+        guard active.session == session else { throw HanlinHostError.staleContext }
+        let locator: ActionTextRef
+        switch request {
+        case .live(let event):
+            guard let current = try OtzariaHanlinSourceReceipt.locator(from: event,
+                session: session, binding: active.binding) else { return nil }
+            locator = current
+        case .restoredCatalog(let saved):
+            locator = try OtzariaHanlinSourceReceipt.locator(from: saved, session: session, binding: active.binding)
         }
-        guard let locator = try OtzariaHanlinSourceReceipt.locator(from: event,
-            session: session, binding: active.binding) else { return nil }
         let native = try ActionAppIdentityBridge.appLocator(locator)
         let resolved = ReaderDestinationResolver.resolve(locator: native)
         let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
