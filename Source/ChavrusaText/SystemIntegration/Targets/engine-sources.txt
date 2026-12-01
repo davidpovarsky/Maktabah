@@ -34,7 +34,7 @@ Source/Extensions/NSAttributedString+Archiving.swift
 Source/Extensions/PlatformColor+Hex.swift
 Source/Extensions/RandomAccessCollection+Insertion.swift
 Source/Features/Annotations/Models/AnnotationSortOption.swift
-Source/Features/Annotations/Models/AnnotationValueModels.swift
+Source/Features/Annotations/Models/Annotation.swift
 Source/Features/Library/Models/BooksData.swift
 Source/Features/Library/Models/CategoryData.swift
 Source/Features/Library/Models/Muallif.swift
@@ -44,7 +44,7 @@ Source/Features/Reader/Cache/BookPageCache.swift
 Source/Features/Reader/Models/BackgroundColor.swift
 Source/Features/Reader/Models/BookContent.swift
 Source/Features/Reader/Models/CleanedTextKey.swift
-Source/Features/Reader/Models/CleanedTextResult.swift
+Source/Features/Reader/Models/ReaderState.swift
 Source/Features/Reader/Models/ProcessedArabicContent.swift
 Source/Features/Reader/Models/TOC.swift
 Source/Features/Reader/Models/TOCNode.swift
