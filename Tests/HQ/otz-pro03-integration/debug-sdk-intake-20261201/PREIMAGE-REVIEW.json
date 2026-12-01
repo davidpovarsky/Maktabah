@@ -1,0 +1,164 @@
+[
+  {
+    "commit": "98cc8383a5d6f3ba2ab1adfee9edce6dc3d98574",
+    "files": [
+      {
+        "bytes": 19414,
+        "path": "Scripts/CI/SDKPrivateMirror/prepare_debug_job_admission.py",
+        "preimage_equal": true,
+        "sha256": "f5fd31dce9764101d07cbc7eecff0df1c378edba10d9981f993b0744fe69d1e0"
+      },
+      {
+        "bytes": 9698,
+        "path": "Scripts/CI/SDKPrivateMirror/test_prepare_debug_job_admission.py",
+        "preimage_equal": true,
+        "sha256": "e993a2f3ac6b5a60cbea014755df5665eb2c8a6511ac4d7766577552db21a82b"
+      },
+      {
+        "bytes": 13667,
+        "path": "Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json",
+        "preimage_equal": true,
+        "sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0"
+      },
+      {
+        "bytes": 23218,
+        "path": "Scripts/CI/original_editor_current_hosted_ownership.py",
+        "preimage_equal": true,
+        "sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5"
+      },
+      {
+        "bytes": 8007,
+        "path": "Scripts/CI/original_editor_debug_job_admission.py",
+        "preimage_equal": true,
+        "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+      },
+      {
+        "bytes": 46006,
+        "path": "Scripts/CI/original_editor_hosted_admission.py",
+        "preimage_equal": true,
+        "sha256": "0997bd552e7cb459fcfaf572222864c63f1da74ab778eb28f31fa999d0b497ca"
+      },
+      {
+        "bytes": 6187,
+        "path": "Scripts/CI/original_editor_hosted_routes.py",
+        "preimage_equal": true,
+        "sha256": "34de7f6891122fa46ff6b2f8ecf23edc981628827a457893c192ee546919175d"
+      },
+      {
+        "bytes": 16973,
+        "path": "Scripts/CI/test_original_editor_debug_job_admission.py",
+        "preimage_equal": true,
+        "sha256": "335d264a43e5e975864542de83955cf1d1e3a7825989f02038432670b9b14973"
+      },
+      {
+        "bytes": 23389,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/ACTUAL_RESTORATION.json",
+        "preimage_equal": true,
+        "sha256": "958e122f61150dc8c81af5e62d2d409af45eefb5578310e80178c53e15a23e40"
+      },
+      {
+        "bytes": 4831,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/CONTROLS.json",
+        "preimage_equal": true,
+        "sha256": "2e34cf3b509b941fb0cc063dbc872f3907e2aa160f41578b78ed10e8d89118d8"
+      },
+      {
+        "bytes": 10439,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/README.md",
+        "preimage_equal": true,
+        "sha256": "c5e80c2b417adda4989410238ba84046a92446b8aa84e4d7aed65109163e65b7"
+      },
+      {
+        "bytes": 237,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/baseline-original-source-selector.json",
+        "preimage_equal": true,
+        "sha256": "65d3dddf92754a7fa88bb0477b1d5f5ea546ec8eea3c3ec1394c03ef9bda0931"
+      },
+      {
+        "bytes": 861,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/baseline-original-source-selector.stderr",
+        "preimage_equal": true,
+        "sha256": "d1e638d134e0e161eefceac3eef66d4d370afd79273e6a5456f986031707a910"
+      },
+      {
+        "bytes": 0,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/baseline-original-source-selector.stdout",
+        "preimage_equal": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 2780,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/new-debug-controls-attempt1.log",
+        "preimage_equal": true,
+        "sha256": "d52bac4b1adf66c4a245803e1625f5c71228734668a6e4e567fbf362250ea887"
+      },
+      {
+        "bytes": 1363,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/new-preparation-controls-attempt1.log",
+        "preimage_equal": true,
+        "sha256": "68ac1752514a7741745077e48182adde4b360dd780fb874091a1e373a5c7893a"
+      },
+      {
+        "bytes": 9020,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/original-compatibility-0.log",
+        "preimage_equal": true,
+        "sha256": "6e3fcd27ee779901d0b8ffc314b98dee5562dddb3e74eb26fd01e41abdfa425a"
+      },
+      {
+        "bytes": 2011,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/original-compatibility-1.log",
+        "preimage_equal": true,
+        "sha256": "9ab2c12c76b11e496539d89df40df0010306f7896115df367aa834c223288550"
+      }
+    ],
+    "parent": "1f7d95ee3137284dadfcae9976417673739445e9"
+  },
+  {
+    "commit": "2bf1bda3415429e126c24c4a7f2eaa545dc0968d",
+    "files": [
+      {
+        "bytes": 17902,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/DEBUG_MIRROR_CLOSURE.json",
+        "preimage_equal": true,
+        "sha256": "c9ed7db8faa77e4e2d60c22e9b5d4cc5987c06e14b7f2aa9453478ae98ca145c"
+      },
+      {
+        "bytes": 50832,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/DEBUG_MIRROR_FINAL_OBSERVATION.json",
+        "preimage_equal": true,
+        "sha256": "393e1de6aaca1161a33b0462ea64306d762f856e82372831084b498727ad5ab1"
+      },
+      {
+        "bytes": 5180,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/DEBUG_SOURCE_HANDOFF.json",
+        "preimage_equal": true,
+        "sha256": "c687418069f45ea69c1ea448ccd776c1235697c2cbc7eb0406264a2d30648a1f"
+      },
+      {
+        "bytes": 5471,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/PRIVATE_MIRROR_COMPLETION.md",
+        "preimage_equal": true,
+        "sha256": "d08952a2e11c5b71994b1851e27f7796eb4274b6890a1c837cc3ad69fe7d114b"
+      },
+      {
+        "bytes": 1464,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/PRIVATE_MIRROR_RETENTION.json",
+        "preimage_equal": true,
+        "sha256": "64291c85afa812bc70a596a8cf186214afcaf2756ad42e3a3e1c8fef1fefea0a"
+      },
+      {
+        "bytes": 4506,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/SOURCE_REVIEW_38D_GIT_OBJECTS.json.gz",
+        "preimage_equal": true,
+        "sha256": "9ec217dcca8dac03fecd0df50bafba823df856612122492fe1a0ac672ed34d76"
+      },
+      {
+        "bytes": 434,
+        "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/SOURCE_REVIEW_38D_GIT_OBJECTS.retention.json",
+        "preimage_equal": true,
+        "sha256": "fee3ad2b112fdebc7dbe4fae4b13ba3442ae06ed7f06183bc9e863cf4e0f9e3a"
+      }
+    ],
+    "parent": "98cc8383a5d6f3ba2ab1adfee9edce6dc3d98574"
+  }
+]

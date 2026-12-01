@@ -1,0 +1,14 @@
+{
+  "change": "Normalize trailing blank EOF in readable copy only; full original bytes retained and decompression verified",
+  "gzip_sha256": "9bb8c0054867246a7a612c934e93417ca332cbbbb34f9869ffd1f3d2bb81368f",
+  "initial_git_diff_check": "Only retained WAVE_ACCEPTANCE_AUDIT.md extra blank line at EOF",
+  "original_bytes": 10454,
+  "original_gzip": "WAVE_ACCEPTANCE_AUDIT.original.md.gz",
+  "original_sha256": "22ff593d81443787bcb36455c233f18cf5ce7d82c092d76ea554ab97d306e471",
+  "readable_bytes": 10453,
+  "readable_copy": "WAVE_ACCEPTANCE_AUDIT.md",
+  "readable_sha256": "566f31c74fa2b0777af51667d67d8ae1ef033aa1c123c37ba1249d8fa9f37c00",
+  "schema": "otzaria.archival-markdown-retention/1",
+  "source_and_native_changes": 0,
+  "test_reruns": 0
+}

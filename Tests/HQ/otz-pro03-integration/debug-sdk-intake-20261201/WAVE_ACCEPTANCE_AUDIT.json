@@ -1,0 +1,495 @@
+{
+  "capped_histories": [
+    {
+      "comments": 50,
+      "id": "1220547779919596",
+      "modified_at": "2026-11-28T21:19:09.924Z",
+      "newest": "2026-11-28T21:19:09.924Z",
+      "oldest": "2026-11-27T06:29:30.774Z",
+      "path": "/workspace/scratch/23280f645755/otz-audit/root_inbox.json",
+      "sha256": "a668d243276e09a64f074465248d9093fe6b32413e35b2641648869e524abdb4"
+    },
+    {
+      "comments": 50,
+      "id": "1220934194215218",
+      "modified_at": "2026-11-30T19:44:09.021Z",
+      "newest": "2026-11-30T19:44:09.020Z",
+      "oldest": "2026-11-29T11:38:19.219Z",
+      "path": "/workspace/scratch/23280f645755/otz-audit/1220934194215218.json",
+      "sha256": "da2e042d5a49d82e6b9b17a10e1a627349342dfcd67f22f35d772f18b66f9ab9"
+    },
+    {
+      "comments": 50,
+      "id": "1220939535420506",
+      "modified_at": "2026-11-30T05:17:06.585Z",
+      "newest": "2026-11-29T11:17:02.825Z",
+      "oldest": "2026-11-27T06:22:28.953Z",
+      "path": "/workspace/scratch/23280f645755/otz-audit/1220939535420506.json",
+      "sha256": "1bbaab35b82a20dca883baa6060a789a846f6c5502ac709aba2d04285f455722"
+    },
+    {
+      "comments": 50,
+      "id": "1220939536336523",
+      "modified_at": "2026-11-30T05:17:06.599Z",
+      "newest": "2026-11-29T11:05:01.320Z",
+      "oldest": "2026-11-26T22:40:16.811Z",
+      "path": "/workspace/scratch/23280f645755/otz-audit/1220939536336523.json",
+      "sha256": "01bfad5c9d6f5e1ae8d77cab245b67af6bfc0576dc2b9cee26e1b4c8936be9e7"
+    },
+    {
+      "comments": 50,
+      "id": "1220763167870295",
+      "modified_at": "2026-11-28T11:49:02.616Z",
+      "newest": "2026-11-28T11:49:02.616Z",
+      "oldest": "2026-11-22T19:33:27.423Z",
+      "path": "/workspace/scratch/23280f645755/otz-audit/root_handoff.json",
+      "sha256": "337dd1b3127dbb4998e2e6d4041fb150e1f4d73812f204ecab1a6d4c9762ec4e"
+    },
+    {
+      "comments": 50,
+      "id": "1220542467495722",
+      "modified_at": "2026-11-27T02:01:18.839Z",
+      "newest": "2026-11-26T17:42:54.877Z",
+      "oldest": "2026-11-23T11:23:53.480Z",
+      "path": "/workspace/scratch/23280f645755/hanlin-audit/asana-1220542467495722.json",
+      "sha256": "49c2408b6ffd5d22f0741f92e124de92cc46fdd2297f1a9598ec596335818455"
+    },
+    {
+      "comments": 50,
+      "id": "1220545194715722",
+      "modified_at": "2026-11-29T16:37:21.382Z",
+      "newest": "2026-11-29T16:37:21.382Z",
+      "oldest": "2026-11-26T02:52:28.531Z",
+      "path": "/workspace/scratch/23280f645755/sdk-release-audit/1220545194715722.json",
+      "sha256": "57a601a7407768f5a3b5be227e18e09393f0d47df1c2e3c2f1ad189884a8c511"
+    }
+  ],
+  "compiler_archive": {
+    "bytes": 436743,
+    "finished_at": "2026-12-01T19:57:55.625149+00:00",
+    "kind": "ORIGINAL_ENCRYPTED_ARCHIVE_PUT_AND_READBACK",
+    "local_deleted": false,
+    "remote": "dev_archive_crypt:evidence/maktabah/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/miniapps-apple-ui-typecheck-1f7d95ee-20261201-evidence.tar.gz",
+    "restore_path": "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/archive-readback/miniapps-apple-ui-typecheck-1f7d95ee-20261201-evidence.tar.gz",
+    "restored_verified": true,
+    "sha256": "c912dcb9456e4bfeec5844b4b8d7b70c60f8c9bc918bf5c916535bf6c4b1206e",
+    "source": "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/miniapps-apple-ui-typecheck-1f7d95ee-20261201-evidence.tar.gz",
+    "status": "VERIFIED_ARCHIVED_AND_RESTORED",
+    "steps": [
+      {
+        "exit_code": 0,
+        "log": "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/archive-status.log",
+        "log_bytes": 228,
+        "log_sha256": "4f73210ca5ac068a51e04e460c8c8e1d59324a238225a811af5bfca5e903df62",
+        "name": "status"
+      },
+      {
+        "exit_code": 0,
+        "log": "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/archive-put.log",
+        "log_bytes": 1085,
+        "log_sha256": "3736699590b259b7bd47d3394f4e03c85a2e8c8eb5aa3e0e5e1fe5f028e623a1",
+        "name": "put"
+      },
+      {
+        "exit_code": 0,
+        "log": "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/archive-get.log",
+        "log_bytes": 820,
+        "log_sha256": "5f60aa9458409f26b678992c26d02ccb7c59fec8ab434768274e07ef862cacb9",
+        "name": "get"
+      }
+    ]
+  },
+  "created_at": "2026-12-01T20:16:24.986718+00:00",
+  "focused_case": {
+    "expected": "Same process, real Settings→Files A→B→A and original TextStudio bridge. B note content unchanged, no new result receipt/ACK; foreground does not repeat failure. ReturnA commits once with one original ACK/receipt; repeated foreground never duplicates.",
+    "feasibility": "Folder migration can legitimately copy existing note intoB. Absence is not expected. Actual picker labels/Open/security scope and scene behavior still require in-app execution.",
+    "prerequisite": "Admitted current original Debug SDK, source-bound real Maktabah.app/UI runner/plugin/matching xctestrun, exact original MiniApps producer and full-routes/miniTest10, one coordinated iPad lane with actual resolved app container.",
+    "selector": "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests/testPendingTextStudioResultResumesAfterOriginalAnnotationFolderReturns"
+  },
+  "gates": [
+    {
+      "evidence": "Historical82PASS/34FAIL/0SKIP on f2e3fecbd3e6f36d8a8b7edd7c95e6015acb48fb / control ec14460748dc79818b1a7a3f269a54e3a1ddfaa9. Failure receipt SHA f8bbc31ba82079980d0e5363cd27b590473efe9b9dc2b12ce0ad461a95ce13bd; current contract SHA6538c21575ff67d5bfa08f5966968a143407ddec81a9fc51b8b847c84df9c8ed.",
+      "gate": "Native116",
+      "owner": "Root / OTZ-PRO01/02",
+      "remaining": "34 historical failures require candidate reconciliation. Two passed Hanlin conversation-reopen/reader-workspace cases are definitely affected. Other80 remain reuse-pending, not certified reusable and not automatic reruns."
+    },
+    {
+      "evidence": "At25933187 manifest15c750a5029f329c680eaf0ce8c07970ef1b432601a23b1f063a972b82dde3b1 requires134 UI+2 separate oracles (136 total): iPad11 80+1, iPad13 34+1, largest-text1, iPhone18, production-iPad13 1.",
+      "gate": "Release",
+      "owner": "Root; final publisher Unified Documents PRO03",
+      "remaining": "All original Release configurations, current SDK variants, genuine complete same-run evidence and owner approval. Root reports a separate pending two-menu-CI intake will require136 UI+2; that later manifest is not substituted for this inspected hash."
+    },
+    {
+      "evidence": "19 iPad+3 phone;16 cases overlap Release,6 additional (3 independent-tab cold-restores,3 genuine speech/hardware-keyboard). Original driver SHA b5e7395701ac4bb81a1cb0460eabf1e38e74f4e2f82174efcb383819a882d48a.",
+      "gate": "Study22",
+      "owner": "OTZ-PRO02",
+      "remaining": "Exact current app native execution of original reader/commentary/layout/annotation/restore cases. Source controls and37-file Apple typecheck do not establish runtime."
+    },
+    {
+      "evidence": "Library7, Multipart37, policy15, transaction9/9 and retained-marker10 retain exact-source component scope. Real v40 DB hash8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01 /4,355,063,808B; prior7,925,185-document index validation.",
+      "gate": "Library production / Updates",
+      "owner": "OTZ-PRO02 storage/library",
+      "remaining": "Current original v40 install/cancel/resume/integrity/cold launch, fullv32, ordinary Settings update preserving real notes/favorites/history/groups. Update last after v40 cases; query actual live release identity, do not assume it is stillv41. Separate ITorahSharedContainer9c migration partial-promotion/retry finding remains with existing PRO02 owner; installer9 does not cover it."
+    },
+    {
+      "evidence": "Original search39, selected-edition24, TOC34, structure84 and preview37 controls retain original scope. Current per-book helper equals02aea7270400acfab92f2d474a7367f6412e349d909f9eec3da746e2bb247100: corrected final39 synthetic controls supersede the earlier ownership hold.",
+      "gate": "Search / Reader / performance",
+      "owner": "OTZ-PRO02",
+      "remaining": "Actual three-engine F01–F10/R01–R08, package UI/pagination/offline, original fullv32 two cases, fullv40/Groups100/PERF01–03. Planned108opens/54pairs/216epochs/9traces are not results. Original remaining-reader report leaves stronger backend-switch, TOC selected-node, gestures/boundaries, exact UTF16/stale-selection oracles unclosed; request current peer closure."
+    },
+    {
+      "evidence": "Semantic oracle53694dd13202791d02b223a03c88d9c550bd840749884fc576d15928aef4dff6, exact original v40. Original semantic test Apple typecheck receipt2ef3f20f5ccc4abc273a7c35fb272db1a80aecaa44a106491d6ebc41ab7f404d, no UI.",
+      "gate": "Inspector",
+      "owner": "OTZ-PRO02",
+      "remaining": "FullV40InspectorSemanticAcceptanceTests/testFullV40InspectorSemanticGroupsAndLinkedContent on same ordinary managed-v40 simulator before update; real Notes→Save selection witness, author/source memberships, Copy/linked-reader content and screenshots when AX hides bodies. Separate fullv32 exact scales/fullv40 natural100/500/2000 and failure/retry/cancel remain."
+    },
+    {
+      "evidence": "Original SDK9bcdecfc829d446a773a78b249e894e204b1bcaa. Wave1 filesystem history4 and routing8 used actual original components with explicit backend/authority/receipt doubles; no provider/app proof. Old Live1 remains only its recorded source.",
+      "gate": "Hanlin",
+      "owner": "Root Hanlin; original three upstream SDK lanes",
+      "remaining": "Current app+SDK, real-provider Live1, scoped read grants, accurate correlated sources/OpenUI navigation, cancel/error/RTL and changed restore cases. Native MCP/Skill management/selection/approval and four Guided Tours UI cases are separate unclosed gates outside116."
+    },
+    {
+      "evidence": "Producer9565a9e4775901a4cee6f0402d7fd2978fab6612 separate from current host9bc. Historical TextStudio archive20017e02978d0cbeadcaf75c43771e4d6875029593e458021220ce9d4c08a3e3; FileWorkshop43ab4ec6b05f4f7dd884da3c8ad22f7641a7d841453cba8814508cd561a8a0fe; phone picker separate historical1/1.",
+      "gate": "MiniApps original3 + recovery1",
+      "owner": "OTZ-PRO03-MiniApps / root runner",
+      "remaining": "Current original TextStudio/FileWorkshop/Hebrew-phone-picker with full-routes/miniTest10 and image-origin acceptance; then dedicated wrong-library A→B→A same-process resume selector. New actual4-file Apple source typecheck PASS has0 native tests. Existing original3 admission semantics preserved."
+    },
+    {
+      "evidence": "Original bootstrap8, SQLite5000, annotation127 and pair source/typechecks retain their exact component/historical scopes.",
+      "gate": "Anytype / three editors / shared storage",
+      "owner": "Unified Documents original editor/storage owners",
+      "remaining": "Current real exchange4/editor2 and broader C–F visibility/outbox/offline/retry/unlink/ACL; three original editors on admitted shared SDK/storage. Preserve unique SQLite5000 app data; result archive alone is not a restore of its data."
+    },
+    {
+      "evidence": "Original component builds/typechecks do not establish external OS surface delivery.",
+      "gate": "System Intents / Spotlight / OS surfaces",
+      "owner": "OTZ-PRO01",
+      "remaining": "Actual Siri/Shortcuts/link/Spotlight/extensions, iPad/iPhone/window accessibility. Map exact current OTZ-PRO01 source and evidence; no new surface/physical proof created by this audit."
+    },
+    {
+      "evidence": "Original speech capability1PASS on Xcode27.0/27A266a, iOS27.0/24A434, original151060023534e3ce81bd3e54566359ceb35c851c. Actual two-utterance attachment75d40b8c9c7550497be3b48f965de76fb1d782076b0d73d0db1c26234b81177a; observed receipt eb3405c782caef492160d0b84d18d1f9135a63d608e86f4c436507bb73e9ce54.",
+      "gate": "VoiceOver",
+      "owner": "Root native acceptance",
+      "remaining": "Do not repeat capability diagnostic. Old blanket simulator-impossible inference is superseded. Later du timeout aborted xcresult finalization, so diagnostic remains failed. Original app speech cases on both iPad release configurations and Study cases still need genuine complete results. Physical QA remains separate."
+    },
+    {
+      "evidence": "Original ABI46259857756/04e0ab2c succeeded; earlier SDK65 failures remain historical. Nov30 profile readback resolved old missing3-App-Group blocker. Root is separately admitting actual38d Debug SDK; producer success alone is not current consumer admission.",
+      "gate": "SDK / signing / CloudKit / release",
+      "owner": "Original SDK owner; root admission; final publisher UD-PRO03",
+      "remaining": "Final Debug consumer admission, original Release variants/NOTICE/resources/images, live CloudKit production auth/schema/sync, coordinated Archive/signedIPA/validation/upload/AppleVALID/internal-readback. Historical ASC04:44:57Z Nov30 was1.0.0(11201)VALID; this audit made no new ASC lookup or build allocation."
+    }
+  ],
+  "history_limit": "Seven connector snapshots expose only their oldest50 comments; later comments were not available. Full Wave1/2/3 cached notes were read, alongside original committed reports. This audit does not claim every project comment or raw per-test log was reread.",
+  "manifest_source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "new_apple_source_evidence": {
+    "MiniApps_file_warnings": 0,
+    "actor_isolation_headers": 1216,
+    "archive_result_sha256": "b8d3fcf988245274a046fe09ac0ff505900aff37635bfdbe19126d75d5b9f452",
+    "bytes": 550703,
+    "compiler_elapsed_seconds": 24.367372584,
+    "compiler_exit": 0,
+    "diagnostic_attribution_sha256": "2e28882517db1f30d7fa65134bb43b6d7365c7475cb8c88a2c1aebaed920373d",
+    "existing_file_default_warning": 1,
+    "gcp_mirror": "build/miniapps-recovery-20261201/apple-typecheck-actual-1f7d95ee",
+    "gcp_readback_sha256": "de55d874ced566306ef74e3ecc836c9bbc31b568416ce23cf7bda5ae29ed27b9",
+    "located_headers": 1217,
+    "native_test_runs": 0,
+    "original_warning_count": 2434,
+    "result_sha256": "28ce4e7587b6fa462ac0ed6d4f0a2944b47114c5f45d607672319dac2d5c5758",
+    "scope": "Original flags and four original source files unchanged. Compiler proof only; no app/SDK/runtime/provider/sign/release pass.",
+    "source_files": 4,
+    "source_files_identical_at": "2593318783a129a209feeb1b3acf718a7df90dbf",
+    "source_sha256": {
+      "FaithfulReaderUIAcceptanceTests.swift": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec",
+      "MaktabahUITestBase.swift": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+      "MiniAppsAnnotationAcceptanceTests.swift": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184",
+      "R27NativeInteractionAcceptanceTests.swift": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+    },
+    "status": "TYPECHECK_PASS"
+  },
+  "operations": {
+    "audit_compiler_runs": 0,
+    "audit_test_reruns": 0,
+    "foreign_cleanup": 0,
+    "shared_source_edits": 0,
+    "upstream_dispatches": 0
+  },
+  "original_archive_limit": "Immutable original reports/receipts read; full large archives not downloaded or rehashed again. Original Oracle/Windows locations are provenance, not newly asserted GCP availability.",
+  "original_archives": [
+    {
+      "bytes": 1272863810,
+      "locator": "private davidpovarsky/Maktabah-preserved-evidence draft461304898 asset803618998",
+      "proof": "Original fullreadback job_a02eee978d8f at2026-11-28T09:17:08Z;65011members. FINAL_RESULTe9242bcf55ad96d02f5d5ad876dc65813a40699258406b360ead957cf5cda702.",
+      "scope": "Native116 remaining original evidence",
+      "sha256": "f427758916a543b58f230c87e3d5eff1067e7db47f79a46d984315f8e155b556"
+    },
+    {
+      "bytes": 996075520,
+      "locator": "C:\\Users\\DAVID\\.codex\\artifacts\\otzaria-native116-baseline-20261126\\native116-original-large-xcresults.tar.gz",
+      "scope": "Separate four large Native116 XCResults",
+      "sha256": "04b74d9844584e92ee8e20f21ae883ce672c32c179641d6354bb33bb2efbfd66"
+    },
+    {
+      "bytes": 63034769,
+      "index_sha256": "671eec0bee8592189c91878081160eeacd4082ed8915cdf4f685431081205699",
+      "locator": "/mnt/development/projects/evidence/otzaria-voiceover-stream-20261130-attempt4/RAW_PACKET.tar.gz",
+      "scope": "VoiceOver original speech/partial-xcresult packet",
+      "sha256": "077789f56c1720f0a1acb99792c3bcdc3fd12ae55de1ddee993bad3bd727b6f7"
+    }
+  ],
+  "physical_limit": "Zero physical-device tests by this worker. Original reports observed no attached physical device; current availability not freshly probed here. Physical checklist remains open.",
+  "prior_nine_task_reading": {
+    "bytes": 388641,
+    "ids": [
+      "1220917858139776",
+      "1220917858139353",
+      "1220917858139541",
+      "1220917894278244",
+      "1220917943178136",
+      "1220917858139672",
+      "1220917943204408",
+      "1220918048685221",
+      "1220917894260371"
+    ],
+    "private_receipt": "build/miniapps-recovery-20261201/native-acceptance-source-audit-v2.json",
+    "sha256": "4cff0afbdbafe752889d1fc70754a638763e2c1ccd49a101a08a8b321ac2fad5",
+    "status": "FULL_NOTES_AND_AVAILABLE_COMMENTS_READ_PREVIOUSLY"
+  },
+  "project_history_complete": false,
+  "related_review": {
+    "bytes": 6993,
+    "path": "build/miniapps-recovery-20261201/root-source-binding-readonly-review-25933187.json",
+    "result": "NO_BLOCKING_FINDING; read-only, preparer/validator not executed by reviewer",
+    "sha256": "d440346dfe2d067ba6333d217dc9bfc732cbe5aec167572b4d79ef9116379523"
+  },
+  "report_inputs": [
+    {
+      "bytes": 3202,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/delivery-checkpoint-20261130/README.md",
+      "sha256": "13c620208b6473bba29be1483d56ef2d77245a4af6ef84eab286e8136a6a72a4"
+    },
+    {
+      "bytes": 5673,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-ui-completion-20261129/README.md",
+      "sha256": "cbb204c5f520980c68785e639ad763372efd1f3c9f31c23b5f209838cab98bd5"
+    },
+    {
+      "bytes": 6241,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/release-preflight/wave3-20261127/README.md",
+      "sha256": "571544751cb91b31fd1a7222309041d9c84f0df45a072fa58da3581e5b12bd3a"
+    },
+    {
+      "bytes": 2290,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-original-apple-components-20261128/README.md",
+      "sha256": "4b0e58c73dd0164fc18f44d3e64e162d8c24b5db2abc4b44f57683b7ac2f16f1"
+    },
+    {
+      "bytes": 6873,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/STAGE2_FINAL_REPORT.md",
+      "sha256": "5f2db6bf9619c2f7de951b9c196276808f2e10ff3c04479b783c2be8a37f7a9b"
+    },
+    {
+      "bytes": 11416,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/EXECUTION_REPORT.md",
+      "sha256": "2b674789c807796ec3fc4fee31510b7ced18b775ae26cdeaafc70f963b2e60c3"
+    },
+    {
+      "bytes": 14598,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-wave2-delivery-review-20261127/README.md",
+      "sha256": "4b356f539682d29bde02113b302e51e2b0d82941b10f9c8215657e221a0a18ab"
+    },
+    {
+      "bytes": 5362,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/miniapps/wave1-20261127/README.md",
+      "sha256": "dd3ad41a8425e19cadb569de36906f50b270c2b411758237a270253089c58c2c"
+    },
+    {
+      "bytes": 3639,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-current-owner-and-source-preservation-20261128/README.md",
+      "sha256": "689a40eaf085baa7d6e19845d2bb40fb43fb8d6f342843578ba55ff945d48a56"
+    },
+    {
+      "bytes": 3136,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-source-and-preservation-addendum-20261128/README.md",
+      "sha256": "0fb9270b5a98817fd550ff3655816d4434d2ee66d6a472abca904e2b9401bd7c"
+    },
+    {
+      "bytes": 4808,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-native116-durable-preservation-20261128/README.md",
+      "sha256": "aa0045892c8d8af2598ffe8f7664512bb67d20bd95dd448cd4817a77f0dd1bbd"
+    },
+    {
+      "bytes": 621,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave3-release-evidence-intake-20261127/README.md",
+      "sha256": "e2b2a591c0058f067a78ffa9f397f33f017c12d64db9be2fe6939b1ba01948f0"
+    },
+    {
+      "bytes": 1522,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/reader/perf-process-ownership/FINAL_HANDOFF.md",
+      "sha256": "1ee1ceca52f0200c43e497c41ab57ddba3b488a9972419398a610f03c31b88a6"
+    },
+    {
+      "bytes": 3896,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/reader/firstpage-guard/FINAL_DELIVERY.md",
+      "sha256": "32193448c9fbc64ca25efa4bbe12acaa551c94a45b0f30886ef49cf8c77fa78c"
+    },
+    {
+      "bytes": 9516,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/reader/remaining-native-matrix/REMAINING_READER_MATRIX.md",
+      "sha256": "9fa7213b157cc0762f685803d48eed77484f9d0c0433653dd52614472447d939"
+    },
+    {
+      "bytes": 5670,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/library/README.md",
+      "sha256": "ee6a97e8a04a8b3042dc67bb657772c5f0255a99daf658006fcd51bbf837bf8d"
+    },
+    {
+      "bytes": 5417,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-v40/README.md",
+      "sha256": "feacf2512d372f18dc66848306b634de541b542287aa09a186c5147c7892c715"
+    },
+    {
+      "bytes": 6540,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/wave2-20261127/library/inspector-v40/UI_GATE.md",
+      "sha256": "86e68023cb909b6a214112082f9f0124bf38333301a26b8295bfbb68cb7c227e"
+    },
+    {
+      "bytes": 12184,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "full_authored_report_read",
+      "path": "docs/hq-integration/voiceover-stream-diagnostic-20261130/README.md",
+      "sha256": "ff851dbb5f95e604bdb53edbd97bd861ea5cd6a2348be4d5bba55c4d5fe407f2"
+    },
+    {
+      "bytes": 2051,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "docs/hq-integration/wave3-final-20261127/NATIVE_HOST_APPLE_VALIDATION.json",
+      "sha256": "1614592f071581aa9a44e234a056863138b23515a37fac5d904cb1b3f353e4cf"
+    },
+    {
+      "bytes": 12516,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "docs/release-preflight/wave3-20261127/NATIVE116_BASELINE_FAILURES.json",
+      "sha256": "f8bbc31ba82079980d0e5363cd27b590473efe9b9dc2b12ce0ad461a95ce13bd"
+    },
+    {
+      "bytes": 6962,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "docs/release-preflight/wave3-20261127/SOURCE_AND_ARTIFACTS.json",
+      "sha256": "dcffade35d2cd6cbdbfdac86965fbf865737734f15b1f59badfdc3366d0e2513"
+    },
+    {
+      "bytes": 1396,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "docs/hq-integration/voiceover-stream-diagnostic-20261130/attempt4/RAW_RETENTION.json",
+      "sha256": "699d83a57b3b0d6de8303767ff6d3414ccf6ce7ff13a39f2be1b8363b9e9d5a5"
+    },
+    {
+      "bytes": 11665,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "docs/hq-integration/voiceover-stream-diagnostic-20261130/attempt4/OBSERVED_ORIGINAL_TEST_RESULT.json",
+      "sha256": "eb3405c782caef492160d0b84d18d1f9135a63d608e86f4c436507bb73e9ce54"
+    },
+    {
+      "bytes": 200510,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "docs/hq-integration/runtime27/R27_CASES.json",
+      "sha256": "6538c21575ff67d5bfa08f5966968a143407ddec81a9fc51b8b847c84df9c8ed"
+    },
+    {
+      "bytes": 63252,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "Scripts/CI/runtime27-release-manifest.json",
+      "sha256": "15c750a5029f329c680eaf0ce8c07970ef1b432601a23b1f063a972b82dde3b1"
+    },
+    {
+      "bytes": 36704,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "selected_receipt_identity_and_outcome_fields",
+      "path": "Scripts/CI/study-layout-native.py",
+      "sha256": "b5e7395701ac4bb81a1cb0460eabf1e38e74f4e2f82174efcb383819a882d48a"
+    },
+    {
+      "bytes": 62028,
+      "git_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+      "inspection": "acceptance_outcomes_dependencies_and_source_binding_structure",
+      "path": "docs/hanlin/wave1-capability-host-20261127/PRODUCT_AND_ACCEPTANCE_RECEIPT.json",
+      "sha256": "96759cad4a9d50163e2e264de11319f83882cc1b42606dcbdf8ac2d7a391665f"
+    }
+  ],
+  "report_source": "6c3f0348d6957aa8928d364ea53be0a748da2e07",
+  "reuse_rule": "Retain exact-source passes. Reuse only after reachable product source, dependencies/resources, OS/device/configuration and test contract are matched. Unchanged test-file bytes alone cannot establish runtime equivalence; do not rerun unaffected accepted gates.",
+  "reviewer": "OTZ-PRO-03-MiniApps / Native UI Acceptance",
+  "schema": "otzaria.pro03.original-wave-archival-acceptance-audit/1",
+  "scope": "READ_ONLY_REPORTS_AND_CACHED_NOTES_NO_TEST_RERUNS",
+  "superseded_holds": [
+    "Old SDK65 failure does not overwrite root's actual current38d Debug producer result; consumer admission remains a distinct gate.",
+    "Per-book ownership correction02aea727 current bytes exactly match final39-control receipt; old two-defect hold is not an unresolved source finding.",
+    "VoiceOver speech1PASS disproves blanket simulator impossibility; finalization failure and actual app UI gates remain unaltered.",
+    "Old profile missing-App-Group blocker resolved in original verified profile readback; no new archive entitlement verification inferred."
+  ],
+  "wave_notes": [
+    {
+      "gid": "1220939535375126",
+      "path": "otz-audit/1220939535375126.json",
+      "sha256": "346616029f0ce8172a8d33fd40eb3aaa588249b72753fe1c77bbd9a7b03d8f18",
+      "wave": 1
+    },
+    {
+      "gid": "1220939536336523",
+      "path": "otz-audit/1220939536336523.json",
+      "sha256": "01bfad5c9d6f5e1ae8d77cab245b67af6bfc0576dc2b9cee26e1b4c8936be9e7",
+      "wave": 2
+    },
+    {
+      "gid": "1220939535420506",
+      "path": "otz-audit/1220939535420506.json",
+      "sha256": "1bbaab35b82a20dca883baa6060a789a846f6c5502ac709aba2d04285f455722",
+      "wave": 3
+    }
+  ]
+}

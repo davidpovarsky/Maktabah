@@ -1,0 +1,16 @@
+{
+  "details": {
+    "checked_head": "047483e58546420d6ed22fd241a2b3c1a1024aa9",
+    "declarations": {
+      "source_error": "[Errno 2] No such file or directory: 'swiftc'",
+      "status": "FAIL",
+      "suites": []
+    },
+    "evidence_dir_exists": false,
+    "missing_physical_files": [],
+    "status": "",
+    "tracked_test_files": 41
+  },
+  "observed_at": "2026-12-01T20:37:40.571017+00:00",
+  "original_error": "ValueError: Full release XCTest methods are missing from the actual target"
+}

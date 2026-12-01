@@ -1,0 +1,1475 @@
+{
+  "head": "a8c28a53f91b60f01b10e8ba69ee4310ddab3c83",
+  "files": [
+    {
+      "path": "Vendor/OtzariaBootstrapTests/integration.swift",
+      "mode": "100644",
+      "object": "d83591389ff30b51f9054cb2a3e8b8b9ead829d0",
+      "bytes": 18520,
+      "sha256": "11b00612f6847235f315de78826850c599ad11fb2bfd4c138543a08bd0ebaa97"
+    },
+    {
+      "path": "Vendor/OtzariaBootstrapTests/main.swift",
+      "mode": "100644",
+      "object": "c6e1532bba99972d623db1c87ac8d10c4d933a9e",
+      "bytes": 10704,
+      "sha256": "95a0b8c6331f367ce2152a0f0d2275fd32af0ac06279a5ca4ccafaa6238f03c1"
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "mode": "100644",
+      "object": "c0f82ec7d838a43479eb628b30edc50e6f4db863",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/main.swift",
+      "mode": "100644",
+      "object": "93ee12a5f97eb5023f9eb919d0b6367aa4553305",
+      "bytes": 19558,
+      "sha256": "ef82f36a2fe744b05fe57ad9e89069601ab39fc5c3de07103959f4d3a9922542"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/PARITY.md",
+      "mode": "100644",
+      "object": "201002b41a8da4f32eb2385f3ad48f1c98a60c5d",
+      "bytes": 1520,
+      "sha256": "16c9cba4a123fa2a50a92671bc70e6128baf45908d7108059b547cfa7c067a92"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/README.md",
+      "mode": "100644",
+      "object": "db78c600b9c49247a864b58910c5c742ed75eb6b",
+      "bytes": 4904,
+      "sha256": "efda57b4bfb143af8ba9e79661d8e742c50e1ebe9826473acb0aa1456c43cbf4"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+      "mode": "100644",
+      "object": "69f3a454ac13eb4e1848d25bd219c1c5250e1d60",
+      "bytes": 1366445,
+      "sha256": "cb101c9feb87394b133098bf569bd9af167babce0f83ab3b151e2599c665389f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+      "mode": "100644",
+      "object": "4f5d4955d53fd1d4be6ab5d2fea36ad7859d8ab9",
+      "bytes": 451576,
+      "sha256": "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Scripts/sync-otzaria-search-upstream.py",
+      "mode": "100644",
+      "object": "c1dc687109d53920e5030a1eda3a2797bcb201ad",
+      "bytes": 11588,
+      "sha256": "45174ada63a64ff0f3fa4860723fc7b7565eb44059a050a262952037db8e68a2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Scripts/verify-api-parity.py",
+      "mode": "100644",
+      "object": "f5959105c8cf85233425907eeac9a3b5d66c5bd4",
+      "bytes": 947,
+      "sha256": "d46814135a3247c6c5b62c57e8a94105a4930fb38f015f6c72b41e0e379b58e8"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/ArtifactPolicyHarness/Fixtures/otzaria-search-manifest-v22-fixed.json",
+      "mode": "100644",
+      "object": "2793f0dd4f48e7773d6496eab5a5908983ecc80d",
+      "bytes": 5813,
+      "sha256": "62dd3aaaebd2ed4522bc66ff0046fee2b624954cef9a5aadcc0efdaa1f9c9f63"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/ArtifactPolicyHarness/main.swift",
+      "mode": "100644",
+      "object": "5e7751c96be0843e6643d3093fd170bec7b27c66",
+      "bytes": 12595,
+      "sha256": "bc4da8e14f8ac360c384e9000bffc56e6f15217974423e514e39591fcf7f2bec"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/IndexingPolicyHarness/main.swift",
+      "mode": "100644",
+      "object": "98c13a336ae981c06712984b194660ad27ba807c",
+      "bytes": 3910,
+      "sha256": "6e672b59ab90e8a9587304fe4cb1e111ad70aff07c6c7da433524e87f44ec119"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/CONTRACT.md",
+      "mode": "100644",
+      "object": "5a00f4fa468c512b1a45226e3062b70e34ecb404",
+      "bytes": 8517,
+      "sha256": "7787deb9521f9e99d569d5b56c732561102a5ca240d36a3f64dbb9177c737e79"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/README.md",
+      "mode": "100644",
+      "object": "10825bd1a20f5fc0feed360afe90a0b8dd39ce63",
+      "bytes": 7653,
+      "sha256": "dd8abe766705eac5b9f1a7b93b9a5d78104618e1abfe8ff40114b0222d936118"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-link-driver-inspection.log.gz",
+      "mode": "100644",
+      "object": "15314b4d7312f335581ec8c17748db208cf36616",
+      "bytes": 1197,
+      "sha256": "47e752fb81485563f7082c4212debf22a8021c0642a4a9a6dc1f02c334704170"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt1/c-compile.log.gz",
+      "mode": "100644",
+      "object": "911777b5b2c3012f6a944102154050c9a690c9ec",
+      "bytes": 1194,
+      "sha256": "bac77308d12a58f85a476f38888e44f31e11ec03e118149721e705f24b36ae00"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt1/c-smoke-result.json",
+      "mode": "100644",
+      "object": "a3ab7540468e4f07c68505da76295d7cc88be228",
+      "bytes": 2249,
+      "sha256": "79502656a0d7d9a3f3c564f6f3412d8723c5ce80191f549d85d12261cdc41f5d"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt2/c-compile.log.gz",
+      "mode": "100644",
+      "object": "f91683e9c8e8ee69402d114a1aaa285b6454746c",
+      "bytes": 1264,
+      "sha256": "af249a4cdc7bbb53114028cd64af9cdecf02f28ad237691b361971cf763a006e"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt2/c-smoke-result.json",
+      "mode": "100644",
+      "object": "7e4e9a1d6b69d866785b7474df68163ffb53bffc",
+      "bytes": 2277,
+      "sha256": "e9e2af528624c08362bf63163465579d091bc7be9c08035738a92e0c80103f96"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt3/c-compile.log.gz",
+      "mode": "100644",
+      "object": "ae211a2cb77f6830fe3b183a87963fc514435a29",
+      "bytes": 20,
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt3/c-runtime.stderr.log.gz",
+      "mode": "100644",
+      "object": "418b6bea199fc2263c7accef2a29b5d3a8227575",
+      "bytes": 205,
+      "sha256": "611fcf4e120d8b295c5d65d4c28d3aaca2fc35fff0eb218cd4795ab7f8835779"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt3/c-runtime.stdout.log.gz",
+      "mode": "100644",
+      "object": "ba5655451c60fd935388d1dc9647dc10679476f6",
+      "bytes": 1185,
+      "sha256": "171982412ae0a5c61a47ff15d077a567d01ce1bfe84d6a6e0cdc2fb972f0d70f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-smoke-attempt3/c-smoke-result.json",
+      "mode": "100644",
+      "object": "6d74d844e3b85c0d0d6f87bc61592f6065b169cf",
+      "bytes": 2746,
+      "sha256": "18abce872c0b166613f978c767e173df9a906b820d4d62f00125ee6bf32cace7"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-staticlib-build.json",
+      "mode": "100644",
+      "object": "facf4968f7bae029580b0997fb75365ec7cdfc67",
+      "bytes": 930,
+      "sha256": "94f6a7aef581fb24cbe57fc55fc6f0ce6ff130277bc6b54fd825bf8215ffaec1"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/c-staticlib-build.log.gz",
+      "mode": "100644",
+      "object": "6d3e649e5d2572a8ea2b96eabde130b21c4c78a4",
+      "bytes": 376,
+      "sha256": "be2541728a0c9f9a61138532b1dbb086ddf09a1d7445136961321b1fca323409"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/existing-bridge-regression.json",
+      "mode": "100644",
+      "object": "e6a673ede3189b6e6df42ed054e21344ffe16ff3",
+      "bytes": 2178,
+      "sha256": "c3e8def385c763ff2e1abf7d6a1c8dcbddf209887e243204e6104aa3a912677c"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/existing-bridge-regression.log.gz",
+      "mode": "100644",
+      "object": "51d5ed5ae865622e469e9299637a8c67fb5c3cc1",
+      "bytes": 13464,
+      "sha256": "172c4e83c88fa3bb28c6b42757a3c86048c224ddf602c22c3f2baae96876e970"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/focused-attempt1.json",
+      "mode": "100644",
+      "object": "a121faf28bf526862e6aa971cbecef135bdfb756",
+      "bytes": 2075,
+      "sha256": "bbbb3a0c9dc05e50d85241a801153f1ad0f00085a8af28bce417cb1d9a1223e6"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/focused-attempt1.log.gz",
+      "mode": "100644",
+      "object": "e9bf22911be27c70bcfb9658d31e00e725470c1b",
+      "bytes": 130,
+      "sha256": "262da18c4fc574cce64e55c3ea35dbe44176921bde2b5921a88f8d165a46abf9"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/focused-attempt2.json",
+      "mode": "100644",
+      "object": "31637dfed838fdd467816f0bd3b8187184586b69",
+      "bytes": 2162,
+      "sha256": "db7652a5ab9caeb02dc4f94b9e3491934966eff2420def0478858459ac47e13f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/focused-attempt2.log.gz",
+      "mode": "100644",
+      "object": "cd342b549772c60c5dd91b914db7a48bc3003f8c",
+      "bytes": 2485,
+      "sha256": "346edaad2f6821c9dc3864955bb833e071b0c1634b6015fc6372eb29cd4e712b"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/evidence/verification.json",
+      "mode": "100644",
+      "object": "c1d4e9f0cc348ab2bea0ba28f09c68ea9fd35ecd",
+      "bytes": 8128,
+      "sha256": "bb74f9e54407b3ea42ccae5667432275ec54bb4368b07e00b8b3497569e5b321"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/occurrence_ffi_smoke.c",
+      "mode": "100644",
+      "object": "b7d81ee376643b3cfce758fb79218d1490cd11c6",
+      "bytes": 5086,
+      "sha256": "bc9ebbd84c09f6a878214c1e7616e7900c4636ad8ee853c7a912f71e0178ee51"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceFFI/run-c-smoke.py",
+      "mode": "100644",
+      "object": "8d81692446364bbf27f591e10c4492375ec877de",
+      "bytes": 9180,
+      "sha256": "91df8910cdd5dd8c3c56aaaebf2c1688cbb30acf7ba68cf7a8821b2eb8ab4bc1"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceRepositoryCases.swift",
+      "mode": "100644",
+      "object": "ce0cc2f2b8eabcc7c3206b215780253aba4d95b8",
+      "bytes": 15581,
+      "sha256": "057e29c71c8f4f6ee3980aea7848cdae35f64dc06e1ec86c8b6dd6c3f313bce6"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceRepositoryFixtures.swift",
+      "mode": "100644",
+      "object": "8d4b03d4067b598dc4e40d5f18e17890ed7f2a9f",
+      "bytes": 6508,
+      "sha256": "19412527666fd8cf3020e7c9843a0779e50bf65e225e0922bcd088b75ee6a090"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceSwiftAcceptance.swift",
+      "mode": "100644",
+      "object": "fa7fe34108222f5f52e6bd7db19f2597c7bebf46",
+      "bytes": 11349,
+      "sha256": "1345f6a966630b88d4080159cfd19c75c03df6ee8a59ca9d23512affadfc905f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceSwiftFixtures.swift",
+      "mode": "100644",
+      "object": "52c244cabbc5682a05bab988812d25a4d66c8a4a",
+      "bytes": 8067,
+      "sha256": "13d6f15c1d7cb39501c653c09679033b22a458c4a43b2561a7006a2a19ec10d8"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceSwiftLifetimeCases.swift",
+      "mode": "100644",
+      "object": "1198cdca0da69a9ddda95a2fd8cce40b94304935",
+      "bytes": 15084,
+      "sha256": "098f673fada7f530d102d055c38cedde34ffcc2c199e2acb151ccf330bc2428c"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceSwiftNativeCases.swift",
+      "mode": "100644",
+      "object": "f7f94d2a222b979111495530995c24c95745eacf",
+      "bytes": 15681,
+      "sha256": "108247335ccab73bdd052b75dc2e00b6c3a69fbfe3bee2904db1213a60c3e325"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/Package.resolved",
+      "mode": "100644",
+      "object": "fffa967e7c69a80859b3b5bdb94333c989d6090a",
+      "bytes": 626,
+      "sha256": "be51cadd647858233f78691590bcddcfc555acecb041eb836f462f3a9fef38df"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/Package.swift",
+      "mode": "100644",
+      "object": "2d5d0bfc1742d5d871d4fbca737f92080037226a",
+      "bytes": 1374,
+      "sha256": "d9e183a71c06d9dbcec8388f4253746fade0f08a157fea64e494210988e1f325"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/README.md",
+      "mode": "100644",
+      "object": "14a6d594dbe15b88ec3dcb3d090a7f14a0dbef12",
+      "bytes": 11257,
+      "sha256": "5f7c46e1bd603b2749126391ec881e00704a80126d3f3eb82dd1d35d76646174"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/REPOSITORY.md",
+      "mode": "100644",
+      "object": "7337af60206508561d4e75bdde119bb42c760188",
+      "bytes": 8106,
+      "sha256": "48e9e2a03b775ef199ffbfc75ce1fc2343e887b979ea90a4e2334a06fdbadf21"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/SHA256SUMS.json",
+      "mode": "100644",
+      "object": "97fe5dfedc9e4e57c9a6287801ac81efb2b51106",
+      "bytes": 7167,
+      "sha256": "e5b36ba0a89f0406a67c073d27631d926d5f9f8684d9a97007f63176ceddd0ff"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/crypto-dependency-build.json",
+      "mode": "100644",
+      "object": "65fd21dfeca859d9831111f7fc42f15b5190da40",
+      "bytes": 1180,
+      "sha256": "85807dc0ff7b30d6ad982673aa7675a7b9915e4c233984d8f1e9720416c5fd59"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/crypto-dependency-build.log.gz",
+      "mode": "100644",
+      "object": "4a1ccfe7ee0dccd72cddfa2622cc5aa0df895d76",
+      "bytes": 3970,
+      "sha256": "53f4b69e71bafca1a2458cea5f308256ac99ca99ed0e48953dd8ff804bd2b5cb"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/cryptokit-import.log.gz",
+      "mode": "100644",
+      "object": "0fd60b64af075bbac3ec1bce5474167ac26ae9a4",
+      "bytes": 150,
+      "sha256": "70eabd88f14047dca317c97db1183e9b1a6a66015df93289971e04b78076deac"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/driver-used-for-attempts-1-2.py.gz",
+      "mode": "100644",
+      "object": "b99637d17a49aae234fc596d6fc58653b1304c73",
+      "bytes": 2769,
+      "sha256": "00b88f588349214f1ea53c080a924482577e5e32bbed3147923ff7aabc2c3736"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/dto-operation-typecheck-attempt1.json",
+      "mode": "100644",
+      "object": "631598f5e4266bbcef1565954fa98dbf9e9e164c",
+      "bytes": 514,
+      "sha256": "e1f908cf74af03d179131def0392d0df746c395544727d172f9de406be14e424"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/dto-operation-typecheck-attempt1.log.gz",
+      "mode": "100644",
+      "object": "ae211a2cb77f6830fe3b183a87963fc514435a29",
+      "bytes": 20,
+      "sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/final-source-and-lock-review.json",
+      "mode": "100644",
+      "object": "b1b6ebcd91dc2c192f6cab664279c09f73672ac6",
+      "bytes": 1096,
+      "sha256": "d3a1b50c0ee1d1fdcde82238cd787bce99556dd8582092b538212bbabe734b5b"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/official-dependency-provenance.json",
+      "mode": "100644",
+      "object": "9157a1627a5f28c72ee5aa6c7b6b594233d2df70",
+      "bytes": 1650,
+      "sha256": "2bc5ca964c803eef343399fea2d81985b236194a451db82d0d8a8a22ec119820"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/SHA256SUMS.json",
+      "mode": "100644",
+      "object": "47a13c51f3366497491b45c8dc6e25ef99d9abc2",
+      "bytes": 5834,
+      "sha256": "1eb99b53be3f15b7d9b93ac2df2f9360582e4d5243621b2923b6236449695560"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/Package.resolved",
+      "mode": "100644",
+      "object": "fffa967e7c69a80859b3b5bdb94333c989d6090a",
+      "bytes": 626,
+      "sha256": "be51cadd647858233f78691590bcddcfc555acecb041eb836f462f3a9fef38df"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/compile.log.gz",
+      "mode": "100644",
+      "object": "5f0725998fbacc84f9ef3df94411045dcbe1c7ae",
+      "bytes": 748,
+      "sha256": "a8d7df52bd12870a865444e0191e069321a66d06c6a2f50eceb2b7bcde85aacc"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/run-swift-acceptance.py.gz",
+      "mode": "100644",
+      "object": "c7fdbc5ac8fd4282aea1fc1e357ff78f00d9ac4b",
+      "bytes": 3128,
+      "sha256": "64e4c5d1c6b61ee257bfad93cceabae15c875d4c1adc4b846a7f748be98d4579"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/runtime-result.json",
+      "mode": "100644",
+      "object": "64668b74986c54411625968a44b23253dc4263b7",
+      "bytes": 7393,
+      "sha256": "8d9f6fae24e320d40809bc52ab1f46f38c8a0454f690c602771599e47676e812"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/runtime.log.gz",
+      "mode": "100644",
+      "object": "68c05abfe5c77f804ad3dc5ef02ed086fe9ce126",
+      "bytes": 2568,
+      "sha256": "33b54bef987846e90eee7fa98e553974e091767e18b3c8e3b1fee2edabae1d24"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OccurrenceRepositoryCases.swift.gz",
+      "mode": "100644",
+      "object": "b84a7099eb88d68301372c39fff8d430ecd6fa40",
+      "bytes": 2711,
+      "sha256": "727b71e18a2f860554f5b1cc4398ede4271e5f4b95c1303c3e89d941b21692a2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OccurrenceRepositoryFixtures.swift.gz",
+      "mode": "100644",
+      "object": "139bf10035e1f0f0e1a6d25c02a0f61ac0f7afd0",
+      "bytes": 2230,
+      "sha256": "524ab900af015ccbfd9ca4ccf1f3e2748f01eed0b533c3b6f608389f0c928840"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OccurrenceSwiftAcceptance.swift.gz",
+      "mode": "100644",
+      "object": "ca57e45a77906faaf3eb2e9721738788a962b997",
+      "bytes": 2674,
+      "sha256": "a75044ef6c8207f4a74747108a177312a7b7585dc91cc0f92d73cead28979570"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OccurrenceSwiftFixtures.swift.gz",
+      "mode": "100644",
+      "object": "0b763b3551d008af1bd9f4a3bc0d8823cde07d3c",
+      "bytes": 2443,
+      "sha256": "071ce06b9d58399494af7ef48aa329db21b4dae16cb2fcce61d935ea79f76e57"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OccurrenceSwiftLifetimeCases.swift.gz",
+      "mode": "100644",
+      "object": "4ffc26358e67df46ce5bac103cc045e3e3cb3105",
+      "bytes": 2796,
+      "sha256": "8ec6c2e96424440bebb19546a7406505e8c1e1a949d1c854c6f3a21897d8cdc2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OccurrenceSwiftNativeCases.swift.gz",
+      "mode": "100644",
+      "object": "ad6ca5224a4e5c4dce7ff9470b01bdcace25ef98",
+      "bytes": 3165,
+      "sha256": "2f232fce69fbb3299c304bf47cc8448d3746fd7fe8c5b711b0fad96aecb8771a"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OtzariaExactOccurrenceModels.swift.gz",
+      "mode": "100644",
+      "object": "0a2c969c2ca5ab2ffe6238fdf4aa066f4007afd1",
+      "bytes": 3035,
+      "sha256": "d53144063160f6a813084b8d865caaa58afbd8ffc59d2433059db8e735308aa7"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OtzariaExactOccurrenceOperation.swift.gz",
+      "mode": "100644",
+      "object": "047f64fd7b45af97b9c054932928defe1e13276b",
+      "bytes": 2189,
+      "sha256": "c9e92a5ca2aba72c2232d5a6436c56dce5a0d86db36241811a601ce745431a16"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OtzariaSearchEngineBridge.swift.gz",
+      "mode": "100644",
+      "object": "4a556aa49680b315e4cdf4cbced8faa5f3838291",
+      "bytes": 4775,
+      "sha256": "cc9137e1462d75950abe5e77158628ecb1243761f3e952efc0ba6ea38f84d3bb"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OtzariaSearchMode.swift.gz",
+      "mode": "100644",
+      "object": "b7c2ec5b76d6e901af537fc8ccdeff81857db6a2",
+      "bytes": 319,
+      "sha256": "fc560aa6aad48d6261d14ab45fb784c8d59dd89c5f9bb7cdab39396a8d73d9f2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OtzariaSearchModels.swift.gz",
+      "mode": "100644",
+      "object": "58dc004b8952c6e94f152944f9a1f0ecbf88cff8",
+      "bytes": 4385,
+      "sha256": "1aa79082c28a7bca410287a13ba2db2ff8e8e9e62a27b1469a3bb11c4cb60313"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/source-snapshot/OtzariaTantivySearchRepository.swift.gz",
+      "mode": "100644",
+      "object": "f3b3012586207fdef375775369b1944800670f61",
+      "bytes": 4964,
+      "sha256": "157c2602a90a7c9d89354a6e9eca5440d4ba56aaa3217365c4f57926eaf96ccc"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/actual42/verification.json",
+      "mode": "100644",
+      "object": "fc5789c66fb800e58d11f5ce5db609f1bfbf9a5b",
+      "bytes": 13582,
+      "sha256": "b76fabf120f3c75bd3607d9c799057b0c70aae2b35d2a038a74d1bcf9ff51fb1"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/CachedIndexReadinessFixtures.swift.gz",
+      "mode": "100644",
+      "object": "3759630e24f32f57bd495e0e2c1f93361a5232ba",
+      "bytes": 2948,
+      "sha256": "f1bb7f7178750d3a4dfcbd53348a583e13e4d2259de4d1af266399dc4907ac61"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/baseline-9af79f40.json",
+      "mode": "100644",
+      "object": "293220f60e28a1608c77abddbb1ebb0d127ca91f",
+      "bytes": 325,
+      "sha256": "2b021d51b3cb70a51a1b886904f66675dec067bd3bf66383370d55f904e5986f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/baseline-9af79f40.log.gz",
+      "mode": "100644",
+      "object": "d35cd53df90ccf47024111f4c8b507005b686b89",
+      "bytes": 832,
+      "sha256": "3ce30491995e631177f6f3c1785c080b03b615d38da696bfb4f4ae06cb5f94f3"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/baseline-repository.swift.gz",
+      "mode": "100644",
+      "object": "31fd9403be2876d7dcc60d080ac723445e7a3cef",
+      "bytes": 3226,
+      "sha256": "1971a2ae5a2757bb78830428c34c3b79220b98197fccff40156ad39bb59f7907"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/candidate-repository.swift.gz",
+      "mode": "100644",
+      "object": "f3b3012586207fdef375775369b1944800670f61",
+      "bytes": 4964,
+      "sha256": "157c2602a90a7c9d89354a6e9eca5440d4ba56aaa3217365c4f57926eaf96ccc"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/candidate.json",
+      "mode": "100644",
+      "object": "9f9861f236b8742d96afe7bd9134e32ee1e381c9",
+      "bytes": 267,
+      "sha256": "e2babcb0d623bbd224d30d4123fb503daec5aba15ab4798afe56e8df7e7639c4"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/candidate.log.gz",
+      "mode": "100644",
+      "object": "dc15fe95dcd791c5bbe978470597466dd999db21",
+      "bytes": 876,
+      "sha256": "0c04107e5d8fabd4dcd9461eff76fcc1f81627960d6ea6e57791907da5b9463a"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/hq-search-tests.py.gz",
+      "mode": "100644",
+      "object": "304c5afef5dc1a0637655360cfe71475e6b11fdd",
+      "bytes": 2559,
+      "sha256": "c3a7839ffc200a8679c8d7c473e13b81dc5c422784929e1e1a7933f215a81d1f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/source-audit.json",
+      "mode": "100644",
+      "object": "58d2529e49932c3880899f5a5fc8bbeba8f8e5a3",
+      "bytes": 541,
+      "sha256": "cf09273428bfaf02cde8bf6ce95d85a23b029e8dcfe32c1d3940da4d8af5200e"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/readiness25/summary.json",
+      "mode": "100644",
+      "object": "22517078d61b8871430c3d0d27952004609ae080",
+      "bytes": 844,
+      "sha256": "3a6236f7a83f241206a9b328eb9e2aba70b1e8af6d5d648296cc1ffad22cd616"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/sentinel-jobs.json",
+      "mode": "100644",
+      "object": "e85027b6ee8d0ebea8c1c8534d3d8c45d2f21329",
+      "bytes": 8468,
+      "sha256": "826983d167958ab7ee194bf000ed227950e041afdc6b6f30ca558dcc983b085b"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/repository/summary.json",
+      "mode": "100644",
+      "object": "891525bca184f8e92aeec4f2e2cc116df25cc176",
+      "bytes": 2186,
+      "sha256": "e0fe8e667809e34e998a5a2ba0cede8ebbb60b8183a7e2762f5fde4b0a07e423"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/Package.resolved",
+      "mode": "100644",
+      "object": "fffa967e7c69a80859b3b5bdb94333c989d6090a",
+      "bytes": 626,
+      "sha256": "be51cadd647858233f78691590bcddcfc555acecb041eb836f462f3a9fef38df"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/compile.log.gz",
+      "mode": "100644",
+      "object": "5c1d6c6b384228d1702fb1ad7675482d3fd5393d",
+      "bytes": 385,
+      "sha256": "ab9f0619b4d5b13cb565cfa2d6946d4c4dbab3df62be8e88cbfe9cf1ea0a4bb8"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/runtime-result.json",
+      "mode": "100644",
+      "object": "3009b499aa9b55e147abef2126a5fb964e609607",
+      "bytes": 3140,
+      "sha256": "4c7018408432669e1a1a194f69ec3bddf853443ddb3ac02512271225c966e2b1"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/runtime.log.gz",
+      "mode": "100644",
+      "object": "b474a28890eddd8f32b10005cc66da083876a353",
+      "bytes": 1196,
+      "sha256": "5e6599e7c57e292e4c680d2e62aaca89fbb3ab14534aeaf21ec35f08e7c0858e"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OccurrenceSwiftAcceptance.swift.gz",
+      "mode": "100644",
+      "object": "8a0daf920158ab8640766f8b7189217348bb3261",
+      "bytes": 1972,
+      "sha256": "33ae9fe137b7347cad7ff0878ec60c13261795fc151ed3ab833f515e449b0e2a"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OccurrenceSwiftFixtures.swift.gz",
+      "mode": "100644",
+      "object": "ad92cec6167eea942fa607fdc6a6bf406bc0b25a",
+      "bytes": 2463,
+      "sha256": "a6e70508bf35398e7138a7c2bceb96d513607af3f7d312b5e34e2b5bb610b5a6"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OccurrenceSwiftNativeCases.swift.gz",
+      "mode": "100644",
+      "object": "ad6ca5224a4e5c4dce7ff9470b01bdcace25ef98",
+      "bytes": 3165,
+      "sha256": "2f232fce69fbb3299c304bf47cc8448d3746fd7fe8c5b711b0fad96aecb8771a"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OtzariaExactOccurrenceModels.swift.gz",
+      "mode": "100644",
+      "object": "0a2c969c2ca5ab2ffe6238fdf4aa066f4007afd1",
+      "bytes": 3035,
+      "sha256": "d53144063160f6a813084b8d865caaa58afbd8ffc59d2433059db8e735308aa7"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OtzariaExactOccurrenceOperation.swift.gz",
+      "mode": "100644",
+      "object": "047f64fd7b45af97b9c054932928defe1e13276b",
+      "bytes": 2189,
+      "sha256": "c9e92a5ca2aba72c2232d5a6436c56dce5a0d86db36241811a601ce745431a16"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OtzariaSearchEngineBridge.swift.gz",
+      "mode": "100644",
+      "object": "4a556aa49680b315e4cdf4cbced8faa5f3838291",
+      "bytes": 4775,
+      "sha256": "cc9137e1462d75950abe5e77158628ecb1243761f3e952efc0ba6ea38f84d3bb"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OtzariaSearchMode.swift.gz",
+      "mode": "100644",
+      "object": "b7c2ec5b76d6e901af537fc8ccdeff81857db6a2",
+      "bytes": 319,
+      "sha256": "fc560aa6aad48d6261d14ab45fb784c8d59dd89c5f9bb7cdab39396a8d73d9f2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/source-snapshot/OtzariaSearchModels.swift.gz",
+      "mode": "100644",
+      "object": "58dc004b8952c6e94f152944f9a1f0ecbf88cff8",
+      "bytes": 4385,
+      "sha256": "1aa79082c28a7bca410287a13ba2db2ff8e8e9e62a27b1469a3bb11c4cb60313"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt1/verification.json",
+      "mode": "100644",
+      "object": "d3ada022d3fb5b3034416ed986f34c48a3fff5bd",
+      "bytes": 7375,
+      "sha256": "f71b6dfaf3308c639b9074e32c56c86f0d8c993aadfab7bc0f16093c3ff9f95c"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/Package.resolved",
+      "mode": "100644",
+      "object": "fffa967e7c69a80859b3b5bdb94333c989d6090a",
+      "bytes": 626,
+      "sha256": "be51cadd647858233f78691590bcddcfc555acecb041eb836f462f3a9fef38df"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/compile.log.gz",
+      "mode": "100644",
+      "object": "8c263aef29e7652c8a9a4759d2cbc697894f3a57",
+      "bytes": 707,
+      "sha256": "89d94b66cd1858c59930f2266a3381e7ad6b5b52242fb0fa395abc7021544afa"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/runtime-result.json",
+      "mode": "100644",
+      "object": "227f199f9d61477b7ca0bfeabc9075404e19dab1",
+      "bytes": 4942,
+      "sha256": "fc8423996cd896ffde383a5f808adf4c734f76f0fda47cfc126a2dda6be1fe95"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/runtime.log.gz",
+      "mode": "100644",
+      "object": "d80cae205ff1a01fd12349f648f9b3aec0aeeeff",
+      "bytes": 1684,
+      "sha256": "ce7c6606583e724a061a6f1cd03919c6b60923721a8f109123d495635f285a3b"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OccurrenceSwiftAcceptance.swift.gz",
+      "mode": "100644",
+      "object": "2bf3b956d0c76a7b21920e13ecb0e3b27f658be4",
+      "bytes": 2286,
+      "sha256": "ef965e94cb016d71998016bdeb3c55d88850bfa0bb1b42540266b46bd444be83"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OccurrenceSwiftFixtures.swift.gz",
+      "mode": "100644",
+      "object": "ad92cec6167eea942fa607fdc6a6bf406bc0b25a",
+      "bytes": 2463,
+      "sha256": "a6e70508bf35398e7138a7c2bceb96d513607af3f7d312b5e34e2b5bb610b5a6"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OccurrenceSwiftLifetimeCases.swift.gz",
+      "mode": "100644",
+      "object": "4ffc26358e67df46ce5bac103cc045e3e3cb3105",
+      "bytes": 2796,
+      "sha256": "8ec6c2e96424440bebb19546a7406505e8c1e1a949d1c854c6f3a21897d8cdc2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OccurrenceSwiftNativeCases.swift.gz",
+      "mode": "100644",
+      "object": "ad6ca5224a4e5c4dce7ff9470b01bdcace25ef98",
+      "bytes": 3165,
+      "sha256": "2f232fce69fbb3299c304bf47cc8448d3746fd7fe8c5b711b0fad96aecb8771a"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OtzariaExactOccurrenceModels.swift.gz",
+      "mode": "100644",
+      "object": "0a2c969c2ca5ab2ffe6238fdf4aa066f4007afd1",
+      "bytes": 3035,
+      "sha256": "d53144063160f6a813084b8d865caaa58afbd8ffc59d2433059db8e735308aa7"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OtzariaExactOccurrenceOperation.swift.gz",
+      "mode": "100644",
+      "object": "047f64fd7b45af97b9c054932928defe1e13276b",
+      "bytes": 2189,
+      "sha256": "c9e92a5ca2aba72c2232d5a6436c56dce5a0d86db36241811a601ce745431a16"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OtzariaSearchEngineBridge.swift.gz",
+      "mode": "100644",
+      "object": "4a556aa49680b315e4cdf4cbced8faa5f3838291",
+      "bytes": 4775,
+      "sha256": "cc9137e1462d75950abe5e77158628ecb1243761f3e952efc0ba6ea38f84d3bb"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OtzariaSearchMode.swift.gz",
+      "mode": "100644",
+      "object": "b7c2ec5b76d6e901af537fc8ccdeff81857db6a2",
+      "bytes": 319,
+      "sha256": "fc560aa6aad48d6261d14ab45fb784c8d59dd89c5f9bb7cdab39396a8d73d9f2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/source-snapshot/OtzariaSearchModels.swift.gz",
+      "mode": "100644",
+      "object": "58dc004b8952c6e94f152944f9a1f0ecbf88cff8",
+      "bytes": 4385,
+      "sha256": "1aa79082c28a7bca410287a13ba2db2ff8e8e9e62a27b1469a3bb11c4cb60313"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/evidence/whole-bridge-attempt2/verification.json",
+      "mode": "100644",
+      "object": "843cde30311edcdbe0753dd7547263e592b5325c",
+      "bytes": 9537,
+      "sha256": "bd0a4228b6e32d8dbcc17c25cfd4a13ed5f15cb8c4709b5fd799408c8a713770"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/run-swift-acceptance.py",
+      "mode": "100644",
+      "object": "a897a7fd72407eaf28fe29371699e747294f7536",
+      "bytes": 9480,
+      "sha256": "81e6da69ad8f64da4d2f314954530b7ceb423b174594f01cae3306a45b375a2f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Upstream/RESOURCE_MANIFEST.json",
+      "mode": "100644",
+      "object": "7f1e394ee229ce0bfec28532ce104aa4388ef04c",
+      "bytes": 2006,
+      "sha256": "535ceeedb3f53594a70487cbe7b4f33482944ee15d9b1a0c8ba25789b256c211"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT",
+      "mode": "100644",
+      "object": "8524c0136ba38bbd11040dd06c8129e03949df01",
+      "bytes": 41,
+      "sha256": "ca64ffd058af617cc5fd904f14faf7d57a2cc6783700e29a7d7512b1f708ac06"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json",
+      "mode": "100644",
+      "object": "72aeda32a95a890c0d72319be052ed776319d90b",
+      "bytes": 789,
+      "sha256": "673e95031a60b8dbca09441fc53b80ea81d38dfc0ad0f1c611bd57c6fcf07cac"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/build_xcframework.sh",
+      "mode": "100644",
+      "object": "c144bfd775b393c4621b41bd2688fad16f79c315",
+      "bytes": 2339,
+      "sha256": "0b9e9063c6c5b8cb3cb04906c5f99f49474ce2b093bb965a163709659bc8421f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/include/otzaria_search_engine.h",
+      "mode": "100644",
+      "object": "2ea040abc032ee79c7590d49b5c3968bef3b150d",
+      "bytes": 4474,
+      "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock",
+      "mode": "100644",
+      "object": "a7c5f06bb0dbc28a79e441f151a579cb8be54b20",
+      "bytes": 62895,
+      "sha256": "34115989b7df644333d2978ca15a1bdd612e8859e4ed62f7ee43c9c3508261eb"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml",
+      "mode": "100644",
+      "object": "0d92196706d534d91041373676e9699b023c9528",
+      "bytes": 807,
+      "sha256": "4650975df7f3e6338d57d20a2224ac551a55989fe666fe02068b48f3248868b8"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/build.rs",
+      "mode": "100644",
+      "object": "6bd9288a85e67132e9283ab7516435cfa442c74a",
+      "bytes": 3620,
+      "sha256": "17332fc216aafe65d96672306ee7c5f3e9089c491c80015feae45f0220fee9c2"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences.rs",
+      "mode": "100644",
+      "object": "86657b4192c8d9350d1c2922daa54793977808ab",
+      "bytes": 18161,
+      "sha256": "b409a9e5c062464e03b2115032e7482216b41dbe9b0fec1173b217eee8603282"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences/tests.rs",
+      "mode": "100644",
+      "object": "215b21b99b68926d9f6a15dd264b3df0040b533e",
+      "bytes": 22838,
+      "sha256": "1bd87eaef8f6ab364eaa48931574594f4481e720651c393b72eaf51365ec68d0"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs",
+      "mode": "100644",
+      "object": "85abed7009f96d6e344fc4f4e37f6f25879e7244",
+      "bytes": 61069,
+      "sha256": "598d57347b3772ae2aa2fef421e65eb81e447cfc1d8418596b8c80176cdbfe80"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/module.modulemap",
+      "mode": "100644",
+      "object": "65d44e9587cb26488e2d6d92d1be15e0d782c3ce",
+      "bytes": 94,
+      "sha256": "2a4ca1c06d70bff3f671b106a9bda0fc8c6189d4cd4eb3e7b2e7375711edb7a2"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+      "mode": "100644",
+      "object": "cac6a68cfbcf7c652f60a25889e2f8625b4e8f82",
+      "bytes": 5809,
+      "sha256": "7576c28d5a967944b4b4d2af340cb566ea0403f4c67f2ed85b831640abe95cad"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
+      "mode": "100644",
+      "object": "b2a183355e23b8f79e75f6b94642b6e6f7f74ca1",
+      "bytes": 3491,
+      "sha256": "486ecfb8e603247c65dee48c1593085e254b43d85c67b1626c05fe7847f53817"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
+      "mode": "100644",
+      "object": "8d84e3037ce76e16da02b4aefa0749effd52776c",
+      "bytes": 3673,
+      "sha256": "746c0b832dae0647cfe8e884b422b11d1bb4dc2f882a56b255c0e54d67e9caa6"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+      "mode": "100644",
+      "object": "c026f8c43ecef9235ba625c493989db3d577f071",
+      "bytes": 11442,
+      "sha256": "6b8029cd72fa1c5a60ca764e8b2fef8b8e4f6370939e243bf1ce3e984080befc"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
+      "mode": "100644",
+      "object": "0a5d2c844bb47738590bfc07c50d448d1fc6fc9b",
+      "bytes": 24141,
+      "sha256": "8444dc2ab7fb925cc4718bb1304c632d3a59376d419d94aebf3d3cb0422d8290"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/mocks/firebase-analytics.js",
+      "mode": "100644",
+      "object": "e850c91bbdbe6f0e9b958390b209865f23c4a327",
+      "bytes": 684,
+      "sha256": "7e6453abfcf8f86f4758bd09390eb656f2747ab74ee1549b872c3308b7b8a350"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/mocks/firebase-app.js",
+      "mode": "100644",
+      "object": "6735c99271be3322db2744d4935b94187de35e4f",
+      "bytes": 945,
+      "sha256": "8201c742842f60852b4ea0e1c5a4c8ff7d00dc32d8ed5ab57abd7ac80010fb01"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/mocks/firebase-crashlytics.js",
+      "mode": "100644",
+      "object": "78bc861970aff70d72abe838c77705ff1ddd5875",
+      "bytes": 1009,
+      "sha256": "746589672ee08af460da7245bdff22db20a071e84be2624c1abc145653513249"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/JS/mocks/firebase-remote-config.js",
+      "mode": "100644",
+      "object": "9bc2a41e3fb8fe97e8d5df16e64b856244b13795",
+      "bytes": 450,
+      "sha256": "d835ae0d70560f2976670d5ca157d887d4636160fc27ad31f6122ce1d945a2b1"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m",
+      "mode": "100644",
+      "object": "c2e1413388c4f30acdb155a020a0a937b7306b0f",
+      "bytes": 851,
+      "sha256": "3bacf004774ba07f403e7ca205efe01a1952f101a703d85fc987311b99256da4"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift",
+      "mode": "100644",
+      "object": "e5de21268c550a1575396b9b78dfb0e6cda57086",
+      "bytes": 8465,
+      "sha256": "e8bc3f5b057b7efa2e0ae24c2f75b9305ca4331e36e7e5888f28d2bb2cf381a4"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/index.embedded.js",
+      "mode": "100644",
+      "object": "5eeeb65ebe16a07196142b6fd950841b2e700eba",
+      "bytes": 1316,
+      "sha256": "bf81583a6b5ce8549b7383339a28f6e55db7506525ab905a660d9b41375f1bbb"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/metro.config.embedded.js",
+      "mode": "100644",
+      "object": "6f9a44b08b3b3030ff3473b642e8283477de1aff",
+      "bytes": 2071,
+      "sha256": "abedeb8b3bd8f4adb0fa9d1a38812fd513761c2f4bfc5ef0504cdc551456ed10"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/index-complex.json",
+      "mode": "100644",
+      "object": "7459aff1ff5c566a0e877828918b19ae904edd8b",
+      "bytes": 569,
+      "sha256": "e9bdf73ab92e7b716e95f7aef845b082abd35d4aa95558edc427b41d64d8608e"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/offline-metadata.json",
+      "mode": "100644",
+      "object": "c5d785016caecd237c49054e83005b4d0d87fe14",
+      "bytes": 445,
+      "sha256": "7d71bbbadde6542fc851bd1a3e05005d20067c6f670d1d6de1d2f704696a96df"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/packages.json",
+      "mode": "100644",
+      "object": "23dce962e2c4eaa18aaf3c6ac396f7b0086aa0fb",
+      "bytes": 402,
+      "sha256": "60fa10d86c15ec8b4b03535daaafdab373121d2af61f3dcc4198bf9a7d4aa2ef"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/search.json",
+      "mode": "100644",
+      "object": "3b2546dcbcd4b1f6b5e5263b3aae58d13baa3ead",
+      "bytes": 246,
+      "sha256": "8316b9f0ac63195a7f2c507992674af07e0110afb9c5e7e32bacdfe376a68eb0"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/texts-berakhot.json",
+      "mode": "100644",
+      "object": "203804564ae39f49453e01293380235d72b8c2b4",
+      "bytes": 272,
+      "sha256": "6896077fa561d11c0ad4eee12f9c9b4d9a0ad7273dc2e919c9019f10fc6246ab"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/texts-commentary.json",
+      "mode": "100644",
+      "object": "886d19ef19f0b27a5e9514fdb2b8ca8961e6b5d5",
+      "bytes": 342,
+      "sha256": "60860766cc6aba1ff968b11c0ab2a2fb49ccd76133aa71300163022b272ed6d1"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Fixtures/texts-genesis.json",
+      "mode": "100644",
+      "object": "cf08b83baed576b3746c953a2a1e85eadebac49a",
+      "bytes": 613,
+      "sha256": "fa4b7aa4c423e6fef2fc5e37743a3ee98a694d8330852b3504b22ae011334f2a"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Upstream/README.md",
+      "mode": "100644",
+      "object": "31fab6bc457a4ae4e590902f58dd5f0f82918909",
+      "bytes": 1106,
+      "sha256": "30b87ea000beeea39b7fd3c7886e915b646b188c180bf3009009597dcbe69731"
+    },
+    {
+      "path": "Vendor/SefariaMobileReference/Upstream/UPSTREAM_COMMIT",
+      "mode": "100644",
+      "object": "985f226d078e4ea312d3461e9c8d95efc55447b0",
+      "bytes": 41,
+      "sha256": "7b52951fd71961c5261687f69371572994ee3b2a98f2969dde83b2bcfa311125"
+    },
+    {
+      "path": "Vendor/SefariaNativeSmoke/SefariaNativeSmoke.swift",
+      "mode": "100644",
+      "object": "b9416948559bf343340debf8a78669ad0a4e8f36",
+      "bytes": 11766,
+      "sha256": "288a6c07b10386abc512a220becf7787d0a6d75efc47ea5927dbc575dedb13bb"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/BackendCoordinatorTests.swift",
+      "mode": "100644",
+      "object": "85d3839b57d29921229fc912cf89096d27b5df1a",
+      "bytes": 10910,
+      "sha256": "3c8e6efd1efc6ba94c99398f57a28eb2abc946daef780fedebefa74949aace84"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/DecodingTests.swift",
+      "mode": "100644",
+      "object": "3eadc1e3cf257f5e2357a6eab6592a77de590caf",
+      "bytes": 46321,
+      "sha256": "a38ed3671488407ddb8d33e2b097466a407e1463fd33959aa1c4d21882d54575"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift",
+      "mode": "100644",
+      "object": "3cfb2d5297ac054381b8ad7d3e7dcb1e863ab1e3",
+      "bytes": 4085,
+      "sha256": "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/LocatorAndRefTests.swift",
+      "mode": "100644",
+      "object": "0b01134f768039ec829d01651633eb35403c4019",
+      "bytes": 4073,
+      "sha256": "9c2aef103d0c8cc1ddcf12f646301b243637fc0e9cbf64dbc9e5f5b62f137152"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/NavigationAndPackageTests.swift",
+      "mode": "100644",
+      "object": "d1dfebdbb13524cafda88b4213fbe809f26cc332",
+      "bytes": 39413,
+      "sha256": "24f2019fd99345f85add2cb9ddffb776fd936c524fdaa09cb96388543dd2789f"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/OtzariaPerformanceUnitTests.swift",
+      "mode": "100644",
+      "object": "99b5d85908d79211e7a5467fb4cdc3ce6c778a41",
+      "bytes": 14082,
+      "sha256": "c5089945c5245d903cbe7f164b920b57901924d8d6f9ba0e22cdf5033a450362"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/SefariaNativeTestMain.swift",
+      "mode": "100644",
+      "object": "89e907837712ce12db1f2e9c4001e1a4f9f55234",
+      "bytes": 2089,
+      "sha256": "a653ce179200d6cd70fcc948086710ce29759edb975f7bee36d57cb974559d1b"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/TestSupport.swift",
+      "mode": "100644",
+      "object": "0d7da0432f5bad4e902fe747f157fe6433de9c24",
+      "bytes": 720,
+      "sha256": "396a9e94156d50e63a09b2e3821332b2994bc6d8787161244b62781a90c5eb93"
+    },
+    {
+      "path": "Vendor/SefariaNativeTests/UnifiedSearchArchitectureTests.swift",
+      "mode": "100644",
+      "object": "f7f8910771ca9229af8b6c131e2e17191e5076f9",
+      "bytes": 34128,
+      "sha256": "74414e9424089a8f93db8be3f49ac5227410a1dbba4610ead1e528a678bafc27"
+    },
+    {
+      "path": "Vendor/StabilizationTests/StabilizationTests.swift",
+      "mode": "100644",
+      "object": "edc15c9aa7e0af288d01a07aed9d4ca7bd8b323a",
+      "bytes": 31943,
+      "sha256": "60975af88ba10c87873eff505b3b7e68e775bf4fa9a421f2322ccbbc274ad666"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/CI/build-prebuilt-index.workflow.example.yml",
+      "mode": "100644",
+      "object": "8c92a8a37ced3c8789bbd0c6f28a04265959cd56",
+      "bytes": 1089,
+      "sha256": "bb5b7a42864dec8eb30e43e72f80ef63f5f13f09726d96c688ba266c07aade05"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/CODEX-INTEGRATION-INSTRUCTIONS.md",
+      "mode": "100644",
+      "object": "4b7a557b078d3d0b73dda72a7ada91a6014675bb",
+      "bytes": 10078,
+      "sha256": "93a16e944086abc23695602656ce83f5f6c8ccf9ab910fe927ffb74af69be3af"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/DataFolder/manifest.example.json",
+      "mode": "100644",
+      "object": "d21db8273d82de1cf550586a65aecc1c34cfd764",
+      "bytes": 242,
+      "sha256": "5d52ba4d1ed168441de3454130e967a7a7d19255db71b05724e5121ef5fb0d62"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/LICENSES/THIRD_PARTY_NOTICES.md",
+      "mode": "100644",
+      "object": "395b56ea0e5ded257fff385cf0066c19e3207da2",
+      "bytes": 459,
+      "sha256": "6b31812fd04831692dddc03c4455f54c5c9102961e44a2284caaacac9298cd65"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/PACKAGE-CONTENTS.md",
+      "mode": "100644",
+      "object": "1d87a63423ca2d046d15ca785947bfe0278b573a",
+      "bytes": 1329,
+      "sha256": "8915e2f349c1bb336b92b023b2c4981c49db90101f11e357270bc4f9512b8cf5"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/README.md",
+      "mode": "100644",
+      "object": "e2cc0dd9481496ff7964307625c4cc4c7d36c43a",
+      "bytes": 1871,
+      "sha256": "7ac66d81d1e9853b1e0f0d600d2cd956070a74b957caa4afd3156a0285e7a98f"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "mode": "100644",
+      "object": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+      "bytes": 38493,
+      "sha256": "c33122307109c6d8db89eeb3043d8bb76eb61c8caa9b89655d334bc037709388"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "mode": "100644",
+      "object": "3de04e337f060cecdb8316010be39102d408276e",
+      "bytes": 611,
+      "sha256": "e0443591c8b1530e3a093e79af0baff23f976dc24329f37c7e59d139e3c98cf0"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+      "mode": "100644",
+      "object": "b4f5f8607d67f1fdda9ef0d6af0603ea0e666a2a",
+      "bytes": 423,
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "mode": "100644",
+      "object": "7dbc4b852e17ad3884187590a6985599efd5472e",
+      "bytes": 21445,
+      "sha256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+      "mode": "100644",
+      "object": "bc165c02b6fbd98f8c0fd84a8bf851dbde904dd5",
+      "bytes": 1142,
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "mode": "100644",
+      "object": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+      "bytes": 12963,
+      "sha256": "fcb853cf1de98a5ed9d97abe9aa42c0fe44570d1a1633c23c2cdeec6bce48dee"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+      "mode": "100644",
+      "object": "caf42e8a45887e3f5cf95a2387eaedf422669a86",
+      "bytes": 2487,
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "mode": "100644",
+      "object": "23b8c633575ad696fea4f8746130cf10502290b2",
+      "bytes": 2199,
+      "sha256": "39bb3ac2062bfdaad1826331159a29269135f048d3ce7eb445fc4aecdeda8461"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "mode": "100644",
+      "object": "d13d8dac9359e6c080a882dd342413892b86eb06",
+      "bytes": 1559,
+      "sha256": "a9ac1ad4242dc13b535c3249234d8143e4b87f33df1b8ae8888fb5a4d45adee9"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "mode": "100644",
+      "object": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+      "bytes": 280,
+      "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "mode": "100644",
+      "object": "9cd078f285c899d313a58288ecbf214fd42ceea4",
+      "bytes": 5809,
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "mode": "100644",
+      "object": "114ca85882533caa524c7b1abe09f65fad442d00",
+      "bytes": 8401,
+      "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/models.rs",
+      "mode": "100644",
+      "object": "5552ac60de77909d9c696a21294ca2ec287a8cd4",
+      "bytes": 1440,
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+      "mode": "100644",
+      "object": "073034d29f953a60f9a7cf8beb71adad713dfb03",
+      "bytes": 2354,
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+      "mode": "100644",
+      "object": "b0b7075ce35f1ff0414e949ff315a2694bc5db66",
+      "bytes": 2132,
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "mode": "100644",
+      "object": "e104bedc9106499a4a4903c62afb541384fe1280",
+      "bytes": 5381,
+      "sha256": "981297025200a0342ae34bc5eb3b7a86549074d9aa7b195f89544139c884f1c4"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "mode": "100644",
+      "object": "4d096cee66e183dc658195d7463c12c24f8ca9b9",
+      "bytes": 20090,
+      "sha256": "eccd28a2b1795578258813d2e745d31648047a556576de8cae845adaf365d851"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+      "mode": "100644",
+      "object": "4c07d51c46cf2806ba55ef84a1eb445d68bff0e7",
+      "bytes": 4898,
+      "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh",
+      "mode": "100644",
+      "object": "a4f123b144b236fc1ec691060cf144e3e9da2cf9",
+      "bytes": 1057,
+      "sha256": "fd36b637c38582a1aa322553bc252cfa6f72f5c3f486410ac12e15d7cbacc1d0"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.ps1",
+      "mode": "100644",
+      "object": "63df0290e3ab217fe0eb51b081022919769766fd",
+      "bytes": 735,
+      "sha256": "1335e01c80e7b784874ef09712addcce052690ba273fe943f72cba79bb817ed7"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.sh",
+      "mode": "100644",
+      "object": "473adb0ce848e6d20e5d2e2d694f24b4c6ca6e67",
+      "bytes": 285,
+      "sha256": "955ce1789a2839dc0062ac9d7b66cd129c7c3eab1ea96072ce17e3cc50df8223"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/configure-xcode.rb",
+      "mode": "100644",
+      "object": "26c4372064b0253b3a4b5195eb815de0cf5efcb6",
+      "bytes": 1368,
+      "sha256": "e5bf728dfa9c5dbf08dc63dc980e62f631066936508fbf955fd5ef7edb527923"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/sync-zayit-upstream.py",
+      "mode": "100644",
+      "object": "f9d1161e3ad19631a014d443c947cfeed441a3ad",
+      "bytes": 1064,
+      "sha256": "8bea0b15d5a1a73fe4443720711b96f0cc7e0270427ddd84f66bf3b550edc278"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchAttributionView.swift",
+      "mode": "100644",
+      "object": "11f00c9ff04ed7be0f348ea4ccbf8acfb4ff5e68",
+      "bytes": 309,
+      "sha256": "c2e46e2cdcae9d95e6f872f3d10348e6927f335e9e55d47c7908e978aeca7aaa"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+      "mode": "100644",
+      "object": "ffb402b06f85d413a9099476334b94d85ac520dc",
+      "bytes": 1894,
+      "sha256": "3c132be38be2d18427741b9d0f4d85c0dc7cd87adc2a84a4e6f23817039baa33"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+      "mode": "100644",
+      "object": "107eb3214f47ae577622d30e93057ed71bee1298",
+      "bytes": 2945,
+      "sha256": "cfa1502dceb268e720a5897a90133b73842800bbbab489c3d21a39f97481dba0"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchFolderAccess.swift",
+      "mode": "100644",
+      "object": "c11036fed15b062b828594ee4d02a17af8faa45e",
+      "bytes": 4214,
+      "sha256": "48a6b7bc5b0a64c2586878a91ed4276d6a0809e84fae14414ee52c08deb6f731"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+      "mode": "100644",
+      "object": "53ef9cfdde162f94579e61d6e94fbbe4c1da470a",
+      "bytes": 5330,
+      "sha256": "0562a5c95d409b1dfda55e7929f50fdb9ebf5a589791c1b54b0dba929bb5bd83"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+      "mode": "100644",
+      "object": "9566f2825a27dca85a884ae9bc57b1884692a8a9",
+      "bytes": 655,
+      "sha256": "0c210cfa2b59554a37d2c1f6b4dd15e7c82f17326e2414f29f0fb2e4a9fd1d46"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchView.swift",
+      "mode": "100644",
+      "object": "0e4cd70eae257f389ace4a06cc4ab6dab5b91f9e",
+      "bytes": 4494,
+      "sha256": "e697739307f543eb11785ae6da3214f1f36724c9331f2e139153e3e928e819c6"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift",
+      "mode": "100644",
+      "object": "3c09ba0da39ac8e32f59b24c20133d12bf80efea",
+      "bytes": 5942,
+      "sha256": "cee94b30c92030d17077325245ddf4a0ca85b01b076e54496882ad4c020568df"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/SwiftTests/main.swift",
+      "mode": "100644",
+      "object": "f0bbfb149d4f19cd264c707479ac20aa38f25dfe",
+      "bytes": 4551,
+      "sha256": "3980076047ccb1441b52a8d38912f5d30a5833ecc34c221a3374781e76884f29"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Tools/index-builder/README.md",
+      "mode": "100644",
+      "object": "f93dd6ae37118d67a76f0188b6a9a9d60fd50861",
+      "bytes": 1258,
+      "sha256": "8f5a5a2bef0cb9ab8d4302130e814a42ea03cd87da372af18ede5b3888ace600"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Upstream/README.md",
+      "mode": "100644",
+      "object": "80bf4d4faeef03725b94064865d44c5c99e15945",
+      "bytes": 364,
+      "sha256": "4dba133b46e4ef39dcec18583ced8eee15e725c3d25591e8aa359520c4088050"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Upstream/UPSTREAM_COMMIT",
+      "mode": "100644",
+      "object": "a0a83d5afe099aa68e8208942d5041a6c4c8621c",
+      "bytes": 41,
+      "sha256": "a8ebd0e292c7a1f6ff8033605b1cb1a53c449c9ed1a3cbe5ffe202e2f404bf2c"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Upstream/UPSTREAM_MANIFEST.json",
+      "mode": "100644",
+      "object": "31479321e472913ec65a27b6110667f0829c88fa",
+      "bytes": 1394,
+      "sha256": "25dfdc207d2fded441638fc07a6636239cfdbcd0ec7d87a8248e0fd2c7e14d57"
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/VERIFICATION.md",
+      "mode": "100644",
+      "object": "e9184de6340ffd0f46d6de15d19207b45e7cdf4e",
+      "bytes": 872,
+      "sha256": "f15b764f8f17c7c3914595240fbc02913245543a0cf98c6b8514f0dfeaf50099"
+    },
+    {
+      "path": "docs/hq-integration/final-delivery-20261126/project-shortcuts-membership.json",
+      "mode": "100644",
+      "object": "3f04effdbb6898fe8a202d94a2cd1759b436710d",
+      "bytes": 446,
+      "sha256": "3119b929a129f3b45b6da873864d424a738639dcb611799540b160f547b53f24"
+    },
+    {
+      "path": "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json",
+      "mode": "100644",
+      "object": "af33d35d77c75faee3ebaa2f813ada59933f443b",
+      "bytes": 1426,
+      "sha256": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
+    },
+    {
+      "path": "docs/hq-integration/release-completion-20261129/HANLIN_CONSUMER_SOURCE_ADOPTION.json",
+      "mode": "100644",
+      "object": "465b48a3baae79847ba795b7872233f1836568ea",
+      "bytes": 1980,
+      "sha256": "fa9e4cbf91da67f0795ea348adfc44a5ecd3a63756889a2f5eb2350a15817191"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/PRODUCT_SOURCES.json",
+      "mode": "100644",
+      "object": "3cf9d1a6fca5b4462465f38eaf95a48b16e4f645",
+      "bytes": 2324,
+      "sha256": "454162a985277bb08315c7da1adf1cdce3732c3f4a3feb716f9d002889a6b60e"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/README.md",
+      "mode": "100644",
+      "object": "22f36de4451adeb572b41051b06233fb3c2b6454",
+      "bytes": 10001,
+      "sha256": "c9e7f11ca026c6509446e7cf344a5af70db08e8fe963fd7f108967b8a99e8083"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/provenance/PATH_PROVENANCE.json",
+      "mode": "100644",
+      "object": "9f05babe4e663c74d3582bb096c0128d12ed486f",
+      "bytes": 5949,
+      "sha256": "910edf5863da753dea32dfc19c727dcc91908455ba0550d8dbbfed7b59e863a6"
+    },
+    {
+      "path": "docs/hq-integration/wave3-final-20261127/PROJECT_COMPONENT_MEMBERSHIP_64c1e74a.json",
+      "mode": "100644",
+      "object": "4b7884c3d0f5ac0ffbbdc47d8c7c6a6fc5580f98",
+      "bytes": 1068,
+      "sha256": "3346e252518ba0e16e330fed3a778cb8ea5c945a72309babc2d25eb9a55ac07b"
+    },
+    {
+      "path": "docs/ui-routing/wave3-sefaria-native-surface-20261127/README.md",
+      "mode": "100644",
+      "object": "4e065b6ca0d8ba966df0ef4f99c9bbcd5715365a",
+      "bytes": 13954,
+      "sha256": "23155afb134a512dfda7d6829e7819d6e5f7a19e33806fcdc22dc1ada4a284e1"
+    },
+    {
+      "path": "docs/ui-routing/wave3-sefaria-native-surface-20261127/SOURCE_PROVENANCE.json",
+      "mode": "100644",
+      "object": "c2f6588fbb98cb935d6f10cb6b8e0dd8bfa6680f",
+      "bytes": 10583,
+      "sha256": "3179de968bcfcfaf7ee8ee82a527c537481da8f40d31ef2c8728b9e7adfd4f9e"
+    }
+  ]
+}

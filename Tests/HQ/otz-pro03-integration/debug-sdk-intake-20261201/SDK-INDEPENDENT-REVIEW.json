@@ -1,0 +1,365 @@
+{
+  "app_group_clarification": {
+    "audit_addendum_only": true,
+    "bundle_id": "com.davidpovarsky.chavrusatext",
+    "historical_scope": "Existing main application bundle/profile only",
+    "not_resolved": "No evidence in this Nov30 receipt that all four later System extension Bundle IDs have their own correct App Group assignments, provisioning profiles or entitlements. Keep OTZ-PRO01 current extension manual-assignment blocker open pending exact bundle/profile/entitlement evidence.",
+    "profile_api_id": "2498S5G3V2",
+    "profile_uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+    "resolved": "Original main-profile readback includes the three required App Groups, iCloud/APNs and existing distribution identity conditions described in the original report.",
+    "source_report": "docs/hq-integration/delivery-checkpoint-20261130/README.md",
+    "source_report_sha256": "13c620208b6473bba29be1483d56ef2d77245a4af6ef84eab286e8136a6a72a4"
+  },
+  "blocking_findings": [],
+  "changed_file_custody": [
+    {
+      "bytes": 19414,
+      "path": "Scripts/CI/SDKPrivateMirror/prepare_debug_job_admission.py",
+      "sha256": "f5fd31dce9764101d07cbc7eecff0df1c378edba10d9981f993b0744fe69d1e0"
+    },
+    {
+      "bytes": 9698,
+      "path": "Scripts/CI/SDKPrivateMirror/test_prepare_debug_job_admission.py",
+      "sha256": "e993a2f3ac6b5a60cbea014755df5665eb2c8a6511ac4d7766577552db21a82b"
+    },
+    {
+      "bytes": 13667,
+      "path": "Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json",
+      "sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0"
+    },
+    {
+      "bytes": 23218,
+      "path": "Scripts/CI/original_editor_current_hosted_ownership.py",
+      "sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5"
+    },
+    {
+      "bytes": 8007,
+      "path": "Scripts/CI/original_editor_debug_job_admission.py",
+      "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+    },
+    {
+      "bytes": 46006,
+      "path": "Scripts/CI/original_editor_hosted_admission.py",
+      "sha256": "0997bd552e7cb459fcfaf572222864c63f1da74ab778eb28f31fa999d0b497ca"
+    },
+    {
+      "bytes": 6187,
+      "path": "Scripts/CI/original_editor_hosted_routes.py",
+      "sha256": "34de7f6891122fa46ff6b2f8ecf23edc981628827a457893c192ee546919175d"
+    },
+    {
+      "bytes": 16973,
+      "path": "Scripts/CI/test_original_editor_debug_job_admission.py",
+      "sha256": "335d264a43e5e975864542de83955cf1d1e3a7825989f02038432670b9b14973"
+    },
+    {
+      "bytes": 23389,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/ACTUAL_RESTORATION.json",
+      "sha256": "958e122f61150dc8c81af5e62d2d409af45eefb5578310e80178c53e15a23e40"
+    },
+    {
+      "bytes": 4831,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/CONTROLS.json",
+      "sha256": "2e34cf3b509b941fb0cc063dbc872f3907e2aa160f41578b78ed10e8d89118d8"
+    },
+    {
+      "bytes": 10439,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/README.md",
+      "sha256": "c5e80c2b417adda4989410238ba84046a92446b8aa84e4d7aed65109163e65b7"
+    },
+    {
+      "bytes": 237,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/baseline-original-source-selector.json",
+      "sha256": "65d3dddf92754a7fa88bb0477b1d5f5ea546ec8eea3c3ec1394c03ef9bda0931"
+    },
+    {
+      "bytes": 861,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/baseline-original-source-selector.stderr",
+      "sha256": "d1e638d134e0e161eefceac3eef66d4d370afd79273e6a5456f986031707a910"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/baseline-original-source-selector.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2780,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/new-debug-controls-attempt1.log",
+      "sha256": "d52bac4b1adf66c4a245803e1625f5c71228734668a6e4e567fbf362250ea887"
+    },
+    {
+      "bytes": 1363,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/new-preparation-controls-attempt1.log",
+      "sha256": "68ac1752514a7741745077e48182adde4b360dd780fb874091a1e373a5c7893a"
+    },
+    {
+      "bytes": 9020,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/original-compatibility-0.log",
+      "sha256": "6e3fcd27ee779901d0b8ffc314b98dee5562dddb3e74eb26fd01e41abdfa425a"
+    },
+    {
+      "bytes": 2011,
+      "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/original-compatibility-1.log",
+      "sha256": "9ab2c12c76b11e496539d89df40df0010306f7896115df367aa834c223288550"
+    }
+  ],
+  "created_at": "2026-12-01T20:26:27.041847+00:00",
+  "decision": "NO_BLOCKING_FINDING_FOR_EXACT_EXPLICIT_DEBUG_JOB_SOURCE_ROUTE",
+  "independent_metadata_joins": {
+    "all_non_source_policy_fields_equal_original": true,
+    "metadata": [
+      {
+        "bytes": 8075,
+        "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/original-sdk-debug-46588607805-38d217775b3e-PACKET.json",
+        "sha256": "14fbe4446708cba4d0ea5c8b942b3c8782d52fe7885aacdc1280475b431657f8"
+      },
+      {
+        "bytes": 1815044,
+        "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/metadata/original-sdk-debug-46588607805-38d217775b3e-qualification.json",
+        "sha256": "6c8b9857db363378237f1cec150ff3fe1fc90471f0077adce464c69d7d8236d1"
+      },
+      {
+        "bytes": 443191,
+        "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/metadata/original-sdk-debug-46588607805-38d217775b3e-source_before.json",
+        "sha256": "e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec"
+      },
+      {
+        "bytes": 443191,
+        "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/metadata/original-sdk-debug-46588607805-38d217775b3e-source_after.json",
+        "sha256": "e902d9b86d0de618d7a23ce6ea70ae2e228103be0d6289a8f848543dbd3408ec"
+      },
+      {
+        "bytes": 747,
+        "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/metadata/original-sdk-debug-46588607805-38d217775b3e-RETENTION.json",
+        "sha256": "7a505110848df7d8c05abaa11e9eba5203e6bcf0f624ea3790cdf00d7795a4f9"
+      },
+      {
+        "bytes": 16036,
+        "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/metadata/original-sdk-debug-46588607805-38d217775b3e-original_source.json",
+        "sha256": "567a003b883073de5a51e22affac296c096ba2d1a5e743627f7ffe43bc187fae"
+      }
+    ],
+    "new_source_record_count": 49,
+    "old65_paths_dropped": [],
+    "old65_source_record_count": 26,
+    "original_helpers": {
+      "Scripts/CI/SDKPrivateMirror/mirror_qualified_sdk.py": {
+        "equal_parent": true,
+        "sha256": "324007629bbce7f5d4f5552b5295324404ae4a9f300dd61782e5e6cbe93a25b1"
+      },
+      "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+        "equal_parent": true,
+        "sha256": "65b1801e4258a8eaf7553ce13896caebcf86715b8de5ee9cd9357a58446b6c56"
+      },
+      "Scripts/CI/hq-original-editor-distribution.py": {
+        "equal_parent": true,
+        "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+      },
+      "Scripts/CI/retain-current-miniapps-evidence.py": {
+        "equal_parent": true,
+        "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+      }
+    },
+    "packet": {
+      "editor_ui_accepted": false,
+      "full_sdk_accepted": true,
+      "job_snapshot_conclusion": null,
+      "job_snapshot_status": "in_progress",
+      "status": "PASS_ORIGINAL_DEBUG_SDK"
+    },
+    "policy_field_count": 14,
+    "profile_sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0",
+    "qualification": {
+      "execution_identity": {
+        "producer_kind": "github-actions",
+        "run_attempt": "1",
+        "run_id": "46588607805",
+        "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265"
+      },
+      "external_consumer": "PASS",
+      "framework": "PASS",
+      "native_editor_ui_tests": 0,
+      "owner_status": "PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS",
+      "phase": "COMPLETE",
+      "run_attempt": "1",
+      "run_id": "46588607805",
+      "runtime_observations": [
+        {
+          "language": "en",
+          "status": "ACTUAL_IMPORT_LINK_RESOURCE_RUNTIME_PASS"
+        },
+        {
+          "language": "he",
+          "status": "ACTUAL_IMPORT_LINK_RESOURCE_RUNTIME_PASS"
+        }
+      ],
+      "source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+      "status": "ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS"
+    },
+    "retained_counts": {
+      "new": 24,
+      "original": 68
+    },
+    "retained_log_hashes_and_terminals": [
+      {
+        "path": "new-debug-controls-attempt1.log",
+        "sha256": "d52bac4b1adf66c4a245803e1625f5c71228734668a6e4e567fbf362250ea887",
+        "terminal_lines": [
+          "Ran 17 tests in 4.345s",
+          "OK"
+        ]
+      },
+      {
+        "path": "new-preparation-controls-attempt1.log",
+        "sha256": "68ac1752514a7741745077e48182adde4b360dd780fb874091a1e373a5c7893a",
+        "terminal_lines": [
+          "Ran 7 tests in 0.058s",
+          "OK"
+        ]
+      },
+      {
+        "path": "original-compatibility-0.log",
+        "sha256": "6e3fcd27ee779901d0b8ffc314b98dee5562dddb3e74eb26fd01e41abdfa425a",
+        "terminal_lines": [
+          "Ran 56 tests in 1.718s",
+          "OK"
+        ]
+      },
+      {
+        "path": "original-compatibility-1.log",
+        "sha256": "9ab2c12c76b11e496539d89df40df0010306f7896115df367aa834c223288550",
+        "terminal_lines": [
+          "Ran 12 tests in 0.140s",
+          "OK"
+        ]
+      }
+    ],
+    "reviewed_source": "98cc8383a5d6f3ba2ab1adfee9edce6dc3d98574",
+    "scope": "INDEPENDENT_READ_ONLY_METADATA_JOINS_NO_TEST_EXECUTION",
+    "source_before_after_byte_equal": true,
+    "source_observed_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+    "source_record_mismatches": []
+  },
+  "normalization_joins": [
+    {
+      "after_sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5",
+      "ast_equal": true,
+      "before_sha256": "0bbfb3f5c67fb5c7df420a9527ab3026b9009370721b6ef0e6c53e3881327274",
+      "path": "Scripts/CI/original_editor_current_hosted_ownership.py",
+      "sole_delta": "one extra EOF newline removed"
+    },
+    {
+      "after_sha256": "0997bd552e7cb459fcfaf572222864c63f1da74ab778eb28f31fa999d0b497ca",
+      "ast_equal": true,
+      "before_sha256": "7d8d4afb1caedc25b72921db95d31518474fb51753c6d9281a4b2b2d9879184c",
+      "path": "Scripts/CI/original_editor_hosted_admission.py",
+      "sole_delta": "one extra EOF newline removed"
+    }
+  ],
+  "ownership": {
+    "final_shared_publisher": "Unified Documents PRO03",
+    "reviewer_mac_dispatches": 0,
+    "reviewer_producer_dispatches": 0,
+    "reviewer_source_edits": 0,
+    "reviewer_test_runs": 0,
+    "root_integrator": "OTZ-PRO03 root only",
+    "sdk_source_writer": "SDK worker only"
+  },
+  "parent": "1f7d95ee3137284dadfcae9976417673739445e9",
+  "product_trees": {
+    "Maktabah-iOSNativeTests": {
+      "tree": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+      "unchanged": true
+    },
+    "Maktabah-iOSUITests": {
+      "tree": "4e2130f12ec18166a06c63a37a761929ea0d161a",
+      "unchanged": true
+    },
+    "Maktabah.xcodeproj": {
+      "tree": "73096703713035d7d74e50e7b439b83c33f46a0f",
+      "unchanged": true
+    },
+    "Source": {
+      "tree": "e000bbc7596d01ff8be08bf41a55e8e5df762f26",
+      "unchanged": true
+    },
+    "Vendor": {
+      "tree": "06073c9dc9cc80cfda2584ae152978deeefd8f04",
+      "unchanged": true
+    }
+  },
+  "remaining_gates": [
+    "Generate/review/commit exact current product-bound input and producer observation after source integration.",
+    "Original restored Apple toolchain, code signature, binary/Clang/module/shared-implementation/resource/privacy checks on coordinated Mac lane.",
+    "Actual original App build-for-testing and matching native UI/runtime/provider/physical acceptance.",
+    "Original Release simulator/device variants and final coordinated Archive/IPA/upload/Apple processing; Debug exception never closes them."
+  ],
+  "retained_producer_observation": {
+    "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/AUTHENTICATED_PRODUCER_OBSERVATION.json",
+    "scope": "Read retained authenticated observation and its actual run/job identity fields; no fresh network observation by this reviewer.",
+    "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+  },
+  "retained_restoration": {
+    "app_native_acceptance_granted": false,
+    "apple_signature_or_load_validation_executed": false,
+    "binary_sdk_admitted": false,
+    "bytes": 1549199570,
+    "files": 3297,
+    "path": "docs/hq-integration/otz-pro03-debug-sdk-20261201/ACTUAL_RESTORATION.json",
+    "release_acceptance_granted": false,
+    "sha256": "958e122f61150dc8c81af5e62d2d409af45eefb5578310e80178c53e15a23e40"
+  },
+  "reviewed_commit": "98cc8383a5d6f3ba2ab1adfee9edce6dc3d98574",
+  "reviewed_worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-sdk-20261201",
+  "reviewer": "OTZ-PRO-03-MiniApps / Native UI Acceptance",
+  "schema": "otzaria.pro03.independent-debug-sdk-security-review/1",
+  "scope": "READ_ONLY_SOURCE_DIFF_AND_RETAINED_METADATA_REVIEW; NOT_BINARY_SDK_OR_NATIVE_ACCEPTANCE",
+  "tests": {
+    "new_retained": 24,
+    "original_retained": 68,
+    "reviewer_runs": 0,
+    "scope": "Existing source-control logs/hashed inputs read and joined, not rerun.196 source-record refusal subcases are not added as196 independent native tests."
+  },
+  "verified_boundaries": [
+    {
+      "id": "explicit_default",
+      "result": "Absent marker keeps original whole-run success requirement. Marker must exactly match SELECTOR including false app/Release/archive booleans; no implicit job-success fallback.",
+      "source": "Scripts/CI/original_editor_debug_job_admission.py::workflow_conclusion; original_editor_hosted_admission.py::validate_configuration/validate_producer_metadata"
+    },
+    {
+      "id": "one_original_job",
+      "result": "Only anytype-swift repository1289863025/source38d217775b3ef8ec82d76ac82699db339708c265/tree d1eb1c9a9b0745c72e24c2614026261abc74c277/run46588607805/attempt1/job142440544804/Debug/iphonesimulator/arm64 are admitted by the marked route. Exact runner, interval, push branch/workflow/repository identities and original successful required steps remain checked."
+    },
+    {
+      "id": "truthful_outcomes",
+      "result": "Whole workflow remains completed failure; exact completed Debug job remains success; immutable packet retains its actual in_progress/null job snapshot. Separate completed-job corroboration is retained and output provenance includes both states.",
+      "source": "original_editor_debug_job_admission.py::producer_proof"
+    },
+    {
+      "id": "exact_profile",
+      "result": "Profile658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0 pins49 source records. All14 non-source ownership-policy fields equal the original; all26 prior65 source paths retained.13 implementation modules/12 direct Host products/separate Logging remain exact. Both historical profiles/default remain independent."
+    },
+    {
+      "id": "no_caller_awarded_qualification",
+      "result": "Caller-provided source/mirror digest cannot by itself award acceptance. Original10 source-asset identities and auxiliaryFINAL are hard-pinned; three original closure-receipt digests are fixed. Preparer rereads authenticated current GitHub repository/run/job/source/private-release assets, validates original source and EN/HE qualifications, joins same-byte mirrors and authenticated readback, and runs original committed final-source/NOTICE gate. Output is explicitly a proposal requiring commit and original restored-binary admission.",
+      "source": "SDKPrivateMirror/prepare_debug_job_admission.py::source_preflight/mirror_closure/prepare; original_editor_hosted_admission.py::validate_source_qualification"
+    },
+    {
+      "id": "private_provenance",
+      "result": "Source and mirror IDs are distinct, size/digest pairs must match, source asset creation times lie inside exact successful job, original source release is draft462283820 with fixed tag/target, mirror draft/unpublished/anonymous404 and current authenticated metadata/readback are required. Original per-variant mirror/preparer helpers are unchanged."
+    },
+    {
+      "id": "source_en_he",
+      "result": "Original fixed qualification is COMPLETE; exact source/run/attempt, source-before/after closure, native donor04e0ab2c/46259857756, untouched733 generated inputs, ownership observation and both actual EN+HE import/link/resource-runtime passes remain required. Actual native_editor_ui_tests stays0."
+    },
+    {
+      "id": "full_three_rejected",
+      "result": "Full-three route explicitly rejects marker before admission. Marker requires Debug schema3 and rejects Release/device/archive fields; original Release schemas, job/variant semantics, configuration gates and binary validator remain unchanged.",
+      "source": "Scripts/CI/original_editor_hosted_routes.py::load"
+    },
+    {
+      "id": "future_acceptance_not_pass",
+      "result": "New source profile status is REVIEWED_SOURCE_PROFILE_ONLY with acceptance booleansfalse. Actual restoration proves original archive bytes and actual Logging Mach-O topology on Google, while apple_signature_or_load_validation_executed=false and binary_sdk_admitted=false. No future Apple/native/Release condition is reported as already passed."
+    }
+  ]
+}

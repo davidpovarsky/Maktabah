@@ -1,0 +1,15 @@
+{
+  "audit_addendum_only": true,
+  "bundle_id": "com.davidpovarsky.chavrusatext",
+  "historical_scope": "Existing main application bundle/profile only",
+  "not_resolved": "No evidence in this Nov30 receipt that all four later System extension Bundle IDs have their own correct App Group assignments, provisioning profiles or entitlements. Keep OTZ-PRO01 current extension manual-assignment blocker open pending exact bundle/profile/entitlement evidence.",
+  "original_audit_sha256": "bfa7ce31d3bf3b46cc6a99469ef06f34aaf964cc22721a81336422ce567b8400",
+  "original_audit_unchanged": true,
+  "profile_api_id": "2498S5G3V2",
+  "profile_uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+  "resolved": "Original main-profile readback includes the three required App Groups, iCloud/APNs and existing distribution identity conditions described in the original report.",
+  "reviewer": "OTZ-PRO-03-MiniApps / Native UI Acceptance",
+  "schema": "otzaria.pro03.main-profile-scope-addendum/1",
+  "source_report": "docs/hq-integration/delivery-checkpoint-20261130/README.md",
+  "source_report_sha256": "13c620208b6473bba29be1483d56ef2d77245a4af6ef84eab286e8136a6a72a4"
+}

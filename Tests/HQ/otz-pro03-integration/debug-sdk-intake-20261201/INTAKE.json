@@ -1,0 +1,86 @@
+{
+  "app_acceptance_granted": false,
+  "application_source": "2593318783a129a209feeb1b3acf718a7df90dbf",
+  "application_trees": {
+    "Maktabah-iOSNativeTests": "7716bc2919099242f83d3d760750516dca291729",
+    "Maktabah-iOSUITests": "802752cca4241c02294b882a004be13b306f2933",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "binary_sdk_admitted": false,
+  "created_at": "2026-12-01T20:38:32.452084+00:00",
+  "files": {
+    "APP_GROUP_SCOPE_ADDENDUM.json": {
+      "bytes": 1154,
+      "sha256": "1e205934a0861b77dd44ef32ef24dfcb92a0b9be63e74c6a2bbe3d87ce17631c"
+    },
+    "EXACT-MATERIALIZATION.json": {
+      "bytes": 62056,
+      "sha256": "bca0e2358c10135b63ff42a6b28d25c86356530e2967ecf868b3cb22a0407285"
+    },
+    "ORIGINAL_RESULT.json": {
+      "bytes": 42644,
+      "sha256": "b7cfc562e19f288f2b72d0161fe676d80cb8bd1f03d28f545340684966a2fbee"
+    },
+    "PREIMAGE-REVIEW.json": {
+      "bytes": 6491,
+      "sha256": "44ebaf343df4c67d67ee18117118bdb7c88296ecfe6cdd05a187528472580dd7"
+    },
+    "README.md": {
+      "bytes": 5184,
+      "sha256": "aebe9c3c66300379311b9d12d0a3ba8c1daff193e6762d42361ae82623cc9291"
+    },
+    "RELEASE_SOURCE_CHECK.json": {
+      "bytes": 985,
+      "sha256": "6946672ff4532c6bdffba59b020a393d4bcb19b663f1aa5a3744ae32601d731f"
+    },
+    "RELEASE_SOURCE_CHECK_ATTEMPT1.json": {
+      "bytes": 496,
+      "sha256": "b31e9269eed8c37fa96d52a84900b4ecf55cb44789a5a0b89d464042a85028d8"
+    },
+    "RESULT.json": {
+      "bytes": 717,
+      "sha256": "c8dabc1909f5487a03ae551d34ef303ac27fd259399a469bd2f84231174ad470"
+    },
+    "SDK-INDEPENDENT-REVIEW.json": {
+      "bytes": 17711,
+      "sha256": "81b03649d743f26a35d68534bf5cd50725c744e6c208c7dc21a710ddc1aa59fd"
+    },
+    "SOURCE-GATE-INVOKED.py": {
+      "bytes": 4397,
+      "sha256": "ade54e9a6a86252b21f4d2dc93c66abb47834230cce63976af5011e3d7e4a254"
+    },
+    "WAVE_ACCEPTANCE_AUDIT.json": {
+      "bytes": 28397,
+      "sha256": "bfa7ce31d3bf3b46cc6a99469ef06f34aaf964cc22721a81336422ce567b8400"
+    },
+    "WAVE_ACCEPTANCE_AUDIT.md": {
+      "bytes": 10453,
+      "sha256": "566f31c74fa2b0777af51667d67d8ae1ef033aa1c123c37ba1249d8fa9f37c00"
+    },
+    "WAVE_ACCEPTANCE_AUDIT.original.md.gz": {
+      "bytes": 5148,
+      "sha256": "9bb8c0054867246a7a612c934e93417ca332cbbbb34f9869ffd1f3d2bb81368f"
+    },
+    "WAVE_ACCEPTANCE_AUDIT.retention.json": {
+      "bytes": 750,
+      "sha256": "36f92f24993cf686f443e1fb6f652f256257fc91ce056218c58ff073a462f5e5"
+    }
+  },
+  "gate_execution_head": "a8c28a53f91b60f01b10e8ba69ee4310ddab3c83",
+  "native_executions": 0,
+  "release_acceptance_granted": false,
+  "schema": "otzaria.root-debug-sdk-intake/1",
+  "sdk_intake": [
+    {
+      "integrated": "a3e5f428d9b467458008dbe422463c3e3009c984",
+      "original": "98cc8383a5d6f3ba2ab1adfee9edce6dc3d98574"
+    },
+    {
+      "integrated": "047483e58546420d6ed22fd241a2b3c1a1024aa9",
+      "original": "2bf1bda3415429e126c24c4a7f2eaa545dc0968d"
+    }
+  ],
+  "source_before_evidence_commit": "047483e58546420d6ed22fd241a2b3c1a1024aa9"
+}

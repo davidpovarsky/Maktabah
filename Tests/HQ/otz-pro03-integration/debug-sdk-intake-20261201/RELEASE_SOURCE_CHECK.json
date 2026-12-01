@@ -1,0 +1,39 @@
+{
+  "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "configurations": [
+    {
+      "id": "ipad11-native",
+      "oracles": 1,
+      "ui": 82
+    },
+    {
+      "id": "ipad13-native",
+      "oracles": 1,
+      "ui": 34
+    },
+    {
+      "id": "ipad13-largest-text",
+      "oracles": 0,
+      "ui": 1
+    },
+    {
+      "id": "iphone-native",
+      "oracles": 0,
+      "ui": 18
+    },
+    {
+      "id": "ipad13-production-release",
+      "oracles": 0,
+      "ui": 1
+    }
+  ],
+  "executed_at": "2026-12-01T20:38:32.393325+00:00",
+  "head": "047483e58546420d6ed22fd241a2b3c1a1024aa9",
+  "invocation_only_swift_path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin",
+  "manifest_sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
+  "native_executions": 0,
+  "owner_control_reruns": 0,
+  "status": "ORIGINAL_MANIFEST_DECLARATIONS_AND_HASHES_PASS",
+  "total_oracles": 2,
+  "total_ui": 136
+}
