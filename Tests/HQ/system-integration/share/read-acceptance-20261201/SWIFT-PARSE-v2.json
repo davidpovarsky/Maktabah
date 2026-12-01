@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-01T22:57:11.705126+00:00",
+  "status": "PASS",
+  "exit": 0,
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-swift-version",
+    "6",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance/Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
+  ],
+  "files": [
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+      "sha256": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d"
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "sha256": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d"
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+      "sha256": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+    }
+  ],
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Swift frontend syntax only; no Apple SDK or native execution."
+}

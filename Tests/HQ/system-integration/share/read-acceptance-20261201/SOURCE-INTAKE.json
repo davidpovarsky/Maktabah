@@ -1,0 +1,108 @@
+{
+  "started_at": "2026-12-01T22:40:15.889404+00:00",
+  "base": "5053e3c90b31f357d431ce563b986ed65c2bfa8e",
+  "worktree": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance",
+  "branch": "otz/pro01-r3-read-share-acceptance-20261201",
+  "steps": [
+    {
+      "args": [
+        "git",
+        "--git-dir=/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "otz/pro01-r3-read-share-acceptance-20261201",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance",
+        "5053e3c90b31f357d431ce563b986ed65c2bfa8e"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'otz/pro01-r3-read-share-acceptance-20261201')\n"
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-R3ReadShareAcceptance",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "5053e3c90b31f357d431ce563b986ed65c2bfa8e\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "symbolic-ref",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "otz/pro01-r3-read-share-acceptance-20261201\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "ls-files",
+        "--stage",
+        "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "cherry-pick",
+        "5144daa17ffe117ea046648a33ee60faed67d0fe"
+      ],
+      "exit": 0,
+      "stdout": "[otz/pro01-r3-read-share-acceptance-20261201 e453903979] test: verify original Safari selection before replacing Action query\n Date: Tue Dec 1 21:45:44 2026 +0000\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 1 file changed, 6 insertions(+), 1 deletion(-)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "e45390397998bb5735e842279d9e0c05bd8050fb\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "head": "e45390397998bb5735e842279d9e0c05bd8050fb",
+  "status": "",
+  "finished_at": "2026-12-01T22:40:45.369807+00:00",
+  "status_name": "PREPARED"
+}

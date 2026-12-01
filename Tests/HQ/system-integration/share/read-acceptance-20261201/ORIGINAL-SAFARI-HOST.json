@@ -1,0 +1,150 @@
+{
+  "path": "Tests/HQ/system-integration/runtime/foreign_host.py",
+  "sha256": "2666d76ab7eca2a69a2e716f50baf3601a2f1083416fc62f71d8a3dc49220b75",
+  "source": [
+    {
+      "line": 3,
+      "text": ""
+    },
+    {
+      "line": 4,
+      "text": "This is foreign authored content, not an app/provider/renderer replacement."
+    },
+    {
+      "line": 5,
+      "text": "No mutation endpoint exists. The textarea receives a real system paste after"
+    },
+    {
+      "line": 6,
+      "text": "the user-visible Action extension completes. Native Safari supplies selection"
+    },
+    {
+      "line": 7,
+      "text": "through its installed extension preprocessing API."
+    },
+    {
+      "line": 8,
+      "text": "\"\"\""
+    },
+    {
+      "line": 9,
+      "text": "from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer"
+    },
+    {
+      "line": 18,
+      "text": ""
+    },
+    {
+      "line": 19,
+      "text": "LANGUAGES = {"
+    },
+    {
+      "line": 20,
+      "text": "    \"he\": {\"select\": \"בחרו הערה לשיתוף\", \"returned\": \"המקור שהוחזר\","
+    },
+    {
+      "line": 21,
+      "text": "           \"heading\": \"מסמך בדיקה ב־Safari\", \"description\": \"המסמך מספק טקסט מחבר לגיליון השיתוף המקורי.\","
+    },
+    {
+      "line": 22,
+      "text": "           \"placeholder\": \"הדביקו כאן את המקור שהועתק\", \"direction\": \"rtl\"},"
+    },
+    {
+      "line": 23,
+      "text": "    \"en\": {\"select\": \"Select note for sharing\", \"returned\": \"Returned source\","
+    },
+    {
+      "line": 24,
+      "text": "           \"heading\": \"Foreign Safari host\", \"description\": \"This page provides authored text to the native Share sheet.\","
+    },
+    {
+      "line": 25,
+      "text": "           \"placeholder\": \"Paste the Action result here\", \"direction\": \"ltr\"},"
+    },
+    {
+      "line": 26,
+      "text": "}"
+    },
+    {
+      "line": 56,
+      "text": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    },
+    {
+      "line": 57,
+      "text": "<title>System surface acceptance</title>"
+    },
+    {
+      "line": 58,
+      "text": "<style>body{font:20px system-ui;margin:24px;max-width:65ch}button,textarea{font:inherit;padding:12px}"
+    },
+    {
+      "line": 59,
+      "text": "pre{white-space:pre-wrap;max-height:28vh;overflow:auto;border:1px solid #aaa;padding:12px}"
+    },
+    {
+      "line": 60,
+      "text": "textarea{display:block;width:95%;height:26vh}</style>"
+    },
+    {
+      "line": 61,
+      "text": "<h1>HEADING</h1><p>DESCRIPTION</p>"
+    },
+    {
+      "line": 62,
+      "text": "<button type=\"button\" id=\"select\">SELECT</button>"
+    },
+    {
+      "line": 63,
+      "text": "<pre id=\"note\" dir=\"auto\">NOTE</pre>"
+    },
+    {
+      "line": 64,
+      "text": "<label for=\"returned\">RETURNED</label>"
+    },
+    {
+      "line": 65,
+      "text": "<textarea id=\"returned\" aria-label=\"RETURNED\" placeholder=\"PLACEHOLDER\"></textarea>"
+    },
+    {
+      "line": 66,
+      "text": "<script>document.getElementById('select').addEventListener('click',()=>{"
+    },
+    {
+      "line": 67,
+      "text": " const range=document.createRange();range.selectNodeContents(document.getElementById('note'));"
+    },
+    {
+      "line": 68,
+      "text": " const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);"
+    },
+    {
+      "line": 69,
+      "text": "});</script></html>\"\"\""
+    },
+    {
+      "line": 70,
+      "text": "            for key, value in {\"LANG\": self.server.fixture_language, \"DIR\": labels[\"direction\"],"
+    },
+    {
+      "line": 71,
+      "text": "                               \"HEADING\": labels[\"heading\"], \"DESCRIPTION\": labels[\"description\"],"
+    },
+    {
+      "line": 72,
+      "text": "                               \"SELECT\": labels[\"select\"], \"RETURNED\": labels[\"returned\"],"
+    },
+    {
+      "line": 73,
+      "text": "                               \"PLACEHOLDER\": labels[\"placeholder\"], \"NOTE\": note}.items():"
+    },
+    {
+      "line": 74,
+      "text": "                page = page.replace(key, html.escape(value))"
+    },
+    {
+      "line": 75,
+      "text": "            data = page.encode()"
+    }
+  ]
+}

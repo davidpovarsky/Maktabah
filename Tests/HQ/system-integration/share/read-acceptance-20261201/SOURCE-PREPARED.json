@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-12-01T22:45:00.695035+00:00",
+  "parent": "e45390397998bb5735e842279d9e0c05bd8050fb",
+  "files": [
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+      "before": "15b5744badd2f1f9fb1d6835091073e7e1dcf0cca4ac43220a34383f6ce4bfc7",
+      "after": "b95eaa1011688fad5904d288ad8e24503a65df61b0dfddbcae9a5ff42f56c13f"
+    },
+    {
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "before": "8c3e73d2821853464069b6c7147b5633f84c524b21596b63ea5ad6eacb5e6a62",
+      "after": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d"
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+      "before": "bf285f00333f525e0621b1581ee2b2952b52be372c388b26fd430684026bb13b",
+      "after": "18da0aa579d4d34d2161d79ad10b96a37efde93a83b868bae18f8caf6fc98653"
+    }
+  ],
+  "patch_sha256": "7d3e79b514e11ffa0ee04f145f133928eeea8f1573875cd27d77bf95aba4f2ad",
+  "native_runs": 0
+}
