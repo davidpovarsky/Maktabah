@@ -1,0 +1,17 @@
+test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice (__main__.StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice) ... ERROR
+
+======================================================================
+ERROR: test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice (__main__.StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/Scripts/CI/test-study-release-runner-route.py", line 174, in test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice
+    insert_original_step('runtime27', 'Require explicit original Study source package for release')
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/Scripts/CI/test-study-release-runner-route.py", line 161, in insert_original_step
+    previous = original_steps[index - 1]['name']
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'name'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.197s
+
+FAILED (errors=1)

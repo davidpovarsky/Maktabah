@@ -1,0 +1,12 @@
+{
+  "schema": "otzaria.apple-compiler-diagnostic-count/1",
+  "execution_receipt_sha256": "49f6f607522df73661e9aa68c6cc454649338cea8d9d54d9a7b96b6911248ce7",
+  "log_sha256": "70d3c99f400b1c591b997ee999336eb583713786f3058bccd444746dff9b5eaf",
+  "log_bytes": 2537405,
+  "method": "one source-location diagnostic header per line, :line:column: warning/error",
+  "raw_warning_token_occurrences": 3198,
+  "source_location_warning_diagnostics": 1599,
+  "source_location_error_diagnostics": 0,
+  "full_log_retained": true,
+  "at": "2026-11-30T03:04:11.795816+00:00"
+}

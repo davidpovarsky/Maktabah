@@ -1,0 +1,11 @@
+import sys,unittest,json,hashlib,pathlib,datetime,time,platform
+source=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);names=json.loads(sys.argv[3])
+sys.path.insert(0,str(source/'Scripts/CI'))
+start=datetime.datetime.now(datetime.timezone.utc).isoformat();clock=time.monotonic()
+suite=unittest.TestLoader().loadTestsFromNames(['test_original_editor_current_hosted_ownership.'+n for n in names])
+with (out/'controls.log').open('x',encoding='utf-8',newline='\n') as log: result=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
+paths=['Scripts/CI/current-hosted-sdk-ownership-review.json','Scripts/CI/original_editor_current_hosted_ownership.py','Scripts/CI/test_original_editor_current_hosted_ownership.py','Scripts/CI/test-original-editor-hosted-admission.py','Scripts/CI/original_editor_hosted_admission.py','Scripts/CI/original_editor_shared_runtime.py','Scripts/CI/fixtures/current-hosted-ownership/Original-Package.resolved']
+files={p:{'bytes':(source/p).stat().st_size,'sha256':hashlib.sha256((source/p).read_bytes()).hexdigest()} for p in paths}
+value={'schema':'otzaria.host-sdk65bc-focused-portable-controls/1','status':'PASS' if result.wasSuccessful() and not result.skipped and result.testsRun==len(names) else 'FAIL','host_base':'54365005d203732bbb3d92d309cdb4ad2ba61e6b','sdk_source_sha':'65bc46aa427e2b82852205678425ee80911728ec','started_at':start,'finished_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'elapsed_seconds':round(time.monotonic()-clock,6),'python':sys.version,'python_executable':sys.executable,'platform':platform.platform(),'tests_run':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'selected_controls':names,'source_files':files,'controls_log_sha256':hashlib.sha256((out/'controls.log').read_bytes()).hexdigest(),'commands_are_synthetic':True,'native_commands':0,'network_requests':0,'sdk_acceptance':False,'host_acceptance':False}
+(out/'RESULT.json').write_text(json.dumps(value,sort_keys=True,indent=2)+'\n',encoding='utf-8',newline='\n')
+print(json.dumps(value,sort_keys=True));raise SystemExit(0 if value['status']=='PASS' else 1)

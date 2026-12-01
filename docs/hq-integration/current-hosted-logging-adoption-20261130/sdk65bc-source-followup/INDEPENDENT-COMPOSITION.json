@@ -1,0 +1,19 @@
+{
+  "schema": "otzaria.independent-bd9-device-source-composition/1",
+  "source_commit": "65bc46aa427e2b82852205678425ee80911728ec",
+  "baseline_commit": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "all_19_manifest_entries_present": true,
+  "unchanged_manifest_entries": 18,
+  "top_level_metadata_unchanged": true,
+  "new_release_inverse_edits": 2,
+  "release_text_inverse_to_bd9_exact": true,
+  "release_complete_original_inverse_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b",
+  "release_original_expected_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b",
+  "six_cancellation_inverse_pairs_exact": true,
+  "controller_preflight_only_inverse_exact": true,
+  "original_hanlin_preparation_moved_before_preflight_no_duplication": true,
+  "original_verify_adapters_ast_equal": true,
+  "native_commands": 0,
+  "tests_rerun": 0,
+  "sdk_qualification": false
+}

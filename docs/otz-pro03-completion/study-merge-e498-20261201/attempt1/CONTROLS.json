@@ -1,0 +1,50 @@
+{
+  "scope": "Changed route identity and combined original workflow preservation only; no native/SDK credit",
+  "results": [
+    {
+      "name": "runtime-routes",
+      "argv": [
+        "python3",
+        "Scripts/CI/test-retain-runtime27-release-evidence.py",
+        "R27Boundaries.test_all_three_exact_release_jobs_have_distinct_correct_identity",
+        "R27Boundaries.test_system_integration_owner_route_preserves_exact_job_source_attempt_and_worker",
+        "R27Boundaries.test_final_completion_owner_route_preserves_exact_job_source_attempt_and_worker",
+        "R27Boundaries.test_study_route_requires_release_exact_labels_worker_and_observed_group",
+        "R27Boundaries.test_miniapps_identity_push_probe_and_foreign_checkout_are_refused",
+        "R27Boundaries.test_authenticated_job_alias_attempt_and_runner_mismatches_are_refused"
+      ],
+      "exit": 0,
+      "duration_seconds": 1.205,
+      "log_sha256": "61c85ae582b6406bf6bbb0ec9f4b3280cbb3f208e9b5a049838f9e91adafe1a6",
+      "output": "test_alias_into_excluded_success_handoff_is_refused (__main__.R27Boundaries.test_alias_into_excluded_success_handoff_is_refused) ... ok\ntest_all_three_exact_release_jobs_have_distinct_correct_identity (__main__.R27Boundaries.test_all_three_exact_release_jobs_have_distinct_correct_identity) ... ok\ntest_authenticated_job_alias_attempt_and_runner_mismatches_are_refused (__main__.R27Boundaries.test_authenticated_job_alias_attempt_and_runner_mismatches_are_refused) ... ok\ntest_exact_raw_roots_include_original_editor_evidence_and_exclude_handoffs (__main__.R27Boundaries.test_exact_raw_roots_include_original_editor_evidence_and_exclude_handoffs) ... ok\ntest_execution_and_reviewed_transport_bytes_are_required_before_loading (__main__.R27Boundaries.test_execution_and_reviewed_transport_bytes_are_required_before_loading) ... ok\ntest_final_completion_owner_route_preserves_exact_job_source_attempt_and_worker (__main__.R27Boundaries.test_final_completion_owner_route_preserves_exact_job_source_attempt_and_worker) ... ok\ntest_full_raw_transport_preserves_failure_and_uploads_closure_last (__main__.R27Boundaries.test_full_raw_transport_preserves_failure_and_uploads_closure_last) ... ok\ntest_mid_retention_job_change_prevents_a_false_final_closure (__main__.R27Boundaries.test_mid_retention_job_change_prevents_a_false_final_closure) ... ok\ntest_miniapps_identity_push_probe_and_foreign_checkout_are_refused (__main__.R27Boundaries.test_miniapps_identity_push_probe_and_foreign_checkout_are_refused) ... ok\ntest_real_wrapped_jobs_shape_paginates_the_exact_run_attempt (__main__.R27Boundaries.test_real_wrapped_jobs_shape_paginates_the_exact_run_attempt) ... ok\ntest_study_route_requires_release_exact_labels_worker_and_observed_group (__main__.R27Boundaries.test_study_route_requires_release_exact_labels_worker_and_observed_group) ... ok\ntest_system_integration_owner_route_preserves_exact_job_source_attempt_and_worker (__main__.R27Boundaries.test_system_integration_owner_route_preserves_exact_job_source_attempt_and_worker) ... ok\ntest_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused (__main__.R27Boundaries.test_wrapped_jobs_malformed_duplicate_or_foreign_attempt_closure_is_refused) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 1.018s\n\nOK\n"
+    },
+    {
+      "name": "testflight-routes",
+      "argv": [
+        "python3",
+        "Scripts/CI/test-retain-testflight-private-evidence.py",
+        "TestFlightBoundaries.test_both_profiles_bind_exact_current_owner_runner_and_workflow",
+        "TestFlightBoundaries.test_system_integration_route_binds_labels_to_explicit_input_and_same_current_runner",
+        "TestFlightBoundaries.test_final_completion_route_binds_labels_to_explicit_input_and_same_current_runner",
+        "TestFlightBoundaries.test_study_route_binds_both_profiles_to_exact_observed_worker",
+        "TestFlightBoundaries.test_foreign_mode_profile_source_and_hosted_runner_are_refused"
+      ],
+      "exit": 0,
+      "duration_seconds": 1.443,
+      "log_sha256": "96b6f3d8e4f87ca92a56a52be8f743e7fc04b3f75f3de93b0d5632070ad0bdc2",
+      "output": "test_alias_to_unselected_signing_source_is_refused (__main__.TestFlightBoundaries.test_alias_to_unselected_signing_source_is_refused) ... ok\ntest_both_profiles_bind_exact_current_owner_runner_and_workflow (__main__.TestFlightBoundaries.test_both_profiles_bind_exact_current_owner_runner_and_workflow) ... ok\ntest_build_directory_number_and_ipa_path_cannot_select_other_output (__main__.TestFlightBoundaries.test_build_directory_number_and_ipa_path_cannot_select_other_output) ... ok\ntest_changed_job_after_parts_prevents_final_acceptance_like_receipt (__main__.TestFlightBoundaries.test_changed_job_after_parts_prevents_final_acceptance_like_receipt) ... ok\ntest_committed_input_and_reviewed_import_pin_are_not_replaceable (__main__.TestFlightBoundaries.test_committed_input_and_reviewed_import_pin_are_not_replaceable) ... ok\ntest_current_attempt_wrapped_jobs_shape_and_pagination_are_required (__main__.TestFlightBoundaries.test_current_attempt_wrapped_jobs_shape_and_pagination_are_required) ... ok\ntest_diagnostic_only_failure_before_build_number_does_not_invent_an_ipa (__main__.TestFlightBoundaries.test_diagnostic_only_failure_before_build_number_does_not_invent_an_ipa) ... ok\ntest_exact_original_sidecar_digest_and_absolute_path_are_both_required (__main__.TestFlightBoundaries.test_exact_original_sidecar_digest_and_absolute_path_are_both_required) ... ok\ntest_final_completion_route_binds_labels_to_explicit_input_and_same_current_runner (__main__.TestFlightBoundaries.test_final_completion_route_binds_labels_to_explicit_input_and_same_current_runner) ... ok\ntest_foreign_mode_profile_source_and_hosted_runner_are_refused (__main__.TestFlightBoundaries.test_foreign_mode_profile_source_and_hosted_runner_are_refused) ... ok\ntest_full_stream_preserves_one_ipa_and_failure_with_final_index_last (__main__.TestFlightBoundaries.test_full_stream_preserves_one_ipa_and_failure_with_final_index_last) ... ok\ntest_standalone_credentials_profiles_and_unselected_caches_are_not_read (__main__.TestFlightBoundaries.test_standalone_credentials_profiles_and_unselected_caches_are_not_read) ... ok\ntest_study_route_binds_both_profiles_to_exact_observed_worker (__main__.TestFlightBoundaries.test_study_route_binds_both_profiles_to_exact_observed_worker) ... ok\ntest_system_integration_route_binds_labels_to_explicit_input_and_same_current_runner (__main__.TestFlightBoundaries.test_system_integration_route_binds_labels_to_explicit_input_and_same_current_runner) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.235s\n\nOK\n"
+    },
+    {
+      "name": "combined-yaml",
+      "argv": [
+        "python3",
+        "Scripts/CI/test-study-release-runner-route.py",
+        "StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice"
+      ],
+      "exit": 1,
+      "duration_seconds": 0.452,
+      "log_sha256": "01ada7a371f9fb006cfe33a2516f8c20088acfcc86b02803474c91bf3a3303f2",
+      "output": "test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice (__main__.StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice) ... ERROR\n\n======================================================================\nERROR: test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice (__main__.StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/Scripts/CI/test-study-release-runner-route.py\", line 174, in test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice\n    insert_original_step('runtime27', 'Require explicit original Study source package for release')\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201/Scripts/CI/test-study-release-runner-route.py\", line 161, in insert_original_step\n    previous = original_steps[index - 1]['name']\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\nKeyError: 'name'\n\n----------------------------------------------------------------------\nRan 1 test in 0.197s\n\nFAILED (errors=1)\n"
+    }
+  ]
+}

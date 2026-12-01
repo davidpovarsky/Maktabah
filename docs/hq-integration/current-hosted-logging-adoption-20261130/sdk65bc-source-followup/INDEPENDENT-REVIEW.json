@@ -1,0 +1,214 @@
+{
+  "actual_fixture_finished_at": "2026-11-30T02:06:37.917204+00:00",
+  "actual_fixture_job": "job_32854b4c5700",
+  "actual_fixture_results": {
+    "all_command_log_hashes_match": true,
+    "all_commands_without_timeout": true,
+    "all_original_process_groups_drained": true,
+    "exact_handoff_bytes": 1617776,
+    "exact_handoff_files": 71,
+    "expected_original_unsigned_refusals": 4,
+    "native_export_positives": 3,
+    "original_command_receipts": 15,
+    "required_refusals": 15,
+    "same_source_fixture_inputs": 25,
+    "successful_commands": 11
+  },
+  "actual_fixture_source_commit": "4318c0e1f8ebbb89e215419cd4552fb070230a7c",
+  "baseline_commit": "bd9f405238e466d3a988f104fc18d2098cc29bf2",
+  "blocking_findings": [],
+  "evidence": {
+    "ACTUAL-EVIDENCE-BINDINGS.json": {
+      "bytes": 7244,
+      "sha256": "dc9ca07d9bae1e6b565aaf3cb4990e514e5803222a1efcb9a156da7008284d73"
+    },
+    "CANONICAL-COMMIT.json": {
+      "bytes": 156,
+      "sha256": "6292b51b77437f06804766976a17bc3c1a67af0bbd618436f0c9c95a8324c78f"
+    },
+    "CANONICAL-COMPARE.json": {
+      "bytes": 30839,
+      "sha256": "63f19a06d4429f3270f2125a0f6fe5a4cd4e4d83188c63bf3e9e7d1570bcefe9"
+    },
+    "HANDOFF-VERIFICATION.json": {
+      "bytes": 539,
+      "sha256": "79d29be870049d9dcc57caeef80480b174afa4fe70afaadd118c5d7babce7596"
+    },
+    "INDEPENDENT-COMPOSITION.json": {
+      "bytes": 912,
+      "sha256": "e536d748c5f9f46e124e0b09f295f94f02ac6e9dd5a31d0c7a78adffd41aa8da"
+    },
+    "REVIEWED-SOURCE-FILES.json": {
+      "bytes": 3643,
+      "sha256": "8234a80845db396386a4f30466e677fcfed454efc3bf0af416224332d1628f30"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/device-a0e-evidence/BD9_COMPOSITION_PASS.json": {
+      "bytes": 3013,
+      "sha256": "bfc00401fb2522fb32597ca097aa03350233812e656b1baa64f3a52022555ecb"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/device-a0e-evidence/device-cancellation-execution-1/GREEN.json": {
+      "bytes": 445,
+      "sha256": "864cc5409e32a49cd0b24f8288e51050c4a89d62d68a22a407fd8fb2006acc7c"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/device-a0e-evidence/device-cancellation-execution-1/RED.json": {
+      "bytes": 445,
+      "sha256": "54b0ebda3e6c25a34a948096dec50fab27d53e6e68d6710988037a666d7d1a32"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/HANDOFF_MANIFEST.json": {
+      "bytes": 15892,
+      "sha256": "473b981f484b57edc1e9a0c49a574e4c7ddc877446ea42b85212321610a730cb"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/SOURCE_MANIFEST.json": {
+      "bytes": 6627,
+      "sha256": "0a74c93fea9d71353f09b66fd75340b285da3b797f8041c8ce4a70b7eda23845"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/actual-device-fixtures-20261130-controller/RESULT.json": {
+      "bytes": 5078,
+      "sha256": "3d0921066edc8986dd7711f076496afcedc8b60dd72bdc45fa69636c683e6a12"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/python-device-evidence/RESULT.json": {
+      "bytes": 6524,
+      "sha256": "45a5e450cac0ef9aa6f3197f0595e6e5a694412d7b2547f162e92a48e2d13b20"
+    },
+    "source/Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/two-device-evidence/RESULT.json": {
+      "bytes": 9428,
+      "sha256": "ce5475ff4d7e83e5d0120657dc92261f55b1ca2d6401233b7f7ad61ba040d5f1"
+    }
+  },
+  "existing_portable_controls": {
+    "cancellation_green_failures": 0,
+    "cancellation_green_skips": 0,
+    "cancellation_green_tests": 7,
+    "cancellation_red_original_failures": 2,
+    "native_commands": 0,
+    "reused_matching_evidence": true,
+    "unchanged_boot_tests": 6,
+    "unchanged_install_tests": 6
+  },
+  "host_accepted": false,
+  "host_update": {
+    "add_other_twelve_reviewed_device_and_cancellation_inputs": true,
+    "algorithm_changes_required": false,
+    "change_exact_sdk_source_sha_and_tree": true,
+    "keep_original_direct_link_products": 12,
+    "keep_sdk_implementation_modules": 13,
+    "keep_separate_exact_logging_namespace": true,
+    "metadata_admission_granted": false,
+    "refresh_two_previously_pinned_input_hashes": [
+      "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json",
+      "Tools/OriginalEditor/hosted_sdk_job.py"
+    ],
+    "required_source_input_count_after_update": 25,
+    "source_review_files": [
+      "Scripts/CI/current-hosted-sdk-ownership-review.json",
+      "Scripts/CI/original_editor_current_hosted_ownership.py"
+    ],
+    "whole_successful_same_source_attempt1_producer_required": true
+  },
+  "limitations": [
+    "This is source and existing fixture review, not SDK qualification.",
+    "The failed bd9 hosted run remains failed; this proposal neither explains nor repairs its first English launch timeout.",
+    "A new genuine attempt1 Debug and both Release jobs must complete on the final exact source.",
+    "Three device packaging fixtures do not establish full SDK ABI, app UI, archive, App Store validation or TestFlight success.",
+    "The artifact contains exact text metadata; original framework, selected and signed binary evidence remains on the original owned Mac."
+  ],
+  "original_control_preservation": {
+    "controller_only_device_preflight_inverse_matches_bd9": true,
+    "current_hosted_logging_profile_metadata_unchanged": true,
+    "full_changed_release_inverse_matches_original_sha256": true,
+    "historical_default_owner_unchanged": true,
+    "logging_transport_workflow_paths_unchanged": true,
+    "new_release_inverse_edits": 2,
+    "original_files": 19,
+    "six_cancellation_rethrow_inverse_pairs_match_bd9": true,
+    "unchanged_manifest_entries": 18
+  },
+  "parent_commit": "4318c0e1f8ebbb89e215419cd4552fb070230a7c",
+  "production_and_control_files": {
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 35222,
+      "git_blob": "b015a0f9e108696da173b0056f3f0264d6a4ed37",
+      "sha256": "561f4c984f9c848ad60139ce1b78c3eaafffd8f78f7ebd1628a5ad914a7db567"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 91721,
+      "git_blob": "37e73450ed9213c346ecf8ce610eb2bf91b8a707",
+      "sha256": "2989f147382ce23646dcdf142e9d320ef071333d7056916ab168bc2867c62fd6"
+    },
+    "Tools/OriginalEditor/HostedSDK/apple_device_export_fixture.py": {
+      "bytes": 24490,
+      "git_blob": "6f3a6308e145430a0457f4a428d98a6f14345e4f",
+      "sha256": "e59360fbfc7aec680c2457f832e6d669e8db624c4e21d2a4f978fad6b5c86610"
+    },
+    "Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py": {
+      "bytes": 12678,
+      "git_blob": "e12fda875cd2debcd40a343d34a82b5145cc7528",
+      "sha256": "a7eeb5f29e88b638530f24ded1681fe5f8a7e21a8861f0a20ad4c79335fcd62b"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-exports.json": {
+      "bytes": 31001,
+      "git_blob": "9c52feaf9b1e2b7cb5e07cffa605c7ec4bff8e49",
+      "sha256": "79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-python-device-export.json": {
+      "bytes": 55948,
+      "git_blob": "2622e315dc5335526645dca03241d2826694e317",
+      "sha256": "523ec47b92cd650d99e589d0c044122c89f418119cb2d56dd6907b7b859a806d"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_consumer_cancellation.py": {
+      "bytes": 5447,
+      "git_blob": "b1a1e9eb314f8f07a519f2586b2d2c70073b955d",
+      "sha256": "8af88f6f08eb705ddfcba9c7e2a82b1d4598645ff47f8190c5bb2cfb1fdcb7d0"
+    },
+    "Tools/OriginalEditor/hosted_consumer_install.py": {
+      "bytes": 7361,
+      "git_blob": "5684f8e925e38ea61a5931fe9cdd724c544977b0",
+      "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc"
+    },
+    "Tools/OriginalEditor/hosted_device_export_preflight.py": {
+      "bytes": 7508,
+      "git_blob": "8f377284dc1ec06732339fa14ee9a2e0e9b89e90",
+      "sha256": "1683edb75194e4ce18e9b7327f57ca9e72a03d353f12240c34d113ee143f6007"
+    },
+    "Tools/OriginalEditor/hosted_libssh2_bitcode.py": {
+      "bytes": 20198,
+      "git_blob": "fe780c53b4c3039fa197af30ba28424693c81f5b",
+      "sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0"
+    },
+    "Tools/OriginalEditor/hosted_native_device_export.py": {
+      "bytes": 19123,
+      "git_blob": "48f50c9dca3e1ab90b64e2a1be732215446a7784",
+      "sha256": "92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935"
+    },
+    "Tools/OriginalEditor/hosted_python_device_export.py": {
+      "bytes": 12260,
+      "git_blob": "6fb81e8dc791a38fa17a9948ddabb763e4832db2",
+      "sha256": "1f0e55089463dec423c15c0aab88675c66bf1058ea83bfeac8a73e9eeb7c292a"
+    },
+    "Tools/OriginalEditor/hosted_python_device_preflight.py": {
+      "bytes": 5497,
+      "git_blob": "7df3973b3c6fe4af9015d726db333eb4a699414f",
+      "sha256": "9d2fa783dd233fa51f6b983a67898226b63b76197524ccd4ba43cb8a7282a431"
+    },
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 26189,
+      "git_blob": "5cecadf723e1a8b6e257f344b0cbea9be756d2e9",
+      "sha256": "c3326a9771b787f6d349ab21b10a1538cb8107b580f0b9e5d11cc0b453a0d7b4"
+    }
+  },
+  "review_actions": {
+    "builds": 0,
+    "fixtures_rerun": 0,
+    "native_commands": 0,
+    "producer_dispatches": 0,
+    "sdk_source_mutations": 0,
+    "test_suites_rerun": 0
+  },
+  "reviewed_at": "2026-11-30T02:55:49.130530+00:00",
+  "schema": "otzaria.independent-sdk-device-source-review/1",
+  "sdk_qualified": false,
+  "source_commit": "65bc46aa427e2b82852205678425ee80911728ec",
+  "source_tree": "6e241a1ad3a68d29cb0993faaa7657e8b2178c0d",
+  "status": "CLEAR_REVIEWED_SOURCE_ONLY",
+  "testflight_delivered": false
+}

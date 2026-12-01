@@ -20,6 +20,7 @@ on:
           - standard
           - system-integration
           - final-completion
+          - study-release
       validation_runner:
         description: Xcode 27 acceptance, or macOS 26 SDK diagnostics (cannot satisfy iPadOS 27 gate)
         required: true
@@ -69,6 +70,11 @@ on:
           - ui
           - release
           - toc-transport
+      study_source_asset:
+        description: 'Required for release: JSON descriptor of sealed genuine three-provider draft-release asset (repository, release_id, asset_id, bytes, sha256)'
+        required: false
+        type: string
+        default: ''
       ui_diagnostic_cases:
         description: Optional exact Suite/testMethod diagnostics (phone suite on iPhone, others on 11-inch); never satisfies the full matrix or Release gate
         required: false
@@ -87,7 +93,7 @@ env:
   RUNTIME27_HANDOFF_TRANSPORT: private-release-assets
 
 concurrency:
-  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}${{ inputs.runner_route == 'system-integration' && '-system-integration' || inputs.runner_route == 'final-completion' && '-final-completion' || '' }}
+  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}${{ inputs.runner_route == 'system-integration' && '-system-integration' || inputs.runner_route == 'final-completion' && '-final-completion' || '' }}${{ inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '-study-release' || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -118,7 +124,7 @@ jobs:
   runtime27:
     name: ${{ inputs.runtime27_mode == 'toc-transport' && 'Sefaria Apple Foundation transport55 (no Native UI)' || inputs.runtime27_mode == 'release' && 'Release build and prototype' || 'R27 real UI environment and acceptance' }}
     if: ${{ !inputs.books_updates_check_only && (inputs.runtime27_mode == 'probe' || inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release' || inputs.runtime27_mode == 'toc-transport') }}
-    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
+    runs-on: ${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '["self-hosted","macOS","ARM64","otzaria-study-release-20261130"]' || inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
     permissions:
       actions: read
       contents: write
@@ -212,6 +218,11 @@ jobs:
           path: build/DerivedData
           key: ${{ steps.runtime27_cache_key.outputs.key }}
           restore-keys: ${{ steps.runtime27_cache_key.outputs.prefix }}
+      - name: Require explicit original Study source package for release
+        if: ${{ inputs.runtime27_mode == 'release' }}
+        env:
+          STUDY_SOURCE_ASSET: ${{ inputs.study_source_asset }}
+        run: python3 Scripts/CI/study-layout-native.py check-source-descriptor --source-asset "$STUDY_SOURCE_ASSET"
       - name: Inspect real Xcode27 tools or execute reviewed native cases
         if: ${{ inputs.runtime27_mode != 'toc-transport' }}
         env:
@@ -220,6 +231,12 @@ jobs:
           RUNTIME27_MODE: ${{ inputs.runtime27_mode }}
           RUNTIME27_RELEASE_STAGE: ${{ inputs.runtime27_mode == 'release' && 'build' || '' }}
         run: python3 Scripts/CI/runtime27.py
+      - name: Build the additional original embedded observer in admitted products
+        if: ${{ inputs.runtime27_mode == 'release' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}
+        run: python3 Scripts/CI/study-layout-native.py build-observer --derived-data build/DerivedData
       - name: Bind original Debug and prototype products for sequential Release
         id: release_build_pack
         if: ${{ inputs.runtime27_mode == 'release' }}
@@ -303,11 +320,77 @@ jobs:
             build/artifacts/visual-*/**
           if-no-files-found: ignore
 
+  study-layout-native:
+    name: Additional Study22 and original embedded observer
+    needs: runtime27
+    if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}
+    runs-on: ${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '["self-hosted","macOS","ARM64","otzaria-study-release-20261130"]' || '"xcode-27"') }}
+    permissions:
+      actions: read
+      contents: read
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.hq_stage2_expected_sha }}
+          fetch-depth: 0
+      - name: Select the identical admitted SDK and runtime
+        run: |
+          python3 Scripts/CI/select-runtime27-toolchain.py --github-env \
+            --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" \
+            --report build/artifacts/study-toolchain-selection.json
+      - name: Import the unchanged original build handoff
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}
+          BUILD_ARTIFACT: ${{ needs.runtime27.outputs.release-build-artifact }}
+          BUILD_ARCHIVE_SHA: ${{ needs.runtime27.outputs.release-build-archive-sha }}
+          BUILD_PRIVATE_RELEASE: ${{ needs.runtime27.outputs.release-build-private-release }}
+          BUILD_PRIVATE_INDEX: ${{ needs.runtime27.outputs.release-build-private-index }}
+          BUILD_PRIVATE_INDEX_SHA: ${{ needs.runtime27.outputs.release-build-private-index-sha }}
+        run: |
+          args=(--kind build --consumer native --archive-sha "$BUILD_ARCHIVE_SHA")
+          if [[ "$RUNTIME27_HANDOFF_TRANSPORT" == private-release-assets ]]; then
+            args+=(--private-release "$BUILD_PRIVATE_RELEASE" --private-index "$BUILD_PRIVATE_INDEX" --private-index-sha "$BUILD_PRIVATE_INDEX_SHA")
+          else
+            args+=(--artifact "$BUILD_ARTIFACT")
+          fi
+          python3 Scripts/CI/runtime27-release-stages.py import "${args[@]}"
+      - name: Execute the original observer and all Study cases on actual devices
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}
+          STUDY_SOURCE_ASSET: ${{ inputs.study_source_asset }}
+        run: python3 Scripts/CI/study-layout-native.py run --source-asset "$STUDY_SOURCE_ASSET"
+      - name: Retain actual Study xcresults and native attachments
+        id: study_raw_upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-layout-native-raw
+          path: build/artifacts/study-layout/raw/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Bind the actual raw artifact without inferring workflow completion
+        if: success()
+        env:
+          EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}
+          STUDY_RAW_ID: ${{ steps.study_raw_upload.outputs.artifact-id }}
+          STUDY_RAW_SHA: ${{ steps.study_raw_upload.outputs.artifact-digest }}
+        run: python3 Scripts/CI/study-layout-native.py seal --raw-artifact-id "$STUDY_RAW_ID" --raw-artifact-sha256 "$STUDY_RAW_SHA"
+      - name: Retain independently verifiable Study gate evidence including failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-layout-native-evidence
+          path: build/artifacts/study-layout/evidence/
+          if-no-files-found: error
+
   runtime27-release-native:
     name: Release native matrix (partial acceptance)
     needs: runtime27
     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' }}
-    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
+    runs-on: ${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '["self-hosted","macOS","ARM64","otzaria-study-release-20261130"]' || inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
     permissions:
       actions: read
       contents: write
@@ -402,7 +485,7 @@ jobs:
     name: Release production upgrade and final acceptance
     needs: [runtime27, runtime27-release-native]
     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' && needs.runtime27-release-native.result == 'success' }}
-    runs-on: ${{ fromJSON(inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
+    runs-on: ${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '["self-hosted","macOS","ARM64","otzaria-study-release-20261130"]' || inputs.runner_route == 'system-integration' && '["self-hosted","macOS","ARM64","otzaria-system-integration-20261130"]' || inputs.runner_route == 'final-completion' && '["self-hosted","macOS","ARM64","otzaria-release-completion-20261130"]' || '"xcode-27"') }}
     permissions:
       actions: read
       contents: write

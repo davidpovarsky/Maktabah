@@ -26,6 +26,8 @@ SOURCE_PATHS = [
     'Source/Otzaria/Reading/OtzariaLineSourcesService.swift', 'Tests/HQ/sqlite/UnusedZstdBoundary.swift',
     'Source/LibraryBackend/LibraryBackendModels.swift',
     'Source/LibraryBackend/LibraryBackendProtocols.swift',
+    'Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift',
+    'Source/Sefaria/Domain/SefariaModels.swift',
     'Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift',
 ]
 ADAPTER_PATH = 'Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift'

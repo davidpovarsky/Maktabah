@@ -1,0 +1,63 @@
+{
+  "all_original_bytes_preserved": true,
+  "archive": {
+    "bytes": 19111,
+    "path": "raw-evidence.zip",
+    "sha256": "9dea80965867e58e8f500b25ab0dfb96229e9cc8d280ec7f7809c50714895fbe"
+  },
+  "files": {
+    "FILES.json": {
+      "bytes": 2094,
+      "sha256": "0f57f51d4dff82e04510a68df8c6962dbd08486cb4222e6f337dd8a8b17c466d"
+    },
+    "TRANSPORT.json": {
+      "bytes": 618,
+      "sha256": "6bd208d0a25b434b3a49eefd9f76a5aeedc8b508dbeb67bbde7b18229ffa50a1"
+    },
+    "diagnostic-progress-observation-1.json": {
+      "bytes": 8872,
+      "sha256": "a75fdfacd4720130878ae1f310cb5e48c73afe27531ea2466c6aa2fb1ddd6fac"
+    },
+    "evidence/COMMANDS.json": {
+      "bytes": 19482,
+      "sha256": "2e33166696b5dbd94f6065fc08648a818f05f0ba4635685480851f76e922f4e8"
+    },
+    "evidence/RESULT.json": {
+      "bytes": 11311,
+      "sha256": "04c509998e10529b23b6e449cbaa0ed9043945e4fb696b1ac3d32ce2db413bd3"
+    },
+    "evidence/consumer-boot.json": {
+      "bytes": 559,
+      "sha256": "979c64ca92d9d2e03ccdf676b3bb806e691742e8f04a9a300797eae59067ee63"
+    },
+    "evidence/consumer-en-observation.json": {
+      "bytes": 1940,
+      "sha256": "fddd4c799b552abc30517a18ad92e20e19e6a0ac006294fb0e000d2a1107e74c"
+    },
+    "evidence/consumer-he-observation.json": {
+      "bytes": 1944,
+      "sha256": "e7381d58009297e3f107afd57e266f94918ecf8a195e6fb1f567ca45323a92a2"
+    },
+    "evidence/consumer-install.json": {
+      "bytes": 501,
+      "sha256": "fa0ddfe1634ecc0721db3fa7f0f5548f8579317e4ad2792f9996b4370ead750a"
+    },
+    "evidence/executed-controller.py": {
+      "bytes": 12342,
+      "sha256": "fe23f90de66d078a01443fc8a131284556d2874b5a44811f8e740238b746f82f"
+    },
+    "inputs/INPUTS.json": {
+      "bytes": 6435,
+      "sha256": "78887d52c94add4188fe20ac8b951b2fa3dd28793d12166ef7d1ce991a76f5d8"
+    },
+    "inputs/independent-original-resource-oracles.json": {
+      "bytes": 467,
+      "sha256": "dd7adb9167ae717ab15c1698130ff3dedc3b288e1169a459a921a4d5d80d8e3f"
+    }
+  },
+  "original_failed_run": 46335203733,
+  "original_failed_run_changed": false,
+  "reason": "Original Windows INPUTS/TRANSPORT receipts contain CRLF. Store every original packet file without newline conversion inside ZIP, preserving its existing SHA256 and native provenance. Unmodified Git whitespace checking remains enabled for authored source and JSON.",
+  "schema": "otzaria.exact-native-diagnostic-evidence-archive/1",
+  "scope": "ONE_EXACT_RETAINED_CONSUMER_DIAGNOSTIC_ONLY_NOT_SDK_OR_MAKTABAH_QUALIFICATION"
+}

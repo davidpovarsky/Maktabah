@@ -1,0 +1,42 @@
+{
+  "Scripts/CI/fixtures/current-hosted-ownership/Original-Package.resolved": {
+    "actual_sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583",
+    "bytes": 17755,
+    "canonical_bytes": 17755,
+    "canonical_git_sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583",
+    "exact_or_source_only_crlf": true,
+    "source_crlf_only": false
+  },
+  "Scripts/CI/original_editor_hosted_admission.py": {
+    "actual_sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a",
+    "bytes": 45784,
+    "canonical_bytes": 45784,
+    "canonical_git_sha256": "e414add5a02e656371eff8bddbe7d9fc53fa3073050421529ea876b43c6de82a",
+    "exact_or_source_only_crlf": true,
+    "source_crlf_only": false
+  },
+  "Scripts/CI/original_editor_shared_runtime.py": {
+    "actual_sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e",
+    "bytes": 27643,
+    "canonical_bytes": 27643,
+    "canonical_git_sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e",
+    "exact_or_source_only_crlf": true,
+    "source_crlf_only": false
+  },
+  "Scripts/CI/test-original-editor-hosted-admission.py": {
+    "actual_sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1",
+    "bytes": 62234,
+    "canonical_bytes": 62234,
+    "canonical_git_sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1",
+    "exact_or_source_only_crlf": true,
+    "source_crlf_only": false
+  },
+  "Scripts/CI/test_original_editor_current_hosted_ownership.py": {
+    "actual_sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a",
+    "bytes": 27891,
+    "canonical_bytes": 27891,
+    "canonical_git_sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a",
+    "exact_or_source_only_crlf": true,
+    "source_crlf_only": false
+  }
+}

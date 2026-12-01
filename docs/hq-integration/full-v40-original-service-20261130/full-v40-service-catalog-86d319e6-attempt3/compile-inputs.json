@@ -1,0 +1,203 @@
+{
+  "added_genuine_dependency": [
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+    "Source/Sefaria/Domain/SefariaModels.swift"
+  ],
+  "catalog_source": {
+    "bytes": 19714,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift",
+    "sha256": "d8c92dbfe2c5daac1356da1651b82ba3ec2e8338691f2c40f309edf2f2595bb3"
+  },
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "-O",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "-module-cache-path",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/module-cache",
+    "-I",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1",
+    "-L",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1",
+    "-lTorahInspectorCore",
+    "-L",
+    "/opt/homebrew/Cellar/zstd/1.5.7_1/lib",
+    "-lzstd",
+    "-Xlinker",
+    "-rpath",
+    "-Xlinker",
+    "/opt/homebrew/Cellar/zstd/1.5.7_1/lib",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Core/Database/SQLiteDatabase.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Core/Database/ZstdShim.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Core/String+OtzariaText.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Data/OtzariaSchema.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Domain/OtzariaModels.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/LibraryBackendModels.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/LibraryBackendProtocols.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Source/Sefaria/Domain/SefariaModels.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/OriginalMaktabahTorahInspectorFormatting.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift",
+    "-o",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/original-natural-inspector-catalog"
+  ],
+  "core_command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "-O",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "-module-cache-path",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/module-cache",
+    "-emit-module",
+    "-emit-library",
+    "-module-name",
+    "TorahInspectorCore",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/Models.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/ProviderProtocols.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+    "-emit-module-path",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1/TorahInspectorCore.swiftmodule",
+    "-Xlinker",
+    "-install_name",
+    "-Xlinker",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1/libTorahInspectorCore.dylib",
+    "-o",
+    "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt1/libTorahInspectorCore.dylib"
+  ],
+  "core_manifest": {
+    "bytes": 2319,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/docs/hq-integration/wave2-20261127/reader/natural-inspector-targets/TORAH_INSPECTOR_CORE_CANONICAL_BLOBS.json",
+    "sha256": "970998c728f6096054c0005aa93ef5c23a299c341b48052d47588fdb707f47e4"
+  },
+  "core_sources": [
+    {
+      "bytes": 24592,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/Models.swift",
+      "sha256": "59a0c8639c8c778c67ff9c60db4b979e3ba7a39dff4c3fb669a54ae23dc113a0"
+    },
+    {
+      "bytes": 510,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/ProviderProtocols.swift",
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    {
+      "bytes": 461,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    {
+      "bytes": 17499,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "sha256": "519828f3d602811758d2698e00a06567b41d31d465b143175441f08873300040"
+    },
+    {
+      "bytes": 3444,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    {
+      "bytes": 355,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    {
+      "bytes": 3410,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+      "sha256": "994da5da2cb6b163083c7f3dea20cfe74c781211eea0f144b394a6d047affc97"
+    },
+    {
+      "bytes": 2005,
+      "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/build/SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    }
+  ],
+  "formatting_compiled_file": {
+    "bytes": 1430,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/full-v40-service-catalog-86d319e6-attempt3/OriginalMaktabahTorahInspectorFormatting.swift",
+    "sha256": "85b5c2613d4b84a61110ba5abb8d289f7669eeef198cba3e8a2f838bab1c4708"
+  },
+  "formatting_extraction": {
+    "addedPrefix": "import Foundation\nimport TorahInspectorCore\n\n",
+    "boundaryReason": "The original adapter file is iOS-conditional; this macOS source oracle compiles its byte-exact complete Formatting enum, not the whole adapter lifecycle.",
+    "compiledFileBytes": 1430,
+    "compiledFileSHA256": "85b5c2613d4b84a61110ba5abb8d289f7669eeef198cba3e8a2f838bab1c4708",
+    "completeEnumBytes": 1385,
+    "completeEnumSHA256": "03613d7c85f7adca47027a184f677020b0c2cb26825990f369bcfa118a1a0915",
+    "endByteExclusive": 49462,
+    "schema": 1,
+    "scope": "Unchanged formatting projection only; whole original provider.map and canonical Core.id compiled separately; native complete cache comparison remains required",
+    "sourceBytes": 49469,
+    "sourceSHA256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad",
+    "startByteInclusive": 48077
+  },
+  "original_helper": {
+    "bytes": 35424,
+    "path": "/Users/m1/builds/otzaria-unified-study-release-20261129/Maktabah/Scripts/CI/reader-v40-natural-inspector-catalog.py",
+    "sha256": "9d9892ffa03b2d3bc79676607a86de0f229942befd5f37ff1d54828c850487e4"
+  },
+  "scope": "Complete original services/provider.map/Core.id; exact full Formatting enum; original standalone host/DTO/no-op logging and unused-Zstd boundaries retained. No app/whole-adapter/cache/rendering claim.",
+  "source_sha256": {
+    "Scripts/CI/reader-v40-natural-inspector-catalog.py": "9d9892ffa03b2d3bc79676607a86de0f229942befd5f37ff1d54828c850487e4",
+    "Source/Core/Database/SQLiteDatabase.swift": "fb61c989bdb8698bbbc3c6aeac282fed3192488102d49a53e1137b3136918661",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": "30c2fc698a5f9acaed20156dc20a2e8a015893a18bc104f52f66f70dc04d39bc",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+    "Source/Otzaria/Domain/OtzariaModels.swift": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+    "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad",
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": "ba469fd3bda902397b4170ffe79d341591354e737bae3b6845ce1e8d099d759f",
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361",
+    "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "a7468b783f530958641918c23e3d654a31938446f9de0bdbb7211dfc5ab39cfb",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift": "d8c92dbfe2c5daac1356da1651b82ba3ec2e8338691f2c40f309edf2f2595bb3"
+  },
+  "swiftc": {
+    "bytes": 173118384,
+    "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+  },
+  "zstd": {
+    "bytes": 635280,
+    "path": "/opt/homebrew/Cellar/zstd/1.5.7_1/lib/libzstd.1.5.7.dylib",
+    "sha256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1"
+  }
+}

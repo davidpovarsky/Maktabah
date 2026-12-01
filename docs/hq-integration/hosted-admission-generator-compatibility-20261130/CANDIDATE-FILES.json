@@ -1,0 +1,17 @@
+{
+  "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+    "before_sha256": "f10ae64639534c97c1cd05a8e1e3b2f38e74aede920d13df174cc5c23424f53e",
+    "bytes": 24685,
+    "sha256": "25cfa288ee3dee4f9edf9aa2b6ba3baa09a30341f802f7f08e7d51cd512b1af6"
+  },
+  "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+    "before_sha256": "8ba88633289375d0a0a87de82e8055c3804dbdef91e5ac4635dc731039712692",
+    "bytes": 15407,
+    "sha256": "fac6a2265b5fa6184a6acd459ffc5f940478fe613a84bea5d95e3bd6d4895394"
+  },
+  "Scripts/CI/test_shared_host_product_scope.py": {
+    "before_sha256": "9bfcdd046ade475f62fcbdd5077f9d575c22e31df38722c92fc6af35ce95adc8",
+    "bytes": 36019,
+    "sha256": "a538a4a57d3565c9f1cabf366c70a665e38fc317ce840e8d431f1b04d684637a"
+  }
+}

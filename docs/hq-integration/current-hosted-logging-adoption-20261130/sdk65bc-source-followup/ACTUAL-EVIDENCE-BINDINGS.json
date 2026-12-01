@@ -1,0 +1,217 @@
+{
+  "actual_source_manifest_sha256": "0a74c93fea9d71353f09b66fd75340b285da3b797f8041c8ce4a70b7eda23845",
+  "matched_source_files": [
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_contract.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_process.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedRelease/release_signing.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/apple_device_export_fixture.py",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/native-device-evidence/device-fixture-attempt1/ACTUAL_RETAINED_BITCODE_PRESERVATION.json",
+      "basis": "current actual native proof byte-equal to retained earlier pure proof"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/native-device-exports.json",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/native-python-device-export.json",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/amplitude_simulator_signing.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/clang_product_closure.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/framework_products.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/framework_profile.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/generated_import_source.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_libssh2_bitcode.py",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_native_device_export.py",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_native_simulator_signing.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/hosted_python_device_export.py",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/local_execution.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/pbx_source.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/OriginalEditor/product_inventory.py",
+      "basis": "unchanged bd9 canonical source capsule"
+    },
+    {
+      "path": "Tools/Hanlin/assistant_native_artifacts.json",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/Hanlin/prepare_sdk.py",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/Hanlin/source.json",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/HostedSDK/native-simulator-signing.json",
+      "basis": "exact canonical 65bc bytes"
+    },
+    {
+      "path": "Tools/OriginalEditor/amplitude_simulator_signing.json",
+      "basis": "exact canonical 65bc bytes"
+    }
+  ],
+  "source_files_pending": [],
+  "actual_command_count": 15,
+  "actual_commands": [
+    {
+      "path": "build/python-device-evidence/release-seal-Python-identity.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/python-device-evidence/release-seal-Python-verify.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/python-device-evidence/release-seal-Python.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/native-device-libssh2-apple-bitcode-strip.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/native-device-libssh2-export-before-strict-signature.command.json",
+      "returncode": 1,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/native-device-libssh2-original-strict-signature.command.json",
+      "returncode": 1,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/native-device-libssh2-strip-tool.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/release-seal-libssh2-identity.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/release-seal-libssh2-verify.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-libssh2/release-seal-libssh2.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-openssl/native-device-openssl-export-before-strict-signature.command.json",
+      "returncode": 1,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-openssl/native-device-openssl-original-strict-signature.command.json",
+      "returncode": 1,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-openssl/release-seal-openssl-identity.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-openssl/release-seal-openssl-verify.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    },
+    {
+      "path": "build/two-device-evidence/positive-openssl/release-seal-openssl.command.json",
+      "returncode": 0,
+      "all_output_hashes_match": true,
+      "owned_group_drained": true,
+      "timed_out": false
+    }
+  ],
+  "native_commands_this_review": 0,
+  "fixtures_rerun": 0,
+  "sdk_qualification": false
+}

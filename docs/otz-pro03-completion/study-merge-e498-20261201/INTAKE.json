@@ -1,0 +1,28 @@
+{
+  "scope": "SOURCE_INTAKE_AND_CHANGED_CI_ROUTE_CONTROLS_ONLY",
+  "source_parent": "27d4ea5b3b2de8fbe0d43ea37934fb1c1cb776d0",
+  "merged_donor": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "unchanged_product_roots": [
+    "Source",
+    "Vendor",
+    "Maktabah.xcodeproj"
+  ],
+  "study_ui_sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+  "study_ui_delta": "405\t0\tMaktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+  "release_manifest_sha256": "15c750a5029f329c680eaf0ce8c07970ef1b432601a23b1f063a972b82dde3b1",
+  "release_manifest_preserved": true,
+  "study_gate_cases": {
+    "ipad": 19,
+    "iphone": 3
+  },
+  "actual_changed_route_controls": 27,
+  "combined_workflow_preservation_control": 1,
+  "native_tests_run": 0,
+  "sdk_retests": 0,
+  "source_binding_current": false,
+  "open": [
+    "New combined product source binding",
+    "Study test source hash in original release manifest; coordinated with OTZ-PRO-01 menu selector owner",
+    "Actual original SDK consumer admission and Apple acceptance"
+  ]
+}

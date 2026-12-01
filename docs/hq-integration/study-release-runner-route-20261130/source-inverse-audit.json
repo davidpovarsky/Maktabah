@@ -1,0 +1,66 @@
+{
+  "base_commit": "cada176113d9f832b23ba3913e1fb61fe50d320a",
+  "scope": "CANONICAL_GIT_SOURCE_BYTES_ONLY",
+  "status": "PASS",
+  "original_evidence_normalized": false,
+  "original_test_bodies_unchanged": true,
+  "files": [
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "base_sha256": "a256b4b76faf3e254bc31a724e5e2ea118094356e2501e041df565adb3e0b956",
+      "candidate_sha256": "44aa542299b014fbae09ab226b00978f047c274b74da4bfe8d5750eb9b7f300a",
+      "inverse_sha256": "a256b4b76faf3e254bc31a724e5e2ea118094356e2501e041df565adb3e0b956",
+      "exact_inverse": true
+    },
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "base_sha256": "594842aab08ddc17926d70ea9396b38ba6ffa23f2a58afeb472ea7a57c2781ff",
+      "candidate_sha256": "fa97548a61d740336e0dacab9e6cd4d6c568ac19317f0d390f805a036986059e",
+      "inverse_sha256": "594842aab08ddc17926d70ea9396b38ba6ffa23f2a58afeb472ea7a57c2781ff",
+      "exact_inverse": true
+    },
+    {
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "base_sha256": "3022dbad595c41ea28f6dc8d7f5aa25992e7ff98bb2f528a751b67d79138c24f",
+      "candidate_sha256": "760d08fa951999f3339e5d90de06010c5daef14de17e93f56c8424fe442a12aa",
+      "inverse_sha256": "3022dbad595c41ea28f6dc8d7f5aa25992e7ff98bb2f528a751b67d79138c24f",
+      "exact_inverse": true
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "base_sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1",
+      "candidate_sha256": "85bf42576865e44791d23754c5f4ba0727e9eab4c8dec93168431722cd2e4b38",
+      "inverse_sha256": "0579a10104e933c99f36731dfa162a0faafe21d9382bb6bc8dbc7d777ba2d7f1",
+      "exact_inverse": true
+    },
+    {
+      "path": "Scripts/CI/study-layout-native.py",
+      "base_sha256": "8f3b79e5ae1e11957c999ac267bc9327fa00af672f09b60230f2c5e00f5ce769",
+      "candidate_sha256": "b5e7395701ac4bb81a1cb0460eabf1e38e74f4e2f82174efcb383819a882d48a",
+      "inverse_sha256": "8f3b79e5ae1e11957c999ac267bc9327fa00af672f09b60230f2c5e00f5ce769",
+      "exact_inverse": true
+    },
+    {
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "base_sha256": "21a3aa52e531bb3170b857ea76c9861f201abec98b9de2b42b41dd84d453a68e",
+      "candidate_sha256": "7d05d2367c86da69e863470fe73a41e754729e213d676d4407ca0bfcd7bd4bf2",
+      "inverse_sha256": "21a3aa52e531bb3170b857ea76c9861f201abec98b9de2b42b41dd84d453a68e",
+      "exact_inverse": true
+    },
+    {
+      "path": "Scripts/CI/test-retain-testflight-private-evidence.py",
+      "base_sha256": "7c3149b71c0d8557698049d2b686c2176ad51a8f0f5e3c9f2d5cbbc5194d8113",
+      "candidate_sha256": "f9adc42f501b40f2e44b63d0066e72309866a67e0dbf0e217de889a4060267ae",
+      "inverse_sha256": "7c3149b71c0d8557698049d2b686c2176ad51a8f0f5e3c9f2d5cbbc5194d8113",
+      "exact_inverse": true
+    },
+    {
+      "path": "Scripts/CI/verify-study-layout-release-gate.py",
+      "base_sha256": "76be583e87a7e97e17a69aec78952795e44c544ee9d617bc0edd5b432f1ee4c5",
+      "candidate_sha256": "4ffe300aa2ec387e0f952cca8af072093b254d743ecbb0bbf9f0b02346322996",
+      "inverse_sha256": "76be583e87a7e97e17a69aec78952795e44c544ee9d617bc0edd5b432f1ee4c5",
+      "exact_inverse": true
+    }
+  ],
+  "added_control": "Scripts/CI/test-study-release-runner-route.py"
+}

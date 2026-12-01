@@ -1,0 +1,1234 @@
+{
+  "actual_binary_module_declarations": {
+    "AI_Hanlin": {
+      "Modules/AI_Hanlin.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 528076,
+        "sha256": "2876120fadda13c6c68915c9b244b99cccd2ab54c34f466d80905fd5426efb38"
+      },
+      "Modules/AI_Hanlin.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/AI_Hanlin.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 73468,
+        "sha256": "d13f4702c186c655ed9bdbdfe9e281ead6386b53015e0e5b8f085bc8b6580971"
+      },
+      "Modules/AI_Hanlin.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 2479568,
+        "sha256": "69f712a4c6339cf6690bbc628c266dd0ff76d0c112a492868f43811e24aa6ca3"
+      }
+    },
+    "FloatingPanel": {
+      "Modules/FloatingPanel.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 152080,
+        "sha256": "8646a03d39cb4a249fc26fbfcbeedeff0604ff27d2fab4dbf7a45a5ef4685974"
+      },
+      "Modules/FloatingPanel.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/FloatingPanel.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 86896,
+        "sha256": "35cb37786ad43f4a0d0f88d0235539dccb4f5bb4a3391b625e330cbaae599fce"
+      },
+      "Modules/FloatingPanel.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 493404,
+        "sha256": "6398203aa1e1d3f3038a41f75bf942e64a36a22b8ed556a6c1a9e018aa2868dc"
+      }
+    },
+    "HanlinAgentCore": {
+      "Modules/HanlinAgentCore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 32940,
+        "sha256": "00266576e7814656b2af2f122b2a3962fd2452ef10b96b1319c681013ccc0e06"
+      },
+      "Modules/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 17184,
+        "sha256": "7e45f81cd405d31c06b2bad16ea95146a23578e1615a6b933b59aa5130c4f83e"
+      },
+      "Modules/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 198216,
+        "sha256": "104dcfa01b42764a1c004e65b932424ccf570d07eb320f36efebb46b661c86d9"
+      }
+    },
+    "HanlinChatCore": {
+      "Modules/HanlinChatCore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 103816,
+        "sha256": "4d8f7fd0f16606a8e53b3ca7a722a542e46bd0a8d992839250668afcdb19dfd1"
+      },
+      "Modules/HanlinChatCore.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinChatCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 26056,
+        "sha256": "f4d2db80fc5d954aabedd459d0f2d56d33a41f5e602d5593b23bf09e795e9db7"
+      },
+      "Modules/HanlinChatCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 523108,
+        "sha256": "b9c27ec312ec2009633ca9841d34634594ca2e0b5dacc813de9c5dcf33889e2d"
+      }
+    },
+    "HanlinChatUI": {
+      "Modules/HanlinChatUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 134140,
+        "sha256": "fdb31e28c8d39269f5cf14c8ac9b368ee9c75c0fac447f8c5fd28884930e5e17"
+      },
+      "Modules/HanlinChatUI.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinChatUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 30288,
+        "sha256": "6574db29f3a5fc65d53da63821565553c287af1a93c11f909db5c8866e02bb89"
+      },
+      "Modules/HanlinChatUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 766516,
+        "sha256": "98cd20097b5cc36f024ff9c9e0235722d880b05f84a1e29e9971ff43ddd4a4c1"
+      }
+    },
+    "HanlinHostContracts": {
+      "Modules/HanlinHostContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 47128,
+        "sha256": "b25ab379568c39c95aec5346e26d4ffe0845ff093e320da3aac2b85d34ea5291"
+      },
+      "Modules/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 12484,
+        "sha256": "bc958cb91e3295ffbafcbba80453bb98bb83ad171c779c850f7bdb1cdf71b8fe"
+      },
+      "Modules/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 273024,
+        "sha256": "9acf06ab5ba687119258af0a442c8b3464f058cdd3f77f7bc6196c1f4591ed7e"
+      }
+    },
+    "HanlinPlatformContracts": {
+      "Modules/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 341668,
+        "sha256": "2a6e649e30f4dff804f7bb9801720b5413429a4bf55cb4255f2ab62992de7fbb"
+      },
+      "Modules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 42156,
+        "sha256": "160f4e3445189f7021b251aaf0ab9da7103e625e5008fda704986379ae426916"
+      },
+      "Modules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 2231972,
+        "sha256": "5dbde2753df72d56b4ccc66da4d703128f47d86efe706eabfff9c16b07ef0a4a"
+      }
+    },
+    "HanlinPresentationKit": {
+      "Modules/HanlinPresentationKit.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 52372,
+        "sha256": "b58f5459fcb1951c5f6e4696d3aec8df04ec200e6ae57ddd2aa08b46e3628119"
+      },
+      "Modules/HanlinPresentationKit.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinPresentationKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 9736,
+        "sha256": "a6d289076df45135a4f40ae79370898185f361b26853ee1da0231164a293ddd6"
+      },
+      "Modules/HanlinPresentationKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 308200,
+        "sha256": "b90c5c3e26f6fdfed965f4499a7035528869a115ce4df8b68548c57718fd084f"
+      }
+    },
+    "HanlinRichUI": {
+      "Modules/HanlinRichUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 13512,
+        "sha256": "19f2a605c2d021089f5d6c761ede80a51715d2621fc080294ef61f703e04e078"
+      },
+      "Modules/HanlinRichUI.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinRichUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 2008,
+        "sha256": "9cf6013b8ae037524c3a1729320f6876c7ae1707327a6336ede2c66790ef18dc"
+      },
+      "Modules/HanlinRichUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 136184,
+        "sha256": "7a7a6a1ebd23befe9d0c5b8ecd564c466e560a3efff10a3f37787ffc442d1bdd"
+      }
+    },
+    "HanlinScriptUI": {
+      "Modules/HanlinScriptUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 39692,
+        "sha256": "09896455e7980aa17d587f22dadc0f1861e11d614c85b6a35cadfed23f0b5951"
+      },
+      "Modules/HanlinScriptUI.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/HanlinScriptUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 636,
+        "sha256": "639da83e48f99c8d16c2a00eebe2a9af61f6f38a044b3bd9d5293bbd6f7b896d"
+      },
+      "Modules/HanlinScriptUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 332772,
+        "sha256": "f143b4a7515432c6e598442c893b25d6c3ea34cf986499140b71b2ee03cb4ccf"
+      }
+    },
+    "Logging": {
+      "Modules/Logging.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 61208,
+        "sha256": "83c71bd84d9c77193ada8c0e011557aeed11e34752f731ea2a5fce9fc5f27195"
+      },
+      "Modules/Logging.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/Logging.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 59976,
+        "sha256": "e677c8929fa0da7007f51f6f882c0dc6d891a9bbeb01a7a08db6f4a6d055aad3"
+      },
+      "Modules/Logging.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 200372,
+        "sha256": "f2df301fbaff01039b9979e7d185649b74dae4bb260427aeda17ec48cc6abbb3"
+      }
+    },
+    "TorahInspectorCore": {
+      "Modules/TorahInspectorCore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 60352,
+        "sha256": "903c27f66e716c1e0c388911e512b7f8064a2295b0b82cfeef9a1b108cc8385b"
+      },
+      "Modules/TorahInspectorCore.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/TorahInspectorCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 3932,
+        "sha256": "f605d377bf11223bf417ce37ba0f5ba1117e951478cd94b9d5f5dde1ab6b25fb"
+      },
+      "Modules/TorahInspectorCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 325380,
+        "sha256": "96788f685e42c8996147427b64fcdabe9777563920c336b204d90c900dbb8aa6"
+      }
+    },
+    "TorahInspectorUI": {
+      "Modules/TorahInspectorUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 83228,
+        "sha256": "918bb3fbb702fe5f7e8802bada2fa0b1b81a6c27eb5a85010a765a334ce34338"
+      },
+      "Modules/TorahInspectorUI.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/TorahInspectorUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 9712,
+        "sha256": "80db0806fb833073cbcadcd20333cb2baa31e38e45b499f8d07e4a9a82cac907"
+      },
+      "Modules/TorahInspectorUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 503840,
+        "sha256": "6148297b3a4aecc3b8c04aa2832438ce682d161563cec61bfd1d3dd33edab5a3"
+      }
+    },
+    "ZIPFoundation": {
+      "Modules/ZIPFoundation.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo": {
+        "bytes": 99660,
+        "sha256": "2de45df9b39ec35704f9289f778d7d37398fe7dc6d1432c57a67ea7fcdc1491e"
+      },
+      "Modules/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.abi.json": {
+        "bytes": 149,
+        "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+      },
+      "Modules/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc": {
+        "bytes": 31000,
+        "sha256": "ae10f7dcd8eb7fc9c2abb3acb6004532e2d083a358da29732a2825e49294779e"
+      },
+      "Modules/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule": {
+        "bytes": 232296,
+        "sha256": "f77f45c674ba5260c9b81626699f17537cdc3dddad9917c23ea04ef293c98eff"
+      }
+    }
+  },
+  "actual_command_count": 59,
+  "actual_consumer_image_count": 3,
+  "actual_dynamic_framework_count": 27,
+  "actual_framework_header_count": 29,
+  "actual_static_frameworks": [
+    "Lib",
+    "Sentry"
+  ],
+  "actual_swift_log_pin": {
+    "identity": "swift-log",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/apple/swift-log.git",
+    "state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "version": "1.6.2"
+    }
+  },
+  "actual_symbol_image_count": 30,
+  "analyzer_sha256": "5539c9f74281c41a4e3747f45aea40b4ae735772562c471ebc98f8ce20fe4a73",
+  "authenticated_inputs": {
+    "hosted-sdk-controller/original-shared-runtime-ownership.command.json": {
+      "bytes": 958,
+      "sha256": "ee876ceea00598302cd87490b4188bd1aba058f1d956fdc49f06a216c8001f29"
+    },
+    "hosted-sdk-evidence/framework-distribution.json": {
+      "bytes": 1595863,
+      "sha256": "c2ea23c278bbdde911b944ef2866e6cbdd8cfec7033cc3fa9fcfe925e5367a1b"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AmplitudeCore.command.json": {
+      "bytes": 619,
+      "sha256": "4c9080e4fe7a2ad29be789e53849bd57d513a1860b543101b02af6fc8a2b6d61"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AmplitudeCore.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AmplitudeCore.stdout.log": {
+      "bytes": 17003,
+      "sha256": "8fe4e877018250170df148abf7fbb6efb2966553fd2df91d05c40528b8b8cd30"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.command.json": {
+      "bytes": 685,
+      "sha256": "a906c852493897e49add7247b94e599785d50febe4ab322c722ba423e9822643"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.stdout.log": {
+      "bytes": 2054,
+      "sha256": "d2b83ea3f3d08e62bc5dc01e9b182daa8ce82f4bb6cde776e3cc996b942aeb09"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnytypeCore.command.json": {
+      "bytes": 615,
+      "sha256": "5e822c9300c599c728ea9ff2e2a2a2bfe46e689e3ef19fd118993150862ca2c6"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnytypeCore.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnytypeCore.stdout.log": {
+      "bytes": 38521,
+      "sha256": "7c93ce37b5c38ee8e64bf0d6c44b7a2673214031693eb02c117d50a95f74990f"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnytypeOriginalEditor.command.json": {
+      "bytes": 635,
+      "sha256": "da38717ebf9c4b4b9351a72f38182302a75979389c85d8dd333d861b8cb1e2dc"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnytypeOriginalEditor.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AnytypeOriginalEditor.stdout.log": {
+      "bytes": 14633418,
+      "sha256": "dbed614337bbb14d9add37a017fe737186c1d0ba558a8597febccfe63a51fefa"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AppTarget_-256A0C750C206F_PackageProduct.command.json": {
+      "bytes": 673,
+      "sha256": "53bb9a255abe175eb1ad76408deb4e708bd08ff780f3ce7aeff07adf0173c4ec"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AppTarget_-256A0C750C206F_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-AppTarget_-256A0C750C206F_PackageProduct.stdout.log": {
+      "bytes": 476,
+      "sha256": "05097b37709bff9a61c9ca11e7d59844dcd7a882a020ef7b39a8c6a45f95f498"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-BigInt_175F1397B99A03_PackageProduct.command.json": {
+      "bytes": 665,
+      "sha256": "aeb97600b28e104ed5329d0455498a4dfeeac0b905d9047823d11e6e51cb977f"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-BigInt_175F1397B99A03_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-BigInt_175F1397B99A03_PackageProduct.stdout.log": {
+      "bytes": 14105,
+      "sha256": "2cf972b5067de240359e499aead13b44645a322b69555c3b5b7b1029e351b064"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Crypto_17A3B1FFC41E47_PackageProduct.command.json": {
+      "bytes": 665,
+      "sha256": "13ece366e51049b7a3c2308fe55a30825453becd766a5664e5d50a437ca4bf8e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Crypto_17A3B1FFC41E47_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Crypto_17A3B1FFC41E47_PackageProduct.stdout.log": {
+      "bytes": 1120,
+      "sha256": "5dfecd8b0e5483d2ef3ed91fd0097197a77bed18525db2c4974da3cf454298b3"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Factory_32A9B87E1196645F_PackageProduct.command.json": {
+      "bytes": 671,
+      "sha256": "38e2746df9bfacef3656598f8e649878fe40424fc0d723155b78761e0fc6681f"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Factory_32A9B87E1196645F_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Factory_32A9B87E1196645F_PackageProduct.stdout.log": {
+      "bytes": 28387,
+      "sha256": "bf32dc386281bd0e465f92fd2cad1ad291247c0bc0d5111e16314ffab86be661"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Logger.command.json": {
+      "bytes": 605,
+      "sha256": "4c72c744facd9335c35b997543c46337f2646d43fff411d94c75acde484c52b0"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Logger.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Logger.stdout.log": {
+      "bytes": 461873,
+      "sha256": "6b8fbe55db907e520dbe285111f90e3b17776b56b59a6dc39d8d771bcf21bc71"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Logging_35C93DA702091ECE_PackageProduct.command.json": {
+      "bytes": 671,
+      "sha256": "549245aceda7ea4562f79efc298893eb98c67f6f99634acb7b33ee3a5dd8a886"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Logging_35C93DA702091ECE_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Logging_35C93DA702091ECE_PackageProduct.stdout.log": {
+      "bytes": 17730,
+      "sha256": "d3ccc7338f7f4a3e322b738625841a5bc38a03362f0c78397c1ed8b16ee66f1e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-NodeMobile.command.json": {
+      "bytes": 613,
+      "sha256": "85940077acca182c8f56482d6797906ca8ba18880df0baed47841a76a0ee08da"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-NodeMobile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-NodeMobile.stdout.log": {
+      "bytes": 12,
+      "sha256": "68151a3e86dc8e5cbe95065eb2d6cde0421b1a63bc5f2ae26028052357846de0"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-NotificationsCore_5AD5AD79262EBF4_PackageProduct.command.json": {
+      "bytes": 689,
+      "sha256": "f6789ab82cfe9c27521088bd395714577ededcacb92be2698adf93002219288a"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-NotificationsCore_5AD5AD79262EBF4_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-NotificationsCore_5AD5AD79262EBF4_PackageProduct.stdout.log": {
+      "bytes": 13714,
+      "sha256": "7466d629ea5decf0d021ffa26bc72050c7e218a5a0a34d98987bdf5364df539e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-OriginalEditorSharedFirebase.command.json": {
+      "bytes": 649,
+      "sha256": "67f7ad338f4ac2b1120cfafec13afa09de2defa75e22c272ef21014da31ec1a2"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-OriginalEditorSharedFirebase.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-OriginalEditorSharedFirebase.stdout.log": {
+      "bytes": 51114,
+      "sha256": "934a26d7d9cec595a2b234d2d48bbe05ba92e903918413d779dfabe86613c1df"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-ProtobufMessages.command.json": {
+      "bytes": 625,
+      "sha256": "c7d03a153410767553f1c2e3e43024c974f6f244d576b1edb1ad461c43faca58"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-ProtobufMessages.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-ProtobufMessages.stdout.log": {
+      "bytes": 10957689,
+      "sha256": "4e7ea921b430333cc223757962fe57be753a21b2b4922352fb1354e1656de379"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Python.command.json": {
+      "bytes": 605,
+      "sha256": "d9beb4ef5aae82195261eb354c3a8f0e6c513dc41ec9b4205421a5dee9618a66"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Python.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Python.stdout.log": {
+      "bytes": 39913,
+      "sha256": "8e25d7ead69830176f2c86cd6d30d1b9ee6594dd484f39a407da9fe953d9f76a"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SecureService.command.json": {
+      "bytes": 619,
+      "sha256": "eea9b7cebd2c31d2877b26b37bbd48cc930a3f9f95370ccaaf793da032621f1d"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SecureService.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SecureService.stdout.log": {
+      "bytes": 2804,
+      "sha256": "2cb54ffb24bbc527615a5de437b19c83335681abd22e53516584606fe2f6ce1c"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Services.command.json": {
+      "bytes": 609,
+      "sha256": "e17d2ab0deeba247bc3740114b413537010a0b28726e415b5457ab36df6803d3"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Services.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-Services.stdout.log": {
+      "bytes": 338706,
+      "sha256": "ce1924c5083283f941f818cfa55d4cc1c3845d0ed9ccfe33136f244a5d30d441"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SharedContentManager.command.json": {
+      "bytes": 633,
+      "sha256": "250e1a28b318c4b8d687529161cb9e5a0d40f867303585a31359aa96a3ca1ffa"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SharedContentManager.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SharedContentManager.stdout.log": {
+      "bytes": 9274,
+      "sha256": "089e5a36cb0241b339656a5a3e95eec5975ff4a3f77853261a39d388c4ea2187"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.command.json": {
+      "bytes": 683,
+      "sha256": "d569013b9838b6a107ce75749a6d8fbebc3dec51172f0ad7e626883b31167ae1"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.stdout.log": {
+      "bytes": 471146,
+      "sha256": "636cfe5ce95bde0a76503400b689ab454ab7539b230ade11f48fe43d00480dcf"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-awk.command.json": {
+      "bytes": 599,
+      "sha256": "05e3d46da371f18b3387b880b10c7bea413b94093a39abb827602667db6a7225"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-awk.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-awk.stdout.log": {
+      "bytes": 2399,
+      "sha256": "47dcc8cc8ba6a41fe117660026301bea92cbd0c97467fb6f5a8c99981f5a8b4a"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-curl_ios.command.json": {
+      "bytes": 609,
+      "sha256": "d2cbe366f10a0cec083ae39491a7d3d473a9fc9a111ba98b2394b7efafb451b3"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-curl_ios.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-curl_ios.stdout.log": {
+      "bytes": 16188,
+      "sha256": "7afc6b55a7651e911d20044628148a8f22df3450b4a96f2b7aee114a1e9a1fb6"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-0.command.json": {
+      "bytes": 661,
+      "sha256": "844010c3b9a93f30e79629dc63dd282c2e401ef3ffc214350522bd4b11874792"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-0.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-0.stdout.log": {
+      "bytes": 1171,
+      "sha256": "0a81335373293c5394263dcd97e3372c4cd20801585c62b582d9f98e7d501241"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-1.command.json": {
+      "bytes": 673,
+      "sha256": "2fd7ad9a7a19b56da5e83d75ae2dd134c31cd3365f1be3e5d181a3099567dbd8"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-1.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-1.stdout.log": {
+      "bytes": 49,
+      "sha256": "1b316f5272e3d7a2ced0e7ceaec1bdeb31f0cf993c76087caf00f7b0d4d5c014"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-2.command.json": {
+      "bytes": 654,
+      "sha256": "4e93a70209a98b53473108ec149a17babc5942602fb44141469766e44c3b210d"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-2.stderr.log": {
+      "bytes": 188,
+      "sha256": "c546744265d7afb97ff7db494ca8d0d799b35849f5f14ab91a8c07dd1b73b21e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-external-consumer-2.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-files.command.json": {
+      "bytes": 603,
+      "sha256": "8d5a9aafaf4c30c4805204d3ea3b81648624fb5fcb132087bafc8b69e9988d98"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-files.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-files.stdout.log": {
+      "bytes": 6441,
+      "sha256": "d278819f7dd90e998a199ba5f1debf628312ccfc0743fb2b86a74a8339446cf1"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-ios_system.command.json": {
+      "bytes": 613,
+      "sha256": "c47c1de3f44a3a6324df5e958b2e3b44000679bcc8134c03a216a6bba9df3080"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-ios_system.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-ios_system.stdout.log": {
+      "bytes": 2612,
+      "sha256": "10d5c8212b3ee4146af898204a0bc2f93951263114c0a610783cf2000f631e4e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-libssh2.command.json": {
+      "bytes": 607,
+      "sha256": "129219ddf0664fc9e27422e97f4b6945de94d0f34853f820d8b0092a76dc74cf"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-libssh2.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-libssh2.stdout.log": {
+      "bytes": 6849,
+      "sha256": "576a016e75f7ce8698831fda16ee6b2d05f61bd70698365065d7e341dfda69a5"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-openssl.command.json": {
+      "bytes": 607,
+      "sha256": "8ac6c77fadb2cf876eeef07beefa04bc2a6abc62e4db21a3b18aabf90a5beb7b"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-openssl.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-openssl.stdout.log": {
+      "bytes": 130109,
+      "sha256": "a817b2d873586a5ffedb72a5edd3f31977364a790c34d6b7ca8f5c956f65ba7e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-tar.command.json": {
+      "bytes": 599,
+      "sha256": "7bc34d8f2023e5660e2552834e11ff70b0e2afcc7d7fb339e480234b802cb7e9"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-tar.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-tar.stdout.log": {
+      "bytes": 8241,
+      "sha256": "974ee5f0fae9929f37977d75cdb8eaf37ccb668cc11dd02767716da3ad86868e"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-text.command.json": {
+      "bytes": 601,
+      "sha256": "c2c1714cd288f4b3b70298581d15f054185883fd02047fc98193547bbe810e99"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-text.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-definitions-text.stdout.log": {
+      "bytes": 5009,
+      "sha256": "0248456f6bbab49031bdf83295fcc30b4f44c58c473734147e821fa483c5e84a"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AmplitudeCore.command.json": {
+      "bytes": 621,
+      "sha256": "086bde89d846b0e4b08af7d7d8a114bc97c495dc19ac45d5b94f11cf992cf05c"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AmplitudeCore.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AmplitudeCore.stdout.log": {
+      "bytes": 769,
+      "sha256": "4d07bcf5ecaeec3ac841e32280669c089ce54d297b2e1c090d8b09ad203d6bd2"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.command.json": {
+      "bytes": 687,
+      "sha256": "2fddfc7fa09c929ede44c4ef668981e20cfab5c2cadf7e37ab52636de0adb439"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.stdout.log": {
+      "bytes": 429,
+      "sha256": "e18ac8643f9c4fb619cb8b1260fa2afadb9b6638033fb16038ba4b60ac1f6354"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnytypeCore.command.json": {
+      "bytes": 617,
+      "sha256": "6a0bddb40ce9b4e553339a41535dc0677af574a37ef9dad2008e0d41466a20db"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnytypeCore.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnytypeCore.stdout.log": {
+      "bytes": 345,
+      "sha256": "d7beaf4982a6e18592f97472ac1c09a0dd13e46426073fcb43d4ccfb0d54f730"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnytypeOriginalEditor.command.json": {
+      "bytes": 637,
+      "sha256": "a6c7164d3879dc5aece625ca9b87ffc2e016d2166161df22b541410dc45b51e8"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnytypeOriginalEditor.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AnytypeOriginalEditor.stdout.log": {
+      "bytes": 411,
+      "sha256": "db424f2dea83d1b66d418d0f9d05ac8e63de51d3565e217f4fc38565af235eeb"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AppTarget_-256A0C750C206F_PackageProduct.command.json": {
+      "bytes": 675,
+      "sha256": "45e8217376ff7929320f9650965cee5aabce5f32032bcc0085f42ded87f87915"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AppTarget_-256A0C750C206F_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-AppTarget_-256A0C750C206F_PackageProduct.stdout.log": {
+      "bytes": 403,
+      "sha256": "bf565b0eac7be8d29bd77513f023904d2aefa6853f84e6e90eb252c9b96c0589"
+    },
+    "hosted-sdk-evidence/shared-provider-header-BigInt_175F1397B99A03_PackageProduct.command.json": {
+      "bytes": 667,
+      "sha256": "f5e228310ef596f5627dff013915549c1742b4d2522c61640e24b9f5698fe70c"
+    },
+    "hosted-sdk-evidence/shared-provider-header-BigInt_175F1397B99A03_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-BigInt_175F1397B99A03_PackageProduct.stdout.log": {
+      "bytes": 409,
+      "sha256": "50207cee24d4a8aaf62a0f4b7bd676f048bbf55429730380f5d605fc81993bd7"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Crypto_17A3B1FFC41E47_PackageProduct.command.json": {
+      "bytes": 667,
+      "sha256": "b322f789c229f9b14ad228a14561672a9a7e9236745a54daf40d8a0343eac3ee"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Crypto_17A3B1FFC41E47_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Crypto_17A3B1FFC41E47_PackageProduct.stdout.log": {
+      "bytes": 409,
+      "sha256": "cac4eb3d94095ccb0784c7224a9b045ff3b5fc33e2339d003a6481a86602f691"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Factory_32A9B87E1196645F_PackageProduct.command.json": {
+      "bytes": 673,
+      "sha256": "105c4e276ca4acd2ef66ef8cfc9b715f1ab42384a44b1adebf2de2cc28e464bf"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Factory_32A9B87E1196645F_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Factory_32A9B87E1196645F_PackageProduct.stdout.log": {
+      "bytes": 415,
+      "sha256": "8f55261431d43f605423d9cf8f58ec89964651794164e3f742a9670e0cfff7f1"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Lib.command.json": {
+      "bytes": 601,
+      "sha256": "1436a5fca0b5f0e6edeaa6be39d3dfa30f4d670d972eabaca6f154bf096d29af"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Lib.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Lib.stdout.log": {
+      "bytes": 708398,
+      "sha256": "3b6491e221d9a5de5bc9aec04c56d0765c8806c1c3ab21961e9cf3c251e818c3"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Logger.command.json": {
+      "bytes": 607,
+      "sha256": "9292bb1eb3658352c888a16caea67a8e0ea79b6e3b80427ee2144bfb90d17aa5"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Logger.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Logger.stdout.log": {
+      "bytes": 349,
+      "sha256": "493537260075b74cb1f4f9d92d8d8fdb16dd5dadf1a4b09344c2722b38f27620"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Logging_35C93DA702091ECE_PackageProduct.command.json": {
+      "bytes": 673,
+      "sha256": "e986a7c79324dbe22b935da13c6573fedd76880c64385492bf3176186796fbf1"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Logging_35C93DA702091ECE_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Logging_35C93DA702091ECE_PackageProduct.stdout.log": {
+      "bytes": 415,
+      "sha256": "08b42bc7736c2fff30bedfa9006f8717206a2c50a2040edf3ccd1f30dd5bf497"
+    },
+    "hosted-sdk-evidence/shared-provider-header-NodeMobile.command.json": {
+      "bytes": 615,
+      "sha256": "39753ad0747a52e764414c1dcc7203bec2e433920b1726ee7ff4c6c1b53febd3"
+    },
+    "hosted-sdk-evidence/shared-provider-header-NodeMobile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-NodeMobile.stdout.log": {
+      "bytes": 399,
+      "sha256": "a9ca2b81efc77ee9cbd98260050030bd4772b70657e2f142ca2e167829c03a73"
+    },
+    "hosted-sdk-evidence/shared-provider-header-NotificationsCore_5AD5AD79262EBF4_PackageProduct.command.json": {
+      "bytes": 691,
+      "sha256": "ede8f49992136dca329bdd9be791b463761eb420dd464892958d71cf986141dd"
+    },
+    "hosted-sdk-evidence/shared-provider-header-NotificationsCore_5AD5AD79262EBF4_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-NotificationsCore_5AD5AD79262EBF4_PackageProduct.stdout.log": {
+      "bytes": 419,
+      "sha256": "ed6ab8bd7bacdf4714b38cc9cfb2b11c55c1a3f42f8d7c31379a574f7b04c226"
+    },
+    "hosted-sdk-evidence/shared-provider-header-OriginalEditorSharedFirebase.command.json": {
+      "bytes": 651,
+      "sha256": "76277220f8ad641678ab569f5d1bc1e7e8af90e1d256a9363810842ecefc1d73"
+    },
+    "hosted-sdk-evidence/shared-provider-header-OriginalEditorSharedFirebase.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-OriginalEditorSharedFirebase.stdout.log": {
+      "bytes": 393,
+      "sha256": "1d60cfbe79427c662ec63b7e9c93be957c149dc3a4dd393cec45d42727550a93"
+    },
+    "hosted-sdk-evidence/shared-provider-header-ProtobufMessages.command.json": {
+      "bytes": 627,
+      "sha256": "b3ddb42093188b6af81743198df9c0b0b4f94f7e637040e9af50081b09527bd7"
+    },
+    "hosted-sdk-evidence/shared-provider-header-ProtobufMessages.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-ProtobufMessages.stdout.log": {
+      "bytes": 405,
+      "sha256": "3408704325b1270617eca3052851a3da967235d80f202a5246bbd815617b9ef3"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Python.command.json": {
+      "bytes": 607,
+      "sha256": "b67631cf2ed6fad35e9c7715e1e2d0cb535a9e91eb73c6e80229beb85318556e"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Python.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Python.stdout.log": {
+      "bytes": 759,
+      "sha256": "3d2a726d048a70e22245f3281eb6b0138b05d7a8eb6a2b03a18534e41206e386"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SecureService.command.json": {
+      "bytes": 621,
+      "sha256": "ff0e38feca0b0d7f0201d343017826562a1bcf3c60972c09e730bbb507f0d6ae"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SecureService.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SecureService.stdout.log": {
+      "bytes": 349,
+      "sha256": "062219fb75a51584ed986a74a60465b8c76f63ffeebe0a3344468c7bb78f68f5"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Sentry.command.json": {
+      "bytes": 607,
+      "sha256": "ce3c7c7a6a7bf8ffc4e0b5c77303706339e25634630369b381a2e4f8c5692d87"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Sentry.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Sentry.stdout.log": {
+      "bytes": 291327,
+      "sha256": "a1e2a9ae73e9b7a2a1eb79d876be332ea565dc8cb03fd8d7a78367fd3c08f730"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Services.command.json": {
+      "bytes": 611,
+      "sha256": "9ff22b46ddca1ab3751e666cddfadf930452795bbeb2321348597b552cee012e"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Services.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-Services.stdout.log": {
+      "bytes": 339,
+      "sha256": "3153b5d04f8237c53000db997a56ce6dcb4d237c35f2ff9fb5d2a7d831efff60"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SharedContentManager.command.json": {
+      "bytes": 635,
+      "sha256": "633403f0cfc11183237ed9ac3e34c5b5fbf80d9d3775920055d82f8e826eeb84"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SharedContentManager.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SharedContentManager.stdout.log": {
+      "bytes": 363,
+      "sha256": "51c076133e7d05d205fa088b68b87cef27ec927d06043dfa9af7dcf49f2a50ae"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.command.json": {
+      "bytes": 685,
+      "sha256": "15b98395bb858fe6a368ed0363715adaf3b827595095e81961b161c7ab892ba2"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.stdout.log": {
+      "bytes": 427,
+      "sha256": "cc2e2b4d78ab57c6f8825e06aec6c6bdb0e7ce203cae8cb93e10787176896b00"
+    },
+    "hosted-sdk-evidence/shared-provider-header-awk.command.json": {
+      "bytes": 601,
+      "sha256": "09d6caba331f4b3763852bbbc85f447ac82dd6d801baeeb03baa4139f3ac44c8"
+    },
+    "hosted-sdk-evidence/shared-provider-header-awk.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-awk.stdout.log": {
+      "bytes": 747,
+      "sha256": "71c1432a99fb0f33ecbfd8050faf79be9d3741926b8ac9ee09bebcde59890a93"
+    },
+    "hosted-sdk-evidence/shared-provider-header-curl_ios.command.json": {
+      "bytes": 611,
+      "sha256": "b8492deead991fb8d7cec2f502581e965f446f65de2a6ddc1df3705b9bd636c5"
+    },
+    "hosted-sdk-evidence/shared-provider-header-curl_ios.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-curl_ios.stdout.log": {
+      "bytes": 767,
+      "sha256": "728fd78e92a1d6b50d933f32086870833d1f894e85c820ad23be11f0fdf43190"
+    },
+    "hosted-sdk-evidence/shared-provider-header-files.command.json": {
+      "bytes": 605,
+      "sha256": "650de25c1088872f8f66189cec260f340035677fdda1d50117099b5c0066b3ba"
+    },
+    "hosted-sdk-evidence/shared-provider-header-files.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-files.stdout.log": {
+      "bytes": 755,
+      "sha256": "efb8cd3d466f8071c1d89846541c1895a8a96d32bc6bceebebdf333388a0f540"
+    },
+    "hosted-sdk-evidence/shared-provider-header-ios_system.command.json": {
+      "bytes": 615,
+      "sha256": "230e203155d4c7fa54cc308dd573589d7013cfa2d89164a708fe7fe45d33957c"
+    },
+    "hosted-sdk-evidence/shared-provider-header-ios_system.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-ios_system.stdout.log": {
+      "bytes": 775,
+      "sha256": "8c6051d0426d47a14fe6a908100922c3f8c3b70d388ba86361581698af807866"
+    },
+    "hosted-sdk-evidence/shared-provider-header-libssh2.command.json": {
+      "bytes": 609,
+      "sha256": "b2338f070684aa9cc997765b249808907c4f15a3f0b35e105109584ecb2d53c8"
+    },
+    "hosted-sdk-evidence/shared-provider-header-libssh2.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-libssh2.stdout.log": {
+      "bytes": 755,
+      "sha256": "e2d601f24b16534e335cb3c8d99c099b6a74adc290ffcde3badc00b1028a96a2"
+    },
+    "hosted-sdk-evidence/shared-provider-header-openssl.command.json": {
+      "bytes": 609,
+      "sha256": "81477ccce2fec51215f8219c36f28ce8b0f9a79b3df4fe4b5bd4f4f1d25c94f7"
+    },
+    "hosted-sdk-evidence/shared-provider-header-openssl.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-openssl.stdout.log": {
+      "bytes": 755,
+      "sha256": "99b849adc69832a3d883c4fa89c5c2103ce2ee971fe8165af474fbb3cc7740d7"
+    },
+    "hosted-sdk-evidence/shared-provider-header-tar.command.json": {
+      "bytes": 601,
+      "sha256": "8562b2ae63002e47649efbf6a641656f2e717387dd1447e307cdfb171d53d18f"
+    },
+    "hosted-sdk-evidence/shared-provider-header-tar.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-tar.stdout.log": {
+      "bytes": 747,
+      "sha256": "264e48158b2654f01af02cce08de5a1717eb90c5892390ccc50d634af70ad346"
+    },
+    "hosted-sdk-evidence/shared-provider-header-text.command.json": {
+      "bytes": 603,
+      "sha256": "8c5acd002217dc919bae7d78cdd9c63d55665bcde3de6459a95659141a174cf1"
+    },
+    "hosted-sdk-evidence/shared-provider-header-text.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-sdk-evidence/shared-provider-header-text.stdout.log": {
+      "bytes": 751,
+      "sha256": "0cb13de9dd047376d136c1a5fc0d947a32543bf17d2af69ca4c84b2ac6fc9a2f"
+    },
+    "hosted-sdk-evidence/shared-runtime-ownership.json": {
+      "bytes": 310,
+      "sha256": "7cd4dd6c893f8331810d2e67aefd8b783736af26100023ef401940e999e493a5"
+    },
+    "hosted-sdk-evidence/source-after.json": {
+      "bytes": 366850,
+      "sha256": "32683f90b45dfeff86bf339669a3a8ecbf7044e1bb72a8562bd9486479a9db93"
+    },
+    "hosted-sdk-evidence/source-before.json": {
+      "bytes": 366850,
+      "sha256": "32683f90b45dfeff86bf339669a3a8ecbf7044e1bb72a8562bd9486479a9db93"
+    },
+    "hosted-sdk-work/distribution/SourceProvenance/Original-Package.resolved": {
+      "bytes": 17755,
+      "sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583"
+    }
+  },
+  "binary_identity": {
+    "AmplitudeCore": {
+      "bytes": 636352,
+      "path": "Frameworks/AmplitudeCore.framework/AmplitudeCore",
+      "sha256": "1e8a735b9b2c8622325642da830fb8637fc04073e096fa48fc42a00badde4307"
+    },
+    "AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct": {
+      "bytes": 127248,
+      "path": "Frameworks/AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct.framework/AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct",
+      "sha256": "e362dc3daf7352aaa412619fd643e68027e161d0e5da13047b64591a16a6ef24"
+    },
+    "AnytypeCore": {
+      "bytes": 580896,
+      "path": "Frameworks/AnytypeCore.framework/AnytypeCore",
+      "sha256": "6b3f72466710a4dda330fa89b8a593fde24232a15c1428693c6c56380de0c6c2"
+    },
+    "AnytypeOriginalEditor": {
+      "bytes": 276687616,
+      "path": "Frameworks/AnytypeOriginalEditor.framework/AnytypeOriginalEditor",
+      "sha256": "a1d83e6ad93a6b42931c19069fcdfe26386f1d45b47e1bc0ff5eb266baa6128e"
+    },
+    "AppTarget_-256A0C750C206F_PackageProduct": {
+      "bytes": 54704,
+      "path": "Frameworks/AppTarget_-256A0C750C206F_PackageProduct.framework/AppTarget_-256A0C750C206F_PackageProduct",
+      "sha256": "27a45048c3d8d6afbe9584e4d2919e7d88c1309646533ed9fc76301292b68d56"
+    },
+    "BigInt_175F1397B99A03_PackageProduct": {
+      "bytes": 505568,
+      "path": "Frameworks/BigInt_175F1397B99A03_PackageProduct.framework/BigInt_175F1397B99A03_PackageProduct",
+      "sha256": "491b16a95df4dfdd20fe794ebba13b97033353aa1c331cb50537cd1b27f7c2ac"
+    },
+    "Crypto_17A3B1FFC41E47_PackageProduct": {
+      "bytes": 102368,
+      "path": "Frameworks/Crypto_17A3B1FFC41E47_PackageProduct.framework/Crypto_17A3B1FFC41E47_PackageProduct",
+      "sha256": "195b67b4ff25171e86c99859a323759b4ca460333eec25d4642c73edffe2aeda"
+    },
+    "Factory_32A9B87E1196645F_PackageProduct": {
+      "bytes": 428016,
+      "path": "Frameworks/Factory_32A9B87E1196645F_PackageProduct.framework/Factory_32A9B87E1196645F_PackageProduct",
+      "sha256": "beadddda53f433b2652129c0e386129815a1848bad8a167f134de8ce97dd61bc"
+    },
+    "Logger": {
+      "bytes": 10812608,
+      "path": "Frameworks/Logger.framework/Logger",
+      "sha256": "ec6b7846465330e65574be7454194c7856989df829aa9284dd46c88da7173a0b"
+    },
+    "Logging_35C93DA702091ECE_PackageProduct": {
+      "bytes": 364688,
+      "path": "Frameworks/Logging_35C93DA702091ECE_PackageProduct.framework/Logging_35C93DA702091ECE_PackageProduct",
+      "sha256": "9973d658c0e99bebec1d6ee51439baa0c0402f7f5b3379db2d7b1ae1e8aa2c55"
+    },
+    "NodeMobile": {
+      "bytes": 64311376,
+      "path": "Frameworks/NodeMobile.framework/NodeMobile",
+      "sha256": "a0daa0ebeb6a1f819726fff5228f2efadd58be9b8475ffe142edc992194bb8a0"
+    },
+    "NotificationsCore_5AD5AD79262EBF4_PackageProduct": {
+      "bytes": 251536,
+      "path": "Frameworks/NotificationsCore_5AD5AD79262EBF4_PackageProduct.framework/NotificationsCore_5AD5AD79262EBF4_PackageProduct",
+      "sha256": "cbf097303d565992b96060cee7e717bb1d2cd7a084c110ab91cf3f6782a7b1fb"
+    },
+    "OriginalEditorSharedFirebase": {
+      "bytes": 2400640,
+      "path": "Frameworks/OriginalEditorSharedFirebase.framework/OriginalEditorSharedFirebase",
+      "sha256": "574150a5293b4b741ce538777a192809b2fd78562effa48a6a8f91b5bd73d2c6"
+    },
+    "ProtobufMessages": {
+      "bytes": 214178432,
+      "path": "Frameworks/ProtobufMessages.framework/ProtobufMessages",
+      "sha256": "e2347bfa23137fba9b2617ebf34e80978bb282ee888249e4a76152501fccf298"
+    },
+    "Python": {
+      "bytes": 11755248,
+      "path": "Frameworks/Python.framework/Python",
+      "sha256": "cbac618d88610c5ffc8954b7b2e83ea110c3b9b1676d49f0089cfdfe974241d6"
+    },
+    "SecureService": {
+      "bytes": 94160,
+      "path": "Frameworks/SecureService.framework/SecureService",
+      "sha256": "c7b225436fc969c8ee32e4c73a863fc6552ff95870b45fa5fe590351a2ccd892"
+    },
+    "Services": {
+      "bytes": 5816736,
+      "path": "Frameworks/Services.framework/Services",
+      "sha256": "75194cfcb7857ec9f87faf3c0e761f07323d6be55a3dfcc8510a1f45c841311e"
+    },
+    "SharedContentManager": {
+      "bytes": 359616,
+      "path": "Frameworks/SharedContentManager.framework/SharedContentManager",
+      "sha256": "090da145467abd308c9ff430731ced000b26318971351b7691a850eb44b4a3d0"
+    },
+    "SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct": {
+      "bytes": 4942752,
+      "path": "Frameworks/SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.framework/SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct",
+      "sha256": "b6ea5712bcbb072980d82fd37a5814019c6ab67eafb05c7d0091f19abfd57134"
+    },
+    "awk": {
+      "bytes": 367856,
+      "path": "Frameworks/awk.framework/awk",
+      "sha256": "408daccc2413658b3b7446b4b6d7fb1b776663b50881d6663738723c586bb5a9"
+    },
+    "curl_ios": {
+      "bytes": 1373488,
+      "path": "Frameworks/curl_ios.framework/curl_ios",
+      "sha256": "a36278c3d958822670976b306ad5e3186f30cfeabce7b0797423df5e18319bd2"
+    },
+    "files": {
+      "bytes": 682080,
+      "path": "Frameworks/files.framework/files",
+      "sha256": "197c04bba0c9691641c061680f47e403129ead2b92b82c49af42351334d4d173"
+    },
+    "ios_system": {
+      "bytes": 356352,
+      "path": "Frameworks/ios_system.framework/ios_system",
+      "sha256": "b0bfa39c0d118824b46e57d64cbcb4dff51cc9541de212605d7de0c1030ccf38"
+    },
+    "libssh2": {
+      "bytes": 1956384,
+      "path": "Frameworks/libssh2.framework/libssh2",
+      "sha256": "be668418edeac5362da291c8bad063a5909820a9cfa47354da1d28c0946a7e9b"
+    },
+    "openssl": {
+      "bytes": 5905248,
+      "path": "Frameworks/openssl.framework/openssl",
+      "sha256": "b13ab1aa57e6cc6e80935c54aba2ec1323e7dbcf29e9495eb535deb9046ea551"
+    },
+    "tar": {
+      "bytes": 585616,
+      "path": "Frameworks/tar.framework/tar",
+      "sha256": "deaf373001bd8221c64706c42d2c09374814082c6465ff2802cf8088fbc826c4"
+    },
+    "text": {
+      "bytes": 565040,
+      "path": "Frameworks/text.framework/text",
+      "sha256": "8ef7883b96188966883255ec51ce5fdd85158173eb4bd5105109dfae28c33a39"
+    }
+  },
+  "executed_verifier_path": "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py",
+  "executed_verifier_sha256": "d3603c153106fe6a0888f9dd3898a50496cc5daf52856346cd73dcd1c46bc15d",
+  "failed_original_receipt_modified": false,
+  "framework_rebuilt": false,
+  "full_sdk_accepted": false,
+  "historical_mismatch_count": 297,
+  "historical_mismatches_only_logging": true,
+  "host_module_definition_counts": {
+    "AI_Hanlin": 7269,
+    "FloatingPanel": 1418,
+    "HanlinAgentCore": 322,
+    "HanlinChatCore": 1072,
+    "HanlinChatUI": 1441,
+    "HanlinHostContracts": 482,
+    "HanlinPlatformContracts": 4689,
+    "HanlinPresentationKit": 741,
+    "HanlinRichUI": 110,
+    "HanlinScriptUI": 378,
+    "Logging": 297,
+    "TorahInspectorCore": 733,
+    "TorahInspectorUI": 871,
+    "ZIPFoundation": 590
+  },
+  "host_products": [
+    "AI_Hanlin",
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "logging_definition_count": 297,
+  "native_commands_executed": 0,
+  "original_error_reproduced": "Shared definition has the wrong/multiple providers: _$s7Logging012SwiftLogNoOpC7HandlerV11metadataKeyAA6LoggerV13MetadataValueOSgSS_tciM: ['Logging_35C93DA702091ECE_PackageProduct']",
+  "original_predicate_body_unchanged": true,
+  "original_provider": {
+    "Logging": "Logger"
+  },
+  "outputs": {
+    "ACTUAL_SYMBOL_MAP.json": {
+      "bytes": 29725615,
+      "sha256": "c16f5df9c37bea0090bb900ed260b8c44b152649aa1e359e3175e9685ca1fc39"
+    },
+    "AUTHENTICATED_COMMANDS.json": {
+      "bytes": 35528,
+      "sha256": "3aa207b937ed8968122012432f03786f864a6b99525a0c5449896859183060bc"
+    },
+    "CONTINUATION_INVENTORY.json": {
+      "bytes": 10797,
+      "sha256": "426a344b6b4c2e757352491f90434d75bba2fb9eb5e93ff5e75bdf7f89fd7a91"
+    },
+    "HISTORICAL_MISMATCHES.json": {
+      "bytes": 34959,
+      "sha256": "6704d782f56df6429faf638a3d5672f86133f3542455fa78949e0e597b4020b2"
+    },
+    "SELECTED_DEFINITIONS.proposed-owner.json": {
+      "bytes": 2217335,
+      "sha256": "83bf7c7b3bd5d273aa101ef8afe287285b619a7790ea8ed825857be3a6f92f32"
+    }
+  },
+  "proposed_mismatch_count": 0,
+  "proposed_provider": {
+    "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+  },
+  "raw_index_sha256": "07528581efe3a7943d715e843e5ff92b07ed79c64ce8b3c07f01d7455a6d6e8d",
+  "raw_part": {
+    "digest": "sha256:8fd17b35b008d3a936bcc9ec510fc01c1d0e5c7a4ba4500b28153639d5f42134",
+    "id": 810406163,
+    "name": "original-sdk-debug-46322771839-a0e6cdf60d56.tar.gz.part0001",
+    "size": 884164726,
+    "state": "uploaded"
+  },
+  "readback_sha256": "6a8056213a8d0a38efc6c2e73771b8d89f760ff9637f9767776b97c4eda53a77",
+  "release_accepted": false,
+  "run_attempt": 1,
+  "run_id": "46322771839",
+  "schema": "otzaria.failed-sdk-complete-symbol-analysis/1",
+  "selected_definition_count": 21558,
+  "source_modified": false,
+  "source_sha": "a0e6cdf60d56a71c0fad67bf53b5c1d0ce595803",
+  "status": "COMPLETE_ACTUAL_SYMBOL_MAP_PROPOSED_EXACT_OWNER_PASS_NO_SDK_ACCEPTANCE"
+}

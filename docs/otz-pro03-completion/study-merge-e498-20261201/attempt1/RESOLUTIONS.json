@@ -1,0 +1,71 @@
+{
+  "status": "RESOLVED_UNCOMMITTED_SOURCE_GUARDS_PENDING",
+  "head": "27d4ea5b3b2de8fbe0d43ea37934fb1c1cb776d0",
+  "merge": "e4982e89c08ac558dea43d34b2ff733715e50916",
+  "resolutions": [
+    {
+      "path": "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py",
+      "resolution": "Keep exact canonical multi-profile SDK source",
+      "sha256": "65b1801e4258a8eaf7553ce13896caebcf86715b8de5ee9cd9357a58446b6c56"
+    },
+    {
+      "path": "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py",
+      "resolution": "Keep exact canonical multi-profile SDK source",
+      "sha256": "2725136ec5ad6882136523c1a93fbdf2eb61666fca66d49d7f1a7e6ab2d856eb"
+    },
+    {
+      "path": "Scripts/CI/current-hosted-sdk-ownership-review.json",
+      "resolution": "Keep exact canonical multi-profile SDK source",
+      "sha256": "d606a228210f6f53a69733d8d306161562683543441bde4c806efd83af7d3c0d"
+    },
+    {
+      "path": "Scripts/CI/original_editor_current_hosted_ownership.py",
+      "resolution": "Keep exact canonical multi-profile SDK source",
+      "sha256": "14d6e37696db3a474af9cd9799ee33dd174839c4537a605ccf6c6415334498bc"
+    },
+    {
+      "path": "Scripts/CI/test_shared_host_product_scope.py",
+      "resolution": "Keep exact canonical multi-profile SDK source",
+      "sha256": "30f5768c7b12afbf2282658d9d5cf9a7e553ce803ee23690da1c524eab761b20"
+    },
+    {
+      "path": "Scripts/CI/final-integration-source.inputs.json",
+      "resolution": "Keep historical System guard as preservation base; combined source rebinding pending",
+      "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+    },
+    {
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "resolution": "Keep historical System guard as preservation base; combined source rebinding pending",
+      "sha256": "10b646b1b36ffa9673fc28e0ad17c917cf17ff61512ed577eaa83936298f3805"
+    },
+    {
+      "path": "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+      "resolution": "Keep historical System guard as preservation base; combined source rebinding pending",
+      "sha256": "faefa181ff44e5ea29964fc794e38d56768987948cd06d1a1aa79f1fe94d8182"
+    },
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "resolution": "Preserve System/Final and original Study route identity guards",
+      "conflicts": 1,
+      "sha256": "afe90a1b7daaeceb367464792072f60c1395670ef64ff5f1201c33cccd030291"
+    },
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "resolution": "Preserve System/Final and original Study route identity guards",
+      "conflicts": 4,
+      "sha256": "49653f55955d2be99ac5eec2b96e967d04f505ee613e4292922621e3c5bd5638"
+    },
+    {
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "resolution": "Preserve System/Final and original Study route identity guards",
+      "conflicts": 2,
+      "sha256": "fe29b63e9af70ae8911c721cddd6c231f18488717bc1c84cddab42422714fb4e"
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "resolution": "Preserve System/Final and original Study route identity guards",
+      "conflicts": 1,
+      "sha256": "f14ec2c4acb2b6868fc061de01545a330406794bec7d59c175d1fdb28c239e4c"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "all_selected_by_original_inventory": true,
+  "method": "Read-only immutable Git objects and exact original selected-path predicates; no invocation of source_observation or synthetic producer receipt",
+  "native_commands": 0,
+  "original_inventory_git_blob": "d79c2399af3f1fc6d7c776c35ffd90880d2e3f8f",
+  "original_inventory_path": "Tools/OriginalEditor/hosted_framework_profile.py",
+  "required_source_record_count": 25,
+  "required_source_records": {
+    ".github/workflows/otzaria-current-original-sdk.yml": {
+      "bytes": 5973,
+      "git_blob": "4b934f59fd751a03027dc24076a4e64d27ef9552",
+      "sha256": "f7d6b2d17903190562384d14b0621ae6217e653d915c5300c3fc5b4aeab560c1"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_ownership.py": {
+      "bytes": 7131,
+      "git_blob": "05ffbdce4eae6ce714fa390762d8c5b61bd34f79",
+      "sha256": "87e6cbe89f8b340ca792caabbd775f1ecbe993c4e1209e85b1a43d55483ed221"
+    },
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 35222,
+      "git_blob": "b015a0f9e108696da173b0056f3f0264d6a4ed37",
+      "sha256": "561f4c984f9c848ad60139ce1b78c3eaafffd8f78f7ebd1628a5ad914a7db567"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 91721,
+      "git_blob": "37e73450ed9213c346ecf8ce610eb2bf91b8a707",
+      "sha256": "2989f147382ce23646dcdf142e9d320ef071333d7056916ab168bc2867c62fd6"
+    },
+    "Tools/OriginalEditor/HostedSDK/apple_device_export_fixture.py": {
+      "bytes": 24490,
+      "git_blob": "6f3a6308e145430a0457f4a428d98a6f14345e4f",
+      "sha256": "e59360fbfc7aec680c2457f832e6d669e8db624c4e21d2a4f978fad6b5c86610"
+    },
+    "Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py": {
+      "bytes": 12678,
+      "git_blob": "e12fda875cd2debcd40a343d34a82b5145cc7528",
+      "sha256": "a7eeb5f29e88b638530f24ded1681fe5f8a7e21a8861f0a20ad4c79335fcd62b"
+    },
+    "Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json": {
+      "bytes": 2223,
+      "git_blob": "bebbb148fd912755b612b9ee40b83662bcaea8eb",
+      "sha256": "d99aadab87b584ed72362aa60309fb05875c0213d9a90aca452eebdc4c00f559"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-exports.json": {
+      "bytes": 31001,
+      "git_blob": "9c52feaf9b1e2b7cb5e07cffa605c7ec4bff8e49",
+      "sha256": "79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-python-device-export.json": {
+      "bytes": 55948,
+      "git_blob": "2622e315dc5335526645dca03241d2826694e317",
+      "sha256": "523ec47b92cd650d99e589d0c044122c89f418119cb2d56dd6907b7b859a806d"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_consumer_cancellation.py": {
+      "bytes": 5447,
+      "git_blob": "b1a1e9eb314f8f07a519f2586b2d2c70073b955d",
+      "sha256": "8af88f6f08eb705ddfcba9c7e2a82b1d4598645ff47f8190c5bb2cfb1fdcb7d0"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_current_logging_ownership.py": {
+      "bytes": 11847,
+      "git_blob": "9e409477f812ea009ac816afd5f3db9ce0b2d546",
+      "sha256": "dcca058701008b5fed7599c806a210f9d17289090cb911596a97b9a35a8a4af6"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_private_asset_names.py": {
+      "bytes": 6156,
+      "git_blob": "d580ad6a716f1108289e7c3d37b6328e8a2e928d",
+      "sha256": "09a0c6065703227c7383e148404e589bad3966f5663bbb997b1d0a7b8fde3dc4"
+    },
+    "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py": {
+      "bytes": 18807,
+      "git_blob": "9dafabe15afb8ab439cc4b0b63ba0246dea135ba",
+      "sha256": "222007868b4f524774da7e90043e857c521017689804fd2de6853db30a2298cf"
+    },
+    "Tools/OriginalEditor/SharedRuntime/test_shared_runtime_ownership.py": {
+      "bytes": 8622,
+      "git_blob": "68f59d90778b4b8211d7ea8c29f6aad794e823d5",
+      "sha256": "53932b3e02b7da3246203ac0a1ea00568643dc0681d3fe63d785b9f882100e91"
+    },
+    "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py": {
+      "bytes": 18596,
+      "git_blob": "4c870094b1213a167f8bc951fcf1a2440113b263",
+      "sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1"
+    },
+    "Tools/OriginalEditor/hosted_consumer_install.py": {
+      "bytes": 7361,
+      "git_blob": "5684f8e925e38ea61a5931fe9cdd724c544977b0",
+      "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc"
+    },
+    "Tools/OriginalEditor/hosted_device_export_preflight.py": {
+      "bytes": 7508,
+      "git_blob": "8f377284dc1ec06732339fa14ee9a2e0e9b89e90",
+      "sha256": "1683edb75194e4ce18e9b7327f57ca9e72a03d353f12240c34d113ee143f6007"
+    },
+    "Tools/OriginalEditor/hosted_libssh2_bitcode.py": {
+      "bytes": 20198,
+      "git_blob": "fe780c53b4c3039fa197af30ba28424693c81f5b",
+      "sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0"
+    },
+    "Tools/OriginalEditor/hosted_logging_ownership.py": {
+      "bytes": 7641,
+      "git_blob": "3476cfaeef0146f611b18be8977429307ae7415f",
+      "sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4"
+    },
+    "Tools/OriginalEditor/hosted_native_device_export.py": {
+      "bytes": 19123,
+      "git_blob": "48f50c9dca3e1ab90b64e2a1be732215446a7784",
+      "sha256": "92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935"
+    },
+    "Tools/OriginalEditor/hosted_private_transport.py": {
+      "bytes": 14337,
+      "git_blob": "74140d9b32080fe30bc30352d8ac595fd0c7a518",
+      "sha256": "a9ca608e0dd6d8a7b09bd731d11096996286dd13c14cbc72724c1e528341421d"
+    },
+    "Tools/OriginalEditor/hosted_python_device_export.py": {
+      "bytes": 12260,
+      "git_blob": "6fb81e8dc791a38fa17a9948ddabb763e4832db2",
+      "sha256": "1f0e55089463dec423c15c0aab88675c66bf1058ea83bfeac8a73e9eeb7c292a"
+    },
+    "Tools/OriginalEditor/hosted_python_device_preflight.py": {
+      "bytes": 5497,
+      "git_blob": "7df3973b3c6fe4af9015d726db333eb4a699414f",
+      "sha256": "9d2fa783dd233fa51f6b983a67898226b63b76197524ccd4ba43cb8a7282a431"
+    },
+    "Tools/OriginalEditor/hosted_release_job.py": {
+      "bytes": 17506,
+      "git_blob": "e475f57b1b0e49f1c577895d398b9afa8e5e8730",
+      "sha256": "4cb80abe287981e46484488c758289678b9097e6b6215c23123ad343d3e03ae2"
+    },
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 26189,
+      "git_blob": "5cecadf723e1a8b6e257f344b0cbea9be756d2e9",
+      "sha256": "c3326a9771b787f6d349ab21b10a1538cb8107b580f0b9e5d11cc0b453a0d7b4"
+    }
+  },
+  "sdk_qualified": false,
+  "source_commit": "65bc46aa427e2b82852205678425ee80911728ec",
+  "whole_source_observation_executed": false,
+  "original_inventory_sha256": "efd13658da77b049c55fc990c97150f8239629fa5f4480d09cb6544ce4e7cdf2",
+  "original_enumeration_lines": [
+    305,
+    311
+  ],
+  "original_record_lines": [
+    313,
+    318
+  ],
+  "original_return_line": 347,
+  "original_writer": {
+    "path": "Tools/OriginalEditor/run_hosted_framework_acceptance.py",
+    "lines": [
+      239,
+      245
+    ],
+    "output": "build/hosted-sdk-evidence/source-before.json"
+  },
+  "scope": "Read-only source inventory compatibility check, not an actual new hosted source-before receipt"
+}

@@ -1,0 +1,12 @@
+test_current_selector_never_falls_back_to_historical (test_original_editor_current_hosted_ownership.CurrentOwnershipControls.test_current_selector_never_falls_back_to_historical) ... ok
+test_review_is_source_only_and_historical_default_remains_available (test_original_editor_current_hosted_ownership.CurrentOwnershipControls.test_review_is_source_only_and_historical_default_remains_available) ... ok
+test_every_reviewed_source_record_requires_exact_bytes_blob_and_hash (test_original_editor_current_hosted_ownership.CurrentOwnershipControls.test_every_reviewed_source_record_requires_exact_bytes_blob_and_hash) ... ok
+test_after_ui_missing_current_proof_and_foreign_source_are_rejected (test_original_editor_current_hosted_ownership.CurrentOwnershipControls.test_after_ui_missing_current_proof_and_foreign_source_are_rejected) ... ok
+test_original_source_native_and_resource_checks_accept_only_with_current_profile (test_original_editor_current_hosted_ownership.CurrentHostedRouteControls.test_original_source_native_and_resource_checks_accept_only_with_current_profile) ... ok
+test_current_profile_does_not_bypass_original_native_or_resource_gates (test_original_editor_current_hosted_ownership.CurrentHostedRouteControls.test_current_profile_does_not_bypass_original_native_or_resource_gates) ... ok
+test_current_profile_cannot_admit_an_unfinished_or_failed_whole_run (test_original_editor_current_hosted_ownership.CurrentHostedRouteControls.test_current_profile_cannot_admit_an_unfinished_or_failed_whole_run) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.204s
+
+OK

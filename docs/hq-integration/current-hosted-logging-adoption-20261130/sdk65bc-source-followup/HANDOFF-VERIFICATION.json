@@ -1,0 +1,10 @@
+{
+  "source_commit": "65bc46aa427e2b82852205678425ee80911728ec",
+  "actual_fixture_source_commit": "4318c0e1f8ebbb89e215419cd4552fb070230a7c",
+  "handoff_manifest_sha256": "473b981f484b57edc1e9a0c49a574e4c7ddc877446ea42b85212321610a730cb",
+  "files_verified": 71,
+  "bytes_verified": 1617776,
+  "mismatches": [],
+  "method": "Read-only canonical exact-commit GitHub bytes; 65 complete additions reconstructed and hash-bound, 6 larger files fetched and Git-blob verified; no fixture rerun or native command",
+  "sdk_qualification": false
+}

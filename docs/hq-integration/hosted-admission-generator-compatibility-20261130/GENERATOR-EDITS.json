@@ -1,0 +1,26 @@
+[
+  {
+    "before": "small, small_identities, binding, hosted, shared, composition):",
+    "after": "small, small_identities, binding, hosted, shared, composition, current):"
+  },
+  {
+    "before": "owner.get('shared_host_products') == shared['CURRENT_PRODUCTS']",
+    "after": "owner.get('shared_host_products') == current['IMPLEMENTATION_MODULES']"
+  },
+  {
+    "before": "    config.update({\n        'hosted_input_schema': hosted['INPUT_SCHEMA']",
+    "after": "    config.update({\n        current['FIELD']: copy.deepcopy(current['SELECTOR']),\n        'hosted_input_schema': hosted['INPUT_SCHEMA']"
+  },
+  {
+    "before": "    return config\n\n\ndef verify_product_binding",
+    "after": "    current['selected'](config, owner)\n    return config\n\n\ndef verify_product_binding"
+  },
+  {
+    "before": "        shared = module(root, 'Scripts/CI/original_editor_shared_runtime.py')\n",
+    "after": "        shared = module(root, 'Scripts/CI/original_editor_shared_runtime.py')\n        current = module(root, 'Scripts/CI/original_editor_current_hosted_ownership.py')\n"
+  },
+  {
+    "before": "small, small_ids, binding, hosted, shared, composition)\n",
+    "after": "small, small_ids, binding, hosted, shared, composition, current)\n"
+  }
+]

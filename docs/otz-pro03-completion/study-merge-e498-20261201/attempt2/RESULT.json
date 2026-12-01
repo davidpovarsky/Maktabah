@@ -1,0 +1,14 @@
+{
+  "scope": "Combined original workflow preservation control only",
+  "argv": [
+    "python3",
+    "Scripts/CI/test-study-release-runner-route.py",
+    "StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 1.032,
+  "log_sha256": "1e86223323e850c6abf9b0478baa1eb3ed0652943b0db718777ee6279eb63b38",
+  "log": "test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice (__main__.StudyRunnerRouteChecks.test_yaml_changes_only_the_five_authorized_job_routes_and_added_choice) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.756s\n\nOK\n",
+  "historical_failure_preserved": "attempt1/combined-yaml.log",
+  "prior_route_controls_repeated": false
+}
