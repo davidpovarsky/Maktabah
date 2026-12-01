@@ -1,0 +1,50 @@
+{
+  "ACCEPTANCE.md": {
+    "bytes": 8297,
+    "sha256": "f7f41dc3fcbb549c63f13e3007782f412f7f42be48fd4e634750843b59d6ffd1"
+  },
+  "linux-baseline/RESULT.json": {
+    "bytes": 10904,
+    "sha256": "d25a8ab3c5d04c4cf342523a5aa1afb434c5636c139147b16e0da1c012e306f5"
+  },
+  "linux-baseline/compile.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linux-baseline/compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linux-baseline/controls.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linux-baseline/controls.stdout.jsonl": {
+    "bytes": 7660,
+    "sha256": "51956ffddd5d2d76e751741e6e84a5148775bbd152b206df3e84312c1a3c92c9"
+  },
+  "linux-candidate/RESULT.json": {
+    "bytes": 4602,
+    "sha256": "1eb058a9c8eb206b42553ecea0ddd735f3bd427696556ffd3a14362dd5f1c460"
+  },
+  "linux-candidate/compile.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linux-candidate/compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "linux-candidate/controls.stderr.log": {
+    "bytes": 324,
+    "sha256": "6bdee661e0f91743b61b77783bc745a6b0218d94378560b204408c4c8ede6bed"
+  },
+  "linux-candidate/controls.stdout.jsonl": {
+    "bytes": 6009,
+    "sha256": "810566a128c49d8dfb07487aa998d9b50c500c7565de1967ae4b855682210cdb"
+  },
+  "linux-preflight-driver-name/RESULT.json": {
+    "bytes": 1941,
+    "sha256": "04c03967cd554db7e5e6f09b1a85b9b19de9a3061738534ccd25bdb54c2a7911"
+  }
+}

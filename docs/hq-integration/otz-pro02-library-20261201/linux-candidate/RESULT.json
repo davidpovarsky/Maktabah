@@ -1,0 +1,91 @@
+{
+  "binary": {
+    "bytes": 467160,
+    "sha256": "b8bb7a0ce8f68e9466795071022d0e2e32b8370fd9343c74d79efd0003c144a3"
+  },
+  "boundary": "Original complete storage/DataProfile/Registry/ArtifactStorage; existing AppConfigShim only. Actual Linux Foundation and system SQLite3. Darwin flock and Apple application paths are not exercised.",
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-I",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/sqlite-module",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/module-cache",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/manifest-controls",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/otz-pro02-library-20261201/linux-candidate/inputs/Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 20.701664032996632,
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "compiler_executable": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+  "darwin_crossprocess_locking_executed": false,
+  "execution_exit": 0,
+  "execution_seconds": 0.9547637910000049,
+  "failed_cases": [],
+  "finished_at": "2026-12-01T18:31:10.238684+00:00",
+  "host": "development-server",
+  "index_engine_acceptance": false,
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 43364,
+      "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/ManifestControls.swift": {
+      "bytes": 17005,
+      "sha256": "70f679e92cf8fd8c4db63da1fae42857b2ef00a8426708bfaaef6cd86633ef14"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "modulemap": "module SQLite3 [system] {\n  header \"/usr/include/sqlite3.h\"\n  link \"sqlite3\"\n  export *\n}\n",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "production_corpus_acceptance": false,
+  "scope": "complete-production-storage-source-real-Linux-filesystem-SQLite",
+  "source_override": false,
+  "sqlite_header": {
+    "bytes": 641556,
+    "sha256": "e4c7cbe26831b3d5f5d175a31efe50a919c2f38ce87ec85094d2ff1e729c29c8"
+  },
+  "sqlite_library": {
+    "bytes": 1468440,
+    "sha256": "cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
+  },
+  "sqlite_library_path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+  "started_at": "2026-12-01T18:30:48.254455+00:00",
+  "status": "PASS_COMPONENT_ONLY",
+  "summary": {
+    "failed": 0,
+    "index_engine_acceptance": false,
+    "passed": 84,
+    "production_corpus_acceptance": false,
+    "scope": "complete-production-storage-source-real-filesystem-SQLite",
+    "skipped": 0,
+    "sqlite_version": "3.45.1",
+    "ui_acceptance": false
+  },
+  "ui_acceptance": false
+}

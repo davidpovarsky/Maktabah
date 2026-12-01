@@ -1,0 +1,86 @@
+{"case":"database_integrity\/absent_legacy_manifest","status":"PASS"}
+{"case":"database_integrity\/legacy_optional_fields_absent","status":"PASS"}
+{"case":"database_integrity\/valid_current_metadata","status":"PASS"}
+{"case":"database_integrity\/malformed_json_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/json_array_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/json_null_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/empty_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/directory_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/unreadable_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/dangling_link_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/wrong_profile_rejected","status":"PASS"}
+{"case":"database_integrity\/matching_mini_profile","status":"PASS"}
+{"case":"database_integrity\/legacy_effective_profile","status":"PASS"}
+{"case":"database_integrity\/wrong_profile_type_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/legacy_null_profile","status":"PASS"}
+{"case":"database_integrity\/wrong_size_rejected","status":"PASS"}
+{"case":"database_integrity\/string_size_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_integrity\/boolean_size_rejected","status":"PASS"}
+{"case":"database_integrity\/fractional_size_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/absent_legacy_manifest","status":"PASS"}
+{"case":"database_startup\/legacy_optional_fields_absent","status":"PASS"}
+{"case":"database_startup\/valid_current_metadata","status":"PASS"}
+{"case":"database_startup\/malformed_json_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/json_array_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/json_null_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/empty_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/directory_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/unreadable_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/dangling_link_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/wrong_profile_rejected","status":"PASS"}
+{"case":"database_startup\/matching_mini_profile","status":"PASS"}
+{"case":"database_startup\/legacy_effective_profile","status":"PASS"}
+{"case":"database_startup\/wrong_profile_type_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/legacy_null_profile","status":"PASS"}
+{"case":"database_startup\/wrong_size_rejected","status":"PASS"}
+{"case":"database_startup\/string_size_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"database_startup\/boolean_size_rejected","status":"PASS"}
+{"case":"database_startup\/fractional_size_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/absent_legacy_manifest","status":"PASS"}
+{"case":"otzaria_index\/legacy_optional_fields_absent","status":"PASS"}
+{"case":"otzaria_index\/valid_current_metadata","status":"PASS"}
+{"case":"otzaria_index\/malformed_json_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/json_array_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/json_null_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/empty_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/directory_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/unreadable_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/dangling_link_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/wrong_profile_rejected","status":"PASS"}
+{"case":"otzaria_index\/matching_mini_profile","status":"PASS"}
+{"case":"otzaria_index\/legacy_effective_profile","status":"PASS"}
+{"case":"otzaria_index\/wrong_profile_type_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"otzaria_index\/legacy_null_profile","status":"PASS"}
+{"case":"zayit_index\/absent_legacy_manifest","status":"PASS"}
+{"case":"zayit_index\/legacy_optional_fields_absent","status":"PASS"}
+{"case":"zayit_index\/valid_current_metadata","status":"PASS"}
+{"case":"zayit_index\/malformed_json_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/json_array_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/json_null_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/empty_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/directory_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/unreadable_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/dangling_link_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/wrong_profile_rejected","status":"PASS"}
+{"case":"zayit_index\/matching_mini_profile","status":"PASS"}
+{"case":"zayit_index\/legacy_effective_profile","status":"PASS"}
+{"case":"zayit_index\/wrong_profile_type_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"zayit_index\/legacy_null_profile","status":"PASS"}
+{"case":"lexical_database\/absent_legacy_manifest","status":"PASS"}
+{"case":"lexical_database\/legacy_optional_fields_absent","status":"PASS"}
+{"case":"lexical_database\/valid_current_metadata","status":"PASS"}
+{"case":"lexical_database\/malformed_json_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/json_array_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/json_null_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/empty_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/directory_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/unreadable_file_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/dangling_link_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/wrong_size_rejected","status":"PASS"}
+{"case":"lexical_database\/string_size_rejected","error":"Expected false, got true","status":"FAIL"}
+{"case":"lexical_database\/boolean_size_rejected","status":"PASS"}
+{"case":"lexical_database\/fractional_size_rejected","error":"Expected false, got true","status":"FAIL"}
+{"database_identity_recovered":false,"database_recovered":false,"sequence":"legacy_migration","zayit_identity_recovered":false,"zayit_payload_recovered":false}
+{"case":"legacy_migration_recovers_valid_incoming_identity","error":"Valid incoming data and identity were not recovered together","status":"FAIL"}
+{"case":"validation_preserves_database_lexical_and_user_bytes","status":"PASS"}
+{"failed":46,"index_engine_acceptance":false,"passed":38,"production_corpus_acceptance":false,"scope":"complete-production-storage-source-real-filesystem-SQLite","skipped":0,"sqlite_version":"3.45.1","ui_acceptance":false}
