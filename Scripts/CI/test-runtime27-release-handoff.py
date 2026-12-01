@@ -372,18 +372,45 @@ class ProvenanceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "outside"):
                     self.check()
 
-    def test_actual_changed_driver_bytes_are_rejected_independently_of_head(self):
-        records = b"100644 blob " + b"a" * 40 + b"\tScripts/CI/fixture.py\0"
-        with patch.object(subprocess, "check_output", side_effect=[records, b"b" * 40 + b"\n"]):
-            with self.assertRaisesRegex(ValueError, "Actual workflow/helper/test bytes"):
-                handoff.reviewed_driver_inputs(Path("unused-synthetic-root"))
+    @staticmethod
+    def reviewed_records(paths):
+        return b"".join(b"100644 blob " + b"a" * 40 + b"\t" + path.encode() + b"\0"
+                        for path in paths)
 
-    def test_matching_actual_driver_bytes_have_a_stable_proof(self):
-        records = b"100644 blob " + b"a" * 40 + b"\tScripts/CI/fixture.py\0"
-        with patch.object(subprocess, "check_output", side_effect=[records, b"a" * 40 + b"\n"]):
+    def test_actual_changed_driver_or_witness_bytes_are_rejected_independently_of_head(self):
+        paths = ["Scripts/CI/fixture.py", *handoff.MENU_SOURCE_INPUTS]
+        records = self.reviewed_records(paths)
+        for index, path in enumerate(paths):
+            with self.subTest(changed=path):
+                actual = [b"a" * 40 for _ in paths]
+                actual[index] = b"b" * 40
+                with patch.object(subprocess, "check_output",
+                                  side_effect=[records, b"\n".join(actual) + b"\n"]):
+                    with self.assertRaisesRegex(ValueError, "Actual workflow/helper/test bytes"):
+                        handoff.reviewed_driver_inputs(Path("unused-synthetic-root"))
+
+    def test_matching_actual_driver_and_witness_bytes_have_a_stable_proof(self):
+        paths = ["Scripts/CI/fixture.py", *handoff.MENU_SOURCE_INPUTS]
+        records = self.reviewed_records(paths)
+        with patch.object(subprocess, "check_output",
+                          side_effect=[records, (b"a" * 40 + b"\n") * len(paths)]) as capture:
             proof = handoff.reviewed_driver_inputs(Path("unused-synthetic-root"))
-        self.assertEqual(proof["files"], 1)
+        self.assertEqual(proof["files"], 3)
         self.assertRegex(proof["sha256"], "^[a-f0-9]{64}$")
+        for path in handoff.MENU_SOURCE_INPUTS:
+            self.assertIn(path, capture.call_args_list[0].args[0])
+        self.assertEqual(capture.call_args_list[1].kwargs["input"],
+                         ("\n".join(paths) + "\n").encode())
+
+    def test_either_missing_original_menu_source_witness_blocks_handoff(self):
+        paths = ["Scripts/CI/fixture.py", *handoff.MENU_SOURCE_INPUTS]
+        for missing in handoff.MENU_SOURCE_INPUTS:
+            with self.subTest(missing=missing):
+                records = self.reviewed_records([path for path in paths if path != missing])
+                with patch.object(subprocess, "check_output", return_value=records) as capture:
+                    with self.assertRaisesRegex(ValueError, "Missing pinned original menu source witnesses"):
+                        handoff.reviewed_driver_inputs(Path("unused-synthetic-root"))
+                    self.assertEqual(capture.call_count, 1)
 
 
 if __name__ == "__main__":

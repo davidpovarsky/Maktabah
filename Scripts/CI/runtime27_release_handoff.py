@@ -13,6 +13,7 @@ import tarfile
 import zipfile
 
 import runtime27_final_push as final_push
+from runtime27_hosted_inputs import MENU_SOURCE_INPUTS
 
 PROTOCOL = "runtime27-release-handoff-v1"
 REPOSITORY = "davidpovarsky/Maktabah"
@@ -117,7 +118,8 @@ def reviewed_driver_inputs(root):
     """
     raw = subprocess.check_output([
         "git", "ls-tree", "-r", "-z", "HEAD", "--", WORKFLOW, "Scripts/CI",
-        "Maktabah-iOSUITests", "Maktabah-iOSNativeTests", "docs/hq-integration/runtime27", "tools/verify_xcresult_zero_skips.py"
+        "Maktabah-iOSUITests", "Maktabah-iOSNativeTests", "docs/hq-integration/runtime27",
+        "tools/verify_xcresult_zero_skips.py", *MENU_SOURCE_INPUTS
     ], cwd=root, timeout=120)
     expected = {}
     for entry in raw.split(b"\0"):
@@ -126,6 +128,10 @@ def reviewed_driver_inputs(root):
             require(meta.split()[1] == b"blob", "Unexpected handoff driver gitlink")
             expected[name.decode("utf-8")] = meta.split()[2].decode()
     require(expected, "Missing reviewed handoff source inventory")
+    # The hosted producer validates these original witnesses against their pinned
+    # SHA-256 values; the handoff must also bind both actual files to this checkout.
+    require(set(MENU_SOURCE_INPUTS).issubset(expected),
+            "Missing pinned original menu source witnesses from reviewed inventory")
     actual = subprocess.check_output(["git", "hash-object", "--no-filters", "--stdin-paths"],
         cwd=root, input=("\n".join(expected) + "\n").encode(), timeout=120).decode().splitlines()
     require(actual == list(expected.values()), "Actual workflow/helper/test bytes differ from immutable source")
