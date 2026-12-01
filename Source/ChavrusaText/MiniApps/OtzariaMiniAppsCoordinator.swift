@@ -1,5 +1,35 @@
-#if os(iOS)
 import Foundation
+
+/// Suppresses repeated failure UI without making a wrong-library result
+/// permanently unreachable. Eligibility here never authorizes a write:
+/// the original persistence owner validates the library and receipt again.
+struct OtzariaMiniAppsRecoveryFailures {
+    private enum Recovery {
+        case explicitCallback
+        case originalLibrary(String)
+    }
+    private var failures: [UUID: Recovery] = [:]
+
+    mutating func insert(_ requestID: UUID, retryWhenLibrary: String? = nil) {
+        failures[requestID] = retryWhenLibrary.map(Recovery.originalLibrary) ?? .explicitCallback
+    }
+
+    mutating func remove(_ requestID: UUID) {
+        failures.removeValue(forKey: requestID)
+    }
+
+    func suppresses(_ requestID: UUID, currentLibrary: String?) -> Bool {
+        guard let recovery = failures[requestID] else { return false }
+        switch recovery {
+        case .explicitCallback:
+            return true
+        case .originalLibrary(let expected):
+            return currentLibrary != expected
+        }
+    }
+}
+
+#if os(iOS)
 import Darwin
 import SwiftUI
 import UIKit
@@ -57,7 +87,7 @@ final class OtzariaMiniAppsCoordinator {
     private var scenes: [String: SceneOwner] = [:]
     private var editors: [UUID: EditorOwner] = [:]
     private var processing = Set<UUID>()
-    private var reportedFailures = Set<UUID>()
+    private var reportedFailures = OtzariaMiniAppsRecoveryFailures()
     private struct QueuedPresentation {
         let requestID: UUID
         let show: (@escaping () -> Void) -> Bool
@@ -94,8 +124,19 @@ final class OtzariaMiniAppsCoordinator {
         for key in Array(presentationQueues.keys) { drainPresentations(key: key) }
         guard let store = try? MiniAppBridgeStore(),
               let results = try? store.pendingResults(sourceAppID: Self.sourceAppID) else { return }
-        for result in results where !reportedFailures.contains(result.requestID) {
+        let currentLibrary = AnnotationRepository.shared.dbURL?
+            .standardizedFileURL.resolvingSymlinksInPath().path
+        for result in results where !reportedFailures.suppresses(result.requestID, currentLibrary: currentLibrary) {
             consume(result, store: store, fallbackManager: manager)
+        }
+    }
+
+    private func recordFailure(_ error: Error, requestID: UUID, originalLibrary: String?) {
+        switch error {
+        case OtzariaMiniAppsError.differentLibrary:
+            reportedFailures.insert(requestID, retryWhenLibrary: originalLibrary)
+        default:
+            reportedFailures.insert(requestID)
         }
     }
 
@@ -242,6 +283,7 @@ final class OtzariaMiniAppsCoordinator {
                          fallbackManager: iOSNavigationManager) {
         guard processing.insert(result.requestID).inserted else { return }
         var continuingAsynchronously = false
+        var originalLibrary: String?
         defer { if !continuingAsynchronously { processing.remove(result.requestID) } }
         do {
             guard let request = try store.request(id: result.requestID),
@@ -262,6 +304,7 @@ final class OtzariaMiniAppsCoordinator {
                 return
             }
             let document = try OtzariaMiniAppsDocument.restore(from: request.source)
+            originalLibrary = document.profile
             if try OtzariaMiniAppsPersistence.committed(result, document: document) != nil {
                 _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: Self.sourceAppID)
                 return
@@ -297,7 +340,7 @@ final class OtzariaMiniAppsCoordinator {
             if let editor { editor.didCommit(commit.annotation) }
             else { showSavedNote(commit.annotation, requestID: result.requestID, manager: manager, scene: scene) }
         } catch {
-            reportedFailures.insert(result.requestID)
+            recordFailure(error, requestID: result.requestID, originalLibrary: originalLibrary)
             enqueuePresentation(requestID: result.requestID, scene: nil) { [weak self] finished in
                 self?.presentError(error, sourceView: nil, onDismiss: finished) ?? false
             }
@@ -346,7 +389,7 @@ final class OtzariaMiniAppsCoordinator {
                 return true
             } catch {
                 self.processing.remove(result.requestID)
-                self.reportedFailures.insert(result.requestID)
+                self.recordFailure(error, requestID: result.requestID, originalLibrary: document.profile)
                 return self.presentError(error, sourceView: presenter.view, onDismiss: finished)
             }
         }
