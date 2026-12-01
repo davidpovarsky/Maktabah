@@ -1,0 +1,214 @@
+{
+  "actual_test_still_required": {
+    "actual_provider_required": true,
+    "case_count": 1,
+    "http_request_count": "Not fixed: real tool-bearing SDK turns may use multiple provider HTTP exchanges.",
+    "needs": "Root-admitted coherent original app, original Hanlin SDK, original provider credential path, current production Skill, matching actual XCTest runner/xctestrun and explicit live-run guard/collector review. The existing runtime27-hanlin-live.py selector/source guard remains unchanged.",
+    "no_injected_model_output": true,
+    "no_mock_ui_or_result_fixtures": true,
+    "same_session_required": true,
+    "sdk_turn_count": 2,
+    "selector": "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities",
+    "wire_body_independently_inspected": false
+  },
+  "argv_template": [
+    "xcrun",
+    "swiftc",
+    "-typecheck",
+    "-parse-as-library",
+    "-module-name",
+    "Maktabah_iOSUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "{SDK_PATH}",
+    "-F",
+    "{SDK_PLATFORM_PATH}/Developer/Library/Frameworks",
+    "-I",
+    "{SDK_PLATFORM_PATH}/Developer/usr/lib",
+    "-enable-testing",
+    "-Onone",
+    "-D",
+    "DEBUG",
+    "-enable-upcoming-feature",
+    "MemberImportVisibility",
+    "-enable-upcoming-feature",
+    "InferIsolatedConformances",
+    "-enable-upcoming-feature",
+    "NonisolatedNonsendingByDefault",
+    "-module-cache-path",
+    "{OUTPUT_ROOT}/ModuleCache",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-D",
+    "EXPO_CONFIGURATION_DEBUG",
+    "-plugin-path",
+    "{SWIFTC_TOOLCHAIN_USR}/lib/swift/host/plugins/testing",
+    "{INPUT_ROOT}/Sources/MaktabahUITestBase.swift",
+    "{INPUT_ROOT}/Sources/FaithfulReaderUIAcceptanceTests.swift",
+    "{INPUT_ROOT}/Sources/R27NativeInteractionAcceptanceTests.swift",
+    "{INPUT_ROOT}/Sources/HanlinConsumerAcceptanceTests.swift"
+  ],
+  "expected_environment": {
+    "host_architecture": "arm64",
+    "sdk_version": "27.0",
+    "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "swiftc_binary_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "xcode_version": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "expected_receipt": {
+    "claim_on_exit_zero": "Actual Apple XCTest typecheck passed for the exact four complete source files at d95; no native methods or provider calls executed.",
+    "full_app_compiled": false,
+    "native_tests_executed": 0,
+    "physical_device_acceptance_granted": false,
+    "provider_calls": 0,
+    "record": [
+      "exact argv",
+      "exact source hashes",
+      "actual Apple toolchain and SDK",
+      "start/end timestamps",
+      "process exit code",
+      "stdout/stderr bytes and SHA-256",
+      "error/warning counts"
+    ],
+    "runtime_acceptance_granted": false,
+    "sdk_admission_granted": false,
+    "warnings_are_not_errors": "Preserve original recipe; original Study37 receipt had 1599 warnings. Do not add -warnings-as-errors or hide warnings."
+  },
+  "kind": "PREPARED_ORIGINAL_APPLE_XCTEST_SOURCE_TYPECHECK_INPUTS_NOT_EXECUTED",
+  "original_recipe_receipt": {
+    "actual_sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+    "actual_toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "current_file_addition_covered_by_historical_result": false,
+    "elapsed_seconds": 15.977601541000002,
+    "error_count": 0,
+    "exit_code": 0,
+    "full_app_compiled": false,
+    "native_tests_executed": 0,
+    "repository_path": "Tests/HQ/study-layout/apple-ui-typecheck-46ff0188.json",
+    "sha256": "8df2e87647368d0411432f2c68f2345a906ba623e67f2cf7d5617fa6f5de37e1",
+    "source_file_count": 37,
+    "source_ref": "46ff01884809489a7f046f8c2c6ee712da23431b",
+    "warning_count": 1599
+  },
+  "placeholder_resolution": {
+    "INPUT_ROOT": "Root-selected isolated directory containing the hash-verified extracted Sources; never mutate shared checkout",
+    "OUTPUT_ROOT": "Root-selected fresh owned output directory; create only its ModuleCache and logs/receipt",
+    "SDK_PATH": {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "constraint": "Must match recorded reviewed toolchain tuple: iPhoneSimulator SDK 27.0; resolve actual SDK path with xcrun at execution."
+    },
+    "SDK_PLATFORM_PATH": {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-platform-path"
+      ],
+      "constraint": "Actual matching developer platform"
+    },
+    "SWIFTC_TOOLCHAIN_USR": {
+      "argv": [
+        "xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "derive": "Resolved swiftc executable parent directory's parent (usr); verify original testing plugin directory exists"
+    }
+  },
+  "preflight": {
+    "actual_toolchain_argv": [
+      "xcrun",
+      "swiftc",
+      "--version"
+    ],
+    "actual_xcode_argv": [
+      "xcodebuild",
+      "-version"
+    ],
+    "approval": "Root assigns and admits the separate source-only Apple lane after reviewing this exact script/archive. Preparation is on Google Cloud only; no Mac staging/execution was performed by this worker.",
+    "consumer_sdk_admission_required_for_this_source_only_step": false,
+    "full_app_binary_required": false,
+    "hash_verify_before_compile": true,
+    "platform_developer_frameworks_required": true,
+    "real_modules": [
+      "XCTest",
+      "UIKit",
+      "Vision",
+      "CryptoKit",
+      "SQLite3",
+      "Darwin",
+      "notify"
+    ],
+    "sdk_version_argv": [
+      "xcrun",
+      "--sdk",
+      "iphonesimulator",
+      "--show-sdk-version"
+    ],
+    "signing_required": false,
+    "simulator_boot_required": false,
+    "testing_plugin_required": true,
+    "xctestrun_required": false
+  },
+  "previous_scoped_recipe_receipt": {
+    "common_file_hashes_equal": true,
+    "compiler_elapsed_seconds": 24.367372584,
+    "compiler_exit_code": 0,
+    "current_hanlin_addition_covered": false,
+    "gcp_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-20261201/build/miniapps-recovery-20261201/apple-typecheck-actual-1f7d95ee/execution/RESULT.json",
+    "mac_path": "/Users/m1/builds/otz-pro03-miniapps-ui-typecheck-1f7d95ee-20261201/execution/RESULT.json",
+    "native_tests_executed": 0,
+    "script_sha256": "4bed11f5662d07620c221e94b378a5d187d9157a0e3165bc49131d75659b6685",
+    "sha256": "28ce4e7587b6fa462ac0ed6d4f0a2944b47114c5f45d607672319dac2d5c5758",
+    "source_ref": "1f7d95ee3137284dadfcae9976417673739445e9"
+  },
+  "smallest_whole_file_closure_basis": {
+    "FaithfulReaderUIAcceptanceTests": "Original file contains StudyProfileNativeAcceptanceTests and StudyGroupStressNativeAcceptanceTests inheriting R27NativeUIBase.",
+    "FaithfulReaderUIBase": "Original MaktabahUITestBase and TestTier.",
+    "HanlinConsumerAcceptanceTests": "Original XCTest file: HanlinConsumerAcceptanceTests inherits FaithfulReaderUIBase; HanlinReaderConsumerAcceptanceTests and HanlinLiveProviderAcceptanceTests inherit R27NativeUIBase.",
+    "R27NativeUIBase": "Original FaithfulReaderUIBase.",
+    "limitation": "The common dependency closure has an actual prior Apple typecheck receipt. The new Hanlin file has syntax-only evidence until this planned check executes; this manifest grants no compiler or native credit.",
+    "unchanged_common_files": "All three whole original dependency files are byte-identical to the previously successful MiniApps Apple source check; no source is extracted, stubbed, or reconstructed."
+  },
+  "source_bytes": 495351,
+  "source_file_count": 4,
+  "source_ref": "d95e391614a0301e04b8b1649ea6a07028200432",
+  "sources": [
+    {
+      "archive_path": "Sources/MaktabahUITestBase.swift",
+      "bytes": 9357,
+      "git_blob": "9d4caa5c64bdb0230e95f5110f7b1a4547d3aa5f",
+      "repository_path": "Maktabah-iOSUITests/MaktabahUITestBase.swift",
+      "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424"
+    },
+    {
+      "archive_path": "Sources/FaithfulReaderUIAcceptanceTests.swift",
+      "bytes": 371699,
+      "git_blob": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+      "repository_path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+      "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
+    },
+    {
+      "archive_path": "Sources/R27NativeInteractionAcceptanceTests.swift",
+      "bytes": 36297,
+      "git_blob": "306e99976d989f655e4ccfcf8a71cf246cdb1d56",
+      "repository_path": "Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift",
+      "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+    },
+    {
+      "archive_path": "Sources/HanlinConsumerAcceptanceTests.swift",
+      "bytes": 77998,
+      "git_blob": "5134fe9901ca93ef6efe61f263596a7bd7648ebd",
+      "repository_path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+    }
+  ]
+}

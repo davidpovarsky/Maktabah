@@ -1,0 +1,258 @@
+{
+  "archive_path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/incoming/hanlin-apple-ui-typecheck-d95e3916.tar.gz",
+  "archive_sha256": "eb728fdb3511df644b2a70d9741d0e561494b59ef2abf69ff20ed7a62b2dc1b5",
+  "combined_log_format": "Labeled stdout capture followed by stderr capture; not a chronological merge",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-typecheck",
+    "-parse-as-library",
+    "-module-name",
+    "Maktabah_iOSUITests",
+    "-swift-version",
+    "6",
+    "-target",
+    "arm64-apple-ios27.0-simulator",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+    "-F",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "-I",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib",
+    "-enable-testing",
+    "-Onone",
+    "-D",
+    "DEBUG",
+    "-enable-upcoming-feature",
+    "MemberImportVisibility",
+    "-enable-upcoming-feature",
+    "InferIsolatedConformances",
+    "-enable-upcoming-feature",
+    "NonisolatedNonsendingByDefault",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/ModuleCache",
+    "-module-alias",
+    "Testing=_Testing_Unavailable",
+    "-D",
+    "EXPO_CONFIGURATION_DEBUG",
+    "-plugin-path",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+    "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/MaktabahUITestBase.swift",
+    "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/FaithfulReaderUIAcceptanceTests.swift",
+    "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/R27NativeInteractionAcceptanceTests.swift",
+    "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/HanlinConsumerAcceptanceTests.swift"
+  ],
+  "compiler_attempted": true,
+  "compiler_elapsed_seconds": 78.93752437500001,
+  "compiler_exit_code": 0,
+  "compiler_finished_at": "2026-12-01T21:13:04.489297+00:00",
+  "compiler_started_at": "2026-12-01T21:11:45.551888+00:00",
+  "diagnostic_count_method": "Diagnostic lines containing warning: or error:, stdout then stderr",
+  "disk_after": {
+    "available_bytes": 99409899520,
+    "block_size": 4096,
+    "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution"
+  },
+  "disk_before": {
+    "available_bytes": 100359553024,
+    "block_size": 4096,
+    "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution"
+  },
+  "environment": {
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "host_architecture": "arm64",
+    "macos_version": "27.0",
+    "sdk_path": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+    "sdk_platform_path": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform",
+    "sdk_version": "27.0",
+    "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "swiftc_binary_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "swiftc_resolved_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "swiftc_selected_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swiftc_toolchain_usr": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr",
+    "testing_plugin_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+    "xcode_version": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "environment_fingerprint": "4f153cdf8920399240326e831546ae0c86b5419668d185c304d6b912b910c4a1",
+  "error_count": 0,
+  "evidence_files": [
+    {
+      "bytes": 1150,
+      "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/environment.json",
+      "sha256": "4f153cdf8920399240326e831546ae0c86b5419668d185c304d6b912b910c4a1"
+    },
+    {
+      "bytes": 2048,
+      "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/invocation.json",
+      "sha256": "c0eba9d7b234bc2e2e941ab397597dbb535b982c68d0f68545c184b9fe4b82db"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/compiler.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1913429,
+      "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/compiler.stderr.log",
+      "sha256": "41e549b910d655397cc3c1db290f7e8287ae49c2de8b78019e76e4e9006a2c54"
+    },
+    {
+      "bytes": 1913460,
+      "path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/compiler.log",
+      "sha256": "cd6eecf49dba2d554315e24577e2268f3aadd05cb3a38fb413ae707decbf02b1"
+    }
+  ],
+  "finished_at": "2026-12-01T21:13:04.842384+00:00",
+  "finished_at_unix": 1796159584.8424041,
+  "full_app_compiled": false,
+  "interrupted": false,
+  "kind": "ACTUAL_APPLE_FOUR_FILE_XCTEST_SOURCE_TYPECHECK_ONLY",
+  "native_tests_executed": 0,
+  "owner": "OTZ-PRO-03-Hanlin",
+  "physical_device_acceptance_granted": false,
+  "plan_sha256": "38de5caa429b5e1fb28d934ad250d9f3218d5f768e46d90d7de859a7fa37daa1",
+  "provider_calls": 0,
+  "provider_dispatch_performed": false,
+  "receipt_path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/RESULT.json",
+  "runtime_acceptance_granted": false,
+  "script_exit_code": 0,
+  "script_sha256": "456f55a5889a6dffb321b735b444157ebb727f39033c49d0f03bf47d4e56b768",
+  "sdk_admission_granted": false,
+  "signing_performed": false,
+  "simulator_booted": false,
+  "source_bytes": 495351,
+  "source_file_count": 4,
+  "source_ref": "d95e391614a0301e04b8b1649ea6a07028200432",
+  "sources": [
+    {
+      "actual_path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/MaktabahUITestBase.swift",
+      "archive_path": "Sources/MaktabahUITestBase.swift",
+      "bytes": 9357,
+      "git_blob": "9d4caa5c64bdb0230e95f5110f7b1a4547d3aa5f",
+      "repository_path": "Maktabah-iOSUITests/MaktabahUITestBase.swift",
+      "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424"
+    },
+    {
+      "actual_path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/FaithfulReaderUIAcceptanceTests.swift",
+      "archive_path": "Sources/FaithfulReaderUIAcceptanceTests.swift",
+      "bytes": 371699,
+      "git_blob": "2af4fa40f528b1811884731a68d1ba0b10e96211",
+      "repository_path": "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+      "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
+    },
+    {
+      "actual_path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/R27NativeInteractionAcceptanceTests.swift",
+      "archive_path": "Sources/R27NativeInteractionAcceptanceTests.swift",
+      "bytes": 36297,
+      "git_blob": "306e99976d989f655e4ccfcf8a71cf246cdb1d56",
+      "repository_path": "Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift",
+      "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+    },
+    {
+      "actual_path": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution/Inputs/Sources/HanlinConsumerAcceptanceTests.swift",
+      "archive_path": "Sources/HanlinConsumerAcceptanceTests.swift",
+      "bytes": 77998,
+      "git_blob": "5134fe9901ca93ef6efe61f263596a7bd7648ebd",
+      "repository_path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+    }
+  ],
+  "sources_unchanged_after_compiler": true,
+  "started_at": "2026-12-01T21:11:43.811095+00:00",
+  "started_at_unix": 1796159503.8110988,
+  "status": "TYPECHECK_PASS",
+  "substitute_host_or_api_stubs": false,
+  "timed_out": false,
+  "timeout_seconds": 180,
+  "toolchain_probes": [
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stdout_sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "swift-driver version: 1.168.6 ",
+      "stderr_sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stdout_sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk\n",
+      "stdout_sha256": "3ba87c09483737cf52e0f24936936ae207e4e5f433bc120069330c02d39a0cec"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "27.0\n",
+      "stdout_sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-platform-path"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform\n",
+      "stdout_sha256": "05df78ce766a52fd96143fb56b7389f396b1bb7cd268aaddf0081442fcacdbfe"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\n",
+      "stdout_sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+    },
+    {
+      "argv": [
+        "df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 331501700  97972768    78% 3992018 979727680    0%   /System/Volumes/Data\n",
+      "stdout_sha256": "6a726e099a537ba4aa9a925b970e3ab585b6cc21c8dc2bc5d5e1b2d6724a7770"
+    }
+  ],
+  "total_elapsed_seconds": 81.031497709,
+  "warning_count": 2434,
+  "working_directory": "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/execution"
+}

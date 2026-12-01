@@ -1,0 +1,47 @@
+{
+  "archive_restore_verified": true,
+  "expected_remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-03-Hanlin/20261201-d95-apple-xctest/hanlin-d95-apple-xctest-evidence.tar.gz",
+  "get": {
+    "command": [
+      "python3",
+      "/Users/m1/.local/bin/archive-object.py",
+      "get",
+      "--remote",
+      "evidence/Maktabah-Otzaria/OTZ-PRO-03-Hanlin/20261201-d95-apple-xctest/hanlin-d95-apple-xctest-evidence.tar.gz",
+      "--sha256",
+      "51452584a6c4dd94a920ffbacdde12be902d56108e1da390d2a8b5a2937b0541",
+      "--dest",
+      "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/archive-readback/hanlin-d95-apple-xctest-evidence.tar.gz"
+    ],
+    "elapsed_seconds": 4.273127333,
+    "exit_code": 0,
+    "finished_at": "2026-12-01T21:19:38.202715+00:00",
+    "stderr": "2026/12/01 22:19:34 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+    "stdout": "{\"schema\": 1, \"at\": \"2026-12-01T21:19:37.938340+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-03-Hanlin/20261201-d95-apple-xctest/hanlin-d95-apple-xctest-evidence.tar.gz\", \"destination\": \"/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/archive-readback/hanlin-d95-apple-xctest-evidence.tar.gz\", \"bytes\": 418058, \"sha256\": \"51452584a6c4dd94a920ffbacdde12be902d56108e1da390d2a8b5a2937b0541\"}\n"
+  },
+  "get_receipt_sha256": "070779756eeff18d3762d441f662b82bb246388058819f28bf1f0ed38ed2ee02",
+  "mac_and_gcp_copies_retained": true,
+  "put": {
+    "command": [
+      "python3",
+      "/Users/m1/.local/bin/archive-object.py",
+      "put",
+      "--category",
+      "evidence",
+      "--subpath",
+      "Maktabah-Otzaria/OTZ-PRO-03-Hanlin/20261201-d95-apple-xctest",
+      "--source",
+      "/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/hanlin-d95-apple-xctest-evidence.tar.gz"
+    ],
+    "elapsed_seconds": 13.629868625,
+    "exit_code": 0,
+    "finished_at": "2026-12-01T21:19:33.928268+00:00",
+    "stderr": "2026/12/01 22:19:20 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/01 22:19:22 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/01 22:19:30 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+    "stdout": "{\"schema\": 1, \"at\": \"2026-12-01T21:19:33.922665+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/otz-pro03-hanlin-ui-typecheck-d95e3916-20261201/hanlin-d95-apple-xctest-evidence.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/Maktabah-Otzaria/OTZ-PRO-03-Hanlin/20261201-d95-apple-xctest/hanlin-d95-apple-xctest-evidence.tar.gz\", \"bytes\": 418058, \"sha256\": \"51452584a6c4dd94a920ffbacdde12be902d56108e1da390d2a8b5a2937b0541\", \"local_deleted\": false}\n"
+  },
+  "put_receipt_sha256": "2661c1a1d9929a31c18c4793d6717b46b926a7a9d29128ae397bf1878d2786a2",
+  "restored_bytes": 418058,
+  "restored_sha256": "51452584a6c4dd94a920ffbacdde12be902d56108e1da390d2a8b5a2937b0541",
+  "source_bytes": 418058,
+  "source_sha256": "51452584a6c4dd94a920ffbacdde12be902d56108e1da390d2a8b5a2937b0541"
+}

@@ -1,0 +1,16 @@
+{
+  "actual_result_sha256": "996a2ee06fd177f68e7981deb9e64fd3c2a946982567926e5fb9b335bc226e07",
+  "all_member_content_readback_equal": true,
+  "archive_bytes": 418058,
+  "archive_sha256": "51452584a6c4dd94a920ffbacdde12be902d56108e1da390d2a8b5a2937b0541",
+  "at": "2026-12-01T21:18:41.814358+00:00",
+  "kind": "ACTUAL_MAC_EVIDENCE_GCP_HASH_READBACK",
+  "manifest_sha256": "403accb390acaa60c4bb5e20c9b97d61269a09a7f900b760d2046ea5d2b54391",
+  "members_verified": 28,
+  "native_tests_executed": 0,
+  "owner": "OTZ-PRO-03-Hanlin",
+  "root": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-hanlin-apple-xctest-actual-d95e3916",
+  "source_ref": "d95e391614a0301e04b8b1649ea6a07028200432",
+  "uid": 1000,
+  "uncompressed_file_bytes": 4499741
+}
