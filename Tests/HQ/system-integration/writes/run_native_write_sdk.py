@@ -35,7 +35,6 @@ own = [
     "Source/LibraryBackend/LibraryBackendModels.swift", "Source/LibraryBackend/LegacyIdentityRegistry.swift",
     "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
     "Source/LibraryBackend/QualifiedLocatorStore.swift", "Source/Features/Annotations/Models/Annotation.swift",
-    "Source/Features/Annotations/Models/AnnotationValueModels.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
     "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
@@ -45,7 +44,7 @@ own = [
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
-    "Source/Extensions/Array+Chunked.swift",
+    "Source/Core/Configuration/ReusableFunc.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
@@ -62,7 +61,7 @@ original = [
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
     "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
     "Source/Extensions/PlatformColor+Hex.swift", "Source/Core/TextProcessing/StringExt.swift",
-    "Source/UI/iOS/Theme/ThemeComponents.swift", "Source/UI/iOS/MaktabahAppTheme.swift",
+    "Source/UI/iOS/Theme/ThemeComponents.swift", "Source/UI/iOS/MaktabahApp.swift",
 ]
 sources += [args.app_source_root / path for path in original]
 hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in [*core, *background, *sources]}

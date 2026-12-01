@@ -31,7 +31,7 @@ paths = [
     "Source/LibraryBackend/LibraryBackendModels.swift",
     "Source/LibraryBackend/LegacyIdentityRegistry.swift",
     "Source/LibraryBackend/QualifiedLocatorStore.swift",
-    "Source/Features/Annotations/Models/AnnotationValueModels.swift",
+    "Source/Features/Annotations/Models/Annotation.swift",
     "Source/Features/Annotations/Models/AnnotationEvent.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",
@@ -42,7 +42,7 @@ paths = [
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
-    "Source/Extensions/Array+Chunked.swift",
+    "Source/Core/Configuration/ReusableFunc.swift",
     "Source/Extensions/RandomAccessCollection+Insertion.swift",
     *["Source/ChavrusaText/SystemIntegration/Writes/Storage/" + name for name in (
         "MaktabahUserDataFileLease.swift", "MaktabahUserDataStorage.swift",
