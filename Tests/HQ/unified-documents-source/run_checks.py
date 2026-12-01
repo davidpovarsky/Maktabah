@@ -65,12 +65,13 @@ def main():
         toolchain["macos_sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-version"], text=True).strip()
         # The original dependencies declare iOS platforms only. Their implicit
         # macOS deployment target can therefore be lower than this harness's
-        # macOS 14 target. Keep their manifests unchanged and pass the supported
+        # macOS 15 target (original Synchronization.Mutex requires 15). Keep
+        # their manifests unchanged and pass the supported
         # compiler target option to EVERY Swift compilation in this one harness.
         machine = platform.machine()
         if machine not in ("arm64", "x86_64"):
-            parser.error("Unrecognized native Mac architecture for the macOS 14 focused harness")
-        target = machine + "-apple-macosx14.0"
+            parser.error("Unrecognized native Mac architecture for the macOS 15 focused harness")
+        target = machine + "-apple-macosx15.0"
         compiler_options = ["-Xswiftc", "-target", "-Xswiftc", target]
         # Swift 6.4's default swiftbuild backend did not forward these documented
         # flags to iOS-only dependency targets in attempt 2. Select its installed,
@@ -132,7 +133,7 @@ def main():
 import PackageDescription
 let package = Package(
     name: "OtzariaSourceAnchorChecks",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v15)],
     dependencies: [
         .package(path: %s),
         .package(path: %s),
