@@ -2,6 +2,7 @@
 import SwiftUI
 import HanlinChatUI
 import HanlinPresentationKit
+import HanlinScriptUI
 
 /// Compact composition of Hanlin's original chat shell, Morph composer, native
 /// input and Markdown view. No alternate editor or Markdown implementation.

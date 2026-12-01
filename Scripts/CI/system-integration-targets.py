@@ -229,6 +229,7 @@ def main():
               "libzstd":"F30576E12FA46222005732C6",
               "HanlinChatCore":"8B664D33DF7899B0EDCAB128",
               "HanlinScriptExtensions":"8B664D33DF7899B0EDCAB128",
+              "HanlinScriptUI":"8B664D33DF7899B0EDCAB128",
               "HanlinHostContracts":"029CD78E719D2D8F539F1C85",
               "HanlinChatUI":"7E52A289619B444249DD5758",
               "HanlinPresentationKit":"7E52A289619B444249DD5758"}

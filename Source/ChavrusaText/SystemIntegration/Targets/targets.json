@@ -246,7 +246,8 @@
         "HanlinHostContracts",
         "HanlinScriptExtensions",
         "HanlinChatUI",
-        "HanlinPresentationKit"
+        "HanlinPresentationKit",
+        "HanlinScriptUI"
       ],
       "resources": [
         "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
@@ -386,7 +387,8 @@
         "HanlinHostContracts",
         "HanlinScriptExtensions",
         "HanlinChatUI",
-        "HanlinPresentationKit"
+        "HanlinPresentationKit",
+        "HanlinScriptUI"
       ],
       "resources": [
         "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",

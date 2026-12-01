@@ -5216,6 +5216,14 @@
 			isa = PBXBuildFile;
 			fileRef = 6D55CE5E829F49FFB8432177 /* iOSIbarotTextView.swift */;
 		};
+		829D49E8D53B17F8DC941D5C /* HanlinScriptUI in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 1AA32897E053350B80855946 /* HanlinScriptUI */;
+		};
+		51A6352C060B54D792D8CF36 /* HanlinScriptUI in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 3D17E18ED4F1550D676A14B3 /* HanlinScriptUI */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7819,6 +7827,7 @@
 				A484316262F2490ECDE8AF9D /* HanlinScriptExtensions in Frameworks */,
 				8A3AC18880A509FE3BD71155 /* HanlinChatUI in Frameworks */,
 				FDA842E8323169170A399660 /* HanlinPresentationKit in Frameworks */,
+				829D49E8D53B17F8DC941D5C /* HanlinScriptUI in Frameworks */,
 				2FD51BEC2F73D12A7CB4B534 /* OtzariaSearchEngine.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -7850,6 +7859,7 @@
 				DAD982A128E3A4C95B5C430C /* HanlinScriptExtensions in Frameworks */,
 				ACDE624DC378CBF056EEE36C /* HanlinChatUI in Frameworks */,
 				33561C2D6E9041BF6E86CEF9 /* HanlinPresentationKit in Frameworks */,
+				51A6352C060B54D792D8CF36 /* HanlinScriptUI in Frameworks */,
 				3D851852623876894425762E /* OtzariaSearchEngine.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -10090,6 +10100,7 @@
 				13BDC341FAE20042F536BFE5 /* HanlinScriptExtensions */,
 				F2F46D51E31664311782BB11 /* HanlinChatUI */,
 				98195D2650647DF6F5479C4C /* HanlinPresentationKit */,
+				1AA32897E053350B80855946 /* HanlinScriptUI */,
 			);
 			productName = "MaktabahAction";
 			productReference = 4AE28A8895E70981BBF9A597;
@@ -10145,6 +10156,7 @@
 				E2475D8A6D1C3B357260F7ED /* HanlinScriptExtensions */,
 				10A7EC2AEAF3C4E637A5465B /* HanlinChatUI */,
 				33E54208628A41FCCFBD6A1F /* HanlinPresentationKit */,
+				3D17E18ED4F1550D676A14B3 /* HanlinScriptUI */,
 			);
 			productName = "MaktabahShare";
 			productReference = 6F517BF5DD2D94B51AC8A9FB;
@@ -14528,6 +14540,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7E52A289619B444249DD5758;
 			productName = "HanlinPresentationKit";
+		};
+		1AA32897E053350B80855946 /* HanlinScriptUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinScriptUI";
+		};
+		3D17E18ED4F1550D676A14B3 /* HanlinScriptUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8B664D33DF7899B0EDCAB128;
+			productName = "HanlinScriptUI";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
