@@ -79,6 +79,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
     let draft: @MainActor () -> AnnotationOriginalEditorEntryDraft
     @Binding var availability: AnnotationOriginalEditorAvailability
     let present: @MainActor (AnnotationOriginalEditorModal) -> Void
+    var showsOpenButton: Bool = true
 
     @State private var inspected: AnnotationLocalEditorSnapshot?
     @State private var inspection: AnnotationLocalEditorSession?
@@ -115,27 +116,38 @@ struct AnnotationOriginalEditorProductionEntry: View {
 
     var body: some View {
         if !Self.qualificationOwnsEntry {
+            #if !MAKTABAH_EXTENSION
+            if !showsOpenButton {
+                AnnotationEditorChoiceRow(annotation: annotation, inspected: inspected,
+                    isReady: availability.allowsExpansion && !childPresented,
+                    allowsOriginalPlain: annotation.id == nil || availability.allowsPlainEditing,
+                    validateSavedDraft: { try draft().requireUnchanged(annotation) },
+                    present: { content in presentOwned(.init { content }) })
+            }
+            #endif
             ThemeSection {
-                Button {
-                    do {
-                        try draft().requireUnchanged(annotation)
-                        guard let workspace, let inspected, availability.allowsExpansion else {
-                            throw AnnotationOriginalEditorUIError.unavailable
+                if showsOpenButton {
+                    Button {
+                        do {
+                            try draft().requireUnchanged(annotation)
+                            guard let workspace, let inspected, availability.allowsExpansion else {
+                                throw AnnotationOriginalEditorUIError.unavailable
+                            }
+                            presentOwned(.init {
+                                AnnotationOriginalEditorProductionView(model: .init(annotation: annotation,
+                                    inspected: inspected, workspace: workspace))
+                            })
+                        } catch { entryMessage = error.localizedDescription }
+                    } label: {
+                        Label {
+                            Text("Open expanded editor", tableName: "OriginalAnnotationEditor")
+                        } icon: {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
                         }
-                        presentOwned(.init {
-                            AnnotationOriginalEditorProductionView(model: .init(annotation: annotation,
-                                inspected: inspected, workspace: workspace))
-                        })
-                    } catch { entryMessage = error.localizedDescription }
-                } label: {
-                    Label {
-                        Text("Open expanded editor", tableName: "OriginalAnnotationEditor")
-                    } icon: {
-                        Image(systemName: "arrow.up.left.and.arrow.down.right")
                     }
+                    .accessibilityIdentifier("annotation-expanded-editor-open")
+                    .disabled(entryError != nil)
                 }
-                .accessibilityIdentifier("annotation-expanded-editor-open")
-                .disabled(entryError != nil)
 
                 if annotation.id != nil {
                     Button {

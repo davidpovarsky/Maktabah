@@ -410,6 +410,10 @@ extension SettingsView {
 
     private var annotationsSection: some View {
         Section {
+            #if !MAKTABAH_EXTENSION
+            AnnotationEditorSettingsRows()
+            #endif
+
             #if os(iOS)
             NavigationLink {
                 AnnotationBackfillView()
