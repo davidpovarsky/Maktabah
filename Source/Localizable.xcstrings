@@ -16378,6 +16378,151 @@
           }
         }
       }
+    },
+    "Otzaria. Text and book information may be shared with your connected model.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otzaria. Text and book information may be shared with your connected model."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אוצריא. טקסט ומידע על הספר עשויים להישלח למודל המחובר."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوتساريا. قد تتم مشاركة النص ومعلومات الكتاب مع النموذج المتصل."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otzaria. Teks dan informasi buku dapat dibagikan kepada model yang terhubung."
+          }
+        }
+      }
+    },
+    "Allow reading and searching this book for this chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow reading and searching this book for this chat"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לאפשר קריאה וחיפוש בספר הזה בשיחה הזו"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح بقراءة هذا الكتاب والبحث فيه لهذه المحادثة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan membaca dan mencari dalam buku ini untuk percakapan ini"
+          }
+        }
+      }
+    },
+    "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בעת שליחת הודעה, טקסט, תוכן העניינים ומידע על מהדורות הספר עשויים להישלח לשירות ולמודל שמופיעים למעלה. ההרשאה מסתיימת עם סגירת השיחה או שינוי המקור שלה."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند إرسال رسالة، قد يُرسَل نص هذا الكتاب وفهرس محتوياته ومعلومات طبعاته إلى الخدمة والنموذج الموضّحين أعلاه. ينتهي هذا الإذن عند إغلاق المحادثة أو تغيّر مصدرها."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda mengirim pesan, teks, daftar isi, dan informasi edisi buku ini dapat dikirim ke layanan dan model di atas. Izin ini berakhir ketika percakapan ditutup atau sumbernya berubah."
+          }
+        }
+      }
+    },
+    "Book access is unavailable for the current source.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book access is unavailable for the current source."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגישה לספר אינה זמינה עבור המקור הנוכחי."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصول إلى الكتاب غير متاح للمصدر الحالي."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses buku tidak tersedia untuk sumber saat ini."
+          }
+        }
+      }
+    },
+    "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחה משתמשת בהודעות שלך ובמידע מהקטלוג שהותר לשימוש. קריאה וחיפוש כבויים עד למתן הרשאה לספר המוצג. סימוני טקסט בספר אינם נשלחים."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدم هذه المحادثة رسائلك وبيانات الفهرس الوصفية المسموح بها. تظل القراءة والبحث معطّلين ما لم تسمح بالوصول إلى الكتاب المعروض. لا تتم مشاركة تحديدات النص في الكتاب."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percakapan ini menggunakan pesan Anda dan metadata katalog yang diizinkan. Membaca dan mencari dinonaktifkan hingga Anda mengizinkan akses ke buku yang ditampilkan. Pilihan teks dalam buku tidak dibagikan."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-01T18:28:47.025796+00:00",
+  "reviewer": "OTZ-PRO-03",
+  "scope": "Source integration only; Native iOS and UI gates open",
+  "worker_commit": "4becc6149abb64f0bbc4e5766d5c44659e0910e0",
+  "integrated_commit": "294e965112ba635a25986441569921e162b2f2c1",
+  "verified": [
+    "exact original library canonical path comparison matches original persistence authority",
+    "existing persistence/CAS/receipt journal unchanged",
+    "historical base failure and10state+3method controls retained without rerun"
+  ],
+  "native_ios": "NOT_RUN",
+  "localizations": {
+    "keys_added": 5,
+    "existing_entries_preserved": 800,
+    "before_sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d",
+    "after_sha256": "2069a8802b1a5034a7f381db76ef360d09eed972dac6cf241c33d09c4036b7fb"
+  }
+}

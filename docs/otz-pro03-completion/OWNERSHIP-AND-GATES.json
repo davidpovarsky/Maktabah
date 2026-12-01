@@ -1,0 +1,97 @@
+{
+  "schema": "otz-pro03-integration-status/1",
+  "conversation_id": "conv-b78dffa9490948d1ab0e24a5acd92ded",
+  "agent_id": "OTZ-PRO-03",
+  "identity_kind": "internal_reporting_uuid_not_native_chatgpt_id",
+  "project": "Maktabah / Otzaria",
+  "state": "working",
+  "base": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "branch": "otz/pro03-integration-20261201",
+  "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201",
+  "publication": false,
+  "shared_release": {
+    "proposed_maktabah_publisher": "OTZ-PRO-03",
+    "unified_documents_ack": "PENDING_EXPLICIT_ACK",
+    "no_shared_merge_archive_upload_started": true,
+    "unified_documents_branch_owner": "Unified Documents PRO-03",
+    "shared_native_gate_owner": "coordinate one candidate with existing Unified Documents native worker; no competing app dispatch"
+  },
+  "owners": [
+    {
+      "owner": "OTZ-PRO-01",
+      "scope": "System Integration, Apple Native, R1-R6, original menu and Share input cancellation",
+      "evidence": "Asana1221068815577684",
+      "base": "cfda7f576b19c4507597c1bd48f36747b3627e81"
+    },
+    {
+      "owner": "OTZ-PRO-02",
+      "scope": "Study, Reader, Library, Search; malformed manifest, snippet identity/cancellation, layout maps",
+      "evidence": "Asana1221068785633490",
+      "base": "e4982e89c08ac558dea43d34b2ff733715e50916"
+    },
+    {
+      "owner": "Unified Documents PRO-03",
+      "scope": "Editor choice/storage/AnnotationExchange and original Hanlin study receiver; sole writer integration/pro03-unified-documents-20261201",
+      "published_sha": "7576f667a27a16525bd2bc793df121beeed76d0b"
+    },
+    {
+      "owner": "OTZ-PRO-03-Hanlin",
+      "branch": "otz/pro03-hanlin-20261201",
+      "scope": "HanlinHostAdapter current-work read consent; narrow issueHanlinHostSession hook only",
+      "state": "75/75 original Core/Dispatcher controls PASS; immutable handoff being finalized; native pending",
+      "sdk_pin": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+    },
+    {
+      "owner": "OTZ-PRO-03-MiniApps",
+      "branch": "otz/pro03-miniapps-20261201",
+      "scope": "OtzariaMiniAppsCoordinator wrong-library callback recovery",
+      "state": "4becc614 source integrated as294e965112;10+3 controls retained without rerun; actual UI regression authored and syntax-parsed only",
+      "native": "NOT_RUN"
+    },
+    {
+      "owner": "OTZ-PRO-03-Release",
+      "branch": "otz/pro03-release-20261201",
+      "scope": "wait-for-testflight-build.py exact app/build/expiration/group validation",
+      "state": "27/27 verifier controls PASS and actual existing11201 exact group verified read-only; commit being finalized",
+      "native": "NOT_RUN"
+    }
+  ],
+  "source_intake": {
+    "required": [
+      "full SHA and branch",
+      "changed paths",
+      "real test results and input hashes",
+      "SDK versions",
+      "remaining blockers",
+      "acceptance receipts"
+    ],
+    "preserve_original_engines": true,
+    "integrated_miniapps": "294e965112ba635a25986441569921e162b2f2c1"
+  },
+  "census": {
+    "project_tasks_cached": 121,
+    "total_cached": 171,
+    "unread_descendants": 17,
+    "comment_limit_observed": 50,
+    "history_complete": false
+  },
+  "acceptance": {
+    "Native116": "historical82PASS34FAIL; current delta NOT_RUN",
+    "Release114Plus2": "NOT_RUN current candidate",
+    "Study22": "NOT_RUN current app",
+    "LibrarySearchProduction": "component evidence retained; app acceptance pending",
+    "HanlinLive": "historical pass source-specific; current NOT_RUN",
+    "MiniApps": "focused source correction tested; current native pending",
+    "UnifiedEditors": "UD owner source/component work in progress; current app gate pending",
+    "physical": "availability unverified current; historical unavailable"
+  },
+  "infrastructure": {
+    "development": "Google Cloud",
+    "swift": "6.4.3 x86_64 /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "mac_free_bytes_at_1810": 159074893824,
+    "mac_default_keychain_identity_count_at_1810": 0,
+    "signing_note": "2026-12-01 normal m1 original signing helpers: exactly one valid Apple Distribution identity for NA6HPWARQ2; existing credentials reused.",
+    "asc_last_known_build": "2026-12-01T18:25:33Z app6809559414 1.0.0(11201) VALID expired=false IN_BETA_TESTING; internal group04958ecd-edac-4820-b277-8cc626e1ff64 allBuilds"
+  },
+  "updated_at": "2026-12-01T18:33:51.962139+00:00"
+}
