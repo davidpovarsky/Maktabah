@@ -1,0 +1,115 @@
+{
+  "actual_process_interruption": false,
+  "constructed_state": true,
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 71390,
+      "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationRecoveryBoundaryControls.swift": {
+      "bytes": 15357,
+      "sha256": "637f1bfaf2c927c2802e22d5ad5348cf81c88d5701ae77683f0030e0907791d1"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-interruption/followup-constructed/MigrationRecoveryConstructedControls.swift": {
+      "bytes": 5775,
+      "sha256": "28e4aebf57483673656ef8a992bd41be8f88d3756be8fad4c2e9dcbab0f56eef"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "job_id": "job_e5f39096aa44",
+  "product_source_unchanged": {
+    "bytes": 71390,
+    "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+  },
+  "raw_logs": {
+    "compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/directory-retirement/prepare.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/directory-retirement/prepare.stdout.log": {
+      "bytes": 96,
+      "sha256": "cadebe2b25940c44f2d2b9f7dbd8f8e7189177632221bfa616da42bcd77cedaf"
+    },
+    "runs/directory-retirement/recover.stderr.log": {
+      "bytes": 332,
+      "sha256": "e78ec82a9abcda436f009e266dfd8a14e708440c5552b16f53b396d7ce394cb1"
+    },
+    "runs/directory-retirement/recover.stdout.log": {
+      "bytes": 1067,
+      "sha256": "a2587bf1641eedaf7bb218ce29743b6e53ddd67a0238dcaa6efa35720a5befee"
+    },
+    "runs/same-root-mixed/prepare.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/same-root-mixed/prepare.stdout.log": {
+      "bytes": 94,
+      "sha256": "805d1c6cdd67b757d0d23360379faea9136a3ac55ac85d505e7fcacfa0213f0f"
+    },
+    "runs/same-root-mixed/recover.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/same-root-mixed/recover.stdout.log": {
+      "bytes": 1136,
+      "sha256": "1437c57d194b0e857533af83462e6da7569f60d43e6fe5a712b286be8c356083"
+    },
+    "runs/same-root-only/prepare.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/same-root-only/prepare.stdout.log": {
+      "bytes": 94,
+      "sha256": "805d1c6cdd67b757d0d23360379faea9136a3ac55ac85d505e7fcacfa0213f0f"
+    },
+    "runs/same-root-only/recover.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/same-root-only/recover.stdout.log": {
+      "bytes": 1051,
+      "sha256": "0c7cc60574f44985112c853f7120850c52eee07b108fc78b3f04be9cac5b8858"
+    }
+  },
+  "raw_logs_archive": {
+    "bytes": 1486,
+    "sha256": "74078f9a01f29c01563f7cd0863b51f13d02e5cd699fbcab433fa1c0b3701423"
+  },
+  "result": {
+    "bytes": 44953,
+    "sha256": "d0d332101b68584e70ed2771ba1415e8a44d554b826238692122cb1cb7b12aed"
+  },
+  "runner": {
+    "bytes": 14870,
+    "sha256": "0fcac3097ca5f21fb9b19d948fed1ba810099673fcdfdb952aa21dec2a7a650e"
+  },
+  "schema": "otz-pro02.constructed-red-frozen/1",
+  "source_commit": "13944a1d004d1cf19d2402660dabf3ec84a2617f"
+}
