@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "originalBase": "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad",
+  "upstreamObserved": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "annotation": {
+    "remaining": "Source/Features/Annotations/Models/Annotation.swift",
+    "moved": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+    "newHeader": "// Existing cross-backend presentation/resolution, separated from the original value model.\nimport Foundation\n\n",
+    "originalSHA256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d",
+    "movedSHA256": "85a8559f0db0662ea67162837e892ef34d9a5795dc6ab475b11cb9e3dd128922",
+    "trailingSeparator": "\n"
+  },
+  "helpers": {
+    "remaining": "Source/Core/Configuration/ReusableFunc.swift",
+    "alerts": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+    "array": "Source/Core/Collections/Array+Chunked.swift",
+    "alertsHeader": "// Original platform alert implementation and shared helper type; consumed by the app and repository.\n#if canImport(AppKit)\nimport AppKit\n#elseif canImport(UIKit)\nimport UIKit\n#endif\n\n@MainActor\nclass ReusableFunc {\n",
+    "arrayHeader": "// Original collection helper, shared by production repositories and UI.\n\n",
+    "originalSHA256": "dcfbf50da4a828231dcaeb0d83da6eaecbaade6bfc7e47ad691ad026853e87b7",
+    "alertsSHA256": "a198e1359f83100620c4259ca56d0b219feb11648b2ba16945cb60697de8a21f",
+    "arraySHA256": "6df6bd7b3d49c8c2b761731a74fa146f4a321157979ac335e84712b7fc3ce1ec",
+    "trailingSeparator": "\n"
+  },
+  "arabicDigits": {
+    "remaining": "Source/Core/TextProcessing/String+Arabic.swift",
+    "moved": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "newHeader": "// Original digit conversion, shared by annotation persistence and reader text.\nimport Foundation\n\n",
+    "originalSHA256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+    "bodySHA256": [
+      "fe6a82f6474d9847474a4788928bee87a22b1476485e2e0a1f4370ddc1df9da2",
+      "0e0162fea584ce8737a9b923c3fe59283503d75d834b177e5c8da266fb23edad",
+      "a10bd3b1dff2da7a898c297c799df1a4b9a4bde5fe31d914395866c908dc280f",
+      "59c4d6bc9e246218cc8249983aaabbdfb91d47fe66283b37cc960d2bd2f6c0d7"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "providerCommit": "3067d5a3c02194fa5663ee3b24d881f14014d614",
+  "providerModules": {
+    "Modules/UnifiedDocumentsSDK": "5f56085be88b9dca0119789e4cf673be5d8312d8",
+    "Modules/UnifiedDocumentsProvenance": "7ae8d09c138f34851e683ca9ea9166c5cdee58a1",
+    "Modules/PinkhaAnyHost": "1781299ea3228768fff50a8e0b51de073eb01d18",
+    "Modules/PinkhaAnyEngine": "fe435d3b517e617974eb120d236b4b718fd1ebc4",
+    "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+    "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee"
+  },
+  "externalPins": [
+    {
+      "identity": "swift-asn1",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-asn1.git",
+      "state": {
+        "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "version": "1.7.6"
+      }
+    },
+    {
+      "identity": "swift-crypto",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-crypto.git",
+      "state": {
+        "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+        "version": "3.12.3"
+      }
+    },
+    {
+      "identity": "torahinspectorkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+      "state": {
+        "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+      }
+    },
+    {
+      "identity": "zstd",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/facebook/zstd.git",
+      "state": {
+        "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "version": "1.5.7"
+      }
+    }
+  ],
+  "sourceBase": "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad",
+  "macOnly": true,
+  "expectedTests": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  }
+}

@@ -12,8 +12,7 @@ import UIKit
 #endif
 import OSLog
 
-@MainActor
-class ReusableFunc {
+extension ReusableFunc {
     static func bundledArabicFont(ofSize size: CGFloat) -> PlatformFont {
         PlatformFont(name: "KFGQPCUthmanTahaNaskh", size: size)
             ?? PlatformFont.systemFont(ofSize: size)
@@ -212,41 +211,6 @@ class ReusableFunc {
     }
     #endif
 
-    // Menampilkan jendela peringatan standar kepada pengguna.
-    #if os(macOS)
-    nonisolated static func showAlert(title: String, message: String, style: NSAlert.Style = .warning) {
-        DispatchQueue.main.async {
-            let alert = NSAlert()
-            alert.alertStyle = style
-            alert.messageText = title
-            alert.informativeText = message
-            alert.runModal()
-        }
-    }
-    #else
-    nonisolated static func showAlert(title: String, message: String) {
-        DispatchQueue.main.async {
-            guard let topVC = getTopViewController() else { return }
-            let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
-            topVC.present(alert, animated: true)
-        }
-    }
-
-    static func getTopViewController() -> UIViewController? {
-        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-              let rootVC = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController
-        else {
-            return nil
-        }
-        var topVC = rootVC
-        while let presentedVC = topVC.presentedViewController {
-            topVC = presentedVC
-        }
-        return topVC
-    }
-    #endif
-
     #if os(macOS)
     static func helpSearchOpt(_ sender: NSButton) {
         let searchHelpPopover = NSPopover()
@@ -378,12 +342,3 @@ extension NSSegmentedControl {
     }
 }
 #endif
-
-extension Array {
-    func chunked(into size: Int) -> [[Element]] {
-        guard size > 0 else { return [self] }
-        return stride(from: 0, to: count, by: size).map {
-            Array(self[$0 ..< Swift.min($0 + size, count)])
-        }
-    }
-}
