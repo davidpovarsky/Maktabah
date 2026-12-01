@@ -1,0 +1,203 @@
+{
+  "status": "SOURCE_REVIEW_COMPLETE_BLOCKED_PENDING_SUCCESSOR",
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "review1Scope": "six original product files, read-only review",
+  "sourcePins": [
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "bytes": 28083,
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7",
+      "reviewSnapshot": "review1",
+      "verifiedBy": "reconstruct base plus retained unified patch; exact bytes/SHA matched"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "bytes": 27875,
+      "sha256": "0c9b089d7549e398f4e66576db22e60bdb2756a4cb944b4fa6cfffa8b9494fcb",
+      "reviewSnapshot": "review1",
+      "verifiedBy": "reconstruct base plus retained unified patch; exact bytes/SHA matched"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "reviewSnapshot": "review1",
+      "verifiedBy": "reconstruct base plus retained unified patch; exact bytes/SHA matched"
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "bytes": 47006,
+      "sha256": "dc5144ce1c926b325867a114b30f540737d916dd398aef1217a41acde02164b8",
+      "reviewSnapshot": "review1",
+      "verifiedBy": "reconstruct base plus retained unified patch; exact bytes/SHA matched"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19073,
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "reviewSnapshot": "review1",
+      "verifiedBy": "reconstruct base plus retained unified patch; exact bytes/SHA matched"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 21061,
+      "sha256": "4cb36f00cbe971187a74177e9967d55a1e93c5f721e1a21702d3f4ca70cad371",
+      "reviewSnapshot": "review1",
+      "verifiedBy": "reconstruct base plus retained unified patch; exact bytes/SHA matched"
+    },
+    {
+      "path": "Source/Core/SearchEngine/SerialTaskQueue.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 945,
+      "sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375",
+      "role": "unchanged original caller/dependency"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationEditorVC.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 7049,
+      "sha256": "874a983fa134b3956684d67625db3c77967a55a8ea9ac401fe9100d930d34635",
+      "role": "unchanged original caller/dependency"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 5456,
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a",
+      "role": "unchanged original caller/dependency"
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 2110,
+      "sha256": "0d2e0fd7cc113de5c53813009e319fc4534ee568b0bab46166bacb204c44f0b8",
+      "role": "unchanged original caller/dependency"
+    },
+    {
+      "path": "Source/UI/macOS/SplitView/SplitVC.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 15868,
+      "sha256": "ca70e523fb340ad08d4b05b3270675651c3c4bbc60c56640eb86fe8c09b3bdd7",
+      "role": "unchanged original caller/dependency"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "sourceCommit": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "bytes": 5237,
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd",
+      "role": "unchanged original caller/dependency"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/review1-source-manifest.json",
+      "bytes": 1297,
+      "sha256": "f31610442b8f91edc245708de8e71f9dda8ddb6acdb971a03e7d850d5116f1d8"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/review1-product.patch",
+      "bytes": 30240,
+      "sha256": "863c0e14cebff47c8691d80862af4f72569c95243f93ea460af78d41b243b9ba"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-job.stdout",
+      "bytes": 86,
+      "sha256": "52c4110187b4c10280fc795f83d78421f5371e45df3a4d3b986e024116ec514c"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-job.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-stage.stdout",
+      "bytes": 247,
+      "sha256": "71c18719adbc8aeb2e3584dcfec4e16069fe8656a2e704c9548f72dce9dbd136"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/INPUTS.json",
+      "bytes": 10483,
+      "sha256": "e9a49fb4ab7568c1cb402092b414a22e40e41e2b4ffa8918139ec67f9a89bf2a"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/RegressionMain.swift",
+      "bytes": 10550,
+      "sha256": "0e8e143516a99cc83424048eb286c1306c8b331d960036cc0b24737e5b72cc1e"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/Boundaries.swift",
+      "bytes": 10680,
+      "sha256": "d33295b421249d7ab3e0aa2ac76d35e55fa77c795b8b461aca68e4387afc0075"
+    },
+    {
+      "path": "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate2-inputs/candidate/CarrierHooks.swift",
+      "bytes": 1424,
+      "sha256": "579e37fb333a91fbb4c3bd9c4dc1fee630f31770ff6d8de5dfa45e22ad444c6d"
+    }
+  ],
+  "editorR2Comparison": {
+    "commit": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+    "bytes": 7049,
+    "sha256": "874a983fa134b3956684d67625db3c77967a55a8ea9ac401fe9100d930d34635",
+    "diffToInheritedOriginal": "empty"
+  },
+  "noExecutions": [
+    "No old corpus/source/79 checks rerun",
+    "No Mac/Simulator/native jobs by reviewer",
+    "No native UI acceptance execution",
+    "No product/editor/store edits"
+  ],
+  "findings": [
+    {
+      "id": "R1-F1",
+      "status": "FIX_IN_PROGRESS_BY_READER",
+      "scope": "original backend pending/error native publication",
+      "counterexample": "new backend book/edition selection changes model identity while old native attributed body remains; qualified caught error updates model state but original controller has no error callback from that catch"
+    },
+    {
+      "id": "R1-F2",
+      "status": "SEVENTH_PATH_AUTHORIZED_BY_ROOT",
+      "scope": "OptionSearchPopover.present original delegate wiring",
+      "counterexample": "private popover VC uses numeric callback alone, losing actual result edition and same-ID reload; original onCleanUp, not onSelectedItem, owns closing"
+    },
+    {
+      "id": "R1-F3",
+      "status": "CONSUMER_REPAIR_AND_EDITOR_OWNER_COORDINATION_PENDING",
+      "scope": "retained native annotation/menu/editor/link callbacks",
+      "counterexample": "old note/editor id and deferred link attribute restoration survive native body clearing and lack creation-time owner check; editor callback guard alone would still dismiss unsaved draft"
+    },
+    {
+      "id": "R1-F4",
+      "status": "FIX_IN_PROGRESS_BY_READER",
+      "scope": "controller cancellation before completeMacBackendContent",
+      "counterexample": "invalidate before cancellation cleanup makes load.isCurrent false during held layout-settle phase, so actual provider Task is not cancelled; stale publication remains fenced"
+    },
+    {
+      "id": "R1-F5",
+      "status": "REPORTED_TO_READER_AND_ROOT",
+      "scope": "legacy queued native helpers still called by backend annotation/TOC consumers",
+      "counterexample": "queued A action passes cancellation check before awaiting MainActor, then executes unqualified mutation after B cancelled queue; desired pending B navigation also requires original actual render completion"
+    }
+  ],
+  "portableProof": {
+    "observedSummary": {
+      "compile_exit": 0,
+      "run_exit": 0,
+      "passed": 22,
+      "failed": 0
+    },
+    "nativeBoundary": "NativeSinkBoundary.restoreBackendPresentation assigns string/query and returns true; actual AppKit view/renderer/queue application not executed",
+    "layoutBoundary": "CarrierHooks.waitForSearchLayoutSettle is empty; pre-completion cancellation phase not exercised"
+  },
+  "relatedXCTestSDK": {
+    "authority": "root-owned actual result relayed to reviewer; raw receipt retained by root",
+    "job": "4602039b70b2",
+    "elapsedSeconds": 81.664899875,
+    "exitCode": 0,
+    "errors": 0,
+    "primaryWarningLines": 1599,
+    "textualWarningOccurrences": 3198,
+    "resultSHA256": "9dc5e7d310d8d416b8bdd3390dbcfb5e2fd8451a63da4ec08e702ab16df49685",
+    "nativeUIStatus": "AUTHORED_NATIVE_NOT_RUN"
+  }
+}
