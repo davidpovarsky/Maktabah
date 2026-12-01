@@ -28,11 +28,11 @@ final class LibraryStudyRepository {
         texts.removeAll()
     }
 
-    func graph(for section: LibraryTextSection) async throws -> LibraryStudyGraph {
+    func graph(for section: LibraryTextSection, sourceVersion: LibraryTextVersionSelection? = nil) async throws -> LibraryStudyGraph {
         try Task.checkCancellation()
         let generation = await currentGeneration()
         let requestEpoch = epoch
-        let key = GraphKey(section: section.locator, anchors: section.segments.map(\.locator))
+        let key = GraphKey(section: section.locator, anchors: section.segments.map(\.locator), sourceVersion: sourceVersion)
         if let cached = graphs.value(for: key) {
             try await validate(generation: generation, epoch: requestEpoch)
             return cached
@@ -90,7 +90,11 @@ final class LibraryStudyRepository {
         } onCancel: { task.cancel() }
     }
 
-    private struct GraphKey: Hashable { let section: TextLocator; let anchors: [TextLocator] }
+    private struct GraphKey: Hashable {
+        let section: TextLocator
+        let anchors: [TextLocator]
+        let sourceVersion: LibraryTextVersionSelection?
+    }
     private struct TextKey: Hashable { let targets: [TextLocator]; let version: LibraryTextVersionSelection? }
 }
 

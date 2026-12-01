@@ -37,7 +37,15 @@ final class LibraryStudyLayoutController {
 
     static func key(for reader: ReaderViewModel) -> String {
         let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
-        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(reader.contentText.hashValue)|\(BackendCoordinator.shared.generation)"
+        let edition = (try? JSONEncoder().encode(reader.selectedTextVersion.map { [$0.title, $0.language] }))?.base64EncodedString() ?? ""
+        let currentToken = reader.contentLoadCoordinator.currentRequestToken()?.id.uuidString ?? ""
+        let publishedToken = reader.loadedBackendContentToken?.id.uuidString ?? ""
+        let failure: String
+        if case .error(let message) = reader.state { failure = Data(message.utf8).base64EncodedString() }
+        else { failure = "" }
+        // Read observable publication/readiness values as well as the original
+        // token. Equal-text editions still wake the host's existing task.
+        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(reader.contentText.hashValue)|\(BackendCoordinator.shared.generation)|\(edition)|\(currentToken)|\(publishedToken)|\(reader.hasCurrentBackendContent)|\(failure)"
     }
 
     func isCurrent(_ reader: ReaderViewModel) -> Bool {
@@ -65,6 +73,14 @@ final class LibraryStudyLayoutController {
         presentationIndex = nil
         error = nil; linksError = nil; isLoading = true; isLoadingLinks = false
         repository.invalidate()
+        if reader.currentBook?.backendLocator != nil, !reader.hasCurrentBackendContent {
+            if case .error(let message) = reader.state {
+                error = message
+                isLoading = false
+            }
+            return
+        }
+        let sourceVersion = reader.selectedTextVersion
         let generation = BackendCoordinator.shared.generation
         let contentID = reader.currentContentId
         let bookID = reader.currentBook?.id
@@ -73,13 +89,17 @@ final class LibraryStudyLayoutController {
         let nativeMode = OtzariaMaktabahBridge.shared.currentReadingUnitMode
         do {
             let section: LibraryTextSection
-            if let existing = reader.backendSection {
+            if let existing = reader.backendSection, reader.hasCurrentBackendContent {
                 section = existing
             } else {
                 guard let bookID else { throw LibraryBackendError.invalidResponse("Missing reader book") }
                 let locator = reader.currentLocator ?? reader.currentBook?.backendLocator
                     ?? TextLocator(backend: .otzaria, workKey: "book:\(bookID)", position: .legacyLine(contentID))
-                section = try await BackendCoordinator.shared.section(at: locator)
+                if let sourceVersion {
+                    section = try await BackendCoordinator.shared.section(at: locator, version: sourceVersion)
+                } else {
+                    section = try await BackendCoordinator.shared.section(at: locator)
+                }
             }
             try Task.checkCancellation()
             var nativeUnit: OtzariaReadingUnit?
@@ -136,7 +156,7 @@ final class LibraryStudyLayoutController {
             isLoading = false
             isLoadingLinks = true
             do {
-                let result = try await repository.graph(for: section)
+                let result = try await repository.graph(for: section, sourceVersion: sourceVersion)
                 guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key else { return }
                 presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
                 graph = result

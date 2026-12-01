@@ -32,6 +32,7 @@ extension ReaderViewModel {
     func updateState(_ state: inout ReaderState) {
         state.edit {
             $0.currentBook = currentBook
+            $0.selectedTextVersion = selectedTextVersion
             $0.currentPage = currentPage
             $0.currentID = currentID
             $0.currentPart = currentPart

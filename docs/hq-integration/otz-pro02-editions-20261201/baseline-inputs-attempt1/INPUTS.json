@@ -1,0 +1,292 @@
+{
+  "base": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "variant": "baseline",
+  "scope": "Exact original Search/Reader/navigation/manual-copy/Study methods and models. Controlled catalog/provider/UI/storage boundaries; actual original Foundation render model/cache/coordinator. iOS-only Foundation logic is enabled by a documented compilation condition, not an Apple SDK substitute.",
+  "inputs": [
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "staged": "baseline/OriginalReaderMethods.swift",
+      "full_source_sha256": "4027596ff38a19bef817a6cbd1d5f56b16171163776f9655a0670f55a059fcf0",
+      "sha256": "6e5087c5021ab530f3c13d6e2229403a6ee21f5885a0fc71b4a4c27434d62cd6",
+      "bytes": 18959,
+      "extraction": "Exact full initial/typed/internal load methods; imports and extension closure only."
+    },
+    {
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "staged": "baseline/OriginalSearchMethods.swift",
+      "full_source_sha256": "e3e3b85592dff4ba7c1e37c4d117affb0e065f019c1de07919048945a631db82",
+      "sha256": "d372b84cb80e94bfea1dd23286d94eec94b2bbf6df53bd02960f27bfff0cd7c6",
+      "bytes": 3471,
+      "extraction": "Exact original openResult/resolveBook methods."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "staged": "baseline/OriginalReaderOwner.swift",
+      "full_source_sha256": "2b5a1f9a4c0e2644e1249f7922a41c6af5dbd6b21a64177f27980ca6537ad7b2",
+      "sha256": "c9d5ee4a47b84923dec75375ae9fbbae51d10494266d89b92cc01b72c6085491",
+      "bytes": 7128,
+      "extraction": "Exact currentBook declaration, complete new edition ownership block when present, diacritics/currentBookContent, updateContentState and navigation method. Other fields/callbacks are explicit ReaderBoundaryMembers; original iOS Foundation branch enabled as EDITION_IOS_BOUNDARY."
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-editions-20261201/ReaderBoundaryMembers.txt",
+      "staged": "baseline/ReaderBoundaryMembers.txt",
+      "sha256": "b2c7f13e768c21ee27506cf68e3490e20e99d8fe14bd0b936c9f1780de80cb19",
+      "bytes": 3018,
+      "test_boundary": true
+    },
+    {
+      "source": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "staged": "baseline/OriginalNavigationMethods.swift",
+      "full_source_sha256": "7b7d18cdb4875046e6c49323b202b9c2f9c3f759a6f3b03eeab880337a28e3ec",
+      "sha256": "8d3f5b1c64492ebe0fc17c656788f523bc39d8ba8b91563aff83a1890fb7375d",
+      "bytes": 9802,
+      "extraction": "Exact original openBook overloads, presentReader, createTabSessions, restoreSessionFromData; same-file wrappers only expose private methods to the harness."
+    },
+    {
+      "source": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "staged": "baseline/OriginalStagedForwarding.swift",
+      "full_source_sha256": "7b7d18cdb4875046e6c49323b202b9c2f9c3f759a6f3b03eeab880337a28e3ec",
+      "sha256": "53e035a5eef63810e3ba7518f31dadf9777ea2ed2b42a2e60b6c0bc0c119b26f",
+      "bytes": 3939,
+      "extraction": "Exact staged.append initializer block and complete original for-staged restoration loop; explicit wrappers hold catalog resolution/transaction commit outside the component boundary."
+    },
+    {
+      "source": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "staged": "baseline/OriginalGroupForwarding.swift",
+      "full_source_sha256": "66c8a3c517c04aab9ec9f0b3bf171c67f01177c0fef7e9f5e89956b6c3bfa6ff",
+      "sha256": "910b950e86a1ac108ebb4ca14631ed527a778fb6a01b51c5e59e2170b1a75344",
+      "bytes": 3539,
+      "extraction": "Exact capture/hydrate methods; wrappers expose private methods."
+    },
+    {
+      "source": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "staged": "baseline/OriginalLegacyMigration.swift",
+      "full_source_sha256": "88a8e02baec46ba2468ca8c80858baf68317b5cb2daf722c2298b41739326025",
+      "sha256": "31d0cdbd3adf778f16bcd18e40a69b9691aaeb6b26d4599f70b9c1d886b0f0bb",
+      "bytes": 1754,
+      "extraction": "Exact legacy migration method; only file URLs and save coordinator are boundary-owned."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "staged": "baseline/OriginalReaderIOS.swift",
+      "full_source_sha256": "0a25d130908cba0574e4ff26bd608674a1a91598055d1aee94a92e6583f2c724",
+      "sha256": "edefb992a64a18ccdcd9e0a886830b93c78193140e334517855c42681b739525",
+      "bytes": 1190,
+      "extraction": "Exact original saveCurrentState and complete result-based in-reader search selection."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "staged": "baseline/OriginalReaderStateCompatibility.swift",
+      "full_source_sha256": "b64e49619a9acd042a2ad6272a28250a2f9d39457657b466c431af26b255c22e",
+      "sha256": "6d64a4b2600d53026c81b7c1bc6e722d88e8c4210c0920c0e9423ff538c004bb",
+      "bytes": 1263,
+      "extraction": "Exact existing legacy state update/restore compatibility methods. No AppKit/controller execution."
+    },
+    {
+      "source": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "staged": "baseline/OriginalFetchByID.swift",
+      "full_source_sha256": "5df1249a6f4adab791c54c06e9c02af1e0252650d77327dc5b7bb00f0ecfef6f",
+      "sha256": "b992164fc7e7161fd0415fcedff026bbca5b4a209032ec4058c4bef230fbecc5",
+      "bytes": 746,
+      "extraction": "Exact original registered-destination navigation method, unchanged product source."
+    },
+    {
+      "source": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "staged": "baseline/OriginalModePublisher.swift",
+      "full_source_sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7",
+      "sha256": "7e21870dff78fd017781a2f0a307994e8e6e9d1f56dc09ca77fa1fa7fb7e6904",
+      "bytes": 2379,
+      "extraction": "Exact original text-mode publisher and raw-content adapter. Async render gate is explicit boundary; actual original LibraryReaderRenderModel constructs the payload."
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "staged": "baseline/ReaderDestinationResolver.swift",
+      "full_source_sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "bytes": 4737,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "staged": "baseline/ReaderInitialContentRequest.swift",
+      "full_source_sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "bytes": 2841,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "staged": "baseline/ReaderContentLoadCoordinator.swift",
+      "full_source_sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "bytes": 12268,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+      "staged": "baseline/ReaderSessionRestoreCoordinator.swift",
+      "full_source_sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972",
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972",
+      "bytes": 2896,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "staged": "baseline/LibraryBackendModels.swift",
+      "full_source_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "staged": "baseline/LibraryBackendProtocols.swift",
+      "full_source_sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+      "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+      "bytes": 7198,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Search/Models/SearchResultItem.swift",
+      "staged": "baseline/SearchResultItem.swift",
+      "full_source_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "bytes": 6608,
+      "extraction": null
+    },
+    {
+      "source": "Source/Core/SearchEngine/SearchMode.swift",
+      "staged": "baseline/SearchMode.swift",
+      "full_source_sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+      "bytes": 729,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "staged": "baseline/OpenBookOptions.swift",
+      "full_source_sha256": "414565668dca7bcd4e82ff2afc747fee3ee30e761112cecba3e3638bf215ab9f",
+      "sha256": "414565668dca7bcd4e82ff2afc747fee3ee30e761112cecba3e3638bf215ab9f",
+      "bytes": 1201,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Reader/Models/ReaderState.swift",
+      "staged": "baseline/ReaderState.swift",
+      "full_source_sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63",
+      "sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63",
+      "bytes": 7064,
+      "extraction": null
+    },
+    {
+      "source": "Source/Features/Reader/Models/BookContent.swift",
+      "staged": "baseline/BookContent.swift",
+      "full_source_sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5",
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5",
+      "bytes": 719,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "staged": "baseline/BackendSessionIntegrityRepair.swift",
+      "full_source_sha256": "300469794340f2bb0a1fe75dd9124951441799e47b63e2a19a63ff1d4612680b",
+      "sha256": "300469794340f2bb0a1fe75dd9124951441799e47b63e2a19a63ff1d4612680b",
+      "bytes": 6988,
+      "extraction": null
+    },
+    {
+      "source": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "staged": "baseline/StudyWorkspaceModels.swift",
+      "full_source_sha256": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49",
+      "sha256": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49",
+      "bytes": 7629,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "staged": "baseline/LibraryStudyModels.swift",
+      "full_source_sha256": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8",
+      "sha256": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8",
+      "bytes": 11402,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "staged": "baseline/LibraryStudyRepository.swift",
+      "full_source_sha256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
+      "sha256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84",
+      "bytes": 6041,
+      "extraction": null
+    },
+    {
+      "source": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "staged": "baseline/LibraryStudyLayoutPreferences.swift",
+      "full_source_sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd",
+      "sha256": "046975b34cf8e8f0650d2d85eb3d3c0ab1914ba2e376238038e2f9d205008e48",
+      "bytes": 7151,
+      "extraction": "Exact original preference model; global UserDefaults store is outside this proof."
+    },
+    {
+      "source": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "staged": "baseline/LibraryStudyLayoutController.swift",
+      "full_source_sha256": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3",
+      "sha256": "58d9670576facb2240d7695130c410302c5d6c23af0aa83a4f1cf03512e9cfc4",
+      "bytes": 10732,
+      "extraction": "Whole original controller with iOS-only Foundation condition enabled; no UIKit/SwiftUI code is substituted."
+    },
+    {
+      "source": "Source/LibraryBackend/BackendCoordinator.swift",
+      "staged": "baseline/OriginalStagedModel.swift",
+      "full_source_sha256": "81361a0ef82bee0570ff52a679ccce349fa0e4913aba4d1f07a362f6adbdc118",
+      "sha256": "aafce22767ad121bfd87bce1e771df14370982307fbf7e08ba1a2847a1a12134",
+      "bytes": 4628,
+      "extraction": "Complete original PreparedBackendTransition and StagedTabSession declarations."
+    },
+    {
+      "source": "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "staged": "baseline/ReaderScrollTarget.swift",
+      "full_source_sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "sha256": "2d57dc14f77c78193dc8282b3930f325f11a2ecc0001f0ea0f022a9b5dcccde0",
+      "bytes": 79,
+      "extraction": "Exact original scroll target enum."
+    },
+    {
+      "source": "Source/Sefaria/Domain/SefariaModels.swift",
+      "staged": "baseline/SefariaRef.swift",
+      "full_source_sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "sha256": "d7ee0e9120838a5411d9245141d2046aacd687b6e1a1349484210d182c9c311d",
+      "bytes": 4323,
+      "extraction": "Exact original SefariaRef declaration."
+    },
+    {
+      "source": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "staged": "baseline/LegacyIdentityRegistry.swift",
+      "full_source_sha256": "0b54b8405de81bd73b64584283299b9d463cf5ae5d10754b97257c98f5e642fe",
+      "sha256": "fa31ef328bde564d1fefc3b92443307afaf5f0b348a4c856555f6d650a48b205",
+      "bytes": 5431,
+      "extraction": "Exact original registry methods; only shared initializer injects isolated test defaults suite."
+    },
+    {
+      "source": "Source/Features/Reader/Cache/BookPageCache.swift",
+      "staged": "baseline/BookPageCache.swift",
+      "full_source_sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780",
+      "sha256": "8afd03e82cf991e4f82533fb88ebc25f73a2e6cdd185aeb2c3106a08c508ae88",
+      "bytes": 9193,
+      "extraction": "Complete original raw/processed cache. Linux logger boundary replaces unavailable OSLog import; no cache behavior edits."
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-editions-20261201/Boundaries.swift",
+      "staged": "baseline/Boundaries.swift",
+      "sha256": "272f8d65e99306c0e38a2d06661dac0867841ea31a62b28345fd6d0aa6c9c4f9",
+      "bytes": 12882,
+      "test_boundary": true
+    },
+    {
+      "source": "Tests/HQ/otz-pro02-editions-20261201/RegressionMain.swift",
+      "staged": "baseline/RegressionMain.swift",
+      "sha256": "e245ca817f1bfd2922ca1678c1ee37d7ad9d6c17bc1820c6a20a5a01b3bb6179",
+      "bytes": 22986,
+      "test_boundary": false
+    }
+  ]
+}

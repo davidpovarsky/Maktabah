@@ -17,6 +17,7 @@ struct OpenBookOptions {
     var nearDistance: Int = 10
     var targetAnnotation: Annotation?
     var highlightTerms: [String]?
+    var textVersionIntent: LibraryTextVersionIntent
 
     init(
         contentId: Int? = nil,
@@ -27,7 +28,8 @@ struct OpenBookOptions {
         searchMode: SearchMode? = nil,
         nearDistance: Int = 10,
         targetAnnotation: Annotation? = nil,
-        highlightTerms: [String]? = nil
+        highlightTerms: [String]? = nil,
+        textVersionIntent: LibraryTextVersionIntent = .preserve
     ) {
         self.contentId = contentId
         self.searchEvent = searchEvent
@@ -38,5 +40,6 @@ struct OpenBookOptions {
         self.nearDistance = nearDistance
         self.targetAnnotation = targetAnnotation
         self.highlightTerms = highlightTerms
+        self.textVersionIntent = textVersionIntent
     }
 }

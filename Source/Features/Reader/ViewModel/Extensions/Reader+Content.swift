@@ -45,7 +45,10 @@ extension ReaderViewModel {
                 source: contentRequestSource(book: book, input: input, originalDestination: currentDestination)) else { return nil }
         // The actual book owner is @Observable. One-way invalidation detects a
         // book A→B→A even before the first original section token is issued.
-        withObservationTracking { _ = self.currentBook } onChange: { [weak request] in request?.invalidate() }
+        withObservationTracking {
+            _ = self.currentBook
+            _ = self.selectedTextVersion
+        } onChange: { [weak request] in request?.invalidate() }
         guard contentRequestIsCurrent(request, book: book) else { return nil }
         return request
     }
@@ -243,11 +246,17 @@ extension ReaderViewModel {
             sectionLocator: effectiveSection,
             scrollTarget: scrollTarget
         ), contentRequestIsCurrent(request, book: book) else { return }
+        let version = selectedTextVersion
         backendLoadTask = Task { @MainActor [weak self] in
             defer { if Task.isCancelled { request.invalidate() } }
             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
             do {
-                let section = try await BackendCoordinator.shared.section(at: effectiveSection)
+                let section: LibraryTextSection
+                if let version {
+                    section = try await BackendCoordinator.shared.section(at: effectiveSection, version: version)
+                } else {
+                    section = try await BackendCoordinator.shared.section(at: effectiveSection)
+                }
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
@@ -261,7 +270,7 @@ extension ReaderViewModel {
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 let content = MaktabahBackendAdapter.content(from: section, renderModel: renderModel)
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
-                if let bookID = self.currentBook?.id { BookPageCache.shared.set(bookId: bookID, content: content) }
+                guard self.retainBackendContent(content, version: version, token: token) else { return }
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 // The original publisher checks this same retained source
                 // between its existing fields/callbacks. A replacement cannot

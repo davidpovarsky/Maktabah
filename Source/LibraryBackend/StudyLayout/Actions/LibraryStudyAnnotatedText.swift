@@ -31,49 +31,64 @@ struct LibraryStudyAnnotatedText: View {
     var body: some View {
         let _ = catalog.revision
         let annotations = LibraryStudyAnnotationActions.annotations(context: context, reader: reader)
-        LibraryStudyTextBlock(text: context.text, locator: context.locator, fontSize: fontSize,
-            annotations: annotations,
-            selectedSourceRange: selected ? NSRange(location: 0, length: context.text.utf16.count) : nil,
-            highlightTerms: highlightTerms,
-            accessibilityIdentifier: "reader-study-text-\(context.locator.persistenceKey)|fragment:\(context.fragmentRange.location):\(context.fragmentRange.length)",
-            onAddAnnotation: { locator, range, mode, source, color in
-                perform {
-                    try requireCurrent(locator: locator, source: source)
-                    let draft = try LibraryStudyAnnotationActions.draft(context: context, fragmentRange: range,
-                        reader: reader, mode: mode, color: color)
-                    _ = try LibraryStudyAnnotationActions.save(draft)
-                    reader.loadAnnotations()
-                }
-            }, onTapAnnotation: { locator, id in
-                perform {
-                    try requireCurrent(locator: locator, source: context.text)
-                    guard annotations.contains(where: { $0.id == id }),
-                          let original = AnnotationStore.shared.loadAnnotationById(id) else { throw LibraryStudyAnnotationActions.stale(context) }
-                    editing = Editing(annotation: original, lifetimeID: lifetime.id)
-                }
-            }, onDeleteAnnotation: { locator, id in
-                perform {
-                    try requireCurrent(locator: locator, source: context.text)
-                    guard annotations.contains(where: { $0.id == id }) else { throw LibraryStudyAnnotationActions.stale(context) }
-                    try AnnotationStore.shared.deleteAnnotation(id: id)
-                    LibraryStudyAnnotationActions.changed(); reader.loadAnnotations()
-                }
-            }, onTapCharacter: { locator, index in
-                guard isCurrent, locator == context.locator, index >= 0, index < context.text.utf16.count else { return }
-                onTap?(context.fragmentRange.location + index)
-            }, selectionActions: selectionActions)
-            .onAppear { lifetime.activate(context: context, reader: reader) }
-            .onChange(of: context) { _, value in lifetime.activate(context: value, reader: reader); editing = nil }
-            .onDisappear { lifetime.retire(); editing = nil }
+        let owner = lifetime
+        let publication = reader.loadedBackendContentToken
+        let publicationIsCurrent = reader.hasCurrentBackendContent
+        let sourceReady = sourceIsCurrent()
+        Group {
+            LibraryStudyTextBlock(text: context.text, locator: context.locator, fontSize: fontSize,
+                annotations: annotations,
+                selectedSourceRange: selected ? NSRange(location: 0, length: context.text.utf16.count) : nil,
+                highlightTerms: highlightTerms,
+                accessibilityIdentifier: "reader-study-text-\(context.locator.persistenceKey)|fragment:\(context.fragmentRange.location):\(context.fragmentRange.length)",
+                onAddAnnotation: { locator, range, mode, source, color in
+                    perform {
+                        try requireCurrent(owner: owner, locator: locator, source: source)
+                        let draft = try LibraryStudyAnnotationActions.draft(context: context, fragmentRange: range,
+                            reader: reader, mode: mode, color: color)
+                        _ = try LibraryStudyAnnotationActions.save(draft)
+                        reader.loadAnnotations()
+                    }
+                }, onTapAnnotation: { locator, id in
+                    perform {
+                        try requireCurrent(owner: owner, locator: locator, source: context.text)
+                        guard annotations.contains(where: { $0.id == id }),
+                              let original = AnnotationStore.shared.loadAnnotationById(id) else { throw LibraryStudyAnnotationActions.stale(context) }
+                        editing = Editing(annotation: original, owner: owner, lifetimeID: owner.id)
+                    }
+                }, onDeleteAnnotation: { locator, id in
+                    perform {
+                        try requireCurrent(owner: owner, locator: locator, source: context.text)
+                        guard annotations.contains(where: { $0.id == id }) else { throw LibraryStudyAnnotationActions.stale(context) }
+                        try AnnotationStore.shared.deleteAnnotation(id: id)
+                        LibraryStudyAnnotationActions.changed(); reader.loadAnnotations()
+                    }
+                }, onTapCharacter: { locator, index in
+                    guard isCurrent(owner), locator == context.locator, index >= 0, index < context.text.utf16.count else { return }
+                    onTap?(context.fragmentRange.location + index)
+                }, selectionActions: { locator, range, source, textView in
+                    selectionActions(owner: owner, locator: locator, range: range, source: source, textView: textView)
+                })
+                // A retained native menu must not acquire a new coordinator parent
+                // after the same document is published under another request.
+                .id(ObjectIdentifier(owner))
+        }
+            .onAppear { refreshLifetime() }
+            .onChange(of: context) { _, _ in refreshLifetime() }
+            .onChange(of: ObjectIdentifier(reader)) { _, _ in refreshLifetime() }
+            .onChange(of: publication) { _, _ in refreshLifetime() }
+            .onChange(of: publicationIsCurrent) { _, _ in refreshLifetime() }
+            .onChange(of: sourceReady) { _, _ in refreshLifetime() }
+            .onDisappear { owner.retire(); editing = nil }
             .sheet(item: $editing) { value in
                 iOSAnnotationEditorSheet(annotation: value.annotation, onSave: { edited in
-                    try requireCurrent(locator: context.locator, source: context.text)
-                    guard lifetime.id == value.lifetimeID else { throw LibraryStudyAnnotationActions.stale(context) }
+                    try requireCurrent(owner: value.owner, locator: context.locator, source: context.text)
+                    guard value.owner.id == value.lifetimeID else { throw LibraryStudyAnnotationActions.stale(context) }
                     try LibraryStudyAnnotationActions.update(edited, original: value.annotation)
                     reader.loadAnnotations()
                 }, onDelete: { id in
-                    try requireCurrent(locator: context.locator, source: context.text)
-                    guard lifetime.id == value.lifetimeID, id == value.annotation.id,
+                    try requireCurrent(owner: value.owner, locator: context.locator, source: context.text)
+                    guard value.owner.id == value.lifetimeID, id == value.annotation.id,
                           AnnotationStore.shared.loadAnnotationById(id) == value.annotation else { throw LibraryStudyAnnotationActions.stale(context) }
                     try AnnotationStore.shared.deleteAnnotation(id: id)
                     LibraryStudyAnnotationActions.changed(); reader.loadAnnotations()
@@ -86,12 +101,26 @@ struct LibraryStudyAnnotatedText: View {
             } message: { Text(errorMessage ?? "") }
     }
 
-    private var isCurrent: Bool {
-        lifetime.matches(context: context, reader: reader) && sourceIsCurrent()
+    private func refreshLifetime() {
+        guard !isCurrent(lifetime) else { return }
+        lifetime.retire()
+        editing = nil
+        // Keep the retired native view identity while blocked. A replacement
+        // must already own a qualified publication before it can appear.
+        guard sourceIsCurrent() else { return }
+        let next = Lifetime()
+        next.activate(context: context, reader: reader)
+        guard next.matches(context: context, reader: reader) else { return }
+        lifetime = next
     }
 
-    private func requireCurrent(locator: TextLocator, source: String) throws {
-        guard isCurrent, locator == context.locator,
+    private func isCurrent(_ owner: Lifetime) -> Bool {
+        guard sourceIsCurrent() else { owner.retire(); return false }
+        return owner.matches(context: context, reader: reader)
+    }
+
+    private func requireCurrent(owner: Lifetime, locator: TextLocator, source: String) throws {
+        guard isCurrent(owner), locator == context.locator,
               LibraryStudyTextRanges.sameBytes(source, context.text) else { throw LibraryStudyAnnotationActions.stale(context) }
     }
 
@@ -100,16 +129,16 @@ struct LibraryStudyAnnotatedText: View {
         catch { errorMessage = error.localizedDescription; ReaderAnnotationRefreshCoordinator.shared.recordError(error) }
     }
 
-    private func selectionActions(locator: TextLocator, range: NSRange, source: String,
+    private func selectionActions(owner: Lifetime, locator: TextLocator, range: NSRange, source: String,
                                   textView: UITextView) -> [UIMenuElement] {
-        guard isCurrent, locator == context.locator, LibraryStudyTextRanges.sameBytes(source, context.text),
+        guard isCurrent(owner), locator == context.locator, LibraryStudyTextRanges.sameBytes(source, context.text),
               let selection = LibraryStudySelectionDraft(context: context, fragmentRange: range) else { return [] }
-        let lifetimeID = lifetime.id
+        let lifetimeID = owner.id
         let miniApps = UIAction(title: String(localized: "Mini Apps"), image: UIImage(systemName: "square.grid.2x2"),
                                identifier: .init("study-miniapps")) { [weak textView] _ in
-            guard let textView, textView.window != nil, lifetime.id == lifetimeID else { return }
+            guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
             perform {
-                try requireCurrent(locator: locator, source: source)
+                try requireCurrent(owner: owner, locator: locator, source: source)
                 guard let documentRange = context.documentRange(forFragmentRange: range) else { throw LibraryStudyAnnotationActions.stale(context) }
                 let draft = try LibraryStudyAnnotationActions.draft(context: context, fragmentRange: range,
                     reader: reader, mode: .highlight, color: UserDefaults.standard.recentHighlightColors.first ?? .yellow)
@@ -119,9 +148,9 @@ struct LibraryStudyAnnotatedText: View {
         }
         let share = UIAction(title: String(localized: "Share with Reference"), image: UIImage(systemName: "square.and.arrow.up"),
                              identifier: .init("study-share-reference")) { [weak textView] _ in
-            guard let textView, textView.window != nil, lifetime.id == lifetimeID else { return }
+            guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
             perform {
-                try requireCurrent(locator: locator, source: source)
+                try requireCurrent(owner: owner, locator: locator, source: source)
                 let controller = UIActivityViewController(activityItems: [selection.referencedText], applicationActivities: nil)
                 controller.popoverPresentationController?.sourceView = textView
                 controller.popoverPresentationController?.sourceRect = textView.bounds
@@ -135,9 +164,9 @@ struct LibraryStudyAnnotatedText: View {
             result.append(UIAction(title: String(localized: "Study chat"), image: UIImage(systemName: "bubble.left.and.text.bubble.right"),
                                    identifier: .init("study-hanlin"),
                                    attributes: selection.composerText.utf8.count <= 32_768 ? [] : [.disabled]) { [weak textView] _ in
-                guard let textView, textView.window != nil, lifetime.id == lifetimeID else { return }
+                guard let textView, textView.window != nil, owner.id == lifetimeID else { return }
                 perform {
-                    try requireCurrent(locator: locator, source: source)
+                    try requireCurrent(owner: owner, locator: locator, source: source)
                     hanlinOwner.openStudySelection(selection)
                 }
             })
@@ -148,32 +177,61 @@ struct LibraryStudyAnnotatedText: View {
     private struct Editing: Identifiable {
         let id = UUID()
         let annotation: Annotation
+        let owner: Lifetime
         let lifetimeID: UUID
     }
 
+    /// One publication, captured once. Retired callbacks can never be rearmed
+    /// by a later equal-text publication or by a new view's activation.
     @MainActor
     private final class Lifetime {
         private(set) var id = UUID()
         private var active = false
+        private var retired = false
         private var context: LibraryStudyTextContext?
+        private var readerID: ObjectIdentifier?
+        private var backendToken: ReaderContentRequestToken?
         private var generation: UInt64 = 0
         private var bookID: Int?
         private var contentID: Int = 0
         private var readerText = ""
 
         func activate(context: LibraryStudyTextContext, reader: ReaderViewModel) {
+            guard !active, !retired else { return }
+            if let bookLocator = reader.currentBook?.backendLocator {
+                guard reader.hasCurrentBackendContent, let token = reader.loadedBackendContentToken,
+                      reader.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: bookLocator)
+                else { retire(); return }
+                backendToken = token
+            }
             id = UUID(); active = true; self.context = context
+            readerID = ObjectIdentifier(reader)
             generation = BackendCoordinator.shared.generation
             bookID = reader.currentBook?.id; contentID = reader.currentContentId; readerText = reader.contentText
         }
 
-        func retire() { active = false; id = UUID() }
+        func retire() {
+            guard !retired else { return }
+            active = false; retired = true; id = UUID()
+        }
 
         func matches(context: LibraryStudyTextContext, reader: ReaderViewModel) -> Bool {
-            active && self.context == context && generation == BackendCoordinator.shared.generation
-                && BackendCoordinator.shared.activeBackendID == context.locator.backend
-                && !BackendCoordinator.shared.isTransitioning && bookID == reader.currentBook?.id
-                && contentID == reader.currentContentId && LibraryStudyTextRanges.sameBytes(readerText, reader.contentText)
+            guard active, !retired else { return false }
+            guard self.context == context, readerID == ObjectIdentifier(reader),
+                  generation == BackendCoordinator.shared.generation,
+                  BackendCoordinator.shared.activeBackendID == context.locator.backend,
+                  !BackendCoordinator.shared.isTransitioning, bookID == reader.currentBook?.id,
+                  contentID == reader.currentContentId, LibraryStudyTextRanges.sameBytes(readerText, reader.contentText)
+            else { retire(); return false }
+            if let backendToken {
+                guard reader.hasCurrentBackendContent, reader.loadedBackendContentToken == backendToken,
+                      reader.contentLoadCoordinator.canApplyContent(token: backendToken,
+                          currentBookLocator: reader.currentBook?.backendLocator)
+                else { retire(); return false }
+            } else if reader.currentBook?.backendLocator != nil {
+                retire(); return false
+            }
+            return true
         }
     }
 }

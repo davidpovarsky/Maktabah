@@ -1,0 +1,335 @@
+{
+  "base": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "variant": "baseline",
+  "scope": "Exact original Search/Reader/navigation/manual-copy/Study methods and models. Controlled catalog/provider/UI/storage boundaries; actual original Foundation render model/cache/coordinator. iOS-only Foundation logic is enabled by a documented compilation condition, not an Apple SDK substitute.",
+  "manifest_sha256": "28edc8b70de4a54f34b5cabaf6407a7574250583d8bc4dab934b17c1d9ddb9d9",
+  "runner_sha256": "278b29a3425932ad59b605e22f4a9634908be16506da3a0113b31b2c5ca501d5",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "toolchain_exit": 0,
+  "toolchain_status": "completed",
+  "compile_argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-j",
+    "1",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/tmp/otz-pro02-editions-baseline-ui3ynq_5/result/ModuleCache",
+    "-D",
+    "EDITION_IOS_BOUNDARY",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/BackendSessionIntegrityRepair.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/BookContent.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/BookPageCache.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/Boundaries.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LegacyIdentityRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LibraryBackendModels.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LibraryBackendProtocols.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LibraryStudyLayoutController.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LibraryStudyLayoutPreferences.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LibraryStudyModels.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/LibraryStudyRepository.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OpenBookOptions.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalFetchByID.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalGroupForwarding.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalLegacyMigration.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalModePublisher.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalNavigationMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalReaderIOS.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalReaderMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalReaderOwner.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalReaderStateCompatibility.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalSearchMethods.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalStagedForwarding.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/OriginalStagedModel.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/ReaderContentLoadCoordinator.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/ReaderDestinationResolver.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/ReaderInitialContentRequest.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/ReaderScrollTarget.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/ReaderSessionRestoreCoordinator.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/ReaderState.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/RegressionMain.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/SearchMode.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/SearchResultItem.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/SefariaRef.swift",
+    "/mnt/development/projects/otz-pro02-20261201/editions/docs/hq-integration/otz-pro02-editions-20261201/baseline-inputs-attempt2/baseline/StudyWorkspaceModels.swift",
+    "-o",
+    "/tmp/otz-pro02-editions-baseline-ui3ynq_5/result/regression"
+  ],
+  "compile_exit": 0,
+  "compile_status": "completed",
+  "run_exit": 1,
+  "run_status": "completed",
+  "binary_sha256": "417abb06fbeb60384e69e7941a3352461a9863aeca4162f8b01b6bb975b5b101",
+  "checks": [
+    {
+      "name": "exact_search_carrier_reaches_versioned_service",
+      "passed": false,
+      "detail": "[\"DEFAULT/\"]"
+    },
+    {
+      "name": "edition_search_preserves_exact_segment_focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "edition_search_preserves_original_query_highlights",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "request_selection_owned_by_reader",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "same_section_id_new_edition_reloads",
+      "passed": false,
+      "detail": "[\"DEFAULT/\"]"
+    },
+    {
+      "name": "same_section_id_explicit_default_reloads",
+      "passed": false,
+      "detail": "[\"DEFAULT/\"]"
+    },
+    {
+      "name": "same_id_preserve_does_not_reload",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "changed_edition_without_content_id_reloads_current_destination",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "no_content_id_reload_retains_destination_focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "same_work_next_navigation_keeps_selected_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "in_reader_result_forwards_exact_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "in_reader_unversioned_result_explicitly_clears_choice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "different_work_resets_per_reader_choice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "different_work_uses_provider_default",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a_b_a_before_section_token_retires_original_initial_request",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "a_b_a_late_body_cannot_publish_or_clear_new_task",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a_b_a_body_captures_exact_tuple_per_request",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "a_b_a_late_error_cannot_publish_or_clear_new_task",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a_b_a_error_captures_exact_tuple_per_request",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "explicit_readers_use_own_loaded_raw_content",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "explicit_loads_do_not_replace_default_shared_raw_cache",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "diacritics_read_own_selected_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "mode_toggle_uses_original_local_renderer_without_refetch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mode_toggle_retains_exact_edition_raw_and_publication",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "mode_toggle_keeps_independent_default_cache",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "late_a_mode_completion_cannot_overwrite_b_selection",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "late_mode_completion_cannot_contaminate_default_raw",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "old_tab_json_decodes_with_default_choice",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "new_tab_json_retains_exact_tuple",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "session_restore_installs_tuple_before_first_request",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "session_capture_forwards_optional_choice",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "old_reader_state_decodes_without_new_field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "new_reader_state_roundtrips_optional_choice",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "reader_state_equality_distinguishes_editions",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "ios_state_capture_retains_reader_selection",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "group_capture_retains_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "group_hydration_keeps_choice_before_deferred_load",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "hydrated_group_original_load_uses_exact_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "tab_duplication_changes_id_but_retains_exact_choice",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "backend_staged_metadata_retains_choice",
+      "passed": false,
+      "detail": "original model has no edition field"
+    },
+    {
+      "name": "backend_staged_equality_distinguishes_editions",
+      "passed": false,
+      "detail": "original equality omits edition"
+    },
+    {
+      "name": "backend_staged_publication_restores_exact_selection",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "legacy_state_migration_forwards_edition_into_original_session",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "legacy_state_update_forwards_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "legacy_backend_restore_dispatches_original_exact_service",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "study_control_uses_published_original_source_ranges",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "study_does_not_label_previous_body_as_pending_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "identical_body_publication_changes_study_task_identity",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "study_resumes_with_same_text_exact_published_edition",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "exact_unavailable_edition_does_not_call_default_service",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "study_reports_failed_selected_source_without_old_blocks",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "study_graph_cache_partitions_source_choice_only",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "source_graph_requests_do_not_send_editions_to_commentary_text",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": 14,
+  "failed": 39
+}

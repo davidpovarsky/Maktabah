@@ -1,0 +1,114 @@
+{
+  "base": "2b12e74c0886ec939f812652ec38699ed3a73004",
+  "source": [
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 84824,
+      "sha256": "97e6248969ab8940facd8bae0c3a2a96938b85773776a1394da04df3b24267a6"
+    },
+    {
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "bytes": 1369,
+      "sha256": "cb3e605c15b862ce71034d991549c974e210096fb9bf9509f351fec09ebf8e51"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7443,
+      "sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22123,
+      "sha256": "25aaafcec754770ace829ce02397f440f1e1763c2037aed4e55bed5e5e95b3c1"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3984,
+      "sha256": "def9ddcb4206ed8a25ba5d7fa8413e6bd8ff0f3e7c72cad4f1180a8a8b99a024"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 5340,
+      "sha256": "7e8ccd985b4e2265084a991bcb47f3f9ede13df00a5ff5abf1ccdc5f1f5a246e"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 18854,
+      "sha256": "12b165951042d9ea72284a1851ce2763e60de0d92e1bdbbc287f83364e4f7d57"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 38769,
+      "sha256": "429b2e98c40e327d2007d564e2d8979fd63666f0d2d89b09e47ccfb420afdd62"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 8248,
+      "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1"
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "bytes": 14910,
+      "sha256": "3cd6a842ec2b8d6708616fee4d392fc3bbf9098a5258ae14aa40758fe756e7f2"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "bytes": 12021,
+      "sha256": "c8d798653f109affa7ac1d316228a8b61db55a106aad928346415fe9e2faa93c"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "bytes": 6197,
+      "sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 5791,
+      "sha256": "1940d6314ff98fb7ff652ed5497dfbf59583dc651e2dea1b55f4005bfe8ec56b"
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "bytes": 38751,
+      "sha256": "e82ddf9bba3716233cd24a5a73143075e49f72cc4b282e0d89d77016095f7ba5"
+    }
+  ],
+  "candidate_inputs_sha256": "e242320ace8ea235bd0e919e47a7bfbdae216049b09c8d65fcb16335f105f8a4",
+  "candidate_result_sha256": "1191e95a7f4689b946838a518322c5b98cd7c81ab1e0131a35f6786235ea8098",
+  "test_sources": [
+    {
+      "path": "Tests/HQ/otz-pro02-editions-20261201/Boundaries.swift",
+      "bytes": 12882,
+      "sha256": "272f8d65e99306c0e38a2d06661dac0867841ea31a62b28345fd6d0aa6c9c4f9"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-editions-20261201/ReaderBoundaryMembers.txt",
+      "bytes": 3018,
+      "sha256": "b2c7f13e768c21ee27506cf68e3490e20e99d8fe14bd0b936c9f1780de80cb19"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-editions-20261201/RegressionMain.swift",
+      "bytes": 23576,
+      "sha256": "8d3d1883896a450398561de953b9b7221e4fa314c66ba922240a08153c6aeb71"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-editions-20261201/run.py",
+      "bytes": 17570,
+      "sha256": "ec448dd021c8597b2558044f125633839ada876f9283ad02387813ff3d4964d1"
+    }
+  ]
+}
