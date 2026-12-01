@@ -1,0 +1,122 @@
+{
+  "manifest_sha256": "e9928a79c227499ff834e9a6201991cb2bbefc3d7d077f9633fd4030a7c41f1c",
+  "runner_sha256": "73a25b79613568e351abda840f8569e1281f767bb39b734cad2dc740a0d41746",
+  "scope": "Original resolver and result/mode/locator types; held database and text transformation boundaries",
+  "selected_variants": [
+    "candidate"
+  ],
+  "compiler_jobs": 1,
+  "runs": {
+    "candidate": {
+      "compile_argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/tmp/otz-pro02-search-20261201-linux-n343ion5/result/candidate/ModuleCache",
+        "-D",
+        "CANDIDATE",
+        "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/Boundaries.swift",
+        "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/OriginalLocatorTypes.swift",
+        "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/RegressionMain.swift",
+        "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/SearchHitResolver.swift",
+        "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/SearchMode.swift",
+        "/mnt/development/projects/otz-pro02-20261201/search/docs/hq-integration/otz-pro02-search-20261201/inputs/candidate/SearchResultItem.swift",
+        "-o",
+        "/tmp/otz-pro02-search-20261201-linux-n343ion5/result/candidate/regression"
+      ],
+      "compile_exit": 0,
+      "compile_status": "completed",
+      "run_exit": 0,
+      "run_status": "completed",
+      "binary_sha256": "7a6ea4dc21f46922471a7e94462c85e8dfe86c8d26b5112d5c5ee5546a1fa863",
+      "checks": [
+        {
+          "detail": "",
+          "name": "identical_request_reuses_original_cache",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "same_result_new_keywords_gets_new_snippet",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "same_result_new_mode_gets_new_snippet",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "same_result_new_distance_gets_new_snippet",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "provider_hit_language_is_part_of_identity",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "provider_hit_backend_is_part_of_identity",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "nil_and_empty_version_do_not_alias",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "locator_fields_do_not_alias_via_delimiters",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "locator_identity_preserves_exact_unicode_bytes",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "keyword_array_boundaries_do_not_alias",
+          "passed": true
+        },
+        {
+          "detail": "old=nil; cached=around:fresh:[\"alpha\"]",
+          "name": "clear_cache_rejects_late_old_publication",
+          "passed": true
+        },
+        {
+          "detail": "childCancellation=[true]; result=nil",
+          "name": "parent_cancellation_reaches_fetch_and_prevents_cache_write",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "already_cancelled_request_cannot_publish_cache_hit",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "missing_content_does_not_poison_retry",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "row_request_identity_changes_on_cache_reset",
+          "passed": true
+        }
+      ],
+      "passed": 15,
+      "failed": 0
+    }
+  },
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "toolchain_exit": 0,
+  "toolchain_status": "completed"
+}

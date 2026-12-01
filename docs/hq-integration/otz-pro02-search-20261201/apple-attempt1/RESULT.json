@@ -1,0 +1,127 @@
+{
+  "manifest_sha256": "e9928a79c227499ff834e9a6201991cb2bbefc3d7d077f9633fd4030a7c41f1c",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "scope": "Original resolver and result/mode/locator types; held database and text transformation boundaries",
+  "runs": {
+    "baseline": {
+      "compile_argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-component-attempt1/baseline/ModuleCache",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/baseline/Boundaries.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/baseline/OriginalLocatorTypes.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/baseline/RegressionMain.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/baseline/SearchHitResolver.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/baseline/SearchMode.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/baseline/SearchResultItem.swift",
+        "-o",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-component-attempt1/baseline/regression"
+      ],
+      "compile_exit": 0,
+      "run_exit": 1,
+      "binary_sha256": "0ba346e3337525ab7288322ae269a1a15211b2d09e5c9c1b9f39a615f5f86903",
+      "checks": [
+        {
+          "detail": "",
+          "name": "identical_request_reuses_original_cache",
+          "passed": true
+        },
+        {
+          "detail": "",
+          "name": "same_result_new_keywords_gets_new_snippet",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "same_result_new_mode_gets_new_snippet",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "same_result_new_distance_gets_new_snippet",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "provider_hit_language_is_part_of_identity",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "provider_hit_backend_is_part_of_identity",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "nil_and_empty_version_do_not_alias",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "locator_fields_do_not_alias_via_delimiters",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "locator_identity_preserves_exact_unicode_bytes",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "keyword_array_boundaries_do_not_alias",
+          "passed": false
+        },
+        {
+          "detail": "old=around:old:[\"alpha\"]; cached=around:old:[\"alpha\"]",
+          "name": "clear_cache_rejects_late_old_publication",
+          "passed": false
+        },
+        {
+          "detail": "childCancellation=[false]; result=around:cancelled:[\"alpha\"]",
+          "name": "parent_cancellation_reaches_fetch_and_prevents_cache_write",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "already_cancelled_request_cannot_publish_cache_hit",
+          "passed": false
+        },
+        {
+          "detail": "",
+          "name": "missing_content_does_not_poison_retry",
+          "passed": true
+        }
+      ],
+      "passed": 2,
+      "failed": 12
+    },
+    "candidate": {
+      "compile_argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-component-attempt1/candidate/ModuleCache",
+        "-D",
+        "CANDIDATE",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/candidate/Boundaries.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/candidate/OriginalLocatorTypes.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/candidate/RegressionMain.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/candidate/SearchHitResolver.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/candidate/SearchMode.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-inputs-attempt1/candidate/SearchResultItem.swift",
+        "-o",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/search-component-attempt1/candidate/regression"
+      ],
+      "compile_exit": 1
+    }
+  }
+}
