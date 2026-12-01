@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+  "application_source_sha": "3b0d841dd317ad622ccdf4cccd5ed9866655c2fd",
   "application_trees": {
-    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "de192dfc8fa2872f33007124ee8283f2d9f13aee",
-    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+    "Maktabah.xcodeproj": "eecf39f1a32589fb99b858a9dc32fbf04d62a13b",
+    "Source": "90dc2d387db7bfc1739ea1d0e8dd58a508858b5b",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
   },
   "artifacts": [
     {
@@ -61,7 +61,9 @@
     }
   ],
   "embedded_js_overlay_paths": [
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js",
     "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js",
     "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
     "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
     "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
@@ -76,7 +78,7 @@
   },
   "final_product_source": {
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
-    "sha256": "6ba897e8449a55aee68ab86acf98127b970ae1ffdbc95c478e28e9b1fc209152"
+    "sha256": "d74bfc169ff4fbe86338a142d3353203dccc77c62f511d1f77e692406b3011ea"
   },
   "hanlin_gitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
   "mac_shared_composition": {
@@ -86,7 +88,7 @@
     "new_runtime_acceptance_required": true,
     "previous_application_source_sha": "7d5510dd29af2b66d740de136352916868c341ed"
   },
-  "otzaria_test_additions_sha256": "faefa181ff44e5ea29964fc794e38d56768987948cd06d1a1aa79f1fe94d8182",
+  "otzaria_test_additions_sha256": "b5bc6b194c0eca9f8935555cb71a937637912e64fd6f3b6d090a8b7d58c15522",
   "rebuild_zayit_framework": false,
   "resource_bundle_sha256": "9094dbbfd97292abc5329213c5c3476476bff4afe63bcf798a06b1fb77eb9530",
   "resource_producer_sha": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
