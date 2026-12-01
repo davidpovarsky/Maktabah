@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SYNTAX_ONLY",
+  "scope": "One full original SceneSession Swift frontend parse on the existing Linux toolchain; no type-check, SDK, app, native, provider or persistence acceptance.",
+  "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-HanlinNoteProducer/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+  "source_sha256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac",
+  "source_unchanged": true,
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-swift-version",
+    "6",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-HanlinNoteProducer/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+  ],
+  "exit_code": 0,
+  "warnings": 0,
+  "started_utc": "2026-12-01T21:24:15.892114+00:00",
+  "finished_utc": "2026-12-01T21:24:15.979337+00:00",
+  "seconds": 0.087,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

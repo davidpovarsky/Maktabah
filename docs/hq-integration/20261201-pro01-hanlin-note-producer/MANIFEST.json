@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-01T21:31:10.673047+00:00",
+  "product_commit": "3fe336115a244ce8a3e7ade1510f94a35de6f248",
+  "test_donor": "56be935a385706b4d30db9504e05b4ca6a52734a",
+  "test_intake": "6ffb0d8b1c2cf9b906a0f85e415144b94f178d5d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4943e9b7ebfbb3a96d2107e963c783555912315932f161a3199bf4f4bb3bac2b",
+      "bytes": 5214
+    },
+    {
+      "path": "SOURCE-REUSE.json",
+      "sha256": "ca811a5048251f904752e592a1d8d69c77930fb25d45bdafb6b4ec3fed3e2c01",
+      "bytes": 5480
+    },
+    {
+      "path": "independent-review/MANIFEST.json",
+      "sha256": "326fd2728c2502f988332463543ff7ce93d615f47f702d81c73863171500da34",
+      "bytes": 717
+    },
+    {
+      "path": "independent-review/REVIEW.json",
+      "sha256": "70855efeeed600c9ae5eb57ae8182400b3fdcbe0596a572594a7c039fdfe25df",
+      "bytes": 9039
+    },
+    {
+      "path": "independent-review/REVIEW.md",
+      "sha256": "a68485c8646b9a1bcb04070a65adbdba191cdd75034fb868e298b2ec05b4310c",
+      "bytes": 3266
+    },
+    {
+      "path": "v1-attempt-01-RESULT.json",
+      "sha256": "7555455469fdd69fb05ae41c00f0a9b483307935b04011da2258bc5f16a74b8b",
+      "bytes": 18699
+    },
+    {
+      "path": "v2-attempt-01-RESULT.json",
+      "sha256": "5e26811b52afdde0fbfad7eb29197a2adf0c453e6fa2cf89c1663a68002d83cc",
+      "bytes": 18637
+    },
+    {
+      "path": "v3-attempt-01-RESULT.json",
+      "sha256": "e054f3452fc92fd059f612e9628cf44669d5ef45e4531b2874211866ff84c805",
+      "bytes": 29515
+    },
+    {
+      "path": "v4-attempt-01-RESULT.json",
+      "sha256": "9fe74760d104e1fdc1f70fd16bb579486b6c6495aebca9f3ade9326615005a6d",
+      "bytes": 29532
+    },
+    {
+      "path": "v4-whole-file-parse-01-RESULT.json",
+      "sha256": "41cd0527d02a0d46400a25775ad9c3064b9aa6e352433421aa8ae5051399bf92",
+      "bytes": 1110
+    }
+  ]
+}

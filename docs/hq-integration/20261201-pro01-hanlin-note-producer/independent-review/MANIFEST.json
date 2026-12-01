@@ -1,0 +1,16 @@
+{
+  "schema": "otzaria.independent-source-review-manifest/1",
+  "candidateSHA256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac",
+  "files": [
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-HanlinNoteProducer-IndependentReview-20261201/REVIEW.json",
+      "sha256": "70855efeeed600c9ae5eb57ae8182400b3fdcbe0596a572594a7c039fdfe25df",
+      "bytes": 9039
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-HanlinNoteProducer-IndependentReview-20261201/REVIEW.md",
+      "sha256": "a68485c8646b9a1bcb04070a65adbdba191cdd75034fb868e298b2ec05b4310c",
+      "bytes": 3266
+    }
+  ]
+}

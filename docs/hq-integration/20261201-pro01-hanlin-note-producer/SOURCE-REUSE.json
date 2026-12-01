@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-01T21:31:10.672361+00:00",
+  "integrated_source": "6ffb0d8b1c2cf9b906a0f85e415144b94f178d5d",
+  "actual_v4_receipt_sha256": "9fe74760d104e1fdc1f70fd16bb579486b6c6495aebca9f3ade9326615005a6d",
+  "status": "EXACT_SOURCE_INPUT_REUSE_NO_TEST_RERUN",
+  "checks": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac",
+      "bytes": 325149,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+      "sha256": "5b17d8c194a8bed5b1d2caada2430a6ff0b4f970f2ba28144b45fbef98bd9211",
+      "bytes": 40082,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "bytes": 8386,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift",
+      "sha256": "8b339394522c75062b2b8e057110b5015437d82e45b420be12e012d71ed30d7d",
+      "bytes": 6844,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "bytes": 3125,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36",
+      "bytes": 48720,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "bytes": 12268,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "bytes": 2841,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "bytes": 4616,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "bytes": 5097,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "bytes": 8009,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "bytes": 2619,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "bytes": 5919,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "bytes": 8189,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "bytes": 9314,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift",
+      "sha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570",
+      "bytes": 956,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
+      "sha256": "1130a56e8784b734cb39a85c167795f093fa69c18a3868c25cbc78cc4c8107f2",
+      "bytes": 30655,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift",
+      "sha256": "1606d28d5ada936eb071bc8ed01c0452db7e2b45e0ee9ee30b25da862de5ebf8",
+      "bytes": 4741,
+      "original_receipt_match": true
+    },
+    {
+      "path": "tools/hq-hanlin-note-draft-selection.py",
+      "sha256": "623e7084cbb11f0de94b07d91f8a8d0a384b5381d3f5b6663650d1c6fba74a7a",
+      "bytes": 15544,
+      "original_receipt_match": true
+    },
+    {
+      "path": "Tests/HQ/navigation/HanlinNoteDraftSelectionFixtures.swift",
+      "sha256": "75cac095506b2a2e0902846b26ba840d69d724b3ca424345314f4e573fc5d8e7",
+      "bytes": 36436,
+      "original_receipt_match": true
+    }
+  ],
+  "native": "NOT_RUN"
+}
