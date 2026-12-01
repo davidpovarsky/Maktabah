@@ -1,0 +1,17 @@
+{
+  "head": "3cf416e2a24a7563d28d38bd9bfb27e3ae756529",
+  "application_source": "d747e4830a906385e19918bb919c648466ab5d4e",
+  "started_at": 1796161942.9685655,
+  "source_only": true,
+  "native_executions": 0,
+  "sdk_admission_granted": false,
+  "status": "PASS",
+  "manifest_sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+  "original_result_sha256": "91103d604846a1d6e134ec7bd413e78d6f215a218fcf26b9220a6a80d1e86a12",
+  "source_rows": 460,
+  "new_native_build_required": true,
+  "native_stageb_qualified": false,
+  "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+  "finished_at": 1796162072.3122575,
+  "materialized_original_inputs": 9
+}

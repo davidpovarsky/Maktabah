@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-12-01T21:52:22.874455+00:00",
+  "original_invocation_sha256": "ade54e9a6a86252b21f4d2dc93c66abb47834230cce63976af5011e3d7e4a254",
+  "current_invocation_sha256": "f5869b95f009031a7aa35aff135a3e2778a67f21241ef87ec20cb3556d992a8b",
+  "changes": {
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-integration-20261201": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201",
+    "a8c28a53f91b60f01b10e8ba69ee4310ddab3c83": "3cf416e2a24a7563d28d38bd9bfb27e3ae756529",
+    "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+    "2593318783a129a209feeb1b3acf718a7df90dbf": "d747e4830a906385e19918bb919c648466ab5d4e",
+    "build/otz-pro03-source-binding-20261201/full-original-gate-attempt1": "build/otz-pro03-r2-intake-20261201/full-original-gate-attempt1",
+    "'Scripts/CI/reviewed-hanlin-consumer.inputs.json']": "'Scripts/CI/reviewed-hanlin-consumer.inputs.json','Scripts/CI/reviewed-system-vendor.inputs.json']"
+  },
+  "verifier_unchanged_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+  "execution_head": "3cf416e2a24a7563d28d38bd9bfb27e3ae756529",
+  "native_executions": 0,
+  "finished_at": "2026-12-01T21:54:32.340558+00:00",
+  "exit_code": 0,
+  "R2-SOURCE-GATE.stdout": {
+    "bytes": 684,
+    "sha256": "f22be20061d89ddf850335562b5ad6de0008f2fdcea0e1a6cc8607ed15c09de5"
+  },
+  "R2-SOURCE-GATE.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual_result": {
+    "head": "3cf416e2a24a7563d28d38bd9bfb27e3ae756529",
+    "application_source": "d747e4830a906385e19918bb919c648466ab5d4e",
+    "started_at": 1796161942.9685655,
+    "source_only": true,
+    "native_executions": 0,
+    "sdk_admission_granted": false,
+    "status": "PASS",
+    "manifest_sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+    "original_result_sha256": "91103d604846a1d6e134ec7bd413e78d6f215a218fcf26b9220a6a80d1e86a12",
+    "source_rows": 460,
+    "new_native_build_required": true,
+    "native_stageb_qualified": false,
+    "original_verifier_sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+    "finished_at": 1796162072.3122575,
+    "materialized_original_inputs": 9
+  }
+}

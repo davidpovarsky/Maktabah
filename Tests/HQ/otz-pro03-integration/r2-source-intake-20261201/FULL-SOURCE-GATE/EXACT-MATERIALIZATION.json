@@ -1,0 +1,68 @@
+{
+  "head": "3cf416e2a24a7563d28d38bd9bfb27e3ae756529",
+  "files": [
+    {
+      "path": "docs/hq-integration/final-delivery-20261126/project-shortcuts-membership.json",
+      "mode": "100644",
+      "object": "3f04effdbb6898fe8a202d94a2cd1759b436710d",
+      "bytes": 446,
+      "sha256": "3119b929a129f3b45b6da873864d424a738639dcb611799540b160f547b53f24"
+    },
+    {
+      "path": "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json",
+      "mode": "100644",
+      "object": "af33d35d77c75faee3ebaa2f813ada59933f443b",
+      "bytes": 1426,
+      "sha256": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
+    },
+    {
+      "path": "docs/hq-integration/release-completion-20261129/HANLIN_CONSUMER_SOURCE_ADOPTION.json",
+      "mode": "100644",
+      "object": "465b48a3baae79847ba795b7872233f1836568ea",
+      "bytes": 1980,
+      "sha256": "fa9e4cbf91da67f0795ea348adfc44a5ecd3a63756889a2f5eb2350a15817191"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/PRODUCT_SOURCES.json",
+      "mode": "100644",
+      "object": "3cf9d1a6fca5b4462465f38eaf95a48b16e4f645",
+      "bytes": 2324,
+      "sha256": "454162a985277bb08315c7da1adf1cdce3732c3f4a3feb716f9d002889a6b60e"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/README.md",
+      "mode": "100644",
+      "object": "22f36de4451adeb572b41051b06233fb3c2b6454",
+      "bytes": 10001,
+      "sha256": "c9e7f11ca026c6509446e7cf344a5af70db08e8fe963fd7f108967b8a99e8083"
+    },
+    {
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/provenance/PATH_PROVENANCE.json",
+      "mode": "100644",
+      "object": "9f05babe4e663c74d3582bb096c0128d12ed486f",
+      "bytes": 5949,
+      "sha256": "910edf5863da753dea32dfc19c727dcc91908455ba0550d8dbbfed7b59e863a6"
+    },
+    {
+      "path": "docs/hq-integration/wave3-final-20261127/PROJECT_COMPONENT_MEMBERSHIP_64c1e74a.json",
+      "mode": "100644",
+      "object": "4b7884c3d0f5ac0ffbbdc47d8c7c6a6fc5580f98",
+      "bytes": 1068,
+      "sha256": "3346e252518ba0e16e330fed3a778cb8ea5c945a72309babc2d25eb9a55ac07b"
+    },
+    {
+      "path": "docs/ui-routing/wave3-sefaria-native-surface-20261127/README.md",
+      "mode": "100644",
+      "object": "4e065b6ca0d8ba966df0ef4f99c9bbcd5715365a",
+      "bytes": 13954,
+      "sha256": "23155afb134a512dfda7d6829e7819d6e5f7a19e33806fcdc22dc1ada4a284e1"
+    },
+    {
+      "path": "docs/ui-routing/wave3-sefaria-native-surface-20261127/SOURCE_PROVENANCE.json",
+      "mode": "100644",
+      "object": "c2f6588fbb98cb935d6f10cb6b8e0dd8bfa6680f",
+      "bytes": 10583,
+      "sha256": "3179de968bcfcfaf7ee8ee82a527c537481da8f40d31ef2c8728b9e7adfd4f9e"
+    }
+  ]
+}
