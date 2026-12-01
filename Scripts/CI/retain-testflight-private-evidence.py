@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Privately retain the exact signed IPA and observed owner-Mac diagnostics.
+"""Privately retain the exact signed IPA and observed signing-job diagnostics.
 
 Preserves original bytes and outcomes. Private retention is never an App Store,
 TestFlight processing, signing, native or release acceptance result.
@@ -50,7 +50,7 @@ def identity(root, environment, run, jobs, event):
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()
     inputs = event.get('inputs', {})
     runner_route = inputs.get('runner_route') or 'standard'
-    require(runner_route in {'standard', 'system-integration'}, 'Unknown TestFlight runner route')
+    require(runner_route in {'standard', 'system-integration', 'hosted'}, 'Unknown TestFlight runner route')
     profile = environment.get('DATA_PROFILE')
     ref = environment.get('GITHUB_REF', '')
     expected_input = inputs.get('expected_sha') or environment.get('GITHUB_SHA')
@@ -84,6 +84,10 @@ def identity(root, environment, run, jobs, event):
     # Keep the standard owner predicate intact; the isolated route is exact and opt-in.
     runner_matches_route = (labels == SYSTEM_LABELS if runner_route == 'system-integration'
                             else OWNER_LABELS.issubset(labels))
+    if runner_route == 'hosted':
+        runner_matches_route = (labels == {'xcode-27'}
+                                and environment.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+                                and job.get('runner_group_name') == 'GitHub Actions')
     require(type(job.get('id')) is int and job['id'] > 0 and job.get('run_id') == numbers['GITHUB_RUN_ID']
             and job.get('run_attempt') == numbers['GITHUB_RUN_ATTEMPT'] and job.get('head_sha') == head
             and type(job.get('runner_id')) is int and job['runner_id'] > 0
@@ -111,7 +115,8 @@ def identity(root, environment, run, jobs, event):
     return {'repository': REPOSITORY, 'source_sha': head, 'run_id': numbers['GITHUB_RUN_ID'],
             'run_attempt': numbers['GITHUB_RUN_ATTEMPT'], 'run_number': numbers['GITHUB_RUN_NUMBER'],
             'job': JOB, 'job_id': job['id'], 'job_name': job_name, 'runner_id': job['runner_id'],
-            'runner_name': job['runner_name'], 'runner_kind': 'SELF_HOSTED_OWNER_MAC',
+            'runner_name': job['runner_name'],
+            'runner_kind': 'GITHUB_HOSTED_MAC' if runner_route == 'hosted' else 'SELF_HOSTED_OWNER_MAC',
             'runner_route': runner_route,
             'event': 'workflow_dispatch', 'head_branch': run['head_branch'], 'workflow_path': WORKFLOW,
             'workflow_ref': environment['GITHUB_WORKFLOW_REF'], 'data_profile': profile,
@@ -266,7 +271,9 @@ def retain(root, environment, api, event, transport):
     publisher.current()
     closure = {'schema': 'otzaria.private-testflight-evidence/1',
                'status': 'EXACT_OBSERVED_FILES_PRIVATELY_RETAINED', 'at_utc': datetime.now(timezone.utc).isoformat(),
-               'producer_kind': 'github-actions-self-hosted', 'artifact_kind': 'private-release-asset', **context,
+               'producer_kind': ('github-actions-hosted' if context['runner_route'] == 'hosted'
+                                 else 'github-actions-self-hosted'),
+               'artifact_kind': 'private-release-asset', **context,
                'authenticated_run_before': observed_run, 'authenticated_run_after': final_run,
                'authenticated_jobs_before': observed_jobs, 'authenticated_jobs_after': final_jobs,
                'release_id': release_id, 'tag_name': prefix, 'target_commitish': context['source_sha'],

@@ -154,6 +154,38 @@ class TestFlightBoundaries(unittest.TestCase):
             with self.subTest(case=index), self.assertRaises(RuntimeError):
                 self.identity(**case)
 
+    def test_explicit_hosted_route_requires_actual_hosted_identity(self):
+        event = {'inputs': {**self.event['inputs'], 'runner_route': 'hosted'}}
+        environment = {**self.environment, 'RUNNER_ENVIRONMENT': 'github-hosted',
+                       'RUNNER_NAME': 'GitHub Actions 101'}
+        job = {**self.job, 'labels': ['xcode-27'], 'runner_name': 'GitHub Actions 101',
+               'runner_group_name': 'GitHub Actions'}
+        context = self.identity(event=event, environment=environment, jobs=[job])
+        self.assertEqual(context['runner_route'], 'hosted')
+        self.assertEqual(context['runner_kind'], 'GITHUB_HOSTED_MAC')
+        self.assertEqual(context['source_sha'], self.head)
+        cases = [
+            {'event': self.event},
+            {'event': {'inputs': {**event['inputs'], 'runner_route': 'standard'}}},
+            {'event': {'inputs': {**event['inputs'], 'runner_route': 'system-integration'}}},
+            {'environment': {**environment, 'RUNNER_ENVIRONMENT': 'self-hosted'}},
+            {'environment': {key: value for key, value in environment.items()
+                             if key != 'RUNNER_ENVIRONMENT'}},
+            {'jobs': [{**job, 'labels': ['xcode-27', 'self-hosted']}]},
+            {'jobs': [{**job, 'labels': sorted(MOD.OWNER_LABELS)}]},
+            {'jobs': [{**job, 'runner_group_name': 'Default'}]},
+            {'jobs': [{key: value for key, value in job.items() if key != 'runner_group_name'}]},
+            {'jobs': [{**job, 'runner_name': 'GitHub Actions 102'}]},
+            {'environment': {**environment, 'RUNNER_ARCH': 'X64'}},
+            {'jobs': [{**job, 'head_sha': 'a' * 40}]},
+            {'jobs': [{**job, 'run_attempt': 2}]},
+        ]
+        for index, changed in enumerate(cases):
+            arguments = dict(event=event, environment=environment, jobs=[job])
+            arguments.update(changed)
+            with self.subTest(case=index), self.assertRaises(RuntimeError):
+                self.identity(**arguments)
+
     def test_foreign_mode_profile_source_and_hosted_runner_are_refused(self):
         cases = [dict(environment={**self.environment, 'TESTFLIGHT_EVIDENCE_TRANSPORT': ''}),
                  dict(environment={**self.environment, 'GITHUB_EVENT_NAME': 'push'}),
