@@ -15,14 +15,9 @@
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
-    "Source/Features/Annotations/Models/AnnotationValueModels.swift",
-    "Source/Features/Reader/Models/CleanedTextResult.swift",
     "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
     "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
-    "Source/UI/iOS/MaktabahAppTheme.swift",
-    "Source/Features/Search/iOS/SearchResultRow.swift",
-    "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
     "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
@@ -40,8 +35,6 @@
     "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
-    "Source/Features/Annotations/Models/Annotation+BookTitles.swift",
-    "Source/Extensions/Array+Chunked.swift",
     "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
     "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
@@ -57,19 +50,6 @@
       "anchorFilename": "OtzariaDatabaseInstaller.swift",
       "sources": [
         "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift"
-      ]
-    },
-    {
-      "anchorFilename": "ReaderState.swift",
-      "sources": [
-        "Source/Features/Reader/Models/CleanedTextResult.swift"
-      ]
-    },
-    {
-      "anchorFilename": "Annotation.swift",
-      "sources": [
-        "Source/Features/Annotations/Models/AnnotationValueModels.swift",
-        "Source/Features/Annotations/Models/Annotation+BookTitles.swift"
       ]
     },
     {
@@ -104,18 +84,6 @@
       ]
     },
     {
-      "anchorFilename": "SearchResultsListView.swift",
-      "sources": [
-        "Source/Features/Search/iOS/SearchResultRow.swift"
-      ]
-    },
-    {
-      "anchorFilename": "iOSIbarotTextView.swift",
-      "sources": [
-        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
-      ]
-    },
-    {
       "anchorFilename": "AnnotationLocalEditorPersistence.swift",
       "sources": [
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift"
@@ -125,12 +93,6 @@
       "anchorFilename": "AnnotationCloudEnvelope.swift",
       "sources": [
         "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift"
-      ]
-    },
-    {
-      "anchorFilename": "ReusableFunc.swift",
-      "sources": [
-        "Source/Extensions/Array+Chunked.swift"
       ]
     },
     {
@@ -227,10 +189,10 @@
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
         "Source/Core/TextProcessing/TextStorage.swift",
-        "Source/Features/Search/iOS/SearchResultRow.swift",
+        "Source/Features/Search/iOS/SearchResultsListView.swift",
         "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
-        "Source/UI/iOS/MaktabahAppTheme.swift",
-        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+        "Source/UI/iOS/MaktabahApp.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
         "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift"
       ],
@@ -280,8 +242,8 @@
         "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
         "Source/Core/TextProcessing/TextStorage.swift",
         "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
-        "Source/UI/iOS/MaktabahAppTheme.swift",
-        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+        "Source/UI/iOS/MaktabahApp.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
       ],
       "packages": [
         "MaktabahBackgroundCore",
@@ -326,10 +288,10 @@
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
         "Source/Core/TextProcessing/TextStorage.swift",
-        "Source/Features/Search/iOS/SearchResultRow.swift",
+        "Source/Features/Search/iOS/SearchResultsListView.swift",
         "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
-        "Source/UI/iOS/MaktabahAppTheme.swift",
-        "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+        "Source/UI/iOS/MaktabahApp.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
         "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
         "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
         "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",

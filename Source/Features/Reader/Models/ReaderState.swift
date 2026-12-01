@@ -7,6 +7,7 @@
 
 import Foundation
 
+#if !MAKTABAH_EXTENSION
 /// Display mode untuk Author mode (karena bisa tampil info Rowi atau buku)
 enum AuthorDisplayMode: Equatable, Codable {
     case rowiInfo
@@ -166,4 +167,10 @@ struct TabStateSnapshot: Codable, Equatable {
 struct WindowTabsSession: Codable, Equatable {
     var selectedTabIndex: Int
     var tabs: [TabStateSnapshot]
+}
+#endif
+
+struct CleanedTextResult {
+    let text: String
+    let coloredRanges: [NSRange] // Range dalam string 'text'
 }

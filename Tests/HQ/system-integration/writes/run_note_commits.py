@@ -29,7 +29,7 @@ paths = [
     "Source/LibraryBackend/LibraryBackendModels.swift",
     "Source/LibraryBackend/LegacyIdentityRegistry.swift",
     "Source/LibraryBackend/QualifiedLocatorStore.swift",
-    "Source/Features/Annotations/Models/AnnotationValueModels.swift",
+    "Source/Features/Annotations/Models/Annotation.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
@@ -38,7 +38,7 @@ paths = [
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
-    "Source/Extensions/Array+Chunked.swift",
+    "Source/Core/Configuration/ReusableFunc.swift",
     *["Source/ChavrusaText/SystemIntegration/Writes/Storage/" + name for name in (
         "MaktabahUserDataFileLease.swift", "MaktabahUserDataStorage.swift",
         "LegacyIdentitySharedDatabase.swift")],
@@ -51,6 +51,7 @@ paths = [
 with tempfile.TemporaryDirectory(prefix="maktabah-note-commit-tests-") as temporary:
     executable = Path(temporary) / "note-commit-tests"
     subprocess.run(["xcrun", "swiftc", "-swift-version", "6", "-parse-as-library",
+                    "-D", "MAKTABAH_EXTENSION",
                     "-target", "arm64-apple-macos15.0", "-I", str(module.parent),
                     *[str(root / path) for path in paths], *map(str, objects),
                     "-o", str(executable)], check=True, cwd=root, timeout=60)

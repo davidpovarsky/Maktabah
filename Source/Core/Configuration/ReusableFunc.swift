@@ -12,6 +12,7 @@ import UIKit
 #endif
 import OSLog
 
+#if !MAKTABAH_EXTENSION
 @MainActor
 class ReusableFunc {
     static func bundledArabicFont(ofSize size: CGFloat) -> PlatformFont {
@@ -378,3 +379,13 @@ extension NSSegmentedControl {
     }
 }
 #endif
+#endif
+
+extension Array {
+    func chunked(into size: Int) -> [[Element]] {
+        guard size > 0 else { return [self] }
+        return stride(from: 0, to: count, by: size).map {
+            Array(self[$0 ..< Swift.min($0 + size, count)])
+        }
+    }
+}
