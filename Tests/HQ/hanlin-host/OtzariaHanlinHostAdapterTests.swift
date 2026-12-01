@@ -1649,3 +1649,183 @@ extension OtzariaHanlinHostAdapterTests {
         }
     }
 }
+
+extension OtzariaHanlinHostAdapterTests {
+    /// Historical input fixture uses the original SDK's metadata projection
+    /// after actual original Core/HostDispatcher execution. This does not run
+    /// AgentSession or claim restored SDK admission or native UI acceptance.
+    private func savedCatalogRecord(_ event: HanlinHostResultEvent,
+                                    alias: String = "otzaria_catalog_resolve_reference") -> HanlinConversationRecord {
+        let call = event.call
+        return .init(namespace: call.session.context.namespace, conversationID: call.session.conversationID, revision: 0,
+            entries: [
+                .init(runID: call.runID, step: call.step, sequence: 0,
+                    payload: .toolCall(providerCallID: call.providerCallID, alias: alias, arguments: .null)),
+                .init(runID: call.runID, step: call.step, sequence: 1,
+                    payload: .hostResultIdentity(resultID: event.resultID, call: call)),
+                .init(runID: call.runID, step: call.step, sequence: 2,
+                    payload: .toolResult(providerCallID: call.providerCallID, result: event.result.metadataReceipt())),
+                .init(runID: call.runID, step: call.step, sequence: 3, payload: .finished(reason: "stop")),
+            ])
+    }
+
+    private func savedSource(_ event: HanlinHostResultEvent, record: HanlinConversationRecord? = nil,
+                             session: HanlinHostSession? = nil, alias: String = "otzaria_catalog_resolve_reference",
+                             callID: String? = nil) throws -> OtzariaHanlinRestoredCatalogSource {
+        guard case .completed(let contents) = event.result.result.outcome,
+              case .text(let text) = try XCTUnwrap(contents.first) else { throw HanlinHostError.resultMismatch }
+        return try OtzariaHanlinSourceReceipt.restoredCatalog(resultID: event.resultID,
+            providerCallID: callID ?? event.call.providerCallID, alias: alias, resultJSON: text,
+            record: record ?? savedCatalogRecord(event), session: session ?? event.call.session)
+    }
+
+    private func savedRecord(_ record: HanlinConversationRecord,
+                             entries: [HanlinTranscriptEntry]) -> HanlinConversationRecord {
+        .init(namespace: record.namespace, conversationID: record.conversationID,
+              revision: record.revision, entries: entries)
+    }
+
+    func testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority() async throws {
+        let (fixture, original, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let old = await fixture.binding
+        let context = HanlinHostContext(namespace: original.context.namespace, sceneID: original.context.sceneID,
+            generation: UUID(), objectReference: original.context.objectReference, sourceRevision: "metadata-only-reopen")
+        let current = HanlinHostSession(conversationID: original.conversationID, context: context)
+        let binding = OtzariaHanlinBinding(context: context, executionContext: old.executionContext,
+            backend: .init(backend: .otzaria, generation: old.backend.generation + 1),
+            catalogRevision: .init(94), availableReadActions: OtzariaHanlinHostAdapter.metadataReadActions)
+        let source = try savedSource(event, session: current)
+        let locator = try OtzariaHanlinSourceReceipt.locator(from: source, session: current, binding: binding)
+        XCTAssertEqual(locator, .init(backend: .otzaria, workKey: "book:1", position: .legacyLine(0)))
+        XCTAssertEqual(source.call, event.call)
+        XCTAssertNotEqual(source.call.session, current)
+        XCTAssertNotEqual(binding.backend.generation, old.backend.generation)
+        XCTAssertNil(binding.readerExecutionContext)
+        XCTAssertNil(binding.searchExecutionContext)
+        XCTAssertTrue(binding.executionContext.contentRights.isEmpty)
+        XCTAssertFalse(binding.executionContext.scopes.contains(.contentRead))
+        let reads = await fixture.readerCalls
+        XCTAssertTrue(reads.isEmpty)
+    }
+
+    func testSavedSourceReaderContentCannotBecomeCatalogMetadata() async throws {
+        let (_, _, event) = try await sourceReceiptFixture()
+        XCTAssertThrowsError(try savedSource(event, alias: "otzaria_reader_get_section"))
+        XCTAssertThrowsError(try savedSource(event))
+        let forged = try changedSourceJSON(event) { value in
+            value["action"] = "catalog.resolveReference"
+            var data = try XCTUnwrap(value["data"] as? [String: Any])
+            data["locator"] = data["sectionLocator"]; value["data"] = data
+        }
+        // Even a relabelled Core payload cannot change the original SDK tool.
+        XCTAssertThrowsError(try savedSource(forged))
+    }
+
+    func testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult() async throws {
+        let (_, _, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let record = savedCatalogRecord(event)
+        for index in 0...2 {
+            var entries = record.entries; entries.remove(at: index)
+            XCTAssertThrowsError(try savedSource(event, record: savedRecord(record, entries: entries)), "missing \(index)")
+        }
+        for index in 0...2 {
+            var entries = record.entries
+            entries.append(.init(runID: event.call.runID, step: event.call.step,
+                sequence: 4, payload: entries[index].payload))
+            XCTAssertThrowsError(try savedSource(event, record: savedRecord(record, entries: entries)), "duplicate \(index)")
+        }
+        XCTAssertThrowsError(try savedSource(event, alias: "catalog.resolveReference"))
+        XCTAssertThrowsError(try savedSource(event, callID: "unrelated-provider-call"))
+    }
+
+    func testSavedSourceRejectsForeignRunStepInvocationProviderAndContext() async throws {
+        let (_, _, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let record = savedCatalogRecord(event)
+        let original = record.entries[2]
+        for (run, step) in [(UUID(), original.step), (original.runID, original.step + 1)] {
+            var entries = record.entries
+            entries[2] = .init(runID: run, step: step, sequence: original.sequence, payload: original.payload)
+            XCTAssertThrowsError(try savedSource(event, record: savedRecord(record, entries: entries)))
+        }
+        let foreignLogical = HanlinLogicalToolID(providerInstanceID: try .init(validating: "unrelated.provider"),
+            localToolID: event.call.logicalToolID.localToolID)
+        let foreignContext = HanlinHostContext(namespace: record.namespace, sceneID: UUID(), generation: UUID(),
+            objectReference: "other-owner", sourceRevision: "other-source")
+        let metadata = event.result.metadataReceipt()
+        for receipt in [
+            HanlinHostExecutionResult(result: .init(invocationID: try .init(validating: "other-invocation"),
+                logicalToolID: metadata.result.logicalToolID, outcome: .completed([]), completedAt: .now),
+                effectState: .confirmedNoEffect, context: metadata.context),
+            HanlinHostExecutionResult(result: .init(invocationID: metadata.result.invocationID, logicalToolID: foreignLogical,
+                outcome: .completed([]), completedAt: .now), effectState: .confirmedNoEffect, context: metadata.context),
+            HanlinHostExecutionResult(result: metadata.result, effectState: .confirmedNoEffect, context: foreignContext),
+            event.result,
+        ] {
+            var entries = record.entries
+            entries[2] = .init(runID: original.runID, step: original.step, sequence: original.sequence,
+                payload: .toolResult(providerCallID: event.call.providerCallID, result: receipt))
+            XCTAssertThrowsError(try savedSource(event, record: savedRecord(record, entries: entries)))
+        }
+        let foreignCall = HanlinHostCallIdentity(session: event.call.session, runID: event.call.runID,
+            step: event.call.step, providerCallID: event.call.providerCallID,
+            invocationID: event.call.invocationID, logicalToolID: foreignLogical)
+        let foreignEvent = try changedSourceEvent(event, call: foreignCall)
+        XCTAssertThrowsError(try savedSource(foreignEvent))
+    }
+
+    func testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput() async throws {
+        let (_, _, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let record = savedCatalogRecord(event)
+        XCTAssertThrowsError(try savedSource(event, record: savedRecord(record, entries: Array(record.entries.dropLast()))))
+        for payload in [HanlinTranscriptPayload.cancelled, .failed(code: .cancelled)] {
+            let entries = record.entries + [.init(runID: event.call.runID, step: event.call.step, sequence: 4, payload: payload)]
+            XCTAssertThrowsError(try savedSource(event, record: savedRecord(record, entries: entries)))
+        }
+        for effect in [HanlinHostEffectState.notDispatched, .confirmedCommitted, .uncertain] {
+            let changed = try changedSourceEvent(event, effect: effect)
+            XCTAssertThrowsError(try savedSource(changed))
+        }
+    }
+
+    func testSavedSourceRejectsMissingOrConflictingCoreProvenance() async throws {
+        let (_, _, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let changes: [(String, Any)] = [
+            ("apiVersion", 2), ("requestId", UUID().uuidString), ("action", "reader.getSection"),
+            ("status", "ui_queued"), ("backend", "sefaria"), ("backendGeneration", NSNull()),
+            ("effects", ["unexpected-effect"]),
+            ("error", ["code": "failure", "message": "Not a successful source", "retryable": false]),
+        ]
+        for (key, value) in changes {
+            let forged = try changedSourceJSON(event) { $0[key] = value }
+            XCTAssertThrowsError(try savedSource(forged), key)
+        }
+        for text in ["{}", "not JSON", String(repeating: " ", count: 262_145)] {
+            XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.restoredCatalog(resultID: event.resultID,
+                providerCallID: event.call.providerCallID, alias: "otzaria_catalog_resolve_reference",
+                resultJSON: text, record: savedCatalogRecord(event), session: event.call.session))
+        }
+    }
+
+    func testSavedSourceRejectsForeignConversationAndStaleCurrentBinding() async throws {
+        let (fixture, session, event) = try await sourceReceiptFixture(wire: "catalog.resolve-reference", grant: false)
+        let binding = await fixture.binding
+        let foreignConversation = HanlinHostSession(conversationID: UUID(), context: session.context)
+        XCTAssertThrowsError(try savedSource(event, session: foreignConversation))
+        let foreignContext = HanlinHostContext(namespace: try .init(app: "otzaria", account: "other",
+            workspace: "other", space: "other"), sceneID: UUID(), generation: UUID(), objectReference: "other")
+        XCTAssertThrowsError(try savedSource(event, session: .init(conversationID: session.conversationID, context: foreignContext)))
+        let source = try savedSource(event)
+        let stale = OtzariaHanlinBinding(context: foreignContext, executionContext: binding.executionContext,
+            backend: binding.backend, catalogRevision: binding.catalogRevision, availableReadActions: binding.availableReadActions)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: source, session: session, binding: stale))
+        let foreignBackend = OtzariaHanlinBinding(context: session.context, executionContext: binding.executionContext,
+            backend: .init(backend: .sefaria, generation: 94), catalogRevision: binding.catalogRevision,
+            availableReadActions: binding.availableReadActions)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: source, session: session, binding: foreignBackend))
+        let noNavigation = ActionExecutionContext(subjectID: "metadata-only", origin: .internalAI,
+            allowedBackends: [.otzaria], scopes: [.discovery], foregroundSceneID: "same-scene")
+        let denied = OtzariaHanlinBinding(context: session.context, executionContext: noNavigation,
+            backend: binding.backend, catalogRevision: binding.catalogRevision, availableReadActions: binding.availableReadActions)
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: source, session: session, binding: denied))
+    }
+}

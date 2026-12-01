@@ -1,0 +1,47 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 269]
+[Planning deferred tasks]
+[30 / 106] HanlinPlatformContracts
+[35 / 109] OtzariaActionCore
+[37 / 118] HanlinPlatformContracts
+[38 / 118] OtzariaActionCore
+[49 / 118] OtzariaActionCore
+[50 / 118] OtzariaActionCore
+[51 / 118] OtzariaActionCore
+[61 / 119] HanlinPlatformContracts
+[62 / 119] HanlinPlatformContracts
+[64 / 119] HanlinPlatformContracts
+[64 / 119] HanlinHostContracts
+[76 / 120] HanlinPlatformContracts
+[81 / 126] HanlinSavedSourceCheck_HanlinPlatformContracts
+[88 / 126] HanlinHostContracts
+[89 / 126] OtzariaHanlinHostAdapter
+[90 / 126] OtzariaHanlinHostAdapter
+[91 / 126] HanlinAgentCore
+[93 / 128] HanlinSavedSourceCheck_OtzariaActionCore
+[96 / 131] HanlinAgentCore
+[99 / 133] OtzariaHanlinHostAdapter
+[104 / 134] OtzariaHanlinHostAdapter
+[111 / 134] OtzariaHanlinHostAdapterTests-product
+[115 / 139] OtzariaHanlinHostAdapterTests-product
+[117 / 139] OtzariaHanlinHostAdapterTests-product
+[124 / 140] HanlinSavedSourceCheck_HanlinPlatformContracts
+[128 / 140] HanlinPlatformContracts
+[130 / 140] HanlinAgentCore
+[132 / 140] OtzariaHanlinHostAdapterTests-product
+[136 / 143] OtzariaHanlinHostAdapterTests-test-runner
+[142 / 144] OtzariaHanlinHostAdapterTests-test-runner
+[144 / 144] AllIncludingTests
+Build complete! (109.03 secs)
+Test Suite 'Selected tests' started at 2026-12-01 19:43:12.321
+Test Suite 'OtzariaHanlinHostAdapterTests' started at 2026-12-01 19:43:12.336
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceNativeButtonRemainsAvailableWithoutSDK' started at 2026-12-01 19:43:12.336
+/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-hanlin-saved-source-attempt1/package/Tests/OtzariaHanlinHostAdapterTests/AdapterTests.swift:1884: error: OtzariaHanlinHostAdapterTests.testSavedSourceNativeButtonRemainsAvailableWithoutSDK : XCTAssertTrue failed - An explicit native catalog button must survive metadata-only reopen without a live SDK
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceNativeButtonRemainsAvailableWithoutSDK' failed (0.061 seconds)
+Test Suite 'OtzariaHanlinHostAdapterTests' failed at 2026-12-01 19:43:12.398
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.061 (0.061) seconds
+Test Suite 'Selected tests' failed at 2026-12-01 19:43:12.398
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.061 (0.061) seconds
+Note: Some test targets reported failures:
+  - OtzariaHanlinHostAdapterTests (XCTest)

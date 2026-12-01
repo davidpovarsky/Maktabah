@@ -1,0 +1,39 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 3] OtzariaHanlinHostAdapterTests-product
+[2 / 4] OtzariaHanlinHostAdapterTests-product
+[5 / 7] OtzariaHanlinHostAdapterTests-product
+[8 / 9] OtzariaHanlinHostAdapterTests-product
+[9 / 9] OtzariaHanlinHostAdapterTests-product
+[12 / 14] OtzariaHanlinHostAdapterTests-test-runner
+[15 / 17] OtzariaHanlinHostAdapterTests-test-runner
+[18 / 18] OtzariaHanlinHostAdapterTests-test-runner
+Build complete! (16.45 secs)
+Test Suite 'Selected tests' started at 2026-12-01 19:43:30.354
+Test Suite 'OtzariaHanlinHostAdapterTests' started at 2026-12-01 19:43:30.356
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceButtonStopsDuringOperationsAndOwnerRevocation' started at 2026-12-01 19:43:30.356
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceButtonStopsDuringOperationsAndOwnerRevocation' passed (0.063 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority' started at 2026-12-01 19:43:30.419
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority' passed (0.051 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceLiveProseStillRequiresExactMessageAndURL' started at 2026-12-01 19:43:30.470
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceLiveProseStillRequiresExactMessageAndURL' passed (0.058 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceNativeButtonRemainsAvailableWithoutSDK' started at 2026-12-01 19:43:30.528
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceNativeButtonRemainsAvailableWithoutSDK' passed (0.051 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceProseCannotActivateHistoricalCatalog' started at 2026-12-01 19:43:30.579
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceProseCannotActivateHistoricalCatalog' passed (0.054 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceReaderContentCannotBecomeCatalogMetadata' started at 2026-12-01 19:43:30.633
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceReaderContentCannotBecomeCatalogMetadata' passed (0.073 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsForeignConversationAndStaleCurrentBinding' started at 2026-12-01 19:43:30.707
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsForeignConversationAndStaleCurrentBinding' passed (0.052 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsForeignRunStepInvocationProviderAndContext' started at 2026-12-01 19:43:30.758
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsForeignRunStepInvocationProviderAndContext' passed (0.063 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput' started at 2026-12-01 19:43:30.821
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput' passed (0.049 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsMissingOrConflictingCoreProvenance' started at 2026-12-01 19:43:30.871
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRejectsMissingOrConflictingCoreProvenance' passed (0.071 seconds)
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult' started at 2026-12-01 19:43:30.942
+Test Case 'OtzariaHanlinHostAdapterTests.testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult' passed (0.049 seconds)
+Test Suite 'OtzariaHanlinHostAdapterTests' passed at 2026-12-01 19:43:30.991
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.634 (0.634) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 19:43:30.991
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.634 (0.634) seconds

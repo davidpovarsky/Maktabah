@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "baseline_sha": "f74f5b1675c61819588a147a09c8af443c04402b",
+  "hanlin_sha": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "red": {
+    "phase": "red",
+    "exit_code": 1,
+    "elapsed_seconds": 111.72163510322571,
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "test",
+      "--scratch-path",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/hh",
+      "-j",
+      "1",
+      "-Xswiftc",
+      "-strict-concurrency=complete",
+      "--filter",
+      "OtzariaHanlinHostAdapterTests/testSavedSourceNativeButtonRemainsAvailableWithoutSDK"
+    ],
+    "expected_tests": [
+      "testSavedSourceNativeButtonRemainsAvailableWithoutSDK"
+    ],
+    "passed_tests": [],
+    "failed_tests": [
+      "testSavedSourceNativeButtonRemainsAvailableWithoutSDK"
+    ],
+    "warnings": 0,
+    "log_sha256": "7e8effaf589909559fc55ef68f80d72de461c5f4fb8d322a734e021f2692a0f7",
+    "verified": true
+  },
+  "green": {
+    "phase": "green",
+    "exit_code": 0,
+    "elapsed_seconds": 18.50270104408264,
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "test",
+      "--scratch-path",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/hh",
+      "-j",
+      "1",
+      "-Xswiftc",
+      "-strict-concurrency=complete",
+      "--filter",
+      "OtzariaHanlinHostAdapterTests/testSavedSource"
+    ],
+    "expected_tests": [
+      "testSavedSourceButtonStopsDuringOperationsAndOwnerRevocation",
+      "testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority",
+      "testSavedSourceLiveProseStillRequiresExactMessageAndURL",
+      "testSavedSourceNativeButtonRemainsAvailableWithoutSDK",
+      "testSavedSourceProseCannotActivateHistoricalCatalog",
+      "testSavedSourceReaderContentCannotBecomeCatalogMetadata",
+      "testSavedSourceRejectsForeignConversationAndStaleCurrentBinding",
+      "testSavedSourceRejectsForeignRunStepInvocationProviderAndContext",
+      "testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput",
+      "testSavedSourceRejectsMissingOrConflictingCoreProvenance",
+      "testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult"
+    ],
+    "passed_tests": [
+      "testSavedSourceButtonStopsDuringOperationsAndOwnerRevocation",
+      "testSavedSourceCatalogUsesCurrentGenerationWithoutRestoringReadAuthority",
+      "testSavedSourceLiveProseStillRequiresExactMessageAndURL",
+      "testSavedSourceNativeButtonRemainsAvailableWithoutSDK",
+      "testSavedSourceProseCannotActivateHistoricalCatalog",
+      "testSavedSourceReaderContentCannotBecomeCatalogMetadata",
+      "testSavedSourceRejectsForeignConversationAndStaleCurrentBinding",
+      "testSavedSourceRejectsForeignRunStepInvocationProviderAndContext",
+      "testSavedSourceRejectsIncompleteCancelledFailedOrEffectfulOutput",
+      "testSavedSourceRejectsMissingOrConflictingCoreProvenance",
+      "testSavedSourceRequiresUnambiguousOriginalCallIdentityAndMetadataResult"
+    ],
+    "failed_tests": [],
+    "warnings": 0,
+    "log_sha256": "5fb6846ee9416b32cf6c56eacac838e607f0cbfff3d815dc8083fe11cfe57b31",
+    "verified": true
+  },
+  "extractions": {
+    "baseline_chat_session": "8f4bbebde39f69b49a8e833b8fd28c5b1b578f55c36679d8fea406248b9a632f",
+    "current_chat_session": "e4db6b5ab3f7d75a9d7ae491fe7abd0a81981be96bdd1b71eb38e19813dc963c",
+    "original_source_link_owner": "8da4d857867b73e424b799e6f15e5c70cae36fb3664e08d1537b591b1ceb0580",
+    "baseline_predicates": "09b51bf7b5aa3b41bc2bc131817b4d12017c67a8f7f6ecc90e1fc3c4087cf3ac",
+    "current_predicates": "49cdefb6b10bc8d94426bd85b76ad17fbdafc9381114dd3b865d0fcb9d194b51",
+    "boundary_tests": "22263b9ac0a0e00e355a2689b1d25c2cf84746638a110ee59e919211e62c5c98"
+  },
+  "boundary": "Actual original SDK contracts, HostDispatcher, ActionCore and downstream adapter. Exact ChatSession availability/prose methods extracted into explicit state holders; public SDK metadata receipt fixtures. No AgentSession lifecycle, SwiftUI/native app, provider or physical-device acceptance."
+}
