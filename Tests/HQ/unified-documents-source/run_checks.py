@@ -51,14 +51,29 @@ def main():
     evidence = options.evidence_directory.absolute()
     if not options.evidence_directory.is_absolute():
         parser.error("--evidence-directory must be an absolute, new, owner-assigned directory")
-    swift = shutil.which("swift")
+    swift = (subprocess.check_output(["xcrun", "--find", "swift"], text=True).strip()
+             if platform.system() == "Darwin" else shutil.which("swift"))
     if not swift:
         parser.error("Swift is unavailable; request the release coordinator's isolated Apple runner")
     version = subprocess.check_output([swift, "--version"], text=True).strip()
-    toolchain = {"swift": version, "platform": platform.platform(), "machine": platform.machine()}
+    toolchain = {"swift": version, "swift_executable": swift,
+                 "platform": platform.platform(), "machine": platform.machine()}
+    compiler_options = []
     if platform.system() == "Darwin":
         toolchain["xcode"] = subprocess.check_output(["xcodebuild", "-version"], text=True).strip()
         toolchain["macos_sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-version"], text=True).strip()
+        # The original dependencies declare iOS platforms only. Their implicit
+        # macOS deployment target can therefore be lower than this harness's
+        # macOS 14 target. Keep their manifests unchanged and pass the supported
+        # compiler target option to EVERY Swift compilation in this one harness.
+        machine = platform.machine()
+        if machine not in ("arm64", "x86_64"):
+            parser.error("Unrecognized native Mac architecture for the macOS 14 focused harness")
+        target = machine + "-apple-macosx14.0"
+        compiler_options = ["-Xswiftc", "-target", "-Xswiftc", target]
+        target_info = json.loads(subprocess.check_output([swift, "-print-target-info", "-target", target], text=True))
+        toolchain["focused_harness_target"] = target_info["target"]["triple"]
+    toolchain["swiftpm_compiler_options"] = compiler_options
 
     inputs = set(DIRECT_SOURCES)
     inputs.add("Tests/HQ/unified-documents-source/run_checks.py")
@@ -131,8 +146,8 @@ let package = Package(
         "owner": "PRO-03-source-anchors", "conversation_id": "conv-7ba26ad237ae4ea2a3d404a853f073cb",
         "scope": "source-anchor projection and native codec composition only",
     }))
-    command = [swift, "run", "--package-path", str(harness), "--scratch-path", str(evidence / "build"),
-               "--configuration", "debug", "SourceAnchorChecks"]
+    command = [swift, "run", "--verbose", "--package-path", str(harness), "--scratch-path", str(evidence / "build"),
+               "--configuration", "debug", *compiler_options, "SourceAnchorChecks"]
     started = datetime.now(timezone.utc).isoformat()
     with (evidence / "build-and-checks.log").open("wb") as log:
         outcome = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
@@ -141,6 +156,7 @@ let package = Package(
         "state": "passed" if outcome.returncode == 0 else "failed", "exit_code": outcome.returncode,
         "started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(),
         "log_sha256": sha256((evidence / "build-and-checks.log").read_bytes()),
+        "toolchain": toolchain,
         "scope": "new source-anchor checks only; no UI, shared SDK, database or release acceptance",
     }
     (evidence / "receipt.json").write_bytes(json_bytes(receipt))

@@ -56,6 +56,10 @@ The runner records the exact compiled input hashes, original package source/reso
 
 At initial handoff, native compilation is pending: Google has no Swift executable. A passing focused receipt does not establish app target membership, SDK wiring, cross-app acceptance, live UI behavior, device testing, data migration safety or release acceptance.
 
+### macOS harness deployment target
+
+The first native attempt on `b472a0a7a884a616e74137c03b7a986f47c3cd75` stopped before executing any checks: the installed SwiftPM assigned macOS 12 to the original iOS-only UIRouting package, whose Observation code requires macOS 14. The original package manifests remain unchanged. The corrected runner forwards the installed SwiftPM's supported `-Xswiftc -target -Xswiftc <native-arch>-apple-macosx14.0` options to every Swift compiler invocation for this macOS 14 harness. The compiler's reported target, options and verbose build commands are retained in evidence and included in the reuse fingerprint. This does not change the separate iOS app deployment target or qualify the original package on macOS 12.
+
 ## Integration still owned by the parent operation
 
 1. PRO-02 freezes the shared provenance attachment contract and its byte-preserving storage behavior.
