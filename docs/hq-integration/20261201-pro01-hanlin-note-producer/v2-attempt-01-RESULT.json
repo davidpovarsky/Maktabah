@@ -1,0 +1,362 @@
+{
+  "status": "PASS_SOURCE_METHODS_ONLY",
+  "source_root": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-HanlinNoteProducer",
+  "source_head": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+  "started_utc": "2026-12-01T20:52:52.073393+00:00",
+  "source_inputs": {
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift": {
+      "sha256": "492b6e3a50bb14654f493d590f15bfb05f540e4547a03e543b050b62ca4b2c48",
+      "bytes": 322396,
+      "origin": "worktree"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift": {
+      "sha256": "5b17d8c194a8bed5b1d2caada2430a6ff0b4f970f2ba28144b45fbef98bd9211",
+      "bytes": 40082,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift": {
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "bytes": 8386,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift": {
+      "sha256": "8b339394522c75062b2b8e057110b5015437d82e45b420be12e012d71ed30d7d",
+      "bytes": 6844,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift": {
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "bytes": 3125,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift": {
+      "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36",
+      "bytes": 48720,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift": {
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "bytes": 12268,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "bytes": 2841,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift": {
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "bytes": 4616,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "bytes": 5097,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "bytes": 8009,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "bytes": 2619,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "bytes": 5919,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": {
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "bytes": 8189,
+      "origin": "sparse-checkout HEAD"
+    },
+    "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": {
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "bytes": 9314,
+      "origin": "sparse-checkout HEAD"
+    }
+  },
+  "extractions": {
+    "enum BackendID:": {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "3e1b68972f6f96265bc18c7960064be8d7bc3757f73d1a095d45dfb2e4f166d6",
+      "bytes": 595
+    },
+    "struct BackendCapabilities:": {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "f1e18a1ae98b7b67b165e669732b075b9510317ad26137c04d03207f1e5d6174",
+      "bytes": 582
+    },
+    "enum TextPosition:": {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "862cbf52f637452064cbaf069bc9b7575714eece200e82387c11b39bcf7d8473",
+      "bytes": 1302
+    },
+    "struct TextLocator:": {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "af13fa381f1fdc33aa0940d0529534fea9b6644bf7bbcd2939c4e7c92a2cb8aa",
+      "bytes": 439
+    },
+    "struct LibraryReaderDestination:": {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "dfe66ecf164b03dd67ef37e6fae4222beab91b445393ac9e40d48488de23c6ae",
+      "bytes": 336
+    },
+    "enum LibraryReaderTextMode:": {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "6427a8689ed924138bf25ae245a5ea79a748b7e3d6f817ae76678522528e2fde",
+      "bytes": 169
+    },
+    "enum ReaderScrollTarget:": {
+      "source": "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "sha256": "c312d8f699dbc1ad38ac46c0a9fd8cf3315e8f55bc2b05ea1a5f99b4d0228a54",
+      "bytes": 77
+    },
+    "public enum ActionBackendID:": {
+      "source": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "sha256": "f1b3f246e8029dff21fcded96d8f7cb9ca950875d8ad26214fa0953722224f32",
+      "bytes": 111
+    },
+    "public enum ActionPortError:": {
+      "source": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "sha256": "1df9e401960c02cb78c6aa187aef50c378a0710a96937119c7cdbbbe88527587",
+      "bytes": 133
+    },
+    "public enum ActionTextPosition:": {
+      "source": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "sha256": "4d398a8b9a86e6e194432a6f8159f33130f7d1d7a9449025acf1a2c20f6bd808",
+      "bytes": 1351
+    },
+    "public struct ActionTextRef:": {
+      "source": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "sha256": "5da04d7be986ea72eb82437c21f4d763da50f0a3f1d0e4cda9d4d52c9db0ee40",
+      "bytes": 583
+    },
+    "public struct ActionNoteDraftRequest:": {
+      "source": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "sha256": "dee1a8ce0379119f14bcc95c10ba256e252ff358f42b761c6b85e032413e6ce1",
+      "bytes": 823
+    },
+    "public enum ActionNoteDraftSelection": {
+      "source": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "sha256": "632b8a75e797a143270163dc4e198005ad244c1a5eab717dd1eb3f424ffbd92f",
+      "bytes": 1758
+    },
+    "enum ActionAppIdentityBridge": {
+      "source": "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "sha256": "6d70b83a2b24e508daa5fa3348c1b7ad2bf62cce6d22a6fff832fe98d44a6cf4",
+      "bytes": 2892
+    },
+    "@MainActor\npublic final class NativeComponentSourcePublication": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "sha256": "eb5bf143b33c9cf9e1b692a9f0674421619ba726d9d3cab78a56ae5d1f707ba5",
+      "bytes": 825
+    },
+    "public final class NativeComponentSourceObservation": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "sha256": "c7439cf0c12589a8a2ca24dccd2d6c3a32ffea7c988ffe3ed91ab664b1389e55",
+      "bytes": 1687
+    },
+    "@MainActor final class MaktabahNativeComponentSourceObservation": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
+      "sha256": "19c8fd852a15e13abe438ccab3f1bb6007cd94f803e3d34472ce1b5ae1a5bf74",
+      "bytes": 1498
+    },
+    "@MainActor final class MaktabahNativeInspectorBinding": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+      "sha256": "397c61a84bcd664141d49fcbb2dceb324b5cc39313eb15523e433969692353a1",
+      "bytes": 3695
+    },
+    "@MainActor final class MaktabahNativeNoteEditorOwner": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+      "sha256": "e34ca52078d3edcbd290739a5ffb858a0086166eb34a481842b9c59b947ca716",
+      "bytes": 2023
+    },
+    "@MainActor final class MaktabahNativeNoteDraftBinding": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+      "sha256": "2e78533dc648ddc91977e7633a8b6b7621089fc3ba81b383fc6408cb81b80c0e",
+      "bytes": 5216
+    },
+    "@MainActor final class MaktabahNativeReaderToolSelection": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift",
+      "sha256": "84601d063285773290894275f27f31c9d7f8094da00008d7c82276e167dc96a0",
+      "bytes": 3122
+    },
+    "    func captureHanlinNoteDraftSelection(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "f8bf0e947d101b516339e7a682cff1077039be19be8620f9e0edabff78ccbc15",
+      "bytes": 5395
+    },
+    "    func beginStudyChatPresentation(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "ee6f8f0ca75a9882537e8e2456935a6a3e181bd8f660342979128dead6dd0302",
+      "bytes": 745
+    },
+    "    func finishStudyChatPresentation(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "e1a5f0521a6ebec4b441830e68110a246a65bf09e67e3737af75b540ef529044",
+      "bytes": 188
+    },
+    "    func isStudyChatContextReady(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "7f86a0ec8b74ec899ed50c1340efb0018a25e519b7225ff6a21efcdc6c886610",
+      "bytes": 347
+    },
+    "    var isPresentationReady: Bool": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "45569db6ca23c18ec9dc06ba9d43c9e52a2f94fb173d8411f390b99579499c93",
+      "bytes": 652
+    },
+    "    func canPrepareNoteDraft(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "6d9b715c17b83a1fea7fc3ec6a81c3e7a9a4c334fd322159200e44aacc8adf7e",
+      "bytes": 415
+    },
+    "    func retainNoteDraft(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "3be8db5ab0a4ebd28d445fc8d21a208ca229ff8523ecbb8d6c0ac6667baf973b",
+      "bytes": 517
+    },
+    "    private func advanceReaderToolEditorPublication(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "d39d4fa684f120ce45648d933ae8d1338ffc15315d6120d0171b1aa78140d693",
+      "bytes": 392
+    },
+    "    func originalNoteEditorStateWillChange(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "6f0b01dd892202d4ef9de435f167a4bfed064f58b8afd118a594d3ca7ccf538f",
+      "bytes": 1106
+    },
+    "    func attachNoteEditor(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "181271907e997c783fdbf7b271e4edd6026b6608fa8fa91658195e0ccc175c59",
+      "bytes": 702
+    },
+    "    func detachNoteEditor(": {
+      "source": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "849edb394ff1ec20be59c78a51bcaa155a016d7717ab0e3d16ddddffefa91408",
+      "bytes": 619
+    },
+    "    private func setEditingAnnotation(": {
+      "source": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "sha256": "a7ea05d311e5ee5f53f1402781949421d514042e9417a35c68cfef5c93c4edf1",
+      "bytes": 1045
+    }
+  },
+  "native_passes": 0,
+  "compiled_setter_sha256": "cc79a0ff09a0d5d182deff5d163bf1dc09e1d2530b3bcb96164580216ec479db",
+  "chat_revision_declaration_sha256": "13a98e9899269e54ea05a89d0f4f512ebe6fb0bc5c05bcea8a531268ebbe3a5e",
+  "expected": [
+    "original_finish_handoff_retain_apply_setter_allows_live_selection",
+    "capture_requires_live_matching_non_nil_chat",
+    "capture_rejects_pending_initial_content",
+    "capture_rejects_selection_without_original_anchor",
+    "handoff_before_actual_dismissal_permanently_retires",
+    "premature_selection_validation_permanently_retires",
+    "duplicate_handoff_retires_the_existing_selection_fence",
+    "pre_handoff_chat_A_B_nil_cannot_revive_A",
+    "post_handoff_chat_nil_B_nil_cannot_revive_selection",
+    "selection_range_ABA_is_one_way_before_handoff",
+    "source_text_ABA_is_one_way_after_handoff",
+    "same_initial_content_start_and_cancel_retires_captured_source",
+    "initial_content_replacement_after_handoff_retires_source",
+    "detach_reattach_equal_owner_id_reader_before_handoff_rejected",
+    "detach_reattach_equal_owner_id_reader_after_handoff_rejected",
+    "manager_replacement_with_same_reader_and_tab_rejected",
+    "mounted_foreground_ABA_retires_lifetime",
+    "original_note_publication_ABA_before_handoff_rejected",
+    "owner_getter_reentry_retires_outer_handoff_even_when_caught",
+    "presentation_getter_reentry_retires_outer_handoff_even_when_caught",
+    "reader_getter_reentry_retires_selection_even_when_caught",
+    "cancelled_capture_never_returns_a_request",
+    "cancelled_handoff_cannot_be_retried_uncancelled",
+    "cancelled_selection_cannot_be_retried_uncancelled"
+  ],
+  "expected_count": 24,
+  "fixture_sha256": "1df581624a2a67295e7053e6b4c90945ec0f0c9b84a2d80926c0decf90687066",
+  "driver_sha256": "c026500302c094af5886e51be52d57d00f2e1dda10118b5b9a7dc61adc27ba5c",
+  "generated_unit_sha256": "d0d165a5e20e890d0d68e5e812ab4f6e02812c05829274a3ec43cf90e61350c7",
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "boundary": "Exact producer and eleven original scene methods, complete original ReaderToolSelection, InspectorBinding, NoteDraftBinding, NoteEditorOwner, one-shot observation/wrapper, ReaderContentLoadCoordinator/InitialContentRequest, Action selection/identity types and original workspace setter body. Explicit observable scene/reader/manager, UIKit, Binding, Combine publisher and visibility/factory boundary doubles. No native presentation, actual renderer execution, SDK/Core permission, storage, provider or OS acceptance.",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-parse-as-library",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-HanlinNoteSelectionControls-evidence/v2-attempt-01/ExactHanlinNoteDraftSelection.swift",
+    "-o",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-HanlinNoteSelectionControls-evidence/v2-attempt-01/HanlinNoteDraftSelectionControls"
+  ],
+  "compiler_pid": 1304328,
+  "compile_exit": 0,
+  "compile_seconds": 5.691,
+  "compiler_warnings": 0,
+  "test_exit": 0,
+  "test_seconds": 0.027,
+  "executable_sha256": "c26bd6008e3c5d34634c7dafa4bd17048acd125f8856a8b3ac5a645a9283c51c",
+  "executed": [
+    "original_finish_handoff_retain_apply_setter_allows_live_selection",
+    "capture_requires_live_matching_non_nil_chat",
+    "capture_rejects_pending_initial_content",
+    "capture_rejects_selection_without_original_anchor",
+    "handoff_before_actual_dismissal_permanently_retires",
+    "premature_selection_validation_permanently_retires",
+    "duplicate_handoff_retires_the_existing_selection_fence",
+    "pre_handoff_chat_A_B_nil_cannot_revive_A",
+    "post_handoff_chat_nil_B_nil_cannot_revive_selection",
+    "selection_range_ABA_is_one_way_before_handoff",
+    "source_text_ABA_is_one_way_after_handoff",
+    "same_initial_content_start_and_cancel_retires_captured_source",
+    "initial_content_replacement_after_handoff_retires_source",
+    "detach_reattach_equal_owner_id_reader_before_handoff_rejected",
+    "detach_reattach_equal_owner_id_reader_after_handoff_rejected",
+    "manager_replacement_with_same_reader_and_tab_rejected",
+    "mounted_foreground_ABA_retires_lifetime",
+    "original_note_publication_ABA_before_handoff_rejected",
+    "owner_getter_reentry_retires_outer_handoff_even_when_caught",
+    "presentation_getter_reentry_retires_outer_handoff_even_when_caught",
+    "reader_getter_reentry_retires_selection_even_when_caught",
+    "cancelled_capture_never_returns_a_request",
+    "cancelled_handoff_cannot_be_retried_uncancelled",
+    "cancelled_selection_cannot_be_retried_uncancelled"
+  ],
+  "passed": [
+    "original_finish_handoff_retain_apply_setter_allows_live_selection",
+    "capture_requires_live_matching_non_nil_chat",
+    "capture_rejects_pending_initial_content",
+    "capture_rejects_selection_without_original_anchor",
+    "handoff_before_actual_dismissal_permanently_retires",
+    "premature_selection_validation_permanently_retires",
+    "duplicate_handoff_retires_the_existing_selection_fence",
+    "pre_handoff_chat_A_B_nil_cannot_revive_A",
+    "post_handoff_chat_nil_B_nil_cannot_revive_selection",
+    "selection_range_ABA_is_one_way_before_handoff",
+    "source_text_ABA_is_one_way_after_handoff",
+    "same_initial_content_start_and_cancel_retires_captured_source",
+    "initial_content_replacement_after_handoff_retires_source",
+    "detach_reattach_equal_owner_id_reader_before_handoff_rejected",
+    "detach_reattach_equal_owner_id_reader_after_handoff_rejected",
+    "manager_replacement_with_same_reader_and_tab_rejected",
+    "mounted_foreground_ABA_retires_lifetime",
+    "original_note_publication_ABA_before_handoff_rejected",
+    "owner_getter_reentry_retires_outer_handoff_even_when_caught",
+    "presentation_getter_reentry_retires_outer_handoff_even_when_caught",
+    "reader_getter_reentry_retires_selection_even_when_caught",
+    "cancelled_capture_never_returns_a_request",
+    "cancelled_handoff_cannot_be_retried_uncancelled",
+    "cancelled_selection_cannot_be_retried_uncancelled"
+  ],
+  "failed": [],
+  "source_inputs_unchanged": true,
+  "finished_utc": "2026-12-01T20:52:58.283444+00:00"
+}

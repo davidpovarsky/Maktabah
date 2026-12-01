@@ -1,0 +1,147 @@
+{
+  "schema": "otzaria.independent-source-review/1",
+  "reviewer": {
+    "agent": "/root/security_acceptance",
+    "conversationID": "conv-1a4dae15883246bfa65b1511034cdcc8",
+    "agentID": "agent-1bc3befa808f4657ab2d63361e3df739",
+    "runID": "chat-2505e890ee2f4b2ab9b2c9c9d948b242"
+  },
+  "status": "READ_ONLY_SOURCE_REVIEW_NO_ADDITIONAL_MATERIAL_DEFECT_FOUND",
+  "scope": "Frozen Hanlin original note-selection producer V4 and the original preparation-history helper final join; static source inspection only.",
+  "candidate": {
+    "worktree": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-HanlinNoteProducer",
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+    "sha256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac",
+    "base": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+    "preimageSHA256": "0adf547c6e082913b1e009761bf506fa19c02b3e341c0792dd093060dab40dba",
+    "diffPath": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-HanlinNoteProducer-20261201/producer-v4.diff",
+    "diffSHA256": "2eb75745c5cff5e4b306e1cd900b1a0e9910c8e608a77f29fa73e3f7001e0c32"
+  },
+  "reviewedInvariants": [
+    "Exact active chat/session capture, original renderer-owned selected text, nil proposed text, original selection and pending-initial-content fences.",
+    "One-use handoff consumed before callbacks; error, cancellation, premature selection checks and reentry permanently retire the capture.",
+    "Monotonic chat-begin revision binds both phases. Original begin is the only nonnil ID writer; failed begin cannot restore a prior revision; finish and editor setters preserve the intended transition; overflow remains nil.",
+    "Original private session editor identity and pre-handoff publication revision are retained. Post-handoff selection validation permits the original unsaved-editor setter.",
+    "Preparation is captured once before callback-bearing owner/selection reads and used only during capture and original synchronous handoff, with no recapture after dismissal.",
+    "Original window-source and workspace-owner publications are registered before source/window/Binding reads. Returned preparation validator captures originalWindowSource weakly and preserves existing weak self/manager/workspace lifetimes.",
+    "Existing full preparation predicates remain. Sidebar overview blocking participates in original Observation tracking.",
+    "After the last annotation callback the validator checks both retained latches and only stored identities, revisions and mapping events; no Binding getter, source.read, originalWindow.validate, or fresh mapping projection follows in that tail.",
+    "Workspace owner A-B-A is fenced by its original passive publication, not final pointer equality. Internal window-source changes are fenced by its original publication; session source replacement is fenced by its original revision.",
+    "Consumer must still call handOff immediately before retainNoteDraft at the original synchronous sink, preserving original Core context/mapping/request/backend/deadline and final visibility admissions."
+  ],
+  "historicalCorrections": [
+    {
+      "sourceSHA256": "4a79ffb8ef72cb1419ab5a9ded3cb950d7606e773001554d27cd1a4ba9701e45",
+      "version": "V1",
+      "reviewStatus": "SUPERSEDED",
+      "finding": "Earlier static review missed pre-handoff finish(A)->begin(B)->finish(B)->handOff(A). Sole test owner established genuine RED. V2 original begin revision closes this sequence."
+    },
+    {
+      "sourceSHA256": "746f63c903d5543d3ee02688a9526a5d6b962eb7fdba6aa5257c8e40d262d8d9",
+      "version": "V3",
+      "reviewStatus": "BLOCKING_FINDING_REPORTED",
+      "finding": "Final annotation callback could mutate earlier root/settings/window/workspace/search history after its validation. Workspace owner A-B-A also lacked a retained owner publication. V4 adds original passive latches and callback-free final metadata join."
+    }
+  ],
+  "separateOwnerReportedRegression": {
+    "reportedBy": "/root/intents_extensions and /root",
+    "notExecutedOrReverifiedByThisReviewer": true,
+    "v3": {
+      "job": "job_927577a87ff6",
+      "passed": 33,
+      "executed": 39,
+      "resultSHA256": "e054f3452fc92fd059f612e9628cf44669d5ef45e4531b2874211866ff84c805"
+    },
+    "v4": {
+      "job": "job_03e7d954d38a",
+      "finishedUTC": "2026-12-01T21:22:23Z",
+      "passed": 39,
+      "executed": 39,
+      "compileExit": 0,
+      "compilerWarnings": 0,
+      "resultSHA256": "9fe74760d104e1fdc1f70fd16bb579486b6c6495aebca9f3ade9326615005a6d"
+    },
+    "scope": "Source-bound portable controls with explicit platform boundaries; no Apple or native acceptance credit."
+  },
+  "reviewerExecution": {
+    "productEdits": 0,
+    "testsRun": 0,
+    "compilersRun": 0,
+    "macCalls": 0,
+    "nativeAcceptance": false,
+    "publication": false
+  },
+  "reviewedAtUTC": "2026-12-01T21:25:02.238015+00:00",
+  "dependencyIdentities": {
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "ca0c30c145c0f54eca9e1b859fbed8ef9bafab69",
+      "sha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570",
+      "bytes": 956,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "036d79cf9fb896c3c7ed8be8850bf4c06b9cfc6e",
+      "sha256": "1606d28d5ada936eb071bc8ed01c0452db7e2b45e0ee9ee30b25da862de5ebf8",
+      "bytes": 4741,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "99d267d3968f160b641a7f8138ffaefbd8ce6517",
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+      "bytes": 16626,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "5b745a338a4eb2eb79862b089f1bb11ac65d7ddf",
+      "sha256": "f938ea5305e7a1cfc1d5947d455f8630887a161c215229118b08b73e741dc4d1",
+      "bytes": 85188,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "4354143983cece43b4ab0b2f2c6b0f07d3ab5954",
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "bytes": 3125,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "a8ba6a13c9fa65ba1128909e3e7e2334420acf2e",
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "bytes": 8386,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "53903465c43fc9ab421de9c70ca2ee89a7815d0f",
+      "sha256": "5b17d8c194a8bed5b1d2caada2430a6ff0b4f970f2ba28144b45fbef98bd9211",
+      "bytes": 40082,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "b74873e77d1b98250292ab6479e267e1fa0c59fa",
+      "sha256": "8b339394522c75062b2b8e057110b5015437d82e45b420be12e012d71ed30d7d",
+      "bytes": 6844,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "f5a7f93103bfe70d82252bfeabd7c1944e41da12",
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "bytes": 12268,
+      "reviewScope": "Relevant original types and methods; no execution"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+      "sourceCommit": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "gitBlob": "b2a58dff91dfa13ce0bb01e0a4b53eb2cb9eec28",
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "bytes": 5097,
+      "reviewScope": "Relevant original types and methods; no execution"
+    }
+  }
+}
