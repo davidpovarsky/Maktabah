@@ -36,6 +36,10 @@ struct AnnotationEditorSettingsRows: View {
         .disabled(!preferences.storageIsSupported)
         .accessibilityIdentifier("annotation-editor-default")
 
+        #if os(iOS) && !MAKTABAH_EXTENSION
+        AnnotationEditorPresentationSettingsRow()
+        #endif
+
         DisclosureGroup {
             ForEach(types, id: \.id) { type in
                 Picker(selection: Binding(

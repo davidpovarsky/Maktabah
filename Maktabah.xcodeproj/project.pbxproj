@@ -1561,6 +1561,7 @@
 		0FDE97EDECE2694345504092 /* AnnotationEditorSettingsUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */; };
 		B8BBC2E812E1521C724B7795 /* AnnotationEditorSettingsUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */; };
 		3677D1C4629549D893A43FCA /* AnnotationEditorChoiceUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 443E0DFAA21475A3E8255C8E /* AnnotationEditorChoiceUI.swift */; };
+		218A8F22B62B33E3C3B624DC /* AnnotationEditorPresentationHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0936499407C5FF37C6E9DC64 /* AnnotationEditorPresentationHost.swift */; };
 		84DC3A3583C5624B1A77681E /* OtzariaSourceAnchorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */; };
 		E85391FB191EC7C59A45FE64 /* OtzariaSourceAnchorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */; };
 		94FD6A6D6463C2665ADE3D32 /* OtzariaSourceAnchorBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */; };
@@ -2497,6 +2498,7 @@
 		D94E5B27CE2E3BD4D2D8A356 /* AnnotationEditorDraftSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift"; sourceTree = "<group>"; };
 		9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorSettingsUI.swift"; sourceTree = "<group>"; };
 		443E0DFAA21475A3E8255C8E /* AnnotationEditorChoiceUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift"; sourceTree = "<group>"; };
+		0936499407C5FF37C6E9DC64 /* AnnotationEditorPresentationHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift"; sourceTree = "<group>"; };
 		3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedDocuments/OtzariaSourceAnchorBridge.swift"; sourceTree = "<group>"; };
 		E1519F2DC77081DF487CDB76 /* OtzariaSourceAnchorNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedDocuments/OtzariaSourceAnchorNavigation.swift"; sourceTree = "<group>"; };
 		D2D97C451CDB3529A60EDE79 /* UnifiedAnnotationEditors.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings"; sourceTree = "<group>"; };
@@ -2660,6 +2662,7 @@
 				D94E5B27CE2E3BD4D2D8A356 /* AnnotationEditorDraftSwitch.swift */,
 				9337441F50E936EDD5D8CDDF /* AnnotationEditorSettingsUI.swift */,
 				443E0DFAA21475A3E8255C8E /* AnnotationEditorChoiceUI.swift */,
+				0936499407C5FF37C6E9DC64 /* AnnotationEditorPresentationHost.swift */,
 				3DECA458E4B7888DA26A093C /* OtzariaSourceAnchorBridge.swift */,
 				E1519F2DC77081DF487CDB76 /* OtzariaSourceAnchorNavigation.swift */,
 				D2D97C451CDB3529A60EDE79 /* UnifiedAnnotationEditors.xcstrings */,
@@ -5603,6 +5606,7 @@
 				369AA2E22EDA9D483078B700 /* AnnotationEditorDraftSwitch.swift in Sources */,
 				B8BBC2E812E1521C724B7795 /* AnnotationEditorSettingsUI.swift in Sources */,
 				3677D1C4629549D893A43FCA /* AnnotationEditorChoiceUI.swift in Sources */,
+				218A8F22B62B33E3C3B624DC /* AnnotationEditorPresentationHost.swift in Sources */,
 				94FD6A6D6463C2665ADE3D32 /* OtzariaSourceAnchorBridge.swift in Sources */,
 				F5D7F49D3942BEE2C9DF590D /* OtzariaSourceAnchorNavigation.swift in Sources */,
 				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,

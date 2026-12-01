@@ -107,6 +107,7 @@ struct MaktabahApp: App {
                     .environmentObject(zayitSearchSession)
                     .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
                     .id(useDefaultTheme)
+                    .annotationEditorPresentationHost()
                     .toggleStyle(SwitchToggleStyle(tint: .green))
                     .onChange(of: scenePhase) { _, newPhase in
                         switch newPhase {
@@ -140,6 +141,14 @@ struct MaktabahApp: App {
                         }
                     }
             }
+        }
+        WindowGroup(id: AnnotationEditorDetachedWindow.sceneID, for: UUID.self) { $presentationID in
+            AnnotationEditorDetachedWindow(presentationID: presentationID)
+                .environmentObject(otzariaApp)
+                .environmentObject(otzariaNavigation)
+                .environmentObject(zayitSearchSession)
+                .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
+                .toggleStyle(SwitchToggleStyle(tint: .green))
         }
     }
 }

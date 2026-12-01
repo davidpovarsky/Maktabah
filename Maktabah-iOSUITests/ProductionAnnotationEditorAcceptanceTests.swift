@@ -260,6 +260,133 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
     /// New consumer journey. NotebookKit supplies the actual original editor;
     /// the only SQLite access by this test is the original read-only observer.
     @MainActor
+    func testOriginalNotebookSidebarHidesAndResumesTheSamePrivateDraft() async throws {
+        try await exerciseRetainedNotebookPresentation(title: "Side panel", container: "annotation-editor-sidebar")
+    }
+
+    @MainActor
+    func testOriginalNotebookWindowClosesAndResumesTheSamePrivateDraft() async throws {
+        try await exerciseRetainedNotebookPresentation(title: "Separate window", container: "annotation-editor-window")
+    }
+
+    /// Actual original UI + canonical read-only observer. A hidden editor must
+    /// retain the private draft without touching the saved row, UUID or revision.
+    @MainActor
+    private func exerciseRetainedNotebookPresentation(title: String, container: String) async throws {
+        XCTAssertTrue(isPad)
+        for key in ["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION", "OTZARIA_ORIGINAL_EDITOR_PROCESS_RESUME"] {
+            XCTAssertNil(ProcessInfo.processInfo.environment[key])
+        }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchReader(scenario: "readerDetail", backend: "otzaria", language: "en", recordViewport: true)
+        XCTAssertFalse(app.launchArguments.contains("-smokeBypassBootstrap"))
+        XCTAssertNil(app.launchEnvironment["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION"])
+        XCTAssertNil(app.launchEnvironment["OTZARIA_ANNOTATION_ACCEPTANCE_DATABASE"])
+        assertReaderHasText()
+        try chooseOriginalQuickEditorDefaultForRetainedJourney()
+        try await openAnnotations()
+        let previous = Set(annotationRows().allElementsBoundByIndex.map(\.identifier))
+        tap(app.navigationBars["Annotations"].buttons["Close"])
+        tap(try originalStudyToolsActionInWindow())
+        tap(app.segmentedControls["torah-inspector-tools"].buttons["Notes"])
+        tap(app.buttons["torah-inspector-add-note"])
+        let quick = app.textViews["annotation-note-text"]
+        XCTAssertTrue(quick.waitForExistence(timeout: 15))
+        let original = "Retained original שלום " + UUID().uuidString
+        tap(quick)
+        quick.typeText(original)
+        tap(app.buttons["annotation-save-toolbar"])
+        try await waitForAbsence(quick)
+        tap(app.buttons["torah-inspector-close"])
+        try await openAnnotations()
+        let row = try await newAnnotationRow(previous: previous)
+        let rowID = try XCTUnwrap(Int64(row.identifier.dropFirst("original-book-annotation-".count)))
+        let canonical = try readCanonicalRow(rowID, expectedBodyFormat: "markdown")
+        XCTAssertNil(canonical.body)
+        try editAnnotation(row)
+        XCTAssertTrue(quick.waitForExistence(timeout: 15))
+        tap(app.buttons["annotation-editor-presentation"])
+        let layout = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
+        XCTAssertTrue(layout.waitForExistence(timeout: 15))
+        XCTAssertTrue(layout.isEnabled, "The built iPad app must support the actual selected container")
+        tap(layout)
+        tap(app.buttons["annotation-editor-choice"])
+        let notebook = app.buttons["annotation-editor-option-notebook"]
+        try await waitForEnabled(notebook)
+        tap(notebook)
+        let surface = app.descendants(matching: .any)[container]
+        let host = app.descendants(matching: .any)["annotation-notebook-editor-host"]
+        XCTAssertTrue(surface.waitForExistence(timeout: 30))
+        XCTAssertTrue(host.waitForExistence(timeout: 30))
+        XCTAssertFalse(app.descendants(matching: .any)["annotation-expanded-editor-host"].exists)
+        if container == "annotation-editor-sidebar" {
+            XCTAssertFalse(app.navigationBars["Annotations"].exists,
+                           "The original annotations modal must reveal its reader before showing the sidebar")
+        }
+        let body = try await uniqueBody(original, in: host)
+        let draft = original + "\nטיוטה פרטית retained private draft"
+        tap(body)
+        body.typeKey("a", modifierFlags: .command)
+        body.typeText(draft)
+        try await requireTypedFragment("retained private draft", in: host)
+        XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+        retainNativeEvidence(container + "-private-draft-before-hide")
+        tap(app.buttons["annotation-editor-hide"])
+        try await waitForAbsence(host)
+        let resume = app.buttons["annotation-editor-resume"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 20))
+        XCTAssertTrue(resume.isHittable)
+        XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+        tap(resume)
+        XCTAssertTrue(surface.waitForExistence(timeout: 30))
+        XCTAssertTrue(host.waitForExistence(timeout: 30))
+        _ = try await uniqueBody(draft, in: host)
+        XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+        retainNativeEvidence(container + "-same-private-draft-after-resume")
+
+        XCUIDevice.shared.orientation = .portrait
+        try await requireTypedFragment("retained private draft", in: host)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        _ = try await uniqueBody(draft, in: host)
+        retainNativeEvidence(container + "-resized-original-editor")
+        tap(app.buttons["annotation-notebook-editor-close"])
+        let discard = app.buttons["Discard draft"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 15))
+        tap(discard)
+        try await waitForAbsence(host)
+        try await waitForAbsence(resume)
+        XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical,
+                       "Explicit discard leaves the original canonical row and revision unchanged")
+        attachStorage(canonical, stage: container + "-canonical-row-unchanged")
+        assertReaderHasText()
+    }
+
+    @MainActor
+    private func chooseOriginalQuickEditorDefaultForRetainedJourney() throws {
+        let settings = app.buttons["main-settings-button"]
+        if !settings.exists || !settings.isHittable {
+            let library = app.buttons["reader-sidebar-page-0"]
+            if !library.exists || !library.isHittable { tap(readerSidebarToggle()) }
+            tap(library)
+        }
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        tap(settings)
+        let picker = app.buttons["annotation-editor-default"]
+        for _ in 0..<8 {
+            if picker.exists && picker.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(picker.exists && picker.isHittable)
+        tap(picker)
+        let local = app.buttons.matching(NSPredicate(format: "label == %@", "Otzaria")).firstMatch
+        XCTAssertTrue(local.waitForExistence(timeout: 15))
+        tap(local)
+        tap(app.buttons["settings-done-button"])
+        assertReaderHasText()
+    }
+
+
+    @MainActor
     func testOrdinaryNotebookEditorSavesExactSourceAndReopensSameAnnotation() async throws {
         for key in ["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION", "OTZARIA_ORIGINAL_EDITOR_PROCESS_RESUME"] {
             XCTAssertNil(ProcessInfo.processInfo.environment[key])

@@ -63,6 +63,9 @@ struct iOSBookAnnotationsView: View {
                         Task { await deleteAnnotation(ann) }
                     }
                 )
+                #if !MAKTABAH_EXTENSION
+                .environment(\.annotationEditorReturnToReader, { dismiss() })
+                #endif
             }
         }
     }

@@ -8,7 +8,7 @@ import NotebookKit
 @MainActor
 struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
     let editor = AnnotationEditorKind.notebook
-    let presentationModes: Set<AnnotationEditorPresentationMode> = [.fullScreen]
+    let presentationModes = Set(AnnotationEditorPresentationMode.allCases)
 
     func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability {
         guard request.annotation.id != nil else { return .savedNoteRequired }
@@ -23,7 +23,7 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
         return .available
     }
 
-    func makeContent(for request: AnnotationEditorViewRequest) throws -> AnyView {
+    func makePresentation(for request: AnnotationEditorViewRequest) throws -> AnnotationEditorHostedPresentation {
         try request.requireCurrentOwner()
         try request.validateSavedDraft()
         guard availability(for: request) == .available,
@@ -38,8 +38,13 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
                 supportedFormats: NotebookAnnotationProjection.supportedFormats)
             try source.bindLocal(local)
             let storage = try NotebookAnnotationStorage(local: local, sourceOwner: source, inspected: inspected)
-            return AnyView(NotebookAnnotationEditorView(model: .init(annotation: request.annotation,
-                storage: storage, lifetime: lifetime)))
+            let model = NotebookAnnotationEditorPresentation(annotation: request.annotation,
+                storage: storage, lifetime: lifetime)
+            return try AnnotationEditorHostedPresentation(editor: editor, request: request,
+                retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
+                    NotebookAnnotationEditorView(model: model,
+                        retainsModelWhenHidden: request.mode != .fullScreen)
+                }
         } catch {
             lifetime.retire()
             source.retire()
@@ -60,6 +65,7 @@ final class NotebookAnnotationEditorPresentation {
     private var started = false
     private var closed = false
     private var saveOperation: Task<Void, Never>?
+    private var retainedOpening: Task<Void, Never>?
 
     init(annotation: Annotation, storage: NotebookAnnotationStorage,
          lifetime: AnnotationLocalEditorLifetime) {
@@ -75,6 +81,14 @@ final class NotebookAnnotationEditorPresentation {
 
     var canSave: Bool { !closed && storage.isCurrent && session.canSave }
     var canClose: Bool { !session.isBusy && !session.hasUnacknowledgedSave && saveOperation == nil }
+
+    func beginRetainedOpening() {
+        guard retainedOpening == nil, !started, !closed else { return }
+        retainedOpening = Task { [self] in
+            await begin()
+            retainedOpening = nil
+        }
+    }
 
     func begin() async {
         guard !started, !closed else { return }
@@ -124,6 +138,7 @@ final class NotebookAnnotationEditorPresentation {
     func retire() {
         guard !closed else { return }
         closed = true
+        retainedOpening?.cancel()
         lifetime.retire()
         storage.retire()
         session.configuration.isReadOnly = true
@@ -135,7 +150,9 @@ final class NotebookAnnotationEditorPresentation {
 @MainActor
 struct NotebookAnnotationEditorView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.annotationRetainedEditorClose) private var closeRetainedPresentation
     let model: NotebookAnnotationEditorPresentation
+    var retainsModelWhenHidden = false
     @State private var confirmingDiscard = false
     @State private var closeFailed = false
 
@@ -221,12 +238,20 @@ struct NotebookAnnotationEditorView: View {
             }
         }
         .interactiveDismissDisabled(model.session.hasUnsavedChanges || !model.canClose)
-        .task { await model.begin() }
-        .onDisappear { model.retire() }
+        .task {
+            if !retainsModelWhenHidden { await model.begin() }
+        }
+        .onDisappear {
+            if !retainsModelWhenHidden { model.retire() }
+        }
     }
 
     private func close(discardingDraft: Bool = false) {
-        do { try model.close(discardingDraft: discardingDraft); dismiss() }
+        do {
+            try model.close(discardingDraft: discardingDraft)
+            if let closeRetainedPresentation { closeRetainedPresentation() }
+            else { dismiss() }
+        }
         catch { closeFailed = true }
     }
 }
