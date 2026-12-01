@@ -1921,7 +1921,10 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let invocation = ActionPortInvocation(requestId: requestID, snapshot: snapshot,
                                              deadlineUptimeNanoseconds: end)
         let reference = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
-            try await source.resolve(using: backend, invocation: invocation)
+            if source.query.backend == .otzaria {
+                return try await MaktabahOtzariaStudySource.resolve(source, using: backend, invocation: invocation)
+            }
+            return try await source.resolve(using: backend, invocation: invocation)
         }
         try Task.checkCancellation()
         guard let current = scenes[sceneID], current.manager === manager, current.managerID == managerID,

@@ -8,6 +8,7 @@ struct MaktabahStudyLinkResolution: Sendable {
     let request: MaktabahStudyLinkRequest
     let query: ActionResolveReferenceQuery
     private let expectedLine: Int64?
+    let otzariaBookID: Int?
 
     init(request: MaktabahStudyLinkRequest) throws {
         let original = request.original
@@ -34,12 +35,13 @@ struct MaktabahStudyLinkResolution: Sendable {
                   MaktabahStudyLinkRequest.sameBytes(locator.workKey, "book:\(book)") else {
                 throw MaktabahStudyLinkFailure.unsupportedPosition
             }
-            // This is a source query, not numeric ID resolution. The original
-            // facade first requires this exact work in its actual catalog and
-            // then proves the requested line using the original text provider.
+            // Retain the producer's complete source identity. The live app
+            // proves its original unique book row before mapping to the actual
+            // catalog key and asking the original provider to prove the line.
             query = .init(backend: .otzaria,
                 workRef: .init(backend: .otzaria, workKey: locator.workKey), section: locator.positionValue)
             expectedLine = line
+            otzariaBookID = Int(book)
         } else if MaktabahStudyLinkRequest.sameBytes(locator.providerID, "sefaria") {
             guard MaktabahStudyLinkRequest.sameBytes(locator.corpusID, "sefaria_canonical") else {
                 throw MaktabahStudyLinkFailure.unsupportedCorpus
@@ -55,10 +57,36 @@ struct MaktabahStudyLinkResolution: Sendable {
             }
             query = .init(backend: .sefaria, text: locator.positionValue)
             expectedLine = nil
+            otzariaBookID = nil
         } else {
             throw MaktabahStudyLinkFailure.unsupportedProvider
         }
         self.request = request
+    }
+
+    /// The actual original source row maps the legacy producer ID to the
+    /// receiving catalog's existing key. Core still validates that real source.
+    func resolveOtzaria(using original: any ActionResolverDataPort,
+                        identity: MaktabahOtzariaWorkIdentity,
+                        invocation: ActionPortInvocation) async throws -> ActionTextRef {
+        guard query.backend == .otzaria, invocation.snapshot.backend == .otzaria,
+              let expectedLine, let otzariaBookID, identity.bookID == otzariaBookID,
+              MaktabahStudyLinkRequest.sameBytes(identity.requestedWorkKey, request.original.locator.workKey),
+              MaktabahStudyLinkRequest.sameBytes(identity.legacyWorkKey, request.original.locator.workKey) else {
+            throw MaktabahStudyLinkFailure.sourceChanged
+        }
+        try Task.checkCancellation()
+        let requested = ActionTextRef(backend: .otzaria, workKey: identity.canonicalWorkKey,
+                                      position: .legacyLine(expectedLine))
+        let validated = try await original.validate(requested, invocation: invocation)
+        try Task.checkCancellation()
+        guard validated.backend == .otzaria,
+              MaktabahStudyLinkRequest.sameBytes(validated.workKey, identity.canonicalWorkKey),
+              validated.catalogRevision == nil, validated.dataRevision == nil,
+              case .legacyLine(let line) = validated.position, line == expectedLine else {
+            throw MaktabahStudyLinkFailure.sourceChanged
+        }
+        return validated
     }
 
     func resolve(using original: any ActionResolverDataPort,

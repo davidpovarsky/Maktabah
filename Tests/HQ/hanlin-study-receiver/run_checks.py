@@ -38,6 +38,7 @@ def main():
     parser.add_argument("--torah-manifest", type=Path, required=True)
     parser.add_argument("--swift", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--mapping-only", action="store_true", help="Run only the nine new affected source-identity mapping checks")
     args = parser.parse_args()
     root, torah, evidence = args.repository.resolve(), args.torah_package.resolve(), args.evidence.resolve()
     if evidence.exists():
@@ -52,9 +53,9 @@ def main():
     evidence.mkdir(parents=True)
     actions = root / "Source/Otzaria/Actions"
     source_dir = root / "Source/ChavrusaText/UIRoutingHost/Integration/StudyLinks"
-    checks = root / "Tests/HQ/hanlin-study-receiver/StudyLinkChecks.swift"
+    checks = root / "Tests/HQ/hanlin-study-receiver" / ("StudySourceMappingChecks.swift" if args.mapping_only else "StudyLinkChecks.swift")
     original_inputs = {"TorahLibraryKit": inventory(torah), "OtzariaActionCore": inventory(actions)}
-    files = [source_dir / "MaktabahStudyLinkRequest.swift", source_dir / "MaktabahStudyLinkResolution.swift", checks]
+    files = [source_dir / "MaktabahStudyLinkRequest.swift", source_dir / "MaktabahStudyLinkResolution.swift", source_dir / "MaktabahOtzariaWorkIdentity.swift", checks]
     original_inputs["consumer"] = {str(path.relative_to(root)): {"sha256": digest(path), "bytes": path.stat().st_size} for path in files}
     env = os.environ.copy()
     env.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
@@ -91,8 +92,9 @@ let package = Package(name: "StudyLinkChecks", platforms: [.macOS(.v26), .iOS("2
     log_text = (evidence / "build-and-checks.log").read_text()
     passed = [line[5:] for line in log_text.splitlines() if line.startswith("PASS ")]
     failed = [line[5:] for line in log_text.splitlines() if line.startswith("FAIL ")]
-    accepted = completed.returncode == 0 and unchanged and len(passed) == 14 and not failed
-    receipt = {"source": head, "original_torah_commit": manifest["commit"], "original_torah_tree": manifest["tree"], "toolchain": version, "command": command, "exit_code": completed.returncode, "elapsed_seconds": time.time() - started, "inputs_unchanged": unchanged, "passed_cases": passed, "failed_cases": failed, "accepted": accepted, "scope": "New downstream study request and source-resolution adapter checks on original packages only", "native_app_qualified": False, "original_sdk_tests_rerun": False, "input_manifest_sha256": digest(evidence / "input-manifest.json"), "log_sha256": digest(evidence / "build-and-checks.log")}
+    expected_count = 9 if args.mapping_only else 14
+    accepted = completed.returncode == 0 and unchanged and len(passed) == expected_count and not failed
+    receipt = {"source": head, "original_torah_commit": manifest["commit"], "original_torah_tree": manifest["tree"], "toolchain": version, "command": command, "exit_code": completed.returncode, "elapsed_seconds": time.time() - started, "inputs_unchanged": unchanged, "passed_cases": passed, "failed_cases": failed, "accepted": accepted, "scope": "New affected source identity mapping checks on original packages only" if args.mapping_only else "New downstream study request and source-resolution adapter checks on original packages only", "mapping_only": args.mapping_only, "native_app_qualified": False, "original_sdk_tests_rerun": False, "input_manifest_sha256": digest(evidence / "input-manifest.json"), "log_sha256": digest(evidence / "build-and-checks.log")}
     (evidence / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps({"receipt": str(evidence / "receipt.json"), "receipt_sha256": digest(evidence / "receipt.json"), **receipt}))
     return 0 if accepted else 1

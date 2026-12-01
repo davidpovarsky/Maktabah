@@ -16,7 +16,12 @@ enum ActionLiveBackendBridge {
     static func make(coordinator: BackendCoordinator,
                      otzariaSearchReadiness: (@Sendable (ActionBackendSnapshot) async -> ActionReadinessEvidence)? = nil,
                      legacyNetwork: (@Sendable () async -> ActionReadinessEvidence)? = nil) -> ActionBackendCoordinatorFacade {
-        ActionBackendCoordinatorFacade(coordinator: coordinator,
+        #if os(iOS)
+        let sourceProjection: ActionBackendCoordinatorFacade.OtzariaSectionProjection? = MaktabahOtzariaStudySource.project
+        #else
+        let sourceProjection: ActionBackendCoordinatorFacade.OtzariaSectionProjection? = nil
+        #endif
+        return ActionBackendCoordinatorFacade(coordinator: coordinator,
             epoch: { await SefariaJSRPCBridge.shared.sessionEpoch },
             currentEpoch: { SefariaJSRPCBridge.shared.currentSessionEpoch },
             resourceWitness: {
@@ -90,7 +95,8 @@ enum ActionLiveBackendBridge {
             }, occurrenceReadiness: ActionLiveOccurrenceCounter.readiness,
                occurrenceCounter: ActionLiveOccurrenceCounter.count,
                searchExecutionPreparation: ActionLiveSearchExecutionPreparation.make,
-               searchPreparationObservation: ActionLiveSearchExecutionPreparation.observe)
+               searchPreparationObservation: ActionLiveSearchExecutionPreparation.observe,
+               otzariaSectionProjection: sourceProjection)
     }
 }
 

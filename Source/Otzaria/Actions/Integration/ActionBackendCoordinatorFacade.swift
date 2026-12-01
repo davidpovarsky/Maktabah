@@ -15,6 +15,8 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
     typealias SearchExecutionWork = @Sendable () async throws -> Void
     typealias SearchExecutionPreparation = @MainActor @Sendable (ActionSearchQuery, ActionPortInvocation) throws -> SearchExecutionWork
     typealias SearchPreparationObservation = @MainActor @Sendable (ActionPortInvocation) async throws -> ActionExistingSearchPreparationObservation
+    typealias OtzariaSectionProjection = @MainActor @Sendable (LibraryTextSection, TextLocator, ActionPortInvocation) throws -> LibraryTextSection
+    private let otzariaSectionProjection: OtzariaSectionProjection?
     private let coordinator: BackendCoordinator
     private let readiness: ReadinessProbe
     private let epoch: EpochProbe
@@ -39,7 +41,9 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
          occurrenceReadiness: OccurrenceReadiness? = nil,
          occurrenceCounter: OccurrenceCounter? = nil,
          searchExecutionPreparation: SearchExecutionPreparation? = nil,
-         searchPreparationObservation: SearchPreparationObservation? = nil) {
+         searchPreparationObservation: SearchPreparationObservation? = nil,
+         otzariaSectionProjection: OtzariaSectionProjection? = nil) {
+        self.otzariaSectionProjection = otzariaSectionProjection
         self.coordinator = coordinator; self.epoch = epoch; self.currentEpoch = currentEpoch; self.readiness = readiness
         self.resourceWitness = resourceWitness
         self.embeddedSearch = embeddedSearch; self.embeddedReferenceProof = embeddedReferenceProof
@@ -670,11 +674,15 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
     private func provenSection(at native: TextLocator,
                                invocation: ActionPortInvocation) async throws -> LibraryTextSection {
         let backend = ActionAppIdentityBridge.actionBackend(native.backend)
-        let section: LibraryTextSection
+        var section: LibraryTextSection
         do { section = try await coordinator.section(at: native) }
         catch LibraryBackendError.invalidLocator { throw ActionPortError.notFound }
         catch { throw safe(error) }
         try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
+        if native.backend == .otzaria, let otzariaSectionProjection {
+            section = try otzariaSectionProjection(section, native, invocation)
+            try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: backend)
+        }
         guard !section.segments.isEmpty,
               section.locator.backend == native.backend, section.locator.workKey == native.workKey,
               section.locator == native || section.segments.contains(where: { $0.locator == native }) else {
