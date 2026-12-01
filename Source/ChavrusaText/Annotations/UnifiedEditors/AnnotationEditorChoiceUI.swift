@@ -151,7 +151,10 @@ struct AnnotationEditorChoiceRow: View {
                 if let scope, preferences.documentOverride(for: scope) != nil {
                     Divider()
                     Button {
-                        do { try preferences.setEditor(nil, for: scope) }
+                        do {
+                            try request.requireCurrentOwner()
+                            try preferences.setEditor(nil, for: scope)
+                        }
                         catch { showPreferenceError() }
                     } label: {
                         Text("Use app default", tableName: "UnifiedAnnotationEditors")
@@ -184,7 +187,8 @@ struct AnnotationEditorChoiceRow: View {
     }
 
     private func canChoose(_ editor: AnnotationEditorKind) -> Bool {
-        guard preferences.storageIsSupported else { return false }
+        guard preferences.storageIsSupported,
+              (try? request.requireCurrentOwner()) != nil else { return false }
         if editor == .local { return allowsOriginalPlain }
         return registry.factory(for: editor)?.availability(for: request) == .available
     }
@@ -250,8 +254,14 @@ struct AnnotationEditorChoiceRow: View {
             expectedOwner = workspace?.mappingOwnershipObservation()
             didCaptureOwner = true
         }
-        guard (try? request.requireCurrentOwner()) != nil,
-              let profileID = expectedOwner?.projection.profileID,
+        guard (try? request.requireCurrentOwner()) != nil else {
+            // Never adopt a later profile to make this old sheet actionable.
+            // An initially unavailable owner has an explicit recovery route.
+            message = String(localized: "The note owner is unavailable. Close and reopen this note.",
+                             table: "UnifiedAnnotationEditors")
+            return
+        }
+        guard let profileID = expectedOwner?.projection.profileID,
               let uuid = try? AnnotationStore.shared.resolveAnnotationExchangeIdentity(annotation: annotation) else { return }
         scope = try? AnnotationEditorPreferenceScope(profileID: profileID, documentID: uuid.uuidString)
     }
@@ -282,6 +292,55 @@ struct AnnotationEditorChoiceRow: View {
         let scope: AnnotationEditorPreferenceScope?
         let editor: AnnotationEditorKind
         let ready: Bool
+    }
+}
+
+/// A preference action for the NEXT presentation. It never switches, closes,
+/// exports or saves the current original editor, including its private draft.
+@MainActor
+struct AnnotationEditorNextOpeningMenu: View {
+    let isEnabled: Bool
+    let scope: @MainActor () throws -> AnnotationEditorPreferenceScope
+    @State private var preferences = AnnotationEditorPreferences.shared
+    @State private var registry = AnnotationEditorViewRegistry.shared
+    @State private var couldNotSave = false
+
+    var body: some View {
+        Menu {
+            Section {
+                Button { setNextEditor(nil) } label: {
+                    Text("Use app default", tableName: "UnifiedAnnotationEditors")
+                }
+                .accessibilityIdentifier("annotation-editor-next-default")
+                ForEach(AnnotationEditorKind.allCases) { editor in
+                    Button { setNextEditor(editor) } label: { Text(editor.localizedTitle) }
+                        .disabled(editor != .local && !registry.hasFactory(for: editor))
+                        .accessibilityIdentifier("annotation-editor-next-\(editor.rawValue)")
+                }
+            } header: {
+                Text("Applies to the next opening", tableName: "UnifiedAnnotationEditors")
+            }
+        } label: {
+            Label {
+                Text("Editor for next opening", tableName: "UnifiedAnnotationEditors")
+            } icon: { Image(systemName: "pencil.and.outline") }
+        }
+        .disabled(!isEnabled || !preferences.storageIsSupported)
+        .accessibilityIdentifier("annotation-editor-next-opening")
+        .accessibilityHint(Text("Your current draft stays open.", tableName: "UnifiedAnnotationEditors"))
+        .alert(Text("The editor preference could not be saved.", tableName: "UnifiedAnnotationEditors"),
+               isPresented: $couldNotSave) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    private func setNextEditor(_ editor: AnnotationEditorKind?) {
+        do {
+            // Resolve only through the live presentation's captured owner.
+            // A stale callback cannot select another profile's preference.
+            let current = try scope()
+            try preferences.setEditor(editor, for: current)
+        } catch { couldNotSave = true }
     }
 }
 #endif
