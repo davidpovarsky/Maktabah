@@ -1,0 +1,13 @@
+# Reviewed original R2 source binding
+
+The isolated source d747e4830a906385e19918bb919c648466ab5d4e has actual parents 2ded7016f2b04d04ccfb81eb788ed7757931e20c and cc045dd18f56b5095fdaf9f492e0cfe8aafaa464. This metadata commit retains that product source unchanged. It is separate from published frozen application259 and is not native or release accepted.
+
+The unchanged original prepare-system-phase-source.py (f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad) consumed the separate reviewed plan86f5b2053da822e13321d82c69db51f4dea88ee415e6150abb43de514553da7c. Original attempt2 job_3bc01dc85644 completed2026-12-01T21:47:36Z, exit0, without truncated output, in149.298s. Its460 source rows and114 component identities retain the complete prior375-row/104-component binding. The only build-policy transition adds the original R2 read-controls and storage-path JS overlays. SDK, engine, corpus, resource, selector and oracle policies remain under their original validators.
+
+Attempt1 job_f4e2da909c9e failed before any tracked write because the partial object store lacked one historical translation-catalog blob. A bounded565-leaf/114-component preflight found exactly one missing object. Original f1b7a5ee2f9eeef703a23ffdedc79444ce00705a was restored directly from GitHub,401058bytes/SHA256da695e62500ccfeec9f397c61569d15b1e4d7cc7f77e11b2b3ef34fe448e7c42, and its Git object identity was independently recomputed. No source/ref/validation policy was changed. The first failure, actual restoration and second invocation remain in the verified custody ZIP.
+
+The original R2 merge retains23 peer product paths byte-for-byte and805 existing translation keys, adding only the original four-locale save-error key. Its only CI conflict was resolved by keeping the original extension-profile additions and existing main distribution checks. Original raw historical evidence whitespace remains byte-exact. The immutable separate review contains all114 product-path and native-test decisions.
+
+The independent15-file shared-boundary review found no concrete blocker within its stated scope. Original OTZ01 storage ownership ACK1221074879679807 and OTZ02 ACK1221075357920977 retain original editor/schema/corpus responsibilities. Historical source and component receipts do not confer new app or concurrent-maintenance acceptance.
+
+This preparation is SOURCE_BOUND_NATIVE_NOT_RUN. The unchanged original full f518 source verifier must still run against the clean committed metadata. New genuine Apple app/Metro/SDK/runtime/SystemIntents and appropriate release/signing gates remain required. Later PRO02 Reader9ab, Hanlin continuation/notes and new six SystemIntents journeys are separate candidate deltas, not silently included here.

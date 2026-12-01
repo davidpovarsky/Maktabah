@@ -1,0 +1,291 @@
+{
+  "head": "d747e4830a906385e19918bb919c648466ab5d4e",
+  "files": [
+    {
+      "path": "Scripts/CI/final-integration-source.inputs.json",
+      "bytes": 481684,
+      "sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+      "changed_keys": [
+        "accepted_components",
+        "application_source_sha",
+        "application_trees",
+        "previous_source_binding",
+        "product_delta",
+        "reviewed_build_input_transition",
+        "reviewed_vendor_source"
+      ],
+      "product_rows": 460,
+      "components": 114,
+      "new_components": {
+        "system_r2_background_entity_resolution_ab294766": "ab294766f71ebf13b56d002eb2d39ed22459db55",
+        "system_r2_original_catalog_identity_14e7d349": "14e7d349ae7792e0825cfa55d57b312fc801cc28",
+        "system_r2_original_owner_composition_43bba4eb": "43bba4eb5363a661c8f3e17b6874d88acacdcf7f",
+        "system_r2_original_runtime_namespace_27c4b66d": "27c4b66d51e27bfa7fbe1b2986cad665917280f3",
+        "system_r2_original_runtime_store_260737fc": "260737fc7dc8f1dc76c01668b5ba29f013fe2a74",
+        "system_r2_original_shortcut_catalog_84f84913": "84f84913fe018c77c3ca8ec2f15f343f60940b7e",
+        "system_r2_phase_bound_os_runtime_tests_f615def2": "f615def2d61c35d115fe76f665bc1598660a332e",
+        "system_r2_retained_original_component_a23a45e8": "a23a45e8bf74323b8e7c48824976d65f08faeae5",
+        "system_r2_save_error_catalog_cc045dd1": "cc045dd18f56b5095fdaf9f492e0cfe8aafaa464",
+        "system_r2_terminated_host_intent_test_82c65f44": "82c65f445786b3eb5fba86b7b90d64f243af7035"
+      },
+      "previous_binding": {
+        "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+        "manifest": "Scripts/CI/final-integration-source.inputs.json",
+        "manifest_object": {
+          "bytes": 393462,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "8e52def0b71023817f69562befa4281383730f59",
+          "sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe"
+        },
+        "manifest_source": "d747e4830a906385e19918bb919c648466ab5d4e",
+        "purpose": "Retain the complete preceding source review; no historical runtime credit.",
+        "sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe"
+      },
+      "vendor": {
+        "manifest": "Scripts/CI/reviewed-system-vendor.inputs.json",
+        "sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
+      },
+      "build_transition": {
+        "after": [
+          "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js",
+          "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+          "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js",
+          "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
+          "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
+          "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+          "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+        ],
+        "before": [
+          "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+        ],
+        "current_common_sha256": "e3b99aaaff49b37b46ffc7d5a26487ab6c72a4f1fc62a5fd99af04dbab2c399f",
+        "field": "embedded_js_overlay_paths",
+        "historical_common_sha256": "367149f9f2410551dafb52eb7635206af559940ca77e95082b3318a569553da8"
+      }
+    },
+    {
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "bytes": 5317,
+      "sha256": "e90a14a48fedd55985c0c94950a6ec2183584d54532d4f119f8aea5e1196d91b",
+      "changed_keys": [
+        "application_source_sha",
+        "application_trees",
+        "embedded_js_overlay_paths",
+        "final_product_source",
+        "otzaria_test_additions_sha256"
+      ],
+      "changes": {
+        "application_source_sha": {
+          "before": "2593318783a129a209feeb1b3acf718a7df90dbf",
+          "after": "d747e4830a906385e19918bb919c648466ab5d4e"
+        },
+        "application_trees": {
+          "before": {
+            "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+            "Source": "982dbae0ffb097af70ed2994a8f0ebc3a4c369ab",
+            "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+          },
+          "after": {
+            "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
+            "Source": "43a84499714bc999205f6c75b9c1b093517a5df9",
+            "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+          }
+        },
+        "embedded_js_overlay_paths": {
+          "before": [
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+            "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+          ],
+          "after": [
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js",
+            "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+            "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+          ]
+        },
+        "final_product_source": {
+          "before": {
+            "manifest": "Scripts/CI/final-integration-source.inputs.json",
+            "sha256": "e4f460fd074094a105f0308681b8a5fb204b3201b039e8bd58bbfad47b9484fe"
+          },
+          "after": {
+            "manifest": "Scripts/CI/final-integration-source.inputs.json",
+            "sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84"
+          }
+        },
+        "otzaria_test_additions_sha256": {
+          "before": "058eaf46e94f4a57f5aaa51b4b9279e1848f391415e39c2cc6c1aa391c815e7e",
+          "after": "48ae3057ec63480161f7ade6e2c54fda96e8e88f494873f329450e88e6809a80"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+      "bytes": 25784,
+      "sha256": "48ae3057ec63480161f7ade6e2c54fda96e8e88f494873f329450e88e6809a80",
+      "changed_keys": [
+        "excluded_build_inputs",
+        "final_integrated_project_review"
+      ],
+      "review": {
+        "application_source_sha": "d747e4830a906385e19918bb919c648466ab5d4e",
+        "native_acceptance": "NOT_CLAIMED",
+        "previous_review_preserved": {
+          "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+          "native_acceptance": "NOT_CLAIMED",
+          "previous_review_preserved": {
+            "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+            "native_acceptance": "NOT_CLAIMED",
+            "previous_review_preserved": {
+              "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+              "native_acceptance": "NOT_CLAIMED",
+              "previous_review_preserved": {
+                "application_source_sha": "46ff01884809489a7f046f8c2c6ee712da23431b",
+                "native_acceptance": "NOT_CLAIMED",
+                "previous_review_preserved": {
+                  "actual_membership_receipt": "docs/hq-integration/wave3-final-20261127/PROJECT_COMPONENT_MEMBERSHIP_64c1e74a.json",
+                  "actual_membership_receipt_sha256": "3346e252518ba0e16e330fed3a778cb8ea5c945a72309babc2d25eb9a55ac07b",
+                  "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
+                  "native_acceptance": "NOT_CLAIMED",
+                  "previous_review_preserved": {
+                    "actual_membership_receipt": "docs/hq-integration/final-delivery-20261126/project-shortcuts-membership.json",
+                    "actual_membership_receipt_sha256": "3119b929a129f3b45b6da873864d424a738639dcb611799540b160f547b53f24",
+                    "application_source_sha": "104168712f060f0a21a78d27fcde98dc312d9527",
+                    "native_acceptance": "NOT_CLAIMED",
+                    "reviewed_project_blob": "f4c4deaaa738a3cac1bd4de145bf5fd6d4ecaa08",
+                    "standalone_engine_tests_not_in_app_target": true
+                  },
+                  "reviewed_project_blob": "15bdc85bd3ef17b24e9b6a4c07de0e959f78788e",
+                  "standalone_engine_tests_not_in_app_target": true
+                },
+                "project_delta_from_previous_review": {
+                  "bytes": 66174,
+                  "sha256": "941ed98238f512f47b8b9699a53eac1ce48a4a4088b238fc925beab1b2371527"
+                },
+                "reviewed_project_blob": "a12f4d03a029eca61d4dd67aed4dbc782841ad32",
+                "source_review_scope": "Exact current project object and preserved standalone engine-test exclusion only. Historical native component membership receipts remain attributed to their original source in previous_review_preserved.",
+                "standalone_engine_tests_not_in_app_target": true
+              },
+              "project_delta_from_previous_review": {
+                "bytes": 7402,
+                "sha256": "0ce748effd17a1ae5c8620eef2d147f5cb9e5ce37ca38b9f37add2bd205ef571"
+              },
+              "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+              "source_review_scope": "Approved R1 app menu membership and synchronized test folders; exact source identity only, with all historical source reviews retained.",
+              "standalone_engine_tests_not_in_app_target": true
+            },
+            "project_delta_from_previous_review": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+            "source_review_scope": "Existing R1 menu membership and synchronized test folders remain byte-identical; only the original TOC acceptance tests were strengthened. All historical source reviews are retained; no runtime credit.",
+            "standalone_engine_tests_not_in_app_target": true
+          },
+          "project_delta_from_previous_review": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+          "source_review_scope": "The combined OTZ source keeps the original app project and engine-test exclusion byte-identical. Original MiniApps, Study and System XCTest changes are explicitly recorded; no native acceptance is transferred.",
+          "standalone_engine_tests_not_in_app_target": true
+        },
+        "project_delta_from_previous_review": {
+          "bytes": 125418,
+          "sha256": "18fd82205aef7de7024b2b64baf0007a5aeeef96fef6a17a43e273a1d510faf4"
+        },
+        "reviewed_project_blob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+        "source_review_scope": "Original R2 SystemIntents target and full original engine membership from cc045, merged with frozen259 peers. All original R1 menu, Study22, MiniApps recovery and Hanlin source product objects are retained; current136UI+2oracle policy remains exact0a7876e3. Only SystemIntents is a shipping new extension; later declarations are not later-stage acceptance. New original Metro/native/SDK/source/runtime/signing/Release gates are required; no native or release qualification is granted.",
+        "standalone_engine_tests_not_in_app_target": true
+      }
+    },
+    {
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "bytes": 14620,
+      "sha256": "b8a480392c792b5f4910002cd92aae079904a3d0927b66c0bdb85f31a27096f4",
+      "changed_keys": [
+        "application_source_sha",
+        "application_trees",
+        "execution_input_paths",
+        "input_sha256",
+        "source_status"
+      ],
+      "before_input_count": 53,
+      "after_input_count": 56,
+      "added": [
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/reviewed_system_vendor.py",
+        "Scripts/CI/reviewed-system-vendor.inputs.json"
+      ],
+      "source_status": "R2_SOURCE_FROZEN_NEW_NATIVE_ACCEPTANCE_REQUIRED",
+      "input_hashes_match": true,
+      "input_hash_count": 56
+    },
+    {
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "bytes": 19066,
+      "sha256": "7b0ac3fdc9d83a1fbe7ffcbf06014d6ce3d6d524ead299363f4e2431f21c6b40",
+      "changed_keys": [
+        "application_source_sha",
+        "application_trees",
+        "execution_input_paths",
+        "input_sha256",
+        "source_status"
+      ],
+      "before_input_count": 75,
+      "after_input_count": 78,
+      "added": [
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/reviewed_system_vendor.py",
+        "Scripts/CI/reviewed-system-vendor.inputs.json"
+      ],
+      "source_status": "R2_SOURCE_FROZEN_NEW_NATIVE_ACCEPTANCE_REQUIRED",
+      "input_hashes_match": true,
+      "input_hash_count": 78
+    }
+  ],
+  "prepared": {
+    "bytes": 120409,
+    "sha256": "931a127d99a3d4e97a570f0f6729798bed16c10c79bbdeb15683bbea8207fe8d",
+    "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+    "manifest_sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+    "review_sha256": "86f5b2053da822e13321d82c69db51f4dea88ee415e6150abb43de514553da7c",
+    "profiles": {
+      "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+        "added_provenance_inputs": [
+          "Scripts/CI/final_integration_source.py",
+          "Scripts/CI/reviewed_system_vendor.py",
+          "Scripts/CI/reviewed-system-vendor.inputs.json"
+        ],
+        "bytes": 14620,
+        "execution_input_count": 56,
+        "sha256": "b8a480392c792b5f4910002cd92aae079904a3d0927b66c0bdb85f31a27096f4"
+      },
+      "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+        "added_provenance_inputs": [
+          "Scripts/CI/final_integration_source.py",
+          "Scripts/CI/reviewed_system_vendor.py",
+          "Scripts/CI/reviewed-system-vendor.inputs.json"
+        ],
+        "bytes": 19066,
+        "execution_input_count": 78,
+        "sha256": "7b0ac3fdc9d83a1fbe7ffcbf06014d6ce3d6d524ead299363f4e2431f21c6b40"
+      }
+    }
+  },
+  "product_trees": {
+    "Source": "43a84499714bc999205f6c75b9c1b093517a5df9",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+    "Maktabah.xcodeproj/project.pbxproj": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+    "Maktabah-iOSUITests": "48acecbf90fb05cb9b13218fcf29973a4a99cbce",
+    "Maktabah-iOSNativeTests": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b"
+  },
+  "diff_check_exit": 0
+}

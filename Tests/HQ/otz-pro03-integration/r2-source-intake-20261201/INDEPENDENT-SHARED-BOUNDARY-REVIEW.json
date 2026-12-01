@@ -1,0 +1,147 @@
+{
+  "acceptance_boundaries": [
+    "Read original historical storage15 receipt validation-e60f814.json; current QualifiedLocatorStore, AnnotationRepository, SQLiteDatabase and main storage owner blobs match its listed objects.",
+    "Current MaktabahUserDataEnvironment adds a fail-closed unprepared-extension publication guard; MaktabahUserDataFileLease changes localization table lookup. The older15 receipt does not establish acceptance for every current dependency.",
+    "Read r2-native-qualification-a23a45e8b.json: unsigned arm64 Debug MaktabahSystemIntents product proof, not containing app, OS launch, provider runtime, signing or TestFlight.",
+    "Read NativeInvocationLifetimeTests.swift four original control declarations; no control execution or run attribution invented.",
+    "Integration requires original d747 source binding and containing-app/native acceptance coordinated by root."
+  ],
+  "apple_commands_executed": 0,
+  "at": "2026-12-01T21:47:05.284158+00:00",
+  "base_ref": "2ded7016f2b04d04ccfb81eb788ed7757931e20c",
+  "conclusions": [
+    {
+      "assessment": "Retirement requires appIntent, no foreground scene, no navigation scope, matching original authority, no foreign budget usage, and zero calls/workers. Timed-out workers retain capacity until actual completion. Hanlin UI contexts do not enter this retirement class.",
+      "evidence": "ActionExecutor.swift native invocation helpers; BackgroundActionSession.swift:62-79; unchanged composition inApp/scene-bound contexts.",
+      "topic": "ActionExecutor"
+    },
+    {
+      "assessment": "Original provider resolution/current-work validation remains before windowing. The window retains the exact validated focus; it refuses foreign work/backend or missing focus instead of fabricating a locator.",
+      "evidence": "ActionBackendCoordinatorFacade.swift:626-642; LibraryTextSectionWindow.swift:11-29.",
+      "topic": "Reader getSection"
+    },
+    {
+      "assessment": "Real SQLite connections retain the file lease. Original repository-generation retirement and captured handle checks remain. A live captured editor/MiniApps handle prevents exclusive migration; source/draft lifetime is not refreshed into a new authority.",
+      "evidence": "AnnotationRepository.swift:119-177; SQLiteDatabase.swift:81-97; MaktabahUserDataStorage.swift:64-100; unchanged OtzariaMiniAppsPersistence lifetime validation.",
+      "topic": "Annotation and MiniApps"
+    },
+    {
+      "assessment": "One original file owner performs external reload, locked mutation and atomic persistence. Failed published-entry refresh yields nil observation. Final synchronous observation acquires shared file lease and validates the same publication before and after the operation.",
+      "evidence": "QualifiedLocatorStore.swift:58-70,194-218,221-272.",
+      "topic": "QualifiedLocatorStore"
+    },
+    {
+      "assessment": "Only original identity allocation became throwing/optional. Allocation fails before workspace reservation publication or persisted draft save, preserving the existing native/editor owners.",
+      "evidence": "StudyWorkspaceNavigationAdapter.swift:340-350; LibraryStudyAnnotationActions.swift:103-137.",
+      "topic": "Study"
+    }
+  ],
+  "concrete_blockers": [],
+  "kind": "READ_ONLY_INDEPENDENT_R2_HANLIN_MINIAPPS_STUDY_REVIEW",
+  "next_checkpoint": "Original R2 preparer source-binding result and owner ACKs. Root coordinates the original containing-app/native gate; no need to repeat the completed d95 XCTest source check.",
+  "notes_next": "Inspect immutable original notes producer9c8448a/product3fe3361 and controls6ffb0d8, then reserve exact additional downstream composition hunks before implementing the consumer.",
+  "peer_source_edits": 0,
+  "preserved_owners": {
+    "Source/ChavrusaText/HanlinHostAdapter": {
+      "after": "b2887ade149a067fdffe58842df1983688603d1d",
+      "before": "b2887ade149a067fdffe58842df1983688603d1d",
+      "same": true
+    },
+    "Source/ChavrusaText/MiniApps": {
+      "after": "7381b2b5fed6220865ff357586a5e93fd72eee3b",
+      "before": "7381b2b5fed6220865ff357586a5e93fd72eee3b",
+      "same": true
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": {
+      "after": "995ffd4f98cba7f047bc9c22f7b332b9cf3ce72f",
+      "before": "995ffd4f98cba7f047bc9c22f7b332b9cf3ce72f",
+      "same": true
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift": {
+      "after": "77e9e78ef298051d966e5e5cfc1d6680145e4aa6",
+      "before": "77e9e78ef298051d966e5e5cfc1d6680145e4aa6",
+      "same": true
+    }
+  },
+  "review_worktree_status": "",
+  "scope": "Original ActionExecutor/facade, annotation SQLite handle lifetime, shared folder owner, QualifiedLocatorStore, and preserved Hanlin/MiniApps/Study call sites.",
+  "source_files": {
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift": {
+      "bytes": 15603,
+      "git_blob": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+      "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+    },
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": {
+      "bytes": 2383,
+      "git_blob": "085f87c2ec582a2cd65a888f7b16391b6b9f4fe8",
+      "sha256": "d8fa1639bd4b171e89f86161e266cd0536e744cf0032eda438f897027558bf70"
+    },
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "git_blob": "ee63c0fc68ad265429260da900f7a9f4117fcec4",
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift": {
+      "bytes": 14519,
+      "git_blob": "5fb13218c8a3151b6999d19dda6a5b65e8779932",
+      "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift": {
+      "bytes": 328927,
+      "git_blob": "995ffd4f98cba7f047bc9c22f7b332b9cf3ce72f",
+      "sha256": "d79d9b0020edfbf552100f4b94ced8df545db62182bd838155043339d4cf4ed5"
+    },
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 28375,
+      "git_blob": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d",
+      "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138"
+    },
+    "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+      "bytes": 47353,
+      "git_blob": "800d1323c9302f5217e00ad42f2ff7353ce5dcf4",
+      "sha256": "f9454ce991e293f08845e1bf7c7cdaf442987742e9309a37357b1da87bcdb415"
+    },
+    "Source/Features/Annotations/Database/AnnotationStore.swift": {
+      "bytes": 15659,
+      "git_blob": "b43e6f1e1e32e82ebf1563843618b00a46086e12",
+      "sha256": "691c5241098d1b4b2f2272ad4dae5fad47921168ca04743c6d345a5fe9606fb8"
+    },
+    "Source/LibraryBackend/LibraryTextSectionWindow.swift": {
+      "bytes": 1593,
+      "git_blob": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063",
+      "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591"
+    },
+    "Source/LibraryBackend/QualifiedLocatorStore.swift": {
+      "bytes": 13021,
+      "git_blob": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+      "sha256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82"
+    },
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": {
+      "bytes": 45763,
+      "git_blob": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97",
+      "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+      "bytes": 76379,
+      "git_blob": "562a08b03736e8c30b1bfbe1a34db705ef9e6f41",
+      "sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a"
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift": {
+      "bytes": 6642,
+      "git_blob": "b71ce543e1e2cf5c6b54aa6dbc97563cee732a52",
+      "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b"
+    },
+    "Tests/HQ/system-integration/native-targets/r2-native-qualification-a23a45e8b.json": {
+      "bytes": 2003,
+      "git_blob": "ba77c2cc3cfd9b0f3bb4220818fccc79fe4ff817",
+      "sha256": "86346e0d35a4837a95acd477f833f19fc1c02fa6fdaed7bacdd8b01ad9ae963c"
+    },
+    "Tests/HQ/system-integration/writes/validation-e60f814.json": {
+      "bytes": 5193,
+      "git_blob": "20671068bca74ecc2418ca6aa4a563388d971ca9",
+      "sha256": "f50342d4f08c256d40513dea5d567958f3a68b0bcb6eb13b8442d3c9da6efdcf"
+    }
+  },
+  "source_ref": "d747e4830a906385e19918bb919c648466ab5d4e",
+  "tests_executed": 0
+}

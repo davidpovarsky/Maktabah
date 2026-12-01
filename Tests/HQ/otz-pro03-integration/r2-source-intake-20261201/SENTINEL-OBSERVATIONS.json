@@ -1,0 +1,83 @@
+{
+  "original_object_fetch": {
+    "job": {
+      "created_at": 1796161450.9025147,
+      "duration_s": 1.26,
+      "error": null,
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:44:12.216029+00:00",
+      "host": "host_d9371d7904a92eba",
+      "id": "job_86733f417168",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "{\"started_at\": \"2026-12-01T21:44:11.217671+00:00\", \"finished_at\": \"2026-12-01T21:44:12.096147+00:00\", \"argv\": [\"git\", \"-c\", \"gc.auto=0\", \"fetch\", \"--no-tags\", \"--no-write-fetch-head\", \"https://github.com/davidpovarsky/Maktabah.git\", \"f1b7a5ee2f9eeef703a23ffdedc79444ce00705a\"], \"exit_code\": 0, \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"object\": \"f1b7a5ee2f9eeef703a23ffdedc79444ce00705a\", \"bytes\": 401058, \"sha256\": \"da695e62500ccfeec9f397c61569d15b1e4d7cc7f77e11b2b3ef34fe448e7c42\", \"head_after\": \"d747e4830a906385e19918bb919c648466ab5d4e\", \"status_after\": \"\"}",
+      "output_truncated": false,
+      "read": false,
+      "severity": "info",
+      "source": "script_run@host_d9371d7904a92eba",
+      "started_at": "2026-12-01T21:44:10.960527+00:00",
+      "status": "succeeded",
+      "timeout_s": 120,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  },
+  "preparation_attempt1": {
+    "job": {
+      "created_at": 1796160814.6264539,
+      "duration_s": 25.11,
+      "error": null,
+      "exit_code": 1,
+      "finished_at": "2026-12-01T21:33:59.794461+00:00",
+      "host": "host_d9371d7904a92eba",
+      "id": "job_f4e2da909c9e",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "{\"started_at\": \"2026-12-01T21:33:34.851744+00:00\", \"finished_at\": \"2026-12-01T21:33:59.717744+00:00\", \"duration_seconds\": 24.86598832400341, \"exit_code\": 1, \"failure\": null, \"head_after\": \"d747e4830a906385e19918bb919c648466ab5d4e\", \"status_after\": \"\", \"native_executions\": 0, \"logs\": {\"stdout.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"stderr.log\": {\"bytes\": 2010, \"sha256\": \"5f31fd075856741ca7a6f1a5e7f477758a01b0b3a938d7a2b215a301f030d7ec\"}}}",
+      "output_truncated": false,
+      "read": false,
+      "severity": "warning",
+      "source": "script_run@host_d9371d7904a92eba",
+      "started_at": "2026-12-01T21:33:34.682413+00:00",
+      "status": "failed",
+      "timeout_s": 900,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  },
+  "preparation_attempt2": {
+    "job": {
+      "created_at": 1796161506.8962708,
+      "duration_s": 149.76,
+      "error": null,
+      "exit_code": 0,
+      "finished_at": "2026-12-01T21:47:36.717246+00:00",
+      "host": "host_d9371d7904a92eba",
+      "id": "job_3bc01dc85644",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "{\"started_at\": \"2026-12-01T21:45:07.334484+00:00\", \"finished_at\": \"2026-12-01T21:47:36.632580+00:00\", \"duration_seconds\": 149.29808933701133, \"exit_code\": 0, \"failure\": null, \"head_after\": \"d747e4830a906385e19918bb919c648466ab5d4e\", \"status_after\": \"M Scripts/CI/final-integration-source.inputs.json\\n M Scripts/CI/hq-stage2-focused-apple.inputs.json\\n M Scripts/CI/hq-stage2-otzaria-test-additions.json\\n M Scripts/CI/reader-full-v32-ui-observation.inputs.json\\n M Scripts/CI/reader-full-v40-ui-observation.inputs.json\\n?? Tests/HQ/system-integration/release/phase-source/r2-prepared.json\", \"native_executions\": 0, \"logs\": {\"stdout.log\": {\"bytes\": 224, \"sha256\": \"1ec217f6b584566bf9f619b0ef03ac2f38caf02d6fae6197fb0407660dad64cd\"}, \"stderr.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}}",
+      "output_truncated": false,
+      "read": true,
+      "severity": "info",
+      "source": "script_run@host_d9371d7904a92eba",
+      "started_at": "2026-12-01T21:45:06.956722+00:00",
+      "status": "succeeded",
+      "timeout_s": 900,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  }
+}
