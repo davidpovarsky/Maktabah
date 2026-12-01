@@ -1,0 +1,16 @@
+{
+  "archive": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/migration-interruption-a7c8f415-evidence.tar.gz",
+  "bytes": 1774476,
+  "cold_upload_by_worker": false,
+  "excludes": [
+    "module-cache",
+    "real production v40 corpus",
+    "release parts",
+    "live user files"
+  ],
+  "file_count": 473,
+  "includes": "Exact source inputs, actual binaries, raw logs/results, owned fixture/source/rollback witnesses for failed harness attempts, original RED, historical first GREEN and final46.",
+  "readback_verified": true,
+  "sha256": "00ba8758862d2355413b17865f2117103b885ceacc294fbc8008b64b11f59af5",
+  "uncompressed_file_bytes": 8140745
+}

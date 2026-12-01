@@ -1,0 +1,38 @@
+{
+  "files": {
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift": {
+      "bytes": 23174,
+      "sha256": "57b459d6f43bd143236a2616dd9f8298ed48387e727e3903077caa178c5315f3"
+    },
+    "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift": {
+      "bytes": 13447,
+      "sha256": "eb867ef684f6515c23fc539f26216c7f8c9e5167a40bd9584852434f3dde2ddf"
+    },
+    "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift": {
+      "bytes": 19704,
+      "sha256": "76a27d56d8a97688689b0e4cdb0a98a759aed9206f32280715727c825342d811"
+    },
+    "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift": {
+      "bytes": 10834,
+      "sha256": "1c880104e6390108af2a1576078c0290bac5b71b102c818aa57da9e85879c3e8"
+    },
+    "Source/Otzaria/Search/OtzariaSearchIndexManager.swift": {
+      "bytes": 31275,
+      "sha256": "79479fc08ea1e5ee4048a722fea1c0809a51cba545022aef188ccd9d44496924"
+    },
+    "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift": {
+      "bytes": 31533,
+      "sha256": "be4e560a8f2482bbf98f59540c40b7ff76872ec7c3adca135fcd3ef68c354d83"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 48076,
+      "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+    },
+    "Source/ZayitSearch/ZayitSearchDistribution.swift": {
+      "bytes": 37869,
+      "sha256": "494d54697abc65d6fc9a8342905f3b626278b230701b86932bf2eddd3da13edf"
+    }
+  },
+  "review": "read-only lock and installer conventions",
+  "revision": "3d915d1668b93de2819d666463370b20d5f5171a"
+}

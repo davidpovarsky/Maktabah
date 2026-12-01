@@ -702,9 +702,12 @@ enum ITorahSharedContainer: Sendable {
         }
 
         let isSameDirectory = legacyRoots.contains { $0.standardizedFileURL.path == destinationRoot.standardizedFileURL.path }
-        if isSameDirectory {
+        if isSameDirectory && !hasPendingMigration(profileID: profileID, sharedRoot: destinationRoot) {
             return
         }
+        // A matching legacy root must not bypass source-independent recovery.
+        // Keep the no-record fast return, and never use the destination as a source.
+        legacyRoots.removeAll { $0.standardizedFileURL.path == destinationRoot.standardizedFileURL.path }
 
         let completed = ITorahStorageLock.withLock(name: "migration-\(profileID)") {
             // Evaluate every component even when an earlier one needs a retry.
@@ -722,10 +725,15 @@ enum ITorahSharedContainer: Sendable {
         sessionMigrationLock.unlock()
     }
 
-    private static func cleanDanglingStaging(in directory: URL) {
+    private static func cleanDanglingStaging(for payload: URL, metadata: URL? = nil) {
         let fm = FileManager.default
+        let directory = payload.deletingLastPathComponent()
+        let prefixes = [payload.lastPathComponent, metadata?.lastPathComponent].compactMap { $0 }
+            .map { $0 + ".migrating" }
         guard let items = try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return }
-        for item in items where item.lastPathComponent.contains(".migrating") {
+        for item in items where prefixes.contains(where: {
+            item.lastPathComponent == $0 || item.lastPathComponent.hasPrefix($0 + ".")
+        }) {
             try? fm.removeItem(at: item)
         }
     }
@@ -746,90 +754,475 @@ enum ITorahSharedContainer: Sendable {
         }
     }
 
-    /// Retains the old pair until both incoming paths have been published.
-    /// Hide the prior payload first, install the new identity first, and restore
-    /// the prior payload last on failure. A completed rename boundary therefore
-    /// exposes either no payload or a matching pair to a subsequent startup.
-    ///
-    /// Rollback paths deliberately do not match cleanDanglingStaging. If rollback
-    /// or post-commit cleanup fails, retain those originals instead of deleting
-    /// the only remaining shared copy. Legacy sources are always copied.
-    private static func publishMigratedAsset(
-        _ incomingPayload: URL,
-        to destinationPayload: URL,
-        incomingMetadata: URL? = nil,
-        destinationMetadata: URL? = nil
+    private enum MigrationAssetKind: String, Codable {
+        case database, otzariaSearch, zayitSearch, lexical
+    }
+
+    /// Local rename identity, not a content hash or a cross-volume restore token.
+    private struct MigrationFileIdentity: Codable, Equatable {
+        let device: UInt64
+        let inode: UInt64
+        let type: String
+        let size: UInt64
+    }
+
+    /// The retained staged sidecar carries its original bytes. A nil identity
+    /// records genuine absence without adding limits to installed manifest data.
+    private struct MigrationPendingRecord: Codable, Equatable {
+        let version: Int
+        let kind: MigrationAssetKind
+        let profileID: String
+        let transactionID: String
+        let destinationPayloadName: String
+        let destinationMetadataName: String?
+        let stagedPayloadName: String
+        let stagedMetadataName: String?
+        let payloadBackupName: String
+        let metadataBackupName: String?
+        let incomingPayload: MigrationFileIdentity
+        let incomingMetadata: MigrationFileIdentity?
+        let previousPayload: MigrationFileIdentity?
+        let previousMetadata: MigrationFileIdentity?
+    }
+
+    private struct MigrationPendingPaths {
+        let record: URL
+        let destinationPayload: URL
+        let destinationMetadata: URL?
+        let stagedPayload: URL
+        let stagedMetadata: URL?
+        let payloadBackup: URL
+        let metadataBackup: URL?
+    }
+
+    private struct MigrationPublicationState {
+        let stagedPayload: MigrationFileIdentity?
+        let destinationPayload: MigrationFileIdentity?
+        let payloadBackup: MigrationFileIdentity?
+        let destinationMetadata: MigrationFileIdentity?
+        let metadataBackup: MigrationFileIdentity?
+        let metadataMatchesIncoming: Bool
+    }
+
+    private static func migrationFailure(_ reason: String) -> ITorahSharedContainerError {
+        .invalidDataset("Pending migration: \(reason)")
+    }
+
+    private static func migrationFileIdentity(at url: URL) throws -> MigrationFileIdentity? {
+        guard try migrationItemType(at: url) != nil else { return nil }
+        let values = try FileManager.default.attributesOfItem(atPath: url.path)
+        guard let type = values[.type] as? FileAttributeType,
+              [.typeRegular, .typeDirectory, .typeSymbolicLink].contains(type),
+              let device = values[.systemNumber] as? NSNumber,
+              let inode = values[.systemFileNumber] as? NSNumber,
+              let size = values[.size] as? NSNumber else {
+            throw migrationFailure("Cannot identify filesystem object \(url.lastPathComponent)")
+        }
+        return MigrationFileIdentity(device: device.uint64Value, inode: inode.uint64Value,
+                                     type: type.rawValue, size: size.uint64Value)
+    }
+
+    private static func migrationPendingURL(for payload: URL) -> URL {
+        payload.appendingPathExtension("migration-pending.json")
+    }
+
+    private static func migrationMayHavePendingRecord(for payload: URL) -> Bool {
+        do { return try migrationItemType(at: migrationPendingURL(for: payload)) != nil }
+        catch { return true } // An unreadable record must not authorize cleanup.
+    }
+
+    /// Only inspect known private record paths; the same-root no-record path
+    /// must not perform corpus validation or staging cleanup.
+    private static func hasPendingMigration(profileID: String, sharedRoot: URL) -> Bool {
+        var payloads = [
+            OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .database, profileID: profileID)
+                .appendingPathComponent("seforim.db"),
+            OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .otzariaSearch, profileID: profileID),
+            OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .zayitSearch, profileID: profileID)
+                .appendingPathComponent("zayit-search-index", isDirectory: true)
+        ]
+        if profileID == OtzariaDataProfileRegistry.productionID {
+            payloads.append(sharedRoot.appendingPathComponent(otzariaNamespace, isDirectory: true)
+                .appendingPathComponent("SearchResources", isDirectory: true).appendingPathComponent("lexical.db"))
+        }
+        return payloads.contains { migrationMayHavePendingRecord(for: $0) }
+    }
+
+    private static func migrationPaths(
+        for record: MigrationPendingRecord, kind: MigrationAssetKind,
+        profileID: String, destinationPayload: URL, destinationMetadata: URL?
+    ) throws -> MigrationPendingPaths {
+        func safeName(_ name: String) -> Bool {
+            !name.isEmpty && name != "." && name != ".."
+                && !name.contains("/") && !name.contains("\\") && !name.contains("\0")
+        }
+        let names = [record.destinationPayloadName, record.stagedPayloadName, record.payloadBackupName]
+            + [record.destinationMetadataName, record.stagedMetadataName, record.metadataBackupName].compactMap { $0 }
+        let prefix = destinationPayload.lastPathComponent + ".migrating."
+        guard record.version == 1, record.kind == kind, record.profileID == profileID,
+              names.allSatisfy(safeName),
+              record.destinationPayloadName == destinationPayload.lastPathComponent,
+              record.destinationMetadataName == destinationMetadata?.lastPathComponent,
+              UUID(uuidString: record.transactionID)?.uuidString == record.transactionID,
+              record.stagedPayloadName.hasPrefix(prefix) else {
+            throw migrationFailure("Unknown record authority or unsafe member name")
+        }
+        let suffix = String(record.stagedPayloadName.dropFirst(prefix.count))
+        let parts = suffix.split(separator: "-", maxSplits: 1).map(String.init)
+        guard parts.count == 2, UInt64(parts[0]).map({ $0 > 0 }) == true,
+              UUID(uuidString: parts[1])?.uuidString == parts[1],
+              record.payloadBackupName == destinationPayload.lastPathComponent + ".migration-backup." + record.transactionID,
+              record.stagedMetadataName == destinationMetadata.map({ $0.lastPathComponent + ".migrating." + suffix }),
+              record.metadataBackupName == destinationMetadata.map({ $0.lastPathComponent + ".migration-backup." + record.transactionID }),
+              destinationMetadata == nil || destinationMetadata?.deletingLastPathComponent().standardizedFileURL
+                == destinationPayload.deletingLastPathComponent().standardizedFileURL else {
+            throw migrationFailure("Record members do not belong to the expected transaction")
+        }
+        let identities = [record.incomingPayload]
+            + [record.incomingMetadata, record.previousPayload, record.previousMetadata].compactMap { $0 }
+        let allowedTypes = [FileAttributeType.typeRegular.rawValue, FileAttributeType.typeDirectory.rawValue,
+                            FileAttributeType.typeSymbolicLink.rawValue]
+        guard identities.allSatisfy({ $0.inode > 0 && allowedTypes.contains($0.type) }),
+              record.incomingPayload != record.previousPayload,
+              record.incomingMetadata?.type != FileAttributeType.typeDirectory.rawValue,
+              record.previousMetadata?.type != FileAttributeType.typeDirectory.rawValue,
+              destinationMetadata != nil || (record.incomingMetadata == nil && record.previousMetadata == nil) else {
+            throw migrationFailure("Invalid recorded filesystem identity")
+        }
+        let directory = destinationPayload.deletingLastPathComponent()
+        return MigrationPendingPaths(
+            record: migrationPendingURL(for: destinationPayload),
+            destinationPayload: destinationPayload, destinationMetadata: destinationMetadata,
+            stagedPayload: directory.appendingPathComponent(record.stagedPayloadName),
+            stagedMetadata: record.stagedMetadataName.map { directory.appendingPathComponent($0) },
+            payloadBackup: directory.appendingPathComponent(record.payloadBackupName),
+            metadataBackup: record.metadataBackupName.map { directory.appendingPathComponent($0) }
+        )
+    }
+
+    private static func readMigrationRecord(at url: URL) throws -> MigrationPendingRecord {
+        guard try migrationItemType(at: url) == .typeRegular else {
+            throw migrationFailure("Record is not a regular file")
+        }
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        let data = try handle.read(upToCount: 65_537) ?? Data()
+        guard !data.isEmpty, data.count <= 65_536 else {
+            throw migrationFailure("Record has invalid size")
+        }
+        return try JSONDecoder().decode(MigrationPendingRecord.self, from: data)
+    }
+
+    private static func retainedMigrationMetadata(
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths
+    ) throws -> Data? {
+        guard let stagedMetadata = paths.stagedMetadata else { return nil }
+        guard try migrationFileIdentity(at: stagedMetadata) == record.incomingMetadata else {
+            throw migrationFailure("Retained incoming identity is unavailable or changed")
+        }
+        guard record.incomingMetadata != nil else { return nil }
+        return try Data(contentsOf: stagedMetadata)
+    }
+
+    private static func migrationMetadataMatches(
+        at url: URL?, identity: MigrationFileIdentity?, bytes: Data?
+    ) throws -> Bool {
+        guard let bytes else { return identity == nil }
+        guard let url, identity?.type == FileAttributeType.typeRegular.rawValue,
+              identity?.size == UInt64(bytes.count) else { return false }
+        return try Data(contentsOf: url) == bytes
+    }
+
+    /// Reject unknown members before any recovery mutation. In a completed
+    /// publication, missing previous members can be interrupted cleanup. The
+    /// optional directory-size relaxation is read-only admission for recovery;
+    /// it grants no retirement authority before canonical candidate validation.
+    private static func migrationPublicationState(
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?,
+        allowPublishedDirectoryRetirement: Bool = false
+    ) throws -> MigrationPublicationState {
+        let staged = try migrationFileIdentity(at: paths.stagedPayload)
+        let destination = try migrationFileIdentity(at: paths.destinationPayload)
+        let backup = try migrationFileIdentity(at: paths.payloadBackup)
+        let destinationMetadata = try paths.destinationMetadata.flatMap { try migrationFileIdentity(at: $0) }
+        let metadataBackup = try paths.metadataBackup.flatMap { try migrationFileIdentity(at: $0) }
+        let metadataMatches = try migrationMetadataMatches(at: paths.destinationMetadata,
+                                                           identity: destinationMetadata, bytes: metadata)
+        let published = destination == record.incomingPayload
+        let knownPublishedDirectoryBackup: Bool
+        if allowPublishedDirectoryRetirement, published, metadataMatches, staged == nil,
+           let backup, let previous = record.previousPayload,
+           backup.type == FileAttributeType.typeDirectory.rawValue,
+           previous.type == FileAttributeType.typeDirectory.rawValue,
+           backup.device == previous.device, backup.inode == previous.inode {
+            // Recursive retirement can change a directory's size without
+            // changing the recorded local object. Never use this for rollback.
+            knownPublishedDirectoryBackup = true
+        } else {
+            knownPublishedDirectoryBackup = false
+        }
+        guard staged == nil || staged == record.incomingPayload,
+              destination == nil || destination == record.incomingPayload || destination == record.previousPayload,
+              backup == nil || (record.previousPayload != nil
+                && (backup == record.previousPayload || knownPublishedDirectoryBackup)),
+              metadataBackup == nil || (record.previousMetadata != nil && metadataBackup == record.previousMetadata),
+              !(staged != nil && destination == record.incomingPayload),
+              !(record.previousPayload != nil && destination == record.previousPayload && backup == record.previousPayload),
+              !(record.previousMetadata != nil && destinationMetadata == record.previousMetadata
+                && metadataBackup == record.previousMetadata),
+              destinationMetadata == nil || destinationMetadata == record.previousMetadata || metadataMatches else {
+            throw migrationFailure("Conflicting transaction member; all files retained")
+        }
+        if published {
+            guard metadataMatches else { throw migrationFailure("Published payload has conflicting identity") }
+        } else {
+            if let previous = record.previousPayload {
+                guard destination == previous || backup == previous else {
+                    throw migrationFailure("Previous payload is unavailable")
+                }
+            }
+            if let previous = record.previousMetadata {
+                guard destinationMetadata == previous || metadataBackup == previous else {
+                    throw migrationFailure("Previous metadata is unavailable")
+                }
+            }
+            if record.previousPayload != nil && destination == record.previousPayload {
+                guard destinationMetadata == record.previousMetadata, metadataBackup == nil else {
+                    throw migrationFailure("Previous canonical payload has conflicting metadata")
+                }
+            }
+        }
+        return MigrationPublicationState(stagedPayload: staged, destinationPayload: destination,
+            payloadBackup: backup, destinationMetadata: destinationMetadata,
+            metadataBackup: metadataBackup, metadataMatchesIncoming: metadataMatches)
+    }
+
+    private static func continueMigrationPublication(
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?
     ) throws {
         let fm = FileManager.default
-        let previousMetadataType: FileAttributeType?
-        if let destinationMetadata {
-            previousMetadataType = try migrationItemType(at: destinationMetadata)
-            // A directory is a filesystem obstruction, not an installation
-            // identity. Do not recursively mutate it after replacing payload.
-            guard previousMetadataType != .typeDirectory else {
-                throw ITorahSharedContainerError.invalidDataset(
-                    "Migration metadata path is a directory: \(destinationMetadata.path)"
-                )
-            }
-        } else {
-            previousMetadataType = nil
+        let state = try migrationPublicationState(record, paths: paths, metadata: metadata)
+        if state.destinationPayload == record.incomingPayload { return }
+        guard state.stagedPayload == record.incomingPayload else {
+            throw migrationFailure("Validated incoming payload is unavailable")
         }
+        // Hide previous payload first. Never expose old payload with new metadata.
+        if record.previousPayload != nil && state.destinationPayload == record.previousPayload {
+            try fm.moveItem(at: paths.destinationPayload, to: paths.payloadBackup)
+        }
+        if record.previousMetadata != nil && state.destinationMetadata == record.previousMetadata,
+           let destinationMetadata = paths.destinationMetadata, let backup = paths.metadataBackup {
+            try fm.moveItem(at: destinationMetadata, to: backup)
+        }
+        if let metadata, let destinationMetadata = paths.destinationMetadata {
+            let current = try migrationFileIdentity(at: destinationMetadata)
+            if current == nil {
+                // Retain the original staged sidecar until the record retires.
+                try metadata.write(to: destinationMetadata, options: .atomic)
+            } else if try !migrationMetadataMatches(at: destinationMetadata, identity: current, bytes: metadata) {
+                throw migrationFailure("Incoming metadata cannot be published over an unknown object")
+            }
+        } else if let destinationMetadata = paths.destinationMetadata,
+                  try migrationItemType(at: destinationMetadata) != nil {
+            throw migrationFailure("Legacy metadata absence was not preserved")
+        }
+        try fm.moveItem(at: paths.stagedPayload, to: paths.destinationPayload)
+        let completed = try migrationPublicationState(record, paths: paths, metadata: metadata)
+        guard completed.destinationPayload == record.incomingPayload, completed.metadataMatchesIncoming else {
+            throw migrationFailure("Publication did not preserve the validated pair")
+        }
+    }
 
-        let backupID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
-        let payloadBackup = destinationPayload.appendingPathExtension("migration-backup.\(backupID)")
-        let metadataBackup = destinationMetadata?.appendingPathExtension("migration-backup.\(backupID)")
-        var savedPayload = false
-        var savedMetadata = false
-        var publishedPayload = false
-        var publishedMetadata = false
+    private static func restorePreviousMigrationPair(
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?
+    ) throws {
+        let fm = FileManager.default
+        let state = try migrationPublicationState(record, paths: paths, metadata: metadata)
+        // Completed publication cleanup may already have retired one previous
+        // member. Never restore its remaining payload without its original identity.
+        guard record.previousPayload == nil || state.destinationPayload == record.previousPayload
+                || state.payloadBackup == record.previousPayload,
+              record.previousMetadata == nil || state.destinationMetadata == record.previousMetadata
+                || state.metadataBackup == record.previousMetadata else {
+            throw migrationFailure("Previous pair is incomplete; no rollback mutation is safe")
+        }
+        // Preserve a new canonical candidate by moving it back, never deleting it.
+        if state.destinationPayload == record.incomingPayload {
+            try fm.moveItem(at: paths.destinationPayload, to: paths.stagedPayload)
+        }
+        if state.destinationMetadata != nil && state.destinationMetadata != record.previousMetadata,
+           let destinationMetadata = paths.destinationMetadata {
+            guard state.metadataMatchesIncoming else { throw migrationFailure("Unknown metadata during rollback") }
+            try fm.removeItem(at: destinationMetadata)
+        }
+        if record.previousMetadata != nil && state.metadataBackup == record.previousMetadata,
+           let backup = paths.metadataBackup, let destinationMetadata = paths.destinationMetadata {
+            try fm.moveItem(at: backup, to: destinationMetadata)
+        }
+        // Restore the old identity before exposing its payload.
+        if record.previousPayload != nil && state.payloadBackup == record.previousPayload {
+            try fm.moveItem(at: paths.payloadBackup, to: paths.destinationPayload)
+        }
+        guard try migrationFileIdentity(at: paths.destinationPayload) == record.previousPayload,
+              try paths.destinationMetadata.flatMap({ try migrationFileIdentity(at: $0) }) == record.previousMetadata else {
+            throw migrationFailure("Rollback remains incomplete")
+        }
+    }
+
+    private static func retireCompletedMigration(
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, metadata: Data?,
+        allowPublishedDirectoryRetirement: Bool = false
+    ) throws {
+        let fm = FileManager.default
+        let state = try migrationPublicationState(record, paths: paths, metadata: metadata,
+                                                 allowPublishedDirectoryRetirement: allowPublishedDirectoryRetirement)
+        guard state.destinationPayload == record.incomingPayload, state.metadataMatchesIncoming,
+              try readMigrationRecord(at: paths.record) == record else {
+            throw migrationFailure("Cannot retire an unverified transaction")
+        }
+        // If any removal fails, keep the record and retained identity for retry.
+        if state.metadataBackup != nil, let backup = paths.metadataBackup { try fm.removeItem(at: backup) }
+        if state.payloadBackup != nil { try fm.removeItem(at: paths.payloadBackup) }
+        try fm.removeItem(at: paths.record)
+        // The canonical pair is now verified and no longer needs this sidecar.
+        // Failure here leaves an owned orphan for the next narrow staging cleanup.
+        if let stagedMetadata = paths.stagedMetadata, record.incomingMetadata != nil {
+            do {
+                guard try migrationFileIdentity(at: stagedMetadata) == record.incomingMetadata else {
+                    throw migrationFailure("Retained metadata changed during final cleanup")
+                }
+                try fm.removeItem(at: stagedMetadata)
+            } catch {
+                NSLog("ITorahSharedContainer: Retained sidecar after completed migration %@: %@",
+                      stagedMetadata.path, error.localizedDescription)
+            }
+        }
+    }
+
+    private static func validatePendingMigrationCandidate(
+        _ candidate: URL, record: MigrationPendingRecord, paths: MigrationPendingPaths
+    ) -> Bool {
+        switch record.kind {
+        case .database:
+            guard let manifest = paths.stagedMetadata else { return false }
+            return isDatabaseValid(at: candidate, profileID: record.profileID, manifestURL: manifest)
+        case .otzariaSearch:
+            return isOtzariaSearchValid(at: candidate, profileID: record.profileID)
+        case .zayitSearch:
+            guard let manifest = paths.stagedMetadata else { return false }
+            return isZayitSearchValid(at: candidate, profileID: record.profileID, manifestURL: manifest)
+        case .lexical:
+            guard let marker = paths.stagedMetadata else { return false }
+            return isLexicalDatabaseValid(at: candidate, markerURL: marker)
+        }
+    }
+
+    private enum MigrationRecoveryOutcome { case noTransaction, recovered, incomplete }
+
+    /// The no-record path performs no new corpus validation. Recovery runs the
+    /// original validator once on the exact retained candidate before publication.
+    private static func recoverPendingMigration(
+        kind: MigrationAssetKind, profileID: String,
+        destinationPayload: URL, destinationMetadata: URL? = nil
+    ) -> MigrationRecoveryOutcome {
+        let recordURL = migrationPendingURL(for: destinationPayload)
+        do {
+            guard try migrationItemType(at: recordURL) != nil else { return .noTransaction }
+            let record = try readMigrationRecord(at: recordURL)
+            let paths = try migrationPaths(for: record, kind: kind, profileID: profileID,
+                                           destinationPayload: destinationPayload, destinationMetadata: destinationMetadata)
+            let metadata = try retainedMigrationMetadata(record, paths: paths)
+            let state = try migrationPublicationState(record, paths: paths, metadata: metadata,
+                                                     allowPublishedDirectoryRetirement: true)
+            let candidate = state.stagedPayload == record.incomingPayload ? paths.stagedPayload
+                : (state.destinationPayload == record.incomingPayload ? paths.destinationPayload : nil)
+            guard let candidate, validatePendingMigrationCandidate(candidate, record: record, paths: paths) else {
+                try restorePreviousMigrationPair(record, paths: paths, metadata: metadata)
+                throw migrationFailure("Incoming candidate failed recovery validation; record retained")
+            }
+            if state.destinationPayload == record.incomingPayload {
+                // Only the successfully validated canonical pair authorizes
+                // resuming retirement of its same-object directory backup.
+                try retireCompletedMigration(record, paths: paths, metadata: metadata,
+                                             allowPublishedDirectoryRetirement: true)
+            } else {
+                try continueMigrationPublication(record, paths: paths, metadata: metadata)
+                try retireCompletedMigration(record, paths: paths, metadata: metadata)
+            }
+            return .recovered
+        } catch {
+            NSLog("ITorahSharedContainer: Pending migration retained for %@: %@",
+                  destinationPayload.path, error.localizedDescription)
+            return .incomplete
+        }
+    }
+
+    /// Persist the validated candidate's authority before the first destructive
+    /// rename. Neither installation metadata nor corpus bytes are reconstructed.
+    private static func publishMigratedAsset(
+        _ incomingPayload: URL, to destinationPayload: URL,
+        kind: MigrationAssetKind, profileID: String,
+        incomingMetadata: URL? = nil, destinationMetadata: URL? = nil
+    ) throws {
+        let fm = FileManager.default
+        let pending = migrationPendingURL(for: destinationPayload)
+        guard try migrationItemType(at: pending) == nil,
+              let incomingIdentity = try migrationFileIdentity(at: incomingPayload) else {
+            throw migrationFailure("Existing transaction or missing validated candidate")
+        }
+        let previousMetadata = try destinationMetadata.flatMap { try migrationFileIdentity(at: $0) }
+        guard previousMetadata?.type != FileAttributeType.typeDirectory.rawValue else {
+            throw migrationFailure("Destination metadata path is a directory")
+        }
+        let incomingMetadataIdentity = try incomingMetadata.flatMap { try migrationFileIdentity(at: $0) }
+        guard incomingMetadata == nil || incomingMetadataIdentity != nil else {
+            throw migrationFailure("Validated incoming metadata disappeared")
+        }
+        let transactionID = UUID().uuidString
+        let prefix = destinationPayload.lastPathComponent + ".migrating."
+        guard incomingPayload.lastPathComponent.hasPrefix(prefix),
+              incomingPayload.deletingLastPathComponent().standardizedFileURL
+                == destinationPayload.deletingLastPathComponent().standardizedFileURL else {
+            throw migrationFailure("Incoming payload is not a local staging sibling")
+        }
+        let suffix = String(incomingPayload.lastPathComponent.dropFirst(prefix.count))
+        let record = MigrationPendingRecord(
+            version: 1, kind: kind, profileID: profileID, transactionID: transactionID,
+            destinationPayloadName: destinationPayload.lastPathComponent,
+            destinationMetadataName: destinationMetadata?.lastPathComponent,
+            stagedPayloadName: incomingPayload.lastPathComponent,
+            stagedMetadataName: destinationMetadata.map { $0.lastPathComponent + ".migrating." + suffix },
+            payloadBackupName: destinationPayload.lastPathComponent + ".migration-backup." + transactionID,
+            metadataBackupName: destinationMetadata.map { $0.lastPathComponent + ".migration-backup." + transactionID },
+            incomingPayload: incomingIdentity, incomingMetadata: incomingMetadataIdentity,
+            previousPayload: try migrationFileIdentity(at: destinationPayload), previousMetadata: previousMetadata
+        )
+        let paths = try migrationPaths(for: record, kind: kind, profileID: profileID,
+                                       destinationPayload: destinationPayload, destinationMetadata: destinationMetadata)
+        guard incomingMetadata == nil || incomingMetadata?.standardizedFileURL == paths.stagedMetadata?.standardizedFileURL else {
+            throw migrationFailure("Incoming metadata is not the expected staging sibling")
+        }
+        let metadata = try retainedMigrationMetadata(record, paths: paths)
+        _ = try migrationPublicationState(record, paths: paths, metadata: metadata)
+        let encoded = try JSONEncoder().encode(record)
+        guard encoded.count <= 65_536 else { throw migrationFailure("Record exceeds its private format bound") }
+        try encoded.write(to: pending, options: .atomic)
 
         do {
-            if try migrationItemType(at: destinationPayload) != nil {
-                try fm.moveItem(at: destinationPayload, to: payloadBackup)
-                savedPayload = true
-            }
-            if previousMetadataType != nil, let destinationMetadata, let metadataBackup {
-                try fm.moveItem(at: destinationMetadata, to: metadataBackup)
-                savedMetadata = true
-            }
-            if let incomingMetadata, let destinationMetadata {
-                // Presence was captured when copying the original identity.
-                // A missing staged identity must throw, not become legacy absence.
-                try fm.moveItem(at: incomingMetadata, to: destinationMetadata)
-                publishedMetadata = true
-            }
-            try fm.moveItem(at: incomingPayload, to: destinationPayload)
-            publishedPayload = true
+            try continueMigrationPublication(record, paths: paths, metadata: metadata)
         } catch {
             let publicationError = error
             do {
-                if publishedPayload {
-                    try fm.removeItem(at: destinationPayload)
-                }
-                if publishedMetadata, let destinationMetadata {
-                    try fm.removeItem(at: destinationMetadata)
-                }
-                if savedMetadata, let metadataBackup, let destinationMetadata {
-                    try fm.moveItem(at: metadataBackup, to: destinationMetadata)
-                }
-                if savedPayload {
-                    try fm.moveItem(at: payloadBackup, to: destinationPayload)
-                }
+                try restorePreviousMigrationPair(record, paths: paths, metadata: metadata)
+                try fm.removeItem(at: pending)
             } catch {
-                NSLog("ITorahSharedContainer: Migration rollback incomplete; retained backup %@: %@",
-                      payloadBackup.path, error.localizedDescription)
+                NSLog("ITorahSharedContainer: Migration rollback incomplete; pending record retained %@: %@",
+                      pending.path, error.localizedDescription)
             }
             throw publicationError
         }
-
-        for backup in [savedMetadata ? metadataBackup : nil, savedPayload ? payloadBackup : nil].compactMap({ $0 }) {
-            do {
-                try fm.removeItem(at: backup)
-            } catch {
-                NSLog("ITorahSharedContainer: Retained migration backup after completed publication %@: %@",
-                      backup.path, error.localizedDescription)
-            }
-        }
+        // Cleanup failure must not roll back an already committed matching pair.
+        try retireCompletedMigration(record, paths: paths, metadata: metadata)
     }
 
     /// true means valid destination, successful migration, or no eligible source.
@@ -839,7 +1232,13 @@ enum ITorahSharedContainer: Sendable {
         let destDir = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .database, profileID: profileID)
         let destDB = destDir.appendingPathComponent("seforim.db")
         let destManifest = destDir.appendingPathComponent("seforim-installation.json")
-        cleanDanglingStaging(in: destDir)
+        switch recoverPendingMigration(kind: .database, profileID: profileID,
+                                      destinationPayload: destDB, destinationMetadata: destManifest) {
+        case .noTransaction: break
+        case .recovered: return true
+        case .incomplete: return false
+        }
+        cleanDanglingStaging(for: destDB, metadata: destManifest)
 
         if validateTrustedInstalledDatabaseForStartup(at: destDB, profileID: profileID) {
             return true
@@ -873,7 +1272,7 @@ enum ITorahSharedContainer: Sendable {
                 }
 
                 try publishMigratedAsset(
-                    stagingDB, to: destDB,
+                    stagingDB, to: destDB, kind: .database, profileID: profileID,
                     incomingMetadata: hasManifest ? stagingManifest : nil,
                     destinationMetadata: destManifest
                 )
@@ -882,6 +1281,7 @@ enum ITorahSharedContainer: Sendable {
             } catch {
                 migrationFailed = true
                 NSLog("ITorahSharedContainer: Migration error for database: %@", error.localizedDescription)
+                guard !migrationMayHavePendingRecord(for: destDB) else { return false }
                 try? fm.removeItem(at: stagingDB)
                 try? fm.removeItem(at: stagingManifest)
             }
@@ -892,7 +1292,13 @@ enum ITorahSharedContainer: Sendable {
     private static func migrateOtzariaSearch(profileID: String, legacyRoots: [URL], sharedRoot: URL) -> Bool {
         let fm = FileManager.default
         let destIndex = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .otzariaSearch, profileID: profileID)
-        cleanDanglingStaging(in: destIndex.deletingLastPathComponent())
+        switch recoverPendingMigration(kind: .otzariaSearch, profileID: profileID,
+                                      destinationPayload: destIndex) {
+        case .noTransaction: break
+        case .recovered: return true
+        case .incomplete: return false
+        }
+        cleanDanglingStaging(for: destIndex)
         if isOtzariaSearchValid(at: destIndex, profileID: profileID) {
             return true
         }
@@ -914,12 +1320,13 @@ enum ITorahSharedContainer: Sendable {
                 }
 
                 // Its identity is contained within the same directory.
-                try publishMigratedAsset(stagingIndex, to: destIndex)
+                try publishMigratedAsset(stagingIndex, to: destIndex, kind: .otzariaSearch, profileID: profileID)
                 NSLog("ITorahSharedContainer: Successfully migrated validated Otzaria search index (%@) to shared container", profileID)
                 return true
             } catch {
                 migrationFailed = true
                 NSLog("ITorahSharedContainer: Migration error for Otzaria search: %@", error.localizedDescription)
+                guard !migrationMayHavePendingRecord(for: destIndex) else { return false }
                 try? fm.removeItem(at: stagingIndex)
             }
         }
@@ -931,7 +1338,13 @@ enum ITorahSharedContainer: Sendable {
         let destZayit = OtzariaProfileStorage.applicationSupportRoot(base: sharedRoot, component: .zayitSearch, profileID: profileID)
             .appendingPathComponent("zayit-search-index", isDirectory: true)
         let destManifest = destZayit.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
-        cleanDanglingStaging(in: destZayit.deletingLastPathComponent())
+        switch recoverPendingMigration(kind: .zayitSearch, profileID: profileID,
+                                      destinationPayload: destZayit, destinationMetadata: destManifest) {
+        case .noTransaction: break
+        case .recovered: return true
+        case .incomplete: return false
+        }
+        cleanDanglingStaging(for: destZayit, metadata: destManifest)
         if isZayitSearchValid(at: destZayit, profileID: profileID) {
             return true
         }
@@ -961,7 +1374,7 @@ enum ITorahSharedContainer: Sendable {
                 }
 
                 try publishMigratedAsset(
-                    stagingZayit, to: destZayit,
+                    stagingZayit, to: destZayit, kind: .zayitSearch, profileID: profileID,
                     incomingMetadata: hasManifest ? stagingManifest : nil,
                     destinationMetadata: destManifest
                 )
@@ -970,6 +1383,7 @@ enum ITorahSharedContainer: Sendable {
             } catch {
                 migrationFailed = true
                 NSLog("ITorahSharedContainer: Migration error for Zayit search: %@", error.localizedDescription)
+                guard !migrationMayHavePendingRecord(for: destZayit) else { return false }
                 try? fm.removeItem(at: stagingZayit)
                 try? fm.removeItem(at: stagingManifest)
             }
@@ -983,7 +1397,13 @@ enum ITorahSharedContainer: Sendable {
             .appendingPathComponent("SearchResources", isDirectory: true)
         let destLexical = destDir.appendingPathComponent("lexical.db")
         let destMarker = destDir.appendingPathComponent("lexical.db.release.json")
-        cleanDanglingStaging(in: destDir)
+        switch recoverPendingMigration(kind: .lexical, profileID: OtzariaDataProfileRegistry.productionID,
+                                      destinationPayload: destLexical, destinationMetadata: destMarker) {
+        case .noTransaction: break
+        case .recovered: return true
+        case .incomplete: return false
+        }
+        cleanDanglingStaging(for: destLexical, metadata: destMarker)
         if isLexicalDatabaseValid(at: destLexical) {
             return true
         }
@@ -1013,7 +1433,8 @@ enum ITorahSharedContainer: Sendable {
                 }
 
                 try publishMigratedAsset(
-                    stagingLexical, to: destLexical,
+                    stagingLexical, to: destLexical, kind: .lexical,
+                    profileID: OtzariaDataProfileRegistry.productionID,
                     incomingMetadata: hasMarker ? stagingMarker : nil,
                     destinationMetadata: destMarker
                 )
@@ -1022,6 +1443,7 @@ enum ITorahSharedContainer: Sendable {
             } catch {
                 migrationFailed = true
                 NSLog("ITorahSharedContainer: Migration error for lexical database: %@", error.localizedDescription)
+                guard !migrationMayHavePendingRecord(for: destLexical) else { return false }
                 try? fm.removeItem(at: stagingLexical)
                 try? fm.removeItem(at: stagingMarker)
             }

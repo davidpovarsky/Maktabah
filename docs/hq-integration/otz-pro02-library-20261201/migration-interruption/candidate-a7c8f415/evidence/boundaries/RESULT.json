@@ -1,0 +1,4029 @@
+{
+  "binary": {
+    "bytes": 785088,
+    "sha256": "a3711b50bc1b2e78b02ce741cd3a0b49c3c0a622d0cadbf65ff1e89f4d8768d4"
+  },
+  "checkpoint_binary": {
+    "bytes": 16672,
+    "sha256": "57fc6bac767a2221363ff7e6dc7b54b266f85d9f75760dd28b46cd32935b0d3a"
+  },
+  "checkpoint_compile_command": [
+    "/usr/bin/cc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.c",
+    "-ldl"
+  ],
+  "checkpoint_compile_exit": 0,
+  "checkpoint_compile_seconds": 0.2659149980026996,
+  "checkpoint_source": {
+    "bytes": 5073,
+    "sha256": "866ba6669efb7e66b473f0ddf7a5d63e7915e63ba4ae13f73ffbb42bb2fe521a"
+  },
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-I",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/sqlite-module",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/module-cache",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/inputs/Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationRecoveryBoundaryControls.swift"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 9.149415861000307,
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "concurrent_installer_race": false,
+  "effective_uid": 1000,
+  "executions": [
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "940c1598a2cb1e3180b297f25d83e639e445862973d826d2352304ef5dd9c535"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "7b6ac4cfd29a3ab0e2c118394343f897e26700da783839fb81ea6d0ff8242b4d"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "a05a314b6c330fdda1428c8c7763851f3583f785dcae31b7c902813b7481eeb0"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "7b6ac4cfd29a3ab0e2c118394343f897e26700da783839fb81ea6d0ff8242b4d"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "a05a314b6c330fdda1428c8c7763851f3583f785dcae31b7c902813b7481eeb0"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387920-C602B518-2CEE-44CA-AA05-F033E68F29B6": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.2A163ECB-331B-472C-B730-6CFEE21BB479": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.2A163ECB-331B-472C-B730-6CFEE21BB479": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "940c1598a2cb1e3180b297f25d83e639e445862973d826d2352304ef5dd9c535"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "940c1598a2cb1e3180b297f25d83e639e445862973d826d2352304ef5dd9c535"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "7b6ac4cfd29a3ab0e2c118394343f897e26700da783839fb81ea6d0ff8242b4d"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "a05a314b6c330fdda1428c8c7763851f3583f785dcae31b7c902813b7481eeb0"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387920-C602B518-2CEE-44CA-AA05-F033E68F29B6": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.2A163ECB-331B-472C-B730-6CFEE21BB479": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.2A163ECB-331B-472C-B730-6CFEE21BB479": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "940c1598a2cb1e3180b297f25d83e639e445862973d826d2352304ef5dd9c535"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "database-already-published_recovers_exact_pair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387921,
+          "status": "PASS"
+        },
+        {
+          "case": "database-already-published_cleans_only_completed_transaction",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "owned_backups_retired": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387921,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934371,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "after-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387920,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture/shared/Otzaria/seforim.db.migrating.1387920-C602B518-2CEE-44CA-AA05-F033E68F29B6"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934362,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish database-already-published /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387920,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387920\nNgid:\t0\nPid:\t1387920\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387920\nNSpid:\t1387920\nNSpgid:\t1387920\nNSsid:\t1387920\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23512 kB\nVmRSS:\t   23512 kB\nRssAnon:\t    1976 kB\nRssFile:\t   21536 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934372,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934371,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.2A163ECB-331B-472C-B730-6CFEE21BB479",
+          "payloadBackupName": "seforim.db.migration-backup.2A163ECB-331B-472C-B730-6CFEE21BB479",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934364,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934362,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387920-C602B518-2CEE-44CA-AA05-F033E68F29B6",
+          "stagedPayloadName": "seforim.db.migrating.1387920-C602B518-2CEE-44CA-AA05-F033E68F29B6",
+          "transactionID": "2A163ECB-331B-472C-B730-6CFEE21BB479",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "940c1598a2cb1e3180b297f25d83e639e445862973d826d2352304ef5dd9c535"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:34.487159+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.1652392459945986,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "database-already-published",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387920,
+        "signal": {
+          "at": "2026-12-01T22:15:34.406681+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387920
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-already-published/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "after"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387921,
+        "preload": false
+      },
+      "scenario": "database-already-published",
+      "started_at": "2026-12-01T22:15:34.189624+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "database-already-published",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 853,
+          "sha256": "ff61de24c9699d5aebff6e952854a09ea27a31a4f29537cf8760b85297612eee"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 655,
+          "sha256": "79996a2f6101f361f796320a1e8da05413b1ed52e2b82876894442f90c3a764c"
+        },
+        "WITNESSES.json": {
+          "bytes": 65945,
+          "sha256": "fd9e7e4bebf5732d96af457949acbbda92c93d3cfaf5c62cc042fe1f62e99c89"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 655,
+          "sha256": "79996a2f6101f361f796320a1e8da05413b1ed52e2b82876894442f90c3a764c"
+        },
+        "WITNESSES.json": {
+          "bytes": 65945,
+          "sha256": "fd9e7e4bebf5732d96af457949acbbda92c93d3cfaf5c62cc042fe1f62e99c89"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.F9B738D6-DE28-4D71-BFFD-0CAA820D48C0": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387923-B1FD4CD8-03F4-4B08-A71B-2AE6CB868656": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.F9B738D6-DE28-4D71-BFFD-0CAA820D48C0": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 853,
+          "sha256": "ff61de24c9699d5aebff6e952854a09ea27a31a4f29537cf8760b85297612eee"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 853,
+          "sha256": "ff61de24c9699d5aebff6e952854a09ea27a31a4f29537cf8760b85297612eee"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 655,
+          "sha256": "79996a2f6101f361f796320a1e8da05413b1ed52e2b82876894442f90c3a764c"
+        },
+        "WITNESSES.json": {
+          "bytes": 65945,
+          "sha256": "fd9e7e4bebf5732d96af457949acbbda92c93d3cfaf5c62cc042fe1f62e99c89"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.F9B738D6-DE28-4D71-BFFD-0CAA820D48C0": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387923-B1FD4CD8-03F4-4B08-A71B-2AE6CB868656": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.F9B738D6-DE28-4D71-BFFD-0CAA820D48C0": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 853,
+          "sha256": "ff61de24c9699d5aebff6e952854a09ea27a31a4f29537cf8760b85297612eee"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "database-legacy-metadata-absent_recovers_exact_pair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387924,
+          "status": "PASS"
+        },
+        {
+          "case": "database-legacy-metadata-absent_cleans_only_completed_transaction",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "owned_backups_retired": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387924,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934393,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387923,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture/shared/Otzaria/seforim.db.migrating.1387923-B1FD4CD8-03F4-4B08-A71B-2AE6CB868656"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934385,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish database-legacy-metadata-absent /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387923,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387923\nNgid:\t0\nPid:\t1387923\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387923\nNSpid:\t1387923\nNSpgid:\t1387923\nNSsid:\t1387923\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23524 kB\nVmRSS:\t   23524 kB\nRssAnon:\t    1964 kB\nRssFile:\t   21560 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     124 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t6\nnonvoluntary_ctxt_switches:\t6\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934393,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.F9B738D6-DE28-4D71-BFFD-0CAA820D48C0",
+          "payloadBackupName": "seforim.db.migration-backup.F9B738D6-DE28-4D71-BFFD-0CAA820D48C0",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934386,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934385,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387923-B1FD4CD8-03F4-4B08-A71B-2AE6CB868656",
+          "stagedPayloadName": "seforim.db.migrating.1387923-B1FD4CD8-03F4-4B08-A71B-2AE6CB868656",
+          "transactionID": "F9B738D6-DE28-4D71-BFFD-0CAA820D48C0",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 853,
+          "sha256": "ff61de24c9699d5aebff6e952854a09ea27a31a4f29537cf8760b85297612eee"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:34.775815+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.16564112600462977,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "database-legacy-metadata-absent",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387923,
+        "signal": {
+          "at": "2026-12-01T22:15:34.699628+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387923
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/database-legacy-metadata-absent/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387924,
+        "preload": false
+      },
+      "scenario": "database-legacy-metadata-absent",
+      "started_at": "2026-12-01T22:15:34.488505+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "database-legacy-metadata-absent",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 535,
+          "sha256": "64b6ac823b00f42bf7de069d90e6ef6793eb183739a7fa8088811b833c854473"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 665,
+          "sha256": "1f8b6420de145bb96e15575f174b4e0001c42dc1e110745c93d2886333f08c68"
+        },
+        "WITNESSES.json": {
+          "bytes": 23081,
+          "sha256": "88dd9f44b2d41d7fc96450ea38c26fda2b1aa68d4a0f67abf18f4387b9fb9dec"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/TantivySearchIndex/fixture.store": {
+          "bytes": 31,
+          "sha256": "2349f2c033c39c44279e45251436e31669f04bf11c9df4b117498968f6e129c4"
+        },
+        "retained-unavailable-legacy/Otzaria/TantivySearchIndex/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "retained-unavailable-legacy/Otzaria/TantivySearchIndex/otzaria_prebuilt_installation.json": {
+          "bytes": 26,
+          "sha256": "7dbb73e769e6453d639bc6dea8d220087ebf92bb68a181eeeae56e2264d877a3"
+        },
+        "shared/Otzaria/TantivySearchIndex/fixture.store": {
+          "bytes": 31,
+          "sha256": "2349f2c033c39c44279e45251436e31669f04bf11c9df4b117498968f6e129c4"
+        },
+        "shared/Otzaria/TantivySearchIndex/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "shared/Otzaria/TantivySearchIndex/otzaria_prebuilt_installation.json": {
+          "bytes": 26,
+          "sha256": "7dbb73e769e6453d639bc6dea8d220087ebf92bb68a181eeeae56e2264d877a3"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 665,
+          "sha256": "1f8b6420de145bb96e15575f174b4e0001c42dc1e110745c93d2886333f08c68"
+        },
+        "WITNESSES.json": {
+          "bytes": 23081,
+          "sha256": "88dd9f44b2d41d7fc96450ea38c26fda2b1aa68d4a0f67abf18f4387b9fb9dec"
+        },
+        "legacy/Otzaria/TantivySearchIndex/fixture.store": {
+          "bytes": 31,
+          "sha256": "2349f2c033c39c44279e45251436e31669f04bf11c9df4b117498968f6e129c4"
+        },
+        "legacy/Otzaria/TantivySearchIndex/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "legacy/Otzaria/TantivySearchIndex/otzaria_prebuilt_installation.json": {
+          "bytes": 26,
+          "sha256": "7dbb73e769e6453d639bc6dea8d220087ebf92bb68a181eeeae56e2264d877a3"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736/fixture.store": {
+          "bytes": 31,
+          "sha256": "2349f2c033c39c44279e45251436e31669f04bf11c9df4b117498968f6e129c4"
+        },
+        "shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736/otzaria_prebuilt_installation.json": {
+          "bytes": 26,
+          "sha256": "7dbb73e769e6453d639bc6dea8d220087ebf92bb68a181eeeae56e2264d877a3"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B/fixture.store": {
+          "bytes": 22,
+          "sha256": "a276c03f30664ddcf6fd5fd540e113aedd93ba5cb186db573a16c2af5f9443be"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B/otzaria_prebuilt_installation.json": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-pending.json": {
+          "bytes": 535,
+          "sha256": "64b6ac823b00f42bf7de069d90e6ef6793eb183739a7fa8088811b833c854473"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 535,
+          "sha256": "64b6ac823b00f42bf7de069d90e6ef6793eb183739a7fa8088811b833c854473"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 665,
+          "sha256": "1f8b6420de145bb96e15575f174b4e0001c42dc1e110745c93d2886333f08c68"
+        },
+        "WITNESSES.json": {
+          "bytes": 23081,
+          "sha256": "88dd9f44b2d41d7fc96450ea38c26fda2b1aa68d4a0f67abf18f4387b9fb9dec"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/TantivySearchIndex/fixture.store": {
+          "bytes": 31,
+          "sha256": "2349f2c033c39c44279e45251436e31669f04bf11c9df4b117498968f6e129c4"
+        },
+        "retained-unavailable-legacy/Otzaria/TantivySearchIndex/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "retained-unavailable-legacy/Otzaria/TantivySearchIndex/otzaria_prebuilt_installation.json": {
+          "bytes": 26,
+          "sha256": "7dbb73e769e6453d639bc6dea8d220087ebf92bb68a181eeeae56e2264d877a3"
+        },
+        "shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736/fixture.store": {
+          "bytes": 31,
+          "sha256": "2349f2c033c39c44279e45251436e31669f04bf11c9df4b117498968f6e129c4"
+        },
+        "shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736/otzaria_prebuilt_installation.json": {
+          "bytes": 26,
+          "sha256": "7dbb73e769e6453d639bc6dea8d220087ebf92bb68a181eeeae56e2264d877a3"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B/fixture.store": {
+          "bytes": 22,
+          "sha256": "a276c03f30664ddcf6fd5fd540e113aedd93ba5cb186db573a16c2af5f9443be"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B/meta.json": {
+          "bytes": 27,
+          "sha256": "f493f4573692320fb4525b2a0a5bacca9bbcdf8f62a08e0cbfeb65c8fd5d3443"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B/otzaria_prebuilt_installation.json": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/TantivySearchIndex.migration-pending.json": {
+          "bytes": 535,
+          "sha256": "64b6ac823b00f42bf7de069d90e6ef6793eb183739a7fa8088811b833c854473"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "cross_index_survives_database_cleanup",
+          "details": {
+            "database_unchanged": true,
+            "index_candidate_exact": true,
+            "index_pending_record_exact": true,
+            "observed_after_database_cleanup": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387927,
+          "status": "PASS"
+        },
+        {
+          "case": "cross-index-database-cleanup_cleans_only_completed_transaction",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "owned_backups_retired": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387927,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934421,
+          "size": 4096,
+          "type": "NSFileTypeDirectory"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture/shared/Otzaria/TantivySearchIndex",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387926,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture/shared/Otzaria/TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934408,
+          "size": 4096,
+          "type": "NSFileTypeDirectory"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish cross-index-database-cleanup /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387926,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387926\nNgid:\t0\nPid:\t1387926\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387926\nNSpid:\t1387926\nNSpgid:\t1387926\nNSsid:\t1387926\nKthread:\t0\nVmPeak:\t   73140 kB\nVmSize:\t   73052 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23524 kB\nVmRSS:\t   23524 kB\nRssAnon:\t    1968 kB\nRssFile:\t   21556 kB\nRssShmem:\t       0 kB\nVmData:\t    4584 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     116 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationPayloadName": "TantivySearchIndex",
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934421,
+            "size": 4096,
+            "type": "NSFileTypeDirectory"
+          },
+          "kind": "otzariaSearch",
+          "payloadBackupName": "TantivySearchIndex.migration-backup.C3FFFC4B-6639-4E81-837F-52514FA73E1B",
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934408,
+            "size": 4096,
+            "type": "NSFileTypeDirectory"
+          },
+          "profileID": "production",
+          "stagedPayloadName": "TantivySearchIndex.migrating.1387926-89B6E304-8108-48E0-8495-E97002FA6736",
+          "transactionID": "C3FFFC4B-6639-4E81-837F-52514FA73E1B",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 535,
+          "sha256": "64b6ac823b00f42bf7de069d90e6ef6793eb183739a7fa8088811b833c854473"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:34.979111+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.11524154499056749,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "cross-index-database-cleanup",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387926,
+        "signal": {
+          "at": "2026-12-01T22:15:34.935070+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387926
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/cross-index-database-cleanup/fixture/shared/Otzaria/TantivySearchIndex",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387927,
+        "preload": false
+      },
+      "scenario": "cross-index-database-cleanup",
+      "started_at": "2026-12-01T22:15:34.777768+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "cross-index-database-cleanup",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "18f7ecf70ce5891021adb0d4831c481460a88686ac124934a3815ca8aa0f9918"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 625,
+          "sha256": "be87004f74a413b1ba553131c0f224ca3e2d23f015a856a96e397ec6ee936f5c"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66130,
+          "sha256": "705ef6115819595f9407468e3e4b179620c299b940519222c279ac9efa6c0f4b"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 625,
+          "sha256": "be87004f74a413b1ba553131c0f224ca3e2d23f015a856a96e397ec6ee936f5c"
+        },
+        "WITNESSES.json": {
+          "bytes": 66130,
+          "sha256": "705ef6115819595f9407468e3e4b179620c299b940519222c279ac9efa6c0f4b"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "18f7ecf70ce5891021adb0d4831c481460a88686ac124934a3815ca8aa0f9918"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "18f7ecf70ce5891021adb0d4831c481460a88686ac124934a3815ca8aa0f9918"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 625,
+          "sha256": "be87004f74a413b1ba553131c0f224ca3e2d23f015a856a96e397ec6ee936f5c"
+        },
+        "WITNESSES.json": {
+          "bytes": 66130,
+          "sha256": "705ef6115819595f9407468e3e4b179620c299b940519222c279ac9efa6c0f4b"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 31,
+          "sha256": "1fe413f00109ba96a06f50df3c5883c3dbda97ce64e73089f95740ab02d25c49"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "18f7ecf70ce5891021adb0d4831c481460a88686ac124934a3815ca8aa0f9918"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 625,
+          "sha256": "be87004f74a413b1ba553131c0f224ca3e2d23f015a856a96e397ec6ee936f5c"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66130,
+          "sha256": "705ef6115819595f9407468e3e4b179620c299b940519222c279ac9efa6c0f4b"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 31,
+          "sha256": "1fe413f00109ba96a06f50df3c5883c3dbda97ce64e73089f95740ab02d25c49"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-malformed_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387930,
+          "status": "PASS"
+        },
+        {
+          "case": "record-malformed_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387930,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934444,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387929,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture/shared/Otzaria/seforim.db.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934435,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-malformed /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387929,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387929\nNgid:\t0\nPid:\t1387929\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387929\nNSpid:\t1387929\nNSpgid:\t1387929\nNSsid:\t1387929\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23360 kB\nVmRSS:\t   23360 kB\nRssAnon:\t    1976 kB\nRssFile:\t   21384 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t16\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934445,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934444,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00",
+          "payloadBackupName": "seforim.db.migration-backup.A2479F6A-B79E-4CCC-B831-E64C2C82DB00",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934437,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934435,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E",
+          "stagedPayloadName": "seforim.db.migrating.1387929-A40264BF-E294-4401-98B8-26256487507E",
+          "transactionID": "A2479F6A-B79E-4CCC-B831-E64C2C82DB00",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "18f7ecf70ce5891021adb0d4831c481460a88686ac124934a3815ca8aa0f9918"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:35.282304+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.16695269000774715,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-malformed",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387929,
+        "signal": {
+          "at": "2026-12-01T22:15:35.199767+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387929
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-malformed/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387930,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:35.243513+00:00"
+      },
+      "scenario": "record-malformed",
+      "started_at": "2026-12-01T22:15:34.980152+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-malformed",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "36d636ec853deac5d9dd2992c6e7224267766732ca8ddf39cdaae555de84e035"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "45fabc0f32f185a54961141736f201a6506c9e3682fda3056efe716cb7552b35"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "98a3cdfe79ff423f713996707ddb1c9154e63b96aa06ba8dc9905c6388517c37"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "45fabc0f32f185a54961141736f201a6506c9e3682fda3056efe716cb7552b35"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "98a3cdfe79ff423f713996707ddb1c9154e63b96aa06ba8dc9905c6388517c37"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "36d636ec853deac5d9dd2992c6e7224267766732ca8ddf39cdaae555de84e035"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "36d636ec853deac5d9dd2992c6e7224267766732ca8ddf39cdaae555de84e035"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "45fabc0f32f185a54961141736f201a6506c9e3682fda3056efe716cb7552b35"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "98a3cdfe79ff423f713996707ddb1c9154e63b96aa06ba8dc9905c6388517c37"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 998,
+          "sha256": "7004c06635b9cc3d2f411b4af3b5c25fac03e700514ec39fc01087f8f5bccf3b"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "36d636ec853deac5d9dd2992c6e7224267766732ca8ddf39cdaae555de84e035"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "45fabc0f32f185a54961141736f201a6506c9e3682fda3056efe716cb7552b35"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "98a3cdfe79ff423f713996707ddb1c9154e63b96aa06ba8dc9905c6388517c37"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 998,
+          "sha256": "7004c06635b9cc3d2f411b4af3b5c25fac03e700514ec39fc01087f8f5bccf3b"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-version_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387933,
+          "status": "PASS"
+        },
+        {
+          "case": "record-version_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387933,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934469,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387932,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture/shared/Otzaria/seforim.db.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934460,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-version /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387932,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387932\nNgid:\t0\nPid:\t1387932\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387932\nNSpid:\t1387932\nNSpgid:\t1387932\nNSsid:\t1387932\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23488 kB\nVmRSS:\t   23488 kB\nRssAnon:\t    1976 kB\nRssFile:\t   21512 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     116 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t23\nnonvoluntary_ctxt_switches:\t3\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934470,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934469,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC",
+          "payloadBackupName": "seforim.db.migration-backup.E56958A4-439E-46C7-9207-2932EC1CA1EC",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934462,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934460,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238",
+          "stagedPayloadName": "seforim.db.migrating.1387932-13AB77C7-0D18-421E-B931-31B636CE1238",
+          "transactionID": "E56958A4-439E-46C7-9207-2932EC1CA1EC",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "36d636ec853deac5d9dd2992c6e7224267766732ca8ddf39cdaae555de84e035"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:35.596194+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.1670222099928651,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-version",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387932,
+        "signal": {
+          "at": "2026-12-01T22:15:35.512571+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387932
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-version/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387933,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:35.556524+00:00"
+      },
+      "scenario": "record-version",
+      "started_at": "2026-12-01T22:15:35.283348+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-version",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "55afc9bc538d1d622e1448ef68a0794efff9277bf1f8d0fe3d6e7615efb90849"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 615,
+          "sha256": "154801edb6b177603a9e76a9a2092040d44e28f30da22a7786b9d677bd574205"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66125,
+          "sha256": "df5d1f9860978e4f4b4f6682328afd9c0cf040eded54cb4ae006cc2416616477"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 615,
+          "sha256": "154801edb6b177603a9e76a9a2092040d44e28f30da22a7786b9d677bd574205"
+        },
+        "WITNESSES.json": {
+          "bytes": 66125,
+          "sha256": "df5d1f9860978e4f4b4f6682328afd9c0cf040eded54cb4ae006cc2416616477"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "55afc9bc538d1d622e1448ef68a0794efff9277bf1f8d0fe3d6e7615efb90849"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "55afc9bc538d1d622e1448ef68a0794efff9277bf1f8d0fe3d6e7615efb90849"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 615,
+          "sha256": "154801edb6b177603a9e76a9a2092040d44e28f30da22a7786b9d677bd574205"
+        },
+        "WITNESSES.json": {
+          "bytes": 66125,
+          "sha256": "df5d1f9860978e4f4b4f6682328afd9c0cf040eded54cb4ae006cc2416616477"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 995,
+          "sha256": "10c36bfd92c94f4b777b4c15752720bf2eb3b2426cf61b06b6bdf3f4d0088d3a"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "55afc9bc538d1d622e1448ef68a0794efff9277bf1f8d0fe3d6e7615efb90849"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 615,
+          "sha256": "154801edb6b177603a9e76a9a2092040d44e28f30da22a7786b9d677bd574205"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66125,
+          "sha256": "df5d1f9860978e4f4b4f6682328afd9c0cf040eded54cb4ae006cc2416616477"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 995,
+          "sha256": "10c36bfd92c94f4b777b4c15752720bf2eb3b2426cf61b06b6bdf3f4d0088d3a"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-kind_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387936,
+          "status": "PASS"
+        },
+        {
+          "case": "record-kind_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387936,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934494,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387935,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture/shared/Otzaria/seforim.db.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934485,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-kind /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387935,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387935\nNgid:\t0\nPid:\t1387935\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387935\nNSpid:\t1387935\nNSpgid:\t1387935\nNSsid:\t1387935\nKthread:\t0\nVmPeak:\t   73144 kB\nVmSize:\t   73056 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23432 kB\nVmRSS:\t   23432 kB\nRssAnon:\t    1972 kB\nRssFile:\t   21460 kB\nRssShmem:\t       0 kB\nVmData:\t    4588 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934495,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934494,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E",
+          "payloadBackupName": "seforim.db.migration-backup.1BAE3652-A228-429C-9FC0-5F2E4028506E",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934487,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934485,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739",
+          "stagedPayloadName": "seforim.db.migrating.1387935-F5EDDD01-CE26-4897-8CC5-7D763E050739",
+          "transactionID": "1BAE3652-A228-429C-9FC0-5F2E4028506E",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "55afc9bc538d1d622e1448ef68a0794efff9277bf1f8d0fe3d6e7615efb90849"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:35.869688+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.1653465910058003,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-kind",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387935,
+        "signal": {
+          "at": "2026-12-01T22:15:35.806580+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387935
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-kind/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387936,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:35.849823+00:00"
+      },
+      "scenario": "record-kind",
+      "started_at": "2026-12-01T22:15:35.599009+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-kind",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "7deeb4cd0725fb7aeea5c5f7703d89b0e3dbc545a5b8013d6a3addba4c84296a"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "5c0ef2ff8a40f1f146815361bc5320365dea442f6eb0e03321951b818c669719"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "ff119d0dc3de5c059a61a9b1d9ad0c64a54c4eed13e6b990201837c499f07e97"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "5c0ef2ff8a40f1f146815361bc5320365dea442f6eb0e03321951b818c669719"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "ff119d0dc3de5c059a61a9b1d9ad0c64a54c4eed13e6b990201837c499f07e97"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "7deeb4cd0725fb7aeea5c5f7703d89b0e3dbc545a5b8013d6a3addba4c84296a"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "7deeb4cd0725fb7aeea5c5f7703d89b0e3dbc545a5b8013d6a3addba4c84296a"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "5c0ef2ff8a40f1f146815361bc5320365dea442f6eb0e03321951b818c669719"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "ff119d0dc3de5c059a61a9b1d9ad0c64a54c4eed13e6b990201837c499f07e97"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 998,
+          "sha256": "7bc51381f86fcc8f29976b4406106da45b3f7833266cf202c197371ed44473f1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "7deeb4cd0725fb7aeea5c5f7703d89b0e3dbc545a5b8013d6a3addba4c84296a"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 621,
+          "sha256": "5c0ef2ff8a40f1f146815361bc5320365dea442f6eb0e03321951b818c669719"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66128,
+          "sha256": "ff119d0dc3de5c059a61a9b1d9ad0c64a54c4eed13e6b990201837c499f07e97"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 998,
+          "sha256": "7bc51381f86fcc8f29976b4406106da45b3f7833266cf202c197371ed44473f1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-profile_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387939,
+          "status": "PASS"
+        },
+        {
+          "case": "record-profile_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387939,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934519,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387938,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture/shared/Otzaria/seforim.db.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934510,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-profile /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387938,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387938\nNgid:\t0\nPid:\t1387938\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387938\nNSpid:\t1387938\nNSpgid:\t1387938\nNSsid:\t1387938\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23484 kB\nVmRSS:\t   23484 kB\nRssAnon:\t    1976 kB\nRssFile:\t   21508 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t6\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934520,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934519,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5",
+          "payloadBackupName": "seforim.db.migration-backup.4BE4D94C-1472-425A-A1E7-CBC0313D18C5",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934512,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934510,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8",
+          "stagedPayloadName": "seforim.db.migrating.1387938-40FD6DAD-4CC1-4CE4-8DFB-1FE9673759D8",
+          "transactionID": "4BE4D94C-1472-425A-A1E7-CBC0313D18C5",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "7deeb4cd0725fb7aeea5c5f7703d89b0e3dbc545a5b8013d6a3addba4c84296a"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:36.156019+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.16525834900676273,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-profile",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387938,
+        "signal": {
+          "at": "2026-12-01T22:15:36.076975+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387938
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-profile/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387939,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:36.118721+00:00"
+      },
+      "scenario": "record-profile",
+      "started_at": "2026-12-01T22:15:35.870658+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-profile",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "35fc24e24ca4959000fa123baf737a5f4539457032c7e29d9d00781dc543db44"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 629,
+          "sha256": "b2c796f7afaac420e8554b6c438a915d7433ef72da83b841bbb4a1f79a7244bd"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66132,
+          "sha256": "7c2bebad49c53ef5986dd7d04e283ef864cd7b7458d0a4004e173106ecba5dda"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 629,
+          "sha256": "b2c796f7afaac420e8554b6c438a915d7433ef72da83b841bbb4a1f79a7244bd"
+        },
+        "WITNESSES.json": {
+          "bytes": 66132,
+          "sha256": "7c2bebad49c53ef5986dd7d04e283ef864cd7b7458d0a4004e173106ecba5dda"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "35fc24e24ca4959000fa123baf737a5f4539457032c7e29d9d00781dc543db44"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "35fc24e24ca4959000fa123baf737a5f4539457032c7e29d9d00781dc543db44"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 629,
+          "sha256": "b2c796f7afaac420e8554b6c438a915d7433ef72da83b841bbb4a1f79a7244bd"
+        },
+        "WITNESSES.json": {
+          "bytes": 66132,
+          "sha256": "7c2bebad49c53ef5986dd7d04e283ef864cd7b7458d0a4004e173106ecba5dda"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 953,
+          "sha256": "1ca5843679799228c0517360009ddba0e3d8fd2f802bfe8c1dc612f3a91fd6a2"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "35fc24e24ca4959000fa123baf737a5f4539457032c7e29d9d00781dc543db44"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 629,
+          "sha256": "b2c796f7afaac420e8554b6c438a915d7433ef72da83b841bbb4a1f79a7244bd"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66132,
+          "sha256": "7c2bebad49c53ef5986dd7d04e283ef864cd7b7458d0a4004e173106ecba5dda"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 953,
+          "sha256": "1ca5843679799228c0517360009ddba0e3d8fd2f802bfe8c1dc612f3a91fd6a2"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-unsafe-name_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387942,
+          "status": "PASS"
+        },
+        {
+          "case": "record-unsafe-name_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387942,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934544,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387941,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture/shared/Otzaria/seforim.db.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934535,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-unsafe-name /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387941,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387941\nNgid:\t0\nPid:\t1387941\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387941\nNSpid:\t1387941\nNSpgid:\t1387941\nNSsid:\t1387941\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23532 kB\nVmRSS:\t   23532 kB\nRssAnon:\t    1972 kB\nRssFile:\t   21560 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t6\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934545,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934544,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524",
+          "payloadBackupName": "seforim.db.migration-backup.504F52C5-CAD2-4842-A721-F8AF3678B524",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934537,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934535,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A",
+          "stagedPayloadName": "seforim.db.migrating.1387941-AE21062E-3561-4767-9302-F7B8BE4B3B6A",
+          "transactionID": "504F52C5-CAD2-4842-A721-F8AF3678B524",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "35fc24e24ca4959000fa123baf737a5f4539457032c7e29d9d00781dc543db44"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:36.427210+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.16659644000174012,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-unsafe-name",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387941,
+        "signal": {
+          "at": "2026-12-01T22:15:36.366598+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387941
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-unsafe-name/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387942,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:36.407931+00:00"
+      },
+      "scenario": "record-unsafe-name",
+      "started_at": "2026-12-01T22:15:36.157075+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-unsafe-name",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 639,
+          "sha256": "d297b2f06c59f471f0ae2289116b21cfdf8cfda3c6a3201a3d0302442cb660cf"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66137,
+          "sha256": "5e3d38d60472e7eed19aa31c666923fe4e48f696c3c5dd1ca3eb561a2d1aef58"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-colliding-payload": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 639,
+          "sha256": "d297b2f06c59f471f0ae2289116b21cfdf8cfda3c6a3201a3d0302442cb660cf"
+        },
+        "WITNESSES.json": {
+          "bytes": 66137,
+          "sha256": "5e3d38d60472e7eed19aa31c666923fe4e48f696c3c5dd1ca3eb561a2d1aef58"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 639,
+          "sha256": "d297b2f06c59f471f0ae2289116b21cfdf8cfda3c6a3201a3d0302442cb660cf"
+        },
+        "WITNESSES.json": {
+          "bytes": 66137,
+          "sha256": "5e3d38d60472e7eed19aa31c666923fe4e48f696c3c5dd1ca3eb561a2d1aef58"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-exact-staged-payload": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 639,
+          "sha256": "d297b2f06c59f471f0ae2289116b21cfdf8cfda3c6a3201a3d0302442cb660cf"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66137,
+          "sha256": "5e3d38d60472e7eed19aa31c666923fe4e48f696c3c5dd1ca3eb561a2d1aef58"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-exact-staged-payload": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-payload-conflict_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387949,
+          "status": "PASS"
+        },
+        {
+          "case": "record-payload-conflict_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387949,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934569,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387946,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture/shared/Otzaria/seforim.db.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934560,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-payload-conflict /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387946,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387946\nNgid:\t0\nPid:\t1387946\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387946\nNSpid:\t1387946\nNSpgid:\t1387946\nNSsid:\t1387946\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23556 kB\nVmRSS:\t   23556 kB\nRssAnon:\t    1972 kB\nRssFile:\t   21584 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t10\nnonvoluntary_ctxt_switches:\t1\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934570,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934569,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36",
+          "payloadBackupName": "seforim.db.migration-backup.EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934562,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934560,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8",
+          "stagedPayloadName": "seforim.db.migrating.1387946-46A8A478-3595-4208-B88E-C42036ECDCF8",
+          "transactionID": "EB8ADDE4-8693-4702-9BC0-4DEBA7FC6C36",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "57db58454c7f8f84b1d3e45426014d248dfcf66966af9af796147ada416a4f76"
+        }
+      },
+      "fault_identity": {
+        "device": 2049,
+        "inode": 1934575,
+        "size": 16384,
+        "type": "NSFileTypeRegular"
+      },
+      "finished_at": "2026-12-01T22:15:36.726910+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.1652280059934128,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-payload-conflict",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387946,
+        "signal": {
+          "at": "2026-12-01T22:15:36.647835+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387946
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-payload-conflict/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387949,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:36.691287+00:00"
+      },
+      "scenario": "record-payload-conflict",
+      "started_at": "2026-12-01T22:15:36.428734+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-payload-conflict",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 641,
+          "sha256": "ca6478c913a9033965241424d26d7208b71a787cebbd1e4260a86fa586949e5b"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66138,
+          "sha256": "aeb3fb662cd18a7aee857a238f2b7e3290e8c57a6771bf26dfa689d589516c93"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-conflicting-canonical-metadata": {
+          "bytes": 27,
+          "sha256": "1b93ae12988766d8f09cb6a80016ef2b1264f3f51584f902ad0023806932a7ef"
+        },
+        "retained-exact-canonical-metadata": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 641,
+          "sha256": "ca6478c913a9033965241424d26d7208b71a787cebbd1e4260a86fa586949e5b"
+        },
+        "WITNESSES.json": {
+          "bytes": 66138,
+          "sha256": "aeb3fb662cd18a7aee857a238f2b7e3290e8c57a6771bf26dfa689d589516c93"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 641,
+          "sha256": "ca6478c913a9033965241424d26d7208b71a787cebbd1e4260a86fa586949e5b"
+        },
+        "WITNESSES.json": {
+          "bytes": 66138,
+          "sha256": "aeb3fb662cd18a7aee857a238f2b7e3290e8c57a6771bf26dfa689d589516c93"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-exact-canonical-metadata": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 27,
+          "sha256": "1b93ae12988766d8f09cb6a80016ef2b1264f3f51584f902ad0023806932a7ef"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 641,
+          "sha256": "ca6478c913a9033965241424d26d7208b71a787cebbd1e4260a86fa586949e5b"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66138,
+          "sha256": "aeb3fb662cd18a7aee857a238f2b7e3290e8c57a6771bf26dfa689d589516c93"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-exact-canonical-metadata": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 27,
+          "sha256": "1b93ae12988766d8f09cb6a80016ef2b1264f3f51584f902ad0023806932a7ef"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "record-metadata-conflict_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387952,
+          "status": "PASS"
+        },
+        {
+          "case": "record-metadata-conflict_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387952,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 1934595,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "before-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387951,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture/shared/Otzaria/seforim.db.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 1934586,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish record-metadata-conflict /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387951,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387951\nNgid:\t0\nPid:\t1387951\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t128\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387951\nNSpid:\t1387951\nNSpgid:\t1387951\nNSsid:\t1387951\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23444 kB\nVmRSS:\t   23444 kB\nRssAnon:\t    1972 kB\nRssFile:\t   21472 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 1934596,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 1934595,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649",
+          "payloadBackupName": "seforim.db.migration-backup.3F4153A5-D4D0-41E2-B0E1-C6278C97C649",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 1934588,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 1934586,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF",
+          "stagedPayloadName": "seforim.db.migrating.1387951-B6572C68-7F57-45C1-99EB-ACD409CDAEDF",
+          "transactionID": "3F4153A5-D4D0-41E2-B0E1-C6278C97C649",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "ed84d27b61e98435afd4c7ff95fa784a7342fe91675f3f1aefb07a71c4a6dc74"
+        }
+      },
+      "finished_at": "2026-12-01T22:15:37.022206+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.16647603298770264,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "record-metadata-conflict",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387951,
+        "signal": {
+          "at": "2026-12-01T22:15:36.936008+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387951
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/record-metadata-conflict/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "before"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387952,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:36.983338+00:00"
+      },
+      "scenario": "record-metadata-conflict",
+      "started_at": "2026-12-01T22:15:36.727983+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "record-metadata-conflict",
+        "skipped": 0
+      }
+    },
+    {
+      "after_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "3b875e881bcfa101975eaa0f0936514c2040720fbdf4f4aa3ba6e321eb70f944"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "REPAIRED": {
+          "bytes": 63,
+          "sha256": "6c43dfa868c0140073e889bbeddb0c6583057e255307077729182a7e15d4ac14"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "43485472b264717c0fb298d20e9cffcceb5ea7b1b02d2af60ea19fc0168d82b8"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_kill_tree": {
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "3b875e881bcfa101975eaa0f0936514c2040720fbdf4f4aa3ba6e321eb70f944"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "43485472b264717c0fb298d20e9cffcceb5ea7b1b02d2af60ea19fc0168d82b8"
+        },
+        "legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387954-FA417C0F-AEFC-4595-B041-1500CBBAA839": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migration-backup.8B7F879D-2551-433C-8000-D5ECD257D2A4": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.8B7F879D-2551-433C-8000-D5ECD257D2A4": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_recovery_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "3b875e881bcfa101975eaa0f0936514c2040720fbdf4f4aa3ba6e321eb70f944"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "43485472b264717c0fb298d20e9cffcceb5ea7b1b02d2af60ea19fc0168d82b8"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-exact-previous-metadata": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387954-FA417C0F-AEFC-4595-B041-1500CBBAA839": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "531fcbf4758b7716f4358609939c9b728a8c85390169bce329691904d605759d"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.8B7F879D-2551-433C-8000-D5ECD257D2A4": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "before_repair_tree": {
+        "ORIGINAL-PENDING.json": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        },
+        "PUBLISH-CHECKPOINT.json": {
+          "bytes": 644,
+          "sha256": "3b875e881bcfa101975eaa0f0936514c2040720fbdf4f4aa3ba6e321eb70f944"
+        },
+        "READY-FOR-REPAIR": {
+          "bytes": 5,
+          "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+        },
+        "WITNESSES.json": {
+          "bytes": 66140,
+          "sha256": "43485472b264717c0fb298d20e9cffcceb5ea7b1b02d2af60ea19fc0168d82b8"
+        },
+        "outside-sentinel": {
+          "bytes": 29,
+          "sha256": "d66c6f1717dd14027ce82548edf45d7f2c90687f5a2b51e0a5cf2038df53f357"
+        },
+        "retained-exact-previous-metadata": {
+          "bytes": 27,
+          "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "retained-unavailable-legacy/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+        },
+        "shared/Otzaria/seforim-installation.json": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim-installation.json.migrating.1387954-FA417C0F-AEFC-4595-B041-1500CBBAA839": {
+          "bytes": 51,
+          "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+        },
+        "shared/Otzaria/seforim.db": {
+          "bytes": 16384,
+          "sha256": "531fcbf4758b7716f4358609939c9b728a8c85390169bce329691904d605759d"
+        },
+        "shared/Otzaria/seforim.db.migration-backup.8B7F879D-2551-433C-8000-D5ECD257D2A4": {
+          "bytes": 16384,
+          "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+        },
+        "shared/Otzaria/seforim.db.migration-pending.json": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        },
+        "shared/Otzaria/unrelated.migrating.keep": {
+          "bytes": 42,
+          "sha256": "db6f83f01c34f83ff148fd4f90a00ee7fb4d0c41ba4e4d949983af59c9153987"
+        },
+        "shared/notes-bookmarks-settings": {
+          "bytes": 37,
+          "sha256": "f2f690f14369af61b43dda1a7ca85471e4784e31234697b9bac8eabf5fa233a4"
+        }
+      },
+      "cases": [
+        {
+          "case": "published-incomplete-prior_preserves_unresolved_state",
+          "details": {
+            "all_shared_bytes_unchanged": true,
+            "outside_sentinel_unchanged": true,
+            "record_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387955,
+          "status": "PASS"
+        },
+        {
+          "case": "published-incomplete-prior_retries_after_exact_repair",
+          "details": {
+            "incoming_metadata_exact_or_absent": true,
+            "incoming_payload_exact": true,
+            "legacy_originals_retained": true,
+            "original_validator_accepts": true,
+            "outside_sentinel_retained": true,
+            "pending_record_retired": true,
+            "settings_retained": true,
+            "unrelated_staging_name_retained": true
+          },
+          "effective_uid": 1000,
+          "pid": 1387955,
+          "status": "PASS"
+        }
+      ],
+      "checkpoint": {
+        "all_pair_witnesses_exact": true,
+        "candidate_identity": {
+          "device": 2049,
+          "inode": 2196461,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "observed": {
+          "api": "rename",
+          "boundary": "after-final-payload-move-after-metadata-publication",
+          "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture/shared/Otzaria/seforim.db",
+          "effective_uid": 1000,
+          "mechanism": "test-child-libc-rename-interposition",
+          "pid": 1387954,
+          "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+          "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture/shared/Otzaria/seforim.db.migrating.1387954-FA417C0F-AEFC-4595-B041-1500CBBAA839"
+        },
+        "previous_identity": {
+          "device": 2049,
+          "inode": 2196456,
+          "size": 16384,
+          "type": "NSFileTypeRegular"
+        },
+        "process_identity": {
+          "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries publish published-incomplete-prior /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture ",
+          "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "pid": 1387954,
+          "status": "Name:\tmigration-recov\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1387954\nNgid:\t0\nPid:\t1387954\nPPid:\t1387818\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t128\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1387954\nNSpid:\t1387954\nNSpgid:\t1387954\nNSsid:\t1387954\nKthread:\t0\nVmPeak:\t   73148 kB\nVmSize:\t   73060 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23408 kB\nVmRSS:\t   23408 kB\nRssAnon:\t    1976 kB\nRssFile:\t   21432 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     492 kB\nVmLib:\t   64488 kB\nVmPTE:\t     116 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t12\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        },
+        "record": {
+          "destinationMetadataName": "seforim-installation.json",
+          "destinationPayloadName": "seforim.db",
+          "incomingMetadata": {
+            "device": 2049,
+            "inode": 2196462,
+            "size": 51,
+            "type": "NSFileTypeRegular"
+          },
+          "incomingPayload": {
+            "device": 2049,
+            "inode": 2196461,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "kind": "database",
+          "metadataBackupName": "seforim-installation.json.migration-backup.8B7F879D-2551-433C-8000-D5ECD257D2A4",
+          "payloadBackupName": "seforim.db.migration-backup.8B7F879D-2551-433C-8000-D5ECD257D2A4",
+          "previousMetadata": {
+            "device": 2049,
+            "inode": 2196458,
+            "size": 27,
+            "type": "NSFileTypeRegular"
+          },
+          "previousPayload": {
+            "device": 2049,
+            "inode": 2196456,
+            "size": 16384,
+            "type": "NSFileTypeRegular"
+          },
+          "profileID": "production",
+          "stagedMetadataName": "seforim-installation.json.migrating.1387954-FA417C0F-AEFC-4595-B041-1500CBBAA839",
+          "stagedPayloadName": "seforim.db.migrating.1387954-FA417C0F-AEFC-4595-B041-1500CBBAA839",
+          "transactionID": "8B7F879D-2551-433C-8000-D5ECD257D2A4",
+          "version": 1
+        },
+        "record_digest": {
+          "bytes": 941,
+          "sha256": "24f26f0fd7f7d051e8a395507084686d5eea28ce0f893f3694da2156d0fe666c"
+        }
+      },
+      "fault": "Prior metadata retained out of transaction; canonical payload corrupted in place at same size/inode",
+      "finished_at": "2026-12-01T22:15:37.296575+00:00",
+      "fixture": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture",
+      "prepare_exit": 0,
+      "prepare_seconds": 0.16537034600332845,
+      "publisher": {
+        "command": [
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/migration-recovery-boundaries",
+          "publish",
+          "published-incomplete-prior",
+          "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture"
+        ],
+        "exit": -9,
+        "pid": 1387954,
+        "signal": {
+          "at": "2026-12-01T22:15:37.232385+00:00",
+          "name": "SIGKILL",
+          "only_owned_child": true,
+          "pid": 1387954
+        }
+      },
+      "publisher_environment": {
+        "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/boundary-checkpoint.so",
+        "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture/PUBLISH-CHECKPOINT.json",
+        "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/boundaries-a7c8f415/runs/published-incomplete-prior/fixture/shared/Otzaria/seforim.db",
+        "OTZ_INTERRUPT_PHASE": "after"
+      },
+      "recovery": {
+        "exit": 0,
+        "pid": 1387955,
+        "preload": false,
+        "repair_at": "2026-12-01T22:15:37.274670+00:00"
+      },
+      "scenario": "published-incomplete-prior",
+      "started_at": "2026-12-01T22:15:37.023351+00:00",
+      "summary": {
+        "failed": 0,
+        "native_index_engine": false,
+        "native_ui": false,
+        "passed": 2,
+        "power_loss": false,
+        "preload_in_recovery": false,
+        "scenario": "published-incomplete-prior",
+        "skipped": 0
+      }
+    }
+  ],
+  "finished_at": "2026-12-01T22:15:37.302477+00:00",
+  "fixture_adapter": {
+    "action": "Remove only @main; do not execute original scenarios",
+    "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+  },
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 71390,
+      "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationRecoveryBoundaryControls.swift": {
+      "bytes": 15357,
+      "sha256": "637f1bfaf2c927c2802e22d5ad5348cf81c88d5701ae77683f0030e0907791d1"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "native_index_engine": false,
+  "native_ui": false,
+  "owned_child_cleanup": [],
+  "power_loss": false,
+  "previous_full_suites_executed": false,
+  "production_corpus": false,
+  "runner": {
+    "bytes": 16804,
+    "sha256": "7fee6d8acf3d8b89e96cda76272b157a593fe6ab0f6c02ee3cc3342e478ea863"
+  },
+  "scenarios": [
+    "database-already-published",
+    "database-legacy-metadata-absent",
+    "cross-index-database-cleanup",
+    "record-malformed",
+    "record-version",
+    "record-kind",
+    "record-profile",
+    "record-unsafe-name",
+    "record-payload-conflict",
+    "record-metadata-conflict",
+    "published-incomplete-prior"
+  ],
+  "schema": "otz-pro02.pending-migration-boundaries/1",
+  "started_at": "2026-12-01T22:15:24.602906+00:00",
+  "status": "PASS_EXECUTED_PENDING_BOUNDARIES",
+  "summary": {
+    "failed": 0,
+    "passed": 22,
+    "scenarios": 11,
+    "skipped": 0
+  },
+  "support_driver": {
+    "bytes": 13864,
+    "sha256": "c016dbb8f340383cca031f1a161228c0a33aa9c42c1d5adba4f48b175673d594"
+  },
+  "user": "ubuntu"
+}
