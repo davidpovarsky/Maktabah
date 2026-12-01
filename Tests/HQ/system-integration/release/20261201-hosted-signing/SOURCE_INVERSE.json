@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PROPOSAL_NOT_DISPATCHED",
+  "base": "42ff934aa2ce461d89c273963d4ee05ff784cf81",
+  "root": "C:\\Users\\DAVID\\Code\\Maktabah-system-r1-hosted-signing-review-20261201",
+  "canonical": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+  "inverse": [
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "originalSHA256": "540fefa8c4f9ed1acfdd50a889087ff72a2be2b7cadbd6250706770878313f4a",
+      "candidateSHA256": "130855dccc0220d24fc5836f3e8d427f3d64b4c6fee762b00844479a454ab196",
+      "inverseByteEqual": true,
+      "edits": 2
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "originalSHA256": "47ae99f492f8e2b5e254ce4086a99183875e202917495f00099b76a3c5e90e17",
+      "candidateSHA256": "347178bfd90982f9f191da971bcc9273ca5c155d1d141b67e3932b077a6b8997",
+      "inverseByteEqual": true,
+      "edits": 5
+    },
+    {
+      "path": "Scripts/CI/test-retain-testflight-private-evidence.py",
+      "originalSHA256": "d7c0b8242c696c86b4153aec720454d51d544c228a0f09ee76bac7628155323d",
+      "candidateSHA256": "5abefd49662e786f03c4a2a969f39f133cafd40d5b6604e59843e2cad51ce653",
+      "inverseByteEqual": true,
+      "edits": 1
+    }
+  ],
+  "patch": {
+    "bytes": 7853,
+    "sha256": "fd7db141b657e5011c1958c2c863a2923f8af47907a425d44410151257201818"
+  },
+  "sourceControlOnly": true,
+  "nativeOrSigningAcceptance": false
+}

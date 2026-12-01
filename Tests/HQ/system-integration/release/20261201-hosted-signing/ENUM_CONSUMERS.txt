@@ -1,0 +1,5 @@
+42ff934aa2ce461d89c273963d4ee05ff784cf81:Scripts/CI/retain-testflight-private-evidence.py:114:            'runner_name': job['runner_name'], 'runner_kind': 'SELF_HOSTED_OWNER_MAC',
+42ff934aa2ce461d89c273963d4ee05ff784cf81:Scripts/CI/retain-testflight-private-evidence.py:267:    closure = {'schema': 'otzaria.private-testflight-evidence/1',
+42ff934aa2ce461d89c273963d4ee05ff784cf81:Scripts/CI/retain-testflight-private-evidence.py:269:               'producer_kind': 'github-actions-self-hosted', 'artifact_kind': 'private-release-asset', **context,
+42ff934aa2ce461d89c273963d4ee05ff784cf81:Scripts/CI/retain-testflight-private-evidence.py:288:    receipt = {'schema': 'otzaria.private-testflight-evidence-retention/1',
+42ff934aa2ce461d89c273963d4ee05ff784cf81:Scripts/CI/test-retain-testflight-private-evidence.py:139:            self.assertEqual(context['runner_kind'], 'SELF_HOSTED_OWNER_MAC')

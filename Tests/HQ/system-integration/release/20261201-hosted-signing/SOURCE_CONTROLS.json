@@ -1,0 +1,104 @@
+{
+  "status": "PASS_SOURCE_CONTROLS_ONLY",
+  "startedAt": "2026-12-01T02:33:18.504332+00:00",
+  "base": "42ff934aa2ce461d89c273963d4ee05ff784cf81",
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "bytes": 63775,
+      "sha256": "130855dccc0220d24fc5836f3e8d427f3d64b4c6fee762b00844479a454ab196"
+    },
+    {
+      "path": "Scripts/CI/retain-testflight-private-evidence.py",
+      "bytes": 21038,
+      "sha256": "347178bfd90982f9f191da971bcc9273ca5c155d1d141b67e3932b077a6b8997"
+    },
+    {
+      "path": "Scripts/CI/test-retain-testflight-private-evidence.py",
+      "bytes": 18689,
+      "sha256": "5abefd49662e786f03c4a2a969f39f133cafd40d5b6604e59843e2cad51ce653"
+    },
+    {
+      "path": "Scripts/CI/retain-current-miniapps-evidence.py",
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    {
+      "path": "Scripts/CI/test-retain-current-miniapps-evidence.py",
+      "bytes": 14671,
+      "sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1"
+    },
+    {
+      "path": "Scripts/CI/test-owner-release-approval.py",
+      "bytes": 13175,
+      "sha256": "45a6917073d8153e84e7aab075fb1046842dde297e93e15a77656ba1d1c3210a"
+    },
+    {
+      "path": "Scripts/CI/verify-owner-release-approval.py",
+      "bytes": 9969,
+      "sha256": "ab0da734ad6328da65da410e4d09d4e2911e423c82d7808df452fe8dae90aaaa"
+    },
+    {
+      "path": "original/ios-testflight.yml",
+      "bytes": 63703,
+      "sha256": "540fefa8c4f9ed1acfdd50a889087ff72a2be2b7cadbd6250706770878313f4a"
+    }
+  ],
+  "nativeAcceptance": false,
+  "signingAcceptance": false,
+  "serviceCalls": 0,
+  "commands": [
+    {
+      "name": "retention",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-retain-testflight-private-evidence.py"
+      ],
+      "timeoutSeconds": 120,
+      "status": "PASS",
+      "returncode": 0,
+      "elapsedSeconds": 1.426,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 2336,
+        "sha256": "e6b5fc87718654128ec797a506c3d7dbed289a86a39165c0be0310cb2b94c7f3"
+      }
+    },
+    {
+      "name": "owner-wiring",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-owner-release-approval.py",
+        "OwnerReleaseControls.test_testflight_requires_gate_before_signing",
+        "OwnerReleaseControls.test_wiring_control_rejects_detached_or_failure_ignoring_signing_job"
+      ],
+      "timeoutSeconds": 120,
+      "status": "PASS",
+      "returncode": 0,
+      "elapsedSeconds": 0.177,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 404,
+        "sha256": "0f102ce7d4e5b3557eda681ca8aaa01cd7dbe57a614e60a839797bc131053b11"
+      }
+    }
+  ],
+  "workflow": {
+    "yamlParsed": true,
+    "allOtherParsedFieldsEqual": true,
+    "unchangedSigningSteps": 85,
+    "unchangedOwnerSteps": 5,
+    "default": "standard",
+    "timeoutMinutes": 210,
+    "newRunsOn": "${{ fromJSON(inputs.runner_route == 'hosted' && '[\"xcode-27\"]' || inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-final-20261124\",\"xcode-27\"]') }}"
+  },
+  "finishedAt": "2026-12-01T02:33:20.273859+00:00"
+}

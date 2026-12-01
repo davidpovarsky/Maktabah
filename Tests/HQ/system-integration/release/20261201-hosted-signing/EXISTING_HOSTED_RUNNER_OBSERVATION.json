@@ -1,0 +1,34 @@
+{
+  "jobs": [
+    {
+      "active_steps": [
+        {
+          "conclusion": null,
+          "name": "Restore qualified native input and execute the full original SDK",
+          "number": 9,
+          "status": "in_progress"
+        }
+      ],
+      "completed_at": null,
+      "completed_steps": 8,
+      "conclusion": null,
+      "id": 142334423468,
+      "labels": [
+        "xcode-27"
+      ],
+      "name": "original-editor-framework",
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000028121,
+      "runner_name": "GitHub Actions 1000028121",
+      "started_at": "2026-12-01T01:54:22Z",
+      "status": "in_progress"
+    }
+  ],
+  "observedAt": "2026-12-01T02:33:45.691281+00:00",
+  "readNumber": 20,
+  "runConclusion": null,
+  "runID": 46556981965,
+  "runStatus": "in_progress",
+  "source": "339c05660c4721bc1349ec1389c586e9593e09e9",
+  "updatedAt": "2026-12-01T01:54:23Z"
+}

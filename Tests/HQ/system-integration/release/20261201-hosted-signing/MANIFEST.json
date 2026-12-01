@@ -1,0 +1,51 @@
+{
+  "status": "PASS_SOURCE_CONTROLS_ONLY",
+  "base": "42ff934aa2ce461d89c273963d4ee05ff784cf81",
+  "codeCommit": "ba539473ca22a7eee3af1116d73dd15b5b26ba0f",
+  "tests": {
+    "retentionOriginalMethods": 12,
+    "retentionAddedMethods": 1,
+    "addedRefusalSubcases": 13,
+    "originalOwnerWiringMethods": 2
+  },
+  "publicSourcesOnly": true,
+  "nativeOrSigningAcceptance": false,
+  "files": [
+    {
+      "path": "ENUM_CONSUMERS.txt",
+      "bytes": 897,
+      "sha256": "d4f8a87627dd6a1b51af384e68a243f555df7a0dbce8a61e82e2c48e66be0339"
+    },
+    {
+      "path": "EXISTING_HOSTED_RUNNER_OBSERVATION.json",
+      "bytes": 935,
+      "sha256": "d38b61e17ec16ad0275ff6dd9ef2ba5c09e4d12bb366eb4dffda417a28eb48b5"
+    },
+    {
+      "path": "owner-wiring-controls.stderr.log",
+      "bytes": 404,
+      "sha256": "0f102ce7d4e5b3557eda681ca8aaa01cd7dbe57a614e60a839797bc131053b11"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2186,
+      "sha256": "6ced4edbeb0ca51a42627a01cf556a42b9dc2322f926f629376718ec49dbd7d4"
+    },
+    {
+      "path": "retention-controls.stderr.log",
+      "bytes": 2336,
+      "sha256": "e6b5fc87718654128ec797a506c3d7dbed289a86a39165c0be0310cb2b94c7f3"
+    },
+    {
+      "path": "SOURCE_CONTROLS.json",
+      "bytes": 3514,
+      "sha256": "1ff79a502dc02fd36d54854efbe10dd90cc6d94842fb9b10706e245ff0484710"
+    },
+    {
+      "path": "SOURCE_INVERSE.json",
+      "bytes": 1420,
+      "sha256": "d3f9421f4b550ed7499dfbe0639eac10168b6f44841b47a7d5715ad05d631424"
+    }
+  ],
+  "rawWindowsJSONLineEndings": "Preserved CRLF in SOURCE_INVERSE.json and EXISTING_HOSTED_RUNNER_OBSERVATION.json; no raw receipt was rewritten."
+}
