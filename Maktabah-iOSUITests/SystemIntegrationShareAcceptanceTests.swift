@@ -7,8 +7,13 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
     @MainActor
     func testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp() async throws {
         let input = try prepareRuntime()
-        _ = try await openForeignHost(input)
+        let host = try await openForeignHost(input)
         try openShareSurface(.action)
+        let sharedQuery = try element("system-share-query")
+        let receivedText = try XCTUnwrap(sharedQuery.value as? String)
+        XCTAssertTrue(receivedText.utf8.elementsEqual(
+            host.note.trimmingCharacters(in: .whitespacesAndNewlines).utf8),
+            "Action must receive the actual Safari selection before its query is replaced.")
         _ = try openOriginalSource(input)
         try element("system-share-use-source").tap()
         try waitUntil("Action extension finishes to foreign host") {
