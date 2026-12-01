@@ -1,0 +1,83 @@
+{
+  "application_source_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+  "application_trees": {
+    "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
+    "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
+    "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
+    "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
+  },
+  "approved_component_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+  "build_configuration_source_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
+  "canonical_ref_updated": false,
+  "catalog_proposal": {
+    "added_bytes": 694,
+    "after_sha256": "327d55eb8a311bd23e3e126fab794a18a1057cce18fd699f37289441f5a2e5c4",
+    "before_sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d",
+    "locales": [
+      "ar",
+      "en",
+      "he",
+      "id"
+    ],
+    "patch_sha256": "3fc6b7af7a93be8e50cad7ef321685b81ed4a246b16035da8c44250779d001d9",
+    "prior_attribution_preserved": true
+  },
+  "changed_product_paths": [
+    "Source/Localizable.xcstrings"
+  ],
+  "complete_product_delta_count": 372,
+  "executed_preparer_sha256": "5b116452dae1974c64b882c0878b81d249ce6210885b0bc84bea149db44e969d",
+  "manifest_sha256": "8af22365d881a4e4b746578ac34d2d42876ec204d6f94a01cbc0e07e9889565c",
+  "native_ui_executed": 0,
+  "original_cli_host_adapter": {
+    "Podfile": {
+      "bytes": 4043,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "c97c4ceed3d9593bf0bf1392bd24d6cca2f91943",
+      "sha256": "3612f74206bb7a8b93848da03254e4e3b15e316b76a2d391d208cb8fa9a99194"
+    },
+    "Scripts/Native/react-native-host-config.cjs": {
+      "bytes": 2473,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "195c82eeee368152eeb26c9202e3b89a3b220e12",
+      "sha256": "9161e44709776f7af21a739fdb4cc635675efe10870d6b03a39138e8411cf9ba"
+    }
+  },
+  "original_preparer_sha256": "8f221763965b340e3328cdda6d1c70abf8ad0b1a63d3e695cf96818f072e37f1",
+  "performance_acceptance": false,
+  "preserved_contracts": [
+    "all previous accepted components and reviewed merges",
+    "original official corpus assets and counts",
+    "all original selected cases and workloads",
+    "engine/resource/SDK artifact inputs",
+    "all original validators"
+  ],
+  "previous_binding_sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa",
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 12598,
+      "execution_input_count": 45,
+      "sha256": "5f074a6a683ceb8c37d325389534b3708b5ae621611be6d3d3f1ab9ee4793722"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 17044,
+      "execution_input_count": 67,
+      "sha256": "395278ad76d7c47ed6fe0c0c18886ae0fb8c19e0d31e781c4170dac70123b473"
+    }
+  },
+  "registered_native_test_tree": "34bd83cb3e3d6707537e0cc40ee4b580a5e0af27",
+  "retained_sdk_notice": {
+    "component_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+    "new_sdk_intake": false,
+    "notice_sha256": "4c2147419f52f0eea7dea8099b11ba3fef8a27027fcbf9861076219ea7894608",
+    "sdk_source_sha": "339c05660c4721bc1349ec1389c586e9593e09e9"
+  },
+  "review_origin_sha": "602fe7bf12db12a155e7fcfa51a96622f9d8cb87",
+  "reviewed_native_test_paths": [],
+  "schema": "otzaria.r1.catalog-source-binding-preparation/1",
+  "sdk_qualification_granted": false,
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
+  "testflight_uploaded": false
+}

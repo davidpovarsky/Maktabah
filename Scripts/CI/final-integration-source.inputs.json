@@ -57,6 +57,7 @@
     "shared_original_account_exchange_ui": "7f956284abf4c07d00a2db5c91187eaca7bfdcc6",
     "stable_native_group_segments": "816672732d0c96f192a2a2af22f405df67855272",
     "study_workspace_locale": "a30962719873962e18b08fa1ad7a9df6a925fc72",
+    "system_r1_catalog_save_error_20261201": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
     "system_r1_exact_toc_acceptance_de926977": "de9269774dca13c8219a067975e18e28ebf6adde",
     "system_r1_original_native_menus_and_acceptance_6f8f7500": "6f8f7500247e3fba240a6e9bb967e14b6547e1c6",
     "system_r1_sdk_notice_339c0566": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
@@ -96,11 +97,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+  "application_source_sha": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
   "application_trees": {
     "Maktabah-iOSUITests": "5192db5d4362f5075f665647c3f2349f7df3e15d",
     "Maktabah.xcodeproj": "73096703713035d7d74e50e7b439b83c33f46a0f",
-    "Source": "c6a8f96042f11ab261d76ceeb0ec0e3eeea6918b",
+    "Source": "800df367f6a797e65eaa31cffe2d700ac4e2303b",
     "Vendor": "06073c9dc9cc80cfda2584ae152978deeefd8f04"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
@@ -115,18 +116,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "9f796999f9f37ac7604865702f5fc51960a3c965",
+    "application_source_sha": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 415194,
+      "bytes": 417514,
       "kind": "blob",
       "mode": "100644",
-      "object": "a6ae805759368e09ee99661cf041d9bd171bac8c",
-      "sha256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1"
+      "object": "c7340d4c1e176284cf4d0b31778deccc6cd8f89a",
+      "sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa"
     },
-    "manifest_source": "5a88583daf9f94204f107f1e4ad8e710e29c740e",
+    "manifest_source": "122df2d2b908695ea7b302b3721fb9c21da3ce80",
     "purpose": "Preserve the complete prior source-only binding and accepted component/merge provenance; no historical native credit.",
-    "sha256": "e0f082a71531dc57fbdb862cd7e7ff01e3f98365ffa645af9cf857f1b7dd1cc1"
+    "sha256": "be10a9a78704454a2f1248c167b9fa16391c10b8e83b49558fb748a2648842fa"
   },
   "product_delta": [
     {
@@ -1154,6 +1155,13 @@
           "mode": "100644",
           "object": "ff0a5b7472f10e97480cb197ca4518157a8723ac",
           "sha256": "6742822e85758a6650e5f54fcf3a7a7510f585e9a615996b26ba0a34049e0dfa"
+        },
+        "system_r1_catalog_save_error_20261201": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
         "system_r1_exact_toc_acceptance_de926977": {
           "bytes": 5988,
@@ -2262,6 +2270,13 @@
           "object": "f3958b83b551c6c05b6c34efbf5dc0ddf4b18f85",
           "sha256": "ce8ca34400da1458e51a1356e1f9c3591baef161333131280a51f2c66940bd9f"
         },
+        "system_r1_catalog_save_error_20261201": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "system_r1_exact_toc_acceptance_de926977": {
           "bytes": 21971,
           "kind": "blob",
@@ -3094,6 +3109,13 @@
           "mode": "100644",
           "object": "74f4fb173e123bc322bb75b8ac746ae049131282",
           "sha256": "517baf0bdb8900127ae5e3bd58a5bed8d8fe4cfc7494890acba431c18685bbce"
+        },
+        "system_r1_catalog_save_error_20261201": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
         "system_r1_exact_toc_acceptance_de926977": {
           "bytes": 86337,
@@ -3939,6 +3961,13 @@
           "object": "43d0b2a31f90da0dbf012df367e2c8394a08c355",
           "sha256": "8808021db3164018cae6517bea106d35f05cbf50defca3a2558368603d6d7ee2"
         },
+        "system_r1_catalog_save_error_20261201": {
+          "bytes": 39958,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e999e366cf057bca5b7c6f32ab4ff4b85f30b20e",
+          "sha256": "74486e2bea71f855df6f7cef5147ba0dd39fbbfaac1e743c8c489079e1a1d42e"
+        },
         "system_r1_exact_toc_acceptance_de926977": {
           "bytes": 39958,
           "kind": "blob",
@@ -4611,6 +4640,13 @@
           "mode": "100644",
           "object": "ed7eaacdd03eca57dbc4ed6019e304c0f217f7c4",
           "sha256": "8ab9c6130fc2ead55d321e1142e5c74e4796b0a3e1b420ea68333dd5211ea998"
+        },
+        "system_r1_catalog_save_error_20261201": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "system_r1_exact_toc_acceptance_de926977": {
           "bytes": 15603,
@@ -8815,11 +8851,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 413501,
+        "bytes": 414195,
         "kind": "blob",
         "mode": "100644",
-        "object": "61fe4e5f53a2c019dca6050e46f442399d241048",
-        "sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d"
+        "object": "7fb8a0abb34459039740f1e73775701fad40c5c6",
+        "sha256": "327d55eb8a311bd23e3e126fab794a18a1057cce18fd699f37289441f5a2e5c4"
       },
       "before": {
         "bytes": 340316,
@@ -8828,16 +8864,16 @@
         "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
         "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "system_r1_catalog_save_error_20261201",
       "path": "Source/Localizable.xcstrings",
       "previous_source_attribution": {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 363557,
+          "bytes": 413501,
           "kind": "blob",
           "mode": "100644",
-          "object": "48a2a25209daac0d9479ef6dd167f5cb1a4ed3e6",
-          "sha256": "d24d0b3bd53289859a6a30953d26a515385fc66e93149d56354d742eccd76769"
+          "object": "61fe4e5f53a2c019dca6050e46f442399d241048",
+          "sha256": "5ced602d732ec9cbe7dd31522c78d4e1078865186b7563d17a3fc1ab99eaee5d"
         },
         "before": {
           "bytes": 340316,
@@ -8846,8 +8882,27 @@
           "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
           "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
         },
-        "component": "wave3_original_component_localization",
-        "path": "Source/Localizable.xcstrings"
+        "component": "release_completion_retained_source_df87ef96",
+        "path": "Source/Localizable.xcstrings",
+        "previous_source_attribution": {
+          "adoption": "UNCHANGED_COMPONENT_OBJECT",
+          "after": {
+            "bytes": 363557,
+            "kind": "blob",
+            "mode": "100644",
+            "object": "48a2a25209daac0d9479ef6dd167f5cb1a4ed3e6",
+            "sha256": "d24d0b3bd53289859a6a30953d26a515385fc66e93149d56354d742eccd76769"
+          },
+          "before": {
+            "bytes": 340316,
+            "kind": "blob",
+            "mode": "100644",
+            "object": "511a85ca4442f82c7f9edbe5303eacf073730017",
+            "sha256": "af09522860989af555e8c0423fae89ec293e4b76119ac7e06c8a2f8bb819bb46"
+          },
+          "component": "wave3_original_component_localization",
+          "path": "Source/Localizable.xcstrings"
+        }
       }
     },
     {
