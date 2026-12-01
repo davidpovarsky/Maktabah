@@ -1,0 +1,34 @@
+{
+  "current_free_bytes": 1490399232,
+  "darwin_runtime": "NOT_RUN",
+  "disk_after_portable_compile": 1736839168,
+  "disk_after_worktree": 2167758848,
+  "disk_before_worktree": 2958434304,
+  "heartbeat": {
+    "agent_id": "agent-0ca4d2ae2c7943fc939bf4f524be96d0",
+    "conversation_id": "conv-8ee4e669cfa2426aafa1bfd16c76c588",
+    "run": "chat-b794bbfcabb9479999c25e041bfe4876"
+  },
+  "original_lock_runtime": "NOT_RUN",
+  "platform_guards": {
+    "executable_exit": 77,
+    "runner_exit": 77
+  },
+  "portable_compile_first": {
+    "diagnostic": "Existing unchanged original source unreachable-code warning promoted by -warnings-as-errors at line807.",
+    "exit": 1,
+    "raw_evidence": "portable-shape-v1"
+  },
+  "portable_compile_second": {
+    "errors": 0,
+    "exit": 0,
+    "raw_evidence": "portable-shape-v2",
+    "reason_for_repeat": "Preserve original code-generation warning without warnings-as-errors; no source alteration or suppression.",
+    "seconds": 5.045,
+    "warnings": 1
+  },
+  "prior_suites_repeated": [],
+  "product_source_changes": [],
+  "source_commit": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
+  "source_pins": "Tests/HQ/otz-pro02-lock-qa-20261201/INPUTS.json"
+}
