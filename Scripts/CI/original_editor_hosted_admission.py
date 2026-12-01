@@ -7,6 +7,7 @@ This adapter grants no application UI, physical-device or release acceptance.
 """
 from datetime import datetime
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import runpy
@@ -314,8 +315,12 @@ def current_mirror(root, config, evidence, api):
     def fetch(arguments):
         raw = subprocess.check_output(['gh', 'api', *arguments], cwd=root, timeout=90)
         return json.loads(raw)
-    release = fetch([endpoint])
-    pages = fetch([endpoint + '/assets?per_page=100', '--paginate', '--slurp'])
+    if 'OTZARIA_DEBUG_MIRROR_TRANSPORT' in os.environ:
+        import original_editor_debug_live_mirror as live_mirror
+        release, pages = live_mirror.fresh_mirror(root, config, evidence)
+    else:
+        release = fetch([endpoint])
+        pages = fetch([endpoint + '/assets?per_page=100', '--paginate', '--slurp'])
     require(isinstance(pages, list) and all(isinstance(page, list) for page in pages), 'Malformed mirror asset pages')
     assets = [value for page in pages for value in page]
     receipt = validate_mirror_metadata(config, release, assets)
