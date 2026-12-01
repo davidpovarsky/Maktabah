@@ -1,0 +1,111 @@
+{
+  "app_native_acceptance_granted": false,
+  "binary_sdk_admitted": false,
+  "debug_job_conclusion": "success",
+  "debug_job_id": 142440544804,
+  "evidence": {
+    "ACTUAL_RESTORATION.json": {
+      "bytes": 23389,
+      "sha256": "958e122f61150dc8c81af5e62d2d409af45eefb5578310e80178c53e15a23e40"
+    },
+    "README.md": {
+      "bytes": 10439,
+      "sha256": "c5e80c2b417adda4989410238ba84046a92446b8aa84e4d7aed65109163e65b7"
+    },
+    "baseline-original-source-selector.json": {
+      "bytes": 237,
+      "sha256": "65d3dddf92754a7fa88bb0477b1d5f5ea546ec8eea3c3ec1394c03ef9bda0931"
+    },
+    "baseline-original-source-selector.stderr": {
+      "bytes": 861,
+      "sha256": "d1e638d134e0e161eefceac3eef66d4d370afd79273e6a5456f986031707a910"
+    },
+    "baseline-original-source-selector.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "new-debug-controls-attempt1.log": {
+      "bytes": 2780,
+      "sha256": "d52bac4b1adf66c4a245803e1625f5c71228734668a6e4e567fbf362250ea887"
+    },
+    "new-preparation-controls-attempt1.log": {
+      "bytes": 1363,
+      "sha256": "68ac1752514a7741745077e48182adde4b360dd780fb874091a1e373a5c7893a"
+    },
+    "original-compatibility-0.log": {
+      "bytes": 9020,
+      "sha256": "6e3fcd27ee779901d0b8ffc314b98dee5562dddb3e74eb26fd01e41abdfa425a"
+    },
+    "original-compatibility-1.log": {
+      "bytes": 2011,
+      "sha256": "9ab2c12c76b11e496539d89df40df0010306f7896115df367aa834c223288550"
+    }
+  },
+  "native_jobs_launched": 0,
+  "new_controls": 24,
+  "original_compatibility_controls": 68,
+  "post_validation_non_semantic_normalization": [
+    {
+      "after_sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5",
+      "before_sha256": "0bbfb3f5c67fb5c7df420a9527ab3026b9009370721b6ef0e6c53e3881327274",
+      "change": "Removed one extra EOF newline; original final newline preserved",
+      "identical_ast_sha256": "3552ef7094a83bde8038410a8c9443f52afdd6bf1ecd2a75f7578eba6115ef38",
+      "path": "Scripts/CI/original_editor_current_hosted_ownership.py"
+    },
+    {
+      "after_sha256": "0997bd552e7cb459fcfaf572222864c63f1da74ab778eb28f31fa999d0b497ca",
+      "before_sha256": "7d8d4afb1caedc25b72921db95d31518474fb51753c6d9281a4b2b2d9879184c",
+      "change": "Removed one extra EOF newline; original final newline preserved",
+      "identical_ast_sha256": "dabd6e2885cebe47ed119e05529ed9db4a838b812888ac45490f55ad743ad8b7",
+      "path": "Scripts/CI/original_editor_hosted_admission.py"
+    }
+  ],
+  "release_acceptance_granted": false,
+  "schema": "otzaria.successful-debug-job-consumer-controls/1",
+  "sdk_run_id": 46588607805,
+  "sdk_source": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "sdk_workflow_conclusion": "failure",
+  "signing_assets_changed": 0,
+  "source_base": "1f7d95ee3137284dadfcae9976417673739445e9",
+  "source_inputs": {
+    "Scripts/CI/SDKPrivateMirror/prepare_debug_job_admission.py": {
+      "bytes": 19414,
+      "sha256": "f5fd31dce9764101d07cbc7eecff0df1c378edba10d9981f993b0744fe69d1e0"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_prepare_debug_job_admission.py": {
+      "bytes": 9698,
+      "sha256": "e993a2f3ac6b5a60cbea014755df5665eb2c8a6511ac4d7766577552db21a82b"
+    },
+    "Scripts/CI/current-hosted-sdk-ownership-review-38d21777.json": {
+      "bytes": 13667,
+      "sha256": "658677593baf6b7a167828ed6c65dbe232ee5a85deca6ba90e9728f89c675cd0"
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "bytes": 23218,
+      "sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5"
+    },
+    "Scripts/CI/original_editor_debug_job_admission.py": {
+      "bytes": 8007,
+      "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 46006,
+      "sha256": "0997bd552e7cb459fcfaf572222864c63f1da74ab778eb28f31fa999d0b497ca"
+    },
+    "Scripts/CI/original_editor_hosted_routes.py": {
+      "bytes": 6187,
+      "sha256": "34de7f6891122fa46ff6b2f8ecf23edc981628827a457893c192ee546919175d"
+    },
+    "Scripts/CI/test_original_editor_debug_job_admission.py": {
+      "bytes": 16973,
+      "sha256": "335d264a43e5e975864542de83955cf1d1e3a7825989f02038432670b9b14973"
+    }
+  },
+  "source_record_refusal_subcases": 196,
+  "status": "CONSUMER_CODE_CONTROLS_AND_ACTUAL_RESTORATION_PASS",
+  "unchanged_original_helpers": {
+    "Scripts/CI/SDKPrivateMirror/mirror_qualified_sdk.py": "324007629bbce7f5d4f5552b5295324404ae4a9f300dd61782e5e6cbe93a25b1",
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": "65b1801e4258a8eaf7553ce13896caebcf86715b8de5ee9cd9357a58446b6c56",
+    "Scripts/CI/retain-current-miniapps-evidence.py": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+  }
+}

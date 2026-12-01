@@ -1,0 +1,22 @@
+test_all_49_exact_source_records_require_bytes_blob_digest_and_presence (__main__.DebugScopeControls.test_all_49_exact_source_records_require_bytes_blob_digest_and_presence) ... ok
+test_all_original_required_steps_must_have_actually_succeeded (__main__.DebugScopeControls.test_all_original_required_steps_must_have_actually_succeeded) ... ok
+test_all_three_reviewed_source_selectors_are_independent (__main__.DebugScopeControls.test_all_three_reviewed_source_selectors_are_independent) ... ok
+test_every_original_asset_id_size_and_digest_remains_exact (__main__.DebugScopeControls.test_every_original_asset_id_size_and_digest_remains_exact) ... ok
+test_exact_source_tree_profile_and_job_scope_are_required (__main__.DebugScopeControls.test_exact_source_tree_profile_and_job_scope_are_required) ... ok
+test_explicit_successful_debug_job_preserves_failed_workflow_and_packet (__main__.DebugScopeControls.test_explicit_successful_debug_job_preserves_failed_workflow_and_packet) ... ok
+test_full_three_loader_explicitly_rejects_scoped_debug (__main__.DebugScopeControls.test_full_three_loader_explicitly_rejects_scoped_debug) ... ok
+test_immutable_packet_snapshot_is_not_rewritten_after_job_completion (__main__.DebugScopeControls.test_immutable_packet_snapshot_is_not_rewritten_after_job_completion) ... ok
+test_marked_whole_run_must_not_be_relabelled_as_success (__main__.DebugScopeControls.test_marked_whole_run_must_not_be_relabelled_as_success) ... ok
+test_original_asset_creation_time_and_private_state_still_required (__main__.DebugScopeControls.test_original_asset_creation_time_and_private_state_still_required) ... ok
+test_pending_failed_cancelled_or_wrong_debug_job_is_rejected (__main__.DebugScopeControls.test_pending_failed_cancelled_or_wrong_debug_job_is_rejected) ... ok
+test_release_device_archive_or_another_configuration_cannot_use_marker (__main__.DebugScopeControls.test_release_device_archive_or_another_configuration_cannot_use_marker) ... ok
+test_run_identity_event_repository_and_attempt_cannot_change (__main__.DebugScopeControls.test_run_identity_event_repository_and_attempt_cannot_change) ... ok
+test_selector_is_exact_and_type_sensitive (__main__.DebugScopeControls.test_selector_is_exact_and_type_sensitive) ... ok
+test_source_qualification_keeps_original_native_compiler_and_en_he_gates (__main__.DebugScopeControls.test_source_qualification_keeps_original_native_compiler_and_en_he_gates) ... ok
+test_unmarked_failed_run_is_still_rejected (__main__.DebugScopeControls.test_unmarked_failed_run_is_still_rejected) ... ok
+test_unmarked_success_retains_original_behavior (__main__.DebugScopeControls.test_unmarked_success_retains_original_behavior) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.345s
+
+OK

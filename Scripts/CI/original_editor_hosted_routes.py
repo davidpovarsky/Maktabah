@@ -27,6 +27,7 @@ def load(root, manifest, api):
                 and row['configuration'] == configuration and row['platform'] == platform
                 and helper['hex_digest'](row['admission_sha256']), 'Malformed hosted build route: ' + name)
         config, digest = api['committed_json'](root, row['admission_path'])
+        helper['debug_job'].reject_full_three_route(config)
         helper['validate_configuration'](config)
         require(digest == row['admission_sha256'] and config['variant'] == name
                 and config['source_sha'] == value['sdk_source_sha'] and config['source_tree'] == value['sdk_source_tree']

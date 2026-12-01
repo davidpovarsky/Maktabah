@@ -1,0 +1,307 @@
+{
+  "dependency_module_owners": {
+    "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+  },
+  "direct_host_link_products": [
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "historical_default_unchanged": {
+    "Logging": "Logger"
+  },
+  "host_acceptance_granted": false,
+  "logger_manifest_sha256": "14beaca123a13e4e84aa8d788b55f2d4ee8e3ffe88903ce58a4883b7fb41baf2",
+  "logging_profile_schema": "otzaria.current-hosted-logging-product/1",
+  "native_acceptance_granted": false,
+  "original_package_lock": {
+    "bytes": 17755,
+    "sha256": "fb373906edec8125614088579304c2bf60ebbf3bfa1252f8ba5c05e675c0d583"
+  },
+  "required_debug_control_step": "Verify current and historical ownership controls",
+  "required_source_inputs": {
+    ".github/workflows/otzaria-current-original-sdk.yml": {
+      "bytes": 7313,
+      "git_blob": "8cccc475d4047747052d6b0afd4a9f8330d23596",
+      "sha256": "360b2acfb37823fb0ff28f15d4f25297f6572da02ee678162eb524538e812a8b"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_consumer_failure_capture.py": {
+      "bytes": 17147,
+      "git_blob": "7f309631ffdb59e2c3d37bc9a3c15258202c8471",
+      "sha256": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_contract.py": {
+      "bytes": 12681,
+      "git_blob": "eacf99bd8013697d9c031338be44657a70a6c386",
+      "sha256": "da1c18cf1162023c902d6fce2ccd8b8a2e08cf292d8fde26a1c09b048653f78c"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_install_names.py": {
+      "bytes": 9330,
+      "git_blob": "4bf06272e0a87484190ef10e8ca46aa482e94f6c",
+      "sha256": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_launch_services.py": {
+      "bytes": 5643,
+      "git_blob": "70d431dd2480d3f0e1302bb9994c3535b0fe72b6",
+      "sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_ownership.py": {
+      "bytes": 7131,
+      "git_blob": "05ffbdce4eae6ce714fa390762d8c5b61bd34f79",
+      "sha256": "87e6cbe89f8b340ca792caabbd775f1ecbe993c4e1209e85b1a43d55483ed221"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_signing.py": {
+      "bytes": 12710,
+      "git_blob": "15433374197b19d3f6c9a1f0b69fcc6b999503b9",
+      "sha256": "da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec"
+    },
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 37011,
+      "git_blob": "f12c2e75d2567b3c2a15e751c816e7240053cc12",
+      "sha256": "085a897eddbd11097951f005590512163ffd040635713ba966d76cf0dec72d61"
+    },
+    "Tools/OriginalEditor/HostedRelease/test_release_install_names.py": {
+      "bytes": 6019,
+      "git_blob": "7ee9de2abfcb2520e57d8c046a78b9afc73eb77d",
+      "sha256": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7"
+    },
+    "Tools/OriginalEditor/HostedRelease/test_release_signing.py": {
+      "bytes": 4323,
+      "git_blob": "38151b1bcc3ebf8a8b45b86f3333dc372ded8f16",
+      "sha256": "d625d12f31aa72f023c5a18a9eebe8b85c7053ad71062c19aaa001ce4df77c86"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 112594,
+      "git_blob": "11fddd17c788f93426af4223a8f5a1db885bf686",
+      "sha256": "a4368cfb21dc1a56fb89032a546cc78d2413e1ec88e7ecde8025ae41b609d29f"
+    },
+    "Tools/OriginalEditor/HostedSDK/apple_device_export_fixture.py": {
+      "bytes": 24490,
+      "git_blob": "37fb60757b6f839098cd875b03d5e1c811759be2",
+      "sha256": "99f625fb398b0dd046fbafa6d9e74f89081a92fdbc81ecd3b4078da0e40fd791"
+    },
+    "Tools/OriginalEditor/HostedSDK/apple_python_device_export_fixture.py": {
+      "bytes": 12678,
+      "git_blob": "329e69e54f81f62c0317c252c45a6cb413721205",
+      "sha256": "1d157fb343835623bb84a381aa946389cc7b0ca1014923bdd5973d7fc4190585"
+    },
+    "Tools/OriginalEditor/HostedSDK/consumer_container_diagnostics.py": {
+      "bytes": 6059,
+      "git_blob": "fdb59454400dfe193a1e13a6a185558531cda3d8",
+      "sha256": "850e6f0e73c50782d99d73f69283aae0d8cc92d80b9967f6bb911ffbf1d50fc1"
+    },
+    "Tools/OriginalEditor/HostedSDK/logging-resource-seal-observation.json": {
+      "bytes": 2223,
+      "git_blob": "bebbb148fd912755b612b9ee40b83662bcaea8eb",
+      "sha256": "d99aadab87b584ed72362aa60309fb05875c0213d9a90aca452eebdc4c00f559"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-exports.json": {
+      "bytes": 31001,
+      "git_blob": "c7d9354ff8483e5541d120e414cd682f9186b503",
+      "sha256": "192fdd22d2027a86860f024fef212a1c952bc49146aeb2b2c532670b4b1213b9"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-source-preflight.json": {
+      "bytes": 9915,
+      "git_blob": "2d0675aeaf53f87869d5c7f1981a66cefa23c3e9",
+      "sha256": "f3d78dc4d751ad05b323e7ca090fd76f1f518dde4f25e3a7f693a77487d39f90"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-python-device-export.json": {
+      "bytes": 55948,
+      "git_blob": "8c1d7d7bdb99b8ffa83bcdd8fc3d71342bbd20eb",
+      "sha256": "9f7147cbb5f6f37581f0ec6b085bb7797319b0688a73ca29f98cb9bb45f900f4"
+    },
+    "Tools/OriginalEditor/HostedSDK/package_resolution_transport.py": {
+      "bytes": 6247,
+      "git_blob": "9f47071845b4f18e4b4a620f495a72ada94b329a",
+      "sha256": "0fa4d135897f891c645d4c84d781f62eaf860638edba55a7e138f17db24e2ba4"
+    },
+    "Tools/OriginalEditor/HostedSDK/runner_route.py": {
+      "bytes": 14040,
+      "git_blob": "cac250ec0162c0f4bb0e7d8461157d5608d22ecb",
+      "sha256": "3cb648fac861afe6ba8651ec371108838cafd2dee6873dce688cbd848fdc472f"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_consumer_cancellation.py": {
+      "bytes": 5447,
+      "git_blob": "b1a1e9eb314f8f07a519f2586b2d2c70073b955d",
+      "sha256": "8af88f6f08eb705ddfcba9c7e2a82b1d4598645ff47f8190c5bb2cfb1fdcb7d0"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_consumer_container_diagnostics.py": {
+      "bytes": 11098,
+      "git_blob": "7a82731d4998473df08e9741a7938c6d7f746030",
+      "sha256": "55726116198249c46eba50d31e23951feb9b1d979d6dbc0db0fca93cccb4b5bf"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_current_logging_ownership.py": {
+      "bytes": 11847,
+      "git_blob": "9e409477f812ea009ac816afd5f3db9ce0b2d546",
+      "sha256": "dcca058701008b5fed7599c806a210f9d17289090cb911596a97b9a35a8a4af6"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_package_resolution_transport.py": {
+      "bytes": 12082,
+      "git_blob": "f8789c7413f1631354e4daf8f26330029d45598a",
+      "sha256": "3c55f54f7c85f05651ece0bc1811293e6f5b37c217605ddda527d97baa2ffa9a"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_private_asset_names.py": {
+      "bytes": 6156,
+      "git_blob": "d580ad6a716f1108289e7c3d37b6328e8a2e928d",
+      "sha256": "09a0c6065703227c7383e148404e589bad3966f5663bbb997b1d0a7b8fde3dc4"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_release_failure_capture.py": {
+      "bytes": 12336,
+      "git_blob": "55ecd0180092f153b288ebf1b142667f61a90cd8",
+      "sha256": "6c485e698645e39a0e89f012c8737ee5340c5c5344e706afe30235de8cf86355"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_release_launch_services.py": {
+      "bytes": 7635,
+      "git_blob": "6daccc1404ce7ea48e640279218b600ab2b8fc24",
+      "sha256": "7dd4044bc212de69bafd293dd7d7953a9fc5eadc5bf9cf148f3ea3913d50d699"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_runner_route.py": {
+      "bytes": 20291,
+      "git_blob": "51a3f8d48f1eaf03b922f57893c0c872c22c6963",
+      "sha256": "bea3883c15c4db9b4ce281ffbf5fc82558a794e8effc360d8d5363a9311f0cda"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_xcode_native_restore.py": {
+      "bytes": 7196,
+      "git_blob": "b6e57bf89ff71caf0eee9614965866d167753922",
+      "sha256": "163715aaa3642031af3ef5762f24f9d3d724431a156ac37f5b7757f414b1fcef"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_xcode_toolchain_mapping.py": {
+      "bytes": 11940,
+      "git_blob": "83a4fb7ee3bdc3cffdb053cf9bbbfb747798ee36",
+      "sha256": "9c6cadba46121756780727d7032bcbdc37cb0b16b9c89143705b52c9feb6a162"
+    },
+    "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py": {
+      "bytes": 18807,
+      "git_blob": "9dafabe15afb8ab439cc4b0b63ba0246dea135ba",
+      "sha256": "222007868b4f524774da7e90043e857c521017689804fd2de6853db30a2298cf"
+    },
+    "Tools/OriginalEditor/HostedSDK/xcode-path-review-20261130/sdksettings-observation.json": {
+      "bytes": 9237,
+      "git_blob": "3c0da54ae5209149a31b69d152d8075cd8c13073",
+      "sha256": "a29991d875651e1324cf49aaae42ae2e7d15cf1adcfb99b74e451346d35be474"
+    },
+    "Tools/OriginalEditor/HostedSDK/xcode_toolchain_mapping.py": {
+      "bytes": 10531,
+      "git_blob": "436d3d49bcd4775093695b3712cff6e83df87755",
+      "sha256": "16ea9d186a9d6938345e301c11d961f6757c6dff07ee73ee8e404e5e578fdbd1"
+    },
+    "Tools/OriginalEditor/SharedRuntime/test_shared_runtime_ownership.py": {
+      "bytes": 8622,
+      "git_blob": "68f59d90778b4b8211d7ea8c29f6aad794e823d5",
+      "sha256": "53932b3e02b7da3246203ac0a1ea00568643dc0681d3fe63d785b9f882100e91"
+    },
+    "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py": {
+      "bytes": 18596,
+      "git_blob": "4c870094b1213a167f8bc951fcf1a2440113b263",
+      "sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1"
+    },
+    "Tools/OriginalEditor/amplitude_device_signing.json": {
+      "bytes": 2281,
+      "git_blob": "767fc40e537c4b66ba94ba94ecccaf185db191bb",
+      "sha256": "bc23946c1d6b476a3fbcfb5cc0bcac0a79035595ce3238905725af077be3cbd4"
+    },
+    "Tools/OriginalEditor/amplitude_device_signing.py": {
+      "bytes": 2544,
+      "git_blob": "987175068f9955cfc9628aba4aae6274f23c2b87",
+      "sha256": "739fc4822679a2584220f08e27d84d7222bfb3ccb29a67cf2fdb133d1720484f"
+    },
+    "Tools/OriginalEditor/hosted_consumer_install.py": {
+      "bytes": 7361,
+      "git_blob": "5684f8e925e38ea61a5931fe9cdd724c544977b0",
+      "sha256": "1d492296b00819a8e5b839990897479450ad0c0f837d592116acffe7f07ca8dc"
+    },
+    "Tools/OriginalEditor/hosted_device_export_preflight.py": {
+      "bytes": 7508,
+      "git_blob": "ce62460335a7c63cc46e1555920a1b618345cbb7",
+      "sha256": "ec20580d0b9782653cc4509feab7ba5285e0a75a593392c7163a25b9b2276e80"
+    },
+    "Tools/OriginalEditor/hosted_framework_profile.py": {
+      "bytes": 24257,
+      "git_blob": "bd015b9ddb428635b68ff77808f0bd6cba145fee",
+      "sha256": "ff6f2a11a1466092cf68d859b96d61f7bcc1b6bb98f7f8b2259e4635bd130a18"
+    },
+    "Tools/OriginalEditor/hosted_libssh2_bitcode.py": {
+      "bytes": 20198,
+      "git_blob": "fe780c53b4c3039fa197af30ba28424693c81f5b",
+      "sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0"
+    },
+    "Tools/OriginalEditor/hosted_logging_ownership.py": {
+      "bytes": 7641,
+      "git_blob": "3476cfaeef0146f611b18be8977429307ae7415f",
+      "sha256": "e4fefe9b5b481d837849de4490f19eaf17345dc78e0e6a8652c0ee2cfc627ec4"
+    },
+    "Tools/OriginalEditor/hosted_native_device_export.py": {
+      "bytes": 19123,
+      "git_blob": "877706fbaba259bd34d19d04e28ffcfdd666d4f8",
+      "sha256": "34a4c553191c0c0302aa431bb1b30c6503ec6656a5a9f8a399345761a0a8a9a1"
+    },
+    "Tools/OriginalEditor/hosted_private_transport.py": {
+      "bytes": 14780,
+      "git_blob": "c0df9ed79327ec1c36c04360f743e6be8cbb0d8d",
+      "sha256": "d5c2b34ae388ad0aa902f3068d9b6a3726eba08f4a71995c447a108c7988ffd6"
+    },
+    "Tools/OriginalEditor/hosted_python_device_export.py": {
+      "bytes": 12260,
+      "git_blob": "13df5422ee082fe6753f9205fabe12f837acce25",
+      "sha256": "2ee65d10bde6a9e30c2dcc60a99605ac4360d583a9e82b9d0f2f3f5429c2b630"
+    },
+    "Tools/OriginalEditor/hosted_python_device_preflight.py": {
+      "bytes": 5497,
+      "git_blob": "4720ce8782d58e23f2d79f2e06002fb5857b260e",
+      "sha256": "0f8f44db160728e5d588988785b4e015103f1d3513a695babec1c740794a7cef"
+    },
+    "Tools/OriginalEditor/hosted_release_job.py": {
+      "bytes": 17897,
+      "git_blob": "2a70707556ba95385c6ff2d81a20934d5407fc60",
+      "sha256": "ab33dde671d68dfca0a96746b1df8e2080debdd0577114ff38ce137d22752ab7"
+    },
+    "Tools/OriginalEditor/hosted_sdk_job.py": {
+      "bytes": 26533,
+      "git_blob": "fbf4f1ea1d1181ff203786e7562dc06922b51c1b",
+      "sha256": "4cf027dd5c09aed8411bd61e408b42848751bfed6398e2f1cda7415aa9c7b3bd"
+    },
+    "Tools/OriginalEditor/run_hosted_framework_acceptance.py": {
+      "bytes": 50903,
+      "git_blob": "905b8b628141b20fec87cb0f8afd598b638b6b38",
+      "sha256": "43a45e6e4f5bd6cb6c455aadd20338204553d4f30a2d07a611d57cf2803ce6ad"
+    }
+  },
+  "schema": "otzaria.current-hosted-ownership-source-review/1",
+  "sdk_acceptance_granted": false,
+  "sdk_implementation_modules": [
+    "AI_Hanlin",
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "sdk_source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "sdk_source_tree": "d1eb1c9a9b0745c72e24c2614026261abc74c277",
+  "status": "REVIEWED_SOURCE_PROFILE_ONLY",
+  "swift_log_package": {
+    "identity": "swift-log",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/apple/swift-log.git",
+    "state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "version": "1.6.2"
+    }
+  }
+}
