@@ -26,6 +26,38 @@ enum MaktabahSystemMenuActions {
         }
     }
 
+
+    /// Saved locations and provider relationships carry their own exact source
+    /// identity. Revalidate that original publication before and after awaits;
+    /// a menu selection must never substitute another book's recent location.
+    static func open(_ locator: TextLocator, title: String, source: MaktabahSystemMenuSource, hasExplicitLocator: Bool = true,
+                     isCurrent: @escaping @MainActor () -> Bool) {
+        guard locator.backend == source.backend, isCurrent() else { return }
+        source.perform { source in
+            do {
+                guard isCurrent() else { return }
+                var target = locator
+                if LibraryReadingUnitPolicy.requiresBoundedResolution(target, hasExplicitLocator: hasExplicitLocator) {
+                    let work = LibraryWork(locator: target, title: title, heTitle: nil, categories: [], description: nil)
+                    let items = try await BackendCoordinator.shared.navigationItems(for: work)
+                    guard source.owner(requireFocus: true) != nil, isCurrent(), !Task.isCancelled else { return }
+                    target = try LibraryReadingUnitPolicy.resolve(target, navigationItems: items)
+                }
+                guard isCurrent() else { return }
+                let resolved = ReaderDestinationResolver.resolve(locator: target)
+                let content = ActionReaderDestination(
+                    sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
+                    focusLocator: try resolved.focusLocator.map(ActionAppIdentityBridge.actionRef),
+                    presentationMode: .newTab)
+                let intent = PublicNavigationSpecV2(
+                    destination: UIDestinationID(rawValue: "native.reader")!,
+                    backend: ActionAppIdentityBridge.actionBackend(source.backend),
+                    content: content, presentation: .newTab)
+                try await navigate(intent, source: source)
+            } catch { report(error, source: source) }
+        }
+    }
+
     static func openRoot(_ destination: String, source: MaktabahSystemMenuSource) {
         guard source.isAvailable(destination: destination) else { return }
         source.perform { source in

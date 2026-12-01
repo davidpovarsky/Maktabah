@@ -320,6 +320,82 @@ final class SystemMenuBarAcceptanceTests: R27NativeUIBase {
         try assertCurrentTOCSelection(work: firstKey, stage: "returned-first-reader")
     }
 
+
+    @MainActor
+    private func openDifferentFixtureWork(from title: String) throws {
+        let match = try path("HQ_SIDEBAR_MATCH_PATH")
+        let useMatch = !title.contains(try XCTUnwrap(match.last))
+        let selected = try useMatch ? match : path("HQ_SIDEBAR_EXCLUDED_PATH")
+        let work = try expectedWork(useMatch ? "HQ_SIDEBAR_MATCH_BOOK_KEY" : "HQ_SIDEBAR_EXCLUDED_BOOK_KEY")
+        try openBook(path: selected)
+        try assertWork(work, title: try XCTUnwrap(selected.last))
+    }
+
+    @MainActor
+    private func selectSavedMenu(_ submenu: String, title: String, exactLocator: String) throws {
+        let before = app.staticTexts["reader-current-locator"].label
+        try require(before != exactLocator, "An exact saved-position acceptance must perform a real navigation")
+        try openMenu("Library")
+        try item(submenu).click()
+        let saved = try item(title)
+        XCTAssertEqual(app.staticTexts["reader-current-locator"].label, before,
+                       "Browsing saved positions must leave the current reader in place")
+        captureSystemMenus(submenu.lowercased() + "-before-exact-selection")
+        saved.click()
+        try wait("The actual system menu must open the independently observed exact saved passage", timeout: 60) {
+            self.app.staticTexts["reader-current-locator"].label == exactLocator
+        }
+        assertReaderHasText()
+        captureSystemMenus(submenu.lowercased() + "-exact-original-passage")
+    }
+
+    @MainActor
+    func testActualHistoryMenuOpensExactOriginalSavedPassage() throws {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchReader(backend: "otzaria", language: "en")
+        let original = try assertTarget(backend: "otzaria")
+        let title = app.staticTexts["reader-header-title"].label
+        try openDifferentFixtureWork(from: title)
+        try selectSavedMenu("History", title: title, exactLocator: original)
+    }
+
+    @MainActor
+    func testActualBookmarkMenuUsesOriginalFavoriteAndExactPassage() throws {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchReader(backend: "otzaria", language: "en")
+        let original = try assertTarget(backend: "otzaria")
+        let title = app.staticTexts["reader-header-title"].label
+        // Prepare the bookmark only through the existing History card's star.
+        // The acceptance below then uses the real system menu, with no screen
+        // navigation substituting for the saved-position submenu or its action.
+        try openMenu("Library")
+        try item("History").click()
+        try item("Show History").click()
+        try require(app.navigationBars["History & Favorites"].waitForExistence(timeout: 20),
+                    "Bookmark setup must use the actual original History screen")
+        let cards = app.buttons.matching(NSPredicate(format:
+            "label == %@ OR label BEGINSWITH %@", title, title + ", "))
+        try wait("The original History must expose its actual card for the original reader") {
+            !cards.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }.isEmpty
+        }
+        // The first vertical card is the original History section. An existing
+        // Favorite can repeat this same book below it; legacy cards have no
+        // qualified-record accessibility identifier and remain fully supported.
+        let card = try XCTUnwrap(cards.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+            .sorted { $0.frame.minY < $1.frame.minY }.first)
+        if card.buttons["Remove Favorite"].exists && card.buttons["Remove Favorite"].isHittable {
+            card.buttons["Remove Favorite"].tap()
+        }
+        let add = card.buttons["Add Favorite"]
+        try require(add.waitForExistence(timeout: 15) && add.isHittable,
+                    "Only the exact original card's star may create the bookmark")
+        add.tap()
+        try require(card.buttons["Remove Favorite"].waitForExistence(timeout: 15),
+                    "The original UI must publish the actual saved favorite")
+        try openDifferentFixtureWork(from: title)
+        try selectSavedMenu("Bookmarks", title: title, exactLocator: original)
+    }
+
     @MainActor
     func testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState() throws {
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -331,8 +407,17 @@ final class SystemMenuBarAcceptanceTests: R27NativeUIBase {
         let screenSize = XCUIScreen.main.screenshot().image.size
         let visible = CGRect(origin: .zero, size: screenSize)
         XCTAssertTrue(visible.contains(tree.frame), "Hebrew native submenu content must remain on the display")
+        for title in ["היסטוריה", "סימניות"] {
+            let submenu = try item(title)
+            XCTAssertTrue(submenu.isEnabled && visible.contains(submenu.frame))
+        }
         captureSystemMenus("hebrew-native-menu")
-        app.typeKey(.escape, modifierFlags: [])
+        try closeNativeMenus()
+        try openMenu("קורא")
+        let commentaries = try item("מפרשים ומקורות")
+        XCTAssertTrue(commentaries.isEnabled && visible.contains(commentaries.frame))
+        captureSystemMenus("hebrew-commentary-menu")
+        try closeNativeMenus()
         app.typeKey("f", modifierFlags: [.command, .shift])
         let search = app.descendants(matching: .any)["global-search-query"]
         try require(search.waitForExistence(timeout: 30) && search.isHittable,

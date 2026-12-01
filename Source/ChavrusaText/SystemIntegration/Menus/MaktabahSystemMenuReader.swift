@@ -59,4 +59,47 @@ final class MaktabahSystemMenuReader {
         return value === expected ? value : nil
     }
 }
+
+/// A commentary belongs to the exact passage that supplied it, not merely to
+/// the same tab. The original one-way observation also rejects A–B–A changes.
+@MainActor
+final class MaktabahSystemMenuPassage {
+    let reader: MaktabahSystemMenuReader
+    let locator: TextLocator
+    private let observation: MaktabahNativeComponentSourceObservation
+    private let request: ReaderContentRequestToken?
+    private let originalResource: @MainActor () -> Bool
+
+    init?(source: MaktabahSystemMenuSource) {
+        guard let lease = MaktabahSystemMenuReader(source: source), let model = lease.reader(),
+              let page = model.currentLocator, page.backend == source.backend else { return nil }
+        if case .loading = model.state { return nil }
+        let selected = model.studyLayoutPreferences.mode == .book
+            ? (model.selectedSegmentLocator ?? model.searchHighlightFocusLocator)
+            : (model.studyLayoutPreferences.activeSourceLocator ?? model.selectedSegmentLocator)
+        if let selected, selected.backend != page.backend || selected.workKey != page.workKey { return nil }
+        reader = lease; locator = selected ?? page
+        request = model.contentLoadCoordinator.currentRequestToken()
+        observation = MaktabahNativeComponentSourceObservation {
+            _ = model.currentLocator; _ = model.currentContentId; _ = model.currentDestination
+            _ = model.state; _ = model.contentText; _ = model.selectedSegmentLocator
+            _ = model.searchHighlightFocusLocator; _ = model.studyLayoutPreferences
+        }
+        let bridge = OtzariaMaktabahBridge.shared
+        let generation = bridge.generationSnapshot()
+        let mode = bridge.currentReadingUnitMode.storageValue
+        originalResource = {
+            source.backend != .otzaria
+                || (bridge.generationSnapshot() == generation && bridge.currentReadingUnitMode.storageValue == mode)
+        }
+    }
+
+    func isCurrent() -> Bool {
+        guard let model = reader.reader(), originalResource(),
+              model.contentLoadCoordinator.currentRequestToken() == request else { return false }
+        do { try observation.validate() } catch { return false }
+        if case .loading = model.state { return false }
+        return true
+    }
+}
 #endif
