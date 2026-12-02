@@ -1,6 +1,6 @@
 import Foundation
 
-actor SefariaHybridCatalogStore: LibraryCatalogProviding {
+actor SefariaHybridCatalogStore: LibraryCatalogSnapshotProviding {
     private let remote: SefariaRemoteStore
     private let packages: SefariaPackageManager
     private let offline: SefariaOfflineStore
@@ -20,6 +20,10 @@ actor SefariaHybridCatalogStore: LibraryCatalogProviding {
     }
 
     func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {
+        try await catalogSnapshot(forceRefresh: forceRefresh).nodes
+    }
+
+    func catalogSnapshot(forceRefresh: Bool) async throws -> LibraryCatalogSnapshot {
         if !forceRefresh, let stored = await snapshot.load() {
             if stored.isStale, refreshTask == nil {
                 refreshTask = Task { [remote, snapshot] in
@@ -28,16 +32,16 @@ actor SefariaHybridCatalogStore: LibraryCatalogProviding {
                     try? await snapshot.save(refreshed)
                 }
             }
-            return stored.nodes
+            return .init(nodes: stored.nodes, origin: .retainedSnapshot)
         }
 
         do {
             let nodes = try await remote.catalog(forceRefresh: forceRefresh)
             try? await snapshot.save(nodes)
-            return nodes
+            return .init(nodes: nodes, origin: .sourceCatalog)
         } catch {
             if let stored = await snapshot.load() {
-                return stored.nodes
+                return .init(nodes: stored.nodes, origin: .retainedSnapshot)
             }
             let installed = await packages.installedWorkKeys()
             guard !installed.isEmpty else { throw error }
@@ -48,7 +52,7 @@ actor SefariaHybridCatalogStore: LibraryCatalogProviding {
                 }
             }
             guard !indexes.isEmpty else { throw error }
-            return Self.offlineCatalog(from: indexes)
+            return .init(nodes: Self.offlineCatalog(from: indexes), origin: .installedSubset)
         }
     }
 
