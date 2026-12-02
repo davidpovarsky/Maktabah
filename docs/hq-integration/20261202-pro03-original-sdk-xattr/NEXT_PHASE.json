@@ -1,0 +1,78 @@
+{
+  "backup_argv_for_exact_current_context": [
+    "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/repair-candidate-02/helpers/python_shared_paths.py",
+    "--static-review",
+    "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/static-review",
+    "--context",
+    "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/input/installer-context.json",
+    "--context-sha256",
+    "a3e732ef64d5410bb24039a44aca6a8b8a75d04cfcfc9ec1551377ef12465b22",
+    "--output",
+    "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private-root-backup/attempt-01",
+    "--private-backup",
+    "--max-entries",
+    "100000",
+    "--max-bytes",
+    "8589934592",
+    "--seconds",
+    "600"
+  ],
+  "context_requirement": "Original owner must establish the actual installer/postinstall effective account and CA path under its future route before treating any snapshot as the complete installer before-state. If the required context differs, bind a new context/hash and inventory; do not infer privileged HOME from this normal-m1 observation.",
+  "current_context_scope": "Exact observed normal-m1 entry footprint, not privileged package postinstall USER/HOME/SHELL proof",
+  "execution_requirement": "Original private_backup requires Darwin EUID0. The proposed new physical parent must be owned by that effective UID, mode0700, zero ACL, and the output absent. Current private/ is UID501 and cannot be reused as the EUID0 parent. No sudo command or parent creation executed.",
+  "explicit_non_actions": [
+    "No private backup",
+    "No package installer",
+    "No CA/profile/toolcache/framework mutation",
+    "No registration or listener",
+    "No workflow dispatch",
+    "No SDK acceptance",
+    "No native App acceptance"
+  ],
+  "forecast": {
+    "estimated_incremental_bytes": 485863238,
+    "formula_from_original_helper": "2*(selected regular-file bytes + selected ACL/xattr bytes + 4096*selected entry count) + 16MiB; add original 2GiB OS reserve",
+    "not_installer_or_build_forecast": true,
+    "private_backup_executed": false,
+    "selected_entries": 7573,
+    "selected_metadata_bytes": 47864,
+    "selected_regular_file_bytes": 203476139,
+    "with_original_2GiB_reserve_bytes": 2633346886
+  },
+  "maintenance_locks": {
+    "function": "maintenance_locks",
+    "helper_itself_acquires_locks": false,
+    "no_lock_replacement_or_deletion": true,
+    "no_lock_taken_in_inventory": true,
+    "operation": "Original fcntl.LOCK_EX | fcntl.LOCK_NB,120-second contention window; close in reverse order",
+    "original_sha256": "c06ae786d8c6e0a42aa8e42bf202f4cca095f2b609208ca9ce391a39eefc315f",
+    "original_source": "prepare_payloads.py",
+    "owner_must_reuse_original_controller": true,
+    "paths_in_order": [
+      "/Users/m1/.local/state/mac-storage/maintenance.lock",
+      "/Users/m1/caches/.scaleway-cache-maintenance.lock"
+    ]
+  },
+  "missing_before_mutation": [
+    "Original OTZ-PRO01 coordinated installer/private-backup ownership and finite execution phase; no blanket transfer",
+    "Fresh current shared-path consumers and actual installer/process custody; no active-writer/EPERM ambiguity treated as permission",
+    "Actual future installer identity/context and CA source, including privileged package postinstall USER/HOME/SHELL",
+    "Exact original inner pkg staged by owner, actual native trust/default-choice and registered package metadata checks",
+    "Private metadata-preserving copy and fresh probe restore on authorized Mac, with all original checks; no profile/archive upload",
+    "Separate measured install growth including staging, compileall -j0, pip/certifi and downloads; current backup estimate is not installer budget",
+    "A separately reviewed one-role Debug replacement controller, actual fresh registration ID and source/descriptor/listener bindings; never replay old all-three registrar"
+  ],
+  "original_owner": {
+    "conversation": "conv-1a4dae15883246bfa65b1511034cdcc8",
+    "native_worker": "agent-otzpro01-hanlin-native",
+    "root_agent": "agent-bfe532eb92a144878c5f00408043173e",
+    "sys_r6_task": "1221006210943541",
+    "system_parent_task": "1221006210489998"
+  },
+  "proposed_backup_parent_not_created": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private-root-backup",
+  "schema": "otzaria.original-sdk-recovery-next-phase-proposal/1",
+  "source_commit": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+  "state": "PROPOSAL_ONLY_NOT_EXECUTED"
+}

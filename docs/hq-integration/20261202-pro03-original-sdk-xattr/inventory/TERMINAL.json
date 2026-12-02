@@ -1,0 +1,90 @@
+{
+  "backup_invocations": 0,
+  "elapsed_seconds": 3.042125375010073,
+  "exit": 0,
+  "finished_at": "2026-12-02T07:46:47.647226+00:00",
+  "installer_invocations": 0,
+  "launch": {
+    "argv": [
+      "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "-B",
+      "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/repair-candidate-02/helpers/python_shared_paths.py",
+      "--static-review",
+      "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/static-review",
+      "--context",
+      "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/input/installer-context.json",
+      "--context-sha256",
+      "a3e732ef64d5410bb24039a44aca6a8b8a75d04cfcfc9ec1551377ef12465b22",
+      "--output",
+      "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-01",
+      "--max-entries",
+      "100000",
+      "--max-bytes",
+      "8589934592",
+      "--seconds",
+      "600"
+    ],
+    "parent_pid": 12494,
+    "pid": 12508,
+    "precheck": {
+      "bytes": 3112,
+      "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-execution-01/PRECHECK.json",
+      "sha256": "a12f8dce4dec77a3296a706f2113018ecd156335b1ac183632c1eab7f8574b9a"
+    },
+    "source_commit": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+    "started_at": "2026-12-02T07:46:44.605109+00:00",
+    "wrapper_timeout_seconds": 660
+  },
+  "launch_receipt": {
+    "bytes": 1243,
+    "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-execution-01/LAUNCH.json",
+    "sha256": "0e01a0af415b0a3614b90ed6e51f56f00d4d1120f1e3854fa81759a40f4ad4af"
+  },
+  "logs": [
+    {
+      "bytes": 198,
+      "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-execution-01/stdout.log",
+      "sha256": "720eee39c3d577f1409cff6b4b1ed7f440b51a17844f5945cea244e0e27ae126"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-execution-01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "original_inventory_cli_invocations": 1,
+  "post_processes": {
+    "candidate_processes_examined": 12,
+    "observed_at": "2026-12-02T07:46:47.647108+00:00",
+    "raw_argument_values_retained": false,
+    "scope": "Current user-visible process command identity and literal footprint references; not global process custody or fleet-idle proof",
+    "selected_conflicts": []
+  },
+  "private_inventory": {
+    "bytes": 5725091,
+    "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-01/INVENTORY.json",
+    "raw_private_inventory_transferred": false,
+    "sha256": "0b0c128b8e11d0dd63489479f2502979a88b3dd1ae5a892db2f22c8a5f3aeddf"
+  },
+  "records": {
+    "RESULT.json": {
+      "bytes": 289,
+      "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-01/RESULT.json",
+      "sha256": "d24da5e40e451d0c68e501a96557cdd71d9ff3c46ba7d8a2a47cd8e0cff30609",
+      "value": {
+        "installationPermitted": false,
+        "inventory": {
+          "bytes": 5725091,
+          "sha256": "0b0c128b8e11d0dd63489479f2502979a88b3dd1ae5a892db2f22c8a5f3aeddf"
+        },
+        "nativePrivateRestoreVerified": false,
+        "originalProcessCustodyVerified": false,
+        "state": "READ_ONLY_INVENTORY_RETAINED"
+      }
+    }
+  },
+  "registration_invocations": 0,
+  "sdk_acceptance": false,
+  "source_inputs_after_equal": true,
+  "timed_out": false
+}

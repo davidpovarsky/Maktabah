@@ -1,0 +1,16 @@
+test_ffi_list_errors_are_preserved (__main__.MacMetadataControls.test_ffi_list_errors_are_preserved) ... ok
+test_ffi_name_count_and_encoding_bounds_are_refused (__main__.MacMetadataControls.test_ffi_name_count_and_encoding_bounds_are_refused) ... ok
+test_ffi_name_length_changes_are_refused (__main__.MacMetadataControls.test_ffi_name_length_changes_are_refused) ... ok
+test_ffi_value_errors_are_preserved (__main__.MacMetadataControls.test_ffi_value_errors_are_preserved) ... ok
+test_ffi_value_length_changes_are_refused (__main__.MacMetadataControls.test_ffi_value_length_changes_are_refused) ... ok
+test_ffi_value_size_bound_precedes_buffer_allocation (__main__.MacMetadataControls.test_ffi_value_size_bound_precedes_buffer_allocation) ... ok
+test_native_binary_empty_and_unicode_attribute_hashes (__main__.MacMetadataControls.test_native_binary_empty_and_unicode_attribute_hashes) ... ok
+test_native_empty_file_and_directory (__main__.MacMetadataControls.test_native_empty_file_and_directory) ... ok
+test_native_identity_change_during_read_is_refused (__main__.MacMetadataControls.test_native_identity_change_during_read_is_refused) ... ok
+test_native_permission_denial_is_not_absence (__main__.MacMetadataControls.test_native_permission_denial_is_not_absence) ... ok
+test_native_physical_symlink_does_not_read_target_attributes (__main__.MacMetadataControls.test_native_physical_symlink_does_not_read_target_attributes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK

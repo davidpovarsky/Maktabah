@@ -1,0 +1,66 @@
+{
+  "context_is_normal_m1_preinstall_only": true,
+  "euid": 501,
+  "helper_sha256": "f1ed20d9eb5bb7bfac121c970384f5b0924fe0ee36fabb7a3c62bf1fccac9b6a",
+  "inputs": {
+    "STAGED-MANIFEST.json": "f1101acc388753dbdcfbded13a91cc3b5ebdbf42336285e38cad3958455dcbce",
+    "helpers/python_shared_paths.py": "f95974d166cbf836da5e47db0c53d35b9c0de22a3cbe6f4e94c3684d54eba282",
+    "helpers/source_inputs.py": "9688d356e0ab98dc41bd9ade556197c06516d2c8eaa9a60506f540e8b62a7380",
+    "input/CONTEXT-SCOPE.json": "9a08b36cbb73e2cc3c0f3e7aa1e699ff2a036c08fad8af8689b872c5694ac27f",
+    "input/SOURCE-OBSERVATION.json": "da3c1972d5ce22552f810629b32f7132bd18ee740825f1417a829705d810979a",
+    "input/installer-context.json": "a3e732ef64d5410bb24039a44aca6a8b8a75d04cfcfc9ec1551377ef12465b22",
+    "repair-candidate-02/helpers/python_shared_paths.py": "f1ed20d9eb5bb7bfac121c970384f5b0924fe0ee36fabb7a3c62bf1fccac9b6a",
+    "repair-candidate-02/helpers/source_inputs.py": "9688d356e0ab98dc41bd9ade556197c06516d2c8eaa9a60506f540e8b62a7380",
+    "static-review/DEBUG_RUNNER_REPLACEMENT_DESIGN.md": "32ac2c3592f4cb1589e371963c8cca8a03b2ad87daf63a9ebeee76843241ee9b",
+    "static-review/SHARED_PATH_BACKUP_PLAN.md": "ce101c4fb105b98f6d52163ad75b5b46f3abce8a96150c4d0a341c2c4d795004",
+    "static-review/inspection-v1/ACTUAL_PACKAGE_SCRIPT_SOURCES.json": "cd3ef286deda2587aa5eb3dcb33406c4b1803a4f27cb78238f19333527e21dac",
+    "static-review/inspection-v1/ACTUAL_SETUP_SH.txt": "27c564b926f67b01acaa113a22f4b8cb11ef4ea3a85b535bada4d33120852f01",
+    "static-review/inspection-v1/FOOTPRINT_DERIVED.json": "6d10719e94fed5b9803b45eedf028ef5e3935120fb617d038ba527e71cd0d92b",
+    "static-review/inspection-v1/PAYLOAD_AND_SCRIPT_MANIFEST.json": "c9bfa705d9f409767ce1c43b8dca4dce9240153f0963386a57d2905499a48324"
+  },
+  "inventory_cli_started": false,
+  "maintenance_handle_observations": [
+    {
+      "exists": true,
+      "lsof_exit": 1,
+      "owned_metadata_stdout": "",
+      "path": "/Users/m1/.local/state/mac-storage/maintenance.lock",
+      "stderr": "",
+      "symlink": false,
+      "type": 32768,
+      "uid": 501
+    },
+    {
+      "exists": true,
+      "lsof_exit": 1,
+      "owned_metadata_stdout": "",
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "stderr": "",
+      "symlink": false,
+      "type": 32768,
+      "uid": 501
+    }
+  ],
+  "maintenance_lock_acquired": false,
+  "observed_at": "2026-12-02T07:46:44.603929+00:00",
+  "private_parent": {
+    "metadata": {
+      "aclBytes": 0,
+      "aclEntries": 0,
+      "aclSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xattrs": {}
+    },
+    "mode": "0o700",
+    "physical": true,
+    "uid": 501
+  },
+  "processes": {
+    "candidate_processes_examined": 12,
+    "observed_at": "2026-12-02T07:46:44.383084+00:00",
+    "raw_argument_values_retained": false,
+    "scope": "Current user-visible process command identity and literal footprint references; not global process custody or fleet-idle proof",
+    "selected_conflicts": []
+  },
+  "source_commit": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+  "uid": 501
+}

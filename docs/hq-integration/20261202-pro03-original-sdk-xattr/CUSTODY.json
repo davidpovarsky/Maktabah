@@ -1,0 +1,28 @@
+{
+  "all_archive_member_readbacks_equal": true,
+  "archive": {
+    "bytes": 76124,
+    "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-original-sdk-xattr-20261202/build/original-sdk-xattr-20261202/ORIGINAL-SDK-INVENTORY-EVIDENCE.tar.gz",
+    "sha256": "c46ab1ba3dde312cdcdc8308dfe4d94f31c3ed8b3ebfbc273b0d28f8522d9263"
+  },
+  "code_commit": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+  "created_at": "2026-12-02T07:57:31.029078+00:00",
+  "file_count_including_manifest": 56,
+  "manifest": {
+    "bytes": 9725,
+    "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-original-sdk-xattr-20261202/build/original-sdk-xattr-20261202/sealed-evidence-01/MANIFEST.json",
+    "sha256": "b102921128a24835763d2f4a920a779842d47525af8cae82194298460dd768c3"
+  },
+  "native_receipt_custody": {
+    "bytes": 9318,
+    "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-original-sdk-xattr-20261202/build/original-sdk-xattr-20261202/closed-native-receipts/CUSTODY.json",
+    "sha256": "4f4b793d1e726bd3b2674efb8cb1c7742e54dde3a86d203d2e0d0980e9810a8a"
+  },
+  "private_inventory": {
+    "bytes": 5725091,
+    "exported": false,
+    "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-01/INVENTORY.json",
+    "sha256": "0b0c128b8e11d0dd63489479f2502979a88b3dd1ae5a892db2f22c8a5f3aeddf"
+  },
+  "schema": "otzaria.original-sdk-inventory-evidence-custody/1"
+}

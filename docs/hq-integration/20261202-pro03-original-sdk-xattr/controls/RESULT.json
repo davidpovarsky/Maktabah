@@ -1,0 +1,84 @@
+{
+  "authentic_footprint_inventory_invocations": 0,
+  "cases": [
+    {
+      "scope": "injected syscall boundary on original Darwin reader",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_ffi_list_errors_are_preserved"
+    },
+    {
+      "scope": "injected syscall boundary on original Darwin reader",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_ffi_name_count_and_encoding_bounds_are_refused"
+    },
+    {
+      "scope": "injected syscall boundary on original Darwin reader",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_ffi_name_length_changes_are_refused"
+    },
+    {
+      "scope": "injected syscall boundary on original Darwin reader",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_ffi_value_errors_are_preserved"
+    },
+    {
+      "scope": "injected syscall boundary on original Darwin reader",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_ffi_value_length_changes_are_refused"
+    },
+    {
+      "scope": "injected syscall boundary on original Darwin reader",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_ffi_value_size_bound_precedes_buffer_allocation"
+    },
+    {
+      "scope": "actual Darwin owned synthetic fixture",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_native_binary_empty_and_unicode_attribute_hashes"
+    },
+    {
+      "scope": "actual Darwin owned synthetic fixture",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_native_empty_file_and_directory"
+    },
+    {
+      "scope": "actual Darwin owned synthetic fixture",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_native_identity_change_during_read_is_refused"
+    },
+    {
+      "scope": "actual Darwin owned synthetic fixture",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_native_permission_denial_is_not_absence"
+    },
+    {
+      "scope": "actual Darwin owned synthetic fixture",
+      "state": "PASS",
+      "test": "__main__.MacMetadataControls.test_native_physical_symlink_does_not_read_target_attributes"
+    }
+  ],
+  "control_sha256": "0fb8b71d12e7f05ff24c031f876ee2e8f82e5331e577f2e41eb33d163dcbb04c",
+  "errors": 0,
+  "euid": 501,
+  "failures": 0,
+  "finished_at": "2026-12-02T07:41:53.327222+00:00",
+  "fixture_root": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/repair-candidate-02/native-metadata-controls-01/fixtures",
+  "installer_invocations": 0,
+  "machine": "arm64",
+  "original_20_portable_controls_rerun": false,
+  "passed": true,
+  "platform": "darwin",
+  "private_backup_invocations": 0,
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "runtime": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+  "schema": "otzaria.original-darwin-metadata-controls/1",
+  "skips": 0,
+  "source": {
+    "bytes": 30774,
+    "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/repair-candidate-02/helpers/python_shared_paths.py",
+    "sha256": "f1ed20d9eb5bb7bfac121c970384f5b0924fe0ee36fabb7a3c62bf1fccac9b6a"
+  },
+  "started_at": "2026-12-02T07:41:53.323411+00:00",
+  "tests_run": 11,
+  "uid": 501
+}

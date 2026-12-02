@@ -1,0 +1,18 @@
+{
+  "branch": "otz/pro03-original-sdk-xattr-20261202",
+  "code_commit": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+  "context_sha256": "a3e732ef64d5410bb24039a44aca6a8b8a75d04cfcfc9ec1551377ef12465b22",
+  "control_sha256": "0fb8b71d12e7f05ff24c031f876ee2e8f82e5331e577f2e41eb33d163dcbb04c",
+  "current_module_bytes": 30774,
+  "current_module_sha256": "f1ed20d9eb5bb7bfac121c970384f5b0924fe0ee36fabb7a3c62bf1fccac9b6a",
+  "installed_header_sha256": "60e1518429a9df2501dbec28b09642cc3a67cf1508bef0c6d8e9c1de3e1ef408",
+  "original_ACL_through_EOF_byte_equal": true,
+  "original_base": "fb504b0d00db2a9bb56a9467fb5b6898994c2ded",
+  "original_inventory_invocations": 1,
+  "original_module_sha256": "f95974d166cbf836da5e47db0c53d35b9c0de22a3cbe6f4e94c3684d54eba282",
+  "outside_MacMetadata_AST_equal": true,
+  "prior_portable_controls_reexecuted": false,
+  "schema": "otzaria.original-sdk-darwin-metadata-source-binding/1",
+  "static_manifest_sha256": "f1101acc388753dbdcfbded13a91cc3b5ebdbf42336285e38cad3958455dcbce",
+  "unchanged_original_source_inputs_sha256": "9688d356e0ab98dc41bd9ade556197c06516d2c8eaa9a60506f540e8b62a7380"
+}

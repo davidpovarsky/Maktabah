@@ -1,0 +1,148 @@
+{
+  "actual_root": "/",
+  "created_at": "2026-12-02T07:49:45.686214+00:00",
+  "entries": {
+    "entries_with_xattrs": 5,
+    "entry_count": 7574,
+    "kinds": {
+      "absent": 46,
+      "directory": 447,
+      "file": 7057,
+      "symlink": 24
+    },
+    "nonzero_acl_entries": 1,
+    "owner_uid_counts": {
+      "0": 7523,
+      "501": 5
+    },
+    "regular_file_content_bytes": 203476139,
+    "xattr_value_bytes": 47789
+  },
+  "groups": {
+    "applications": {
+      "entries_with_xattrs": 0,
+      "entry_count": 1,
+      "kinds": {
+        "absent": 1
+      },
+      "nonzero_acl_entries": 0,
+      "owner_uid_counts": {},
+      "regular_file_content_bytes": 0,
+      "xattr_value_bytes": 0
+    },
+    "context_home_profiles": {
+      "entries_with_xattrs": 0,
+      "entry_count": 17,
+      "kinds": {
+        "absent": 14,
+        "directory": 2,
+        "file": 1
+      },
+      "nonzero_acl_entries": 1,
+      "owner_uid_counts": {
+        "501": 3
+      },
+      "regular_file_content_bytes": 42,
+      "xattr_value_bytes": 0
+    },
+    "framework": {
+      "entries_with_xattrs": 5,
+      "entry_count": 7518,
+      "kinds": {
+        "absent": 1,
+        "directory": 439,
+        "file": 7054,
+        "symlink": 24
+      },
+      "nonzero_acl_entries": 0,
+      "owner_uid_counts": {
+        "0": 7517
+      },
+      "regular_file_content_bytes": 202041925,
+      "xattr_value_bytes": 47789
+    },
+    "package_receipts": {
+      "entries_with_xattrs": 0,
+      "entry_count": 13,
+      "kinds": {
+        "absent": 10,
+        "directory": 1,
+        "file": 2
+      },
+      "nonzero_acl_entries": 0,
+      "owner_uid_counts": {
+        "0": 3
+      },
+      "regular_file_content_bytes": 1434172,
+      "xattr_value_bytes": 0
+    },
+    "toolcache": {
+      "entries_with_xattrs": 0,
+      "entry_count": 4,
+      "kinds": {
+        "absent": 3,
+        "directory": 1
+      },
+      "nonzero_acl_entries": 0,
+      "owner_uid_counts": {
+        "501": 1
+      },
+      "regular_file_content_bytes": 0,
+      "xattr_value_bytes": 0
+    },
+    "unix_links": {
+      "entries_with_xattrs": 0,
+      "entry_count": 17,
+      "kinds": {
+        "absent": 17
+      },
+      "nonzero_acl_entries": 0,
+      "owner_uid_counts": {},
+      "regular_file_content_bytes": 0,
+      "xattr_value_bytes": 0
+    }
+  },
+  "helper_sha256": "f1ed20d9eb5bb7bfac121c970384f5b0924fe0ee36fabb7a3c62bf1fccac9b6a",
+  "installation_permitted": false,
+  "inventory": {
+    "bytes": 5725091,
+    "path": "/Users/m1/builds/otzaria-original-sdk-python31210-inventory-20261202/private/inventory-01/INVENTORY.json",
+    "sha256": "0b0c128b8e11d0dd63489479f2502979a88b3dd1ae5a892db2f22c8a5f3aeddf"
+  },
+  "inventory_observed_at": "2026-12-02T07:46:47.500760+00:00",
+  "original_process_custody_verified": false,
+  "package_database_restore_permitted": false,
+  "privacy": "No profile bytes, xattr values, raw private inventory or per-profile hashes exported",
+  "private_backup_estimate_not_authorization": {
+    "estimated_incremental_bytes": 485863238,
+    "formula_from_original_helper": "2*(selected regular-file bytes + selected ACL/xattr bytes + 4096*selected entry count) + 16MiB; add original 2GiB OS reserve",
+    "not_installer_or_build_forecast": true,
+    "private_backup_executed": false,
+    "selected_entries": 7573,
+    "selected_metadata_bytes": 47864,
+    "selected_regular_file_bytes": 203476139,
+    "with_original_2GiB_reserve_bytes": 2633346886
+  },
+  "read_bytes": 203476139,
+  "required_external_review": [
+    "actual effective installer identity and CA-path provenance",
+    "current installer/process and shared-path consumers",
+    "exact registered package metadata and receipt locations",
+    "native signature/default choices and coordinated allocation"
+  ],
+  "schema": "otzaria.original-python-inventory-sanitized-aggregate/1",
+  "source_commit": "321c2eb1bbd943efee8a80f3be29c54623a45512",
+  "synthetic_fixture": false,
+  "toolcache_versions": [
+    {
+      "arm64": {
+        "kind": "absent"
+      },
+      "arm64.complete": {
+        "kind": "absent"
+      },
+      "path": "/Users/runner/hostedtoolcache/Python/3.12.10",
+      "version_kind": "absent"
+    }
+  ]
+}
