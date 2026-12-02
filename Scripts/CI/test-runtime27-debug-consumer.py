@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Portable boundary controls only. These execute no Apple tool or native UI."""
 import copy
+import contextlib
 import importlib.util
 import json
 import os
@@ -800,6 +801,495 @@ class HostedBudgetControls(unittest.TestCase):
         command, label, timeout = self.observe_budget(None)
         self.assertEqual(timeout, 180)
         self.assertEqual(command[-4:], ["--routes", "original-routes", "--routes-sha256", "b" * 64])
+
+
+class OriginalDebugInputFixture:
+    """Small real Git/files/plists; platform/source admission is an explicit double.
+
+    No Apple binary, SDK admission, authenticated job or compiler result is
+    represented by these synthetic receipts. Original privacy/Clang/plist,
+    target-plan, file inventory and capture functions execute without copies.
+    """
+    def __init__(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="original-debug-input-control-")
+        self.root = Path(self.temporary.name).resolve()
+        self.config = debug_config()
+        self.admission = "Scripts/CI/pin.json"
+        self.modules = {name: vars(load(name.removesuffix(".py"))) for name in (
+            "retain-runtime27-release-evidence.py", "original_editor_shared_runtime.py",
+            "original_editor_host_clang_context.py", "original_editor_mac_projection.py",
+            "otzaria-miniapps-native.py", "hq-original-editor-distribution.py")}
+        self.retained = self.modules["retain-runtime27-release-evidence.py"]
+        self.shared = self.modules["original_editor_shared_runtime.py"]
+        for name in ("retain-current-miniapps-evidence.py", "hq-stage2-focused-apple.py"):
+            self.write("Scripts/CI/" + name, (CI / name).read_bytes())
+        self.write(self.admission, self.config)
+        self.before_privacy = {"NSPrivacyTracking": False, "NSPrivacyAccessedAPITypes": []}
+        self.write("Source/PrivacyInfo.xcprivacy", plistlib.dumps(self.before_privacy))
+        for name in ("Vendor/source.txt", "Maktabah-iOSUITests/source.swift", "Maktabah-iOSNativeTests/source.swift"):
+            self.write(name, b"Portable fixture only.\n")
+        self.write("Maktabah.xcodeproj/project.pbxproj", b"Canonical fixture project.\n")
+        self.write("Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved", {"pins": []})
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run(["git", "-C", str(self.root), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(self.root), "-c", "user.name=Original input control",
+                        "-c", "user.email=control@example.invalid", "commit", "-qm", "Synthetic input boundary"], check=True)
+        self.head = self.git("rev-parse", "HEAD")
+        self.trees = {name: self.git("rev-parse", "HEAD:" + name) for name in
+                      ("Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests", "Maktabah-iOSNativeTests")}
+        self.hosted = {"execution_origin": "AUTHENTICATED_GITHUB_ACTIONS_DEBUG_BUILD",
+                       "source_sha": self.head, "run_id": 77, "run_attempt": 1, "job_id": 201,
+                       "runtime27_mode": "debug-build", "stage": "build", "job": "runtime27-debug-build",
+                       "workflow_path": ".github/workflows/sefaria-embedded-validation.yml",
+                       "event": "workflow_dispatch", "head_branch": "control",
+                       "execution_inputs": {self.admission: {"sha256": self.sha(self.admission)}},
+                       "fixture_not_authenticated": True}
+        self.context = {"schema": driver.SCHEMA, "execution_origin": self.hosted["execution_origin"],
+                        "github_actions": self.hosted, "checkout_sha": self.head, "configuration": "Debug",
+                        "platform": "iphonesimulator", "xcode": "Synthetic observed Xcode", "swift": "Synthetic observed Swift",
+                        "sdk": "27.0", "source": {"checkout_sha": self.head, "application_source_sha": self.head,
+                            "application_trees": {name: value for name, value in self.trees.items()
+                                                  if name != "Maktabah-iOSNativeTests"}}, **driver.NO_CREDIT}
+        self.write("Podfile.lock", b"Original installed lock fixture.\n")
+        self.write("Pods/Manifest.lock", (self.root / "Podfile.lock").read_bytes())
+        self.write("Maktabah.xcworkspace/contents.xcworkspacedata", b"<Workspace/>\n")
+        self.write("Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved", {"pins": []})
+        preproject = self.write("build/hq-stage2/generated-Maktabah-project.pbxproj", b"Original generated Pods project.\n")
+        self.write("Maktabah.xcodeproj/project.pbxproj", b"Original final SDK projection fixture.\n")
+        self.write(driver.SDK_EVIDENCE + "/generated-Maktabah-project.pbxproj",
+                   (self.root / "Maktabah.xcodeproj/project.pbxproj").read_bytes())
+        self.write("build/hq-stage2/resolved-Podfile.lock", (self.root / "Podfile.lock").read_bytes())
+        self.write("build/hq-stage2/generated-pods-project.diff", b"Original diagnostic fixture.\n")
+        source_proof = {"pod_source_contracts": {"fixture": "Only the original planner is exercised"}}
+        before = 'OTHER_LDFLAGS = $(inherited)' + ''.join(' -l"' + pod + '"' for pod in self.shared["PODS"]) + ' -lc++\n'
+        self.write(self.shared["POD_XCCONFIG"], before.encode())
+        route = self.shared["plan_pod_link_route"](self.root, source_proof, configuration="Debug")
+        self.write(self.shared["POD_XCCONFIG"], before.replace(route["before_line"], route["after_line"], 1).encode())
+        self.clang = {"module_maps": [], "header_search_paths": [], "producer_identity": {"fixture_only": True}}
+        distribution = "build/fixture-original-sdk"
+        for module_name, (pod, suffix) in self.shared["CLANG_PODS"].items():
+            directory = "Clang/Packages/" + suffix
+            map_name = directory + "/module.modulemap"
+            map_body = 'module ' + module_name + ' {\n' + ('  exclude header "FBLPromisePrivate.h"\n' if module_name == "FBLPromises" else '') + '}\n'
+            self.write(distribution + "/" + map_name, map_body.encode())
+            self.write("Pods/Headers/Public/" + pod + "/module.modulemap", ('module ' + module_name + ' {}\n').encode())
+            header = "pb.h" if module_name == "nanopb" else module_name + ".h"
+            body = ("/* Original declaration fixture: " + module_name + " */\n").encode()
+            target = self.write("Pods/" + pod + "/include/" + header, body)
+            alias = self.root / "Pods/Headers/Public" / pod / header
+            alias.symlink_to(os.path.relpath(target, alias.parent))
+            if module_name == "nanopb":
+                self.write(distribution + "/" + directory + "/pb.h", b'#include "nanopb/pb.h"\n')
+                self.write(distribution + "/" + directory + "/nanopb/pb.h", body)
+            else:
+                self.write(distribution + "/" + directory + "/" + header, body)
+            if module_name == "FBLPromises":
+                private = self.write("Pods/PromisesObjC/private/FBLPromisePrivate.h", b"/* Original excluded declaration */\n")
+                alias = self.root / "Pods/Headers/Private/PromisesObjC/FBLPromisePrivate.h"
+                alias.parent.mkdir(parents=True)
+                alias.symlink_to(os.path.relpath(private, alias.parent))
+                self.write(distribution + "/" + directory + "/FBLPromisePrivate.h", private.read_bytes())
+            self.clang["module_maps"].append(map_name)
+            self.clang["header_search_paths"].append(directory)
+        native = {"pod_lock_sha256": self.sha("Podfile.lock"),
+                  "workspace_sha256": self.sha("Maktabah.xcworkspace/contents.xcworkspacedata"),
+                  "pre_original_editor_project_sha256": driver.digest(preproject),
+                  "generated_project_sha256": self.sha("Maktabah.xcodeproj/project.pbxproj")}
+        targets = []
+        for target in ("Maktabah-iOS", "Maktabah-iOSNativeTests", "OriginalSystemHost"):
+            name = "Pods/Target Support Files/Pods-" + target + "/ExpoModulesProvider.swift"
+            self.write(name, b"// Original generated fixture provider\n")
+            retained_name = "build/hq-stage2/" + ("ExpoModulesProvider.swift" if target == "Maktabah-iOS" else "ExpoModulesProvider-" + target + ".swift")
+            self.write(retained_name, (self.root / name).read_bytes())
+            targets.append({"target": target, "path": name, "sha256": self.sha(name), "retained_path": retained_name})
+        expo = {"status": "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP",
+                "project_sha256": native["pre_original_editor_project_sha256"], "targets": targets}
+        membership = self.write("build/hq-stage2/generated-expo-provider-membership.json", expo)
+        native["expo_provider_membership"] = {"path": str(membership), "sha256": driver.digest(membership)}
+        native["generated_expo_providers"] = [{key: row[key] for key in ("path", "sha256")} for row in targets]
+        self.raw = {"schema": 3, "admission_path": self.admission, "admission_sha256": self.sha(self.admission),
+                    "source_sha": self.config["source_sha"], "hosted_producer": {driver.debug_job.FIELD: SCOPE},
+                    "distribution_root": distribution, "dynamic_frameworks": [], "clang_import_context": self.clang,
+                    "host_clang_context": self.shared["project_clang_context"](self.root, self.root / distribution, self.clang),
+                    "shared_runtime": {"host_products": [], "producer_identity": {"fixture_only": True}},
+                    "shared_host_sources": source_proof, "shared_pod_link_route": route}
+        self.write(driver.SDK_EVIDENCE + "/distribution-admission.json", self.raw)
+        self.build = {"status": "SIMULATOR_BUILD_FOR_REAL_UI_PASS", "checkout_sha": self.head,
+                      "application_source_sha": self.head, "application_trees": {name: self.trees[name] for name in
+                          ("Source", "Vendor", "Maktabah.xcodeproj")}, "original_editor_distribution": self.raw,
+                      "xcode": self.context["xcode"], "swift": self.context["swift"], "sdk_version": "27.0",
+                      "simulator_embedded_data_profile": "miniTest10", "native_context": native,
+                      "artifact_inputs": {"fixture_only": True}, "compiler_macro_authorization": {"fixture_only": True}}
+        self.set_privacy(addition=True)
+        api = self.modules["hq-original-editor-distribution.py"]
+        self.plan = {"target": api["TARGET"], "bundle": api["BUNDLE"], "distribution_root": distribution,
+                     "dynamic_frameworks": [], "source_sha": self.raw["source_sha"], "evidence": driver.SDK_EVIDENCE,
+                     "before_project_sha256": native["pre_original_editor_project_sha256"],
+                     "receipt_sha256": self.sha(driver.SDK_EVIDENCE + "/distribution-admission.json"),
+                     "python": sys.executable, "configuration": "Debug", "platform": "iphonesimulator", "admission_schema": 3,
+                     "clang_import_context": self.clang, "host_clang_context": self.raw["host_clang_context"],
+                     "shared_runtime": self.raw["shared_runtime"], "shared_pod_link_route": route}
+        self.write(driver.SDK_EVIDENCE + "/app-target-plan.json", self.plan)
+        self.write(driver.SDK_EVIDENCE + "/app-target-configuration.json", {
+            "status": "APP_TARGET_ONLY_CONFIGURED", "target": api["TARGET"], "configuration": "Debug",
+            "before_project_sha256": native["pre_original_editor_project_sha256"],
+            "after_project_sha256": native["generated_project_sha256"], "all_other_objects_unchanged": True,
+            "whole_project_inverse_exact": True, "shared_implementation_route": True,
+            "generated_debug_pod_configuration": {**{key: route[key] for key in ("path", "before_sha256", "after_sha256")},
+                "only_verified_shared_library_link_inputs_changed": True}})
+        self.write("build/hq-stage2/actual-source-inputs.json", {"portable_fixture_not_source_qualification": True})
+        self.products = self.root / driver.PRODUCTS
+        for bundle in ("Maktabah.app", "Maktabah-iOSUITests-Runner.app"):
+            self.write(driver.PRODUCTS + "/Debug-iphonesimulator/" + bundle + "/Info.plist", plistlib.dumps({"CFBundleExecutable": "Fixture"}))
+            self.write(driver.PRODUCTS + "/Debug-iphonesimulator/" + bundle + "/Fixture", b"Not an Apple executable.\n")
+        self.write(driver.PRODUCTS + "/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest/Fixture", b"No native test.\n")
+        self.write(driver.PRODUCTS + "/Debug-iphonesimulator/Auxiliary.framework/Auxiliary", b"Original reference fixture.\n")
+        self.write(driver.PRODUCTS + "/Debug-iphonesimulator/Shared.framework/Shared", b"Original shared alias fixture.\n")
+        alias = self.root / driver.APP / "Frameworks/Shared.framework"
+        alias.parent.mkdir()
+        alias.symlink_to("../../Shared.framework")
+        self.run_document = {"__xctestrun_metadata__": {"FormatVersion": 1}, "Maktabah-iOSUITests": {
+            "IsUITestBundle": True, "IsXCTRunnerHostedTestBundle": True,
+            "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
+            "TestBundlePath": "__TESTHOST__/PlugIns/Maktabah-iOSUITests.xctest",
+            "UITargetAppPath": "__TESTROOT__/Debug-iphonesimulator/Maktabah.app",
+            "DependentProductPaths": ["__TESTROOT__/Debug-iphonesimulator/Auxiliary.framework",
+                                      "__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework"]}}
+        self.run_name = driver.PRODUCTS + "/Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
+        self.write(self.run_name, plistlib.dumps(self.run_document))
+        self.verification = {"schema": driver.SCHEMA, "status": "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED",
+                             "context": self.context, "after_ui": False,
+                             "binding": {"path": driver.SDK_EVIDENCE + "/distribution-admission.json",
+                                 "sha256": self.sha(driver.SDK_EVIDENCE + "/distribution-admission.json"),
+                                 "evidence": driver.SDK_EVIDENCE, "admission_path": self.admission,
+                                 "admission_sha256": self.sha(self.admission), "scope": driver.SCHEMA,
+                                 "build_receipt_sha256": self.sha(driver.BUILD_RESULT), **driver.NO_CREDIT},
+                             "verification_evidence": "build/artifacts/runtime27-debug-consumer/build/sdk-after",
+                             "fixture_not_sdk_verification": True}
+        self.write(self.verification["verification_evidence"] + "/RESULT.json", self.verification)
+        self.report = {"schema": driver.SCHEMA, "status": "FAIL", "operation": "build", "native_cases_executed": 0,
+                       "context_before": copy.deepcopy(self.context), "context_after": self.context,
+                       "sdk_after": self.verification, "products_after": driver.product_fingerprint(self.root), **driver.NO_CREDIT}
+        self.transport = self.retained["load_transport"](self.root)
+
+    def write(self, name, value):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(value if isinstance(value, bytes) else (json.dumps(value, sort_keys=True) + "\n").encode())
+        return path
+
+    def sha(self, name):
+        return driver.digest(self.root / name)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.root), *args], text=True).strip()
+
+    def set_privacy(self, *, addition):
+        generated = copy.deepcopy(self.before_privacy)
+        added = []
+        if addition:
+            category, reason = "NSPrivacyAccessedAPICategoryDiskSpace", "E174.1"
+            generated["NSPrivacyAccessedAPITypes"] = [{"NSPrivacyAccessedAPIType": category,
+                                                       "NSPrivacyAccessedAPITypeReasons": [reason]}]
+            name, retained = "Pods/OriginalDependency/PrivacyInfo.xcprivacy", "privacy-dependency-inputs/OriginalDependency.xcprivacy"
+            self.write(name, plistlib.dumps(generated))
+            self.write("build/hq-stage2/" + retained, (self.root / name).read_bytes())
+            added = [{"category": category, "reason": reason,
+                      "dependency_inputs": [{"path": name, "artifact_path": retained, "sha256": self.sha(name)}]}]
+        self.write("Source/PrivacyInfo.xcprivacy", plistlib.dumps(generated))
+        self.write("build/hq-stage2/privacy-original.xcprivacy", plistlib.dumps(self.before_privacy))
+        self.write("build/hq-stage2/privacy-generated.xcprivacy", plistlib.dumps(generated))
+        self.write("build/hq-stage2/generated-privacy.diff", b"Original generated privacy diagnostic fixture.\n")
+        self.build["generated_configuration"] = [{"path": "Source/PrivacyInfo.xcprivacy",
+            "origin": "Original React Native CocoaPods privacy aggregation",
+            "original_git_blob": self.git("rev-parse", "HEAD:Source/PrivacyInfo.xcprivacy"),
+            "original_sha256": self.sha("build/hq-stage2/privacy-original.xcprivacy"),
+            "compiled_sha256": self.sha("Source/PrivacyInfo.xcprivacy"),
+            "all_other_declarations_unchanged": True, "all_original_reasons_retained": True, "added_reasons": added}]
+        self.write(driver.BUILD_RESULT, self.build)
+
+    @contextlib.contextmanager
+    def boundaries(self):
+        with patch.object(driver, "module", side_effect=lambda root, name: self.modules[name]), \
+                patch.object(driver, "source_context", return_value=copy.deepcopy(self.context["source"])), \
+                patch.object(driver, "selected_debug", return_value=self.config):
+            yield
+
+    def selection(self):
+        with self.boundaries():
+            return driver.original_debug_input_selection(self.root, self.build, self.raw, self.report["products_after"])
+
+    def snapshot(self):
+        with self.boundaries():
+            return driver.original_debug_input_snapshot(self.root, self.admission, self.context, self.report)
+
+    def capture(self):
+        with self.boundaries():
+            proof = driver.capture_original_debug_inputs(self.root, self.admission, self.context, self.report)
+        self.report.update(status="ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS", original_debug_input_capture=proof)
+        self.write("build/artifacts/runtime27-debug-consumer/build/RESULT.json", self.report)
+        return proof
+
+
+class OriginalDebugInputCaptureControls(unittest.TestCase):
+    def setUp(self):
+        self.fixture = OriginalDebugInputFixture()
+        self.addCleanup(self.fixture.temporary.cleanup)
+        self.root = self.fixture.root
+
+    def test_actual_original_boundaries_capture_complete_bodies_without_acceptance(self):
+        f = self.fixture
+        f.capture()
+        with f.boundaries():
+            value = driver.validate_original_debug_input_capture(self.root, f.hosted, f.report)
+        snapshot = value["snapshot"]
+        members = snapshot["members"]
+        self.assertEqual(snapshot["application_test_trees"], f.trees)
+        self.assertEqual(snapshot["privacy"]["added_reason_count"], 1)
+        self.assertEqual(set(snapshot["original_host_module_inventory"]), set(f.shared["CLANG_PODS"]))
+        for name in ("Pods/OriginalDependency/PrivacyInfo.xcprivacy", "build/hq-stage2/privacy-dependency-inputs/OriginalDependency.xcprivacy",
+                     "Pods/PromisesObjC/private/FBLPromisePrivate.h", "Pods/nanopb/include/pb.h",
+                     driver.PRODUCTS + "/Debug-iphonesimulator/Auxiliary.framework/Auxiliary",
+                     driver.PRODUCTS + "/Debug-iphonesimulator/Shared.framework/Shared"):
+            self.assertEqual(members[name]["sha256"], f.sha(name))
+        self.assertEqual(members["Pods/Headers/Public/nanopb/pb.h"]["kind"], "symlink")
+        self.assertEqual(snapshot["python"]["invocation"], sys.executable)
+        self.assertEqual(snapshot["python"]["sha256"], driver.digest(Path(sys.executable).resolve()))
+        self.assertEqual(snapshot["effective_preparation"]["source"]["sha256"], f.sha(driver.BUILD_RESULT))
+        self.assertNotIn("native_context", snapshot["effective_preparation"])
+        for key in ("native_acceptance", "import_admission", *driver.NO_CREDIT):
+            self.assertIs(value[key], False)
+
+    def test_zero_privacy_reasons_still_require_original_preparation_receipt(self):
+        f = self.fixture
+        f.set_privacy(addition=False)
+        self.assertEqual(f.selection()["privacy"]["added_reason_count"], 0)
+        f.build["generated_configuration"] = []
+        with self.assertRaisesRegex(RuntimeError, "one exact privacy"):
+            f.selection()
+
+    def test_changed_or_missing_dependency_body_cannot_be_substituted(self):
+        f = self.fixture
+        path = self.root / "Pods/OriginalDependency/PrivacyInfo.xcprivacy"
+        original = path.read_bytes()
+        path.write_bytes(b"A different contribution")
+        with self.assertRaises(RuntimeError):
+            f.selection()
+        path.write_bytes(original)
+        (self.root / "build/hq-stage2/privacy-dependency-inputs/OriginalDependency.xcprivacy").unlink()
+        with self.assertRaises(RuntimeError):
+            f.selection()
+
+    def test_installed_locks_project_and_original_link_inverse_refuse_drift(self):
+        f = self.fixture
+        names = ("Pods/Manifest.lock", "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+                 "Maktabah.xcworkspace/contents.xcworkspacedata", f.shared["POD_XCCONFIG"],
+                 "build/hq-stage2/generated-Maktabah-project.pbxproj")
+        for name in names:
+            path = self.root / name
+            before = path.read_bytes()
+            path.write_bytes(before + b"changed\n")
+            with self.subTest(name=name), self.assertRaises(RuntimeError):
+                f.selection()
+            path.write_bytes(before)
+        f.raw["shared_pod_link_route"]["before_sha256"] = "f" * 64
+        with self.assertRaisesRegex(RuntimeError, "preimage changed"):
+            f.selection()
+
+    def test_original_private_header_forwarder_and_expo_witnesses_refuse_drift(self):
+        f = self.fixture
+        for name in ("Pods/PromisesObjC/private/FBLPromisePrivate.h", "Pods/nanopb/include/pb.h",
+                     "Pods/Headers/Public/FirebaseCore/module.modulemap",
+                     "build/hq-stage2/ExpoModulesProvider-OriginalSystemHost.swift"):
+            path = self.root / name
+            before = path.read_bytes()
+            path.write_bytes(before + b"changed\n")
+            with self.subTest(name=name), self.assertRaises(RuntimeError):
+                f.selection()
+            path.write_bytes(before)
+
+    def test_unsafe_aliases_are_refused_before_disallowed_body_read(self):
+        f = self.fixture
+        original = (self.root / "Podfile.lock").read_bytes()
+        outside = self.root.parent / (self.root.name + "-outside")
+        outside.write_bytes(b"Must never be read")
+        self.addCleanup(lambda: outside.unlink(missing_ok=True))
+        path = self.root / "Podfile.lock"
+        path.unlink()
+        path.symlink_to(outside)
+        actual_read = Path.read_bytes
+        def no_external_read(item):
+            if item == outside:
+                self.fail("Disallowed body was read")
+            return actual_read(item)
+        with patch.object(Path, "read_bytes", no_external_read), self.assertRaises(RuntimeError):
+            f.selection()
+        path.unlink()
+        path.write_bytes(original)
+        for name, target in (("escape.h", "../" + outside.name), ("credential.h", ".git/config"),
+                             ("absent.h", "missing.h"), ("cycle.h", "cycle2.h")):
+            alias = self.root / name
+            alias.symlink_to(target)
+            if name == "cycle.h":
+                (self.root / "cycle2.h").symlink_to("cycle.h")
+            with self.subTest(name=name), self.assertRaises((RuntimeError, ValueError)):
+                driver.original_input_path_specs(self.root, f.transport, [name])
+
+    def test_original_product_collector_keeps_alias_and_auxiliary_and_refuses_foreign_placeholder(self):
+        f = self.fixture
+        value = f.selection()
+        self.assertIn(driver.PRODUCTS + "/Debug-iphonesimulator/Shared.framework", value["product_roots"])
+        self.assertIn("Debug-iphonesimulator/Auxiliary.framework", value["original_test_product_references"])
+        self.assertEqual(len(value["xcode_platform_provided_references"]), 1)
+        original = copy.deepcopy(f.run_document)
+        for reference in ("__UNREVIEWED__/Auxiliary.framework", str(self.root / "outside-products")):
+            f.run_document["Maktabah-iOSUITests"]["DependentProductPaths"] = [reference]
+            f.write(f.run_name, plistlib.dumps(f.run_document))
+            f.report["products_after"] = driver.product_fingerprint(self.root)
+            with self.subTest(reference=reference), self.assertRaises((RuntimeError, FileNotFoundError)):
+                f.selection()
+        f.run_document = original
+
+    def test_source_job_failure_and_actual_plan_python_cannot_be_rebound(self):
+        f = self.fixture
+        for mutation in ("failed-build", "foreign-job", "plan-python", "changed-source"):
+            build, report, plan = copy.deepcopy(f.build), copy.deepcopy(f.report), copy.deepcopy(f.plan)
+            if mutation == "failed-build":
+                f.build["status"] = "FAIL"
+                f.write(driver.BUILD_RESULT, f.build)
+            elif mutation == "foreign-job":
+                f.report["context_before"]["github_actions"]["job_id"] += 1
+            elif mutation == "plan-python":
+                f.plan["python"] = "/different/python"
+                f.write(driver.SDK_EVIDENCE + "/app-target-plan.json", f.plan)
+            with f.boundaries():
+                if mutation == "changed-source":
+                    with patch.object(driver, "source_context", return_value={"different": True}), self.assertRaises(RuntimeError):
+                        driver.original_debug_input_snapshot(self.root, f.admission, f.context, f.report)
+                else:
+                    with self.subTest(mutation=mutation), self.assertRaises(RuntimeError):
+                        driver.original_debug_input_snapshot(self.root, f.admission, f.context, f.report)
+            f.build, f.report, f.plan = build, report, plan
+            f.write(driver.BUILD_RESULT, build)
+            f.write(driver.SDK_EVIDENCE + "/app-target-plan.json", plan)
+
+    def test_capture_recheck_refuses_real_header_drift_and_preserves_build_receipt(self):
+        f = self.fixture
+        before = (self.root / driver.BUILD_RESULT).read_bytes()
+        actual, calls = driver.original_debug_input_snapshot, []
+        def change_after_first(*args):
+            value = actual(*args)
+            calls.append(value)
+            if len(calls) == 1:
+                (self.root / "Pods/nanopb/include/pb.h").write_bytes(b"Changed between capture observations\n")
+            return value
+        with f.boundaries(), patch.object(driver, "original_debug_input_snapshot", side_effect=change_after_first), self.assertRaises(RuntimeError):
+            driver.capture_original_debug_inputs(self.root, f.admission, f.context, f.report)
+        self.assertFalse((self.root / driver.INPUT_CAPTURE_PATH).exists())
+        self.assertEqual((self.root / driver.BUILD_RESULT).read_bytes(), before)
+
+    def test_manifest_paths_and_admission_are_reselected_not_trusted(self):
+        f = self.fixture
+        f.capture()
+        path = self.root / driver.INPUT_CAPTURE_PATH
+        value = driver.read(path)
+        value["snapshot"]["members"]["unrelated.txt"] = {"path": "unrelated.txt", "kind": "file", "sha256": "f" * 64}
+        f.write(driver.INPUT_CAPTURE_PATH, value)
+        f.report["original_debug_input_capture"] = driver.proof_file(self.root, path)
+        with f.boundaries(), self.assertRaisesRegex(RuntimeError, "Captured original bodies"):
+            driver.validate_original_debug_input_capture(self.root, f.hosted, f.report)
+        foreign = copy.deepcopy(f.hosted)
+        foreign["job_id"] += 1
+        with f.boundaries(), self.assertRaisesRegex(RuntimeError, "successful hosted result"):
+            driver.validate_original_debug_input_capture(self.root, foreign, f.report)
+
+    def execute_build_boundary(self, *, hosted):
+        f = self.fixture
+        hq_bytes = (self.root / driver.BUILD_RESULT).read_bytes()
+        (self.root / driver.BUILD_RESULT).unlink()
+        instance = driver.Consumer.__new__(driver.Consumer)
+        instance.args = Mock(operation="build", github_hosted_build=hosted, compiler_capacity_plans=None,
+                             debug_admission=f.admission, prepared_inputs_manifest=None, prepared_inputs_sha256=None)
+        instance.output = self.root / "build/artifacts/runtime27-debug-consumer/build"
+        instance.report = {"schema": driver.SCHEMA, "status": "FAIL", "operation": "build", "native_cases_executed": 0,
+                           **driver.NO_CREDIT}
+        instance.write = Mock()
+        commands = []
+        def original_producer_double(command, label, timeout):
+            # The already declared synthetic receipt is restored only at the
+            # real call boundary. No producer or Apple command executes.
+            commands.append(label)
+            if label == "original-app-build":
+                (self.root / driver.BUILD_RESULT).write_bytes(hq_bytes)
+        instance.run = original_producer_double
+        with f.boundaries(), patch.object(driver, "ROOT", self.root), \
+                patch.object(driver, "authenticated_hosted", return_value=f.hosted), \
+                patch.object(driver, "hosted_capacity", return_value="build/capacity-fixture"), \
+                patch.object(driver, "debug_context", side_effect=lambda *args, **kwargs: copy.deepcopy(f.context)), \
+                patch.object(driver, "verify_debug_sdk", return_value=({}, {}, f.verification)):
+            try:
+                instance.execute()
+            finally:
+                self.observed_instance, self.observed_commands = instance, commands
+        return instance
+
+    def test_hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody(self):
+        f = self.fixture
+        original = (self.root / driver.BUILD_RESULT).read_bytes()
+        (self.root / "Pods/OriginalDependency/PrivacyInfo.xcprivacy").unlink()
+        with self.assertRaises(RuntimeError):
+            self.execute_build_boundary(hosted=True)
+        self.assertEqual(self.observed_commands, ["original-sdk-restore", "original-app-build"])
+        self.assertEqual(self.observed_instance.report["status"], "FAIL")
+        self.assertNotIn("original_debug_input_capture", self.observed_instance.report)
+        self.assertFalse((self.root / driver.INPUT_CAPTURE_PATH).exists())
+        self.assertEqual((self.root / driver.BUILD_RESULT).read_bytes(), original)
+
+    def test_existing_nonhosted_build_does_not_gain_capture_or_native_authority(self):
+        with patch.object(driver, "capture_original_debug_inputs", side_effect=AssertionError("Unexpected hosted capture")):
+            instance = self.execute_build_boundary(hosted=False)
+        self.assertEqual(self.observed_commands, ["original-app-build"])
+        self.assertEqual(instance.report["status"], "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS")
+        self.assertNotIn("original_debug_input_capture", instance.report)
+        self.assertEqual(instance.report["native_cases_executed"], 0)
+        for key in driver.NO_CREDIT:
+            self.assertIs(instance.report[key], False)
+
+
+class OriginalDebugInputClosureControls(unittest.TestCase):
+    """The two author-discovered RED cases, preserving their original assertions."""
+    def setUp(self):
+        self.f = OriginalDebugInputFixture()
+        self.addCleanup(self.f.temporary.cleanup)
+
+    def test_original_external_pod_privacy_body_is_not_rejected_as_foreign(self):
+        f = self.f
+        row = f.build['generated_configuration'][0]['added_reasons'][0]['dependency_inputs'][0]
+        name = 'node_modules/original-external-pod/PrivacyInfo.xcprivacy'
+        f.write(name, (f.root / row['path']).read_bytes())
+        row.update(path=name, pod_source='OriginalExternalPod')
+        lock = b'EXTERNAL SOURCES:\n  OriginalExternalPod:\n    :path: node_modules/original-external-pod\n'
+        for path in ('Podfile.lock', 'Pods/Manifest.lock', 'build/hq-stage2/resolved-Podfile.lock'):
+            f.write(path, lock)
+        f.build['native_context']['pod_lock_sha256'] = f.sha('Podfile.lock')
+        f.write(driver.BUILD_RESULT, f.build)
+        original = f.modules['original_editor_mac_projection.py']['verify_privacy'](f.root, f.build)
+        self.assertEqual(original['original_semantic_validator'], 'PASS')
+        self.assertEqual(original['added_reason_count'], 1)
+        result = f.selection()
+        self.assertEqual(result['members'][name]['sha256'], f.sha(name))
+
+    def test_modified_hq_body_after_original_sdk_verification_cannot_be_captured(self):
+        f = self.f
+        f.verification['binding'] = {'path': driver.SDK_EVIDENCE + '/distribution-admission.json',
+            'sha256': f.sha(driver.SDK_EVIDENCE + '/distribution-admission.json'), 'evidence': driver.SDK_EVIDENCE,
+            'admission_path': f.admission, 'admission_sha256': f.sha(f.admission), 'scope': driver.SCHEMA,
+            'build_receipt_sha256': f.sha(driver.BUILD_RESULT), **driver.NO_CREDIT}
+        f.write(f.verification['verification_evidence'] + '/RESULT.json', f.verification)
+        f.build['artifact_inputs'] = {'changed_after_sdk_verification': True}
+        f.write(driver.BUILD_RESULT, f.build)
+        with self.assertRaisesRegex(RuntimeError, 'binding|verification'):
+            f.snapshot()
 
 
 if __name__ == "__main__":

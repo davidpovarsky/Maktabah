@@ -1,0 +1,108 @@
+{
+  "actual_candidate02_passes": 8,
+  "no_single_final20_suite_claim": true,
+  "original_red_assertions": [
+    {
+      "ast_equal": true,
+      "method": "test_original_external_pod_privacy_body_is_not_rejected_as_foreign"
+    },
+    {
+      "ast_equal": true,
+      "method": "test_modified_hq_body_after_original_sdk_verification_cannot_be_captured"
+    }
+  ],
+  "prior_passes_reused": 12,
+  "tests_reexecuted_by_reviewer": 0,
+  "unchanged_prior_methods": [
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance",
+      "sha256": "dc45918b43aae905da28bc592ad5519d0c8516e8226bb3fa7b5423a9577b182f"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_capture_recheck_refuses_real_header_drift_and_preserves_build_receipt",
+      "sha256": "eaf86f2f996c7dd7186560254af23146723f3fede03033d3fcab9ede671f0fca"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_manifest_paths_and_admission_are_reselected_not_trusted",
+      "sha256": "e2cccce0302b69d02acae514fe356968cedf71349ca4416d7d0300e5ef4dff1f"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody",
+      "sha256": "5b5a0d52c4a9bbeffc257ad0b8c2ec8ac0c33363c34d7b7e4c039c76926747e1"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+      "sha256": "77fa0f8dcd94e82a39d21a856ad0730b46a9bcd497ee6ad56b85282ad6952a6c"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index",
+      "sha256": "094a2a8ff2d4255d77e2fb26361e9bcd7ff440e2ddc10f56ef00311a07fc74b2"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_zero_privacy_reasons_still_require_original_preparation_receipt",
+      "sha256": "7e8e46e257c5bd974f3c35e377bea180fb716d5bf843f93a72fcd6561b84dab8"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_changed_or_missing_dependency_body_cannot_be_substituted",
+      "sha256": "0145478d65fb0f32d61ee8e179a9b42a1dc43c41d39bb8ffb33e73ec89e959ba"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_installed_locks_project_and_original_link_inverse_refuse_drift",
+      "sha256": "36a910c0a45bccedc51c57eacba5b7fa04b75c8d7299dbcd1f73902040423b3a"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_original_private_header_forwarder_and_expo_witnesses_refuse_drift",
+      "sha256": "1b8de0b80abcdb11438115ee9e739760d878179dec29596afcaa7cf18c438adc"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_unsafe_aliases_are_refused_before_disallowed_body_read",
+      "sha256": "9763b95c6e5a3fca8f55e59d9def23df660f180d83aab440a268624d11a038d9"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_original_product_collector_keeps_alias_and_auxiliary_and_refuses_foreign_placeholder",
+      "sha256": "d626c7ee284b2a49e09d9402532a4edcf7cfc065d8364ef8a93385bd24ed0c96"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_source_job_failure_and_actual_plan_python_cannot_be_rebound",
+      "sha256": "95b19f89ce33b071be6e7ce0bc0a2a2bb174ebed3200397fd5ce09de072a5007"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugInputCaptureControls.test_existing_nonhosted_build_does_not_gain_capture_or_native_authority",
+      "sha256": "e22470619cc67c34b5bcbb9b749c33b676582875470aa5cdbedf14b951c682ce"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugCaptureRetentionControls.test_forged_arbitrary_path_is_refused_before_extra_member_authority",
+      "sha256": "235699f327d04a69b9767f1b715a3ac0563327d40a90e6ca37afb505b7398dd7"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugCaptureRetentionControls.test_debug_members_cannot_widen_original_release_inventory",
+      "sha256": "2e7d2abf65e3c5d6777b0aa404ff6edc93c6e96016a02dfd9c47bdd1ac1c1520"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugCaptureRetentionControls.test_added_metadata_uses_unchanged_stream_capacity_before_any_transfer",
+      "sha256": "519974d39f183963d016ad12d83c022fd97e2d94e460cfb83af9fa0366cbe80f"
+    },
+    {
+      "literal_equal": true,
+      "method": "OriginalDebugCaptureRetentionControls.test_original_failed_missing_or_legacy_result_remains_failure_custody_only",
+      "sha256": "caa4ab6dc2a66120b5cb8c181a27d74d5cec7c71b98385b46f956cd09e9d50d0"
+    }
+  ]
+}

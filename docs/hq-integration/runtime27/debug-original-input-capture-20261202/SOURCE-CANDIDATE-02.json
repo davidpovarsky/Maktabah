@@ -1,0 +1,66 @@
+{
+  "at_utc": "2026-12-02T12:37:12.872880+00:00",
+  "base": "0d3d1a995269a5541611e3d8041b2e6308b2f8ec",
+  "branch": "otz/pro03-debug-input-capture-20261202",
+  "candidate": "02",
+  "changed_from_candidate01": [
+    "Scripts/CI/runtime27-debug-consumer.py",
+    "Scripts/CI/test-runtime27-debug-consumer.py"
+  ],
+  "control_execution": "NOT_RUN_ON_02",
+  "delta_from01": {
+    "bytes": 5941,
+    "sha256": "76162f58867cc76e3b19f8fd16dd2b38ecd67f2f54e7567f2bec053525ba448c"
+  },
+  "diff": {
+    "bytes": 78654,
+    "sha256": "de6fb296853ed0ef09f014190e49166f1ba29266c764354aed0c76b614e4548d"
+  },
+  "files": [
+    {
+      "after_bytes": 87594,
+      "after_sha256": "ad916998d234504b487f765a07cde2c18b30847678fc1afa037081feb291dee2",
+      "before_bytes": 87162,
+      "before_sha256": "0f2081fa70b5fa2073f06adbb5ee87f4ab57fbcc53e7b9eed0e5b988d12dbd3a",
+      "path": "Scripts/CI/otzaria-miniapps-native.py"
+    },
+    {
+      "after_bytes": 39496,
+      "after_sha256": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9",
+      "before_bytes": 36035,
+      "before_sha256": "ec4e5f9e29bb9818ac2628138c01d1a58a9dfdf5ffe3a959e9369de876372bba",
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py"
+    },
+    {
+      "after_bytes": 65832,
+      "after_sha256": "9dcaa798599feaea217b06b41ddd6aa2987499d0720312d74053d37f7e5ce0db",
+      "before_bytes": 46000,
+      "before_sha256": "bea33dfd29ea152580b598bf3f6f0173af7730c9e7d4e0a2d71737a8f3c5e34a",
+      "path": "Scripts/CI/runtime27-debug-consumer.py"
+    },
+    {
+      "after_bytes": 37073,
+      "after_sha256": "3919103547ed93eb63fefa6f93343c5b0c1b044c58432b41528f89c674e7a2b3",
+      "before_bytes": 28316,
+      "before_sha256": "18a13511a43f18817d9d2c6c1d22d7f3ad860427bf8ab66e5e668fd7fa7fb8f0",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py"
+    },
+    {
+      "after_bytes": 81652,
+      "after_sha256": "53e4c48ab127a9c888b5857e4f6edf871ccca65f6839123bdd294cdf04941052",
+      "before_bytes": 47852,
+      "before_sha256": "4a984b0a9305671426b91abf45e264d3c1bf63f4717e851a8decc5d8bcc83fbc",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py"
+    }
+  ],
+  "native_execution": false,
+  "packet": {
+    "bytes": 74299,
+    "sha256": "15957e55f74d9bd316adc96e9862570affcb868c621b57651fee8e54ab5e4505"
+  },
+  "previous_candidate_source_sha256": "781143d25cbf8922100431c52c23edeb7f0c334a5574249bdacbcc39c55fcbfc",
+  "root": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202",
+  "schema": "otz-pro03-debug-input-capture-source/1",
+  "source_commit": "NOT_COMMITTED",
+  "two_red_test_methods_ast_identical": true
+}

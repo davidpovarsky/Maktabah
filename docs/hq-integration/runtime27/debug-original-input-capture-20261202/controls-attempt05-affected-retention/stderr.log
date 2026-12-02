@@ -1,0 +1,7 @@
+test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit (__main__.OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit) ... ok
+test_streamed_body_mutation_refuses_final_capture_binding_and_index (__main__.OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.855s
+
+OK

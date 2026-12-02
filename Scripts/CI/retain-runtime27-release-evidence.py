@@ -236,8 +236,8 @@ def identity(root, environment, run, jobs, event):
             'runtime27_mode': 'release', 'handoff_transport': 'private-release-assets', 'execution_inputs': execution}
 
 
-def inventory(root, transport, *, debug_build=False):
-    """Select explicit raw-evidence roots; never the success handoff or build caches."""
+def inventory_members(root, transport, specifications):
+    """Original raw member checks, also used by the finite Debug input capture."""
     result = {}
 
     def add(path, allowed, recurse):
@@ -266,6 +266,19 @@ def inventory(root, transport, *, debug_build=False):
             for child in sorted(path.iterdir()):
                 add(child, allowed, True)
 
+    for path, allowed, recurse in specifications:
+        add(path, allowed, recurse)
+    require(any(row['kind'] == 'file' for row in result.values()), 'No original R27 output exists to retain')
+    return result
+
+
+def inventory(root, transport, *, debug_build=False, debug_members=None):
+    """Select original raw roots and, only in Debug, already validated exact input members."""
+    specifications = []
+
+    def add(path, allowed, recurse):
+        specifications.append((path, allowed, recurse))
+
     roots = [root / 'build/artifacts', *(root / 'build/hq-stage2' / name for name in HQ_EVIDENCE)]
     if debug_build:
         roots += [root / DEBUG_METADATA,
@@ -275,7 +288,11 @@ def inventory(root, transport, *, debug_build=False):
         if path.exists() or path.is_symlink():
             require(path.is_dir() and not path.is_symlink() and path.resolve() == path,
                     'Original R27 evidence root is aliased or not a directory')
-            add(path, path, True)
+            # Only a freshly re-selected complete original Debug product closure
+            # may carry an alias between its included product roots.
+            product = root / DEBUG_PRODUCTS
+            allowed = product if debug_build and debug_members and path.is_relative_to(product) else path
+            add(path, allowed, True)
     if debug_build:
         products = root / DEBUG_PRODUCTS
         runs = list(products.glob('Maktabah-iOS_iphonesimulator*-arm64.xctestrun'))
@@ -290,7 +307,13 @@ def inventory(root, transport, *, debug_build=False):
             if path.suffix in transport.HQ_SUFFIXES:
                 require(path.is_file() and not path.is_symlink(), 'HQ diagnostic must be a regular direct file')
                 add(path, hq, False)
-    require(any(row['kind'] == 'file' for row in result.values()), 'No original R27 output exists to retain')
+    result = inventory_members(root, transport, specifications)
+    if debug_members is not None:
+        require(debug_build, 'Debug input capture cannot widen Release retention')
+        for name, row in debug_members.items():
+            require(row.get('path') == name and (name not in result or result[name] == row),
+                    'Captured Debug input differs from the original retained member')
+            result[name] = row
     return result
 
 
@@ -346,6 +369,36 @@ def debug_product_binding(root, entries, context):
         result.update(status='ORIGINAL_BUILD_PRODUCT_FINGERPRINT_UNVERIFIED',
                       error={'type': type(error).__name__, 'message': str(error)})
     return result
+
+
+def debug_input_binding(root, context):
+    """A missing/refused capture preserves raw failure custody, never extra-path authority."""
+    result = {'status': 'NO_ORIGINAL_DEBUG_INPUT_CAPTURE', 'import_admission': False,
+              'native_acceptance': False, 'successful_product_usability_inferred': False}
+    name = 'build/artifacts/runtime27-debug-consumer/build/RESULT.json'
+    try:
+        path = root / name
+        if not path.exists():
+            return result, None
+        require(path.is_file() and not path.is_symlink() and path.resolve() == path,
+                'Original Debug result is missing or aliased')
+        report = json.loads(path.read_bytes())
+        if report.get('status') != 'ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS':
+            result['status'] = 'ORIGINAL_BUILD_FAILED_OR_INCOMPLETE_NO_INPUT_ADMISSION'
+            return result, None
+        if 'original_debug_input_capture' not in report:
+            return result, None
+        original = runpy.run_path(str(root / DEBUG_CONSUMER))
+        value = original['validate_original_debug_input_capture'](root, context, report)
+        result.update(status='EXACT_ORIGINAL_DEBUG_INPUT_CAPTURE_RESELECTED',
+                      capture=report['original_debug_input_capture'],
+                      original_result_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                      member_count=len(value['snapshot']['members']))
+        return result, value['snapshot']['members']
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.CalledProcessError) as error:
+        result.update(status='ORIGINAL_DEBUG_INPUT_CAPTURE_REFUSED',
+                      error={'type': type(error).__name__, 'message': str(error)})
+        return result, None
 
 
 def create_draft(api, context, tag, transport, *, observations=None):
@@ -454,7 +507,8 @@ def retain(root, environment, api, event, transport):
     directory = root / ('build/private-runtime27-debug-retention' if debug_build else 'build/private-runtime27-release-retention') / prefix
     require(not directory.exists() and directory.resolve(strict=False) == directory,
             'R27 retention workspace must be fresh and owned')
-    entries = inventory(root, transport, debug_build=True) if debug_build else inventory(root, transport)
+    input_binding, debug_members = debug_input_binding(root, context) if debug_build else (None, None)
+    entries = inventory(root, transport, debug_build=True, debug_members=debug_members) if debug_build else inventory(root, transport)
     directory.mkdir(parents=True)
     transport.write_new(directory / 'SOURCE_INPUTS.json',
                         {'context': context, 'observed_run': observed_run, 'observed_jobs': observed_jobs, 'files': entries})
@@ -485,7 +539,9 @@ def retain(root, environment, api, event, transport):
     transport.write_new(directory / 'DRAFT.json', publisher.current())
     parts = transport.Parts(directory, prefix, publisher)
     transport.archive(root, entries, parts)
-    final_entries = inventory(root, transport, debug_build=True) if debug_build else inventory(root, transport)
+    final_input_binding, final_members = debug_input_binding(root, context) if debug_build else (None, None)
+    require(final_input_binding == input_binding, 'Original Debug input capture changed during retention')
+    final_entries = inventory(root, transport, debug_build=True, debug_members=final_members) if debug_build else inventory(root, transport)
     require(final_entries == entries, 'Original R27 output closure changed during retention')
     final_run, final_jobs = observe(api, environment)
     require(identity(root, environment, final_run, final_jobs, event) == context,
@@ -512,9 +568,11 @@ def retain(root, environment, api, event, transport):
     if debug_build:
         closure.update(retention_capacity=capacity, successful_product_usability_inferred=False,
                        original_product_binding=product_binding,
+                        original_input_capture=input_binding,
                        product_fingerprint_source='build/artifacts/runtime27-debug-consumer/build/RESULT.json',
                        selection=closure['selection'] + ['Original hosted SDK metadata',
-                           'Exact original App/UI runner and arm64 xctestrun; partial products remain raw failure evidence'],
+                            'Exact original App/UI runner and arm64 xctestrun; partial products remain raw failure evidence',
+                            'Only re-selected exact original Debug preparation and complete referenced-product inputs'],
                        excluded=['Other DerivedData and general build caches', 'SDK distribution/assets',
                                  'build/private-runtime27-debug-retention', 'Credentials and source-control state'])
     index = directory / (prefix + '-INDEX.json')

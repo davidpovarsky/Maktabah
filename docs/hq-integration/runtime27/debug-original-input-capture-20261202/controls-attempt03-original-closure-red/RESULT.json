@@ -1,0 +1,35 @@
+{
+  "api_execution": false,
+  "command": [
+    "python3",
+    "-B",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt03-original-closure-red/test-author-closure-regressions.py"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202",
+  "elapsed_seconds": 3.795240653998917,
+  "end": "2026-12-02T12:32:13.601627+00:00",
+  "exit_code": 1,
+  "native_execution": false,
+  "original18_rerun": false,
+  "raw": {
+    "stderr.log": {
+      "bytes": 2846,
+      "sha256": "51ec8835c4c1dd468c900511df8130a06ffade73708be6e4c782274a225b3e9d"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "script_sha256": "a6ff96e34d1a672b417a5282fd217095632d9102a32889dc4c90e103c8850873",
+  "source_candidate": "781143d25cbf8922100431c52c23edeb7f0c334a5574249bdacbcc39c55fcbfc",
+  "source_files": {
+    "Scripts/CI/otzaria-miniapps-native.py": "ad916998d234504b487f765a07cde2c18b30847678fc1afa037081feb291dee2",
+    "Scripts/CI/retain-runtime27-release-evidence.py": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9",
+    "Scripts/CI/runtime27-debug-consumer.py": "9e92afd8d35c690d010dd83de746d80c353517343f8f3ee3910ca6c3a90a2ead",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": "3919103547ed93eb63fefa6f93343c5b0c1b044c58432b41528f89c674e7a2b3",
+    "Scripts/CI/test-runtime27-debug-consumer.py": "1f5288b36f3f5ce7369de4ef1492ef90e68bfe15ac27c9d73ee6e251026540b9"
+  },
+  "start": "2026-12-02T12:32:09.806382+00:00",
+  "status": "ACTUAL_AUTHOR_NEW_CONTROL_RESULT"
+}

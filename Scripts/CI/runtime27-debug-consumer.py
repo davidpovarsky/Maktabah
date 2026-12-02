@@ -36,6 +36,8 @@ PRODUCTS = "build/DerivedData/Build/Products"
 APP = PRODUCTS + "/Debug-iphonesimulator/Maktabah.app"
 SDK_EVIDENCE = "build/hq-stage2/original-editor"
 BUILD_RESULT = "build/hq-stage2/result.json"
+INPUT_CAPTURE_SCHEMA = "otzaria.original-debug-input-capture/1"
+INPUT_CAPTURE_PATH = "build/artifacts/runtime27-debug-consumer/build/original-debug-inputs.json"
 FORBIDDEN_ENV = ("FAITHFUL_RUNTIME27_RELEASE_MANIFEST", "FAITHFUL_RELEASE_XCTESTRUN",
                  "FAITHFUL_DIAGNOSTIC_CASES", "FAITHFUL_RUNTIME27_MANIFEST")
 NO_CREDIT = {"full_native116_acceptance": False, "study22_acceptance": False,
@@ -465,6 +467,291 @@ def hosted_product_fingerprint(root):
             "ui": handoff.inventory(root, [products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app", runs[0]])}
 
 
+def original_input_path_specs(root, transport, names):
+    """Select finite original paths and their relative aliases before reading bodies."""
+    root = Path(root).resolve(strict=True)
+    selected = set()
+
+    def relative(path):
+        name = path.relative_to(root).as_posix()
+        require(name != "." and ".." not in Path(name).parts and "\\" not in name
+                and not transport.credential_name(Path(name))
+                and not any(part in {".xcode.env", ".xcode.env.local"} for part in Path(name).parts),
+                "Unsafe or credential-bearing original Debug input")
+        return name
+
+    def select(path, links=()):
+        name = relative(path)
+        current = root
+        parts = Path(name).parts
+        for index, part in enumerate(parts):
+            current = current / part
+            current_name = relative(current)
+            if current.is_symlink():
+                require(current_name not in links, "Cyclic original Debug input link")
+                target = os.readlink(current)
+                require(target and not Path(target).is_absolute() and "\\" not in target,
+                        "Original Debug input has an absolute or invalid link")
+                destination = Path(os.path.normpath(str(current.parent / target)))
+                relative(destination)  # Refuse escapes/credentials before traversing the target.
+                selected.add(current_name)
+                select(destination, (*links, current_name))
+                if index + 1 < len(parts):
+                    select(destination.joinpath(*parts[index + 1:]), (*links, current_name))
+                return
+            require(current.exists(), "Missing original Debug input: " + current_name)
+            if index + 1 < len(parts):
+                require(current.is_dir(), "Original input parent is not a directory")
+        require(current.is_file() or current.is_dir(), "Special original Debug input")
+        selected.add(name)
+
+    for name in names:
+        require(isinstance(name, str) and not Path(name).is_absolute()
+                and Path(name).as_posix() == name and ".." not in Path(name).parts,
+                "Original Debug input name is not canonical")
+        select(root / name)
+    return [(root / name, root, False) for name in sorted(selected)]
+
+
+def original_debug_input_selection(root, build, raw, products_before):
+    """Use the original privacy, Clang and product contracts; no new admission."""
+    root = Path(root).resolve(strict=True)
+    retained = module(root, "retain-runtime27-release-evidence.py")
+    transport = retained["load_transport"](root)
+    shared = module(root, "original_editor_shared_runtime.py")
+    clang = module(root, "original_editor_host_clang_context.py")
+    projection = module(root, "original_editor_mac_projection.py")
+    names = {
+        "Maktabah.xcodeproj/project.pbxproj", "Source/PrivacyInfo.xcprivacy",
+        "Podfile.lock", "Pods/Manifest.lock", shared["POD_XCCONFIG"],
+        "Maktabah.xcworkspace/contents.xcworkspacedata",
+        "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    }
+    original_input_path_specs(root, transport, names)
+    require((root / "Podfile.lock").read_bytes() == (root / "Pods/Manifest.lock").read_bytes(),
+            "Installed original Pod lock changed")
+    require(digest(root / "Podfile.lock") == build["native_context"]["pod_lock_sha256"]
+            and digest(root / "Maktabah.xcworkspace/contents.xcworkspacedata")
+                == build["native_context"]["workspace_sha256"],
+            "Original Pod/workspace capture differs from the successful build")
+    require((root / "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_bytes()
+            == (root / "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_bytes(),
+            "Operative original workspace lock changed")
+    route = raw["shared_pod_link_route"]
+    require(route["path"] == shared["POD_XCCONFIG"]
+            and digest(root / route["path"]) == route["after_sha256"],
+            "Actual original projected Pod configuration changed")
+    projected = (root / route["path"]).read_text()
+    before, after = route["before_line"], route["after_line"]
+    require(isinstance(before, str) and isinstance(after, str) and before and after
+            and projected.count(after) == 1, "Original Pod projection has no exact inverse")
+    preimage = projected.replace(after, before, 1)
+    require(hashlib.sha256(preimage.encode()).hexdigest() == route["before_sha256"],
+            "Original Pod projection preimage changed")
+    with tempfile.TemporaryDirectory(prefix="original-debug-pod-preimage-") as directory:
+        path = Path(directory) / route["path"]
+        path.parent.mkdir(parents=True)
+        path.write_text(preimage)
+        require(shared["plan_pod_link_route"](Path(directory), raw["shared_host_sources"], configuration="Debug")
+                == route, "Original Pod planner differs from the retained actual projection")
+    for name in ("generated-Maktabah-project.pbxproj", "resolved-Podfile.lock", "generated-pods-project.diff"):
+        path = root / "build/hq-stage2" / name
+        require(path.is_file() and not path.is_symlink(), "Original preparation copy is absent")
+        names.add(path.relative_to(root).as_posix())
+    require((root / "build/hq-stage2/resolved-Podfile.lock").read_bytes() == (root / "Podfile.lock").read_bytes(),
+            "Retained original Pod lock is not its actual preimage")
+    require(digest(root / "build/hq-stage2/generated-Maktabah-project.pbxproj")
+            == build["native_context"]["pre_original_editor_project_sha256"],
+            "Original CocoaPods project preimage changed")
+    names.add(SDK_EVIDENCE + "/generated-Maktabah-project.pbxproj")
+    require((root / SDK_EVIDENCE / "generated-Maktabah-project.pbxproj").read_bytes()
+            == (root / "Maktabah.xcodeproj/project.pbxproj").read_bytes(),
+            "Retained final SDK project differs from the actual compiled projection")
+    for row in build.get("generated_configuration", []):
+        require(row.get("path") == "Source/PrivacyInfo.xcprivacy", "Unreviewed generated source input")
+        for name in ("privacy-original.xcprivacy", "privacy-generated.xcprivacy", "generated-privacy.diff"):
+            retained_name = "build/hq-stage2/" + name
+            owned(root, retained_name, "build/hq-stage2/")
+            names.add(retained_name)
+        require(digest(root / "build/hq-stage2/privacy-generated.xcprivacy") == row["compiled_sha256"]
+                and digest(root / "build/hq-stage2/privacy-original.xcprivacy") == row["original_sha256"],
+                "Retained privacy bodies differ from the actual original proof")
+        for reason in row["added_reasons"]:
+            for item in reason["dependency_inputs"]:
+                name, retained_name = item["path"], "build/hq-stage2/" + item["artifact_path"]
+                # The original producer also observes Podfile.lock EXTERNAL
+                # SOURCES within the repository (including node_modules).
+                # Only its exact contributing privacy file is selected.
+                require(isinstance(name, str) and name.endswith(".xcprivacy")
+                        and retained_name.startswith("build/hq-stage2/privacy-dependency-inputs/")
+                        and retained_name.endswith(".xcprivacy"),
+                        "Privacy witness escaped its original input role")
+                for relative in (name, retained_name):
+                    names.add(relative)
+                    for path, _, _ in original_input_path_specs(root, transport, [relative]):
+                        if path.is_file() and not path.is_symlink():
+                            require(digest(path) == item["sha256"], "Original privacy dependency body changed")
+    # The original validator requires its exact receipt even for zero added reasons.
+    # Validate safe witness names before that original code reads their bodies.
+    privacy = projection["verify_privacy"](root, build)
+    public = root / "Pods/Headers/Public"
+    names.update(path.relative_to(root).as_posix() for path in public.rglob("*.modulemap"))
+    for pod, _ in shared["CLANG_PODS"].values():
+        directory = public / pod
+        require(directory.is_dir(), "Original shared header root is absent")
+        names.update(path.relative_to(root).as_posix() for path in directory.rglob("*")
+                     if path.is_file() and path.suffix in {".h", ".hh", ".hpp", ".hxx", ".inc", ".def"})
+    names.add("Pods/Headers/Private/PromisesObjC/FBLPromisePrivate.h")
+    original_input_path_specs(root, transport, names)
+    maps = clang["host_module_inventory"](root)
+    distribution = owned(root, raw["distribution_root"], "build/")
+    composed = shared["project_clang_context"](root, distribution, raw["clang_import_context"])
+    require(composed == raw["host_clang_context"], "Actual original Clang view changed before capture")
+    membership = build["native_context"]["expo_provider_membership"]
+    membership_path = Path(membership["path"])
+    if membership_path.is_absolute():
+        membership_path = membership_path.relative_to(root)
+    path = owned(root, membership_path.as_posix(), "build/hq-stage2/")
+    require(digest(path) == membership["sha256"], "Original Expo membership receipt changed")
+    names.add(membership_path.as_posix())
+    expo = read(path)
+    require(expo.get("status") == "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP"
+            and expo.get("project_sha256") == build["native_context"]["pre_original_editor_project_sha256"],
+            "Original Expo witness belongs to a different project preimage")
+    providers = build["native_context"]["generated_expo_providers"]
+    targets = expo.get("targets", [])
+    require(providers and len(providers) == len(targets)
+            == len({row["path"] for row in providers}) == len({row["target"] for row in targets})
+            and {row["path"]: row["sha256"] for row in providers}
+                == {row["path"]: row["sha256"] for row in targets},
+            "Original generated Expo provider inventory differs from its membership")
+    for provider in providers:
+        require(provider["path"].startswith("Pods/") and provider["path"].endswith("/ExpoModulesProvider.swift"),
+                "Expo provider escaped its original generated role")
+        for path, _, _ in original_input_path_specs(root, transport, [provider["path"]]):
+            if path.is_file() and not path.is_symlink():
+                require(digest(path) == provider["sha256"], "Original Expo provider body changed")
+        names.add(provider["path"])
+    for target in targets:
+        require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", target["target"]), "Unsafe original Expo target")
+        retained_name = "build/hq-stage2/" + ("ExpoModulesProvider.swift" if target["target"] == "Maktabah-iOS"
+                        else "ExpoModulesProvider-" + target["target"] + ".swift")
+        require(target["retained_path"] == retained_name, "Original Expo retained path changed")
+        retained_path = owned(root, retained_name, "build/hq-stage2/")
+        require(digest(retained_path) == target["sha256"], "Original retained Expo witness changed")
+        names.add(retained_name)
+    specs = original_input_path_specs(root, transport, names)
+    products = root / PRODUCTS
+    test_run = handoff.original_xctestrun(root, {"products": products_before})
+    mini = module(root, "otzaria-miniapps-native.py")
+    closure = mini["original_product_reference_closure"](products,
+        [root / APP, products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"], [test_run])
+    specs += [(path, products, path.is_dir() and not path.is_symlink()) for path in closure["roots"]]
+    members = retained["inventory_members"](root, transport, specs)
+    return {"members": members, "privacy": privacy, "original_host_module_inventory": maps,
+            "input_paths": sorted(names), "product_roots": [path.relative_to(root).as_posix() for path in closure["roots"]],
+            "original_test_product_references": closure["referenced_products"],
+            "xcode_platform_provided_references": closure["platform_references"]}
+
+
+def original_debug_input_snapshot(root, admission, context, report):
+    root = Path(root).resolve(strict=True)
+    require(context.get("schema") == SCHEMA and context.get("configuration") == "Debug"
+            and context.get("platform") == "iphonesimulator"
+            and context.get("execution_origin") == "AUTHENTICATED_GITHUB_ACTIONS_DEBUG_BUILD"
+            and report.get("operation") == "build" and report.get("native_cases_executed") == 0
+            and context == report.get("context_after")
+            and context.get("github_actions") == report.get("context_before", {}).get("github_actions"),
+            "Input capture requires this original authenticated hosted Debug build")
+    require(source_context(root, admission, current_build=True) == context["source"],
+            "Original successful source changed before input capture")
+    trees = {name: capture(root, "git", "rev-parse", "HEAD:" + name) for name in
+             ("Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests", "Maktabah-iOSNativeTests")}
+    require(capture(root, "git", "rev-parse", "HEAD") == context["checkout_sha"]
+            and all(trees[name] == value for name, value in context["source"]["application_trees"].items()),
+            "Original checkout/product/test identity changed")
+    build, raw = read(root / BUILD_RESULT), read(root / SDK_EVIDENCE / "distribution-admission.json")
+    plan = read(root / SDK_EVIDENCE / "app-target-plan.json")
+    config = selected_debug(root, admission)
+    raw_sha = digest(root / SDK_EVIDENCE / "distribution-admission.json")
+    validate_build_binding(build, context, config, admission, digest(root / admission), raw, raw_sha, plan)
+    api = module(root, "hq-original-editor-distribution.py")
+    validate_target_plan(root, build, raw, raw_sha, plan, api)
+    verified = report.get("sdk_after", {})
+    require(verified.get("status") == "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED"
+            and verified.get("context") == context and verified.get("after_ui") is False,
+            "Input capture cannot substitute for the original SDK/App verification")
+    require(verified.get("binding") == {
+        "path": SDK_EVIDENCE + "/distribution-admission.json", "sha256": raw_sha,
+        "evidence": SDK_EVIDENCE, "admission_path": admission,
+        "admission_sha256": digest(root / admission), "scope": SCHEMA,
+        "build_receipt_sha256": digest(root / BUILD_RESULT), **NO_CREDIT},
+        "Original SDK verification binding differs from current build/admission bytes")
+    verified_path = owned(root, verified["verification_evidence"] + "/RESULT.json", "build/")
+    require(read(verified_path) == verified, "Original SDK verification receipt changed")
+    names = [BUILD_RESULT, "build/hq-stage2/actual-source-inputs.json",
+             SDK_EVIDENCE + "/distribution-admission.json", SDK_EVIDENCE + "/app-target-plan.json",
+             SDK_EVIDENCE + "/app-target-configuration.json", verified_path.relative_to(root).as_posix()]
+    proofs = {name: proof_file(root, root / name) for name in names}
+    executable = Path(sys.executable).resolve(strict=True)
+    require(plan["python"] == sys.executable, "Actual capture Python differs from the original target plan")
+    python = {"invocation": sys.executable, "resolved_path": str(executable), "version": sys.version,
+              "bytes": executable.stat().st_size, "sha256": digest(executable)}
+    selection = original_debug_input_selection(root, build, raw, report["products_after"])
+    require(product_fingerprint(root) == report["products_after"], "Original products changed during capture")
+    return {"producer_root": str(root), "context": context, "application_test_trees": trees,
+            "proof_files": proofs, "python": python,
+            "effective_preparation": {"source": proofs[BUILD_RESULT],
+                "native_context_sha256": hashlib.sha256(json.dumps(build["native_context"],
+                    sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                "provenance": "UNCHANGED_ORIGINAL_HQ_EFFECTIVE_PREPARATION_RECEIPT"},
+            "compiler_macro_authorization": build.get("compiler_macro_authorization"),
+            "external_artifact_inputs": build["artifact_inputs"],
+            "original_sdk_config": {"path": admission, "sha256": digest(root / admission),
+                                    "configuration": config},
+            "products": report["products_after"], **selection}
+
+
+def capture_original_debug_inputs(root, admission, context, report):
+    output = owned(root, INPUT_CAPTURE_PATH, "build/artifacts/runtime27-debug-consumer/build/")
+    require(not output.exists(), "Retain the previous original Debug input capture")
+    snapshot = original_debug_input_snapshot(root, admission, context, report)
+    require(original_debug_input_snapshot(root, admission, context, report) == snapshot,
+            "Original input/source/toolchain identity changed during capture")
+    value = {"schema": INPUT_CAPTURE_SCHEMA, "status": "EXACT_ORIGINAL_DEBUG_INPUTS_CAPTURED_NOT_ADMITTED",
+             "captured_at": datetime.now(timezone.utc).isoformat(), "snapshot": snapshot,
+             "native_acceptance": False, "import_admission": False, **NO_CREDIT}
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+    return proof_file(root, output)
+
+
+def validate_original_debug_input_capture(root, hosted, report):
+    """Re-select actual original inputs; a manifest cannot authorize another path."""
+    require(report.get("status") == "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"
+            and report.get("context_after", {}).get("github_actions") == hosted,
+            "Only this actual successful hosted result can bind input bodies")
+    expected = report.get("original_debug_input_capture")
+    output = owned(root, INPUT_CAPTURE_PATH, "build/artifacts/runtime27-debug-consumer/build/")
+    require(expected == proof_file(root, output), "Original input capture bytes differ from the build")
+    value = read(output)
+    require(set(value) == {"schema", "status", "captured_at", "snapshot", "native_acceptance", "import_admission", *NO_CREDIT}
+            and value.get("schema") == INPUT_CAPTURE_SCHEMA
+            and value.get("status") == "EXACT_ORIGINAL_DEBUG_INPUTS_CAPTURED_NOT_ADMITTED"
+            and all(value.get(key) is False for key in ("native_acceptance", "import_admission", *NO_CREDIT)),
+            "Input capture schema or no-acceptance boundary differs")
+    admission = report["sdk_after"]["binding"]["admission_path"]
+    require(admission in hosted["execution_inputs"]
+            and digest(owned(root, admission, "Scripts/CI/"))
+                == hosted["execution_inputs"][admission]["sha256"],
+            "Input capture differs from the authenticated original admission input")
+    snapshot = original_debug_input_snapshot(root, admission, report["context_after"], report)
+    require(snapshot == value["snapshot"], "Captured original bodies or source/plan identity changed")
+    return value
+
+
 def selection_contract(root, name):
     selected = committed_json(root, name)
     require(set(selected) == {"schema", "device", "case_ids"} and selected["schema"] == SELECTION_SCHEMA,
@@ -620,6 +907,9 @@ class Consumer:
             else:
                 self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after")[2]
             self.report["products_after"] = product_fingerprint(ROOT)
+            if hosted:
+                self.report["original_debug_input_capture"] = capture_original_debug_inputs(
+                    ROOT, args.debug_admission, self.report["context_after"], self.report)
             self.report["status"] = "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"
             return
         self.report["sdk_before"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-before", context=context)[2]

@@ -1,0 +1,31 @@
+test_modified_hq_body_after_original_sdk_verification_cannot_be_captured (__main__.OriginalClosureControls.test_modified_hq_body_after_original_sdk_verification_cannot_be_captured) ... FAIL
+test_original_external_pod_privacy_body_is_not_rejected_as_foreign (__main__.OriginalClosureControls.test_original_external_pod_privacy_body_is_not_rejected_as_foreign) ... ERROR
+
+======================================================================
+ERROR: test_original_external_pod_privacy_body_is_not_rejected_as_foreign (__main__.OriginalClosureControls.test_original_external_pod_privacy_body_is_not_rejected_as_foreign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt03-original-closure-red/test-author-closure-regressions.py", line 24, in test_original_external_pod_privacy_body_is_not_rejected_as_foreign
+    result=f.selection()
+           ^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/Scripts/CI/test-runtime27-debug-consumer.py", line 1016, in selection
+    return driver.original_debug_input_selection(self.root, self.build, self.raw, self.report["products_after"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/Scripts/CI/runtime27-debug-consumer.py", line 584, in original_debug_input_selection
+    require(relative.startswith(("Pods/", "build/hq-stage2/privacy-dependency-inputs/")),
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/Scripts/CI/runtime27-debug-consumer.py", line 50, in require
+    raise RuntimeError(reason)
+RuntimeError: Privacy witness escaped its original input role
+
+======================================================================
+FAIL: test_modified_hq_body_after_original_sdk_verification_cannot_be_captured (__main__.OriginalClosureControls.test_modified_hq_body_after_original_sdk_verification_cannot_be_captured)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt03-original-closure-red/test-author-closure-regressions.py", line 35, in test_modified_hq_body_after_original_sdk_verification_cannot_be_captured
+    with self.assertRaisesRegex(RuntimeError,'binding|verification'):
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.447s
+
+FAILED (failures=1, errors=1)

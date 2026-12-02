@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Real filesystem/Git and explicit transport-double R27 controls; no native credit."""
 import copy
+import contextlib
 import hashlib
 import importlib.util
 import io
@@ -474,6 +475,144 @@ class DraftVisibilityBoundaries(unittest.TestCase):
         visible = json.loads(stderr.getvalue())
         self.assertEqual(visible['error']['type'], 'RuntimeError')
         self.assertFalse(any('response' in row or 'matching_rows' in row for row in visible['observations']))
+
+
+class OriginalDebugCaptureRetentionControls(unittest.TestCase):
+    """Actual files/archive and original validators; API/source admission doubles.
+
+    This joins the new capture to the existing private stream. It makes no
+    hosted, native, SDK, Release handoff or successful product claim.
+    """
+    def setUp(self):
+        self.capture_controls = module('original_debug_input_controls', HERE / 'test-runtime27-debug-consumer.py')
+        self.driver = self.capture_controls.driver
+        self.fixture = self.capture_controls.OriginalDebugInputFixture()
+        self.addCleanup(self.fixture.temporary.cleanup)
+        self.root = self.fixture.root
+        self.transport = self.fixture.transport
+        self.fixture.write(MOD.DEBUG_CONSUMER, (HERE / Path(MOD.DEBUG_CONSUMER).name).read_bytes())
+        self.environment = {'GITHUB_RUN_ID': '77', 'GITHUB_RUN_ATTEMPT': '1'}
+        self.job = {'id': 201, 'name': MOD.DEBUG_JOB_NAME, 'run_id': 77, 'run_attempt': 1,
+                    'head_sha': self.fixture.head, 'runner_id': 3, 'runner_group_name': 'GitHub Actions',
+                    'labels': ['xcode-27'], 'status': 'in_progress', 'conclusion': None}
+        self.api = FakeAPI(self.fixture.hosted, self.job)
+
+    @contextlib.contextmanager
+    def boundaries(self):
+        actual = MOD.runpy.run_path
+        def load_original(path, *args, **kwargs):
+            if Path(path) == self.root / MOD.DEBUG_CONSUMER:
+                # Execute these actual original functions with only the
+                # declared platform/source admission doubles from the fixture.
+                return vars(self.driver)
+            return actual(path, *args, **kwargs)
+        with self.fixture.boundaries(), mock.patch.object(MOD.runpy, 'run_path', side_effect=load_original):
+            yield
+
+    def test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit(self):
+        self.fixture.capture()
+        with self.boundaries(), mock.patch.object(MOD, 'identity', return_value=self.fixture.hosted):
+            receipt, directory = MOD.retain(self.root, self.environment, self.api, {}, self.transport)
+        index = json.loads(self.api.payloads[receipt['index']['asset']['id']])
+        self.assertEqual(index['schema'], 'otzaria.private-runtime27-debug-build-evidence/1')
+        self.assertEqual(index['original_input_capture']['status'], 'EXACT_ORIGINAL_DEBUG_INPUT_CAPTURE_RESELECTED')
+        self.assertEqual(self.transport.PART_BYTES, 512 * 1024**2)
+        body = b''.join(self.api.payloads[row['asset']['id']] for row in receipt['parts'])
+        with tarfile.open(fileobj=io.BytesIO(body), mode='r:gz') as archive:
+            names = archive.getnames()
+            self.assertEqual(len(names), len(set(names)))
+            self.assertEqual(set(names), set(index['files']))
+            for name in ('Pods/OriginalDependency/PrivacyInfo.xcprivacy',
+                         'Pods/PromisesObjC/private/FBLPromisePrivate.h',
+                         self.driver.PRODUCTS + '/Debug-iphonesimulator/Auxiliary.framework/Auxiliary'):
+                self.assertEqual(archive.extractfile(name).read(), (self.root / name).read_bytes())
+        self.assertFalse(any(name.startswith('build/fixture-original-sdk/') for name in index['files']))
+        self.assertTrue(self.api.upload_names[-1].endswith('-INDEX.json'))
+        self.assertFalse(list(directory.glob('*.part*')))
+        for key in ('import_admission', 'native_acceptance', 'successful_product_usability_inferred'):
+            self.assertIs(index['original_input_capture'][key], False)
+        self.assertIs(index['successful_product_usability_inferred'], False)
+
+    def test_forged_arbitrary_path_is_refused_before_extra_member_authority(self):
+        f = self.fixture
+        f.capture()
+        value = self.driver.read(self.root / self.driver.INPUT_CAPTURE_PATH)
+        value['snapshot']['members']['unrelated/private.txt'] = {'path': 'unrelated/private.txt', 'kind': 'file', 'sha256': 'f' * 64}
+        f.write(self.driver.INPUT_CAPTURE_PATH, value)
+        f.report['original_debug_input_capture'] = self.driver.proof_file(self.root, self.root / self.driver.INPUT_CAPTURE_PATH)
+        f.write('build/artifacts/runtime27-debug-consumer/build/RESULT.json', f.report)
+        with self.boundaries():
+            binding, members = MOD.debug_input_binding(self.root, f.hosted)
+        self.assertEqual(binding['status'], 'ORIGINAL_DEBUG_INPUT_CAPTURE_REFUSED')
+        self.assertIsNone(members)
+        self.assertFalse((self.root / 'unrelated').exists())
+        self.assertEqual(self.api.upload_names, [])
+
+    def test_debug_members_cannot_widen_original_release_inventory(self):
+        f = self.fixture
+        f.capture()
+        with self.boundaries():
+            _, members = MOD.debug_input_binding(self.root, f.hosted)
+        with self.assertRaisesRegex(RuntimeError, 'cannot widen Release'):
+            MOD.inventory(self.root, self.transport, debug_members=members)
+        release = MOD.inventory(self.root, self.transport)
+        self.assertFalse(any(name.startswith(('Pods/', self.driver.PRODUCTS + '/')) for name in release))
+        self.assertIn(self.driver.INPUT_CAPTURE_PATH, release)  # Raw diagnostic only.
+        self.assertEqual(MOD.TRANSPORT_SHA256, '5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f')
+
+    def test_streamed_body_mutation_refuses_final_capture_binding_and_index(self):
+        f = self.fixture
+        f.capture()
+        actual_archive = self.transport.archive
+        def archive_then_mutate(*args):
+            actual_archive(*args)
+            (self.root / 'Pods/nanopb/include/pb.h').write_bytes(b'Changed after the actual original stream\n')
+        with self.boundaries(), mock.patch.object(MOD, 'identity', return_value=f.hosted), \
+                mock.patch.object(self.transport, 'archive', side_effect=archive_then_mutate), \
+                self.assertRaisesRegex(RuntimeError, 'capture changed during retention'):
+            MOD.retain(self.root, self.environment, self.api, {}, self.transport)
+        self.assertTrue(self.api.upload_names)
+        self.assertFalse(any(name.endswith('-INDEX.json') for name in self.api.upload_names))
+        self.assertTrue((self.root / self.driver.INPUT_CAPTURE_PATH).is_file())
+
+    def test_added_metadata_uses_unchanged_stream_capacity_before_any_transfer(self):
+        f = self.fixture
+        f.capture()
+        with self.boundaries():
+            _, members = MOD.debug_input_binding(self.root, f.hosted)
+        entries = MOD.inventory(self.root, self.transport, debug_build=True, debug_members=members)
+        base = {name: row for name, row in entries.items() if name not in members}
+        old_required = self.transport.PART_BYTES + 1024**3 + 4 * len(json.dumps(base).encode()) + 16 * 1024**2
+        required = self.transport.PART_BYTES + 1024**3 + 4 * len(json.dumps(entries).encode()) + 16 * 1024**2
+        self.assertGreater(required, old_required)
+        output = self.root / 'build/capacity-control'
+        output.mkdir()
+        with mock.patch.object(MOD.shutil, 'disk_usage', return_value=mock.Mock(free=required - 1)), \
+                self.assertRaisesRegex(RuntimeError, 'does not fit'):
+            MOD.debug_retention_capacity(self.root, output, entries, self.transport)
+        receipt = json.loads((output / 'CAPACITY.json').read_bytes())
+        self.assertEqual(receipt['required_bytes'], required)
+        self.assertEqual(receipt['maximum_owned_part_bytes'], 512 * 1024**2)
+        self.assertEqual(receipt['margin_bytes'], 1024**3)
+        self.assertEqual(self.api.upload_names, [])
+
+    def test_original_failed_missing_or_legacy_result_remains_failure_custody_only(self):
+        f = self.fixture
+        with self.boundaries():
+            binding, members = MOD.debug_input_binding(self.root, f.hosted)
+        self.assertEqual(binding['status'], 'NO_ORIGINAL_DEBUG_INPUT_CAPTURE')
+        self.assertIsNone(members)
+        name = 'build/artifacts/runtime27-debug-consumer/build/RESULT.json'
+        for status, expected in (('FAIL', 'ORIGINAL_BUILD_FAILED_OR_INCOMPLETE_NO_INPUT_ADMISSION'),
+                                 ('ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS', 'NO_ORIGINAL_DEBUG_INPUT_CAPTURE')):
+            f.write(name, {'status': status})
+            with self.boundaries():
+                binding, members = MOD.debug_input_binding(self.root, f.hosted)
+            self.assertEqual(binding['status'], expected)
+            self.assertIsNone(members)
+            self.assertFalse(binding['native_acceptance'])
+            self.assertFalse(binding['import_admission'])
+            self.assertEqual(json.loads((self.root / name).read_bytes()), {'status': status})
 
 
 if __name__ == '__main__':
