@@ -13,6 +13,12 @@ enum ActionLiveBackendBridge {
     /// `make` is retained for explicit isolated compositions/tests only.
     static let shared = make(coordinator: .shared)
 
+    /// Foreground callers use the same original shared source authority as native
+    /// routing. Their retained invocation/window observation remains mandatory.
+    static func publicReference(for source: TextLocator, invocation: ActionPortInvocation) async throws -> ActionTextRef {
+        try await shared.publicReference(for: source, invocation: invocation)
+    }
+
     static func make(coordinator: BackendCoordinator,
                      otzariaSearchReadiness: (@Sendable (ActionBackendSnapshot) async -> ActionReadinessEvidence)? = nil,
                      legacyNetwork: (@Sendable () async -> ActionReadinessEvidence)? = nil) -> ActionBackendCoordinatorFacade {
@@ -91,13 +97,79 @@ enum ActionLiveBackendBridge {
                occurrenceCounter: ActionLiveOccurrenceCounter.count,
                searchExecutionPreparation: ActionLiveSearchExecutionPreparation.make,
                searchPreparationObservation: ActionLiveSearchExecutionPreparation.observe,
-                otzariaWorkLookup: ActionLiveOtzariaWorkIdentity.resolve)
+                otzariaWorkLookup: ActionLiveOtzariaWorkIdentity.resolve,
+                otzariaCatalogLookup: ActionLiveOtzariaWorkIdentity.catalog)
     }
 }
 
 /// Uses the original book resolver without its positive expected-ID fallback.
 /// The original source observation spans both lookup and canonical round-trip.
 private enum ActionLiveOtzariaWorkIdentity {
+    /// One existing bulk read; no per-book resolver scan or persistent cache.
+    /// The facade separately joins these identities to the actual source catalog.
+    static func catalog(invocation: ActionPortInvocation) async throws -> [ActionOtzariaWorkIdentity] {
+        guard invocation.snapshot.backend == .otzaria else { throw ActionPortError.invalidResponse }
+        let bridge = OtzariaMaktabahBridge.shared
+        let access = OtzariaDatabaseAccessController.shared
+        let selection = access.selectionObservation()
+        let profile = OtzariaDataProfileRegistry.activeProfileID
+        let generation = bridge.generationSnapshot()
+        guard let path = selection.url?.path, path == bridge.databasePath else { throw ActionPortError.unavailable }
+        let validateSource: @Sendable () throws -> Void = {
+            try ActionBackendInvocationGuard.check(invocation, current: invocation.snapshot, target: .otzaria)
+            guard selection == access.selectionObservation(), profile == OtzariaDataProfileRegistry.activeProfileID,
+                  generation == bridge.generationSnapshot(), path == bridge.databasePath else {
+                throw ActionPortError.staleState
+            }
+        }
+        try validateSource()
+        let task = Task.detached(priority: .utility) {
+            do {
+                try validateSource()
+                let books = try bridge.fetchAllBooks()
+                guard !books.isEmpty, books.count <= 100_000 else { throw ActionPortError.invalidResponse }
+                var identities: [ActionOtzariaWorkIdentity] = []
+                identities.reserveCapacity(books.count)
+                var ids = Set<Int>()
+                var canonicalKeys = Set<String>()
+                for (index, book) in books.enumerated() {
+                    if index.isMultiple(of: 256) { try validateSource() }
+                    guard book.id > 0, let root = book.backendLocator, root.backend == .otzaria,
+                          root.position == .legacyLine(0), !root.workKey.isEmpty, root.workKey.count <= 512,
+                          ids.insert(book.id).inserted, canonicalKeys.insert(root.workKey).inserted else {
+                        throw ActionPortError.invalidResponse
+                    }
+                    identities.append(.init(bookID: book.id, canonicalRoot: root))
+                }
+                let publicOwners = Dictionary(uniqueKeysWithValues: identities.map { ("book:\($0.bookID)", $0.bookID) })
+                for (index, identity) in identities.enumerated() {
+                    if index.isMultiple(of: 256) { try validateSource() }
+                    let key = identity.canonicalRoot.workKey.trimmingCharacters(in: .whitespacesAndNewlines)
+                    // Match the original resolver's numeric parse before any SQL path
+                    // slash handling. A numeric canonical key must name its own row.
+                    let parsedID = key.hasPrefix("book:")
+                        ? Int(key.dropFirst("book:".count)) : Int(key)
+                    if let parsedID, parsedID != identity.bookID { throw ActionPortError.invalidResponse }
+                    let alias = String(key.drop(while: { $0 == "/" }))
+                    if let other = publicOwners[alias], other != identity.bookID { throw ActionPortError.invalidResponse }
+                }
+                try validateSource()
+                return identities
+            } catch {
+                try validateSource()
+                throw error
+            }
+        }
+        do {
+            let result = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+            try validateSource()
+            return result
+        } catch {
+            try validateSource()
+            throw error
+        }
+    }
+
     static func resolve(_ workKey: String, invocation: ActionPortInvocation) async throws -> ActionOtzariaWorkIdentity {
         guard invocation.snapshot.backend == .otzaria, !workKey.isEmpty, workKey.count <= 512 else {
             throw ActionPortError.invalidResponse
@@ -123,7 +195,9 @@ private enum ActionLiveOtzariaWorkIdentity {
                       book.id > 0, let canonical = book.backendLocator, canonical.backend == .otzaria,
                       canonical.position == .legacyLine(0), !canonical.workKey.isEmpty, canonical.workKey.count <= 512,
                       let roundTrip = try bridge.resolveBook(stableKey: canonical.workKey, expectedBookId: 0),
-                      roundTrip.id == book.id, roundTrip.backendLocator == canonical else {
+                      roundTrip.id == book.id, roundTrip.backendLocator == canonical,
+                      let numericRoundTrip = try bridge.resolveBook(stableKey: "book:\(book.id)", expectedBookId: 0),
+                      numericRoundTrip.id == book.id, numericRoundTrip.backendLocator == canonical else {
                     throw ActionPortError.notFound
                 }
                 try validateSource()
@@ -135,7 +209,14 @@ private enum ActionLiveOtzariaWorkIdentity {
                 throw error
             }
         }
-        return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+        do {
+            let result = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+            try validateSource()
+            return result
+        } catch {
+            try validateSource()
+            throw error
+        }
     }
 }
 
