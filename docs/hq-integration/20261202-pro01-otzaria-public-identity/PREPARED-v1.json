@@ -1,0 +1,12 @@
+{
+  "base": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "diffSHA256": "82d71aabddacdd0ae9ae6a21108f507f10002c314e21e56dca168b168bf19d34",
+  "nativeExecuted": false,
+  "paths": {
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": "f21a056c5f8305ee261a8ede17e8f76c01311e8c775aeda777ac394171f683b4",
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": "3635b790f2dadc268dd09c15c0bd8b4c8afc78d36b58dccfa1d7a8b6cd5cc650"
+  },
+  "preparedUTC": "2026-12-02T00:59:52.839528+00:00",
+  "scope": "Two-file public numeric/private original source boundary; source-prepared, not sealed or tested",
+  "testsExecuted": false
+}

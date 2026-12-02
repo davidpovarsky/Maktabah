@@ -1,0 +1,100 @@
+{
+  "scope": "Independent source-bound public-resolver regression; no product/Core/cache mutation, no native/provider execution",
+  "rootSource": "c7ee0f301226d46ac34ca976de50ed8ca2126e94",
+  "productSource": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+  "originalControlHandoff": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "originalCoreReceiptSHA256": "6a2451006c30ffe256c3ff945f6114b55d6d6e397dbafa8891e61afbc6da3503",
+  "originalCoreSourceInputs": 31,
+  "inputs": {
+    "OriginalFunctions.raw.swift": {
+      "bytes": 22735,
+      "sha256": "0c83a8e1fb759bc3bb101e6cbb69a201efdf9d9a3ad7830c3567d6a3dc1dac12",
+      "source": "c908ff2c24f0b78e2317949f293da373f472e2cd:docs/hq-integration/20261201-pro01-action-identity/evidence/candidate-02/OriginalFunctions.swift"
+    },
+    "OriginalFunctions.swift": {
+      "bytes": 23913,
+      "sha256": "4d6389172f05f6fa5679d80827f91a92cb5e0fc4c4fccd10a239b6483940ea76",
+      "source": "Byte-exact original generated facade plus exact original catalog function; protocol-only readiness declarations"
+    },
+    "OriginalFixtureDeclarations.swift": {
+      "bytes": 8055,
+      "sha256": "88fcc82de485bdc53d9421ca6b109d8c6f3032e2182a181676e467b5fb464c2b",
+      "source": "c908ff2c24f0b78e2317949f293da373f472e2cd:Tests/HQ/system-integration/otzaria-identity/ActionOtzariaIdentityFixtures.swift prefix before original15 runner (not executed)"
+    },
+    "LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "source": "c7ee0f301226d46ac34ca976de50ed8ca2126e94:Source/LibraryBackend/LibraryBackendModels.swift"
+    },
+    "ActionAppIdentityBridge.swift": {
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "source": "c7ee0f301226d46ac34ca976de50ed8ca2126e94:Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift"
+    },
+    "PublicResolverControl.swift": {
+      "bytes": 1759,
+      "sha256": "aadea54a97235683b496b84d296da45131394ffa0667b92ef2ea68da96ff50bb",
+      "source": "One new regression control authored by independent Hanlin reviewer; no old suite"
+    },
+    "OriginalCoreReceipt.json": {
+      "bytes": 7268,
+      "sha256": "6a2451006c30ffe256c3ff945f6114b55d6d6e397dbafa8891e61afbc6da3503",
+      "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency/receipt.json"
+    },
+    "ExactCatalogFunction.swift.txt": {
+      "bytes": 571,
+      "sha256": "08557dccf95f664c43ed15db860f08289a07c5d8e1e2ccb78d56274bb3e86fc7",
+      "source": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f:Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift exact catalog declaration"
+    }
+  },
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency",
+        "-L",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency",
+        "-lOtzariaActionCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionIdentity-20261201/verified-core-dependency",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/OriginalFunctions.swift",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/LibraryBackendModels.swift",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/ActionAppIdentityBridge.swift",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/OriginalFixtureDeclarations.swift",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/PublicResolverControl.swift",
+        "-o",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/public-resolver-control"
+      ],
+      "exitCode": 0,
+      "seconds": 11.468878030776978
+    },
+    {
+      "label": "control",
+      "argv": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01/public-resolver-control"
+      ],
+      "exitCode": 1,
+      "seconds": 0.11601972579956055
+    }
+  ],
+  "controlsExecuted": 1,
+  "status": "FAIL",
+  "control": {
+    "actualError": "invalidResponse",
+    "expected": "unique source-owned fixture/מקור.txt, original line1182",
+    "name": "original_public_resolver_accepts_source_owned_catalog_identity",
+    "original15Executed": false,
+    "originalIdentityLookupCalls": 0,
+    "scope": "One actual original public CatalogActionResolver call with original facade/catalog bodies and explicit synthetic source/readiness boundaries; no database/provider/native execution",
+    "status": "FAIL"
+  },
+  "controlStdoutSHA256": "7bf431215fd7ddb8d58495647542ff3f12185695e2295568bcca4c1ee0785355",
+  "originalCoreCacheUnchanged": true
+}

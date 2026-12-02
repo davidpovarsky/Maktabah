@@ -1,0 +1,13 @@
+{
+  "diffSHA256": "421a9564bf2e9d0c0ee7c3e9039c130a47f5e77103823d7a4faed5877cca91cb",
+  "paths": {
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": "4ac358ed974fdf1252d03f5dc896e761e2c84007b54b1c8bb2c5bba113216734",
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": "3635b790f2dadc268dd09c15c0bd8b4c8afc78d36b58dccfa1d7a8b6cd5cc650"
+  },
+  "preparedUTC": "2026-12-02T01:07:19.489938+00:00",
+  "rootReviewFixes": [
+    "guarded empty source-page return without catalog/identity read",
+    "alias loop Task.yield/source check every256"
+  ],
+  "status": "Source prepared; no compiler/control dispatch yet"
+}

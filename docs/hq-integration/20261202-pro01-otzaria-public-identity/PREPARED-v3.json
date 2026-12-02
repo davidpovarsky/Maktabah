@@ -1,0 +1,24 @@
+{
+  "apiSHA256": "b343f9d6b55b1a3ff84c619293e60e7bd7f68983764fb25b705fa91d88e20c40",
+  "base": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "correction": "Actual original ActionTextRef initializer argument order from peer compiler failure",
+  "createdAt": "2026-12-02T01:15:43.843297+00:00",
+  "diffSHA256": "4f5b9d91910463804541065117fa6882d7bc2e20d4ab2349f6debb2de88c761d",
+  "files": [
+    {
+      "bytes": 69517,
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "retainedPath": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/source-api-v3/ActionBackendCoordinatorFacade.swift",
+      "sha256": "060b40370fb1cd1bd7103e64c63723715f156e51fdc395fd32ca122c6c8ff580"
+    },
+    {
+      "bytes": 35770,
+      "path": "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "retainedPath": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/source-api-v3/ActionLiveBackendBridge.swift",
+      "sha256": "3635b790f2dadc268dd09c15c0bd8b4c8afc78d36b58dccfa1d7a8b6cd5cc650"
+    }
+  ],
+  "nativeExecuted": false,
+  "sourceControlCompileExecuted": false,
+  "version": 3
+}
