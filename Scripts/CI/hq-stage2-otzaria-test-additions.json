@@ -477,56 +477,67 @@
     "Vendor/OtzariaSearchEngine/ios_bridge/build.rs": "6bd9288a85e67132e9283ab7516435cfa442c74a"
   },
   "final_integrated_project_review": {
-    "application_source_sha": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
+    "application_source_sha": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
     "native_acceptance": "NOT_CLAIMED",
     "previous_review_preserved": {
-      "application_source_sha": "4e7262920401d3cc8766b116f854404f45bf0f63",
+      "application_source_sha": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
       "native_acceptance": "NOT_CLAIMED",
       "previous_review_preserved": {
-        "application_source_sha": "d747e4830a906385e19918bb919c648466ab5d4e",
+        "application_source_sha": "4e7262920401d3cc8766b116f854404f45bf0f63",
         "native_acceptance": "NOT_CLAIMED",
         "previous_review_preserved": {
-          "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
+          "application_source_sha": "d747e4830a906385e19918bb919c648466ab5d4e",
           "native_acceptance": "NOT_CLAIMED",
           "previous_review_preserved": {
-            "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
+            "application_source_sha": "2593318783a129a209feeb1b3acf718a7df90dbf",
             "native_acceptance": "NOT_CLAIMED",
             "previous_review_preserved": {
-              "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+              "application_source_sha": "85c5f50c4b1ed54aafd41a9c5d0d1b1652cb2a2f",
               "native_acceptance": "NOT_CLAIMED",
               "previous_review_preserved": {
-                "application_source_sha": "46ff01884809489a7f046f8c2c6ee712da23431b",
+                "application_source_sha": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
                 "native_acceptance": "NOT_CLAIMED",
                 "previous_review_preserved": {
-                  "actual_membership_receipt": "docs/hq-integration/wave3-final-20261127/PROJECT_COMPONENT_MEMBERSHIP_64c1e74a.json",
-                  "actual_membership_receipt_sha256": "3346e252518ba0e16e330fed3a778cb8ea5c945a72309babc2d25eb9a55ac07b",
-                  "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
+                  "application_source_sha": "46ff01884809489a7f046f8c2c6ee712da23431b",
                   "native_acceptance": "NOT_CLAIMED",
                   "previous_review_preserved": {
-                    "actual_membership_receipt": "docs/hq-integration/final-delivery-20261126/project-shortcuts-membership.json",
-                    "actual_membership_receipt_sha256": "3119b929a129f3b45b6da873864d424a738639dcb611799540b160f547b53f24",
-                    "application_source_sha": "104168712f060f0a21a78d27fcde98dc312d9527",
+                    "actual_membership_receipt": "docs/hq-integration/wave3-final-20261127/PROJECT_COMPONENT_MEMBERSHIP_64c1e74a.json",
+                    "actual_membership_receipt_sha256": "3346e252518ba0e16e330fed3a778cb8ea5c945a72309babc2d25eb9a55ac07b",
+                    "application_source_sha": "64c1e74a5888f807e127e43611c3aab8fa702755",
                     "native_acceptance": "NOT_CLAIMED",
-                    "reviewed_project_blob": "f4c4deaaa738a3cac1bd4de145bf5fd6d4ecaa08",
+                    "previous_review_preserved": {
+                      "actual_membership_receipt": "docs/hq-integration/final-delivery-20261126/project-shortcuts-membership.json",
+                      "actual_membership_receipt_sha256": "3119b929a129f3b45b6da873864d424a738639dcb611799540b160f547b53f24",
+                      "application_source_sha": "104168712f060f0a21a78d27fcde98dc312d9527",
+                      "native_acceptance": "NOT_CLAIMED",
+                      "reviewed_project_blob": "f4c4deaaa738a3cac1bd4de145bf5fd6d4ecaa08",
+                      "standalone_engine_tests_not_in_app_target": true
+                    },
+                    "reviewed_project_blob": "15bdc85bd3ef17b24e9b6a4c07de0e959f78788e",
                     "standalone_engine_tests_not_in_app_target": true
                   },
-                  "reviewed_project_blob": "15bdc85bd3ef17b24e9b6a4c07de0e959f78788e",
+                  "project_delta_from_previous_review": {
+                    "bytes": 66174,
+                    "sha256": "941ed98238f512f47b8b9699a53eac1ce48a4a4088b238fc925beab1b2371527"
+                  },
+                  "reviewed_project_blob": "a12f4d03a029eca61d4dd67aed4dbc782841ad32",
+                  "source_review_scope": "Exact current project object and preserved standalone engine-test exclusion only. Historical native component membership receipts remain attributed to their original source in previous_review_preserved.",
                   "standalone_engine_tests_not_in_app_target": true
                 },
                 "project_delta_from_previous_review": {
-                  "bytes": 66174,
-                  "sha256": "941ed98238f512f47b8b9699a53eac1ce48a4a4088b238fc925beab1b2371527"
+                  "bytes": 7402,
+                  "sha256": "0ce748effd17a1ae5c8620eef2d147f5cb9e5ce37ca38b9f37add2bd205ef571"
                 },
-                "reviewed_project_blob": "a12f4d03a029eca61d4dd67aed4dbc782841ad32",
-                "source_review_scope": "Exact current project object and preserved standalone engine-test exclusion only. Historical native component membership receipts remain attributed to their original source in previous_review_preserved.",
+                "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+                "source_review_scope": "Approved R1 app menu membership and synchronized test folders; exact source identity only, with all historical source reviews retained.",
                 "standalone_engine_tests_not_in_app_target": true
               },
               "project_delta_from_previous_review": {
-                "bytes": 7402,
-                "sha256": "0ce748effd17a1ae5c8620eef2d147f5cb9e5ce37ca38b9f37add2bd205ef571"
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
               },
               "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
-              "source_review_scope": "Approved R1 app menu membership and synchronized test folders; exact source identity only, with all historical source reviews retained.",
+              "source_review_scope": "Existing R1 menu membership and synchronized test folders remain byte-identical; only the original TOC acceptance tests were strengthened. All historical source reviews are retained; no runtime credit.",
               "standalone_engine_tests_not_in_app_target": true
             },
             "project_delta_from_previous_review": {
@@ -534,23 +545,23 @@
               "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
             },
             "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
-            "source_review_scope": "Existing R1 menu membership and synchronized test folders remain byte-identical; only the original TOC acceptance tests were strengthened. All historical source reviews are retained; no runtime credit.",
+            "source_review_scope": "The combined OTZ source keeps the original app project and engine-test exclusion byte-identical. Original MiniApps, Study and System XCTest changes are explicitly recorded; no native acceptance is transferred.",
             "standalone_engine_tests_not_in_app_target": true
           },
           "project_delta_from_previous_review": {
-            "bytes": 0,
-            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            "bytes": 125418,
+            "sha256": "18fd82205aef7de7024b2b64baf0007a5aeeef96fef6a17a43e273a1d510faf4"
           },
-          "reviewed_project_blob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
-          "source_review_scope": "The combined OTZ source keeps the original app project and engine-test exclusion byte-identical. Original MiniApps, Study and System XCTest changes are explicitly recorded; no native acceptance is transferred.",
+          "reviewed_project_blob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+          "source_review_scope": "Original R2 SystemIntents target and full original engine membership from cc045, merged with frozen259 peers. All original R1 menu, Study22, MiniApps recovery and Hanlin source product objects are retained; current136UI+2oracle policy remains exact0a7876e3. Only SystemIntents is a shipping new extension; later declarations are not later-stage acceptance. New original Metro/native/SDK/source/runtime/signing/Release gates are required; no native or release qualification is granted.",
           "standalone_engine_tests_not_in_app_target": true
         },
         "project_delta_from_previous_review": {
-          "bytes": 125418,
-          "sha256": "18fd82205aef7de7024b2b64baf0007a5aeeef96fef6a17a43e273a1d510faf4"
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "reviewed_project_blob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
-        "source_review_scope": "Original R2 SystemIntents target and full original engine membership from cc045, merged with frozen259 peers. All original R1 menu, Study22, MiniApps recovery and Hanlin source product objects are retained; current136UI+2oracle policy remains exact0a7876e3. Only SystemIntents is a shipping new extension; later declarations are not later-stage acceptance. New original Metro/native/SDK/source/runtime/signing/Release gates are required; no native or release qualification is granted.",
+        "source_review_scope": "R2 original project tree is byte-identical to accepted d747. No new target, package, SDK, entitlement or project source membership is introduced by this32-path source composition. Current source changes require original combinedApp/native/provider/production acceptance; old136+2 contract is retained, with additional peer selectors separately owned. This review grants no native/signing/TestFlight credit.",
         "standalone_engine_tests_not_in_app_target": true
       },
       "project_delta_from_previous_review": {
@@ -558,7 +569,7 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "reviewed_project_blob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
-      "source_review_scope": "R2 original project tree is byte-identical to accepted d747. No new target, package, SDK, entitlement or project source membership is introduced by this32-path source composition. Current source changes require original combinedApp/native/provider/production acceptance; old136+2 contract is retained, with additional peer selectors separately owned. This review grants no native/signing/TestFlight credit.",
+      "source_review_scope": "System release phase remains R2. The next-r3 branch is an integration iteration only. Project, Vendor, iOS UI test and native test trees are identical to frozen H2c7d5. No target, package, SDK pin, entitlement, resource, corpus, selector, timeout or acceptance status is changed. New original combined source/SDK admission and App/native evidence are required for the three Action files.",
       "standalone_engine_tests_not_in_app_target": true
     },
     "project_delta_from_previous_review": {
@@ -566,7 +577,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "reviewed_project_blob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
-    "source_review_scope": "System release phase remains R2. The next-r3 branch is an integration iteration only. Project, Vendor, iOS UI test and native test trees are identical to frozen H2c7d5. No target, package, SDK pin, entitlement, resource, corpus, selector, timeout or acceptance status is changed. New original combined source/SDK admission and App/native evidence are required for the three Action files.",
+    "source_review_scope": "Integration iteration next-r3 retains actual System R2. Project, Vendor, native test and UI test trees unchanged from85f68. Exactly20 Source paths change; no target, SDK pin, entitlement, corpus, selector, timeout or acceptance status change. Original Expo observer is separately reviewed control-only correction; current execution input hashes must bind it. Apple/App/native acceptance remains required.",
     "standalone_engine_tests_not_in_app_target": true
   },
   "mac_shared_project_review": {
