@@ -1,0 +1,28 @@
+{
+  "controls" : [
+    {
+      "name" : "original SQLite units and mapper retain canonical\/numeric distinction",
+      "status" : "PASS"
+    },
+    {
+      "error" : "itemUnavailable",
+      "name" : "canonical filepath Quick Look displays original mapped text",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "invalidResponse(\"work root has no bounded reading unit\")",
+      "name" : "readable no-TOC zero-start book previews its actual line zero",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "invalidResponse(\"work root has no bounded reading unit\")",
+      "name" : "readable no-TOC nonzero-start book uses actual line seventeen",
+      "status" : "FAIL"
+    }
+  ],
+  "failed" : 3,
+  "native_runtime_executed" : false,
+  "passed" : 1,
+  "public_route_presented" : false,
+  "scope" : "original SQLite reading\/provider\/mapper\/identity consumers; explicit platform boundaries"
+}

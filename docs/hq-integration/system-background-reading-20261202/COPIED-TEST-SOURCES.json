@@ -1,0 +1,42 @@
+{
+  "copied_at": "2026-12-02T02:34:18.344734+00:00",
+  "new_or_changed_tests": false,
+  "tests_executed_during_publication": false,
+  "files": [
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingActionPublicationBoundary.swift",
+      "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Tests/HQ/system-integration/spotlight-reading/ReadingActionPublicationBoundary.swift",
+      "sha256": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+      "bytes": 2127,
+      "method": "unchanged existing control source"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingActualFacadeComposition.swift",
+      "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Tests/HQ/system-integration/spotlight-reading/ReadingActualFacadeComposition.swift",
+      "sha256": "f5e9bcae444f6d7eafb6825b5c6eafbab2359caaf031fe395b2927bee5234ba8",
+      "bytes": 1865,
+      "method": "unchanged existing control source"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingConsumerAcceptance.swift",
+      "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Tests/HQ/system-integration/spotlight-reading/ReadingConsumerAcceptance.swift",
+      "sha256": "df548cfb78297b5087d7034e41a90cbff27dd34d4144272b79dba3112fe2ce95",
+      "bytes": 22487,
+      "method": "unchanged existing control source"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingSourceBoundary.swift",
+      "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Tests/HQ/system-integration/spotlight-reading/ReadingSourceBoundary.swift",
+      "sha256": "2ebe6263610c1b410f5f9fa9313726bf856f186b152df3b8ef79f55a316c4735",
+      "bytes": 11217,
+      "method": "unchanged existing control source"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py",
+      "source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py",
+      "sha256": "79ad4ed2b30bbeb4f8d80d9ca96d17157d073ee4931ec637149cb6694b072ffe",
+      "bytes": 20156,
+      "method": "unchanged existing control source"
+    }
+  ]
+}

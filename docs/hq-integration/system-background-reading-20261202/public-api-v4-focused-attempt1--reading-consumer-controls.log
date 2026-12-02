@@ -1,0 +1,22 @@
+{
+  "controls" : [
+    {
+      "name" : "public catalog entities retain source order and numeric original identity",
+      "status" : "PASS"
+    },
+    {
+      "error" : "actionFailed(OtzariaActionCore.ActionResult(apiVersion: 1, requestId: B2EA5095-CB4E-487F-8E44-B8C3F152E9ED, action: \"reader.getSection\", status: OtzariaActionCore.ActionStatus.failed, data: nil, error: Optional(OtzariaActionCore.ActionFailure(code: \"invalid_backend_response\", message: \"Action could not complete (invalid_backend_response).\", retryable: false, field: nil, retryAfterMs: nil)), candidates: nil, backend: Optional(OtzariaActionCore.ActionBackendID.otzaria), backendGeneration: nil, effects: nil, next: nil, completedAt: nil))",
+      "name" : "public sourceText default bound accepts actual shorter focused suffix",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "sourceText outer witness rejects change after successful original inner section",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 1,
+  "native_runtime_executed" : false,
+  "passed" : 2,
+  "public_route_presented" : false,
+  "scope" : "original SQLite reading\/provider\/mapper\/identity consumers; explicit platform boundaries"
+}

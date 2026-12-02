@@ -1,0 +1,131 @@
+{
+  "kind": "service evidence package; this manifest excludes itself",
+  "product_source_commit": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+  "files": [
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingActionPublicationBoundary.swift",
+      "bytes": 2127,
+      "sha256": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingActualFacadeComposition.swift",
+      "bytes": 1865,
+      "sha256": "f5e9bcae444f6d7eafb6825b5c6eafbab2359caaf031fe395b2927bee5234ba8"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingConsumerAcceptance.swift",
+      "bytes": 22487,
+      "sha256": "df548cfb78297b5087d7034e41a90cbff27dd34d4144272b79dba3112fe2ce95"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingSourceBoundary.swift",
+      "bytes": 11217,
+      "sha256": "2ebe6263610c1b410f5f9fa9313726bf856f186b152df3b8ef79f55a316c4735"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py",
+      "bytes": 20156,
+      "sha256": "79ad4ed2b30bbeb4f8d80d9ca96d17157d073ee4931ec637149cb6694b072ffe"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/CONTROL-REUSE.json",
+      "bytes": 13463,
+      "sha256": "f040c210eb5d4eeeae624298595e5cee0ea4cdf07a3108408f15551726627e76"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/COPIED-TEST-SOURCES.json",
+      "bytes": 2486,
+      "sha256": "bfc2407135c06fefb744897cba78f82b00e0dc9cdbd08c4f3f8df4a86da87a4f"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/DEPENDENCIES.json",
+      "bytes": 2090,
+      "sha256": "05e076b507f0ba4c60963858fd0b143247b2cb6a5c6084631fa94fd2ef606271"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/README.md",
+      "bytes": 9520,
+      "sha256": "9ece7c80d62d24b898045de26f6f3d81e43194302c86b1712c846952edce4990"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/RECEIPT-INPUT-AUDIT.json",
+      "bytes": 8246,
+      "sha256": "cd6a177dfaae30c14ad602959e83b043b5b85453de47881b9a60a350e28e05b6"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/default32-core-fix-focused-attempt1--compile-original-reading-consumers.log",
+      "bytes": 916,
+      "sha256": "b5df3a01eec29e1b9b72f24d1508f215ef0807d9843721436cb69524cfffdf03"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/default32-core-fix-focused-attempt1--reading-consumer-controls.log",
+      "bytes": 361,
+      "sha256": "b1fcc137914e778757ec4c70ceea01f8e9d4787c635ddf935f02acd323c43701"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/default32-core-fixed.json",
+      "bytes": 40139,
+      "sha256": "d5268e14bc40da710978191a74aa414718cdb77833537cc612b1507454aed032"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/public-api-green-attempt3--compile-original-reading-consumers.log",
+      "bytes": 906,
+      "sha256": "dc233564fd0a462ce5ab69bb32cf8356218ef4363f75609ba1daabcb00268133"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/public-api-green-attempt3--reading-consumer-controls.log",
+      "bytes": 4294,
+      "sha256": "fe5d463256ea3dcd552862079a75a8089e811f11bfba54f0102af25aa814a837"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/public-api-v4-focused-attempt1--compile-original-reading-consumers.log",
+      "bytes": 911,
+      "sha256": "1058e48ed6d130264f843cd0bf501bc607d3ec5f3aee8b09009b6a2e4df1de9d"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/public-api-v4-focused-attempt1--reading-consumer-controls.log",
+      "bytes": 1191,
+      "sha256": "8a9b12bf7fc9ac0478d632b725c5104eb86be5a6b83aa37c3226bcd32d73c425"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/public-v3.json",
+      "bytes": 40174,
+      "sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/public-v4-focused.json",
+      "bytes": 37847,
+      "sha256": "f0ab14f43f2bb7f764e5197fb8d3a1140849167de2ade4c30e1d4e6043ca8a01"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/red-attempt5--compile-original-reading-consumers.log",
+      "bytes": 893,
+      "sha256": "7d49725e18954b7672c464c66046fcd9c637ee11c52d2bff7f011a7253c5a466"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/red-attempt5--reading-consumer-controls.log",
+      "bytes": 902,
+      "sha256": "759ce6c9a05cfeabcc9533b4238aaaf0f343a70ff19d99129f4123a5e519e0b0"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/red-original.json",
+      "bytes": 24008,
+      "sha256": "33a0466144d12061c69759dcf2a85f83588eceb4433854eca47aa80a5c2c7abb"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/root-empty-source-focused-attempt1--compile-original-reading-consumers.log",
+      "bytes": 915,
+      "sha256": "c23ebdae630a3b686c98313c113a0c7c09e3fc103f0ea4f594e383e9c5d96621"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/root-empty-source-focused-attempt1--reading-consumer-controls.log",
+      "bytes": 372,
+      "sha256": "0b797045737bc22dcb023725d947efceb78e994055d79b109469b9a8043978bc"
+    },
+    {
+      "path": "docs/hq-integration/system-background-reading-20261202/root-empty-source-focused.json",
+      "bytes": 37116,
+      "sha256": "88e20a369796ff1677ffc9d332ea0ee0b11291c621d94e8a55e5531ffe3bc3bd"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "controls" : [
+    {
+      "name" : "public sourceText default bound accepts actual shorter focused suffix",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "native_runtime_executed" : false,
+  "passed" : 1,
+  "public_route_presented" : false,
+  "scope" : "original SQLite reading\/provider\/mapper\/identity consumers; explicit platform boundaries"
+}

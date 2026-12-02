@@ -1,0 +1,157 @@
+{
+  "kind": "read-only inspection of already completed receipts; no new execution",
+  "scope": "service-only publication; router inventory is not router acceptance",
+  "baseline_note": "The original baseline receipt predates compiled_source_sha256; its original compiler argv and retained service input bytes were inspected without modifying the receipt.",
+  "receipts": [
+    {
+      "receipt": "red-original.json",
+      "receipt_sha256": "33a0466144d12061c69759dcf2a85f83588eceb4433854eca47aa80a5c2c7abb",
+      "retained_original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/red-attempt5/RESULT.json",
+      "created_at": "2026-12-02T01:02:51.942618+00:00",
+      "service_sha256": "2d245fb402f3398739ff2d1fab8fa0519c5e7ac2e880dd8ffdf73cc6f836ea8e",
+      "service_in_original_compiler_command": true,
+      "service_input_bytes_verified": true,
+      "inventory_router_sha256": "3280ac11475c64f259ffe66d384a40dafb14d33f64a4b2b55223185c00667a71",
+      "router_is_hash_inventory_only": true,
+      "compiled_source_map_recorded": false,
+      "compiled_router_or_native_composition_inputs": null,
+      "router_or_native_composition_in_commands": false,
+      "passed": 1,
+      "failed": 3,
+      "native_runtime_executed": false,
+      "whole_app_compiled": false,
+      "source_api_manifest_sha256": null,
+      "runner_sha256": "163e449e16ea83e001dfed0e94daa19e5091490b0f586308cc0d96a0c801b3c2",
+      "logs": [
+        {
+          "path": "red-attempt5--compile-original-reading-consumers.log",
+          "sha256": "7d49725e18954b7672c464c66046fcd9c637ee11c52d2bff7f011a7253c5a466"
+        },
+        {
+          "path": "red-attempt5--reading-consumer-controls.log",
+          "sha256": "759ce6c9a05cfeabcc9533b4238aaaf0f343a70ff19d99129f4123a5e519e0b0"
+        }
+      ]
+    },
+    {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "retained_original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/RESULT.json",
+      "created_at": "2026-12-02T01:18:01.975564+00:00",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "service_in_original_compiler_command": true,
+      "service_input_bytes_verified": true,
+      "inventory_router_sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "router_is_hash_inventory_only": true,
+      "compiled_source_map_recorded": true,
+      "compiled_router_or_native_composition_inputs": [],
+      "router_or_native_composition_in_commands": false,
+      "passed": 27,
+      "failed": 2,
+      "native_runtime_executed": false,
+      "whole_app_compiled": false,
+      "source_api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "runner_sha256": "ee291d4367afe5e5f0752c0e2a8d3a560743d0acb7275d63d357ecb5edbbea0a",
+      "logs": [
+        {
+          "path": "public-api-green-attempt3--compile-original-reading-consumers.log",
+          "sha256": "dc233564fd0a462ce5ab69bb32cf8356218ef4363f75609ba1daabcb00268133"
+        },
+        {
+          "path": "public-api-green-attempt3--reading-consumer-controls.log",
+          "sha256": "fe5d463256ea3dcd552862079a75a8089e811f11bfba54f0102af25aa814a837"
+        }
+      ]
+    },
+    {
+      "receipt": "public-v4-focused.json",
+      "receipt_sha256": "f0ab14f43f2bb7f764e5197fb8d3a1140849167de2ade4c30e1d4e6043ca8a01",
+      "retained_original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-v4-focused-attempt1/RESULT.json",
+      "created_at": "2026-12-02T01:21:29.695430+00:00",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "service_in_original_compiler_command": true,
+      "service_input_bytes_verified": true,
+      "inventory_router_sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "router_is_hash_inventory_only": true,
+      "compiled_source_map_recorded": true,
+      "compiled_router_or_native_composition_inputs": [],
+      "router_or_native_composition_in_commands": false,
+      "passed": 2,
+      "failed": 1,
+      "native_runtime_executed": false,
+      "whole_app_compiled": false,
+      "source_api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "runner_sha256": "7b53b92fb68d9ac4a6f0274438bb454742065ce062af31ba0b1dbfb12131b780",
+      "logs": [
+        {
+          "path": "public-api-v4-focused-attempt1--compile-original-reading-consumers.log",
+          "sha256": "1058e48ed6d130264f843cd0bf501bc607d3ec5f3aee8b09009b6a2e4df1de9d"
+        },
+        {
+          "path": "public-api-v4-focused-attempt1--reading-consumer-controls.log",
+          "sha256": "8a9b12bf7fc9ac0478d632b725c5104eb86be5a6b83aa37c3226bcd32d73c425"
+        }
+      ]
+    },
+    {
+      "receipt": "root-empty-source-focused.json",
+      "receipt_sha256": "88e20a369796ff1677ffc9d332ea0ee0b11291c621d94e8a55e5531ffe3bc3bd",
+      "retained_original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/root-empty-source-focused-attempt1/RESULT.json",
+      "created_at": "2026-12-02T01:28:52.794651+00:00",
+      "service_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+      "service_in_original_compiler_command": true,
+      "service_input_bytes_verified": true,
+      "inventory_router_sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "router_is_hash_inventory_only": true,
+      "compiled_source_map_recorded": true,
+      "compiled_router_or_native_composition_inputs": [],
+      "router_or_native_composition_in_commands": false,
+      "passed": 1,
+      "failed": 0,
+      "native_runtime_executed": false,
+      "whole_app_compiled": false,
+      "source_api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "runner_sha256": "80399e826c8c5858ad540da306f5f61029607aad9f285f7090a409dbe8dc9e56",
+      "logs": [
+        {
+          "path": "root-empty-source-focused-attempt1--compile-original-reading-consumers.log",
+          "sha256": "c23ebdae630a3b686c98313c113a0c7c09e3fc103f0ea4f594e383e9c5d96621"
+        },
+        {
+          "path": "root-empty-source-focused-attempt1--reading-consumer-controls.log",
+          "sha256": "0b797045737bc22dcb023725d947efceb78e994055d79b109469b9a8043978bc"
+        }
+      ]
+    },
+    {
+      "receipt": "default32-core-fixed.json",
+      "receipt_sha256": "d5268e14bc40da710978191a74aa414718cdb77833537cc612b1507454aed032",
+      "retained_original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/default32-core-fix-focused-attempt1/RESULT.json",
+      "created_at": "2026-12-02T01:31:38.239955+00:00",
+      "service_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+      "service_in_original_compiler_command": true,
+      "service_input_bytes_verified": true,
+      "inventory_router_sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "router_is_hash_inventory_only": true,
+      "compiled_source_map_recorded": true,
+      "compiled_router_or_native_composition_inputs": [],
+      "router_or_native_composition_in_commands": false,
+      "passed": 1,
+      "failed": 0,
+      "native_runtime_executed": false,
+      "whole_app_compiled": false,
+      "source_api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "runner_sha256": "79ad4ed2b30bbeb4f8d80d9ca96d17157d073ee4931ec637149cb6694b072ffe",
+      "logs": [
+        {
+          "path": "default32-core-fix-focused-attempt1--compile-original-reading-consumers.log",
+          "sha256": "b5df3a01eec29e1b9b72f24d1508f215ef0807d9843721436cb69524cfffdf03"
+        },
+        {
+          "path": "default32-core-fix-focused-attempt1--reading-consumer-controls.log",
+          "sha256": "b1fcc137914e778757ec4c70ceea01f8e9d4787c635ddf935f02acd323c43701"
+        }
+      ]
+    }
+  ]
+}

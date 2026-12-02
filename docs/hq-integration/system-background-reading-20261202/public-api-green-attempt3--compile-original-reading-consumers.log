@@ -1,0 +1,9 @@
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift:30:36: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 28 |             if stored.isStale, refreshTask == nil {
+ 29 |                 refreshTask = Task { [remote, snapshot] in
+ 30 |                     defer { Task { await self.clearRefreshTask() } }
+    |                                    `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 31 |                     guard let refreshed = try? await remote.catalog(forceRefresh: true) else { return }
+ 32 |                     try? await snapshot.save(refreshed)
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
