@@ -52,6 +52,14 @@ session retains its original revocation task, calls the actual SDK
 operation/navigation tasks. Those tasks do not join themselves. An assistant
 preparation returning after cancellation cannot issue a late agent.
 
+After SDK admission and those execute tasks finish, the retained revocation task
+also calls the original adapter's `waitForOriginalSessionWorkers`. The original
+Core deadline race can return cancellation while an actual reader port is still
+working; only this observation of its retained worker handles closes that gap.
+This local join does not terminally retire the already queued Return owner.
+The existing native dispatcher/continuation and its actual navigation ACK remain
+authoritative. External Sessions instead use terminal `drainRetiredSession`.
+
 The standalone modal path now joins that same original writer before its existing
 continuations. If the SDK reports an unresolved write or drain failure, all pending
 continuations/consents are discarded and the closed original session remains an
@@ -64,6 +72,42 @@ visibility setter to reopen it. The successor needs a fresh Sheet identity, fres
 Kit context, the same actual source/scene and a newly issued original session.
 The original composition alone consumes the captured consent. No model key or
 read permission is inferred from the old context.
+
+## Actual shared tool installation
+
+The captured Inspector mount supplies one preparation callback to the original
+ChatSession. It runs inside the already retained original configure operation,
+after the original current-work connection/consent activation and before
+`configureAssistantHost` requests its first catalog. A metadata-only Session
+does not receive this callback. A failed granted preparation follows the existing
+close/revoke path rather than silently obtaining a fresh source for that Session.
+
+The callback awaits the SAME retained InspectorSession's provider registration
+with the SAME original Zayit controller already used by the app. It creates no
+second registry, database, index or search engine. The original actor's
+`installReadOnlyTorah(_:for:)` receives the actual original Session and catalog
+contributor. The original Core independently enforces its current-work reader
+grant, budget, deadline and returned reference bounds before domain publication.
+
+The mapper captures the exact original selected tab/Reader and Book metadata.
+Core permission keeps the canonical numeric `book:<ID>` work key; the separate
+shared-corpus source identity uses the original `backendSearchPath` through
+`OtzariaCorpusIdentity`. Canonical point/range addresses reject another book
+before any registry query and stay within the original 100-segment limit.
+No display title or caller-supplied expected identity becomes provenance.
+A restored Book without its original path is refused rather than guessed.
+
+Every source/tool callback checks the original Kit context, exact native
+parent/child/window ancestry, current original tab/book/path, Reader selection,
+backend generation, repository and prepared registry owner. Those checks also
+run after suspension and after adapter installation. The existing scoped search
+alias remains the search route; this addition contributes read/citation tools.
+It does not introduce an editor write receipt or broaden the original consent
+to linked works, Sefaria or a metadata-only external Session.
+
+This seam requires the corpus contributor lane's original adapter methods and
+its genuine Core worker-completion join. Native acceptance of the combined app
+remains pending; the unchanged original Core/source engines are reused.
 
 ## Required SDK composition
 
@@ -106,3 +150,7 @@ closure. Parent run `882db82320c5` verified public Maktabah
 `f09c1c68a26b95e036b2bf380025c2c74d872db2` with six new passing tests and one
 explicitly skipped live iOS-engine fixture. That is corpus component evidence;
 it is not native Inspector/AI acceptance.
+
+## Exact tab and book continuation identity
+
+The general mount source key and validator capture the actual original tab ID, Book backend, canonical work key, exact backend search path and existing Zayit instance in addition to the original reader, repository, generation and selection. These checks apply before and after the original source callback, including consent dismissal/reopen and ordinary mount validation; they are not limited to shared-tool preparation. A same-reader or same-locator successor with different tab/book/path metadata cannot reopen as the original source. The inner tool validator retains the actual Kit/context and mounted native ancestry checks and delegates source identity to that same common validator. No additional reader or metadata query is introduced. This is a bounded source-review correction; no native run is claimed.

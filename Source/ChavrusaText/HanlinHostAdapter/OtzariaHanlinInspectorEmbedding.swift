@@ -71,7 +71,7 @@ final class OtzariaHanlinInspectorPresenter {
         controller.scheduleAdmission()
     }
 
-    func admit(_ controller: OtzariaHanlinInspectorController) {
+    func admit(_ controller: OtzariaHanlinInspectorController) async {
         guard mount == nil, attemptedContextID != controller.context.id,
               controller.owner.canAdmitInspector,
               sourcePresentationID == controller.scope.presentationID,
@@ -97,7 +97,7 @@ final class OtzariaHanlinInspectorPresenter {
         mount = value
         owner = controller.owner
         controller.mount = value
-        if !controller.owner.openInInspector(value) {
+        if !(await controller.owner.openInInspector(value)) {
             controller.mount = nil
             release(value)
             controller.showUnavailable()
@@ -108,6 +108,12 @@ final class OtzariaHanlinInspectorPresenter {
     func contextRetired(_ id: UUID) {
         guard mount?.context.id == id else { return }
         mount?.retireContext()
+    }
+
+    func validateMountedContext(_ id: UUID) throws {
+        guard let original = mount, original.context.id == id else { throw HanlinHostError.staleContext }
+        try original.validateMounted()
+        guard mount === original else { throw HanlinHostError.staleContext }
     }
 
     func outerDidDismiss(presentationID: UUID) {
@@ -138,6 +144,7 @@ final class OtzariaHanlinInspectorMount {
     let presenterID: UUID
     let sourceKey: Data
     private let validateCapturedSource: () throws -> Void
+    private let prepareOriginalTools: @MainActor (HanlinHostSession, OtzariaHanlinHostAdapter) async throws -> Void
     private weak var presenter: OtzariaHanlinInspectorPresenter?
     private weak var owner: OtzariaHanlinChatOwner?
     private weak var controller: OtzariaHanlinInspectorController?
@@ -162,6 +169,14 @@ final class OtzariaHanlinInspectorMount {
         self.sourceView = sourceView; self.window = window; self.scene = window.windowScene
         context = controller.context; scope = controller.scope; presenterID = presenter.id
         sourceKey = controller.sourceKey; validateCapturedSource = controller.validateSource
+        prepareOriginalTools = controller.prepareOriginalTools
+    }
+
+    func installReadOnlyTools(for identity: HanlinHostSession, host: OtzariaHanlinHostAdapter) async throws {
+        try validateMounted()
+        try await prepareOriginalTools(identity, host)
+        try Task.checkCancellation()
+        try validateMounted()
     }
 
     /// The original source can be checked while its Sheet is dismissed. This
@@ -321,13 +336,16 @@ struct OtzariaHanlinInspectorChat: UIViewControllerRepresentable {
     let scope: OtzariaHanlinInspectorScope
     let sourceKey: Data
     let validateSource: @MainActor () throws -> Void
+    let prepareOriginalTools: @MainActor (HanlinHostSession, OtzariaHanlinHostAdapter) async throws -> Void
     // Observation of the existing owner drives native child replacement.
     let presentation: OtzariaHanlinChatSession?
     let isPresented: Bool
+    let canAdmit: Bool
 
     func makeUIViewController(context: Context) -> OtzariaHanlinInspectorController {
         OtzariaHanlinInspectorController(owner: owner, presenter: presenter, context: self.context,
-            scope: scope, sourceKey: sourceKey, validateSource: validateSource)
+            scope: scope, sourceKey: sourceKey, validateSource: validateSource,
+            prepareOriginalTools: prepareOriginalTools)
     }
     func updateUIViewController(_ controller: OtzariaHanlinInspectorController, context: Context) {
         controller.renderOriginalChat()
@@ -346,6 +364,7 @@ final class OtzariaHanlinInspectorController: UIViewController {
     let scope: OtzariaHanlinInspectorScope
     let sourceKey: Data
     let validateSource: () throws -> Void
+    let prepareOriginalTools: @MainActor (HanlinHostSession, OtzariaHanlinHostAdapter) async throws -> Void
     fileprivate var mount: OtzariaHanlinInspectorMount?
     private var child: UIHostingController<OtzariaHanlinChatView>?
     private var childSessionID: UUID?
@@ -355,9 +374,11 @@ final class OtzariaHanlinInspectorController: UIViewController {
 
     init(owner: OtzariaHanlinChatOwner, presenter: OtzariaHanlinInspectorPresenter,
          context: TorahInspectorAIContext, scope: OtzariaHanlinInspectorScope,
-         sourceKey: Data, validateSource: @escaping () throws -> Void) {
+         sourceKey: Data, validateSource: @escaping () throws -> Void,
+         prepareOriginalTools: @escaping @MainActor (HanlinHostSession, OtzariaHanlinHostAdapter) async throws -> Void) {
         self.owner = owner; self.presenter = presenter; self.context = context
         self.scope = scope; self.sourceKey = sourceKey; self.validateSource = validateSource
+        self.prepareOriginalTools = prepareOriginalTools
         super.init(nibName: nil, bundle: nil)
     }
     required init?(coder: NSCoder) { fatalError("Use the original Inspector factory.") }
@@ -388,9 +409,10 @@ final class OtzariaHanlinInspectorController: UIViewController {
         guard !retired, admissionTask == nil else { return }
         admissionTask = Task { @MainActor [weak self] in
             guard let self else { return }
-            self.admissionTask = nil
+            defer { self.admissionTask = nil }
             guard !self.retired else { return }
-            if self.mount == nil { self.presenter.admit(self) }
+            if self.mount == nil { await self.presenter.admit(self) }
+            guard !self.retired, !Task.isCancelled else { return }
             self.renderOriginalChat()
         }
     }

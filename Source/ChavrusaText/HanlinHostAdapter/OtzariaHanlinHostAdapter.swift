@@ -1,6 +1,7 @@
 import Foundation
 import HanlinPlatformContracts
 import HanlinHostContracts
+import HanlinTorahTools
 import OtzariaActionCore
 
 /// Supplied by the existing app/scene authority, never decoded from model input.
@@ -149,6 +150,8 @@ enum OtzariaHanlinSourceReceipt {
         switch event.call.logicalToolID.localToolID.rawValue {
         case "catalog.resolve-reference": (action, field) = ("catalog.resolveReference", "locator")
         case "reader.get-section": (action, field) = ("reader.getSection", "sectionLocator")
+        case "torah_get_section", "torah_cite":
+            return try sharedLocator(from: event, session: session, binding: binding)
         // Work metadata, edition lists and prose have no section destination.
         default: return nil
         }
@@ -297,6 +300,19 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     private var seen = Set<HanlinToolInvocationID>()
     private var pending = Set<HanlinToolInvocationID>()
     private var cancelled = Set<HanlinToolInvocationID>()
+    private var pendingSessions: [HanlinToolInvocationID: HanlinHostSession] = [:]
+    private struct CoreExecution: Sendable {
+        let session: HanlinHostSession
+        let request: ActionRequest
+        let context: ActionExecutionContext
+    }
+    private var coreExecutions: [HanlinToolInvocationID: CoreExecution] = [:]
+    private var retiredSessions: [UUID: HanlinHostSession] = [:]
+    private var retirementTasks: [UUID: Task<Void, any Error>] = [:]
+    private var retirementWaiters: [UUID: [CheckedContinuation<Void, Never>]] = [:]
+    private var catalogWasRequested = false
+    private var torahInstallationAttempted = false
+    private var torah: OtzariaHanlinTorahContribution?
     private struct NavigationKey: Hashable { let session: UUID; let request: UUID }
     private var navigationRequests = Set<NavigationKey>()
     private var navigationReceipts: [NavigationKey: HanlinHostNavigationReceipt] = [:]
@@ -336,17 +352,49 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         self.core = core; self.authority = authority; registry = try ActionRegistry()
     }
 
+    /// Install the actual prepared Inspector registry before publishing a catalog.
+    /// This grants no book access; every operation still requires original native
+    /// current-work consent and the original Core's own execution admission.
+    public func installReadOnlyTorah(_ installation: OtzariaHanlinTorahInstallation,
+                                    for session: HanlinHostSession) async throws {
+        guard !torahInstallationAttempted, !catalogWasRequested, seen.isEmpty, pending.isEmpty,
+              retiredSessions[session.id] == nil else { throw HanlinHostError.staleContext }
+        torahInstallationAttempted = true
+        let binding = try await authority.current(for: session)
+        try validateAuthority(binding)
+        guard binding.context == session.context, binding.backend.backend == .otzaria else { throw HanlinHostError.staleContext }
+        try await installation.validateSource()
+        guard !catalogWasRequested, seen.isEmpty, pending.isEmpty, retiredSessions[session.id] == nil,
+              try await checkedBinding(binding.context) == binding else { throw HanlinHostError.staleContext }
+        guard !catalogWasRequested, seen.isEmpty, pending.isEmpty, retiredSessions[session.id] == nil else {
+            throw HanlinHostError.staleContext
+        }
+        let access = HanlinTorahHostAuthority(
+            catalogAccess: { [weak self] context in
+                guard let self else { throw HanlinHostError.staleContext }
+                return try await self.torahAccess(context)
+            }, invocationAccess: { [weak self] invocation, operation in
+                guard let self else { throw HanlinHostError.staleContext }
+                return try await self.torahAccess(invocation, operation: operation)
+            })
+        torah = .init(installation: installation,
+            contributor: try HanlinTorahToolContributor(registry: installation.registry, authority: access))
+    }
+
     public func context(for session: HanlinHostSession) async throws -> HanlinHostContext {
         try Task.checkCancellation()
+        guard retiredSessions[session.id] == nil else { throw HanlinHostError.staleContext }
         let binding = try await authority.current(for: session)
         try validateAuthority(binding)
         guard binding.context.namespace == session.context.namespace,
-              binding.context.sceneID == session.context.sceneID else { throw HanlinHostError.staleContext }
+              binding.context.sceneID == session.context.sceneID,
+              retiredSessions[session.id] == nil else { throw HanlinHostError.staleContext }
         try Task.checkCancellation()
         return binding.context
     }
 
     public func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
+        catalogWasRequested = true
         let binding = try await checkedBinding(context)
         // Policy and current backend readiness belong to the SAME original Core.
         // A local name allowlist is only this transport's read-only surface.
@@ -370,7 +418,9 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
             else { readerActions = await core.advertisedActions(for: binding.backend.backend, context: readerContext) }
             actionIDs.formUnion(readerActions.map(\.id).filter(Self.currentWorkReaderActions.contains))
         }
-        let catalog = try makeCatalog(binding, advertised: actionIDs)
+        let original = try makeCatalog(binding, advertised: actionIDs)
+        let catalog = try await contributedCatalog(original, binding: binding,
+            readerAvailable: actionIDs.contains("reader.getSection"))
         // A projection is not a permission grant. Recheck after the Core await.
         guard try await checkedBinding(context) == binding else { throw HanlinHostError.staleContext }
         return catalog
@@ -380,6 +430,7 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
                         progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
         try Task.checkCancellation()
         guard invocation.writeGuarantee == .readOnly else { throw HanlinHostError.unsupportedConditionalWrite }
+        guard retiredSessions[invocation.session.id] == nil else { throw HanlinHostError.staleContext }
         let invocationID = invocation.request.id
         guard !seen.contains(invocationID), !pending.contains(invocationID) else {
             throw HanlinHostError.duplicateInvocation
@@ -390,7 +441,8 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         // Admission itself may suspend. Bound it and remember explicit cancellation
         // before any canonical authority lookup, not only after a worker exists.
         pending.insert(invocationID)
-        defer { pending.remove(invocationID); cancelled.remove(invocationID) }
+        pendingSessions[invocationID] = invocation.session
+        defer { finishPending(invocationID) }
         let binding = try await authority.current(for: invocation.session)
         try checkPendingCancellation(invocationID)
         try validateAuthority(binding)
@@ -398,14 +450,26 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         if let revision = invocation.expectedRevision, !binding.context.matchesRevision(revision) {
             throw HanlinHostError.staleContext
         }
-        let catalog = try makeCatalog(binding)
+        let catalog = try await contributedCatalog(try makeCatalog(binding), binding: binding,
+            readerAvailable: binding.availableReadActions.contains("reader.getSection"))
+        try checkPendingCancellation(invocationID)
         let request = invocation.request
         guard request.routingTableRevision == catalog.revision,
               let tool = catalog.tools.first(where: { $0.route.logicalToolID == request.logicalToolID }),
-              tool.route.alias == request.aliasUsed, tool.route.descriptorRevision == request.descriptorRevision,
-              let action = Self.names[request.logicalToolID.localToolID.rawValue] else {
+              tool.route.alias.utf8.elementsEqual(request.aliasUsed.utf8), tool.route.descriptorRevision == request.descriptorRevision else {
             throw HanlinHostError.unknownTool
         }
+        let domain = torah?.contributor.recognizes(invocation) == true ? torah : nil
+        let action: String
+        let plan: OtzariaHanlinTorahPlan?
+        if let domain {
+            plan = try await domain.prepare(invocation, tool: tool)
+            action = "reader.getSection"
+        } else {
+            guard let original = Self.names[request.logicalToolID.localToolID.rawValue] else { throw HanlinHostError.unknownTool }
+            action = original; plan = nil
+        }
+        try checkPendingCancellation(invocationID)
         guard let raw = invocation.originalArgumentsJSON, !raw.isEmpty, raw.count <= 65_536 else {
             throw HanlinHostError.invalidArguments
         }
@@ -416,8 +480,15 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         guard remaining.isFinite else { throw HanlinHostError.invalidArguments }
         let milliseconds = min(30_000, request.limits.timeoutMilliseconds, Int64(max(0, min(30_000, remaining))))
         guard milliseconds > 0 else { throw HanlinHostError.deadlineExceeded }
+        let coreArguments: Data
+        if let plan {
+            let arguments: ActionObject = [
+                "sectionLocator": try .encoded(plan.reference.locator),
+                "maxSegments": .integer(Int64(plan.reference.maximumSegments))]
+            coreArguments = try JSONEncoder().encode(arguments)
+        } else { coreArguments = raw }
         let envelope = try actionEnvelope(invocation, action: action, binding: binding,
-                                          arguments: raw, deadline: Int(milliseconds))
+                                          arguments: coreArguments, deadline: Int(milliseconds))
         let canonical = try ActionWireCodec.decodeRequest(envelope)
         // Reservation occurs after the final await, before creating any worker.
         guard try await checkedBinding(binding.context) == binding else { throw HanlinHostError.staleContext }
@@ -428,7 +499,21 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         }
         seen.insert(request.id)
         let executionContext = binding.executionContext(for: action)
-        let task = Task { [core] in await core.execute(canonical, context: executionContext) }
+        coreExecutions[request.id] = .init(session: invocation.session, request: canonical, context: executionContext)
+        let hostID = ObjectIdentifier(self)
+        let task = Task { [core] in
+            if let domain, let plan {
+                do {
+                    return try await core.executeSourceTextContribution(canonical, context: executionContext) { input in
+                        try await domain.execute(invocation, binding: binding, input: input, plan: plan, host: hostID)
+                    }
+                } catch {
+                    return ActionResult(request: canonical, status: error is CancellationError ? .cancelled : .failed,
+                        error: .init(code: "native_source_unavailable", message: "The original source operation could not finish."))
+                }
+            }
+            return await core.execute(canonical, context: executionContext)
+        }
         workers[request.id] = task
         defer { workers.removeValue(forKey: request.id) }
         let result = await withTaskCancellationHandler {
@@ -438,10 +523,23 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         }
         try Task.checkCancellation()
         guard try await checkedBinding(binding.context) == binding else { throw HanlinHostError.staleContext }
+        guard retiredSessions[invocation.session.id] == nil else { throw CancellationError() }
         if cancelled.contains(invocationID), result.status != .cancelled { throw CancellationError() }
         let encoded = try JSONEncoder().encode(result)
         guard encoded.count <= min(request.limits.maximumOutputBytes, executionContext.maxResultBytes) else {
             throw HanlinHostError.outputLimitExceeded
+        }
+        if domain != nil, result.status == .completed {
+            guard let payload = result.data?[ActionSourceTextContribution.resultField] else { throw HanlinHostError.resultMismatch }
+            let original = try payload.decoded(as: HanlinHostExecutionResult.self)
+            guard original.context == binding.context, original.result.invocationID == invocationID,
+                  original.result.logicalToolID == request.logicalToolID,
+                  original.effectState == .confirmedNoEffect else { throw HanlinHostError.resultMismatch }
+            try await domain?.installation.validateSource()
+            try checkPendingCancellation(invocationID)
+            guard try await checkedBinding(binding.context) == binding else { throw HanlinHostError.staleContext }
+            try checkPendingCancellation(invocationID)
+            return original
         }
         let outcome: HanlinToolOutcome
         if result.status == .completed {
@@ -468,7 +566,121 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
 
     private func checkPendingCancellation(_ invocation: HanlinToolInvocationID) throws {
         try Task.checkCancellation()
-        if cancelled.contains(invocation) { throw CancellationError() }
+        if cancelled.contains(invocation) || pendingSessions[invocation].map({ retiredSessions[$0.id] != nil }) == true {
+            throw CancellationError()
+        }
+    }
+
+    private func finishPending(_ invocation: HanlinToolInvocationID) {
+        let session = pendingSessions.removeValue(forKey: invocation)
+        pending.remove(invocation); cancelled.remove(invocation)
+        guard let session, !pendingSessions.values.contains(where: { $0.id == session.id }) else { return }
+        let waiters = retirementWaiters.removeValue(forKey: session.id) ?? []
+        for waiter in waiters { waiter.resume() }
+    }
+
+    /// Retires ONLY this exact original session. The immutable adapter and its
+    /// bounded replay/quota history remain available to a genuinely new session.
+    /// The native owner must revoke its registration before entering this method.
+    public func drainRetiredSession(_ session: HanlinHostSession) async throws {
+        if let original = retiredSessions[session.id] {
+            guard original == session, let task = retirementTasks[session.id] else { throw HanlinHostError.staleContext }
+            return try await task.value
+        }
+        guard retiredSessions.count < maximumInvocations else { throw HanlinHostError.storageLimitExceeded }
+        guard pendingSessions.values.filter({ $0.id == session.id }).allSatisfy({ $0 == session }),
+              coreExecutions.values.filter({ $0.session.id == session.id }).allSatisfy({ $0.session == session }) else {
+            throw HanlinHostError.staleContext
+        }
+        retiredSessions[session.id] = session
+        for (id, original) in pendingSessions where original.id == session.id {
+            guard original == session else { throw HanlinHostError.staleContext }
+            cancelled.insert(id); workers[id]?.cancel()
+        }
+        let task = Task<Void, any Error> { [self] in
+            try await waitForOriginalSessionWorkers(session)
+            // P3 exposes these tools, not native navigation. A native caller that
+            // did enter navigation still needs the original actual presentation ACK.
+            for key in navigationRequests where key.session == session.id {
+                guard navigationReceipts[key]?.presentationAcknowledged == true else {
+                    throw HanlinHostError.resultMismatch
+                }
+            }
+        }
+        retirementTasks[session.id] = task
+        try await task.value
+    }
+
+    /// Observational join for the ORIGINAL local chat close sequence. Its owner
+    /// must first stop SDK admission and join that SDK's execute tasks. This does
+    /// not revoke native authority or acknowledge navigation: the original
+    /// prequeued Return may still use the same Session after physical dismissal.
+    /// External ownership transfer must use drainRetiredSession instead.
+    public func waitForOriginalSessionWorkers(_ session: HanlinHostSession) async throws {
+        guard pendingSessions.values.filter({ $0.id == session.id }).allSatisfy({ $0 == session }),
+              coreExecutions.values.filter({ $0.session.id == session.id }).allSatisfy({ $0.session == session }) else {
+            throw HanlinHostError.staleContext
+        }
+        if pendingSessions.values.contains(where: { $0.id == session.id }) {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                retirementWaiters[session.id, default: []].append(continuation)
+            }
+        }
+        for original in coreExecutions.values where original.session.id == session.id {
+            guard original.session == session else { throw HanlinHostError.staleContext }
+            try await core.waitForOriginalWorker(original.request, context: original.context)
+        }
+    }
+
+    private func contributedCatalog(_ original: HanlinHostCatalog, binding: OtzariaHanlinBinding,
+                                    readerAvailable: Bool) async throws -> HanlinHostCatalog {
+        guard readerAvailable, let torah, binding.readerExecutionContext != nil else { return original }
+        do { try validateTorahReadAuthority(binding, installation: torah.installation) }
+        catch HanlinHostError.denied { return original }
+        let additions = try await torah.contributor.tools(for: binding.context, alongside: original.tools)
+        guard !additions.isEmpty else { return original }
+        // One text reader, one existing scoped search. Shared search is not granted
+        // until the original provider supports the same before-query work filter.
+        let replacesRead = additions.contains { $0.route.alias == HanlinTorahOperation.read.rawValue }
+        let kept = original.tools.filter { !replacesRead || $0.route.logicalToolID.localToolID.rawValue != "reader.get-section" }
+        let result = HanlinHostCatalog(apiVersion: original.apiVersion, revision: original.revision,
+            context: original.context, tools: kept + additions)
+        try result.validate()
+        return result
+    }
+
+    private func validateTorahReadAuthority(_ binding: OtzariaHanlinBinding,
+                                            installation: OtzariaHanlinTorahInstallation) throws {
+        guard binding.backend.backend == .otzaria, binding.availableReadActions.contains("reader.getSection"),
+              let read = binding.readerExecutionContext, read.allowedBackends == [.otzaria],
+              read.contentRights.contains(.otzaria), read.scopes.contains(.contentRead),
+              let works = read.allowedWorkKeys, works.count == 1, let keys = works[.otzaria], keys.count == 1,
+              keys.first?.utf8.elementsEqual(installation.workRef.workKey.utf8) == true else { throw HanlinHostError.denied }
+    }
+
+    private func torahAccess(_ context: HanlinHostContext) async throws -> HanlinTorahAccess {
+        guard let torah else { throw HanlinHostError.denied }
+        let original = try await checkedBinding(context)
+        try validateTorahReadAuthority(original, installation: torah.installation)
+        try await torah.installation.validateSource()
+        guard try await checkedBinding(context) == original else { throw HanlinHostError.staleContext }
+        try validateTorahReadAuthority(original, installation: torah.installation)
+        return .init(context: context, providerIDs: ["otzaria"], operations: [.read, .cite], allowNetwork: false)
+    }
+
+    private func torahAccess(_ invocation: HanlinHostInvocation, operation: HanlinTorahOperation) async throws -> HanlinTorahAccess {
+        guard let admission = OtzariaHanlinTorahAdmission.current,
+              admission.matches(invocation, host: ObjectIdentifier(self), operation: operation),
+              seen.contains(invocation.request.id), pendingSessions[invocation.request.id] == invocation.session else {
+            throw HanlinHostError.denied
+        }
+        try checkPendingCancellation(invocation.request.id)
+        guard try await checkedBinding(invocation.session.context) == admission.binding else { throw HanlinHostError.staleContext }
+        let result = try await torahAccess(invocation.session.context)
+        try checkPendingCancellation(invocation.request.id)
+        guard try await checkedBinding(invocation.session.context) == admission.binding else { throw HanlinHostError.staleContext }
+        try checkPendingCancellation(invocation.request.id)
+        return result
     }
 
     public func open(_ destination: HanlinHostDestination) async throws -> HanlinHostNavigationResult {
@@ -491,10 +703,10 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     public func openWithContextTransition(_ destination: HanlinHostDestination,
                                           session: HanlinHostSession) async throws -> HanlinHostNavigationReceipt {
         try Task.checkCancellation()
-        guard destination.context == session.context else { throw HanlinHostError.staleContext }
+        guard destination.context == session.context, retiredSessions[session.id] == nil else { throw HanlinHostError.staleContext }
         let binding = try await authority.current(for: session)
         try validateAuthority(binding)
-        guard binding.context == session.context else { throw HanlinHostError.staleContext }
+        guard binding.context == session.context, retiredSessions[session.id] == nil else { throw HanlinHostError.staleContext }
         guard binding.executionContext.scopes.contains(.navigation),
               let scene = binding.executionContext.foregroundSceneID,
               !scene.isEmpty, scene.utf8.count <= 256 else { throw HanlinHostError.denied }
@@ -513,11 +725,13 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         try receipt.validate(for: destination, session: session)
         navigationReceipts[key] = receipt
         try Task.checkCancellation()
+        guard retiredSessions[session.id] == nil else { throw HanlinHostError.staleContext }
         let next = receipt.successorSession ?? session
         let current = try await authority.current(for: next)
         try validateAuthority(current)
         try Task.checkCancellation()
-        guard current.context == next.context else { throw HanlinHostError.staleContext }
+        guard current.context == next.context, retiredSessions[session.id] == nil,
+              retiredSessions[next.id] == nil else { throw HanlinHostError.staleContext }
         return receipt
     }
 

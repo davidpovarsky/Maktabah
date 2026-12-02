@@ -2,8 +2,12 @@
 import Foundation
 import Observation
 import SwiftUI
+import UIKit
 import HanlinHostContracts
 import HanlinAgentCore
+import HanlinExternalBridge
+import HanlinExternalBridgeUI
+import HanlinRichUI
 import OtzariaActionCore
 import OtzariaUIRouting
 
@@ -38,6 +42,7 @@ final class OtzariaHanlinChatOwner {
     private(set) var presentation: OtzariaHanlinChatSession?
     private(set) var isPresented = false
     private(set) var navigationReceipt: HanlinHostNavigationReceipt?
+    private(set) var bridgeScene: HanlinBridgeHostScene
     @ObservationIgnored private weak var manager: iOSNavigationManager?
     @ObservationIgnored private weak var nativeSession: MaktabahNativeSceneSession?
     @ObservationIgnored private let composition: MaktabahNativeRoutingComposition
@@ -58,6 +63,20 @@ final class OtzariaHanlinChatOwner {
     @ObservationIgnored private let conversations = OtzariaHanlinConversationStore.shared
     @ObservationIgnored private var navigationTask: Task<Void, Never>?
     @ObservationIgnored private var retired = false
+    private struct CanonicalConversation: Equatable {
+        let id: UUID
+        let namespace: HanlinConversationNamespace
+    }
+    @ObservationIgnored private var canonicalConversation: CanonicalConversation?
+    @ObservationIgnored private var externalDeployment: OtzariaHanlinExternalDeployment?
+    @ObservationIgnored private var externalAuthority: OtzariaHanlinExternalAuthority?
+    @ObservationIgnored private var bridgeGeneration = UUID()
+    @ObservationIgnored private var configurationChange = UUID()
+    private var configurationInFlight: UUID?
+    private var externalFactoryID: UUID?
+    private var inspectorAdmissionID: UUID?
+    private var localHandoff: Task<Void, Never>?
+    @ObservationIgnored private var localDismissal: (sessionID: UUID, continuation: CheckedContinuation<Void, any Error>)?
 
     @ObservationIgnored private var inspectorEmbedding: OtzariaHanlinInspectorMount?
     @ObservationIgnored private var presentationCompletion: Task<Void, Never>?
@@ -75,13 +94,25 @@ final class OtzariaHanlinChatOwner {
     var inspectorContextID: UUID? { inspectorEmbedding?.context.id }
     var canAdmitInspector: Bool {
         !retired && presentation == nil && navigationTask == nil && presentationCompletion == nil
+            && localHandoff == nil && externalFactoryID == nil
+            && inspectorAdmissionID == nil
+            && configurationInFlight == nil
     }
 
     /// Called once from the actual Inspector container, never from a view factory.
-    func openInInspector(_ mount: OtzariaHanlinInspectorMount) -> Bool {
+    func openInInspector(_ mount: OtzariaHanlinInspectorMount) async -> Bool {
         guard canAdmitInspector else { return false }
+        inspectorAdmissionID = mount.context.id
+        defer { if inspectorAdmissionID == mount.context.id { inspectorAdmissionID = nil } }
         do {
             try mount.validateAdmission()
+            let externalConversation = externalAuthority?.conversationID
+            let preparation = try await retireExternalBeforeLocal()
+            defer { preparation?.retire() }
+            try Task.checkCancellation()
+            try mount.validateAdmission()
+            guard !retired, inspectorAdmissionID == mount.context.id, presentation == nil,
+                  presentationCompletion == nil, navigationTask == nil else { throw HanlinHostError.staleContext }
             let reopen = pendingInspectorReopen
             if let reopen {
                 try reopen.mount.validateOriginalSource()
@@ -93,8 +124,8 @@ final class OtzariaHanlinChatOwner {
             }
             pendingInspectorReopen = nil
             inspectorEmbedding = mount
-            openConversation(conversationID: reopen?.conversationID,
-                expectedNamespace: reopen?.namespace, readReopen: reopen?.read)
+            openConversation(conversationID: reopen?.conversationID ?? externalConversation,
+                expectedNamespace: reopen?.namespace, readReopen: reopen?.read, sourcePreparation: preparation)
             guard presentation != nil else {
                 inspectorEmbedding = nil
                 reopen?.read?.consent?.revoke()
@@ -139,6 +170,7 @@ final class OtzariaHanlinChatOwner {
                 self.presentationCompletion = nil
                 self.failedDrainSessionID = current.id
                 self.discardPresentation(current, mount: mount, permitsReplacement: false)
+                self.finishLocalDismissal(current.id, error: error)
                 if !self.retired {
                     self.manager?.alertMessage = .init(title: String(localized: "Study chat unavailable"),
                         message: String(localized: "The previous study session could not finish closing."))
@@ -149,6 +181,7 @@ final class OtzariaHanlinChatOwner {
             self.presentationCompletion = nil
             if afterOuterDismissal { self.consumeDismissal(current, closedInspector: mount) }
             else { self.discardPresentation(current, mount: mount) }
+            self.finishLocalDismissal(current.id, error: nil)
         }
     }
 
@@ -184,22 +217,267 @@ final class OtzariaHanlinChatOwner {
     init(manager: iOSNavigationManager, session: MaktabahNativeSceneSession,
          composition: MaktabahNativeRoutingComposition) {
         self.manager = manager; nativeSession = session; self.composition = composition
+        bridgeScene = HanlinBridgeHostScene(appDisplayName: String(localized: "Otzaria"),
+                                           deviceDisplayName: UIDevice.current.name)
     }
 
-    func open(conversationID: UUID? = nil, expectedNamespace: HanlinConversationNamespace? = nil) {
-        guard inspectorEmbedding == nil, pendingInspectorReopen == nil, presentationCompletion == nil else { return }
+    func open(conversationID: UUID? = nil, expectedNamespace: HanlinConversationNamespace? = nil,
+              initialDraft: String? = nil) {
+        guard inspectorEmbedding == nil, pendingInspectorReopen == nil, presentationCompletion == nil,
+              localHandoff == nil, externalFactoryID == nil, inspectorAdmissionID == nil,
+              configurationInFlight == nil else { return }
+        if externalAuthority != nil || bridgeScene.isConfigured {
+            beginLocalHandoff(conversationID: conversationID, expectedNamespace: expectedNamespace,
+                              initialDraft: initialDraft)
+            return
+        }
         openConversation(conversationID: conversationID, expectedNamespace: expectedNamespace, readReopen: nil)
+        if let initialDraft { presentation?.updateDraftFromEditor(initialDraft) }
     }
 
     /// Explicit quotation goes into the original composer for user review.
     /// This neither sends a message nor changes the current-work read consent.
     func openStudySelection(_ selection: LibraryStudySelectionDraft) {
         guard presentation == nil, selection.composerText.utf8.count <= 32_768 else { return }
-        open()
-        presentation?.updateDraftFromEditor(selection.composerText)
+        open(initialDraft: selection.composerText)
     }
 
-    private func openConversation(conversationID: UUID?, expectedNamespace: HanlinConversationNamespace?, readReopen: ReadReopen?) {
+    /// Real deployment injection is observed at the original native root. Nil
+    /// has no connection factory. Replacement first joins the old exact native
+    /// authority, including an in-flight original installation factory.
+    func configureExternalDeployment(_ deployment: OtzariaHanlinExternalDeployment?) async {
+        if externalDeployment === deployment, configurationInFlight == nil { return }
+        let ticket = UUID()
+        configurationChange = ticket; configurationInFlight = ticket
+        defer { if configurationInFlight == ticket { configurationInFlight = nil } }
+        let originalScene = bridgeScene
+        let originalAuthority = externalAuthority
+        bridgeGeneration = UUID()
+        externalDeployment = nil
+        let closing = originalScene.retire()
+        var failure: (any Error)?
+        do { try await closing.value } catch { failure = error }
+        if let originalAuthority {
+            do { try await originalAuthority.retireAndDrain().value }
+            catch { failure = failure ?? error }
+        }
+        guard !retired, configurationChange == ticket else { return }
+        if failure != nil {
+            reportExternalHandoffFailure()
+            return // Keep the closed original authority as a replacement barrier.
+        }
+        externalAuthority = nil
+        externalDeployment = deployment
+        rebuildBridgeScene()
+    }
+
+    private func rebuildBridgeScene() {
+        let ticket = UUID()
+        bridgeGeneration = ticket
+        let deployment = externalDeployment
+        let factory: HanlinBridgeHostScene.InstallationFactory?
+        if let deployment {
+            factory = { @MainActor [weak self, weak deployment] in
+                guard let self, let deployment else { throw HanlinHostError.staleContext }
+                return try await self.makeExternalInstallation(deployment, generation: ticket)
+            }
+        } else { factory = nil }
+        bridgeScene = HanlinBridgeHostScene(
+            appDisplayName: deployment?.device.appName ?? String(localized: "Otzaria"),
+            deviceDisplayName: deployment?.device.deviceName ?? UIDevice.current.name,
+            scope: deployment?.scope ?? .init(), makeInstallation: factory)
+    }
+
+    private func validateExternalOwner(_ deployment: OtzariaHanlinExternalDeployment, generation: UUID) throws {
+        guard !retired, bridgeGeneration == generation, externalDeployment === deployment,
+              configurationInFlight == nil, let nativeSession, nativeSession.mounted,
+              nativeSession.foreground, manager != nil else { throw HanlinHostError.staleContext }
+    }
+
+    private func makeExternalInstallation(_ deployment: OtzariaHanlinExternalDeployment,
+                                          generation: UUID) async throws -> HanlinBridgeHostInstallation {
+        try validateExternalOwner(deployment, generation: generation)
+        guard externalFactoryID == nil, externalAuthority == nil, localHandoff == nil,
+              inspectorAdmissionID == nil, presentationCompletion == nil, failedDrainSessionID == nil,
+              pendingNavigation == nil, pendingNoteDraft == nil, pendingHistory == nil,
+              pendingReadReopen == nil, pendingInspectorReopen == nil, navigationTask == nil,
+              localDismissal == nil, let manager,
+              presentation == nil || isPresented else { throw HanlinHostError.staleContext }
+        let factoryID = UUID()
+        externalFactoryID = factoryID
+        defer { if externalFactoryID == factoryID { externalFactoryID = nil } }
+        try deployment.validate()
+        try validateExternalOwner(deployment, generation: generation)
+        let original = presentation
+        let remembered = canonicalConversation
+        let conversation = original?.identity.conversationID ?? remembered?.id ?? UUID()
+        let expectedNamespace = original?.identity.context.namespace ?? remembered?.namespace
+        // This opaque witness executes the ORIGINAL source projector. It owns
+        // no registration and cannot silently recapture a later source after await.
+        let source = try composition.prepareHanlinSource(manager: manager, allowing: original?.identity)
+        var candidate: OtzariaHanlinExternalAuthority?
+        var mismatchedRemembered: CanonicalConversation?
+        do {
+            if let original { try await dismissLocalForExternal(original) }
+            try Task.checkCancellation()
+            try validateExternalOwner(deployment, generation: generation)
+            try source.validate()
+            guard externalFactoryID == factoryID, presentation == nil,
+                  presentationCompletion == nil, navigationTask == nil,
+                  failedDrainSessionID == nil, externalAuthority == nil else { throw HanlinHostError.staleContext }
+            let authority = OtzariaHanlinExternalAuthority(conversationID: conversation, deployment: deployment,
+                composition: composition, manager: manager, source: source,
+                validateOwner: { [weak self, weak deployment] in
+                    guard let self, let deployment else { throw HanlinHostError.staleContext }
+                    try self.validateExternalOwner(deployment, generation: generation)
+                })
+            candidate = authority
+            externalAuthority = authority
+            let installation = try authority.prepareInstallation()
+            try validateExternalOwner(deployment, generation: generation)
+            guard externalAuthority === authority, externalFactoryID == factoryID,
+                  let issued = authority.currentSession, issued.conversationID == conversation else {
+                throw HanlinHostError.staleContext
+            }
+            if let expectedNamespace, issued.context.namespace != expectedNamespace {
+                if original == nil { mismatchedRemembered = remembered }
+                throw HanlinHostError.staleContext
+            }
+            try retainOriginalExternalConversation(authority, session: issued,
+                deployment: deployment, generation: generation, factoryID: factoryID)
+            canonicalConversation = .init(id: issued.conversationID, namespace: issued.context.namespace)
+            return installation
+        } catch {
+            if let candidate {
+                // P3 can retire only a returned installation. An incomplete
+                // native issuance is still this original factory's obligation.
+                do { try await candidate.retireAndDrain().value }
+                catch {
+                    reportExternalHandoffFailure()
+                    throw error
+                }
+                if externalAuthority === candidate { externalAuthority = nil }
+            }
+            source.retire()
+            // The original history remains in its original namespace. Only a
+            // successfully retired mismatched pointer is cleared; the next
+            // explicit Connect can create a new actual conversation. Never
+            // silently issue a second Session for this same user action.
+            if let mismatchedRemembered, canonicalConversation == mismatchedRemembered {
+                canonicalConversation = nil
+            }
+            throw error
+        }
+    }
+
+    /// Explicit Connect is an original user creation intent. Establish the row
+    /// through the SAME app-owned store before handing the client to P3; an
+    /// existing conversation is read without overwriting its history/metadata.
+    private func retainOriginalExternalConversation(_ authority: OtzariaHanlinExternalAuthority,
+        session: HanlinHostSession, deployment: OtzariaHanlinExternalDeployment,
+        generation: UUID, factoryID: UUID) throws {
+        let validate: @MainActor () throws -> Void = { [weak self, weak authority] in
+            guard let self, let authority,
+                  self.externalAuthority === authority, self.externalFactoryID == factoryID,
+                  authority.currentSession == session else { throw HanlinHostError.staleContext }
+            try self.validateExternalOwner(deployment, generation: generation)
+            try authority.validateSource()
+            // Original account/source validators can reenter. The exact issued
+            // Session and owner generation must still be current afterwards.
+            try self.validateExternalOwner(deployment, generation: generation)
+            guard self.externalAuthority === authority, self.externalFactoryID == factoryID,
+                  authority.currentSession == session else { throw HanlinHostError.staleContext }
+        }
+        try validate()
+        let scoped = OtzariaHanlinScopedConversationStore(identity: session, store: conversations,
+                                                         validateOwner: validate)
+        defer { scoped.revoke() }
+        let existing = try scoped.history()
+        try validate()
+        if existing != nil { return }
+
+        let descriptor = try OpenUICatalogs.host(appID: session.context.namespace.app, research: true)
+        try validate()
+        let initial = OtzariaHanlinHistory(draft: "", selectedProfile: descriptor.defaultProfile,
+            messages: [], presentations: [:], activities: [], reasoning: [:])
+        let revision = try scoped.saveHistory(initial, replacing: nil)
+        try validate()
+        let committed = try scoped.history()
+        try validate()
+        guard revision == 0, let committed, committed.1 == revision, committed.0 == initial else {
+            throw HanlinHostError.storeConflict
+        }
+    }
+
+    private func dismissLocalForExternal(_ original: OtzariaHanlinChatSession) async throws {
+        guard presentation === original, isPresented, localDismissal == nil else { throw HanlinHostError.staleContext }
+        try await withCheckedThrowingContinuation { continuation in
+            // Registered before synchronous native revocation can reenter.
+            localDismissal = (original.id, continuation)
+            requestClose(sessionID: original.id, preservingInspectorSource: true)
+        }
+        try Task.checkCancellation()
+        guard presentation == nil, failedDrainSessionID == nil else { throw HanlinHostError.unresolvedWrite }
+    }
+
+    private func finishLocalDismissal(_ sessionID: UUID, error: (any Error)?) {
+        guard let waiting = localDismissal, waiting.sessionID == sessionID else { return }
+        localDismissal = nil
+        if let error { waiting.continuation.resume(throwing: error) }
+        else { waiting.continuation.resume() }
+    }
+
+    private func retireExternalBeforeLocal() async throws -> MaktabahNativeRoutingComposition.HanlinSourcePreparation? {
+        guard externalAuthority != nil || bridgeScene.isConfigured else { return nil }
+        guard let authority = externalAuthority, let manager, !retired else { throw HanlinHostError.staleContext }
+        let originalScene = bridgeScene
+        let ticket = bridgeGeneration
+        let source = try composition.prepareHanlinSource(manager: manager, allowing: authority.currentSession)
+        var failure: (any Error)?
+        do { try await originalScene.retire().value } catch { failure = error }
+        // Also covers a factory whose real native issuance failed before it
+        // returned an installation to P3. Do not erase that retained failure.
+        do { try await authority.retireAndDrain().value } catch { failure = failure ?? error }
+        if let failure { source.retire(); throw failure }
+        do {
+            try Task.checkCancellation()
+            guard !retired, ticket == bridgeGeneration, bridgeScene === originalScene,
+                  externalAuthority === authority else { throw HanlinHostError.staleContext }
+            try source.validate()
+            externalAuthority = nil
+            rebuildBridgeScene()
+            return source
+        } catch { source.retire(); throw error }
+    }
+
+    private func beginLocalHandoff(conversationID: UUID?, expectedNamespace: HanlinConversationNamespace?,
+                                   initialDraft: String?) {
+        guard localHandoff == nil, externalFactoryID == nil else { return }
+        let conversation = conversationID ?? externalAuthority?.conversationID
+        localHandoff = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { self.localHandoff = nil }
+            do {
+                let source = try await self.retireExternalBeforeLocal()
+                defer { source?.retire() }
+                try Task.checkCancellation()
+                guard !self.retired, self.presentation == nil, self.inspectorAdmissionID == nil else {
+                    throw HanlinHostError.staleContext
+                }
+                self.openConversation(conversationID: conversation, expectedNamespace: expectedNamespace,
+                    readReopen: nil, sourcePreparation: source)
+                if let initialDraft { self.presentation?.updateDraftFromEditor(initialDraft) }
+            } catch { if !self.retired { self.reportExternalHandoffFailure() } }
+        }
+    }
+
+    private func reportExternalHandoffFailure() {
+        manager?.alertMessage = .init(title: String(localized: "Study chat unavailable"),
+            message: String(localized: "The previous study session could not finish closing."))
+    }
+
+    private func openConversation(conversationID: UUID?, expectedNamespace: HanlinConversationNamespace?, readReopen: ReadReopen?,
+                                  sourcePreparation: MaktabahNativeRoutingComposition.HanlinSourcePreparation? = nil) {
         OtzariaHanlinConnectionDiagnostic.record(.openEntered, flags: [
             .retired: retired, .hasPresentation: presentation != nil,
             .hasNavigationTask: navigationTask != nil, .hasNativeSession: nativeSession != nil,
@@ -213,6 +491,7 @@ final class OtzariaHanlinChatOwner {
         }
         var issued: HanlinHostSession?
         do {
+            try sourcePreparation?.validate()
             try inspectorEmbedding?.validateAdmission()
             let readConnection: (consent: MaktabahNativeRoutingComposition.HanlinReadConsent, dismissedSessionID: UUID, configurationID: UUID)?
             if let readReopen, let consent = readReopen.consent, let connection = readReopen.connection {
@@ -224,6 +503,7 @@ final class OtzariaHanlinChatOwner {
             }
             issued = prepared.session
             let identity = prepared.session
+            try sourcePreparation?.validate(allowing: identity)
             if let expectedNamespace {
                 guard identity.context.namespace == expectedNamespace else { throw HanlinHostError.staleContext }
                 if readReopen == nil {
@@ -242,9 +522,19 @@ final class OtzariaHanlinChatOwner {
             }
             let readScope = try composition.hanlinCurrentWorkReadScope(for: identity)
             let readOffer = try? composition.hanlinCurrentWorkReadOffer(manager: manager, session: identity)
+            let prepareOriginalTools: (@MainActor () async throws -> Void)?
+            if readScope != nil, let originalInspector = inspectorEmbedding {
+                prepareOriginalTools = { [weak self] in
+                    guard let self else { throw HanlinHostError.staleContext }
+                    try self.validate(sessionID)
+                    try await originalInspector.installReadOnlyTools(for: identity, host: prepared.host)
+                    try self.validate(sessionID)
+                }
+            } else { prepareOriginalTools = nil }
             let value = try OtzariaHanlinChatSession(identity: identity, host: prepared.host, store: scopedStore,
                 currentWorkReadOffer: readOffer, currentWorkReadScope: readScope,
                 requiredConfigurationID: readScope == nil ? nil : readReopen?.connection?.id,
+                prepareOriginalLibraryTools: prepareOriginalTools,
                 onConnectionConfigured: { [weak self] configurationID in
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.validate(sessionID)
@@ -268,8 +558,10 @@ final class OtzariaHanlinChatOwner {
                     try self.queueNoteDraft(text, sessionID: sessionID)
                 })
             try inspectorEmbedding?.validateAdmission()
+            try sourcePreparation?.validate(allowing: identity)
             try nativeSession.beginStudyChatPresentation(sessionID)
             host = prepared.host; presentation = value; presentedSceneID = nil; isPresented = true
+            canonicalConversation = .init(id: identity.conversationID, namespace: identity.context.namespace)
             if let connection = readReopen?.connection {
                 connectionAfterMount = (sessionID, connection)
             }
@@ -412,7 +704,7 @@ final class OtzariaHanlinChatOwner {
     }
 
     func requestClose(sessionID: UUID? = nil, preservingContinuation: Bool = false,
-                      dismissInspector: Bool = true) {
+                      dismissInspector: Bool = true, preservingInspectorSource: Bool = false) {
         if let pending = pendingInspectorReopen,
            sessionID == nil || pending.originalSessionID == sessionID {
             pending.read?.consent?.revoke()
@@ -435,7 +727,7 @@ final class OtzariaHanlinChatOwner {
         if pendingNavigation == nil { composition.closeHanlinHostSession(presentation.identity) }
         host = nil
         inspectorEmbedding?.requestClose(dismissOuter: dismissInspector,
-                                          preservingSource: preservingContinuation)
+                                          preservingSource: preservingContinuation || preservingInspectorSource)
     }
 
     /// SwiftUI calls this after the actual owned sheet finishes dismissing.
@@ -554,6 +846,14 @@ final class OtzariaHanlinChatOwner {
     func retire() {
         guard !retired else { return }
         retired = true
+        configurationChange = UUID(); bridgeGeneration = UUID()
+        localHandoff?.cancel()
+        _ = bridgeScene.retire()
+        _ = externalAuthority?.retireAndDrain()
+        if let waiting = localDismissal {
+            localDismissal = nil
+            waiting.continuation.resume(throwing: HanlinHostError.staleContext)
+        }
         pendingInspectorReopen?.read?.consent?.revoke(); pendingInspectorReopen = nil
         if let presentation { nativeSession?.finishStudyChatPresentation(presentation.id) }
         navigationTask?.cancel(); navigationTask = nil

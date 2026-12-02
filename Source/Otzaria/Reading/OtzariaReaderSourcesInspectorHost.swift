@@ -3,6 +3,7 @@ import SwiftUI
 import TorahInspectorCore
 import TorahInspectorUI
 import HanlinHostContracts
+import OtzariaActionCore
 #if DEBUG
 import CryptoKit
 import Darwin
@@ -193,22 +194,49 @@ struct OtzariaReaderSourcesInspectorHost: View {
         let section = reader.backendSection?.locator.persistenceKey
         let selected = reader.selectedSegmentLocator?.persistenceKey
         let lineID = reader.otzariaSelectedLineAnchor?.id
+        let tabs = navigationManager.openTabs.filter { $0.id == navigationManager.activeTabId && $0.viewModel === reader }
+        let originalTab = tabs.count == 1 ? tabs[0] : nil
+        let originalTabID = originalTab?.id
+        let originalBookBackend = originalTab?.book.backendLocator?.backend
+        let originalWorkKey = originalTab?.book.backendLocator?.workKey
+        let originalPath = originalTab?.book.backendSearchPath
+        let originalBookID = originalWorkKey.flatMap(MaktabahTorahInspectorFormatting.otzariaBookID(from:))
+        let originalZayit = navigationManager.unifiedSearchSession.zayitSession
         let values: [String?] = [
             String(describing: ObjectIdentifier(reader)), String(describing: ObjectIdentifier(session)),
             String(describing: ObjectIdentifier(repository)), contentID.uuidString,
             String(generation), String(describing: backend), String(describing: mode.rawValue),
             section, selected, lineID.map { String($0) }, selection.id,
+            originalTabID.map { String(describing: $0) },
+            originalBookBackend.map { String(describing: $0) }, originalWorkKey, originalPath,
+            String(describing: ObjectIdentifier(originalZayit)),
         ]
         guard let sourceKey = try? JSONEncoder().encode(values) else { return nil }
-        let validateSource: @MainActor () throws -> Void = {
-            guard inspectorSession === session, inspectorSession.repository === repository,
+        let validateCapturedSource: @MainActor @Sendable () throws -> Void = {
+            guard let originalTabID,
+                  inspectorSession === session, inspectorSession.repository === repository,
+                  navigationManager.activeTabId == originalTabID,
                   navigationManager.activeReaderViewModel === reader,
                   backendCoordinator.generation == generation, backendCoordinator.activeBackendID == backend,
                   reader.currentReaderTextMode == mode,
                   (reader.backendSection?.locator.persistenceKey).map({ Data($0.utf8) }) == section.map({ Data($0.utf8) }),
                   (reader.selectedSegmentLocator?.persistenceKey).map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }),
-                  reader.otzariaSelectedLineAnchor?.id == lineID else { throw HanlinHostError.staleContext }
+                  reader.otzariaSelectedLineAnchor?.id == lineID,
+                  navigationManager.unifiedSearchSession.zayitSession === originalZayit else {
+                throw HanlinHostError.staleContext
+            }
+            let current = navigationManager.openTabs.filter { $0.id == originalTabID }
+            guard current.count == 1, current[0].viewModel === reader,
+                  current[0].book.backendLocator?.backend == originalBookBackend,
+                  (current[0].book.backendLocator?.workKey).map({ Data($0.utf8) }) == originalWorkKey.map({ Data($0.utf8) }),
+                  current[0].book.backendSearchPath.map({ Data($0.utf8) }) == originalPath.map({ Data($0.utf8) }) else {
+                throw HanlinHostError.staleContext
+            }
+        }
+        let validateSource: @MainActor @Sendable () throws -> Void = {
+            try validateCapturedSource()
             try scope.validateOriginalSource()
+            try validateCapturedSource()
         }
         return TorahInspectorAICapability(
             id: presenter.id.uuidString + ":" + scope.presentationID.uuidString,
@@ -216,7 +244,58 @@ struct OtzariaReaderSourcesInspectorHost: View {
         ) { context in
             OtzariaHanlinInspectorChat(owner: owner, presenter: presenter, context: context,
                 scope: scope, sourceKey: sourceKey, validateSource: validateSource,
-                presentation: owner.presentation, isPresented: owner.isPresented)
+                prepareOriginalTools: { identity, host in
+                    // This callback runs only AFTER the original current-work
+                    // consent/connection activation, before the first catalog.
+                    // Identity comes from the actual original Book, not a title
+                    // or a model-provided expected source.
+                    guard backend == .otzaria, originalBookBackend == .otzaria,
+                          context.focus.selection.providerID.utf8.elementsEqual(OtzariaCorpusIdentity.providerID.utf8),
+                          let originalBookID, let originalWorkKey, let originalPath,
+                          originalWorkKey.utf8.elementsEqual("book:\(originalBookID)".utf8) else {
+                        throw HanlinHostError.denied
+                    }
+                    let stableBookID = OtzariaCorpusIdentity.stableBookID(bookID: originalBookID, filePath: originalPath)
+                    let validateMountedSource: @MainActor @Sendable () throws -> Void = {
+                        try context.validate()
+                        try validateSource()
+                        try presenter.validateMountedContext(context.id)
+                        try context.validate()
+                        try presenter.validateMountedContext(context.id)
+                    }
+                    try validateMountedSource()
+                    await session.prepareProviderRegistry(zayit: originalZayit)
+                    try Task.checkCancellation()
+                    try validateMountedSource()
+                    guard let registry = session.providerRegistry else { throw HanlinHostError.staleContext }
+                    let validateRegistry: @MainActor @Sendable () throws -> Void = {
+                        try validateMountedSource()
+                        guard session.providerRegistry === registry else { throw HanlinHostError.staleContext }
+                    }
+                    let installation = try OtzariaHanlinTorahInstallation(registry: registry,
+                        workRef: ActionWorkRef(backend: .otzaria, workKey: originalWorkKey),
+                        validateSource: validateRegistry,
+                        resolveReference: { reference in
+                            try validateRegistry()
+                            let address = try OtzariaCorpusAddress(reference: reference)
+                            // Refuse another book BEFORE the shared registry can
+                            // read it; the original Core independently checks the
+                            // numeric work grant and bounds the returned source.
+                            let count = address.endLine - address.startLine + 1
+                            guard address.bookID == originalBookID, (1...100).contains(count) else {
+                                throw HanlinHostError.denied
+                            }
+                            return try OtzariaHanlinTorahReference(
+                                locator: ActionTextRef(backend: .otzaria, workKey: originalWorkKey,
+                                                       position: .legacyLine(Int64(address.startLine))),
+                                maximumSegments: count, stableBookID: stableBookID)
+                        })
+                    try await host.installReadOnlyTorah(installation, for: identity)
+                    try Task.checkCancellation()
+                    try validateRegistry()
+                },
+                presentation: owner.presentation, isPresented: owner.isPresented,
+                canAdmit: owner.canAdmitInspector)
         }
     }
 
