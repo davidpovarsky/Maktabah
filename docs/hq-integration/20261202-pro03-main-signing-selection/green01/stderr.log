@@ -1,0 +1,20 @@
+test_conflicting_same_uuid_refuses_instead_of_arbitrary_selection (__main__.ExistingSigningTests.test_conflicting_same_uuid_refuses_instead_of_arbitrary_selection) ... ok
+test_identity_selection_requires_one_valid_exact_team (__main__.ExistingSigningTests.test_identity_selection_requires_one_valid_exact_team) ... ok
+test_latest_expiry_and_duplicate_installed_copy_are_deterministic (__main__.ExistingSigningTests.test_latest_expiry_and_duplicate_installed_copy_are_deterministic) ... ok
+test_missing_inspection_tool_is_fatal_not_profile_absence (__main__.ExistingSigningTests.test_missing_inspection_tool_is_fatal_not_profile_absence) ... ok
+test_original_authorized_profile_wildcards_remain_supported (__main__.ExistingSigningTests.test_original_authorized_profile_wildcards_remain_supported) ... ok
+test_original_cloudkit_kvstore_and_production_push_predicates_remain (__main__.ExistingSigningTests.test_original_cloudkit_kvstore_and_production_push_predicates_remain) ... ok
+test_valid_profile_uses_existing_certificate_and_original_services (__main__.ExistingSigningTests.test_valid_profile_uses_existing_certificate_and_original_services) ... ok
+test_wrong_team_certificate_expiry_type_and_groups_cannot_be_reused (__main__.ExistingSigningTests.test_wrong_team_certificate_expiry_type_and_groups_cannot_be_reused) ... ok
+test_absent_or_empty_source_declaration_keeps_original_behavior (__main__.MainProfileAssociatedDomainTests.test_absent_or_empty_source_declaration_keeps_original_behavior) ... ok
+test_all_source_domains_allow_exact_wildcard_and_superset_grants (__main__.MainProfileAssociatedDomainTests.test_all_source_domains_allow_exact_wildcard_and_superset_grants) ... ok
+test_changed_source_domain_qualifies_an_unpinned_profile_uuid (__main__.MainProfileAssociatedDomainTests.test_changed_source_domain_qualifies_an_unpinned_profile_uuid) ... ok
+test_explicit_profile_cli_uses_the_same_qualification (__main__.MainProfileAssociatedDomainTests.test_explicit_profile_cli_uses_the_same_qualification) ... ok
+test_malformed_source_or_profile_domain_arrays_refuse (__main__.MainProfileAssociatedDomainTests.test_malformed_source_or_profile_domain_arrays_refuse) ... ok
+test_missing_partial_foreign_and_case_changed_grants_refuse (__main__.MainProfileAssociatedDomainTests.test_missing_partial_foreign_and_case_changed_grants_refuse) ... ok
+test_observed_equal_expiry_inventory_selects_complete_profile (__main__.MainProfileAssociatedDomainTests.test_observed_equal_expiry_inventory_selects_complete_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.101s
+
+OK
