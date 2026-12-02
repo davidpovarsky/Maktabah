@@ -239,7 +239,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
             let originalWindow: MaktabahNativeWindowObservation
             do {
                 originalWindow = try windowSource.retainOriginalWindow(in: id) {
-                    visible && self.rootOwner === rootOwner && rootRequest == request && requestedKey == key
+                    ready && self.rootOwner === rootOwner && rootRequest == request && requestedKey == key
                 }
             } catch {
                 if let closing = rootOwner.retire(request) { previousRoot = closing }
@@ -276,6 +276,9 @@ struct MaktabahNativeRoutingHost: ViewModifier {
                             // this root. Check before constructing its ChatOwner.
                             _ = try originalWindow.validate()
                             try rootOwner.validate(request)
+                            guard ready, requestedKey == key else {
+                                throw NativeRoutingRootRetirement<MaktabahNativeRoutingMount>.Failure.superseded
+                            }
                             let chat = OtzariaHanlinChatOwner(manager: manager, session: value, composition: composition)
                             let tour = (try? OtzariaGuidedTourPanel.appTour()).map {
                                 composition.makeGuide($0, session: value, manager: manager)
