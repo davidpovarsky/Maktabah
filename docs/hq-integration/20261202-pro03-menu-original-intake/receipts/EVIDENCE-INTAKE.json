@@ -1,0 +1,150 @@
+{
+  "schema": "otz-pro03-original-menu-evidence-intake-v1",
+  "observed_at": "2026-12-02T05:52:22.526139+00:00",
+  "base": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+  "source_commit": "7f62c3846da7a2e3b0e140d041da164c25dbecaf",
+  "evidence_commit": "8c0dafefaee927cd459d0e8c7777f1205034e2a3",
+  "original_evidence_donor": "8a7db9c91a7b1766dea1f69b75353683fbd6f6a8",
+  "branch": "otz/pro03-hanlin-menu-next-20261202",
+  "status": "",
+  "path_count": 27,
+  "files": [
+    {
+      "path": "Tests/HQ/system-integration/system-public-invocation/CallerControls.swift",
+      "bytes": 15893,
+      "sha256": "0723da4a7423333fe6b2e7d310032f14e6a46c619c02a267084f93513088127a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/system-public-invocation/CallerNativeBoundary.swift",
+      "bytes": 16759,
+      "sha256": "9e317d0ecddb064e0d7e85efb776705e3669ee2640cd03e1bfe6f0a18868c328"
+    },
+    {
+      "path": "Tests/HQ/system-integration/system-public-invocation/README.md",
+      "bytes": 1811,
+      "sha256": "7350883e409c78cf76b70f6dd8b0cc321b5b42f25d90d8d421793cc04172477b"
+    },
+    {
+      "path": "Tests/HQ/system-integration/system-public-invocation/verify_system_callers.py",
+      "bytes": 13496,
+      "sha256": "f161df1938dc8703c8ee80957d374a133fb1b58ff4fcfa5e9ba1d79866d9f7a6"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/EVIDENCE-MANIFEST.json",
+      "bytes": 6098,
+      "sha256": "062d183e89d49524d51a334ca8214f8122dd13e3453d0c257242cac2fb4a9bd6"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/HANDOFF.md",
+      "bytes": 7642,
+      "sha256": "ce3ad1dc00735a49e2a29ff9f86bf967c2ad1e53e06af7d1d10fd1e507606284"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/IMMUTABLE-DEPENDENCY-ALIGNMENT.json",
+      "bytes": 1701,
+      "sha256": "2dfbdbff7a8198e98a8fa432a6967bb861d6e1209b8a7fe520c8d7a647315668"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/IMMUTABLE-RECEIVER-API.json",
+      "bytes": 1923,
+      "sha256": "806536783e36969cb78baef11694b52f1d4bf10fa2007d39768543845270e831"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/R4-CATEGORY-PREREQUISITE.json",
+      "bytes": 6701,
+      "sha256": "4e0bb9632f2f8a8a889345e460109634e991ed7cdd80b11343352aa710c47325"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/independent/MANIFEST.json",
+      "bytes": 687,
+      "sha256": "1a4278fea2b4ae4f5a5d913bef9b8cdea34a24c834c68b32f7e56cf94038a11c"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/independent/REVIEW.json",
+      "bytes": 11948,
+      "sha256": "b6574dddeae5aae6bd2cfa178a6a3b5562497b0ee241d30fccc8da8e7846aa62"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/independent/STATIC-BINDING.json",
+      "bytes": 25447,
+      "sha256": "f0507a42cd6338b82b7f6e44d14af4464fc433ae8a92107cd7aa53f71c4f3c9b"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-01.json",
+      "bytes": 30172,
+      "sha256": "3043ee91241dc03104c99f37cfa2d9fe55581be848a7a012fe5d99ed4efd4e23"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-01.log",
+      "bytes": 5267,
+      "sha256": "e6b15b0b2796a959a2d9945cc5de7618b4c8dd0782affafa18907aacb04fa462"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-02.json",
+      "bytes": 30154,
+      "sha256": "021201c8d7461d55fe5535d8d49a426ea9d4f492238c50bb57466ba67a69eaed"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-02.log",
+      "bytes": 922,
+      "sha256": "10b327fc5df1a5643398d4d97c4d8564e27efe0def8b5a9d965d40a898ccba74"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.json",
+      "bytes": 7619,
+      "sha256": "aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.stdout",
+      "bytes": 5840,
+      "sha256": "3292d3983b557d85feb24fa27624779dd577844c456f9ad10a27067dff2bd1de"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/PROJECTION-MANIFEST.json",
+      "bytes": 1656,
+      "sha256": "56ca6b74e5911cfbe22c26b59f98db7b4de0f80243b691642b8260b8ec75db48"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/SENTINEL-COMPILE-TIMEOUT.json",
+      "bytes": 789,
+      "sha256": "72390f2f0e88371544c53adffe2de6174019d07ee1e3f0118d375063b4f7cf17"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/SENTINEL-NEW-RUNTIME.json",
+      "bytes": 5438,
+      "sha256": "91a18d39b2138350802b6b0fb3468b733963f3222c948d5964eadb26a6eb8184"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/UIROUTING-BUILD-PLAN.json",
+      "bytes": 11281,
+      "sha256": "b740461eb1a44e9343cb10b890d1073776d498d1e5c37912244d62c75da04ad9"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/UIROUTING-BUILD-RESULT.json",
+      "bytes": 4928,
+      "sha256": "925be54f405b8eeab771f2d5f497e784c4c034d67538737511525ebb27a5ee86"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/semantic-route/MANIFEST.json",
+      "bytes": 692,
+      "sha256": "b559e3aa75b06b9787a0be0c42e9d21b521dec192366726bf148cff97c6e6e97"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/semantic-route/RECEIPT.json",
+      "bytes": 6117,
+      "sha256": "7a6190b43870bb07db6d7dc04b5e019f18ce55190ff359d574af2a53ebead20c"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/semantic-route/REPORT.md",
+      "bytes": 4710,
+      "sha256": "9c0aff383b28def2e8ba55801ba75640c198486ae8d6914fdecd943119bbe3ea"
+    }
+  ],
+  "collector_failure": "The original cherry-pick succeeded; the first receipt collector then failed because these paths were skip-worktree in this isolated cone. Its raw failure and exact worktree sparse observation are retained. Only the two owned evidence directories were added to this worktree cone. No test was rerun.",
+  "qualification_scope": "original historical eighteen focused controls (nine Menu and nine Spotlight); original evidence preserved byte-for-byte, no current full eighteen or native execution claim."
+}

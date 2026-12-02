@@ -1,0 +1,50 @@
+{
+  "schema": "otz-pro03-menu-intake-docs-v1",
+  "files": [
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/DEPENDENCY-REUSE.json",
+      "bytes": 8479,
+      "sha256": "e5549b93b207e68868d6adba6d331fcfae77efc83dfd699fe87055738c58edba"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/HANDOFF.md",
+      "bytes": 5945,
+      "sha256": "474c227334371987545609ae8a0e49223f470993750575334770d3ca7a6890e6"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/INTEGRITY.json",
+      "bytes": 7266,
+      "sha256": "32d2019b57dd426577b95cf8690b662cfbc4ada6a3b86f55c0cb1027e70b2630"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/receipts/EVIDENCE-COLLECTOR-01-FAILURE.json",
+      "bytes": 2098,
+      "sha256": "08bc51ee3807f109db3768ed9176ab3a0c3d79aef5bef7804a722b5a0b79daba"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/receipts/EVIDENCE-INTAKE.json",
+      "bytes": 6945,
+      "sha256": "35a847e7ddb35c3a5bd350096e5a8468033fc9cd89c6fa3206e898ec0502d832"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/receipts/SOURCE-INTAKE.json",
+      "bytes": 838,
+      "sha256": "669e6bb15992b7365000ef7da7ee5bbf933c759a222703fc7596cb1182a482f3"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/receipts/SOURCE-LAUNCH-01-DRIVER-ERROR.json",
+      "bytes": 867,
+      "sha256": "05b4705d47f267100d6a1651c70592d364b99f89f23440651f03e035f550e0d1"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/receipts/SPARSE-OBSERVATION.json",
+      "bytes": 3684,
+      "sha256": "6e5850b32fd11bd327d4f37fc215b69d012dc841e0f65971f6edd9fde2a163b3"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-menu-original-intake/receipts/WORKTREE-CREATED.json",
+      "bytes": 3231,
+      "sha256": "571fe0171ce205e211fbd6802c2db034967059a61a6513a8a6858958dbd9bf3a"
+    }
+  ]
+}

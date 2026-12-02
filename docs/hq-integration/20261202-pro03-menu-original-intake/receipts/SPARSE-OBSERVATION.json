@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_628e9a82c1ab4283824dfa626af73ee1/script.py\"],\"output\":\"{\\\"index\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"S Tests/HQ/system-integration/system-public-invocation/CallerControls.swift\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"sparse\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"file:/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/config.worktree\\\\ttrue\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"cone\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"file:/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/config.worktree\\\\ttrue\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"worktreeConfig\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"file:/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/config\\\\ttrue\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"sparsePath\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/info/sparse-checkout\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"gitPath\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"sparseContents\\\": \\\"/*\\\\n!/*/\\\\n/.github/\\\\n/Maktabah-iOSNativeTests/\\\\n/Maktabah-iOSUITests/\\\\n/Maktabah.xcodeproj/\\\\n/Scripts/\\\\n/Source/\\\\n/Vendor/\\\\n\\\"}\",\"duration\":0.19,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_628e9a82c1ab4283824dfa626af73ee1/script.py"
+    ],
+    "output": "{\"index\": {\"code\": 0, \"stdout\": \"S Tests/HQ/system-integration/system-public-invocation/CallerControls.swift\\n\", \"stderr\": \"\"}, \"sparse\": {\"code\": 0, \"stdout\": \"file:/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/config.worktree\\ttrue\\n\", \"stderr\": \"\"}, \"cone\": {\"code\": 0, \"stdout\": \"file:/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/config.worktree\\ttrue\\n\", \"stderr\": \"\"}, \"worktreeConfig\": {\"code\": 0, \"stdout\": \"file:/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/config\\ttrue\\n\", \"stderr\": \"\"}, \"sparsePath\": {\"code\": 0, \"stdout\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/info/sparse-checkout\\n\", \"stderr\": \"\"}, \"gitPath\": {\"code\": 0, \"stdout\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202\\n\", \"stderr\": \"\"}, \"sparseContents\": \"/*\\n!/*/\\n/.github/\\n/Maktabah-iOSNativeTests/\\n/Maktabah-iOSUITests/\\n/Maktabah.xcodeproj/\\n/Scripts/\\n/Source/\\n/Vendor/\\n\"}",
+    "duration": 0.19,
+    "returncode": 0
+  },
+  "isError": false
+}

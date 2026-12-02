@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b5f092e4a55548ed852fb8010b1741c3/script.py\"],\"output\":\"sudo: u: command not found\",\"duration\":0.1,\"returncode\":1,\"hub_request_id\":\"hreq_07ec8e6d115c43a3\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b5f092e4a55548ed852fb8010b1741c3/script.py"
+    ],
+    "output": "sudo: u: command not found",
+    "duration": 0.1,
+    "returncode": 1,
+    "hub_request_id": "hreq_07ec8e6d115c43a3"
+  },
+  "isError": false
+}

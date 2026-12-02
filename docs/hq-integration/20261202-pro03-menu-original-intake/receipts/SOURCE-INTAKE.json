@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "donor": "ff518e79db54cb7dc7df50930cad91f3859d92c1",
+  "base": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+  "returncode": 0,
+  "stdout": "[otz/pro03-hanlin-menu-next-20261202 7f62c3846d] fix(system): retain menu invocation through native navigation\n Author: Otzaria OTZ-PRO-01 Menus <otz-pro01-menus@local.invalid>\n Date: Wed Dec 2 04:24:14 2026 +0000\n 1 file changed, 149 insertions(+), 31 deletions(-)\n",
+  "stderr": "",
+  "atUTC": "2026-12-02T05:47:29.043630+00:00",
+  "priorDriverErrorBeforeGit": true,
+  "baseAndCleanReobservedBeforeRetry": true,
+  "head": "7f62c3846da7a2e3b0e140d041da164c25dbecaf",
+  "changed": [
+    "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift"
+  ],
+  "status": "",
+  "postimageSHA256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b"
+}
