@@ -1,0 +1,92 @@
+{
+  "compiledExportVerified": false,
+  "current38dCompatible": false,
+  "files": [
+    {
+      "bytes": 4515,
+      "path": "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift",
+      "sha256": "eba00b331436c06e64dc0869bf57b02cfb1a6fd89167047182ee6336f3f5e459"
+    },
+    {
+      "bytes": 8570,
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift",
+      "sha256": "3f99953ec857cd7209a1532f1dcb8e54b15e832fc2eacfa611f2e272b5eec897"
+    },
+    {
+      "bytes": 3140,
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeLifecycleBridge.swift",
+      "sha256": "60215e102f9716b53085d71588e77687f799fa19411a08b55d479470deb5b130"
+    },
+    {
+      "bytes": 10013,
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+    },
+    {
+      "bytes": 1877,
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db"
+    },
+    {
+      "bytes": 7003,
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsLibrary.swift",
+      "sha256": "2bdadc9e549e6b31202fbac66bc36780b239d00c71048a3c44fe97292ae36a7b"
+    }
+  ],
+  "historical785PBX": {
+    "count": 10,
+    "full14ProfileQualified": false,
+    "gitBlob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+    "hanlinProductDeclarations": [
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinChatCore",
+      "HanlinScriptUI",
+      "HanlinChatUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinPlatformContracts",
+      "HanlinMiniAppsPicker",
+      "HanlinMiniAppsBridge"
+    ],
+    "sha256": "d503cd905e4f16eb2a2c404ff7d5202d42ddc86c1f50988eb2e4af94f9a73d50"
+  },
+  "localization": {
+    "baseCommit": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b",
+    "hePresent": true,
+    "path": "Source/Localizable.xcstrings",
+    "resourceChanges": false,
+    "reusedKeys": [
+      "Mini Apps",
+      "Close",
+      "Hanlin MiniApps could not be opened."
+    ],
+    "sha256": "55344fdeebc011ee59fdf89b3b019c7b52255fb2c236d97b8bf23afca3a37465"
+  },
+  "original14GraphEvidenceReportedBySDKOwner": {
+    "bindingBytes": 207042,
+    "bindingSHA256": "74009951a51a75ecbfee917a1d578a178677494f381f03cbf8552948a33bd78b",
+    "dumpBytes": 152768,
+    "dumpSHA256": "372b171e79c1703f98571619622763fc05124e9e90b89a0c82bd1d541198b9c6",
+    "path": "/mnt/development/projects/evidence/hanlin-unified-program-20261202/profile-descriptions-a0d8f3b4ce55/closed-original-descriptions",
+    "sourceClosureOnly": true,
+    "workerDidNotRegenerateOrReexecute": true
+  },
+  "originalGitRepository": "/mnt/development/projects/worktrees/hanlin-ai",
+  "originalRuntimeLimits": [
+    "Non-Swift engine launch precedes AnyView return.",
+    "Library Open action is an original unstructured Task.",
+    "Original convenience initializer provides transferView outside the three wrapped callbacks.",
+    "Root must qualify original scoped lifetime/cancellation and multiwindow behavior."
+  ],
+  "publicCallbacks": {
+    "catalog": "() async throws -> [HanlinMiniAppCatalogItem]",
+    "containerIsolation": "@MainActor HanlinMiniAppsServices",
+    "explicitSendableAnnotation": false,
+    "launch": "(HanlinMiniAppCatalogItem) async throws -> AnyView",
+    "packageManagement": "() throws -> AnyView"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "verifiedScope": "read-only original source declarations and implementation"
+}

@@ -308,6 +308,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var messageCapabilities: [UUID: [HanlinCapabilityAttachment]] = [:]
     private(set) var capabilityCatalog: [HanlinComposerCapabilityDescriptor] = []
     private(set) var assistantServices: HanlinAssistantServices?
+    private(set) var miniAppsCatalog: OtzariaMiniAppsCatalogSession?
     let assistantConsent = HanlinAppToolConsent()
     private(set) var isNavigating = false
     private(set) var isConfigured = false
@@ -693,6 +694,48 @@ final class OtzariaHanlinChatSession: Identifiable {
         assistantConsent.answer(id: id, allowed: allowed)
     }
 
+    var canOpenMiniAppsCatalog: Bool {
+        isConfigured && !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
+            && operation == nil && sourceNavigation == nil && assistantServices != nil && miniAppsCatalog == nil
+    }
+
+    func openMiniAppsCatalog() {
+        guard canOpenMiniAppsCatalog, let services = assistantServices else { return }
+        do {
+            try validateOwner()
+            let presentationID = UUID()
+            let identity = self.identity
+            miniAppsCatalog = OtzariaMiniAppsCatalogSession(id: presentationID, identity: identity,
+                assistantServices: services,
+                validateParent: { [weak self, weak services] in
+                    guard let self, let services else { throw HanlinHostError.staleContext }
+                    try self.validateMiniAppsCatalog(presentationID, identity: identity, services: services)
+                }, requireParent: { [weak self, weak services] in
+                    guard let self, let services else { throw HanlinHostError.staleContext }
+                    try self.validateMiniAppsCatalog(presentationID, identity: identity, services: services)
+                    try await self.requireCurrent()
+                    try self.validateMiniAppsCatalog(presentationID, identity: identity, services: services)
+                })
+        } catch {
+            errorMessage = String(localized: "Hanlin MiniApps could not be opened.")
+        }
+    }
+
+    private func validateMiniAppsCatalog(_ presentationID: UUID, identity: HanlinHostSession,
+                                         services: HanlinAssistantServices) throws {
+        guard !closed, !storageFailed, isConfigured, !isConnecting, !isNavigating,
+              self.identity == identity, assistantServices === services,
+              miniAppsCatalog?.id == presentationID else { throw HanlinHostError.staleContext }
+        try validateOwner()
+    }
+
+    /// Dismissal from an old sheet must never retire a newly opened catalog.
+    func dismissMiniAppsCatalog(_ presentationID: UUID) {
+        guard let catalog = miniAppsCatalog, catalog.id == presentationID else { return }
+        catalog.retire()
+        miniAppsCatalog = nil
+    }
+
     private func configureAssistantHost() async throws -> OtzariaHanlinComposedHost {
         try await requireCurrent()
         let nativeCatalog = try await host.catalog(for: identity.context)
@@ -717,6 +760,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                 try self.validateOwner()
             }, consent: assistantConsent)
         let composed = OtzariaHanlinComposedHost(identity: identity, library: host, assistant: capabilityHost)
+        if let catalog = miniAppsCatalog { dismissMiniAppsCatalog(catalog.id) }
         assistantServices = services
         assistantHost = capabilityHost
         composedHost = composed
@@ -1177,6 +1221,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     func revoke() {
         guard !closed else { return }
         closed = true
+        if let catalog = miniAppsCatalog { dismissMiniAppsCatalog(catalog.id) }
         assistantHost?.revoke()
         assistantConsent.revoke()
         // Mutations already checkpoint through this exact lease. Flush once

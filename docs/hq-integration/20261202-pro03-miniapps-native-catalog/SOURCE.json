@@ -1,0 +1,47 @@
+{
+  "apiCompileTestsRun": 0,
+  "appleBuildsRun": 0,
+  "base": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b",
+  "branch": "otz/pro03-miniapps-native-catalog-20261202",
+  "candidate": "02",
+  "changedSharedProducerFiles": [],
+  "files": [
+    {
+      "before_sha256": "3c7e639ff21e1ddf3f628bcdfaea1ac10b68d79677b7fc66f26a2b3cd9d78cae",
+      "bytes": 69894,
+      "originCommit": "e75f88b9b03e3ec3835f618e2f43539f6f0b3f67",
+      "ownership": "downstream-owned",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "sha256": "2cce0645816caba56579d77b4fddd6c3e44685f170f0cdc0a66c952ff7e06bd1"
+    },
+    {
+      "before_sha256": "531a38d8c8651b940b1c02710d1e4e0300c3dd3128ac27933aa6db13de433e66",
+      "bytes": 32208,
+      "originCommit": "e75f88b9b03e3ec3835f618e2f43539f6f0b3f67",
+      "ownership": "downstream-owned",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "sha256": "d01d81e2be2c051e6af1b5b2f9f5e1743313d58e169b7c09b9068332d52a0fc0"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 4735,
+      "originCommit": null,
+      "ownership": "downstream-owned",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift",
+      "sha256": "fcc8809c947a892295d5bedf85c2206ebb7cb53e5eb909c1a0b56b8a30be39e0"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 1677,
+      "originCommit": null,
+      "ownership": "downstream-owned",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift",
+      "sha256": "20c99b318e86fe17e298dab32b3717247f9fe37c7c5cf559d2ae67b5cb0ae12a"
+    }
+  ],
+  "nativeTestsRun": 0,
+  "productPathCount": 4,
+  "rootIntegrationRequired": true,
+  "schemaVersion": 1,
+  "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-native-catalog-20261202"
+}

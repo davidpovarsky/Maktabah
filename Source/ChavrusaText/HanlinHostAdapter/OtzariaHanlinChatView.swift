@@ -56,7 +56,8 @@ private struct OtzariaHanlinChatView: View {
     @State private var composerHeight: CGFloat = 70
 
     var body: some View {
-        NavigationStack {
+        let catalogPresentationID = session.miniAppsCatalog?.id
+        return NavigationStack {
             VStack(spacing: 0) {
                 if let scope = session.currentWorkReadScope {
                     VStack(alignment: .leading, spacing: 4) {
@@ -99,6 +100,11 @@ private struct OtzariaHanlinChatView: View {
                 if let services = session.assistantServices {
                     ToolbarItem(placement: .primaryAction) {
                         Menu {
+                            Button(action: session.openMiniAppsCatalog) {
+                                Label(String(localized: "Mini Apps"), systemImage: "square.grid.2x2")
+                            }
+                            .disabled(!session.canOpenMiniAppsCatalog)
+                            .accessibilityIdentifier("otzaria-hanlin-miniapps-catalog")
                             Button {
                                 if session.refreshCapabilityCatalog() {
                                     editingCapabilityID = nil; showsCapabilities = true
@@ -169,6 +175,15 @@ private struct OtzariaHanlinChatView: View {
                 }
             }
         }
+        .sheet(item: Binding(
+            get: { session.miniAppsCatalog?.id == catalogPresentationID ? session.miniAppsCatalog : nil },
+            set: { [catalogPresentationID] value in
+                if value == nil, let catalogPresentationID { session.dismissMiniAppsCatalog(catalogPresentationID) }
+            }), onDismiss: { [catalogPresentationID] in
+                if let catalogPresentationID { session.dismissMiniAppsCatalog(catalogPresentationID) }
+            }) { catalog in
+                OtzariaMiniAppsCatalogView(session: catalog)
+            }
         .onChange(of: session.isConfigured) { _, value in if value { showsConnection = false } }
         .background {
             ReaderSceneIdentityReader { sceneID in owner.didMount(sceneID: sceneID, sessionID: session.id) }
