@@ -72,6 +72,15 @@ class MacMetadata:
     def __init__(self):
         need(sys.platform == "darwin", "MAC_METADATA_REQUIRED")
         self.lib = ctypes.CDLL("/usr/lib/libSystem.B.dylib", use_errno=True)
+        # Darwin sys/xattr.h: pathname calls take XATTR_NOFOLLOW, not the
+        # Linux-only os.listxattr/getxattr Python interface.
+        self.lib.listxattr.argtypes = (ctypes.c_char_p, ctypes.c_void_p,
+                                      ctypes.c_size_t, ctypes.c_int)
+        self.lib.listxattr.restype = ctypes.c_ssize_t
+        self.lib.getxattr.argtypes = (ctypes.c_char_p, ctypes.c_char_p,
+                                     ctypes.c_void_p, ctypes.c_size_t,
+                                     ctypes.c_uint32, ctypes.c_int)
+        self.lib.getxattr.restype = ctypes.c_ssize_t
         self.lib.acl_get_link_np.argtypes = (ctypes.c_char_p, ctypes.c_int)
         self.lib.acl_get_link_np.restype = ctypes.c_void_p
         self.lib.acl_to_text.argtypes = (ctypes.c_void_p, ctypes.POINTER(ctypes.c_ssize_t))
@@ -79,15 +88,43 @@ class MacMetadata:
         self.lib.acl_free.argtypes = (ctypes.c_void_p,)
         self.lib.acl_free.restype = ctypes.c_int
 
+    def _xattr_call(self, operation, path, *args):
+        ctypes.set_errno(0)
+        result = getattr(self.lib, operation)(os.fsencode(path), *args)
+        if result < 0:
+            raise OSError(ctypes.get_errno(), operation, str(path))
+        return result
+
+    def _xattrs(self, path):
+        options = 0x0001  # XATTR_NOFOLLOW; inspect the physical link itself.
+        size = self._xattr_call("listxattr", path, None, 0, options)
+        # sys/xattr.h limits each name to 127 bytes, plus its terminating NUL.
+        need(size <= 1024 * 128, "XATTR_COUNT_BOUND")
+        names_buffer = ctypes.create_string_buffer(max(1, size))
+        observed = self._xattr_call("listxattr", path, names_buffer, size, options)
+        need(observed == size, "XATTR_NAMES_CHANGED")
+        encoded_names = names_buffer.raw[:size]
+        need(not encoded_names or encoded_names.endswith(b"\0"), "XATTR_NAMES_INVALID")
+        names = encoded_names.split(b"\0")[:-1] if encoded_names else []
+        need(len(names) <= 1024, "XATTR_COUNT_BOUND")
+        need(all(0 < len(name) <= 127 for name in names)
+             and len(set(names)) == len(names), "XATTR_NAMES_INVALID")
+        attrs = {}
+        for name in sorted(os.fsdecode(value) for value in names):
+            encoded_name = os.fsencode(name)
+            size = self._xattr_call("getxattr", path, encoded_name, None, 0, 0, options)
+            need(size <= 16 * 1024**2, "XATTR_SIZE_BOUND")
+            value_buffer = ctypes.create_string_buffer(max(1, size))
+            observed = self._xattr_call("getxattr", path, encoded_name,
+                                       value_buffer, size, 0, options)
+            need(observed == size, "XATTR_VALUE_CHANGED")
+            raw = value_buffer.raw[:size]
+            attrs[name] = {"bytes": len(raw), "sha256": sha(raw)}
+        return attrs
+
     def __call__(self, path):
         before = identity(path.lstat())
-        attrs = {}
-        names = sorted(os.listxattr(path, follow_symlinks=False))
-        need(len(names) <= 1024, "XATTR_COUNT_BOUND")
-        for name in names:
-            raw = os.getxattr(path, name, follow_symlinks=False)
-            need(len(raw) <= 16 * 1024**2, "XATTR_SIZE_BOUND")
-            attrs[name] = {"bytes": len(raw), "sha256": sha(raw)}
+        attrs = self._xattrs(path)
         ctypes.set_errno(0)
         acl = self.lib.acl_get_link_np(os.fsencode(path), 0x100)
         error = ctypes.get_errno()
