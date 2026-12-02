@@ -1,0 +1,90 @@
+{
+  "all_top_level_declarations_outside_observer_unchanged": true,
+  "builds": 0,
+  "candidate_delta_sha256": "3c909bfe78af0a06596630ab616ac45c46d2d9de7e329bf72ed9edc6a4355cfb",
+  "candidate_sha256": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8",
+  "controls_failed": 0,
+  "controls_passed": 3,
+  "controls_selected": 3,
+  "elapsed_seconds": 1.9067907770077,
+  "failed_controls": [],
+  "finished_at": "2026-12-02T04:09:56.954510+00:00",
+  "harness_sha256": "a8021460da40e860ec379cc329516107cc7f47178222cc6317a3291ecfd520dd",
+  "native_executions": 0,
+  "original_harness_sha256": "4bd111470b980a63c4f2ffb9d9e0e3fb9f47eb86008c9f4a6eaa1528a9f173a9",
+  "pod_installs": 0,
+  "prior_actual_red_and_36_of_37_result_sha256": "6c03e6e02169d18f18a0d83b00f235fab685a628dd21c514830d3f4405dd850e",
+  "prior_candidate_sha256": "e4282cd0705f606a6116b84e8e894a518cc39324c3efcd39bcf41c2125b4aeee",
+  "qualification": "EXACT_PRODUCTION_OBSERVER_SOURCE_ONLY; actual captured positive; declared synthetic negative fixtures; no runtime credit",
+  "results": [
+    {
+      "accepted": true,
+      "case_kind": "ACTUAL_H2_CAPTURE_REPLAY",
+      "error": null,
+      "name": "candidate_actual_h2_three_targets",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider generation belongs to another host",
+        "type": "RuntimeError"
+      },
+      "name": "configure_executes_foreign_host_script",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider generation belongs to another host",
+        "type": "RuntimeError"
+      },
+      "name": "configure_wrong_shell_path",
+      "status": "PASS"
+    }
+  ],
+  "retained_passes_not_rerun": [
+    "original_two_host_fixture",
+    "original_app_test_equality_still_required",
+    "separate_extension_entitlement_output_permitted",
+    "missing_declared_extension_member",
+    "missing_original_app_member",
+    "duplicate_extension_source_member",
+    "duplicate_native_target_identity",
+    "foreign_widget_provider_membership",
+    "extra_unclaimed_provider_file",
+    "wrong_nested_provider_path",
+    "provider_symlink_refused",
+    "provider_parent_escape_refused",
+    "wrong_extension_product_type",
+    "wrong_extension_product_filename",
+    "wrong_extension_product_source_tree",
+    "missing_release_configuration",
+    "duplicate_configuration_name",
+    "extension_api_check_disabled",
+    "extension_bundle_changed",
+    "extension_entitlement_setting_changed",
+    "missing_configure_phase",
+    "duplicate_configure_phase",
+    "configure_after_compile_sources",
+    "configure_output_belongs_to_main_app",
+    "configure_own_entitlement_input_missing",
+    "configure_own_support_input_missing",
+    "source_manifest_changed",
+    "source_manifest_schema_changed",
+    "duplicate_source_manifest_target",
+    "source_policy_changed",
+    "source_entitlement_bytes_changed",
+    "source_manifest_missing",
+    "source_manifest_changes_during_observation",
+    "missing_application_source",
+    "nonexistent_application_source"
+  ],
+  "retained_unchanged_pass_count": 35,
+  "schema": "otz-pro03.original-expo-observer-narrow-followup/1",
+  "signatures": 0,
+  "started_at": "2026-12-02T04:09:55.047696+00:00",
+  "status": "PASS"
+}

@@ -584,9 +584,43 @@ def observe_generated_expo_providers(report):
     require(len(actual_paths) == len(providers)
             and all(path.is_relative_to(ROOT.resolve()) for path in actual_paths),
             "Original generated Expo providers have duplicate or external identities")
-    permitted = {
+    original_hosts = {
         "Maktabah-iOS": "com.apple.product-type.application",
         "Maktabah-iOSNativeTests": "com.apple.product-type.bundle.unit-test"}
+    permitted = dict(original_hosts)
+    expected_paths = {name: f"Pods/Target Support Files/Pods-{name}/ExpoModulesProvider.swift"
+                      for name in original_hosts}
+    source = report.get("application_source_sha")
+    require(isinstance(source, str) and re.fullmatch(r"[a-f0-9]{40}", source),
+            "Original Expo provider observation requires the frozen application source")
+
+    def frozen_source(relative):
+        path = ROOT / relative
+        require(path.is_file() and not path.is_symlink(),
+                "Original system Expo input is missing or aliased: " + relative)
+        raw = path.read_bytes()
+        original = subprocess.check_output(["git", "show", source + ":" + relative], cwd=ROOT)
+        require(raw == original, "Original system Expo source changed: " + relative)
+        return raw
+
+    # R2's ORIGINAL system-host contract deliberately inherits React/Expo and
+    # generates a separate provider from each host's own entitlements.
+    policy_relative = "Scripts/CI/system_signing_policy.py"
+    policy_raw = frozen_source(policy_relative)
+    policy = runpy.run_path(str(ROOT / policy_relative))
+    manifest_relative = "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+    manifest_raw = frozen_source(manifest_relative)
+    manifest = json.loads(manifest_raw)
+    require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
+            "Unexpected original system Expo target manifest")
+    system_plan = policy["make_plan"](ROOT, "com.davidpovarsky.chavrusatext")
+    definitions = {row["name"]: row for row in system_plan["targets"]}
+    for name, definition in definitions.items():
+        require(name not in permitted, "System Expo target replaces an original host")
+        frozen_source(definition["entitlements"])
+        permitted[name] = "com.apple.product-type." + definition["kind"]
+        expected_paths[name] = (
+            f"Pods/Target Support Files/Pods-Maktabah-iOS-{name}/ExpoModulesProvider.swift")
     members = []
     for identifier, target in objects.items():
         if target.get("isa") != "PBXNativeTarget":
@@ -614,15 +648,53 @@ def observe_generated_expo_providers(report):
             require(name in permitted and target.get("productType") == permitted[name]
                     and len(target_members) == 1,
                     "An original native target has missing, duplicate or foreign Expo provider membership")
-            expected = f"Pods/Target Support Files/Pods-{name}/ExpoModulesProvider.swift"
+            expected = expected_paths[name]
             require(target_members[0]["path"] == expected, "Expo provider belongs to the wrong native target")
+            if name in definitions:
+                definition = definitions[name]
+                configurations = objects[target["buildConfigurationList"]]["buildConfigurations"]
+                require(len(configurations) == 2
+                        and {objects[key].get("name") for key in configurations} == {"Debug", "Release"},
+                        "Original system Expo host configurations changed")
+                for configuration in configurations:
+                    settings = objects[configuration]["buildSettings"]
+                    require(settings.get("APPLICATION_EXTENSION_API_ONLY") == "YES"
+                            and settings.get("PRODUCT_BUNDLE_IDENTIFIER") == definition["bundleIdentifier"]
+                            and settings.get("CODE_SIGN_ENTITLEMENTS") == definition["entitlements"],
+                            "Original system Expo host source or extension policy changed")
+                product = objects[target["productReference"]]
+                require(product.get("path") == name + ".appex"
+                        and product.get("sourceTree") == "BUILT_PRODUCTS_DIR",
+                        "Original system Expo host product changed")
+                phases = target["buildPhases"]
+                configure = [key for key in phases
+                             if objects[key].get("isa") == "PBXShellScriptBuildPhase"
+                             and objects[key].get("name") == "[Expo] Configure project"]
+                require(len(configure) == 1
+                        and phases.index(configure[0]) < phases.index(target_members[0]["phase_id"]),
+                        "Original system Expo provider must be generated before its sources")
+                phase = objects[configure[0]]
+                support = str(Path(expected).parent / "expo-configure-project.sh")
+                script = ('# This script configures Expo modules and generates the modules provider file.\n'
+                          'bash -l -c "./' + support.replace(" ", "\\ ") + '"\n')
+                require(phase.get("outputPaths") == ["$(SRCROOT)/" + expected]
+                        and "$(SRCROOT)/" + definition["entitlements"] in phase.get("inputPaths", [])
+                        and "$(SRCROOT)/" + support in phase.get("inputPaths", [])
+                        and phase.get("shellPath") == "/bin/sh"
+                        and phase.get("shellScript") == script,
+                        "Original system Expo provider generation belongs to another host")
             members.extend(target_members)
     require({member["target"] for member in members} == set(permitted)
             and len(members) == len(permitted)
             and {ROOT / member["path"] for member in members} == actual_paths,
-            "The original app and NativeTests must each retain their exact generated Expo provider")
-    require(len({member["sha256"] for member in members}) == 1,
+            "Every original app, NativeTests and declared system host must retain its exact Expo provider")
+    require(len({member["sha256"] for member in members
+                 if member["target"] in original_hosts}) == 1,
             "The hosted native test provider differs from the app provider")
+    policy["validate_plan"](system_plan)
+    require(frozen_source(policy_relative) == policy_raw
+            and frozen_source(manifest_relative) == manifest_raw,
+            "Original system Expo source changed during observation")
     members.sort(key=lambda row: row["target"])
     report["native_context"]["generated_expo_providers"] = [
         {"path": member["path"], "sha256": member["sha256"]} for member in members]
@@ -633,7 +705,13 @@ def observe_generated_expo_providers(report):
         shutil.copyfile(ROOT / member["path"], OUT / name)
         member["retained_path"] = str((OUT / name).relative_to(ROOT))
     receipt = {"status": "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP",
-               "project_sha256": digest(project), "targets": members}
+               "project_sha256": digest(project), "targets": members,
+               "system_target_source": {
+                   "application_source_sha": source,
+                   "manifest": manifest_relative,
+                   "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+                   "policy_sha256": hashlib.sha256(policy_raw).hexdigest(),
+                   "plan": system_plan}}
     write_path = OUT / "generated-expo-provider-membership.json"
     write_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     report["native_context"]["expo_provider_membership"] = {

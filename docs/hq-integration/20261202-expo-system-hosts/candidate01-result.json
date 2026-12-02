@@ -1,0 +1,406 @@
+{
+  "actual_capture_receipt_sha256": "e6559d068c7ea54df34245766d10295a24800f37a00e3aa7e04efc6a07fac2e4",
+  "builds": 0,
+  "candidate_sha256": "e4282cd0705f606a6116b84e8e894a518cc39324c3efcd39bcf41c2125b4aeee",
+  "controls_failed": 1,
+  "controls_passed": 36,
+  "controls_selected": 37,
+  "elapsed_seconds": 13.326161260003573,
+  "failed_controls": [
+    "configure_executes_foreign_host_script"
+  ],
+  "finished_at": "2026-12-02T04:06:47.043768+00:00",
+  "harness_sha256": "4bd111470b980a63c4f2ffb9d9e0e3fb9f47eb86008c9f4a6eaa1528a9f173a9",
+  "native_executions": 0,
+  "old_actual_failure_reproduced": {
+    "accepted": false,
+    "authentic_git_commands": [],
+    "case_kind": "ACTUAL_H2_CAPTURE_REPLAY",
+    "elapsed_seconds": 0.039504553002188914,
+    "error": {
+      "message": "An original native target has missing, duplicate or foreign Expo provider membership",
+      "type": "RuntimeError"
+    },
+    "expected_accept": false,
+    "name": "old_actual_h2_three_targets_red",
+    "native_execution": false,
+    "pod_install": false,
+    "project_sha256": "4e2f58de1597729fe5289d742b06416df24dd57ffe4dcccfb6c6eb981af01a7c",
+    "report": {
+      "application_source_sha": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "native_context": {}
+    },
+    "signing": false,
+    "source_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202/build/otz-pro03-expo-target-membership-20261202/ORIGINAL_BUILDER.py",
+    "source_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+    "status": "PASS"
+  },
+  "original_declarations_outside_observer_unchanged": true,
+  "original_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+  "pod_installs": 0,
+  "results": [
+    {
+      "accepted": true,
+      "case_kind": "ACTUAL_H2_CAPTURE_REPLAY",
+      "error": null,
+      "name": "candidate_actual_h2_three_targets",
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": null,
+      "name": "original_two_host_fixture",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "The hosted native test provider differs from the app provider",
+        "type": "RuntimeError"
+      },
+      "name": "original_app_test_equality_still_required",
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": null,
+      "name": "separate_extension_entitlement_output_permitted",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Every original app, NativeTests and declared system host must retain its exact Expo provider",
+        "type": "RuntimeError"
+      },
+      "name": "missing_declared_extension_member",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Every original app, NativeTests and declared system host must retain its exact Expo provider",
+        "type": "RuntimeError"
+      },
+      "name": "missing_original_app_member",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "An original native target has missing, duplicate or foreign Expo provider membership",
+        "type": "RuntimeError"
+      },
+      "name": "duplicate_extension_source_member",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Every original app, NativeTests and declared system host must retain its exact Expo provider",
+        "type": "RuntimeError"
+      },
+      "name": "duplicate_native_target_identity",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "An original native target has missing, duplicate or foreign Expo provider membership",
+        "type": "RuntimeError"
+      },
+      "name": "foreign_widget_provider_membership",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Every original app, NativeTests and declared system host must retain its exact Expo provider",
+        "type": "RuntimeError"
+      },
+      "name": "extra_unclaimed_provider_file",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Expo provider belongs to the wrong native target",
+        "type": "RuntimeError"
+      },
+      "name": "wrong_nested_provider_path",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original generated Expo providers are missing or aliased",
+        "type": "RuntimeError"
+      },
+      "name": "provider_symlink_refused",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original Expo provider source escaped its project",
+        "type": "RuntimeError"
+      },
+      "name": "provider_parent_escape_refused",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "An original native target has missing, duplicate or foreign Expo provider membership",
+        "type": "RuntimeError"
+      },
+      "name": "wrong_extension_product_type",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host product changed",
+        "type": "RuntimeError"
+      },
+      "name": "wrong_extension_product_filename",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host product changed",
+        "type": "RuntimeError"
+      },
+      "name": "wrong_extension_product_source_tree",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host configurations changed",
+        "type": "RuntimeError"
+      },
+      "name": "missing_release_configuration",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host configurations changed",
+        "type": "RuntimeError"
+      },
+      "name": "duplicate_configuration_name",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host source or extension policy changed",
+        "type": "RuntimeError"
+      },
+      "name": "extension_api_check_disabled",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host source or extension policy changed",
+        "type": "RuntimeError"
+      },
+      "name": "extension_bundle_changed",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo host source or extension policy changed",
+        "type": "RuntimeError"
+      },
+      "name": "extension_entitlement_setting_changed",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider must be generated before its sources",
+        "type": "RuntimeError"
+      },
+      "name": "missing_configure_phase",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider must be generated before its sources",
+        "type": "RuntimeError"
+      },
+      "name": "duplicate_configure_phase",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider must be generated before its sources",
+        "type": "RuntimeError"
+      },
+      "name": "configure_after_compile_sources",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider generation belongs to another host",
+        "type": "RuntimeError"
+      },
+      "name": "configure_output_belongs_to_main_app",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider generation belongs to another host",
+        "type": "RuntimeError"
+      },
+      "name": "configure_own_entitlement_input_missing",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo provider generation belongs to another host",
+        "type": "RuntimeError"
+      },
+      "name": "configure_own_support_input_missing",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo source changed: Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+        "type": "RuntimeError"
+      },
+      "name": "source_manifest_changed",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo source changed: Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+        "type": "RuntimeError"
+      },
+      "name": "source_manifest_schema_changed",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo source changed: Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+        "type": "RuntimeError"
+      },
+      "name": "duplicate_source_manifest_target",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo source changed: Scripts/CI/system_signing_policy.py",
+        "type": "RuntimeError"
+      },
+      "name": "source_policy_changed",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo source changed: Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "type": "RuntimeError"
+      },
+      "name": "source_entitlement_bytes_changed",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original system Expo input is missing or aliased: Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+        "type": "RuntimeError"
+      },
+      "name": "source_manifest_missing",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Target manifest or entitlements changed after signing planning",
+        "type": "SigningError"
+      },
+      "name": "source_manifest_changes_during_observation",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Original Expo provider observation requires the frozen application source",
+        "type": "RuntimeError"
+      },
+      "name": "missing_application_source",
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": {
+        "message": "Command '['git', 'show', '0000000000000000000000000000000000000000:Scripts/CI/system_signing_policy.py']' returned non-zero exit status 128.",
+        "type": "CalledProcessError"
+      },
+      "name": "nonexistent_application_source",
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "case_kind": "SYNTHETIC_POLICY_MUTATION",
+      "error": null,
+      "name": "configure_executes_foreign_host_script",
+      "status": "FAIL"
+    }
+  ],
+  "schema": "otz-pro03.original-expo-observer-controls/1",
+  "signatures": 0,
+  "source_scope_only": true,
+  "started_at": "2026-12-02T04:06:33.717594+00:00",
+  "status": "FAIL"
+}

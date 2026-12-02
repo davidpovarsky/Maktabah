@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "accepted_at": "2026-12-02T04:16:35.048129+00:00",
+  "owner": "OTZ-PRO-03",
+  "scope": "Original generated Expo provider membership observer only",
+  "original_builder_sha256": "42fdbcb50483c10be4b2c63a860d8337ae29b05b751d4aedf93ba017fb13cdd6",
+  "accepted_builder_sha256": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8",
+  "original_failed_app_report_sha256": "d032d1fe6f8c9015be66a2c0cd138d4442b85ff463532788d54872482d5b5d72",
+  "original_app_status": "FAILED unchanged",
+  "candidate01": {
+    "executed": 37,
+    "passed": 36,
+    "failed": 1
+  },
+  "candidate02_followup": {
+    "executed": 3,
+    "passed": 3,
+    "retained_unchanged_prior_passes": 35
+  },
+  "actual_original_report_source_positive": {
+    "executed": 1,
+    "passed": 1,
+    "application_source_sha": "4e7262920401d3cc8766b116f854404f45bf0f63",
+    "checkout_sha": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a"
+  },
+  "aggregate_fresh_suite_claim": false,
+  "native_acceptance": false,
+  "source_gate": "Required again for final combined source",
+  "closed_archive_sha256": "db210096c8b9fda8b717c597446076d09fdb2476a28db4605a3883c24c941597",
+  "actual_report_addendum_archive_sha256": "97d460897eccb11b31080a22a7b36017987b77045c26138e362e95ea1d3b584f",
+  "evidence": [
+    {
+      "path": "docs/hq-integration/20261202-expo-system-hosts/HANDOFF.md",
+      "bytes": 7650,
+      "sha256": "67b6c28f1f79b590156cedbf0baeb966859c0203ce1e6cfe4de9039f2d632dd7",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/h2-expo-provider-controls-20261202/closed/HANDOFF.md"
+    },
+    {
+      "path": "docs/hq-integration/20261202-expo-system-hosts/ACTUAL-REPORT-ADDENDUM.md",
+      "bytes": 2539,
+      "sha256": "9c3de047dd5550474fb1cd4e4fcb87ff7e4d85ba7b7d421b975b6044c6447caa",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/h2-expo-provider-controls-20261202/closed-actual-report-addendum/ADDENDUM.md"
+    },
+    {
+      "path": "docs/hq-integration/20261202-expo-system-hosts/candidate01-result.json",
+      "bytes": 12923,
+      "sha256": "6c03e6e02169d18f18a0d83b00f235fab685a628dd21c514830d3f4405dd850e",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/h2-expo-provider-controls-20261202/attempt01-candidate01/RESULT.json"
+    },
+    {
+      "path": "docs/hq-integration/20261202-expo-system-hosts/candidate02-result.json",
+      "bytes": 3434,
+      "sha256": "ec0b2f511e9e5860939d24d71ec93845dcae133f5c123c0545ea97f5bf272e90",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/h2-expo-provider-controls-20261202/attempt02-candidate02/RESULT.json"
+    },
+    {
+      "path": "docs/hq-integration/20261202-expo-system-hosts/actual-report-result.json",
+      "bytes": 2595,
+      "sha256": "8cd5ca73f872313ee4f6969c1bb55e49efa13afdbec7417d114fa7b565d94c9f",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/h2-expo-provider-controls-20261202/attempt03-actual-report-source/RESULT.json"
+    }
+  ]
+}
