@@ -1,5 +1,7 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
+import Observation
 import OtzariaUIRouting
 import OtzariaActionCore
 import ChavrusaUIRoutingHost
@@ -21,6 +23,55 @@ extension EnvironmentValues {
     }
 }
 
+/// The window retains its replacement barrier even when SwiftUI discards a
+/// routing modifier. The keys are the actual observed UIKit windows, never a
+/// connected-scenes lookup or a shared application-wide execution lock.
+@MainActor private enum MaktabahNativeRoutingWindows {
+    static let owners = NativeRoutingRootRetirements<MaktabahNativeRoutingMount>()
+}
+
+@MainActor @Observable
+private final class MaktabahNativeRoutingMount {
+    let session: MaktabahNativeSceneSession
+    let chat: OtzariaHanlinChatOwner
+    private(set) var guidedTour: UIGuideRun?
+    @ObservationIgnored private let composition: MaktabahNativeRoutingComposition
+    @ObservationIgnored private var stoppingTour: Task<Void, Never>?
+    @ObservationIgnored private var retirement: Task<Void, any Error>?
+
+    init(session: MaktabahNativeSceneSession, chat: OtzariaHanlinChatOwner,
+         guidedTour: UIGuideRun?, composition: MaktabahNativeRoutingComposition) {
+        self.session = session; self.chat = chat; self.guidedTour = guidedTour
+        self.composition = composition
+    }
+
+    @discardableResult
+    func stopGuidedTour() -> Task<Void, Never>? {
+        if let stoppingTour { return stoppingTour }
+        guard let run = guidedTour else { return nil }
+        guidedTour = nil
+        let task = Task { @MainActor in await run.stop() }
+        stoppingTour = task
+        return task
+    }
+
+    func retire() -> Task<Void, any Error> {
+        if let retirement { return retirement }
+        let task = Task { @MainActor [self] in
+            let closing = chat.retire()
+            let tour = stopGuidedTour()
+            let result = await closing.result
+            await tour?.value
+            try result.get()
+        }
+        retirement = task
+        chat.retire()
+        stopGuidedTour()
+        composition.unmount(session)
+        return task
+    }
+}
+
 /// Mount outside native tabs, inside the existing workspace lifecycle modifier.
 /// Existing UIKit supplies identity; no global connected-scene lookup is used.
 struct MaktabahNativeRoutingHost: ViewModifier {
@@ -34,15 +85,33 @@ struct MaktabahNativeRoutingHost: ViewModifier {
     @Environment(\.exact9401Workspace) private var workspace
     @Environment(\.maktabahNativeWorkspaceOwner) private var workspaceOwner
     @State private var sceneID = ""
-    @State private var session: MaktabahNativeSceneSession?
     @State private var windowSource = MaktabahNativeWindowSource()
-    @State private var hanlinChat: OtzariaHanlinChatOwner?
-    @State private var guidedTour: UIGuideRun?
+    @State private var rootOwner: NativeRoutingRootRetirement<MaktabahNativeRoutingMount>?
+    @State private var rootRequest: NativeRoutingRootRetirement<MaktabahNativeRoutingMount>.Request?
+    @State private var requestedKey: RootKey?
+    @State private var windowID: ObjectIdentifier?
+    @State private var visible = false
+    @State private var foreground = false
+    @State private var mounting: Task<Void, Never>?
+    @State private var previousRoot: Task<Void, any Error>?
+    private struct RootKey: Equatable {
+        let sceneID: String
+        let windowID: ObjectIdentifier
+        let managerID: ObjectIdentifier
+        let workspaceOwnerID: ObjectIdentifier?
+    }
+    private var mountedRoot: MaktabahNativeRoutingMount? {
+        guard let rootOwner, let rootRequest, rootOwner.isCurrent(rootRequest) else { return nil }
+        return rootOwner.owner
+    }
+    private var session: MaktabahNativeSceneSession? { mountedRoot?.session }
+    private var hanlinChat: OtzariaHanlinChatOwner? { mountedRoot?.chat }
+    private var guidedTour: UIGuideRun? { mountedRoot?.guidedTour }
     // Both layouts expose their original scene-lived workspace owner. Wait
     // for that actual adapter before mounting content-capable navigation.
     private var ready: Bool {
         (!ChavrusaTextReaderUI.isEnabled || workspace?.attached == true)
-            && !sceneID.isEmpty
+            && !sceneID.isEmpty && visible && windowID != nil
     }
     private var bindings: MaktabahNativeSceneBindings {
         .init(manager: manager, selectedTab: $selectedTab, columnVisibility: $columnVisibility,
@@ -70,22 +139,26 @@ struct MaktabahNativeRoutingHost: ViewModifier {
                 ReaderSceneIdentityReader(observeWindow: { source, window in
                     if windowSource.observe(window, from: source) {
                         session?.nativeWindowDidChange(windowSource)
+                        retireRoot()
+                        windowID = window.map(ObjectIdentifier.init)
+                        if let window { rootOwner = MaktabahNativeRoutingWindows.owners.owner(for: window) }
+                        mountIfReady()
                     }
                 }) { sceneID = $0 }
                     .frame(width: 0, height: 0).accessibilityHidden(true)
             }
-            .onChange(of: ready, initial: true) { _, _ in mountIfReady() }
-            .onAppear { mountIfReady() }
+            .onChange(of: ready, initial: true) { _, current in
+                if current { mountIfReady() } else { retireRoot() }
+            }
+            .onAppear { visible = true; foreground = phase == .active; mountIfReady() }
             .onChange(of: sceneID) { _, current in
-                if let session, session.sceneID.rawValue != current {
-                    hanlinChat?.retire(); hanlinChat = nil
-                    stopGuidedTour()
-                    MaktabahNativeRoutingComposition.shared.unmount(session)
-                    self.session = nil
-                }
+                if let requestedKey, requestedKey.sceneID != current { retireRoot() }
                 mountIfReady()
             }
+            .onChange(of: ObjectIdentifier(manager)) { _, _ in retireRoot(); mountIfReady() }
+            .onChange(of: workspaceOwner.map(ObjectIdentifier.init)) { _, _ in retireRoot(); mountIfReady() }
             .onChange(of: phase) { _, new in
+                foreground = new == .active
                 guard let session else { mountIfReady(); return }
                 if new != .active, let guidedTour { Task { await guidedTour.stop() } }
                 do { try MaktabahNativeRoutingComposition.shared.setForeground(new == .active, session: session) }
@@ -112,10 +185,8 @@ struct MaktabahNativeRoutingHost: ViewModifier {
             .onChange(of: sidebar?.page) { _, _ in refreshProjection(workspaceChanged: false) }
             .onChange(of: sidebar?.overview) { _, _ in refreshProjection(workspaceChanged: false) }
             .onDisappear {
-                hanlinChat?.retire(); hanlinChat = nil
-                stopGuidedTour()
-                if let session { MaktabahNativeRoutingComposition.shared.unmount(session) }
-                session = nil
+                visible = false; foreground = false
+                retireRoot()
             }
     }
     /// The study journey retains the actual mounted reader's public destination.
@@ -146,35 +217,83 @@ struct MaktabahNativeRoutingHost: ViewModifier {
             session: session, manager: manager, workspace: workspace, owner: workspaceOwner)
         guidedTour?.revalidateCoaching()
     }
-    private func stopGuidedTour() {
-        guard let run = guidedTour else { return }
-        guidedTour = nil
-        Task { await run.stop() }
+    private func retireRoot() {
+        mounting?.cancel(); mounting = nil
+        if let rootRequest, let closing = rootOwner?.retire(rootRequest) { previousRoot = closing }
+        rootRequest = nil; requestedKey = nil
     }
     private func mountIfReady() {
-        guard ready, session == nil, let id = UIStableID(rawValue: sceneID) else { return }
+        guard ready, let windowID, let rootOwner, let id = UIStableID(rawValue: sceneID) else { return }
+        let key = RootKey(sceneID: sceneID, windowID: windowID, managerID: ObjectIdentifier(manager),
+                          workspaceOwnerID: workspaceOwner.map(ObjectIdentifier.init))
+        if rootRequest != nil {
+            // A superseded old root cannot reclaim its window on a later
+            // projection callback. Only its real attachment/identity changes
+            // start another request.
+            if requestedKey == key { return }
+            retireRoot()
+        }
         do {
+            let request = try rootOwner.replace(after: previousRoot)
+            rootRequest = request; requestedKey = key
+            let originalWindow: MaktabahNativeWindowObservation
+            do {
+                originalWindow = try windowSource.retainOriginalWindow(in: id) {
+                    visible && self.rootOwner === rootOwner && rootRequest == request && requestedKey == key
+                }
+            } catch {
+                if let closing = rootOwner.retire(request) { previousRoot = closing }
+                rootRequest = nil; requestedKey = nil
+                throw error
+            }
             let bindings = bindings
             let source = MaktabahNativeWorkspaceProjectionSource(owner: workspaceOwner, legacyWorkspace: workspace)
-            let value = try MaktabahNativeRoutingComposition.shared.mount(sceneID: id, manager: manager, bindings: bindings, foreground: phase == .active,
-                workspaceSource: source, project: source.projection { workspace in
-                .init(manager: bindings.manager, selectedTab: bindings.selectedTab.wrappedValue,
-                      columnVisibility: bindings.columnVisibility.wrappedValue, settingsPresented: bindings.showSettings.wrappedValue,
-                      sidebar: bindings.sidebar, workspace: workspace)
-            })
-            value.attachWindowSource(windowSource)
-            if let workspaceOwner {
-                do { try value.forwardRouting(to: workspaceOwner) }
-                catch { MaktabahNativeRoutingComposition.shared.unmount(value); throw error }
+            mounting = Task { @MainActor in
+                defer { if rootRequest == request { mounting = nil } }
+                do {
+                    _ = try await rootOwner.mount(request, makeOwner: {
+                        try rootOwner.validate(request)
+                        let window = try originalWindow.validate()
+                        guard ready, requestedKey == key, ObjectIdentifier(window) == key.windowID else {
+                            throw NativeRoutingRootRetirement<MaktabahNativeRoutingMount>.Failure.superseded
+                        }
+                        let composition = MaktabahNativeRoutingComposition.shared
+                        let value = try composition.mount(sceneID: id, manager: manager, bindings: bindings,
+                            foreground: foreground && window.windowScene?.activationState == .foregroundActive,
+                            workspaceSource: source, project: source.projection { workspace in
+                            .init(manager: bindings.manager, selectedTab: bindings.selectedTab.wrappedValue,
+                                  columnVisibility: bindings.columnVisibility.wrappedValue,
+                                  settingsPresented: bindings.showSettings.wrappedValue,
+                                  sidebar: bindings.sidebar, workspace: workspace)
+                        })
+                        do {
+                            value.attachWindowSource(windowSource)
+                            if let workspaceOwner { try value.forwardRouting(to: workspaceOwner) }
+                            try composition.installPublicBindingIfReady(
+                                session: value, manager: manager, workspace: workspace, owner: workspaceOwner)
+                            composition.installIntentDependency()
+                            // Original native callbacks may synchronously replace
+                            // this root. Check before constructing its ChatOwner.
+                            _ = try originalWindow.validate()
+                            try rootOwner.validate(request)
+                            let chat = OtzariaHanlinChatOwner(manager: manager, session: value, composition: composition)
+                            let tour = (try? OtzariaGuidedTourPanel.appTour()).map {
+                                composition.makeGuide($0, session: value, manager: manager)
+                            }
+                            return MaktabahNativeRoutingMount(session: value, chat: chat,
+                                guidedTour: tour, composition: composition)
+                        } catch {
+                            composition.unmount(value)
+                            throw error
+                        }
+                    }, retireOwner: { $0.retire() })
+                } catch {
+                    guard visible, self.rootOwner === rootOwner, rootRequest == request else { return }
+                    do { try rootOwner.validate(request) } catch { return }
+                    manager.alertMessage = .init(title: "Navigation unavailable",
+                        message: "This window is not ready for navigation. Try again.")
+                }
             }
-            session = value
-            hanlinChat = .init(manager: manager, session: value, composition: MaktabahNativeRoutingComposition.shared)
-            if let definition = try? OtzariaGuidedTourPanel.appTour() {
-                guidedTour = MaktabahNativeRoutingComposition.shared.makeGuide(definition, session: value, manager: manager)
-            }
-            try MaktabahNativeRoutingComposition.shared.installPublicBindingIfReady(
-                session: value, manager: manager, workspace: workspace, owner: workspaceOwner)
-            MaktabahNativeRoutingComposition.shared.installIntentDependency()
         } catch {
             manager.alertMessage = .init(title: "Navigation unavailable", message: "This window is not ready for navigation. Try again.")
         }

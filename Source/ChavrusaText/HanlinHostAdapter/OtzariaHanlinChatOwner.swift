@@ -63,6 +63,7 @@ final class OtzariaHanlinChatOwner {
     @ObservationIgnored private let conversations = OtzariaHanlinConversationStore.shared
     @ObservationIgnored private var navigationTask: Task<Void, Never>?
     @ObservationIgnored private var retired = false
+    @ObservationIgnored private var retirementTask: Task<Void, any Error>?
     private struct CanonicalConversation: Equatable {
         let id: UUID
         let namespace: HanlinConversationNamespace
@@ -843,13 +844,39 @@ final class OtzariaHanlinChatOwner {
         }
     }
 
-    func retire() {
-        guard !retired else { return }
+    /// The actual routing/window owner must keep and join this exact barrier
+    /// before creating a replacement ChatOwner. Failure remains terminal.
+    @discardableResult
+    func retire() -> Task<Void, any Error> {
+        if let retirementTask { return retirementTask }
+        let originalScene = bridgeScene
+        let originalAuthority = externalAuthority
+        let originalPresentation = presentation
+        let completion = presentationCompletion
+        let navigation = navigationTask
+        let handoff = localHandoff
+        // Publish the join before synchronous revocation callbacks can reenter.
+        // Each original retire method returns its own retained, idempotent task.
+        let task = Task { @MainActor in
+            var failure: (any Error)?
+            do { try await originalScene.retire().value } catch { failure = error }
+            if let originalAuthority {
+                do { try await originalAuthority.retireAndDrain().value }
+                catch { failure = failure ?? error }
+            }
+            do { try await originalPresentation?.revokeAndDrain() }
+            catch { failure = failure ?? error }
+            await completion?.value
+            await navigation?.value
+            await handoff?.value
+            if let failure { throw failure }
+        }
+        retirementTask = task
         retired = true
         configurationChange = UUID(); bridgeGeneration = UUID()
         localHandoff?.cancel()
-        _ = bridgeScene.retire()
-        _ = externalAuthority?.retireAndDrain()
+        originalScene.retire()
+        originalAuthority?.retireAndDrain()
         if let waiting = localDismissal {
             localDismissal = nil
             waiting.continuation.resume(throwing: HanlinHostError.staleContext)
@@ -861,6 +888,7 @@ final class OtzariaHanlinChatOwner {
         pendingNoteDraft = nil
         pendingReadReopen?.consent?.revoke(); pendingReadReopen = nil; connectionAfterMount = nil
         requestClose()
+        return task
     }
 }
 
