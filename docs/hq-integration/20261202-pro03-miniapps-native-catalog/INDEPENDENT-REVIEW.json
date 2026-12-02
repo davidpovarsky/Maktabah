@@ -1,0 +1,67 @@
+{
+  "buildsRun": 0,
+  "candidate": {
+    "base": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b",
+    "branch": "otz/pro03-miniapps-native-catalog-20261202",
+    "commit": "NOT_YET_COMMITTED",
+    "manifest_sha256": "111c229487c44aebf69d2cf41f6e168e9bb5531743bce717c43a3144007f2b4c",
+    "name": "candidate02",
+    "patch_bytes": 12953,
+    "patch_sha256": "c40d14039767b61693aaacb2e0fd45650e4e4bafb9c39205fede6524a66f1c2f"
+  },
+  "compiledExportAcceptanceGranted": false,
+  "custodyLimits": [
+    "Initial custody assertion expected 'does not exist' for new file; actual Git wording was 'exists on disk, but not in'. Literal attempt retained, exact two absences observed, existing saved source bytes reused. No tests repeated.",
+    "Shared original99 Git object permission failure retained separately. Actual retained source body review remains scoped to its existing custody."
+  ],
+  "decision": "ACCEPTED_SOURCE_REVIEW_WITH_DECLARED_ORIGINAL_SDK_GATES",
+  "files": [
+    {
+      "bytes": 13563,
+      "name": "REVIEW.md",
+      "sha256": "abc6e68492a83d5f9eed02d2d61b25e02562d4a4a2b094965ac13cb68138cae1"
+    },
+    {
+      "bytes": 7284,
+      "name": "DECISION.json",
+      "sha256": "cb3ed83636a4b5394d96414b40213716736004849ad20f233b6096c4f9056186"
+    },
+    {
+      "bytes": 4567,
+      "name": "MANIFEST.json",
+      "sha256": "36d65b5c126dc66f7b4163bdf83eb9d5fcd50258006f9811a96ebf18fee5fce8"
+    }
+  ],
+  "nativeAcceptanceGranted": false,
+  "newBlockingConsumerFinding": false,
+  "originalOwnerLimits": [
+    {
+      "attribution": "Root identified before independent review",
+      "detail": "Original non-Swift provider starts the engine before returning AnyView. Consumer can suppress stale view publication after await, but has no launch handle/rollback to retire opaque already-started engine.",
+      "id": "MINI-UPSTREAM-LAUNCH"
+    },
+    {
+      "attribution": "Root identified before independent review",
+      "detail": "Original Library Open callback uses an unstructured Task without an exposed handle; child retirement cannot claim its cancellation or runtime drain.",
+      "id": "MINI-UPSTREAM-LIBRARY-TASK"
+    },
+    {
+      "attribution": "Root identified before independent review",
+      "detail": "Original convenience Library initializer supplies transferView outside the three wrapped services callbacks. Original transfer/current-window authority remains an upstream contract/native gate.",
+      "id": "MINI-UPSTREAM-TRANSFER"
+    }
+  ],
+  "originalReviewPath": "/mnt/development/projects/evidence/otz-pro03-hanlin-20261201/miniapps-catalog-candidate02-independent-review-20261202",
+  "requiredGates": [
+    "Coherent original99 source/package/module/export/full-runtime admission; current9bc/38d Debug receipt is excluded.",
+    "Actual ordinary-import/App compile including the two new downstream files under the root-approved SDK provider profile.",
+    "Original SDK launch cancellation/shared-window and transfer contract; no consumer-owned process shutdown workaround.",
+    "Actual catalog UI/native lifetime and installed MiniApp execution evidence after root's single native admission."
+  ],
+  "retainedAuthorCopy": "build/artifacts/miniapps-native-catalog-20261202/independent-review",
+  "retainedAuthorCopyScope": "Three closed summary files; the full 24-member original packet remains at originalReviewPath.",
+  "reviewer": "OTZ-PRO-03 Hanlin Integration worker",
+  "schemaVersion": 1,
+  "sourcePostimagesAllMatch": true,
+  "testsRun": 0
+}
