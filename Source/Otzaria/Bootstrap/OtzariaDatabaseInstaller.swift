@@ -73,6 +73,7 @@ struct OtzariaDatabaseInstaller: Sendable {
         storage: OtzariaDatabaseStorage
     ) throws -> URL {
         try ITorahStorageLock.withLock(name: "database-mutation-\(storage.profileID)") {
+            try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: storage.profileID)
             let fileManager = FileManager.default
             var promotionCompleted = false
             do {
@@ -174,6 +175,7 @@ struct OtzariaDatabaseInstaller: Sendable {
     }
 
     private func recoverInterruptedInstallationUnderLock(storage: OtzariaDatabaseStorage) throws {
+        try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: storage.profileID)
         try storage.prepareDirectories()
         try restorePreviousDatabaseIfNecessary(storage: storage)
         let fileManager = FileManager.default
@@ -203,6 +205,7 @@ struct OtzariaDatabaseInstaller: Sendable {
 
     func completePromotion(storage: OtzariaDatabaseStorage) throws {
         try ITorahStorageLock.withLock(name: "database-mutation-\(storage.profileID)") {
+            try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: storage.profileID)
             // Metadata is part of the commit. Keep both rollback files until
             // it succeeds, and let the caller close the active connection and
             // restore them on failure.
@@ -230,6 +233,7 @@ struct OtzariaDatabaseInstaller: Sendable {
     }
 
     private func rollbackPromotionUnderLock(storage: OtzariaDatabaseStorage) throws {
+        try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: storage.profileID)
         let fileManager = FileManager.default
         // If pending metadata still exists, it was not moved to the stable
         // name. An existing stable manifest is still the old identity; a stale

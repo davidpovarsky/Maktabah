@@ -712,6 +712,7 @@ enum ITorahSharedContainer: Sendable {
         let completed: Bool
         do {
             completed = try ITorahStorageLock.withLock(name: "migration-\(profileID)") {
+                try requireNoCorpusGenerationTransaction(profileID: profileID)
                 // Evaluate every component even when an earlier one needs a retry.
                 // Own the same mutation name as its installer before recovery or cleanup.
                 let databaseCompleted = withMigrationComponentLock(name: "database-mutation-\(profileID)") {
@@ -1353,6 +1354,513 @@ enum ITorahSharedContainer: Sendable {
         }
         // Cleanup failure must not roll back an already committed matching pair.
         try retireCompletedMigration(record, paths: paths, metadata: metadata)
+    }
+
+    // MARK: - Original database + Zayit publication
+
+    /// The two original installers prepare these local siblings. This value is
+    /// input, not an admission: the supplied original validator runs under the
+    /// original compound writer scope before any canonical member is moved.
+    struct CorpusGenerationCandidate: Sendable {
+        let profileID: String
+        let profileVersion: Int
+        let database: URL
+        let databaseManifest: Data
+        let index: URL
+        let indexManifest: Data
+        let sourceAssetSHA256: String
+        let archiveSHA256: String
+        let databaseSHA256: String
+    }
+
+    /// Exists only during a synchronous original publication callback. It
+    /// admits the exact current managed file while the group journal is pending;
+    /// it cannot be manufactured by a caller or reused after that callback.
+    final class CorpusPublicationAdmission {
+        private let database: URL
+        private var active = true
+        private let validateBody: () throws -> Void
+
+        fileprivate init(database: URL, validate: @escaping () throws -> Void) {
+            self.database = database.standardizedFileURL
+            validateBody = validate
+        }
+
+        func validate(databaseURL: URL) throws {
+            guard active, databaseURL.standardizedFileURL == database else {
+                throw ITorahSharedContainer.migrationFailure("Expired or foreign corpus publication admission")
+            }
+            try validateBody()
+        }
+
+        fileprivate func retire() { active = false }
+    }
+
+    private struct CorpusGenerationRecord: Codable, Equatable {
+        enum Phase: String, Codable { case publishing, committed }
+        let schemaVersion: Int
+        let transactionID: String
+        let profileID: String
+        let profileVersion: Int
+        var phase: Phase
+        let sourceAssetSHA256: String
+        let archiveSHA256: String
+        let databaseSHA256: String
+        let database: MigrationPendingRecord
+        let zayit: MigrationPendingRecord
+    }
+
+    static func corpusGenerationRecordURL(profileID: String) -> URL {
+        // Lexical bytes are shared between profiles. One original producer
+        // transaction therefore fences mutations of that shared resource too.
+        otzariaRootURL.appendingPathComponent("corpus-generation-pending.json")
+    }
+
+    /// Independent installers never consume or clean a grouped transaction.
+    /// Explicit grouped recovery owns both original members together.
+    static func requireNoCorpusGenerationTransaction(profileID: String) throws {
+        guard try migrationItemType(at: corpusGenerationRecordURL(profileID: profileID)) == nil else {
+            throw migrationFailure("The database and Zayit generation must finish grouped recovery first")
+        }
+    }
+
+    /// Read-only admission. A committed record may remain after failed backup
+    /// retirement; its exact canonical members are still readable. A publishing,
+    /// corrupt or unknown record never authorizes a mixed generation.
+    static func validateCorpusReadAdmission(
+        profileID: String, databaseURL: URL,
+        publication: CorpusPublicationAdmission? = nil
+    ) throws {
+        if let publication {
+            try publication.validate(databaseURL: databaseURL)
+            return
+        }
+        let url = corpusGenerationRecordURL(profileID: profileID)
+        guard try migrationItemType(at: url) != nil else { return }
+        let record = try readCorpusGenerationRecord(at: url, profileID: profileID)
+        guard record.phase == .committed else {
+            throw migrationFailure("A database and Zayit publication is awaiting recovery")
+        }
+        try validateCommittedCorpusMembers(record)
+    }
+
+    /// Callers acquire the original bridge transition BEFORE entering this
+    /// scope. Never call openIfNeeded, an independent installer, or await here.
+    static func withCorpusGenerationMutation<T>(
+        profileID: String, _ body: () throws -> T
+    ) throws -> T {
+        try ITorahStorageLock.withLock(name: "migration-\(profileID)") {
+            try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+                try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {
+                    try ITorahStorageLock.withLock(name: "lexical-db-mutation", block: body)
+                }
+            }
+        }
+    }
+
+    /// Recovery chooses the old complete pair for every uncommitted group.
+    /// Once the group commit exists, it can only validate/retire the new pair.
+    /// It does not select a database or manufacture a native activation receipt.
+    static func recoverCorpusGenerationUnderLock(
+        profileID: String,
+        validate: (URL, Data, URL, Data) throws -> Void,
+        validatePrevious: (URL, Data?, URL, Data?) throws -> Void
+    ) throws {
+        let url = corpusGenerationRecordURL(profileID: profileID)
+        guard try migrationItemType(at: url) != nil else { return }
+        let record = try readCorpusGenerationRecord(at: url, profileID: profileID)
+        let members = try corpusMembers(record)
+        if record.phase == .committed {
+            try validateCommittedCorpusMembers(record)
+            try validate(members.database.destinationPayload, members.databaseData,
+                         members.zayit.destinationPayload, members.zayitData)
+            try retireCommittedCorpus(record, members: members)
+        } else {
+            try restoreCorpusMembers(record, members: members)
+            try validatePrevious(
+                members.database.destinationPayload,
+                try members.database.destinationMetadata.flatMap { try optionalManifestData(at: $0) },
+                members.zayit.destinationPayload,
+                try members.zayit.destinationMetadata.flatMap { try optionalManifestData(at: $0) }
+            )
+            // Both previous members are authoritative before removing the
+            // admission fence. Rejected candidates remain exact owned siblings.
+            try FileManager.default.removeItem(at: url)
+            retireRejectedCorpus(record, members: members)
+        }
+    }
+
+    static func publishCorpusGenerationUnderLock(
+        _ candidate: CorpusGenerationCandidate,
+        validate: (URL, Data, URL, Data) throws -> Void,
+        validatePrevious: (URL, Data?, URL, Data?) throws -> Void,
+        activate: (CorpusPublicationAdmission) throws -> Void
+    ) throws {
+        let profileID = candidate.profileID
+        try requireNoCorpusGenerationTransaction(profileID: profileID)
+        guard candidate.profileVersion > 0,
+              [candidate.sourceAssetSHA256, candidate.archiveSHA256, candidate.databaseSHA256]
+                .allSatisfy(isCorpusDigest),
+              candidate.databaseManifest.count <= 1_048_576,
+              candidate.indexManifest.count <= 1_048_576 else {
+            throw migrationFailure("Invalid corpus generation identity")
+        }
+        let database = databaseURL(profileID: profileID)
+        let index = componentURL(component: .zayitSearch, profileID: profileID)
+            .appendingPathComponent("zayit-search-index", isDirectory: true)
+        guard candidate.database.deletingLastPathComponent().standardizedFileURL
+                == database.deletingLastPathComponent().standardizedFileURL,
+              candidate.database.lastPathComponent.hasPrefix("seforim.db.installing-"),
+              candidate.index.deletingLastPathComponent().standardizedFileURL
+                == index.deletingLastPathComponent().standardizedFileURL,
+              candidate.index.lastPathComponent.hasPrefix("zayit-search-index.installing-"),
+              try migrationItemType(at: candidate.database) == .typeRegular,
+              try migrationItemType(at: candidate.index) == .typeDirectory else {
+            throw migrationFailure("Corpus candidates are not the original local prepared siblings")
+        }
+        try validate(candidate.database, candidate.databaseManifest, candidate.index, candidate.indexManifest)
+        let id = UUID().uuidString
+        let pending = corpusGenerationRecordURL(profileID: profileID)
+        var preparedMembers: [(MigrationPendingRecord, URL, URL, URL)] = []
+        var record: CorpusGenerationRecord
+        let members: CorpusMembers
+        do {
+            let databaseMetadata = databaseManifestURL(profileID: profileID)
+            let databaseRecord = try prepareCorpusMember(
+                candidate.database, metadata: candidate.databaseManifest,
+                destination: database, destinationMetadata: databaseMetadata,
+                kind: .database, profileID: profileID, transactionID: id
+            )
+            preparedMembers.append((databaseRecord, candidate.database, database, databaseMetadata))
+            let indexMetadata = index.deletingLastPathComponent().appendingPathComponent("zayit-installation.json")
+            let zayitRecord = try prepareCorpusMember(
+                candidate.index, metadata: candidate.indexManifest,
+                destination: index, destinationMetadata: indexMetadata,
+                kind: .zayitInstallation, profileID: profileID, transactionID: id
+            )
+            preparedMembers.append((zayitRecord, candidate.index, index, indexMetadata))
+            record = CorpusGenerationRecord(schemaVersion: 1, transactionID: id,
+                profileID: profileID, profileVersion: candidate.profileVersion, phase: .publishing,
+                sourceAssetSHA256: candidate.sourceAssetSHA256, archiveSHA256: candidate.archiveSHA256,
+                databaseSHA256: candidate.databaseSHA256, database: databaseRecord, zayit: zayitRecord)
+            members = try corpusMembers(record)
+            try writeCorpusGenerationRecord(record, to: pending)
+        } catch {
+            // No canonical object has moved. If an atomic write left any
+            // record, keep its witnesses for explicit recovery; otherwise put
+            // our exact candidates back under their original installer names.
+            if (try? migrationItemType(at: pending) == nil) == true {
+                for (member, candidate, destination, metadata) in preparedMembers.reversed() {
+                    do {
+                        let paths = try migrationPaths(for: member, kind: member.kind, profileID: profileID,
+                            destinationPayload: destination, destinationMetadata: metadata)
+                        try returnUnpublishedCorpusCandidate(member, paths: paths, candidate: candidate)
+                    } catch {
+                        NSLog("ITorahSharedContainer: Unpublished corpus candidate retained: %@", error.localizedDescription)
+                    }
+                }
+            }
+            throw error
+        }
+        let publishingRecord = record
+        var committedRecord = publishingRecord
+        committedRecord.phase = .committed
+        do {
+            // Preserve both backups; neither single-component completer runs.
+            try continueMigrationPublication(record.zayit, paths: members.zayit, metadata: members.zayitData)
+            try continueMigrationPublication(record.database, paths: members.database, metadata: members.databaseData)
+            try validateCommittedCorpusMembers(record)
+            try withCorpusAdmission(record: record, members: members, incoming: true, body: activate)
+            try writeCorpusGenerationRecord(committedRecord, to: pending)
+            record = committedRecord
+        } catch {
+            let publicationError = error
+            // An atomic metadata write can report an error after its on-disk
+            // replacement. The on-disk commit, never a local Boolean, decides.
+            let observed: CorpusGenerationRecord
+            do {
+                observed = try readCorpusGenerationRecord(at: pending, profileID: profileID)
+            } catch {
+                throw migrationFailure("Grouped publication failed (\(publicationError.localizedDescription)); "
+                    + "commit outcome is unreadable; all generation members retained")
+            }
+            if observed == committedRecord {
+                record = observed
+            } else if observed == publishingRecord {
+                do {
+                    try restoreCorpusMembers(record, members: members)
+                    try validatePrevious(
+                        members.database.destinationPayload,
+                        try members.database.destinationMetadata.flatMap { try optionalManifestData(at: $0) },
+                        members.zayit.destinationPayload,
+                        try members.zayit.destinationMetadata.flatMap { try optionalManifestData(at: $0) }
+                    )
+                    try withCorpusAdmission(record: record, members: members, incoming: false, body: activate)
+                    try FileManager.default.removeItem(at: pending)
+                    retireRejectedCorpus(record, members: members)
+                } catch {
+                    throw migrationFailure("Grouped publication failed (\(publicationError.localizedDescription)); "
+                        + "previous generation recovery remains pending (\(error.localizedDescription))")
+                }
+                throw publicationError
+            } else {
+                throw migrationFailure("Grouped publication failed (\(publicationError.localizedDescription)); "
+                    + "commit outcome conflicts with the admitted transaction; all generation members retained")
+            }
+        }
+        // The group is committed. A cleanup failure cannot authorize rollback.
+        do { try retireCommittedCorpus(record, members: members) }
+        catch {
+            NSLog("ITorahSharedContainer: Committed corpus backups retained for recovery: %@",
+                  error.localizedDescription)
+        }
+    }
+
+    private struct CorpusMembers {
+        let database: MigrationPendingPaths
+        let zayit: MigrationPendingPaths
+        let databaseData: Data
+        let zayitData: Data
+    }
+
+    private static func isCorpusDigest(_ value: String) -> Bool {
+        value.utf8.count == 64 && value.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
+    }
+
+    private static func readCorpusGenerationRecord(at url: URL, profileID: String) throws -> CorpusGenerationRecord {
+        guard try migrationItemType(at: url) == .typeRegular,
+              let size = try migrationFileIdentity(at: url)?.size, size > 0, size <= 65_536 else {
+            throw migrationFailure("Invalid grouped publication record")
+        }
+        let data = try Data(contentsOf: url)
+        guard data.count == Int(size) else { throw migrationFailure("Incomplete grouped publication record") }
+        let record = try JSONDecoder().decode(CorpusGenerationRecord.self, from: data)
+        guard record.schemaVersion == 1, record.profileID == profileID, record.profileVersion > 0,
+              UUID(uuidString: record.transactionID)?.uuidString == record.transactionID,
+              record.database.transactionID == record.transactionID,
+              record.zayit.transactionID == record.transactionID,
+              [record.sourceAssetSHA256, record.archiveSHA256, record.databaseSHA256].allSatisfy(isCorpusDigest),
+              record.database.incomingPayload.type == FileAttributeType.typeRegular.rawValue,
+              record.zayit.incomingPayload.type == FileAttributeType.typeDirectory.rawValue,
+              [record.database.incomingMetadata, record.zayit.incomingMetadata].allSatisfy({
+                  guard let value = $0 else { return false }
+                  return value.type == FileAttributeType.typeRegular.rawValue && (1...1_048_576).contains(value.size)
+              }) else {
+            throw migrationFailure("Unknown grouped publication identity")
+        }
+        _ = try corpusMembers(record)
+        return record
+    }
+
+    private static func writeCorpusGenerationRecord(_ record: CorpusGenerationRecord, to url: URL) throws {
+        let data = try JSONEncoder().encode(record)
+        guard data.count <= 65_536 else { throw migrationFailure("Grouped record exceeds its format bound") }
+        try data.write(to: url, options: .atomic)
+    }
+
+    private static func corpusMembers(_ record: CorpusGenerationRecord) throws -> CorpusMembers {
+        let database = databaseURL(profileID: record.profileID)
+        let index = componentURL(component: .zayitSearch, profileID: record.profileID)
+            .appendingPathComponent("zayit-search-index", isDirectory: true)
+        let dbPaths = try migrationPaths(for: record.database, kind: .database, profileID: record.profileID,
+            destinationPayload: database, destinationMetadata: databaseManifestURL(profileID: record.profileID))
+        let indexPaths = try migrationPaths(for: record.zayit, kind: .zayitInstallation, profileID: record.profileID,
+            destinationPayload: index, destinationMetadata: index.deletingLastPathComponent()
+                .appendingPathComponent("zayit-installation.json"))
+        guard let dbData = try retainedMigrationMetadata(record.database, paths: dbPaths),
+              let indexData = try retainedMigrationMetadata(record.zayit, paths: indexPaths) else {
+            throw migrationFailure("Grouped publication lost its retained manifests")
+        }
+        try validateCorpusManifestBinding(record, databaseData: dbData, indexData: indexData)
+        return CorpusMembers(database: dbPaths, zayit: indexPaths, databaseData: dbData, zayitData: indexData)
+    }
+
+    /// Decode only the identity fields already carried by the original two
+    /// manifests. This is a journal/read admission check, not another installer
+    /// model, package validator, or checksum implementation.
+    private static func validateCorpusManifestBinding(
+        _ record: CorpusGenerationRecord, databaseData: Data, indexData: Data
+    ) throws {
+        struct DatabaseIdentity: Decodable {
+            let profileID: String?
+            let profileVersion: Int?
+            let digest: String?
+            let multipart: Multipart?
+            struct Multipart: Decodable { let digest: String }
+        }
+        struct IndexIdentity: Decodable {
+            let profileID: String?
+            let profileVersion: Int?
+            let requiredDatabase: Database
+            struct Database: Decodable {
+                let compressedAssetSHA256: String
+                let canonicalSHA256: String
+            }
+        }
+        func releaseDigest(_ value: String?) -> String? {
+            guard let value, value.lowercased().hasPrefix("sha256:") else { return nil }
+            let digest = String(value.dropFirst(7)).lowercased()
+            return isCorpusDigest(digest) ? digest : nil
+        }
+        let database = try JSONDecoder().decode(DatabaseIdentity.self, from: databaseData)
+        let index = try JSONDecoder().decode(IndexIdentity.self, from: indexData)
+        guard (database.profileID ?? OtzariaDataProfileRegistry.productionID) == record.profileID,
+              (index.profileID ?? OtzariaDataProfileRegistry.productionID) == record.profileID,
+              (database.profileVersion ?? 1) == record.profileVersion,
+              (index.profileVersion ?? 1) == record.profileVersion,
+              releaseDigest(database.digest) == record.sourceAssetSHA256,
+              releaseDigest(database.multipart?.digest ?? database.digest) == record.archiveSHA256,
+              index.requiredDatabase.compressedAssetSHA256.lowercased() == record.sourceAssetSHA256,
+              index.requiredDatabase.canonicalSHA256.lowercased() == record.databaseSHA256 else {
+            throw migrationFailure("Grouped publication identity differs from its original manifests")
+        }
+    }
+
+    private static func prepareCorpusMember(
+        _ candidate: URL, metadata: Data, destination: URL, destinationMetadata: URL,
+        kind: MigrationAssetKind, profileID: String, transactionID: String
+    ) throws -> MigrationPendingRecord {
+        guard try migrationItemType(at: migrationPendingURL(for: destination)) == nil,
+              let incoming = try migrationFileIdentity(at: candidate) else {
+            throw migrationFailure("Independent transaction or missing prepared corpus member")
+        }
+        let suffix = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
+        let staged = destination.appendingPathExtension("migrating.\(suffix)")
+        let stagedMetadata = destinationMetadata.appendingPathExtension("migrating.\(suffix)")
+        let previousPayload = try migrationFileIdentity(at: destination)
+        let previousMetadata = try migrationFileIdentity(at: destinationMetadata)
+        do {
+            try metadata.write(to: stagedMetadata, options: .atomic)
+            try FileManager.default.moveItem(at: candidate, to: staged)
+            let record = MigrationPendingRecord(version: 1, kind: kind, profileID: profileID,
+                transactionID: transactionID, destinationPayloadName: destination.lastPathComponent,
+                destinationMetadataName: destinationMetadata.lastPathComponent, stagedPayloadName: staged.lastPathComponent,
+                stagedMetadataName: stagedMetadata.lastPathComponent,
+                payloadBackupName: destination.lastPathComponent + ".migration-backup." + transactionID,
+                metadataBackupName: destinationMetadata.lastPathComponent + ".migration-backup." + transactionID,
+                incomingPayload: incoming, incomingMetadata: try migrationFileIdentity(at: stagedMetadata),
+                previousPayload: previousPayload, previousMetadata: previousMetadata)
+            let paths = try migrationPaths(for: record, kind: kind, profileID: profileID,
+                                          destinationPayload: destination, destinationMetadata: destinationMetadata)
+            _ = try migrationPublicationState(record, paths: paths, metadata: metadata)
+            return record
+        } catch {
+            if (try? migrationFileIdentity(at: staged)) == incoming,
+               (try? migrationItemType(at: candidate) == nil) == true {
+                try? FileManager.default.moveItem(at: staged, to: candidate)
+            }
+            if (try? Data(contentsOf: stagedMetadata)) == metadata {
+                try? FileManager.default.removeItem(at: stagedMetadata)
+            }
+            throw error
+        }
+    }
+
+    private static func returnUnpublishedCorpusCandidate(
+        _ record: MigrationPendingRecord, paths: MigrationPendingPaths, candidate: URL
+    ) throws {
+        guard try migrationFileIdentity(at: paths.stagedPayload) == record.incomingPayload,
+              try migrationItemType(at: candidate) == nil,
+              try migrationFileIdentity(at: paths.destinationPayload) == record.previousPayload,
+              try paths.destinationMetadata.flatMap({ try migrationFileIdentity(at: $0) }) == record.previousMetadata else {
+            throw migrationFailure("Unpublished corpus candidate no longer matches its preparation")
+        }
+        try FileManager.default.moveItem(at: paths.stagedPayload, to: candidate)
+        if let metadata = paths.stagedMetadata,
+           try migrationFileIdentity(at: metadata) == record.incomingMetadata {
+            try FileManager.default.removeItem(at: metadata)
+        }
+    }
+
+    private static func validateCommittedCorpusMembers(_ record: CorpusGenerationRecord) throws {
+        let members = try corpusMembers(record)
+        for (member, paths, data) in [(record.database, members.database, members.databaseData),
+                                     (record.zayit, members.zayit, members.zayitData)] {
+            let state = try migrationPublicationState(member, paths: paths, metadata: data,
+                                                      allowPublishedDirectoryRetirement: record.phase == .committed)
+            guard state.destinationPayload == member.incomingPayload, state.metadataMatchesIncoming else {
+                throw migrationFailure("Canonical corpus members do not match one published generation")
+            }
+        }
+    }
+
+    private static func restoreCorpusMembers(_ record: CorpusGenerationRecord, members: CorpusMembers) throws {
+        // Preflight BOTH rollback authorities before changing either member.
+        for (member, paths, data) in [(record.database, members.database, members.databaseData),
+                                     (record.zayit, members.zayit, members.zayitData)] {
+            let state = try migrationPublicationState(member, paths: paths, metadata: data)
+            guard member.previousPayload == nil || state.destinationPayload == member.previousPayload
+                    || state.payloadBackup == member.previousPayload,
+                  member.previousMetadata == nil || state.destinationMetadata == member.previousMetadata
+                    || state.metadataBackup == member.previousMetadata else {
+                throw migrationFailure("A complete previous corpus generation is unavailable; all members retained")
+            }
+        }
+        try restorePreviousMigrationPair(record.zayit, paths: members.zayit, metadata: members.zayitData)
+        try restorePreviousMigrationPair(record.database, paths: members.database, metadata: members.databaseData)
+    }
+
+    private static func withCorpusAdmission(
+        record: CorpusGenerationRecord, members: CorpusMembers, incoming: Bool,
+        body: (CorpusPublicationAdmission) throws -> Void
+    ) throws {
+        let admission = CorpusPublicationAdmission(database: members.database.destinationPayload) {
+            guard try readCorpusGenerationRecord(at: corpusGenerationRecordURL(profileID: record.profileID),
+                                                 profileID: record.profileID) == record else {
+                throw migrationFailure("Corpus admission no longer belongs to this transaction")
+            }
+            for (member, paths, data) in [(record.database, members.database, members.databaseData),
+                                         (record.zayit, members.zayit, members.zayitData)] {
+                let state = try migrationPublicationState(member, paths: paths, metadata: data)
+                let expected = incoming ? member.incomingPayload : member.previousPayload
+                guard state.destinationPayload == expected,
+                      (incoming ? state.metadataMatchesIncoming : state.destinationMetadata == member.previousMetadata) else {
+                    throw migrationFailure("Corpus admission does not identify the current complete pair")
+                }
+            }
+        }
+        defer { admission.retire() }
+        try body(admission)
+        try admission.validate(databaseURL: members.database.destinationPayload)
+    }
+
+    private static func retireCommittedCorpus(_ record: CorpusGenerationRecord, members: CorpusMembers) throws {
+        let pending = corpusGenerationRecordURL(profileID: record.profileID)
+        guard record.phase == .committed,
+              try readCorpusGenerationRecord(at: pending, profileID: record.profileID) == record else {
+            throw migrationFailure("An uncommitted group cannot retire rollback members")
+        }
+        try validateCommittedCorpusMembers(record)
+        let fm = FileManager.default
+        for (member, paths, data) in [(record.database, members.database, members.databaseData),
+                                     (record.zayit, members.zayit, members.zayitData)] {
+            let state = try migrationPublicationState(member, paths: paths, metadata: data,
+                                                      allowPublishedDirectoryRetirement: true)
+            if state.metadataBackup != nil, let backup = paths.metadataBackup { try fm.removeItem(at: backup) }
+            if state.payloadBackup != nil { try fm.removeItem(at: paths.payloadBackup) }
+        }
+        try fm.removeItem(at: pending)
+        for paths in [members.database, members.zayit] {
+            if let metadata = paths.stagedMetadata { try? fm.removeItem(at: metadata) }
+        }
+    }
+
+    private static func retireRejectedCorpus(_ record: CorpusGenerationRecord, members: CorpusMembers) {
+        // The old pair is already restored/validated and the fence removed.
+        // Remove only this exact rejected candidate; unknown objects are kept.
+        for (member, paths) in [(record.database, members.database), (record.zayit, members.zayit)] {
+            do {
+                if try migrationFileIdentity(at: paths.stagedPayload) == member.incomingPayload {
+                    try FileManager.default.removeItem(at: paths.stagedPayload)
+                }
+                if let metadata = paths.stagedMetadata,
+                   try migrationFileIdentity(at: metadata) == member.incomingMetadata {
+                    try FileManager.default.removeItem(at: metadata)
+                }
+            } catch {
+                NSLog("ITorahSharedContainer: Rejected corpus candidate retained: %@", error.localizedDescription)
+            }
+        }
     }
 
     /// true means valid destination, successful migration, or no eligible source.

@@ -99,6 +99,7 @@ actor OtzariaMagicDictionaryManager {
         try requireHTTPS(asset.browserDownloadURL)
 
         let refreshedExistingMarker = try ITorahStorageLock.withLock(name: "lexical-db-mutation") {
+            try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: profileID)
             guard profileID == OtzariaDataProfileRegistry.activeProfileID,
                   databaseURL.standardizedFileURL == self.databaseURL.standardizedFileURL else {
                 throw CancellationError()
@@ -134,6 +135,7 @@ actor OtzariaMagicDictionaryManager {
         try validateHTTP(response)
 
         return try ITorahStorageLock.withLock(name: "lexical-db-mutation") {
+            try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: profileID)
             guard profileID == OtzariaDataProfileRegistry.activeProfileID,
                   databaseURL.standardizedFileURL == self.databaseURL.standardizedFileURL else {
                 throw CancellationError()
