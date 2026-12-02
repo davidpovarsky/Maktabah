@@ -1,0 +1,66 @@
+{
+  "result": {
+    "checks": [
+      {
+        "name": "full source catalog remains reconciliation authority",
+        "status": "PASS"
+      },
+      {
+        "name": "retained full catalog remains available offline",
+        "status": "PASS"
+      },
+      {
+        "name": "forced refresh failure preserves original full cache bytes",
+        "status": "PASS"
+      },
+      {
+        "name": "installed subset remains available to ordinary catalog and books",
+        "status": "PASS"
+      },
+      {
+        "error": "assertion(\"partial snapshot was accepted as deletion authority\")",
+        "name": "installed subset cannot authorize Spotlight deletion",
+        "status": "FAIL"
+      },
+      {
+        "error": "assertion(\"partial snapshot was accepted as deletion authority\")",
+        "name": "missing installed index cannot authorize Spotlight deletion",
+        "status": "FAIL"
+      },
+      {
+        "error": "assertion(\"partial snapshot was accepted as deletion authority\")",
+        "name": "corrupt retained snapshot permits discovery but not deletion",
+        "status": "FAIL"
+      },
+      {
+        "name": "unavailable source without cache or installed works still throws",
+        "status": "PASS"
+      },
+      {
+        "name": "original retained snapshot format is unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "stale Sefaria generation cannot authorize reconciliation",
+        "status": "PASS"
+      },
+      {
+        "name": "cancelled Sefaria load cannot authorize reconciliation",
+        "status": "PASS"
+      }
+    ],
+    "failed": 3,
+    "native_runtime_executed": false,
+    "original_hybrid_provider_executed": true,
+    "original_json_snapshot_store_executed": true,
+    "passed": 8,
+    "scope": "original Hybrid provider and JSON snapshot store plus original background service; external provider/platform fixtures"
+  },
+  "runtime_exit_code": 1,
+  "scope": "Derived result only; no repeated execution or alteration of original result.",
+  "source_commit": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+  "source_log": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/hybrid-red-contract/catalog-contract.log",
+  "source_log_sha256": "48483cdbb20fcf5e88c0aef270a2fde68a04ced76ac942bff2b2c4f5a359a517",
+  "source_receipt": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/hybrid-red-contract/RESULT.json",
+  "source_receipt_sha256": "2b14df30d8524c0b0f0dd725f01021901d3176008db9b12189137623b06d467b"
+}

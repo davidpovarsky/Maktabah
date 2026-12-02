@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-02T04:24:05.552712+00:00",
+  "start": "3c28c3dd0fa2bd591e3c184ea22e9b13392508c8",
+  "head": "887d354daf24675d797e13e01fdfbfe15d1a754c",
+  "scope": "Exactly three original runtime paths, in declared source order",
+  "stages": [
+    {
+      "original": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+      "parent": "3c28c3dd0fa2bd591e3c184ea22e9b13392508c8",
+      "integrated": "a659a071a54552ceb2cb59886e0d1e81154fde94",
+      "patch_sha256": "9c48d8d4342272738088863c6b9fa17051d341b702f8198fd574ebd7ed78e541",
+      "paths": [
+        {
+          "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+          "bytes": 14031,
+          "sha256": "b8b227a6da317c6e6851102aadc3cba0c81e54178ddc861165792584eda058f5"
+        }
+      ]
+    },
+    {
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+      "parent": "a659a071a54552ceb2cb59886e0d1e81154fde94",
+      "integrated": "506ef11a910320c2eb76b13baba2bb2ea829a018",
+      "patch_sha256": "669a5ad5a1323e67e0a0b18cdf30bb3e07f78a137098bd4939c0b7785ebe5e13",
+      "paths": [
+        {
+          "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+          "bytes": 14779,
+          "sha256": "2d245fb402f3398739ff2d1fab8fa0519c5e7ac2e880dd8ffdf73cc6f836ea8e"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "bytes": 9146,
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        {
+          "path": "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+          "bytes": 7197,
+          "sha256": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690"
+        }
+      ]
+    },
+    {
+      "original": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+      "parent": "506ef11a910320c2eb76b13baba2bb2ea829a018",
+      "integrated": "887d354daf24675d797e13e01fdfbfe15d1a754c",
+      "patch_sha256": "0d3031be32ddd8c1b0e7bba78e01ddba58a2361a54029e5c25f0ea2e733c48ce",
+      "paths": [
+        {
+          "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+          "bytes": 26723,
+          "sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d"
+        }
+      ]
+    }
+  ],
+  "protocol_original_898_byte_addition_only": true,
+  "h2_version_intent_preserved": true,
+  "generic_adapter_router_targets_sdk_unchanged": true,
+  "native_acceptance": false,
+  "new_tests": 0,
+  "clean": true
+}

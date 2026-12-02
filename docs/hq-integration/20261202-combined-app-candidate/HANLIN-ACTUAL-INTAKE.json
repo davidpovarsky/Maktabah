@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-02T04:18:15.243404+00:00",
+  "head": "3c28c3dd0fa2bd591e3c184ea22e9b13392508c8",
+  "parent": "73a1c305613055eae97ef953fbeab3f525e8d1f0",
+  "original_donor": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+  "donor_parent": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "normal_cherry_pick": true,
+  "all_48_postimages_exact": true,
+  "product_paths": 17,
+  "owned_test_files": 24,
+  "documentation_files": 7,
+  "clean": true,
+  "combined_dependency_differences_to_donor_controls": [
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "control_sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+      "combined_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7"
+    }
+  ],
+  "native_acceptance": false,
+  "historical_51_distinct_methods": "Component evidence only; not a 51-case current-candidate execution",
+  "semantic_destinations_new_api": "3 remain explicitly refused pending original typed caller-source witness"
+}

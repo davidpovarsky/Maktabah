@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-02T04:27:41.704381+00:00",
+  "source_before_evidence_freeze": "fd267b10141b4fcf934ca1a0ae177bf9a51a7d82",
+  "system_phase": "R2",
+  "runtime_scope": "Reviewed original17-path public invocation and three-path Background dependency/service closure; earlier original three Action paths retained",
+  "original_catalog_controls": "Retain original17 service /11 Hybrid and original REDs; copied original controls do not constitute a current execution",
+  "historical_reading_controls": "31 distinct original methods, retained exact original receipts; not a new combined31 suite",
+  "native_acceptance": false,
+  "production_release": false,
+  "source_preparer_and_verifier": "Original f477/f518 unchanged, required after this evidence-only commit",
+  "files": [
+    {
+      "path": "Tests/HQ/system-integration/spotlight/BackgroundCatalogAcceptance.swift",
+      "sha256": "3226b5887480943bbec3babd573c11afd347057119afaa84135106fc59fab2fe",
+      "bytes": 8687,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift",
+      "sha256": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d",
+      "bytes": 8371,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight/SefariaCatalogCompletenessAcceptance.swift",
+      "sha256": "a460b5129694e82a759e17a746f3bf37c2da33f60f748b06fdb2289b3060b8da",
+      "bytes": 10640,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight/verify_background_catalog.py",
+      "sha256": "bcfbccc8a40cac51c057631a2e6124c2118321ecafea7ef22677fd3e1dd47f18",
+      "bytes": 7781,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/README.md",
+      "sha256": "007c4baf81c71a4e12207597feeb44461f87f20c763fab2144c535f0baa1d042",
+      "bytes": 4860,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/SEFARIA_COMPLETENESS.md",
+      "sha256": "4916058f293a93c38e3f7e4d133b315021bf86f1a880de569958dc30c6933e2d",
+      "bytes": 6825,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/hybrid-green.json",
+      "sha256": "53ce6756a2c943f7707eb34291d2bc62d73ecfc5a28317f5f1cadde2461dd60f",
+      "bytes": 16669,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/hybrid-red-raw.json",
+      "sha256": "2b14df30d8524c0b0f0dd725f01021901d3176008db9b12189137623b06d467b",
+      "bytes": 17432,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/hybrid-red-summary.json",
+      "sha256": "b41c0f50032acb0f7405e6d8444b267d21349cf95e14fe41c4001788b821b4aa",
+      "bytes": 2572,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/portable-green.json",
+      "sha256": "bb30c7bed37952ef8bbba425c9d42f4e22e7b2d2f6c864b04b366a60b27b7156",
+      "bytes": 15382,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/portable-red.json",
+      "sha256": "1c0d7be260df14a909f105960c3a6e8974938fa310dd511970e9b94d5858cf98",
+      "bytes": 15480,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/system-catalog-completeness-20261201/service-green-complete.json",
+      "sha256": "b25a59f181ec3c4fbf7db25b1c874e3153236ee28d288353de0dce9b07fc6b77",
+      "bytes": 17141,
+      "original": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    },
+    {
+      "path": "docs/hq-integration/20261202-combined-app-candidate/ORIGINAL-BACKGROUND-H2-MAP.md",
+      "sha256": "270ef7491a7df6a9a3e46a68e0e0b61fef0db5eb5e5da071d824b80ee04ed5ee",
+      "bytes": 4554,
+      "original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-Background-Reading-20261202/H2-SERVICE-INTAKE-20261202.md"
+    },
+    {
+      "path": "docs/hq-integration/20261202-combined-app-candidate/ORIGINAL-BACKGROUND-H2-MAP.json",
+      "sha256": "7b3c0d4b8818ee124cfc3a0f22d17c8f6066cd61392eb6c77aaa748c9c8bb663",
+      "bytes": 31942,
+      "original": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-Background-Reading-20261202/H2-SERVICE-INTAKE-20261202.json"
+    },
+    {
+      "path": "docs/hq-integration/20261202-combined-app-candidate/BACKGROUND-INDEPENDENT-REVIEW.md",
+      "sha256": "6a47e4f8e78bdbc3dba4c006b00dc9e8b9b85a5b5825bbe26f68333b9b94cc2d",
+      "bytes": 9835,
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/background-reading-intake-review-20261202/REVIEW.md"
+    },
+    {
+      "path": "docs/hq-integration/20261202-combined-app-candidate/BACKGROUND-INDEPENDENT-FACTS.json",
+      "sha256": "966245a2f91ca4cab5d76878fd596f8069e805e9ac8947d3bf6d74102c592022",
+      "bytes": 84454,
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/background-reading-intake-review-20261202/READONLY-FACTS.json"
+    },
+    {
+      "path": "docs/hq-integration/20261202-combined-app-candidate/BACKGROUND-ACTUAL-INTAKE.json",
+      "sha256": "d1fc0c59786f762a27d99c7ac02d56fbc95e7e90f69d3d8658e82ca544c1eca1",
+      "bytes": 2582,
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202/build/otz-pro03-background-intake-20261202/INTAKE.json"
+    },
+    {
+      "path": "docs/hq-integration/20261202-combined-app-candidate/HANLIN-ACTUAL-INTAKE.json",
+      "sha256": "ff58f1bb6c0638544f62d9c3e76a417d41e4d9235f0b9af43054d1e038bb8bf9",
+      "bytes": 1041,
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r3-20261202/build/otz-pro03-public-invocation-intake-20261202/INTAKE.json"
+    }
+  ]
+}

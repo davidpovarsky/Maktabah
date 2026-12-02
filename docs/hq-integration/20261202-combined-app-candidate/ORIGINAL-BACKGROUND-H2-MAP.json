@@ -1,0 +1,730 @@
+{
+  "created_at": "2026-12-02T03:15:27.002964+00:00",
+  "mode": "read-only original Git blob/dependency mapping; files written only in owned handoff evidence directory",
+  "target_h2": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+  "target_product": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "source_base": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+  "source_commit": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+  "evidence_commit": "2ec12cbaec40f5531380ba71b6c8a309636d8931",
+  "source_receipt_path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/default32-core-fix-focused-attempt1/RESULT.json",
+  "source_receipt_sha256": "d5268e14bc40da710978191a74aa414718cdb77833537cc612b1507454aed032",
+  "source_diff_product4e_to_h2": [],
+  "receipt_input_count": 33,
+  "equal_count": 27,
+  "difference_count": 6,
+  "input_comparisons": [
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "receipt_sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "h2": {
+        "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+        "git_blob": "da917c920dd08ecd57ec20af3fa8def7c8b7f69a"
+      },
+      "product4e": {
+        "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+        "git_blob": "da917c920dd08ecd57ec20af3fa8def7c8b7f69a"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "receipt_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+      "h2": {
+        "sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480",
+        "git_blob": "49152a847d491e4f2834573c0ab64183c12ec976"
+      },
+      "product4e": {
+        "sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480",
+        "git_blob": "49152a847d491e4f2834573c0ab64183c12ec976"
+      },
+      "matches_receipt": false
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "receipt_sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "h2": {
+        "sha256": null,
+        "git_blob": null
+      },
+      "product4e": {
+        "sha256": null,
+        "git_blob": null
+      },
+      "matches_receipt": false
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "receipt_sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138",
+      "h2": {
+        "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138",
+        "git_blob": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d"
+      },
+      "product4e": {
+        "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138",
+        "git_blob": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "receipt_sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+      "h2": {
+        "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+        "git_blob": "fe53891934e35365933489dbe8b08b68c6979918"
+      },
+      "product4e": {
+        "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+        "git_blob": "fe53891934e35365933489dbe8b08b68c6979918"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "receipt_sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "h2": {
+        "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d"
+      },
+      "product4e": {
+        "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "receipt_sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "h2": {
+        "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+        "git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+      },
+      "product4e": {
+        "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+        "git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "receipt_sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "h2": {
+        "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+        "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+      },
+      "product4e": {
+        "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+        "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/TOC.swift",
+      "receipt_sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "h2": {
+        "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+        "git_blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+      },
+      "product4e": {
+        "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+        "git_blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "receipt_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "h2": {
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+      },
+      "product4e": {
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "receipt_sha256": "c44d8268c1dfb60ebb2570639ae7b4fc9f8667153cdc6816f77d62e5213b9582",
+      "h2": {
+        "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+        "git_blob": "eb32cd3d6be1ef056ca460766f412409c95f6951"
+      },
+      "product4e": {
+        "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+        "git_blob": "eb32cd3d6be1ef056ca460766f412409c95f6951"
+      },
+      "matches_receipt": false
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "receipt_sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "h2": {
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+        "git_blob": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+      },
+      "product4e": {
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+        "git_blob": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryTextSectionWindow.swift",
+      "receipt_sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+      "h2": {
+        "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+        "git_blob": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063"
+      },
+      "product4e": {
+        "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+        "git_blob": "b5eba3da9085cd71eaac7b7da84de7ae39aa7063"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "receipt_sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "h2": {
+        "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+        "git_blob": "fb926a06364e9e05b966c2077e950d3e58384fd3"
+      },
+      "product4e": {
+        "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+        "git_blob": "fb926a06364e9e05b966c2077e950d3e58384fd3"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "receipt_sha256": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4",
+      "h2": {
+        "sha256": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4",
+        "git_blob": "484243f62e4aa3858b4f9c51102b45b8cfa24234"
+      },
+      "product4e": {
+        "sha256": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4",
+        "git_blob": "484243f62e4aa3858b4f9c51102b45b8cfa24234"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "receipt_sha256": "846c645ac89dfa5517f8de13b82a593b7869f1983191e17517344d317ced514b",
+      "h2": {
+        "sha256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c",
+        "git_blob": "798ea96eca64a6d403b9857dd0f302bb2240df59"
+      },
+      "product4e": {
+        "sha256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c",
+        "git_blob": "798ea96eca64a6d403b9857dd0f302bb2240df59"
+      },
+      "matches_receipt": false
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "receipt_sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "h2": {
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "git_blob": "d7c8fd55da61a251eb175434778a6d4ff6e403ff"
+      },
+      "product4e": {
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "git_blob": "d7c8fd55da61a251eb175434778a6d4ff6e403ff"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "receipt_sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+      "h2": {
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "git_blob": "fdf96bf2363cd3f5c3bdf2dbb8ec773f8ad52641"
+      },
+      "product4e": {
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "git_blob": "fdf96bf2363cd3f5c3bdf2dbb8ec773f8ad52641"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "receipt_sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+      "h2": {
+        "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+        "git_blob": "2306860208660129d6e03337d03e60910a5110ee"
+      },
+      "product4e": {
+        "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+        "git_blob": "2306860208660129d6e03337d03e60910a5110ee"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "receipt_sha256": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+      "h2": {
+        "sha256": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+        "git_blob": "440b95a9b609efac3bc0ef5bdac63821783d4393"
+      },
+      "product4e": {
+        "sha256": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+        "git_blob": "440b95a9b609efac3bc0ef5bdac63821783d4393"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+      "receipt_sha256": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+      "h2": {
+        "sha256": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+        "git_blob": "67bf5064caff54ed5125c0328dee41f8ed1ac755"
+      },
+      "product4e": {
+        "sha256": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+        "git_blob": "67bf5064caff54ed5125c0328dee41f8ed1ac755"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "receipt_sha256": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+      "h2": {
+        "sha256": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+        "git_blob": "0444ea876504aa95c90e51f1c20b9e3e9220e3c2"
+      },
+      "product4e": {
+        "sha256": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+        "git_blob": "0444ea876504aa95c90e51f1c20b9e3e9220e3c2"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "receipt_sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+      "h2": {
+        "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+        "git_blob": "de2ec378932276e0d0ec7e08cc0bfeccb497e3fe"
+      },
+      "product4e": {
+        "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+        "git_blob": "de2ec378932276e0d0ec7e08cc0bfeccb497e3fe"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "receipt_sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "h2": {
+        "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+        "git_blob": "2c6c645e783c3a0c762967fa039f98c9fb020558"
+      },
+      "product4e": {
+        "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+        "git_blob": "2c6c645e783c3a0c762967fa039f98c9fb020558"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+      "receipt_sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+      "h2": {
+        "sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+        "git_blob": "e60563ae7540468a061f931a4cf207093e6680a5"
+      },
+      "product4e": {
+        "sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+        "git_blob": "e60563ae7540468a061f931a4cf207093e6680a5"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "receipt_sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+      "h2": {
+        "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+        "git_blob": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5"
+      },
+      "product4e": {
+        "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+        "git_blob": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "receipt_sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "h2": {
+        "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+        "git_blob": "97d71f716ae34bf15e224651f9f16aca009bdda1"
+      },
+      "product4e": {
+        "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+        "git_blob": "97d71f716ae34bf15e224651f9f16aca009bdda1"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "receipt_sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+      "h2": {
+        "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+        "git_blob": "202f5d48a9f5f5dbce68657f56a827e803bbf3aa"
+      },
+      "product4e": {
+        "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+        "git_blob": "202f5d48a9f5f5dbce68657f56a827e803bbf3aa"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+      "receipt_sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+      "h2": {
+        "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+        "git_blob": "d6aebcaf61f143a70088a412850ea81686452dc3"
+      },
+      "product4e": {
+        "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+        "git_blob": "d6aebcaf61f143a70088a412850ea81686452dc3"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "receipt_sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "h2": {
+        "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+        "git_blob": "91acd0ee14b93d3ba661d262b267e522b1e44956"
+      },
+      "product4e": {
+        "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+        "git_blob": "91acd0ee14b93d3ba661d262b267e522b1e44956"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "receipt_sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+      "h2": {
+        "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+        "git_blob": "af1669b5b857b0ab28002d05f748d0e35eafdcba"
+      },
+      "product4e": {
+        "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+        "git_blob": "af1669b5b857b0ab28002d05f748d0e35eafdcba"
+      },
+      "matches_receipt": true
+    },
+    {
+      "path": "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+      "receipt_sha256": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690",
+      "h2": {
+        "sha256": "9e5fb6bdaad8f76130725529fcf1121c2360d589b5715ef1d33138f9cef1aa64",
+        "git_blob": "ae080407eb6cea7aea92e76840d5abfc6257058d"
+      },
+      "product4e": {
+        "sha256": "9e5fb6bdaad8f76130725529fcf1121c2360d589b5715ef1d33138f9cef1aa64",
+        "git_blob": "ae080407eb6cea7aea92e76840d5abfc6257058d"
+      },
+      "matches_receipt": false
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift",
+      "receipt_sha256": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d",
+      "h2": {
+        "sha256": null,
+        "git_blob": null
+      },
+      "product4e": {
+        "sha256": null,
+        "git_blob": null
+      },
+      "matches_receipt": false
+    }
+  ],
+  "provider_reading_slices": [
+    {
+      "signature": "func section(at ",
+      "sha256": "958db0671cc632afa71a0342b09fbc2c3f02d41a29e1bf71c5c39cc66e094a03",
+      "h2_equals_receipt_original": true
+    },
+    {
+      "signature": "func tableOfContents(for ",
+      "sha256": "6f9a0435f6cefacb852aedb3c0b9cd2ff486ea9f314a173c88b94fb24924cd92",
+      "h2_equals_receipt_original": true
+    },
+    {
+      "signature": "func navigationItems(for ",
+      "sha256": "396bd12071f34df1101e8f7540a98fb760223d129219949f9a5a37a01bc042d9",
+      "h2_equals_receipt_original": true
+    },
+    {
+      "signature": "func normalizedLocator(",
+      "sha256": "8ad0118ddb9348ad5196ad622fe4ca2918ca9e98a602ec58c578c885062ae2e4",
+      "h2_equals_receipt_original": true
+    },
+    {
+      "signature": "enum OtzariaSearchHitIdentity",
+      "sha256": "dd470eae3e9adbb099c03cd53f099995de061d166d56254eaa93abfa86fe83a2",
+      "h2_equals_receipt_original": true
+    }
+  ],
+  "preimages": {
+    "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": [
+      {
+        "input_ref": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "commit": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480",
+        "git_blob": "49152a847d491e4f2834573c0ab64183c12ec976"
+      },
+      {
+        "input_ref": "bf7438ee^",
+        "commit": "989b22117c736f58b8fd28ce3a335a8e1e965901",
+        "sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480",
+        "git_blob": "49152a847d491e4f2834573c0ab64183c12ec976"
+      },
+      {
+        "input_ref": "bf7438ee",
+        "commit": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+        "sha256": "b8b227a6da317c6e6851102aadc3cba0c81e54178ddc861165792584eda058f5",
+        "git_blob": "6384081e8ac26f4004a7daae8e749b2eb929156d"
+      },
+      {
+        "input_ref": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "commit": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "sha256": "2d245fb402f3398739ff2d1fab8fa0519c5e7ac2e880dd8ffdf73cc6f836ea8e",
+        "git_blob": "e98367530caf5410c487b9918eb96b50fd5550af"
+      },
+      {
+        "input_ref": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+        "commit": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+        "sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+        "git_blob": "b25b2b2f8c591b3f786d72ddad50d3f98ab0a647"
+      }
+    ],
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": [
+      {
+        "input_ref": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "commit": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+        "git_blob": "eb32cd3d6be1ef056ca460766f412409c95f6951"
+      },
+      {
+        "input_ref": "0cf84851f062f0d689a718665907fa5419ee7f5a^",
+        "commit": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+        "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279",
+        "git_blob": "c303ba82bb82c5596a2fa923ed77756551fc4203"
+      },
+      {
+        "input_ref": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "commit": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "sha256": "c44d8268c1dfb60ebb2570639ae7b4fc9f8667153cdc6816f77d62e5213b9582",
+        "git_blob": "6adca7854e7558b98cae2ca9959f559c5f034653"
+      }
+    ],
+    "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": [
+      {
+        "input_ref": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "commit": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "sha256": "9e5fb6bdaad8f76130725529fcf1121c2360d589b5715ef1d33138f9cef1aa64",
+        "git_blob": "ae080407eb6cea7aea92e76840d5abfc6257058d"
+      },
+      {
+        "input_ref": "0cf84851f062f0d689a718665907fa5419ee7f5a^",
+        "commit": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+        "sha256": "9e5fb6bdaad8f76130725529fcf1121c2360d589b5715ef1d33138f9cef1aa64",
+        "git_blob": "ae080407eb6cea7aea92e76840d5abfc6257058d"
+      },
+      {
+        "input_ref": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "commit": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "sha256": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690",
+        "git_blob": "6b2966688fdb1e396cc407a4ab5c05ee727d74d4"
+      }
+    ],
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": [
+      {
+        "input_ref": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "commit": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0",
+        "git_blob": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97"
+      },
+      {
+        "input_ref": "adbdcd4e^",
+        "commit": "d747e4830a906385e19918bb919c648466ab5d4e",
+        "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0",
+        "git_blob": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97"
+      },
+      {
+        "input_ref": "adbdcd4e",
+        "commit": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+        "sha256": "5cd47ba8161ffba0c6c2d3a47b78f8e766e38efa6f27b0efd4ffb37a7d7cee7e",
+        "git_blob": "b9528f8c8a78e3b141cb782bd8d4f9369edec10d"
+      },
+      {
+        "input_ref": "c908ff2c",
+        "commit": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+        "sha256": "5cd47ba8161ffba0c6c2d3a47b78f8e766e38efa6f27b0efd4ffb37a7d7cee7e",
+        "git_blob": "b9528f8c8a78e3b141cb782bd8d4f9369edec10d"
+      },
+      {
+        "input_ref": "c49aed13",
+        "commit": "c49aed1371dc906a8c690897dfc2b545be555b8f",
+        "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+        "git_blob": "930d6ce0bdf173c5cb45f7a2dc9181b65114d9b1"
+      }
+    ],
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": [
+      {
+        "input_ref": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "commit": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9",
+        "git_blob": "193466880eeb3f3b29e645d3634acc1a70d306ec"
+      },
+      {
+        "input_ref": "adbdcd4e^",
+        "commit": "d747e4830a906385e19918bb919c648466ab5d4e",
+        "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9",
+        "git_blob": "193466880eeb3f3b29e645d3634acc1a70d306ec"
+      },
+      {
+        "input_ref": "adbdcd4e",
+        "commit": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+        "sha256": "642b3ab8b7394b2151b3961edce366ea073f5894fd6369fb0a9464fb5ee2b364",
+        "git_blob": "64562506792fbf1fdf6923ef8d1e4d8b1912e663"
+      },
+      {
+        "input_ref": "c908ff2c",
+        "commit": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+        "sha256": "642b3ab8b7394b2151b3961edce366ea073f5894fd6369fb0a9464fb5ee2b364",
+        "git_blob": "64562506792fbf1fdf6923ef8d1e4d8b1912e663"
+      },
+      {
+        "input_ref": "c49aed13",
+        "commit": "c49aed1371dc906a8c690897dfc2b545be555b8f",
+        "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+        "git_blob": "0092c05f88a275820a23c5ca2a4c0928dd1cf897"
+      }
+    ],
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": [
+      {
+        "input_ref": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "commit": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+        "git_blob": "562a08b03736e8c30b1bfbe1a34db705ef9e6f41"
+      },
+      {
+        "input_ref": "1f0ef0e^",
+        "commit": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+        "sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+        "git_blob": "562a08b03736e8c30b1bfbe1a34db705ef9e6f41"
+      },
+      {
+        "input_ref": "1f0ef0e",
+        "commit": "1f0ef0e481aedf9581b362ad86fee00c4e25d880",
+        "sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+        "git_blob": "16c7d2c3fc93e757e3633eaa439104a1367b3148"
+      }
+    ]
+  },
+  "minimal_original_patch_order": [
+    {
+      "step": 1,
+      "commit": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+      "paths": [
+        "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+        "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift"
+      ],
+      "note": "Existing root map reused: H2 exact blobs equal original commit parent."
+    },
+    {
+      "step": 2,
+      "commit": "c49aed1371dc906a8c690897dfc2b545be555b8f",
+      "paths": [
+        "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+        "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift"
+      ],
+      "note": "adbd product blobs equal c908 parent blobs; no full c908 carrier intake required."
+    },
+    {
+      "step": 3,
+      "commit": "1f0ef0e481aedf9581b362ad86fee00c4e25d880",
+      "paths": [
+        "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift"
+      ],
+      "note": "H2 executor exact preimage; independent of catalog cohort."
+    },
+    {
+      "step": 4,
+      "commit": "bf7438ee00f49220e0dd4d0baf6852abc21987ce",
+      "paths": [
+        "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift"
+      ],
+      "note": "Separate original catalog behavior: successful empty Otzaria source is authoritative. H2 service exact preimage."
+    },
+    {
+      "step": 5,
+      "commit": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+      "paths": [
+        "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+        "Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift"
+      ],
+      "note": "Only original runtime completeness hunks. Add 27-line snapshot contracts without removing H2 LibraryTextVersionIntent; preserve installed subset for ordinary discovery and reject it for completeness-required catalog reads."
+    },
+    {
+      "step": 6,
+      "commit": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+      "paths": [
+        "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift"
+      ],
+      "note": "After steps4-5 the service matches exact0cf preimage; original reading delta produces exact reviewed99d5 service."
+    },
+    {
+      "step": 7,
+      "commit": "2ec12cbaec40f5531380ba71b6c8a309636d8931",
+      "paths": [
+        "Tests/HQ/system-integration/spotlight-reading/",
+        "docs/hq-integration/system-background-reading-20261202/"
+      ],
+      "note": "Evidence/control-source carrier only; no runtime dependency or new execution."
+    }
+  ],
+  "catalog_protocol_projection": {
+    "original_addition_commit": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+    "addition_lines": 27,
+    "addition_bytes": 898,
+    "h2_LibraryTextVersionIntent_preserved": true,
+    "expected_h2_plus_original_addition_sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+    "computed_only_in_memory": true,
+    "not_compiled_or_applied": true
+  },
+  "excluded_from_runtime_intake": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "reason": "Hash-only inventory input, absent in frozen H2 and never compiled by the retained reading runner; pending separate original receiver handoff."
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "reason": "Only whole-file difference is category ID helper introduced by29d99ad414f53a3c5e7a276f6992066d3d2426fa. Every actual compiled reading/identity slice is equal; original H2 adapter stays."
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift",
+      "reason": "Test-only boundary, not production provider or runtime dependency; retained runner reads original0cf source through Git."
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift",
+      "reason": "Original0cf portable SDK verification boundary; not part of the three runtime completeness hunks."
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/verify_sdk.py",
+      "reason": "Original0cf verification harness adjustment; not runtime source."
+    }
+  ],
+  "scope_decision": "Exact99d5 service needs separately declared catalog completeness cohort. If frozen H2 excludes that cohort, hold exact service intake; applying only1f795 against different H2 catalog bytes is not the tested99d5 product. Do not import whole R4/R6, revert H2 text version intent, or substitute a new unqualified variant.",
+  "new_tests_builds_compilers": false,
+  "product_peer_branch_index_changes": false,
+  "composition_or_menu_router_adoption": false,
+  "asana_posts": false
+}
