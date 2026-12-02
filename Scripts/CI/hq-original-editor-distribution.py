@@ -980,7 +980,9 @@ def prepare(root, admission_path, report, out, logged, *, variant=None, apply_pr
     distribution = root / admitted["distribution_root"]
     api_source = root / ("Scripts/CI/OriginalEditorProductionAPICheck.swift" if production
                          else "Scripts/CI/OriginalEditorDistributionAPICheck.swift")
+    # Match the original SDK and application target C++ interoperability mode.
     api_command = ["xcrun", "swiftc", "-typecheck", "-parse-as-library", "-swift-version", "6",
+            "-cxx-interoperability-mode=default",
             *([] if production else ["-D", "DEBUG"]),
             "-sdk", sdk_path, "-target", "arm64-apple-ios" + sdk_version + ("-simulator" if platform == "iphonesimulator" else ""),
             "-F", str(distribution / "Frameworks"), "-I", str(distribution / "Modules")]
