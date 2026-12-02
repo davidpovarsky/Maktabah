@@ -222,22 +222,30 @@ private func failureTag(_ error: Error) -> String {
         await checks.run("bridge_to_migration_cycle_unwinds_before_retry") {
             let source = try OwnershipSource.make("bridge-migration-cycle")
             let validations = OwnershipBox(0), completed = OwnershipBox(false)
+            let lockFailure = OwnershipBox<Error?>(nil)
             let held = DispatchSemaphore(value: 0), done = DispatchSemaphore(value: 0)
             try await source.prepare(validate: {
                 validations.update { $0 += 1 }
                 if validations.read() == 2 {
                     DispatchQueue.global().async {
+                        defer { done.signal() }
                         source.bridge.withOwner {
+                            // This signal observes the bridge owner, before storage acquisition.
                             held.signal()
-                            ITorahStorageLock.withLock(name: "migration-fixture") { completed.update { $0 = true } }
+                            do {
+                                try ITorahStorageLock.withLock(name: "migration-fixture") { completed.update { $0 = true } }
+                            } catch {
+                                lockFailure.update { $0 = error }
+                            }
                         }
-                        done.signal()
                     }
                     try require(held.wait(timeout: .now() + 1) == .success, "legacy_bridge_owner_not_started")
                 }
                 try source.validate()
             })
-            try require(ownershipSignalArrived(done, before: .now() + 1) && completed.read(), "bridge_migration_cycle_did_not_release")
+            let didFinish = ownershipSignalArrived(done, before: .now() + 1)
+            if let error = lockFailure.read() { throw error }
+            try require(didFinish && completed.read(), "bridge_migration_cycle_did_not_release")
             try require(validations.read() > 2 && OwnershipNativeDouble.stats().constructors == 1, "retry_did_not_use_original_cache_once")
         }
         await checks.run("generation_mismatch_precedes_native_open") {

@@ -191,9 +191,34 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
 
     @discardableResult
     func clearSelection(deleteManagedInternalDatabase: Bool = false) -> Bool {
+        do {
+            if deleteManagedInternalDatabase {
+                let profileID = OtzariaDataProfileRegistry.activeProfileID
+                let managedURL = try OtzariaDatabaseStorage(profileID: profileID).finalDatabaseURL
+                try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+                    guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                        throw CancellationError()
+                    }
+                    // Acquire ownership before the durable tombstone or local
+                    // discard, so failure can still preserve the selected source.
+                    try clearSelectionState()
+                    try? FileManager.default.removeItem(at: managedURL)
+                }
+            } else {
+                try clearSelectionState()
+            }
+            return true
+        } catch {
+            NSLog("OtzariaDatabaseAccessController: Selection clear was not admitted; source retained: %@",
+                  error as NSError)
+            return false
+        }
+    }
+
+    private func clearSelectionState() throws {
         // Keep the original selected source if the shared tombstone cannot be
         // committed; a cleared UI must not resurrect a stale external bookmark.
-        do { try bookmarkStore.forget() } catch { return false }
+        try bookmarkStore.forget()
         scopedAccess?.stop()
         scopedAccess = nil
         publishSelection(url: nil, source: nil)
@@ -202,14 +227,6 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         defaults.set(false, forKey: managedSelectionKey)
         defaults.set(true, forKey: legacyMigrationCompletedKey)
         defaults.removeObject(forKey: legacyPathKey)
-
-        if deleteManagedInternalDatabase, let managedURL = try? managedInternalDatabaseURL() {
-            let profileID = OtzariaDataProfileRegistry.activeProfileID
-            ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
-                try? FileManager.default.removeItem(at: managedURL)
-            }
-        }
-        return true
     }
 
     private func markExternalSelection() {

@@ -709,20 +709,46 @@ enum ITorahSharedContainer: Sendable {
         // Keep the no-record fast return, and never use the destination as a source.
         legacyRoots.removeAll { $0.standardizedFileURL.path == destinationRoot.standardizedFileURL.path }
 
-        let completed = ITorahStorageLock.withLock(name: "migration-\(profileID)") {
-            // Evaluate every component even when an earlier one needs a retry.
-            let databaseCompleted = migrateDatabase(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            let searchCompleted = migrateOtzariaSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            let zayitCompleted = migrateZayitSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            let resourcesCompleted = profileID != OtzariaDataProfileRegistry.productionID
-                || migrateSearchResources(legacyRoots: legacyRoots, sharedRoot: destinationRoot)
-            return databaseCompleted && searchCompleted && zayitCompleted && resourcesCompleted
+        let completed: Bool
+        do {
+            completed = try ITorahStorageLock.withLock(name: "migration-\(profileID)") {
+                // Evaluate every component even when an earlier one needs a retry.
+                // Own the same mutation name as its installer before recovery or cleanup.
+                let databaseCompleted = withMigrationComponentLock(name: "database-mutation-\(profileID)") {
+                    migrateDatabase(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+                }
+                let searchCompleted = withMigrationComponentLock(name: "otzaria-search-mutation-\(profileID)") {
+                    migrateOtzariaSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+                }
+                let zayitCompleted = withMigrationComponentLock(name: "zayit-search-mutation-\(profileID)") {
+                    migrateZayitSearch(profileID: profileID, legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+                }
+                let resourcesCompleted = profileID != OtzariaDataProfileRegistry.productionID
+                    || withMigrationComponentLock(name: "lexical-db-mutation") {
+                        migrateSearchResources(legacyRoots: legacyRoots, sharedRoot: destinationRoot)
+                    }
+                return databaseCompleted && searchCompleted && zayitCompleted && resourcesCompleted
+            }
+        } catch {
+            NSLog("ITorahSharedContainer: Migration ownership unavailable for %@: %@",
+                  profileID, String(describing: error as NSError))
+            return
         }
         guard completed else { return }
 
         sessionMigrationLock.lock()
         migratedProfilesThisSession.insert(profileID)
         sessionMigrationLock.unlock()
+    }
+
+    private static func withMigrationComponentLock(name: String, block: () -> Bool) -> Bool {
+        do {
+            return try ITorahStorageLock.withLock(name: name, block: block)
+        } catch {
+            NSLog("ITorahSharedContainer: Component migration ownership unavailable for %@: %@",
+                  name, String(describing: error as NSError))
+            return false
+        }
     }
 
     private static func cleanDanglingStaging(for payload: URL, metadata: URL? = nil) {
@@ -756,6 +782,9 @@ enum ITorahSharedContainer: Sendable {
 
     private enum MigrationAssetKind: String, Codable {
         case database, otzariaSearch, zayitSearch, lexical
+        // The original installer must supply its full package validator when
+        // resuming this record. Legacy migration cannot silently weaken it.
+        case zayitInstallation
     }
 
     /// Local rename identity, not a content hash or a cross-volume restore token.
@@ -1100,8 +1129,9 @@ enum ITorahSharedContainer: Sendable {
     }
 
     private static func validatePendingMigrationCandidate(
-        _ candidate: URL, record: MigrationPendingRecord, paths: MigrationPendingPaths
-    ) -> Bool {
+        _ candidate: URL, record: MigrationPendingRecord, paths: MigrationPendingPaths,
+        installationValidator: ((URL, Data) throws -> Void)? = nil
+    ) throws -> Bool {
         switch record.kind {
         case .database:
             guard let manifest = paths.stagedMetadata else { return false }
@@ -1111,6 +1141,10 @@ enum ITorahSharedContainer: Sendable {
         case .zayitSearch:
             guard let manifest = paths.stagedMetadata else { return false }
             return isZayitSearchValid(at: candidate, profileID: record.profileID, manifestURL: manifest)
+        case .zayitInstallation:
+            guard let manifest = paths.stagedMetadata, let installationValidator else { return false }
+            try installationValidator(candidate, Data(contentsOf: manifest))
+            return true
         case .lexical:
             guard let marker = paths.stagedMetadata else { return false }
             return isLexicalDatabaseValid(at: candidate, markerURL: marker)
@@ -1125,35 +1159,131 @@ enum ITorahSharedContainer: Sendable {
         kind: MigrationAssetKind, profileID: String,
         destinationPayload: URL, destinationMetadata: URL? = nil
     ) -> MigrationRecoveryOutcome {
-        let recordURL = migrationPendingURL(for: destinationPayload)
         do {
-            guard try migrationItemType(at: recordURL) != nil else { return .noTransaction }
-            let record = try readMigrationRecord(at: recordURL)
-            let paths = try migrationPaths(for: record, kind: kind, profileID: profileID,
-                                           destinationPayload: destinationPayload, destinationMetadata: destinationMetadata)
-            let metadata = try retainedMigrationMetadata(record, paths: paths)
-            let state = try migrationPublicationState(record, paths: paths, metadata: metadata,
-                                                     allowPublishedDirectoryRetirement: true)
-            let candidate = state.stagedPayload == record.incomingPayload ? paths.stagedPayload
-                : (state.destinationPayload == record.incomingPayload ? paths.destinationPayload : nil)
-            guard let candidate, validatePendingMigrationCandidate(candidate, record: record, paths: paths) else {
-                try restorePreviousMigrationPair(record, paths: paths, metadata: metadata)
-                throw migrationFailure("Incoming candidate failed recovery validation; record retained")
-            }
-            if state.destinationPayload == record.incomingPayload {
-                // Only the successfully validated canonical pair authorizes
-                // resuming retirement of its same-object directory backup.
-                try retireCompletedMigration(record, paths: paths, metadata: metadata,
-                                             allowPublishedDirectoryRetirement: true)
-            } else {
-                try continueMigrationPublication(record, paths: paths, metadata: metadata)
-                try retireCompletedMigration(record, paths: paths, metadata: metadata)
-            }
-            return .recovered
+            return try recoverPendingPublication(
+                kind: kind, profileID: profileID,
+                destinationPayload: destinationPayload, destinationMetadata: destinationMetadata
+            )
         } catch {
             NSLog("ITorahSharedContainer: Pending migration retained for %@: %@",
                   destinationPayload.path, error.localizedDescription)
             return .incomplete
+        }
+    }
+
+    /// Shared journal implementation. Installers preserve the original error;
+    /// migration keeps its existing retryable Bool boundary above.
+    private static func recoverPendingPublication(
+        kind: MigrationAssetKind, profileID: String,
+        destinationPayload: URL, destinationMetadata: URL? = nil,
+        installationValidator: ((URL, Data) throws -> Void)? = nil
+    ) throws -> MigrationRecoveryOutcome {
+        let recordURL = migrationPendingURL(for: destinationPayload)
+        guard try migrationItemType(at: recordURL) != nil else { return .noTransaction }
+        let record = try readMigrationRecord(at: recordURL)
+        let paths = try migrationPaths(for: record, kind: kind, profileID: profileID,
+                                      destinationPayload: destinationPayload, destinationMetadata: destinationMetadata)
+        let metadata = try retainedMigrationMetadata(record, paths: paths)
+        let state = try migrationPublicationState(record, paths: paths, metadata: metadata,
+                                                 allowPublishedDirectoryRetirement: true)
+        let candidate = state.stagedPayload == record.incomingPayload ? paths.stagedPayload
+            : (state.destinationPayload == record.incomingPayload ? paths.destinationPayload : nil)
+        do {
+            guard let candidate, try validatePendingMigrationCandidate(
+                candidate, record: record, paths: paths, installationValidator: installationValidator
+            ) else {
+                throw migrationFailure("Incoming candidate failed recovery validation; record retained")
+            }
+        } catch {
+            let validationError = error
+            try restorePreviousMigrationPair(record, paths: paths, metadata: metadata)
+            throw validationError
+        }
+        if state.destinationPayload == record.incomingPayload {
+            // Only the successfully validated canonical pair authorizes
+            // resuming retirement of its same-object directory backup.
+            try retireCompletedMigration(record, paths: paths, metadata: metadata,
+                                         allowPublishedDirectoryRetirement: true)
+        } else {
+            try continueMigrationPublication(record, paths: paths, metadata: metadata)
+            try retireCompletedMigration(record, paths: paths, metadata: metadata)
+        }
+        return .recovered
+    }
+
+    /// Resume only the original Zayit payload/manifest journal. The caller owns
+    /// zayit-search-mutation for this exact profile; no lock crosses an await.
+    /// An installer record cannot be resumed by the weaker legacy migration path.
+    static func recoverZayitPublicationUnderLock(
+        profileID: String, destinationPayload: URL, destinationMetadata: URL,
+        validateInstallation: @escaping (URL, Data) throws -> Void
+    ) throws {
+        let pending = migrationPendingURL(for: destinationPayload)
+        guard try migrationItemType(at: pending) != nil else { return }
+        let record = try readMigrationRecord(at: pending)
+        guard record.kind == .zayitSearch || record.kind == .zayitInstallation else {
+            throw migrationFailure("Unrelated publication owns the Zayit destination")
+        }
+        _ = try recoverPendingPublication(
+            kind: record.kind, profileID: profileID,
+            destinationPayload: destinationPayload, destinationMetadata: destinationMetadata,
+            installationValidator: validateInstallation
+        )
+    }
+
+    /// Adapt the original installer's validated directory to its existing
+    /// payload/metadata publication journal without copying corpus bytes.
+    /// This commits one Zayit component, not a database/index generation pair.
+    static func publishZayitInstallationUnderLock(
+        _ incomingPayload: URL, to destinationPayload: URL,
+        manifestData: Data, destinationMetadata: URL, profileID: String,
+        validateInstallation: @escaping (URL, Data) throws -> Void
+    ) throws {
+        let fm = FileManager.default
+        let directory = destinationPayload.deletingLastPathComponent().standardizedFileURL
+        guard destinationPayload.lastPathComponent == "zayit-search-index",
+              destinationMetadata.lastPathComponent == "zayit-installation.json",
+              destinationMetadata.deletingLastPathComponent().standardizedFileURL == directory,
+              incomingPayload.deletingLastPathComponent().standardizedFileURL == directory,
+              incomingPayload.lastPathComponent == destinationPayload.lastPathComponent + ".installing",
+              try migrationItemType(at: incomingPayload) == .typeDirectory else {
+            throw migrationFailure("Installer candidate is not the original local Zayit staging directory")
+        }
+        try recoverZayitPublicationUnderLock(
+            profileID: profileID, destinationPayload: destinationPayload,
+            destinationMetadata: destinationMetadata, validateInstallation: validateInstallation
+        )
+        // Recovery must finish before any orphan cleanup or successor publication.
+        cleanDanglingStaging(for: destinationPayload, metadata: destinationMetadata)
+        try validateInstallation(incomingPayload, manifestData)
+        let stagingID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
+        let stagedPayload = destinationPayload.appendingPathExtension("migrating.\(stagingID)")
+        let stagedMetadata = destinationMetadata.appendingPathExtension("migrating.\(stagingID)")
+        do {
+            try manifestData.write(to: stagedMetadata, options: .atomic)
+            try fm.moveItem(at: incomingPayload, to: stagedPayload)
+            try publishMigratedAsset(
+                stagedPayload, to: destinationPayload, kind: .zayitInstallation, profileID: profileID,
+                incomingMetadata: stagedMetadata, destinationMetadata: destinationMetadata
+            )
+        } catch {
+            let publicationError = error
+            // Once a journal exists, only its recorded identities may authorize
+            // recovery. In particular, a cleanup error cannot roll back a commit.
+            if !migrationMayHavePendingRecord(for: destinationPayload) {
+                do {
+                    if try migrationItemType(at: stagedPayload) != nil {
+                        try fm.moveItem(at: stagedPayload, to: incomingPayload)
+                    }
+                    if try migrationItemType(at: stagedMetadata) != nil {
+                        try fm.removeItem(at: stagedMetadata)
+                    }
+                } catch {
+                    NSLog("ITorahSharedContainer: Installer staging retained after publication error: %@",
+                          error.localizedDescription)
+                }
+            }
+            throw publicationError
         }
     }
 
@@ -1455,8 +1585,29 @@ enum ITorahSharedContainer: Sendable {
 
 // MARK: - Cross-Process File Lock
 
-/// Robust cross-process and cross-thread locking mechanism for the iTorah container.
+/// Per-name thread ownership, plus checked advisory file ownership on Darwin.
+/// Non-Darwin builds retain local-thread-only exclusion.
 enum ITorahStorageLock {
+    struct AcquisitionError: LocalizedError, CustomNSError {
+        let lockName: String
+        let operation: String
+        let path: String
+        let underlyingError: NSError
+
+        static var errorDomain: String { "ITorahStorageLock.AcquisitionError" }
+        var errorCode: Int { underlyingError.code }
+        var errorDescription: String? {
+            "Unable to acquire storage lock '\(lockName)' during \(operation): \(underlyingError.localizedDescription)"
+        }
+        var errorUserInfo: [String: Any] {
+            [NSLocalizedDescriptionKey: errorDescription ?? underlyingError.localizedDescription,
+             NSUnderlyingErrorKey: underlyingError,
+             NSFilePathErrorKey: path,
+             "lockName": lockName,
+             "operation": operation]
+        }
+    }
+
     private final class LockMapBox: @unchecked Sendable {
         private let mutex = NSLock()
         private var locks: [String: NSLock] = [:]
@@ -1475,53 +1626,115 @@ enum ITorahStorageLock {
 
     private static let lockMap = LockMapBox()
 
-    /// Execution callers may retry this bounded attempt under their own deadline.
-    /// It uses the SAME per-name thread/file ownership as withLock, but fails
-    /// closed if cross-process locking cannot be established. No lock crosses
-    /// an await and the existing blocking API keeps its original behavior.
+    /// Nil means contention only. Acquisition errors and body errors propagate.
+    /// Every synchronous scope releases ownership before its caller can await.
     static func tryWithLock<T>(name: String, block: () throws -> T) throws -> T? {
         let threadLock = lockMap.lock(for: name)
         guard threadLock.try() else { return nil }
         defer { threadLock.unlock() }
 
         #if canImport(Darwin)
-        let lockDir = ITorahSharedContainer.otzariaRootURL.appendingPathComponent(".locks", isDirectory: true)
-        try FileManager.default.createDirectory(at: lockDir, withIntermediateDirectories: true)
-        let lockFile = lockDir.appendingPathComponent("\(name).lock")
-        let fd = open(lockFile.path, O_CREAT | O_RDWR, 0o666)
-        guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-        defer { close(fd) }
-        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else {
-            let code = errno
-            if code == EWOULDBLOCK || code == EAGAIN { return nil }
-            throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
+        return try withLockFile(name: name) { descriptor, path -> T? in
+            do {
+                try acquireFileLock(descriptor, name: name, path: path, nonblocking: true)
+            } catch let error as AcquisitionError
+                where error.operation == "flock"
+                    && error.underlyingError.domain == NSPOSIXErrorDomain
+                    && (error.underlyingError.code == Int(EWOULDBLOCK)
+                        || error.underlyingError.code == Int(EAGAIN)) {
+                return nil
+            }
+            defer { releaseFileLock(descriptor, name: name, path: path) }
+            return try block()
         }
-        defer { flock(fd, LOCK_UN) }
-        #endif
+        #else
         return try block()
+        #endif
     }
 
-    static func withLock<T>(name: String, block: () throws -> T) rethrows -> T {
+    static func withLock<T>(name: String, block: () throws -> T) throws -> T {
         let threadLock = lockMap.lock(for: name)
         threadLock.lock()
         defer { threadLock.unlock() }
 
         #if canImport(Darwin)
-        let lockDir = ITorahSharedContainer.otzariaRootURL.appendingPathComponent(".locks", isDirectory: true)
-        try? FileManager.default.createDirectory(at: lockDir, withIntermediateDirectories: true)
-        let lockFile = lockDir.appendingPathComponent("\(name).lock")
-
-        let fd = open(lockFile.path, O_CREAT | O_RDWR, 0o666)
-        guard fd >= 0 else {
+        return try withLockFile(name: name) { descriptor, path in
+            try acquireFileLock(descriptor, name: name, path: path, nonblocking: false)
+            defer { releaseFileLock(descriptor, name: name, path: path) }
             return try block()
         }
-        defer { close(fd) }
-
-        flock(fd, LOCK_EX)
-        defer { flock(fd, LOCK_UN) }
-        return try block()
         #else
         return try block()
         #endif
     }
+
+    #if canImport(Darwin)
+    /// Own the descriptor before flock can fail; close it on every return/throw.
+    /// Acquired-file release is nested inside this scope and runs before close.
+    private static func withLockFile<T>(
+        name: String, block: (Int32, String) throws -> T
+    ) throws -> T {
+        let directory = ITorahSharedContainer.otzariaRootURL.appendingPathComponent(".locks", isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        } catch {
+            throw AcquisitionError(lockName: name, operation: "create-directory", path: directory.path,
+                                   underlyingError: error as NSError)
+        }
+        let path = directory.appendingPathComponent("\(name).lock").path
+        func openDescriptor() throws -> Int32 {
+            while true {
+                let descriptor = Darwin.open(path, O_CREAT | O_RDWR | O_CLOEXEC, 0o666)
+                let code = errno
+                if descriptor >= 0 { return descriptor }
+                if code == EINTR { continue }
+                throw AcquisitionError(lockName: name, operation: "open", path: path,
+                                       underlyingError: NSError(domain: NSPOSIXErrorDomain, code: Int(code)))
+            }
+        }
+        let descriptor = try openDescriptor()
+        defer {
+            let result = Darwin.close(descriptor)
+            let code = errno
+            if result != 0 {
+                // Never retry close: this descriptor number may already be reused.
+                logCleanupFailure(name: name, operation: "close", path: path, code: code)
+            }
+        }
+        return try block(descriptor, path)
+    }
+
+    private static func acquireFileLock(
+        _ descriptor: Int32, name: String, path: String, nonblocking: Bool
+    ) throws {
+        let operation = LOCK_EX | (nonblocking ? LOCK_NB : 0)
+        while true {
+            let result = flock(descriptor, operation)
+            let code = errno
+            if result == 0 { return }
+            if code == EINTR { continue }
+            throw AcquisitionError(lockName: name, operation: "flock", path: path,
+                                   underlyingError: NSError(domain: NSPOSIXErrorDomain, code: Int(code)))
+        }
+    }
+
+    private static func releaseFileLock(_ descriptor: Int32, name: String, path: String) {
+        while true {
+            let result = flock(descriptor, LOCK_UN)
+            let code = errno
+            if result == 0 { return }
+            if code == EINTR { continue }
+            logCleanupFailure(name: name, operation: "unlock", path: path, code: code)
+            return
+        }
+    }
+
+    /// Cleanup diagnostics must not replace the body's error or make a completed
+    /// publication look like an acquisition failure that could trigger rollback.
+    private static func logCleanupFailure(name: String, operation: String, path: String, code: Int32) {
+        let error = NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+        NSLog("ITorahStorageLock: %@ failed for %@ at %@: %@",
+              operation, name, path, String(describing: error))
+    }
+    #endif
 }

@@ -124,12 +124,26 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
             if interrupted {
                 status = .checkingPackage
                 Task.detached(priority: .utility) { [artifactService] in
-                    await artifactService.recoverInterruptedInstallation(databasePath: path, profileID: profile)
+                    let recovery: Result<Void, Error>
+                    do {
+                        try await artifactService.recoverInterruptedInstallation(databasePath: path, profileID: profile)
+                        recovery = .success(())
+                    } catch {
+                        OtzariaIndexFileLogger.logError("interrupted search installation recovery failed", error: error)
+                        recovery = .failure(error)
+                    }
                     await MainActor.run {
                         guard self.statusGeneration == generation,
                               path == OtzariaMaktabahBridge.shared.databasePath,
-                              profile == OtzariaDataProfileRegistry.activeProfileID else { return }
-                        self.refreshStatus()
+                              profile == OtzariaDataProfileRegistry.activeProfileID,
+                              !self.isIndexing, !self.isInstallingArtifact else { return }
+                        switch recovery {
+                        case .success:
+                            self.errorMessage = nil
+                            self.refreshStatus()
+                        case .failure(let error):
+                            self.applyReadinessFailure(error)
+                        }
                     }
                 }
                 return
@@ -160,14 +174,38 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         }
     }
 
+    private func isStorageLockAcquisitionFailure(_ error: Error) -> Bool {
+        var current: Error? = error
+        var visited = Set<ObjectIdentifier>()
+        while let cause = current {
+            if cause is ITorahStorageLock.AcquisitionError { return true }
+            let value = cause as NSError
+            guard visited.insert(ObjectIdentifier(value)).inserted else { return false }
+            if value.domain == ITorahStorageLock.AcquisitionError.errorDomain { return true }
+            current = value.userInfo[NSUnderlyingErrorKey] as? Error
+        }
+        return false
+    }
+
+    private func applyReadinessFailure(_ error: Error) {
+        errorMessage = error.localizedDescription
+        indexStatusDetail = error.localizedDescription
+        status = .failed(error.localizedDescription)
+    }
+
     private func applyIndexValidation(_ validation: Result<UInt64, Error>, path: String, profile: String, generation: Int) {
         let manager = OtzariaSearchIndexManager.shared
         switch validation {
         case .success(let count):
+            errorMessage = nil
             status = .ready(documentCount: count)
             indexStatusDetail = buildInfoDetail()
             return
         case .failure(let error):
+            if isStorageLockAcquisitionFailure(error) {
+                applyReadinessFailure(error)
+                return
+            }
             if FileManager.default.fileExists(atPath: manager.indexURL(for: path).path) {
                 status = .repairRequired(error.localizedDescription)
                 indexStatusDetail = error.localizedDescription
@@ -186,6 +224,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                               path == OtzariaMaktabahBridge.shared.databasePath,
                               profile == OtzariaDataProfileRegistry.activeProfileID,
                               !self.isIndexing, !self.isInstallingArtifact else { return }
+                        self.errorMessage = nil
                         let availableIdentity = availability.artifact.manifest.artifactIdentity
                         switch OtzariaSearchArtifactPolicy.managedDiscoveryDisposition(
                             trustedArtifactIdentity: trustedIdentity,
@@ -214,7 +253,9 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                               path == OtzariaMaktabahBridge.shared.databasePath,
                               profile == OtzariaDataProfileRegistry.activeProfileID,
                               !self.isIndexing, !self.isInstallingArtifact else { return }
-                        if trustedIdentity != nil {
+                        if self.isStorageLockAcquisitionFailure(error) {
+                            self.applyReadinessFailure(error)
+                        } else if trustedIdentity != nil {
                             self.status = .repairRequired(error.localizedDescription)
                         } else {
                             self.status = .packageUnavailable(error.localizedDescription)

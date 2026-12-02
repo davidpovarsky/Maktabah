@@ -134,19 +134,98 @@ extension ZayitSearchDistributionError: OtzariaStorageCapacityError {
     }
 }
 
+/// The original package validator, shared by installation and journal recovery.
+private enum ZayitSearchArtifactValidation: Sendable {
+    nonisolated static func validate(_ url: URL, manifest: ZayitSearchArtifactManifest) throws {
+        // Check the actual installed output of every declared compressed part.
+        // Metadata presence alone cannot prove that Tantivy's segments survived.
+        guard !manifest.parts.isEmpty, manifest.parts.count <= 100_000,
+              manifest.extractedBytes > 0 else {
+            throw ZayitSearchDistributionError.validationFailed("empty or unbounded index layout")
+        }
+        let root = url.standardizedFileURL.resolvingSymlinksInPath()
+        let grouped = Dictionary(grouping: manifest.parts, by: \.destinationPath)
+        var total: Int64 = 0
+        for (path, parts) in grouped {
+            guard OtzariaSearchArtifactPolicy.validateSafeRelativePath(path) else {
+                throw ZayitSearchDistributionError.unsafePath(path)
+            }
+            var length: Int64 = 0
+            for part in parts.sorted(by: { $0.destinationOffset < $1.destinationOffset }) {
+                let (end, overflow) = length.addingReportingOverflow(part.uncompressedBytes)
+                guard part.destinationOffset == length, part.uncompressedBytes > 0, !overflow else {
+                    throw ZayitSearchDistributionError.validationFailed("noncontiguous or invalid index part: " + path)
+                }
+                length = end
+            }
+            if ["meta.json", "zayit-index-metadata.json"].contains(path),
+               length > 16 * 1_024 * 1_024 {
+                throw ZayitSearchDistributionError.validationFailed("index metadata exceeds bounded size")
+            }
+            let destination = url.appendingPathComponent(path).standardizedFileURL
+            let resolved = destination.resolvingSymlinksInPath()
+            guard resolved.pathComponents.starts(with: root.pathComponents),
+                  resolved.pathComponents.count > root.pathComponents.count else {
+                throw ZayitSearchDistributionError.unsafePath(path)
+            }
+            let attributes = try FileManager.default.attributesOfItem(atPath: destination.path)
+            guard attributes[.type] as? FileAttributeType == .typeRegular,
+                  (attributes[.size] as? NSNumber)?.int64Value == length else {
+                throw ZayitSearchDistributionError.validationFailed("missing or truncated index file: " + path)
+            }
+            let (nextTotal, overflow) = total.addingReportingOverflow(length)
+            guard !overflow else {
+                throw ZayitSearchDistributionError.validationFailed("index layout size overflow")
+            }
+            total = nextTotal
+        }
+        guard total == manifest.extractedBytes else {
+            throw ZayitSearchDistributionError.validationFailed("index output size differs from manifest")
+        }
+        // Tantivy still performs its real engine open before session readiness.
+        // This inexpensive package check also rejects a malformed meta.json.
+        let metaData = try Data(contentsOf: url.appendingPathComponent("meta.json"))
+        guard metaData.count <= 16 * 1_024 * 1_024,
+              let meta = try JSONSerialization.jsonObject(with: metaData) as? [String: Any],
+              let schema = meta["schema"] as? [[String: Any]], !schema.isEmpty,
+              let segments = meta["segments"] as? [[String: Any]],
+              manifest.counts.documents == 0 || !segments.isEmpty else {
+            throw ZayitSearchDistributionError.validationFailed("invalid Tantivy index metadata")
+        }
+        guard FileManager.default.fileExists(atPath: url.appendingPathComponent("meta.json").path),
+              FileManager.default.fileExists(atPath: url.appendingPathComponent("zayit-index-metadata.json").path) else {
+            throw ZayitSearchDistributionError.validationFailed("Tantivy metadata is missing")
+        }
+        let metadataData = try Data(contentsOf: url.appendingPathComponent("zayit-index-metadata.json"))
+        let object = try JSONSerialization.jsonObject(with: metadataData) as? [String: Any]
+        guard (object?["schema_version"] as? NSNumber)?.intValue == manifest.engine.indexSchemaVersion,
+              object?["database_sha256"] as? String == manifest.requiredDatabase.canonicalSHA256,
+              (object?["index_documents"] as? NSNumber)?.uint64Value == manifest.counts.documents else {
+            throw ZayitSearchDistributionError.validationFailed("metadata identity/count mismatch")
+        }
+    }
+}
+
 struct ZayitSearchArtifactStorage: Sendable {
     static let reserveBytes: Int64 = 1_073_741_824
     let root: URL
     let downloads: URL
+    let profileID: String
 
-    init() throws {
-        root = OtzariaProfileStorage.applicationSupportRoot(base: ITorahSharedContainer.sharedRootURL, component: .zayitSearch)
-        downloads = OtzariaProfileStorage.downloadsRoot(base: ITorahSharedContainer.downloadsRootURL, component: .zayitSearch)
+    init(profileID: String = OtzariaDataProfileRegistry.activeProfileID) throws {
+        self.profileID = profileID
+        root = OtzariaProfileStorage.applicationSupportRoot(
+            base: ITorahSharedContainer.sharedRootURL, component: .zayitSearch, profileID: profileID
+        )
+        downloads = OtzariaProfileStorage.downloadsRoot(
+            base: ITorahSharedContainer.downloadsRootURL, component: .zayitSearch, profileID: profileID
+        )
     }
 
-    init(root: URL, downloads: URL) {
+    init(root: URL, downloads: URL, profileID: String = OtzariaDataProfileRegistry.activeProfileID) {
         self.root = root
         self.downloads = downloads
+        self.profileID = profileID
     }
 
     var finalIndex: URL { root.appendingPathComponent("zayit-search-index", isDirectory: true) }
@@ -161,18 +240,69 @@ struct ZayitSearchArtifactStorage: Sendable {
         try exclude(downloads)
     }
 
-    func cleanupOrphans(preservingPartialDownloads: Bool = true) {
-        let profileID = OtzariaDataProfileRegistry.activeProfileID
-        ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {
-            let manager = FileManager.default
-            try? manager.removeItem(at: installingIndex)
-            if !manager.fileExists(atPath: finalIndex.path), manager.fileExists(atPath: previousIndex.path) {
-                try? manager.moveItem(at: previousIndex, to: finalIndex)
-            } else if manager.fileExists(atPath: previousIndex.path) {
-                try? manager.removeItem(at: previousIndex)
+    func cleanupOrphans(preservingPartialDownloads: Bool = true) throws {
+        try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {
+            guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                throw CancellationError()
             }
-            guard !preservingPartialDownloads else { return }
-            try? manager.removeItem(at: downloads)
+            try cleanupOrphansUnderLock(preservingPartialDownloads: preservingPartialDownloads)
+        }
+    }
+
+    /// Explicit installation admission can restore its retained pair before any
+    /// release request. Status/discovery remain read-only and never own cleanup.
+    fileprivate func recoverInterruptedPublication() throws {
+        try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {
+            guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                throw CancellationError()
+            }
+            try recoverPublicationUnderLock()
+        }
+    }
+
+    /// The caller owns zayit-search-mutation for this storage's profile.
+    fileprivate func cleanupOrphansUnderLock(preservingPartialDownloads: Bool) throws {
+        try recoverPublicationUnderLock()
+        let manager = FileManager.default
+        // Pre-journal versions retained only the old index, not its sidecar.
+        // Never guess a missing previous manifest or discard an unverified pair.
+        if manager.fileExists(atPath: previousIndex.path) {
+            let manifestData = try Data(contentsOf: installedManifest)
+            if manager.fileExists(atPath: finalIndex.path) {
+                try validatePublication(finalIndex, manifestData: manifestData)
+                try manager.removeItem(at: previousIndex)
+            } else {
+                try validatePublication(previousIndex, manifestData: manifestData)
+                try manager.moveItem(at: previousIndex, to: finalIndex)
+            }
+        }
+        try? manager.removeItem(at: installingIndex)
+        guard !preservingPartialDownloads else { return }
+        try? manager.removeItem(at: downloads)
+    }
+
+    fileprivate func recoverPublicationUnderLock() throws {
+        try ITorahSharedContainer.recoverZayitPublicationUnderLock(
+            profileID: profileID, destinationPayload: finalIndex,
+            destinationMetadata: installedManifest,
+            validateInstallation: validatePublication
+        )
+    }
+
+    fileprivate func validatePublication(_ index: URL, manifestData: Data) throws {
+        let manifest = try JSONDecoder().decode(ZayitSearchArtifactManifest.self, from: manifestData)
+        guard manifest.component == "zayitIndex",
+              manifest.effectiveProfileID == profileID,
+              OtzariaDataProfileCompatibility.matchesActiveProfile(
+                profileID: manifest.profileID, profileVersion: manifest.profileVersion
+              ),
+              manifest.manifestSchemaVersion == ZayitSearchArtifactManifest.currentSchemaVersion,
+              manifest.engine.indexSchemaVersion == ZayitSearchArtifactManifest.currentIndexSchemaVersion else {
+            throw ZayitSearchDistributionError.incompatible("publication manifest profile or schema changed")
+        }
+        try ZayitSearchArtifactValidation.validate(index, manifest: manifest)
+        guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
+            throw CancellationError()
         }
     }
 
@@ -283,10 +413,14 @@ actor ZayitSearchArtifactService {
         databaseURL: URL, lexicalDatabaseURL: URL, progress: @escaping Progress
     ) async throws {
         try checkCancellation()
+        let storage = try ZayitSearchArtifactStorage()
+        try storage.recoverInterruptedPublication()
         let artifact = try await resolveArtifact(matching: databaseURL)
         try checkCancellation()
+        guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
+            throw CancellationError()
+        }
         try validateLexicalDatabase(artifact.manifest, url: lexicalDatabaseURL)
-        let storage = try ZayitSearchArtifactStorage()
         try storage.prepare()
         let required = ZayitInstallCapacityPolicy.requiredBytes(
             extractedBytes: artifact.manifest.extractedBytes,
@@ -299,7 +433,7 @@ actor ZayitSearchArtifactService {
 
         // Only the admitted installation may recover leftovers and create staging.
         // Read-only status/discovery must never delete a suspended transfer's files.
-        storage.cleanupOrphans()
+        try storage.cleanupOrphans()
         try FileManager.default.createDirectory(at: storage.installingIndex, withIntermediateDirectories: true)
         var downloaded: Int64 = 0
         var extracted: Int64 = 0
@@ -326,10 +460,12 @@ actor ZayitSearchArtifactService {
                 extracted += part.uncompressedBytes
                 try FileManager.default.removeItem(at: local)
             }
-            try validateStaging(storage.installingIndex, manifest: artifact.manifest)
             try checkCancellation()
             try promote(storage: storage, manifest: artifact.manifest)
             progress(.ready(artifact.manifest))
+        } catch let error as ITorahStorageLock.AcquisitionError {
+            // Retain the validated candidate when publication ownership failed.
+            throw error
         } catch {
             try? FileManager.default.removeItem(at: storage.installingIndex)
             if cancelled || error is CancellationError { throw ZayitSearchDistributionError.cancelled }
@@ -345,11 +481,17 @@ actor ZayitSearchArtifactService {
     func remove() throws {
         guard installTask == nil else { throw ZayitSearchDistributionError.operationInProgress }
         let storage = try ZayitSearchArtifactStorage()
-        try? FileManager.default.removeItem(at: storage.finalIndex)
-        try? FileManager.default.removeItem(at: storage.previousIndex)
-        try? FileManager.default.removeItem(at: storage.installingIndex)
-        try? FileManager.default.removeItem(at: storage.installedManifest)
-        storage.cleanupOrphans(preservingPartialDownloads: false)
+        try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(storage.profileID)") {
+            guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                throw CancellationError()
+            }
+            try storage.recoverPublicationUnderLock()
+            try? FileManager.default.removeItem(at: storage.finalIndex)
+            try? FileManager.default.removeItem(at: storage.previousIndex)
+            try? FileManager.default.removeItem(at: storage.installingIndex)
+            try? FileManager.default.removeItem(at: storage.installedManifest)
+            try storage.cleanupOrphansUnderLock(preservingPartialDownloads: false)
+        }
     }
 }
 
@@ -592,95 +734,24 @@ private extension ZayitSearchArtifactService {
     }
 
     func validateStaging(_ url: URL, manifest: ZayitSearchArtifactManifest) throws {
-        // Check the actual installed output of every declared compressed part.
-        // Metadata presence alone cannot prove that Tantivy's segments survived.
-        guard !manifest.parts.isEmpty, manifest.parts.count <= 100_000,
-              manifest.extractedBytes > 0 else {
-            throw ZayitSearchDistributionError.validationFailed("empty or unbounded index layout")
-        }
-        let root = url.standardizedFileURL.resolvingSymlinksInPath()
-        let grouped = Dictionary(grouping: manifest.parts, by: \.destinationPath)
-        var total: Int64 = 0
-        for (path, parts) in grouped {
-            guard OtzariaSearchArtifactPolicy.validateSafeRelativePath(path) else {
-                throw ZayitSearchDistributionError.unsafePath(path)
-            }
-            var length: Int64 = 0
-            for part in parts.sorted(by: { $0.destinationOffset < $1.destinationOffset }) {
-                let (end, overflow) = length.addingReportingOverflow(part.uncompressedBytes)
-                guard part.destinationOffset == length, part.uncompressedBytes > 0, !overflow else {
-                    throw ZayitSearchDistributionError.validationFailed("noncontiguous or invalid index part: " + path)
-                }
-                length = end
-            }
-            if ["meta.json", "zayit-index-metadata.json"].contains(path),
-               length > 16 * 1_024 * 1_024 {
-                throw ZayitSearchDistributionError.validationFailed("index metadata exceeds bounded size")
-            }
-            let destination = url.appendingPathComponent(path).standardizedFileURL
-            let resolved = destination.resolvingSymlinksInPath()
-            guard resolved.pathComponents.starts(with: root.pathComponents),
-                  resolved.pathComponents.count > root.pathComponents.count else {
-                throw ZayitSearchDistributionError.unsafePath(path)
-            }
-            let attributes = try FileManager.default.attributesOfItem(atPath: destination.path)
-            guard attributes[.type] as? FileAttributeType == .typeRegular,
-                  (attributes[.size] as? NSNumber)?.int64Value == length else {
-                throw ZayitSearchDistributionError.validationFailed("missing or truncated index file: " + path)
-            }
-            let (nextTotal, overflow) = total.addingReportingOverflow(length)
-            guard !overflow else {
-                throw ZayitSearchDistributionError.validationFailed("index layout size overflow")
-            }
-            total = nextTotal
-        }
-        guard total == manifest.extractedBytes else {
-            throw ZayitSearchDistributionError.validationFailed("index output size differs from manifest")
-        }
-        // Tantivy still performs its real engine open before session readiness.
-        // This inexpensive package check also rejects a malformed meta.json.
-        let metaData = try Data(contentsOf: url.appendingPathComponent("meta.json"))
-        guard metaData.count <= 16 * 1_024 * 1_024,
-              let meta = try JSONSerialization.jsonObject(with: metaData) as? [String: Any],
-              let schema = meta["schema"] as? [[String: Any]], !schema.isEmpty,
-              let segments = meta["segments"] as? [[String: Any]],
-              manifest.counts.documents == 0 || !segments.isEmpty else {
-            throw ZayitSearchDistributionError.validationFailed("invalid Tantivy index metadata")
-        }
-        guard FileManager.default.fileExists(atPath: url.appendingPathComponent("meta.json").path),
-              FileManager.default.fileExists(atPath: url.appendingPathComponent("zayit-index-metadata.json").path) else {
-            throw ZayitSearchDistributionError.validationFailed("Tantivy metadata is missing")
-        }
-        let metadataData = try Data(contentsOf: url.appendingPathComponent("zayit-index-metadata.json"))
-        let object = try JSONSerialization.jsonObject(with: metadataData) as? [String: Any]
-        guard (object?["schema_version"] as? NSNumber)?.intValue == manifest.engine.indexSchemaVersion,
-              object?["database_sha256"] as? String == manifest.requiredDatabase.canonicalSHA256,
-              (object?["index_documents"] as? NSNumber)?.uint64Value == manifest.counts.documents else {
-            throw ZayitSearchDistributionError.validationFailed("metadata identity/count mismatch")
-        }
+        try ZayitSearchArtifactValidation.validate(url, manifest: manifest)
     }
 
     func promote(storage: ZayitSearchArtifactStorage, manifest: ZayitSearchArtifactManifest) throws {
-        let profileID = OtzariaDataProfileRegistry.activeProfileID
-        try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {
+        try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(storage.profileID)") {
+            guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                throw CancellationError()
+            }
             let manager = FileManager.default
-            if manager.fileExists(atPath: storage.previousIndex.path) { try manager.removeItem(at: storage.previousIndex) }
-            if manager.fileExists(atPath: storage.finalIndex.path) { try manager.moveItem(at: storage.finalIndex, to: storage.previousIndex) }
-            do {
-                try manager.moveItem(at: storage.installingIndex, to: storage.finalIndex)
-                let encoder = JSONEncoder()
-                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-                try encoder.encode(manifest).write(to: storage.installedManifest, options: .atomic)
-                if manager.fileExists(atPath: storage.previousIndex.path) { try manager.removeItem(at: storage.previousIndex) }
-                for item in (try? manager.contentsOfDirectory(at: storage.downloads, includingPropertiesForKeys: nil)) ?? [] {
-                    try? manager.removeItem(at: item)
-                }
-            } catch {
-                try? manager.removeItem(at: storage.finalIndex)
-                if manager.fileExists(atPath: storage.previousIndex.path) {
-                    try? manager.moveItem(at: storage.previousIndex, to: storage.finalIndex)
-                }
-                throw error
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+            try ITorahSharedContainer.publishZayitInstallationUnderLock(
+                storage.installingIndex, to: storage.finalIndex,
+                manifestData: encoder.encode(manifest), destinationMetadata: storage.installedManifest,
+                profileID: storage.profileID, validateInstallation: storage.validatePublication
+            )
+            for item in (try? manager.contentsOfDirectory(at: storage.downloads, includingPropertiesForKeys: nil)) ?? [] {
+                try? manager.removeItem(at: item)
             }
         }
     }

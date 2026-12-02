@@ -203,6 +203,7 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
     func validateCurrentIndex(databasePath: String) throws -> UInt64 {
         if OtzariaDatabaseAccessController.shared.source == .managedInternal {
             do { _ = try recoverTrustedManagedIndex(databasePath: databasePath) }
+            catch let error as ITorahStorageLock.AcquisitionError { throw error }
             catch { OtzariaIndexFileLogger.logError("managed identity recovery failed", error: error) }
         }
         // Recovery may mutate metadata and invalidate cached engines. It must
@@ -479,7 +480,17 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
     func recoverTrustedManagedIndex(databasePath: String) throws -> UInt64? {
         guard OtzariaDatabaseAccessController.shared.source == .managedInternal else { return nil }
         let profileID = OtzariaDataProfileRegistry.activeProfileID
+        return try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+            try recoverTrustedManagedIndexUnderDatabaseLock(databasePath: databasePath, profileID: profileID)
+        }
+    }
+
+    private func recoverTrustedManagedIndexUnderDatabaseLock(databasePath: String, profileID: String) throws -> UInt64? {
         return try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+            guard profileID == OtzariaDataProfileRegistry.activeProfileID,
+                  OtzariaDatabaseAccessController.shared.source == .managedInternal else {
+                throw OtzariaSearchArtifactError.incompatible("data profile changed during managed identity recovery")
+            }
             let fileManager = FileManager.default
             try fileManager.createDirectory(at: indexRootURL, withIntermediateDirectories: true)
             let target = indexURL(for: databasePath)
