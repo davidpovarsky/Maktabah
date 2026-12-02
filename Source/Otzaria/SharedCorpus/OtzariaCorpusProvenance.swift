@@ -16,7 +16,8 @@ public struct OtzariaCorpusProvenance: Codable, Sendable {
         case sourceNotInPayload
     }
 
-    init(read: OtzariaCorpusRead) throws {
+    /// Preserve the exact provenance of an existing original-reader result.
+    public init(read: OtzariaCorpusRead) throws {
         schemaVersion = 1
         kind = "otzaria.shared-source"
         source = read.source
@@ -57,7 +58,8 @@ public struct OtzariaCorpusProvenance: Codable, Sendable {
         )
     }
 
-    func encodedPayload() throws -> String {
+    /// Encode that result for the original Inspector transfer without another read.
+    public func encodedPayload() throws -> String {
         try validate()
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
