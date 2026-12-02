@@ -10,7 +10,10 @@ final class OtzariaSQLiteConnection: @unchecked Sendable {
     }
 
     deinit {
-        close()
+        // The final strong reference can be released by read's queue closure.
+        // Active readers retain self; queued readers only capture it weakly.
+        // Destruction has exclusive access and must not sync to that queue.
+        if let db { sqlite3_close(db) }
     }
 
     static func openReadOnly(url: URL) throws -> OtzariaSQLiteConnection {

@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_09a86d6a95c04439804a88daae9de225/script.py\"],\"output\":\"{\\\"exists\\\": true, \\\"head\\\": {\\\"returncode\\\": 0, \\\"stdout\\\": \\\"f14bc210f2dd72b86f9714e74f8f3f9913cd1027\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"branch\\\": {\\\"returncode\\\": 0, \\\"stdout\\\": \\\"otz/pro03-sqlite-lifetime-fix-20261202\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"status\\\": {\\\"returncode\\\": 0, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"\\\"}, \\\"config\\\": {\\\"returncode\\\": 1, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"\\\"}, \\\"source_index\\\": {\\\"returncode\\\": 0, \\\"stdout\\\": \\\"S Source/Otzaria/Core/OtzariaSQLiteConnection.swift\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"instructions\\\": {}}\",\"duration\":1.13,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_09a86d6a95c04439804a88daae9de225/script.py"
+    ],
+    "output": "{\"exists\": true, \"head\": {\"returncode\": 0, \"stdout\": \"f14bc210f2dd72b86f9714e74f8f3f9913cd1027\\n\", \"stderr\": \"\"}, \"branch\": {\"returncode\": 0, \"stdout\": \"otz/pro03-sqlite-lifetime-fix-20261202\\n\", \"stderr\": \"\"}, \"status\": {\"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"config\": {\"returncode\": 1, \"stdout\": \"\", \"stderr\": \"\"}, \"source_index\": {\"returncode\": 0, \"stdout\": \"S Source/Otzaria/Core/OtzariaSQLiteConnection.swift\\n\", \"stderr\": \"\"}, \"instructions\": {}}",
+    "duration": 1.13,
+    "returncode": 0
+  },
+  "isError": false
+}

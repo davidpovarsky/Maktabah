@@ -1,0 +1,213 @@
+{
+  "scope": "Linux actual original SQLite source; no App/native/QA stress",
+  "base": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+  "mode": "candidate",
+  "started_at": "2026-12-02T15:32:07.834313+00:00",
+  "producer_qa_stress_replayed": false,
+  "cases": [
+    {
+      "command": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/sqlite-lifetime",
+        "same-queue-deinit",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/same-queue-deinit.sqlite"
+      ],
+      "pid": 2383512,
+      "started_at": "2026-12-02T15:32:24.130794+00:00",
+      "ended_at": "2026-12-02T15:32:24.301924+00:00",
+      "wall_seconds": 0.1711456720076967,
+      "returncode": 0,
+      "terminating_signal": null,
+      "timed_out": false,
+      "stdout": {
+        "path": "same-queue-deinit.stdout",
+        "bytes": 84,
+        "sha256": "f896a8c5c044d28e1507c1a66d409ffaabc47af89bab7c797f960a90917db77f"
+      },
+      "stderr": {
+        "path": "same-queue-deinit.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "same-queue-deinit"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/sqlite-lifetime",
+        "off-queue-deinit",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/off-queue-deinit.sqlite"
+      ],
+      "pid": 2383513,
+      "started_at": "2026-12-02T15:32:24.302601+00:00",
+      "ended_at": "2026-12-02T15:32:24.373605+00:00",
+      "wall_seconds": 0.07103611499769613,
+      "returncode": 0,
+      "terminating_signal": null,
+      "timed_out": false,
+      "stdout": {
+        "path": "off-queue-deinit.stdout",
+        "bytes": 83,
+        "sha256": "a2986aec05affe9b49af7212ea591b71e94de650cd51fece81165ceb491daaef"
+      },
+      "stderr": {
+        "path": "off-queue-deinit.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "off-queue-deinit"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/sqlite-lifetime",
+        "held-read-lifetime",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/held-read-lifetime.sqlite"
+      ],
+      "pid": 2383514,
+      "started_at": "2026-12-02T15:32:24.376973+00:00",
+      "ended_at": "2026-12-02T15:32:24.453051+00:00",
+      "wall_seconds": 0.0760505229991395,
+      "returncode": 0,
+      "terminating_signal": null,
+      "timed_out": false,
+      "stdout": {
+        "path": "held-read-lifetime.stdout",
+        "bytes": 85,
+        "sha256": "8422a52bc8f1ac81071683813fd5a767e5e718a0f37d7155d3a3e26f015247a6"
+      },
+      "stderr": {
+        "path": "held-read-lifetime.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "held-read-lifetime"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/sqlite-lifetime",
+        "explicit-close-serialization",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/explicit-close-serialization.sqlite"
+      ],
+      "pid": 2383521,
+      "started_at": "2026-12-02T15:32:24.453701+00:00",
+      "ended_at": "2026-12-02T15:32:24.531756+00:00",
+      "wall_seconds": 0.07807643499108963,
+      "returncode": 0,
+      "terminating_signal": null,
+      "timed_out": false,
+      "stdout": {
+        "path": "explicit-close-serialization.stdout",
+        "bytes": 95,
+        "sha256": "84f8c56d7e99227733e4689e9fe8dc1f8db0c98495f544c132e8b8b978791a39"
+      },
+      "stderr": {
+        "path": "explicit-close-serialization.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "explicit-close-serialization"
+    }
+  ],
+  "inputs": {
+    "Source/Otzaria/Core/OtzariaSQLiteConnection.swift": {
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 2487,
+      "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307"
+    },
+    "Tests/HQ/sqlite/OtzariaSQLiteLifetimeAcceptance.swift": {
+      "bytes": 10186,
+      "sha256": "5cd0b82718c2d79cdbb8fc22b612e964a663a337e20a6cf19501dffa61e152b4"
+    },
+    "Tests/HQ/sqlite/run_otzaria_lifetime.py": {
+      "bytes": 7326,
+      "sha256": "2549a40d9d367276ad3282251e377880fb14071fd6ed57be6074066058ed45e3"
+    }
+  },
+  "system_sqlite_header": {
+    "path": "/usr/include/sqlite3.h",
+    "bytes": 641556,
+    "sha256": "e4c7cbe26831b3d5f5d175a31efe50a919c2f38ce87ec85094d2ff1e729c29c8"
+  },
+  "modulemap": {
+    "bytes": 90,
+    "sha256": "949863cc68eef6fd9580e3fc9350e1e41c4773ed5e097a6c4d814d760c261abf"
+  },
+  "compiler": {
+    "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "resolved_path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+    "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n"
+  },
+  "compile": {
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-O",
+      "-g",
+      "-parse-as-library",
+      "-module-name",
+      "OtzariaSQLiteLifetime",
+      "-module-cache-path",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/ModuleCache",
+      "-I",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/SQLite3",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/Tests/HQ/sqlite/OtzariaSQLiteLifetimeAcceptance.swift",
+      "-o",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt02-direct-deinit/sqlite-lifetime",
+      "-lsqlite3"
+    ],
+    "pid": 2382863,
+    "started_at": "2026-12-02T15:32:08.809562+00:00",
+    "ended_at": "2026-12-02T15:32:24.127928+00:00",
+    "wall_seconds": 15.318403444020078,
+    "returncode": 0,
+    "terminating_signal": null,
+    "timed_out": false,
+    "stdout": {
+      "path": "compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "binary": {
+    "bytes": 296312,
+    "sha256": "8fff029cab0b561c7059adaf0013480536443ee89efd94512bced565830f2638"
+  },
+  "inputs_after": {
+    "Source/Otzaria/Core/OtzariaSQLiteConnection.swift": {
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 2487,
+      "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307"
+    },
+    "Tests/HQ/sqlite/OtzariaSQLiteLifetimeAcceptance.swift": {
+      "bytes": 10186,
+      "sha256": "5cd0b82718c2d79cdbb8fc22b612e964a663a337e20a6cf19501dffa61e152b4"
+    },
+    "Tests/HQ/sqlite/run_otzaria_lifetime.py": {
+      "bytes": 7326,
+      "sha256": "2549a40d9d367276ad3282251e377880fb14071fd6ed57be6074066058ed45e3"
+    }
+  },
+  "status": "PASS",
+  "ended_at": "2026-12-02T15:32:24.532885+00:00"
+}

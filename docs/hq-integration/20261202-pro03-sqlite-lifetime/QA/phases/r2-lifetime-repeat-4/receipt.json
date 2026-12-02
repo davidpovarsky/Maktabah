@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+    "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+    "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+    "mode": "lifetime",
+    "handles": 4,
+    "operations_requested": 2000,
+    "seed": 202612020904
+  },
+  "started_at": "2026-12-02T15:06:14.260510+00:00",
+  "ended_at": "2026-12-02T15:06:15.075695+00:00",
+  "returncode": 132,
+  "timed_out": false,
+  "status": "FAIL",
+  "completed_read_actions": 2,
+  "successful_rows": 2,
+  "expected_closed_refusals": 0,
+  "close_actions": 0,
+  "latency_ns": {
+    "median": 11120197.0,
+    "p95": 11495867,
+    "max": 11495867
+  },
+  "final_events": [],
+  "invalid_event_lines": [],
+  "events_sha256": "e6e8dae10b515e0a0e7da8eaa97893cfab23fbf04257055b183bcdbc6a5337af",
+  "stderr_sha256": "d9fae528210dfff89f4546d1804ce6bf1b04d84df8f22fc6143d066f2791958c",
+  "resource_report": {
+    "method": "POSIX wait4, Linux ru_maxrss is KiB",
+    "pid": 2350611,
+    "returncode": -4,
+    "terminating_signal": 4,
+    "wall_seconds": 0.7088380329951178,
+    "user_cpu_seconds": 0.172837,
+    "system_cpu_seconds": 0.064278,
+    "peak_rss_bytes": 26759168,
+    "minor_page_faults": 3967,
+    "major_page_faults": 143,
+    "voluntary_context_switches": 373,
+    "involuntary_context_switches": 156,
+    "input_blocks": 26152,
+    "output_blocks": 24,
+    "ended_at": "2026-12-02T15:06:15.042280+00:00"
+  },
+  "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+}

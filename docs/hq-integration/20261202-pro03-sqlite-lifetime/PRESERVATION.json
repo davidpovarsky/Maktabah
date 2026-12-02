@@ -1,0 +1,37 @@
+{
+  "base": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+  "actualTrackedDelta": {
+    "returncode": 0,
+    "stdout": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift\n",
+    "stderr": ""
+  },
+  "whitespace": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "exactDeinitReplacement": true,
+  "readAndExplicitCloseBytesUnchanged": true,
+  "companionInputs": {
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 2487,
+      "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307"
+    }
+  },
+  "fullGraphOrNativeTestsRun": false,
+  "qaStressReplayed": false,
+  "sourceRepoHead": {
+    "returncode": 0,
+    "stdout": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027\n",
+    "stderr": ""
+  },
+  "sourceRepoStatus": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
