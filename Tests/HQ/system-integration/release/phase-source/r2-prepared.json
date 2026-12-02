@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "application_source_sha": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
   "application_trees": {
     "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
     "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-    "Source": "46cd26f522c395e00da95b5c3a8628a868ff1f39",
+    "Source": "4fe002463ab086af5f2c1bc092d4b85f5763dec4",
     "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
   },
-  "complete_product_delta_count": 465,
-  "manifest_sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
+  "complete_product_delta_count": 466,
+  "manifest_sha256": "a393d3a49db593c8a35ff540f263864244e3eb18011aac189b3bd49e5cc79c07",
   "native_test_tree": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
   "native_ui_executed": 0,
   "phase": "R2",
@@ -16,64 +16,55 @@
       "added_provenance_inputs": [],
       "bytes": 14620,
       "execution_input_count": 56,
-      "sha256": "bed1c23f0c9906fcd3fcab2f14a84c11bffd0c15f2bfacce70b0de249832dcf4"
+      "sha256": "7f1e90ba8e841663af482ddb6ae922421283c4b96ed79973cb4e2651d86ebc28"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 19066,
       "execution_input_count": 78,
-      "sha256": "b3c9bcaa20d2466e8c11398f2e0c23f6856f220d556932fcf9d79b98c472a475"
+      "sha256": "eb6b18bd1f0c3030877c46c92d2b6e3101e715df8db3e4f16bff0af6e32fdddb"
     }
   },
   "review": {
-    "application_source_sha": "4e7262920401d3cc8766b116f854404f45bf0f63",
+    "application_source_sha": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
     "application_trees": {
       "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
       "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-      "Source": "46cd26f522c395e00da95b5c3a8628a868ff1f39",
+      "Source": "4fe002463ab086af5f2c1bc092d4b85f5763dec4",
       "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
     },
     "build_input_updates": {},
     "native_test_tree": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
     "new_components": {
-      "otz_pro03_hanlin_note_consumer_ce54f3f4": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
-      "otz_pro03_hanlin_note_localization_c7ee0f30": "c7ee0f301226d46ac34ca976de50ed8ca2126e94",
-      "otz_pro03_original_library_journal_43cb5e45": "43cb5e458cd403dcf6e14b6159c28e7d52903248",
-      "otz_pro03_original_mac_reader_9aca10eb": "9aca10eb80315dfe4013268f0a96c44466e89e90",
-      "otz_pro03_original_note_producer_adoption_4c9c7d9b": "4c9c7d9b0f456e812c1a08d144d8647b613652dd",
-      "otz_pro03_reader_study_library_original_9ab9261f": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
-      "otz_pro03_reader_ui_original_c155e91e": "c155e91ebc164a2fa1cc962bbef483f7d1a19999"
+      "otz_pro03_action_public_identity_adbd_bf869894": "bf869894762aed016fad6fa86d2502c33ab89cfc",
+      "otz_pro03_action_public_identity_c49_cd8ee606": "cd8ee60632a0a114a9d0968cc4832295229973e0",
+      "otz_pro03_action_truncated_window_1f0_81b13381": "81b13381cc9b413d474f35aea4c9ccf3aee32e68"
     },
     "phase": "R2",
-    "previous_manifest_sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+    "previous_manifest_sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
       "Scripts/CI/reviewed-system-vendor.inputs.json"
     ],
-    "project_review_scope": "R2 original project tree is byte-identical to accepted d747. No new target, package, SDK, entitlement or project source membership is introduced by this32-path source composition. Current source changes require original combinedApp/native/provider/production acceptance; old136+2 contract is retained, with additional peer selectors separately owned. This review grants no native/signing/TestFlight credit.",
-    "reconciliation_scope": "Actual original9ab/c155/9aca/43cb Reader+Library and3fe/ce54 notes consumer composition with exact first9bc/38d SDK pins. Blocked Actionc908, source-only A2UI34c/4f, R3-R6 successors, and new checked-lock/editor successors excluded. Six composed product objects explicitly enumerated; seven new immutable ancestors added without altering any114 previous component attributions.",
+    "project_review_scope": "System release phase remains R2. The next-r3 branch is an integration iteration only. Project, Vendor, iOS UI test and native test trees are identical to frozen H2c7d5. No target, package, SDK pin, entitlement, resource, corpus, selector, timeout or acceptance status is changed. New original combined source/SDK admission and App/native evidence are required for the three Action files.",
+    "reconciliation_scope": "Exactly three reviewed product paths from original adbd/c49/1f0 on H2. Preserve all121 preceding component attributions, ten historical explicit composition rows and previous source review. Background service1f795da5 and all Hanlin invocation drafts remain excluded; their prerequisite closure is not silently adopted.",
     "retained_review_references": [
       {
-        "commit": "ec4ef9cf836a0a99784dafc1fd83e7c2bb4563a8",
-        "scope": "R2 prior originalf518460-row gate",
-        "sha256": "91103d604846a1d6e134ec7bd413e78d6f215a218fcf26b9220a6a80d1e86a12"
+        "scope": "Full original Action source and55/24 evidence reconciliation",
+        "sha256": "d5338623357b1bf51393ed588578502e094eb14b9a51115183d4f06d620319fb"
       },
       {
-        "scope": "ce54 independent reviewv2",
-        "sha256": "bdc1dd1cc5ca048a96df5388de0d739fe7b467d991b3c10aa256a6af53bcc6e0"
+        "scope": "Original compiled-input reconciliation",
+        "sha256": "1b97af38188cc1a099ce87d96f76f6de7d04b314b4045289ab5f31ef9b621760"
       },
       {
-        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/pro02-b449-review/REVIEW_FACTS.json",
-        "scope": "b449 independent source/receipt review",
-        "sha256": "de6d44e65bcb36df96ab89e79faf47b5f7a3cf3a170b924c91c0febf29e4b07c"
+        "scope": "Root actual original cherry-pick intake",
+        "sha256": "044ca78a8a8064844d97a974ee9a4abb9621cf3aa30451f5311fdca22369f8a0"
       },
       {
-        "scope": "Original Mini46e+8f independent control-boundary reviews",
-        "sha256": [
-          "27b5436807292936d7a02b52d9de913e270435422393658fcecb3d7fa18bf5b3",
-          "63fdadc61a42454d3f51d5b84da159d46a048c7068a81b109479cf3d5314ca06"
-        ]
+        "scope": "Independent future rebinding review retaining SystemR2",
+        "sha256": "20dde29a454dde44f259fbfce3235cde6fbe5ed02e4f3d6ed4e83b015171ae40"
       }
     ],
     "reviewed_native_test_delta": [],
@@ -81,636 +72,62 @@
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 67074,
+          "bytes": 69886,
           "kind": "blob",
           "mode": "100644",
-          "object": "df9ed0841054eb512273c889ba7d64e5e3b7d8a6",
-          "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b"
+          "object": "930d6ce0bdf173c5cb45f7a2dc9181b65114d9b1",
+          "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca"
         },
         "before": {
-          "bytes": 55496,
+          "bytes": 45763,
           "kind": "blob",
           "mode": "100644",
-          "object": "9e27844113ea1f381255623e021595fe0f8aa53a",
-          "sha256": "e7c993c6b9da1a05640b5791884c0202ad6b6377efa5c9e27bcfcf69da1ea5b7"
+          "object": "162b71ad45adcc1b6728b45d30ca891f9b4d5d97",
+          "sha256": "60f292db8a050705211c8d87c33b3ef3bb6022859437d68c5c904711a867dae0"
         },
-        "component": "otz_pro03_reader_ui_original_c155e91e",
-        "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
-        "reason": "Exact originalc155 native acceptance declarations for deep-link/commentary and global search, retaining actual source witness and native interaction assertions. Source/Apple typing evidence does not imply test execution or automatic release-cohort enrollment."
+        "component": "otz_pro03_action_public_identity_c49_cd8ee606",
+        "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+        "reason": "Exact original adbd then c49 source adopted by normal cherry-pick-x as bf869894 then cd8ee606: positive numeric public book identity is resolved through the original canonical provider join, while current source/window/cancellation/deadline/maximum bounds remain. Complete root and independent55-case evidence review d5338623 and1b97af38 retained. No provider/cache/SDK or native acceptance replacement."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 222322,
+          "bytes": 36179,
           "kind": "blob",
           "mode": "100644",
-          "object": "826a14bea1cf9ba5c080dd6261874407bcb3600e",
-          "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922"
+          "object": "0092c05f88a275820a23c5ca2a4c0928dd1cf897",
+          "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba"
         },
         "before": {
-          "bytes": 196969,
+          "bytes": 28870,
           "kind": "blob",
           "mode": "100644",
-          "object": "d3e08dfcc6a8a666542fff6eac2554fdc695b86d",
-          "sha256": "054a6cdaf282164a0b1995e89b31619def32c026e1537a177895afc201fd86da"
+          "object": "193466880eeb3f3b29e645d3634acc1a70d306ec",
+          "sha256": "b0ff33f02f65d5f0632b15a354cbe2f7dd41b548abea5d83fb20be39e7ca52c9"
         },
-        "component": "otz_pro03_reader_ui_original_c155e91e",
-        "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
-        "reason": "Exact originalc155 native acceptance declarations for deep-link/commentary and global search, retaining actual source witness and native interaction assertions. Source/Apple typing evidence does not imply test execution or automatic release-cohort enrollment."
+        "component": "otz_pro03_action_public_identity_c49_cd8ee606",
+        "path": "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+        "reason": "Exact original c49 invocation-local catalog resolution and one original bulk retrieval adopted at cd8ee606. Preserve canonical-private/public identity separation, original Core and backend admission. Same original53+2 component evidence retained with documented source inputs. No current App/provider acceptance is inferred."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 77998,
+          "bytes": 76454,
           "kind": "blob",
           "mode": "100644",
-          "object": "5134fe9901ca93ef6efe61f263596a7bd7648ebd",
-          "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+          "object": "16c7d2c3fc93e757e3633eaa439104a1367b3148",
+          "sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7"
         },
         "before": {
-          "bytes": 53252,
+          "bytes": 76379,
           "kind": "blob",
           "mode": "100644",
-          "object": "ea9d42921e043b09b7bd0d70d17321fa7ffaa813",
-          "sha256": "cb412ebbbfa34d57dd855bceb4798ece816c6b8725f4d0535a653882f22db3d0"
+          "object": "562a08b03736e8c30b1bfbe1a34db705ef9e6f41",
+          "sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a"
         },
-        "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
-        "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
-        "reason": "Exact reviewed ce54 source after retaining original a82 continuation semantics. Original provider/Session/EOF and current native owner, exact completed Markdown notes selection and original3fe handoff; explicit local note action through Core with original deadline/validation/ack. A2UI34c and SDK4f are not included; real provider/native acceptance remains open."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 23435,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ebdae51f26e3c49aa85b40d387eb73cfd9becc8e",
-          "sha256": "0867d373e39e43815e4b0ac8e5f745202500d1d967d204c4e419bca2b281c1fe"
-        },
-        "before": {
-          "bytes": 20637,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cc61d94038a1f48b76fe32e4c8de796287811e58",
-          "sha256": "717aed6092a3702434b25ede17e8eb889f3a0e8c66e2d412cfb6e4fe7b2933c3"
-        },
-        "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
-        "reason": "Exact reviewed ce54 source after retaining original a82 continuation semantics. Original provider/Session/EOF and current native owner, exact completed Markdown notes selection and original3fe handoff; explicit local note action through Core with original deadline/validation/ack. A2UI34c and SDK4f are not included; real provider/native acceptance remains open."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 67427,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "606209cf23994d48b006d004bacb460fd3009f2d",
-          "sha256": "3c7e639ff21e1ddf3f628bcdfaea1ac10b68d79677b7fc66f26a2b3cd9d78cae"
-        },
-        "before": {
-          "bytes": 58050,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4736a8af5374e5ac3a884987a5ad3dd0a1515d14",
-          "sha256": "e4db6b5ab3f7d75a9d7ae491fe7abd0a81981be96bdd1b71eb38e19813dc963c"
-        },
-        "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
-        "reason": "Exact reviewed ce54 source after retaining original a82 continuation semantics. Original provider/Session/EOF and current native owner, exact completed Markdown notes selection and original3fe handoff; explicit local note action through Core with original deadline/validation/ack. A2UI34c and SDK4f are not included; real provider/native acceptance remains open."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 31204,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5d18e708291aba53a179b20314935b7f946c7100",
-          "sha256": "531a38d8c8651b940b1c02710d1e4e0300c3dd3128ac27933aa6db13de433e66"
-        },
-        "before": {
-          "bytes": 30465,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0526398475949a206479abe1826b5344501f6e34",
-          "sha256": "e5ab8a1eb8495dbc2fd520860486744b9c119617de1f09bc4c802ba75cc61d7b"
-        },
-        "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
-        "reason": "Exact reviewed ce54 source after retaining original a82 continuation semantics. Original provider/Session/EOF and current native owner, exact completed Markdown notes selection and original3fe handoff; explicit local note action through Core with original deadline/validation/ack. A2UI34c and SDK4f are not included; real provider/native acceptance remains open."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7166,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "62b8042d97ec36b053b5bb3dab8437ba4ec54776",
-          "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
-        },
-        "before": {
-          "bytes": 6988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "628723f1dff0e26c623b7f59faaa0e5b0e976fda",
-          "sha256": "300469794340f2bb0a1fe75dd9124951441799e47b63e2a19a63ff1d4612680b"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7685,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "05b22b9cc0f295ce12d4aba7e90b0a12c8a51f64",
-          "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
-        },
-        "before": {
-          "bytes": 7629,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c67b8bb6ae90fe40b812a6115ce4ee40effe2376",
-          "sha256": "a3042f096bb246cf7340c1fd0ee66a3df994f165b2858000e55c096db0413f49"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "EXPLICIT_REVIEWED_MERGE",
-        "after": {
-          "bytes": 84828,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1aa79fec07e5b65d59c7eb9fa4413ca418e2bce0",
-          "sha256": "70865ea4e5fbce141a54a0af2d6ac9a738f0eb83007187a05713a15b65111a50"
-        },
-        "before": {
-          "bytes": 84639,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "154b4ac314614052d4071b294c13e2dbc9104f89",
-          "sha256": "4194efd3b3d4a79bdeaeb36b69f5b656ac5763f86ade197a90e19bd9496dafa6"
-        },
-        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
-        "reason": "Retain the existing R2 original study/navigation owner while integrating the original9ab qualified reader destination and source-lifetime changes. The composed object from actualb0fa is retained; no provider/engine replacement or historical runtime credit."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 334397,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "fa05f366c01cbcf66802215bedd244770f57c8cd",
-          "sha256": "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7"
-        },
-        "before": {
-          "bytes": 328927,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "995ffd4f98cba7f047bc9c22f7b332b9cf3ce72f",
-          "sha256": "d79d9b0020edfbf552100f4b94ced8df545db62182bd838155043339d4cf4ed5"
-        },
-        "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
-        "reason": "Exact reviewed ce54 source after retaining original a82 continuation semantics. Original provider/Session/EOF and current native owner, exact completed Markdown notes selection and original3fe handoff; explicit local note action through Core with original deadline/validation/ack. A2UI34c and SDK4f are not included; real provider/native acceptance remains open."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 325149,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e696562c933e385493f46b36cfc09e94fc4ceeb8",
-          "sha256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac"
-        },
-        "before": {
-          "bytes": 316247,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "77e9e78ef298051d966e5e5cfc1d6680145e4aa6",
-          "sha256": "0adf547c6e082913b1e009761bf506fa19c02b3e341c0792dd093060dab40dba"
-        },
-        "component": "otz_pro03_original_note_producer_adoption_4c9c7d9b",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
-        "reason": "Exact original3fe note-draft producer adopted with cherry-pick-x as actual ancestor4c9c. All18 non-file dependencies matched; original39 controls retained. Single-use selection/source/session handoff, shared Core action and unsaved-editor acknowledgment; no cumulativecf155/R6 import."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 1369,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e78fd9453aab6bb2777707dfbfe65bcc4714359e",
-          "sha256": "cb3e605c15b862ce71034d991549c974e210096fb9bf9509f351fec09ebf8e51"
-        },
-        "before": {
-          "bytes": 1201,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3c37955bbce56d60a2e107dd73a7e75a0ef883bc",
-          "sha256": "414565668dca7bcd4e82ff2afc747fee3ee30e761112cecba3e3638bf215ab9f"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "EXPLICIT_REVIEWED_MERGE",
-        "after": {
-          "bytes": 7474,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "fe975ab7c800265e637f0c12447ab2aa8a347874",
-          "sha256": "32e78875a4a88db9a0bc07d0032ef94156ba51bca9311e68b7c9d22c8691e6c8"
-        },
-        "before": {
-          "bytes": 7095,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6f9177419e08ee4b1a4c33c552339d9d155f6514",
-          "sha256": "3b96ccd074ab49dd5dac98ca3f8dec54b4121c9d43bd2c19689c12e0f41cf067"
-        },
-        "path": "Source/Features/Reader/Models/ReaderState.swift",
-        "reason": "Preserve the original R2 app/extension reader-state partition and current enum surface together with original9ab Reader state changes. This is the actualb0fa composition, not a verbatim9ab or note-producer object."
-      },
-      {
-        "adoption": "EXPLICIT_REVIEWED_MERGE",
-        "after": {
-          "bytes": 22382,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
-          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
-        },
-        "before": {
-          "bytes": 21685,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "61a1b54941481532b35721c9b2d7892faf271cca",
-          "sha256": "b264d38bb41f17607f89c21bcd6166bfc54e9a4c6f397d0627e0c6759c0966e7"
-        },
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
-        "reason": "Actual4e merge is exactly originalb449/9aca Reader+Content plus the single retained R2 try at MaktabahBackendAdapter.content. Preserve original before/after await and publication guards, macOS retirement/error propagation and qualified edition content cache. Verified SHA2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a; all other donor bytes equal."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 3984,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "df2727371a0cf697dc65a4ced8f89fc75737adb9",
-          "sha256": "def9ddcb4206ed8a25ba5d7fa8413e6bd8ff0f3e7c72cad4f1180a8a8b99a024"
-        },
-        "before": {
-          "bytes": 3770,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1b1d4b0520eae69000ed5af4fec24b552f33ca04",
-          "sha256": "0a25d130908cba0574e4ff26bd608674a1a91598055d1aee94a92e6583f2c724"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 11932,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a1b2e1795d70a90f7e4db1c2de0293c51271f668",
-          "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
-        },
-        "before": {
-          "bytes": 4780,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "54e37c4745f8fe1ca334978b3351f235d48710d7",
-          "sha256": "b64e49619a9acd042a2ad6272a28250a2f9d39457657b466c431af26b255c22e"
-        },
-        "component": "otz_pro03_original_mac_reader_9aca10eb",
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
-        "reason": "Exact original9aca macOS Reader/AppKit owner source, after independent review of current input parity and actual13/13 component evidence. Preserve original renderer/task queue, publication/selection/range lifetime and failure cancellation; full App/production UI remains unqualified."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 19073,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f86231edd46cab8e210b31cf78af98559b13a572",
-          "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
-        },
-        "before": {
-          "bytes": 14955,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1d7a9d8ca2c4a835ad4af684c7e2eb133450a891",
-          "sha256": "2b5a1f9a4c0e2644e1249f7922a41c6af5dbd6b21a64177f27980ca6537ad7b2"
-        },
-        "component": "otz_pro03_original_mac_reader_9aca10eb",
-        "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
-        "reason": "Exact original9aca macOS Reader/AppKit owner source, after independent review of current input parity and actual13/13 component evidence. Preserve original renderer/task queue, publication/selection/range lifetime and failure cancellation; full App/production UI remains unqualified."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 30521,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
-          "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510"
-        },
-        "before": {
-          "bytes": 23389,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1cedad4692e09221c95cadc87587a4e07e6c4091",
-          "sha256": "214eea80ba5fe48072eabb53396d6426a97a8ca71a656f17c47fca1fa57609b3"
-        },
-        "component": "otz_pro03_original_mac_reader_9aca10eb",
-        "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
-        "reason": "Exact original9aca macOS Reader/AppKit owner source, after independent review of current input parity and actual13/13 component evidence. Preserve original renderer/task queue, publication/selection/range lifetime and failure cancellation; full App/production UI remains unqualified."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2499,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "06a19ef3757254b5d779c078aa595579ee86008a",
-          "sha256": "1cf25ba8fee6065ce2e35ec513fa6d53eb68034c45a61e7f3dd8677765021e09"
-        },
-        "before": {
-          "bytes": 2110,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8863c422cb024fe9968d4f6a56d5fb697dfd2176",
-          "sha256": "0d2e0fd7cc113de5c53813009e319fc4534ee568b0bab46166bacb204c44f0b8"
-        },
-        "component": "otz_pro03_original_mac_reader_9aca10eb",
-        "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
-        "reason": "Exact original9aca macOS Reader/AppKit owner source, after independent review of current input parity and actual13/13 component evidence. Preserve original renderer/task queue, publication/selection/range lifetime and failure cancellation; full App/production UI remains unqualified."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 28083,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "aaf0f4561d2875f7eafcdbea888e2a944c7d74d2",
-          "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7"
-        },
-        "before": {
-          "bytes": 27730,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4320a4d262e1b5c49e64fb55b22dd338d9473e12",
-          "sha256": "78e2c421451f86386749f07a4f67f7c4b99478f627cbac92fcc14df3c5d97379"
-        },
-        "component": "otz_pro03_original_mac_reader_9aca10eb",
-        "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
-        "reason": "Exact original9aca macOS Reader/AppKit owner source, after independent review of current input parity and actual13/13 component evidence. Preserve original renderer/task queue, publication/selection/range lifetime and failure cancellation; full App/production UI remains unqualified."
-      },
-      {
-        "adoption": "EXPLICIT_REVIEWED_MERGE",
-        "after": {
-          "bytes": 39203,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3a9ce90473b3489971cb83bdfccd8952efc19e4e",
-          "sha256": "1b32bd31bec9740a8a9322e6a904f525c19e0528b9ed101902eb796852d18a47"
-        },
-        "before": {
-          "bytes": 38947,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "bf1fe060b7d962ebb7439c1b088e435fe47f39f1",
-          "sha256": "2bbe10a301d3c1509a57617e805891ecaed55f7c4930981c73b0508f4ae2cf69"
-        },
-        "path": "Source/LibraryBackend/BackendCoordinator.swift",
-        "reason": "Preserve R2 background owner and catalog composition while integrating original9ab backend source/lifetime coordination. Current root composition is explicitly reviewed and no original source/selection owner is replaced."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 8248,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "eb32cd3d6be1ef056ca460766f412409c95f6951",
-          "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1"
-        },
-        "before": {
-          "bytes": 7198,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c303ba82bb82c5596a2fa923ed77756551fc4203",
-          "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "EXPLICIT_REVIEWED_MERGE",
-        "after": {
-          "bytes": 15008,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
-          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
-        },
-        "before": {
-          "bytes": 14932,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4521c32781278ce9216f96d7479056c439b3c845",
-          "sha256": "e9e546eb08ece5889279e6672bb7303355a272030e870450e008533a5886f9a2"
-        },
-        "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
-        "reason": "Actualb0fa conflict resolution retains R2 throwing original content conversion and exact backend locator validation together with original9ab reader generation/edition retention. Exact composition preserved; original error and cancellation paths remain."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 13580,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "18c12da4312aab678cbc7760b03141849c679c75",
-          "sha256": "c6c151d5e0d081eaec24d80e365bf2a6700e6cacbe1e5bb2c10108fb2b3f041a"
-        },
-        "before": {
-          "bytes": 10335,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a2c698510294ccc86240b906510170025c8c99b7",
-          "sha256": "cef3a7ea5b4b252c6634ed0f132cdda58cb543c1fca93a8c99ccfd7c17b84ceb"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 12021,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5b72786782fa7c17933603a0359ad307ddf6f635",
-          "sha256": "c8d798653f109affa7ac1d316228a8b61db55a106aad928346415fe9e2faa93c"
-        },
-        "before": {
-          "bytes": 10719,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e6593af941d0ac07407575a5bfb24cbb3c808d5b",
-          "sha256": "013ea04ddcc36b432aefc5279964373cce51f67b9f57153831dc67582a9c86d3"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6197,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d6fc8dec48e5f0376e8bd135a9a583f7532b950b",
-          "sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c"
-        },
-        "before": {
-          "bytes": 6041,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "dc7a4229b49b06dad9660a8bbb792b312fdb6214",
-          "sha256": "ca932e00aac3a891f740abd88440e3cee0bf90b410141f6e5aac8a8389beae84"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 421988,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "db4c980546fbb25111a7240bb1174d73386aa416",
-          "sha256": "55344fdeebc011ee59fdf89b3b019c7b52255fb2c236d97b8bf23afca3a37465"
-        },
-        "before": {
-          "bytes": 420378,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5457929ae169de4eabf6deb43ef0c5d8dce901dd",
-          "sha256": "583566de10c7fed0446d79ad7d64a446a00c8bcdd2194801659f6b5e6ef1b213"
-        },
-        "component": "otz_pro03_hanlin_note_localization_c7ee0f30",
-        "path": "Source/Localizable.xcstrings",
-        "reason": "Exactly806 prior catalog entries retained and two new note-action strings added in English/Hebrew/Arabic/Indonesian byc7ee; existing original serialization preserved. No other localization key changed."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 74553,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3e3d80e5013eb477ab490a561036b0d421bd3938",
-          "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474"
-        },
-        "before": {
-          "bytes": 43364,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "77fd7b451474fc0386ecb26802697170b021df42",
-          "sha256": "c3d4646c9572d3d783d96488d5c43b9fb1218965bce9d3efa9bb85190a0da313"
-        },
-        "component": "otz_pro03_original_library_journal_43cb5e45",
-        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
-        "reason": "Exact original43cb journal source8d80 after same-root and partially retired-directory recovery review. Original validators, canonical payload/metadata ownership, strict rollback and unchanged lock primitive retained. Current6 constructed controls and2 Apple SDK typechecks remain scoped; no checked-lock/power-loss claim."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 57096,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648",
-          "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
-        },
-        "before": {
-          "bytes": 55768,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "120516355b2de96c2ba36a533bc566405db44b44",
-          "sha256": "7b7d18cdb4875046e6c49323b202b9c2f9c3f759a6f3b03eeab880337a28e3ec"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 5791,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "08d95eeebf110dc9cc046d0c0425c4e8f454d039",
-          "sha256": "1940d6314ff98fb7ff652ed5497dfbf59583dc651e2dea1b55f4005bfe8ec56b"
-        },
-        "before": {
-          "bytes": 5725,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4f4bd2003ec8237995198eba6bf4eb078af9d21c",
-          "sha256": "88a8e02baec46ba2468ca8c80858baf68317b5cb2daf722c2298b41739326025"
-        },
-        "component": "otz_pro03_reader_study_library_original_9ab9261f",
-        "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
-        "reason": "Exact original9ab Reader/Study/Library source retained through the reviewedb0fa composition; source/edition/selection and request-generation ownership remain original. Original scoped controls are retained at their actual source; no App/runtime acceptance is transferred."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 56004,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "fd1184f06d075654c4bfb1ab0eda6bdbf71b0a1e",
-          "sha256": "da393ec0874b6615a2f01d784d33e1ce4542357fb75087a2537db76e742f9ed3"
-        },
-        "before": {
-          "bytes": 39677,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e3b24ec57d2dac598aa794fd63f22c28dd57bb82",
-          "sha256": "b0d711e131a81a17e302c0bca1f84ab89fb21915a5056b2adb6833c581e85947"
-        },
-        "component": "otz_pro03_original_mac_reader_9aca10eb",
-        "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
-        "reason": "Exact original9aca macOS Reader/AppKit owner source, after independent review of current input parity and actual13/13 component evidence. Preserve original renderer/task queue, publication/selection/range lifetime and failure cancellation; full App/production UI remains unqualified."
-      },
-      {
-        "adoption": "EXPLICIT_REVIEWED_MERGE",
-        "after": {
-          "bytes": 38838,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
-          "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
-        },
-        "before": {
-          "bytes": 38489,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "36fce5ef83a1698f2bc1b0ff1c5e8e2444c6c19e",
-          "sha256": "a3d5c773d099e83b4920e07e639734d1763abc11bfcd25f90ace25b019dc6588"
-        },
-        "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
-        "reason": "Actualb0fa conflict resolution retains exact backendLocator and original throwing LegacyIdentityRegistry/error handling together with original9ab search/reader work. No fabricated numeric identity or discarded source error."
+        "component": "otz_pro03_action_truncated_window_1f0_81b13381",
+        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+        "reason": "Exact original1f0 original ActionExecutor correction adopted at81b13381: a truncated reading window may contain fewer than the requested maximum, while all nonempty/maximum/source/locator/identity limits remain. Original22+2 controls retained. Real default32 provider1/1 evidence remains qualified to its original six differing dependencies, not this combined service."
       }
     ],
     "reviewed_vendor_source": {
@@ -720,7 +137,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "ccd0ce2606a19783ae8c9e10fa997053b03a91dc56fdecbabb485f73b77d7412",
+  "separate_review_sha256": "7a2e2e2cf25f3900931870ee059a566815a87a3bffe4e8cf062cceac38fb4373",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
