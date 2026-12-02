@@ -69,14 +69,14 @@
       "sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777"
     },
     {
-      "bytes": 30738,
+      "bytes": 30753,
       "path": "Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift",
-      "sha256": "961cce82a0d3cedf2a3db68973480e9d17996c47486ec205c16fedecb3dc0fd7"
+      "sha256": "08d50f9a4b37b5632324e4cb65f04b77db4d92a20161bf68a55696a9461f1488"
     },
     {
-      "bytes": 15924,
+      "bytes": 16501,
       "path": "docs/pro02/PAIRED_GENERATION_PUBLICATION_20261202.md",
-      "sha256": "09786d5773e9298619afe00af7aa79ee269169fada946f2b8b88823dff24e069"
+      "sha256": "aa0144f13d3644d91c783e36fd3e4604931574b5a477bde1c2737962c0e8cf37"
     }
   ],
   "compiler_input_transform": "Omit only @main from original MigrationPublicationControls helper; retain exact original source separately. No original entrypoint scenario execution.",
@@ -113,9 +113,9 @@
       "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
     },
     {
-      "bytes": 30738,
+      "bytes": 30753,
       "path": "Tests/HQ/otz-pro02-paired-generation-20261202/CorpusGenerationControls.swift",
-      "sha256": "961cce82a0d3cedf2a3db68973480e9d17996c47486ec205c16fedecb3dc0fd7"
+      "sha256": "08d50f9a4b37b5632324e4cb65f04b77db4d92a20161bf68a55696a9461f1488"
     }
   ],
   "kit_base": "968893c1eb902b7a78e227cb6df9aa26980f96f2",
@@ -124,7 +124,14 @@
   "kit_candidate_tree": "79134250d29d0bab5b6ff8f5e36e63c3958691ea",
   "kit_new_methods": 4,
   "kit_new_suite": "TorahCorpusGroupedPublicationTests",
-  "native_status": "NOT_RUN",
+  "native_r1": {
+    "compile_exit": 1,
+    "compile_log_sha256": "fd308d94891e461ca616f3e5152252c8e16a93d3b002d79a1e47484a1553e228",
+    "executed_controls": 0,
+    "job": "job_eadeb866957a",
+    "source": "5ec3953a6c35750f91f1fe9588221ce0b41264f8"
+  },
+  "native_status": "R1_COMPILE_FAILED_ZERO_CONTROLS; actor-isolation source correction awaits native R2",
   "real_corpus_device_claim": false,
   "source_review_corrections": [
     "Exact publishing/committed outcome equality; unknown outcome retains all members",

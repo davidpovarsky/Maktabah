@@ -29,6 +29,7 @@ enum CorpusGenerationControls {
          "requiredDatabase":{"compressedAssetSHA256":"\(sourceDigest)","canonicalSHA256":"\(databaseDigest)"}}
         """.utf8)
 
+    @MainActor
     struct State {
         let root: URL
         var shared: URL { root.appendingPathComponent("shared", isDirectory: true) }

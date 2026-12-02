@@ -110,3 +110,8 @@ The separate Kit change adds only four methods under TorahCorpusGroupedPublicati
 The small journal closure does not compile the bridge, BookmarkStore, coordinator, BootstrapAdapter, full distribution actor or SwiftUI settings. Those actual product files require the separately admitted Maktabah-iOS source compilation and native integration gate. Neither journal fixtures nor Kit unit controls substitute for that gate.
 
 The only previously verified physical corpus custody is the original 4,355,063,808-byte read-only seforim.db at the original owner's production-v40/corpus path on Google. No installed manifest/index pair was present there. Historical paired fixture paths were absent. This implementation performs no new scans or transfers and makes no actual real-corpus, engine, three-app, signed-iPad or final A01–A03 acceptance claim.
+
+
+## Native compiler correction, 2026-12-02
+
+The first native paired-control job (job_eadeb866957a) reached Apple Swift 6.4 but compiled zero controls: the nested fixture State did not inherit the enclosing main-actor isolation. The actual compiler log SHA-256 is fd308d94891e461ca616f3e5152252c8e16a93d3b002d79a1e47484a1553e228. State now explicitly uses @MainActor, matching the original fixture helper and all control entry points. No production journal or installer behavior changes. The failed attempt remains evidence; seven controls await the next actual native result.
