@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-12-02T01:36:01.479396+00:00",
+  "base": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+  "source_commit": "1f0ef0e481aedf9581b362ad86fee00c4e25d880",
+  "branch": "otz/pro01-action-section-contract-20261202",
+  "source_path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+  "source_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+  "commit_output": "[otz/pro01-action-section-contract-20261202 1f0ef0e481] Fix focused source windows below the requested segment limit\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 1 file changed, 2 insertions(+), 1 deletion(-)\n",
+  "status": "?? Tests/HQ/system-integration/action-section-contract-20261202/\n"
+}

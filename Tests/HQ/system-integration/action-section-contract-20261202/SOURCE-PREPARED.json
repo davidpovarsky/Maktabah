@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02T01:26:34.105557+00:00",
+  "source_path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+  "source_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+  "preimage_sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+  "diff_sha256": "8c2d407d3435fc07c764572439422b3a5b349b5e2b4f001369d581c21658a63d",
+  "change": "Remove impossible truncated-implies-full-limit condition; retain all other validation.",
+  "window_changed": false
+}

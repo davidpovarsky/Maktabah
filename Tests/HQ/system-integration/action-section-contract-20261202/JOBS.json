@@ -1,0 +1,35 @@
+{
+  "agent": "/root/intents_extensions",
+  "jobs": [
+    {
+      "id": "job_a2fd8fbc9edb",
+      "status": "succeeded",
+      "exit_code": 0,
+      "started_at": "2026-12-02T01:27:55.461997+00:00",
+      "finished_at": "2026-12-02T01:28:46.272373+00:00",
+      "duration_s": 50.81,
+      "output_truncated": false,
+      "timeout_s": 360
+    },
+    {
+      "id": "job_d32fc87e60ce",
+      "status": "failed",
+      "exit_code": 1,
+      "started_at": "2026-12-02T01:32:07.839032+00:00",
+      "finished_at": "2026-12-02T01:32:32.980776+00:00",
+      "duration_s": 25.14,
+      "output_truncated": false,
+      "timeout_s": 240
+    },
+    {
+      "id": "job_1da94595c9ce",
+      "status": "succeeded",
+      "exit_code": 0,
+      "started_at": "2026-12-02T01:34:20.519612+00:00",
+      "finished_at": "2026-12-02T01:34:42.120924+00:00",
+      "duration_s": 21.6,
+      "output_truncated": false,
+      "timeout_s": 240
+    }
+  ]
+}
