@@ -1,0 +1,301 @@
+{
+  "allFinalCompiledInputsMatch": true,
+  "base": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "changedInputsBetweenAttempts": [
+    "Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift",
+    "Tests/HQ/system-integration/otzaria-public-identity/run_controls.py"
+  ],
+  "counts": {
+    "affectedExecuted": 2,
+    "affectedPassed": 2,
+    "initialExecuted": 55,
+    "initialFailed": 2,
+    "initialPassed": 53,
+    "uniqueCovered": 55
+  },
+  "coverage": [
+    {
+      "name": "real_Core_public_resolver_returns_numeric_identity",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "real_Core_contextual_TOC_resolution_uses_public_locator",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "real_Core_missing_reference_preserves_notFound_value",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_catalog_257_rows_has_constant_DB_call_cost_and_preserves_metadata",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "empty_and_past_end_source_pages_require_no_catalog_or_identity_read",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_private_and_numeric_inputs_roundtrip_without_changing_lines",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "TOC_and_navigation_preserve_original_order_limit_and_private_provider_input",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_original_mapper_section_focus_uses_unchanged_strict_window",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "section_projection_preserves_translation_versions_links_navigation_and_origin",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "related_and_commentary_outputs_are_public_and_use_original_numeric_relationship_input",
+      "receipt": "controls-attempt-03/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "search_scope_and_private_or_numeric_hits_preserve_public_contract",
+      "receipt": "controls-attempt-03/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_public_codec_still_rejects_private_source_path",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "non_Otzaria_helpers_bypass_identity_DB_and_keep_original_prefix_guard",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_canonical_roundtrip_absence_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_numeric_roundtrip_absence_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_numeric_input_must_match_actual_resolved_book_ID",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_duplicateID",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_duplicateCanonical",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_foreignBackend",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_nonRoot",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_zeroID",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_missingSourceRow",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_rejects_crossPublicPath",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "live_bulk_rejects_impossible_canonical_numeric_alias_2",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "live_bulk_rejects_impossible_canonical_numeric_alias_book:002",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "live_bulk_rejects_impossible_canonical_numeric_alias_ +2 ",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "live_bulk_rejects_impossible_canonical_numeric_alias_book:-1",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "live_bulk_rejects_impossible_canonical_numeric_alias_0",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "facade_injected_bulk_rejects_impossible_canonical_numeric_alias",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_preserves_original_private_or_same_ID_alias_/2",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_preserves_original_private_or_same_ID_alias_92233720368547758080",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_preserves_original_private_or_same_ID_alias_book:92233720368547758080",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_preserves_original_private_or_same_ID_alias_book:001",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_section",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_segment",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_previous",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_next",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_foreignBackend",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_negativeLine",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_wrongPositionKind",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "returned_section_rejects_unproved_outsideWindow",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_source_generation_change_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_source_generation_change_overrides_missing_lookup",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_source_selection_change_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_source_selection_change_overrides_missing_lookup",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_source_profile_change_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_source_profile_change_overrides_missing_lookup",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_source_path_change_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "selected_source_path_change_overrides_missing_lookup",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk_source_change_overrides_callback_error",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "provider_catalog_generation_change_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "provider_section_generation_change_rejects",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "public_input_revisions_private_keys_and_noncanonical_numeric_keys_reject",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "public_catalog_supplied_record_requires_exact_original_membership",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "name": "deadline_and_cancelled_empty_page_still_fail_before_early_return",
+      "receipt": "controls-attempt-02/RESULT.json",
+      "status": "PASS"
+    }
+  ],
+  "createdAt": "2026-12-02T01:29:36.901202+00:00",
+  "limits": [
+    "This is composed coverage from genuine retained runs, not a single final55 replay.",
+    "The two changed expectations follow unchanged original relatedRefs capability and search precision contracts.",
+    "DB/provider callbacks and readiness evidence are synthetic. Original mapper/Core resolver and full facade execute.",
+    "No original15, original peer baseline, Core dependency suite, Apple SDK build or native runtime was rerun."
+  ],
+  "productionUnchangedAcrossExecutedControls": true
+}

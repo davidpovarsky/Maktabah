@@ -1,0 +1,23 @@
+/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/controls-attempt-01/inputs/Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift:445:60: error: type 'BackendID' has no member 'sefariaLegacy'
+443 |         }
+444 |         add("non_Otzaria_helpers_bypass_identity_DB_and_keep_original_prefix_guard") {
+445 |             let c = Fixtures.reset(); c.activeBackendID = .sefariaLegacy
+    |                                                            `- error: type 'BackendID' has no member 'sefariaLegacy'
+446 |             c.sourceWorks = [.init(locator: .init(backend: .sefariaLegacy, workKey: "Genesis", position: .canonicalRef("Genesis")),
+447 |                                    title: "Genesis", heTitle: "בראשית", categories: [], description: nil)]
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/controls-attempt-01/inputs/Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift:483:95: error: type 'BackendID' has no member 'sefariaLegacy'
+481 |                 case "duplicateID": rows.append(.init(id: 1, backendLocator: .init(backend: .otzaria, workKey: "other", position: .legacyLine(0))))
+482 |                 case "duplicateCanonical": rows.append(.init(id: 3, backendLocator: rows[0].backendLocator))
+483 |                 case "foreignBackend": rows[0] = .init(id: 1, backendLocator: .init(backend: .sefariaLegacy, workKey: Fixtures.key(1), position: .legacyLine(0)))
+    |                                                                                               `- error: type 'BackendID' has no member 'sefariaLegacy'
+484 |                 case "nonRoot": rows[0] = .init(id: 1, backendLocator: Fixtures.locator(line: 1182, key: Fixtures.key(1)))
+485 |                 case "zeroID": rows[0] = .init(id: 0, backendLocator: rows[0].backendLocator)
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/controls-attempt-01/inputs/Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift:537:88: error: type 'BackendID' has no member 'sefariaLegacy'
+535 |                         let locator: TextLocator
+536 |                         switch position {
+537 |                         case "foreignBackend": locator = Fixtures.locator(1, backend: .sefariaLegacy)
+    |                                                                                        `- error: type 'BackendID' has no member 'sefariaLegacy'
+538 |                         case "negativeLine": locator = Fixtures.locator(line: -1)
+539 |                         case "wrongPositionKind": locator = .init(backend: .otzaria, workKey: "book:1", position: .canonicalRef("book:1"))

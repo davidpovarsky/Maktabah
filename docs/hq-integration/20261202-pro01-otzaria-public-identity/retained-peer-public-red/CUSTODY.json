@@ -1,0 +1,48 @@
+{
+  "copiedVerbatim": true,
+  "files": [
+    {
+      "bytes": 5884,
+      "name": "RESULT.json",
+      "sha256": "de33118f7c7c53452b771caed1f9d733f5da771bd63b5f67660c8d02a1b70452"
+    },
+    {
+      "bytes": 1759,
+      "name": "PublicResolverControl.swift",
+      "sha256": "aadea54a97235683b496b84d296da45131394ffa0667b92ef2ea68da96ff50bb"
+    },
+    {
+      "bytes": 449,
+      "name": "control.stdout.log",
+      "sha256": "7bf431215fd7ddb8d58495647542ff3f12185695e2295568bcca4c1ee0785355"
+    },
+    {
+      "bytes": 0,
+      "name": "control.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7268,
+      "name": "OriginalCoreReceipt.json",
+      "sha256": "6a2451006c30ffe256c3ff945f6114b55d6d6e397dbafa8891e61afbc6da3503"
+    },
+    {
+      "bytes": 2244,
+      "name": "INPUTS.json",
+      "sha256": "3e6bd05ad7f723bf278cc0a4b3d25e46cc88c601fc58f9dad7f9c878364c6ea3"
+    }
+  ],
+  "historicalPrivatePathExpectationPreserved": true,
+  "rerun": false,
+  "source": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-20261201/build/artifacts/otz-pro03-action-identity-review-20261202/c908-on-c7ee/public-resolver-repro-01"
+}

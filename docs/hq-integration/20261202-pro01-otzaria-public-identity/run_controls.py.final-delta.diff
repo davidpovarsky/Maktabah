@@ -1,0 +1,38 @@
+--- retained-attempt-02/Tests/HQ/system-integration/otzaria-public-identity/run_controls.py
++++ final/Tests/HQ/system-integration/otzaria-public-identity/run_controls.py
+@@ -51,7 +51,7 @@
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--output", type=Path, required=True)
+-    parser.add_argument("--only")
++    parser.add_argument("--only", action="append")
+     args = parser.parse_args()
+     out = args.output.resolve()
+     out.mkdir(parents=True, exist_ok=False)
+@@ -60,6 +60,7 @@
+     report = {
+         "scope": "New full actual facade + live owner proof + original mapper + real original Core resolver source controls",
+         "base": BASE, "sourceHEAD": git("rev-parse", "HEAD").decode().strip(),
++        "requestedControlNames": args.only,
+         "nativeExecuted": False, "originalDatabaseExecuted": False,
+         "originalProviderRuntimeExecuted": False, "old15Executed": False,
+         "inputs": inputs, "commands": commands,
+@@ -153,10 +154,17 @@
+             *compiled, "-o", out / "controls"], 240)
+         if result.returncode: raise RuntimeError("Focused actual-source compilation failed")
+         argv = [out / "controls"]
+-        if args.only: argv.extend(["--only", args.only])
++        for name in args.only or []: argv.extend(["--only", name])
+         result = run("controls", argv, 120)
+         report["controls"] = json.loads(result.stdout)
+         assert report["controls"]["count"] > 0
++        rows = report["controls"]["cases"]
++        assert report["controls"]["count"] == len(rows)
++        assert len({row["name"] for row in rows}) == len(rows)
++        assert report["controls"]["passed"] + report["controls"]["failed"] == len(rows)
++        if args.only:
++            assert len(args.only) == len(set(args.only))
++            assert {row["name"] for row in rows} == set(args.only), "Executed control selection differs"
+         report["status"] = "PASS" if result.returncode == 0 else "FAIL"
+         for row in inputs:
+             assert digest(read_actual(ROOT, row["path"])) == row["sha256"], "Input changed during controls"

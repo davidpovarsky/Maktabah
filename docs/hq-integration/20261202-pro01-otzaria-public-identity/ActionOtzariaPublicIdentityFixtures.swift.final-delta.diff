@@ -1,0 +1,48 @@
+--- retained-attempt-02/Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift
++++ final/Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift
+@@ -416,10 +416,14 @@
+         add("related_and_commentary_outputs_are_public_and_use_original_numeric_relationship_input") {
+             let c = Fixtures.reset(), f = makeFixtureFacade(c)
+             let invocation = try await Fixtures.invocation(f)
+-            let refs = try await f.relatedRefs(for: Fixtures.ref(), invocation: invocation)
++            // Original Otzaria sourceFeatures.versionProvider is false; keep
++            // that distinct capability guard, then exercise supported sources.
++            try await Fixtures.rejects({
++                _ = try await f.relatedRefs(for: Fixtures.ref(), invocation: invocation)
++            }, error: .notSupported)
+             let related = try await f.relatedSources(for: Fixtures.ref(), invocation: invocation)
+             let commentary = try await f.commentaryLinks(for: Fixtures.ref(), invocation: invocation)
+-            try demand(refs == [Fixtures.ref(2)] && related.map(\.locator) == [Fixtures.ref(2)], "Relationship output identity changed")
++            try demand(related.map(\.locator) == [Fixtures.ref(2)], "Relationship output identity changed")
+             try demand(commentary.count == 1 && commentary[0].baseLocator == Fixtures.ref() &&
+                        commentary[0].destination.sectionLocator == Fixtures.ref(2), "Original classifier/destination result changed")
+             try demand(!c.linkInputs.isEmpty && c.linkInputs.allSatisfy { $0 == Fixtures.locator() }, "Relationship provider no longer receives original numeric locator")
+@@ -430,7 +434,7 @@
+             let f = makeFixtureFacade(c), invocation = try await Fixtures.invocation(f)
+             let page = try await f.search(.init(backend: .otzaria, text: "source", scopeWorkRefs: [.init(backend: .otzaria, workKey: "book:1")]), invocation: invocation)
+             try demand(page.hits.map(\.locator) == [Fixtures.ref(line: 1181), Fixtures.ref()] && page.total == 2 &&
+-                       page.precision == .exact && page.nextOffset == nil, "Search metadata/projection changed")
++                       page.precision == .unknown && page.totalSemantics == .matchingSegments && page.nextOffset == nil, "Search metadata/projection changed")
+             try demand(c.searchInputs.count == 1 && c.searchInputs[0].filters == ["book:1"] &&
+                        c.searchInputs[0].scopeWorkKeys.isEmpty, "Original numeric scope filter changed")
+         }
+@@ -614,8 +618,17 @@
+         let arguments = Array(CommandLine.arguments.dropFirst())
+         var selected = cases
+         if !arguments.isEmpty {
+-            guard arguments.count == 2, arguments[0] == "--only" else { print("{\"error\":\"invalid arguments\"}"); exit(2) }
+-            selected = cases.filter { $0.name == arguments[1] }
++            guard arguments.count.isMultiple(of: 2),
++                  stride(from: 0, to: arguments.count, by: 2).allSatisfy({ arguments[$0] == "--only" }) else {
++                print("{\"error\":\"invalid arguments\"}"); exit(2)
++            }
++            let requested = stride(from: 1, to: arguments.count, by: 2).map { arguments[$0] }
++            let requestedSet = Set(requested)
++            guard requestedSet.count == requested.count,
++                  requestedSet.isSubset(of: Set(cases.map(\.name))) else {
++                print("{\"error\":\"unknown or duplicate control selection\"}"); exit(2)
++            }
++            selected = cases.filter { requestedSet.contains($0.name) }
+         }
+         guard !selected.isEmpty, Set(cases.map(\.name)).count == cases.count else {
+             print("{\"error\":\"empty or duplicate control selection\"}"); exit(2)

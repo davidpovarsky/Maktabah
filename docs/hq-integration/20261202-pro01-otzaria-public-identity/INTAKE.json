@@ -1,0 +1,14 @@
+{
+  "base": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "branch": "otz/pro01-otzaria-public-identity-20261202",
+  "createdUTC": "2026-12-02T00:51:08.853319+00:00",
+  "initialization": "Reconciled exact empty no-checkout index; explicit read-tree -mu HEAD populated approved sparse inputs only",
+  "nativeExecuted": false,
+  "ownedExistingPaths": {
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": "5cd47ba8161ffba0c6c2d3a47b78f8e766e38efa6f27b0efd4ffb37a7d7cee7e",
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": "642b3ab8b7394b2151b3961edce366ea073f5894fd6369fb0a9464fb5ee2b364"
+  },
+  "scope": "App-owned public numeric/private source identity boundary; Core/codec/provider/window unchanged",
+  "testsExecuted": false,
+  "worktree": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OtzariaPublicIdentity"
+}

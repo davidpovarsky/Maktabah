@@ -1,0 +1,24 @@
+{
+  "apiSHA256": "3d798575ec8dbb5e332a1a27cd4a330c5857283fa411c0c835cf5a44c97712f7",
+  "base": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "correction": "Original resolver numeric canonical identity precondition enforced in both bulk boundaries",
+  "createdAt": "2026-12-02T01:19:00.368520+00:00",
+  "diffSHA256": "6e990bd9daace80040b260037b690a9021703389b8c1a4aeb7accaf90f5b2af9",
+  "files": [
+    {
+      "bytes": 69886,
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "retainedPath": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/source-api-v4/ActionBackendCoordinatorFacade.swift",
+      "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca"
+    },
+    {
+      "bytes": 36179,
+      "path": "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "retainedPath": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/source-api-v4/ActionLiveBackendBridge.swift",
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba"
+    }
+  ],
+  "nativeExecuted": false,
+  "sourceControlCompileExecuted": false,
+  "version": 4
+}
