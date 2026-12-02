@@ -1,0 +1,419 @@
+{
+  "actual_sqlite_and_original_reading_unit_service": true,
+  "baseline_execution": false,
+  "boundary_inputs": {
+    "ReadingActionPublicationBoundary.swift": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+    "ReadingActualFacadeComposition.swift": "f5e9bcae444f6d7eafb6825b5c6eafbab2359caaf031fe395b2927bee5234ba8",
+    "ReadingConsumerAcceptance.swift": "49520af4584318c7cc2a1ead3cfb20ca776e75913e94febd6a1be5c13bb8935d",
+    "ReadingSourceBoundary.swift": "1c1dd66cfd2f397dcbe31805fa48880aad8e27a48fe1eaf03bbed072325d339a"
+  },
+  "commands": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-D",
+        "MAKTABAH_EXTENSION",
+        "-D",
+        "FIXED_READING_UNIT",
+        "-module-cache-path",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/ModuleCache",
+        "-Xcc",
+        "-fmodules-cache-path=/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/ModuleCache",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/SQLite3",
+        "-import-objc-header",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/dependencies/libzstd-dev/usr/include/zstd.h",
+        "-Xlinker",
+        "-l:libzstd.so.1",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/reading-consumer-controls",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryTextSectionWindow.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Offline/SefariaExportModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Core/Database/SQLiteDatabase.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Core/TextProcessing/StringInterner.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Core/TextProcessing/String+Arabic.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Features/Library/Models/BooksData.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Features/Reader/Models/TOC.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Core/String+OtzariaText.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Data/OtzariaSchema.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Domain/OtzariaModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalBookTextDependency.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalProviderMethods.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalSearchIdentity.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalInspectorMapper.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalReadingUnitSideCache.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingSourceBoundary.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/FullActualPublicIdentityFacade.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingActualFacadeComposition.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingActionPublicationBoundary.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/PlatformBoundary.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingConsumerAcceptance.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/MaktabahBackgroundCore.o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/OtzariaActionCore.o"
+      ],
+      "exit_code": 0,
+      "log_sha256": "dc233564fd0a462ce5ab69bb32cf8356218ef4363f75609ba1daabcb00268133",
+      "name": "compile-original-reading-consumers"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/reading-consumer-controls",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/reading-source.sqlite"
+      ],
+      "exit_code": 1,
+      "log_sha256": "fe5d463256ea3dcd552862079a75a8089e811f11bfba54f0102af25aa814a837",
+      "name": "reading-consumer-controls"
+    }
+  ],
+  "compiled_source_sha256": {
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/FullActualPublicIdentityFacade.swift": "060b40370fb1cd1bd7103e64c63723715f156e51fdc395fd32ca122c6c8ff580",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalBookTextDependency.swift": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalInspectorMapper.swift": "66b8f2d1374db46166ed006b19e5f071f2239343c59aee664c757ce6a5b61b7c",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalProviderMethods.swift": "9d8be8e90fa95f0380de3195227f762044ec8c38573e1304cc11b3bf591c2125",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalReadingUnitSideCache.swift": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/OriginalSearchIdentity.swift": "9c02c4df9f8547dea0454bf92151eeeb546a41f02313fe56fa6d7b0a6bb32462",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/PlatformBoundary.swift": "2f315873bb03866f07679c6aad1b4acb8396c15b812c919a8d90f7e8947f559e",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingActionPublicationBoundary.swift": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingActualFacadeComposition.swift": "2cbbdf55296b9f870ae8e31eee1ec0834a02e55bf1ddc7634576dbe97a78e902",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingConsumerAcceptance.swift": "49520af4584318c7cc2a1ead3cfb20ca776e75913e94febd6a1be5c13bb8935d",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/ReadingSourceBoundary.swift": "15e82512f1c0c9232b479e5c4526fb54f40ca59660d81672ef382b1eac83df6f",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Core/Database/SQLiteDatabase.swift": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Core/TextProcessing/String+Arabic.swift": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Core/TextProcessing/StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Features/Library/Models/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Features/Reader/Models/TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift": "c44d8268c1dfb60ebb2570639ae7b4fc9f8667153cdc6816f77d62e5213b9582",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Data/OtzariaSchema.swift": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Domain/OtzariaModels.swift": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Offline/SefariaExportModels.swift": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence/public-api-green-attempt3/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690"
+  },
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "created_at": "2026-12-02T01:18:01.975564+00:00",
+  "exit_code": 1,
+  "fixture_database_contains_user_data": false,
+  "fixture_database_sha256": "96dec9dda21f69fe9aca906b14dad0901acca0308c20a55c0a9367956a1ae00b",
+  "head": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+  "method_slices": {
+    "ActionLiveBackendBridge.publicReference": {
+      "original_slice_sha256": "c288fa93a87cea4681cfa238f3ed8a04f0020168e1eadb239c772d4f0d35be8e"
+    },
+    "ActionLiveOtzariaWorkIdentity": {
+      "original_slice_sha256": "f605908d64c9e4448d2350a9946e738feccc8830cdc66a703c0b51d06059789b"
+    },
+    "OtzariaInspectorDocumentMapper": {
+      "original_slice_sha256": "66b8f2d1374db46166ed006b19e5f071f2239343c59aee664c757ce6a5b61b7c"
+    },
+    "OtzariaReadingUnitSideCache": {
+      "original_slice_sha256": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537"
+    },
+    "OtzariaSearchHitIdentity": {
+      "original_slice_sha256": "dd470eae3e9adbb099c03cd53f099995de061d166d56254eaa93abfa86fe83a2"
+    },
+    "func fetchAllBooks()": {
+      "original_slice_sha256": "297e3dbf48f13ba00f7c474c143c2a8abf4bc6883c17a06a55ae2a8aca16768a"
+    },
+    "func fetchBook(byId ": {
+      "original_slice_sha256": "5885b2cbf46670bf57801aa6a6ff511c9534d70a6eb6fa69d1b7407a8d09df8a"
+    },
+    "func generationSnapshot()": {
+      "original_slice_sha256": "71b624171e2c8c72aac89441990cab109208a8fd0c2cd0e7b318cf0a7db12292"
+    },
+    "func getTOCEntries(for ": {
+      "original_slice_sha256": "2986c4eb55c72fde4cbc664e643360ab4ee32ebca30e5d28c19668eb9be0f57f"
+    },
+    "func navigationItems(for ": {
+      "original_slice_sha256": "396bd12071f34df1101e8f7540a98fb760223d129219949f9a5a37a01bc042d9"
+    },
+    "func normalizedLocator(": {
+      "original_slice_sha256": "8ad0118ddb9348ad5196ad622fe4ca2918ca9e98a602ec58c578c885062ae2e4"
+    },
+    "func removingHarakat()": {
+      "original_slice_sha256": "a87d8535f14593ce0590f5d0105c6d7e075d4f859502c13775f29bd020997523"
+    },
+    "func resolveBook(stableKey: ": {
+      "original_slice_sha256": "cd5a096e70d026c37160e66165badbd95ecc41c9be9e0acdd65db766944e9ec2"
+    },
+    "func section(at ": {
+      "original_slice_sha256": "958db0671cc632afa71a0342b09fbc2c3f02d41a29e1bf71c5c39cc66e094a03",
+      "selected_body_sha256": "f910022c978d6c7ea05f5d8fb675a3f10b2f0a390fa7e5e142d7db8e1723210e"
+    },
+    "func tableOfContents(for ": {
+      "original_slice_sha256": "6f9a0435f6cefacb852aedb3c0b9cd2ff486ea9f314a173c88b94fb24924cd92",
+      "selected_body_sha256": "cc8079b389a231638a4f999850dcea6ba59f58de2151544901c5d7a7ecc16311"
+    },
+    "func withCachedReadingUnit(": {
+      "original_slice_sha256": "f2d118d2deb739099c845897169601da27614fc85dd568a75c6d095daca64852"
+    },
+    "func withDatabase<": {
+      "original_slice_sha256": "4c8fd17369f42768b5f3224fce7ae5f02fc1cfa6dccec1705f3442e38172be82"
+    },
+    "func withReadingUnitService<": {
+      "original_slice_sha256": "b3d259d456bb32a9ce9402c4fac6e04ef0c3ae610d1db13491c19b7a5e97de66"
+    }
+  },
+  "native_runtime_executed": false,
+  "original_inputs": {
+    "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+    "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+    "Source/Core/Database/SQLiteDatabase.swift": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138",
+    "Source/Core/TextProcessing/String+Arabic.swift": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
+    "Source/Core/TextProcessing/String+TextCleaning.swift": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+    "Source/Core/TextProcessing/StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+    "Source/Features/Library/Models/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+    "Source/Features/Reader/Models/TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": "c44d8268c1dfb60ebb2570639ae7b4fc9f8667153cdc6816f77d62e5213b9582",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "Source/Otzaria/App/OtzariaAppContainer.swift": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4",
+    "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift": "846c645ac89dfa5517f8de13b82a593b7869f1983191e17517344d317ced514b",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad",
+    "Source/Otzaria/Domain/OtzariaModels.swift": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68",
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "Source/Sefaria/Domain/SefariaModels.swift": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+    "Source/Sefaria/Offline/SefariaExportModels.swift": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+    "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690",
+    "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d"
+  },
+  "prerequisite_base": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+  "prerequisite_inputs": {
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/source-api-v3/ActionBackendCoordinatorFacade.swift": "060b40370fb1cd1bd7103e64c63723715f156e51fdc395fd32ca122c6c8ff580",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OtzariaPublicIdentity-20261202/source-api-v3/ActionLiveBackendBridge.swift": "3635b790f2dadc268dd09c15c0bd8b4c8afc78d36b58dccfa1d7a8b6cd5cc650"
+  },
+  "prerequisite_inputs_unchanged": true,
+  "prerequisite_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+  "prior_catalog_or_hybrid_controls_rerun": false,
+  "provider_ios_branch_selected_for_linux": true,
+  "result": {
+    "controls": [
+      {
+        "name": "original SQLite units and mapper retain canonical/numeric distinction",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical filepath Quick Look displays original mapped text",
+        "status": "PASS"
+      },
+      {
+        "name": "readable no-TOC zero-start book previews its actual line zero",
+        "status": "PASS"
+      },
+      {
+        "name": "readable no-TOC nonzero-start book uses actual line seventeen",
+        "status": "PASS"
+      },
+      {
+        "name": "first source line zero reaches original resolver and Action bridge with focus zero",
+        "status": "PASS"
+      },
+      {
+        "name": "filepath identity plus no-TOC zero preserves both original properties",
+        "status": "PASS"
+      },
+      {
+        "name": "exact later focus survives bounded preview after identity join",
+        "status": "PASS"
+      },
+      {
+        "name": "unproven key never receives positive numeric fallback",
+        "status": "PASS"
+      },
+      {
+        "name": "same-line foreign returned book is rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "foreign adjacent locator is rejected instead of relabelled",
+        "status": "PASS"
+      },
+      {
+        "name": "selection ABA retires provider result",
+        "status": "PASS"
+      },
+      {
+        "name": "profile change retires provider result",
+        "status": "PASS"
+      },
+      {
+        "name": "same-path database generation change retires provider result",
+        "status": "PASS"
+      },
+      {
+        "name": "source path change retires provider result",
+        "status": "PASS"
+      },
+      {
+        "name": "caller window guard spans actual provider await",
+        "status": "PASS"
+      },
+      {
+        "name": "expired original invocation cannot read or publish",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellation after actual source load prevents publication",
+        "status": "PASS"
+      },
+      {
+        "name": "existing result byte bound still applies to original source text",
+        "status": "PASS"
+      },
+      {
+        "name": "book with no actual source lines stays unavailable",
+        "status": "PASS"
+      },
+      {
+        "name": "translation metadata and real previous-zero survive canonicalization",
+        "status": "PASS"
+      },
+      {
+        "error": "assertion(\"public catalog identity/order changed\")",
+        "name": "public catalog entities retain source order and numeric original identity",
+        "status": "FAIL"
+      },
+      {
+        "name": "public work search and selected numeric book rejoin actual private source",
+        "status": "PASS"
+      },
+      {
+        "name": "public numeric sourceText retains exact later focus and actual source text",
+        "status": "PASS"
+      },
+      {
+        "name": "public numeric no-TOC sourceText uses actual canonical first zero",
+        "status": "PASS"
+      },
+      {
+        "name": "public numeric compact preview rejoins actual canonical filepath",
+        "status": "PASS"
+      },
+      {
+        "error": "assertion(\"unexpected error: actionFailed(OtzariaActionCore.ActionResult(apiVersion: 1, requestId: 7269A123-0578-4CB9-8F81-DEAE56F4878A, action: \\\"reader.getSection\\\", status: OtzariaActionCore.ActionStatus.failed, data: nil, error: Optional(OtzariaActionCore.ActionFailure(code: \\\"invalid_backend_response\\\", message: \\\"Action could not complete (invalid_backend_response).\\\", retryable: false, field: nil, retryAfterMs: nil)), candidates: nil, backend: Optional(OtzariaActionCore.ActionBackendID.otzaria), backendGeneration: nil, effects: nil, next: nil, completedAt: nil))\")",
+        "name": "sourceText outer witness rejects change after successful original inner section",
+        "status": "FAIL"
+      },
+      {
+        "name": "matching books outer witness rejects change after original resolve action",
+        "status": "PASS"
+      },
+      {
+        "name": "selected work outer witness rejects ABA after original resolve action",
+        "status": "PASS"
+      },
+      {
+        "name": "other engines retain existing navigation policy",
+        "status": "PASS"
+      }
+    ],
+    "failed": 2,
+    "native_runtime_executed": false,
+    "passed": 27,
+    "public_route_presented": false,
+    "scope": "original SQLite reading/provider/mapper/identity consumers; explicit platform boundaries"
+  },
+  "reused_core_dependencies": {
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift": "6cdc5107466ad124422c73064ac5d9996491ecf90e7dc67b0a39d21842661494",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+    "Source/ChavrusaText/SystemIntegration/Background/Package.swift": "30810ec0842475583fc7271936e99dbe2ee86d07fe92a5882e1b925eeaad8438",
+    "Source/Otzaria/Actions/Package.swift": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+  },
+  "reused_core_object_sha256": {
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/MaktabahBackgroundCore.o": "2169527552a4661103c1f220567c8efb4b80509495029c271651845e5302b465",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/OtzariaActionCore.o": "87cfad86d697f0c0b9a0cc4b0717111669bde77f8e66012563718b9a5ff4cdda"
+  },
+  "reused_core_receipt_sha256": "b25a59f181ec3c4fbf7db25b1c874e3153236ee28d288353de0dce9b07fc6b77",
+  "reused_module_sha256": {},
+  "runner_sha256": "ee291d4367afe5e5f0752c0e2a8d3a560743d0acb7275d63d357ecb5edbbea0a",
+  "source_baseline": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+  "whole_app_compiled": false,
+  "zstd_header_sha256": "41d0f43747d0dee56f60bd10aed262f193d725b7e11eb9e94aa4ad80183c7da8"
+}

@@ -1,0 +1,225 @@
+{
+  "created_at": "2026-12-02T01:37:54.503256+00:00",
+  "scope": "31 distinct controls observed passing across source-bound incremental receipts, not one final31-case run",
+  "controls": {
+    "original SQLite units and mapper retain canonical/numeric distinction": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "canonical filepath Quick Look displays original mapped text": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "readable no-TOC zero-start book previews its actual line zero": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "readable no-TOC nonzero-start book uses actual line seventeen": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "first source line zero reaches original resolver and Action bridge with focus zero": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "filepath identity plus no-TOC zero preserves both original properties": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "exact later focus survives bounded preview after identity join": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "unproven key never receives positive numeric fallback": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "same-line foreign returned book is rejected": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "foreign adjacent locator is rejected instead of relabelled": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "selection ABA retires provider result": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "profile change retires provider result": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "same-path database generation change retires provider result": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "source path change retires provider result": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "caller window guard spans actual provider await": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "expired original invocation cannot read or publish": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "cancellation after actual source load prevents publication": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "existing result byte bound still applies to original source text": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "book with no actual source lines stays unavailable": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "translation metadata and real previous-zero survive canonicalization": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "public work search and selected numeric book rejoin actual private source": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "public numeric sourceText retains exact later focus and actual source text": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "public numeric no-TOC sourceText uses actual canonical first zero": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "public numeric compact preview rejoins actual canonical filepath": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "matching books outer witness rejects change after original resolve action": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "selected work outer witness rejects ABA after original resolve action": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "other engines retain existing navigation policy": {
+      "receipt": "public-v3.json",
+      "receipt_sha256": "c92ff5e4c57f5dff35234cb5a0215e341bad969c21d2b4fc5b18315d7346c950",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "e3d33e242ae472144d31f1c2a000dc33a4bba1ec4ed00dfcd89e62a730a26d2a",
+      "core_override": null
+    },
+    "public catalog entities retain source order and numeric original identity": {
+      "receipt": "public-v4-focused.json",
+      "receipt_sha256": "f0ab14f43f2bb7f764e5197fb8d3a1140849167de2ade4c30e1d4e6043ca8a01",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "core_override": null
+    },
+    "sourceText outer witness rejects change after successful original inner section": {
+      "receipt": "public-v4-focused.json",
+      "receipt_sha256": "f0ab14f43f2bb7f764e5197fb8d3a1140849167de2ade4c30e1d4e6043ca8a01",
+      "service_sha256": "4873a7c8ede9dd83c3c644104fa76298394c177eacfd7c5db9e4a207e7e5134e",
+      "api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "core_override": null
+    },
+    "root absence after fresh empty-source admission preserves outer stale precedence": {
+      "receipt": "root-empty-source-focused.json",
+      "receipt_sha256": "88e20a369796ff1677ffc9d332ea0ee0b11291c621d94e8a55e5531ffe3bc3bd",
+      "service_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+      "api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "core_override": null
+    },
+    "public sourceText default bound accepts actual shorter focused suffix": {
+      "receipt": "default32-core-fixed.json",
+      "receipt_sha256": "d5268e14bc40da710978191a74aa414718cdb77833537cc612b1507454aed032",
+      "service_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+      "api_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90",
+      "core_override": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7"
+    }
+  },
+  "native_executed": false,
+  "old_catalog17_hybrid11_menu92_rerun": false
+}

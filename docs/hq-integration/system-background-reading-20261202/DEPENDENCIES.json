@@ -1,0 +1,33 @@
+{
+  "base": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+  "source_commit": "1f795da5cebcc2562c3fdffb0dd74eca75cd1d32",
+  "source_path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+  "source_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+  "preimage_sha256": "2d245fb402f3398739ff2d1fab8fa0519c5e7ac2e880dd8ffdf73cc6f836ea8e",
+  "required_source_commits": [
+    {
+      "sha": "c49aed1371dc906a8c690897dfc2b545be555b8f",
+      "parent": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+      "purpose": "Original app-owned private/public Otzaria identity APIs and current source proof",
+      "facade_sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+      "live_bridge_sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "api_v4_manifest_sha256": "912e1154671a1d720bdeffb00205e09aecb816a1b6144f5c578ecf3b48018c90"
+    },
+    {
+      "sha": "1f0ef0e481aedf9581b362ad86fee00c4e25d880",
+      "parent": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+      "purpose": "Original Core accepts truthful truncated focused suffix shorter than requested bound",
+      "action_executor_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+      "core_object_sha256": "dedf26a556bbf2f601bb72a5762bb2e00055e136ffe9b02401a3ce89f0865197",
+      "core_build_receipt_sha256": "a0d166182de4b7bd02b20edcd9ca7f0690ab1f0395d7bfa925771a3d934b2ea1",
+      "core_source_manifest_sha256": "07a588b424d5ec4dd0aaf32da76e723ccee91d955000237445db45d82ca945cd"
+    }
+  ],
+  "new_composition_overload_required_by_service": false,
+  "router_and_menu_included": false,
+  "test_build_or_native_execution_during_publication": false,
+  "distinct_incremental_pass_controls": 31,
+  "one_final_31_case_run_claimed": false,
+  "raw_prior_evidence_root": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-Reading-evidence",
+  "unchanged_background_object_sha256": "2169527552a4661103c1f220567c8efb4b80509495029c271651845e5302b465"
+}

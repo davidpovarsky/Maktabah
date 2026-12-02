@@ -1,0 +1,127 @@
+{
+  "controls" : [
+    {
+      "name" : "original SQLite units and mapper retain canonical\/numeric distinction",
+      "status" : "PASS"
+    },
+    {
+      "name" : "canonical filepath Quick Look displays original mapped text",
+      "status" : "PASS"
+    },
+    {
+      "name" : "readable no-TOC zero-start book previews its actual line zero",
+      "status" : "PASS"
+    },
+    {
+      "name" : "readable no-TOC nonzero-start book uses actual line seventeen",
+      "status" : "PASS"
+    },
+    {
+      "name" : "first source line zero reaches original resolver and Action bridge with focus zero",
+      "status" : "PASS"
+    },
+    {
+      "name" : "filepath identity plus no-TOC zero preserves both original properties",
+      "status" : "PASS"
+    },
+    {
+      "name" : "exact later focus survives bounded preview after identity join",
+      "status" : "PASS"
+    },
+    {
+      "name" : "unproven key never receives positive numeric fallback",
+      "status" : "PASS"
+    },
+    {
+      "name" : "same-line foreign returned book is rejected",
+      "status" : "PASS"
+    },
+    {
+      "name" : "foreign adjacent locator is rejected instead of relabelled",
+      "status" : "PASS"
+    },
+    {
+      "name" : "selection ABA retires provider result",
+      "status" : "PASS"
+    },
+    {
+      "name" : "profile change retires provider result",
+      "status" : "PASS"
+    },
+    {
+      "name" : "same-path database generation change retires provider result",
+      "status" : "PASS"
+    },
+    {
+      "name" : "source path change retires provider result",
+      "status" : "PASS"
+    },
+    {
+      "name" : "caller window guard spans actual provider await",
+      "status" : "PASS"
+    },
+    {
+      "name" : "expired original invocation cannot read or publish",
+      "status" : "PASS"
+    },
+    {
+      "name" : "cancellation after actual source load prevents publication",
+      "status" : "PASS"
+    },
+    {
+      "name" : "existing result byte bound still applies to original source text",
+      "status" : "PASS"
+    },
+    {
+      "name" : "book with no actual source lines stays unavailable",
+      "status" : "PASS"
+    },
+    {
+      "name" : "translation metadata and real previous-zero survive canonicalization",
+      "status" : "PASS"
+    },
+    {
+      "error" : "assertion(\"public catalog identity\/order changed\")",
+      "name" : "public catalog entities retain source order and numeric original identity",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "public work search and selected numeric book rejoin actual private source",
+      "status" : "PASS"
+    },
+    {
+      "name" : "public numeric sourceText retains exact later focus and actual source text",
+      "status" : "PASS"
+    },
+    {
+      "name" : "public numeric no-TOC sourceText uses actual canonical first zero",
+      "status" : "PASS"
+    },
+    {
+      "name" : "public numeric compact preview rejoins actual canonical filepath",
+      "status" : "PASS"
+    },
+    {
+      "error" : "assertion(\"unexpected error: actionFailed(OtzariaActionCore.ActionResult(apiVersion: 1, requestId: 7269A123-0578-4CB9-8F81-DEAE56F4878A, action: \\\"reader.getSection\\\", status: OtzariaActionCore.ActionStatus.failed, data: nil, error: Optional(OtzariaActionCore.ActionFailure(code: \\\"invalid_backend_response\\\", message: \\\"Action could not complete (invalid_backend_response).\\\", retryable: false, field: nil, retryAfterMs: nil)), candidates: nil, backend: Optional(OtzariaActionCore.ActionBackendID.otzaria), backendGeneration: nil, effects: nil, next: nil, completedAt: nil))\")",
+      "name" : "sourceText outer witness rejects change after successful original inner section",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "matching books outer witness rejects change after original resolve action",
+      "status" : "PASS"
+    },
+    {
+      "name" : "selected work outer witness rejects ABA after original resolve action",
+      "status" : "PASS"
+    },
+    {
+      "name" : "other engines retain existing navigation policy",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 2,
+  "native_runtime_executed" : false,
+  "passed" : 27,
+  "public_route_presented" : false,
+  "scope" : "original SQLite reading\/provider\/mapper\/identity consumers; explicit platform boundaries"
+}
