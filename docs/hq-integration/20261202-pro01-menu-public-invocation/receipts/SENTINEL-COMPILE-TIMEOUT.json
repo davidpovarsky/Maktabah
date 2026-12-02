@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796184800.209766,
+    "duration_s": 35.02,
+    "error": null,
+    "exit_code": -1,
+    "finished_at": "2026-12-02T04:13:55.258197+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_4e68f893625a",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "\u23f1\ufe0f Timeout\nA process this command started didn't stop when asked (for example one running as root through sudo) and is still running on the host.",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-02T04:13:20.239459+00:00",
+    "status": "timeout",
+    "timeout_s": 30,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "ok": true
+}

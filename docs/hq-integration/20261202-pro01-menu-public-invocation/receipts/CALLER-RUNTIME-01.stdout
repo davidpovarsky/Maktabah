@@ -1,0 +1,244 @@
+
+{
+  "actual_receiver_executed" : false,
+  "controls" : [
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.retained-invocation-pure-callback-self-retiring-publication",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.stale-publication-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.lost-focus-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.replacement-owner-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.returned-receipt-request",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.returned-receipt-missingCore",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.returned-receipt-coreFocus",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.returned-receipt-queued",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "menu.cancellation-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.work-retained-invocation-pure-callback-no-post-refresh",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.source-generation-loss-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.original-window-loss-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 0,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.newer-request-inside-receiver-blocks-effect",
+      "status" : "PASS",
+      "synthetic_effects" : 0
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.returned-receipt-scene",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.returned-receipt-missingCore",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.window-loss-after-receipt-rejected",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 1,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.category-root-success-still-fences-next-query",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    },
+    {
+      "actual_validated_receipts" : 2,
+      "callback_calls" : 1,
+      "callback_resource_deltas" : [
+        0
+      ],
+      "callback_snapshot_deltas" : [
+        0
+      ],
+      "name" : "spotlight.final-query-keeps-own-request-and-original-completion",
+      "status" : "PASS",
+      "synthetic_effects" : 1
+    }
+  ],
+  "failed" : 0,
+  "native_acceptance" : false,
+  "passed" : 18,
+  "scope" : "Prospective caller methods; synthetic native\/UI boundary"
+}

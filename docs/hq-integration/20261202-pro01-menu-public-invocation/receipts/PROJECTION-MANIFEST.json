@@ -1,0 +1,20 @@
+{
+  "patch_sha256": "9f7c102dd2a7cc89993720567f4e93dd2c1f9ceb96c4ac428caedd588fe40c97",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "original_candidate": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Menu-PublicIdentity/Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "required_candidate_sha256": "ff3457ee5332988d6ef6a08bd27bd5cd99438fdce9756ea4af6f5e93b22ff59d",
+      "projected_source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/source-projection/Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "projected_sha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "original_candidate": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "required_candidate_sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "projected_source": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/source-projection/Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "projected_sha256": "cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320"
+    }
+  ],
+  "product_files_changed": false
+}

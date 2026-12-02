@@ -1,0 +1,33 @@
+{
+  "helpers": {
+    "sessionForSystemNavigation": {
+      "byte_identical": true,
+      "immutable7d8_sha256": "aded4a29d897cb22b7bb5e53e96c7c984c823ebe6a3029aa939d59e2fc7cdf1c",
+      "original7da_sha256": "aded4a29d897cb22b7bb5e53e96c7c984c823ebe6a3029aa939d59e2fc7cdf1c"
+    },
+    "systemNavigationSnapshot": {
+      "byte_identical": true,
+      "immutable7d8_sha256": "6ae85cde2e451764f721c1e15b0827e588712bd392c211de9097b545833c2deb",
+      "original7da_sha256": "6ae85cde2e451764f721c1e15b0827e588712bd392c211de9097b545833c2deb"
+    }
+  },
+  "host_contracts": {
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift": {
+      "byte_identical": true,
+      "compiled7da_sha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570",
+      "immutable7d8_sha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentOutcome.swift": {
+      "byte_identical": true,
+      "compiled7da_sha256": "18857428d6a4c9f89a5a243f362368c504af5837f5efbcc54a1213e8aee7e5c9",
+      "immutable7d8_sha256": "18857428d6a4c9f89a5a243f362368c504af5837f5efbcc54a1213e8aee7e5c9"
+    },
+    "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift": {
+      "byte_identical": true,
+      "compiled7da_sha256": "450ba155ac52752be59fcc1d45b6dbaa70f6ab58e6a3ff984a847ff052e23e8d",
+      "immutable7d8_sha256": "450ba155ac52752be59fcc1d45b6dbaa70f6ab58e6a3ff984a847ff052e23e8d"
+    }
+  },
+  "immutable_commit": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+  "scope": "Caller helper and compiled host contract equality only"
+}

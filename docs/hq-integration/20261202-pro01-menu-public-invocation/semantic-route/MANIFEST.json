@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "READ_ONLY_SOURCE_CONTRACT_REVIEW",
+  "created_at_utc": "2026-12-02T04:21:41.613311+00:00",
+  "owner": "OTZ-PRO01 / security_acceptance",
+  "conversation_id": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "files": [
+    {
+      "path": "RECEIPT.json",
+      "bytes": 6117,
+      "sha256": "7a6190b43870bb07db6d7dc04b5e019f18ce55190ff359d574af2a53ebead20c"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4710,
+      "sha256": "9c0aff383b28def2e8ba55801ba75640c198486ae8d6914fdecd943119bbe3ea"
+    },
+    {
+      "path": "SOURCE-EXCERPTS.json",
+      "bytes": 47212,
+      "sha256": "8f598441126b8874e3c3ab016529be52c6867dc163662f94a858243034b3e99a"
+    }
+  ]
+}

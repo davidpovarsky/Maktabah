@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796184933.5805953,
+    "duration_s": 1.69,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-02T04:15:35.299681+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_89ff344e528f",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"result\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-execution-01/RESULT.json\", \"sha256\": \"aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d\", \"exit_code\": 0, \"result_data\": {\"actual_receiver_executed\": false, \"controls\": [{\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.retained-invocation-pure-callback-self-retiring-publication\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.stale-publication-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.lost-focus-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.replacement-owner-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.returned-receipt-request\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.returned-receipt-missingCore\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.returned-receipt-coreFocus\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.returned-receipt-queued\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"menu.cancellation-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.work-retained-invocation-pure-callback-no-post-refresh\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.source-generation-loss-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.original-window-loss-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 0, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.newer-request-inside-receiver-blocks-effect\", \"status\": \"PASS\", \"synthetic_effects\": 0}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.returned-receipt-scene\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.returned-receipt-missingCore\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.window-loss-after-receipt-rejected\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 1, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.category-root-success-still-fences-next-query\", \"status\": \"PASS\", \"synthetic_effects\": 1}, {\"actual_validated_receipts\": 2, \"callback_calls\": 1, \"callback_resource_deltas\": [0], \"callback_snapshot_deltas\": [0], \"name\": \"spotlight.final-query-keeps-own-request-and-original-completion\", \"status\": \"PASS\", \"synthetic_effects\": 1}], \"failed\": 0, \"native_acceptance\": false, \"passed\": 18, \"scope\": \"Prospective caller methods; synthetic native/UI boundary\"}, \"stderr\": \"\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-02T04:15:33.609795+00:00",
+    "status": "succeeded",
+    "timeout_s": 180,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "ok": true
+}
