@@ -48,65 +48,84 @@ def raw_result(selector, hosted=False):
 
 def synthetic_read_action_witnesses(backend, source):
     """Disposable adversarial gate inputs only; never original corpus/native proof."""
-    key, neighbor, related_key = source["workKey"], "policy-only/neighbor", "policy-only/related"
-    def raw(key, number):
+    private_key, private_neighbor, private_related = source["workKey"], "policy-only/neighbor", "policy-only/related"
+    key, neighbor, related_key = private_key, private_neighbor, private_related
+    if backend == "otzaria":
+        key, neighbor, related_key = "book:1", "book:3", "book:2"
+        source.update(workKey=key, bookID=1, lineIndex=11)
+
+    def raw(work_key, number):
         position = ({"kind": "legacyLine", "integer": number} if backend == "otzaria"
-                    else {"kind": "canonicalRef", "string": key + " " + str(number)})
-        return {"backend": backend, "workKey": key, "position": position}
+                    else {"kind": "canonicalRef", "string": work_key + " " + str(number)})
+        return {"backend": backend, "workKey": work_key, "position": position}
+
+    def root(work_key):
+        return {"backend": backend, "workKey": work_key, "position":
+                {"kind": "legacyLine", "integer": 0} if backend == "otzaria"
+                else {"kind": "canonicalRef", "string": work_key}}
+
     def identity(value):
         position = value["position"]
         suffix = ("line:" + str(position["integer"]) if position["kind"] == "legacyLine"
                   else "ref:" + position["string"])
         return {"backend": backend, "workKey": value["workKey"],
                 "locator": backend + "|" + value["workKey"] + "|" + suffix}
+
     source_locator, contents_locator, target_locator = raw(key, 11), raw(key, 5), raw(related_key, 21)
-    root = {"backend": backend, "workKey": key, "position":
-            {"kind": "legacyLine", "integer": 0} if backend == "otzaria"
-            else {"kind": "canonicalRef", "string": key}}
+    private_contents = raw(private_key, 5)
     source["locator"] = identity(source_locator)["locator"]
-    normalized, original_target = source_locator, target_locator
     proofs = []
     if backend == "otzaria":
-        source.update(bookID=1, lineIndex=11)
-        normalized, original_target = raw("book:1", 11), raw("book:2", 21)
-        for number, canonical in ((1, key), (2, related_key)):
-            proofs.append({"suppliedWorkKey": "book:" + str(number), "expectedBookIdArgument": 0,
-                "bookID": number, "canonicalWorkKey": canonical,
-                "canonicalRoot": "otzaria|" + canonical + "|line:0",
-                "roundTripBookID": number, "roundTripRoot": "otzaria|" + canonical + "|line:0"})
+        for supplied, number, canonical in (
+                (private_key, 1, private_key), ("book:1", 1, private_key),
+                (private_neighbor, 3, private_neighbor), ("book:2", 2, private_related)):
+            canonical_root = "otzaria|" + canonical + "|line:0"
+            public_key = "book:" + str(number)
+            proofs.append({"suppliedWorkKey": supplied, "expectedBookIdArgument": 0,
+                "bookID": number, "canonicalWorkKey": canonical, "canonicalRoot": canonical_root,
+                "roundTripBookID": number, "roundTripRoot": canonical_root,
+                "publicWorkKey": public_key, "publicRoot": "otzaria|" + public_key + "|line:0",
+                "numericRoundTripBookID": number, "numericRoundTripRoot": canonical_root})
     reference_input = "1|11" if backend == "otzaria" else source_locator["position"]["string"]
-    catalog = [{"locator": raw(neighbor, 0)}, {"locator": root}]
+    catalog = [{"locator": root(private_neighbor)}, {"locator": root(private_key)}]
+    public_catalog = [{"locator": root(neighbor)}, {"locator": root(key)}]
     text = source["text"]
+
     def section(locator):
         return {"locator": locator, "segments": [{"locator": locator, "primaryText": text}]}
+
     def read(locator):
         digest = hashlib.sha256(text.encode()).hexdigest()
-        # Explicit synthetic native-presentation input for policy controls only.
-        # Production expectations still come from the actual original hosted test.
         compact = {"locator": identity(locator)["locator"], "mode": "source",
                    "rawSourceSHA256": digest, "text": text, "sourceSHA256": digest,
                    "projectedText": text, "projectedSHA256": digest}
         return {"locator": identity(locator)["locator"], "resolvedLocator": identity(locator)["locator"],
                 "text": text, "sourceSHA256": digest, "compact": compact}
+
     catalog_sha = hashlib.sha256(b"SYNTHETIC CATALOG; NOT PRODUCTION").hexdigest()
-    provider_input = identity(normalized)["locator"]
+    provider_input = identity(source_locator)["locator"]
     raw_witness = {"catalogSHA256": catalog_sha, "catalogWindow": catalog,
-        "originalTOC": [{"locator": contents_locator, "title": "POLICY FIXTURE", "children": []}],
-        "originalNormalizedLocator": normalized, "originalProviderInput": provider_input,
-        "originalRelationships": [{"locator": original_target, "title": "POLICY FIXTURE"}],
+        "originalTOC": [{"locator": private_contents, "title": "POLICY FIXTURE", "children": []}],
+        "originalNormalizedLocator": source_locator, "originalProviderInput": provider_input,
+        "originalRelationships": [{"locator": target_locator, "title": "POLICY FIXTURE"}],
         "identityProofs": proofs, "contentsSection": section(contents_locator),
-        "relatedSection": section(target_locator)}
+        "relatedSection": section(target_locator),
+        "contentsRequestedLocator": private_contents, "contentsResolvedLocator": private_contents,
+        "contentsNavigation": [], "relatedRequestedLocator": target_locator,
+        "relatedResolvedLocator": target_locator, "relatedNavigation": []}
+    if backend == "otzaria":
+        raw_witness["publicIdentityContract"] = "otzaria-original-book-id-v1"
     encoded = json.dumps(raw_witness, ensure_ascii=False, sort_keys=True)
     actions = {"version": 1,
         "catalog": {"offset": 0, "limit": 2, "totalWorkCount": 3, "workKey": key,
-                    "entries": [identity(value["locator"]) for value in catalog]},
+                    "entries": [identity(value["locator"]) for value in public_catalog]},
         "contents": {"limit": 3, "entries": [identity(contents_locator)], "read": read(contents_locator)},
-        "reference": {"input": reference_input, "normalizedLocator": identity(normalized)["locator"],
+        "reference": {"input": reference_input, "normalizedLocator": identity(source_locator)["locator"],
                       "expected": identity(source_locator)},
         "related": {"limit": 3, "sourceLocator": source["locator"], "originalProviderInput": provider_input,
                     "entries": [identity(target_locator)], "read": read(target_locator)},
         "rawWitnessJSON": encoded, "rawWitnessSHA256": hashlib.sha256(encoded.encode()).hexdigest()}
-    return {"readActions": actions, "catalogSHA256": catalog_sha, "originalWork": {"locator": root},
+    return {"readActions": actions, "catalogSHA256": catalog_sha, "originalWork": {"locator": root(private_key)},
             "originalSegment": {"locator": source_locator, "primaryText": text}}
 
 
@@ -515,8 +534,10 @@ class PhasePolicyControls(unittest.TestCase):
                     encoded = json.dumps(raw, ensure_ascii=False, sort_keys=True)
                     actions.update(rawWitnessJSON=encoded, rawWitnessSHA256=hashlib.sha256(encoded.encode()).hexdigest())
                     self.replace_original_actions_and_consumers(record, value)
+                    expected = ("ambiguous duplicate segments" if change == "duplicate-focused-segment"
+                                else "compact")
                     try:
-                        with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+                        with self.assertRaisesRegex(ValueError, expected): self.verify()
                     finally:
                         self.replace_original_actions_and_consumers(record, original)
 
@@ -604,8 +625,34 @@ class PhasePolicyControls(unittest.TestCase):
                 encoded = json.dumps(raw, ensure_ascii=False, sort_keys=True)
                 value["readActions"].update(rawWitnessJSON=encoded,
                     rawWitnessSHA256=hashlib.sha256(encoded.encode()).hexdigest())
-                self.replace_retained(record, value)
+                self.replace_original_actions_and_consumers(record, value)
                 with self.assertRaises(ValueError): self.verify()
+
+    def test_public_identity_proof_is_required_when_all_consumers_agree(self):
+        record = next(row["input"] for row in self.result["originalInputs"] if row["backend"] == "otzaria")
+        original = json.loads(policy.read_record(self.build, record))
+        changes = [
+            lambda raw: raw.pop("publicIdentityContract"),
+            lambda raw: raw["identityProofs"][0].update(numericRoundTripBookID=99),
+            lambda raw: raw["identityProofs"][0].update(
+                numericRoundTripRoot=raw["identityProofs"][0]["publicRoot"]),
+            lambda raw: raw["identityProofs"].append(copy.deepcopy(raw["identityProofs"][0])),
+            lambda raw: raw["contentsRequestedLocator"].update(workKey="book:999"),
+            lambda raw: raw["contentsNavigation"].append(
+                {"locator": copy.deepcopy(raw["contentsResolvedLocator"]), "title": "invented"}),
+        ]
+        for change in changes:
+            with self.subTest(change=change):
+                value = copy.deepcopy(original)
+                raw = json.loads(value["readActions"]["rawWitnessJSON"])
+                change(raw)
+                encoded = json.dumps(raw, ensure_ascii=False, sort_keys=True)
+                value["readActions"].update(rawWitnessJSON=encoded,
+                    rawWitnessSHA256=hashlib.sha256(encoded.encode()).hexdigest())
+                self.replace_original_actions_and_consumers(record, value)
+                with self.assertRaises(ValueError) as caught:
+                    self.verify()
+                self.assertNotIn("different original input", str(caught.exception))
 
     def test_runtime_input_must_carry_exact_original_read_action_witness(self):
         record = self.result["cases"][0]["runtimeInput"]

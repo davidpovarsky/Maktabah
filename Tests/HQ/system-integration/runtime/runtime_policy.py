@@ -459,10 +459,6 @@ def validate_read_action_inputs(original, *, require_compact=False):
     require(source_identity["workKey"] == work_key, "Original read-action work changed")
     require(isinstance(original.get("originalWork"), dict) and isinstance(original.get("originalSegment"), dict),
             "Missing original work or segment record")
-    require(raw_identity(original["originalWork"].get("locator"))["workKey"] == work_key
-            and raw_identity(original["originalSegment"].get("locator")) == source_identity,
-            "Read-action source lost its independent original work or segment")
-
     raw_text = bounded_string(actions.get("rawWitnessJSON"), 16_777_216, "read-action witness bytes")
     require(hashlib.sha256(raw_text.encode()).hexdigest() == actions.get("rawWitnessSHA256"),
             "Original read-action witness bytes changed")
@@ -470,6 +466,93 @@ def validate_read_action_inputs(original, *, require_compact=False):
     require(isinstance(raw, dict) and re.fullmatch(r"[0-9a-f]{64}", str(original.get("catalogSHA256", "")))
             and raw.get("catalogSHA256") == original["catalogSHA256"],
             "Read-action witness has a different original catalog")
+
+    proofs = raw.get("identityProofs")
+    require(isinstance(proofs, list) and len(proofs) <= 6,
+            "Missing or unbounded original public identity proofs")
+    if backend == "otzaria":
+        require(raw.get("publicIdentityContract") == "otzaria-original-book-id-v1",
+                "Missing original numeric public identity contract")
+    else:
+        require(not proofs and "publicIdentityContract" not in raw,
+                "A different backend cannot borrow Otzaria identity proofs")
+    by_input, by_public, by_canonical = {}, {}, {}
+    used_inputs = set()
+    proof_fields = {
+        "suppliedWorkKey", "expectedBookIdArgument", "bookID", "canonicalWorkKey",
+        "canonicalRoot", "roundTripBookID", "roundTripRoot", "publicWorkKey",
+        "publicRoot", "numericRoundTripBookID", "numericRoundTripRoot",
+    }
+    # Foundation whitespacesAndNewlines includes U+200B but excludes the
+    # U+001C..U+001F controls that Python strip() removes. Preserve original
+    # private path bytes when interpreting numeric aliases in the owner.
+    original_owner_whitespace = "\t\n\u000b\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u200b\u2028\u2029\u202f\u205f\u3000"
+    for proof in proofs:
+        require(backend == "otzaria" and isinstance(proof, dict) and set(proof) == proof_fields,
+                "Malformed original public identity proof")
+        require(type(proof["expectedBookIdArgument"]) is int and proof["expectedBookIdArgument"] == 0
+                and all(type(proof[key]) is int and 0 < proof[key] <= 9_223_372_036_854_775_807
+                        for key in ("bookID", "roundTripBookID", "numericRoundTripBookID"))
+                and proof["bookID"] == proof["roundTripBookID"] == proof["numericRoundTripBookID"],
+                "Original book identity lookup or either owner round trip changed")
+        supplied = bounded_string(proof["suppliedWorkKey"], 2_048, "identity lookup key")
+        canonical = bounded_string(proof["canonicalWorkKey"], 2_048, "private canonical work key")
+        public_key = "book:" + str(proof["bookID"])
+        canonical_root = "otzaria|" + canonical + "|line:0"
+        require(proof["canonicalRoot"] == proof["roundTripRoot"]
+                == proof["numericRoundTripRoot"] == canonical_root
+                and proof["publicWorkKey"] == public_key
+                and proof["publicRoot"] == "otzaria|" + public_key + "|line:0"
+                and (not supplied.startswith("book:") or supplied == public_key),
+                "Original numeric and private canonical identities are not independently joined")
+        # Original resolveBook trims the supplied key, then parses either the
+        # book: suffix or the complete key as Swift Int. This applies to BOTH
+        # owner lookups. A leading slash is only removed for the SQL path
+        # comparison; overflow and nonnumeric keys remain private path lookups.
+        for original_key in (supplied, canonical):
+            clean = original_key.strip(original_owner_whitespace)
+            integer_input = clean[5:] if clean.startswith("book:") else clean
+            if re.fullmatch(r"[+-]?[0-9]+", integer_input):
+                number = int(integer_input)
+                if -9_223_372_036_854_775_808 <= number <= 9_223_372_036_854_775_807:
+                    require(number == proof["bookID"], "Original numeric alias names a different book")
+        require(supplied not in by_input, "Duplicate original supplied-key proof")
+        require(by_public.get(public_key, canonical) == canonical
+                and by_canonical.get(canonical, public_key) == public_key,
+                "Conflicting original public/private book identities")
+        by_input[supplied] = proof
+        by_public[public_key] = canonical
+        by_canonical[canonical] = public_key
+
+    def public_identity(value):
+        identity = scalar_identity(value)
+        if backend == "otzaria":
+            key = identity["workKey"]
+            match = re.fullmatch(r"book:([1-9][0-9]*)", key)
+            require(match is not None and int(match[1]) <= 9_223_372_036_854_775_807
+                    and key in by_public, "Public Otzaria identity must be an original numeric book")
+        return identity
+
+    def original_identity(value):
+        identity = raw_identity(value)
+        if backend != "otzaria":
+            return identity
+        proof = by_input.get(identity["workKey"])
+        require(proof is not None, "Missing original book-to-public identity proof")
+        used_inputs.add(identity["workKey"])
+        suffix = identity["locator"][len(backend + "|" + identity["workKey"] + "|"):]
+        return public_identity({"backend": backend, "workKey": proof["publicWorkKey"],
+            "locator": backend + "|" + proof["publicWorkKey"] + "|" + suffix})
+
+    source_identity = public_identity(source)
+    original_work_identity = raw_identity(original["originalWork"].get("locator"))
+    require(original_identity(original["originalWork"]["locator"])["workKey"] == work_key
+            and raw_identity(original["originalSegment"].get("locator")) == source_identity,
+            "Read-action source lost its independent original work or numeric segment")
+    if backend == "otzaria":
+        require(original_work_identity["locator"]
+                == by_input[original_work_identity["workKey"]]["canonicalRoot"],
+                "Original selected work is not its actual private canonical root")
 
     catalog, contents, reference, related = [actions.get(key) for key in
                                              ("catalog", "contents", "reference", "related")]
@@ -484,12 +567,18 @@ def validate_read_action_inputs(original, *, require_compact=False):
     require(isinstance(catalog.get("entries"), list) and len(catalog["entries"]) == 2
             and isinstance(raw.get("catalogWindow"), list) and len(raw["catalogWindow"]) == 2,
             "Need exactly two original catalog records")
-    actual_catalog = [scalar_identity(value) for value in catalog["entries"]]
+    actual_catalog = [public_identity(value) for value in catalog["entries"]]
     require(all(isinstance(value, dict) for value in raw["catalogWindow"])
-            and actual_catalog == [raw_identity(value.get("locator")) for value in raw["catalogWindow"]]
+            and actual_catalog == [original_identity(value.get("locator")) for value in raw["catalogWindow"]]
             and len({value["workKey"] for value in actual_catalog}) == 2
             and sum(value["workKey"] == work_key for value in actual_catalog) == 1,
             "Catalog expectations differ from original owner records")
+
+    if backend == "otzaria":
+        require(all(raw_identity(value["locator"])["locator"]
+                    == by_input[raw_identity(value["locator"])["workKey"]]["canonicalRoot"]
+                    for value in raw["catalogWindow"]),
+                "Catalog records are not actual private canonical roots")
 
     require(contents.get("limit") == 3 and isinstance(contents.get("entries"), list)
             and 1 <= len(contents["entries"]) <= 3 and isinstance(raw.get("originalTOC"), list)
@@ -499,49 +588,27 @@ def validate_read_action_inputs(original, *, require_compact=False):
         node, depth = pending.pop()
         require(isinstance(node, dict) and isinstance(node.get("children"), list) and depth <= 64
                 and len(pending) + len(node["children"]) <= 100_000, "Invalid original contents tree")
-        identity = raw_identity(node.get("locator"))
-        require(identity["workKey"] == work_key, "Original contents left its work")
+        original_node = raw_identity(node.get("locator"))
+        require(original_node["workKey"] == original_work_identity["workKey"],
+                "Original contents left its private source work")
+        identity = original_identity(node["locator"])
+        require(identity["workKey"] == work_key, "Original contents left its public work")
         original_contents.append(identity)
         pending.extend((child, depth + 1) for child in reversed(node["children"]))
-    require([scalar_identity(value) for value in contents["entries"]] == original_contents,
+    require([public_identity(value) for value in contents["entries"]] == original_contents,
             "Contents expectations differ from the original ordered tree")
-
-    proofs = raw.get("identityProofs")
-    require(isinstance(proofs, list) and len(proofs) <= 10_001, "Missing bounded original identity proofs")
-    by_input = {}
-    for proof in proofs:
-        require(backend == "otzaria" and isinstance(proof, dict)
-                and proof.get("expectedBookIdArgument") == 0
-                and type(proof.get("bookID")) is int and proof["bookID"] > 0
-                and proof.get("roundTripBookID") == proof["bookID"],
-                "Original book identity lookup or canonical round trip changed")
-        supplied = bounded_string(proof.get("suppliedWorkKey"), 2_048, "identity lookup key")
-        key = bounded_string(proof.get("canonicalWorkKey"), 2_048, "canonical work key")
-        require(proof.get("canonicalRoot") == proof.get("roundTripRoot") == "otzaria|" + key + "|line:0"
-                and (not supplied.startswith("book:") or supplied == "book:" + str(proof["bookID"])),
-                "Original numeric/canonical identity is not independently proved")
-        require(supplied not in by_input or by_input[supplied] == proof,
-                "Conflicting original identity proofs")
-        by_input[supplied] = proof
-
-    def original_identity(value):
-        identity = raw_identity(value)
-        if backend != "otzaria":
-            return identity
-        proof = by_input.get(identity["workKey"])
-        require(proof is not None, "Missing original book-to-catalog identity proof")
-        suffix = identity["locator"][len(backend + "|" + identity["workKey"] + "|"):]
-        return scalar_identity({"backend": backend, "workKey": proof["canonicalWorkKey"],
-            "locator": backend + "|" + proof["canonicalWorkKey"] + "|" + suffix})
 
     normalized = raw_identity(raw.get("originalNormalizedLocator"))
     require(reference.get("normalizedLocator") == normalized["locator"]
-            and scalar_identity(reference.get("expected")) == source_identity,
+            and public_identity(reference.get("expected")) == source_identity,
             "Reference expectation lost its independent original source")
     reference_input = bounded_string(reference.get("input"), 1_000, "reference input")
     if backend == "otzaria":
         require(type(source.get("bookID")) is int and source["bookID"] > 0
-                and type(source.get("lineIndex")) is int and source["lineIndex"] >= 0
+                and type(source.get("lineIndex")) is int and 0 <= source["lineIndex"] <= 9_223_372_036_854_775_807
+                and work_key == "book:" + str(source["bookID"])
+                and source_identity["locator"] == "otzaria|" + work_key + "|line:" + str(source["lineIndex"])
+                and normalized == source_identity
                 and reference_input == str(source["bookID"]) + "|" + str(source["lineIndex"])
                 and original_identity(raw["originalNormalizedLocator"]) == source_identity,
                 "Original numeric reference does not resolve to the source catalog identity")
@@ -565,9 +632,14 @@ def validate_read_action_inputs(original, *, require_compact=False):
     links = raw.get("originalRelationships")
     require(isinstance(links, list) and 1 <= len(links) <= 10_000 and all(isinstance(row, dict) for row in links),
             "Missing bounded genuine original relationships")
-    require([scalar_identity(value) for value in related["entries"]]
+    require([public_identity(value) for value in related["entries"]]
             == [original_identity(value.get("locator")) for value in links[:3]],
             "Related expectations differ from original relationship records")
+
+    if backend == "otzaria":
+        require(all(raw_identity(value["locator"]) == original_identity(value["locator"])
+                    for value in links[:3]),
+                "Original Otzaria relationships lost their numeric provider identity")
 
     for name, journey in (("contents", contents), ("related", related)):
         text = journey.get("read")
@@ -576,8 +648,8 @@ def validate_read_action_inputs(original, *, require_compact=False):
         value = bounded_string(text.get("text"), 65_536, "selected source text")
         require(hashlib.sha256(value.encode()).hexdigest() == text.get("sourceSHA256"),
                 "Read-action source text digest changed")
-        first = scalar_identity(journey["entries"][0])
-        resolved = scalar_identity({**first, "locator": text.get("resolvedLocator")})
+        first = public_identity(journey["entries"][0])
+        resolved = public_identity({**first, "locator": text.get("resolvedLocator")})
         is_root = first["locator"] == backend + "|" + first["workKey"] + (
             "|line:0" if backend == "otzaria" else "|ref:" + first["workKey"])
         require(is_root or resolved == first, "Read action changed a non-root source locator")
@@ -589,6 +661,46 @@ def validate_read_action_inputs(original, *, require_compact=False):
         segments = section["segments"]
         require(all(isinstance(row, dict) and raw_identity(row.get("locator"))["workKey"] == first["workKey"]
                     for row in segments), "Original section has foreign segments")
+        requested_value = raw.get(name + "RequestedLocator")
+        resolved_value = raw.get(name + "ResolvedLocator")
+        original_requested = raw_identity(requested_value)
+        original_resolved = raw_identity(resolved_value)
+        requested_record = (raw["originalTOC"][0]["locator"] if name == "contents"
+                            else links[0]["locator"])
+        require(original_requested == raw_identity(requested_record)
+                and original_identity(requested_value) == first
+                and original_identity(resolved_value) == resolved,
+                "Read resolution lost the actual original preceding source locator")
+        navigation = raw.get(name + "Navigation")
+        require(isinstance(navigation, list) and len(navigation) <= 100_000
+                and all(isinstance(item, dict) for item in navigation),
+                "Missing or unbounded original navigation witness")
+        original_navigation = [raw_identity(item.get("locator")) for item in navigation]
+        require(all(item["workKey"] == original_requested["workKey"] for item in original_navigation),
+                "Original navigation left its requested work")
+        if backend == "otzaria":
+            require(not navigation, "Otzaria root reading must use the original source section")
+            if is_root:
+                require(original_resolved == section_identity,
+                        "Original Otzaria root was replaced with an invented reading unit")
+            else:
+                require(original_resolved == original_requested,
+                        "A non-root original Otzaria request was moved")
+            require(len({raw_identity(item["locator"])["locator"] for item in segments}) == len(segments),
+                    "Original numeric section has ambiguous duplicate segments")
+            for key in ("previous", "next"):
+                if section.get(key) is not None:
+                    require(raw_identity(section[key])["workKey"] == first["workKey"],
+                            "Original adjacent locator left its proved numeric book")
+        elif not is_root:
+            require(not navigation and original_resolved == original_requested,
+                    "A non-root original request was re-resolved")
+        else:
+            root_locator = backend + "|" + first["workKey"] + "|ref:" + first["workKey"]
+            bounded = next((item for item in original_navigation if item["locator"] != root_locator), None)
+            require(bounded is not None and original_resolved == bounded,
+                    "Read root differs from the first original bounded navigation item")
+
         selected = segments[0] if section_identity == resolved else next(
             (row for row in segments if raw_identity(row["locator"]) == resolved), None)
         require(selected is not None and isinstance(selected.get("primaryText"), str)
@@ -618,6 +730,8 @@ def validate_read_action_inputs(original, *, require_compact=False):
         # Only the source-bound original hosted exporter runs the native
         # presentation/projection policies. The full witness is carried unchanged
         # into every UI case and compared to that retained original export.
+    if backend == "otzaria":
+        require(used_inputs == set(by_input), "Unconsumed original identity proof")
     return actions
 
 
