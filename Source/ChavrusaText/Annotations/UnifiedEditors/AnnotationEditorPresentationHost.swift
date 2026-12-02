@@ -33,12 +33,14 @@ final class AnnotationEditorHostedPresentation: Identifiable {
     @ObservationIgnored private let owner: StudyWorkspaceMappingObservation
     @ObservationIgnored private weak var workspace: StudyWorkspaceNavigationAdapter?
     @ObservationIgnored private let retireUnopened: @MainActor () -> Void
+    @ObservationIgnored private let beginRetainedOpening: @MainActor () -> Void
     @ObservationIgnored private var subscription: StudyWorkspaceMappingSubscription?
     @ObservationIgnored private var admitted = false
     @ObservationIgnored var onOriginalClose: (@MainActor () -> Void)?
 
     init<Content: View>(editor: AnnotationEditorKind, request: AnnotationEditorViewRequest,
                        retireUnopened: @escaping @MainActor () -> Void,
+                       beginRetainedOpening: @escaping @MainActor () -> Void,
                        @ViewBuilder content: () -> Content) throws {
         try request.requireCurrentOwner()
         guard let owner = request.owner else { throw AnnotationEditorSwitchError.wrongIdentity }
@@ -48,6 +50,7 @@ final class AnnotationEditorHostedPresentation: Identifiable {
         self.owner = owner
         workspace = request.workspace
         self.retireUnopened = retireUnopened
+        self.beginRetainedOpening = beginRetainedOpening
         self.content = AnyView(content())
     }
 
@@ -82,6 +85,10 @@ final class AnnotationEditorHostedPresentation: Identifiable {
         do { try requireCurrentOwner() }
         catch { subscription?.cancel(); subscription = nil; throw error }
         admitted = true
+        // The retained model owns this unstructured opening task. SwiftUI may
+        // cancel a view's .task when an inspector/window is hidden; that must
+        // not permanently strand a still-retained original editor in opening.
+        beginRetainedOpening()
     }
 
     func appeared() {
@@ -300,6 +307,7 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
 }
 
 extension View {
+    @MainActor
     func annotationEditorPresentationHost() -> some View {
         modifier(AnnotationEditorPresentationHost())
     }

@@ -518,10 +518,12 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     private(set) var annotation: Annotation
     private var inspected: AnnotationLocalEditorSnapshot?
     private let workspace: StudyWorkspaceNavigationAdapter
+    private let requireOriginalOwner: @MainActor () throws -> Void
     private let presentationLifetime = AnnotationLocalEditorLifetime()
     private var local: AnnotationLocalEditorSession?
     private var source: AnnotationOriginalEditorSourceObservation?
     private var operation: Task<Void, Never>?
+    private var retainedOpening: Task<Void, Never>?
     private var started = false
     private var closed = false
     private(set) var mount: AnnotationOriginalEditorMount?
@@ -532,10 +534,12 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     @ObservationIgnored private var pendingMiniAppsContext: AnytypeOriginalEditorMiniAppsContext?
 
     init(annotation: Annotation, inspected: AnnotationLocalEditorSnapshot?,
-         workspace: StudyWorkspaceNavigationAdapter) {
+         workspace: StudyWorkspaceNavigationAdapter,
+         requireOriginalOwner: @escaping @MainActor () throws -> Void = {}) {
         self.annotation = annotation
         self.inspected = inspected
         self.workspace = workspace
+        self.requireOriginalOwner = requireOriginalOwner
     }
 
     var canSave: Bool { stage == .editing && !closed }
@@ -550,6 +554,14 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         return try .init(profileID: source.profileID, documentID: source.annotationUUID.uuidString)
     }
     #endif
+
+    func beginRetainedOpening() {
+        guard retainedOpening == nil, !started, !closed else { return }
+        retainedOpening = Task { [self] in
+            await begin()
+            retainedOpening = nil
+        }
+    }
 
     func begin() async {
         guard !started, !closed else { return }
@@ -571,6 +583,9 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     }
 
     private func open(expected: AnnotationLocalEditorSnapshot?) async throws {
+        // Opening can run after the chooser has yielded the main actor.
+        // Recheck its captured mapping before observing the active source.
+        try requireOriginalOwner()
         mount?.retire()
         source?.retire()
         local?.retire()
@@ -727,6 +742,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         cancelMiniAppsLaunch()
         OtzariaMiniAppsCoordinator.shared.unregisterOriginalEditor(id: id)
         presentationLifetime.retire()
+        retainedOpening?.cancel()
         operation?.cancel()
         mount?.retire()
         source?.retire()
@@ -737,6 +753,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     isolated deinit {
         OtzariaMiniAppsCoordinator.shared.unregisterOriginalEditor(id: id)
         presentationLifetime.retire()
+        retainedOpening?.cancel()
         operation?.cancel()
         mount?.retire()
         source?.retire()
@@ -883,7 +900,9 @@ struct AnnotationOriginalEditorProductionView: View {
                 Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
             }
         }
-        .task { await model.begin() }
+        .task {
+            if !retainsModelWhenHidden { await model.begin() }
+        }
         .onDisappear {
             if !retainsModelWhenHidden { model.retire() }
         }

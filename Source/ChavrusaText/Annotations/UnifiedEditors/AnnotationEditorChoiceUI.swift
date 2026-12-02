@@ -101,9 +101,10 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
             throw AnnotationEditorSwitchError.unavailable
         }
         let model = AnnotationOriginalEditorProductionPresentation(
-            annotation: request.annotation, inspected: inspected, workspace: workspace)
+            annotation: request.annotation, inspected: inspected, workspace: workspace,
+            requireOriginalOwner: { try request.requireCurrentOwner() })
         return try AnnotationEditorHostedPresentation(editor: editor, request: request,
-            retireUnopened: { model.retire() }) {
+            retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
                 AnnotationOriginalEditorProductionView(model: model,
                     retainsModelWhenHidden: request.mode != .fullScreen)
             }
