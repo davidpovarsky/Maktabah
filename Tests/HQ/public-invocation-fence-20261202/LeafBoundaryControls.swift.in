@@ -1,0 +1,406 @@
+// Source-bound portable controls. @@...@@ regions are inserted verbatim from
+// the owned production files; all types below are synthetic boundary fixtures.
+// No UIKit/App/actual-device acceptance is represented by these fixtures.
+import Foundation
+import XCTest
+import OtzariaActionCore
+import OtzariaUIRouting
+import ChavrusaUIRoutingHost
+
+@MainActor private final class BoundaryIdentity {}
+@MainActor private final class BoundaryObservation {
+    let retainedClaimObservation = NativeComponentSourceObservation(read: {})
+}
+@MainActor private final class BoundaryWitness {
+    let observation = NativeComponentSourceObservation(read: {})
+    func validate() throws { try observation.validate() }
+}
+@MainActor private final class BoundarySource {
+    enum Phase { case ready, retained, retired }
+    let requestID = UUID()
+    let host = BoundaryIdentity()
+    var revision: UInt64 = 1
+    var valid = true
+    var applied = false
+    var phase = Phase.retained
+    let observation = BoundaryObservation()
+    let secondObservation = NativeComponentSourceObservation(read: {})
+    var pageWitness: BoundaryWitness? = BoundaryWitness()
+    var sharedQueryWitness: BoundaryWitness? = BoundaryWitness()
+    var queryWitness: BoundaryWitness? = BoundaryWitness()
+    var attachmentWitness: BoundaryWitness? = BoundaryWitness()
+}
+@MainActor private final class BoundaryPending {
+    enum Phase { case ready, applied }
+    let source: BoundarySource
+    var beforeOriginalEffect: (@MainActor () throws -> Void)?
+    var applied = false
+    var applying = false
+    var rendering = false
+    var phase = Phase.ready
+    init(_ source: BoundarySource) { self.source = source }
+}
+
+@MainActor private final class PhoneBoundary {
+    typealias Pending = BoundaryPending
+    var pending: Pending?
+    var activeSource: BoundarySource?
+    var presentReaderWithBoundary: (() -> Void)? = {}
+    init() { let source = BoundarySource(); activeSource = source; pending = Pending(source) }
+@@PHONE_BIND@@
+@@PHONE_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+@MainActor private final class SearchBoundary {
+    typealias Pending = BoundaryPending
+    var pending: Pending?
+    var activeSource: BoundarySource?
+    init() { let source = BoundarySource(); activeSource = source; pending = Pending(source) }
+@@SEARCH_BIND@@
+@@SEARCH_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+@MainActor private final class SavedBoundary {
+    typealias Pending = BoundaryPending
+    var pending: Pending?
+    var retained: BoundarySource?
+    init() { let source = BoundarySource(); retained = source; pending = Pending(source) }
+@@SAVED_BIND@@
+@@SAVED_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+@MainActor private final class AnnotationBoundary {
+    typealias Pending = BoundaryPending
+    var pending: Pending?
+    var retained: BoundarySource?
+    var host: BoundaryIdentity?
+    var revision: UInt64?
+    init() {
+        let source = BoundarySource(); retained = source; pending = Pending(source)
+        host = source.host; revision = source.revision
+    }
+@@ANNOTATION_BIND@@
+@@ANNOTATION_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+@MainActor private final class QueryBoundary {
+    typealias Pending = BoundaryPending
+    var pending: Pending?
+    var active: BoundarySource?
+    init() { let source = BoundarySource(); active = source; pending = Pending(source) }
+@@QUERY_BIND@@
+@@QUERY_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+@MainActor private final class WorkspaceBoundary {
+    struct Pending {
+        let requestID = UUID()
+        let parent = "original-workspace-parent"
+        var beforeOriginalEffect: (@MainActor () throws -> Void)?
+        var applied = false
+    }
+    final class Proof {
+        let latch = NativeComponentSourceObservation(read: {})
+        func validateFinalEffectLatches() throws { try latch.validate() }
+    }
+    struct Entry { let proof = Proof() }
+    var pending: Pending? = Pending()
+    var sources: [UUID: Entry] = [:]
+    init() { sources[pending!.requestID] = Entry() }
+@@WORKSPACE_BIND@@
+@@WORKSPACE_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+@MainActor private final class SefariaBoundary {
+    struct Pending {
+        let token = UUID()
+        let requestID = UUID()
+        var applied = false
+        var beforeOriginalEffect: (@MainActor () throws -> Void)?
+    }
+    final class Proof { let claimObservation = NativeComponentSourceObservation(read: {}) }
+    struct Entry {
+        let original = Proof()
+        let parentClaimObservation: NativeComponentSourceObservation? = NativeComponentSourceObservation(read: {})
+    }
+    var pending: Pending? = Pending()
+    var sources: [UUID: Entry] = [:]
+    init() { sources[pending!.requestID] = Entry() }
+@@SEFARIA_BIND@@
+@@SEFARIA_BEFORE@@
+    func invoke(_ value: Pending, effects: inout Int) throws {
+        try beforeOriginalEffect(value); effects += 1
+    }
+}
+
+// These collaborators model only the original attachment and two literal UIKit
+// effects. The COMPLETE production reveal/releaseFocus methods are inserted.
+@MainActor private final class FieldWindow {}
+@MainActor private final class FieldControl {
+    var isFirstResponder = false
+    var focusCalls = 0
+    var acceptsFocus = true
+    func becomeFirstResponder() -> Bool {
+        focusCalls += 1
+        if acceptsFocus { isFirstResponder = true }
+        return acceptsFocus
+    }
+}
+@MainActor private final class SearchControl {
+    var activations = 0
+    var isActive = false { didSet { activations += 1 } }
+}
+@MainActor private final class QueryFieldBoundary {
+    struct Snapshot {
+        let controller: SearchControl
+        let field: FieldControl
+        let window: FieldWindow
+        let attachment: UUID
+        let isActive: Bool
+        let isFirstResponder: Bool
+    }
+    var active = true
+    var moving = false
+    var attachment = UUID()
+    let search = SearchControl()
+    let field = FieldControl()
+    let attachedWindow = FieldWindow()
+    var focusRequest: UUID?
+    var activationIssued = false
+    var focusIssued = false
+    var expectedBegin = false
+    var began = false
+    func snapshot() throws -> Snapshot {
+        guard active, !moving else { throw stale() }
+        return Snapshot(controller: search, field: field, window: attachedWindow,
+            attachment: attachment, isActive: search.isActive, isFirstResponder: field.isFirstResponder)
+    }
+    func stale() -> UIRouteError { UIRouteError(.staleState, "fixture_attachment_changed") }
+@@FIELD_REVEAL_DEFAULT@@
+@@FIELD_REVEAL_BOUNDARY@@
+@@FIELD_RELEASE@@
+}
+
+// The entire original willCall overloads run against a bounded synthetic
+// callsite. These helpers explicitly separate callback validation, pure latches,
+// arming and the literal effect; the original one-way step machine is unchanged.
+@MainActor private final class ParentBoundary {
+    enum Step { case padSettings, padContents, padColumn, padSelection, phoneSelection, phoneMode, phoneBook }
+    enum Phase: Equatable { case calling, retired }
+    enum StepPhase: Equatable { case idle, validating, armed, publishing, published }
+    final class Callsite {}
+    final class Access {
+        let latch = NativeComponentSourceObservation(read: {})
+        var events: [String] = []
+        func validateFinalLatches(_ callsite: Callsite) throws {
+            events.append("pureLatch"); try latch.validate()
+        }
+        func armOriginalContents(_ callsite: Callsite) throws { events.append("arm") }
+    }
+    var phase = Phase.calling
+    var stepPhase = StepPhase.idle
+    var stepIndex = 0
+    var currentStep: Step?
+    var steps: [Step] = [.padContents]
+    var callsite: Callsite? = Callsite()
+    let access = Access()
+    var sourceAccess: Access?
+    var admissionIdentity: (@MainActor () throws -> Void)?
+    var callback: @MainActor () throws -> Void = {}
+    var effects = 0
+    init() { sourceAccess = access; admissionIdentity = {} }
+    func changed() -> UIRouteError { UIRouteError(.staleState, "fixture_parent_changed") }
+    func retire() { phase = .retired }
+    func requireCallsite(_ value: Callsite) throws {
+        guard phase == .calling, callsite === value else { throw changed() }
+    }
+    func validateCallsite(_ value: Callsite) throws {
+        access.events.append("callback"); try callback(); try requireCallsite(value)
+    }
+@@PARENT_DEFAULT@@
+@@PARENT_BOUNDARY@@
+    func literal() throws {
+        guard phase == .calling, stepPhase == .armed else { throw changed() }
+        access.events.append("literal"); effects += 1; stepPhase = .published
+    }
+}
+
+@MainActor final class OriginalLeafBoundaryTests: XCTestCase {
+    func testPhoneActualBoundaryStopsRetiredOrReplacedSourceAndPreservesNilDefault() throws {
+        let h = PhoneBoundary(), value = h.pending!
+        var effects = 0
+        try h.bindOriginalEffect(requestID: value.source.requestID) { value.source.valid = false }
+        XCTAssertThrowsError(try h.invoke(value, effects: &effects)); XCTAssertEqual(effects, 0)
+        XCTAssertThrowsError(try h.bindOriginalEffect(requestID: value.source.requestID) {})
+        let normal = PhoneBoundary(), old = normal.pending!
+        normal.pending = nil
+        try normal.invoke(old, effects: &effects)
+        XCTAssertEqual(effects, 1, "nil-hook path does not add a new admission")
+    }
+    func testSearchActualBoundaryStopsReplacedPendingAfterCallback() throws {
+        let h = SearchBoundary(), value = h.pending!
+        var effects = 0
+        try h.bindOriginalEffect(requestID: value.source.requestID) { h.pending = nil }
+        XCTAssertThrowsError(try h.invoke(value, effects: &effects)); XCTAssertEqual(effects, 0)
+    }
+    func testSavedActualBoundaryStopsRetirementOrThrownCaller() throws {
+        for retire in [false, true] {
+            let h = SavedBoundary(), value = h.pending!
+            var effects = 0
+            try h.bindOriginalEffect(requestID: value.source.requestID) {
+                if retire { h.retained = nil } else { throw CancellationError() }
+            }
+            XCTAssertThrowsError(try h.invoke(value, effects: &effects)); XCTAssertEqual(effects, 0)
+        }
+    }
+    func testPhoneSearchSavedFinalOriginalObservationCannotChangeDuringFence() throws {
+        // The actual original retainSource methods create these one-way
+        // observations, but candidate04 hides them in validateData/Foreign.
+        // This control isolates their final boundary; it does not execute UIKit.
+        let phone = PhoneBoundary(), p = phone.pending!
+        var phoneEffects = 0
+        try phone.bindOriginalEffect(requestID: p.source.requestID) {
+            p.source.observation.retainedClaimObservation.invalidate()
+        }
+        XCTAssertThrowsError(try phone.invoke(p, effects: &phoneEffects))
+        XCTAssertEqual(phoneEffects, 0, "Phone must close the SAME original observation")
+        let search = SearchBoundary(), q = search.pending!
+        var searchEffects = 0
+        try search.bindOriginalEffect(requestID: q.source.requestID) {
+            q.source.observation.retainedClaimObservation.invalidate()
+        }
+        XCTAssertThrowsError(try search.invoke(q, effects: &searchEffects))
+        XCTAssertEqual(searchEffects, 0, "Search must close the SAME original observation")
+        let saved = SavedBoundary(), s = saved.pending!
+        var savedEffects = 0
+        try saved.bindOriginalEffect(requestID: s.source.requestID) {
+            s.source.observation.retainedClaimObservation.invalidate()
+        }
+        XCTAssertThrowsError(try saved.invoke(s, effects: &savedEffects))
+        XCTAssertEqual(savedEffects, 0, "SavedResults must close the SAME original observation")
+    }
+    func testAnnotationActualBoundaryClosesOriginalLatchAfterCallback() throws {
+        let h = AnnotationBoundary(), value = h.pending!
+        var effects = 0
+        try h.bindOriginalEffect(requestID: value.source.requestID) {
+            value.source.observation.retainedClaimObservation.invalidate()
+        }
+        XCTAssertThrowsError(try h.invoke(value, effects: &effects)); XCTAssertEqual(effects, 0)
+        XCTAssertTrue(value.source.valid, "one-way source observation is independent of pending identity")
+    }
+    func testQueryActualBoundaryClosesEachOriginalWitnessAfterCallback() throws {
+        for index in 0..<5 {
+            let h = QueryBoundary(), value = h.pending!
+            var effects = 0
+            let latch = [value.source.observation.retainedClaimObservation,
+                         value.source.pageWitness!.observation, value.source.sharedQueryWitness!.observation,
+                         value.source.queryWitness!.observation, value.source.attachmentWitness!.observation][index]
+            try h.bindOriginalEffect(requestID: value.source.requestID) { latch.invalidate() }
+            XCTAssertThrowsError(try h.invoke(value, effects: &effects)); XCTAssertEqual(effects, 0)
+        }
+    }
+    func testWorkspaceActualBoundaryRejectsRemovedSourceOrFinalLatch() throws {
+        for remove in [false, true] {
+            let h = WorkspaceBoundary(), initial = h.pending!
+            var effects = 0
+            try h.bindOriginalEffect(requestID: initial.requestID) {
+                if remove { h.sources.removeValue(forKey: initial.requestID) }
+                else { h.sources[initial.requestID]!.proof.latch.invalidate() }
+            }
+            let value = h.pending!
+            XCTAssertThrowsError(try h.invoke(value, effects: &effects)); XCTAssertEqual(effects, 0)
+        }
+    }
+    func testSefariaNativeRootBoundaryClosesOriginalAndParentLatches() throws {
+        for parent in [false, true] {
+            let h = SefariaBoundary(), initial = h.pending!
+            var effects = 0
+            try h.bindOriginalEffect(requestID: initial.requestID) {
+                let source = h.sources[initial.requestID]!
+                if parent { source.parentClaimObservation!.invalidate() }
+                else { source.original.claimObservation.invalidate() }
+            }
+            XCTAssertThrowsError(try h.invoke(h.pending!, effects: &effects)); XCTAssertEqual(effects, 0)
+        }
+    }
+    func testOriginalFieldRefusesMutationAfterCallbackBeforeActivationAndFocus() throws {
+        for active in [false, true] {
+            let h = QueryFieldBoundary(), request = UUID()
+            h.search.isActive = active
+            let before = h.search.activations
+            var validations = 0
+            XCTAssertThrowsError(try h.reveal(requestID: request, beforeOriginalEffect: {
+                h.attachment = UUID()
+            }) { validations += 1 })
+            XCTAssertGreaterThanOrEqual(validations, 2)
+            XCTAssertEqual(h.search.activations, before); XCTAssertEqual(h.field.focusCalls, 0)
+            XCTAssertFalse(h.expectedBegin)
+        }
+    }
+    func testOriginalFieldPreservesDefaultAndOneShotDeferredSequence() throws {
+        let h = QueryFieldBoundary(), request = UUID()
+        let first = try h.reveal(requestID: request) {}
+        if case .awaitingOriginalLayout = first {} else { XCTFail("activation awaits a genuine later layout") }
+        XCTAssertEqual(h.search.activations, 1); XCTAssertEqual(h.field.focusCalls, 0)
+        var consumed = 0
+        let second = try h.reveal(requestID: request, beforeOriginalEffect: { consumed += 1 }) {}
+        if case .rendered = second {} else { XCTFail("original attached field did not render") }
+        XCTAssertEqual(consumed, 1); XCTAssertEqual(h.field.focusCalls, 1)
+        XCTAssertThrowsError(try h.reveal(requestID: UUID(), beforeOriginalEffect: { consumed += 1 }) {})
+        XCTAssertEqual(consumed, 1); XCTAssertEqual(h.field.focusCalls, 1)
+        h.releaseFocus(requestID: UUID()); XCTAssertEqual(h.focusRequest, request)
+        h.releaseFocus(requestID: request); XCTAssertNil(h.focusRequest)
+        XCTAssertTrue(h.field.isFirstResponder, "cleanup must not mutate UIKit focus")
+    }
+    func testOriginalFieldStaleOrCancelledCallbackCannotArmEffect() throws {
+        for cancellation in [false, true] {
+            let h = QueryFieldBoundary()
+            XCTAssertThrowsError(try h.reveal(requestID: UUID(), beforeOriginalEffect: {
+                if cancellation { throw CancellationError() }
+                h.active = false
+            }) {})
+            XCTAssertEqual(h.search.activations, 0); XCTAssertEqual(h.field.focusCalls, 0)
+            XCTAssertFalse(h.expectedBegin)
+        }
+    }
+    func testOriginalParentFinalCallbackMustPrecedeArmAndLiteral() throws {
+        let h = ParentBoundary()
+        try h.willCall(.padContents, beforeOriginalEffect: { h.access.events.append("callerFence") })
+        try h.literal()
+        XCTAssertEqual(h.access.events, ["callback", "callerFence", "pureLatch", "arm", "literal"])
+        XCTAssertEqual(h.effects, 1)
+        XCTAssertThrowsError(try h.willCall(.padContents, beforeOriginalEffect: {}))
+        XCTAssertEqual(h.effects, 1)
+    }
+    func testOriginalParentFinalLatchInvalidationStopsBeforeArm() throws {
+        let h = ParentBoundary()
+        XCTAssertThrowsError(try h.willCall(.padContents, beforeOriginalEffect: { h.access.latch.invalidate() }))
+        XCTAssertFalse(h.access.events.contains("arm")); XCTAssertThrowsError(try h.literal())
+        XCTAssertEqual(h.effects, 0); XCTAssertEqual(h.phase, .retired)
+    }
+    func testOriginalParentCaughtReentryRetiresOuterEffect() throws {
+        let h = ParentBoundary()
+        XCTAssertThrowsError(try h.willCall(.padContents, beforeOriginalEffect: {
+            XCTAssertThrowsError(try h.willCall(.padContents, beforeOriginalEffect: nil))
+        }))
+        XCTAssertFalse(h.access.events.contains("arm")); XCTAssertEqual(h.effects, 0)
+    }
+    func testOriginalParentNilDefaultHasNoNewCallback() throws {
+        let h = ParentBoundary()
+        try h.willCall(.padContents); try h.literal()
+        XCTAssertEqual(h.access.events, ["callback", "arm", "literal"])
+        XCTAssertEqual(h.effects, 1)
+    }
+}

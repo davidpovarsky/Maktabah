@@ -140,6 +140,7 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
         let token = UUID()
         let requestID: UUID
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var applied = false
         var openedNewSurface = false
         var deadlineUptimeNanoseconds: UInt64 = 0
@@ -305,6 +306,31 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
             return value
         }
     }
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard var value = pending, value.requestID == requestID, !value.applied, sources[requestID] != nil,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect ; pending = value
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending?.token == value.token, pending?.requestID == value.requestID, sources[value.requestID] != nil else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending?.token == value.token, pending?.requestID == value.requestID, sources[value.requestID] != nil else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        guard let entry = sources[value.requestID] else {
+            throw UIRouteError(.staleState, "native_sefaria_observation_changed")
+        }
+        try entry.original.claimObservation.validate()
+        try entry.parentClaimObservation?.validate()
+    }
+
     func apply(requestID: UUID) throws {
         try withSource(requestID: requestID) { entry in
             guard pending?.applied == false else { throw UIRouteError(.staleState, "native_sefaria_already_applied") }
@@ -312,6 +338,7 @@ final class MaktabahNativeSefariaSurfaceBinding: SefariaEmbeddedNativeSurfaceObs
                 guard presentationRevision < .max else { throw UIRouteError(.unavailable, "native_sefaria_lifetime_exhausted") }
                 let identity = SefariaEmbeddedSurfaceIdentity(id: UUID(), mountID: UUID(), sceneID: sceneID.rawValue,
                                                               epoch: entry.original.runtime.observation.epoch)
+                if let retained = pending { try beforeOriginalEffect(retained) }
                 let acquired = try SefariaEmbeddedSurfaceLease.shared.acquire(ownerID: ownerID, identity: identity,
                                                                              expected: entry.capturedLease)
                 lease = acquired; entry.authorizedLease = acquired

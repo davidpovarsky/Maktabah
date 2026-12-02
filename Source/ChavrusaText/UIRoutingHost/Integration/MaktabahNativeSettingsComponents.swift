@@ -56,7 +56,7 @@ enum MaktabahSettingsComponent: String, CaseIterable {
                 return backend.usesNativeMaktabahDataPath && AppConfig.isUsingBundleMode
             default: return true
             }
-        }, captureSource: { anchor in
+        }, captureSourceWithObservations: { anchor in
             guard let component = MaktabahSettingsComponent.allCases.first(where: { $0.anchorString == anchor.rawValue }) else {
                 throw UIRouteError(.unavailable, "native_settings_component_unavailable")
             }
@@ -83,7 +83,7 @@ enum MaktabahSettingsComponent: String, CaseIterable {
                 default: break
                 }
             }
-            return { [weak model, weak migration] in
+            let validate: @MainActor () throws -> Void = { [weak model, weak migration] in
                 try observation.validate()
                 guard let model, let migration,
                       SettingsViewModel.shared === model, FtsMigrationManager.shared === migration,
@@ -91,6 +91,7 @@ enum MaktabahSettingsComponent: String, CaseIterable {
                     throw UIRouteError(.staleState, "native_settings_component_source_changed")
                 }
             }
+            return (validate, [observation.retainedClaimObservation])
         })
     }
 

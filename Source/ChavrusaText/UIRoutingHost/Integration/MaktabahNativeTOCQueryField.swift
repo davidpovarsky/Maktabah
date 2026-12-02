@@ -334,6 +334,11 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
     /// A genuine later UIKit layout may resume it; no time/Task manufactures one.
     func reveal(requestID: UUID, validate: @MainActor () throws -> Void) throws
         -> NativeComponentRenderResult {
+        try reveal(requestID: requestID, beforeOriginalEffect: nil, validate: validate)
+    }
+
+    func reveal(requestID: UUID, beforeOriginalEffect: (@MainActor () throws -> Void)?,
+                validate: @MainActor () throws -> Void) throws -> NativeComponentRenderResult {
         try validate()
         let value = try snapshot()
         let token = value.attachment
@@ -352,6 +357,7 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
             guard !activationIssued else { return .awaitingOriginalLayout }
             activationIssued = true // consume the effect slot before callbacks
             try validate(); try same()
+            try beforeOriginalEffect?(); try same()
             expectedBegin = true // eligible only immediately before the fixed effect
             value.controller.isActive = true
             try same(); try validate(); try same()
@@ -361,6 +367,7 @@ final class MaktabahNativeTOCQueryFieldController: UIViewController {
             guard !focusIssued else { return .awaitingOriginalLayout }
             focusIssued = true
             try validate(); try same()
+            try beforeOriginalEffect?(); try same()
             expectedBegin = true // a validator's unrelated begin cannot borrow this
             let accepted = value.field.becomeFirstResponder()
             try same(); try validate(); try same()

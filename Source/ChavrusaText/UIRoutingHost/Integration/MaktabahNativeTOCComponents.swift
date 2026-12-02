@@ -38,7 +38,7 @@ import OtzariaUIRouting
                 return (MaktabahApp.isIpad || phonePresentation?.isAvailable() == true)
                     && isAvailable(anchor, manager: manager)
             },
-            captureSource: { [weak manager] id in
+            captureSourceWithObservations: { [weak manager] id in
                 guard let manager, let anchor = Anchor(rawValue: id.rawValue) else {
                     throw UIRouteError(.unavailable, "native_toc_component_unavailable")
                 }
@@ -48,14 +48,15 @@ import OtzariaUIRouting
                     }
                     // The scene captured the exact parent FIRST, before Core.
                     // Reuse that retained proof, never capture a replacement.
-                    let parentSource = try phonePresentation.captureComponentSource()
+                    let parentCapture = try phonePresentation.captureComponentSourceWithObservations()
+                    let parentSource = parentCapture.validate
                     let model = try phonePresentation.retainedReader().tocViewModel
                     let selection = anchor == .currentSelection ? currentSelection(manager: manager) : nil
                     let path = selection.flatMap { model.pathToNode($0) }?.map(ObjectIdentifier.init)
                     if anchor == .currentSelection && (selection == nil || path == nil) {
                         throw UIRouteError(.unavailable, "native_toc_selection_unavailable")
                     }
-                    return { [weak manager, weak model] in
+                    let validate: @MainActor () throws -> Void = { [weak manager, weak model] in
                         try parentSource()
                         guard let manager, let model, owns(model, manager: manager),
                               isAvailable(anchor, manager: manager) else {
@@ -68,8 +69,10 @@ import OtzariaUIRouting
                             }
                         }
                     }
+                    return (validate, parentCapture.observations)
                 }
-                return try captureOriginalSource(anchor, manager: manager)
+                let captured = try captureOriginalSourceWithClaimObservation(anchor, manager: manager)
+                return (captured.validate, [captured.claimObservation])
             }
         )
     }
@@ -140,6 +143,13 @@ import OtzariaUIRouting
     /// reload, structure or canonical Reader position cannot inherit the route.
     static func captureOriginalSource(_ anchor: Anchor, manager: iOSNavigationManager) throws
         -> @MainActor () throws -> Void {
+        try captureOriginalSourceWithClaimObservation(anchor, manager: manager).validate
+    }
+
+    /// Expose the SAME original one-shot observation for a literal effect fence.
+    /// Capture and validation below are unchanged; this never renews a source.
+    static func captureOriginalSourceWithClaimObservation(_ anchor: Anchor, manager: iOSNavigationManager) throws
+        -> (validate: @MainActor () throws -> Void, claimObservation: NativeComponentSourceObservation) {
         guard isAvailable(anchor, manager: manager),
               let tabID = manager.activeTabId, let reader = currentReader(manager) else {
             throw UIRouteError(.unavailable, "native_toc_component_unavailable")
@@ -175,7 +185,7 @@ import OtzariaUIRouting
             throw UIRouteError(.unavailable, "native_toc_selection_unavailable")
         }
 
-        return { [weak manager, weak reader, weak model] in
+        let validate: @MainActor () throws -> Void = { [weak manager, weak reader, weak model] in
             try observation.validate()
             if anchor == .currentSelection {
                 guard let manager, let model, let selection,
@@ -198,6 +208,7 @@ import OtzariaUIRouting
                 throw UIRouteError(.staleState, "native_toc_component_source_changed")
             }
         }
+        return (validate, observation.retainedClaimObservation)
     }
 }
 

@@ -4,6 +4,7 @@ import Observation
 import SwiftUI
 import UIKit
 import OtzariaUIRouting
+import ChavrusaUIRoutingHost
 
 /// Adapts the original scene-owned Workspace presentations. It does not own a
 /// second profile/group/tab model or manufacture a visible-surface receipt.
@@ -118,6 +119,7 @@ final class MaktabahNativeWorkspacePresentationBinding {
         let requestID: UUID
         let parent: Parent
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var applied = false
         var originalPresentationRequested = false
     }
@@ -176,7 +178,16 @@ final class MaktabahNativeWorkspacePresentationBinding {
             self.workspace === workspace && self.manager === manager
         }
 
-        func invalidate() { valid = false }
+        func invalidate() { valid = false; observation.invalidate() }
+        var claimObservation: NativeComponentSourceObservation { observation.retainedClaimObservation }
+
+        /// The SAME captured original latch, with no source callback or recapture.
+        func validateFinalEffectLatches() throws {
+            try observation.retainedClaimObservation.validate()
+            guard valid, workspace != nil, manager != nil else {
+                throw UIRouteError(.staleState, "native_workspace_source_changed")
+            }
+        }
 
         func validate() throws {
             try observation.validate()
@@ -323,6 +334,11 @@ final class MaktabahNativeWorkspacePresentationBinding {
     /// Session retains the parent FIRST. Component binding receives that same
     /// proof; it must never capture another workspace after a Core await.
     func captureComponentSource(parent: Parent, anchor: UIDestinationID) throws -> @MainActor () throws -> Void {
+        try captureComponentSourceWithObservations(parent: parent, anchor: anchor).validate
+    }
+
+    func captureComponentSourceWithObservations(parent: Parent, anchor: UIDestinationID) throws
+        -> (validate: @MainActor () throws -> Void, observations: [NativeComponentSourceObservation]) {
         guard let entry = sources.first, sources.count == 1, entry.value.parent == parent else {
             throw UIRouteError(.staleState, "native_workspace_parent_source_not_retained")
         }
@@ -332,12 +348,13 @@ final class MaktabahNativeWorkspacePresentationBinding {
         }
         sources[entry.key]?.component = anchor
         let proof = entry.value.proof
-        return { [weak self] in
+        let validate: @MainActor () throws -> Void = { [weak self] in
             guard let self, !retired else {
                 throw UIRouteError(.staleState, "native_workspace_presentation_retired")
             }
             try proof.validate()
         }
+        return (validate, [proof.claimObservation])
     }
 
     func releaseSource(requestID: UUID) { sources.removeValue(forKey: requestID) }
@@ -350,6 +367,27 @@ final class MaktabahNativeWorkspacePresentationBinding {
         pending = .init(requestID: requestID, parent: parent, validate: validate)
     }
 
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard var value = pending, value.requestID == requestID, !value.applied,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect ; pending = value
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending?.requestID == value.requestID, pending?.parent == value.parent, sources[value.requestID] != nil else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending?.requestID == value.requestID, pending?.parent == value.parent, sources[value.requestID] != nil else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try sources[value.requestID]?.proof.validateFinalEffectLatches()
+    }
+
     /// Only the canonical original driver calls apply. Later cold host rendering
     /// remains bounded by this same source proof, admission and deadline.
     func apply(parent: Parent, requestID: UUID) throws {
@@ -359,10 +397,14 @@ final class MaktabahNativeWorkspacePresentationBinding {
         }
         try validateSource(parent: parent, requestID: requestID); try value.validate()
         value.applied = true; pending = value
+        try beforeOriginalEffect(value)
         selectViewer()
         if parent == .overview && MaktabahApp.isIpad {
             guard let sidebar else { throw UIRouteError(.staleState, "native_workspace_sidebar_detached") }
-            sidebar.dismissLibrarySearch(); sidebar.navigationChrome.reveal()
+            try beforeOriginalEffect(value)
+            sidebar.dismissLibrarySearch()
+            try beforeOriginalEffect(value)
+            sidebar.navigationChrome.reveal()
             try withOwnedChange(.sidebar, requestID: requestID) { sidebar.overview.request() }
             pending?.originalPresentationRequested = true
         }
@@ -409,6 +451,7 @@ final class MaktabahNativeWorkspacePresentationBinding {
         }
         try validateSource(parent: value.parent, requestID: requestID)
         try value.validate()
+        try beforeOriginalEffect(value)
         ownedChange = .init(change: change)
         defer { ownedChange = nil }
         perform()

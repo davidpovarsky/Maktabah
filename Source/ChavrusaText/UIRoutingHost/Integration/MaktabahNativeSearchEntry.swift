@@ -224,6 +224,7 @@ final class MaktabahNativeSearchEntryBinding {
         let parent: MaktabahNativeSearchEntryParentTransition
         let query: [UInt8]
         let validateData: @MainActor () throws -> Void
+        let finalEffectObservations: [NativeComponentSourceObservation]
         var fieldToken: UUID?
         var presentationOwner: UUID?
         var phase: Phase = .retained
@@ -231,14 +232,17 @@ final class MaktabahNativeSearchEntryBinding {
         var valid = true
         init(requestID: UUID, parent: MaktabahNativeSearchEntryParentTransition,
              query: [UInt8], fieldToken: UUID?, presentationOwner: UUID?,
+             finalEffectObservations: [NativeComponentSourceObservation],
              validateData: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.parent = parent; self.query = query
             self.fieldToken = fieldToken; self.presentationOwner = presentationOwner; self.validateData = validateData
+            self.finalEffectObservations = finalEffectObservations
         }
     }
     private final class Pending {
         let source: Source
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var applied = false
         var rendering = false
         init(source: Source, validate: @escaping @MainActor () throws -> Void) {
@@ -321,7 +325,8 @@ final class MaktabahNativeSearchEntryBinding {
         let zayitChange = session.zayitSession.model.$matchMode.dropFirst().sink { _ in zayitInput.invalidate() }
         let query = Array(session.query.utf8), configuration = session.requestConfiguration
         let source = Source(requestID: requestID, parent: parent, query: query,
-            fieldToken: registration?.token, presentationOwner: presentationOwner) { [weak self, weak workspace, weak manager, weak session, weak model] in
+            fieldToken: registration?.token, presentationOwner: presentationOwner,
+            finalEffectObservations: [observation.retainedClaimObservation, zayitInput]) { [weak self, weak workspace, weak manager, weak session, weak model] in
             _ = zayitChange
             try observation.validate(); try zayitInput.validate()
             guard let self, let workspace, let manager, let session, let model,
@@ -377,6 +382,29 @@ final class MaktabahNativeSearchEntryBinding {
         pending = Pending(source: source, validate: lifetime)
     }
 
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard let value = pending, value.source.requestID == requestID, activeSource === value.source, !value.applied, !value.rendering,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending === value, activeSource === value.source, value.source.valid else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending === value, activeSource === value.source, value.source.valid else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        // These are the SAME observations captured before the first Core await.
+        // Pure one-way latch checks close the callback; no getter is refreshed.
+        for observation in value.source.finalEffectObservations { try observation.validate() }
+    }
+
     func apply(requestID: UUID) throws {
         guard let value = pending, value.source === activeSource, value.source.requestID == requestID, !value.applied else {
             throw UIRouteError(.staleState, "native_search_entry_command_changed")
@@ -384,7 +412,10 @@ final class MaktabahNativeSearchEntryBinding {
         try validate(value.source); try value.validate()
         guard pending === value, value.source.valid else { throw UIRouteError(.staleState, "native_search_entry_reentered") }
         value.source.phase = .applying
-        do { try bindings.presentOriginalSearchEntry(value.source.parent) }
+        do {
+            try bindings.presentOriginalSearchEntry(value.source.parent,
+                beforeOriginalEffect: value.beforeOriginalEffect == nil ? nil : { try beforeOriginalEffect(value) })
+        }
         catch { retire(); throw error }
         value.source.phase = .presented
         guard pending === value, value.source.valid else { throw UIRouteError(.staleState, "native_search_entry_reentered") }
@@ -485,6 +516,9 @@ final class MaktabahNativeSearchEntryBinding {
         value.rendering = true
         defer { value.rendering = false }
         owner.render(viewID: original.token, layoutRevision: original.layoutRevision) { _, _ in
+            if !field.isFirstResponder {
+                do { try beforeOriginalEffect(value) } catch { retire(); return .awaitingOriginalLayout }
+            }
             guard pending === value, registration === original,
                   field.isFirstResponder || field.becomeFirstResponder(),
                   pending === value, registration === original,

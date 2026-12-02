@@ -219,6 +219,13 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     @ObservationIgnored private var retainedWorkspaceParent: MaktabahNativeWorkspacePresentationBinding.Parent?
     private var lease: NativeSceneDirectory.Lease?
     private var command: UISceneCommand?
+    private struct OriginalPublicEffect {
+        let token = UUID()
+        let command: UISceneCommand
+        let validateBeforeEffect: @MainActor () throws -> Void
+        let beforeEffect: @MainActor () throws -> Void
+    }
+    private var originalPublicEffect: OriginalPublicEffect?
     @ObservationIgnored private var lastCompletedSurface: (route: RouteSpec, evidence: NativeSurfaceWitness.Evidence)?
     var readerBinding: MaktabahNativeReaderBinding?
     var searchResultsBinding: MaktabahNativeSearchResultsBinding?
@@ -1056,16 +1063,17 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
     }
 
-    private func presentOriginalTOCQueryPhoneReader(_ tab: iOSNavigationManager.ReaderTab) throws {
+    private func presentOriginalTOCQueryPhoneReader(_ tab: iOSNavigationManager.ReaderTab,
+        beforeOriginalEffect: (@MainActor () throws -> Void)? = nil) throws {
         guard let command, Self.isTOCQuery(command.route.route) else {
-            try bindings.presentOriginalPhoneTOCReader(tab)
+            try bindings.presentOriginalPhoneTOCReader(tab, beforeOriginalEffect: beforeOriginalEffect)
             return
         }
         guard retainedTOCQuery, let parent = tocQueryParentPublication,
               parent.requestID == command.invocation.requestId else {
             throw UIRouteError(.staleState, "native_toc_query_original_phone_call_missing")
         }
-        try bindings.presentOriginalPhoneTOCReader(tab, tocQueryParent: parent)
+        try bindings.presentOriginalPhoneTOCReader(tab, tocQueryParent: parent, beforeOriginalEffect: beforeOriginalEffect)
     }
 
     private func componentOwner(for destination: UIDestinationID, anchor: UIDestinationID) -> MaktabahNativeComponentOwner? {
@@ -2720,9 +2728,9 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             if !MaktabahApp.isIpad {
                 let phone = MaktabahNativePhoneTOCPresentationBinding(sceneID: sceneID,
                     manager: bindings.manager, workspaceSource: workspaceSource,
-                    presentReader: { [weak self] tab in
+                    presentReaderWithBoundary: { [weak self] tab, before in
                     guard let self else { throw UIRouteError(.staleState, "native_phone_toc_session_released") }
-                    try self.presentOriginalTOCQueryPhoneReader(tab)
+                    try self.presentOriginalTOCQueryPhoneReader(tab, beforeOriginalEffect: before)
                 })
                 phoneTOCPresentation = phone
                 phone.install(changed: { [weak self, weak phone] in
@@ -2792,6 +2800,76 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             return .init(isForeground: foreground, isMounted: mounted, visibleRoute: route, surface: surface,
                          identity: try projection.identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls))
         }, validateLifetime: validateLifetime)
+    }
+
+    /// Same original Session observation, never a source store or a new grant.
+    /// The forwarding registration supplies only weak captured-caller callbacks.
+    func retainOriginalPublicEffect(_ value: UISceneCommand,
+        validateBeforeEffect: @escaping @MainActor () throws -> Void,
+        beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard originalPublicEffect == nil, mounted, foreground, value.scene.sceneID == sceneID else {
+            throw UIRouteError(.staleState, "public_effect_observation_changed")
+        }
+        // Original semantic JS consumes a typed source latch under fixed locks.
+        // An opaque MainActor predicate cannot be substituted at that boundary.
+        guard MaktabahNativeSefariaSurfaceBinding.semanticTarget(for: value.route.route.destination) == nil else {
+            throw UIRouteError(.notSupported, "public_semantic_source_latch_required")
+        }
+        originalPublicEffect = .init(command: value,
+            validateBeforeEffect: validateBeforeEffect, beforeEffect: beforeEffect)
+    }
+
+    func releaseOriginalPublicEffect(requestID: UUID) {
+        guard originalPublicEffect?.command.invocation.requestId == requestID else { return }
+        originalPublicEffect = nil
+    }
+
+    private func originalPublicEffectBoundary(for value: UISceneCommand,
+        consume: Bool = true) throws -> (@MainActor () throws -> Void)? {
+        guard let retained = originalPublicEffect else { return nil }
+        guard retained.command == value else {
+            throw UIRouteError(.staleState, "public_effect_command_changed")
+        }
+        let token = retained.token
+        let check = consume ? retained.beforeEffect : retained.validateBeforeEffect
+        return { [weak self] in
+            guard let self, self.mounted, self.foreground,
+                  self.originalPublicEffect?.token == token,
+                  self.command == value, self.submissionID == value.invocation.requestId else {
+                throw UIRouteError(.staleState, "public_effect_observation_changed")
+            }
+            try check()
+            // Pure SAME Session/observation identity after the captured backend
+            // and caller checks. No callback or source recapture follows here.
+            guard self.mounted, self.foreground, self.originalPublicEffect?.token == token,
+                  self.command == value, self.submissionID == value.invocation.requestId else {
+                throw UIRouteError(.staleState, "public_effect_observation_changed")
+            }
+        }
+    }
+
+    private func bindOriginalPublicEffectBoundaries(_ value: UISceneCommand) throws {
+        guard let before = try originalPublicEffectBoundary(for: value),
+              let validate = try originalPublicEffectBoundary(for: value, consume: false) else { return }
+        let requestID = value.invocation.requestId
+        if let owner = retainedComponentOwner {
+            // These original leaves perform another validation before their
+            // actual UIKit effect. The generic renderer must not consume early.
+            let originalLeafOwnsEffect = owner === annotationEditorControls?.componentOwner
+                || owner === searchEntryBinding?.owner || owner === tocQueryFocusBinding?.owner
+            try owner.bindOriginalEffect(requestID: requestID,
+                requiresSourceObservations: !originalLeafOwnsEffect,
+                beforeEffect: originalLeafOwnsEffect ? validate : before)
+        }
+        if retainedPhoneTOC { try phoneTOCPresentation?.bindOriginalEffect(requestID: requestID, beforeEffect: before) }
+        if retainedWorkspaceParent != nil { try workspacePresentation?.bindOriginalEffect(requestID: requestID, beforeEffect: before) }
+        if retainedSavedResults { try savedResultsBinding?.bindOriginalEffect(requestID: requestID, beforeEffect: before) }
+        if retainedSefariaSurface { try sefariaSurfaceBinding?.bindOriginalEffect(requestID: requestID, beforeEffect: before) }
+        if retainedAnnotationEditor { try annotationEditorControls?.bindOriginalEffect(requestID: requestID, beforeEffect: before) }
+        if retainedTOCQuery { try tocQueryFocusBinding?.bindOriginalEffect(requestID: requestID, beforeEffect: before) }
+        if retainedComponentOwner === searchEntryBinding?.owner {
+            try searchEntryBinding?.bindOriginalEffect(requestID: requestID, beforeEffect: before)
+        }
     }
 
     /// Preparation for the observer only; caller must possess the canonical
@@ -3020,6 +3098,8 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         lastCompletedSurface = nil
         completedSefariaRootSource = nil
         command = value; submissionID = value.invocation.requestId
+        do { try bindOriginalPublicEffectBoundaries(value) }
+        catch { endObservation(requestID: value.invocation.requestId); throw error }
     }
 
     func retainReader(_ content: ActionReaderDestination, requestID: UUID,
@@ -4129,7 +4209,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             try bindTOCQueryCommonCommand(command)
             try query.apply(requestID: command.invocation.requestId) {
                 if MaktabahApp.isIpad {
-                    try bindings.apply(command, tocQueryParent: parent)
+                    try bindings.apply(command, tocQueryParent: parent, beforeOriginalEffect: originalPublicEffectBoundary(for: command))
                 } else {
                     guard retainedPhoneTOC, let phoneTOCPresentation else {
                         throw UIRouteError(.staleState, "native_toc_query_phone_parent_missing")
@@ -4298,7 +4378,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         if command.route.route.destination.rawValue == "native.reader.inspector" {
             try validateSurface(command)
             guard let inspectorBinding else { throw UIRouteError(.unavailable, "native_inspector_owner_missing") }
-            try inspectorBinding.apply()
+            try inspectorBinding.apply(beforeOriginalEffect: originalPublicEffectBoundary(for: command))
             return
         }
         if let owner = retainedComponentOwner, command.route.route.focus != nil {
@@ -4311,7 +4391,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             }
             // One guarded, synchronous navigation commit publishes BOTH parent
             // visibility and exact target. The original view renders that state.
-            try bindings.apply(command)
+            try bindings.apply(command, beforeOriginalEffect: originalPublicEffectBoundary(for: command))
             return
         }
         if command.route.route.focus != nil {
@@ -4319,7 +4399,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             // opens the Search root through this same orchestrator, then
             // requests its component; no deferred mutation borrows a grant.
             try validateSurface(command)
-            guard let field = retainedSearchField, nativeSearchField === field,
+            guard let field = retainedSearchField, nativeSearchField === field else {
+                throw UIRouteError(.unavailable, "native_search_focus_not_applied")
+            }
+            if !field.isFirstResponder { try originalPublicEffectBoundary(for: command)?() }
+            guard nativeSearchField === field,
                   field.isFirstResponder || field.becomeFirstResponder(),
                   nativeSearchField === field, field.isFirstResponder,
                   NativeSearchFieldVisibility.isVisible(field, in: sceneID) else {
@@ -4330,8 +4414,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         if command.route.route.destination.rawValue == "native.reader" {
             guard let readerBinding else { throw UIRouteError(.unavailable, "native_reader_owner_missing") }
-            try readerBinding.apply { try bindings.apply(command, reservedTab: readerBinding.reservedTab) }
-        } else { try bindings.apply(command) }
+            try readerBinding.apply {
+                try bindings.apply(command, reservedTab: readerBinding.reservedTab,
+                    beforeOriginalEffect: originalPublicEffectBoundary(for: command))
+            }
+        } else { try bindings.apply(command, beforeOriginalEffect: originalPublicEffectBoundary(for: command)) }
     }
 
     func waitUntilVisible(_ command: UISceneCommand) async throws -> NativeSurfaceState {
@@ -5095,6 +5182,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
 
     func endObservation(requestID: UUID) {
         guard submissionID == requestID else { return }
+        releaseOriginalPublicEffect(requestID: requestID)
         if let command, let observed = visible[command.route.route.destination],
            observed.isVisible, observed.submissionID == requestID,
            observed.surface.observedRoute(for: command, backend: command.invocation.snapshot) == command.route.route {
@@ -5172,6 +5260,7 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     }
 
     func unmount() {
+        originalPublicEffect = nil
         guard mounted else { return }
         unmountTOCQueryCommonSource()
         annotationEditorOpening?.originalSessionWillUnmount()

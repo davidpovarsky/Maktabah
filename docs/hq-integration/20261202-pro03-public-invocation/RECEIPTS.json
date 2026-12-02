@@ -1,0 +1,1110 @@
+{
+  "schema": "otz-pro03-public-invocation-retained-receipts.v1",
+  "collection": "Read retained raw logs and manifests only; no compiler/test/native execution.",
+  "collector_repairs": [
+    "Accepted the existing leaf runner top-level result schema.",
+    "Retained ANSI warning lines and separately counted source-position diagnostics."
+  ],
+  "base": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "candidate06_source_manifest_sha256": "bc7530589a62e3c302f659c591f30a2a335d25e1bcd5aeb9a02129e03da10570",
+  "canonical_evidence": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202",
+  "attempts": [
+    {
+      "attempt": "attempt-01-baseline",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-01-baseline/RESULT.json",
+        "bytes": 2049,
+        "sha256": "a91b9eb5478aab82fefe7e2ba71731aee785dae671c8c73d13b7905cf5d9e915"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-01-baseline/INPUTS.json",
+        "bytes": 33157,
+        "sha256": "2b99e79144337b909c132c1f415ad540ea12e2718f7291c6b943731e462e42a9"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-01-baseline/swift-test.log",
+        "bytes": 13360,
+        "sha256": "d101e01a901ccd32d86a66ba8da80449b20fb0dad814fdd30b00e63a9a680668"
+      },
+      "started_utc": "2026-12-02T02:02:26Z",
+      "ended_utc": "2026-12-02T02:04:28Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "PublicInvocationFenceTests.testSourceOrBackendPublishedInsideTerminalCoreReadCannotApply"
+      ],
+      "exit": 1,
+      "duration_seconds": 122.31243991851807,
+      "status": "EXPECTED_RED",
+      "passed": 0,
+      "failed": 1,
+      "cases": [
+        {
+          "name": "PublicInvocationFenceTests.testSourceOrBackendPublishedInsideTerminalCoreReadCannotApply",
+          "status": "failed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:752:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:760:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:752:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:760:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-02-candidate01",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-02-candidate01/RESULT.json",
+        "bytes": 3719,
+        "sha256": "c70092badd2d167ae04866ed20b0c575bfb503df9444c8498cb0c04733cd1f6c"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-02-candidate01/INPUTS.json",
+        "bytes": 33157,
+        "sha256": "2b99e79144337b909c132c1f415ad540ea12e2718f7291c6b943731e462e42a9"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-02-candidate01/swift-test.log",
+        "bytes": 10201,
+        "sha256": "a6fd60572cafaa243ca2becbfc743359660dcb6f516f5972217ad65ae50c183d"
+      },
+      "started_utc": "2026-12-02T02:05:19Z",
+      "ended_utc": "2026-12-02T02:05:28Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "PublicInvocationFenceTests"
+      ],
+      "exit": 1,
+      "duration_seconds": 9.558028221130371,
+      "status": "FAIL_RETAINED",
+      "passed": 13,
+      "failed": 1,
+      "cases": [
+        {
+          "name": "PublicInvocationFenceTests.testCancelledAndExpiredRequestsNeverCallSourceOrApply",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testCaughtSynchronousReentryCannotRearmSource",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testCommandRequestSnapshotDeadlineAndWindowCannotBeSubstituted",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testCompletionStillRequiresExactOwnerAfterAwait",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testDefaultAllProtocolOperationsDelegateUnchanged",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testExactRegistrationRetirementAndLateCleanupPreserveReplacement",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testForeignReleaseCannotDropAnotherRetainedSource",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testObservationBeginningThenRevocationCleansUpBeforeDispatch",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testOriginalReaderCoreCommandKeepsOuterBudgetAndCompletes",
+          "status": "failed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testOriginalSurfaceCompletesAfterItsOwnPublicationAndCannotReplay",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testSourceOrBackendPublishedInsideTerminalCoreReadCannotApply",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testStalePublicationBeforeActivationIsPermanentlyRetired",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testThrowingOriginalApplyCannotBorrowTheSourceAgain",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testWrapperDoesNotRetainOriginalOwnerOrAbandonedRequest",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:752:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:760:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:752:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:760:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-03-reader-fix",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-03-reader-fix/RESULT.json",
+        "bytes": 2029,
+        "sha256": "8eb890c1f93ea6cfc23f67f967b65a8ea9e43826300f35757d711196319c789e"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-03-reader-fix/INPUTS.json",
+        "bytes": 33315,
+        "sha256": "e6e5860a6a360a40f373bd3de66437a8ecdc30fc5f85cf59bb1a042a51179c55"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-03-reader-fix/swift-test.log",
+        "bytes": 4114,
+        "sha256": "0becaf8b6211bdb0b4ffac8081f0891dffd5fe9ef64c805c1085e4f7b5118c40"
+      },
+      "started_utc": "2026-12-02T02:06:20Z",
+      "ended_utc": "2026-12-02T02:06:28Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "PublicInvocationFenceTests.testOriginalReaderCoreCommandKeepsOuterBudgetAndCompletes"
+      ],
+      "exit": 0,
+      "duration_seconds": 7.9982240200042725,
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "PublicInvocationFenceTests.testOriginalReaderCoreCommandKeepsOuterBudgetAndCompletes",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:797:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:805:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:797:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:805:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-04-reader-boundaries",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-04-reader-boundaries/RESULT.json",
+        "bytes": 2120,
+        "sha256": "fa98f671a764bbe39f4381f3a56dc1ea0d50fc8ac828b951c816cf76ae32e2ca"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-04-reader-boundaries/INPUTS.json",
+        "bytes": 33315,
+        "sha256": "2b92f06f445b2b9c41afb438b88626e265a92d7902f7ab606ca5ac555a38a236"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-04-reader-boundaries/swift-test.log",
+        "bytes": 4810,
+        "sha256": "d1b33972823449e60e308463ddea2e00862c94bbabde44e191fd57ac7da2a740"
+      },
+      "started_utc": "2026-12-02T02:08:44Z",
+      "ended_utc": "2026-12-02T02:08:53Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "PublicInvocationFenceTests.testDeliveredReader"
+      ],
+      "exit": 0,
+      "duration_seconds": 9.107633352279663,
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "PublicInvocationFenceTests.testDeliveredReaderDefaultWithoutRetainedRequestRemainsOriginal",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationFenceTests.testDeliveredReaderRejectsChangedSourceOwnerRequestReplayAndTerminalPublication",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:797:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:805:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "    \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:797:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:805:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-05-parent-red",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-05-parent-red/RESULT.json",
+        "bytes": 2076,
+        "sha256": "b4f2f701771442c0eb1dbdb917303660ab038d9a5c3be1b09b0ece67a461718e"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-05-parent-red/INPUTS.json",
+        "bytes": 33444,
+        "sha256": "895c7098a99d0bdbea16f5cdfe0a29f2aa2c1fadf10fb74aed589bbf8d75cf27"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-05-parent-red/swift-test.log",
+        "bytes": 5692,
+        "sha256": "728a5daba36b71faad707839266ad3ba1a68d408ea036a2f6240245b049f7671"
+      },
+      "started_utc": "2026-12-02T02:32:29Z",
+      "ended_utc": "2026-12-02T02:32:37Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "PublicInvocationParentTests.testOriginalParentThenSelectionUsesSamePreparationAfterOwnPublication"
+      ],
+      "exit": 1,
+      "duration_seconds": 8.652484893798828,
+      "status": "FAIL_RETAINED",
+      "passed": 0,
+      "failed": 1,
+      "cases": [
+        {
+          "name": "PublicInvocationParentTests.testOriginalParentThenSelectionUsesSamePreparationAfterOwnPublication",
+          "status": "failed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:797:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:805:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:797:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:805:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-06-parent-phases",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-06-parent-phases/RESULT.json",
+        "bytes": 2338,
+        "sha256": "9fe1f04325222ceb0cf41bb5676b2dad77e28ea56af64d637106c10a47a2b9c1"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-06-parent-phases/INPUTS.json",
+        "bytes": 33444,
+        "sha256": "116eaad249b60a95be71569953664fe004f0f7b3de968d7acc7e20d31c80f95e"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-06-parent-phases/swift-test.log",
+        "bytes": 4819,
+        "sha256": "ba6f46d48b54be131635a69ce36744a3dc60b66c5e40f4a827a4579223517cd5"
+      },
+      "started_utc": "2026-12-02T02:33:58Z",
+      "ended_utc": "2026-12-02T02:34:06Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "PublicInvocationParentTests"
+      ],
+      "exit": 0,
+      "duration_seconds": 8.099236249923706,
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "PublicInvocationParentTests.testOriginalParentThenSelectionUsesSamePreparationAfterOwnPublication",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationParentTests.testOriginalTerminalAuthorityCallbackCannotMutateAfterBackendChange",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationParentTests.testParentReentryCannotDispatchAnotherEffect",
+          "status": "passed"
+        },
+        {
+          "name": "PublicInvocationParentTests.testTerminalSelectionCannotPrecedeOriginalParent",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:861:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:869:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:861:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:869:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-07-inner-render-red",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-07-inner-render-red/RESULT.json",
+        "bytes": 2023,
+        "sha256": "72aac1d635cd1b886024be0df709cb0a9cd4dfe37b25bea9b8fc663df0bcde60"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-07-inner-render-red/INPUTS.json",
+        "bytes": 33577,
+        "sha256": "15f2aa996d9048ce26ffaa35bce85559a7e1bd9ca760aa699c60e32dd784f77c"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-07-inner-render-red/swift-test.log",
+        "bytes": 8905,
+        "sha256": "d1493f6dd7bec970718967e81368ed0198bbb9e363cd776a9019a9d15fe07882"
+      },
+      "started_utc": "2026-12-02T02:53:00Z",
+      "ended_utc": "2026-12-02T02:53:15Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence"
+      ],
+      "exit": 1,
+      "duration_seconds": 14.652536392211914,
+      "status": "FAIL_RETAINED",
+      "passed": 0,
+      "failed": 1,
+      "cases": [
+        {
+          "name": "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence",
+          "status": "failed"
+        }
+      ],
+      "scope": "original Core/P/Host modules with synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": null,
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:861:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:869:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:861:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:869:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-08-inner-render-fence",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-08-inner-render-fence/RESULT.json",
+        "bytes": 2186,
+        "sha256": "30b251593e83e80642d4e055f29222f834d133afdfebb9cbfd7f9d389d3f19de"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-08-inner-render-fence/INPUTS.json",
+        "bytes": 49156,
+        "sha256": "907b925cd4d68c508e486cb7b94f2c1c6bee7969ce2db188d59dda272d15be22"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-08-inner-render-fence/swift-test.log",
+        "bytes": 5696,
+        "sha256": "da66bb86a86f9521355088860a775e4e9810d5453a12026a6452c9b83059f1ea"
+      },
+      "started_utc": "2026-12-02T03:20:31Z",
+      "ended_utc": "2026-12-02T03:21:32Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY"
+      ],
+      "exit": 0,
+      "duration_seconds": 60.166449546813965,
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P and original Host with only the pinned NativeComponentRevealOwner hook; synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": "4d0dcce58a6f2dafc2b9b119144bbdbcf620bfb4aae06399c2f32f85c9a68046",
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:940:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:948:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:940:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:948:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-09-leaf-boundaries",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-09-leaf-boundaries/RESULT.json",
+        "bytes": 1274,
+        "sha256": "37f95e417537a33f19d0bf35072b2c4caae8589376a6e3ebeb06be47d7ff3995"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-09-leaf-boundaries/INPUTS.json",
+        "bytes": 43121,
+        "sha256": "18c2dc0920f8429cd0f8a1ec0dc27073aa87db29788955fd115ad848617472a2"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-09-leaf-boundaries/swift-test.log",
+        "bytes": 9606,
+        "sha256": "965e76db81768346354996d878cf9944b895f97ae8a5f8cc4774bab189df6d38"
+      },
+      "started_utc": "2026-12-02T03:30:45Z",
+      "ended_utc": "2026-12-02T03:30:51Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalLeafBoundaryTests",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY"
+      ],
+      "exit": 1,
+      "duration_seconds": 5.946350336074829,
+      "status": "FAIL_RETAINED",
+      "passed": 0,
+      "failed": 0,
+      "cases": [],
+      "scope": "verbatim original receiver methods and genuine original one-way source latches; synthetic collaborator/attachment/field fixtures; no UIKit/App/native/provider acceptance",
+      "source_packet_sha256": "4d0dcce58a6f2dafc2b9b119144bbdbcf620bfb4aae06399c2f32f85c9a68046",
+      "warnings": [],
+      "warning_diagnostics": [],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-10-leaf-fixture-actors",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-10-leaf-fixture-actors/RESULT.json",
+        "bytes": 3382,
+        "sha256": "496a65208d66d9a181b882cfee8fdd07524e3749e8436b501d034bfcf29fa8e3"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-10-leaf-fixture-actors/INPUTS.json",
+        "bytes": 43121,
+        "sha256": "75456ff508e4748e043f825def645bc3070c2a3ca937b997e3c22e31d47c8b52"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-10-leaf-fixture-actors/swift-test.log",
+        "bytes": 7436,
+        "sha256": "28425c84c0072335c3612d1f0895a8d7cd7f8a1d3926da4e2a3955577fe5346e"
+      },
+      "started_utc": "2026-12-02T03:32:00Z",
+      "ended_utc": "2026-12-02T03:32:16Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalLeafBoundaryTests",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY"
+      ],
+      "exit": 1,
+      "duration_seconds": 15.899498224258423,
+      "status": "FAIL_RETAINED",
+      "passed": 14,
+      "failed": 1,
+      "cases": [
+        {
+          "name": "OriginalLeafBoundaryTests.testAnnotationActualBoundaryClosesOriginalLatchAfterCallback",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalFieldPreservesDefaultAndOneShotDeferredSequence",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalFieldRefusesMutationAfterCallbackBeforeActivationAndFocus",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalFieldStaleOrCancelledCallbackCannotArmEffect",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalParentCaughtReentryRetiresOuterEffect",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalParentFinalCallbackMustPrecedeArmAndLiteral",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalParentFinalLatchInvalidationStopsBeforeArm",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testOriginalParentNilDefaultHasNoNewCallback",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testPhoneActualBoundaryStopsRetiredOrReplacedSourceAndPreservesNilDefault",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testPhoneSearchSavedFinalOriginalObservationCannotChangeDuringFence",
+          "status": "failed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testQueryActualBoundaryClosesEachOriginalWitnessAfterCallback",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testSavedActualBoundaryStopsRetirementOrThrownCaller",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testSearchActualBoundaryStopsReplacedPendingAfterCallback",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testSefariaNativeRootBoundaryClosesOriginalAndParentLatches",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testWorkspaceActualBoundaryRejectsRemovedSourceOrFinalLatch",
+          "status": "passed"
+        }
+      ],
+      "scope": "verbatim original receiver methods and genuine original one-way source latches; synthetic collaborator/attachment/field fixtures; no UIKit/App/native/provider acceptance",
+      "source_packet_sha256": "4d0dcce58a6f2dafc2b9b119144bbdbcf620bfb4aae06399c2f32f85c9a68046",
+      "warnings": [],
+      "warning_diagnostics": [],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-11-original-latches",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-11-original-latches/RESULT.json",
+        "bytes": 1702,
+        "sha256": "b7460e0985143a231960f2ed0e1ac743651a06e6150684dc5f8cd70aa5612efb"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-11-original-latches/INPUTS.json",
+        "bytes": 44930,
+        "sha256": "d016fac3a6c476e2ebf5933bdbee4139bcc85ab6e972dfebc2d8ac61d4dcba8e"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-11-original-latches/swift-test.log",
+        "bytes": 1593,
+        "sha256": "4a7a19c98263b5c046961dc9ac13a316c8b34b1cc5819ecddc17d958a8888ebc"
+      },
+      "started_utc": "2026-12-02T03:37:18Z",
+      "ended_utc": "2026-12-02T03:37:30Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalLeafBoundaryTests.testPhoneSearchSavedFinalOriginalObservationCannotChangeDuringFence|OriginalLeafBoundaryTests.testPhoneReaderAndSearchCombineLatchesAlsoRemainOneWay",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY"
+      ],
+      "exit": 0,
+      "duration_seconds": 12.504914999008179,
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "OriginalLeafBoundaryTests.testPhoneReaderAndSearchCombineLatchesAlsoRemainOneWay",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalLeafBoundaryTests.testPhoneSearchSavedFinalOriginalObservationCannotChangeDuringFence",
+          "status": "passed"
+        }
+      ],
+      "scope": "verbatim original receiver methods and genuine original one-way source latches; synthetic collaborator/attachment/field fixtures; no UIKit/App/native/provider acceptance",
+      "source_packet_sha256": "1647c928051512093006394d1ab1e2a64a6bab397638852cc9aa191396437443",
+      "warnings": [],
+      "warning_diagnostics": [],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-12-generic-final-latch-red",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-12-generic-final-latch-red/RESULT.json",
+        "bytes": 1494,
+        "sha256": "0d5042d5c6094cb3b97d75f9ef700d2554055bc5694c9e1d194a123a34de389c"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-12-generic-final-latch-red/INPUTS.json",
+        "bytes": 44930,
+        "sha256": "e81728d071982f619b98f58b850cb1f24ae045dee0cab5d9c3e1f1a405bc0839"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-12-generic-final-latch-red/swift-test.log",
+        "bytes": 1770,
+        "sha256": "32d1527f1c156d02484ea41fd76b891c8ca083c62a4a172b0c390bc4cbafd476"
+      },
+      "started_utc": "2026-12-02T03:40:30Z",
+      "ended_utc": "2026-12-02T03:40:36Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalGenericFinalLatchTests.testOriginalGenericRenderClosesFeatureLatchAfterCallerCallback",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY"
+      ],
+      "exit": 1,
+      "duration_seconds": 6.6480536460876465,
+      "status": "FAIL_RETAINED",
+      "passed": 0,
+      "failed": 1,
+      "cases": [
+        {
+          "name": "OriginalGenericFinalLatchTests.testOriginalGenericRenderClosesFeatureLatchAfterCallerCallback",
+          "status": "failed"
+        }
+      ],
+      "scope": "verbatim original receiver methods and genuine original one-way source latches; synthetic collaborator/attachment/field fixtures; no UIKit/App/native/provider acceptance",
+      "source_packet_sha256": "1647c928051512093006394d1ab1e2a64a6bab397638852cc9aa191396437443",
+      "warnings": [],
+      "warning_diagnostics": [],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-13-generic-source-observations",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-13-generic-source-observations/RESULT.json",
+        "bytes": 1935,
+        "sha256": "1aa340a3dffca768504a96050970a817faaae86a8c6c6c3ee64843c54c000bc6"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-13-generic-source-observations/INPUTS.json",
+        "bytes": 45855,
+        "sha256": "10c1bf8bd07046d7ff915bfcf7c354e16b424f8f85421d4731805b4401bbe723"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-13-generic-source-observations/swift-test.log",
+        "bytes": 3049,
+        "sha256": "b030ecfa9f13a02c80e9cafd1552afaa77bd484d8f779e573765f49c3a8e436e"
+      },
+      "started_utc": "2026-12-02T03:46:56Z",
+      "ended_utc": "2026-12-02T03:47:33Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalGenericFinalLatchTests",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY",
+        "-Xswiftc",
+        "-DORIGINAL_COMPONENT_SOURCE_OBSERVATIONS"
+      ],
+      "exit": 0,
+      "duration_seconds": 37.60276818275452,
+      "status": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "OriginalGenericFinalLatchTests.testOriginalGenericConsumingFenceRequiresCapturedObservations",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalGenericFinalLatchTests.testOriginalGenericLegacyCaptureRemainsOneCaptureWithoutNewHook",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalGenericFinalLatchTests.testOriginalGenericRenderClosesFeatureLatchAfterCallerCallback",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalGenericFinalLatchTests.testOriginalGenericSecondLatchStopsDeferredRenderWithoutRecapture",
+          "status": "passed"
+        }
+      ],
+      "scope": "verbatim original receiver methods and genuine original one-way source latches; synthetic collaborator/attachment/field fixtures; no UIKit/App/native/provider acceptance",
+      "source_packet_sha256": "bc7530589a62e3c302f659c591f30a2a335d25e1bcd5aeb9a02129e03da10570",
+      "warnings": [],
+      "warning_diagnostics": [],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-14-session-literals",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-14-session-literals/RESULT.json",
+        "bytes": 3564,
+        "sha256": "c47ce027a2ce6c007554859c05dc345208d0cd793479c17ecb0890f6a5618079"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-14-session-literals/INPUTS.json",
+        "bytes": 53784,
+        "sha256": "ff62fd716c05c017565910f8604a7f530af9fbeca5b239108dffbcb0735ead4a"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-14-session-literals/swift-test.log",
+        "bytes": 5289,
+        "sha256": "cd1587fba07a5f4b9314c846abb5e5c1d1b8ab8702611883586267c31e6e1527"
+      },
+      "started_utc": "2026-12-02T03:52:19Z",
+      "ended_utc": "2026-12-02T03:52:30Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalSessionLiteralTests",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY",
+        "-Xswiftc",
+        "-DORIGINAL_COMPONENT_SOURCE_OBSERVATIONS"
+      ],
+      "exit": 0,
+      "duration_seconds": 10.15553903579712,
+      "status": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalCapturedInvocationValidationOnlyDoesNotConsumeBeforeDeferredEffect",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalInspectorFinalIdentityCheckAndNilLegacyPath",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalPhoneLiteralContinuationAndLegacyPathKeepExactBook",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalPublicRootLiteralsRejectStaleAuthorityBeforeAnySetter",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalRootContinuationRechecksBeforeEachFollowingLiteral",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalSearchParentValidatorCannotPublishPastFinalFence",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalSessionCallbackDoesNotKeepOriginalSceneAlive",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalSessionExactCommandAndMatchingReleaseAreOneLifetime",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalSessionReentryAndForegroundChangeCannotEscapeFinalGuard",
+          "status": "passed"
+        },
+        {
+          "name": "OriginalSessionLiteralTests.testOriginalSessionRefusesUnrepresentedSemanticCallerAuthority",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P/Host commands plus verbatim original Session/SceneBindings methods; synthetic native State/manager/attachment collaborators; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": "bc7530589a62e3c302f659c591f30a2a335d25e1bcd5aeb9a02129e03da10570",
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:1101:17: \u001b[1;33mwarning: \u001b[1;39m'current' mutated after capture by sendable closure\u001b[0;0m",
+        "     \u001b[0;36m|\u001b[0;0m                 `- \u001b[1;33mwarning: \u001b[1;39m'current' mutated after capture by sendable closure\u001b[0;0m"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:1101:17: warning: 'current' mutated after capture by sendable closure"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    },
+    {
+      "attempt": "attempt-15-current-core-render",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-15-current-core-render/RESULT.json",
+        "bytes": 2317,
+        "sha256": "53bbed6fd986347e8d93ceb335d6068c0471daa566a8f75ce30dc4f79b3a3cf7"
+      },
+      "inputs": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-15-current-core-render/INPUTS.json",
+        "bytes": 51542,
+        "sha256": "b8ddfb952088f83b368d45a561252df34077049425dd0d04eb3d16ebfbe95738"
+      },
+      "raw_log": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/attempt-15-current-core-render/swift-test.log",
+        "bytes": 4583,
+        "sha256": "f10513338a3e7a613b7a649ecca746711bab2d3363dcc1480807a09fb4401771"
+      },
+      "started_utc": "2026-12-02T03:55:29Z",
+      "ended_utc": "2026-12-02T03:55:39Z",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace",
+        "--scratch-path",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/swift-build",
+        "--jobs",
+        "2",
+        "--filter",
+        "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence",
+        "-Xswiftc",
+        "-DORIGINAL_PUBLIC_EFFECT_BOUNDARY",
+        "-Xswiftc",
+        "-DORIGINAL_COMPONENT_SOURCE_OBSERVATIONS"
+      ],
+      "exit": 0,
+      "duration_seconds": 9.562788248062134,
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence",
+          "status": "passed"
+        }
+      ],
+      "scope": "original Core/P and original Host with only the pinned NativeComponentRevealOwner hook; synthetic downstream native fixtures; no App, UIKit, native/provider/device acceptance",
+      "source_packet_sha256": "bc7530589a62e3c302f659c591f30a2a335d25e1bcd5aeb9a02129e03da10570",
+      "warnings": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:940:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakOriginal' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:948:18: \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "     \u001b[0;36m|\u001b[0;0m                  `- \u001b[1;33mwarning: \u001b[1;39mweak variable 'weakSource' was never mutated; consider changing to 'let' constant\u001b[0;0m [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "warning_diagnostics": [
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:940:18: warning: weak variable 'weakOriginal' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]",
+        "/mnt/development/projects/worktrees/Maktabah-otz-pro03-public-invocation-20261202/build/artifacts/public-invocation-fence-20261202/control-workspace/Tests/PublicInvocationBoundaryControlsTests/Controls.swift:948:18: warning: weak variable 'weakSource' was never mutated; consider changing to 'let' constant [#\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\u001b\\VariableNeverMutated\u001b]8;;\u001b\\::\u001b]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\u001b\\WeakMutability\u001b]8;;\u001b\\]"
+      ],
+      "App": "NOT_BUILT",
+      "native": "NOT_RUN",
+      "provider": "NOT_RUN"
+    }
+  ],
+  "distinct_methods_ever_passed": 51,
+  "distinct_passed_method_names": [
+    "OriginalGenericFinalLatchTests.testOriginalGenericConsumingFenceRequiresCapturedObservations",
+    "OriginalGenericFinalLatchTests.testOriginalGenericLegacyCaptureRemainsOneCaptureWithoutNewHook",
+    "OriginalGenericFinalLatchTests.testOriginalGenericRenderClosesFeatureLatchAfterCallerCallback",
+    "OriginalGenericFinalLatchTests.testOriginalGenericSecondLatchStopsDeferredRenderWithoutRecapture",
+    "OriginalLateEffectTests.testOriginalRenderCallbackCannotBorrowEarlierOuterFence",
+    "OriginalLeafBoundaryTests.testAnnotationActualBoundaryClosesOriginalLatchAfterCallback",
+    "OriginalLeafBoundaryTests.testOriginalFieldPreservesDefaultAndOneShotDeferredSequence",
+    "OriginalLeafBoundaryTests.testOriginalFieldRefusesMutationAfterCallbackBeforeActivationAndFocus",
+    "OriginalLeafBoundaryTests.testOriginalFieldStaleOrCancelledCallbackCannotArmEffect",
+    "OriginalLeafBoundaryTests.testOriginalParentCaughtReentryRetiresOuterEffect",
+    "OriginalLeafBoundaryTests.testOriginalParentFinalCallbackMustPrecedeArmAndLiteral",
+    "OriginalLeafBoundaryTests.testOriginalParentFinalLatchInvalidationStopsBeforeArm",
+    "OriginalLeafBoundaryTests.testOriginalParentNilDefaultHasNoNewCallback",
+    "OriginalLeafBoundaryTests.testPhoneActualBoundaryStopsRetiredOrReplacedSourceAndPreservesNilDefault",
+    "OriginalLeafBoundaryTests.testPhoneReaderAndSearchCombineLatchesAlsoRemainOneWay",
+    "OriginalLeafBoundaryTests.testPhoneSearchSavedFinalOriginalObservationCannotChangeDuringFence",
+    "OriginalLeafBoundaryTests.testQueryActualBoundaryClosesEachOriginalWitnessAfterCallback",
+    "OriginalLeafBoundaryTests.testSavedActualBoundaryStopsRetirementOrThrownCaller",
+    "OriginalLeafBoundaryTests.testSearchActualBoundaryStopsReplacedPendingAfterCallback",
+    "OriginalLeafBoundaryTests.testSefariaNativeRootBoundaryClosesOriginalAndParentLatches",
+    "OriginalLeafBoundaryTests.testWorkspaceActualBoundaryRejectsRemovedSourceOrFinalLatch",
+    "OriginalSessionLiteralTests.testOriginalCapturedInvocationValidationOnlyDoesNotConsumeBeforeDeferredEffect",
+    "OriginalSessionLiteralTests.testOriginalInspectorFinalIdentityCheckAndNilLegacyPath",
+    "OriginalSessionLiteralTests.testOriginalPhoneLiteralContinuationAndLegacyPathKeepExactBook",
+    "OriginalSessionLiteralTests.testOriginalPublicRootLiteralsRejectStaleAuthorityBeforeAnySetter",
+    "OriginalSessionLiteralTests.testOriginalRootContinuationRechecksBeforeEachFollowingLiteral",
+    "OriginalSessionLiteralTests.testOriginalSearchParentValidatorCannotPublishPastFinalFence",
+    "OriginalSessionLiteralTests.testOriginalSessionCallbackDoesNotKeepOriginalSceneAlive",
+    "OriginalSessionLiteralTests.testOriginalSessionExactCommandAndMatchingReleaseAreOneLifetime",
+    "OriginalSessionLiteralTests.testOriginalSessionReentryAndForegroundChangeCannotEscapeFinalGuard",
+    "OriginalSessionLiteralTests.testOriginalSessionRefusesUnrepresentedSemanticCallerAuthority",
+    "PublicInvocationFenceTests.testCancelledAndExpiredRequestsNeverCallSourceOrApply",
+    "PublicInvocationFenceTests.testCaughtSynchronousReentryCannotRearmSource",
+    "PublicInvocationFenceTests.testCommandRequestSnapshotDeadlineAndWindowCannotBeSubstituted",
+    "PublicInvocationFenceTests.testCompletionStillRequiresExactOwnerAfterAwait",
+    "PublicInvocationFenceTests.testDefaultAllProtocolOperationsDelegateUnchanged",
+    "PublicInvocationFenceTests.testDeliveredReaderDefaultWithoutRetainedRequestRemainsOriginal",
+    "PublicInvocationFenceTests.testDeliveredReaderRejectsChangedSourceOwnerRequestReplayAndTerminalPublication",
+    "PublicInvocationFenceTests.testExactRegistrationRetirementAndLateCleanupPreserveReplacement",
+    "PublicInvocationFenceTests.testForeignReleaseCannotDropAnotherRetainedSource",
+    "PublicInvocationFenceTests.testObservationBeginningThenRevocationCleansUpBeforeDispatch",
+    "PublicInvocationFenceTests.testOriginalReaderCoreCommandKeepsOuterBudgetAndCompletes",
+    "PublicInvocationFenceTests.testOriginalSurfaceCompletesAfterItsOwnPublicationAndCannotReplay",
+    "PublicInvocationFenceTests.testSourceOrBackendPublishedInsideTerminalCoreReadCannotApply",
+    "PublicInvocationFenceTests.testStalePublicationBeforeActivationIsPermanentlyRetired",
+    "PublicInvocationFenceTests.testThrowingOriginalApplyCannotBorrowTheSourceAgain",
+    "PublicInvocationFenceTests.testWrapperDoesNotRetainOriginalOwnerOrAbandonedRequest",
+    "PublicInvocationParentTests.testOriginalParentThenSelectionUsesSamePreparationAfterOwnPublication",
+    "PublicInvocationParentTests.testOriginalTerminalAuthorityCallbackCannotMutateAfterBackendChange",
+    "PublicInvocationParentTests.testParentReentryCannotDispatchAnotherEffect",
+    "PublicInvocationParentTests.testTerminalSelectionCannotPrecedeOriginalParent"
+  ],
+  "current_candidate_direct_attempts": [
+    "attempt-13-generic-source-observations",
+    "attempt-14-session-literals",
+    "attempt-15-current-core-render"
+  ],
+  "count_limit": "51 distinct focused methods passed across the retained development chain; not a single candidate06 51-case run.",
+  "retained_failure_notes": {
+    "attempt-01-baseline": "Original Core/orchestrator race baseline: six assertion failures in one method.",
+    "attempt-02-candidate01": "Actual original Core reader tuple mismatch; repaired only in the separately retained attempt03.",
+    "attempt-05-parent-red": "Legitimate original same-preparation parent then selection failed after parent effect.",
+    "attempt-07-inner-render-red": "Original owner race observed; initial synthetic descriptor mismatch disclosed and corrected before attempt08.",
+    "attempt-09-leaf-boundaries": "Synthetic fixture compile failure: four missing MainActor annotations; zero test cases executed.",
+    "attempt-10-leaf-fixture-actors": "Author-discovered final original-observation gap in Phone/Search/Saved helper group.",
+    "attempt-12-generic-final-latch-red": "Independent generic final-latch finding reproduced through actual NativeComponentRevealOwner."
+  },
+  "warning_attribution": "Raw warning lines retained per attempt. Weak-variable and captured mutable Bool diagnostics are in synthetic downstream fixture sources; this report does not claim group-wide warning-free compilation.",
+  "acceptance": {
+    "App": "NOT_BUILT",
+    "Apple_semantic_compile": "NOT_RUN",
+    "native": "NOT_RUN",
+    "provider": "NOT_RUN",
+    "physical_device": "NOT_RUN"
+  }
+}

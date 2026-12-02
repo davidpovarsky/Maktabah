@@ -91,6 +91,12 @@ struct MaktabahNativeSceneBindings {
     /// or fallback Reader is involved. Its parent proof validates this again.
     func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,
         tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {
+        try presentOriginalPhoneTOCReader(tab, tocQueryParent: tocQueryParent, beforeOriginalEffect: nil)
+    }
+
+    func presentOriginalPhoneTOCReader(_ tab: iOSNavigationManager.ReaderTab,
+        tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil,
+        beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         let matches = manager.openTabs.filter { $0.id == tab.id }
         guard !MaktabahApp.isIpad, !showSettings.wrappedValue, isPresentationReady,
               MaktabahNativeRootDestination.library.isAvailable,
@@ -107,14 +113,20 @@ struct MaktabahNativeSceneBindings {
         let expectedRevision = assignsBook ? revision + 1 : revision
         try tocQueryParent?.beginOriginalCall()
         defer { tocQueryParent?.closeUnfinishedOriginalCall() }
-        try tocQueryParent?.willCall(.phoneSelection)
+        if let tocQueryParent {
+            try tocQueryParent.willCall(.phoneSelection, beforeOriginalEffect: beforeOriginalEffect)
+        } else { try beforeOriginalEffect?() }
         selectedTab.wrappedValue = .viewer
         try tocQueryParent?.didCall(.phoneSelection)
         // selectedBook.didSet captures the ORIGINAL currentMode synchronously.
-        try tocQueryParent?.willCall(.phoneMode)
+        if let tocQueryParent {
+            try tocQueryParent.willCall(.phoneMode, beforeOriginalEffect: beforeOriginalEffect)
+        } else { try beforeOriginalEffect?() }
         manager.switchToMode(.viewer)
         try tocQueryParent?.didCall(.phoneMode)
-        try tocQueryParent?.willCall(.phoneBook)
+        if let tocQueryParent {
+            try tocQueryParent.willCall(.phoneBook, beforeOriginalEffect: beforeOriginalEffect)
+        } else { try beforeOriginalEffect?() }
         if assignsBook { manager.selectedBook = tab.book }
         try tocQueryParent?.didCall(.phoneBook)
         let after = manager.openTabs.filter { $0.id == tab.id }
@@ -132,13 +144,18 @@ struct MaktabahNativeSceneBindings {
     /// Settings, submitting a query or selecting a substitute Reader. TabView
     /// remains the sole mode publisher, including its asynchronous callback.
     func presentOriginalSearchEntry(_ expected: MaktabahNativeSearchEntryParentTransition) throws {
+        try presentOriginalSearchEntry(expected, beforeOriginalEffect: nil)
+    }
+
+    func presentOriginalSearchEntry(_ expected: MaktabahNativeSearchEntryParentTransition,
+                                    beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         guard !showSettings.wrappedValue, isPresentationReady,
               MaktabahNativeRootDestination.search.isAvailable else {
             throw UIRouteError(.unavailable, "native_search_entry_presentation_blocked")
         }
         try expected.validateBefore(self)
-        if expected.popsBook { manager.selectedBook = nil }
-        if expected.changesTab { selectedTab.wrappedValue = .search }
+        if expected.popsBook { try beforeOriginalEffect?(); manager.selectedBook = nil }
+        if expected.changesTab { try beforeOriginalEffect?(); selectedTab.wrappedValue = .search }
         guard !showSettings.wrappedValue, isPresentationReady else {
             throw UIRouteError(.staleState, "native_search_entry_presentation_changed")
         }
@@ -147,8 +164,14 @@ struct MaktabahNativeSceneBindings {
 
     func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,
                tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil) throws {
+        try apply(command, reservedTab: reservedTab, tocQueryParent: tocQueryParent, beforeOriginalEffect: nil)
+    }
+
+    func apply(_ command: UISceneCommand, reservedTab: iOSNavigationManager.ReaderTab? = nil,
+               tocQueryParent: MaktabahNativeTOCQueryParentPublication? = nil,
+               beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         switch command.route.route.destination.rawValue {
-        case "native.settings": showSettings.wrappedValue = true
+        case "native.settings": try beforeOriginalEffect?(); showSettings.wrappedValue = true
         case "native.library", "native.reader.toc", "native.history", "native.search", "native.annotations":
             guard let root = MaktabahNativeRootDestination(rawValue: command.route.route.destination.rawValue),
                   isRootAvailable(root) else { throw UIRouteError(.notSupported, "native_root_unavailable") }
@@ -159,28 +182,36 @@ struct MaktabahNativeSceneBindings {
                 try tocQueryParent.beginOriginalCall(command)
             }
             defer { tocQueryParent?.closeUnfinishedOriginalCall() }
-            try tocQueryParent?.willCall(.padSettings)
+            if let tocQueryParent {
+                try tocQueryParent.willCall(.padSettings, beforeOriginalEffect: beforeOriginalEffect)
+            } else { try beforeOriginalEffect?() }
             showSettings.wrappedValue = false
             try tocQueryParent?.didCall(.padSettings)
             if root == .library {
-                sidebar?.showLibrary()
-                columnVisibility.wrappedValue = .all
+                try beforeOriginalEffect?(); sidebar?.showLibrary()
+                try beforeOriginalEffect?(); columnVisibility.wrappedValue = .all
             } else if root == .tableOfContents {
                 guard let sidebar else { throw UIRouteError(.unavailable, "native_sidebar_unavailable") }
-                try tocQueryParent?.willCall(.padContents)
+                if let tocQueryParent {
+                    try tocQueryParent.willCall(.padContents, beforeOriginalEffect: beforeOriginalEffect)
+                } else { try beforeOriginalEffect?() }
                 sidebar.showContents()
                 try tocQueryParent?.didCall(.padContents)
-                try tocQueryParent?.willCall(.padColumn)
+                if let tocQueryParent {
+                    try tocQueryParent.willCall(.padColumn, beforeOriginalEffect: beforeOriginalEffect)
+                } else { try beforeOriginalEffect?() }
                 columnVisibility.wrappedValue = .all
                 try tocQueryParent?.didCall(.padColumn)
             }
             // The original phone stacks share this optional navigation item.
             // Pop the presented reader without closing its tab or replacing
             // its model; original onDisappear persists the reading position.
-            if !MaktabahApp.isIpad { manager.selectedBook = nil }
+            if !MaktabahApp.isIpad { try beforeOriginalEffect?(); manager.selectedBook = nil }
             // The original TabView selection observer owns mode publication.
             // Use the same selection transition as an original native tab tap.
-            try tocQueryParent?.willCall(.padSelection)
+            if let tocQueryParent {
+                try tocQueryParent.willCall(.padSelection, beforeOriginalEffect: beforeOriginalEffect)
+            } else { try beforeOriginalEffect?() }
             selectedTab.wrappedValue = root.tab
             try tocQueryParent?.didCall(.padSelection)
             try tocQueryParent?.finishOriginalCall()
@@ -192,8 +223,9 @@ struct MaktabahNativeSceneBindings {
                     throw UIRouteError(.staleState, "reserved_reader_target_changed")
                 }
                 let destination = try MaktabahNativeReaderBinding.appDestination(content)
-                showSettings.wrappedValue = false
-                selectedTab.wrappedValue = .viewer
+                try beforeOriginalEffect?(); showSettings.wrappedValue = false
+                try beforeOriginalEffect?(); selectedTab.wrappedValue = .viewer
+                try beforeOriginalEffect?()
                 guard manager.presentPreparedNativeReaderTab(reservedTab, destination: destination) else {
                     throw UIRouteError(.staleState, "reserved_reader_presentation_failed")
                 }
@@ -212,7 +244,7 @@ struct MaktabahNativeSceneBindings {
                 throw UIRouteError(.staleState, "current_reader_target_changed")
             }
             let destination = try MaktabahNativeReaderBinding.appDestination(content)
-            if tab.viewModel.currentDestination != destination { tab.viewModel.loadBackendContent(destination) }
+            if tab.viewModel.currentDestination != destination { try beforeOriginalEffect?(); tab.viewModel.loadBackendContent(destination) }
         default: throw UIRouteError(.notSupported, "native_surface_not_installed")
         }
     }
@@ -424,7 +456,13 @@ struct MaktabahNativeSceneBindings {
     #endif
 
     func apply() throws {
+        try apply(beforeOriginalEffect: nil)
+    }
+    func apply(beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         try validate()
+        try beforeOriginalEffect?()
+        // This original Reader identity validation is a pure field read.
+        if beforeOriginalEffect != nil { try validate() }
         reader.readerInspectorVisible = true
     }
 }

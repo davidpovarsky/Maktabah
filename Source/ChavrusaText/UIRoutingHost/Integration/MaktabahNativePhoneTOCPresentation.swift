@@ -2,6 +2,7 @@
 import Foundation
 import Observation
 import OtzariaUIRouting
+import ChavrusaUIRoutingHost
 
 /// Exact expected use of the ORIGINAL selectedBook setter. The revision is
 /// source-owned metadata: it is never reset, supplied by a route, or authority.
@@ -60,6 +61,8 @@ final class MaktabahNativePhoneTOCPresentationBinding {
     private let manager: iOSNavigationManager
     private let workspaceSource: MaktabahNativeWorkspaceProjectionSource
     private let presentReader: @MainActor (iOSNavigationManager.ReaderTab) throws -> Void
+    private var presentReaderWithBoundary: (@MainActor (iOSNavigationManager.ReaderTab,
+        (@MainActor () throws -> Void)?) throws -> Void)?
     private(set) var renderRevision: UInt64 = 0
     private(set) var stateRevision: UInt64 = 0
     @ObservationIgnored private var registration: Registration?
@@ -88,23 +91,30 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         let workspace: StudyWorkspaceNavigationAdapter
         let bookTransition: MaktabahNativePhoneTOCBookTransition
         let validateData: @MainActor () throws -> Void
+        let finalEffectObservations: [NativeComponentSourceObservation]
         var mount: UUID?
         var phase: Phase = .retained
-        var valid = true
+        var valid = true {
+            didSet {
+                if !valid { finalEffectObservations.forEach { $0.invalidate() } }
+            }
+        }
 
         init(requestID: UUID, tab: iOSNavigationManager.ReaderTab,
              workspace: StudyWorkspaceNavigationAdapter,
              bookTransition: MaktabahNativePhoneTOCBookTransition,
-             mount: UUID?, validateData: @escaping @MainActor () throws -> Void) {
+             mount: UUID?, finalEffectObservations: [NativeComponentSourceObservation],
+             validateData: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.tab = tab; self.workspace = workspace
             self.bookTransition = bookTransition; self.mount = mount
-            self.validateData = validateData
+            self.validateData = validateData; self.finalEffectObservations = finalEffectObservations
         }
     }
 
     private final class Pending {
         let source: Source
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var applied = false
         var rendering = false
         var rendered = false
@@ -118,6 +128,15 @@ final class MaktabahNativePhoneTOCPresentationBinding {
          presentReader: @escaping @MainActor (iOSNavigationManager.ReaderTab) throws -> Void) {
         self.sceneID = sceneID; self.manager = manager
         self.workspaceSource = workspaceSource; self.presentReader = presentReader
+    }
+
+    init(sceneID: UIStableID, manager: iOSNavigationManager,
+         workspaceSource: MaktabahNativeWorkspaceProjectionSource,
+         presentReaderWithBoundary: @escaping @MainActor (iOSNavigationManager.ReaderTab,
+             (@MainActor () throws -> Void)?) throws -> Void) {
+        self.sceneID = sceneID; self.manager = manager; self.workspaceSource = workspaceSource
+        self.presentReaderWithBoundary = presentReaderWithBoundary
+        self.presentReader = { tab in try presentReaderWithBoundary(tab, nil) }
     }
 
     func install(changed: @escaping @MainActor () -> Void,
@@ -221,7 +240,8 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         }
         let bookTransition = try MaktabahNativePhoneTOCBookTransition(manager: manager, book: tab.book)
         // This is the ONE original Reader/TOC proof also used by components.
-        let readerSource = try MaktabahNativeTOCComponents.captureOriginalSource(.contents, manager: manager)
+        let readerSourceCapture = try MaktabahNativeTOCComponents.captureOriginalSourceWithClaimObservation(.contents, manager: manager)
+        let readerSource = readerSourceCapture.validate
         let observation = MaktabahNativeComponentSourceObservation {
             _ = try? workspaceSource.read()
             _ = workspace.attached
@@ -238,7 +258,8 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         let currentBook = tab.viewModel.currentBook
         let selectedContentID = manager.selectedContentId
         let source = Source(requestID: requestID, tab: tab, workspace: workspace,
-            bookTransition: bookTransition, mount: registration?.token) { [weak self, weak workspace] in
+            bookTransition: bookTransition, mount: registration?.token,
+            finalEffectObservations: [observation.retainedClaimObservation, readerSourceCapture.claimObservation]) { [weak self, weak workspace] in
             try observation.validate()
             try readerSource()
             guard let self, let workspace, self.workspaceSource.isAuthoritative,
@@ -288,16 +309,23 @@ final class MaktabahNativePhoneTOCPresentationBinding {
     }
 
     func captureComponentSource() throws -> @MainActor () throws -> Void {
+        try captureComponentSourceWithObservations().validate
+    }
+
+    /// Borrow only the SAME source retained by the original Phone parent.
+    func captureComponentSourceWithObservations() throws
+        -> (validate: @MainActor () throws -> Void, observations: [NativeComponentSourceObservation]) {
         guard let source = activeSource else {
             throw UIRouteError(.staleState, "native_phone_toc_parent_not_retained")
         }
         try validate(source)
-        return { [weak self, source] in
+        let validateSource: @MainActor () throws -> Void = { [weak self, source] in
             guard let self, self.activeSource === source || self.presentedSource === source else {
                 throw UIRouteError(.staleState, "native_phone_toc_parent_replaced")
             }
             try self.validate(source)
         }
+        return (validateSource, source.finalEffectObservations)
     }
 
     /// Read-only proof of the exact ORIGINAL pending parent before its effect.
@@ -522,6 +550,29 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         pending = Pending(source: source, validate: validate)
     }
 
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard let value = pending, value.source.requestID == requestID, !value.applied, !value.rendering, presentReaderWithBoundary != nil,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending === value, activeSource === value.source, value.source.valid else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending === value, activeSource === value.source, value.source.valid else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        // These are the SAME observations captured before the first Core await.
+        // Pure one-way latch checks close the callback; no getter is refreshed.
+        for observation in value.source.finalEffectObservations { try observation.validate() }
+    }
+
     func apply(requestID: UUID) throws {
         guard let value = pending, value.source.requestID == requestID, !value.applied else {
             throw UIRouteError(.staleState, "native_phone_toc_command_changed")
@@ -534,7 +585,14 @@ final class MaktabahNativePhoneTOCPresentationBinding {
         do {
             // The shared ORIGINAL binding has the exact declared +0/+1 rule.
             try withOriginalParentPublicationRead(value) {
-                try presentReader(value.source.tab)
+                if value.beforeOriginalEffect != nil {
+                    guard let presentReaderWithBoundary else {
+                        throw UIRouteError(.staleState, "native_phone_toc_effect_boundary_missing")
+                    }
+                    try presentReaderWithBoundary(value.source.tab) {
+                        try beforeOriginalEffect(value)
+                    }
+                } else { try presentReader(value.source.tab) }
             }
             guard pending === value, value.source.valid else {
                 throw UIRouteError(.staleState, "native_phone_toc_apply_reentered")
@@ -604,7 +662,13 @@ final class MaktabahNativePhoneTOCPresentationBinding {
                 throw UIRouteError(.staleState, "native_phone_toc_render_reentered")
             }
             value.rendering = true
-            if !registration.requested() { try registration.present() }
+            if !registration.requested() {
+                try beforeOriginalEffect(value)
+                guard self.registration?.token == token, value.source.mount == token else {
+                    throw UIRouteError(.staleState, "native_phone_toc_render_changed")
+                }
+                try registration.present()
+            }
             guard pending === value, self.registration?.token == token,
                   value.source.valid, registration.requested(), !registration.blocked() else {
                 throw UIRouteError(.staleState, "native_phone_toc_render_changed")

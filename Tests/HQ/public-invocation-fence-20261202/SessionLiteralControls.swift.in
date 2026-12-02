@@ -1,0 +1,289 @@
+// Exact extracted production Session/SceneBindings methods over ORIGINAL Core
+// commands. Native State/manager/view collaborators below are explicit fixtures.
+// These are source boundary controls, not an App, UIKit or simulator run.
+
+@@SEMANTIC_TARGET_ENUM@@
+@MainActor private enum MaktabahNativeSefariaSurfaceBinding {
+@@SEMANTIC_TARGET_METHOD@@
+}
+
+@MainActor private final class SessionEffectFixture {
+    var mounted = true, foreground = true
+    let sceneID: UIStableID
+    var command: UISceneCommand?
+    var submissionID: UUID?
+@@SESSION_SLOT@@
+    private var originalPublicEffect: OriginalPublicEffect?
+    init(_ command: UISceneCommand) {
+        sceneID = command.scene.sceneID; self.command = command
+        submissionID = command.invocation.requestId
+    }
+@@SESSION_RETAIN@@
+@@SESSION_RELEASE@@
+@@SESSION_BOUNDARY@@
+    func boundary(_ command: UISceneCommand, consume: Bool = true) throws -> (@MainActor () throws -> Void)? {
+        try originalPublicEffectBoundary(for: command, consume: consume)
+    }
+}
+
+@MainActor private enum MaktabahApp { static var isIpad = true }
+enum AppMode { case viewer, history, search, annotations }
+enum iOSTab {
+    case viewer, history, search, annotations
+    var canonical: Self { self }
+    var appMode: AppMode {
+        switch self { case .viewer: .viewer; case .history: .history; case .search: .search; case .annotations: .annotations }
+    }
+    func isAvailable(for value: Int) -> Bool { true }
+}
+@MainActor private final class BackendCoordinator {
+    static let shared = BackendCoordinator()
+    let activeCapabilities = 0
+}
+@MainActor private final class HistoryViewModel {
+    static let shared = HistoryViewModel()
+    var searchText = ""
+}
+@@ROOT_DESTINATION_ENUM@@
+@MainActor private final class NativeBindingFixture<Value> {
+    var writes = 0
+    var afterWrite: (() -> Void)?
+    var wrappedValue: Value { didSet { writes += 1; afterWrite?() } }
+    init(_ value: Value) { wrappedValue = value }
+}
+private enum NavigationSplitViewVisibility { case all, detailOnly }
+@MainActor private final class BooksData {
+    let backendLocator: ActionTextRef?
+    init(_ locator: ActionTextRef? = nil) { backendLocator = locator }
+}
+@MainActor private final class ReaderViewModel {
+    var currentDestination: ActionReaderDestination?
+    var loadCalls = 0
+    var readerInspectorVisible = false
+    func loadBackendContent(_ destination: ActionReaderDestination) { loadCalls += 1; currentDestination = destination }
+}
+@MainActor private final class iOSNavigationManager {
+    struct ReaderTab {
+        let id: UUID
+        let book: BooksData
+        let viewModel: ReaderViewModel
+    }
+    var openTabs: [ReaderTab] = []
+    var activeTabId: UUID?
+    var currentMode = AppMode.viewer
+    var selectedBookPresentationMode: AppMode?
+    var selectedBookPresentationRevision: UInt64? = 0
+    var bookWrites = 0, modeWrites = 0, preparedWrites = 0
+    var afterMode: (() -> Void)?
+    var selectedBook: BooksData? {
+        didSet {
+            bookWrites += 1
+            selectedBookPresentationMode = currentMode
+            selectedBookPresentationRevision = (selectedBookPresentationRevision ?? 0) + 1
+        }
+    }
+    func switchToMode(_ mode: AppMode) { modeWrites += 1; currentMode = mode; afterMode?() }
+    func presentPreparedNativeReaderTab(_ tab: ReaderTab, destination: ActionReaderDestination) -> Bool {
+        preparedWrites += 1; return true
+    }
+}
+@MainActor private final class ReaderSidebarPageCoordinator {
+    var library = 0, contents = 0
+    func showLibrary() { library += 1 }
+    func showContents() { contents += 1 }
+}
+@MainActor private enum MaktabahNativeReaderBinding {
+    static func appDestination(_ content: ActionReaderDestination) throws -> ActionReaderDestination { content }
+}
+@MainActor private final class MaktabahNativeTOCQueryParentPublication {
+    enum Step { case phoneSelection, phoneMode, phoneBook, padSettings, padContents, padColumn, padSelection }
+    var events: [String] = []
+    func beginOriginalCall(_ command: UISceneCommand? = nil) throws { events.append("begin") }
+    func closeUnfinishedOriginalCall() { events.append("close") }
+    func willCall(_ step: Step, beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
+        try beforeOriginalEffect?(); events.append("arm")
+    }
+    func didCall(_ step: Step) throws { events.append("did") }
+    func finishOriginalCall() throws { events.append("finish") }
+}
+@MainActor private final class MaktabahNativeSearchEntryParentTransition {
+    var popsBook = true, changesTab = true
+    var before: (() throws -> Void)?
+    func validateBefore(_ bindings: MaktabahNativeSceneBindings) throws { try before?() }
+    func validateAfter(_ bindings: MaktabahNativeSceneBindings, requiresPublishedMode: Bool) throws {}
+}
+@MainActor private final class MaktabahNativeSceneBindings {
+    let manager = iOSNavigationManager()
+    let selectedTab = NativeBindingFixture<iOSTab>(.viewer)
+    let showSettings = NativeBindingFixture(false)
+    let columnVisibility = NativeBindingFixture<NavigationSplitViewVisibility>(.detailOnly)
+    var sidebar: ReaderSidebarPageCoordinator? = ReaderSidebarPageCoordinator()
+    var isPresentationReady = true
+    func isRootAvailable(_ root: MaktabahNativeRootDestination) -> Bool { true }
+@@PHONE_LITERAL_DEFAULT@@
+@@PHONE_LITERAL_BOUNDARY@@
+@@SEARCH_LITERAL_DEFAULT@@
+@@SEARCH_LITERAL_BOUNDARY@@
+@@BINDING_APPLY_DEFAULT@@
+@@BINDING_APPLY_BOUNDARY@@
+    var totalWrites: Int {
+        selectedTab.writes + showSettings.writes + columnVisibility.writes
+            + manager.bookWrites + manager.modeWrites + manager.preparedWrites
+            + (sidebar?.library ?? 0) + (sidebar?.contents ?? 0)
+    }
+}
+@MainActor private final class InspectorLiteralFixture {
+    let reader = ReaderViewModel()
+    var sourceCurrent = true
+    func validate() throws { if !sourceCurrent { throw ActionPortError.staleState } }
+@@INSPECTOR_DEFAULT@@
+@@INSPECTOR_BOUNDARY@@
+}
+
+@MainActor final class OriginalSessionLiteralTests: XCTestCase, @unchecked Sendable {
+    private func command(_ name: String = "native.settings", kind: PublicNavigationSpecV2.Presentation = .sheet)
+        async throws -> (PublicConsumerFixture, UISceneCommand) {
+        let f = try await PublicConsumerFixture(.otzaria)
+        let destination = UIDestinationID(rawValue: name)!
+        let nativeKind: PresentationSpec.Kind = switch kind {
+        case .currentTab: .currentTab; case .newTab: .newTab; case .sheet: .sheet; case .inspector: .inspector
+        }
+        let registry = try UIDestinationRegistry(descriptors: [.init(id: destination, title: "Fixture original target",
+            implementation: .implemented, supportedBackends: [.otzaria], presentations: [nativeKind],
+            requiredCoreActions: [], publicNavigationV2: .init(rules: [.init(presentation: kind)]))])
+        let intent = PublicNavigationSpecV2(destination: destination, backend: .otzaria, presentation: kind)
+        guard case .surface(let prepared) = try await registry.bindPublicV2(intent, scene: f.scene,
+            context: f.context, invocation: f.invocation, core: f.core, host: f.host, clock: f.clock) else {
+            throw ActionPortError.invalidResponse
+        }
+        return (f, prepared.command)
+    }
+    func testOriginalSessionExactCommandAndMatchingReleaseAreOneLifetime() async throws {
+        let (f, command) = try await command()
+        defer { f.authority.release(f.admitted) }
+        let h = SessionEffectFixture(command)
+        XCTAssertNil(try h.boundary(command), "default Session path has no new admission")
+        var validations = 0, effects = 0
+        try h.retainOriginalPublicEffect(command, validateBeforeEffect: { validations += 1 }, beforeEffect: { effects += 1 })
+        let validate = try XCTUnwrap(h.boundary(command, consume: false))
+        let effect = try XCTUnwrap(h.boundary(command))
+        try validate(); XCTAssertEqual(validations, 1); XCTAssertEqual(effects, 0)
+        h.releaseOriginalPublicEffect(requestID: UUID())
+        try effect(); XCTAssertEqual(effects, 1)
+        h.releaseOriginalPublicEffect(requestID: command.invocation.requestId)
+        XCTAssertThrowsError(try validate()); XCTAssertThrowsError(try effect())
+        XCTAssertEqual(effects, 1)
+    }
+    func testOriginalSessionReentryAndForegroundChangeCannotEscapeFinalGuard() async throws {
+        for release in [false, true] {
+            let (f, command) = try await command()
+            defer { f.authority.release(f.admitted) }
+            let h = SessionEffectFixture(command)
+            try h.retainOriginalPublicEffect(command, validateBeforeEffect: {}, beforeEffect: {
+                if release { h.releaseOriginalPublicEffect(requestID: command.invocation.requestId) }
+                else { h.foreground = false }
+            })
+            let before = try XCTUnwrap(h.boundary(command))
+            var effects = 0
+            do { try before(); effects += 1 } catch {}
+            XCTAssertEqual(effects, 0)
+        }
+    }
+    func testOriginalSessionCallbackDoesNotKeepOriginalSceneAlive() async throws {
+        let (f, command) = try await command()
+        defer { f.authority.release(f.admitted) }
+        var h: SessionEffectFixture? = SessionEffectFixture(command)
+        weak let original = h
+        try h!.retainOriginalPublicEffect(command, validateBeforeEffect: {}, beforeEffect: {})
+        let before = try XCTUnwrap(h!.boundary(command))
+        h = nil
+        XCTAssertNil(original); XCTAssertThrowsError(try before())
+    }
+    func testOriginalSessionRefusesUnrepresentedSemanticCallerAuthority() async throws {
+        for target in SefariaEmbeddedSemanticTarget.allCases where target.isPublicNavigation {
+            let (f, command) = try await command(target.destinationID)
+            defer { f.authority.release(f.admitted) }
+            let h = SessionEffectFixture(command)
+            XCTAssertThrowsError(try h.retainOriginalPublicEffect(command, validateBeforeEffect: {}, beforeEffect: {}))
+            XCTAssertNil(try h.boundary(command))
+        }
+    }
+    func testOriginalCapturedInvocationValidationOnlyDoesNotConsumeBeforeDeferredEffect() async throws {
+        let (f, command) = try await command()
+        defer { f.authority.release(f.admitted) }
+        var current = true
+        let source = MaktabahNativePublicInvocation(invocation: f.invocation, sceneID: f.sceneID,
+            snapshot: { try f.backend.currentBackendSnapshot() }, identity: { _, _ in },
+            source: { if !current { throw ActionPortError.staleState } })
+        try source.didActivate(sceneID: f.sceneID); try source.bindAdmission(f.admitted)
+        try source.bindOriginalEffects(command)
+        try source.apply(command, operation: {})
+        try source.validateOriginalEffect(command, consume: false)
+        current = false
+        XCTAssertThrowsError(try source.validateOriginalEffect(command, consume: true))
+        XCTAssertThrowsError(try source.validateOriginalEffect(command, consume: true))
+    }
+    func testOriginalPublicRootLiteralsRejectStaleAuthorityBeforeAnySetter() async throws {
+        for destination in ["native.settings", "native.library", "native.reader.toc", "native.history", "native.search", "native.annotations"] {
+            let (f, command) = try await command(destination, kind: destination == "native.settings" ? .sheet : .currentTab)
+            defer { f.authority.release(f.admitted) }
+            let bindings = MaktabahNativeSceneBindings()
+            XCTAssertThrowsError(try bindings.apply(command, beforeOriginalEffect: { throw ActionPortError.staleState }))
+            XCTAssertEqual(bindings.totalWrites, 0, destination)
+        }
+    }
+    func testOriginalRootContinuationRechecksBeforeEachFollowingLiteral() async throws {
+        let (f, command) = try await command("native.library", kind: .currentTab)
+        defer { f.authority.release(f.admitted) }
+        let bindings = MaktabahNativeSceneBindings()
+        var current = true
+        bindings.showSettings.afterWrite = { current = false }
+        XCTAssertThrowsError(try bindings.apply(command, beforeOriginalEffect: {
+            if !current { throw ActionPortError.staleState }
+        }))
+        XCTAssertEqual(bindings.showSettings.writes, 1)
+        XCTAssertEqual(bindings.totalWrites, 1)
+        XCTAssertEqual(bindings.sidebar?.library, 0)
+    }
+    func testOriginalPhoneLiteralContinuationAndLegacyPathKeepExactBook() throws {
+        MaktabahApp.isIpad = false
+        defer { MaktabahApp.isIpad = true }
+        for stale in [false, true] {
+            let bindings = MaktabahNativeSceneBindings()
+            let tab = iOSNavigationManager.ReaderTab(id: UUID(), book: BooksData(), viewModel: ReaderViewModel())
+            bindings.manager.openTabs = [tab]; bindings.manager.activeTabId = tab.id
+            if stale {
+                var checks = 0
+                XCTAssertThrowsError(try bindings.presentOriginalPhoneTOCReader(tab, beforeOriginalEffect: {
+                    checks += 1; if checks == 2 { throw CancellationError() }
+                }))
+                XCTAssertEqual(bindings.selectedTab.writes, 1)
+                XCTAssertEqual(bindings.manager.modeWrites, 0); XCTAssertEqual(bindings.manager.bookWrites, 0)
+            } else {
+                try bindings.presentOriginalPhoneTOCReader(tab)
+                XCTAssertTrue(bindings.manager.selectedBook === tab.book)
+                XCTAssertEqual(bindings.selectedTab.writes, 1)
+                XCTAssertEqual(bindings.manager.modeWrites, 1); XCTAssertEqual(bindings.manager.bookWrites, 1)
+            }
+        }
+    }
+    func testOriginalSearchParentValidatorCannotPublishPastFinalFence() throws {
+        let bindings = MaktabahNativeSceneBindings(), parent = MaktabahNativeSearchEntryParentTransition()
+        var current = true
+        parent.before = { current = false }
+        XCTAssertThrowsError(try bindings.presentOriginalSearchEntry(parent, beforeOriginalEffect: {
+            if !current { throw ActionPortError.staleState }
+        }))
+        XCTAssertEqual(bindings.totalWrites, 0)
+        parent.before = nil
+        try bindings.presentOriginalSearchEntry(parent)
+        XCTAssertEqual(bindings.manager.bookWrites, 1); XCTAssertEqual(bindings.selectedTab.writes, 1)
+    }
+    func testOriginalInspectorFinalIdentityCheckAndNilLegacyPath() throws {
+        let denied = InspectorLiteralFixture()
+        XCTAssertThrowsError(try denied.apply(beforeOriginalEffect: { denied.sourceCurrent = false }))
+        XCTAssertFalse(denied.reader.readerInspectorVisible)
+        let original = InspectorLiteralFixture()
+        try original.apply(); XCTAssertTrue(original.reader.readerInspectorVisible)
+    }
+}

@@ -111,6 +111,7 @@ final class MaktabahNativeTOCQueryFocusBinding {
         let source: Source
         let command: UISceneCommand
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var applying = false
         var applied = false
         init(source: Source, command: UISceneCommand, validate: @escaping @MainActor () throws -> Void) {
@@ -553,6 +554,29 @@ final class MaktabahNativeTOCQueryFocusBinding {
 
     /// Invoked only in the existing synchronous Core-authorized apply. Root
     /// binds the SAME command in CommonSource immediately before this method.
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard let value = pending, value.source.requestID == requestID, active === value.source, !value.applying, !value.applied, value.source.phase == .retained,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending === value, active === value.source, value.source.phase != .retired else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending === value, active === value.source, value.source.phase != .retired else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try value.source.observation.retainedClaimObservation.validate()
+        try value.source.pageWitness?.validate(); try value.source.sharedQueryWitness?.validate()
+        try value.source.queryWitness?.validate(); try value.source.attachmentWitness?.validate()
+    }
+
     func apply(requestID: UUID, originalParent: @MainActor () throws -> Void) throws {
         guard let value = pending, value.source.requestID == requestID,
               !value.applying, !value.applied, value.source.phase == .retained else {
@@ -861,7 +885,8 @@ final class MaktabahNativeTOCQueryFocusBinding {
             guard let self, let value, anchor == Self.anchor, self.host === host else { return .awaitingOriginalLayout }
             do {
                 try self.requirePending(value); try self.validate(source)
-                return try controller.reveal(requestID: source.requestID) {
+                return try controller.reveal(requestID: source.requestID,
+                    beforeOriginalEffect: value.beforeOriginalEffect == nil ? nil : { try self.beforeOriginalEffect(value) }) {
                     try self.requirePending(value); try self.validate(source)
                     guard self.host === host, source.host === host,
                           controller.attachment == host.attachment else {

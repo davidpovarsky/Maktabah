@@ -31,6 +31,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let managerID: ObjectIdentifier
         weak var manager: iOSNavigationManager?
         let session: MaktabahNativeSceneSession
+        let driver: MaktabahNativePublicInvocationDriver
         let lease: NativeNavigationAuthority.Lease
         let windowNumber: Int
         var publicBinding: MaktabahNativePublicBindingAdapter? = nil
@@ -471,8 +472,10 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
                 guard let self, let session, session.mounted, contexts[sceneID] == context, context.foregroundSceneID == sceneID.rawValue,
                       context.subjectID == "maktabah.scene:" + sceneID.rawValue else { throw UIRouteError(.staleState, "native_scene_context_changed") }
             }
-            try orchestrator.register(session)
-            scenes[sceneID] = .init(managerID: ObjectIdentifier(manager), manager: manager, session: session, lease: lease, windowNumber: windowNumber)
+            let driver = MaktabahNativePublicInvocationDriver(original: session)
+            try orchestrator.register(driver)
+            scenes[sceneID] = .init(managerID: ObjectIdentifier(manager), manager: manager, session: session,
+                driver: driver, lease: lease, windowNumber: windowNumber)
             #if DEBUG
             OtzariaFileLogger.shared.log("[NativeSceneLifecycle] event=mount pid=\(ProcessInfo.processInfo.processIdentifier) foreground=\(foreground)")
             #endif
@@ -503,7 +506,8 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         mountWaiters.removeValue(forKey: entry.managerID)?.continuation.resume(throwing: UIRouteError(.staleState, "scene_lifetime_changed"))
         invalidateHanlin(sceneID: session.sceneID)
         entry.publicBinding?.cancel()
-        orchestrator.unregister(session); session.unmount(); authority.unmount(entry.lease); scenes.removeValue(forKey: session.sceneID)
+        orchestrator.unregister(entry.driver); entry.driver.retire()
+        session.unmount(); authority.unmount(entry.lease); scenes.removeValue(forKey: session.sceneID)
         contexts.removeValue(forKey: session.sceneID)
     }
     /// Explicit future composition only; no current handler or registry opts in.
@@ -1023,6 +1027,25 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
         return .init(snapshot: snapshot, records: records)
     }
+    /// Reuse the original manager-bound cold mount/foreground continuation.
+    /// Returning a session grants no navigation or source mutation authority.
+    func sessionForSystemNavigation(manager: iOSNavigationManager, until end: UInt64) async throws
+        -> MaktabahNativeSceneSession {
+        let managerID = ObjectIdentifier(manager)
+        let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await waitForMount(managerID: managerID)
+        }
+        guard let entry = scenes[sceneID], entry.managerID == managerID, entry.manager === manager,
+              entry.session.mounted, entry.session.foreground else {
+            throw UIRouteError(.unavailable, "native_system_navigation_window_unavailable")
+        }
+        return entry.session
+    }
+
+    func systemNavigationSnapshot() throws -> ActionBackendSnapshot {
+        try backend.currentBackendSnapshot()
+    }
+
     private func libraryQueryWindows() throws -> [NativeIntentService.Destination] {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -1976,6 +1999,69 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
                               expectedSnapshot: nil, origin: origin, until: end)
     }
 
+    /// A trusted menu/Spotlight caller retains its ORIGINAL invocation and
+    /// source publication through activation, resolution and the native effect.
+    /// The source predicate must only read that original publication. It must
+    /// not navigate, renew authority or reconstruct a new source observation.
+    func open(public intent: PublicNavigationSpecV2, manager: iOSNavigationManager,
+              invocation: ActionPortInvocation, origin: ActionOrigin = .deepLink,
+              validateSource: @escaping @MainActor () throws -> Void) async throws -> UISceneAcknowledgement {
+        // Capture weak lifetime bindings in one synchronous turn. The temporary
+        // Registration copy dies before activation; no wrapper retains a scene.
+        let captured: (sceneID: UIStableID, driver: MaktabahNativePublicInvocationDriver,
+                       source: MaktabahNativePublicInvocation) = try {
+            try Task.checkCancellation()
+            let managerID = ObjectIdentifier(manager)
+            let matches = scenes.filter { $0.value.managerID == managerID && $0.value.manager === manager }
+            guard matches.count == 1, let (sceneID, entry) = matches.first,
+                  entry.session.mounted, let binding = entry.publicBinding,
+                  contexts[sceneID] == nil else {
+                throw UIRouteError(.staleState, "public_invocation_window_unavailable")
+            }
+            let lease = entry.lease
+            let source = MaktabahNativePublicInvocation(invocation: invocation, sceneID: sceneID,
+                snapshot: { [weak self] in
+                    guard let self else { throw ActionPortError.unavailable }
+                    return try backend.currentBackendSnapshot()
+                }, identity: { [weak self, weak manager, weak session = entry.session,
+                                weak binding, weak driver = entry.driver] admitted, activated in
+                    guard let self, let manager, let session, let binding, let driver,
+                          let current = scenes[sceneID], current.manager === manager,
+                          current.managerID == managerID, current.session === session,
+                          current.lease == lease, current.publicBinding === binding,
+                          current.driver === driver, session.mounted,
+                          !activated || session.foreground,
+                          contexts[sceneID] == admitted?.context else {
+                        throw UIRouteError(.staleState, "public_invocation_window_changed")
+                    }
+                    if let admitted {
+                        // This concrete original authority method reads only its
+                        // private Entry and cannot invoke a source/UI callback.
+                        let actual = try authority.navigationState(sceneID: sceneID.rawValue)
+                        guard actual.active, actual.sceneID == admitted.sceneID,
+                              actual.context == admitted.context, actual.lifetimeID == admitted.lifetimeID,
+                              actual.authorityRevision == admitted.authorityRevision else {
+                            throw UIRouteError(.staleState, "public_invocation_admission_changed")
+                        }
+                    }
+                }, source: validateSource)
+            try source.validate()
+            return (sceneID, entry.driver, source)
+        }()
+        try captured.driver.retain(captured.source)
+        defer { captured.driver.release(captured.source) }
+        let managerID = ObjectIdentifier(manager)
+        let mounted = try await NativeObservationDeadline.run(
+            until: invocation.deadlineUptimeNanoseconds, clock: SystemActionClock()) { [self] in
+                try await waitForMount(managerID: managerID)
+            }
+        try captured.source.didActivate(sceneID: mounted)
+        return try await open(public: intent, sceneID: captured.sceneID, managerID: managerID,
+            expectedSnapshot: invocation.snapshot, origin: origin,
+            until: invocation.deadlineUptimeNanoseconds, requestID: invocation.requestId,
+            publicInvocation: captured.source)
+    }
+
     /// Stage 12 opens the exact live search result through the original
     /// section/focus resolver and canonical Core reader.open. A new original tab
     /// is reserved so an unrelated existing Reader is not repurposed.
@@ -2092,7 +2178,9 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
                       expectedSnapshot: ActionBackendSnapshot?, origin: ActionOrigin,
                       until end: UInt64, requestID: UUID = UUID(),
                       historySource: MaktabahNativeHistoryReaderSource? = nil,
+                      publicInvocation: MaktabahNativePublicInvocation? = nil,
                       didObserveReader: (@MainActor (ActionResult?, UISceneReceipt?) -> Void)? = nil) async throws -> UISceneAcknowledgement {
+        try publicInvocation?.validate()
         guard let entry = scenes[sceneID], entry.managerID == managerID,
               entry.session.foreground, let binding = entry.publicBinding else { return .requiresForeground }
         let snapshot = try backend.currentBackendSnapshot()
@@ -2102,6 +2190,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         if let requested = intent.backend, requested != snapshot.backend { return .requiresBackendSwitch(requested) }
         guard contexts[sceneID] == nil else { throw UIRouteError(.unavailable, "native_scene_busy") }
         let invocation = ActionPortInvocation(requestId: requestID, snapshot: snapshot, deadlineUptimeNanoseconds: end)
+        if let publicInvocation {
+            guard publicInvocation.invocation == invocation, publicInvocation.sceneID == sceneID else {
+                throw UIRouteError(.staleState, "public_invocation_command_changed")
+            }
+        }
         if let historySource {
             try historySource.validate()
             guard historySource.request.invocation.requestId == requestID,
@@ -2154,6 +2247,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         defer { finish(context, sceneID: sceneID) }
         let admitted = try authority.admit(context: context, sceneID: sceneID)
         defer { authority.release(admitted) }
+        try publicInvocation?.bindAdmission(admitted)
         if tocQuery {
             let originalLease = entry.lease
             let sameAdmission: @MainActor () throws -> Void = { [weak self, weak session = entry.session, weak manager = entry.manager] in
@@ -2184,7 +2278,9 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             }, validateIdentity: sameAdmission)
         }
         let scene = try await directory.currentScene(sceneID: sceneID, context: context, invocation: invocation)
+        try publicInvocation?.validate()
         let plan = try await registry.bindPublicV2(intent, scene: scene, context: context, invocation: invocation, core: core, host: binding)
+        try publicInvocation?.validate()
         let result: UISceneAcknowledgement
         switch plan {
         case .surface(let prepared):
@@ -3139,6 +3235,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         guard let pending = readerInvocations[reader.invocation.requestId],
               pending.sceneID.rawValue == reader.sceneID, pending.route.route.content == reader.destination,
               contexts[pending.sceneID] == pending.context else { throw ActionPortError.staleState }
+        try scenes[pending.sceneID]?.driver.bindCoreReader(reader)
         let scene = try await directory.currentScene(sceneID: pending.sceneID, context: pending.context, invocation: reader.invocation)
         let command = try UISceneCommand(route: pending.route, invocation: reader.invocation, scene: scene)
         let result = await orchestrator.commit(command, readerCommand: reader, context: pending.context)
@@ -4112,6 +4209,430 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         OtzariaFileLogger.shared.log("[NativeNavigationReceipt] request=\(receipt.requestId) scene=\(receipt.sceneID.rawValue) backend=\(receipt.backendSnapshot.backend.rawValue) generation=\(receipt.backendSnapshot.generation) epoch=\(receipt.backendSnapshot.rpcEpoch.map(String.init) ?? "none") revision=\(receipt.basedOnSceneRevision)->\(receipt.appliedSceneRevision) destination=\(receipt.route.destination.rawValue) presentation=\(receipt.route.presentation.kind.rawValue)")
     }
 }
+
+// BEGIN ORIGINAL PUBLIC INVOCATION FENCE
+/// Additive downstream observation port implemented by the SAME original Session.
+/// It carries only the captured caller predicate; Core remains the grant owner.
+@MainActor private protocol MaktabahNativeOriginalEffectSceneDriver: NativeParentSelectionSceneDriver {
+    func retainOriginalPublicEffect(_ command: UISceneCommand,
+        validateBeforeEffect: @escaping @MainActor () throws -> Void,
+        beforeEffect: @escaping @MainActor () throws -> Void) throws
+    func releaseOriginalPublicEffect(requestID: UUID)
+}
+
+/// Transient caller authority for one existing native public-route request.
+/// It grants nothing and never refreshes the caller's snapshot or deadline.
+@MainActor private final class MaktabahNativePublicInvocation {
+    private enum Phase {
+        case ready, checking, applying, awaitingEffect, applyingParent, parentApplied, applyingSelection, applied, retired
+    }
+    let invocation: ActionPortInvocation
+    let sceneID: UIStableID
+    private var phase = Phase.ready
+    private var activated = false
+    private var admitted: ActionNavigationState?
+    private var parentCommand: UISceneCommand?
+    private var originalEffectsCommand: UISceneCommand?
+    private var originalEffectStarted = false
+    private struct ReaderDelivery {
+        let invocation: ActionPortInvocation
+        let destination: ActionReaderDestination
+    }
+    private var readerDelivery: ReaderDelivery?
+    private let snapshot: @MainActor () throws -> ActionBackendSnapshot
+    private let identity: @MainActor (ActionNavigationState?, Bool) throws -> Void
+    private let source: @MainActor () throws -> Void
+
+    init(invocation: ActionPortInvocation, sceneID: UIStableID,
+         snapshot: @escaping @MainActor () throws -> ActionBackendSnapshot,
+         identity: @escaping @MainActor (ActionNavigationState?, Bool) throws -> Void,
+         source: @escaping @MainActor () throws -> Void) {
+        self.invocation = invocation; self.sceneID = sceneID
+        self.snapshot = snapshot; self.identity = identity; self.source = source
+    }
+
+    private func owned() throws {
+        try Task.checkCancellation()
+        let now = SystemActionClock().now()
+        guard now < invocation.deadlineUptimeNanoseconds,
+              readerDelivery.map({ now < $0.invocation.deadlineUptimeNanoseconds }) ?? true else {
+            throw UIRouteError(.cancelled, "deadline_exceeded")
+        }
+        try identity(admitted, activated)
+    }
+
+    func validate(command: UISceneCommand? = nil) throws {
+        do {
+            if let command {
+                // Surface preparation retains the caller's exact invocation.
+                // A semantic reader command instead retains the ONE genuine
+                // Core-delivered transport tuple; the original absolute caller
+                // budget remains independently mandatory in owned().
+                let expected = readerDelivery?.invocation ?? invocation
+                guard command.invocation == expected, command.scene.sceneID == sceneID,
+                      readerDelivery.map({ command.route.route.content == $0.destination }) ?? true else {
+                    throw UIRouteError(.staleState, "public_invocation_command_changed")
+                }
+                if let parentCommand, command != parentCommand {
+                    throw UIRouteError(.staleState, "public_parent_preparation_changed")
+                }
+            }
+            switch phase {
+            case .ready, .awaitingEffect:
+                let returnPhase = phase
+                // Consume this validation turn before any caller callback.
+                // Even a caught recursive call permanently retires the request.
+                phase = .checking
+                try owned()
+                guard try snapshot() == invocation.snapshot else {
+                    throw UIRouteError(.staleState, "intent_source_generation_changed")
+                }
+                try owned()
+                // The original source predicate is synchronous and read-only.
+                // It runs AFTER the backend read that may publish new resources.
+                try source()
+                try owned()
+                guard phase == .checking else {
+                    throw UIRouteError(.staleState, "public_invocation_retired")
+                }
+                phase = returnPhase
+            case .parentApplied:
+                // Original Core owns the single parent-to-selection continuation.
+                // Its own parent publication consumes the old source predicate,
+                // but never renews the captured backend, window or time budget.
+                guard parentCommand != nil else {
+                    throw UIRouteError(.staleState, "public_parent_preparation_changed")
+                }
+                phase = .checking
+                try owned()
+                guard try snapshot() == invocation.snapshot else {
+                    throw UIRouteError(.staleState, "intent_source_generation_changed")
+                }
+                try owned()
+                guard phase == .checking else {
+                    throw UIRouteError(.staleState, "public_invocation_retired")
+                }
+                phase = .parentApplied
+            case .applied:
+                // The original action may legitimately change its publication.
+                // The original observer/Core own completion; the old source
+                // predicate can never be reused to authorize another effect.
+                try owned()
+            case .checking, .applying, .applyingParent, .applyingSelection, .retired:
+                throw UIRouteError(.staleState, "public_invocation_retired")
+            }
+        } catch {
+            phase = .retired
+            throw error
+        }
+    }
+
+    func didActivate(sceneID: UIStableID) throws {
+        guard phase == .ready, self.sceneID == sceneID else {
+            retire()
+            throw UIRouteError(.staleState, "public_invocation_window_changed")
+        }
+        activated = true
+        try validate()
+    }
+
+    func bindAdmission(_ value: ActionNavigationState) throws {
+        guard phase == .ready, activated, admitted == nil,
+              value.active, value.sceneID == sceneID.rawValue else {
+            retire()
+            throw UIRouteError(.staleState, "public_invocation_admission_changed")
+        }
+        admitted = value
+        try validate()
+    }
+
+    func bindCoreReader(_ reader: ActionOpenReaderCommand) throws {
+        do {
+            try validate()
+            guard phase == .ready, activated, admitted != nil, readerDelivery == nil,
+                  reader.invocation.requestId == invocation.requestId,
+                  reader.invocation.snapshot == invocation.snapshot,
+                  reader.sceneID == sceneID.rawValue else {
+                throw UIRouteError(.staleState, "public_reader_invocation_changed")
+            }
+            // This is called only by the existing exact pending Core sink.
+            // Do not create an invocation or replace the caller's authority.
+            readerDelivery = .init(invocation: reader.invocation, destination: reader.destination)
+            try owned()
+        } catch {
+            phase = .retired
+            throw error
+        }
+    }
+
+    func bindOriginalEffects(_ command: UISceneCommand) throws {
+        try validate(command: command)
+        guard phase == .ready, activated, admitted != nil, originalEffectsCommand == nil else {
+            retire()
+            throw UIRouteError(.staleState, "public_effect_observation_changed")
+        }
+        originalEffectsCommand = command
+    }
+
+    func validateOriginalEffect(_ command: UISceneCommand, consume: Bool) throws {
+        do {
+            guard originalEffectsCommand == command, activated, admitted != nil,
+                  phase == .applying || phase == .awaitingEffect || phase == .applied
+                    || phase == .applyingParent || phase == .parentApplied || phase == .applyingSelection else {
+                throw UIRouteError(.staleState, "public_effect_not_authorized")
+            }
+            let returnPhase = phase
+            // Claim before callbacks. A caught recursive attempt retires this
+            // request; neither metadata-only apply nor validation consumes it.
+            phase = .checking
+            try owned()
+            guard try snapshot() == invocation.snapshot else {
+                throw UIRouteError(.staleState, "intent_source_generation_changed")
+            }
+            try owned()
+            if !originalEffectStarted { try source() }
+            try owned()
+            guard phase == .checking else {
+                throw UIRouteError(.staleState, "public_invocation_retired")
+            }
+            if consume { originalEffectStarted = true }
+            phase = returnPhase == .awaitingEffect && originalEffectStarted ? .applied : returnPhase
+        } catch {
+            phase = .retired
+            throw error
+        }
+    }
+
+    func apply(_ command: UISceneCommand, operation: () throws -> Void) throws {
+        try validate(command: command)
+        guard phase == .ready, activated, admitted != nil else {
+            retire()
+            throw UIRouteError(.staleState, "public_invocation_already_applied")
+        }
+        phase = .applying
+        do {
+            // No await or new grant between the final source/owner checks and
+            // the SAME original synchronous SceneSession native operation.
+            try operation()
+            guard phase == .applying else {
+                throw UIRouteError(.staleState, "public_invocation_retired")
+            }
+            // The original component may only have scheduled its render.
+            // Keep the old source predicate live until its actual first effect.
+            phase = originalEffectsCommand != nil && !originalEffectStarted ? .awaitingEffect : .applied
+        } catch {
+            phase = .retired
+            throw error
+        }
+    }
+
+    func applyOriginalParent(_ command: UISceneCommand, operation: () throws -> Void) throws {
+        try validate(command: command)
+        guard phase == .ready, activated, admitted != nil, parentCommand == nil else {
+            retire()
+            throw UIRouteError(.staleState, "public_parent_already_applied")
+        }
+        parentCommand = command
+        phase = .applyingParent
+        do {
+            try operation()
+            guard phase == .applyingParent else {
+                throw UIRouteError(.staleState, "public_invocation_retired")
+            }
+            originalEffectStarted = true
+            phase = .parentApplied
+        } catch {
+            phase = .retired
+            throw error
+        }
+    }
+
+    func applyOriginalSelection(_ command: UISceneCommand, operation: () throws -> Void) throws {
+        try validate(command: command)
+        guard phase == .parentApplied, parentCommand == command else {
+            retire()
+            throw UIRouteError(.staleState, "public_parent_selection_out_of_order")
+        }
+        phase = .applyingSelection
+        do {
+            // This is the SAME original prepared command, after the original
+            // Core's one-use terminal-selection authorization. No new grant.
+            try operation()
+            guard phase == .applyingSelection else {
+                throw UIRouteError(.staleState, "public_invocation_retired")
+            }
+            phase = .applied
+        } catch {
+            phase = .retired
+            throw error
+        }
+    }
+
+    func retire() { phase = .retired }
+}
+
+/// One stable forwarding object per original Registration lifetime. Both the
+/// original session and its optional request are weak: registration still owns
+/// the session, and only the bounded public call owns its transient predicate.
+/// All default protocol operations delegate to the original native owner.
+@MainActor private final class MaktabahNativePublicInvocationDriver: NativeParentSelectionSceneDriver {
+    let sceneID: UIStableID
+    private weak var original: (any NativeParentSelectionSceneDriver)?
+    private weak var retained: MaktabahNativePublicInvocation?
+    private var retainedRequestID: UUID?
+    private var retired = false
+
+    init(original: any NativeParentSelectionSceneDriver) {
+        self.original = original; sceneID = original.sceneID
+    }
+
+    func retain(_ value: MaktabahNativePublicInvocation) throws {
+        guard !retired, original != nil, retainedRequestID == nil, retained == nil,
+              value.sceneID == sceneID else {
+            throw UIRouteError(.unavailable, "public_invocation_owner_busy")
+        }
+        retainedRequestID = value.invocation.requestId
+        retained = value
+    }
+
+    func release(_ value: MaktabahNativePublicInvocation) {
+        guard retained === value, retainedRequestID == value.invocation.requestId else { return }
+        (original as? any MaktabahNativeOriginalEffectSceneDriver)?
+            .releaseOriginalPublicEffect(requestID: value.invocation.requestId)
+        value.retire(); retained = nil; retainedRequestID = nil
+    }
+
+    func retire() {
+        retired = true
+        if let retainedRequestID {
+            (original as? any MaktabahNativeOriginalEffectSceneDriver)?
+                .releaseOriginalPublicEffect(requestID: retainedRequestID)
+        }
+        retained?.retire(); retained = nil; retainedRequestID = nil
+    }
+
+    func bindCoreReader(_ reader: ActionOpenReaderCommand) throws {
+        // Preserve every existing caller that has no new retained public
+        // invocation. Only the exact current request can use this additive hook.
+        guard let retainedRequestID else { return }
+        guard !retired, let original, original.sceneID == sceneID,
+              reader.sceneID == sceneID.rawValue,
+              reader.invocation.requestId == retainedRequestID,
+              let retained, retained.invocation.requestId == retainedRequestID else {
+            throw UIRouteError(.staleState, "public_reader_invocation_changed")
+        }
+        try retained.bindCoreReader(reader)
+    }
+
+    private func owner(for command: UISceneCommand) throws -> any NativeParentSelectionSceneDriver {
+        guard !retired, let original, original.sceneID == sceneID else {
+            throw UIRouteError(.staleState, "scene_lifetime_changed")
+        }
+        if let retainedRequestID {
+            guard let retained, retained.invocation.requestId == retainedRequestID else {
+                throw UIRouteError(.staleState, "public_invocation_retired")
+            }
+            try retained.validate(command: command)
+        }
+        return original
+    }
+
+    func validateSurface(_ command: UISceneCommand) throws {
+        let original = try owner(for: command)
+        try original.validateSurface(command)
+        _ = try owner(for: command)
+    }
+
+    func beginObservation(_ command: UISceneCommand) throws {
+        let original = try owner(for: command)
+        let effects = original as? any MaktabahNativeOriginalEffectSceneDriver
+        var began = false
+        do {
+            if let retained, let effects {
+                try retained.bindOriginalEffects(command)
+                try effects.retainOriginalPublicEffect(command,
+                    validateBeforeEffect: { [weak retained] in
+                        guard let retained else { throw UIRouteError(.staleState, "public_invocation_retired") }
+                        try retained.validateOriginalEffect(command, consume: false)
+                    }, beforeEffect: { [weak retained] in
+                        guard let retained else { throw UIRouteError(.staleState, "public_invocation_retired") }
+                        try retained.validateOriginalEffect(command, consume: true)
+                    })
+            }
+            try original.beginObservation(command); began = true
+            _ = try owner(for: command)
+        } catch {
+            effects?.releaseOriginalPublicEffect(requestID: command.invocation.requestId)
+            if began { original.endObservation(requestID: command.invocation.requestId) }
+            throw error
+        }
+    }
+
+    func apply(_ command: UISceneCommand) throws {
+        let original = try owner(for: command)
+        if let retained {
+            try retained.apply(command) { try original.apply(command) }
+        } else {
+            try original.apply(command)
+        }
+    }
+
+    func waitUntilVisible(_ command: UISceneCommand) async throws -> NativeSurfaceState {
+        let original = try owner(for: command)
+        let actual = try await original.waitUntilVisible(command)
+        _ = try owner(for: command)
+        return actual
+    }
+
+    func endObservation(requestID: UUID) {
+        // Cleanup must still reach the original owner after cancellation,
+        // revocation or unmount; it never needs a fresh source authorization.
+        (original as? any MaktabahNativeOriginalEffectSceneDriver)?
+            .releaseOriginalPublicEffect(requestID: requestID)
+        original?.endObservation(requestID: requestID)
+    }
+
+    func originalParentSelectionKind(for command: UISceneCommand) throws -> UIOriginalParentSelectionKind? {
+        let original = try owner(for: command)
+        let kind = try original.originalParentSelectionKind(for: command)
+        _ = try owner(for: command)
+        return kind
+    }
+
+    func applyOriginalParent(_ command: UISceneCommand) throws {
+        let original = try owner(for: command)
+        if let retained {
+            try retained.applyOriginalParent(command) { try original.applyOriginalParent(command) }
+        } else {
+            try original.applyOriginalParent(command)
+        }
+    }
+
+    func waitUntilOriginalParentReady(_ command: UISceneCommand) async throws -> NativeOriginalParentObservation {
+        let original = try owner(for: command)
+        let actual = try await original.waitUntilOriginalParentReady(command)
+        _ = try owner(for: command)
+        return actual
+    }
+
+    func validateOriginalParent(_ observation: NativeOriginalParentObservation, for command: UISceneCommand) throws {
+        let original = try owner(for: command)
+        try original.validateOriginalParent(observation, for: command)
+        _ = try owner(for: command)
+    }
+
+    func applyOriginalSelection(_ command: UISceneCommand) throws {
+        let original = try owner(for: command)
+        if let retained {
+            try retained.applyOriginalSelection(command) { try original.applyOriginalSelection(command) }
+        } else {
+            try original.applyOriginalSelection(command)
+        }
+    }
+}
+// END ORIGINAL PUBLIC INVOCATION FENCE
+
+extension MaktabahNativeSceneSession: MaktabahNativeOriginalEffectSceneDriver {}
 
 /// Only forwards Core's original, opaque, one-use reader command to its
 /// retained native owner. It cannot create grants, resolve or mint receipts.

@@ -93,6 +93,7 @@ final class MaktabahNativeAnnotationEditorControls {
         enum Phase { case ready, applying, applied, rendering, reporting }
         let source: Source
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var phase = Phase.ready
         init(source: Source, validate: @escaping @MainActor () throws -> Void) {
             self.source = source; self.validate = validate
@@ -301,6 +302,27 @@ final class MaktabahNativeAnnotationEditorControls {
         do { try check(value, phase: .ready) }
         catch { if pending === value { pending = nil }; source.invalidate(); throw error }
     }
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard let value = pending, value.source.requestID == requestID, value.phase == .ready, value.source === retained,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending === value, retained === value.source, value.source.valid, self.host === value.source.host, self.revision == value.source.revision else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending === value, retained === value.source, value.source.valid, self.host === value.source.host, self.revision == value.source.revision else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try value.source.observation.retainedClaimObservation.validate()
+    }
+
     /// The original editor is already presented. This publishes no UI/data.
     func apply(requestID: UUID) throws {
         guard let value = pending, value.source.requestID == requestID, value.phase == .ready else { throw Self.stale() }
@@ -330,6 +352,7 @@ final class MaktabahNativeAnnotationEditorControls {
             try check(value, phase: .rendering)
             let source = value.source
             if !source.scrolled {
+                try beforeOriginalEffect(value)
                 source.scrolled = true
                 scroll(anchor)
                 try check(value, phase: .rendering)
@@ -339,6 +362,7 @@ final class MaktabahNativeAnnotationEditorControls {
             }
             try check(value, phase: .rendering)
             if anchor != .style && !source.focused {
+                try beforeOriginalEffect(value)
                 source.focused = true
                 if anchor == .body {
                     guard let field = source.field as? UITextView else { throw Self.stale() }

@@ -1,0 +1,109 @@
+{
+  "base": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "previous_source_packet_sha256": "1647c928051512093006394d1ab1e2a64a6bab397638852cc9aa191396437443",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeAnnotationEditorControls.swift",
+      "sha256": "e6abef8b0a16654bb110858d791de3d078451f52ad71c1837c58fcd3abd55559",
+      "bytes": 32248,
+      "base_sha256": "2c5e6bfa3b8b3d88fc7b3bc105e64921caaa406e66ef4b36a4099aa734445440"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryComponents.swift",
+      "sha256": "9b78c27a0c7cea1ca1499a53c428a03e88feb777ebae3b2a6a6e5e9c8c1eebae",
+      "bytes": 7670,
+      "base_sha256": "6b40cc60f6d071ca06a345fa4f3103c52e1d75d9be2e058d7507b3efc1e61b4f"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift",
+      "sha256": "69ed030407e1fbe6901004f067cc8c87554f007cd32a9063fc0430801ac94cc8",
+      "bytes": 37066,
+      "base_sha256": "714cf7800ddbd4a6781dea6f4f26bb6a7cc8a867f8a706f122342a2a8a678d6c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2",
+      "bytes": 359153,
+      "base_sha256": "592481d6c389769ee18728a33d8b7394a1692677ccca270b1223a405f038dcb7"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsBinding.swift",
+      "sha256": "76c3be835868cdb4edcddf4ee0d2194f563b6e5c329c64e99caa1d5133f3a3a7",
+      "bytes": 40396,
+      "base_sha256": "f3bee64ef4e911936b1e188fafc5d2f1d8256cdb2f367660e04d57baa57a1d54"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+      "sha256": "761343a03db65b0a18ee4f0d3bede584390f0f25874b3394615c62e3b40add30",
+      "bytes": 42595,
+      "base_sha256": "5b17d8c194a8bed5b1d2caada2430a6ff0b4f970f2ba28144b45fbef98bd9211"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "sha256": "2988d54931ca75a92e9fb7553e23b850da92e3f31e648271b697d0282077d031",
+      "bytes": 330948,
+      "base_sha256": "fa51b143521b95c9dd8ce31b5ef9c794fe65700d0d0d071e3497ab3618a954ac"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
+      "sha256": "a079dc0a66c391e59a8aa2ad93aef711cc551d3c94ea37afaf8bc8519ab5a9da",
+      "bytes": 32594,
+      "base_sha256": "1130a56e8784b734cb39a85c167795f093fa69c18a3868c25cbc78cc4c8107f2"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSefariaSurfaceBinding.swift",
+      "sha256": "639d7957979125bfbba54b7c45b632842019cddc9e02fe8292dd537c5b035dc5",
+      "bytes": 43349,
+      "base_sha256": "ba40fc67d860a5530259a77a515e3f9980250ffcd3fff87beb85a79c15364e53"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSettingsComponents.swift",
+      "sha256": "776fe461365498c372b507fdd4607d90c7795ff840d15d75723a2a086924b8b0",
+      "bytes": 6655,
+      "base_sha256": "b5cb9ed17458d57a2f0df87565190140c2f2c93325b2dd663f83aa10ed7ecf45"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCComponents.swift",
+      "sha256": "2e3ad39144de7f152e803f299dea769fd28064c3d7efb2df3ce8f27f4de08efb",
+      "bytes": 26220,
+      "base_sha256": "bcd89a1db89cb881cf5b5649e5f04e91c2cef008be4866a6dd7b288bd80cbf24"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryField.swift",
+      "sha256": "177ba9d4064bd7129c29741b2d1d8ec49931565c1ba93074aff1d101f6ab8115",
+      "bytes": 21855,
+      "base_sha256": "0aa2668f3e82c207a1e570ab9533eaa15e020f432fcff09cc76d63579c6e174d"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
+      "sha256": "1f213593e81a8780f9c183bda01fb8577fe667d7120ac23836649fe6aaa8f65d",
+      "bytes": 54674,
+      "base_sha256": "458e1b18d804fbc3d8c2456914e4d1263743b5a523f2c6d470516c1b8a5da59c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryParentPublication.swift",
+      "sha256": "96a5513646a618a4c2ddd5bb2e23ef7edd7d05e25caccf29bca1c1435e7c18cd",
+      "bytes": 21808,
+      "base_sha256": "65a6cc8add70ad8a77fa5e71f8c0a477af12d9410cfee658310b84e8e0f8c683"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceComponents.swift",
+      "sha256": "d4607e09e974b7d83664af6951f96bab2b1f952940407f86211cc1ab86c4c9de",
+      "bytes": 10615,
+      "base_sha256": "d0a5edbf6f7bc1b79af45b01cd19a29c6c758ab7ab2e1ea785a82bf76495c423"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspacePresentationBinding.swift",
+      "sha256": "fe502297186974e00b653df232d3444155eed40f5d6c9f9a514e9fd0679affef",
+      "bytes": 37993,
+      "base_sha256": "6cdcbdea01f060b274a62be9baf24d5dc7fe7a94b4da869d29acd8d887c930ba"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentRevealOwner.swift",
+      "sha256": "6adb8825430ef302c0b47a56a8f249b33ff85cf1e5d65ac3f7a55f3569fd2252",
+      "bytes": 14653,
+      "base_sha256": "eacf05d1d8d2ec6599bc2f2b1f88c5478059a7cdc37befbfb6c7a7f32b0f4345"
+    }
+  ],
+  "scope": "candidate06: same-captured generic source observations; original factory facets; original closures/API preserved; failures retained; no App/native/provider"
+}

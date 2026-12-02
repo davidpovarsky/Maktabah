@@ -285,6 +285,10 @@ final class MaktabahNativeTOCQueryParentPublication {
     }
 
     func willCall(_ step: Step) throws {
+        try willCall(step, beforeOriginalEffect: nil)
+    }
+
+    func willCall(_ step: Step, beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         guard phase == .calling, stepPhase == .idle, stepIndex < steps.count,
               steps[stepIndex] == step, let callsite else { retire(); throw changed() }
         currentStep = step; stepPhase = .validating
@@ -293,6 +297,19 @@ final class MaktabahNativeTOCQueryParentPublication {
             guard self.callsite === callsite, phase == .calling, currentStep == step,
                   stepPhase == .validating, stepIndex < steps.count, steps[stepIndex] == step else {
                 throw changed()
+            }
+            if let beforeOriginalEffect {
+                try beforeOriginalEffect()
+                // Close the new callback with the SAME original pure latches.
+                // Never re-run backend/source callbacks after publisher arming.
+                guard let admissionIdentity, let sourceAccess else { throw changed() }
+                try admissionIdentity()
+                try sourceAccess.validateFinalLatches(callsite)
+                try requireCallsite(callsite)
+                guard self.callsite === callsite, phase == .calling, currentStep == step,
+                      stepPhase == .validating, stepIndex < steps.count, steps[stepIndex] == step else {
+                    throw changed()
+                }
             }
             // No callback may be inserted between this arm and the following
             // fixed ORIGINAL literal. Publisher forwarding consumes it first.

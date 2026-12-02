@@ -49,11 +49,11 @@ import OtzariaUIRouting
             descriptors: Profiles.allCases.map { .init(anchor: $0.id, title: $0.title) },
             available: { [weak binding] id in
                 Profiles(rawValue: id.rawValue) != nil && binding?.isAvailable(parent: .profiles) == true
-            }, captureSource: { [weak binding] id in
+            }, captureSourceWithObservations: { [weak binding] id in
                 guard let binding, Profiles(rawValue: id.rawValue) != nil else {
                     throw UIRouteError(.unavailable, "native_workspace_profile_component_unavailable")
                 }
-                return try binding.captureComponentSource(parent: .profiles, anchor: id)
+                return try binding.captureComponentSourceWithObservations(parent: .profiles, anchor: id)
             })
         let overview = MaktabahNativeComponentOwner(
             destination: Parent.overview.destination, presentation: .sheet,
@@ -61,18 +61,19 @@ import OtzariaUIRouting
             available: { [weak binding] id in
                 guard let binding, let anchor = Overview(rawValue: id.rawValue) else { return false }
                 return overviewAvailable(anchor, binding: binding)
-            }, captureSource: { [weak binding] id in
+            }, captureSourceWithObservations: { [weak binding] id in
                 guard let binding, let anchor = Overview(rawValue: id.rawValue),
                       overviewAvailable(anchor, binding: binding) else {
                     throw UIRouteError(.unavailable, "native_workspace_overview_component_unavailable")
                 }
-                let validate = try binding.captureComponentSource(parent: .overview, anchor: id)
-                return { [weak binding] in
-                    try validate()
+                let captured = try binding.captureComponentSourceWithObservations(parent: .overview, anchor: id)
+                let validate: @MainActor () throws -> Void = { [weak binding] in
+                    try captured.validate()
                     guard let binding, overviewAvailable(anchor, binding: binding) else {
                         throw UIRouteError(.staleState, "native_workspace_overview_component_changed")
                     }
                 }
+                return (validate, captured.observations)
             })
         return [profiles, overview]
     }

@@ -93,6 +93,7 @@ import ChavrusaUIRoutingHost
         let initiallyRequested: Bool
         let window: MaktabahNativeWindowObservation
         let validateForeign: @MainActor () throws -> Void
+        let finalEffectObservations: [NativeComponentSourceObservation]
         let initialPath: [FolderNode]
         let targetPath: [FolderNode]
         let filter: [UInt8]
@@ -109,18 +110,21 @@ import ChavrusaUIRoutingHost
         init(requestID: UUID, record: Record?, tree: Tree?, entry: Tree.Entry?, search: SearchHost,
              searchRevision: UInt64, requested: Bool, sheet: SheetHost?, initialPath: [FolderNode],
              targetPath: [FolderNode], filter: String, window: MaktabahNativeWindowObservation,
+             finalEffectObservations: [NativeComponentSourceObservation],
              validateForeign: @escaping @MainActor () throws -> Void) {
             self.requestID = requestID; self.record = record; self.tree = tree; self.entry = entry
             self.search = search; self.searchRevision = searchRevision; initiallyRequested = requested
             self.sheet = sheet; sheetRevision = sheet?.revision
             self.initialPath = initialPath; self.targetPath = targetPath; self.filter = Array(filter.utf8)
             self.window = window; self.validateForeign = validateForeign
+            self.finalEffectObservations = finalEffectObservations
         }
         var page: PageKey { PageKey(targetPath.last) }
     }
     private final class Pending {
         let source: Source
         let validate: @MainActor () throws -> Void
+        var beforeOriginalEffect: (@MainActor () throws -> Void)? = nil
         var applying = false
         var rendering = false
         init(source: Source, validate: @escaping @MainActor () throws -> Void) {
@@ -295,7 +299,8 @@ import ChavrusaUIRoutingHost
         }
         let source = Source(requestID: requestID, record: record, tree: tree, entry: entry,
             search: search, searchRevision: searchRevision, requested: requested,
-            sheet: originalSheet, initialPath: path, targetPath: targetPath, filter: filter, window: window) {
+            sheet: originalSheet, initialPath: path, targetPath: targetPath, filter: filter, window: window,
+            finalEffectObservations: [observation.retainedClaimObservation]) {
                 [weak self, weak workspace, weak manager, weak workspacePresentation, weak session, weak model] in
                 try observation.validate(); _ = try window.validate()
                 guard let self, let workspace, let manager, let workspacePresentation, let session, let model,
@@ -348,6 +353,29 @@ import ChavrusaUIRoutingHost
         if source.initiallyRequested { try visibleSheet(source) }
         pending = Pending(source: source, validate: validate)
     }
+    func bindOriginalEffect(requestID: UUID,
+                            beforeEffect: @escaping @MainActor () throws -> Void) throws {
+        guard let value = pending, value.source.requestID == requestID, value.source === retained, !value.source.applied, !value.applying, !value.rendering,
+              value.beforeOriginalEffect == nil else {
+            throw UIRouteError(.staleState, "native_public_effect_observation_changed")
+        }
+        value.beforeOriginalEffect = beforeEffect
+    }
+
+    private func beforeOriginalEffect(_ value: Pending) throws {
+        guard let before = value.beforeOriginalEffect else { return }
+        guard pending === value, retained === value.source, value.source.valid else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        try before()
+        guard pending === value, retained === value.source, value.source.valid else {
+            throw UIRouteError(.staleState, "native_public_effect_owner_changed")
+        }
+        // These are the SAME observations captured before the first Core await.
+        // Pure one-way latch checks close the callback; no getter is refreshed.
+        for observation in value.source.finalEffectObservations { try observation.validate() }
+    }
+
     func apply(requestID: UUID) throws {
         guard let value = pending, value.source === retained, value.source.requestID == requestID,
               !value.source.applied, !value.applying else { throw stale() }
@@ -381,6 +409,7 @@ import ChavrusaUIRoutingHost
     private func publish(_ value: Pending, field: Publication.Field, token: UUID,
                          perform: @MainActor () -> Void) throws {
         guard publication == nil, pending === value, retained === value.source, value.applying else { throw stale() }
+        try beforeOriginalEffect(value)
         let permit = Publication(pending: value, field: field, token: token)
         publication = permit
         perform()
@@ -545,6 +574,7 @@ import ChavrusaUIRoutingHost
             if let token = source.pageToken { guard token == page.token else { throw stale() } }
             else { source.pageToken = page.token }
             if let entry = source.entry, case .result(let node) = entry.node, !source.scrolled {
+                try beforeOriginalEffect(value)
                 source.scrolled = true
                 page.reveal(.result(node))
                 try validatePending(value)

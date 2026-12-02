@@ -2,6 +2,7 @@
 import Foundation
 import SwiftUI
 import OtzariaUIRouting
+import ChavrusaUIRoutingHost
 
 /// Navigation exposes original Library controls; it never invokes their actions
 /// or writes search, grouping, downloaded filters, selection, imports or deletes.
@@ -35,11 +36,12 @@ import OtzariaUIRouting
                 guard let manager, let anchor = Anchor(rawValue: id.rawValue) else { return false }
                 return isAvailable(anchor, manager: manager)
             },
-            captureSource: { [weak manager] id in
+            captureSourceWithObservations: { [weak manager] id in
                 guard let manager, let anchor = Anchor(rawValue: id.rawValue) else {
                     throw UIRouteError(.unavailable, "native_library_component_unavailable")
                 }
-                return try captureSource(anchor, manager: manager)
+                let captured = try captureSourceWithClaimObservation(anchor, manager: manager)
+                return (captured.validate, [captured.claimObservation])
             }
         )
     }
@@ -70,6 +72,11 @@ import OtzariaUIRouting
     /// A load/replacement or selection edit during Core awaits invalidates focus.
     private static func captureSource(_ anchor: Anchor, manager: iOSNavigationManager) throws
         -> @MainActor () throws -> Void {
+        try captureSourceWithClaimObservation(anchor, manager: manager).validate
+    }
+
+    private static func captureSourceWithClaimObservation(_ anchor: Anchor, manager: iOSNavigationManager) throws
+        -> (validate: @MainActor () throws -> Void, claimObservation: NativeComponentSourceObservation) {
         guard isAvailable(anchor, manager: manager) else {
             throw UIRouteError(.unavailable, "native_library_component_unavailable")
         }
@@ -109,7 +116,7 @@ import OtzariaUIRouting
         let selectionMode = model.isSelectionMode
         let selectedBooks = model.selectedBookIds
 
-        return { [weak manager, weak model] in
+        let validate: @MainActor () throws -> Void = { [weak manager, weak model] in
             try observation.validate()
             guard let manager, let model, owns(model, manager: manager),
                   BackendCoordinator.shared.activeBackendID == backend,
@@ -121,6 +128,7 @@ import OtzariaUIRouting
                 throw UIRouteError(.staleState, "native_library_component_source_changed")
             }
         }
+        return (validate, observation.retainedClaimObservation)
     }
 }
 
