@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "BOUNDED_READ_ONLY_SOURCE_CONTRACT_REVIEW",
+  "observed_at_utc": "2026-12-02T04:20:09.295485+00:00",
+  "receiver_commit": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+  "conclusion": "Current pinned Menu/Spotlight generic native.library and native.reader inputs preserve their destination through original public normalization/binding and do not alias to native.sefariaEmbedded.library/topics/learningSchedules.",
+  "scope": "Exact current caller inputs and original normalization/binding/semantic-target declarations only; not all public clients or full three-engine acceptance.",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Menu-PublicIdentity/Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "ref": null,
+      "sha256": "ff3457ee5332988d6ef6a08bd27bd5cd99438fdce9756ea4af6f5e93b22ff59d",
+      "bytes": 15090
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "ref": null,
+      "sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "bytes": 12456
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift",
+      "ref": "7da04c7494e440e66c3dfe7292be4e3403b781ca",
+      "sha256": "e3ca7cf6875aac830e87280bc06e5c6b6700fa4e05fcde5cbba83069d1c64cf9",
+      "bytes": 8606
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenus.swift",
+      "ref": "7da04c7494e440e66c3dfe7292be4e3403b781ca",
+      "sha256": "bafc40e701942420f545d2c66c9ed0b2e6e8dbd166420d9823ba6aad7d460247",
+      "bytes": 9571
+    },
+    {
+      "path": "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry/UIDestinationPublicNavigationV2.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "c2b59bdbf94f379e17d864a5ff6b067eac26286dbfdd86aa5f4960637a181a72",
+      "bytes": 12169
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "53dcba0671253613325b98655b8c4e6940c9dc15b3873196349028f1c7ca67db",
+      "bytes": 24104
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSefariaSurfaceBinding.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "639d7957979125bfbba54b7c45b632842019cddc9e02fe8292dd537c5b035dc5",
+      "bytes": 43349
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "2988d54931ca75a92e9fb7553e23b850da92e3f31e648271b697d0282077d031",
+      "bytes": 330948
+    },
+    {
+      "path": "Source/SefariaEmbedded/UI/SefariaEmbeddedSemanticNavigation.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "cd342245b2d7983bff2e05ea6500d097543531e64a4a73d369ba696537f3bb83",
+      "bytes": 10150
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f",
+      "bytes": 3125
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift",
+      "ref": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+      "sha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570",
+      "bytes": 956
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "ref": "7da04c7494e440e66c3dfe7292be4e3403b781ca",
+      "sha256": "653c6d443cfd8c8d9ccab8884d91bc90a89db6115befaed6b807db41b3f6dc18",
+      "bytes": 10256
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "ref": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+      "sha256": "3280ac11475c64f259ffe66d384a40dafb14d33f64a4b2b55223185c00667a71",
+      "bytes": 12022
+    }
+  ],
+  "stable_callers": [
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Menu-PublicIdentity/Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "sha256": "ff3457ee5332988d6ef6a08bd27bd5cd99438fdce9756ea4af6f5e93b22ff59d",
+      "bytes": 15090,
+      "matches_captured": true,
+      "HEAD": "7da04c7494e440e66c3dfe7292be4e3403b781ca",
+      "context_HEAD": {
+        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift",
+        "returncode": 0,
+        "sha256": "e3ca7cf6875aac830e87280bc06e5c6b6700fa4e05fcde5cbba83069d1c64cf9",
+        "bytes": 8606
+      }
+    },
+    {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-Spotlight-Reading/Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+      "bytes": 12456,
+      "matches_captured": true,
+      "HEAD": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+    }
+  ],
+  "source_changes": [],
+  "tests_or_compilers_run": false,
+  "mac_calls": false,
+  "posts": false,
+  "future_dependency": "Before a caller explicitly enables protected semantic routes, the original caller owner must supply a fixed publication-backed NativeComponentSourceObservation captured before the first binding/Core await, joined to the existing runtime/root/backend ticket proofs. Current opaque MainActor predicates and nonobservable lifetime/current fields do not supply it. No new authority was designed or added.",
+  "transport_note": "One read-only Sentinel call lost its connection (duplicate_session); only the read was repeated after reconnect. No mutation or job replay."
+}

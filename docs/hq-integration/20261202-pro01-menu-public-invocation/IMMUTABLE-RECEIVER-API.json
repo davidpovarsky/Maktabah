@@ -1,0 +1,19 @@
+{
+  "commit": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+  "composition_path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+  "composition_sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2",
+  "helpers": {
+    "sessionForSystemNavigation": {
+      "declaration": "func sessionForSystemNavigation(manager: iOSNavigationManager, until end: UInt64) async throws\n        -> MaktabahNativeSceneSession {\n        let managerID = ObjectIdentifier(manager)\n        let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in\n            try await waitForMount(managerID: managerID)\n        }\n        guard let entry = scenes[sceneID], entry.managerID == managerID, entry.manager === manager,\n              entry.session.mounted, entry.session.foreground else {\n            throw UIRouteError(.unavailable, \"native_system_navigation_window_unavailable\")\n        }\n        return entry.session\n    }",
+      "sha256": "aded4a29d897cb22b7bb5e53e96c7c984c823ebe6a3029aa939d59e2fc7cdf1c"
+    },
+    "systemNavigationSnapshot": {
+      "declaration": "func systemNavigationSnapshot() throws -> ActionBackendSnapshot {\n        try backend.currentBackendSnapshot()\n    }",
+      "sha256": "6ae85cde2e451764f721c1e15b0827e588712bd392c211de9097b545833c2deb"
+    }
+  },
+  "parent": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "reserved_signature": "func open(public intent: PublicNavigationSpecV2, manager: iOSNavigationManager,\n              invocation: ActionPortInvocation, origin: ActionOrigin = .deepLink,\n              validateSource: @escaping @MainActor () throws -> Void) async throws -> UISceneAcknowledgement",
+  "scope": "Signature and original caller helper intake only; no receiver audit or execution",
+  "signature_sha256": "c32c19fd873fe16aa2ae3ee3da54cf3c57a6b6c1c3acdf2d307a42a127784a09"
+}

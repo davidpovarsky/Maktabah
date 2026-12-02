@@ -1,0 +1,71 @@
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/CallerControls.swift:20:15: error: ambiguous use of 'ReadingControlError'
+ 18 | @MainActor func exactMenuInvocation(manager: iOSNavigationManager) throws {
+ 19 |     guard let original = CallerFixture.expectedInvocation, let received = CallerFixture.receivedInvocation else {
+ 20 |         throw ReadingControlError.assertion("Missing retained original invocation")
+    |               `- error: ambiguous use of 'ReadingControlError'
+ 21 |     }
+ 22 |     try require(original.requestId == received.requestId && original.snapshot == received.snapshot
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/reading-dependency/ReadingSourceBoundary.swift:353:6: note: found this candidate 
+351 |     func log(_ text: String) {}
+352 | }
+353 | enum ReadingControlError: Error { case assertion(String), providerFailure }
+    |      `- note: found this candidate 
+354 | 
+355 | // Telemetry is an explicit unobserved platform boundary, never a source oracle.
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/CallerNativeBoundary.swift:9:6: note: found this candidate 
+  7 | import OtzariaUIRouting
+  8 | 
+  9 | enum ReadingControlError: Error { case assertion(String) }
+    |      `- note: found this candidate 
+ 10 | @MainActor func require(_ value: @autoclosure () -> Bool, _ message: String) throws {
+ 11 |     if !value() { throw ReadingControlError.assertion(message) }
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/CallerControls.swift:124:82: error: ambiguous use of 'ReadingControlError'
+122 |             try await runRouter(prepared, manager: manager)
+123 |             try pureCallback()
+124 |             guard let invocation = CallerFixture.receivedInvocation else { throw ReadingControlError.assertion("Missing routed invocation") }
+    |                                                                                  `- error: ambiguous use of 'ReadingControlError'
+125 |             try require(invocation.requestId == prepared.2 && invocation.deadlineUptimeNanoseconds == prepared.3
+126 |                 && invocation.snapshot == source && CallerFixture.receivedManager === manager && CallerFixture.receivedOrigin == .deepLink,
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/reading-dependency/ReadingSourceBoundary.swift:353:6: note: found this candidate 
+351 |     func log(_ text: String) {}
+352 | }
+353 | enum ReadingControlError: Error { case assertion(String), providerFailure }
+    |      `- note: found this candidate 
+354 | 
+355 | // Telemetry is an explicit unobserved platform boundary, never a source oracle.
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/CallerNativeBoundary.swift:9:6: note: found this candidate 
+  7 | import OtzariaUIRouting
+  8 | 
+  9 | enum ReadingControlError: Error { case assertion(String) }
+    |      `- note: found this candidate 
+ 10 | @MainActor func require(_ value: @autoclosure () -> Bool, _ message: String) throws {
+ 11 |     if !value() { throw ReadingControlError.assertion(message) }
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/CallerControls.swift:189:71: error: ambiguous use of 'ReadingControlError'
+187 |             try await runRouter(prepared, manager: manager)
+188 |             try pureCallback()
+189 |             guard let own = CallerFixture.queryRequestID else { throw ReadingControlError.assertion("Missing original query request") }
+    |                                                                       `- error: ambiguous use of 'ReadingControlError'
+190 |             try require(own != prepared.2 && CallerFixture.receivedInvocation?.requestId == prepared.2,
+191 |                         "Original query request was replaced with root navigation request")
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/reading-dependency/ReadingSourceBoundary.swift:353:6: note: found this candidate 
+351 |     func log(_ text: String) {}
+352 | }
+353 | enum ReadingControlError: Error { case assertion(String), providerFailure }
+    |      `- note: found this candidate 
+354 | 
+355 | // Telemetry is an explicit unobserved platform boundary, never a source oracle.
+
+/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/inputs/CallerNativeBoundary.swift:9:6: note: found this candidate 
+  7 | import OtzariaUIRouting
+  8 | 
+  9 | enum ReadingControlError: Error { case assertion(String) }
+    |      `- note: found this candidate 
+ 10 | @MainActor func require(_ value: @autoclosure () -> Bool, _ message: String) throws {
+ 11 |     if !value() { throw ReadingControlError.assertion(message) }

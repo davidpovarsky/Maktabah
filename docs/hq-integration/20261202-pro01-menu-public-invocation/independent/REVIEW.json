@@ -1,0 +1,190 @@
+{
+  "blocking_findings": [],
+  "boundaries": [
+    "Native receiver, UIWindow/scene, focus/publication producer, projection store, category binding and scheduling waits are explicit synthetic boundaries. This packet does not execute immutable7d8 receiver, UIKit, real App lifecycle, native host or semantic aliases.",
+    "The original typed registry/command/receipt validator, original WindowObservation, original NativeIntentOutcome and full NativeLibraryQueryIntentService execute with those declared synthetic ports.",
+    "ReaderRequest content conversion, platform entry/display wrappers, CoreSpotlight/Combine dispatch, provider switching, and fresh root-reading coverage are not newly qualified by these controls.",
+    "Counter checks prove no refresh through the instrumented composition/coordinator paths in these callbacks; static inspection of the unchanged caller bodies supplies the direct source complement.",
+    "No regression claim is made for intentionally absent later-stage R4/R6 code in the first R2-only receiver baseline. No native or full end-to-end acceptance is inferred."
+  ],
+  "builds_run_by_reviewer": 0,
+  "evidence": [
+    {
+      "bytes": 13496,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/controls/verify_system_callers.py",
+      "sha256": "f161df1938dc8703c8ee80957d374a133fb1b58ff4fcfa5e9ba1d79866d9f7a6"
+    },
+    {
+      "bytes": 16759,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/inputs/CallerNativeBoundary.swift",
+      "sha256": "9e317d0ecddb064e0d7e85efb776705e3669ee2640cd03e1bfe6f0a18868c328"
+    },
+    {
+      "bytes": 15893,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/inputs/CallerControls.swift",
+      "sha256": "0723da4a7423333fe6b2e7d310032f14e6a46c619c02a267084f93513088127a"
+    },
+    {
+      "bytes": 4650,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/inputs/ActualMenuCaller.swift",
+      "sha256": "2ee6f43353da6caf1a12d416787784a1dc83e0fa827035ab7ef8e0184a0f6c57"
+    },
+    {
+      "bytes": 12714,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/inputs/ActualSpotlightCaller.swift",
+      "sha256": "7f50d5567c0f22d8287e7135bf388a67bf8d321d5391acb5a9a871c7e1bd5753"
+    },
+    {
+      "bytes": 30172,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/RESULT.json",
+      "sha256": "3043ee91241dc03104c99f37cfa2d9fe55581be848a7a012fe5d99ed4efd4e23"
+    },
+    {
+      "bytes": 5267,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-01/compile-caller-controls.log",
+      "sha256": "e6b15b0b2796a959a2d9945cc5de7618b4c8dd0782affafa18907aacb04fa462"
+    },
+    {
+      "bytes": 30154,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/RESULT.json",
+      "sha256": "021201c8d7461d55fe5535d8d49a426ea9d4f492238c50bb57466ba67a69eaed"
+    },
+    {
+      "bytes": 7619,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-execution-01/RESULT.json",
+      "sha256": "aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d"
+    },
+    {
+      "bytes": 5438,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/SENTINEL-NEW-RUNTIME.json",
+      "sha256": "91a18d39b2138350802b6b0fb3468b733963f3222c948d5964eadb26a6eb8184"
+    },
+    {
+      "bytes": 1656,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/source-projection/MANIFEST.json",
+      "sha256": "56ca6b74e5911cfbe22c26b59f98db7b4de0f80243b691642b8260b8ec75db48"
+    },
+    {
+      "bytes": 4928,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/uirouting-dependency-01/RESULT.json",
+      "sha256": "925be54f405b8eeab771f2d5f497e784c4c034d67538737511525ebb27a5ee86"
+    },
+    {
+      "bytes": 1923,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/IMMUTABLE-RECEIVER-API.json",
+      "sha256": "806536783e36969cb78baef11694b52f1d4bf10fa2007d39768543845270e831"
+    },
+    {
+      "bytes": 1701,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/IMMUTABLE-DEPENDENCY-ALIGNMENT.json",
+      "sha256": "2dfbdbff7a8198e98a8fa432a6967bb861d6e1209b8a7fe520c8d7a647315668"
+    },
+    {
+      "bytes": 6701,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/R4-CATEGORY-PREREQUISITE.json",
+      "sha256": "4e0bb9632f2f8a8a889345e460109634e991ed7cdd80b11343352aa710c47325"
+    }
+  ],
+  "execution": {
+    "earlier_attempt02_job": "job_4e68f893625a",
+    "earlier_attempt02_runtime": "UNKNOWN_AFTER_SENTINEL_TIMEOUT; compile exit0 retained",
+    "executable_sha256": "7df92599ca5f7636ad2925e29fb69a0030d1755226c76847cf546cb086b509ac",
+    "exit_code": 0,
+    "failed": 0,
+    "finished_at": "2026-12-02T04:15:35.233612+00:00",
+    "job_id": "job_89ff344e528f",
+    "no_compilation": true,
+    "passed": 18,
+    "sqlite_sha256": "96dec9dda21f69fe9aca906b14dad0901acca0308c20a55c0a9367956a1ae00b",
+    "started_at": "2026-12-02T04:15:33.935363+00:00",
+    "stderr_empty": true,
+    "terminal_records_equal_physical_result": true
+  },
+  "findings": [
+    {
+      "finding": "The compiled ReaderRequest declaration and Router cancel/requireCurrent/navigate methods are byte-identical to the previously reviewed prospective c9abd/cee4 source. Added same-file hooks instantiate the real ReaderRequest or select the Router request, then invoke the unchanged original methods. There is no reimplementation of their acceptance logic in the fixtures.",
+      "method_parity": [
+        {
+          "characters": 4144,
+          "copyOccurrence": 1,
+          "exact": true,
+          "name": "menu.ReaderRequest",
+          "recordedMethodHash": "bf863ad371bc545fd109ea4d98c0b07a90f0824ad596b1a0337f8a54e66e561d",
+          "sourceOccurrence": 1
+        },
+        {
+          "characters": 113,
+          "copyOccurrence": 1,
+          "exact": true,
+          "name": "router.func cancel()",
+          "recordedMethodHash": "eae1fc8527f9bfb1cb2e382a635592c95c4084c5f15787a5c07f51055c2cf4d9",
+          "sourceOccurrence": 1
+        },
+        {
+          "characters": 168,
+          "copyOccurrence": 1,
+          "exact": true,
+          "name": "router.private func requireCurrent(",
+          "recordedMethodHash": "21fc47048eba6b0e0d11edd7ccb3502948021c9cbfc1a2e63a31a659c235b2a8",
+          "sourceOccurrence": 1
+        },
+        {
+          "characters": 11781,
+          "copyOccurrence": 1,
+          "exact": true,
+          "name": "router.private func navigate(",
+          "recordedMethodHash": "7f57c68d87c2cee334c2c51f1f51bd2b7acc24951f9de10fa4fd0ff727283258",
+          "sourceOccurrence": 1
+        }
+      ],
+      "topic": "Actual caller execution"
+    },
+    {
+      "finding": "The 18 controls check retained request/snapshot/deadline and manager/origin; callback counts and source-read counters; effects before/after callback; actual typed receipt validation; rejection after injected source, focus, owner, window, request and cancellation changes; and final-query request/completion correlation. Corrupt receipts are first based on a genuinely validated synthetic receipt, independently rejected by original UISceneReceipt.validate, then returned to exercise caller rejection. Controls require the corresponding effect/receipt counters, so an unrelated earlier throw alone cannot satisfy the scenarios.",
+      "topic": "Observable assertions"
+    },
+    {
+      "finding": "The full original NativeLibraryQueryIntentService executes. Its actual independent request ID and completion closure are observed; the last control requires one category preparation, one query, one completion, two typed receipt validations, a distinct query request, and no caller snapshot refresh after completion retires the publication.",
+      "topic": "Original query service"
+    },
+    {
+      "finding": "The retained first compile failed because ReadingControlError was declared twice. Attempt02 changes only removal of the duplicate fixture declaration. Driver and control assertions are unchanged; both attempts and first compiler diagnostic remain retained.",
+      "topic": "Fixture repair"
+    },
+    {
+      "finding": "Read-only hash comparison found all 45 copied compile inputs unchanged. All 13 original UIRouting build source files are byte-identical at original7da and immutable7d8. Core1f0 and original Background artifacts are reused according to pinned build receipts; no Core or UIRouting build was performed by the reviewer.",
+      "topic": "Source/dependency binding"
+    },
+    {
+      "finding": "The synthetic open(public:manager:invocation:origin:validateSource:) declaration is exactly the c32c19fd signature present once in immutable7d8 composition55767639. This checks API compatibility only. Original snapshot/session helper and compiled host-contract alignment receipt is retained; synthetic helper bodies do not qualify original mounted-window/deadline behavior.",
+      "topic": "Immutable API reservation"
+    },
+    {
+      "finding": "The successful terminal Sentinel job and physical runtime result have identical 18 PASS/0 FAIL records and bind the same attempt02 compiled binary and SQLite source fixture. The successful run reused the binary without compilation. The earlier attempt02 timeout retains an unknown runtime outcome; it is not relabeled NOT_RUN.",
+      "topic": "Actual execution custody"
+    }
+  ],
+  "native_calls_by_reviewer": 0,
+  "owner": "OTZ-PRO-01 /root/menus_spotlight",
+  "product_changes_by_reviewer": 0,
+  "prospective_callers": {
+    "menu_sha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b",
+    "patch_sha256": "9f7c102dd2a7cc89993720567f4e93dd2c1f9ceb96c4ac428caedd588fe40c97",
+    "prior_caller_source_review_sha256": "51b70ea44c04a7330dce79209c4f7649c930b344c6cf666bb9d1abd275f545a5",
+    "router_sha256": "cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320"
+  },
+  "reviewed_at_utc": "2026-12-02T04:23:57.556343+00:00",
+  "reviewer": "OTZ-PRO-01 /root/intents_extensions",
+  "scope": "Independent read-only review of frozen portable caller harness, source extraction, original Core/UIRouting dependencies and evidence binding. No product or receiver implementation review repeated.",
+  "stage_prerequisite": {
+    "absent_at_receiver": "7d8aad9a6d9ff72088ed0a7c37a262d458096ff0",
+    "consequence": "Future R4 intake must preserve the original category helper together with the caller; the synthetic fixture is not a replacement or proof of native helper execution.",
+    "method": "prepareCanonicalCategory(backend:path:validateRequest:)",
+    "original_method_sha256": "bb6f24dcc9ece92abf01c23eec94639146f3d430037888a8872e392f0e0d19bc",
+    "original_stage_commit": "29d99ad414f53a3c5e7a276f6992066d3d2426fa",
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+    "present_at_original_R4": "0cf84851f062f0d689a718665907fa5419ee7f5a"
+  },
+  "status": "BOUNDED_HARNESS_REVIEW_CLEAR_NOT_NATIVE_ACCEPTANCE",
+  "tests_run_by_reviewer": 0
+}

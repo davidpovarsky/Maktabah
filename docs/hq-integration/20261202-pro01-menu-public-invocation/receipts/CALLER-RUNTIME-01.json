@@ -1,0 +1,265 @@
+{
+  "command": [
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/caller-controls",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02/reading-source.sqlite"
+  ],
+  "created_at": "2026-12-02T04:15:33.935363+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T04:15:35.233612+00:00",
+  "fixture_after_sha256": "96dec9dda21f69fe9aca906b14dad0901acca0308c20a55c0a9367956a1ae00b",
+  "no_compilation": true,
+  "prior_job": "job_4e68f893625a",
+  "prior_status": "Sentinel timeout after compile; compile0 physically retained, no prior runtime result captured",
+  "result": {
+    "actual_receiver_executed": false,
+    "controls": [
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.retained-invocation-pure-callback-self-retiring-publication",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.stale-publication-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.lost-focus-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.replacement-owner-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.returned-receipt-request",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.returned-receipt-missingCore",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.returned-receipt-coreFocus",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.returned-receipt-queued",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "menu.cancellation-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.work-retained-invocation-pure-callback-no-post-refresh",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.source-generation-loss-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.original-window-loss-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 0,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.newer-request-inside-receiver-blocks-effect",
+        "status": "PASS",
+        "synthetic_effects": 0
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.returned-receipt-scene",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.returned-receipt-missingCore",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.window-loss-after-receipt-rejected",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 1,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.category-root-success-still-fences-next-query",
+        "status": "PASS",
+        "synthetic_effects": 1
+      },
+      {
+        "actual_validated_receipts": 2,
+        "callback_calls": 1,
+        "callback_resource_deltas": [
+          0
+        ],
+        "callback_snapshot_deltas": [
+          0
+        ],
+        "name": "spotlight.final-query-keeps-own-request-and-original-completion",
+        "status": "PASS",
+        "synthetic_effects": 1
+      }
+    ],
+    "failed": 0,
+    "native_acceptance": false,
+    "passed": 18,
+    "scope": "Prospective caller methods; synthetic native/UI boundary"
+  },
+  "scope": "New projected caller controls only; synthetic native receiver",
+  "source_directory": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence/caller-attempt-02",
+  "source_pins": {
+    "RESULT.json": "021201c8d7461d55fe5535d8d49a426ea9d4f492238c50bb57466ba67a69eaed",
+    "caller-controls": "7df92599ca5f7636ad2925e29fb69a0030d1755226c76847cf546cb086b509ac",
+    "reading-source.sqlite": "96dec9dda21f69fe9aca906b14dad0901acca0308c20a55c0a9367956a1ae00b"
+  },
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "3292d3983b557d85feb24fa27624779dd577844c456f9ad10a27067dff2bd1de"
+}

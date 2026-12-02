@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "bytes": 11948,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-System-Caller-Harness-IndependentReview-20261202/REVIEW.json",
+      "sha256": "b6574dddeae5aae6bd2cfa178a6a3b5562497b0ee241d30fccc8da8e7846aa62"
+    },
+    {
+      "bytes": 25447,
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-System-Caller-Harness-IndependentReview-20261202/STATIC-BINDING.json",
+      "sha256": "f0507a42cd6338b82b7f6e44d14af4464fc433ae8a92107cd7aa53f71c4f3c9b"
+    }
+  ],
+  "scope": "Independent read-only harness and evidence review; no controls/builds/native execution"
+}

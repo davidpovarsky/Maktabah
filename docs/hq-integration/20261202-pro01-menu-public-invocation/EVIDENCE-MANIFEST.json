@@ -1,0 +1,121 @@
+{
+  "created_at": "2026-12-02T04:28:26.275497+00:00",
+  "external_evidence_root": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-System-Caller-Portable-evidence",
+  "files": {
+    "Tests/HQ/system-integration/system-public-invocation/CallerControls.swift": {
+      "sha256": "0723da4a7423333fe6b2e7d310032f14e6a46c619c02a267084f93513088127a",
+      "size": 15893
+    },
+    "Tests/HQ/system-integration/system-public-invocation/CallerNativeBoundary.swift": {
+      "sha256": "9e317d0ecddb064e0d7e85efb776705e3669ee2640cd03e1bfe6f0a18868c328",
+      "size": 16759
+    },
+    "Tests/HQ/system-integration/system-public-invocation/README.md": {
+      "sha256": "7350883e409c78cf76b70f6dd8b0cc321b5b42f25d90d8d421793cc04172477b",
+      "size": 1811
+    },
+    "Tests/HQ/system-integration/system-public-invocation/verify_system_callers.py": {
+      "sha256": "f161df1938dc8703c8ee80957d374a133fb1b58ff4fcfa5e9ba1d79866d9f7a6",
+      "size": 13496
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/HANDOFF.md": {
+      "sha256": "ce3ad1dc00735a49e2a29ff9f86bf967c2ad1e53e06af7d1d10fd1e507606284",
+      "size": 7642
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/IMMUTABLE-DEPENDENCY-ALIGNMENT.json": {
+      "sha256": "2dfbdbff7a8198e98a8fa432a6967bb861d6e1209b8a7fe520c8d7a647315668",
+      "size": 1701
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/IMMUTABLE-RECEIVER-API.json": {
+      "sha256": "806536783e36969cb78baef11694b52f1d4bf10fa2007d39768543845270e831",
+      "size": 1923
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/R4-CATEGORY-PREREQUISITE.json": {
+      "sha256": "4e0bb9632f2f8a8a889345e460109634e991ed7cdd80b11343352aa710c47325",
+      "size": 6701
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/independent/MANIFEST.json": {
+      "sha256": "1a4278fea2b4ae4f5a5d913bef9b8cdea34a24c834c68b32f7e56cf94038a11c",
+      "size": 687
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/independent/REVIEW.json": {
+      "sha256": "b6574dddeae5aae6bd2cfa178a6a3b5562497b0ee241d30fccc8da8e7846aa62",
+      "size": 11948
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/independent/STATIC-BINDING.json": {
+      "sha256": "f0507a42cd6338b82b7f6e44d14af4464fc433ae8a92107cd7aa53f71c4f3c9b",
+      "size": 25447
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-01.json": {
+      "sha256": "3043ee91241dc03104c99f37cfa2d9fe55581be848a7a012fe5d99ed4efd4e23",
+      "size": 30172
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-01.log": {
+      "sha256": "e6b15b0b2796a959a2d9945cc5de7618b4c8dd0782affafa18907aacb04fa462",
+      "size": 5267
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-02.json": {
+      "sha256": "021201c8d7461d55fe5535d8d49a426ea9d4f492238c50bb57466ba67a69eaed",
+      "size": 30154
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-COMPILE-02.log": {
+      "sha256": "10b327fc5df1a5643398d4d97c4d8564e27efe0def8b5a9d965d40a898ccba74",
+      "size": 922
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.json": {
+      "sha256": "aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d",
+      "size": 7619
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.stdout": {
+      "sha256": "3292d3983b557d85feb24fa27624779dd577844c456f9ad10a27067dff2bd1de",
+      "size": 5840
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/PROJECTION-MANIFEST.json": {
+      "sha256": "56ca6b74e5911cfbe22c26b59f98db7b4de0f80243b691642b8260b8ec75db48",
+      "size": 1656
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/SENTINEL-COMPILE-TIMEOUT.json": {
+      "sha256": "72390f2f0e88371544c53adffe2de6174019d07ee1e3f0118d375063b4f7cf17",
+      "size": 789
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/SENTINEL-NEW-RUNTIME.json": {
+      "sha256": "91a18d39b2138350802b6b0fb3468b733963f3222c948d5964eadb26a6eb8184",
+      "size": 5438
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/UIROUTING-BUILD-PLAN.json": {
+      "sha256": "b740461eb1a44e9343cb10b890d1073776d498d1e5c37912244d62c75da04ad9",
+      "size": 11281
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/UIROUTING-BUILD-RESULT.json": {
+      "sha256": "925be54f405b8eeab771f2d5f497e784c4c034d67538737511525ebb27a5ee86",
+      "size": 4928
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/semantic-route/MANIFEST.json": {
+      "sha256": "b559e3aa75b06b9787a0be0c42e9d21b521dec192366726bf148cff97c6e6e97",
+      "size": 692
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/semantic-route/RECEIPT.json": {
+      "sha256": "7a6190b43870bb07db6d7dc04b5e019f18ce55190ff359d574af2a53ebead20c",
+      "size": 6117
+    },
+    "docs/hq-integration/20261202-pro01-menu-public-invocation/semantic-route/REPORT.md": {
+      "sha256": "9c0aff383b28def2e8ba55801ba75640c198486ae8d6914fdecd943119bbe3ea",
+      "size": 4710
+    }
+  },
+  "runtime": {
+    "failed": 0,
+    "native_acceptance": false,
+    "passed": 18,
+    "receipt_sha256": "aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d"
+  },
+  "shared_spotlight_source_commit": "d85f464760befbe1a9444790e5c7547f73ae746e",
+  "source_commit": "ff518e79db54cb7dc7df50930cad91f3859d92c1",
+  "source_path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+  "source_sha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b",
+  "timed_out_driver_runtime": "unconfirmed"
+}
