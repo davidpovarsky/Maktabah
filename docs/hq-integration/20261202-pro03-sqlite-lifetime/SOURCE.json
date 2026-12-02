@@ -1,0 +1,26 @@
+{
+  "base": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+  "branch": "otz/pro03-sqlite-lifetime-fix-20261202",
+  "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202",
+  "files": {
+    "Source/Otzaria/Core/OtzariaSQLiteConnection.swift": {
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    "Tests/HQ/sqlite/OtzariaSQLiteLifetimeAcceptance.swift": {
+      "bytes": 10186,
+      "sha256": "5cd0b82718c2d79cdbb8fc22b612e964a663a337e20a6cf19501dffa61e152b4"
+    },
+    "Tests/HQ/sqlite/run_otzaria_lifetime.py": {
+      "bytes": 7326,
+      "sha256": "2549a40d9d367276ad3282251e377880fb14071fd6ed57be6074066058ed45e3"
+    }
+  },
+  "productionPreimage": {
+    "gitBlob": "81f5707dd0d93676cad97220b3a582b528cf8892",
+    "bytes": 2291,
+    "sha256": "cd813cd219f84f3a6cabbb926cb9217197ef5c20b1bda28a36aa2df486395823"
+  },
+  "productionOnlyDeinitChanged": true,
+  "frozenAt": "2026-12-02T15:38:34.516039+00:00"
+}

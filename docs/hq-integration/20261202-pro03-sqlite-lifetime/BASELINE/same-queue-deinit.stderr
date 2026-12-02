@@ -1,0 +1,50 @@
+
+*** Signal 4: Backtracing from 0x7849f4751808... done ***
+
+*** Program crashed: Illegal instruction at 0x00007849f4751808 ***
+
+Platform: x86_64 Linux (Ubuntu 24.04.5 LTS)
+
+Thread 0 "sqlite-lifetime" crashed:
+
+0              0x00007849f4751808 __DISPATCH_WAIT_FOR_QUEUE__ + 344 in libdispatch.so
+1 [ra]         0x00007849f4751303 _dispatch_sync_f_slow + 194 in libdispatch.so
+2 [ra]         0x00007849f470db62 DispatchQueue.sync(execute:) + 145 in libswiftDispatch.so
+3 [ra]         0x00007849f4e785dc bool swift::RefCounts<swift::SideTableRefCountBits>::doDecrementSlow<(swift::PerformDeinit)1>(swift::SideTableRefCountBits, unsigned int) + 171 in libswiftCore.so
+4 [ra] [thunk] 0x00005fc951ac05d6 partial apply for closure #1 in sameQueueDeinit(_:) + 37 in sqlite-lifetime at //<compiler-generated>
+
+
+Registers:
+
+rax 0x0000000000000000  0
+rdx 0x00007fff041eb560  13 00 00 00 00 00 00 00 00 00 00 10 00 00 00 00  ················
+rcx 0xff80002040000000  18410715415203282944
+rbx 0x0000000800000000  34359738368
+rsi 0x00007fff041eb560  13 00 00 00 00 00 00 00 00 00 00 10 00 00 00 00  ················
+rdi 0x0000000000000000  0
+rbp 0x00007fff041eb550  00 b6 1e 04 ff 7f 00 00 03 13 75 f4 49 78 00 00  ·¶··ÿ·····uôIx··
+rsp 0x00007fff041eb520  ff 57 24 00 00 00 00 00 60 37 6a f4 49 78 00 00  ÿW$·····`7jôIx··
+ r8 0x00005fc963cf7940  50 7b 77 f4 49 78 00 00 00 00 00 00 00 00 00 00  P{wôIx··········
+ r9 0x0000000000000013  19
+r10 0x0000000200000000  8589934592
+r11 0x0000000100000000  4294967296
+r12 0x00600010002457ff  27021666486081535
+r13 0x00005fc963cf7940  50 7b 77 f4 49 78 00 00 00 00 00 00 00 00 00 00  P{wôIx··········
+r14 0x00005fc963cf7940  50 7b 77 f4 49 78 00 00 00 00 00 00 00 00 00 00  P{wôIx··········
+r15 0x0000002000000000  137438953472
+rip 0x00007849f4751808  0f 0b 49 89 c5 e8 0e f5 ff ff 4c 89 e8 e9 21 ff  ··I·Åè·õÿÿL·èé!ÿ
+
+rflags 0x0000000000010246  ZF PF
+
+cs 0x0033  fs 0x0000  gs 0x0000
+
+
+Images (18 omitted):
+
+0x00005fc951ab3000–0x00005fc951ac49c8 2bcc7f54613e24a6eb81d9e2811713243c4562d4 sqlite-lifetime     /mnt/development/projects/worktrees/Maktabah-otz-pro03-sqlite-lifetime-fix-20261202/build/sqlite-lifetime-fix-20261202/attempt01-original-own-queue/sqlite-lifetime
+0x00007849f46ec000–0x00007849f4715798 469d5b386dd95951c450b58f5494fc07ed386339 libswiftDispatch.so /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libswiftDispatch.so
+0x00007849f471e000–0x00007849f47660d0 3874d40e3b354035874e842e883228a08cf5d450 libdispatch.so      /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libdispatch.so
+0x00007849f4a00000–0x00007849f4fdb5f8 56f61e05e6f135410fb2bd04d992d38eecacbf69 libswiftCore.so     /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libswiftCore.so
+
+Backtrace took 0.23s
+

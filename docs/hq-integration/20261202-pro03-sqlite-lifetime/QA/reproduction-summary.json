@@ -1,0 +1,104 @@
+{
+  "ended_at": "2026-12-02T15:06:15.745873+00:00",
+  "purpose": "Focused failure reproduction only; six passing phases reused without execution",
+  "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+  "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+  "phases": [
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "lifetime",
+        "handles": 4,
+        "operations_requested": 2000,
+        "seed": 202612020904
+      },
+      "started_at": "2026-12-02T15:06:14.260510+00:00",
+      "ended_at": "2026-12-02T15:06:15.075695+00:00",
+      "returncode": 132,
+      "timed_out": false,
+      "status": "FAIL",
+      "completed_read_actions": 2,
+      "successful_rows": 2,
+      "expected_closed_refusals": 0,
+      "close_actions": 0,
+      "latency_ns": {
+        "median": 11120197.0,
+        "p95": 11495867,
+        "max": 11495867
+      },
+      "final_events": [],
+      "invalid_event_lines": [],
+      "events_sha256": "e6e8dae10b515e0a0e7da8eaa97893cfab23fbf04257055b183bcdbc6a5337af",
+      "stderr_sha256": "d9fae528210dfff89f4546d1804ce6bf1b04d84df8f22fc6143d066f2791958c",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2350611,
+        "returncode": -4,
+        "terminating_signal": 4,
+        "wall_seconds": 0.7088380329951178,
+        "user_cpu_seconds": 0.172837,
+        "system_cpu_seconds": 0.064278,
+        "peak_rss_bytes": 26759168,
+        "minor_page_faults": 3967,
+        "major_page_faults": 143,
+        "voluntary_context_switches": 373,
+        "involuntary_context_switches": 156,
+        "input_blocks": 26152,
+        "output_blocks": 24,
+        "ended_at": "2026-12-02T15:06:15.042280+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "lifetime",
+        "handles": 1,
+        "operations_requested": 2000,
+        "seed": 202612020901
+      },
+      "started_at": "2026-12-02T15:06:15.078502+00:00",
+      "ended_at": "2026-12-02T15:06:15.743390+00:00",
+      "returncode": 132,
+      "timed_out": false,
+      "status": "FAIL",
+      "completed_read_actions": 6,
+      "successful_rows": 6,
+      "expected_closed_refusals": 0,
+      "close_actions": 0,
+      "latency_ns": {
+        "median": 627935.0,
+        "p95": 2813770,
+        "max": 2813770
+      },
+      "final_events": [],
+      "invalid_event_lines": [],
+      "events_sha256": "5a502e43a1825314fee87caca7e997552278d154977c7214144509112b9f7da4",
+      "stderr_sha256": "540e09ad0f4399a0148ace4665d08fa4c78173be010ded7a74375d4f665c8e14",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2350626,
+        "returncode": -4,
+        "terminating_signal": 4,
+        "wall_seconds": 0.5279000870068558,
+        "user_cpu_seconds": 0.123234,
+        "system_cpu_seconds": 0.033462,
+        "peak_rss_bytes": 24997888,
+        "minor_page_faults": 3001,
+        "major_page_faults": 0,
+        "voluntary_context_switches": 135,
+        "involuntary_context_switches": 149,
+        "input_blocks": 0,
+        "output_blocks": 24,
+        "ended_at": "2026-12-02T15:06:15.684104+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    }
+  ],
+  "fixture_unchanged": true,
+  "product_source_edits": 0
+}
