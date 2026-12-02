@@ -1,0 +1,44 @@
+{
+  "actual_debug_job_conclusion": "success",
+  "actual_workflow_conclusion": "failure",
+  "all_ten_original_roles_and_all_other_config_bytes_unchanged": true,
+  "app_native_acceptance_granted": false,
+  "application_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+  "binary_sdk_admitted": false,
+  "config": {
+    "byte_delta_only": true,
+    "bytes": 16095,
+    "only_changed_field": "/app_source_binding/sha256",
+    "sha256": "717322b9179faabe2c6367e15ed1edd6a87eec56faec1b83a252361a9dd0b5f5"
+  },
+  "exact_original_source_proof_equals_prior_google_proof": true,
+  "google_proof_sha256": "1fa29a953bc196ef2f5afc86d07812c01616873a8a97d807257074e9b2144e53",
+  "manifest_sha256": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+  "original_preparation": {
+    "duration_seconds": 424.562,
+    "execution_sha256": "2f7d33103da5a122a45e91562e67d9d9ac7e9baff9c921491d411aadc6e77da7",
+    "exit_code": 0,
+    "finished_at": "2026-12-02T05:12:03.432163+00:00",
+    "invocations": 1,
+    "receipt_sha256": "d2a4b5748aa374669bd651354eb48d9d25e31f777c92313a89986c44898021fe",
+    "sentinel_job": "job_615c9b6e723c",
+    "started_at": "2026-12-02T05:04:58.868436+00:00"
+  },
+  "original_producer": {
+    "bytes": 861468,
+    "crlf_preserved": true,
+    "not_restaged": true,
+    "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+  },
+  "prepare_checkout": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+  "release_acceptance_granted": false,
+  "reviewed_at": "2026-12-02T05:19:58.285347+00:00",
+  "schema": "otz-pro03-reviewed-original-debug-proposal/1",
+  "sdk_debug_job": 142440544804,
+  "sdk_run": 46588607805,
+  "sdk_source": "38d217775b3ef8ec82d76ac82699db339708c265",
+  "signatures_written": 0,
+  "system_phase": "R2",
+  "uploads_executed": 0,
+  "verified_objects": 467
+}

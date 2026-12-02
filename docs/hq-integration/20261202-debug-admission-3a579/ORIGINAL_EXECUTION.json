@@ -1,0 +1,140 @@
+{
+  "schema": "otz-pro03-original-debug-preparation-execution/1",
+  "started_at": "2026-12-02T05:04:58.260756+00:00",
+  "head": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+  "product_source": "3a579ebb67b0d1a93495549a498ba11d12b1ac05",
+  "manifest_sha256": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+  "system_phase": "R2",
+  "original_process_budget_seconds": 1800,
+  "native_commands": 0,
+  "original_preparer_invocations": 1,
+  "source_gate_invocations_by_wrapper": 0,
+  "source_stage_receipts": [
+    {
+      "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\stage-850af2de-20261202-attempt1\\STAGE_RESULT.json",
+      "bytes": 262420,
+      "sha256": "889e822a1f3da5f33c095e8108ebfeab505cdcead37d18cbe8ffcf034b967ed4"
+    },
+    {
+      "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\stage-850af2de-20261202-stat-refresh\\STAT_REFRESH_RESULT.json",
+      "bytes": 112978,
+      "sha256": "1529ce26936350e8fffff3c23de88c4c51b6e1f1c31aebda962790434da5377d"
+    }
+  ],
+  "before": {
+    "head": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+    "status": "",
+    "index_entries_sha256": "4f04b86492b9afd11484c83a5bc8378f445ae9fa7f66b076e952a2478b221bb5",
+    "config_sha256": "d1ead173c72dde04bafe61e3111f947b1b3fbbe91681fce0c1910b5e5d36ff1a",
+    "producer": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\Scripts\\CI\\original-editor-hosted-debug-job-38d21777-provenance\\producer.json",
+      "bytes": 861468,
+      "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+    },
+    "current_input": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\Scripts\\CI\\original-editor-hosted-debug-job-38d21777.inputs.json",
+      "bytes": 16095,
+      "sha256": "f9e01c72e803954cd4db78197db7401a1b794ccab19e30f8527c5425300037d3"
+    }
+  },
+  "argv": [
+    "C:\\ProgramData\\SentinelX\\.venv\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\Scripts\\CI\\SDKPrivateMirror\\prepare_debug_job_admission.py",
+    "--root",
+    "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201",
+    "--source-handoff",
+    "C:\\Users\\DAVID\\Code\\otz-pro03-debug38d-intake-20261201\\debug-source-handoff",
+    "--mirror",
+    "C:\\Users\\DAVID\\Code\\otz-pro03-debug38d-intake-20261201\\debug-private-mirror",
+    "--mirror-closure-sha256",
+    "c9ed7db8faa77e4e2d60c22e9b5d4cc5987c06e14b7f2aa9453478ae98ca145c",
+    "--final-manifest-sha256",
+    "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+    "--output",
+    "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\build\\otz-pro03-debug-sdk-proposal-850af2de-attempt1"
+  ],
+  "original_started_at": "2026-12-02T05:04:58.868436+00:00",
+  "original_pid": 45468,
+  "original_exit_code": 0,
+  "original_timed_out": false,
+  "original_finished_at": "2026-12-02T05:12:03.432163+00:00",
+  "original_duration_seconds": 424.562,
+  "original_stdout": {
+    "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\preparation-850af2de-20261202-attempt1\\ORIGINAL.stdout",
+    "bytes": 82398,
+    "sha256": "864d28ea46cec4eb0946acb13a6e6854cf0e9dafd012d66c3b0ad95b02cf0796"
+  },
+  "original_stderr": {
+    "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\preparation-850af2de-20261202-attempt1\\ORIGINAL.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proposed_files": {
+    "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\build\\otz-pro03-debug-sdk-proposal-850af2de-attempt1\\Scripts\\CI\\original-editor-hosted-debug-job-38d21777.inputs.json",
+      "bytes": 16095,
+      "sha256": "717322b9179faabe2c6367e15ed1edd6a87eec56faec1b83a252361a9dd0b5f5"
+    },
+    "Scripts/CI/original-editor-hosted-debug-job-38d21777-provenance/producer.json": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\build\\otz-pro03-debug-sdk-proposal-850af2de-attempt1\\Scripts\\CI\\original-editor-hosted-debug-job-38d21777-provenance\\producer.json",
+      "bytes": 861468,
+      "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+    },
+    "DEBUG_PREPARATION.json": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\build\\otz-pro03-debug-sdk-proposal-850af2de-attempt1\\DEBUG_PREPARATION.json",
+      "bytes": 90163,
+      "sha256": "d2a4b5748aa374669bd651354eb48d9d25e31f777c92313a89986c44898021fe"
+    }
+  },
+  "proposed_config_differences": [
+    {
+      "path": "/app_source_binding/sha256",
+      "before": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0",
+      "after": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3"
+    }
+  ],
+  "all_original_asset_roles_unchanged": true,
+  "original_receipt_identity": {
+    "source_checkout_sha": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+    "actual_sdk_source_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+    "actual_sdk_run_id": 46588607805,
+    "actual_sdk_run_attempt": 1,
+    "actual_workflow_conclusion": "failure",
+    "actual_debug_job_id": 142440544804,
+    "actual_debug_job_conclusion": "success",
+    "binary_sdk_admitted": false,
+    "app_native_acceptance_granted": false,
+    "release_acceptance_granted": false,
+    "signatures_written": 0,
+    "uploads_executed": 0
+  },
+  "after": {
+    "head": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+    "status": "",
+    "index_entries_sha256": "4f04b86492b9afd11484c83a5bc8378f445ae9fa7f66b076e952a2478b221bb5",
+    "config_sha256": "d1ead173c72dde04bafe61e3111f947b1b3fbbe91681fce0c1910b5e5d36ff1a",
+    "producer": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\Scripts\\CI\\original-editor-hosted-debug-job-38d21777-provenance\\producer.json",
+      "bytes": 861468,
+      "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+    },
+    "current_input": {
+      "path": "C:\\Users\\DAVID\\Code\\Maktabah-otz-pro03-debug-admission-20261201\\Scripts\\CI\\original-editor-hosted-debug-job-38d21777.inputs.json",
+      "bytes": 16095,
+      "sha256": "f9e01c72e803954cd4db78197db7401a1b794ccab19e30f8527c5425300037d3"
+    }
+  },
+  "status": "PASS_ORIGINAL_PREPARER_AND_UNCHANGED_SOURCE_POSTCONDITIONS",
+  "ORIGINAL.stdout": {
+    "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\preparation-850af2de-20261202-attempt1\\ORIGINAL.stdout",
+    "bytes": 82398,
+    "sha256": "864d28ea46cec4eb0946acb13a6e6854cf0e9dafd012d66c3b0ad95b02cf0796"
+  },
+  "ORIGINAL.stderr": {
+    "path": "C:\\Users\\DAVID\\AppData\\Local\\MaktabahDevelopment\\OTZ-PRO03-20261201\\incoming\\preparation-850af2de-20261202-attempt1\\ORIGINAL.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "finished_at": "2026-12-02T05:12:04.005296+00:00"
+}
