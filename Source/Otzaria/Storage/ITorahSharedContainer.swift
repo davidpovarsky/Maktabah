@@ -1709,7 +1709,7 @@ enum ITorahStorageLock {
     ) throws {
         let operation = LOCK_EX | (nonblocking ? LOCK_NB : 0)
         while true {
-            let result = Darwin.flock(descriptor, operation)
+            let result = flock(descriptor, operation)
             let code = errno
             if result == 0 { return }
             if code == EINTR { continue }
@@ -1720,7 +1720,7 @@ enum ITorahStorageLock {
 
     private static func releaseFileLock(_ descriptor: Int32, name: String, path: String) {
         while true {
-            let result = Darwin.flock(descriptor, LOCK_UN)
+            let result = flock(descriptor, LOCK_UN)
             let code = errno
             if result == 0 { return }
             if code == EINTR { continue }
