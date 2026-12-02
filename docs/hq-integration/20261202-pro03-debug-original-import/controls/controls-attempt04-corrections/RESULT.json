@@ -1,0 +1,114 @@
+{
+  "started_at": "2026-12-02T14:39:34.219238+00:00",
+  "source": {
+    "runtime27_release_handoff.py": {
+      "bytes": 27754,
+      "sha256": "5171e64715c08a3e05fa22c66ef78c7481c56ffd9cb94c0584b92a5a6480aceb"
+    },
+    "runtime27_release_private_handoff.py": {
+      "bytes": 50802,
+      "sha256": "c10ea4d3ffa08361166a42ab8f90f71921a620703f1c3ac8e07af61796ab767c"
+    },
+    "original_editor_mac_projection.py": {
+      "bytes": 15600,
+      "sha256": "8829de1d86bd306effd38327279e2b9e39aa58e303ce9c5094642b40000234e1"
+    },
+    "hq-original-editor-distribution.py": {
+      "bytes": 74534,
+      "sha256": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3"
+    },
+    "runtime27-debug-consumer.py": {
+      "bytes": 101605,
+      "sha256": "d4c7c8cb214ffa26b52f1f54be8f6f794f9c7ddb6b05de7d9d418a11e3e00246"
+    },
+    "test-runtime27-release-handoff.py": {
+      "bytes": 27019,
+      "sha256": "94420ad5187dd1097978a5ba88a18434d82e3dd8ed76bfb08277da1fc8c5484a"
+    },
+    "test-runtime27-private-handoff.py": {
+      "bytes": 36879,
+      "sha256": "4490722db33b68f87fa3bedaa35efe54656761a57cec7f57335fec297437fe95"
+    },
+    "test-runtime27-debug-consumer.py": {
+      "bytes": 105530,
+      "sha256": "f00d4bbc049670989122b8b279c6aa5531763483c5b239b64257eaee41423b8a"
+    },
+    "test-retain-runtime27-release-evidence.py": {
+      "bytes": 38178,
+      "sha256": "b0aa7cf4379bdc05f2a050e41d613c3e4c557b2799879e6cf3938ec044d847a8"
+    }
+  },
+  "groups": [
+    {
+      "label": "archive-r1",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-runtime27-release-handoff.py",
+        "ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row",
+        "ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode",
+        "ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal",
+        "ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist",
+        "ArchiveTests.test_internal_versioned_framework_aliases_roundtrip",
+        "ArchiveTests.test_existing_different_product_is_never_overwritten"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/archive-r1.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/archive-r1.stderr",
+        "bytes": 1062,
+        "sha256": "96265fdd62b8425e96868611d9e359280db4059bd155bf855d3331ac15b17773"
+      },
+      "tail": "test_release_extra_member_field_still_refuses_full_original_row (__main__.ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row) ... ok\ntest_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode (__main__.ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode) ... ok\ntest_debug_observed_projection_preserves_undeclared_field_refusal (__main__.ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal) ... ok\ntest_roundtrip_retains_every_byte_mode_and_original_plist (__main__.ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist) ... ok\ntest_internal_versioned_framework_aliases_roundtrip (__main__.ArchiveTests.test_internal_versioned_framework_aliases_roundtrip) ... ok\ntest_existing_different_product_is_never_overwritten (__main__.ArchiveTests.test_existing_different_product_is_never_overwritten) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.292s\n\nOK\n"
+    },
+    {
+      "label": "private-r2",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-runtime27-private-handoff.py",
+        "OriginalDebugPrivateImportControls"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/private-r2.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/private-r2.stderr",
+        "bytes": 2769,
+        "sha256": "14181cbc47aa29fff71708247f06cbbd0003447b165edaf507c9de2f5ab27901"
+      },
+      "tail": "test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries (__main__.OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries) ... ok\ntest_after_download_digest_id_draft_and_upload_window_drift_refuse (__main__.OriginalDebugPrivateImportControls.test_after_download_digest_id_draft_and_upload_window_drift_refuse) ... ok\ntest_corrupt_actual_part_and_capacity_failure_never_expose_products (__main__.OriginalDebugPrivateImportControls.test_corrupt_actual_part_and_capacity_failure_never_expose_products) ... ok\ntest_exact_request_source_workflow_and_capacity_are_required_before_network (__main__.OriginalDebugPrivateImportControls.test_exact_request_source_workflow_and_capacity_are_required_before_network) ... ok\ntest_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure (__main__.OriginalDebugPrivateImportControls.test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure) ... ok\ntest_foreign_project_preimage_refuses_without_overwrite (__main__.OriginalDebugPrivateImportControls.test_foreign_project_preimage_refuses_without_overwrite) ... ok\ntest_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet (__main__.OriginalDebugPrivateImportControls.test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet) ... ok\ntest_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization (__main__.OriginalDebugPrivateImportControls.test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization) ... ok\ntest_original_full_plan_uses_authenticated_producer_python_only (__main__.OriginalDebugPrivateImportControls.test_original_full_plan_uses_authenticated_producer_python_only) ... ok\ntest_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui (__main__.OriginalDebugPrivateImportControls.test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui) ... ok\ntest_own_authenticated_download_counter_changes_do_not_replace_asset_identity (__main__.OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity) ... ok\ntest_published_duplicate_and_changed_after_download_private_metadata_refuse (__main__.OriginalDebugPrivateImportControls.test_published_duplicate_and_changed_after_download_private_metadata_refuse) ... ok\ntest_source_or_original_receipt_drift_retires_live_origin_before_new_use (__main__.OriginalDebugPrivateImportControls.test_source_or_original_receipt_drift_retires_live_origin_before_new_use) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 51.497s\n\nOK\n"
+    },
+    {
+      "label": "alias-r3",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-runtime27-debug-consumer.py",
+        "OriginalDebugAliasRoleControls"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/alias-r3.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/alias-r3.stderr",
+        "bytes": 487,
+        "sha256": "0c02f97b1cdc567acdf294bdae2136c7e168175cec81b330311772282668cd3d"
+      },
+      "tail": "test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file) ... ok\ntest_original_same_pod_header_and_generated_modulemap_aliases_remain_usable (__main__.OriginalDebugAliasRoleControls.test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 17.852s\n\nOK\n"
+    }
+  ],
+  "scope": "ACTUAL_PORTABLE_ORIGINAL_FUNCTIONS_EXPLICIT_SERVICE_APPLE_DOUBLES_NO_NATIVE",
+  "finished_at": "2026-12-02T14:40:45.817922+00:00",
+  "source_unchanged": true
+}

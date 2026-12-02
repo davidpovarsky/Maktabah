@@ -73,9 +73,10 @@ def safe_relative(name):
     return value
 
 
-def member_record(root, path):
+def member_record(root, path, *, path_validator=None):
+    path_validator = path_validator or safe_relative
     name = path.relative_to(root).as_posix()
-    safe_relative(name)
+    path_validator(name)
     info = path.lstat()
     row = {"path": name, "mode": stat.S_IMODE(info.st_mode)}
     require(not row["mode"] & 0o7000, "Privileged product permissions")
@@ -83,7 +84,7 @@ def member_record(root, path):
         link = os.readlink(path)
         require(not PurePosixPath(link).is_absolute() and "\\" not in link, "Absolute product link")
         target = posixpath.normpath(str(PurePosixPath(name).parent / link))
-        safe_relative(target)
+        path_validator(target)
         require(path.resolve().is_relative_to(root.resolve()), "Product symlink escapes checkout")
         row.update(kind="symlink", target=link)
     elif path.is_dir():
@@ -182,11 +183,12 @@ def context(root):
     return final_push.release_context(root, _manual_context(root))
 
 
-def resolve_carried_link(name, rows):
+def resolve_carried_link(name, rows, *, path_validator=None):
     """Resolve framework aliases using only the carried, authenticated inventory."""
+    path_validator = path_validator or safe_relative
     current, seen = name, set()
     for _ in range(40):
-        safe_relative(current)
+        path_validator(current)
         require(current not in seen, "Cyclic product link")
         seen.add(current)
         parts = PurePosixPath(current).parts
@@ -276,50 +278,105 @@ def pack(root, destination, kind, paths, producer_context, stage_status, *, prod
     return receipt
 
 
+def verify_archive_members(packed, rows, *, path_validator=None, observed_mtime=False):
+    """The original whole-archive check, shared by separately admitted protocols."""
+    path_validator = path_validator or safe_relative
+    require(rows and len(rows) == len({row.get("path") for row in rows}),
+            "Missing/duplicate handoff inventory")
+    require(sum(row.get("bytes", 0) for row in rows) <= MAX_UNPACKED_BYTES, "Oversized handoff")
+    expected = {row["path"]: row for row in rows}
+    for row in rows:
+        path_validator(row["path"])
+        require(type(row.get("mode")) is int and 0 <= row["mode"] <= 0o777, "Unsafe handoff mode")
+        require(row.get("kind") in {"file", "directory", "symlink"}, "Unsafe handoff member type")
+        if row["kind"] == "file":
+            require(type(row.get("bytes")) is int and row["bytes"] >= 0
+                    and re.fullmatch("[a-f0-9]{64}", row.get("sha256", "")), "Invalid member fingerprint")
+        if row["kind"] == "symlink":
+            resolve_carried_link(row["path"], expected, path_validator=path_validator)
+    members = packed.getmembers()
+    require(len(members) == len(expected) and {item.name for item in members} == expected.keys(),
+            "Archive has missing/extra/duplicate members")
+    for member in members:
+        row = expected[member.name]
+        require((member.isfile() and row["kind"] == "file")
+                or (member.isdir() and row["kind"] == "directory")
+                or (member.issym() and row["kind"] == "symlink"), "Archive member type changed")
+        require(member.mode == row["mode"], "Archive member permissions changed")
+        require(not member.islnk() and not member.isdev(), "Unsupported archive link/device")
+        if observed_mtime:
+            require(type(row.get("mtime_ns")) is int and row["mtime_ns"] >= 0
+                    and type(row.get("inode")) is int and row["inode"] > 0
+                    and member.mtime == row["mtime_ns"] // 10**9,
+                    "Archive differs from its original observed time/inode record")
+        if member.isfile():
+            require(member.size == row["bytes"], "Archive member size changed")
+            with packed.extractfile(member) as stream:
+                require(hashlib.file_digest(stream, "sha256").hexdigest() == row["sha256"],
+                        "Archive member digest changed")
+        if member.issym():
+            require(member.linkname == row["target"], "Archive link changed")
+    return members, expected
+
+
+def portable_member(row):
+    """Raw producer inode/time remain provenance, not consumer filesystem identity."""
+    # Only these two producer observations are not consumer identity. Preserve
+    # every other key so an undeclared row field cannot disappear in factoring.
+    return {key: value for key, value in row.items() if key not in {"inode", "mtime_ns"}}
+
+
+def restore_archive_members(root, packed, members, expected, *, path_validator=None, skip_paths=(),
+                            observed_metadata=False):
+    """Restore the already verified original inventory without replacing other bytes."""
+    root = Path(root)
+    path_validator = path_validator or safe_relative
+    require(set(skip_paths) <= expected.keys(), "Skipped projection is not carried")
+    rows = {name: portable_member(row) if observed_metadata else row for name, row in expected.items()}
+    ordered = sorted(members, key=lambda item: (item.issym(), len(PurePosixPath(item.name).parts), item.name))
+    # Check all occupied destinations before exposing any new member.
+    for member in ordered:
+        if member.name in skip_paths:
+            continue
+        destination = root / member.name
+        require(destination.parent.resolve().is_relative_to(root.resolve()), "Extraction parent escaped checkout")
+        if destination.exists() or destination.is_symlink():
+            require(member_record(root, destination, path_validator=path_validator)
+                    == rows[member.name],
+                    "Refusing to replace different existing evidence/products")
+    for member in ordered:
+        if member.name in skip_paths:
+            continue
+        row = rows[member.name]
+        destination = root / member.name
+        require(destination.parent.resolve().is_relative_to(root.resolve()), "Extraction parent escaped checkout")
+        if destination.exists() or destination.is_symlink():
+            require(member_record(root, destination, path_validator=path_validator) == row,
+                    "Refusing to replace different existing evidence/products")
+            continue
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if member.isdir():
+            destination.mkdir()
+        elif member.issym():
+            destination.symlink_to(member.linkname)
+        else:
+            with packed.extractfile(member) as source, destination.open("xb") as output:
+                while chunk := source.read(1024 * 1024):
+                    output.write(chunk)
+        if not member.issym():
+            destination.chmod(row["mode"])
+        require(member_record(root, destination, path_validator=path_validator) == row,
+                "Restored member differs from producer")
+
+
 def extract(root, archive, receipt, expected_context, kind, expected_archive_sha):
     root, archive = Path(root), Path(archive)
     validate_receipt(receipt, expected_context, kind, expected_archive_sha)
     require(archive.stat().st_size == receipt["archive"]["bytes"] and digest(archive) == expected_archive_sha,
             "Handoff archive bytes changed")
-    expected = {row["path"]: row for row in receipt["members"]}
     with tarfile.open(archive, "r:gz") as packed:
-        members = packed.getmembers()
-        require(len(members) == len(expected) and {item.name for item in members} == expected.keys(),
-                "Archive has missing/extra/duplicate members")
-        for member in members:
-            row = expected[member.name]
-            require((member.isfile() and row["kind"] == "file")
-                    or (member.isdir() and row["kind"] == "directory")
-                    or (member.issym() and row["kind"] == "symlink"), "Archive member type changed")
-            require(member.mode == row["mode"], "Archive member permissions changed")
-            require(not member.islnk() and not member.isdev(), "Unsupported archive link/device")
-            if member.isfile():
-                require(member.size == row["bytes"], "Archive member size changed")
-                with packed.extractfile(member) as stream:
-                    require(hashlib.file_digest(stream, "sha256").hexdigest() == row["sha256"],
-                            "Archive member digest changed")
-            if member.issym():
-                require(member.linkname == row["target"], "Archive link changed")
-        # Verify the complete archive before making any member available for execution.
-        for member in sorted(members, key=lambda item: (item.issym(), len(PurePosixPath(item.name).parts), item.name)):
-            row = expected[member.name]
-            destination = root / member.name
-            require(destination.parent.resolve().is_relative_to(root.resolve()), "Extraction parent escaped checkout")
-            if destination.exists() or destination.is_symlink():
-                require(member_record(root, destination) == row, "Refusing to replace different existing evidence/products")
-                continue
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            if member.isdir():
-                destination.mkdir()
-            elif member.issym():
-                destination.symlink_to(member.linkname)
-            else:
-                with packed.extractfile(member) as source, destination.open("xb") as output:
-                    while chunk := source.read(1024 * 1024):
-                        output.write(chunk)
-            if not member.issym():
-                destination.chmod(row["mode"])
-            require(member_record(root, destination) == row, "Restored member differs from producer")
+        members, expected = verify_archive_members(packed, receipt["members"])
+        restore_archive_members(root, packed, members, expected)
 
 
 def verify_products(root, receipt):

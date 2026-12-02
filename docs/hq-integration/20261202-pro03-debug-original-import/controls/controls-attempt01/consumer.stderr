@@ -1,0 +1,16 @@
+test_archive_or_direct_ownership_proof_drift_is_refused (__main__.OriginalHostArchiveCaptureControls.test_archive_or_direct_ownership_proof_drift_is_refused) ... ok
+test_eight_direct_archives_do_not_capture_unrelated_products (__main__.OriginalHostArchiveCaptureControls.test_eight_direct_archives_do_not_capture_unrelated_products) ... ok
+test_foreign_aliased_and_wrong_name_library_roles_are_refused (__main__.OriginalHostArchiveCaptureControls.test_foreign_aliased_and_wrong_name_library_roles_are_refused) ... ok
+test_missing_archive_proof_key_and_ambiguous_real_candidate_are_refused (__main__.OriginalHostArchiveCaptureControls.test_missing_archive_proof_key_and_ambiguous_real_candidate_are_refused) ... ok
+test_actual_original_python_preflight_is_distinct_and_collision_or_source_drift_refuses (__main__.ImportedDebugConsumerBoundaryControls.test_actual_original_python_preflight_is_distinct_and_collision_or_source_drift_refuses) ... ok
+test_cli_requires_both_reviewed_import_request_and_explicit_native_admission (__main__.ImportedDebugConsumerBoundaryControls.test_cli_requires_both_reviewed_import_request_and_explicit_native_admission) ... ok
+test_one_expo_observation_prefix_does_not_rewrite_or_accept_foreign_paths (__main__.ImportedDebugConsumerBoundaryControls.test_one_expo_observation_prefix_does_not_rewrite_or_accept_foreign_paths) ... ok
+test_python_receipt_cannot_substitute_a_different_actual_executable_or_foreign_body (__main__.ImportedDebugConsumerBoundaryControls.test_python_receipt_cannot_substitute_a_different_actual_executable_or_foreign_body) ... ok
+test_actual_original_boundaries_capture_complete_bodies_without_acceptance (__main__.OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance) ... ok
+test_exact_original_full_plan_is_bound_to_actual_generated_project (__main__.CompleteTargetPlanControls.test_exact_original_full_plan_is_bound_to_actual_generated_project) ... ok
+test_fresh_original_admission_and_signature_checks_are_mandatory (__main__.SDKDelegationControls.test_fresh_original_admission_and_signature_checks_are_mandatory) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 10.247s
+
+OK

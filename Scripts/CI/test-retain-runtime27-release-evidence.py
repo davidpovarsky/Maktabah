@@ -526,12 +526,30 @@ class OriginalDebugCaptureRetentionControls(unittest.TestCase):
                          'Pods/PromisesObjC/private/FBLPromisePrivate.h',
                          self.driver.PRODUCTS + '/Debug-iphonesimulator/Auxiliary.framework/Auxiliary'):
                 self.assertEqual(archive.extractfile(name).read(), (self.root / name).read_bytes())
+            for pod, row in self.fixture.libraries.items():
+                self.assertIn(row['path'], names)
+                self.assertEqual(archive.extractfile(row['path']).read(), (self.root / row['path']).read_bytes())
         self.assertFalse(any(name.startswith('build/fixture-original-sdk/') for name in index['files']))
         self.assertTrue(self.api.upload_names[-1].endswith('-INDEX.json'))
         self.assertFalse(list(directory.glob('*.part*')))
         for key in ('import_admission', 'native_acceptance', 'successful_product_usability_inferred'):
             self.assertIs(index['original_input_capture'][key], False)
         self.assertIs(index['successful_product_usability_inferred'], False)
+
+
+    def test_streamed_original_host_archive_drift_retains_failure_without_final_index(self):
+        f = self.fixture
+        f.capture()
+        actual_archive = self.transport.archive
+        def archive_then_mutate(*args):
+            actual_archive(*args)
+            (self.root / f.libraries['FirebaseCore']['path']).write_bytes(b'Changed after actual archive stream\n')
+        with self.boundaries(), mock.patch.object(MOD, 'identity', return_value=f.hosted), \
+                mock.patch.object(self.transport, 'archive', side_effect=archive_then_mutate), \
+                self.assertRaisesRegex(RuntimeError, 'capture changed during retention'):
+            MOD.retain(self.root, self.environment, self.api, {}, self.transport)
+        self.assertTrue(self.api.upload_names)
+        self.assertFalse(any(name.endswith('-INDEX.json') for name in self.api.upload_names))
 
     def test_forged_arbitrary_path_is_refused_before_extra_member_authority(self):
         f = self.fixture

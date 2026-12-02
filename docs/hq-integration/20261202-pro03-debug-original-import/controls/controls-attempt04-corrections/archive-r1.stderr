@@ -1,0 +1,11 @@
+test_release_extra_member_field_still_refuses_full_original_row (__main__.ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row) ... ok
+test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode (__main__.ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode) ... ok
+test_debug_observed_projection_preserves_undeclared_field_refusal (__main__.ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal) ... ok
+test_roundtrip_retains_every_byte_mode_and_original_plist (__main__.ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist) ... ok
+test_internal_versioned_framework_aliases_roundtrip (__main__.ArchiveTests.test_internal_versioned_framework_aliases_roundtrip) ... ok
+test_existing_different_product_is_never_overwritten (__main__.ArchiveTests.test_existing_different_product_is_never_overwritten) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.292s
+
+OK

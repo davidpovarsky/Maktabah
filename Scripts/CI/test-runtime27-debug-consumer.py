@@ -2,11 +2,15 @@
 """Portable boundary controls only. These execute no Apple tool or native UI."""
 import copy
 import contextlib
+import hashlib
+import io
 import importlib.util
 import json
 import os
 from pathlib import Path
 import plistlib
+import runpy
+import tarfile
 import shutil
 import subprocess
 import sys
@@ -814,7 +818,7 @@ class OriginalDebugInputFixture:
         self.temporary = tempfile.TemporaryDirectory(prefix="original-debug-input-control-")
         self.root = Path(self.temporary.name).resolve()
         self.config = debug_config()
-        self.admission = "Scripts/CI/pin.json"
+        self.admission = "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json"
         self.modules = {name: vars(load(name.removesuffix(".py"))) for name in (
             "retain-runtime27-release-evidence.py", "original_editor_shared_runtime.py",
             "original_editor_host_clang_context.py", "original_editor_mac_projection.py",
@@ -911,10 +915,14 @@ class OriginalDebugInputFixture:
                     "source_sha": self.config["source_sha"], "hosted_producer": {driver.debug_job.FIELD: SCOPE},
                     "distribution_root": distribution, "dynamic_frameworks": [], "clang_import_context": self.clang,
                     "host_clang_context": self.shared["project_clang_context"](self.root, self.root / distribution, self.clang),
-                    "shared_runtime": {"host_products": [], "producer_identity": {"fixture_only": True}},
+                    "shared_runtime": {"host_products": [], "producer_identity": {"fixture_only": True},
+                                       "ownership": {"producer": {"fixture_only": True}}},
+                    "shared_package_policy": {"swift_syntax_requires_actual_runtime_absence": False},
                     "shared_host_sources": source_proof, "shared_pod_link_route": route}
         self.write(driver.SDK_EVIDENCE + "/distribution-admission.json", self.raw)
         self.build = {"status": "SIMULATOR_BUILD_FOR_REAL_UI_PASS", "checkout_sha": self.head,
+                      "canonical_project_sha256": hashlib.sha256(
+                          subprocess.check_output(["git", "-C", str(self.root), "show", "HEAD:Maktabah.xcodeproj/project.pbxproj"])).hexdigest(),
                       "application_source_sha": self.head, "application_trees": {name: self.trees[name] for name in
                           ("Source", "Vendor", "Maktabah.xcodeproj")}, "original_editor_distribution": self.raw,
                       "xcode": self.context["xcode"], "swift": self.context["swift"], "sdk_version": "27.0",
@@ -928,7 +936,8 @@ class OriginalDebugInputFixture:
                      "receipt_sha256": self.sha(driver.SDK_EVIDENCE + "/distribution-admission.json"),
                      "python": sys.executable, "configuration": "Debug", "platform": "iphonesimulator", "admission_schema": 3,
                      "clang_import_context": self.clang, "host_clang_context": self.raw["host_clang_context"],
-                     "shared_runtime": self.raw["shared_runtime"], "shared_pod_link_route": route}
+                     "shared_runtime": {key: self.raw["shared_runtime"][key] for key in ("host_products", "producer_identity")},
+                     "shared_pod_link_route": route}
         self.write(driver.SDK_EVIDENCE + "/app-target-plan.json", self.plan)
         self.write(driver.SDK_EVIDENCE + "/app-target-configuration.json", {
             "status": "APP_TARGET_ONLY_CONFIGURED", "target": api["TARGET"], "configuration": "Debug",
@@ -957,6 +966,23 @@ class OriginalDebugInputFixture:
                                       "__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework"]}}
         self.run_name = driver.PRODUCTS + "/Maktabah-iOS_iphonesimulator27.0-arm64.xctestrun"
         self.write(self.run_name, plistlib.dumps(self.run_document))
+        self.libraries = {}
+        for pod in self.shared["PODS"]:
+            name = driver.PRODUCTS + "/Debug-iphonesimulator/" + pod + "/lib" + pod + ".a"
+            self.write(name, ("Synthetic archive body; no Mach-O/nm claim: " + pod + "\n").encode())
+            self.libraries[pod] = {"path": name, "sha256": self.sha(name)}
+        self.ownership = {"status": "PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS",
+                          "producer": self.raw["shared_runtime"]["ownership"]["producer"],
+                          "host_library_proofs": copy.deepcopy(self.libraries), "fixture_only": True}
+        proof_root = "build/artifacts/runtime27-debug-consumer/build/sdk-after"
+        embedding = {"target": str(self.root / driver.APP), "status": "EXACT_PRODUCTS_PRESENT",
+                     "overwritten_products": 0, "codesign_on_copy": False,
+                     "remove_headers_on_copy": False, "products": [], "fixture_only": True}
+        self.write(driver.SDK_EVIDENCE + "/app-embedding.json", embedding)
+        self.write(proof_root + "/app-embedding.json", embedding)
+        self.write(proof_root + "/shared-app-ownership.json", self.ownership)
+        self.write(proof_root + "/built-app-distribution-verification.json",
+                   {"status": "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED", "fixture_only": True})
         self.verification = {"schema": driver.SCHEMA, "status": "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED",
                              "context": self.context, "after_ui": False,
                              "binding": {"path": driver.SDK_EVIDENCE + "/distribution-admission.json",
@@ -965,7 +991,9 @@ class OriginalDebugInputFixture:
                                  "admission_sha256": self.sha(self.admission), "scope": driver.SCHEMA,
                                  "build_receipt_sha256": self.sha(driver.BUILD_RESULT), **driver.NO_CREDIT},
                              "verification_evidence": "build/artifacts/runtime27-debug-consumer/build/sdk-after",
-                             "fixture_not_sdk_verification": True}
+                             "proof_files": {name: driver.proof_file(self.root, self.root / proof_root / name)
+                                             for name in driver.proof_names(self.raw)},
+                             "fixture_not_sdk_verification": True, **driver.NO_CREDIT}
         self.write(self.verification["verification_evidence"] + "/RESULT.json", self.verification)
         self.report = {"schema": driver.SCHEMA, "status": "FAIL", "operation": "build", "native_cases_executed": 0,
                        "context_before": copy.deepcopy(self.context), "context_after": self.context,
@@ -1017,7 +1045,8 @@ class OriginalDebugInputFixture:
 
     def selection(self):
         with self.boundaries():
-            return driver.original_debug_input_selection(self.root, self.build, self.raw, self.report["products_after"])
+            return driver.original_debug_input_selection(self.root, self.build, self.raw, self.report["products_after"],
+                                                         sdk_verification=self.verification)
 
     def snapshot(self):
         with self.boundaries():
@@ -1045,6 +1074,11 @@ class OriginalDebugInputCaptureControls(unittest.TestCase):
         snapshot = value["snapshot"]
         members = snapshot["members"]
         self.assertEqual(snapshot["application_test_trees"], f.trees)
+        self.assertEqual(set(snapshot["original_host_library_inputs"]["libraries"]), set(f.shared["PODS"]))
+        for pod, row in snapshot["original_host_library_inputs"]["libraries"].items():
+            self.assertEqual(row["path"], f.libraries[pod]["path"])
+            self.assertEqual(row["sha256"], f.sha(row["path"]))
+            self.assertEqual(members[row["path"]]["sha256"], row["sha256"])
         self.assertEqual(snapshot["privacy"]["added_reason_count"], 1)
         self.assertEqual(set(snapshot["original_host_module_inventory"]), set(f.shared["CLANG_PODS"]))
         for name in ("Pods/OriginalDependency/PrivacyInfo.xcprivacy", "build/hq-stage2/privacy-dependency-inputs/OriginalDependency.xcprivacy",
@@ -1290,6 +1324,501 @@ class OriginalDebugInputClosureControls(unittest.TestCase):
         f.write(driver.BUILD_RESULT, f.build)
         with self.assertRaisesRegex(RuntimeError, 'binding|verification'):
             f.snapshot()
+
+
+
+class DebugImportFixture(OriginalDebugInputFixture):
+    """Real Git, original capture/retainer, bytes and archives; API/Apple are doubles."""
+    def __init__(self):
+        super().__init__()
+        self.driver = driver
+        self.private = driver.private_handoff
+        self.raw_controls = runpy.run_path(str(CI / "test-retain-runtime27-release-evidence.py"))
+        paths = [row.relative_to(CI.parent.parent).as_posix() for row in
+                 [CI / name for name in ("runtime27-debug-consumer.py", "runtime27_release_handoff.py",
+                  "runtime27_release_private_handoff.py", "original_editor_mac_projection.py",
+                  "hq-original-editor-distribution.py", "retain-runtime27-release-evidence.py",
+                  "original_editor_shared_runtime.py")]]
+        paths += [driver.handoff.WORKFLOW, *driver.handoff.MENU_SOURCE_INPUTS]
+        for name in paths:
+            source = CI.parent.parent / name
+            # The owned sparse checkout may omit an unchanged tracked workflow.
+            # Retain its actual immutable Git body in this synthetic fixture;
+            # changed controls/helpers always use their actual physical bytes.
+            body = (source.read_bytes() if source.is_file() else subprocess.check_output(
+                ["git", "-C", str(CI.parent.parent), "show", "HEAD:" + name],
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, timeout=30))
+            self.write(name, body)
+        subprocess.run(["git", "-C", str(self.root), "add", "--", *paths], check=True)
+        subprocess.run(["git", "-C", str(self.root), "-c", "user.name=Original import control",
+                        "-c", "user.email=control@example.invalid", "commit", "-qm", "Original test input bodies"], check=True)
+        self.head = self.git("rev-parse", "HEAD")
+        self.trees = {name: self.git("rev-parse", "HEAD:" + name) for name in self.trees}
+        execution = {name: {"bytes": (self.root / name).stat().st_size, "sha256": self.sha(name)}
+                     for name in paths if name.startswith(("Scripts/CI/", ".github/"))}
+        execution[self.admission] = {"bytes": (self.root / self.admission).stat().st_size, "sha256": self.sha(self.admission)}
+        self.hosted = {"repository": driver.handoff.REPOSITORY, "source_sha": self.head, "run_id": 77, "run_attempt": 1,
+                       "job": "runtime27-debug-build", "job_id": 201,
+                       "job_name": "Original Debug App build only (no native acceptance)", "stage": "debug-build",
+                       "event": "workflow_dispatch", "head_branch": "control", "workflow_path": driver.handoff.WORKFLOW,
+                       "workflow_ref": driver.handoff.REPOSITORY + "/" + driver.handoff.WORKFLOW + "@refs/heads/control",
+                       "runner_id": 3, "runner_route": "standard", "runner_name": "Synthetic hosted boundary",
+                       "runner_group_name": "GitHub Actions", "runtime27_mode": "debug-build",
+                       "execution_origin": "AUTHENTICATED_GITHUB_ACTIONS_DEBUG_BUILD", "configuration": "Debug",
+                       "platform": "iphonesimulator", "handoff_transport": "private-release-assets", "execution_inputs": execution}
+        self.context.update(checkout_sha=self.head, github_actions=self.hosted,
+                            runtime={"identifier": "Synthetic-runtime", "version": "27.0", "build": "Synthetic-only"})
+        self.context["source"].update(checkout_sha=self.head, application_source_sha=self.head,
+            application_trees={name: value for name, value in self.trees.items() if name != "Maktabah-iOSNativeTests"},
+            reviewed_driver_inputs=driver.handoff.reviewed_driver_inputs(self.root))
+        self.build.update(checkout_sha=self.head, application_source_sha=self.head,
+                          application_trees={name: self.trees[name] for name in ("Source", "Vendor", "Maktabah.xcodeproj")})
+        self.write(driver.BUILD_RESULT, self.build)
+        self.verification["context"] = self.context
+        self.verification["binding"]["build_receipt_sha256"] = self.sha(driver.BUILD_RESULT)
+        self.write(self.verification["verification_evidence"] + "/RESULT.json", self.verification)
+        self.report.update(context_before=copy.deepcopy(self.context), context_after=self.context,
+                           sdk_after=self.verification, products_after=driver.product_fingerprint(self.root))
+        job = {"id": 201, "name": self.hosted["job_name"], "run_id": 77, "run_attempt": 1,
+               "head_sha": self.head, "runner_id": 3, "runner_name": self.hosted["runner_name"],
+               "runner_group_id": 0, "runner_group_name": "GitHub Actions", "labels": ["xcode-27"],
+               "status": "in_progress", "conclusion": None, "started_at": "2026-12-02T10:00:00Z", "completed_at": None}
+        self.api = self.raw_controls["FakeAPI"](self.hosted, job)
+        self.api.calls = []
+        self.api.after_download = None
+        self.api.run_edit = self.api.job_edit = None
+        original_request = self.api.request
+        def request(endpoint, method="GET", payload=None):
+            self.api.calls.append((method, endpoint))
+            value = original_request(endpoint, method, payload)
+            if "/actions/runs/" in endpoint and "/jobs?" not in endpoint:
+                value.update(status="completed", conclusion="failure",
+                    repository={"id": driver.handoff.REPOSITORY_ID, "full_name": driver.handoff.REPOSITORY},
+                    head_repository={"id": driver.handoff.REPOSITORY_ID, "full_name": driver.handoff.REPOSITORY})
+                if self.api.run_edit:
+                    self.api.run_edit(value)
+            elif "/jobs?" in endpoint and self.api.job_edit:
+                self.api.job_edit(value)
+            return value
+        self.api.request = request
+        def download(asset, path):
+            body = self.api.payloads[asset["id"]]
+            if len(body) != asset["size"] or "sha256:" + hashlib.sha256(body).hexdigest() != asset["digest"]:
+                raise ValueError("Actual synthetic-service bytes differ")
+            with path.open("xb") as stream:
+                stream.write(body)
+            if self.api.after_download:
+                self.api.after_download(asset, path)
+        self.api.download = download
+
+    @contextlib.contextmanager
+    def imported_boundaries(self):
+        actual = runpy.run_path
+        def load_original(path, *args, **kwargs):
+            path = Path(path)
+            if path.name == "runtime27-debug-consumer.py":
+                return vars(driver)
+            if path.name in self.modules:
+                return self.modules[path.name]
+            return actual(path, *args, **kwargs)
+        with self.boundaries(), patch.object(runpy, "run_path", side_effect=load_original), \
+                patch.dict(os.environ, {"RUNTIME27_HANDOFF_TRANSPORT": self.private.TRANSPORT,
+                                        "EXPECTED_CHECKOUT_SHA": self.head}, clear=True):
+            yield
+
+    def packet(self, *, part_bytes=None):
+        self.capture()
+        with self.imported_boundaries(), patch.dict(self.retained["identity"].__globals__, identity=lambda *a: self.hosted):
+            if part_bytes is None:
+                result, directory = self.retained["retain"](
+                    self.root, {"GITHUB_RUN_ID": "77", "GITHUB_RUN_ATTEMPT": "1"}, self.api, {}, self.transport)
+            else:
+                original_parts = self.transport.Parts
+                with patch.object(self.transport, "Parts",
+                                  side_effect=lambda directory, prefix, publisher: original_parts(directory, prefix, publisher, limit=part_bytes)):
+                    result, directory = self.retained["retain"](
+                        self.root, {"GITHUB_RUN_ID": "77", "GITHUB_RUN_ATTEMPT": "1"}, self.api, {}, self.transport)
+        self.index = json.loads(self.api.payloads[result["index"]["asset"]["id"]])
+        self.api.job.update(status="completed", conclusion="success", completed_at="2026-12-02T10:05:00Z")
+        for row in self.api.rows:
+            row.update(created_at="2026-12-02T10:02:00Z", updated_at="2026-12-02T10:02:00Z")
+        self.request = {"schema": self.private.DEBUG_REQUEST_SCHEMA, "repository": driver.handoff.REPOSITORY,
+                        "source_sha": self.head, "source_tree": self.git("rev-parse", "HEAD^{tree}"),
+                        "workflow_path": driver.handoff.WORKFLOW, "producer_run_id": 77, "producer_run_attempt": 1,
+                        "producer_job_id": 201, "producer_job_name": self.hosted["job_name"], "producer_branch": "control",
+                        "release_id": result["release_id"], "index_asset_id": result["index"]["asset"]["id"],
+                        "index_sha256": result["index"]["authenticated_readback"]["sha256"],
+                        "compressed_bytes": self.index["compressed_bytes"], "compressed_sha256": self.index["compressed_sha256"],
+                        "capture_manifest_sha256": self.report["original_debug_input_capture"]["sha256"],
+                        "debug_admission_path": self.admission, "debug_admission_sha256": self.sha(self.admission),
+                        "consumer_capacity": {"owner": "Explicit portable fixture only", "observed_at": "2026-12-02T10:06:00Z",
+                                              "peer_remaining_growth_bytes": 1, "margin_bytes": 1}}
+        self.api.calls = []
+        return self.request
+
+    def destination(self, name="consumer"):
+        parent = Path(self.temporary.name).parent / (Path(self.temporary.name).name + "-" + name)
+        self.consumers = getattr(self, "consumers", []) + [parent]
+        subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", str(self.root), str(parent)], check=True)
+        shutil.copytree(self.root / self.raw["distribution_root"], parent / self.raw["distribution_root"])
+        return parent
+
+    def import_to(self, target, *, operation="import", cached=None, evidence="first"):
+        with self.imported_boundaries():
+            return self.private.authenticate_debug_import_origin(
+                target, self.request, target / "build/import-control" / evidence,
+                operation=operation, cached_packet=cached, api=self.api)
+
+    def clean_consumers(self):
+        for path in getattr(self, "consumers", []):
+            shutil.rmtree(path)
+
+
+
+class OriginalDebugAliasRoleControls(unittest.TestCase):
+    def test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable(self):
+        f = DebugImportFixture()
+        self.addCleanup(f.temporary.cleanup)
+        self.addCleanup(f.clean_consumers)
+        name = "Pods/Headers/Public/FirebaseCore/module.modulemap"
+        public_map = f.root / name
+        body = public_map.read_bytes()
+        target = f.write("Pods/Target Support Files/FirebaseCore/module.modulemap", body)
+        public_map.unlink()
+        public_map.symlink_to(os.path.relpath(target, public_map.parent))
+        f.packet()
+        destination = f.destination("same-pod")
+        origin, proof = f.import_to(destination)
+        self.assertEqual((destination / name).read_bytes(), body)
+        self.assertTrue((destination / name).is_symlink())
+        self.assertIsInstance(origin, f.private.AuthenticatedDebugImportOrigin)
+        self.assertFalse(proof["native_acceptance"])
+
+    def test_original_pod_header_alias_cannot_authorize_unreviewed_root_file(self):
+        f = DebugImportFixture()
+        self.addCleanup(f.temporary.cleanup)
+        self.addCleanup(f.clean_consumers)
+        alias = f.root / "Pods/Headers/Public/FirebaseCore/FirebaseCore.h"
+        before = alias.read_bytes()
+        target = f.write("unreviewed.txt", before)
+        alias.unlink()
+        alias.symlink_to(os.path.relpath(target, alias.parent))
+        f.packet()
+        destination = f.destination("alias-scope")
+        with self.assertRaisesRegex(RuntimeError, "alias.*role|role.*alias"):
+            f.import_to(destination)
+        self.assertFalse((destination / "unreviewed.txt").exists())
+        self.assertFalse((destination / driver.APP).exists())
+
+
+class OriginalHostArchiveCaptureControls(unittest.TestCase):
+    def fixture(self):
+        value = OriginalDebugInputFixture()
+        self.addCleanup(value.temporary.cleanup)
+        return value
+
+    def rebind_ownership(self, f):
+        path = f.verification["verification_evidence"] + "/shared-app-ownership.json"
+        f.write(path, f.ownership)
+        f.verification["proof_files"]["shared-app-ownership.json"] = driver.proof_file(f.root, f.root / path)
+        f.write(f.verification["verification_evidence"] + "/RESULT.json", f.verification)
+
+    def test_missing_archive_proof_key_and_ambiguous_real_candidate_are_refused(self):
+        for change in ("missing", "key", "duplicate"):
+            f = self.fixture()
+            pod = "FirebaseCore"
+            if change == "missing":
+                (f.root / f.libraries[pod]["path"]).unlink()
+            elif change == "key":
+                del f.ownership["host_library_proofs"][pod]
+                self.rebind_ownership(f)
+            else:
+                f.write(driver.PRODUCTS + "/Debug-iphonesimulator/duplicate/lib" + pod + ".a", b"Duplicate body")
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                f.selection()
+
+    def test_archive_or_direct_ownership_proof_drift_is_refused(self):
+        for change in ("archive", "proof"):
+            f = self.fixture()
+            name = (f.libraries["nanopb"]["path"] if change == "archive" else
+                    f.verification["verification_evidence"] + "/shared-app-ownership.json")
+            (f.root / name).write_bytes(b"Changed actual body\n")
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                f.selection()
+
+    def test_foreign_aliased_and_wrong_name_library_roles_are_refused(self):
+        for change in ("foreign", "alias", "name"):
+            f = self.fixture()
+            pod = "FirebaseCore"
+            old = f.root / f.libraries[pod]["path"]
+            if change == "alias":
+                retained = f.write("build/private-original-library.a", old.read_bytes())
+                old.unlink()
+                old.symlink_to(os.path.relpath(retained, old.parent))
+            else:
+                name = ("build/foreign/lib" + pod + ".a" if change == "foreign" else
+                        driver.PRODUCTS + "/Debug-iphonesimulator/" + pod + "/different.a")
+                f.write(name, old.read_bytes())
+                f.ownership["host_library_proofs"][pod] = {"path": name, "sha256": f.sha(name)}
+                self.rebind_ownership(f)
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                f.selection()
+
+    def test_eight_direct_archives_do_not_capture_unrelated_products(self):
+        f = self.fixture()
+        foreign = driver.PRODUCTS + "/Debug-iphonesimulator/Unrelated/libUnrelated.a"
+        f.write(foreign, b"Not selected by original proof")
+        value = f.selection()
+        self.assertEqual(len(value["original_host_library_inputs"]["libraries"]), 8)
+        self.assertNotIn(foreign, value["members"])
+        self.assertFalse(any(row["path"] == driver.PRODUCTS for row in value["members"].values()))
+
+
+
+
+class OriginalSourcePreflightFixture:
+    """Real temporary Git packages and original verifiers; live origin is a test boundary."""
+    def __init__(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="original-source-preflight-control-")
+        self.root = Path(self.temporary.name).resolve()
+        self.out = self.root / "build/hq-stage2"
+        self.out.mkdir(parents=True)
+        for name in ("hq-stage2-focused-apple.py", "prepare-hanlin-sdk.py"):
+            self.write("Scripts/CI/" + name, (CI / name).read_bytes())
+        self.sdk = self.root / "Vendor/HanlinSDK"
+        for name in ("HanlinAgentSDK", "HanlinPlatform", "HanlinPresentationSDK", "HanlinMiniAppsBridge"):
+            self.write("Vendor/HanlinSDK/Packages/" + name + "/Package.swift", b"// Real Git fixture only, no SDK compilation.\n")
+        self.pin = self.repository(self.sdk)
+        self.package = self.root / "build/SourcePackages/checkouts/original-fixture"
+        self.write(self.package.relative_to(self.root).as_posix() + "/Source.swift", b"// Original package fixture\n")
+        self.package_pin = self.repository(self.package)
+        self.write("Source/current.swift", b"// Tracked source fixture\n")
+        self.write("Vendor/current.txt", b"Tracked Vendor fixture\n")
+        self.write("Source/PrivacyInfo.xcprivacy", plistlib.dumps({"NSPrivacyTracking": False}))
+        self.write(".gitignore", b"build/\nVendor/HanlinSDK/\n")
+        self.write("Scripts/CI/hq-stage2-focused-apple.inputs.json", {"hanlin_gitlink": self.pin})
+        self.write("Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+                   {"pins": [{"identity": "original-fixture", "state": {"revision": self.package_pin}}]})
+        self.head = self.repository(self.root)
+        self.modules = {name: runpy.run_path(str(self.root / "Scripts/CI" / name))
+                        for name in ("hq-stage2-focused-apple.py", "prepare-hanlin-sdk.py")}
+        self.hq = self.modules["hq-stage2-focused-apple.py"]
+        self.hanlin = self.modules["prepare-hanlin-sdk.py"]
+        self.build = {"package_pins": {"original-fixture": self.package_pin},
+                      "hanlin_sdk_source": self.hanlin["verify"](self.pin),
+                      "fixture_only": "No SDK/App/native acceptance"}
+        self.write(driver.BUILD_RESULT, self.build)
+        raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD", "--", "Source", "Vendor"], cwd=self.root)
+        expected = {}
+        for entry in raw.split(b"\0"):
+            if entry:
+                meta, name = entry.split(b"\t", 1)
+                if meta.split()[1] == b"blob":
+                    expected[name.decode()] = meta.split()[2].decode()
+        self.write("build/hq-stage2/actual-source-inputs.json", (json.dumps(expected, indent=2) + "\n").encode())
+        self.before = {name: (self.root / name).read_bytes() for name in
+                       (driver.BUILD_RESULT, "build/hq-stage2/actual-source-inputs.json")}
+        self.origin = object()  # Explicit test double for the separately tested live factory.
+
+    def write(self, name, body):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body if isinstance(body, bytes) else (json.dumps(body) + "\n").encode())
+        return path
+
+    @staticmethod
+    def repository(path):
+        subprocess.run(["git", "init", "-q", str(path)], check=True)
+        subprocess.run(["git", "-C", str(path), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(path), "-c", "user.name=Source preflight control",
+                        "-c", "user.email=control@example.invalid", "commit", "-qm", "Actual portable source fixture"], check=True)
+        return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+
+    @contextlib.contextmanager
+    def boundary(self):
+        with patch.object(driver, "module", side_effect=lambda root, name: self.modules[name]), \
+                patch.object(driver.private_handoff, "recheck_debug_origin") as origin, \
+                patch.dict(self.hanlin["verify"].__globals__,
+                           initialize=Mock(side_effect=AssertionError("No initializer permitted"))):
+            yield origin
+
+    def preflight(self, label="current"):
+        return driver.preflight_imported_original_sources(
+            self.root, self.origin, self.root / "build/consumer-source" / label)
+
+
+class ImportedOriginalSourcePreflightControls(unittest.TestCase):
+    def fixture(self):
+        f = OriginalSourcePreflightFixture()
+        self.addCleanup(f.temporary.cleanup)
+        return f
+
+    def assert_preserved(self, f):
+        self.assertEqual(f.hq["verify_actual_sources"].__globals__["OUT"], f.out)
+        self.assertEqual({name: (f.root / name).read_bytes() for name in f.before}, f.before)
+
+    def test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context(self):
+        f = self.fixture()
+        with f.boundary() as origin:
+            result = f.preflight()
+            self.assertEqual(origin.call_count, 2)
+            self.assertTrue(all(call.args == (f.origin, f.root) for call in origin.call_args_list))
+        self.assert_preserved(f)
+        self.assertEqual(result["status"], "ORIGINAL_SOURCE_PACKAGE_AND_HANLIN_PREFLIGHT_PASS")
+        self.assertTrue(result["original_output_context_restored"])
+        self.assertFalse(result["package_install_or_resolution_performed"])
+        audit = driver.read(f.root / result["source_audit"]["path"])
+        self.assertEqual(audit["actual_package_checkouts"],
+                         {"original-fixture": {"head": f.package_pin, "status": "CLEAN"}})
+        self.assertEqual(driver.read(f.root / result["hanlin_verify"]["path"]), f.build["hanlin_sdk_source"])
+        for name, row in result["verifier_implementations"].items():
+            self.assertEqual(row["sha256"], driver.digest(f.root / name))
+        with f.boundary(), self.assertRaisesRegex(RuntimeError, "previous"):
+            f.preflight()
+
+    def test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native(self):
+        for change in ("missing", "dirty", "revision"):
+            f = self.fixture()
+            if change == "missing":
+                f.package.rename(f.root / "retained-original-package")
+            else:
+                (f.package / "Source.swift").write_bytes(b"Changed original package fixture\n")
+                if change == "revision":
+                    subprocess.run(["git", "-C", str(f.package), "add", "."], check=True)
+                    subprocess.run(["git", "-C", str(f.package), "-c", "user.name=Source preflight control",
+                                    "-c", "user.email=control@example.invalid", "commit", "-qm", "Different revision"], check=True)
+            with self.subTest(change=change), f.boundary(), \
+                    patch.dict(f.hanlin, verify=Mock(side_effect=AssertionError("Package refusal must be earlier"))), \
+                    self.assertRaisesRegex(RuntimeError, "Pinned package"):
+                f.preflight(change)
+            self.assert_preserved(f)
+            result = driver.read(f.root / "build/consumer-source" / change / "RESULT.json")
+            self.assertEqual(result["status"], "REFUSED")
+            self.assertTrue(result["original_output_context_restored"])
+
+    def test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting(self):
+        for change in ("tracked-source", "sdk-source", "sdk-proof"):
+            f = self.fixture()
+            if change == "tracked-source":
+                (f.root / "Source/current.swift").write_bytes(b"Changed tracked source\n")
+            elif change == "sdk-source":
+                (f.sdk / "Packages/HanlinAgentSDK/Package.swift").write_bytes(b"Changed SDK source\n")
+            else:
+                f.build["hanlin_sdk_source"]["verified_files"] += 1
+                f.write(driver.BUILD_RESULT, f.build)
+                f.before[driver.BUILD_RESULT] = (f.root / driver.BUILD_RESULT).read_bytes()
+            with self.subTest(change=change), f.boundary(), self.assertRaises(RuntimeError):
+                f.preflight(change)
+            self.assert_preserved(f)
+            self.assertTrue(driver.read(f.root / "build/consumer-source" / change / "RESULT.json")[
+                "original_output_context_restored"])
+
+    def test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch(self):
+        from types import SimpleNamespace
+        f = self.fixture()
+        f.package.rename(f.root / "retained-original-package")
+        previous = f.write("build/prior-import.json", b"Explicit prior-admission test boundary\n")
+        request = {"source_sha": f.head, "debug_admission_path": "Scripts/CI/fixture-debug-admission.json"}
+        consumer = driver.Consumer.__new__(driver.Consumer)
+        consumer.args = SimpleNamespace(operation="miniapps", debug_admission=request["debug_admission_path"],
+            imported_debug_admission=previous.relative_to(f.root).as_posix(),
+            imported_debug_admission_sha256=driver.digest(previous))
+        consumer.output = f.root / "build/consumer-operation"
+        consumer.output.mkdir()
+        consumer.report, consumer.write = {}, Mock()
+        with f.boundary(), patch.object(driver, "ROOT", f.root), \
+                patch.object(driver, "read_imported_debug_admission", return_value=(
+                    {"packet": "explicit-fixture", "consumer_python": {}}, request)), \
+                patch.object(driver, "recheck_consumer_python"), \
+                patch.object(driver.private_handoff, "authenticate_debug_import_origin", return_value=(f.origin, {})), \
+                patch.object(driver, "imported_debug_context") as context, \
+                patch.dict(os.environ, {"EXPECTED_CHECKOUT_SHA": f.head}, clear=True), \
+                self.assertRaisesRegex(RuntimeError, "Pinned package"):
+            consumer.prepare_import_origin()
+        context.assert_not_called()
+        self.assertIs(consumer.import_origin, f.origin)
+        self.assert_preserved(f)
+
+
+class ImportedDebugConsumerBoundaryControls(unittest.TestCase):
+    def test_cli_requires_both_reviewed_import_request_and_explicit_native_admission(self):
+        admission = "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json"
+        result = driver.arguments(["import", "--debug-admission", admission,
+                                   "--debug-capture-request", "build/request.json",
+                                   "--debug-capture-request-sha256", "a" * 64])
+        self.assertEqual(result.operation, "import")
+        for argv in (["import", "--debug-admission", admission],
+                     ["hosted", "--debug-admission", admission, "--imported-debug-admission", "build/a.json",
+                      "--imported-debug-admission-sha256", "b" * 64],
+                     ["build", "--debug-admission", admission, "--imported-debug-admission", "build/a.json",
+                      "--imported-debug-admission-sha256", "b" * 64],
+                     ["matrix", "--debug-admission", admission, "--selection", "Scripts/CI/one.json",
+                      "--imported-debug-admission", "build/a.json"]):
+            with self.subTest(argv=argv), self.assertRaises(RuntimeError):
+                driver.arguments(argv)
+        for operation in ("miniapps", "miniapps-recovery"):
+            result = driver.arguments([operation, "--debug-admission", admission,
+                "--miniapps-inputs", "Scripts/CI/original.json", "--imported-debug-admission", "build/a.json",
+                "--imported-debug-admission-sha256", "b" * 64])
+            self.assertEqual(result.operation, operation)
+            self.assertEqual(result.miniapps_inputs, "Scripts/CI/original.json")
+        self.assertEqual(driver.arguments(["hosted", "--debug-admission", admission]).operation, "hosted")
+
+    def test_actual_original_python_preflight_is_distinct_and_collision_or_source_drift_refuses(self):
+        # Actual original import/AST preflight executes on real portable files.
+        # Only its SDK selection and Apple platform identity are fixture boundaries.
+        with tempfile.TemporaryDirectory(prefix="original-python-import-control-") as directory:
+            root = Path(directory).resolve()
+            for path in CI.glob("*.py"):
+                target = root / "Scripts/CI" / path.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+            native = load("runtime27-original-editor-native")
+            output = root / "build/python-original-preflight"
+            output.mkdir(parents=True)
+            function = native.runtime_dependency_preflight
+            with patch.dict(function.__globals__, ROOT=root, OUT=output, selected_sdk_input=lambda: debug_config()), \
+                    patch.object(driver, "module", return_value=vars(native)), \
+                    patch.object(driver.sys, "platform", "darwin"):
+                receipt = driver.actual_consumer_python(root, "Scripts/CI/fixture.json")
+                original = output / "python-runtime-preflight.json"
+                before = original.read_bytes()
+                self.assertEqual(receipt["sha256"], driver.digest(Path(sys.executable).resolve()))
+                self.assertFalse(receipt["producer_python_impersonated"])
+                driver.recheck_consumer_python(root, receipt)
+                with self.assertRaisesRegex(RuntimeError, "never overwrite"):
+                    driver.actual_consumer_python(root, "Scripts/CI/fixture.json")
+                self.assertEqual(original.read_bytes(), before)
+                body = json.loads(before)
+                changed = next(iter(body["source_inputs"]))
+                path = root / "Scripts/CI" / changed
+                path.write_bytes(path.read_bytes() + b"\n# changed actual dependency after preflight\n")
+                with self.assertRaisesRegex(RuntimeError, "dependency source changed"):
+                    driver.recheck_consumer_python(root, receipt)
+
+    def test_python_receipt_cannot_substitute_a_different_actual_executable_or_foreign_body(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            # A caller JSON cannot replace the actual original receipt and
+            # interpreter fingerprint even with the current invocation string.
+            forged = {"invocation": sys.executable, "resolved_path": str(Path(sys.executable).resolve()),
+                      "version": sys.version, "bytes": 1, "sha256": "a" * 64, "uid": os.geteuid(),
+                      "producer_python_impersonated": False}
+            with patch.object(driver.sys, "platform", "darwin"), \
+                    self.assertRaisesRegex(RuntimeError, "Python/identity changed"):
+                driver.recheck_consumer_python(root, forged)
+
+    def test_one_expo_observation_prefix_does_not_rewrite_or_accept_foreign_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            valid = "/actual/producer/build/hq-stage2/generated-expo-provider-membership.json"
+            target = driver.original_expo_observation_path(root, valid, producer_root="/actual/producer")
+            self.assertEqual(target, root / "build/hq-stage2/generated-expo-provider-membership.json")
+            self.assertEqual(valid, "/actual/producer/build/hq-stage2/generated-expo-provider-membership.json")
+            for name in ("/actual/producer-other/build/hq-stage2/x.json", "/foreign/build/hq-stage2/x.json",
+                         "/actual/producer/../private.json", "/actual/producer/Source/other.json"):
+                with self.subTest(name=name), self.assertRaises((RuntimeError, ValueError)):
+                    driver.original_expo_observation_path(root, name, producer_root="/actual/producer")
 
 
 if __name__ == "__main__":

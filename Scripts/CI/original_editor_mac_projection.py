@@ -181,3 +181,68 @@ def verify(root, product, admission, *, require_current_build=False):
             'current_product_build_verified': route == 'CURRENT_ORIGINAL_SDK_BUILD',
             'generated_project_sha256': selected['native_context']['generated_project_sha256'],
             'privacy': privacy, 'native_stageb_qualified': False}
+
+
+def imported_debug_projection_plan(root, build, configuration, bodies):
+    """Two exact generated files only; no other occupied source may be replaced."""
+    root = Path(root).resolve(strict=True)
+    require(set(bodies) == {PROJECT, PRIVACY}, 'Imported projection must contain exactly the original two files')
+    canonical = {name: git(root, 'show', 'HEAD:' + name) for name in (PROJECT, PRIVACY)}
+    require(build.get('status') == SUCCESS and build.get('checkout_sha')
+            == git(root, 'rev-parse', 'HEAD').decode().strip()
+            and build.get('canonical_project_sha256') == sha(canonical[PROJECT]),
+            'Imported current build differs from canonical project/source')
+    native = build['native_context']
+    require(sha(bodies[PROJECT]) == native['generated_project_sha256']
+            and configuration.get('status') == 'APP_TARGET_ONLY_CONFIGURED'
+            and configuration.get('configuration') == 'Debug'
+            and configuration.get('before_project_sha256') == native['pre_original_editor_project_sha256']
+            and configuration.get('after_project_sha256') == native['generated_project_sha256']
+            and all(configuration.get(key) is True for key in
+                    ('all_other_objects_unchanged', 'whole_project_inverse_exact', 'shared_implementation_route')),
+            'Imported generated project lacks the original exact projection proof')
+    privacy = [row for row in build.get('generated_configuration', []) if row.get('path') == PRIVACY]
+    require(len(privacy) == 1 and privacy[0].get('original_sha256') == sha(canonical[PRIVACY])
+            and privacy[0].get('original_git_blob') == git(root, 'rev-parse', 'HEAD:' + PRIVACY).decode().strip()
+            and privacy[0].get('compiled_sha256') == sha(bodies[PRIVACY]),
+            'Imported privacy bytes lack the original canonical/compiled proof')
+    result = {}
+    for name in (PROJECT, PRIVACY):
+        path = owned(root, name)
+        current = path.read_bytes()
+        require(current in (canonical[name], bodies[name]),
+                'Refusing a stale or foreign generated source preimage: ' + name)
+        result[name] = {'canonical_sha256': sha(canonical[name]),
+                        'before_sha256': sha(current), 'compiled_sha256': sha(bodies[name]),
+                        'bytes': len(bodies[name]), 'write_required': current != bodies[name]}
+    return result
+
+
+def materialize_imported_debug_projection(root, build, configuration, bodies, evidence):
+    """Retain actual preimages and apply the original producer's two projections.
+
+    The authenticated original private importer supplies the byte-bound bodies.
+    This helper grants neither SDK admission nor native execution.
+    """
+    root, evidence = Path(root).resolve(strict=True), Path(evidence)
+    require(evidence.resolve() == evidence and evidence.is_relative_to(root / 'build')
+            and not evidence.exists(), 'Retain the previous imported projection attempt')
+    plan = imported_debug_projection_plan(root, build, configuration, bodies)
+    evidence.mkdir(parents=True)
+    originals = {name: owned(root, name).read_bytes() for name in (PROJECT, PRIVACY)}
+    for name, body in originals.items():
+        target = evidence / ('project.before.pbxproj' if name == PROJECT else 'privacy.before.xcprivacy')
+        with target.open('xb') as output:
+            output.write(body)
+    for name in (PROJECT, PRIVACY):
+        path = owned(root, name)
+        require(path.read_bytes() == originals[name], 'Generated source changed before exact projection write')
+        if plan[name]['write_required']:
+            with path.open('wb') as output:
+                output.write(bodies[name])
+        require(path.read_bytes() == bodies[name], 'Imported projection write differs from producer')
+    # Invoke the original semantic validator on real installed contributor bodies.
+    privacy = verify_privacy(root, build)
+    return {'status': 'ORIGINAL_TWO_FILE_DEBUG_PROJECTION_MATERIALIZED',
+            'files': plan, 'privacy': privacy, 'producer_receipt_rewritten': False,
+            'native_stageb_qualified': False}

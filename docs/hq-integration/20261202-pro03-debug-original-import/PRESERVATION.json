@@ -1,0 +1,31 @@
+{
+  "head": "be6005e59dbeaf25bfd6f943e3909fde30bd99af",
+  "branch": "otz/pro03-debug-original-import-20261202",
+  "protected_trees": {
+    "Source": "c7fcaa47c0ca1abd248fbd82973c31a30f0d5089",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+    "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
+    "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
+    "Maktabah-iOSNativeTests": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
+    ".github": "75aacb81772ba307358c8839af45a3934328bf8e",
+    "tools": "c6466b98d79296877d507c9593521fc5f070c667"
+  },
+  "protected_worktree_diff": "",
+  "changed_paths": [
+    "Scripts/CI/hq-original-editor-distribution.py",
+    "Scripts/CI/original_editor_mac_projection.py",
+    "Scripts/CI/runtime27-debug-consumer.py",
+    "Scripts/CI/runtime27_release_handoff.py",
+    "Scripts/CI/runtime27_release_private_handoff.py",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py",
+    "Scripts/CI/test-runtime27-debug-consumer.py",
+    "Scripts/CI/test-runtime27-private-handoff.py",
+    "Scripts/CI/test-runtime27-release-handoff.py"
+  ],
+  "whitespace_exit": 0,
+  "whitespace_stdout": "",
+  "whitespace_stderr": "",
+  "status": " M Scripts/CI/hq-original-editor-distribution.py\n M Scripts/CI/original_editor_mac_projection.py\n M Scripts/CI/runtime27-debug-consumer.py\n M Scripts/CI/runtime27_release_handoff.py\n M Scripts/CI/runtime27_release_private_handoff.py\n M Scripts/CI/test-retain-runtime27-release-evidence.py\n M Scripts/CI/test-runtime27-debug-consumer.py\n M Scripts/CI/test-runtime27-private-handoff.py\n M Scripts/CI/test-runtime27-release-handoff.py\n",
+  "commit_created": false,
+  "native_or_api_execution": false
+}

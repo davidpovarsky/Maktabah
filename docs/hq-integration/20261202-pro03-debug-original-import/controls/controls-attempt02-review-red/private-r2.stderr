@@ -1,0 +1,24 @@
+test_own_authenticated_download_counter_changes_do_not_replace_asset_identity (__main__.OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity) ... ERROR
+
+======================================================================
+ERROR: test_own_authenticated_download_counter_changes_do_not_replace_asset_identity (__main__.OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/test-runtime27-private-handoff.py", line 439, in test_own_authenticated_download_counter_changes_do_not_replace_asset_identity
+    self.imported()
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/test-runtime27-private-handoff.py", line 408, in imported
+    self.origin, self.proof = self.fixture.import_to(self.target)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/test-runtime27-debug-consumer.py", line 1468, in import_to
+    return self.private.authenticate_debug_import_origin(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/runtime27_release_private_handoff.py", line 740, in authenticate_debug_import_origin
+    require(after_release == release and after_assets == assets and after_index == index_asset
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/runtime27_release_handoff.py", line 38, in require
+    raise ValueError(reason)
+ValueError: Debug producer/assets/source changed during authentication
+
+----------------------------------------------------------------------
+Ran 1 test in 1.904s
+
+FAILED (errors=1)

@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-02T15:01:07.829156+00:00",
+  "reviews": [
+    {
+      "source": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/debug-original-import-implementation-independent-20261202/candidate03-final-slice/REVIEW.md",
+      "copy": "docs/hq-integration/20261202-pro03-debug-original-import/reviews/sdk-REVIEW.md",
+      "bytes": 5779,
+      "sha256": "6777dd2b4126353ad77ee88ac085cc99e01fd82354a29c2d600700458f1c81bc"
+    },
+    {
+      "source": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-miniapps-native-catalog-20261202/build/artifacts/debug-original-import-independent-review-20261202/closed-candidate03/REVIEW.md",
+      "copy": "docs/hq-integration/20261202-pro03-debug-original-import/reviews/mini-REVIEW.md",
+      "bytes": 10787,
+      "sha256": "cf3e64543199741e3ba0b9e556460c61e35a6aadc485b109efc96b5df412a84c"
+    }
+  ],
+  "reviewers_executed_controls": false
+}

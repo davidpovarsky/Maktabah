@@ -1053,18 +1053,24 @@ def configure(root, plan, report, evidence, logged):
     return receipt
 
 
-def verify_built_app(root, admitted, app, evidence, *, after_ui=False):
+def verify_built_app(root, admitted, app, evidence, *, after_ui=False, imported_debug_origin=None):
     root, evidence = Path(root), Path(evidence)
     app = app_bundle(root, app)
     require_unchanged(root, admitted)
     embedding = read_json(evidence / "app-embedding.json")
     original_app = Path(embedding["target"])
     app_layout = app.relative_to(root).parts
+    imported_target = False
+    if imported_debug_origin is not None:
+        require(admitted.get("schema") == 3, "Imported Debug cannot authorize a Release/device product")
+        import runtime27_release_private_handoff as private_handoff
+        imported_target = private_handoff.validate_debug_origin_embedding(
+            imported_debug_origin, root, app, embedding)
     require(embedding["status"] == "EXACT_PRODUCTS_PRESENT"
             and embedding["overwritten_products"] == 0
             and embedding["codesign_on_copy"] is False
             and embedding["remove_headers_on_copy"] is False
-            and (original_app == app or (after_ui and original_app.is_absolute()
+            and (original_app == app or imported_target or (after_ui and original_app.is_absolute()
                  and ".." not in original_app.parts and original_app.parts[-len(app_layout):] == app_layout)),
             "Original app embed phase did not execute for the exact product layout")
     product_receipts = {(row["kind"], row["name"]): row for row in embedding["products"]}

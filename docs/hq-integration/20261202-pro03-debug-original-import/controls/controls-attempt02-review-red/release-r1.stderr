@@ -1,0 +1,14 @@
+test_release_extra_member_field_still_refuses_full_original_row (__main__.ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row) ... FAIL
+
+======================================================================
+FAIL: test_release_extra_member_field_still_refuses_full_original_row (__main__.ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/test-runtime27-release-handoff.py", line 104, in test_release_extra_member_field_still_refuses_full_original_row
+    with self.assertRaisesRegex(ValueError, "Restored member|replace different"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+FAILED (failures=1)

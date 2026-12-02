@@ -1,0 +1,8 @@
+test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit (__main__.OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit) ... ok
+test_streamed_original_host_archive_drift_retains_failure_without_final_index (__main__.OriginalDebugCaptureRetentionControls.test_streamed_original_host_archive_drift_retains_failure_without_final_index) ... ok
+test_streamed_body_mutation_refuses_final_capture_binding_and_index (__main__.OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.232s
+
+OK

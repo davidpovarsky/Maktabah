@@ -28,6 +28,7 @@ if str(CI) not in sys.path:
 import original_editor_debug_job_admission as debug_job
 import runtime27_interruption
 import runtime27_release_handoff as handoff
+import runtime27_release_private_handoff as private_handoff
 from runtime27_hosted_inputs import immutable_app_inputs
 
 SCHEMA = "otzaria.explicit-debug-consumer/1"
@@ -310,13 +311,15 @@ def validate_host_enrichment(root, build, raw, fresh, api, evidence):
         "Original Hanlin source enrichment differs")
 
 
-def validate_target_plan(root, build, raw, raw_sha, plan, api):
+def validate_target_plan(root, build, raw, raw_sha, plan, api, *, imported_debug_origin=None):
     native = build.get("native_context", {})
+    producer_python = (private_handoff.debug_origin_snapshot(imported_debug_origin, root)["python"]["invocation"]
+                       if imported_debug_origin is not None else sys.executable)
     expected = {"target": api["TARGET"], "bundle": api["BUNDLE"],
         "distribution_root": raw["distribution_root"], "dynamic_frameworks": raw["dynamic_frameworks"],
         "source_sha": raw["source_sha"], "evidence": SDK_EVIDENCE,
         "before_project_sha256": native.get("pre_original_editor_project_sha256"),
-        "receipt_sha256": raw_sha, "python": sys.executable,
+        "receipt_sha256": raw_sha, "python": producer_python,
         "configuration": "Debug", "platform": "iphonesimulator", "admission_schema": 3,
         "clang_import_context": raw["clang_import_context"], "host_clang_context": raw["host_clang_context"],
         "shared_runtime": {key: raw["shared_runtime"][key] for key in ("host_products", "producer_identity")},
@@ -390,12 +393,15 @@ def retain_pre_ui_proofs(root, before, evidence, binding, context, admitted):
     return custody
 
 
-def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None, before_verification=None):
+def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None, before_verification=None,
+                     imported_debug_origin=None):
     """Re-enter original admission, signatures, source/ABI and embedding checks."""
     root, evidence = Path(root), Path(evidence)
     require(evidence.resolve() == evidence and evidence.is_relative_to(root / "build")
             and not evidence.exists(), "Retain the previous SDK verification attempt")
     context = context or debug_context(root, admission)
+    if imported_debug_origin is not None:
+        private_handoff.recheck_debug_origin(imported_debug_origin, root)
     config = selected_debug(root, admission)
     raw_path = root / SDK_EVIDENCE / "distribution-admission.json"
     raw = read(raw_path)
@@ -419,7 +425,8 @@ def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None,
             and all(raw.get(key) == value for key, value in fresh.items()),
             "Original build admission differs from freshly verified original SDK provenance")
     validate_host_enrichment(root, build, raw, fresh, api, evidence)
-    validate_target_plan(root, build, raw, digest(raw_path), plan, api)
+    validate_target_plan(root, build, raw, digest(raw_path), plan, api,
+                         imported_debug_origin=imported_debug_origin)
     api["require_unchanged"](root, admitted)
     embedding = root / SDK_EVIDENCE / "app-embedding.json"
     embedding_bytes = embedding.read_bytes()
@@ -430,13 +437,16 @@ def verify_debug_sdk(root, admission, evidence, *, after_ui=False, context=None,
            "build_receipt_sha256": digest(root / BUILD_RESULT), **NO_CREDIT}
     custody = retain_pre_ui_proofs(root, before_verification, evidence, row, context, admitted) if after_ui else None
     require(after_ui or before_verification is None, "Pre-UI verification cannot import another proof")
-    api["verify_built_app"](root, admitted, root / APP, evidence, after_ui=after_ui)
+    extra = {"imported_debug_origin": imported_debug_origin} if imported_debug_origin is not None else {}
+    api["verify_built_app"](root, admitted, root / APP, evidence, after_ui=after_ui, **extra)
     require(embedding.read_bytes() == embedding_bytes, "Original embedding receipt changed during verification")
     require(all(digest(root / name) == value for name, value in retained_inputs.items()),
             "Original admission/build/plan inputs changed during verification")
     verification = read(evidence / (("after-ui-" if after_ui else "") + "built-app-distribution-verification.json"))
     require(verification.get("status") == "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED",
             "Original built-app verification did not produce its actual successful receipt")
+    if imported_debug_origin is not None:
+        private_handoff.recheck_debug_origin(imported_debug_origin, root)
     result = {"schema": SCHEMA, "status": "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED",
               "binding": row, "verification": verification, "context": context, "after_ui": after_ui,
               "verification_evidence": evidence.relative_to(root).as_posix(), "pre_ui_custody": custody,
@@ -513,7 +523,56 @@ def original_input_path_specs(root, transport, names):
     return [(root / name, root, False) for name in sorted(selected)]
 
 
-def original_debug_input_selection(root, build, raw, products_before):
+
+def original_host_library_inputs(root, raw, verification):
+    """Select the eight actual archives from the direct original pre-UI proof."""
+    root = Path(root).resolve(strict=True)
+    require(verification.get("status") == "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED"
+            and verification.get("after_ui") is False, "Require the direct original pre-UI SDK proof")
+    result_path = owned(root, verification["verification_evidence"] + "/RESULT.json", "build/")
+    require(read(result_path) == verification, "Original pre-UI result changed before library selection")
+    proof = verification.get("proof_files", {}).get("shared-app-ownership.json", {})
+    expected_name = verification["verification_evidence"] + "/shared-app-ownership.json"
+    require(proof.get("path") == expected_name
+            and proof == proof_file(root, owned(root, expected_name, "build/")),
+            "Original shared-ownership proof bytes changed")
+    value = read(root / expected_name)
+    shared = module(root, "original_editor_shared_runtime.py")
+    require(value.get("status") == "PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS"
+            and value.get("producer") == raw["shared_runtime"]["ownership"]["producer"]
+            and isinstance(value.get("host_library_proofs"), dict)
+            and set(value["host_library_proofs"]) == set(shared["PODS"]),
+            "Incomplete or foreign original Host library proof")
+    base = root / PRODUCTS / "Debug-iphonesimulator"
+    libraries = {}
+    for pod, record in value["host_library_proofs"].items():
+        name = record.get("path")
+        require(isinstance(name, str) and name.startswith(PRODUCTS + "/Debug-iphonesimulator/")
+                and Path(name).name == "lib" + pod + ".a", "Foreign original Host library path")
+        path = owned(root, name, PRODUCTS + "/Debug-iphonesimulator/")
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size > 0
+                and digest(path) == record.get("sha256"), "Original Host library is missing or changed: " + pod)
+        candidates = [p for p in base.rglob("lib" + pod + ".a") if p.is_file() and not p.is_symlink()]
+        require(candidates == [path], "Missing or ambiguous original Host library: " + pod)
+        libraries[pod] = {"path": name, "bytes": path.stat().st_size, "sha256": record["sha256"]}
+    return {"ownership_proof": proof, "libraries": libraries,
+            "original_verifier": "original_editor_shared_runtime.verify_app_ownership",
+            "original_verifier_sha256": digest(Path(__file__).with_name("original_editor_shared_runtime.py")),
+            "native_symbol_proof_replayed": False}
+
+
+def original_expo_observation_path(root, recorded, *, producer_root=None):
+    """Interpret only the original Expo receipt's same-relative observed path."""
+    value = Path(recorded)
+    if value.is_absolute():
+        origin = Path(producer_root) if producer_root is not None else Path(root)
+        require(origin.is_absolute() and ".." not in origin.parts and value.is_relative_to(origin),
+                "Original Expo observation belongs to a foreign producer root")
+        value = value.relative_to(origin)
+    return owned(Path(root), value.as_posix(), "build/hq-stage2/")
+
+
+def original_debug_input_selection(root, build, raw, products_before, *, sdk_verification, producer_root=None):
     """Use the original privacy, Clang and product contracts; no new admission."""
     root = Path(root).resolve(strict=True)
     retained = module(root, "retain-runtime27-release-evidence.py")
@@ -609,10 +668,8 @@ def original_debug_input_selection(root, build, raw, products_before):
     composed = shared["project_clang_context"](root, distribution, raw["clang_import_context"])
     require(composed == raw["host_clang_context"], "Actual original Clang view changed before capture")
     membership = build["native_context"]["expo_provider_membership"]
-    membership_path = Path(membership["path"])
-    if membership_path.is_absolute():
-        membership_path = membership_path.relative_to(root)
-    path = owned(root, membership_path.as_posix(), "build/hq-stage2/")
+    path = original_expo_observation_path(root, membership["path"], producer_root=producer_root)
+    membership_path = path.relative_to(root)
     require(digest(path) == membership["sha256"], "Original Expo membership receipt changed")
     names.add(membership_path.as_posix())
     expo = read(path)
@@ -641,15 +698,22 @@ def original_debug_input_selection(root, build, raw, products_before):
         retained_path = owned(root, retained_name, "build/hq-stage2/")
         require(digest(retained_path) == target["sha256"], "Original retained Expo witness changed")
         names.add(retained_name)
+    libraries = original_host_library_inputs(root, raw, sdk_verification)
+    names.update(row["path"] for row in libraries["libraries"].values())
     specs = original_input_path_specs(root, transport, names)
     products = root / PRODUCTS
     test_run = handoff.original_xctestrun(root, {"products": products_before})
     mini = module(root, "otzaria-miniapps-native.py")
     closure = mini["original_product_reference_closure"](products,
         [root / APP, products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"], [test_run])
+    # A proof-selected archive may already belong to an original product root.
+    specs = [(path, allowed, recurse) for path, allowed, recurse in specs
+             if not any(path == carried or (carried.is_dir() and not carried.is_symlink()
+                                             and path.is_relative_to(carried)) for carried in closure["roots"])]
     specs += [(path, products, path.is_dir() and not path.is_symlink()) for path in closure["roots"]]
     members = retained["inventory_members"](root, transport, specs)
     return {"members": members, "privacy": privacy, "original_host_module_inventory": maps,
+            "original_host_library_inputs": libraries,
             "input_paths": sorted(names), "product_roots": [path.relative_to(root).as_posix() for path in closure["roots"]],
             "original_test_product_references": closure["referenced_products"],
             "xcode_platform_provided_references": closure["platform_references"]}
@@ -698,7 +762,7 @@ def original_debug_input_snapshot(root, admission, context, report):
     require(plan["python"] == sys.executable, "Actual capture Python differs from the original target plan")
     python = {"invocation": sys.executable, "resolved_path": str(executable), "version": sys.version,
               "bytes": executable.stat().st_size, "sha256": digest(executable)}
-    selection = original_debug_input_selection(root, build, raw, report["products_after"])
+    selection = original_debug_input_selection(root, build, raw, report["products_after"], sdk_verification=verified)
     require(product_fingerprint(root) == report["products_after"], "Original products changed during capture")
     return {"producer_root": str(root), "context": context, "application_test_trees": trees,
             "proof_files": proofs, "python": python,
@@ -750,6 +814,441 @@ def validate_original_debug_input_capture(root, hosted, report):
     snapshot = original_debug_input_snapshot(root, admission, report["context_after"], report)
     require(snapshot == value["snapshot"], "Captured original bodies or source/plan identity changed")
     return value
+
+
+
+def imported_debug_json(packed, index, name):
+    row = index["files"].get(name, {})
+    require(row.get("kind") == "file" and type(row.get("bytes")) is int
+            and 0 < row["bytes"] <= private_handoff.MAX_RECEIPT_BYTES,
+            "Missing or oversized original Debug receipt: " + name)
+    with packed.extractfile(name) as stream:
+        value = stream.read(private_handoff.MAX_RECEIPT_BYTES + 1)
+    require(len(value) == row["bytes"] and hashlib.sha256(value).hexdigest() == row["sha256"],
+            "Original Debug receipt bytes changed in archive")
+    return json.loads(value)
+
+
+def imported_input_alias_roots(name, shared, original_maps):
+    """Finite original Pod roles, never arbitrary checkout paths from an alias."""
+    public = "Pods/Headers/Public/"
+    private = "Pods/Headers/Private/PromisesObjC/FBLPromisePrivate.h"
+    if name == private:
+        pods = {"PromisesObjC"}
+    elif any(name.startswith(public + pod + "/") for pod, _ in shared["CLANG_PODS"].values()) and Path(name).suffix in {
+            ".h", ".hh", ".hpp", ".hxx", ".inc", ".def"}:
+        pods = {pod for pod, _ in shared["CLANG_PODS"].values() if name.startswith(public + pod + "/")}
+    elif name.startswith(public) and name.endswith(".modulemap"):
+        require(name in original_maps.values(), "Captured module-map alias has no original source role")
+        parts = Path(name).parts
+        require(len(parts) >= 5, "Captured module-map role lacks its original Pod root")
+        # CocoaPods can expose a module directory under a different Pod target
+        # spelling; both are taken from this exact original map path.
+        pods = {parts[3], Path(name).stem}
+        pods.update(pod for module_name, (pod, _) in shared["CLANG_PODS"].items()
+                    if original_maps.get(module_name) == name)
+    else:
+        return ()
+    require(all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*", pod) for pod in pods),
+            "Invalid original Pod alias role")
+    return tuple(sorted({prefix + pod for pod in pods for prefix in
+                         ("Pods/", public, "Pods/Headers/Private/", "Pods/Target Support Files/")}))
+
+
+def validate_imported_debug_payload(root, request, index, packed):
+    """Validate original producer bodies and finite roles before exposure."""
+    root = Path(root)
+    files = index["files"]
+    capture_value = imported_debug_json(packed, index, INPUT_CAPTURE_PATH)
+    require(set(capture_value) == {"schema", "status", "captured_at", "snapshot",
+                                   "native_acceptance", "import_admission", *NO_CREDIT}
+            and capture_value.get("schema") == INPUT_CAPTURE_SCHEMA
+            and capture_value.get("status") == "EXACT_ORIGINAL_DEBUG_INPUTS_CAPTURED_NOT_ADMITTED"
+            and all(capture_value.get(key) is False for key in ("native_acceptance", "import_admission", *NO_CREDIT))
+            and files[INPUT_CAPTURE_PATH]["sha256"] == request["capture_manifest_sha256"],
+            "Missing exact original capture or its explicit no-acceptance boundary")
+    snapshot = capture_value["snapshot"]
+    producer_root = Path(snapshot["producer_root"])
+    require(producer_root.is_absolute() and ".." not in producer_root.parts
+            and str(producer_root) == snapshot["producer_root"], "Noncanonical original producer root")
+    report_name = "build/artifacts/runtime27-debug-consumer/build/RESULT.json"
+    report = imported_debug_json(packed, index, report_name)
+    context = snapshot["context"]
+    hosted = context.get("github_actions", {})
+    require(report.get("status") == "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"
+            and report.get("operation") == "build" and report.get("native_cases_executed") == 0
+            and context == report.get("context_after") and context.get("schema") == SCHEMA
+            and context.get("execution_origin") == "AUTHENTICATED_GITHUB_ACTIONS_DEBUG_BUILD"
+            and context.get("checkout_sha") == request["source_sha"]
+            and context.get("configuration") == "Debug" and context.get("platform") == "iphonesimulator"
+            and all(report.get(key) is False and context.get(key) is False for key in NO_CREDIT)
+            and report.get("context_before", {}).get("github_actions") == hosted
+            and hosted and all(index.get(key) == value for key, value in hosted.items()),
+            "Original successful Debug result/source/job cannot be relabelled")
+    require(report.get("original_debug_input_capture") ==
+            {key: files[INPUT_CAPTURE_PATH][key] for key in ("path", "bytes", "sha256")}
+            == index["original_input_capture"]["capture"]
+            and index["original_input_capture"]["original_result_sha256"] == files[report_name]["sha256"],
+            "Original Debug capture/result/index join differs")
+    require(index["original_product_binding"].get("original_result") ==
+            {key: files[report_name][key] for key in ("path", "bytes", "sha256")}
+            and index["original_product_binding"].get("product_fingerprint") == report.get("products_after")
+                == snapshot.get("products"), "Original Debug product fingerprints differ")
+    trees = {name: capture(root, "git", "rev-parse", "HEAD:" + name) for name in
+             ("Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests", "Maktabah-iOSNativeTests")}
+    require(trees == snapshot.get("application_test_trees")
+            and context.get("source", {}).get("reviewed_driver_inputs") == handoff.reviewed_driver_inputs(root),
+            "Imported original product/test/CI input trees differ")
+    config = committed_json(root, request["debug_admission_path"])
+    require(snapshot.get("original_sdk_config") == {"path": request["debug_admission_path"],
+            "sha256": request["debug_admission_sha256"], "configuration": config},
+            "Imported capture selected a different original SDK")
+    python = snapshot.get("python", {})
+    require(set(python) == {"invocation", "resolved_path", "version", "bytes", "sha256"}
+            and all(isinstance(python.get(key), str) and Path(python[key]).is_absolute()
+                    and ".." not in Path(python[key]).parts for key in ("invocation", "resolved_path"))
+            and isinstance(python["version"], str) and python["version"]
+            and type(python["bytes"]) is int and python["bytes"] > 0 and private_handoff.hex_sha(python["sha256"]),
+            "Original producer Python observation is incomplete")
+    names = [BUILD_RESULT, SDK_EVIDENCE + "/distribution-admission.json",
+             SDK_EVIDENCE + "/app-target-plan.json", SDK_EVIDENCE + "/app-target-configuration.json"]
+    build, raw, plan, configured = [imported_debug_json(packed, index, name) for name in names]
+    validate_build_binding(build, context, config, request["debug_admission_path"],
+                           request["debug_admission_sha256"], raw, files[names[1]]["sha256"], plan)
+    require(plan.get("python") == python["invocation"], "Captured producer Python differs from its actual complete plan")
+    verified = report.get("sdk_after", {})
+    expected_binding = {"path": names[1], "sha256": files[names[1]]["sha256"], "evidence": SDK_EVIDENCE,
+                        "admission_path": request["debug_admission_path"],
+                        "admission_sha256": request["debug_admission_sha256"], "scope": SCHEMA,
+                        "build_receipt_sha256": files[BUILD_RESULT]["sha256"], **NO_CREDIT}
+    require(verified.get("status") == "ORIGINAL_SINGLE_DEBUG_SDK_AND_APP_VERIFIED"
+            and verified.get("context") == context and verified.get("after_ui") is False
+            and verified.get("binding") == expected_binding
+            and all(verified.get(key) is False for key in NO_CREDIT), "Original direct pre-UI SDK binding differs")
+    verification_path = verified["verification_evidence"] + "/RESULT.json"
+    require(verification_path.startswith("build/artifacts/runtime27-debug-consumer/build/")
+            and imported_debug_json(packed, index, verification_path) == verified,
+            "Original pre-UI result is not its unchanged body")
+    bound_names = {INPUT_CAPTURE_PATH, report_name, *names, verification_path,
+                   "build/hq-stage2/actual-source-inputs.json"}
+    require(set(snapshot["proof_files"]) == set(names) | {verification_path, "build/hq-stage2/actual-source-inputs.json"},
+            "Captured original receipt inventory differs")
+    for name, record in snapshot["proof_files"].items():
+        require(record == {key: files[name][key] for key in ("path", "bytes", "sha256")},
+                "Captured original receipt changed: " + name)
+    require(set(verified.get("proof_files", {})) == set(proof_names(raw)),
+            "Original pre-UI proof closure is incomplete")
+    for name, record in verified["proof_files"].items():
+        path = verified["verification_evidence"] + "/" + name
+        require(record == {key: files[path][key] for key in ("path", "bytes", "sha256")},
+                "Original byte-bound pre-UI proof differs: " + name)
+        bound_names.add(path)
+    embedding_path = SDK_EVIDENCE + "/app-embedding.json"
+    require(files[embedding_path]["sha256"] == verified["proof_files"]["app-embedding.json"]["sha256"],
+            "Retained original embedding differs from its direct pre-UI proof")
+    bound_names.add(embedding_path)
+    selection = snapshot.get("members")
+    require(isinstance(selection, dict) and selection
+            and index["original_input_capture"]["member_count"] == len(selection)
+            and all(name in files and files[name] == row for name, row in selection.items()),
+            "Original input capture is not the exact carried member subset")
+    shared = module(root, "original_editor_shared_runtime.py")
+    library_role = snapshot.get("original_host_library_inputs", {})
+    library_proof = verified["proof_files"]["shared-app-ownership.json"]
+    libraries = library_role.get("libraries", {})
+    require(library_role.get("ownership_proof") == library_proof
+            and library_role.get("original_verifier") == "original_editor_shared_runtime.verify_app_ownership"
+            and library_role.get("original_verifier_sha256") == digest(root / "Scripts/CI/original_editor_shared_runtime.py")
+            and library_role.get("native_symbol_proof_replayed") is False
+            and set(libraries) == set(shared["PODS"]), "Missing exact original eight-archive capture role")
+    original_ownership = imported_debug_json(packed, index, library_proof["path"])
+    require(original_ownership.get("status") == "PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS"
+            and original_ownership.get("producer") == raw["shared_runtime"]["ownership"]["producer"]
+            and set(original_ownership.get("host_library_proofs", {})) == set(shared["PODS"]),
+            "Original archive role has no matching direct ownership proof")
+    for pod, row in libraries.items():
+        name = row.get("path", "")
+        require(name.startswith(PRODUCTS + "/Debug-iphonesimulator/") and Path(name).name == "lib" + pod + ".a"
+                and name in selection and selection[name]["kind"] == "file" and row["bytes"] > 0
+                and row == {key: selection[name][key] for key in ("path", "bytes", "sha256")}
+                and original_ownership["host_library_proofs"][pod]["path"] == name
+                and original_ownership["host_library_proofs"][pod]["sha256"] == row["sha256"],
+                "Missing, foreign or changed original Host archive body")
+    # Prove finite input roles before materialization. Actual original selection
+    # is then re-executed against the installed bodies before a live origin exists.
+    fixed = {"Maktabah.xcodeproj/project.pbxproj", "Source/PrivacyInfo.xcprivacy", "Podfile.lock",
+             "Pods/Manifest.lock", shared["POD_XCCONFIG"], "Maktabah.xcworkspace/contents.xcworkspacedata",
+             "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+             "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+             "build/hq-stage2/generated-Maktabah-project.pbxproj", "build/hq-stage2/resolved-Podfile.lock",
+             "build/hq-stage2/generated-pods-project.diff", SDK_EVIDENCE + "/generated-Maktabah-project.pbxproj",
+             "build/hq-stage2/privacy-original.xcprivacy", "build/hq-stage2/privacy-generated.xcprivacy",
+             "build/hq-stage2/generated-privacy.diff", "Pods/Headers/Private/PromisesObjC/FBLPromisePrivate.h"}
+    fixed.update(row["path"] for row in libraries.values())
+    for row in build.get("generated_configuration", []):
+        require(row.get("path") == "Source/PrivacyInfo.xcprivacy", "Unreviewed generated source input")
+        for reason in row["added_reasons"]:
+            for item in reason["dependency_inputs"]:
+                require(item["path"].endswith(".xcprivacy")
+                        and item["artifact_path"].startswith("privacy-dependency-inputs/")
+                        and item["artifact_path"].endswith(".xcprivacy"), "Foreign privacy witness role")
+                fixed.update((item["path"], "build/hq-stage2/" + item["artifact_path"]))
+    expo_name = original_expo_observation_path(root, build["native_context"]["expo_provider_membership"]["path"],
+                                               producer_root=str(producer_root)).relative_to(root).as_posix()
+    fixed.add(expo_name)
+    expo = imported_debug_json(packed, index, expo_name)
+    for target in expo.get("targets", []):
+        require(re.fullmatch("[A-Za-z][A-Za-z0-9_-]*", target["target"])
+                and target["path"].startswith("Pods/") and target["path"].endswith("/ExpoModulesProvider.swift"),
+                "Foreign original Expo provider role")
+        expected = "build/hq-stage2/" + ("ExpoModulesProvider.swift" if target["target"] == "Maktabah-iOS"
+                                       else "ExpoModulesProvider-" + target["target"] + ".swift")
+        require(target["retained_path"] == expected, "Foreign original Expo retained path")
+        fixed.update((target["path"], expected))
+    input_names = snapshot.get("input_paths", [])
+    require(isinstance(input_names, list) and input_names == sorted(set(input_names)), "Repeated original input paths")
+    for name in input_names:
+        private_handoff.debug_path(name)
+        header = (any(name.startswith("Pods/Headers/Public/" + pod + "/") for pod, _ in shared["CLANG_PODS"].values())
+                  and Path(name).suffix in {".h", ".hh", ".hpp", ".hxx", ".inc", ".def"})
+        modulemap = name.startswith("Pods/Headers/Public/") and name.endswith(".modulemap")
+        require(name in fixed or header or modulemap, "Unreviewed captured original input role: " + name)
+    original_maps = snapshot.get("original_host_module_inventory", {})
+    require(isinstance(original_maps, dict), "Missing original module-map source roles")
+    needed, seen = set(), set()
+    pending = [(name, imported_input_alias_roots(name, shared, original_maps)) for name in input_names]
+    while pending:
+        name, alias_roots = pending.pop()
+        if (name, alias_roots) in seen:
+            continue
+        seen.add((name, alias_roots))
+        parts = Path(name).parts
+        for count in range(1, len(parts) + 1):
+            prefix = Path(*parts[:count]).as_posix()
+            row = selection.get(prefix)
+            if row and row["kind"] == "symlink":
+                needed.add(prefix)
+                require(row["target"] and not Path(row["target"]).is_absolute(), "Absolute captured input alias")
+                target = os.path.normpath(str(Path(prefix).parent / row["target"]))
+                private_handoff.debug_path(target)
+                resolved = os.path.normpath(str(Path(target).joinpath(*parts[count:])))
+                private_handoff.debug_path(resolved)
+                require(alias_roots and all(any(value == base or value.startswith(base + "/") for base in alias_roots)
+                                             for value in (target, resolved)),
+                        "Captured alias target escaped its original Pod/header input role")
+                require(all(selection.get(value, {}).get("kind") in {"directory", "symlink"}
+                            or Path(value).suffix in {".h", ".hh", ".hpp", ".hxx", ".inc", ".def", ".modulemap"}
+                            for value in (target, resolved)), "Captured alias has a foreign original input role")
+                pending.extend(((target, alias_roots), (resolved, alias_roots)))
+                break
+        else:
+            require(name in selection, "Captured input or alias target is not carried")
+            needed.add(name)
+    product_roots = snapshot.get("product_roots", [])
+    require(isinstance(product_roots, list) and product_roots and len(product_roots) == len(set(product_roots)),
+            "Missing original referenced product roots")
+    for name in product_roots:
+        private_handoff.debug_path(name)
+        require(name.startswith(PRODUCTS + "/") and name in selection, "Foreign original product root")
+        needed.update(path for path in selection if path == name or path.startswith(name + "/"))
+    require(needed == set(selection), "Captured member is outside its finite original input/product roles")
+    for name, row in files.items():
+        raw_allowed = (name == "build/artifacts" or name.startswith("build/artifacts/")
+               or name == "build/original-editor-hosted-metadata" or name.startswith("build/original-editor-hosted-metadata/")
+               or any(name == "build/hq-stage2/" + value or name.startswith("build/hq-stage2/" + value + "/")
+                      for value in ("original-editor", "original-editor-release-simulator", "original-editor-release-device"))
+               or (Path(name).parent.as_posix() == "build/hq-stage2" and Path(name).suffix in {".json", ".log", ".txt"}))
+        require(raw_allowed or name in selection, "Unlisted original Debug archive role: " + name)
+        if row["kind"] == "symlink" and name.startswith(PRODUCTS + "/"):
+            resolved = handoff.resolve_carried_link(name, files, path_validator=private_handoff.debug_path)
+            require(resolved.startswith(PRODUCTS + "/"), "Original product alias escapes its carried product root")
+    return {"capture": capture_value, "report": report, "build": build, "raw": raw,
+            "plan": plan, "configuration": configured,
+            "bound_receipts": {name: files[name] for name in sorted(bound_names)}}
+
+
+def validate_imported_debug_local_inputs(root, request, payload):
+    """Re-run the original source/projection/input selector; do not renew provenance."""
+    root = Path(root).resolve(strict=True)
+    snapshot, report = payload["capture"]["snapshot"], payload["report"]
+    for name, row in payload["bound_receipts"].items():
+        require(proof_file(root, root / name) == {key: row[key] for key in ("path", "bytes", "sha256")},
+                "Materialized original receipt differs: " + name)
+    require(source_context(root, request["debug_admission_path"], current_build=True) == snapshot["context"]["source"],
+            "Materialized current original source/projection differs from the producer")
+    build, raw = read(root / BUILD_RESULT), read(root / SDK_EVIDENCE / "distribution-admission.json")
+    require(build == payload["build"] and raw == payload["raw"], "Original build/SDK receipt was rewritten")
+    selected = original_debug_input_selection(root, build, raw, snapshot["products"],
+                                             sdk_verification=report["sdk_after"], producer_root=snapshot["producer_root"])
+    for key, value in selected.items():
+        if key == "members":
+            require({name: handoff.portable_member(row) for name, row in value.items()} ==
+                    {name: handoff.portable_member(row) for name, row in snapshot["members"].items()},
+                    "Actual imported original input bytes, modes or links differ")
+        else:
+            require(value == snapshot[key], "Original input role changed after materialization: " + key)
+    require(product_fingerprint(root) == snapshot["products"], "Imported original App/UI/xctestrun changed")
+    return {"status": "ORIGINAL_IMPORTED_SOURCE_INPUTS_AND_PRODUCTS_MATCH", "input_members": len(selected["members"]),
+            "producer_root": snapshot["producer_root"], "consumer_root": str(root),
+            "producer_receipts_rewritten": False, **NO_CREDIT}
+
+
+def actual_consumer_python(root, admission):
+    """Use the original dependency preflight; never impersonate the producer."""
+    require(sys.platform == "darwin", "Imported Debug requires the real Apple consumer")
+    with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": admission}):
+        original = module(root, "runtime27-original-editor-native.py")
+        destination = original["OUT"] / "python-runtime-preflight.json"
+        require(not destination.exists() and not destination.is_symlink(),
+                "Retain the original producer or previous Python preflight; never overwrite it")
+        original["runtime_dependency_preflight"]()
+    executable = Path(sys.executable).resolve(strict=True)
+    return {"invocation": sys.executable, "resolved_path": str(executable), "version": sys.version,
+            "bytes": executable.stat().st_size, "sha256": digest(executable),
+            "uid": os.geteuid(), "original_preflight": proof_file(root, original["OUT"] / "python-runtime-preflight.json"),
+            "producer_python_impersonated": False}
+
+
+
+def recheck_consumer_python(root, receipt):
+    require(sys.platform == "darwin" and isinstance(receipt, dict), "Real local consumer Python is required")
+    executable = Path(sys.executable).resolve(strict=True)
+    current = {"invocation": sys.executable, "resolved_path": str(executable), "version": sys.version,
+               "bytes": executable.stat().st_size, "sha256": digest(executable), "uid": os.geteuid()}
+    require(all(receipt.get(key) == value for key, value in current.items())
+            and receipt.get("producer_python_impersonated") is False,
+            "Actual consumer Python/identity changed after original preflight")
+    proof = receipt["original_preflight"]
+    path = owned(root, proof["path"], "build/")
+    require(proof_file(root, path) == proof, "Original local Python preflight body changed")
+    original = read(path)
+    require(original.get("status") == "SELECTED_ROUTE_IMPORT_PREFLIGHT_PASS"
+            and original.get("python") == sys.version and original.get("executable") == sys.executable
+            and original.get("native_process_or_fixture_executed") is False
+            and original.get("third_party_python_modules_required") == []
+            and isinstance(original.get("source_inputs"), dict) and original["source_inputs"],
+            "Original local Python preflight does not describe this actual interpreter")
+    for name, expected in original["source_inputs"].items():
+        require(re.fullmatch("[A-Za-z0-9_-]+[.]py", name) and private_handoff.hex_sha(expected),
+                "Invalid original Python dependency record")
+        source = owned(root, "Scripts/CI/" + name, "Scripts/CI/")
+        require(source.is_file() and digest(source) == expected, "Original Python dependency source changed")
+    return current
+
+
+def preflight_imported_original_sources(root, origin, evidence):
+    """Original read-only source/package/Hanlin checks before any imported UI."""
+    root, evidence = Path(root).resolve(strict=True), Path(evidence)
+    require(evidence.resolve() == evidence and evidence.is_relative_to(root / "build") and not evidence.exists(),
+            "Retain the previous original source preflight")
+    private_handoff.recheck_debug_origin(origin, root)
+    implementation_names = ("Scripts/CI/hq-stage2-focused-apple.py", "Scripts/CI/prepare-hanlin-sdk.py")
+    implementations = {name: {"bytes": (root / name).stat().st_size, "sha256": digest(root / name)}
+                       for name in implementation_names}
+    build_path, source_path = root / BUILD_RESULT, root / "build/hq-stage2/actual-source-inputs.json"
+    before = {BUILD_RESULT: proof_file(root, build_path),
+              "build/hq-stage2/actual-source-inputs.json": proof_file(root, source_path)}
+    build = read(build_path)
+    hq = module(root, "hq-stage2-focused-apple.py")
+    hanlin = module(root, "prepare-hanlin-sdk.py")
+    config = committed_json(root, "Scripts/CI/hq-stage2-focused-apple.inputs.json")
+    pins = build.get("package_pins")
+    require(isinstance(pins, dict) and pins and pins == hq["pins"](
+        root / "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"),
+        "Original successful build and current committed package pins differ")
+    expected_hanlin = build.get("hanlin_sdk_source", {})
+    require(expected_hanlin.get("sha") == config["hanlin_gitlink"],
+            "Original Hanlin source receipt and committed pin differ")
+    evidence.mkdir(parents=True)
+    audit = {"package_pins": json.loads(json.dumps(pins))}
+    result = {"status": "ORIGINAL_SOURCE_PREFLIGHT_STARTED", "verifier_implementations": implementations,
+              "producer_receipts_before": before, "native_acceptance": False,
+              "package_install_or_resolution_performed": False, "hanlin_initialize_called": False}
+    function = hq["verify_actual_sources"]
+    bindings = function.__globals__
+    original_out = bindings.get("OUT")
+    require(bindings.get("ROOT") == root and original_out == root / "build/hq-stage2"
+            and Path(bindings["__file__"]).resolve() == root / implementation_names[0],
+            "Original source verifier context is not the current checkout")
+    try:
+        # Only this fresh runpy module's existing output binding changes. Its
+        # source/pin guards are untouched and every exit restores the binding.
+        bindings["OUT"] = evidence
+        try:
+            with environment({"GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}):
+                function(audit)
+        finally:
+            bindings["OUT"] = original_out
+        require((evidence / "actual-source-inputs.json").read_bytes() == source_path.read_bytes(),
+                "Fresh original actual-source inventory differs from the producer")
+        with environment({"GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}):
+            actual_hanlin = hanlin["verify"](config["hanlin_gitlink"])
+        require(actual_hanlin == expected_hanlin,
+                "Fresh original Hanlin verification differs from the successful build")
+        require(all(proof_file(root, root / name) == record for name, record in before.items()),
+                "Producer source receipts changed during consumer preflight")
+        require(all({"bytes": (root / name).stat().st_size, "sha256": digest(root / name)} == record
+                    for name, record in implementations.items()), "Original verifier implementation changed")
+        private_handoff.recheck_debug_origin(origin, root)
+        private_handoff.write_new(evidence / "SOURCE-AUDIT.json", audit)
+        private_handoff.write_new(evidence / "HANLIN-VERIFY.json", actual_hanlin)
+        result.update(status="ORIGINAL_SOURCE_PACKAGE_AND_HANLIN_PREFLIGHT_PASS",
+                      original_output_context_restored=bindings["OUT"] == original_out,
+                      actual_source_inventory=proof_file(root, evidence / "actual-source-inputs.json"),
+                      source_audit=proof_file(root, evidence / "SOURCE-AUDIT.json"),
+                      hanlin_verify=proof_file(root, evidence / "HANLIN-VERIFY.json"),
+                      comparison_fields=["package_pins_against_current_original_lock",
+                          "every_original_tracked_Source_and_Vendor_blob",
+                          "each_package_Git_HEAD_and_empty_status",
+                          "exact_original_actual_source_inventory_bytes",
+                          "full_original_Hanlin_source_proof_against_build_and_committed_pin"],
+                      producer_receipts_rewritten=False)
+        return result
+    except BaseException as error:
+        result.update(status="REFUSED", error={"type": type(error).__name__, "message": str(error)},
+                      original_output_context_restored=bindings["OUT"] == original_out)
+        raise
+    finally:
+        private_handoff.write_new(evidence / "RESULT.json", result)
+
+
+def imported_debug_context(root, admission, origin):
+    private_handoff.recheck_debug_origin(origin, root)
+    actual = debug_context(root, admission)
+    snapshot = private_handoff.debug_origin_snapshot(origin, root)
+    producer = snapshot["context"]
+    require(actual["source"] == producer["source"]
+            and all(actual[key] == producer[key] for key in ("checkout_sha", "configuration", "platform", "xcode", "swift", "sdk", "runtime")),
+            "Actual consumer source/toolchain/runtime differs from the original Debug product")
+    return {**actual, "execution_origin": "AUTHENTICATED_IMPORTED_DEBUG_WITH_REAL_LOCAL_EXECUTION",
+            "producer_context_sha256": hashlib.sha256(json.dumps(producer, sort_keys=True).encode()).hexdigest(),
+            "producer_root": snapshot["producer_root"], "consumer_root": str(Path(root))}
+
+
+def read_debug_request(root, name, expected_sha):
+    path = owned(root, name, "build/")
+    require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= private_handoff.MAX_INDEX_BYTES
+            and re.fullmatch("[a-f0-9]{64}", expected_sha or "")
+            and digest(path) == expected_sha, "Exact reviewed Debug request bytes are required")
+    value = read(path)
+    private_handoff.debug_source(root, value)
+    return value
+
+
+def read_imported_debug_admission(root, name, expected_sha, operation):
+    path = owned(root, name, "build/")
+    require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= private_handoff.MAX_RECEIPT_BYTES
+            and re.fullmatch("[a-f0-9]{64}", expected_sha or "")
+            and digest(path) == expected_sha, "Exact prior imported Debug admission bytes are required")
+    value = read(path)
+    require(value.get("schema") == private_handoff.DEBUG_ADMISSION_SCHEMA
+            and value.get("status") == "IMPORTED_ORIGINAL_DEBUG_VERIFIED_NOT_NATIVE"
+            and value.get("native_cases_executed") == 0 and all(value.get(key) is False for key in NO_CREDIT)
+            and operation in {"matrix", "miniapps", "miniapps-recovery"}, "Imported Debug is not an extra-build or native grant")
+    request = read_debug_request(root, value["request_file"]["path"], value["request_file"]["sha256"])
+    require(request == value.get("request") and value.get("consumer_root") == str(Path(root).resolve(strict=True)),
+            "Prior Debug admission belongs to another request/root")
+    return value, request
 
 
 def selection_contract(root, name):
@@ -839,6 +1338,8 @@ def validate_matrix_result(report, contract, matrix, context):
 class Consumer:
     def __init__(self, args):
         self.args = args
+        self.import_origin = None
+        self.imported_python = None
         self.output = ROOT / "build/artifacts/runtime27-debug-consumer" / args.operation
         require(not self.output.exists(), "Retain the previous bounded Debug attempt")
         self.output.mkdir(parents=True)
@@ -865,6 +1366,60 @@ class Consumer:
         self.controller.apply_metadata(self.report)
         handoff.write_json(self.output / "RESULT.json", self.report)
 
+
+    def prepare_import_origin(self):
+        args = self.args
+        require(not os.environ.get("ORIGINAL_EDITOR_PREPARED_MANIFEST")
+                and not os.environ.get("ORIGINAL_EDITOR_PREPARED_SHA256"),
+                "Imported Debug cannot borrow a local prepared-build capture")
+        if args.operation == "import":
+            request = read_debug_request(ROOT, args.debug_capture_request, args.debug_capture_request_sha256)
+            cached = None
+            self.report["request_file"] = proof_file(ROOT, ROOT / args.debug_capture_request)
+        else:
+            previous, request = read_imported_debug_admission(
+                ROOT, args.imported_debug_admission, args.imported_debug_admission_sha256, args.operation)
+            cached = previous["packet"]
+            self.imported_python = previous["consumer_python"]
+            self.report["prior_import_admission"] = proof_file(ROOT, ROOT / args.imported_debug_admission)
+            recheck_consumer_python(ROOT, self.imported_python)
+        require(request["debug_admission_path"] == args.debug_admission
+                and os.environ.get("EXPECTED_CHECKOUT_SHA") == request["source_sha"],
+                "Imported Debug must use the reviewed source and exact original admission")
+        self.import_origin, authentication = private_handoff.authenticate_debug_import_origin(
+            ROOT, request, self.output / "authentication", operation=args.operation, cached_packet=cached)
+        self.report["original_debug_import"] = authentication
+        self.report["request"] = request
+        if args.operation == "import":
+            self.imported_python = actual_consumer_python(ROOT, args.debug_admission)
+        self.report["consumer_python"] = self.imported_python
+        recheck_consumer_python(ROOT, self.imported_python)
+        self.report["original_source_preflight"] = preflight_imported_original_sources(
+            ROOT, self.import_origin, self.output / "original-source-preflight")
+        self.write()
+        return imported_debug_context(ROOT, args.debug_admission, self.import_origin)
+
+    def execute_import(self, context):
+        self.report["sdk_after"] = verify_debug_sdk(
+            ROOT, self.args.debug_admission, self.output / "sdk-import", context=context,
+            imported_debug_origin=self.import_origin)[2]
+        after = imported_debug_context(ROOT, self.args.debug_admission, self.import_origin)
+        require(after == context, "Actual Debug import source/toolchain changed during admission")
+        recheck_consumer_python(ROOT, self.imported_python)
+        self.report["context_after"] = after
+        self.report["products_after"] = product_fingerprint(ROOT)
+        value = {"schema": private_handoff.DEBUG_ADMISSION_SCHEMA,
+                 "status": "IMPORTED_ORIGINAL_DEBUG_VERIFIED_NOT_NATIVE", "native_cases_executed": 0,
+                 "request_file": self.report["request_file"], "request": self.report["request"],
+                 "packet": self.report["original_debug_import"]["packet"],
+                 "consumer_root": str(ROOT), "consumer_python": self.imported_python,
+                 "consumer_context": after, "original_sdk_verification": self.report["sdk_after"],
+                 "original_authentication": proof_file(ROOT, self.output / "authentication/AUTHENTICATION.json"),
+                 "products": self.report["products_after"], "producer_receipts_rewritten": False, **NO_CREDIT}
+        private_handoff.write_new(self.output / "ADMISSION.json", value)
+        self.report["import_admission"] = proof_file(ROOT, self.output / "ADMISSION.json")
+        self.report["status"] = value["status"]
+
     def execute(self):
         args = self.args
         hosted = None
@@ -875,10 +1430,15 @@ class Consumer:
             capacity_plans = hosted_capacity(ROOT, self.output, hosted)
             self.report["compiler_capacity_plans"] = capacity_plans
             self.write()
-        context = debug_context(ROOT, args.debug_admission, current_build=args.operation != "build")
+        imported = args.operation == "import" or bool(getattr(args, "imported_debug_admission", None))
+        context = (self.prepare_import_origin() if imported else
+                   debug_context(ROOT, args.debug_admission, current_build=args.operation != "build"))
         if hosted:
             context.update(execution_origin=hosted["execution_origin"], github_actions=hosted)
         self.report["context_before"] = context
+        if args.operation == "import":
+            self.execute_import(context)
+            return
         if args.operation == "build":
             require(not (ROOT / BUILD_RESULT).exists(), "Retain the original app build attempt before rebuilding")
             if hosted:
@@ -912,7 +1472,11 @@ class Consumer:
                     ROOT, args.debug_admission, self.report["context_after"], self.report)
             self.report["status"] = "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"
             return
-        self.report["sdk_before"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-before", context=context)[2]
+        origin_arguments = {"imported_debug_origin": self.import_origin} if imported else {}
+        self.report["sdk_before"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-before",
+                                                   context=context, **origin_arguments)[2]
+        if imported:
+            recheck_consumer_python(ROOT, self.imported_python)
         before = product_fingerprint(ROOT)
         self.report["products_before"] = before
         if args.operation == "hosted":
@@ -981,26 +1545,42 @@ class Consumer:
                     "Hosted build changed original app code/resources/UI products outside the original plug-in/signature rule")
         else:
             require(self.report["products_after"] == before, "Actual original app/UI/xctestrun products changed")
-        after = debug_context(ROOT, args.debug_admission)
+        after = (imported_debug_context(ROOT, args.debug_admission, self.import_origin) if imported
+                 else debug_context(ROOT, args.debug_admission))
+        if imported:
+            recheck_consumer_python(ROOT, self.imported_python)
         require(after == context, "Actual source/toolchain/runtime context changed")
         self.report["context_after"] = after
         self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after",
-            after_ui=True, context=after, before_verification=self.report["sdk_before"])[2]
+            after_ui=True, context=after, before_verification=self.report["sdk_before"], **origin_arguments)[2]
         self.report["status"] = "EXPLICIT_BOUNDED_DEBUG_CONSUMER_PASS"
 
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument("operation", choices=["build", "hosted", "matrix", "miniapps", "miniapps-recovery"])
+    parser.add_argument("operation", choices=["build", "import", "hosted", "matrix", "miniapps", "miniapps-recovery"])
     parser.add_argument("--debug-admission", required=True)
     parser.add_argument("--selection")
     parser.add_argument("--miniapps-inputs")
     parser.add_argument("--prepared-inputs-manifest")
     parser.add_argument("--prepared-inputs-sha256")
     parser.add_argument("--compiler-capacity-plans")
+    parser.add_argument("--debug-capture-request")
+    parser.add_argument("--debug-capture-request-sha256")
+    parser.add_argument("--imported-debug-admission")
+    parser.add_argument("--imported-debug-admission-sha256")
     parser.add_argument("--github-hosted-build", action="store_true",
                         help="Explicit standard hosted Debug build only; authentic current run/job identity required")
     args = parser.parse_args(argv)
+    require(bool(args.debug_capture_request) == bool(args.debug_capture_request_sha256)
+            and bool(args.debug_capture_request) == (args.operation == "import"),
+            "Only import requires its exact reviewed Debug capture request and digest")
+    require(bool(args.imported_debug_admission) == bool(args.imported_debug_admission_sha256),
+            "Imported Debug native use requires both the prior admission and digest")
+    require(not args.imported_debug_admission or args.operation in {"matrix", "miniapps", "miniapps-recovery"},
+            "Imported Debug permits test-without-building only; hosted/Host6 and extra builds are unavailable")
+    require(not (args.debug_capture_request and args.imported_debug_admission),
+            "A fresh import cannot borrow a prior native admission")
     require(bool(args.selection) == (args.operation == "matrix"), "Only matrix requires an exact committed selection")
     require(bool(args.miniapps_inputs) == (args.operation in {"miniapps", "miniapps-recovery"}),
             "Only MiniApps requires its original committed producer inputs")
@@ -1025,7 +1605,8 @@ def main(argv=None):
         consumer.write()
         consumer.controller.restore()
     print(json.dumps({key: consumer.report[key] for key in ("status", "operation", "native_cases_executed", *NO_CREDIT)}, indent=2))
-    return 0 if consumer.report["status"] in {"EXPLICIT_BOUNDED_DEBUG_CONSUMER_PASS", "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"} else 1
+    return 0 if consumer.report["status"] in {"EXPLICIT_BOUNDED_DEBUG_CONSUMER_PASS", "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS",
+                                            "IMPORTED_ORIGINAL_DEBUG_VERIFIED_NOT_NATIVE"} else 1
 
 
 if __name__ == "__main__":

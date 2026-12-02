@@ -1,0 +1,862 @@
+{
+  "scope": "RETAINED_ACTUAL_PORTABLE_CONTROL_HISTORY_NOT_A_SINGLE_FINAL_SUITE_OR_NATIVE_ACCEPTANCE",
+  "attempts": [
+    {
+      "attempt": "controls-attempt01",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt01/RESULT.json",
+        "bytes": 28885,
+        "sha256": "dd11a3c6c380dbcf92faa0a01db5d8749dc856b5fbe45c0f6b7d32f35f28b5db"
+      },
+      "groups": [
+        {
+          "label": "archive",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-release-handoff.py",
+            "ObservedDebugArchiveControls",
+            "ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist",
+            "ArchiveTests.test_internal_versioned_framework_aliases_roundtrip",
+            "ArchiveTests.test_corrupt_archive_is_rejected_before_extraction",
+            "ArchiveTests.test_missing_extra_duplicate_members_are_rejected",
+            "ArchiveTests.test_existing_different_product_is_never_overwritten",
+            "ArchiveTests.test_existing_external_parent_link_is_rejected"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt01/archive.stderr",
+            "bytes": 1308,
+            "sha256": "be3c3bcf995061550a79f09cf23b75e014284587b264ae1bf9bf55c892d29073"
+          },
+          "unittest_summaries": [
+            "Ran 8 tests in 0.455s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "ObservedDebugArchiveControls.test_raw_time_special_type_and_credential_paths_refuse_before_restoration",
+              "outcome": "ok"
+            },
+            {
+              "method": "ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_internal_versioned_framework_aliases_roundtrip",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_corrupt_archive_is_rejected_before_extraction",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_missing_extra_duplicate_members_are_rejected",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_existing_different_product_is_never_overwritten",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_existing_external_parent_link_is_rejected",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "label": "private",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-private-handoff.py",
+            "OriginalDebugPrivateImportControls",
+            "PrivateTransport.test_multiple_authenticated_parts_reassemble_the_unchanged_original_archive"
+          ],
+          "exit_code": 1,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt01/private.stderr",
+            "bytes": 20325,
+            "sha256": "83f23e6f89fdc3395ef7222b253eb803a723b881974162b7a6325a4df21c16c8"
+          },
+          "unittest_summaries": [
+            "ERROR: test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries (__main__.OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries)",
+            "ERROR: test_corrupt_actual_part_and_capacity_failure_never_expose_products (__main__.OriginalDebugPrivateImportControls.test_corrupt_actual_part_and_capacity_failure_never_expose_products)",
+            "ERROR: test_exact_request_source_workflow_and_capacity_are_required_before_network (__main__.OriginalDebugPrivateImportControls.test_exact_request_source_workflow_and_capacity_are_required_before_network)",
+            "ERROR: test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure (__main__.OriginalDebugPrivateImportControls.test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure)",
+            "ERROR: test_foreign_project_preimage_refuses_without_overwrite (__main__.OriginalDebugPrivateImportControls.test_foreign_project_preimage_refuses_without_overwrite)",
+            "ERROR: test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet (__main__.OriginalDebugPrivateImportControls.test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet)",
+            "ERROR: test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization (__main__.OriginalDebugPrivateImportControls.test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization)",
+            "ERROR: test_original_full_plan_uses_authenticated_producer_python_only (__main__.OriginalDebugPrivateImportControls.test_original_full_plan_uses_authenticated_producer_python_only)",
+            "ERROR: test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui (__main__.OriginalDebugPrivateImportControls.test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui)",
+            "ERROR: test_published_duplicate_and_changed_after_download_private_metadata_refuse (__main__.OriginalDebugPrivateImportControls.test_published_duplicate_and_changed_after_download_private_metadata_refuse)",
+            "ERROR: test_source_or_original_receipt_drift_retires_live_origin_before_new_use (__main__.OriginalDebugPrivateImportControls.test_source_or_original_receipt_drift_retires_live_origin_before_new_use)",
+            "Ran 12 tests in 6.732s",
+            "FAILED (errors=11)"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries",
+              "outcome": "ERROR"
+            }
+          ]
+        },
+        {
+          "label": "consumer",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-debug-consumer.py",
+            "OriginalHostArchiveCaptureControls",
+            "ImportedDebugConsumerBoundaryControls",
+            "OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance",
+            "CompleteTargetPlanControls.test_exact_original_full_plan_is_bound_to_actual_generated_project",
+            "SDKDelegationControls.test_fresh_original_admission_and_signature_checks_are_mandatory"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt01/consumer.stderr",
+            "bytes": 2235,
+            "sha256": "7077c6f8723c1f50cf0467b9f7a4d231ebf46d95745119ebf37318e44d5998ba"
+          },
+          "unittest_summaries": [
+            "Ran 11 tests in 10.247s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalHostArchiveCaptureControls.test_archive_or_direct_ownership_proof_drift_is_refused",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalHostArchiveCaptureControls.test_eight_direct_archives_do_not_capture_unrelated_products",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalHostArchiveCaptureControls.test_foreign_aliased_and_wrong_name_library_roles_are_refused",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalHostArchiveCaptureControls.test_missing_archive_proof_key_and_ambiguous_real_candidate_are_refused",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedDebugConsumerBoundaryControls.test_actual_original_python_preflight_is_distinct_and_collision_or_source_drift_refuses",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedDebugConsumerBoundaryControls.test_cli_requires_both_reviewed_import_request_and_explicit_native_admission",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedDebugConsumerBoundaryControls.test_one_expo_observation_prefix_does_not_rewrite_or_accept_foreign_paths",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedDebugConsumerBoundaryControls.test_python_receipt_cannot_substitute_a_different_actual_executable_or_foreign_body",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance",
+              "outcome": "ok"
+            },
+            {
+              "method": "CompleteTargetPlanControls.test_exact_original_full_plan_is_bound_to_actual_generated_project",
+              "outcome": "ok"
+            },
+            {
+              "method": "SDKDelegationControls.test_fresh_original_admission_and_signature_checks_are_mandatory",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "label": "retention",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-retain-runtime27-release-evidence.py",
+            "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+            "OriginalDebugCaptureRetentionControls.test_streamed_original_host_archive_drift_retains_failure_without_final_index",
+            "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt01/retention.stderr",
+            "bytes": 714,
+            "sha256": "a5033bbacaf31fc755de2a6ab515150abbd917c3ce86d4c2f900f5dc0e8362a4"
+          },
+          "unittest_summaries": [
+            "Ran 3 tests in 9.232s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugCaptureRetentionControls.test_streamed_original_host_archive_drift_retains_failure_without_final_index",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": "controls-attempt02-review-red",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt02-review-red/RESULT.json",
+        "bytes": 6649,
+        "sha256": "4d0b71c412346c1d4227bf9e24ec800c3041a433dbd1982b999d2e41851746c1"
+      },
+      "groups": [
+        {
+          "label": "release-r1",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-release-handoff.py",
+            "ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row"
+          ],
+          "exit_code": 1,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt02-review-red/release-r1.stderr",
+            "bytes": 949,
+            "sha256": "5a2b74f245913b09c6c6f4fd732999bce4ffd86c203c940f12759b6c4761b9fb"
+          },
+          "unittest_summaries": [
+            "FAIL: test_release_extra_member_field_still_refuses_full_original_row (__main__.ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row)",
+            "Ran 1 test in 0.034s",
+            "FAILED (failures=1)"
+          ],
+          "parsed_cases": [
+            {
+              "method": "ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row",
+              "outcome": "FAIL"
+            }
+          ]
+        },
+        {
+          "label": "private-r2",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-private-handoff.py",
+            "OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity"
+          ],
+          "exit_code": 1,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt02-review-red/private-r2.stderr",
+            "bytes": 2079,
+            "sha256": "d5239140e66b31f30cab1af493a3594d2bc48fde0a671e3a18075a03598a1467"
+          },
+          "unittest_summaries": [
+            "ERROR: test_own_authenticated_download_counter_changes_do_not_replace_asset_identity (__main__.OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity)",
+            "Ran 1 test in 1.904s",
+            "FAILED (errors=1)"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity",
+              "outcome": "ERROR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": "controls-attempt03-alias-red",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/RESULT.json",
+        "bytes": 4909,
+        "sha256": "c7674f54e2ca6c7a50ce6ff615ad0087932811b3ee4045c968dd8f24d16ce3e1"
+      },
+      "groups": [
+        {
+          "label": "alias-r3",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-debug-consumer.py",
+            "OriginalDebugAliasRoleControls"
+          ],
+          "exit_code": 1,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/alias-r3.stderr",
+            "bytes": 1004,
+            "sha256": "9863f7c046aa2352bd32a7990c06a7c6a4d080d58ada5c8d4d9f9b9650914269"
+          },
+          "unittest_summaries": [
+            "FAIL: test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file)",
+            "Ran 1 test in 3.676s",
+            "FAILED (failures=1)"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file",
+              "outcome": "FAIL"
+            }
+          ]
+        },
+        {
+          "label": "original-import-positive",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-private-handoff.py",
+            "OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/original-import-positive.stderr",
+            "bytes": 320,
+            "sha256": "d0a8f36cd1bf616c62354d796aaa7e0b03b1e1f2e1d6d8f4aa3fc4e742f81534"
+          },
+          "unittest_summaries": [
+            "Ran 1 test in 3.749s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": "controls-attempt04-corrections",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/RESULT.json",
+        "bytes": 9198,
+        "sha256": "fb842c20011795acaf771807086e5a2f852f1818a34a7a8c33b65d12e22c9570"
+      },
+      "groups": [
+        {
+          "label": "archive-r1",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-release-handoff.py",
+            "ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row",
+            "ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode",
+            "ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal",
+            "ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist",
+            "ArchiveTests.test_internal_versioned_framework_aliases_roundtrip",
+            "ArchiveTests.test_existing_different_product_is_never_overwritten"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/archive-r1.stderr",
+            "bytes": 1062,
+            "sha256": "96265fdd62b8425e96868611d9e359280db4059bd155bf855d3331ac15b17773"
+          },
+          "unittest_summaries": [
+            "Ran 6 tests in 0.292s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row",
+              "outcome": "ok"
+            },
+            {
+              "method": "ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode",
+              "outcome": "ok"
+            },
+            {
+              "method": "ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_internal_versioned_framework_aliases_roundtrip",
+              "outcome": "ok"
+            },
+            {
+              "method": "ArchiveTests.test_existing_different_product_is_never_overwritten",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "label": "private-r2",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-private-handoff.py",
+            "OriginalDebugPrivateImportControls"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/private-r2.stderr",
+            "bytes": 2769,
+            "sha256": "14181cbc47aa29fff71708247f06cbbd0003447b165edaf507c9de2f5ab27901"
+          },
+          "unittest_summaries": [
+            "Ran 13 tests in 51.497s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_after_download_digest_id_draft_and_upload_window_drift_refuse",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_corrupt_actual_part_and_capacity_failure_never_expose_products",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_exact_request_source_workflow_and_capacity_are_required_before_network",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_foreign_project_preimage_refuses_without_overwrite",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_original_full_plan_uses_authenticated_producer_python_only",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_published_duplicate_and_changed_after_download_private_metadata_refuse",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugPrivateImportControls.test_source_or_original_receipt_drift_retires_live_origin_before_new_use",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "label": "alias-r3",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-debug-consumer.py",
+            "OriginalDebugAliasRoleControls"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt04-corrections/alias-r3.stderr",
+            "bytes": 487,
+            "sha256": "0c02f97b1cdc567acdf294bdae2136c7e168175cec81b330311772282668cd3d"
+          },
+          "unittest_summaries": [
+            "Ran 2 tests in 17.852s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file",
+              "outcome": "ok"
+            },
+            {
+              "method": "OriginalDebugAliasRoleControls.test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": "controls-attempt05-source-preflight",
+      "result": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt05-source-preflight/RESULT.json",
+        "bytes": 3614,
+        "sha256": "7052ed51f88f9740a8c394c8421b90cf974e82c5328df345437e03df457a2da2"
+      },
+      "groups": [
+        {
+          "label": "original-source-r4",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "Scripts/CI/test-runtime27-debug-consumer.py",
+            "ImportedOriginalSourcePreflightControls"
+          ],
+          "exit_code": 0,
+          "stderr": {
+            "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt05-source-preflight/original-source-r4.stderr",
+            "bytes": 1010,
+            "sha256": "987b0fb6cba0fb8e50da76e885fc44c0287a20012565e88e9020b77fa197dfd6"
+          },
+          "unittest_summaries": [
+            "Ran 4 tests in 6.427s",
+            "OK"
+          ],
+          "parsed_cases": [
+            {
+              "method": "ImportedOriginalSourcePreflightControls.test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedOriginalSourcePreflightControls.test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedOriginalSourcePreflightControls.test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native",
+              "outcome": "ok"
+            },
+            {
+              "method": "ImportedOriginalSourcePreflightControls.test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "distinct_methods_with_a_retained_pass": 43,
+  "latest_pass_by_method": {
+    "Scripts/CI/test-runtime27-release-handoff.py::ObservedDebugArchiveControls.test_raw_time_special_type_and_credential_paths_refuse_before_restoration": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ObservedDebugArchiveControls.test_raw_time_special_type_and_credential_paths_refuse_before_restoration",
+      "method_ast_sha256": "deccbf504952316755140b0729f6951ce928c296efc60545e5d1e53061a9caed",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode",
+      "method_ast_sha256": "0cd190cd8be39bd5b7f7ea367a83ff0edd4792a04bc67ea82355997a60310bb9",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist",
+      "method_ast_sha256": "f97174fb405d9e0a1d8848508ad273f5fb61887f4967eb0dfe1ba121afbca36c",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_internal_versioned_framework_aliases_roundtrip": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_internal_versioned_framework_aliases_roundtrip",
+      "method_ast_sha256": "e8f99dbaa2b04a5c592bc595b68a0a4e0a65edf469e0a9788a2509d7fc7db699",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_corrupt_archive_is_rejected_before_extraction": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_corrupt_archive_is_rejected_before_extraction",
+      "method_ast_sha256": "4a9540f6058121086891a6362b72e585cd447e6d61effff33d61825b74d4061f",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_missing_extra_duplicate_members_are_rejected": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_missing_extra_duplicate_members_are_rejected",
+      "method_ast_sha256": "78e2e53ba527a4fdfebeb13d7e8a3ac8575094281f3a95d39efe94a3d601e9fa",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_existing_different_product_is_never_overwritten": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_existing_different_product_is_never_overwritten",
+      "method_ast_sha256": "853b796b6ab40b1afe59d3c4e628ca93bfe8aac31c746ea88c15e2042b03c81d",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_existing_external_parent_link_is_rejected": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_existing_external_parent_link_is_rejected",
+      "method_ast_sha256": "2f514d8b84f855de702e54549a91aa27d0437489f837cacbbad6a02620f10e66",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalHostArchiveCaptureControls.test_archive_or_direct_ownership_proof_drift_is_refused": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalHostArchiveCaptureControls.test_archive_or_direct_ownership_proof_drift_is_refused",
+      "method_ast_sha256": "463ac4a3816ca4c64b7ee701cc362ea4a34d8e7798cfee58c516b99c9585075f",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalHostArchiveCaptureControls.test_eight_direct_archives_do_not_capture_unrelated_products": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalHostArchiveCaptureControls.test_eight_direct_archives_do_not_capture_unrelated_products",
+      "method_ast_sha256": "b73dffa85368ebaa447f4609a6adee499195fd70ed480d2ded68b82038bd6e16",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalHostArchiveCaptureControls.test_foreign_aliased_and_wrong_name_library_roles_are_refused": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalHostArchiveCaptureControls.test_foreign_aliased_and_wrong_name_library_roles_are_refused",
+      "method_ast_sha256": "c3c9f69181cbcad41dc46d1f260307dc80e043558ae63f94931abf5db939d778",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalHostArchiveCaptureControls.test_missing_archive_proof_key_and_ambiguous_real_candidate_are_refused": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalHostArchiveCaptureControls.test_missing_archive_proof_key_and_ambiguous_real_candidate_are_refused",
+      "method_ast_sha256": "d9b51e160cc37302f802f5ccbfca66ad298e61bed3b68bec0e16fece99e12f43",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedDebugConsumerBoundaryControls.test_actual_original_python_preflight_is_distinct_and_collision_or_source_drift_refuses": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedDebugConsumerBoundaryControls.test_actual_original_python_preflight_is_distinct_and_collision_or_source_drift_refuses",
+      "method_ast_sha256": "b1399863bd2a2125f7d1fb9bfbc37c5d02b7108a30452e29259cb3b6924d72d1",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedDebugConsumerBoundaryControls.test_cli_requires_both_reviewed_import_request_and_explicit_native_admission": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedDebugConsumerBoundaryControls.test_cli_requires_both_reviewed_import_request_and_explicit_native_admission",
+      "method_ast_sha256": "a0adbf662d48d3474e5712f00f7c1b5d9880c0ab22515510cee97562192e8eca",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedDebugConsumerBoundaryControls.test_one_expo_observation_prefix_does_not_rewrite_or_accept_foreign_paths": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedDebugConsumerBoundaryControls.test_one_expo_observation_prefix_does_not_rewrite_or_accept_foreign_paths",
+      "method_ast_sha256": "9b1c159314d8d9b01a5ea2aeb4fbcf571b9c54999f1e82180ff3118487afee76",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedDebugConsumerBoundaryControls.test_python_receipt_cannot_substitute_a_different_actual_executable_or_foreign_body": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedDebugConsumerBoundaryControls.test_python_receipt_cannot_substitute_a_different_actual_executable_or_foreign_body",
+      "method_ast_sha256": "3e6ecafcc3beaa80320ab4bc72e4dff9b92c40331183b06512ab2a6ccf20fe82",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance",
+      "method_ast_sha256": "c325b2d95ea4340d2bad9d451c2380776b5c645bd701aa08ef853530133ab0d9",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::CompleteTargetPlanControls.test_exact_original_full_plan_is_bound_to_actual_generated_project": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "CompleteTargetPlanControls.test_exact_original_full_plan_is_bound_to_actual_generated_project",
+      "method_ast_sha256": "b422ed32a220ae7f3b6a6b1823f545cbe50eaf2f9f8ec076766630ba1dd58cc2",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::SDKDelegationControls.test_fresh_original_admission_and_signature_checks_are_mandatory": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "SDKDelegationControls.test_fresh_original_admission_and_signature_checks_are_mandatory",
+      "method_ast_sha256": "f65b94056031db26fd141bcfb717db23d938300fd55250388e2ac2ea5bd59608",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py::OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "method": "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+      "method_ast_sha256": "8aa317f6e0cbef00af70c1dc9d5e7a91959884848f9a704052fff074f9d6e66f",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py::OriginalDebugCaptureRetentionControls.test_streamed_original_host_archive_drift_retains_failure_without_final_index": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "method": "OriginalDebugCaptureRetentionControls.test_streamed_original_host_archive_drift_retains_failure_without_final_index",
+      "method_ast_sha256": "052dccb4237a2adaf4199ca1d3d51db33555b268d13e761f5c23fb271fcd42ba",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py::OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index": {
+      "attempt": "controls-attempt01",
+      "script": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "method": "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index",
+      "method_ast_sha256": "4ff66a8d0cd5479cf0e955a4a55757619ff15f0f3d60f37e03152f54874e868e",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries",
+      "method_ast_sha256": "353e27a0d487d3b34dbc0486726a5b86ffda68b046adf71996392bc1af6e6509",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ArchiveTests.test_release_extra_member_field_still_refuses_full_original_row",
+      "method_ast_sha256": "7f05974c22431805eff3a584eac546bc21acc56eb889b2a77c72c15af1359154",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py::ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-release-handoff.py",
+      "method": "ObservedDebugArchiveControls.test_debug_observed_projection_preserves_undeclared_field_refusal",
+      "method_ast_sha256": "986c9056642ebf242730e1d423a08ca30c849c565a18aaaf9712898a1daaf35c",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_after_download_digest_id_draft_and_upload_window_drift_refuse": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_after_download_digest_id_draft_and_upload_window_drift_refuse",
+      "method_ast_sha256": "4d1126ad3a0710365bd63c4b2454b4420710744c0b1866aa347ef824888f82dd",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_corrupt_actual_part_and_capacity_failure_never_expose_products": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_corrupt_actual_part_and_capacity_failure_never_expose_products",
+      "method_ast_sha256": "2ee4bf71bb5cf5034e2935522203f4407d89e19708280532549b820e194507c9",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_exact_request_source_workflow_and_capacity_are_required_before_network": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_exact_request_source_workflow_and_capacity_are_required_before_network",
+      "method_ast_sha256": "c132e2f1bd9910f8564d7ee5ce58df39ce949921c55c202baa324d6f14879442",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure",
+      "method_ast_sha256": "1a7f9e56e56c04d91db41442a13fedbbc8f2ba0c434c350787f2fd3604202138",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_foreign_project_preimage_refuses_without_overwrite": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_foreign_project_preimage_refuses_without_overwrite",
+      "method_ast_sha256": "a2782d858419d2b5639e0fdf79b384af74166686856d4b079d14051854bcc9e6",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet",
+      "method_ast_sha256": "8cf630ae3bcb52bfd611dda6a6d547bf97e7ff6f42c9d4ae53e9d1f09104db7e",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization",
+      "method_ast_sha256": "d02f81d75a6130388a1f160ee46cb0e6aa55921bba5d66a6876b53a53031371b",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_original_full_plan_uses_authenticated_producer_python_only": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_original_full_plan_uses_authenticated_producer_python_only",
+      "method_ast_sha256": "4a7a89b9b6c384c143186df67d51ce79e1c2550c19e1d2d529fd66e78633d7e8",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui",
+      "method_ast_sha256": "ccf7a0ea220d1814dea18fccee048e881e8a2e2ca4bb8f1b0288e92c0357ab3b",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_own_authenticated_download_counter_changes_do_not_replace_asset_identity",
+      "method_ast_sha256": "175c90a8ca811f01f9cf0f9a962f9d4066fb4b1ffabde84877a0d70f56fde9f1",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_published_duplicate_and_changed_after_download_private_metadata_refuse": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_published_duplicate_and_changed_after_download_private_metadata_refuse",
+      "method_ast_sha256": "418bd1f76df95883be0c528106aca96c9d4e7d40ffd9b104893effc71c08fb09",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py::OriginalDebugPrivateImportControls.test_source_or_original_receipt_drift_retires_live_origin_before_new_use": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-private-handoff.py",
+      "method": "OriginalDebugPrivateImportControls.test_source_or_original_receipt_drift_retires_live_origin_before_new_use",
+      "method_ast_sha256": "6361b4d07227ad416bfe7cbb4c2474e4f2584cee18197620d3031e831cceb6ed",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file",
+      "method_ast_sha256": "708a62b7165e22baaba41648ecb1fb6ab3ba0bec73955512c37b5c94747c2f77",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::OriginalDebugAliasRoleControls.test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable": {
+      "attempt": "controls-attempt04-corrections",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "OriginalDebugAliasRoleControls.test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable",
+      "method_ast_sha256": "c93c5afd148589f058ebc8a2f8e9304ee10109cb92c95c15753d823976efb03d",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedOriginalSourcePreflightControls.test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting": {
+      "attempt": "controls-attempt05-source-preflight",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedOriginalSourcePreflightControls.test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting",
+      "method_ast_sha256": "39ed9e57b6ff41f91928083fc88b4b78e58196d9f4327c94f2bf39b95975aeae",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedOriginalSourcePreflightControls.test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch": {
+      "attempt": "controls-attempt05-source-preflight",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedOriginalSourcePreflightControls.test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch",
+      "method_ast_sha256": "080ae40aa1b1441c2d6c15ab0fcde157cff8af1113c5cb5440ff985f68887fa8",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedOriginalSourcePreflightControls.test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native": {
+      "attempt": "controls-attempt05-source-preflight",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedOriginalSourcePreflightControls.test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native",
+      "method_ast_sha256": "33639fd2eba5ea4f18b5c90a27383f2e55103899b6b890882ea095e37ff66e1b",
+      "same_method_ast_as_current": true
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py::ImportedOriginalSourcePreflightControls.test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context": {
+      "attempt": "controls-attempt05-source-preflight",
+      "script": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "method": "ImportedOriginalSourcePreflightControls.test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context",
+      "method_ast_sha256": "8a653e3cd78aed81f42b2999e9f9253d84a1def623c0f926882c2cc14fc9e4f5",
+      "same_method_ast_as_current": true
+    }
+  },
+  "last_pass_distribution": {
+    "controls-attempt01": 18,
+    "controls-attempt02-review-red": 0,
+    "controls-attempt03-alias-red": 0,
+    "controls-attempt04-corrections": 21,
+    "controls-attempt05-source-preflight": 4
+  },
+  "all_latest_pass_method_asts_match_current": true,
+  "method_identity_is_not_a_transitive_dependency_proof": true,
+  "first_attempt_setup_errors_were_not_product_failures": true,
+  "no_reviewer_execution": true
+}
