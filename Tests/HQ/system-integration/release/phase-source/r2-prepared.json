@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "8d662522dfae04c4ee6d39c844ee74d6593eae6e",
+  "application_source_sha": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
   "application_trees": {
     "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
     "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-    "Source": "b4c6436ee9925b194f7b8b6fdb7150919a744da3",
+    "Source": "7568920860beb6415284acab895b3a594efeab99",
     "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
   },
   "complete_product_delta_count": 471,
-  "manifest_sha256": "3547349d492cc2bbf59c5da53fc603bd9aea5c63df4321f491afcf2aefdc99e0",
+  "manifest_sha256": "23d2c253d55335d5b56726fb4c73116940baabf060e05039da6b4f527f78521b",
   "native_test_tree": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
   "native_ui_executed": 0,
   "phase": "R2",
@@ -16,57 +16,57 @@
       "added_provenance_inputs": [],
       "bytes": 14620,
       "execution_input_count": 56,
-      "sha256": "d1e2419f7975e151cb0438e0357a58006c0a56a197e63e9222c792b65a5e106f"
+      "sha256": "e505b820fead710fc2c3ad88cf9420f87981857a06a869ab41cb285548160bb5"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 19066,
       "execution_input_count": 78,
-      "sha256": "b4663289903f1a486579c3ef8223134c89ff8f6d56ccc3a64d00188b04987f39"
+      "sha256": "5d63327ba3db0fa5d9aa4bfcce0be39fe8f74b2795ecbe470fe69fbb703522b0"
     }
   },
   "review": {
-    "application_source_sha": "8d662522dfae04c4ee6d39c844ee74d6593eae6e",
+    "application_source_sha": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
     "application_trees": {
       "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
       "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-      "Source": "b4c6436ee9925b194f7b8b6fdb7150919a744da3",
+      "Source": "7568920860beb6415284acab895b3a594efeab99",
       "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
     },
     "build_input_updates": {},
     "native_test_tree": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
     "new_components": {
-      "otz_pro03_sqlite_final_handle_close_8d662522": "8d662522dfae04c4ee6d39c844ee74d6593eae6e"
+      "otz_pro03_annotation_confirmation_symbol_bc35c30d": "bc35c30d58ef8c6582d481ac52d0efdc062991f4"
     },
     "phase": "R2",
-    "previous_manifest_sha256": "5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b",
+    "previous_manifest_sha256": "3547349d492cc2bbf59c5da53fc603bd9aea5c63df4321f491afcf2aefdc99e0",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
       "Scripts/CI/reviewed-system-vendor.inputs.json"
     ],
-    "project_review_scope": "Only the original OtzariaSQLiteConnection deinit product source changes. The original project blob, UI/native test trees and SDK/vendor trees are unchanged. Preserve previous project review, record zero-byte project delta and refresh exact source metadata without native acceptance.",
+    "project_review_scope": "Only one original annotation catalog symbol-generation metadata field changes in product source. Project blob, SDK/Vendor and UI/native test trees are byte-identical. Preserve the complete preceding project review and record zero-byte project delta; no native, editor, provider or release acceptance is transferred.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 2549,
+          "bytes": 86369,
           "kind": "blob",
           "mode": "100644",
-          "object": "eca5a54e2e404a39c01424913e22e80783e15459",
-          "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+          "object": "a9c6555820ec0ed58bf261894eab66d9c459e66e",
+          "sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f"
         },
         "before": {
-          "bytes": 2291,
+          "bytes": 86337,
           "kind": "blob",
           "mode": "100644",
-          "object": "81f5707dd0d93676cad97220b3a582b528cf8892",
-          "sha256": "cd813cd219f84f3a6cabbb926cb9217197ef5c20b1bda28a36aa2df486395823"
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
-        "component": "otz_pro03_sqlite_final_handle_close_8d662522",
-        "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
-        "reason": "Preserve the accepted original f67 final-handle deinit correction as the exact8d integrated source object; explicit close/read serialization unchanged. Portable QA reuse remains its original source scope; new App native acceptance is required."
+        "component": "otz_pro03_annotation_confirmation_symbol_bc35c30d",
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
+        "reason": "Exact root-reviewed original annotation catalog correction: add generatesSymbol=false only to the existing Keep the version on this device? entry. Preserve all177 keys and en/he values, original6527 conflict-review callers and unchanged global symbol-generation settings. Actual original3d Xcode27A266a error named the collision; prior localization-compile component evidence does not cover this generator. New focused generator and App acceptance remain required."
       }
     ],
     "reviewed_vendor_source": {
@@ -75,43 +75,16 @@
     },
     "schema": "otzaria.system-phase-source-review/1",
     "source_only_review": {
-      "actual_integration_parent": "2a7ff567ef6425065455798a7513d0ef9366047c",
-      "donor_is_not_an_accepted_component_in_this_plan": true,
-      "independent_native_or_control_execution": false,
-      "original_donor": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
-      "portable_qa_reuse": "Root accepted original f67 QA5500 under its own immutable receipts; this review does not repeat or broaden that result.",
-      "profile_preexisting_hash_refresh": {
-        "Scripts/CI/reader-full-v32-ui-observation.inputs.json": [
-          {
-            "actual8d": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3",
-            "path": "Scripts/CI/hq-original-editor-distribution.py",
-            "recorded": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
-          },
-          {
-            "actual8d": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
-            "path": "Scripts/CI/hq-stage2-focused-apple.py",
-            "recorded": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8"
-          }
-        ],
-        "Scripts/CI/reader-full-v40-ui-observation.inputs.json": [
-          {
-            "actual8d": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3",
-            "path": "Scripts/CI/hq-original-editor-distribution.py",
-            "recorded": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
-          },
-          {
-            "actual8d": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
-            "path": "Scripts/CI/hq-stage2-focused-apple.py",
-            "recorded": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8"
-          }
-        ]
-      },
-      "root_intake_receipt": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/debug-sqlite-successor-20261202/attempt02/RESULT.json",
-      "root_intake_receipt_sha256": "fd6d869de4eb53873d59f719c43b4740bdb00a672da05181a405ed02c9dacaac"
+      "actual_hosted_failure_causal_summary_sha256": "7186311f10269e69441cf46ca449341c3e6d2b22c1574045e8f1e0a326c2bcc0",
+      "actual_parent": "3d4c6e160230d1a18320802bd514177881296976",
+      "installed_authority_sha256": "ddeb23a58179bc39e224d74ee770700d5d85f0a07ab462ac4976c25fd53bd9f6",
+      "new_native_or_control_execution": false,
+      "product_receipt_sha256": "75a3570cb86170b23e6a572f76850d6a732dfe8b042ea187c6f1371844e7624c",
+      "reviewed_candidate_sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f"
     }
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "d48adb14e8d21b8b6181d258b4de6c9523a2b79c34647890fddb8a6217b09837",
+  "separate_review_sha256": "5f1fa7ec410469d0722e4ca37080e90e4cc2c3060a7dedc17721a74d13bcd2be",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
