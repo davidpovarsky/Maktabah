@@ -46,7 +46,8 @@ public extension OtzariaCorpusReader {
             // Preserve the original Otzaria mapper's display convention. The
             // canonical edition above is independent of this display metadata.
             version: .init(language: "he", versionTitle: read.book.metadata.title,
-                           license: read.attribution.first?.license)
+                           license: read.attribution.first?.license),
+            rawProviderPayload: try OtzariaCorpusProvenance(read: read).encodedPayload()
         )
         return .init(source: read.source, document: document)
     }

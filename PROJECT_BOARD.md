@@ -6,6 +6,8 @@ Do not turn this into a duplicate issue tracker or a dump of temporary thoughts.
 
 ## Inbox
 
+- PRO-02 now exports the original SQLite reader and optional original Zayit bindings as separate Swift package products, compiling their source files in place. The shared runtime supplies actual native index opening and one Core access/reader owner; absent artifact fails closed. Binary provenance, checked producer adoption and device/consumer acceptance remain explicit gates. See docs/unified-ai-torah-20261202/ORIGINAL-ZAYIT-PACKAGE.md (2026-12-02).
+
 - PRO-02 provider integration retains the original Inspector session and the same scene-owned Zayit repository. Original source reads use optimistic canonical-generation snapshots outside exclusive legacy query paths; direct prepared Zayit queries may hold a shared lease. Cross-app adoption still requires the original public prepared-reader/search export and checked writer, not copied app engines. See docs/unified-ai-torah-20261202/MAKTABAH-PROVIDERS-HANDOFF.md (2026-12-02).
 
 Quick captures that still need classification.

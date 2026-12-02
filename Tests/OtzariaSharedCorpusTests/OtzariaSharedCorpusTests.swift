@@ -46,6 +46,29 @@ struct OtzariaSharedCorpusTests {
         let reopened = try await registry.read(.init(source: read.source), providerID: "otzaria")
         #expect(reopened.source == read.source)
         #expect(reopened.document.segments.map(\.text) == read.lines.map(\.text))
+        let payload = try OtzariaCorpusProvenance.decode(rawProviderPayload: reopened.document.rawProviderPayload)
+        #expect(payload.source == read.source)
+        #expect(payload.attribution == read.attribution)
+        #expect(payload.segmentReferences == ["otzaria:v1:1:0", "otzaria:v1:1:2"])
+        let segment = try #require(reopened.document.segments.last)
+        let transfer = TorahSourceTransfer(segment: segment, document: reopened.document)
+        #expect(transfer.rawProviderPayload.utf8.elementsEqual(reopened.document.rawProviderPayload.utf8))
+        let transferred = try OtzariaCorpusProvenance.decode(rawProviderPayload: transfer.rawProviderPayload)
+        let exactPoint = try transferred.source(forCanonicalRef: transfer.canonicalRef)
+        #expect(exactPoint.profileID == read.source.profileID)
+        #expect(exactPoint.generationID == read.source.generationID)
+        #expect(exactPoint.editionID == read.source.editionID)
+        #expect(exactPoint.startLine == 2 && exactPoint.endLine == 2 && exactPoint.sectionRef == nil)
+        let pointRead = try await registry.read(.init(source: exactPoint), providerID: "otzaria")
+        #expect(pointRead.source == exactPoint)
+        #expect(pointRead.document.segments.map(\.text) == [transfer.text])
+        #expect(throws: OtzariaCorpusProvenance.ValidationError.sourceNotInPayload) {
+            _ = try transferred.source(forCanonicalRef: "otzaria:v1:1:1")
+        }
+        #expect(throws: OtzariaCorpusProvenance.ValidationError.invalidPayload) {
+            _ = try OtzariaCorpusProvenance.decode(rawProviderPayload: "{}")
+        }
+
         let toc = try await reader.tableOfContents(book)
         #expect(toc.entries.count == 1)
         #expect(toc.entries[0].lineIndex == 0)

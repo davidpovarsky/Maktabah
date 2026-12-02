@@ -73,6 +73,18 @@ source rows. The concrete provider factory maps these original outputs once
 for all consumers; Notebook and Anytype/Pinkha should not replicate this
 mapping.
 
+The original mapper fills rawProviderPayload with a versioned
+OtzariaCorpusProvenance envelope containing the actual source, actual corpus
+attribution and actual returned segment references. The original
+TorahSourceTransfer(segment:document:) preserves those bytes unchanged.
+Consumers decode through OtzariaCorpusProvenance.decode(rawProviderPayload:)
+and call source(forCanonicalRef:) for the selected transfer. This retains the
+exact profile, canonical generation, stable book and base edition, including
+point-vs-range identity. Missing lines in a sparse range cannot be selected
+through this helper. Consumers must still re-read the exact source through
+the live registry; the envelope is metadata, not a grant or signed receipt.
+
+
 ## Source identity
 
 `OtzariaCorpusIdentity` is compiled by the package and original Maktabah app.
@@ -132,7 +144,9 @@ new tests for the newly exported facade:
 1. A real SQLite split line_content Zstd BLOB is decoded through the original
    decoder; niqqud, canonical generation, actual sparse range and citation
    are verified.
-2. The concrete Core factory reopens that source; original TOC and relationship
+2. The concrete Core factory reopens that source; the original per-segment
+   transfer retains exact provenance and reopens the selected point; empty
+   payloads and missing range gaps fail closed. Original TOC and relationship
    queries return actual rows; no unsupported search/topics are advertised.
 3. A missing start/end and invalid canonical address fail instead of
    substituting a neighboring line.
@@ -158,8 +172,11 @@ Root located a retained artifact on Mac with iOS arm64 and combined
 arm64/x86_64 simulator slices, without a macOS slice. It has not been
 adopted or relabeled: exact original Rust provenance still needs matching.
 The reader product builds without requiring that optional artifact.
-Search capability remains absent here until the original binary, actual
-index opener, and consumer composition are supplied and validated.
+This reader product itself still advertises no search. The separate optional
+OtzariaSharedZayit product now provides the actual original index opener, query
+bindings and the same reader/access owner; see ORIGINAL-ZAYIT-PACKAGE.md.
+It fails closed without the explicitly supplied original artifact. Native
+artifact provenance and actual consumer composition remain acceptance work.
 
 ## Remaining acceptance
 
