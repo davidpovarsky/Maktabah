@@ -1,0 +1,13 @@
+# Actual AppKit Reader queue diagnostic — native3
+
+This is an actual Apple component run, not full app or production-data acceptance. The strict Swift6 compiler succeeded with empty diagnostics. The real AppKit/SerialTaskQueue runtime passed12 of13 assertions and failed the equal-body exact-to-default compound assertion. That failure remains open; no assertion or source was changed in this result.
+
+Job: job_f77e35fd0119. Execution22:17:20.759427–22:18:13.581826UTC on1December2026 (00:17–00:18 Asia/Hebron on2December). Root wrapper measured52.166028417s; compilerexit0, runtimeexit1. Actual admission49% memory free and82,455,482,368B disk free. The owned process group was empty after completion.
+
+The frozen native3 input packet is123104B/SHA256a2c7c4a9f4e818d2f677b5821363a5528939c3b48cfc69e05652ae4b509b9c62. Its INPUTS.json is707be622b29f647d0f66811a2d6ae23b4df5e15555e24d6501da2b0eb6f54849, binding Reader review4 source manifestcf6aea8473ed8910a6612f260c629a2ed60dcfdc721474c6185898fbbfc1dd05. These seven pending Reader files are separate from publishedc155; this result must not be relabeled as a c155 app test.
+
+The compiler used41 Swift source files plus the native main (42 total), actual AppKit/TextKit, the complete original renderer and SerialTaskQueue, and exact selected original native methods in a real NSTextView. Catalog/provider/archive/annotation catalog, theme and typography preferences remain explicitly controlled boundaries. Menu/editor/window graph, production content, viewport/keyboard/VoiceOver/full-app acceptance are not supplied by this capsule.
+
+Passed behaviors include real attributed NSTextStorage publication; owner authorization; saved selection/highlight timing; canonical non-first focus despite an absent localized TOC title; exact-body redraw and previous owner retirement; stale queued query/TOC/annotation refusal; obsolete A versus current B; selection reentrancy; failed/cancelled load clearing; stale queued render refusal; and the original synchronous legacy path. The sole equal-body/default assertion combines four predicates; the next diagnostic must expose their actual witnesses without weakening it.
+
+Original exact files are indexed in EVIDENCE-INDEX.json. SOURCE-POST-BINDING.json independently verifies all43 declared entries (42 Swift inputs and the original runner) after execution. ROOT-RUNNER.py and ROOT-COMMAND.json retain the executed root wrapper/command. Sentinel's actual terminal response is preserved as JSON in SENTINEL-JOB.json. The frozen binary and complete extracted input packet remain in the original private Mac attempt directory; no cleanup or cold-archive success is claimed.

@@ -1,0 +1,11 @@
+{
+  "job_id": "job_f77e35fd0119",
+  "dispatcher": "OTZ-PRO-02 root",
+  "scope": "Isolated actual AppKit queue component, no app or Simulator",
+  "archive_sha256": "a2c7c4a9f4e818d2f677b5821363a5528939c3b48cfc69e05652ae4b509b9c62",
+  "archive_bytes": 123104,
+  "inputs_sha256": "707be622b29f647d0f66811a2d6ae23b4df5e15555e24d6501da2b0eb6f54849",
+  "status": "DISPATCHED_AWAITING_ACTUAL_RECEIPT",
+  "evidence_origin": "Root reported hash-verified upload/readback, fresh resource gate and dispatch. Worker did not execute any Mac command.",
+  "native1_native2": "NOT_RUN; retained superseded source packets"
+}

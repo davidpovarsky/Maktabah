@@ -1,0 +1,14 @@
+{
+  "pid": 1342504,
+  "command": [
+    "python3",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs/run.py",
+    "run",
+    "--inputs",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-inputs",
+    "--output",
+    "/mnt/development/projects/otz-pro02-20261201/mac-reader/docs/hq-integration/otz-pro02-mac-reader-20261201/candidate3-result",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+  ]
+}

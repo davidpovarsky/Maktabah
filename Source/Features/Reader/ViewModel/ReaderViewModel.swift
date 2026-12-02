@@ -69,7 +69,14 @@ class ReaderViewModel: ViewModelBase {
     var nativeReaderDestinationWillChange: (@MainActor (LibraryReaderDestination?) -> Void)?
     #endif
     var searchText: String = ""
-    var currentLocator: TextLocator? { readerState.currentLocator }
+    var currentLocator: TextLocator? {
+        #if os(iOS)
+        readerState.currentLocator
+        #else
+        currentBook?.backendLocator == nil ? nil
+            : (currentDestination?.sectionLocator ?? backendSection?.locator ?? currentBook?.backendLocator)
+        #endif
+    }
     var navigationItems: [LibraryNavigationItem] = []
     var backendRenderModel: LibraryReaderRenderModel?
     var selectedSegmentLocator: TextLocator?

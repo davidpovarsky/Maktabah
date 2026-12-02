@@ -1,0 +1,223 @@
+{
+  "utc": "2026-12-01T22:27:49.218851+00:00",
+  "manifest_sha256": "ea46f25ab6d56ae2addc862b40e12ce981aad6609f14c190bd1b47eff6d6fae6",
+  "entries": [
+    {
+      "name": "OriginalReaderMethods.swift",
+      "bytes": 20645,
+      "sha256": "582f3c5d1d92c0b4364d9fe800553382bbcd2abd22fd05f6b0bb38783666c69f"
+    },
+    {
+      "name": "OriginalReaderOwner.swift",
+      "bytes": 10587,
+      "sha256": "a0466a53b25ccab1fb361b6301705b404829c1efcf339fcbfd8a6fa26078ccd4"
+    },
+    {
+      "name": "OriginalMacState.swift",
+      "bytes": 9449,
+      "sha256": "45ba4852b1ce8145bd8c60abadea431682976bff957ce66c03bcfcb382aba9e7"
+    },
+    {
+      "name": "OriginalFetchByID.swift",
+      "bytes": 746,
+      "sha256": "b992164fc7e7161fd0415fcedff026bbca5b4a209032ec4058c4bef230fbecc5"
+    },
+    {
+      "name": "OriginalContentAdapter.swift",
+      "bytes": 542,
+      "sha256": "2050aa4ceec98baf7c9559a83551bd25c89e880fbd08a94a02ec11e9038318e5"
+    },
+    {
+      "name": "ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "name": "ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "name": "ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "name": "LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "LibraryBackendProtocols.swift",
+      "bytes": 8248,
+      "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1"
+    },
+    {
+      "name": "SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "name": "SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "name": "ReaderState.swift",
+      "bytes": 7443,
+      "sha256": "64cc4d8f5031bd0a516713cabf5821a6d4b19a7a85bcb5502baccbc22e2926b2"
+    },
+    {
+      "name": "BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "name": "SerialTaskQueue.swift",
+      "bytes": 945,
+      "sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375"
+    },
+    {
+      "name": "LibraryStudyLayoutPreferences.swift",
+      "bytes": 7151,
+      "sha256": "046975b34cf8e8f0650d2d85eb3d3c0ab1914ba2e376238038e2f9d205008e48"
+    },
+    {
+      "name": "ReaderScrollTarget.swift",
+      "bytes": 79,
+      "sha256": "2d57dc14f77c78193dc8282b3930f325f11a2ecc0001f0ea0f022a9b5dcccde0"
+    },
+    {
+      "name": "SefariaRef.swift",
+      "bytes": 4323,
+      "sha256": "d7ee0e9120838a5411d9245141d2046aacd687b6e1a1349484210d182c9c311d"
+    },
+    {
+      "name": "LegacyIdentityRegistry.swift",
+      "bytes": 5431,
+      "sha256": "fa31ef328bde564d1fefc3b92443307afaf5f0b348a4c856555f6d650a48b205"
+    },
+    {
+      "name": "BookPageCache.swift",
+      "bytes": 9193,
+      "sha256": "8afd03e82cf991e4f82533fb88ebc25f73a2e6cdd185aeb2c3106a08c508ae88"
+    },
+    {
+      "name": "NativeOuterBoundaries.swift",
+      "bytes": 9167,
+      "sha256": "ccd7ec3989565ffa7e6771aaf5d9ab8df4ddf5ea74eba14b169a6047028c3d56"
+    },
+    {
+      "name": "ArabicTextRenderer.swift",
+      "bytes": 22309,
+      "sha256": "54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39"
+    },
+    {
+      "name": "String+Arabic.swift",
+      "bytes": 14329,
+      "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+    },
+    {
+      "name": "String+Search.swift",
+      "bytes": 18788,
+      "sha256": "b85e4e6696e4f44da8184e4758b2eaa74d09bf153f07f87dab02a9c4520ae960"
+    },
+    {
+      "name": "String+OtzariaText.swift",
+      "bytes": 5243,
+      "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1"
+    },
+    {
+      "name": "FtsQueryParser.swift",
+      "bytes": 6687,
+      "sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3"
+    },
+    {
+      "name": "TextStorage.swift",
+      "bytes": 5629,
+      "sha256": "620c71722785d0bbc4ec5ce8fe60a0ba243a64d93ac525560ed5149440dc97d4"
+    },
+    {
+      "name": "ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "name": "CleanedTextKey.swift",
+      "bytes": 456,
+      "sha256": "1ff574a78bfc2cf661b6c80e4f98333cc1fa666e54ee4d3a209b8c50ae477673"
+    },
+    {
+      "name": "PlatformColor+Hex.swift",
+      "bytes": 2543,
+      "sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06"
+    },
+    {
+      "name": "IbarotTextOptions.swift",
+      "bytes": 430,
+      "sha256": "3d54ead5ba38c5365aec41a82b1e1493a16a2431ca13667e0484838b4f76b575"
+    },
+    {
+      "name": "TextViewRenderable.swift",
+      "bytes": 602,
+      "sha256": "e601ced3e002d7ba4a45aa371b29fda80b3a1ac608bca7a6399a461331a57f5a"
+    },
+    {
+      "name": "String+TextCleaning.swift",
+      "bytes": 17644,
+      "sha256": "4d8fe8ab28feb3eb6c7421e74803fec7e48825169252e7be7f5220b1817c6e6f"
+    },
+    {
+      "name": "Annotation.swift",
+      "bytes": 1345,
+      "sha256": "fc3527b5702711b9210f9f2f1081d83e5acd9bcd2464833bfdb6d6419cb5f963"
+    },
+    {
+      "name": "OriginalNativeScroll.swift",
+      "bytes": 536,
+      "sha256": "a69737ec1c4a238c3dacb793d259bea70da7a22b54893fcda28910dfc3ad074d"
+    },
+    {
+      "name": "OriginalFontNames.swift",
+      "bytes": 385,
+      "sha256": "0856a366313e468168f04f4c0cdd860df8b88a1023de0cd208f285e90536f257"
+    },
+    {
+      "name": "OriginalComputedTypography.swift",
+      "bytes": 1961,
+      "sha256": "fd510a774dc7ca0f1ae0c8f69df51e1ad76cdce91efc872b822d7d0767de8d43"
+    },
+    {
+      "name": "OriginalFontPreference.swift",
+      "bytes": 298,
+      "sha256": "24949afba94d0bae6064e230294135f130a4de90a2413731cf07efa07bca08dc"
+    },
+    {
+      "name": "NativeThemeBoundary.swift",
+      "bytes": 348,
+      "sha256": "f946173678bd241735e1af164ace7256e080c7c45d43ea71680b18f2fa6bccf6"
+    },
+    {
+      "name": "OriginalNativeReaderMethods.swift",
+      "bytes": 21684,
+      "sha256": "8432fe0dc74265f22f8c612c5ce49c99d0c51d496f0169dd6ce782cea8a811f4"
+    },
+    {
+      "name": "OriginalPayloadBinding.swift",
+      "bytes": 1135,
+      "sha256": "485aeee62bf1ed6a583c0be1d0acde257164995da3ec492e384262376daae99e"
+    },
+    {
+      "name": "NativeQueueMain.swift",
+      "bytes": 15159,
+      "sha256": "1b741dca55fbfc191af29de8edeffe5c0a4d65350e011f2da0744d7fa30bbecb"
+    },
+    {
+      "name": "native_run.py",
+      "bytes": 3183,
+      "sha256": "9957089e63e1a99e56925f3acc27a9576696690f82802942afaabb38baef3b34"
+    }
+  ],
+  "all_match": true,
+  "scope": "Post-run byte binding only; original diagnostic assertion remains12/13."
+}

@@ -1,0 +1,85 @@
+{
+  "scope": "Actual wholea7c8 original two SDK typing receipts; not runtime or successor acceptance. Complete inner runner/input/command bytes retained; outer dispatcher is represented by actual ROOT-COMMAND/ROOT-RESULT and tool transcript.",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 1337,
+      "sha256": "d3aa97fd7f0492bd77f70099445b112fe2f99222adbbf923a1149f0452963b2c"
+    },
+    {
+      "path": "COMMANDS.json",
+      "bytes": 2681,
+      "sha256": "8bba3c25c303e5fa6f73cf92a88bd3177fbdf3212061e0bf693cfc6a5e052f40"
+    },
+    {
+      "path": "COMMAND-PATH-BINDING.json",
+      "bytes": 2897,
+      "sha256": "b43645f91d595791e84b0e5a29f9b22e6300f5cc21c787a6aa133da2270077a8"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 4245,
+      "sha256": "173474c81c608092df77820d3a24ef045ad6f08a5b78c4b4545e3d51509a2bf1"
+    },
+    {
+      "path": "ROOT-RESULT.json",
+      "bytes": 710,
+      "sha256": "78989b8bfea8d2049aa32841f1493f5f9edf32b034acac97cb71433bee6bf3ff"
+    },
+    {
+      "path": "ROOT-COMMAND.json",
+      "bytes": 173,
+      "sha256": "2590e5f83b405283ed66ff096ca1d6ad0487503d7b3a33a92d389906d5d01246"
+    },
+    {
+      "path": "run-typechecks.py",
+      "bytes": 2385,
+      "sha256": "da618d7f9899270ae4bdfe42b4b21ba9dd4f6d9d629880f8bfbc6c8b86e7ae42"
+    },
+    {
+      "path": "SOURCE-POST-BINDING.json",
+      "bytes": 984,
+      "sha256": "2acac1980826b1b4a4b1e1274ba657bd1a4561a165ed15a5e0760ae541b16a6d"
+    },
+    {
+      "path": "root-runner.stdout",
+      "bytes": 399,
+      "sha256": "dbbdb9d1115795f0b2b7af6a2ecddea45c3b598de0be9033aa674f33385ce007"
+    },
+    {
+      "path": "root-runner.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "ios/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ios/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/INPUTS.json",
+      "bytes": 1135,
+      "sha256": "a6cf7d4c505073582fb0ed1c1d81372afdf43d0f70e85c781296f0a1af0b74fc"
+    },
+    {
+      "path": "INPUT-PACKET.tar.gz",
+      "bytes": 15438,
+      "sha256": "710c132485add600c290b1298ad37c8d074a3e38f7bc4fd2ac41c41950b16b63"
+    }
+  ]
+}

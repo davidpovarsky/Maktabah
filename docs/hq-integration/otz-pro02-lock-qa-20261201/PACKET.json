@@ -1,0 +1,58 @@
+{
+  "archive": "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/capsule-27fa-v1.tar.gz",
+  "archive_fingerprint": {
+    "bytes": 29118,
+    "sha256": "003ae35e94b74880b387602e98af973db1e848115a7dc1e6362f36f18f0a0efd"
+  },
+  "capsule_directory": "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/capsule-27fa-v1",
+  "capsule_manifest": {
+    "bytes": 2138,
+    "sha256": "68cc126aecd2c265c9bf5b3c4d96fb05c8c13bc6a712cf902205c22a8a4a9ce6"
+  },
+  "compiled_input_files": [
+    {
+      "bytes": 48076,
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "sha256": "27fae35b4c7416f1669219486ffb0de20221e04e8036f51b527e469239a37390"
+    },
+    {
+      "bytes": 3950,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "bytes": 2720,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "bytes": 1897,
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "bytes": 265,
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  ],
+  "darwin_runtime_executed": false,
+  "lock_enum": {
+    "bytes": 2693,
+    "sha256": "1b67ecc46ad9097813cad0ec08b35d20b099cc829eb7efb7b9cbb04eafab02eb"
+  },
+  "lock_probe": {
+    "bytes": 12670,
+    "sha256": "bbdf14e7e469f328cfc9ec6904caf97a1ba2ad9a1703f287f455555061422236"
+  },
+  "packer": {
+    "bytes": 4582,
+    "sha256": "d87fbedc2ef6de59e26ded3baaed03c33623455bca81cc2d7841404c76df7e96"
+  },
+  "preparation_worktree_head": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
+  "runner": {
+    "bytes": 19353,
+    "sha256": "a0b040bbeda037742bb9fced375a4e65cb9ab08b375b5bdc3878df042ca2bcdf"
+  },
+  "source_commit": "c155e91ebc164a2fa1cc962bbef483f7d1a19999"
+}

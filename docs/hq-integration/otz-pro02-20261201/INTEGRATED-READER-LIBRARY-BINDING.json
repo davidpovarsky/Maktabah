@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-01T23:18:26.866139+00:00",
+  "integration_head": "e9d9656ce0275f179dd0e98b795311ec298da3d4",
+  "source_tree": "a49780efcc9825dd01f94614d4c0dad0e046a09e",
+  "source_paths_since_published_c155": [
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "Source/Features/Reader/macOS/IbarotTextVC.swift",
+    "Source/Features/Search/macOS/OptionSearchPopover.swift",
+    "Source/Features/Search/macOS/OptionSearchVC.swift",
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "Source/UI/macOS/TextView/IbarotTextView.swift"
+  ],
+  "bindings": [
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 22378,
+      "sha256": "5e4a0aec1761fe1370ff2b13140e002709c9eed724cb8ad398400d6eebbe6e55",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 19073,
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 30521,
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 2499,
+      "sha256": "1cf25ba8fee6065ce2e35ec513fa6d53eb68034c45a61e7f3dd8677765021e09",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 28083,
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "owner_commit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "bytes": 56004,
+      "sha256": "da393ec0874b6615a2f01d784d33e1ce4542357fb75087a2537db76e742f9ed3",
+      "matches_sealed_owner": true
+    },
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "owner_commit": "43cb5e458cd403dcf6e14b6159c28e7d52903248",
+      "bytes": 74553,
+      "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474",
+      "matches_sealed_owner": true
+    }
+  ],
+  "product_whitespace_exit": 0,
+  "checks": "Mechanical merge/source binding only; historical runtime results were not rerun or expanded.",
+  "open": [
+    "checked corpus locking implementation",
+    "combined full App and production native UI",
+    "shared annotation editor preflight",
+    "actual installed-library/viewport/accessibility/performance gates"
+  ]
+}

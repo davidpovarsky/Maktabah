@@ -1,0 +1,25 @@
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift:232:        try ITorahStorageLock.withLock(name: "database-mutation-\(storage.profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift:328:        try ITorahStorageLock.withLock(name: "database-mutation-\(storage.profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift:362:        try ITorahStorageLock.withLock(name: "database-mutation-\(storage.profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift:384:        try ITorahStorageLock.withLock(name: "database-mutation-\(storage.profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Core/OtzariaDatabaseAccessController.swift:193:            ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift:293:        ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift:294:            ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift:316:        try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift:317:            try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift:119:        return try ITorahStorageLock.withLock(name: "lexical-db-mutation") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaSearchIndexManager.swift:211:        return try ITorahStorageLock.withLock(name: "migration-\(profile)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaSearchIndexManager.swift:212:            try ITorahStorageLock.withLock(name: "database-mutation-\(profile)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaSearchIndexManager.swift:213:                try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profile)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaSearchIndexManager.swift:363:        try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaSearchIndexManager.swift:398:        try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaSearchIndexManager.swift:482:        return try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaTantivySearchRepository.swift:35:        return try ITorahStorageLock.withLock(name: "migration-\(profile)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaTantivySearchRepository.swift:36:            try ITorahStorageLock.withLock(name: "database-mutation-\(profile)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaTantivySearchRepository.swift:37:                try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profile)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaTantivySearchRepository.swift:138:        let prepared = try ITorahStorageLock.tryWithLock(name: "migration-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaTantivySearchRepository.swift:139:            try ITorahStorageLock.tryWithLock(name: "database-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Search/OtzariaTantivySearchRepository.swift:140:                try ITorahStorageLock.tryWithLock(name: "otzaria-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/Otzaria/Storage/ITorahSharedContainer.swift:709:        let completed = ITorahStorageLock.withLock(name: "migration-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/ZayitSearch/ZayitSearchDistribution.swift:166:        ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {
+3d915d1668b93de2819d666463370b20d5f5171a:Source/ZayitSearch/ZayitSearchDistribution.swift:665:        try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(profileID)") {

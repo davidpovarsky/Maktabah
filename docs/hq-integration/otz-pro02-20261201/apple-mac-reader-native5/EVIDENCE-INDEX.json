@@ -1,0 +1,75 @@
+{
+  "scope": "Actual native5, exact original13 assertion lines, corrected equal-direction fixture; product41source/runner unchanged. Full app/production/UI acceptance excluded.",
+  "files": [
+    {
+      "path": "ROOT-RESULT.json",
+      "bytes": 11136,
+      "sha256": "89639a8c481138f5f4866abea511d378768b19d7c71ff519f94b9d19bdea4259"
+    },
+    {
+      "path": "ROOT-COMMAND.json",
+      "bytes": 620,
+      "sha256": "12476c95cd76696736bb14abe2174262fb1718c3c4eedd923346a3fd6c0561e1"
+    },
+    {
+      "path": "ROOT-RUNNER.py",
+      "bytes": 4844,
+      "sha256": "8a1d10a9f0b57c656af9f1c8e5277192fbfe54f7c06a94b0512b39fe2b57a924"
+    },
+    {
+      "path": "SOURCE-POST-BINDING.json",
+      "bytes": 7009,
+      "sha256": "7277e9ba453218316efbcf31bcc27f74f0c54a2336ca1ba9b0ecfc0274fac50d"
+    },
+    {
+      "path": "root-runner.stdout",
+      "bytes": 80,
+      "sha256": "7b465cacba1284f1e8fddb745742ced348a8a6baf571e765aab1a266d9a25885"
+    },
+    {
+      "path": "root-runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apple-native5-inputs/INPUTS.json",
+      "bytes": 17643,
+      "sha256": "c97a5e2291528b2368cdba9a1b0456d25069a6524db9415fc3386e7c75697402"
+    },
+    {
+      "path": "apple-native5-inputs/native_run.py",
+      "bytes": 3183,
+      "sha256": "9957089e63e1a99e56925f3acc27a9576696690f82802942afaabb38baef3b34"
+    },
+    {
+      "path": "result/RESULT.json",
+      "bytes": 8933,
+      "sha256": "82834d551726fa72f4ee5afb63767fcd7c39f344acaed3f640d1fd0a6d76a38d"
+    },
+    {
+      "path": "result/toolchain.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "path": "result/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/run.stdout",
+      "bytes": 3227,
+      "sha256": "ae5b1d9152e5915081e30f46f967d9417f597fad9542090bf0bf3251a3c8eeeb"
+    },
+    {
+      "path": "result/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

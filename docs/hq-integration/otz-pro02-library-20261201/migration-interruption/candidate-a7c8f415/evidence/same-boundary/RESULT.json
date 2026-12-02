@@ -1,0 +1,411 @@
+{
+  "after_fresh_startup_tree": {
+    "PAIR-WITNESSES.json": {
+      "bytes": 43989,
+      "sha256": "a8440284bce9c9bd1d151832ebffc2d0b5257beacafa290edb2ac66ed884dc3d"
+    },
+    "PUBLISH-CHECKPOINT.json": {
+      "bytes": 669,
+      "sha256": "a56cdba61e25b702f978260c5ecbe956a0149c765880f889c95fe0d8a4dcffb8"
+    },
+    "READY-FOR-LEGACY-RETURN": {
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    },
+    "RECOVERY-PHASE1.json": {
+      "bytes": 161,
+      "sha256": "8d87e81592ad76b8d4e599fad8c9481951a4774a0d3e3fa23dc1a82dd6c82224"
+    },
+    "retained-unavailable-legacy/Otzaria/seforim-installation.json": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "retained-unavailable-legacy/Otzaria/seforim.db": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "shared/Otzaria/seforim-installation.json": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "shared/Otzaria/seforim.db": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "shared/notes-bookmarks-settings": {
+      "bytes": 63,
+      "sha256": "f29b7aa071a45cc9582c100950d59183394c6006fdec6876bfb540badc72b0f2"
+    }
+  },
+  "after_same_process_retry_tree": {
+    "LEGACY-RETURNED": {
+      "bytes": 37,
+      "sha256": "364a3b86b4795ffe825500da85be078d8bc3bee8834a4057523ed9841df60e9f"
+    },
+    "PAIR-WITNESSES.json": {
+      "bytes": 43989,
+      "sha256": "a8440284bce9c9bd1d151832ebffc2d0b5257beacafa290edb2ac66ed884dc3d"
+    },
+    "PUBLISH-CHECKPOINT.json": {
+      "bytes": 669,
+      "sha256": "a56cdba61e25b702f978260c5ecbe956a0149c765880f889c95fe0d8a4dcffb8"
+    },
+    "READY-FOR-LEGACY-RETURN": {
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    },
+    "RECOVERY-PHASE1.json": {
+      "bytes": 161,
+      "sha256": "8d87e81592ad76b8d4e599fad8c9481951a4774a0d3e3fa23dc1a82dd6c82224"
+    },
+    "legacy/Otzaria/seforim-installation.json": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "legacy/Otzaria/seforim.db": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "shared/Otzaria/seforim-installation.json": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "shared/Otzaria/seforim.db": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "shared/notes-bookmarks-settings": {
+      "bytes": 63,
+      "sha256": "f29b7aa071a45cc9582c100950d59183394c6006fdec6876bfb540badc72b0f2"
+    }
+  },
+  "before_kill_tree": {
+    "PAIR-WITNESSES.json": {
+      "bytes": 43989,
+      "sha256": "a8440284bce9c9bd1d151832ebffc2d0b5257beacafa290edb2ac66ed884dc3d"
+    },
+    "PUBLISH-CHECKPOINT.json": {
+      "bytes": 669,
+      "sha256": "a56cdba61e25b702f978260c5ecbe956a0149c765880f889c95fe0d8a4dcffb8"
+    },
+    "legacy/Otzaria/seforim-installation.json": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "legacy/Otzaria/seforim.db": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "shared/Otzaria/seforim-installation.json": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "shared/Otzaria/seforim-installation.json.migrating.1388895-9CC83257-2BF9-4A7A-A3FC-9A17570321D2": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "shared/Otzaria/seforim-installation.json.migration-backup.64919FC5-413F-4FA9-AE56-A84758119BAB": {
+      "bytes": 27,
+      "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+    },
+    "shared/Otzaria/seforim.db.migrating.1388895-9CC83257-2BF9-4A7A-A3FC-9A17570321D2": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "shared/Otzaria/seforim.db.migration-backup.64919FC5-413F-4FA9-AE56-A84758119BAB": {
+      "bytes": 16384,
+      "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+    },
+    "shared/Otzaria/seforim.db.migration-pending.json": {
+      "bytes": 941,
+      "sha256": "775a9e20acbfbc1a73269801d266309b72861e95fc858cccba05b71d79e92ac2"
+    },
+    "shared/notes-bookmarks-settings": {
+      "bytes": 63,
+      "sha256": "f29b7aa071a45cc9582c100950d59183394c6006fdec6876bfb540badc72b0f2"
+    }
+  },
+  "binary": {
+    "bytes": 772688,
+    "sha256": "036b2385fb6e1239d7b6f9b961a4da2f5e1744181b69589f38a9969786f478ea"
+  },
+  "cases": [
+    {
+      "case": "fresh_process_recovers_validated_pair_without_legacy_root",
+      "details": {
+        "destination_valid": true,
+        "incoming_metadata": true,
+        "incoming_payload": true,
+        "legacy_metadata_retained": true,
+        "legacy_payload_retained": true,
+        "unrelated_state": true
+      },
+      "effective_uid": 1000,
+      "recovery_pid": 1388896,
+      "status": "PASS"
+    },
+    {
+      "case": "same_recovery_process_retries_after_legacy_root_returns",
+      "details": {
+        "destination_valid": true,
+        "incoming_metadata": true,
+        "incoming_payload": true,
+        "legacy_metadata_retained": true,
+        "legacy_payload_retained": true,
+        "unrelated_state": true
+      },
+      "effective_uid": 1000,
+      "recovery_pid": 1388896,
+      "status": "PASS"
+    }
+  ],
+  "checkpoint": {
+    "api": "rename",
+    "boundary": "before-final-payload-move-after-metadata-publication",
+    "destination": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/shared/Otzaria/seforim.db",
+    "effective_uid": 1000,
+    "mechanism": "test-child-libc-rename-interposition",
+    "pid": 1388895,
+    "schema": "otz-pro02.owned-child-publication-checkpoint/1",
+    "source": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/shared/Otzaria/seforim.db.migrating.1388895-9CC83257-2BF9-4A7A-A3FC-9A17570321D2"
+  },
+  "checkpoint_binary": {
+    "bytes": 16664,
+    "sha256": "d77f0667edc9e8d7386a2a247de778b1cebf8246f726b52384bf0bd5938d25bb"
+  },
+  "checkpoint_compile_command": [
+    "/usr/bin/cc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/rename-checkpoint.so",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/rename-checkpoint.c",
+    "-ldl"
+  ],
+  "checkpoint_compile_exit": 0,
+  "checkpoint_compile_seconds": 0.21563723600411322,
+  "checkpoint_environment": {
+    "LD_PRELOAD": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/rename-checkpoint.so",
+    "OTZ_INTERRUPT_CHECKPOINT": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/PUBLISH-CHECKPOINT.json",
+    "OTZ_INTERRUPT_DESTINATION": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/shared/Otzaria/seforim.db"
+  },
+  "checkpoint_filesystem_verification": {
+    "backups": [
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/shared/Otzaria/seforim-installation.json.migration-backup.64919FC5-413F-4FA9-AE56-A84758119BAB",
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/shared/Otzaria/seforim.db.migration-backup.64919FC5-413F-4FA9-AE56-A84758119BAB"
+    ],
+    "backups_match_exact_previous_pair": true,
+    "destination_absent": true,
+    "metadata_matches_incoming": true,
+    "staged_matches_incoming": true
+  },
+  "checkpoint_receipt": {
+    "bytes": 669,
+    "sha256": "a56cdba61e25b702f978260c5ecbe956a0149c765880f889c95fe0d8a4dcffb8"
+  },
+  "checkpoint_source": {
+    "bytes": 4569,
+    "sha256": "e93fd8f215025e0257ef72f02c00ec4d0bdbe66d87b8bbb3c8b34b97e6e8e8dd"
+  },
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-I",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/sqlite-module",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/module-cache",
+    "-o",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/migration-interruption-controls",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/inputs/Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationInterruptionControls.swift"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 7.144038124999497,
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "darwin_crossprocess_locking_executed": false,
+  "effective_uid": 1000,
+  "finished_at": "2026-12-01T22:17:12.366643+00:00",
+  "fixture_adapter": {
+    "action": "Remove only original @main annotation; no old scenarios invoked",
+    "adapted": {
+      "bytes": 14797,
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    "original": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    }
+  },
+  "fixture_witnesses": {
+    "incomingMetadata": {
+      "bytes": 51,
+      "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+    },
+    "incomingPayload": {
+      "bytes": 16384,
+      "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+    },
+    "previousMetadata": {
+      "bytes": 27,
+      "sha256": "fef4f5e264944e40b361d99899793cddf740b67e8ab23bdcc16d9f72fd55e210"
+    },
+    "previousPayload": {
+      "bytes": 16384,
+      "sha256": "b96e55a1fc906c3c1c6b1264134e3525b1c5008a8a30ea6ac24fb9bd4718c750"
+    },
+    "settings": {
+      "bytes": 63,
+      "sha256": "f29b7aa071a45cc9582c100950d59183394c6006fdec6876bfb540badc72b0f2"
+    }
+  },
+  "host": "development-server",
+  "inputs": {
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 71390,
+      "sha256": "a7c8f41542589c8179b2ae85dda9ec167c82b521bca0b7c937ec0bef0e4207bb"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-interruption/MigrationInterruptionControls.swift": {
+      "bytes": 13965,
+      "sha256": "4ebce4d30421996fa59beb2441af84161514c01e2558e42877c6b3be728b9cdd"
+    },
+    "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift": {
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    }
+  },
+  "interprocess_installer_race_executed": false,
+  "legacy_unavailable": {
+    "configured_path": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/legacy",
+    "original_bytes_retained": true,
+    "retained_path_not_passed_to_product": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload/retained-unavailable-legacy",
+    "tree": {
+      "Otzaria/seforim-installation.json": {
+        "bytes": 51,
+        "sha256": "927e7d73b410b6896fd26d8e2efffc6876b237563ad60c8abffd11fef2ee5af0"
+      },
+      "Otzaria/seforim.db": {
+        "bytes": 16384,
+        "sha256": "8931a76d294bfa9a34d74f01fb353546b261708945d39ac8dbba86516b7ca3d1"
+      }
+    }
+  },
+  "native_ui": false,
+  "owned_child_cleanup": [],
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "power_loss_executed": false,
+  "prepare_command": [
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/migration-interruption-controls",
+    "prepare",
+    "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload"
+  ],
+  "prepare_exit": 0,
+  "prepare_rows": [
+    {
+      "database_bytes": 16384,
+      "effective_uid": 1000,
+      "status": "PASS_PREPARED_REAL_EQUAL_SIZE_DISTINCT_SQLITE"
+    }
+  ],
+  "prepare_seconds": 0.11617239899351262,
+  "previous_21_or_84_controls_executed": false,
+  "process_crash_executed": true,
+  "product_instrumentation": false,
+  "production_corpus": false,
+  "publisher": {
+    "command": [
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/migration-interruption-controls",
+      "publish-preload",
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload"
+    ],
+    "exit": -9,
+    "pid": 1388895,
+    "proven_stopped_identity": {
+      "cmdline": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/migration-interruption-controls publish-preload /mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload ",
+      "exe": "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/migration-interruption-controls",
+      "pid": 1388895,
+      "status": "Name:\tmigration-inter\nUmask:\t0002\nState:\tT (stopped)\nTgid:\t1388895\nNgid:\t0\nPid:\t1388895\nPPid:\t1388722\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 101 1000 \nNStgid:\t1388895\nNSpid:\t1388895\nNSpgid:\t1388895\nNSsid:\t1388895\nKthread:\t0\nVmPeak:\t   73136 kB\nVmSize:\t   73048 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23500 kB\nVmRSS:\t   23500 kB\nRssAnon:\t    1976 kB\nRssFile:\t   21524 kB\nRssShmem:\t       0 kB\nVmData:\t    4592 kB\nVmStk:\t     132 kB\nVmExe:\t     480 kB\nVmLib:\t   64488 kB\nVmPTE:\t     120 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/57837\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t00000000000004fc\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    "signal": {
+      "at": "2026-12-01T22:17:12.300301+00:00",
+      "only_owned_child": true,
+      "pid": 1388895,
+      "signal": "SIGKILL"
+    }
+  },
+  "recovery": {
+    "command": [
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/migration-interruption-controls",
+      "recover",
+      "/mnt/development/projects/otz-pro02-20261201/library/build/migration-interruption/final-a7c8f415/same-boundary/fixtures/metadata-published-before-payload"
+    ],
+    "exit": 0,
+    "legacy_restored_at": "2026-12-01T22:17:12.340107+00:00",
+    "phase1": {
+      "destination_valid": true,
+      "incoming_metadata": true,
+      "incoming_payload": true,
+      "legacy_metadata_retained": true,
+      "legacy_payload_retained": true,
+      "unrelated_state": true
+    },
+    "pid": 1388896,
+    "preload": false
+  },
+  "runner": {
+    "bytes": 13864,
+    "sha256": "c016dbb8f340383cca031f1a161228c0a33aa9c42c1d5adba4f48b175673d594"
+  },
+  "schema": "otz-pro02.library-process-interruption/1",
+  "scope": "Complete production source; own child killed only after proven actual libc rename boundary",
+  "sqlite_header": {
+    "bytes": 641556,
+    "sha256": "e4c7cbe26831b3d5f5d175a31efe50a919c2f38ce87ec85094d2ff1e729c29c8"
+  },
+  "sqlite_library": {
+    "bytes": 1468440,
+    "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+    "sha256": "cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
+  },
+  "started_at": "2026-12-01T22:17:04.651165+00:00",
+  "status": "PASS_EXECUTED_PROCESS_INTERRUPTION_CONTROLS",
+  "summary": {
+    "failed": 0,
+    "interprocess_installer_race_executed": false,
+    "native_ui": false,
+    "passed": 2,
+    "power_loss_executed": false,
+    "scope": "actual-27fa-owned-process-termination-and-fresh-recovery",
+    "skipped": 0
+  },
+  "user": "ubuntu"
+}

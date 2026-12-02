@@ -1,0 +1,40 @@
+{
+  "archive_offload_performed": false,
+  "at": "2026-12-01T22:23:26.116540+00:00",
+  "cleanup_performed": false,
+  "filesystem_free_bytes": 1531076608,
+  "measurement": "Independent du -s -B1 for each exact owned path; nested paths overlap and must not be summed.",
+  "paths": {
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa": {
+      "allocated_bytes": 823934976
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/Tests/HQ/otz-pro02-lock-qa-20261201": {
+      "allocated_bytes": 102400
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201": {
+      "allocated_bytes": 36405248
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/capsule-27fa-v1": {
+      "allocated_bytes": 180224
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/capsule-27fa-v1.tar.gz": {
+      "allocated_bytes": 32768
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/portable-shape-v1": {
+      "allocated_bytes": 17862656
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/portable-shape-v1/ModuleCache": {
+      "allocated_bytes": 17842176
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/portable-shape-v2": {
+      "allocated_bytes": 18321408
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/build/otz-pro02-lock-qa-20261201/portable-shape-v2/ModuleCache": {
+      "allocated_bytes": 17842176
+    },
+    "/mnt/development/projects/otz-pro02-20261201/performance-qa/docs/hq-integration/otz-pro02-lock-qa-20261201": {
+      "allocated_bytes": 61440
+    }
+  },
+  "retention": "Two module caches and executable remain; root chooses any later archive-aware cleanup. Unique raw logs and source/packet manifest are committed."
+}

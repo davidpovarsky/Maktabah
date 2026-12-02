@@ -1,0 +1,33 @@
+{
+  "verified_at_utc": "2026-12-01T22:52:30.316900+00:00",
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "branch": "codex/otz-pro02-mac-reader-20261201",
+  "product_source_manifest": "review4-source-manifest.json",
+  "product_source_manifest_sha256": "cf6aea8473ed8910a6612f260c629a2ed60dcfdc721474c6185898fbbfc1dd05",
+  "product_patch_sha256": "05a1c00c772712723d5a7841994111fc8069d0b119dabeb111494114a550ace3",
+  "product_files_unchanged_since_review4": 7,
+  "native5_archive_bytes": 14500,
+  "native5_archive_sha256": "f51619672d44c1b68b384042bfa79640ef5363f134afc40c25dd3b8423f59f44",
+  "native5_result_sha256": "82834d551726fa72f4ee5afb63767fcd7c39f344acaed3f640d1fd0a6d76a38d",
+  "native5_binary_sha256": "a57d8032017b15883453a1e1d1a66523c340b66007c5ed3bce3ec644c2613235",
+  "native5_compile_exit": 0,
+  "native5_run_exit": 0,
+  "native5_passed": 13,
+  "native5_failed": 0,
+  "native5_indexed_receipt_files_verified": 14,
+  "native5_post_execution_input_count": 43,
+  "native5_post_execution_inputs_all_match": true,
+  "native5_input_manifest_sha256": "c97a5e2291528b2368cdba9a1b0456d25069a6524db9415fc3386e7c75697402",
+  "native5_source_post_binding_sha256": "7277e9ba453218316efbcf31bcc27f74f0c54a2336ca1ba9b0ecfc0274fac50d",
+  "native5_original_assertions": "All 13 verbatim unchanged from native3/native4; fixture-only exact-he metadata correction.",
+  "historical_failures": "native3 and native4 each 12/13 retained unchanged; diagnostic shows only differing direction-control bytes.",
+  "scope": "Real AppKit original renderer/queue/TextKit component; explicit provider/catalog/window/preferences boundaries. Not whole product or production UI acceptance.",
+  "open_gates": [
+    "Original-owner macOS annotation-editor Save/Delete preflight preserving unsaved draft",
+    "Whole-product Apple compilation",
+    "Original-app production UI and accessibility acceptance"
+  ],
+  "worker_native_dispatch": false,
+  "worker_push": false,
+  "handoff": "README.md"
+}

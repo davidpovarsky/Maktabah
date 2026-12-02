@@ -1,0 +1,7 @@
+# Actual native4 diagnostic of the native3 fixture failure
+
+Actual job998de15e2cf2 ran22:26:10.483639–22:26:35.113863UTC, compilerexit0, runtime12/13, no compiler/runtime diagnostics. All41 source inputs and original runner were byte-identical to native3; only the diagnostic main changed. Every original assertion remained unchanged.
+
+The actual witness proves bodyEquality=false, oldOwnerFalse=true, staleRestoreFalse=true and defaultVersionIsNil=true. The old owner was captured/current before the change and refused afterward; current source readiness remained true and tokens changed (generation3 to5). Exact-A metadata is English while the held provider-default metadata is Hebrew. Actual source/display strings differ at direction marks: U+202A versus U+202B. The sole failed conjunct was therefore the equal-byte fixture precondition, not an observed failure of the three original owner/default guards. This diagnostic does not convert the historical12/13 to a PASS.
+
+The follow-up fixture will use matching language/direction while retaining distinct exact-selection/default requests, exact byte equality and the original13 assertions. Original renderer, queue, cache, provider and product code are unchanged. No app or production-data/UI acceptance is inferred. All43 declared files were independently rehashed after execution. Raw14-file index, exact root runner/command and complete actual output remain here. Native originals and binary remain onMac. The closed archive is14570B/SHAeb32899b0021d7c6bb303e603c02bae8749d3733768e567222dd777d311b6dc7.

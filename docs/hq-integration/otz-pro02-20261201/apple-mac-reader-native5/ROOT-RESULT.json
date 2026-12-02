@@ -1,0 +1,172 @@
+{
+  "scope": "Original AppKit Reader queue/TextKit component only; controlled provider/catalog/preferences. No app, Simulator, production corpus, UI/VoiceOver or release acceptance.",
+  "start_utc": "2026-12-01T22:35:36.661194+00:00",
+  "uid": 501,
+  "attempt": "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1",
+  "expected_packet_sha256": "7b82b856e0518b5621c079d6343daf11438bb754fce41e8eec4abd5fb57eea64",
+  "status": "COMPLETED",
+  "packet": {
+    "path": "/Users/m1/sentinelx/uploads/otz-pro02-20261201/apple-native5-inputs-7b82b856.tar.gz",
+    "bytes": 123869,
+    "sha256": "7b82b856e0518b5621c079d6343daf11438bb754fce41e8eec4abd5fb57eea64"
+  },
+  "admission": {
+    "utc": "2026-12-01T22:35:36.668043+00:00",
+    "memory_exit": 0,
+    "memory_free_percent": 44,
+    "disk_free_bytes": 80498130944
+  },
+  "tool_paths": {
+    "swiftc_exit": 0,
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swiftc_stderr": "",
+    "sdk_exit": 0,
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "sdk_stderr": ""
+  },
+  "runner_pid": 26110,
+  "runner_pgid": 26110,
+  "runner_start_utc": "2026-12-01T22:35:36.715936+00:00",
+  "remaining_owned_group_before_cleanup": [],
+  "end_utc": "2026-12-01T22:36:01.382318+00:00",
+  "elapsed_seconds": 24.668248583,
+  "runner_exit": 0,
+  "component_result": {
+    "path": "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/result/RESULT.json",
+    "bytes": 8933,
+    "sha256": "82834d551726fa72f4ee5afb63767fcd7c39f344acaed3f640d1fd0a6d76a38d",
+    "data": {
+      "scope": "Actual original AppKit renderer, SerialTaskQueue, payload binding, native apply and presentation methods with real NSTextView/NSScrollView/TextKit. Controlled section/catalog/archive, typography preferences, asset/progress boundaries. Not full app typecheck, production data, keyboard/VoiceOver or native UI acceptance.",
+      "inputs_sha256": "c97a5e2291528b2368cdba9a1b0456d25069a6524db9415fc3386e7c75697402",
+      "runner_sha256": "9957089e63e1a99e56925f3acc27a9576696690f82802942afaabb38baef3b34",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "machine": "arm64",
+      "status": "PASS",
+      "toolchain_exit": 0,
+      "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "compile_argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-D",
+        "MAC_READER_BOUNDARY",
+        "-D",
+        "MAC_READER_CANDIDATE",
+        "-module-cache-path",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/result/ModuleCache",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/Annotation.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ArabicTextRenderer.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/BookContent.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/BookPageCache.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/CleanedTextKey.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/FtsQueryParser.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/IbarotTextOptions.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/LegacyIdentityRegistry.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/LibraryBackendModels.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/LibraryStudyLayoutPreferences.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/NativeOuterBoundaries.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/NativeThemeBoundary.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalComputedTypography.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalContentAdapter.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalFetchByID.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalFontNames.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalFontPreference.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalMacState.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalNativeReaderMethods.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalNativeScroll.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalPayloadBinding.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalReaderMethods.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/OriginalReaderOwner.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/PlatformColor+Hex.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ProcessedArabicContent.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ReaderContentLoadCoordinator.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ReaderDestinationResolver.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ReaderInitialContentRequest.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ReaderScrollTarget.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/ReaderState.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/SearchMode.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/SearchResultItem.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/SefariaRef.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/SerialTaskQueue.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/String+Arabic.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/String+OtzariaText.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/String+Search.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/String+TextCleaning.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/TextStorage.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/sources/TextViewRenderable.swift",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/apple-native5-inputs/NativeQueueMain.swift",
+        "-o",
+        "/Users/m1/builds/Maktabah-otz-pro02-20261201/mac-reader-native5-attempt1/result/native-queue"
+      ],
+      "compile_exit": 0,
+      "run_exit": 0,
+      "binary_sha256": "a57d8032017b15883453a1e1d1a66523c340b66007c5ed3bce3ec644c2613235",
+      "checks": [
+        {
+          "passed": true,
+          "name": "original queued renderer applies real attributed NSTextStorage before receipt"
+        },
+        {
+          "passed": true,
+          "name": "actual completed native publication authorizes its owner"
+        },
+        {
+          "passed": true,
+          "name": "saved selection/highlight runs after actual original TextKit publication"
+        },
+        {
+          "passed": true,
+          "name": "non-first canonical focus survives absent alternate TOC title"
+        },
+        {
+          "passed": true,
+          "name": "original redraw keeps owning exact body and retires older rendered selection owner"
+        },
+        {
+          "passed": true,
+          "name": "original queued query/TOC/annotation helpers reject captured obsolete owner inside native mutations"
+        },
+        {
+          "passed": true,
+          "name": "old A native receipt cannot select/highlight/scroll current B"
+        },
+        {
+          "passed": true,
+          "name": "reentrant original selection callback revokes remaining native presentation"
+        },
+        {
+          "passed": true,
+          "name": "failed exact edition clears real old NSTextStorage and cannot return native authority"
+        },
+        {
+          "passed": true,
+          "name": "cancelled original provider cannot publish real native text"
+        },
+        {
+          "passed": true,
+          "name": "queued original render revalidates captured publication before native apply"
+        },
+        {
+          "passed": true,
+          "name": "equal-byte exact\u2192default preserves body but cannot revive old original token or native owner"
+        },
+        {
+          "passed": true,
+          "name": "legacy synchronous restore and original queued native highlight remain functional"
+        }
+      ],
+      "passed": 13,
+      "failed": 0
+    }
+  }
+}

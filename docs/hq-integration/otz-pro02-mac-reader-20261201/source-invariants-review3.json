@@ -1,0 +1,48 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "source_manifest_sha256": "d1416f5f2aa737e1c7acc00b776d4bd1a184c3b1c1bc5a672b79ae5187f4d954",
+  "checks": [
+    {
+      "name": "iOS/shared Reader content source unchanged after excluding macOS-only blocks",
+      "passed": true,
+      "evidence": "Exact UTF-8 comparison; excludes all #if os(macOS) blocks only. This is a source invariant, not Apple compilation."
+    },
+    {
+      "name": "Reader owner changed only macOS currentLocator branch",
+      "passed": true,
+      "evidence": "Original iOS getter tokens and every byte outside this getter are unchanged."
+    },
+    {
+      "name": "legacy macOS restore remains exact synchronous original method",
+      "passed": true,
+      "evidence": "Byte-exact original method body/declaration."
+    },
+    {
+      "name": "legacy controller restore selection/highlight/scroll order unchanged",
+      "passed": true,
+      "evidence": "Exact original tail from archive connection through pending restoration cleanup."
+    },
+    {
+      "name": "popover show and original dismissal callback unchanged",
+      "passed": true,
+      "evidence": "Show/setup prefix and cleanup closure byte exact; original numeric delegate body retained in else branch."
+    },
+    {
+      "name": "Source/Core/SearchEngine/SerialTaskQueue.swift unchanged",
+      "passed": true,
+      "evidence": "SHA256 945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375"
+    },
+    {
+      "name": "Source/Core/TextProcessing/ArabicTextRenderer.swift unchanged",
+      "passed": true,
+      "evidence": "SHA256 54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39"
+    },
+    {
+      "name": "exclusive product ownership",
+      "passed": true,
+      "evidence": "Only seven currently authorized source paths changed; editor path remains untouched."
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

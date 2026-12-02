@@ -1,0 +1,206 @@
+import Foundation
+struct ContentRenderPayload: Equatable, Sendable {
+    let bookId: Int?
+    let text: String
+    let content: BookContent?
+    let keepScrollPosition: Bool
+
+    init(bookId: Int? = nil, text: String, content: BookContent? = nil, keepScrollPosition: Bool = false) {
+        self.bookId = bookId
+        self.text = text
+        self.content = content
+        self.keepScrollPosition = keepScrollPosition
+    }
+
+    static func == (lhs: ContentRenderPayload, rhs: ContentRenderPayload) -> Bool {
+        lhs.bookId == rhs.bookId &&
+            lhs.content?.id == rhs.content?.id &&
+            lhs.keepScrollPosition == rhs.keepScrollPosition &&
+            lhs.text == rhs.text
+    }
+}
+
+/// A retained original invocation, including its existing resolver handoff.
+/// The selected tuple is captured before any suspension.
+struct MacReaderContentLoad: Sendable {
+    let invocation: ReaderInitialContentRequest
+    let version: LibraryTextVersionSelection?
+
+    @MainActor
+    func isCurrent(in reader: ReaderViewModel) -> Bool {
+        guard let book = reader.currentBook else { return false }
+        return invocation.isCurrent
+            && invocation.source.reader == ObjectIdentifier(reader)
+            && invocation.source.book == ObjectIdentifier(book)
+            && invocation.source.bookLocator == book.backendLocator
+            && invocation.source.backendGeneration == BackendCoordinator.shared.generation
+            && reader.selectedTextVersion == version
+    }
+
+    @MainActor
+    func cancel(in reader: ReaderViewModel) {
+        let task = isCurrent(in: reader) ? reader.backendLoadTask : nil
+        invocation.invalidate()
+        task?.cancel()
+    }
+}
+
+/// Actual published content, not the desired edition or a sampled current token.
+/// The native renderer captures this at the original payload callback.
+struct MacReaderContentPublication: Sendable {
+    let token: ReaderContentRequestToken
+    let version: LibraryTextVersionSelection?
+    let content: BookContent
+    private let readerID: ObjectIdentifier
+    private let bookID: ObjectIdentifier
+    private let backendGeneration: UInt64
+    private let destination: LibraryReaderDestination?
+    var focusLocator: TextLocator? { destination?.focusLocator }
+
+    @MainActor
+    init?(reader: ReaderViewModel, token: ReaderContentRequestToken,
+          version: LibraryTextVersionSelection?, content: BookContent) {
+        guard let book = reader.currentBook, book.backendLocator != nil else { return nil }
+        self.token = token; self.version = version; self.content = content
+        readerID = ObjectIdentifier(reader); bookID = ObjectIdentifier(book)
+        backendGeneration = BackendCoordinator.shared.generation
+        destination = reader.currentDestination
+        // updateContentState emits its payload before updating numeric IDs/state.
+        guard isCurrent(in: reader, requiresCompletedContent: false) else { return nil }
+    }
+
+    @MainActor
+    func isCurrent(in reader: ReaderViewModel, requiresCompletedContent: Bool = true) -> Bool {
+        guard let book = reader.currentBook,
+              readerID == ObjectIdentifier(reader), bookID == ObjectIdentifier(book),
+              backendGeneration == BackendCoordinator.shared.generation,
+              BackendCoordinator.shared.activeBackendID == token.backend,
+              reader.selectedTextVersion == version, reader.loadedBackendTextVersion == version,
+              reader.loadedBackendContentToken == token,
+              reader.currentDestination == destination,
+              reader.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: book.backendLocator),
+              reader.backendSection?.locator == token.sectionLocator,
+              content.backendLocator == token.sectionLocator,
+              content.nash.utf8.elementsEqual(reader.contentText.utf8) else { return false }
+        return !requiresCompletedContent
+            || (reader.hasCurrentBackendContent && reader.currentContentId == content.id)
+    }
+}
+
+
+extension ReaderViewModel {
+    func updateState(_ state: inout ReaderState) {
+        state.edit {
+            $0.currentBook = currentBook
+            $0.selectedTextVersion = selectedTextVersion
+            $0.currentLocator = currentBook?.backendLocator == nil ? nil
+                : (currentDestination?.focusLocator ?? currentDestination?.sectionLocator
+                    ?? backendSection?.locator ?? currentBook?.backendLocator)
+            $0.currentPage = currentPage
+            $0.currentID = currentID
+            $0.currentPart = currentPart
+        }
+    }
+    @discardableResult
+    func restore(from state: ReaderState) -> BookContent? {
+        guard state.hasContent else {
+            cleanUpState()
+            return nil
+        }
+
+        guard let book = state.currentBook else { return nil }
+
+        do {
+            try bookConnection.connect(archive: book.archive)
+            if AppConfig.isUsingBundleMode,
+               !BookArchiveIntegrator.shared.isBookIntegrated(book)
+            {
+                currentBook = nil
+                return nil
+            } else if currentBook?.id != book.id {
+                currentBook = book
+            }
+
+            loadTOC(book: book)
+
+            if let id = state.currentID,
+               let content = bookConnection.getContent(bkid: String(book.id), contentId: id)
+            {
+                updateContentState(with: content)
+                return content
+            }
+        } catch {
+            onError?(error)
+        }
+
+        return nil
+    }
+    func refreshCurrentPage(keepScrollPosition: Bool = true) {
+        if currentBook?.backendLocator != nil {
+            guard let token = loadedBackendContentToken, let content = contentPayload.content,
+                  let publication = MacReaderContentPublication(reader: self, token: token,
+                      version: loadedBackendTextVersion, content: content),
+                  publication.isCurrent(in: self) else { return }
+            contentPayload = ContentRenderPayload(bookId: currentBook?.id, text: content.nash,
+                content: content, keepScrollPosition: keepScrollPosition)
+            onPayloadChanged?(contentPayload)
+            guard publication.isCurrent(in: self) else { return }
+            onContentChanged?(content)
+            return
+        }
+        guard let currentBook, let currentID,
+              let content = bookConnection.getContent(
+                  bkid: "\(currentBook.id)",
+                  contentId: currentID
+              )
+        else { return }
+
+        contentPayload = ContentRenderPayload(bookId: currentBook.id, text: content.nash, content: content, keepScrollPosition: keepScrollPosition)
+        onPayloadChanged?(contentPayload)
+        onContentChanged?(content)
+    }
+    func beginMacBackendContent(book: BooksData, locator: TextLocator? = nil,
+                                initialContentID: Int? = nil,
+                                versionIntent: LibraryTextVersionIntent) -> MacReaderContentLoad? {
+        guard let work = book.backendLocator,
+              locator.map({ $0.backend == work.backend && $0.workKey == work.workKey }) ?? true else { return nil }
+        currentBook = book
+        applyTextVersion(versionIntent)
+        let request = locator.map { makeBackendContentRequest(locator: $0) }
+            ?? makeInitialContentRequest(initialContentId: initialContentID)
+        guard let request else { return nil }
+        let load = MacReaderContentLoad(invocation: request, version: selectedTextVersion)
+        if let locator { loadBackendContent(locator, continuing: request) }
+        else { loadInitialContent(initialContentId: initialContentID, continuing: request) }
+        return load.isCurrent(in: self) ? load : nil
+    }
+    func beginMacBackendRestore(from state: ReaderState) -> MacReaderContentLoad? {
+        guard state.hasContent, let book = state.currentBook else { return nil }
+        return beginMacBackendContent(book: book, locator: state.currentLocator,
+            initialContentID: state.currentID, versionIntent: .init(selection: state.selectedTextVersion))
+    }
+    func completeMacBackendContent(_ load: MacReaderContentLoad) async -> MacReaderContentPublication? {
+        // The original initial resolver may hand off once to its section task.
+        // Await those actual tasks; never poll, renew the invocation or adopt a
+        // different request's subsequently current token.
+        for _ in 0..<2 {
+            guard !Task.isCancelled, load.isCurrent(in: self),
+                  let state = load.invocation.state else { return nil }
+            if state.phase == .completed { break }
+            guard let task = backendLoadTask else { return nil }
+            await withTaskCancellationHandler {
+                await task.value
+            } onCancel: {
+                load.invocation.invalidate()
+                task.cancel()
+            }
+        }
+        guard !Task.isCancelled, load.isCurrent(in: self),
+              let state = load.invocation.state, state.phase == .completed,
+              let issuedToken = state.token, let content = contentPayload.content,
+              let publication = MacReaderContentPublication(reader: self, token: issuedToken,
+                  version: load.version, content: content),
+              publication.isCurrent(in: self) else { return nil }
+        return publication
+    }
+}

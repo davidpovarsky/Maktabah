@@ -1,0 +1,75 @@
+{
+  "scope": "Actual unchanged native3 product / diagnostic-only main; compilePASS/runtime12of13. All original assertions retained.",
+  "files": [
+    {
+      "path": "ROOT-RESULT.json",
+      "bytes": 12121,
+      "sha256": "85d3495b83b1d0c68d4262cffbed64af84c7fb968785759b84e3894cb1379b36"
+    },
+    {
+      "path": "ROOT-COMMAND.json",
+      "bytes": 675,
+      "sha256": "715e80ef0becac26a788deaf397be9675644a3b061338d3eade14c4a4ccf0a4a"
+    },
+    {
+      "path": "ROOT-RUNNER.py",
+      "bytes": 4888,
+      "sha256": "b37e89f23e865edfbed7f9ce86c1aca03e848f75aaa04d112bf43a096064be49"
+    },
+    {
+      "path": "SOURCE-POST-BINDING.json",
+      "bytes": 7095,
+      "sha256": "265e473653e756719cf246ea4119f3bb5847da1390dec3c648417004a0483a25"
+    },
+    {
+      "path": "root-runner.stdout",
+      "bytes": 82,
+      "sha256": "5747a5aa2604e3c0735f8b2d39cd892658ec96dfce68fc28d618a5904532cb7d"
+    },
+    {
+      "path": "root-runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apple-native4-diagnostic-inputs/INPUTS.json",
+      "bytes": 17643,
+      "sha256": "ea46f25ab6d56ae2addc862b40e12ce981aad6609f14c190bd1b47eff6d6fae6"
+    },
+    {
+      "path": "apple-native4-diagnostic-inputs/native_run.py",
+      "bytes": 3183,
+      "sha256": "9957089e63e1a99e56925f3acc27a9576696690f82802942afaabb38baef3b34"
+    },
+    {
+      "path": "result/RESULT.json",
+      "bytes": 9882,
+      "sha256": "0c5cd05387e5f8e2a3d40bbd1cbb1a9de15a1268a0400d34d857c912d71c92f8"
+    },
+    {
+      "path": "result/toolchain.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "path": "result/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/run.stdout",
+      "bytes": 3229,
+      "sha256": "58490f9aafa638719f4eec4ccfcfcf08a98cd270b250558f109f4361522e3f5e"
+    },
+    {
+      "path": "result/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

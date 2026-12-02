@@ -108,6 +108,13 @@ extension ReaderViewModel {
         guard contentRequestIsCurrent(request, book: book) else { return }
         backendLoadTask?.cancel()
         guard contentRequestIsCurrent(request, book: book) else { return }
+        #if os(macOS)
+        // Retire the previous native body before this original invocation suspends.
+        contentPayload = ContentRenderPayload(bookId: book.id, text: "")
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        onPayloadChanged?(contentPayload)
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        #endif
         backendLoadTask = Task { @MainActor [weak self] in
             defer { if Task.isCancelled { request.invalidate() } }
             guard let self, !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
@@ -178,6 +185,11 @@ extension ReaderViewModel {
                     self.contentText = error.localizedDescription
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
                     self.state = .error(error.localizedDescription)
+                    #if os(macOS)
+                    guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+                    self.onError?(error)
+                    guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+                    #endif
                     request.invalidate()
                     return
                 }
@@ -239,6 +251,12 @@ extension ReaderViewModel {
         guard contentRequestIsCurrent(request, book: book) else { return }
         state = .loading
         guard contentRequestIsCurrent(request, book: book) else { return }
+        #if os(macOS)
+        contentPayload = ContentRenderPayload(bookId: book.id, text: "")
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        onPayloadChanged?(contentPayload)
+        guard contentRequestIsCurrent(request, book: book) else { return }
+        #endif
         let scrollTarget: ReaderScrollTarget? = pendingReaderScrollTarget == .top ? .top : (pendingReaderScrollTarget == .bottom ? .bottom : nil)
         guard let token = contentLoadCoordinator.beginRequest(continuing: request,
             backend: effectiveSection.backend,
@@ -313,6 +331,11 @@ extension ReaderViewModel {
                 self.contentText = error.localizedDescription
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 self.state = .error(error.localizedDescription)
+                #if os(macOS)
+                guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+                self.onError?(error)
+                guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+                #endif
                 if self.contentRequestIsCurrent(request, book: book) { self.backendLoadTask = nil }
                 request.invalidate()
                 return
@@ -371,37 +394,4 @@ extension ReaderViewModel {
         }
     }
 
-    #if os(macOS)
-    /// Connects to book archive with bundle fallback (macOS only)
-    func connectBookWithBundleFallback(_ book: BooksData) async throws {
-        guard AppConfig.isUsingBundleMode else {
-            try bookConnection.connect(archive: book.archive)
-            return
-        }
-
-        guard !BookArchiveIntegrator.shared.isBookIntegrated(book) else {
-            try bookConnection.connect(archive: book.archive)
-            return
-        }
-
-        let confirmed = await BookIntegrateModalCenter.shared
-            .presentAndWaitForConfirmation(book: book)
-        guard confirmed else { throw CancellationError() }
-
-        defer {
-            Task { @MainActor in
-                BookIntegrateModalCenter.shared.dismiss()
-            }
-        }
-
-        try await BookArchiveIntegrator.shared.ensureBookIntegrated(
-            book,
-            onIntegrating: {
-                await BookIntegrateModalCenter.shared.showIntegrating()
-            }
-        )
-
-        try bookConnection.connect(archive: book.archive)
-    }
-    #endif
 }

@@ -1,0 +1,29 @@
+--- a/Source/Features/Annotations/macOS/OutlineView/AnnotationEditorVC.swift
++++ b/Source/Features/Annotations/macOS/OutlineView/AnnotationEditorVC.swift
+@@ -35,6 +35,8 @@
+     var onSave: ((Annotation) -> Void)?
+     var onDelete: ((Int64) -> Void)?
+     var onCancel: (() -> Void)?
++    /// Optional source-owner validation; refusal preserves the open editor.
++    var validatePersistence: (() -> Bool)?
+ 
+     override func viewDidLoad() {
+         super.viewDidLoad()
+@@ -108,6 +110,8 @@
+         updated.note = newNote.isEmpty ? nil : newNote
+         updated.tags = normalizedTags()
+ 
++        guard validatePersistence?() ?? true else { return }
++
+         if let onSave {
+             onSave(updated)
+         } else {
+@@ -128,6 +132,8 @@
+     @objc func deleteTapped() {
+         guard let id = annotation.id else { return }
+ 
++        guard validatePersistence?() ?? true else { return }
++
+         if let onDelete {
+             onDelete(id)
+         } else {

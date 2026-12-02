@@ -1,0 +1,11 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_APPLIED",
+  "prerequisite": "Original shared macOS AnnotationEditorVC validatePersistence opt-in Boolean preflight must be coordinated/applied by its owner before this consumer is compiled or used.",
+  "source_preimage_sha256": "da393ec0874b6615a2f01d784d33e1ce4542357fb75087a2537db76e742f9ed3",
+  "proposed_source_sha256": "0ea228cbf7c46d694c3ad23c783ae03443575366591c6bef1fbe59ca9416fc5e",
+  "patch_sha256": "fab10ed74feee90e6c7d49bd168a38b47b9cc981bebbadecb3f08229e40fb1ba",
+  "ownership": "Only already-owned TextView consumer, no AnnotationStore/editor source mutation.",
+  "lifetime": "Captures actual native publication/render owner once at editor creation; source/edition ABA cannot reauthorize it. The opt-in editor preflight checks before the original persistence callback and before dismissal; false keeps the editor/draft open. Source-specific refusal explains that no action occurred.",
+  "post_validation": "Actual onSave/onDelete callbacks still check the same captured owner; original storage and close paths remain otherwise unchanged.",
+  "not_claimed": "No native or original editor runtime execution yet; no durable edition field or stored-annotation historical edition inference."
+}

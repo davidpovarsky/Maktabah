@@ -1,0 +1,90 @@
+{
+  "scope": "Actual whole43cb/8d80 two-SDK typechecks; full original five-file closure with explicit AppConfigShim boundary; not lock repair, full App, native UI, installed-library, interruption or production acceptance.",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 1337,
+      "sha256": "57ade4e52ba68764e8fda7c45debb2813db39145eb295f34558b748cbaaddae8"
+    },
+    {
+      "path": "COMMANDS.json",
+      "bytes": 2681,
+      "sha256": "f972f9a33048a948db09f319737a2529c3648a3f5b3eafdb930c9d44dea678a3"
+    },
+    {
+      "path": "COMMAND-PATH-BINDING.json",
+      "bytes": 3037,
+      "sha256": "8ea3b1469f00e2da4050de4a50dcc2f426f53f9e917b80b5d7911e94a1d1ddbe"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 4252,
+      "sha256": "ad17cc1f2fe4d7e7c0e370f0c726768b14e6595168a024adecd96692f7bc8b7f"
+    },
+    {
+      "path": "ROOT-RESULT.json",
+      "bytes": 4051,
+      "sha256": "517c74baae89c9ac10f4b005fce5c789f82dadcb7c5c671a41538e7996a08807"
+    },
+    {
+      "path": "ROOT-COMMAND.json",
+      "bytes": 122,
+      "sha256": "571679b29deddebb6b4acfe22aa7cd972aef9412df0628c714a363a57b0913a3"
+    },
+    {
+      "path": "run-typechecks.py",
+      "bytes": 2385,
+      "sha256": "24bb00810d8903b0c5fe184b73da2b5a9fb36873b49c5921df30dc6886e9a252"
+    },
+    {
+      "path": "ROOT-RUNNER.py",
+      "bytes": 3502,
+      "sha256": "0197c52c6484f7d227e1333212068cefddd180b6a85640ffd4febbda99f3618e"
+    },
+    {
+      "path": "SOURCE-POST-BINDING.json",
+      "bytes": 984,
+      "sha256": "af710981fb97f562021cb7a6d3717b1779ca8d482ad0228e2deedc72c3210c6a"
+    },
+    {
+      "path": "root-runner.stdout",
+      "bytes": 406,
+      "sha256": "c3131d92afe6a650b9cf79db390b8333b3cb2313e5856e1ffada987c43d9c8db"
+    },
+    {
+      "path": "root-runner.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "ios/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ios/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "macos/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/INPUTS.json",
+      "bytes": 1299,
+      "sha256": "c7ac89125cb692058e319ab120810755fc0760ff9093bb1884349b3a6aed290c"
+    },
+    {
+      "path": "INPUT-PACKET.tar.gz",
+      "bytes": 16023,
+      "sha256": "a6270a682d37bef74c9f22c9b522a83614ec08353a67bcb0964d5e7f382ec862"
+    }
+  ]
+}

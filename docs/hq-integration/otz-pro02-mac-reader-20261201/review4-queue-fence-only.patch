@@ -1,0 +1,17 @@
+--- a/Source/UI/macOS/TextView/IbarotTextView.swift
++++ b/Source/UI/macOS/TextView/IbarotTextView.swift
+@@ -1173,7 +1173,13 @@
+                                     selection: NSRange?, query: String?, mode: SearchMode?,
+                                     nearDistance: Int, scrollPosition: CGPoint?,
+                                     annotation: Annotation? = nil, tocTitle: String? = nil) async -> Bool {
+-        guard await awaitBackendRender(publication), !Task.isCancelled else { return false }
++        guard await awaitBackendRender(publication), !Task.isCancelled,
++              let reader = viewModel, publication.isCurrent(in: reader),
++              renderedBackendPublication?.token == publication.token,
++              currentRenderResult?.sourceText.utf8.elementsEqual(publication.content.nash.utf8) == true else { return false }
++        // No suspension separates this ownership check from enqueue. A stale
++        // presentation must not join a replacement's queue, whose predecessor
++        // cancellation is intentionally retained by the original SerialTaskQueue.
+         let outcome = BackendPresentationOutcome()
+         let task = taskQueue.enqueue { [weak self] in
+             guard !Task.isCancelled else { return }

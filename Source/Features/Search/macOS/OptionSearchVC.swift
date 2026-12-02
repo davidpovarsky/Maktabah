@@ -703,13 +703,19 @@ extension OptionSearchVC: LibraryViewDelegate {
         }
 
         // Penggunaan Task sudah benar di sini, tidak perlu Task.detached lagi
-        await delegate?.didSelectBook(for: bookData, loadContent: false)
-        await itemDelegate?.didSelectResult(
-            for: book.bookId,
-            highlightText: searchText,
-            mode: viewModel.searchMode,
-            nearDistance: viewModel.nearDistance
-        )
+        if book.backendLocator != nil, bookData.backendLocator != nil,
+           let reader = itemDelegate as? IbarotTextVC {
+            await reader.didSelectBackendResult(book, book: bookData, query: searchText,
+                mode: viewModel.searchMode, nearDistance: viewModel.nearDistance)
+        } else {
+            await delegate?.didSelectBook(for: bookData, loadContent: false)
+            await itemDelegate?.didSelectResult(
+                for: book.bookId,
+                highlightText: searchText,
+                mode: viewModel.searchMode,
+                nearDistance: viewModel.nearDistance
+            )
+        }
         onSelectedItem?(
             book.bookId,
             searchField.stringValue,

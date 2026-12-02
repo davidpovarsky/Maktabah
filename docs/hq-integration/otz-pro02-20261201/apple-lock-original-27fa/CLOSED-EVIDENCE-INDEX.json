@@ -1,0 +1,201 @@
+{
+  "scope": "Actual original27fa Darwin experiment:9validcontrols,3observed invariant failures; not product or real installer/migration concurrency acceptance. Full original inputcapsule retained; binary/modulecache/fixtureownershipmarker excluded from transfer and remain onMac.",
+  "files": [
+    {
+      "path": "INPUT-CAPSULE.tar.gz",
+      "bytes": 29118,
+      "sha256": "003ae35e94b74880b387602e98af973db1e848115a7dc1e6362f36f18f0a0efd"
+    },
+    {
+      "path": "dispatch/ROOT-COMMAND.json",
+      "bytes": 271,
+      "sha256": "541a2458d1ef5976eb4e1a48d366e40e32aaf31ad01b41a1f6590295c8b1bc56"
+    },
+    {
+      "path": "dispatch/ROOT-RESULT.json",
+      "bytes": 15299,
+      "sha256": "0e5d3640719c07bd8e4c7b704d5831c97cc1553b203d01d657ff46635cbbdeaa"
+    },
+    {
+      "path": "dispatch/root-runner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dispatch/root-runner.stdout",
+      "bytes": 287,
+      "sha256": "e0519b0efb6d237c97be2bb6c2100220c055962f7df3c215b115989f166a0b1f"
+    },
+    {
+      "path": "result/COMPILE-COMMAND.json",
+      "bytes": 1516,
+      "sha256": "43b37b24f8b37daf2456e89cbbc838c5a16e6039c1d888d24822672aa37304e1"
+    },
+    {
+      "path": "result/EVIDENCE-MANIFEST.json",
+      "bytes": 5035,
+      "sha256": "1a84941f1b3a3dc66ca134cb1df03f7612f23c4d276ce34b4206d6004c29b661"
+    },
+    {
+      "path": "result/RESULT.json",
+      "bytes": 22008,
+      "sha256": "040fc369ed1e3481a1b0ee52b038be9de14f7e71bb24ea92113991973628136b"
+    },
+    {
+      "path": "result/challenger.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/challenger.stdout.jsonl",
+      "bytes": 1561,
+      "sha256": "aeb4d523307dd735da2d1322093f773e593a8cdb89eb5edc683042719a0b960c"
+    },
+    {
+      "path": "result/compile.EXECUTION.json",
+      "bytes": 1793,
+      "sha256": "a12e5d6066c7889912c393e4bc492d07bafd63389f89a07525fc06a977fd076b"
+    },
+    {
+      "path": "result/compile.stderr.log",
+      "bytes": 619,
+      "sha256": "6bf7e861b24b0156138e36a5bb368eab21addb62f4e620bcb6a8a6b1eec0031a"
+    },
+    {
+      "path": "result/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/fixtures/ownership/shared/Otzaria/.locks/database-mutation-production.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/fixtures/ownership/shared/Otzaria/.locks/migration-production.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/fixtures/ownership/shared/attempt-1-try.body",
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    {
+      "path": "result/fixtures/ownership/shared/attempt-2-try.body",
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    {
+      "path": "result/fixtures/ownership/shared/holder-entered.body",
+      "bytes": 28,
+      "sha256": "f070f2eec7d75cf18bc685f25b5f2771c778a450fda0f410f8b0ff70447bacb6"
+    },
+    {
+      "path": "result/fixtures/single/healthy-after/shared/Otzaria/.locks/otzpro02-original-lock.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/fixtures/single/healthy-after/shared/healthy-after-try.body",
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    {
+      "path": "result/fixtures/single/healthy-before/shared/Otzaria/.locks/otzpro02-original-lock.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/fixtures/single/healthy-before/shared/healthy-before-try.body",
+      "bytes": 30,
+      "sha256": "96b522cb1ccc4549864ac13832c2457f34c877cfc87133b35f8be69114efacb9"
+    },
+    {
+      "path": "result/fixtures/single/healthy-before/shared/healthy-before-with.body",
+      "bytes": 27,
+      "sha256": "93e818d9ba844a95ebdf57ec929a7837cda3b1cc5dfc387cde26ba0460124f03"
+    },
+    {
+      "path": "result/fixtures/single/lock-directory-is-file/shared/Otzaria/.locks",
+      "bytes": 33,
+      "sha256": "329bd344d01ada89444fec9055db95b3bef9c8c0dd4bb93df66ab67ede7b5fe5"
+    },
+    {
+      "path": "result/fixtures/single/lock-directory-is-file/shared/lock-directory-is-file-with.body",
+      "bytes": 27,
+      "sha256": "93e818d9ba844a95ebdf57ec929a7837cda3b1cc5dfc387cde26ba0460124f03"
+    },
+    {
+      "path": "result/fixtures/single/lock-file-is-directory/shared/lock-file-is-directory-with.body",
+      "bytes": 27,
+      "sha256": "93e818d9ba844a95ebdf57ec929a7837cda3b1cc5dfc387cde26ba0460124f03"
+    },
+    {
+      "path": "result/holder.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/holder.stdout.jsonl",
+      "bytes": 469,
+      "sha256": "5d3dde32ed7eae7be3ebfbcfff70fb7b220327a270c2c3ec8e1d98177ac1d8fb"
+    },
+    {
+      "path": "result/sdk-path.EXECUTION.json",
+      "bytes": 299,
+      "sha256": "367ee04b15ad97b43064e1e63cb1b9dc97572c547ee9f8e63ccae2eac2291bf4"
+    },
+    {
+      "path": "result/sdk-path.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/sdk-path.stdout.log",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "path": "result/single.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/single.stdout.jsonl",
+      "bytes": 5423,
+      "sha256": "8fd4f0503e37bcd1b20acbb70c62ad7ebd7c162bd23ceeb842832e054858a9cb"
+    },
+    {
+      "path": "result/swift-path.EXECUTION.json",
+      "bytes": 277,
+      "sha256": "683feb67d984baa62ad03d9e220e5f5b79e9d3308f0b69a6c3b06d621a227a43"
+    },
+    {
+      "path": "result/swift-path.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "result/swift-path.stdout.log",
+      "bytes": 94,
+      "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+    },
+    {
+      "path": "result/swift-version.EXECUTION.json",
+      "bytes": 354,
+      "sha256": "7ea7db4b82c2f690e830b467cd0387a50ab23dbfc13aa161a03170b186c99ba8"
+    },
+    {
+      "path": "result/swift-version.stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "result/swift-version.stdout.log",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    }
+  ],
+  "capsule_inputs_match_after": true
+}

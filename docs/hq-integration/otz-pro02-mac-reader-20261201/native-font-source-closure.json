@@ -1,0 +1,21 @@
+{
+  "base": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+  "calls": [
+    "Source/Core/TextProcessing/ArabicTextRenderer.swift:334:        let smallerFont = baseFont.withSize(baseFont.pointSize - 2)",
+    "Source/Core/TextProcessing/TextStorage.swift:91:            let footnoteFont = NSFont(name: fontName, size: fontSize - 2) ?? baseFont.withSize(fontSize - 2)",
+    "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift:210:            text.addAttribute(.font, value: font.withSize(max(1, font.pointSize * scale)), range: range)"
+  ],
+  "repository_definition_search_exit": 1,
+  "repository_definition_matches": [],
+  "actual_typealias": "Source/Extensions/PlatformColor+Hex.swift: macOS PlatformFont = NSFont; imports AppKit",
+  "typealias_full_original_in_native_packet": true,
+  "typealias_sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06",
+  "widget_extension": {
+    "path": "Source/Features/Widget/Config/TightArabicText.swift",
+    "sha256": "23ba8fb77d09c092f68aa9088159e73f7d81dab65726d0c32c6850f3bd76be1e",
+    "observed_member": "computedLineHeight only",
+    "withSize_definition": false
+  },
+  "apple_sdk_resolution": "NOT_ESTABLISHED by worker; no Apple diagnostic claimed, no shim or product API substitution",
+  "exact_native_compile_membership": 42
+}

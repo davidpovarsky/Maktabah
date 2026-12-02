@@ -1,0 +1,48 @@
+{
+  "scope": "Actual native4 diagnostic only; no product or original assertion changes.",
+  "job": "job998de15e2cf2",
+  "result_sha256": "0c5cd05387e5f8e2a3d40bbd1cbb1a9de15a1268a0400d34d857c912d71c92f8",
+  "closed_evidence_archive_sha256": "eb32899b0021d7c6bb303e603c02bae8749d3733768e567222dd777d311b6dc7",
+  "verified_closed_files": 14,
+  "compile_exit": 0,
+  "runtime_passed": 12,
+  "runtime_failed": 1,
+  "predicates": {
+    "bodyEquality": false,
+    "oldOwnerFalse": true,
+    "staleRestoreFalse": true,
+    "defaultVersionIsNil": true,
+    "ownerWasCaptured": true,
+    "ownerAtCapture": true,
+    "ownerAfterDefault": false,
+    "hasCurrentBackendContent": true
+  },
+  "scalar_differences": [
+    {
+      "offset": 0,
+      "explicit": 8234,
+      "default": 8235
+    },
+    {
+      "offset": 23,
+      "explicit": 8234,
+      "default": 8235
+    },
+    {
+      "offset": 48,
+      "explicit": 8234,
+      "default": 8235
+    }
+  ],
+  "actual_token_witness": {
+    "aToken": "B95E9781-F917-412F-B074-AF7BB024978E",
+    "defaultToken": "80414A46-202B-41FB-A032-0FCBFCF9A1D1",
+    "loadedToken": "80414A46-202B-41FB-A032-0FCBFCF9A1D1",
+    "aGeneration": 3,
+    "defaultGeneration": 5
+  },
+  "diagnosis": "Original body renderer inserts directional controls from source language. Explicit en and default he have equal visible words but different UTF-8. All token/owner/default predicates pass. The equal-byte fixture premise is false.",
+  "next_packet": "apple-native5-inputs.tar.gz",
+  "next_change": "Only this equal-byte case chooses exact Edition A/he matching unchanged default he metadata; original 13 assertions, product source and runner remain unchanged.",
+  "native5_execution": "ROOT_OWNED_PENDING"
+}
