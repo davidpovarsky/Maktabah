@@ -1,0 +1,20 @@
+{
+  "base": "2ec12cbaec40f5531380ba71b6c8a309636d8931",
+  "created_at": "2026-12-02T04:30:12.080985+00:00",
+  "files": {
+    "HANDOFF.md": {
+      "sha256": "49f3f8efdef8dcf731584a60d83c77da514513b3518b4525f5b342962d1498cc",
+      "size": 5797
+    },
+    "R4-CATEGORY-PREREQUISITE.json": {
+      "sha256": "4e0bb9632f2f8a8a889345e460109634e991ed7cdd80b11343352aa710c47325",
+      "size": 6701
+    }
+  },
+  "native_acceptance": false,
+  "shared_evidence_commit": "8a7db9c91a7b1766dea1f69b75353683fbd6f6a8",
+  "shared_runtime_sha256": "aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d",
+  "source_commit": "d85f464760befbe1a9444790e5c7547f73ae746e",
+  "source_path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+  "source_sha256": "cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320"
+}
