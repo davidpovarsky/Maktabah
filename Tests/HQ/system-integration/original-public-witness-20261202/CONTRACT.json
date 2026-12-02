@@ -1,0 +1,40 @@
+{
+  "contract": "otzaria-original-book-id-v1",
+  "source_revision_base": "efccd32cbbb87e993f7e7d5d81ea61a7549016d2",
+  "source_sha256": "7f14b1783b4a709a8bbcbb76ac0f2883a061694aa7758e085491ff76c2d63188",
+  "maximum_unique_supplied_keys": 6,
+  "proof": {
+    "suppliedWorkKey": "Unmodified actual input; 1...2048 UTF8 bytes",
+    "expectedBookIdArgument": 0,
+    "bookID": "Actual original resolveBook result.id; integer >0",
+    "canonicalWorkKey": "Actual result.backendLocator.workKey; 1...2048 UTF8 bytes",
+    "canonicalRoot": "Actual result.backendLocator.persistenceKey; otzaria legacyLine0",
+    "roundTripBookID": "Actual expected0 resolve(canonicalWorkKey).id == bookID",
+    "roundTripRoot": "Actual canonical lookup backendLocator.persistenceKey == canonicalRoot",
+    "publicWorkKey": "Exactly book:<bookID>",
+    "publicRoot": "Exactly otzaria|book:<bookID>|line:0",
+    "numericRoundTripBookID": "Actual expected0 resolve(publicWorkKey).id == bookID",
+    "numericRoundTripRoot": "Actual numeric lookup backendLocator.persistenceKey == canonicalRoot"
+  },
+  "raw_additions": {
+    "publicIdentityContract": "otzaria-original-book-id-v1, Otzaria only",
+    "contentsRequestedLocator": "Original encoded first selected TOC locator",
+    "contentsResolvedLocator": "Original encoded resolved source locator",
+    "contentsNavigation": "Actual queried original navigation; [] for non-root and every Otzaria read",
+    "relatedRequestedLocator": "Original encoded first selected raw relationship locator",
+    "relatedResolvedLocator": "Original encoded resolved source locator",
+    "relatedNavigation": "Actual queried original navigation; [] for non-root and every Otzaria read"
+  },
+  "joins": [
+    "Original raw catalog root must equal its proof.canonicalRoot; public expectation must equal proof.publicRoot.",
+    "Original selected raw work root and selected numeric raw segment independently prove the same actual DB id.",
+    "Original TOC entries retain raw selected workKey/order/positions; only public expectations map through the proof.",
+    "Original numeric normalization equals the selected numeric source; original related-prefix locators remain numeric.",
+    "All raw section/segment/previous/next locators have the proved public numeric work key and nonnegative legacyLine.",
+    "Otzaria requested work root resolves to the unchanged original section.locator, including0; no navigation substitution.",
+    "Other backend root resolution uses actual original navigation and unchanged raw section.",
+    "sourceText aliases primaryText; compact raw/presented/projected bytes and hashes remain separately bound."
+  ],
+  "cardinality": "2 catalog-window keys including selected root +1 numeric selected source +3 numeric related-prefix targets =6; cached reuse does not add rows.",
+  "native_executions": 0
+}

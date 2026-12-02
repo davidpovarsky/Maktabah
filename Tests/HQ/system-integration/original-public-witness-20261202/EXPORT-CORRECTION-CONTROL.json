@@ -1,0 +1,55 @@
+{
+  "finishedAt": "2026-12-02T01:13:09.202108+00:00",
+  "base": "efccd32cbbb87e993f7e7d5d81ea61a7549016d2",
+  "scope": "Complete extracted original/native witness logic with original read-only SQLite resolver, original mapper, strict Window and presentation/projection. Explicit provider/UI/source-owner fixtures. No Apple build or native execution.",
+  "fixtureSHA256": "be45e28d726565219325324fd4aafcb26bf565b571f8c62b0d4986249927d291",
+  "caseFilter": "complete original SQLite public identity and raw private catalog",
+  "runs": [
+    {
+      "role": "candidate",
+      "sourceSHA256": "7f14b1783b4a709a8bbcbb76ac0f2883a061694aa7758e085491ff76c2d63188",
+      "readActionInputsSHA256": "6fa465dd24b6aef3047ad58b0a5d5fb1278dda8e5dc69358862caa15b47d80cc",
+      "programSHA256": "2b58f3269fe206beab170f8ee271cfb83b4be6ed0ff02e13bf967ca8ac7b4032",
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-03/SQLite3",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-03/candidate/Control.swift",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-03/candidate/control"
+      ],
+      "compileExit": 0,
+      "exit": 0,
+      "stdoutSHA256": "64c3133b99e3e0457cd1a96b1ed9000ca9ad0e89d779790118cc773b28483c3d",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "cases": [
+          {
+            "name": "complete original SQLite public identity and raw private catalog",
+            "passed": true
+          }
+        ],
+        "passed": 1,
+        "role": "candidate",
+        "total": 1
+      }
+    }
+  ],
+  "databaseBefore": {
+    "ordinary.sqlite": "e2fe4486f639bc17016815314de621dbd9f8c3b265ba9260cdf4ebe671764c91",
+    "numeric-ambiguous.sqlite": "8abb2bc9f71d65ba87bec45f535911c15b9e7569ae28a70168ed9451f72eb12f",
+    "canonical-ambiguous.sqlite": "12255615eaae8e840f472a0aad57be27d7dfdc7d8c8c5da6508ed146d4e2ec9c",
+    "oversized.sqlite": "b0a8385ab1a01ae70bed7fa136eb5242f4382d5bbfea04133cfd14ab7e836ba4"
+  },
+  "databaseAfter": {
+    "ordinary.sqlite": "e2fe4486f639bc17016815314de621dbd9f8c3b265ba9260cdf4ebe671764c91",
+    "numeric-ambiguous.sqlite": "8abb2bc9f71d65ba87bec45f535911c15b9e7569ae28a70168ed9451f72eb12f",
+    "canonical-ambiguous.sqlite": "12255615eaae8e840f472a0aad57be27d7dfdc7d8c8c5da6508ed146d4e2ec9c",
+    "oversized.sqlite": "b0a8385ab1a01ae70bed7fa136eb5242f4382d5bbfea04133cfd14ab7e836ba4"
+  },
+  "readOnlyFixtureBytesUnchanged": true,
+  "sourceManifestSHA256": "e17241e4b3d98e0bd9f663b0a2ec56d8ff0fd0f8b4aa02a01ebdcdbee21a4367"
+}

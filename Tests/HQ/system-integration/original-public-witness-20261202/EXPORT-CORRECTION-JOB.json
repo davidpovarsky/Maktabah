@@ -1,0 +1,24 @@
+{
+  "id": "job_b10dac5d19f0",
+  "type": "job_result",
+  "source": "exec@host_d9371d7904a92eba",
+  "severity": "info",
+  "tool": "exec",
+  "host": "host_d9371d7904a92eba",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796173981.107024,
+  "started_at": "2026-12-02T01:13:01.179735+00:00",
+  "finished_at": "2026-12-02T01:13:09.219340+00:00",
+  "duration_s": 8.04,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 180,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"receipt\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-03/RESULT.json\", \"sha256\": \"80fcdf5a0dff21d52f8e8a2028479dc2e0e300c7fe92ca86af8ab0a31d70c4e0\", \"runs\": [{\"role\": \"candidate\", \"compileExit\": 0, \"exit\": 0, \"result\": {\"cases\": [{\"name\": \"complete original SQLite public identity and raw private catalog\", \"passed\": true}], \"passed\": 1, \"role\": \"candidate\", \"total\": 1}}], \"readOnly\": true}"
+}

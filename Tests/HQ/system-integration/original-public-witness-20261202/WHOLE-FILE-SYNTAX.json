@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-02T01:02:00.530048+00:00",
+  "sourceSHA256": "7f14b1783b4a709a8bbcbb76ac0f2883a061694aa7758e085491ff76c2d63188",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-swift-version",
+    "6",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitness/Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
+  ],
+  "exit": 0,
+  "scope": "Whole-file syntax only; no Apple SDK type check or native execution."
+}

@@ -1,0 +1,50 @@
+{
+  "initial": {
+    "id": "job_17133fd24dbe",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796173323.1086638,
+    "started_at": "2026-12-02T01:02:03.146597+00:00",
+    "finished_at": "2026-12-02T01:02:07.515650+00:00",
+    "duration_s": 4.37,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"receipt\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-01/RESULT.json\", \"sha256\": \"fa93969f596f2487b42cd43b17e49a175a6d3ccbf8a717ad5731b3e4e50ff368\", \"runs\": [{\"role\": \"baseline\", \"compileExit\": 1, \"exit\": null, \"result\": null}, {\"role\": \"candidate\", \"compileExit\": 1, \"exit\": null, \"result\": null}], \"readOnly\": true}"
+  },
+  "actual": {
+    "id": "job_c8fe5563b86c",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796173442.903578,
+    "started_at": "2026-12-02T01:04:02.933154+00:00",
+    "finished_at": "2026-12-02T01:04:20.351998+00:00",
+    "duration_s": 17.42,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"receipt\": \"/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-02/RESULT.json\", \"sha256\": \"62e018e74bd9732335092b685ef7ca3a6baa4bcb762fcaaab094675f2f2a4154\", \"runs\": [{\"role\": \"baseline\", \"compileExit\": 0, \"exit\": 1, \"result\": {\"cases\": [{\"error\": \"invalidLocator\", \"name\": \"complete original SQLite public identity and raw private catalog\", \"passed\": false}, {\"error\": \"invalidLocator\", \"name\": \"strict original Window selects actual nonfirst segment and byte-preserving compact\", \"passed\": false}, {\"error\": \"invalidLocator\", \"name\": \"actual Otzaria first unit preserves zero and never queries TOC navigation\", \"passed\": false}, {\"error\": \"invalidLocator\", \"name\": \"actual Otzaria first unit uses returned nonzero section root\", \"passed\": false}, {\"error\": \"invalidLocator\", \"name\": \"six distinct cached proof rows retain actual canonical and numeric roundtrips\", \"passed\": false}, {\"name\": \"genuine SQL rejects missing alias despite legacy positive-expected-id fallback\", \"passed\": true}, {\"name\": \"genuine SQL refuses numeric alias colliding with another actual filepath\", \"passed\": true}, {\"name\": \"genuine SQL refuses duplicate canonical path after slash normalization\", \"passed\": true}, {\"name\": \"oversized original private source key is refused\", \"passed\": true}, {\"name\": \"original fixture database handles are genuinely read-only\", \"passed\": true}, {\"name\": \"refuse malformed raw source sectionBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source segmentBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source previousBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source nextBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source foreignBackend\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativeSection\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativeSegment\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativePrevious\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativeNext\", \"passed\": true}, {\"name\": \"refuse malformed raw source wrongPosition\", \"passed\": true}, {\"name\": \"refuse malformed raw source duplicate\", \"passed\": true}, {\"name\": \"refuse malformed raw source missingFocus\", \"passed\": true}, {\"name\": \"fixture still requires two genuine distinct original catalog books\", \"passed\": true}, {\"name\": \"fixture still rejects an empty actual TOC\", \"passed\": true}, {\"name\": \"fixture still rejects empty actual relationships\", \"passed\": true}, {\"name\": \"initial selection URL must belong to the actual database owner\", \"passed\": true}, {\"name\": \"changed original database generation during actual SQLite read refuses publication\", \"passed\": true}, {\"name\": \"changed original profile after source read refuses publication\", \"passed\": true}, {\"name\": \"changed original selection revision after source read refuses publication\", \"passed\": true}, {\"name\": \"actual source display mode is observed and a translation mode is refused\", \"passed\": true}, {\"name\": \"already cancelled original witness performs no successful publication\", \"passed\": true}, {\"name\": \"unchanged sefaria original navigation and source bytes\", \"passed\": true}, {\"name\": \"unchanged sefariaEmbedded original navigation and source bytes\", \"passed\": true}], \"passed\": 28, \"role\": \"baseline\", \"total\": 33}}, {\"role\": \"candidate\", \"compileExit\": 0, \"exit\": 0, \"result\": {\"cases\": [{\"name\": \"complete original SQLite public identity and raw private catalog\", \"passed\": true}, {\"name\": \"strict original Window selects actual nonfirst segment and byte-preserving compact\", \"passed\": true}, {\"name\": \"actual Otzaria first unit preserves zero and never queries TOC navigation\", \"passed\": true}, {\"name\": \"actual Otzaria first unit uses returned nonzero section root\", \"passed\": true}, {\"name\": \"six distinct cached proof rows retain actual canonical and numeric roundtrips\", \"passed\": true}, {\"name\": \"genuine SQL rejects missing alias despite legacy positive-expected-id fallback\", \"passed\": true}, {\"name\": \"genuine SQL refuses numeric alias colliding with another actual filepath\", \"passed\": true}, {\"name\": \"genuine SQL refuses duplicate canonical path after slash normalization\", \"passed\": true}, {\"name\": \"oversized original private source key is refused\", \"passed\": true}, {\"name\": \"original fixture database handles are genuinely read-only\", \"passed\": true}, {\"name\": \"refuse malformed raw source sectionBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source segmentBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source previousBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source nextBook\", \"passed\": true}, {\"name\": \"refuse malformed raw source foreignBackend\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativeSection\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativeSegment\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativePrevious\", \"passed\": true}, {\"name\": \"refuse malformed raw source negativeNext\", \"passed\": true}, {\"name\": \"refuse malformed raw source wrongPosition\", \"passed\": true}, {\"name\": \"refuse malformed raw source duplicate\", \"passed\": true}, {\"name\": \"refuse malformed raw source missingFocus\", \"passed\": true}, {\"name\": \"fixture still requires two genuine distinct original catalog books\", \"passed\": true}, {\"name\": \"fixture still rejects an empty actual TOC\", \"passed\": true}, {\"name\": \"fixture still rejects empty actual relationships\", \"passed\": true}, {\"name\": \"initial selection URL must belong to the actual database owner\", \"passed\": true}, {\"name\": \"changed original database generation during actual SQLite read refuses publication\", \"passed\": true}, {\"name\": \"changed original profile after source read refuses publication\", \"passed\": true}, {\"name\": \"changed original selection revision after source read refuses publication\", \"passed\": true}, {\"name\": \"actual source display mode is observed and a translation mode is refused\", \"passed\": true}, {\"name\": \"already cancelled original witness performs no successful publication\", \"passed\": true}, {\"name\": \"unchanged sefaria original navigation and source bytes\", \"passed\": true}, {\"name\": \"unchanged sefariaEmbedded original navigation and source bytes\", \"passed\": true}], \"passed\": 33, \"role\": \"candidate\", \"total\": 33}}], \"readOnly\": true}"
+  }
+}
