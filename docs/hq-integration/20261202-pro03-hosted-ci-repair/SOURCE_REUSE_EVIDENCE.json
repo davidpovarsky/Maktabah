@@ -1,0 +1,491 @@
+{
+  "schema": "otz-pro03-ci-repair-original-source-reuse-read/1",
+  "scope": "READ_ONLY_ORIGINAL_PREDICATES_NO_GATE_OR_PREPARER_EXECUTION",
+  "base": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+  "observations": [
+    {
+      "controller_file": "ORIGINAL-REBINDING-PREDICATES.json",
+      "bytes": 19964,
+      "sha256": "e4607af9069f40a178cb705fa379ae5f7991f54ecde5f4874597b74d3b9c3776",
+      "original_observations": [
+        {
+          "path": "Scripts/CI/original_editor_hosted_admission.py",
+          "bytes": 46227,
+          "sha256": "750368b224c6e64bdeee7f2525126e72076e8259e2ae7037db0e2ae97ac535f8",
+          "lines": [
+            {
+              "line": 616,
+              "text": "def current_app_source(root, config, api):"
+            },
+            {
+              "line": 617,
+              "text": "    \"\"\"Use the same exact product and generated project/privacy predicates as local builds.\"\"\""
+            },
+            {
+              "line": 618,
+              "text": "    validate_configuration(config)"
+            },
+            {
+              "line": 619,
+              "text": "    binding = config['app_source_binding']"
+            },
+            {
+              "line": 620,
+              "text": "    actual = api['read_json'](api['owned_path'](root, 'Scripts/CI/hq-stage2-focused-apple.inputs.json'))"
+            },
+            {
+              "line": 621,
+              "text": "    require(actual.get('final_product_source') == binding, 'Hosted SDK does not select the exact final app source')"
+            },
+            {
+              "line": 622,
+              "text": "    helper = runpy.run_path(str(api['owned_path'](root, 'Scripts/CI/final_integration_source.py')))"
+            },
+            {
+              "line": 623,
+              "text": "    return helper['verify'](root, Path(root) / binding['manifest'], binding['sha256'])"
+            }
+          ]
+        },
+        {
+          "path": "Scripts/CI/runtime27-original-editor-native.py",
+          "bytes": 57951,
+          "sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8",
+          "lines": [
+            {
+              "line": 191,
+              "text": "def source_context(*, projection_output=None, require_current_build=False):"
+            },
+            {
+              "line": 192,
+              "text": "    require(re.fullmatch(r\"[a-f0-9]{40}\", SOURCE), \"Reviewed process-resume application source is not frozen\")"
+            },
+            {
+              "line": 193,
+              "text": "    head = git(\"rev-parse\", \"HEAD\")"
+            },
+            {
+              "line": 194,
+              "text": "    require(head == os.environ[\"EXPECTED_CHECKOUT_SHA\"], \"Wrong immutable qualification checkout\")"
+            },
+            {
+              "line": 195,
+              "text": "    subprocess.run([\"git\", \"merge-base\", \"--is-ancestor\", SOURCE, head], cwd=ROOT, check=True, timeout=90)"
+            },
+            {
+              "line": 196,
+              "text": "    dependency_adoption = qualified_dependency_source()"
+            },
+            {
+              "line": 197,
+              "text": "    sdk_input = selected_sdk_input()"
+            },
+            {
+              "line": 198,
+              "text": "    local = sdk_input.get(\"producer_kind\") == \"local-mac\""
+            },
+            {
+              "line": 199,
+              "text": "    hosted = sdk_input.get(\"hosted_input_schema\") is not None"
+            },
+            {
+              "line": 200,
+              "text": "    mac_source, hosted_source, projection = None, None, None"
+            },
+            {
+              "line": 201,
+              "text": "    if local:"
+            },
+            {
+              "line": 202,
+              "text": "        runpy.run_path(str(ROOT / \"Scripts/CI/original_editor_local_admission.py\"))[\"validate_configuration\"](sdk_input)"
+            },
+            {
+              "line": 203,
+              "text": "        composition = composed_product_source(historical_control_source=HISTORICAL_CONTROL_SOURCE)"
+            },
+            {
+              "line": 204,
+              "text": "        source_binding = json.loads((ROOT / \"Scripts/CI/hq-stage2-focused-apple.inputs.json\").read_bytes()).get(\"final_product_source\")"
+            },
+            {
+              "line": 205,
+              "text": "        if source_binding is not None:"
+            },
+            {
+              "line": 206,
+              "text": "            require(source_binding == {\"manifest\": \"Scripts/CI/final-integration-source.inputs.json\","
+            },
+            {
+              "line": 207,
+              "text": "                                       \"sha256\": \"4d6da0883818fe730218e8f3b3222c47cb536e15b37cdf5fe5e929bfce7d1ece\"},"
+            },
+            {
+              "line": 208,
+              "text": "                    \"Unreviewed integrated source profile\")"
+            },
+            {
+              "line": 209,
+              "text": "            mac_source = runpy.run_path(str(ROOT / \"Scripts/CI/final_integration_source.py\"))[\"verify\"]("
+            },
+            {
+              "line": 210,
+              "text": "                ROOT, ROOT / source_binding[\"manifest\"], source_binding[\"sha256\"])"
+            },
+            {
+              "line": 211,
+              "text": "        else:"
+            },
+            {
+              "line": 212,
+              "text": "            mac_source = runpy.run_path(str(ROOT / \"Scripts/CI/original_editor_mac_source.py\"))[\"verify\"]("
+            },
+            {
+              "line": 213,
+              "text": "                ROOT, MAC_SOURCE_INPUTS, MAC_SOURCE_SHA256)"
+            },
+            {
+              "line": 214,
+              "text": "        product_source, hanlin = mac_source[\"application_source_sha\"], mac_source[\"hanlin_source\"]"
+            },
+            {
+              "line": 215,
+              "text": "        projection = runpy.run_path(str(ROOT / \"Scripts/CI/original_editor_mac_projection.py\"))[\"verify\"]("
+            },
+            {
+              "line": 216,
+              "text": "            ROOT, mac_source, ADMISSION, require_current_build=require_current_build)"
+            },
+            {
+              "line": 217,
+              "text": "        if projection_output:"
+            },
+            {
+              "line": 218,
+              "text": "            write(OUT / projection_output, projection)"
+            },
+            {
+              "line": 219,
+              "text": "    elif hosted:"
+            },
+            {
+              "line": 220,
+              "text": "        api = runpy.run_path(str(ROOT / \"Scripts/CI/hq-original-editor-distribution.py\"))"
+            },
+            {
+              "line": 221,
+              "text": "        helper = runpy.run_path(str(ROOT / \"Scripts/CI/original_editor_hosted_admission.py\"))"
+            },
+            {
+              "line": 222,
+              "text": "        composition = composed_product_source(historical_control_source=HISTORICAL_CONTROL_SOURCE)"
+            },
+            {
+              "line": 223,
+              "text": "        hosted_source = helper[\"current_app_source\"](ROOT, sdk_input, api)"
+            },
+            {
+              "line": 224,
+              "text": "        product_source, hanlin = hosted_source[\"application_source_sha\"], hosted_source[\"hanlin_source\"]"
+            },
+            {
+              "line": 225,
+              "text": "        projection = runpy.run_path(str(ROOT / \"Scripts/CI/original_editor_mac_projection.py\"))[\"verify\"]("
+            },
+            {
+              "line": 226,
+              "text": "            ROOT, hosted_source, ADMISSION, require_current_build=require_current_build)"
+            },
+            {
+              "line": 227,
+              "text": "        if projection_output:"
+            },
+            {
+              "line": 228,
+              "text": "            write(OUT / projection_output, projection)"
+            },
+            {
+              "line": 229,
+              "text": "    else:"
+            },
+            {
+              "line": 230,
+              "text": "        composition = composed_product_source()"
+            },
+            {
+              "line": 231,
+              "text": "        product_source, hanlin = SOURCE, QUALIFIED_HANLIN"
+            },
+            {
+              "line": 232,
+              "text": "    trees = {path: git(\"rev-parse\", \"HEAD:\" + path) for path in"
+            },
+            {
+              "line": 233,
+              "text": "             [\"Source\", \"Vendor\", \"Maktabah.xcodeproj\", \"Maktabah-iOSUITests\"]}"
+            },
+            {
+              "line": 234,
+              "text": "    require(all(value == git(\"rev-parse\", product_source + \":\" + path) for path, value in trees.items()),"
+            },
+            {
+              "line": 235,
+              "text": "            \"Reviewed original-editor consumer application or test changed\")"
+            },
+            {
+              "line": 236,
+              "text": "    inputs = json.loads((ROOT / \"Scripts/CI/hq-stage2-focused-apple.inputs.json\").read_text())"
+            },
+            {
+              "line": 237,
+              "text": "    require(inputs[\"application_source_sha\"] == product_source and inputs[\"hanlin_gitlink\"] == hanlin"
+            },
+            {
+              "line": 238,
+              "text": "            and all(inputs[\"application_trees\"][path] == trees[path]"
+            },
+            {
+              "line": 239,
+              "text": "                for path in [\"Source\", \"Vendor\", \"Maktabah.xcodeproj\"]), \"Stage2 pins do not bind the reviewed consumer\")"
+            },
+            {
+              "line": 240,
+              "text": "    original = runpy.run_path(str(ROOT / \"Scripts/CI/completion-focused-native.py\"))"
+            },
+            {
+              "line": 241,
+              "text": "    execution_inputs = original[\"exact_working_inputs\"]([\"Scripts/CI\", \".github/workflows\", \"Maktabah-iOSUITests\", \"tools\"])"
+            },
+            {
+              "line": 242,
+              "text": "    return {\"checkout_sha\": head, \"application_source_sha\": product_source, \"application_trees\": trees,"
+            },
+            {
+              "line": 243,
+              "text": "            \"qualified_dependency_adoption\": dependency_adoption, \"source_composition\": composition,"
+            },
+            {
+              "line": 244,
+              "text": "            \"mac_source_composition\": mac_source,"
+            },
+            {
+              "line": 245,
+              "text": "            **({\"hosted_source_composition\": hosted_source} if hosted else {}),"
+            },
+            {
+              "line": 246,
+              "text": "            \"generated_projection_contract\": projection[\"binding\"] if projection else None,"
+            },
+            {
+              "line": 247,
+              "text": "            \"execution_inputs\": execution_inputs, \"sdk_admission_sha256\": digest(ADMISSION),"
+            },
+            {
+              "line": 248,
+              "text": "            \"native116_catalog_sha256\": digest(FULL), \"release114_manifest_sha256\": digest(RELEASE)}"
+            },
+            {
+              "line": 249,
+              "text": ""
+            },
+            {
+              "line": 250,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "path": "Scripts/CI/runtime27-build-handoff.py",
+          "exit": 128,
+          "stderr": "fatal: path 'Scripts/CI/runtime27-build-handoff.py' does not exist in '01660f612e88fa2725d52b9b6b5b23937c9a2ba2'\n"
+        },
+        {
+          "preparation_receipt_directory": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-hosted-candidate-934-20261202/original-source-preparation-attempt01",
+          "entries": [
+            {
+              "name": "RESULT.json",
+              "dir": false,
+              "bytes": 1403
+            },
+            {
+              "name": "START.json",
+              "dir": false,
+              "bytes": 727
+            },
+            {
+              "name": "stderr.log",
+              "dir": false,
+              "bytes": 0
+            },
+            {
+              "name": "stdout.log",
+              "dir": false,
+              "bytes": 224
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "controller_file": "ORIGINAL-SOURCE-REUSE-CLOSURE.json",
+      "bytes": 36679,
+      "sha256": "de05e82f59ecd1c6e8c468dfdd4663d9c9cc67fbd392990792b5b00ae41194b0",
+      "original_observations": [
+        {
+          "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-hosted-candidate-934-20261202/original-source-preparation-attempt01/START.json",
+          "bytes": 727,
+          "sha256": "8e430aa309fe283eae1a321299cc5886524885ac5e8ddd3dccc14c96d5de007f",
+          "text": "{\n  \"started_at\": \"2026-12-02T08:37:34.539497+00:00\",\n  \"argv\": [\n    \"python3\",\n    \"-B\",\n    \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/Scripts/CI/prepare-system-phase-source.py\",\n    \"--root\",\n    \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202\",\n    \"--review\",\n    \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-hosted-candidate-934-20261202/SOURCE_REVIEW.json\",\n    \"--review-sha256\",\n    \"a92e5f66e8cb0d723c953441101af9493e06125c53271c7fcfb3f6ba4046ad39\"\n  ],\n  \"source\": \"934c1581383225a2ea0178f72e5713b5a0b32f77\",\n  \"scope\": \"Original source metadata preparation only\",\n  \"timeout_seconds\": 600\n}\n"
+        },
+        {
+          "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-hosted-candidate-934-20261202/original-source-preparation-attempt01/RESULT.json",
+          "bytes": 1403,
+          "sha256": "a636f98c79fee57b5aff9ac0b21078a5f39a788c0bf83d35f587f6cab31df034",
+          "text": "{\n  \"started_at\": \"2026-12-02T08:37:34.539497+00:00\",\n  \"finished_at\": \"2026-12-02T08:40:09.887825+00:00\",\n  \"elapsed_seconds\": 155.3481635460048,\n  \"exit_code\": 0,\n  \"timed_out\": false,\n  \"scope\": \"ORIGINAL_SOURCE_METADATA_PREPARATION_NO_NATIVE\",\n  \"head\": \"934c1581383225a2ea0178f72e5713b5a0b32f77\",\n  \"git_status\": \" M Scripts/CI/final-integration-source.inputs.json\\n M Scripts/CI/hq-stage2-focused-apple.inputs.json\\n M Scripts/CI/hq-stage2-otzaria-test-additions.json\\n M Scripts/CI/reader-full-v32-ui-observation.inputs.json\\n M Scripts/CI/reader-full-v40-ui-observation.inputs.json\\n M Tests/HQ/system-integration/release/phase-source/r2-prepared.json\\n\",\n  \"files\": {\n    \"stdout.log\": {\n      \"bytes\": 224,\n      \"sha256\": \"a09f26adfb9f1afbfa14af97942a9c604c39d8e1f0521ef0792d94c747c5022a\",\n      \"text\": \"{\\n  \\\"status\\\": \\\"SOURCE_BOUND_NATIVE_NOT_RUN\\\",\\n  \\\"phase\\\": \\\"R2\\\",\\n  \\\"application_source_sha\\\": \\\"934c1581383225a2ea0178f72e5713b5a0b32f77\\\",\\n  \\\"manifest_sha256\\\": \\\"5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b\\\"\\n}\\n\"\n    },\n    \"stderr.log\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"text\": \"\"\n    }\n  },\n  \"manifest\": {\n    \"bytes\": 743690,\n    \"sha256\": \"5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b\",\n    \"source\": \"934c1581383225a2ea0178f72e5713b5a0b32f77\"\n  }\n}\n"
+        },
+        {
+          "path": "Scripts/CI/original_editor_hosted_admission.py",
+          "bytes": 46227,
+          "sha256": "750368b224c6e64bdeee7f2525126e72076e8259e2ae7037db0e2ae97ac535f8",
+          "text": "129: def validate_configuration(config):\n130:     require(config.get('hosted_input_schema') == INPUT_SCHEMA\n131:             and config.get('producer_kind') == 'github-actions'\n132:             and config.get('artifact_kind') == 'private-release-asset'\n133:             and config.get('repository') == REPOSITORY, 'Wrong explicit hosted SDK input route')\n134:     variant = VARIANTS.get(config.get('variant'))\n135:     require(variant is not None and all(config.get(key) == variant[key] for key in\n136:             ('schema', 'configuration', 'platform', 'job_name'))\n137:             and config.get('architectures') == ['arm64'], 'Unreviewed hosted SDK platform or configuration')\n138:     require(not ({'artifact_id', 'framework_artifact', 'evidence_artifact', 'local_execution',\n139:                   'local_execution_sha256', 'local_receipts', 'runtime_qualification_producer'} & set(config)),\n140:             'Hosted private assets cannot borrow Actions-artifact or local-execution identities')\n141:     require(all(positive(config.get(key)) for key in ('repository_id', 'run_id', 'run_attempt', 'job_id', 'archive_bytes'))\n142:             and config['run_attempt'] == 1 and config.get('head_branch') == BRANCH\n143:             and config.get('workflow_path') == WORKFLOW\n144:             and hex_digest(config.get('source_sha'), 40) and hex_digest(config.get('source_tree'), 40)\n145:             and hex_digest(config.get('native_source_tree'), 40),\n146:             'Unfinalized hosted source/run/job identity')\n147:     for name in ('archive_sha256', 'distribution_manifest_sha256', 'qualification_sha256',\n148:                  'original_source_sha256', 'hanlin_source_sha256'):\n149:         require(hex_digest(config.get(name)), 'Unfinalized hosted SDK digest: ' + name)\n150:     require(config.get('public_host_contract_sha256') == PUBLIC_CONTRACT,\n151:             'Hosted SDK requires its exact complete reviewed public contract')\n152:     toolchain = config.get('toolchain', {})\n153:     require(toolchain.get('xcode') == 'Xcode 27.0\\nBuild version 27A266a'\n154:             and toolchain.get('sdk_version') == '27.0'\n155:             and isinstance(toolchain.get('swift'), str) and toolchain['swift'], 'Unfrozen hosted Apple toolchain')\n156:     require(isinstance(config.get('shared_runtime'), dict)\n157:             and config['shared_runtime'].get('kind') == 'original-shared-implementations/1',\n158:             'Hosted input omits original shared-runtime admission')\n159:     current_ownership.selected(config)\n160:     binding = config.get('app_source_binding', {})\n161:     require(set(binding) == {'manifest', 'sha256'}\n162:             and binding['manifest'] == 'Scripts/CI/final-integration-source.inputs.json'\n163:             and hex_digest(binding['sha256']), 'Hosted input lacks its current app source binding')\n164:     observed = config.get('producer_observation', {})\n165:     require(set(observed) == {'path', 'bytes', 'sha256'} and positive(observed['bytes'])\n166:             and observed['bytes'] <= 16 * 1024**2 and hex_digest(observed['sha256'])\n167:             and relative_path(observed['path']).parts[:2] == ('Scripts', 'CI')\n168:             and observed['path'].endswith('.json'), 'Missing committed original producer observation')\n169:     transport = config.get('hosted_transport', {})\n170:     require(transport.get('schema') == MIRROR_SCHEMA and transport.get('repository') == MIRROR_REPOSITORY\n171:             and positive(transport.get('release_id')) and transport.get('draft') is True\n172:             and isinstance(transport.get('tag_name'), str) and transport['tag_name']\n173:             and hex_digest(transport.get('target_commitish'), 40)\n174:             and set(transport.get('assets', {})) == transport_roles(config),\n175:             'Missing exact private mirror transport')\n176:     paths, source_ids, mirror_ids = [], [], []\n177:     for role, row in transport['assets'].items():\n178:         require(set(row) == {'source', 'mirror', 'path'}, 'Malformed mirror mapping: ' + role)\n179:         source, mirror = exact_asset(row['source']), exact_asset(row['mirror'])\n180:         require(source['size'] == mirror['size'] and source['digest'] == mirror['digest'],\n181:                 'Mirror changes original SDK bytes: ' + role)\n182:         paths.append(relative_path(row['path'], build=True))\n183:         source_ids.append(source['id'])\n184:         mirror_ids.append(mirror['id'])\n185:         if role != 'framework_archive':\n186:             require(source['size'] <= 16 * 1024**2, 'Oversized hosted JSON sidecar: ' + role)\n187:     require(len(set(paths)) == len(paths) and len(set(source_ids)) == len(source_ids)\n188:             and len(set(mirror_ids)) == len(mirror_ids), 'Aliased hosted source, mirror or destination')\n189:     destination = relative_path(config['distribution_root'], build=True)\n190:     require(all(not path.is_relative_to(destination) and not destination.is_relative_to(path)\n191:                 and not any(other != path and path.is_relative_to(other) for other in paths) for path in paths),\n192:             'Hosted distribution and input destinations overlap')\n193:     aliases = {'framework_archive': ('archive_path', 'archive_sha256'),\n194:                'framework_distribution': ('distribution_manifest_path', 'distribution_manifest_sha256'),\n195:                'hanlin_source': ('hanlin_source_path', 'hanlin_source_sha256')}\n196:     for role, (path_key, sha_key) in aliases.items():\n197:         row = transport['assets'][role]\n198:         require(config.get(path_key) == row['path'] and config[sha_key] == row['source']['digest'][7:],\n199:                 'Hosted input aliases disagree: ' + role)\n200:     require(config['archive_bytes'] == transport['assets']['framework_archive']['source']['size'],\n201:             'Hosted archive size aliases disagree')\n202:     for role, key in [('qualification', 'qualification_sha256'), ('original_source', 'original_source_sha256'),\n203:                       ('public_host_contract', 'public_host_contract_sha256')]:\n204:         require(transport['assets'][role]['source']['digest'] == 'sha256:' + config[key],\n205:                 'Hosted sidecar digest aliases disagree: ' + role)\n206:     if config['schema'] == PRODUCTION_SCHEMA:\n207:         require(config.get('control_sha') == config['source_sha'] and hex_digest(config.get('native_source_tree'), 40)\n208:                 and config.get('hosted_execution_sha256') == transport['assets']['release_execution']['source']['digest'][7:]\n209:                 and isinstance(config.get('distribution_files'), dict) and config['distribution_files']\n210:                 and isinstance(config.get('hosted_receipts'), dict), 'Incomplete exact hosted Release producer facts')\n211:         if config['platform'] == 'iphoneos':\n212:             require(config.get('signing_team_id') == 'NA6HPWARQ2', 'Release SDK changed its original app signing team')\n213:     debug_job.workflow_conclusion(config)\n214:     return variant\n215: \n216: "
+        },
+        {
+          "path": "Scripts/CI/final_integration_source.py",
+          "bytes": 52757,
+          "sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+          "text": "440: def verify(root, manifest, expected_sha256):\n441:     root = Path(root).resolve(strict=True)\n442:     manifest = Path(manifest)\n443:     name = manifest.relative_to(root).as_posix() if manifest.is_absolute() else manifest.as_posix()\n444:     require(re.fullmatch(r\"[a-f0-9]{64}\", expected_sha256 or \"\"), \"Unfrozen source manifest digest\")\n445:     raw = committed_bytes(root, name)\n446:     require(sha(raw) == expected_sha256, \"Reviewed integrated manifest bytes changed\")\n447:     value = json.loads(raw)\n448:     verify_shape(value)\n449:     source = value[\"application_source_sha\"]\n450:     for before, after in [(HISTORICAL_SOURCE, INTEGRATION_BASE), (INTEGRATION_BASE, source), (source, \"HEAD\")]:\n451:         subprocess.run([\"git\", \"merge-base\", \"--is-ancestor\", before, after], cwd=root, check=True, timeout=90)\n452:     for revision in value[\"accepted_components\"].values():\n453:         subprocess.run([\"git\", \"merge-base\", \"--is-ancestor\", revision, source], cwd=root, check=True, timeout=90)\n454:     trees = {path: text(root, \"rev-parse\", source + \":\" + path) for path in ROOTS}\n455:     require(value[\"application_trees\"] == trees\n456:             and trees == {path: text(root, \"rev-parse\", \"HEAD:\" + path) for path in ROOTS},\n457:             \"Current product or XCTest trees differ from the reviewed integrated source\")\n458:     verify_rows(root, value)\n459:     require(text(root, \"rev-parse\", source + \":Vendor/HanlinSDK\") == value[\"hanlin_source\"],\n460:             \"Shared Hanlin source differs\")\n461:     lock = json.loads(git(root, \"show\", source + \":\" + LOCK))\n462:     pins = {row[\"identity\"]: row[\"state\"][\"revision\"] for row in lock[\"pins\"]}\n463:     require(pins.get(\"swift-ai-sdk\") == value[\"swift_ai_sdk_source\"], \"Shared Swift AI SDK source differs\")\n464:     vendor_review = None\n465:     if requires_reviewed_vendor(root, source) or \"reviewed_vendor_source\" in value:\n466:         vendor_review = verify_reviewed_vendor(root, source, value.get(\"reviewed_vendor_source\"))\n467:     else:\n468:         vendor_delta = text(root, \"diff\", \"--name-only\", HISTORICAL_SOURCE, source, \"--\", \"Vendor\").splitlines()\n469:         require(vendor_delta == [\"Vendor/HanlinSDK\"], \"An original engine or shared vendor changed without review\")\n470:     for path, expected in value[\"preserved_historical_receipts\"].items():\n471:         current = committed_bytes(root, path)\n472:         require(sha(current) == expected and current == git(root, \"show\", INTEGRATION_BASE + \":\" + path),\n473:                 \"Historical receipt was edited or relabelled: \" + path)\n474:     additions_raw = committed_bytes(root, ADDITIONS)\n475:     additions = json.loads(additions_raw)\n476:     prior_additions = json.loads(git(root, \"show\", INTEGRATION_BASE + \":\" + ADDITIONS))\n477:     verify_additions(prior_additions, additions, text(root, \"rev-parse\", source + \":\" + PROJECT))\n478:     project = git(root, \"show\", source + \":\" + PROJECT)\n479:     require(b\"Tests/OccurrenceSwift\" not in project,\n480:             \"Standalone original engine tests entered the application project\")\n481:     before = json.loads(git(root, \"show\", INTEGRATION_BASE + \":\" + INPUTS))\n482:     after_raw = committed_bytes(root, INPUTS)\n483:     transition = verify_build_binding(before, json.loads(after_raw), value, name, expected_sha256,\n484:                                       sha(additions_raw), vendor_review)\n485:     result = {\"manifest_sha256\": expected_sha256, \"historical_control_source\": value[\"historical_control_source\"],\n486:             \"previous_application_source\": HISTORICAL_SOURCE, \"application_source_sha\": source,\n487:             \"application_trees\": trees, \"hanlin_source\": value[\"hanlin_source\"],\n488:             \"swift_ai_sdk_source\": value[\"swift_ai_sdk_source\"],\n489:             \"additional_product_objects_verified\": len(value[\"product_delta\"]),\n490:             \"product_paths\": [row[\"path\"] for row in value[\"product_delta\"]],\n491:             \"build_input_sha256\": sha(after_raw),\n492:             \"preserved_build_inputs_sha256\": value[\"preserved_build_inputs_canonical_sha256\"],\n493:             \"new_native_build_required\": True, \"new_runtime_acceptance_required\": True,\n494:             \"native_stageb_qualified\": False}\n495:     if vendor_review is not None:\n496:         result.update(reviewed_vendor_source=vendor_review, reviewed_build_input_transition=transition)\n497:     return result\n498: \n499: \n500: # A separately reviewed closed transition. The prior contract remains immutable.\n501: SEMANTIC_REVIEW_SOURCE = \"a0e3b05df9d914cc886b843524915c509f70a852\"\n502: SEMANTIC_REVIEW_PATH = \"Scripts/CI/reviewed-vendor-semantics.inputs.json\"\n503: SEMANTIC_REVIEW_SHA256 = \"8423dae0002cce697d48a1a11d43fdae0a2a06f5c143420a56247fae8ed4e208\"\n504: SEMANTIC_REVIEW_TREE = \"2fb868bdbe5d2d52735e857a24933918ff658cef\"\n505: SEMANTIC_HELPER = \"Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js\"\n506: SEMANTIC_OBJC_PATH = \"Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m\"\n507: SEMANTIC_JS_PATHS = sorted([*VENDOR_JS_PATHS, SEMANTIC_HELPER])\n508: SEMANTIC_NATIVE_PATHS = sorted([VENDOR_NATIVE_PATH, SEMANTIC_OBJC_PATH])\n509: SEMANTIC_VENDOR_DELTA = sorted([path for path in VENDOR_JS_PATHS if not path.endswith(\"/ChavrusaRoot.js\")]\n510:                               + [SEMANTIC_HELPER, *SEMANTIC_NATIVE_PATHS])\n511: SEMANTIC_REVIEW_PATHS = sorted(set(VENDOR_REVIEW_PATHS) | set(SEMANTIC_VENDOR_DELTA))\n512: \n513: "
+        },
+        {
+          "reviewed_driver_definition": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2:Scripts/CI/runtime27_release_handoff.py:113:def reviewed_driver_inputs(root):\n",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "controller_file": "ORIGINAL-DRIVER-BINDING.json",
+      "bytes": 7354,
+      "sha256": "b8237949de5177ecf2c33878124944151447beb4ecebbecb352d20eb41d60a68",
+      "original_observations": [
+        {
+          "path": "Scripts/CI/runtime27_release_handoff.py",
+          "bytes": 24671,
+          "sha256": "3365ca68ebc3bbd09cdd29acd1822e1576ef5152d1aa767379386ab7bc439a42",
+          "text": "113: def reviewed_driver_inputs(root):\n114:     \"\"\"The source auditor handles app/dependencies; also bind actual CI/test bytes.\n115: \n116:     Pods' separately audited project/privacy generation is outside these roots.\n117:     A changed helper or test must not inherit the immutable checkout's identity.\n118:     \"\"\"\n119:     raw = subprocess.check_output([\n120:         \"git\", \"ls-tree\", \"-r\", \"-z\", \"HEAD\", \"--\", WORKFLOW, \"Scripts/CI\",\n121:         \"Maktabah-iOSUITests\", \"Maktabah-iOSNativeTests\", \"docs/hq-integration/runtime27\",\n122:         \"tools/verify_xcresult_zero_skips.py\", *MENU_SOURCE_INPUTS\n123:     ], cwd=root, timeout=120)\n124:     expected = {}\n125:     for entry in raw.split(b\"\\0\"):\n126:         if entry:\n127:             meta, name = entry.split(b\"\\t\", 1)\n128:             require(meta.split()[1] == b\"blob\", \"Unexpected handoff driver gitlink\")\n129:             expected[name.decode(\"utf-8\")] = meta.split()[2].decode()\n130:     require(expected, \"Missing reviewed handoff source inventory\")\n131:     # The hosted producer validates these original witnesses against their pinned\n132:     # SHA-256 values; the handoff must also bind both actual files to this checkout.\n133:     require(set(MENU_SOURCE_INPUTS).issubset(expected),\n134:             \"Missing pinned original menu source witnesses from reviewed inventory\")\n135:     actual = subprocess.check_output([\"git\", \"hash-object\", \"--no-filters\", \"--stdin-paths\"],\n136:         cwd=root, input=(\"\\n\".join(expected) + \"\\n\").encode(), timeout=120).decode().splitlines()\n137:     require(actual == list(expected.values()), \"Actual workflow/helper/test bytes differ from immutable source\")\n138:     return {\"files\": len(expected), \"sha256\": hashlib.sha256(\n139:         json.dumps(expected, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()}"
+        },
+        {
+          "path": "Scripts/CI/runtime27-debug-consumer.py",
+          "bytes": 46000,
+          "sha256": "bea33dfd29ea152580b598bf3f6f0173af7730c9e7d4e0a2d71737a8f3c5e34a",
+          "text": "122: def source_context(root, admission, *, current_build=False):\n123:     selected_debug(root, admission)\n124:     # The original current_app_source invokes the complete, committed original\n125:     # source gate. The existing native driver also checks generated projection,\n126:     # current product trees, original history and every execution input byte.\n127:     with environment({\"ORIGINAL_EDITOR_HOSTED_ADMISSION\": admission}):\n128:         original = module(root, \"runtime27-original-editor-native.py\")\n129:         source = original[\"source_context\"](require_current_build=current_build)\n130:     source[\"reviewed_driver_inputs\"] = handoff.reviewed_driver_inputs(root)\n131:     return source"
+        }
+      ]
+    },
+    {
+      "controller_file": "CONTROL-LOGS-AND-BINDING-SCOPE.json",
+      "bytes": 19888,
+      "sha256": "f92737b30d470389d52d72ee3ba3cfdb402aa3985bf5581d1c11af02ee5be3c4",
+      "original_observations": [
+        {
+          "kind": "binding_scope",
+          "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/Scripts/CI/final-integration-source.inputs.json",
+          "bytes": 743690,
+          "sha256": "5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b",
+          "top_keys": [
+            "accepted_components",
+            "application_source_sha",
+            "application_trees",
+            "hanlin_source",
+            "historical_application_source",
+            "historical_control_source",
+            "integration_base",
+            "native_qualified",
+            "preserved_build_inputs_canonical_sha256",
+            "preserved_historical_receipts",
+            "previous_source_binding",
+            "product_delta",
+            "product_roots",
+            "reviewed_build_input_transition",
+            "reviewed_vendor_source",
+            "schema",
+            "scope",
+            "swift_ai_sdk_source"
+          ],
+          "changed_helper_references": []
+        },
+        {
+          "kind": "binding_scope",
+          "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/Scripts/CI/hq-stage2-focused-apple.inputs.json",
+          "bytes": 5317,
+          "sha256": "74c3aa25265dc8df04860e7a6278590e2d771f62bb56192f0a620dd3954a4eb5",
+          "top_keys": [
+            "application_source_sha",
+            "application_trees",
+            "artifacts",
+            "embedded_js_overlay_paths",
+            "engine_producer_sha",
+            "engine_trees",
+            "final_product_source",
+            "hanlin_gitlink",
+            "mac_shared_composition",
+            "otzaria_test_additions_sha256",
+            "rebuild_zayit_framework",
+            "resource_bundle_sha256",
+            "resource_producer_sha",
+            "resources",
+            "sefaria_gitlink"
+          ],
+          "changed_helper_references": []
+        },
+        {
+          "kind": "binding_scope",
+          "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json",
+          "bytes": 16095,
+          "sha256": "5c8b29fc0a91511aac8c2a7e49a30553f006df30f68d13126d9b72a07048bc69",
+          "top_keys": [
+            "app_source_binding",
+            "architectures",
+            "archive_bytes",
+            "archive_path",
+            "archive_sha256",
+            "artifact_kind",
+            "configuration",
+            "current_hosted_ownership",
+            "distribution_manifest_path",
+            "distribution_manifest_sha256",
+            "distribution_root",
+            "hanlin_source_path",
+            "hanlin_source_sha256",
+            "head_branch",
+            "host_pod_versions_scope",
+            "hosted_input_schema",
+            "hosted_transport",
+            "job_id",
+            "job_name",
+            "native_source_tree",
+            "native_stageb_qualified",
+            "original_source_sha256",
+            "physical_device_qualified",
+            "platform",
+            "producer_kind",
+            "producer_observation",
+            "public_host_contract_sha256",
+            "qualification_sha256",
+            "repository",
+            "repository_id",
+            "run_attempt",
+            "run_id",
+            "schema",
+            "shared_runtime",
+            "source_sha",
+            "source_tree",
+            "successful_debug_job_scope",
+            "toolchain",
+            "variant",
+            "workflow_path"
+          ],
+          "changed_helper_references": []
+        }
+      ]
+    }
+  ]
+}

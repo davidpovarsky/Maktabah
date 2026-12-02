@@ -11,6 +11,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
@@ -296,6 +297,184 @@ class R27Boundaries(unittest.TestCase):
                 MOD.observe(self.api, self.environment)
 
 
+class DraftVisibilityAPI(FakeAPI):
+    """Original transport harness with explicitly synthetic visibility responses."""
+    def __init__(self, context, job):
+        super().__init__(context, job)
+        self.posts = self.exact_reads = self.post_lists = 0
+        self.hidden_lists = 0
+        self.list_mutation = self.exact_mutation = None
+        self.read_error = self.post_error = None
+
+    def request(self, endpoint, method='GET', payload=None):
+        if method == 'POST':
+            self.posts += 1
+            value = super().request(endpoint, method, payload)
+            if self.post_error:
+                raise self.post_error
+            return value
+        if endpoint.endswith('/releases/17'):
+            self.exact_reads += 1
+            if self.read_error:
+                raise self.read_error
+            value = super().request(endpoint, method, payload)
+            return self.exact_mutation(value) if self.exact_mutation else value
+        return super().request(endpoint, method, payload)
+
+    def paged(self, endpoint):
+        rows = super().paged(endpoint)
+        if endpoint.endswith('/releases') and self.posts:
+            self.post_lists += 1
+            if self.post_lists <= self.hidden_lists:
+                return []
+            return self.list_mutation(rows) if self.list_mutation else rows
+        return rows
+
+
+class DraftVisibilityBoundaries(unittest.TestCase):
+    setUp = R27Boundaries.setUp
+    tearDown = R27Boundaries.tearDown
+    identity = R27Boundaries.identity
+
+    def selected(self):
+        context = self.identity()
+        api = DraftVisibilityAPI(self.context, self.job)
+        tag = 'otzaria-runtime27-release-native-' + self.head[:12] + '-run77-a1'
+        return api, context, tag, []
+
+    def create(self, api, context, tag, observations):
+        return MOD.create_draft(api, context, tag, self.transport, observations=observations)
+
+    def test_immediate_exact_visibility_uses_one_post_and_preserves_original_guard(self):
+        api, context, tag, observations = self.selected()
+        with mock.patch.object(MOD.time, 'sleep') as pause:
+            self.assertEqual(self.create(api, context, tag, observations), 17)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 1))
+        self.assertEqual(observations[-1]['matching_ids'], [17])
+        pause.assert_not_called()
+
+    def test_two_zero_lists_then_exact_visibility_never_reposts(self):
+        api, context, tag, observations = self.selected()
+        api.hidden_lists = 2
+        with mock.patch.object(MOD.time, 'sleep') as pause:
+            self.assertEqual(self.create(api, context, tag, observations), 17)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 3, 3))
+        rows = [row for row in observations if row['operation'] == 'created-draft-complete-list']
+        self.assertEqual([row['matching_count'] for row in rows], [0, 0, 1])
+        self.assertEqual(pause.call_args_list, [mock.call(2), mock.call(2)])
+
+    def test_persistent_zero_refuses_at_finite_round_bound_and_retains_observations(self):
+        api, context, tag, observations = self.selected()
+        api.hidden_lists = 100
+        with mock.patch.object(MOD.time, 'sleep') as pause, \
+                self.assertRaisesRegex(RuntimeError, 'bounded complete-list'):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 3, 3))
+        self.assertEqual(pause.call_count, 2)
+        self.assertEqual(observations[-1]['matching_ids'], [])
+        self.assertEqual(observations[-1]['error']['type'], 'RuntimeError')
+
+    def test_preexisting_draft_is_not_reused_or_replaced(self):
+        api, context, tag, observations = self.selected()
+        api.release = {'id': 17, 'tag_name': tag}
+        with self.assertRaisesRegex(RuntimeError, 'replacement is forbidden'):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads), (0, 0))
+
+    def test_duplicate_ids_or_two_matching_drafts_refuse_immediately(self):
+        for different_id in (False, True):
+            with self.subTest(different_id=different_id):
+                api, context, tag, observations = self.selected()
+                api.list_mutation = lambda rows: rows + [{**rows[0], 'id': 18 if different_id else 17}]
+                with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaises(RuntimeError):
+                    self.create(api, context, tag, observations)
+                self.assertEqual((api.posts, api.post_lists), (1, 1))
+                self.assertEqual(observations[-1]['matching_count'], 2)
+                pause.assert_not_called()
+
+    def test_foreign_single_matching_id_is_not_accepted(self):
+        api, context, tag, observations = self.selected()
+        api.list_mutation = lambda rows: [{**rows[0], 'id': 18}]
+        with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaisesRegex(RuntimeError, 'foreign created draft'):
+            self.create(api, context, tag, observations)
+        self.assertEqual(api.posts, 1)
+        self.assertEqual(observations[-1]['matching_ids'], [18])
+        pause.assert_not_called()
+
+    def test_direct_id_published_source_tag_and_identity_changes_refuse_before_list(self):
+        for change in ({'draft': False, 'published_at': '2026-12-02T10:00:00Z'},
+                       {'target_commitish': 'b' * 40}, {'tag_name': 'foreign'}, {'id': 18}):
+            with self.subTest(change=change):
+                api, context, tag, observations = self.selected()
+                api.exact_mutation = lambda value: {**value, **change}
+                with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaisesRegex(RuntimeError, 'exact unpublished'):
+                    self.create(api, context, tag, observations)
+                self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 0))
+                self.assertEqual(observations[-1]['operation'], 'created-draft-get')
+                pause.assert_not_called()
+
+    def test_complete_list_source_or_publication_drift_refuses_immediately(self):
+        for change in ({'draft': False, 'published_at': '2026-12-02T10:00:00Z'},
+                       {'target_commitish': 'b' * 40}, {'tag_name': 'foreign'}):
+            with self.subTest(change=change):
+                api, context, tag, observations = self.selected()
+                api.list_mutation = lambda rows: [{**rows[0], **change}]
+                with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaisesRegex(RuntimeError, 'exact unpublished'):
+                    self.create(api, context, tag, observations)
+                self.assertEqual((api.posts, api.post_lists), (1, 1))
+                pause.assert_not_called()
+
+    def test_exact_get_api_error_is_not_retried_or_converted_to_zero_visibility(self):
+        api, context, tag, observations = self.selected()
+        api.read_error = TimeoutError('Explicit transport timeout fixture')
+        with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaises(TimeoutError):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 0))
+        self.assertEqual(observations[-1]['error']['type'], 'TimeoutError')
+        pause.assert_not_called()
+
+    def test_complete_list_api_error_is_not_retried_or_converted_to_zero_visibility(self):
+        api, context, tag, observations = self.selected()
+        def fail(rows):
+            raise TimeoutError('Explicit paginated-list transport timeout fixture')
+        api.list_mutation = fail
+        with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaises(TimeoutError):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 1))
+        self.assertEqual(observations[-1]['operation'], 'created-draft-complete-list')
+        self.assertEqual(observations[-1]['error']['type'], 'TimeoutError')
+        self.assertNotIn('matching_count', observations[-1])
+        pause.assert_not_called()
+
+    def test_unknown_post_effect_is_preserved_without_get_or_second_post(self):
+        api, context, tag, observations = self.selected()
+        api.post_error = TimeoutError('Explicit after-creation transport failure fixture')
+        with self.assertRaises(TimeoutError):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 0, 0))
+        self.assertIsNotNone(api.release)
+        self.assertEqual(observations[-1]['operation'], 'single-draft-post')
+        self.assertIs(observations[-1]['post_attempted'], True)
+
+    def test_original_retainer_preserves_failed_creation_file_and_no_uploads(self):
+        api, context, tag, observations = self.selected()
+        api.hidden_lists = 100
+        stderr = io.StringIO()
+        with mock.patch.object(MOD.time, 'sleep'), mock.patch.object(MOD.sys, 'stderr', stderr), \
+                self.assertRaisesRegex(RuntimeError, 'bounded complete-list'):
+            MOD.retain(self.root, self.environment, api, self.event, self.transport)
+        p = self.root / 'build/private-runtime27-release-retention' / tag / 'DRAFT_CREATION.json'
+        receipt = json.loads(p.read_bytes())
+        self.assertEqual(receipt['status'], 'DRAFT_CREATION_REFUSED')
+        self.assertEqual(receipt['source_sha'], self.head)
+        self.assertEqual(receipt['observations'][-1]['matching_count'], 0)
+        self.assertEqual(api.posts, 1)
+        self.assertEqual(api.upload_names, [])
+        self.assertEqual((self.artifacts / 'result.json').read_bytes(), self.failed)
+        visible = json.loads(stderr.getvalue())
+        self.assertEqual(visible['error']['type'], 'RuntimeError')
+        self.assertFalse(any('response' in row or 'matching_rows' in row for row in visible['observations']))
+
+
 if __name__ == '__main__':
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(R27Boundaries))
-    raise SystemExit(0 if result.wasSuccessful() else 1)
+    unittest.main(verbosity=2)

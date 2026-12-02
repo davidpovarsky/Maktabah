@@ -16,6 +16,8 @@ import runpy
 import shutil
 import stat
 import subprocess
+import sys
+import time
 
 REPOSITORY = 'davidpovarsky/Maktabah'
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +40,8 @@ DEBUG_ADMISSION = 'Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.j
 DEBUG_CONSUMER = 'Scripts/CI/runtime27-debug-consumer.py'
 DEBUG_METADATA = 'build/original-editor-hosted-metadata'
 DEBUG_PRODUCTS = 'build/DerivedData/Build/Products'
+DRAFT_VISIBILITY_ROUNDS = 3
+DRAFT_VISIBILITY_PAUSE_SECONDS = 2
 
 
 def require(value, reason):
@@ -344,21 +348,68 @@ def debug_product_binding(root, entries, context):
     return result
 
 
-def create_draft(api, context, tag, transport):
-    require(not any(row.get('tag_name') == tag for row in api.paged('repos/' + REPOSITORY + '/releases')),
-            'This R27 source/run/attempt/job draft already exists; replacement is forbidden')
-    require(api.request('repos/' + REPOSITORY + '/commits/' + context['source_sha']).get('sha') == context['source_sha'],
-            'Exact R27 source is not published in its owned repository')
-    value = api.request('repos/' + REPOSITORY + '/releases', 'POST',
-                        {'tag_name': tag, 'target_commitish': context['source_sha'], 'name': tag,
-                         'draft': True, 'prerelease': False, 'generate_release_notes': False,
-                         'body': ('Private observed original Debug build evidence. Retention grants no native or release acceptance.'
-                                  if context['runtime27_mode'] == DEBUG_MODE else
-                                  'Private observed original R27 Release evidence. Retention grants no native or release acceptance.')})
-    transport.release_guard(value, context, tag)
-    require(sum(row.get('tag_name') == tag for row in api.paged('repos/' + REPOSITORY + '/releases')) == 1,
-            'Concurrent R27 draft creation is ambiguous')
-    return value['id']
+def create_draft(api, context, tag, transport, *, observations=None):
+    observations = observations if observations is not None else []
+
+    def begin(operation, **details):
+        row = {'operation': operation, 'at_utc': datetime.now(timezone.utc).isoformat(), **details}
+        observations.append(row)
+        return row
+
+    def complete_list(row):
+        values = api.paged('repos/' + REPOSITORY + '/releases')
+        require(isinstance(values, list) and all(isinstance(value, dict) and type(value.get('id')) is int
+                and value['id'] > 0 for value in values), 'R27 release list is malformed')
+        ids = [value['id'] for value in values]
+        matches = [value for value in values if value.get('tag_name') == tag]
+        row.update(release_count=len(values), release_ids=ids, matching_count=len(matches),
+                   matching_ids=[value['id'] for value in matches], matching_rows=matches)
+        require(len(set(ids)) == len(ids), 'R27 complete release list repeats an identity')
+        if 'created_id' in row:
+            for value in values:
+                if value['id'] == row['created_id']:
+                    transport.release_guard(value, context, tag, row['created_id'])
+        return matches
+
+    try:
+        row = begin('existing-draft-list')
+        require(not complete_list(row),
+                'This R27 source/run/attempt/job draft already exists; replacement is forbidden')
+        row = begin('published-source-get')
+        value = api.request('repos/' + REPOSITORY + '/commits/' + context['source_sha'])
+        row['observed_sha'] = value.get('sha')
+        require(value.get('sha') == context['source_sha'], 'Exact R27 source is not published in its owned repository')
+        row = begin('single-draft-post', post_attempted=True)
+        value = api.request('repos/' + REPOSITORY + '/releases', 'POST',
+                            {'tag_name': tag, 'target_commitish': context['source_sha'], 'name': tag,
+                             'draft': True, 'prerelease': False, 'generate_release_notes': False,
+                             'body': ('Private observed original Debug build evidence. Retention grants no native or release acceptance.'
+                                       if context['runtime27_mode'] == DEBUG_MODE else
+                                       'Private observed original R27 Release evidence. Retention grants no native or release acceptance.')})
+        row['response'] = value
+        transport.release_guard(value, context, tag)
+        release_id = value['id']
+        # Only an empty complete list may receive another observation. Each
+        # request keeps the original transport's 120-second timeout; this is a
+        # three-round bound, not a shorter wall-clock promise across pagination.
+        for attempt in range(1, DRAFT_VISIBILITY_ROUNDS + 1):
+            row = begin('created-draft-get', round=attempt, created_id=release_id)
+            current = api.request('repos/' + REPOSITORY + '/releases/' + str(release_id))
+            row['response'] = current
+            transport.release_guard(current, context, tag, release_id)
+            row = begin('created-draft-complete-list', round=attempt, created_id=release_id)
+            matches = complete_list(row)
+            require(len(matches) <= 1, 'Concurrent R27 draft creation is ambiguous')
+            if matches:
+                require(matches[0]['id'] == release_id, 'Complete R27 list selects a foreign created draft')
+                transport.release_guard(matches[0], context, tag, release_id)
+                return release_id
+            if attempt < DRAFT_VISIBILITY_ROUNDS:
+                time.sleep(DRAFT_VISIBILITY_PAUSE_SECONDS)
+        raise RuntimeError('Created R27 draft remained invisible after the bounded complete-list observations')
+    except Exception as error:
+        row['error'] = {'type': type(error).__name__, 'message': str(error)}
+        raise
 
 
 def observe(api, environment):
@@ -409,7 +460,27 @@ def retain(root, environment, api, event, transport):
                         {'context': context, 'observed_run': observed_run, 'observed_jobs': observed_jobs, 'files': entries})
     capacity = debug_retention_capacity(root, directory, entries, transport) if debug_build else None
     product_binding = debug_product_binding(root, entries, context) if debug_build else None
-    release_id = create_draft(api, context, prefix, transport)
+    draft_observations = []
+    try:
+        release_id = create_draft(api, context, prefix, transport, observations=draft_observations)
+    except Exception as error:
+        failure = {'status': 'DRAFT_CREATION_REFUSED', 'source_sha': context['source_sha'], 'tag_name': prefix,
+                   'observation_round_limit': DRAFT_VISIBILITY_ROUNDS,
+                   'observations': draft_observations,
+                   'error': {'type': type(error).__name__, 'message': str(error)}}
+        # This also reaches the original job log if private retention cannot
+        # start. No credential value is part of the observed GitHub metadata.
+        print(json.dumps({**{key: value for key, value in failure.items() if key != 'observations'},
+                          'observations': [{key: value for key, value in row.items() if key in
+                                            ('operation', 'round', 'created_id', 'matching_count',
+                                             'matching_ids', 'post_attempted', 'error')}
+                                           for row in draft_observations]}), file=sys.stderr, flush=True)
+        transport.write_new(directory / 'DRAFT_CREATION.json', failure)
+        raise
+    transport.write_new(directory / 'DRAFT_CREATION.json',
+                        {'status': 'SINGLE_CREATED_DRAFT_VISIBLE', 'source_sha': context['source_sha'],
+                         'tag_name': prefix, 'created_id': release_id,
+                         'observation_round_limit': DRAFT_VISIBILITY_ROUNDS, 'observations': draft_observations})
     publisher = transport.Publisher(api, context, prefix, release_id)
     transport.write_new(directory / 'DRAFT.json', publisher.current())
     parts = transport.Parts(directory, prefix, publisher)
@@ -426,7 +497,8 @@ def retain(root, environment, api, event, transport):
                'producer_kind': 'github-actions', 'artifact_kind': 'private-release-asset', **context,
                'authenticated_run_before': observed_run, 'authenticated_run_after': final_run,
                'authenticated_jobs_before': observed_jobs, 'authenticated_jobs_after': final_jobs,
-               'release_id': release_id, 'tag_name': prefix, 'target_commitish': context['source_sha'],
+                'release_id': release_id, 'tag_name': prefix, 'target_commitish': context['source_sha'],
+                'draft_creation_observations': draft_observations,
                'draft': True, 'published_at': None, 'archive_format': 'tar.gz.split',
                'parts': parts.parts, 'compressed_bytes': parts.position, 'compressed_sha256': parts.hash.hexdigest(),
                'files': entries, 'regular_files': sum(row['kind'] == 'file' for row in entries.values()),

@@ -1,0 +1,19 @@
+test_complete_list_api_error_is_not_retried_or_converted_to_zero_visibility (__main__.DraftVisibilityBoundaries.test_complete_list_api_error_is_not_retried_or_converted_to_zero_visibility) ... ok
+test_complete_list_source_or_publication_drift_refuses_immediately (__main__.DraftVisibilityBoundaries.test_complete_list_source_or_publication_drift_refuses_immediately) ... ok
+test_direct_id_published_source_tag_and_identity_changes_refuse_before_list (__main__.DraftVisibilityBoundaries.test_direct_id_published_source_tag_and_identity_changes_refuse_before_list) ... ok
+test_duplicate_ids_or_two_matching_drafts_refuse_immediately (__main__.DraftVisibilityBoundaries.test_duplicate_ids_or_two_matching_drafts_refuse_immediately) ... ok
+test_exact_get_api_error_is_not_retried_or_converted_to_zero_visibility (__main__.DraftVisibilityBoundaries.test_exact_get_api_error_is_not_retried_or_converted_to_zero_visibility) ... ok
+test_foreign_single_matching_id_is_not_accepted (__main__.DraftVisibilityBoundaries.test_foreign_single_matching_id_is_not_accepted) ... ok
+test_immediate_exact_visibility_uses_one_post_and_preserves_original_guard (__main__.DraftVisibilityBoundaries.test_immediate_exact_visibility_uses_one_post_and_preserves_original_guard) ... ok
+test_original_retainer_preserves_failed_creation_file_and_no_uploads (__main__.DraftVisibilityBoundaries.test_original_retainer_preserves_failed_creation_file_and_no_uploads) ... ok
+test_persistent_zero_refuses_at_finite_round_bound_and_retains_observations (__main__.DraftVisibilityBoundaries.test_persistent_zero_refuses_at_finite_round_bound_and_retains_observations) ... ok
+test_preexisting_draft_is_not_reused_or_replaced (__main__.DraftVisibilityBoundaries.test_preexisting_draft_is_not_reused_or_replaced) ... ok
+test_two_zero_lists_then_exact_visibility_never_reposts (__main__.DraftVisibilityBoundaries.test_two_zero_lists_then_exact_visibility_never_reposts) ... ok
+test_unknown_post_effect_is_preserved_without_get_or_second_post (__main__.DraftVisibilityBoundaries.test_unknown_post_effect_is_preserved_without_get_or_second_post) ... ok
+test_full_raw_transport_preserves_failure_and_uploads_closure_last (__main__.R27Boundaries.test_full_raw_transport_preserves_failure_and_uploads_closure_last) ... ok
+test_mid_retention_job_change_prevents_a_false_final_closure (__main__.R27Boundaries.test_mid_retention_job_change_prevents_a_false_final_closure) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.287s
+
+OK
