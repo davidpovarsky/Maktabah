@@ -72,8 +72,10 @@ actor OtzariaMagicDictionaryManager {
 
     /// Returns true only when the installed database changed.
     func refreshIfNeeded(force: Bool = false) async throws -> Bool {
+        let profileID = OtzariaDataProfileRegistry.activeProfileID
+        let databaseURL = self.databaseURL
         let markerURL = databaseURL.appendingPathExtension("release.json")
-        var marker = Self.decodeMarker(at: markerURL)
+        let marker = Self.decodeMarker(at: markerURL)
         if !force, let checkedAt = marker?.checkedAt,
            Date().timeIntervalSince(checkedAt) < refreshInterval,
            validatedDatabaseURL != nil {
@@ -96,16 +98,31 @@ actor OtzariaMagicDictionaryManager {
         }
         try requireHTTPS(asset.browserDownloadURL)
 
-        if marker?.assetID == asset.id,
-           marker?.size == asset.size,
-           FileManager.default.fileExists(atPath: databaseURL.path),
-           try Self.sha256(databaseURL) == marker?.sha256 {
-            marker?.checkedAt = Date()
-            if let marker { try atomicWrite(marker, to: markerURL) }
-            return false
+        let refreshedExistingMarker = try ITorahStorageLock.withLock(name: "lexical-db-mutation") {
+            guard profileID == OtzariaDataProfileRegistry.activeProfileID,
+                  databaseURL.standardizedFileURL == self.databaseURL.standardizedFileURL else {
+                throw CancellationError()
+            }
+            // Release discovery awaited above. Re-read the current pair only
+            // after ownership so a concurrent publication cannot receive stale metadata.
+            guard var currentMarker = Self.decodeMarker(at: markerURL),
+                  currentMarker.assetID == asset.id,
+                  currentMarker.size == asset.size,
+                  FileManager.default.fileExists(atPath: databaseURL.path),
+                  try Self.sha256(databaseURL) == currentMarker.sha256 else {
+                return false
+            }
+            currentMarker.checkedAt = Date()
+            try atomicWrite(currentMarker, to: markerURL)
+            return true
         }
+        if refreshedExistingMarker { return false }
 
         let expectedHash = try await expectedSHA256(for: asset, assets: release.assets)
+        guard profileID == OtzariaDataProfileRegistry.activeProfileID,
+              databaseURL.standardizedFileURL == self.databaseURL.standardizedFileURL else {
+            throw CancellationError()
+        }
         let directory = databaseURL.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let partURL = databaseURL.appendingPathExtension("part")
@@ -117,6 +134,10 @@ actor OtzariaMagicDictionaryManager {
         try validateHTTP(response)
 
         return try ITorahStorageLock.withLock(name: "lexical-db-mutation") {
+            guard profileID == OtzariaDataProfileRegistry.activeProfileID,
+                  databaseURL.standardizedFileURL == self.databaseURL.standardizedFileURL else {
+                throw CancellationError()
+            }
             let partID = "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
             let partURL = directory.appendingPathComponent("lexical.db.part-\(partID)")
             try FileManager.default.moveItem(at: temporaryURL, to: partURL)

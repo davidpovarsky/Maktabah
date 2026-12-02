@@ -135,14 +135,24 @@ actor OtzariaSearchArtifactService {
 
     /// A status refresh must never remove another window's admitted staging.
     /// Await its completion; the active installer owns its rollback/cleanup.
-    func recoverInterruptedInstallation(databasePath: String, profileID: String) async {
+    func recoverInterruptedInstallation(databasePath: String, profileID: String) async throws {
+        func validateContext() throws {
+            try Task.checkCancellation()
+            guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                throw CancellationError()
+            }
+        }
+
+        try validateContext()
         if let task = installTask {
-            _ = try? await task.value
+            _ = try await task.value
+            try validateContext()
             return
         }
-        guard profileID == OtzariaDataProfileRegistry.activeProfileID,
-              let storage = try? OtzariaSearchArtifactStorage() else { return }
-        installer.recover(databasePath: databasePath, storage: storage)
+        let storage = try OtzariaSearchArtifactStorage()
+        try validateContext()
+        try installer.recover(databasePath: databasePath, storage: storage)
+        try validateContext()
     }
 }
 

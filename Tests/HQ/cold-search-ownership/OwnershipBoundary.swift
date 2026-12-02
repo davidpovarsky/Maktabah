@@ -200,15 +200,23 @@ final class OwnershipHeldLock: @unchecked Sendable {
     let entered = DispatchSemaphore(value: 0)
     let release = DispatchSemaphore(value: 0)
     let completed = DispatchSemaphore(value: 0)
+    private let failure = OwnershipBox<Error?>(nil)
     init(storage name: String) throws {
         DispatchQueue.global().async { [self] in
-            ITorahStorageLock.withLock(name: name) {
-                entered.signal()
-                _ = release.wait(timeout: .now() + 5)
+            defer { completed.signal() }
+            do {
+                try ITorahStorageLock.withLock(name: name) {
+                    // Only actual ownership signals entered; failure is never entry.
+                    entered.signal()
+                    _ = release.wait(timeout: .now() + 5)
+                }
+            } catch {
+                failure.update { $0 = error }
             }
-            completed.signal()
         }
-        try require(entered.wait(timeout: .now() + 2) == .success, "storage_holder_did_not_start")
+        let didEnter = entered.wait(timeout: .now() + 2) == .success
+        if let error = failure.read() { throw error }
+        try require(didEnter, "storage_holder_did_not_start")
     }
     init(owner: OwnershipBridgeProbe) throws {
         DispatchQueue.global().async { [self] in
@@ -227,5 +235,6 @@ final class OwnershipHeldLock: @unchecked Sendable {
     func finish() throws {
         release.signal()
         try require(completed.wait(timeout: .now() + 2) == .success, "holder_did_not_release")
+        if let error = failure.read() { throw error }
     }
 }

@@ -173,6 +173,11 @@ struct OtzariaSearchArtifactInstaller: Sendable {
             OtzariaIndexFileLogger.logError("[Installer] Installation failed with artifact error", error: error)
             try? fileManager.removeItem(at: stagingURL)
             throw error
+        } catch let error as ITorahStorageLock.AcquisitionError {
+            // No publication ownership was obtained. Keep prepared staging for
+            // recovery under the same locks, and preserve the original error chain.
+            OtzariaIndexFileLogger.logError("[Installer] Publication lock acquisition failed; staging retained", error: error)
+            throw error
         } catch {
             OtzariaIndexFileLogger.logError("[Installer] Installation failed with unexpected error", error: error)
             try? fileManager.removeItem(at: stagingURL)
@@ -281,6 +286,9 @@ struct OtzariaSearchArtifactInstaller: Sendable {
             OtzariaIndexFileLogger.log("[Installer] Streaming installation cancelled.")
             try? fileManager.removeItem(at: stagingURL)
             throw OtzariaSearchArtifactError.cancelled
+        } catch let error as ITorahStorageLock.AcquisitionError {
+            OtzariaIndexFileLogger.logError("[Installer] Streaming publication lock acquisition failed; staging retained", error: error)
+            throw error
         } catch {
             OtzariaIndexFileLogger.logError("[Installer] Streaming installation failed", error: error)
             try? fileManager.removeItem(at: stagingURL)
@@ -288,12 +296,16 @@ struct OtzariaSearchArtifactInstaller: Sendable {
         }
     }
 
-    func recover(databasePath: String, storage: OtzariaSearchArtifactStorage) {
+    func recover(databasePath: String, storage: OtzariaSearchArtifactStorage) throws {
         let profileID = OtzariaDataProfileRegistry.activeProfileID
-        ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
-            ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+        try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+            try Task.checkCancellation()
+            try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+                try Task.checkCancellation()
                 guard profileID == OtzariaDataProfileRegistry.activeProfileID,
-                      OtzariaSearchIndexManager.shared.indexRootURL == storage.indexRootURL else { return }
+                      OtzariaSearchIndexManager.shared.indexRootURL == storage.indexRootURL else {
+                    throw CancellationError()
+                }
                 let fileManager = FileManager.default
                 let staging = storage.stagingURL(databasePath: databasePath)
                 if fileManager.fileExists(atPath: staging.path) { try? fileManager.removeItem(at: staging) }
