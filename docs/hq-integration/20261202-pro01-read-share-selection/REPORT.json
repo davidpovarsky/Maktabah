@@ -1,0 +1,180 @@
+{
+  "schema": "otzaria.read-share-selection-handoff/1",
+  "status": "SOURCE_CONTROLS_PASS_NATIVE_NOT_RUN",
+  "owner": "/root/security_acceptance",
+  "conversationID": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "branch": "otz/pro01-read-share-selection-20261202",
+  "baseRevision": "ce1eb89dd6d233c80dabaa962082c0eb09148f0a",
+  "prerequisiteIntakes": [
+    {
+      "original": "e45390397998bb5735e842279d9e0c05bd8050fb",
+      "sourceEquivalentIntake": "7535532d1e2e0af6356e5aa82c405c4501c36065",
+      "parent": "ce1eb89dd6d233c80dabaa962082c0eb09148f0a",
+      "exactDeltaSHA256": "14f97d3f12c778d974977743f6d36fda7c1875e8cd1011df0d11018904b47da0"
+    },
+    {
+      "original": "4bc85dbde241acc999f663fcfddfaaec6f4e3da4",
+      "sourceEquivalentIntake": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+      "parent": "7535532d1e2e0af6356e5aa82c405c4501c36065",
+      "exactDeltaSHA256": "b7f2d07872813d946ef32f6aff0bd81387bd6cf9dadba701f24d9d5ec3a74630"
+    }
+  ],
+  "sourceParent": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+  "sourceRevision": "cebe140cc6385c2039fefde6e0aa8caa3cdcd68d",
+  "sourceInputs": {
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "42bbbc4ae163b87903072d5ac51aba73131eb58531939a187fadb47af01728be"
+  },
+  "committedSourceBlobSHA256": {
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "42bbbc4ae163b87903072d5ac51aba73131eb58531939a187fadb47af01728be"
+  },
+  "unchangedPeerSwiftInputs": {
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+  },
+  "originalPeerSource": "4bc85dbde241acc999f663fcfddfaaec6f4e3da4",
+  "reusedPeerSyntaxReceiptSHA256": "6bf6aca023781fa733612dbc59706a04f9b575a71fd4dd89d599dcc6644e7edc",
+  "wholeSelection": {
+    "bindingVersion": 3,
+    "serializationSchemaVersion": 2,
+    "r2ThroughR5Invocations": 44,
+    "r6Invocations": 8,
+    "completeInvocations": 52,
+    "r2ThroughR5SHA256": "d710a68b9fa03de263eeebe7221443c2d43a4801e7499f2a1ec252e094acb0f6",
+    "historical29SHA256": "0299a9a14b46cc2c7d1a3566be4f558a8dbba6e88c437bf9bf962b631430f05c",
+    "historical35SHA256": "fbe16d8a7214744bc468d0d52e8bc8c5aa11d61973ff98f89bf3a73a8622593b",
+    "historicalHashesAreAdmission": false,
+    "oldRowsAndAllowancesUnchanged": true
+  },
+  "newRows": [
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalContentsAndReturnsSourceToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalRelatedSourceAndReturnsItToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareCancelPreservesForeignHostWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    }
+  ],
+  "cumulativeCases": {
+    "R2": 12,
+    "R3": 24,
+    "R4": 30,
+    "R5": 44,
+    "R6": 52
+  },
+  "additionalBudgetSeconds": {
+    "R2": 24840,
+    "R3": 41040,
+    "R4": 49140,
+    "R5": 67800,
+    "R6": 79440
+  },
+  "baseline": {
+    "job": "job_fb13c84c1281",
+    "status": "RED",
+    "testMethods": 2,
+    "failingSubtests": 64,
+    "exitCode": 1,
+    "actualPlan": {
+      "phase": "R6",
+      "caseCount": 43,
+      "newReadShareCasesSelected": 0
+    },
+    "resultSHA256": "7cefa4eb328a04437400bc6871e73352e32c4e7a8741f0604255e1a03e54e150"
+  },
+  "candidate": {
+    "job": "job_ad1b2a340e1c",
+    "status": "PASS",
+    "testMethods": 35,
+    "exitCode": 0,
+    "startedAt": "2026-12-02T00:15:00.671091+00:00",
+    "finishedAt": "2026-12-02T00:15:32.718988+00:00",
+    "resultSHA256": "8bd29414f67d945c62110989f5381a8dbabd332ef6ef31a13545e807c41d877e",
+    "actualPlan": {
+      "phase": "R6",
+      "caseCount": 52,
+      "newReadShareCases": 9,
+      "additionalSeconds": 79440
+    }
+  },
+  "review": {
+    "root": "Independent review of actual six-file diff and final peer Swift/source context approved whole cohort, native compact join and budgets before sealing.",
+    "diffSHA256": "d85b84ef942a115921dd9cfec6c9fb7b2217996a826273466725ea3e91b2b0c3",
+    "additionalReviewRequired": false
+  },
+  "proofBoundary": [
+    "Baseline and candidate execute the actual Python policy using explicitly synthetic native/image/runtime records; they never constitute a corpus, Apple SDK or host UI acceptance result.",
+    "Every malformed original compact witness is rebound into all matching consumer records so a later generic input mismatch cannot conceal the missing oracle check.",
+    "Actual source-derived Share phases require compact witnesses both before UI dispatch and at final verification; an older R2 export may omit them, but malformed present fields are rejected.",
+    "The compact locator must name the exact unique original focused segment; raw-source bytes, actual source mode, presentation and projection digests are required.",
+    "Presentation and directional projection are performed only by the genuine source-bound original native exporter. The Python verifier does not recreate the Swift renderer.",
+    "The complete native witness must remain identical in every incoming case. Self-consistent altered presentation/projection values in a consumer are rejected against the retained original export.",
+    "The complete unfiltered selection is passed to the v3 validator; prior29 and35 filters exist only in explicit historical-metadata unit assertions.",
+    "System-surface counts are additional to the separately governed original Release matrix; its controls and independent oracle runs are untouched."
+  ],
+  "notRepeated": [
+    "Finished Swift syntax/native-mutation/favorite tests",
+    "Unchanged real HTTP/TLS transport controls",
+    "Unchanged fresh-owner/deadline/private-packet unit controls"
+  ],
+  "nativeExecuted": false,
+  "macCalls": false,
+  "publicationOwner": "/root",
+  "dependencies": [
+    {
+      "source": "66bbcac6da6919ad7977112038ad6f90e4872ced",
+      "purpose": "Original Read Share target for R3/R4"
+    },
+    {
+      "source": "818e301111e67ee08c73a33363227465de0d0d8b",
+      "purpose": "Original Save Share Copy completion for cumulative R5/R6; retain later Hanlin compact-view additions when composing"
+    },
+    {
+      "source": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+      "purpose": "Original numeric Otzaria relationship/reference aliases join to the actual catalog identity"
+    },
+    {
+      "source": "378ceaac332ea030b018989956e4956576e48a40",
+      "purpose": "Actual principal/capability/catalog and compiled metadata admission already in this base"
+    }
+  ],
+  "remaining": [
+    "Actual full original corpus/native exporter admission",
+    "Apple SDK compilation and all52 genuine UI/system invocations under coordinated allocation",
+    "No Notes acceptance claimed"
+  ],
+  "createdAt": "2026-12-02T00:20:33.214653+00:00"
+}

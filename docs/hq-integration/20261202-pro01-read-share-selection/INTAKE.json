@@ -1,0 +1,46 @@
+{
+  "schema": "otzaria.read-share-selection-intake/1",
+  "createdAt": "2026-12-02T00:05:17.472487+00:00",
+  "base": "ce1eb89dd6d233c80dabaa962082c0eb09148f0a",
+  "branch": "otz/pro01-read-share-selection-20261202",
+  "worktree": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+  "intakes": [
+    {
+      "original": "e45390397998bb5735e842279d9e0c05bd8050fb",
+      "sourceEquivalentIntake": "7535532d1e2e0af6356e5aa82c405c4501c36065",
+      "parent": "ce1eb89dd6d233c80dabaa962082c0eb09148f0a",
+      "exactDeltaSHA256": "14f97d3f12c778d974977743f6d36fda7c1875e8cd1011df0d11018904b47da0"
+    },
+    {
+      "original": "4bc85dbde241acc999f663fcfddfaaec6f4e3da4",
+      "sourceEquivalentIntake": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+      "parent": "7535532d1e2e0af6356e5aa82c405c4501c36065",
+      "exactDeltaSHA256": "b7f2d07872813d946ef32f6aff0bd81387bd6cf9dadba701f24d9d5ec3a74630"
+    }
+  ],
+  "head": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+  "unchangedPeerSwiftInputs": {
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+  },
+  "allowedNewPaths": [
+    "Tests/HQ/system-integration/runtime/selected-methods.json",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py",
+    "Tests/HQ/system-integration/runtime/run_phase.py",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py"
+  ],
+  "baseSourceInputs": {
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "2ad108e2dcca4e043268331e8ebe6d908a8b183d6d3189e45d002cc417fcea06",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "1f2f94a8190bb9b223eac705af00eedc4d7a6af408f3892db6802a0747a1ec33",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "d728419a02f00eaf62e5e052de6a2da2b7162f5123e042bfa36e74594d689937",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "5e23202545443ee5467cd31138d6994d177a917e73029d6b459bb87a3d56c6c5",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "1a0dcdc1021e238173e41a7922c9e86485f35b9ce8aaa5d4d586c08d20358add",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "2bf2d6d9a99de0bc7c40537afe6fdf6b6e79ed24cf262e2720721ec6e4edd727"
+  },
+  "reusedPeerSyntaxReceiptSHA256": "6bf6aca023781fa733612dbc59706a04f9b575a71fd4dd89d599dcc6644e7edc",
+  "testsRun": false,
+  "nativeRun": false
+}

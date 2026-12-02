@@ -1,0 +1,114 @@
+{
+  "schema": "otzaria.read-share-selection-evidence/1",
+  "sourceRevision": "cebe140cc6385c2039fefde6e0aa8caa3cdcd68d",
+  "files": {
+    ".gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "HANDOFF.md": {
+      "bytes": 5313,
+      "sha256": "24203c5b651f8a6368c959057bb3b1918f0ee803c286b9287647b23be85d1523"
+    },
+    "INTAKE-STEPS.json": {
+      "bytes": 6068,
+      "sha256": "838e7bc53b5d7342930065ce03d21f172e7da33339af5332ea0e6755d39166e8"
+    },
+    "INTAKE.json": {
+      "bytes": 2843,
+      "sha256": "cd3637af02b917e712f1dae0ed25c0d7612238b7e7873965ded5d5d1e072d70d"
+    },
+    "PREPARED-v1.json": {
+      "bytes": 2718,
+      "sha256": "063d232ff1c1820ddd8aa2f7fbe8739bee6d8112732b595e2eeae7919ec10516"
+    },
+    "REPORT.json": {
+      "bytes": 8788,
+      "sha256": "7301b3829ace70ba4171f4d2416edd4254fdd547691c81d12f1e558e918b6192"
+    },
+    "evidence/baseline-01/RESULT.json": {
+      "bytes": 2433,
+      "sha256": "7cefa4eb328a04437400bc6871e73352e32c4e7a8741f0604255e1a03e54e150"
+    },
+    "evidence/baseline-01/inputs/Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": {
+      "bytes": 20590,
+      "sha256": "1f2f94a8190bb9b223eac705af00eedc4d7a6af408f3892db6802a0747a1ec33"
+    },
+    "evidence/baseline-01/inputs/Tests/HQ/system-integration/runtime/run_phase.py": {
+      "bytes": 34349,
+      "sha256": "5e23202545443ee5467cd31138d6994d177a917e73029d6b459bb87a3d56c6c5"
+    },
+    "evidence/baseline-01/inputs/Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "bytes": 44299,
+      "sha256": "d728419a02f00eaf62e5e052de6a2da2b7162f5123e042bfa36e74594d689937"
+    },
+    "evidence/baseline-01/inputs/Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "bytes": 5860,
+      "sha256": "2ad108e2dcca4e043268331e8ebe6d908a8b183d6d3189e45d002cc417fcea06"
+    },
+    "evidence/baseline-01/inputs/Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": {
+      "bytes": 19205,
+      "sha256": "2bf2d6d9a99de0bc7c40537afe6fdf6b6e79ed24cf262e2720721ec6e4edd727"
+    },
+    "evidence/baseline-01/inputs/Tests/HQ/system-integration/runtime/test_runtime_policy.py": {
+      "bytes": 45899,
+      "sha256": "74341df241ee215735c3e9032765d83a27700f69be5e03cc446aba74098ac2ed"
+    },
+    "evidence/baseline-01/stderr.log": {
+      "bytes": 64433,
+      "sha256": "988a2db94ae1c543c029c3f8ff0cbfaeaf60f875ea3e7387ce9a2bbb72e5a982"
+    },
+    "evidence/baseline-01/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/candidate-01/RESULT.json": {
+      "bytes": 7024,
+      "sha256": "8bd29414f67d945c62110989f5381a8dbabd332ef6ef31a13545e807c41d877e"
+    },
+    "evidence/candidate-01/inputs/Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": {
+      "bytes": 35106,
+      "sha256": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+    },
+    "evidence/candidate-01/inputs/Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": {
+      "bytes": 29096,
+      "sha256": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d"
+    },
+    "evidence/candidate-01/inputs/Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": {
+      "bytes": 20698,
+      "sha256": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d"
+    },
+    "evidence/candidate-01/inputs/Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": {
+      "bytes": 20830,
+      "sha256": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e"
+    },
+    "evidence/candidate-01/inputs/Tests/HQ/system-integration/runtime/run_phase.py": {
+      "bytes": 34409,
+      "sha256": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde"
+    },
+    "evidence/candidate-01/inputs/Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "bytes": 46928,
+      "sha256": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29"
+    },
+    "evidence/candidate-01/inputs/Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "bytes": 6718,
+      "sha256": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11"
+    },
+    "evidence/candidate-01/inputs/Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": {
+      "bytes": 19756,
+      "sha256": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41"
+    },
+    "evidence/candidate-01/inputs/Tests/HQ/system-integration/runtime/test_runtime_policy.py": {
+      "bytes": 46372,
+      "sha256": "42bbbc4ae163b87903072d5ac51aba73131eb58531939a187fadb47af01728be"
+    },
+    "evidence/candidate-01/stderr.log": {
+      "bytes": 6261,
+      "sha256": "e9eada06a5b06c3bcdd53b026f511ba7efb6043a7ef2dd65c2547f4889d4c2b0"
+    },
+    "evidence/candidate-01/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

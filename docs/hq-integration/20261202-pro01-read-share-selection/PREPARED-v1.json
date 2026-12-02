@@ -1,0 +1,68 @@
+{
+  "schema": "otzaria.read-share-selection-prepared/1",
+  "parent": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+  "sourceInputs": {
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "42bbbc4ae163b87903072d5ac51aba73131eb58531939a187fadb47af01728be"
+  },
+  "peerSwiftInputs": {
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+  },
+  "wholeR2R5BindingVersion": 3,
+  "wholeR2R5SHA256": "d710a68b9fa03de263eeebe7221443c2d43a4801e7499f2a1ec252e094acb0f6",
+  "cumulativeCases": {
+    "R2": 12,
+    "R3": 24,
+    "R4": 30,
+    "R5": 44,
+    "R6": 52
+  },
+  "additionalBudgetSeconds": {
+    "R2": 24840,
+    "R3": 41040,
+    "R4": 49140,
+    "R5": 67800,
+    "R6": 79440
+  },
+  "newRows": [
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalContentsAndReturnsSourceToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalRelatedSourceAndReturnsItToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareCancelPreservesForeignHostWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    }
+  ],
+  "oldRowsUnchanged": true,
+  "diffSHA256": "d85b84ef942a115921dd9cfec6c9fb7b2217996a826273466725ea3e91b2b0c3",
+  "nativeRun": false
+}

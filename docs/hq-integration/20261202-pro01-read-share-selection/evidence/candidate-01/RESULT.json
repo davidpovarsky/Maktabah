@@ -1,0 +1,81 @@
+{
+  "schema": "otzaria.read-share-selection-controls/1",
+  "status": "PASS",
+  "scope": "Actual Python admission/selection controls with explicitly synthetic native/image/runtime records; no Apple runtime or corpus proof.",
+  "sourceRevision": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+  "inputs": {
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "42bbbc4ae163b87903072d5ac51aba73131eb58531939a187fadb47af01728be",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+  },
+  "originalDependencies": {
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
+    "Tests/HQ/system-integration/runtime/foreign_host.py": "2666d76ab7eca2a69a2e716f50baf3601a2f1083416fc62f71d8a3dc49220b75",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db",
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": "5d6b7757258fa0e7fc721abd610874b7ca2dffe2179781be03d36f16efa3bc4d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py": "c3baddf7dbc8ab49beda748b2eb639564b7ef2ce1818d816e2d90568e16551a7",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift": "07f3eb3fb8594cc1524b4b9afbd030f43b59f302ded310f8f2aedeaa0029edd2",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift": "585ca37a0f61ef8d0cc708ff68dc00c716bafc2fd570b119e9e79f840266e458",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift": "44ae763977a0f2d5fe37a345a73de04695a964ff63a1273f21e8598424e5cce9",
+    "Scripts/CI/run-faithful-production-release.py": "b4f86eeb024941b9b774603f0f2e9ab2a67a077f792b72bb2c3826d09ef8c950",
+    "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist": "5d420cc4e1a513dd536c3bb9c73f6e89c5edd22eea4961e6038bb3cb42686710",
+    "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings": "21782a25d65e50fbd0b4ade89ca6de42f3a7ade5887ea905f42885df351b7682",
+    "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift": "40e507fd477142723023d789db2a2ddc9ed28fad8e117d993ec00ed811badd25",
+    "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift": "52dde677f4c069e7837767fb6a63a4dc6797f1cc2eef38452ae2d1aff98b6fd1",
+    "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift": "078cbf4ebce23aa14eee57ac1d7ce4518f5568478d78247eda803dc9cb993a95",
+    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift": "0b176fb9d2a598969427ab7aa3e44fd00d04dc1c7a561c76e321631a537feae6",
+    "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift": "f9056747285d2260362443565a19c3646125ba88153df3ff01164860adeac162",
+    "Scripts/CI/verify-hosted-native-xctest.py": "e8c7fbc5180058fc31f5e99c6b47a015bdea6b2d102aa0392145c6a49ed14c97",
+    "tools/verify_xcresult_zero_skips.py": "51beb08088e75255e12a5742ea2bf26bdc6991bc402c9b480b7f9ed95ba36eb6",
+    "Tests/HQ/system-integration/runtime/fixtures/r3-read-share-source.json": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed",
+    "Tests/HQ/system-integration/runtime/fixtures/r5-policy-source.json": "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d"
+  },
+  "inputsUnchanged": true,
+  "command": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_runtime_policy.PhasePolicyControls",
+      "test_hanlin_runtime.HanlinPhaseControls.test_actual_r6_target_plan_preserves_44_and_adds_all_eight",
+      "test_hanlin_runtime.HanlinPhaseControls.test_shipped_hanlin_or_snippet_cannot_downgrade_or_infer_r5",
+      "test_hanlin_runtime.HanlinPhaseControls.test_missing_or_changed_original_or_r6_case_fails_closed",
+      "test_hanlin_runtime.HanlinPhaseControls.test_whole_v3_selection_preserves_both_historical_cohorts_without_filtering_admission",
+      "test_hanlin_runtime.HanlinPhaseControls.test_every_old_new_and_r6_row_is_bound_with_order_phase_backend_and_allowance",
+      "test_hanlin_runtime.HanlinPhaseControls.test_actual_52_case_plan_rejects_every_omitted_or_duplicated_execution"
+    ],
+    "cwd": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime",
+    "exitCode": 0,
+    "startedAt": "2026-12-02T00:15:00.671091+00:00",
+    "finishedAt": "2026-12-02T00:15:32.718988+00:00",
+    "unittestMethodCount": 35,
+    "expectedMethodCount": 35
+  },
+  "actualPlan": {
+    "phase": "R6",
+    "caseCount": 52,
+    "newReadShareCases": 9,
+    "additionalSeconds": 79440
+  },
+  "notRepeated": [
+    "Finished Swift syntax/native-mutation/favorite tests",
+    "Unchanged real HTTP/TLS transport controls",
+    "Unchanged fresh-owner/deadline/private-packet unit controls"
+  ],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e9eada06a5b06c3bcdd53b026f511ba7efb6043a7ef2dd65c2547f4889d4c2b0"
+}

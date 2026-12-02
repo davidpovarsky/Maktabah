@@ -1,0 +1,230 @@
+{
+  "version": 2,
+  "target": "Maktabah-iOSUITests",
+  "execution": "Existing production-study-v40-ui.py run_original_case; real products required",
+  "cases": [
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsResolveRelatedAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalContentsAndReturnsSourceToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalRelatedSourceAndReturnsItToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareCancelPreservesForeignHostWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareSavesOriginalNoteAndTagsThenOriginalAppDisplaysSameRow",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareCancelOriginalEditorDoesNotWriteOrDismissForeignHost",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareValidationFailureKeepsOriginalEditorAndRetrySavesOnce",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareRepeatedBidiSelectionPersistsObservedLaterUTF16Occurrence",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareFavoriteUsesOriginalStoreAndOriginalHistoryCard",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinCompletesThroughOriginalSDKWhileAppRemainsTerminated",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinRejectsIncompleteLimitedAndExpiredResponsesWithoutPartialAnswer",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testBackgroundHanlinUnavailableAndDisabledConnectionsMakeNoModelRequest",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testNativeHanlinActionAboveSafariUsesSelectedOriginalTextAndStopsTransport",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testNativeHanlinSnippetToggleRendersRetainedAnswerWithoutAnotherRequest",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    },
+    {
+      "phase": "R6",
+      "selector": "SystemIntegrationHanlinAcceptanceTests/testNativeHanlinUserCancelStopsOriginalTransportWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ]
+    }
+  ],
+  "language": "he",
+  "locale": "he_IL",
+  "originalReleaseMatrix": "Unchanged 134 required UI cases plus 2 separate oracle executions"
+}

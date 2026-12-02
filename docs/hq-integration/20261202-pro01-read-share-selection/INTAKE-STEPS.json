@@ -1,0 +1,178 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-SharePrincipalAdmission",
+      "rev-parse",
+      "--git-path",
+      "info/sparse-checkout"
+    ],
+    "exitCode": 0,
+    "stdout": "/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/OTZ-PRO01-SharePrincipalAdmission/info/sparse-checkout\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "--git-dir=/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git",
+      "worktree",
+      "add",
+      "--no-checkout",
+      "-b",
+      "otz/pro01-read-share-selection-20261202",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "ce1eb89dd6d233c80dabaa962082c0eb09148f0a"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "Preparing worktree (new branch 'otz/pro01-read-share-selection-20261202')\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--stdin"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "read-tree",
+      "-mu",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "ce1eb89dd6d233c80dabaa962082c0eb09148f0a\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "cherry-pick",
+      "e45390397998bb5735e842279d9e0c05bd8050fb"
+    ],
+    "exitCode": 0,
+    "stdout": "[otz/pro01-read-share-selection-20261202 7535532d1e] test: verify original Safari selection before replacing Action query\n Date: Tue Dec 1 21:45:44 2026 +0000\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 1 file changed, 6 insertions(+), 1 deletion(-)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "7535532d1e2e0af6356e5aa82c405c4501c36065\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "e45390397998bb5735e842279d9e0c05bd8050fb^"
+    ],
+    "exitCode": 0,
+    "stdout": "5053e3c90b31f357d431ce563b986ed65c2bfa8e\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "7535532d1e2e0af6356e5aa82c405c4501c36065\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "cherry-pick",
+      "4bc85dbde241acc999f663fcfddfaaec6f4e3da4"
+    ],
+    "exitCode": 0,
+    "stdout": "[otz/pro01-read-share-selection-20261202 183e893a7c] Exercise native Read Share with original Safari source witnesses\n Date: Tue Dec 1 22:59:39 2026 +0000\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 3 files changed, 222 insertions(+), 6 deletions(-)\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "183e893a7c3d21ec0a32d0db33657361edc3327c\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "4bc85dbde241acc999f663fcfddfaaec6f4e3da4^"
+    ],
+    "exitCode": 0,
+    "stdout": "e45390397998bb5735e842279d9e0c05bd8050fb\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "status",
+      "--porcelain"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "stdout": "183e893a7c3d21ec0a32d0db33657361edc3327c\n",
+    "stderr": ""
+  }
+]

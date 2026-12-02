@@ -1,0 +1,583 @@
+test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) ... 
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='missing') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='null') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='mode') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='locator') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='raw-source') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='empty-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='empty-projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='unbounded-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='missing') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='null') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='mode') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='locator') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='raw-source') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='empty-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='empty-projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='unbounded-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='missing') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='null') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='mode') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='locator') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='raw-source') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='empty-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='empty-projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='unbounded-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='missing') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='null') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='mode') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='locator') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='raw-source') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='empty-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='empty-projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='unbounded-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='missing') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='null') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='mode') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='locator') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='raw-source') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='empty-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='empty-projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='unbounded-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='missing') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='null') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='mode') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='locator') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='raw-source') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='empty-text') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='empty-projection') ... FAIL
+  test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='unbounded-text') ... FAIL
+test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) ... 
+  test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='contents', change='different-existing-segment') ... FAIL
+  test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='contents', change='duplicate-focused-segment') ... FAIL
+  test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='related', change='different-existing-segment') ... FAIL
+  test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='related', change='duplicate-focused-segment') ... FAIL
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='locator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='raw-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='empty-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='empty-projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='contents', change='unbounded-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='locator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='raw-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='empty-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='empty-projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='otzaria', journey='related', change='unbounded-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='locator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='raw-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='empty-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='empty-projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='contents', change='unbounded-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='locator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='raw-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='empty-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='empty-projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefaria', journey='related', change='unbounded-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='locator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='raw-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='empty-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='empty-projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='contents', change='unbounded-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='locator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='raw-source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='empty-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='empty-projection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_read_share_compact_oracle_is_required_and_source_bound (test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) (backend='sefariaEmbedded', journey='related', change='unbounded-text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 491, in test_read_share_compact_oracle_is_required_and_source_bound
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='contents', change='different-existing-segment')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 519, in test_compact_oracle_requires_the_exact_unique_focused_original_segment
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='contents', change='duplicate-focused-segment')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 519, in test_compact_oracle_requires_the_exact_unique_focused_original_segment
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='related', change='different-existing-segment')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 519, in test_compact_oracle_requires_the_exact_unique_focused_original_segment
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_compact_oracle_requires_the_exact_unique_focused_original_segment (test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='related', change='duplicate-focused-segment')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 519, in test_compact_oracle_requires_the_exact_unique_focused_original_segment
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 19.332s
+
+FAILED (failures=64)

@@ -1,0 +1,40 @@
+{
+  "schema": "otzaria.read-share-selection-baseline/1",
+  "status": "RED",
+  "scope": "Actual unchanged original Python policy on explicit synthetic oracle/input controls; no native or corpus evidence.",
+  "sourceRevision": "183e893a7c3d21ec0a32d0db33657361edc3327c",
+  "inputs": {
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "2ad108e2dcca4e043268331e8ebe6d908a8b183d6d3189e45d002cc417fcea06",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "1f2f94a8190bb9b223eac705af00eedc4d7a6af408f3892db6802a0747a1ec33",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "d728419a02f00eaf62e5e052de6a2da2b7162f5123e042bfa36e74594d689937",
+    "Tests/HQ/system-integration/runtime/run_phase.py": "5e23202545443ee5467cd31138d6994d177a917e73029d6b459bb87a3d56c6c5",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "74341df241ee215735c3e9032765d83a27700f69be5e03cc446aba74098ac2ed",
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": "2bf2d6d9a99de0bc7c40537afe6fdf6b6e79ed24cf262e2720721ec6e4edd727",
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "1abc437519f1a1c14699e19794ed401afa41ed6e3a691ca1ba3240db0566046d",
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "3c7b9d1ce60d8e3e261b010ea5b7621b1a5db14f7c48668fc8c02a3fc46ce3db"
+  },
+  "inputsUnchanged": true,
+  "command": {
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_runtime_policy.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound",
+      "test_runtime_policy.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment"
+    ],
+    "cwd": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ReadShareSelection/Tests/HQ/system-integration/runtime",
+    "exitCode": 1,
+    "startedAt": "2026-12-02T00:11:28.553289+00:00",
+    "finishedAt": "2026-12-02T00:11:48.299216+00:00",
+    "expectedFailingSubtests": 64
+  },
+  "originalPlan": {
+    "phase": "R6",
+    "caseCount": 43,
+    "newReadShareCasesSelected": 0
+  },
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "988a2db94ae1c543c029c3f8ff0cbfaeaf60f875ea3e7387ce9a2bbb72e5a982"
+}
