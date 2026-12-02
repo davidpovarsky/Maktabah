@@ -141,6 +141,8 @@
 		A30000000000000000000001 /* TorahInspectorCore in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000001 /* TorahInspectorCore */; };
 		A30000000000000000000002 /* TorahInspectorUI in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000002 /* TorahInspectorUI */; };
 		A50000000000000000000001 /* MaktabahTorahInspectorAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000001 /* MaktabahTorahInspectorAdapter.swift */; };
+		D40200000000000000000001 /* MaktabahTorahProviderAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40100000000000000000001 /* MaktabahTorahProviderAdapter.swift */; };
+		D40200000000000000000002 /* OtzariaCorpusIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40100000000000000000002 /* OtzariaCorpusIdentity.swift */; };
 		A50000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift */; };
 		A50000000000000000000003 /* OtzariaRelationshipClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000003 /* OtzariaRelationshipClassifier.swift */; };
 		CE1000000000000000000001 /* LibraryBackendModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000001 /* LibraryBackendModels.swift */; };
@@ -2542,6 +2544,8 @@
 		F3F000010000000000000001 /* iOSReaderSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSReaderSessionManager.swift; sourceTree = "<group>"; };
 		B40000000000000000000002 /* iOSBookInfoAnchoredCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSBookInfoAnchoredCard.swift; sourceTree = "<group>"; };
 		A40000000000000000000001 /* MaktabahTorahInspectorAdapter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/MaktabahTorahInspectorAdapter.swift; sourceTree = "<group>"; };
+		D40100000000000000000001 /* MaktabahTorahProviderAdapter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/MaktabahTorahProviderAdapter.swift; sourceTree = "<group>"; };
+		D40100000000000000000002 /* OtzariaCorpusIdentity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Domain/OtzariaCorpusIdentity.swift; sourceTree = "<group>"; };
 		A40000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/OtzariaInspectorRelationshipsProvider.swift; sourceTree = "<group>"; };
 		A40000000000000000000003 /* OtzariaRelationshipClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reading/OtzariaRelationshipClassifier.swift; sourceTree = "<group>"; };
 		CE0000000000000000000001 /* LibraryBackendModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryBackendModels.swift; sourceTree = "<group>"; };
@@ -4685,6 +4689,8 @@
 			isa = PBXGroup;
 			children = (
 				A40000000000000000000001 /* MaktabahTorahInspectorAdapter.swift */,
+				D40100000000000000000001 /* MaktabahTorahProviderAdapter.swift */,
+				D40100000000000000000002 /* OtzariaCorpusIdentity.swift */,
 				A40000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift */,
 				A40000000000000000000003 /* OtzariaRelationshipClassifier.swift */,
 				CE0000000000000000000015 /* OtzariaGenericBackendAdapter.swift */,
@@ -7823,6 +7829,8 @@
 				ACDA26A151221078C4296F37 /* NativeStudySheetPresenter.swift in Sources */,
 				C40000000000000000000001 /* iOSReaderWorkspaceView.swift in Sources */,
 				A50000000000000000000001 /* MaktabahTorahInspectorAdapter.swift in Sources */,
+				D40200000000000000000001 /* MaktabahTorahProviderAdapter.swift in Sources */,
+				D40200000000000000000002 /* OtzariaCorpusIdentity.swift in Sources */,
 				A50000000000000000000002 /* OtzariaInspectorRelationshipsProvider.swift in Sources */,
 				A50000000000000000000003 /* OtzariaRelationshipClassifier.swift in Sources */,
 								CF3000000000000000000001 /* BackendAnnotationBridge.swift in Sources */,
@@ -9639,7 +9647,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/TorahInspectorKit.git";
 			requirement = {
 				kind = revision;
-				revision = 414e0d3e95d53509381d233a23fcdd28ef24167a;
+				revision = 968893c1eb902b7a78e227cb6df9aa26980f96f2;
 			};
 		};
 		CEF000000000000000000001 /* XCRemoteSwiftPackageReference "ZIPFoundation" */ = {

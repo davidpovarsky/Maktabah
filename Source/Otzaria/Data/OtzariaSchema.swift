@@ -144,9 +144,11 @@ struct OtzariaDatabaseCapabilities: Equatable, Sendable {
         self.databaseMetadata = try Self.metadata(database: database, table: OtzariaSchema.Table.databaseMetadata)
     }
 
+    #if !OTZARIA_SHARED_CORPUS
     init(database: SQLiteDatabase) throws {
         try self.init(database: database.dbPointer)
     }
+    #endif
 
     var diagnostics: [String] {
         var result: [String] = []

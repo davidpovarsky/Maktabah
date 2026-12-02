@@ -1,12 +1,12 @@
 import Foundation
 
-enum ZayitSearchMatchMode: String, CaseIterable, Identifiable {
+public enum ZayitSearchMatchMode: String, CaseIterable, Identifiable, Sendable {
     case exact
     case flexible
 
-    var id: Self { self }
+    public var id: Self { self }
 
-    var nearValue: UInt32 {
+    public var nearValue: UInt32 {
         switch self {
         case .exact:
             return 0

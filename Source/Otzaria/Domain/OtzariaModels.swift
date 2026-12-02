@@ -1,28 +1,28 @@
 import Foundation
 
-struct OtzariaLibraryCategory: Identifiable, Hashable, Sendable {
-    let id: Int
-    let parentId: Int?
-    let title: String
-    let level: Int
-    let orderIndex: Int
+public struct OtzariaLibraryCategory: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let parentId: Int?
+    public let title: String
+    public let level: Int
+    public let orderIndex: Int
 }
 
-struct OtzariaBook: Identifiable, Hashable, Sendable {
-    let id: Int
-    let title: String
-    let categoryId: Int
-    let orderIndex: Int
-    let totalLines: Int
-    let shortDescription: String?
-    let filePath: String?
-    let fileType: String?
-    let isBaseBook: Bool
-    let hasTeamim: Bool
-    let hasNekudot: Bool
-    let hasLinks: Bool
+public struct OtzariaBook: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let title: String
+    public let categoryId: Int
+    public let orderIndex: Int
+    public let totalLines: Int
+    public let shortDescription: String?
+    public let filePath: String?
+    public let fileType: String?
+    public let isBaseBook: Bool
+    public let hasTeamim: Bool
+    public let hasNekudot: Bool
+    public let hasLinks: Bool
 
-    var subtitle: String {
+    public var subtitle: String {
         if let shortDescription, !shortDescription.isEmpty {
             return shortDescription
         }
@@ -33,57 +33,57 @@ struct OtzariaBook: Identifiable, Hashable, Sendable {
     }
 }
 
-struct OtzariaAuthor: Identifiable, Hashable, Sendable {
-    let id: Int
-    let name: String
-    let bookCount: Int
+public struct OtzariaAuthor: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let name: String
+    public let bookCount: Int
 }
 
-struct OtzariaBookLine: Identifiable, Hashable, Sendable {
-    let id: Int
-    let bookId: Int
-    let lineIndex: Int
-    let content: String
-    let heRef: String?
+public struct OtzariaBookLine: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let bookId: Int
+    public let lineIndex: Int
+    public let content: String
+    public let heRef: String?
 
-    var text: String { content.otsariaPlainText }
-    var isHeading: Bool { content.otsariaLooksLikeHTMLHeading }
+    public var text: String { content.otsariaPlainText }
+    public var isHeading: Bool { content.otsariaLooksLikeHTMLHeading }
 }
 
-struct OtzariaTOCEntry: Identifiable, Hashable, Sendable {
-    let id: Int
-    let bookId: Int
-    let parentId: Int?
-    let title: String
-    let level: Int
-    let lineId: Int?
-    let lineIndex: Int?
-    let hasChildren: Bool
+public struct OtzariaTOCEntry: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let bookId: Int
+    public let parentId: Int?
+    public let title: String
+    public let level: Int
+    public let lineId: Int?
+    public let lineIndex: Int?
+    public let hasChildren: Bool
 
-    var menuTitle: String {
+    public var menuTitle: String {
         String(repeating: "  ", count: max(0, min(level, 4))) + title
     }
 }
 
-struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
-    let id: Int
-    let connectionType: String
-    let linkedLineId: Int
-    let linkedBookId: Int
-    let linkedLineIndex: Int
-    let bookTitle: String
-    let bookPath: String?
-    let linkedCategoryId: Int?
-    let linkedCategoryPath: [String]
-    let linkedBookOrderIndex: Int?
-    let heRef: String?
-    let content: String
-    let rawConnectionType: String
-    let matchedSide: Int
-    let sourceBookId: Int
-    let targetBookId: Int
-    let linkedBookIsBaseBook: Bool
-    let linkedBookDependenceType: String?
+public struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let connectionType: String
+    public let linkedLineId: Int
+    public let linkedBookId: Int
+    public let linkedLineIndex: Int
+    public let bookTitle: String
+    public let bookPath: String?
+    public let linkedCategoryId: Int?
+    public let linkedCategoryPath: [String]
+    public let linkedBookOrderIndex: Int?
+    public let heRef: String?
+    public let content: String
+    public let rawConnectionType: String
+    public let matchedSide: Int
+    public let sourceBookId: Int
+    public let targetBookId: Int
+    public let linkedBookIsBaseBook: Bool
+    public let linkedBookDependenceType: String?
 
     init(
         id: Int,
@@ -125,9 +125,9 @@ struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
         self.linkedBookDependenceType = linkedBookDependenceType
     }
 
-    var text: String { content.otsariaPlainText }
+    public var text: String { content.otsariaPlainText }
 
-    var localizedConnectionType: String {
+    public var localizedConnectionType: String {
         switch connectionType {
         case "COMMENTARY": return "מפרשים"
         case "SOURCE": return "מקורות"
@@ -138,7 +138,7 @@ struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
         }
     }
 
-    var systemImage: String {
+    public var systemImage: String {
         switch connectionType {
         case "COMMENTARY": return "text.quote"
         case "TARGUM": return "character.book.closed"
@@ -149,19 +149,19 @@ struct OtzariaLinkedSource: Identifiable, Hashable, Sendable {
     }
 }
 
-struct OtzariaSourceSection: Identifiable, Hashable, Sendable {
-    let id: String
-    let title: String
-    let items: [OtzariaLinkedSource]
+public struct OtzariaSourceSection: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let title: String
+    public let items: [OtzariaLinkedSource]
 }
 
-struct OtzariaLibraryNode: Identifiable, Hashable, Sendable {
-    let id: String
-    let title: String
-    let subtitle: String?
-    let systemImage: String
-    let book: OtzariaBook?
-    let children: [OtzariaLibraryNode]?
+public struct OtzariaLibraryNode: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let title: String
+    public let subtitle: String?
+    public let systemImage: String
+    public let book: OtzariaBook?
+    public let children: [OtzariaLibraryNode]?
 
-    var isBook: Bool { book != nil }
+    public var isBook: Bool { book != nil }
 }

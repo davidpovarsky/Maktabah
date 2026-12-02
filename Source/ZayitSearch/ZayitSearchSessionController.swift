@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import TorahInspectorCore
 
 @MainActor
 final class ZayitSearchSessionController: ObservableObject {
@@ -13,6 +14,8 @@ final class ZayitSearchSessionController: ObservableObject {
     @Published private(set) var state: State = .restoring
 
     let model: ZayitSearchViewModel
+    private let repository: ZayitSearchRepository
+    private var torahProviderPreparation: (generation: Int, stamp: String)?
 
     private let folderAccess: ZayitSearchFolderAccess
     private var configuredStamp: String?
@@ -24,7 +27,9 @@ final class ZayitSearchSessionController: ObservableObject {
     private var dataObservation: AnyCancellable?
 
     init() {
-        let model = ZayitSearchViewModel(repository: ZayitSearchRepository())
+        let repository = ZayitSearchRepository()
+        self.repository = repository
+        let model = ZayitSearchViewModel(repository: repository)
         self.model = model
         self.folderAccess = ZayitSearchFolderAccess()
         modelObservation = model.objectWillChange.sink { [weak self] _ in
@@ -38,7 +43,7 @@ final class ZayitSearchSessionController: ObservableObject {
         }
     }
 
-    func restoreIfNeeded(existingSeforimDB: URL?) async {
+    func restoreIfNeeded(existingSeforimDB: URL?, allowsExternalFallback: Bool = true) async {
         let stamp = configurationStamp(existingSeforimDB: existingSeforimDB)
         if pendingStamp == stamp, let restoreTask {
             await restoreTask.value
@@ -48,7 +53,8 @@ final class ZayitSearchSessionController: ObservableObject {
         state = .restoring
         pendingStamp = stamp
         await enqueue { generation in
-            await self.restore(existingSeforimDB: existingSeforimDB, generation: generation, stamp: stamp)
+            await self.restore(existingSeforimDB: existingSeforimDB, generation: generation, stamp: stamp,
+                               allowsExternalFallback: allowsExternalFallback)
         }
     }
 
@@ -71,7 +77,8 @@ final class ZayitSearchSessionController: ObservableObject {
         }
     }
 
-    private func restore(existingSeforimDB: URL?, generation: Int, stamp: String) async {
+    private func restore(existingSeforimDB: URL?, generation: Int, stamp: String,
+                         allowsExternalFallback: Bool) async {
         let expectedSource = configurationStamp(existingSeforimDB: existingSeforimDB, includeConfiguredPaths: false)
         await model.reset()
         guard operationGeneration == generation else { return }
@@ -114,6 +121,10 @@ final class ZayitSearchSessionController: ObservableObject {
                 default: break
                 }
             }
+            guard allowsExternalFallback else {
+                state = .notConfigured
+                return
+            }
             guard let folder = try folderAccess.restoreAndActivate() else {
                 state = .notConfigured
                 return
@@ -131,6 +142,59 @@ final class ZayitSearchSessionController: ObservableObject {
             guard operationGeneration == generation else { return }
             folderAccess.deactivate()
             state = .failed(error.localizedDescription)
+        }
+    }
+
+
+    /// Uses the same repository as the original visible search. Preparation is
+    /// execution-only, outside the shared lease, and never downloads or selects
+    /// a different database/folder.
+    func prepareTorahProvider(databaseURL: URL) async throws {
+        try Task.checkCancellation()
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        guard selection.source == .managedInternal,
+              selection.url?.standardizedFileURL == databaseURL.standardizedFileURL,
+              case .ready = await ZayitSearchArtifactService.shared.status(databaseURL: databaseURL) else {
+            throw TorahProviderError.unavailable("zayit")
+        }
+        guard selection == OtzariaDatabaseAccessController.shared.selectionObservation() else {
+            throw TorahProviderError.staleSource
+        }
+        await restoreIfNeeded(existingSeforimDB: databaseURL, allowsExternalFallback: false)
+        try Task.checkCancellation()
+        guard selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+              state == .ready, let configuredStamp else { throw TorahProviderError.unavailable("zayit") }
+        torahProviderPreparation = (operationGeneration, configuredStamp)
+    }
+
+    /// Query the original configured actor without changing UI query, filters,
+    /// results, scroll position or pagination.
+    func searchTorahProvider(query: String, offset: Int, limit: Int,
+                             paths: TorahCorpusPaths) async throws -> ZayitSearchPage {
+        try validateTorahProvider(paths: paths)
+        let generation = operationGeneration
+        let stamp = configuredStamp
+        let page = try await repository.search(query: query, near: ZayitSearchMatchMode.exact.nearValue,
+                                              offset: offset, limit: limit, filters: .init())
+        try Task.checkCancellation()
+        guard operationGeneration == generation, configuredStamp == stamp else {
+            throw TorahProviderError.staleSource
+        }
+        try validateTorahProvider(paths: paths)
+        return page
+    }
+
+    /// Observation only; the caller holds the matching canonical corpus lease.
+    /// It never opens/resets the engine or acquires original exclusive locks.
+    func validateTorahProvider(paths: TorahCorpusPaths) throws {
+        try Task.checkCancellation()
+        guard state == .ready, restoreTask == nil, let original = configuredPaths,
+              let preparation = torahProviderPreparation,
+              preparation.generation == operationGeneration, preparation.stamp == configuredStamp,
+              URL(fileURLWithPath: original.seforimDb).resolvingSymlinksInPath().standardizedFileURL == paths.databaseURL,
+              URL(fileURLWithPath: original.lexicalDb).resolvingSymlinksInPath().standardizedFileURL == paths.lexicalDatabaseURL,
+              URL(fileURLWithPath: original.indexDir, isDirectory: true).resolvingSymlinksInPath().standardizedFileURL == paths.zayitIndexURL else {
+            throw TorahProviderError.staleSource
         }
     }
 

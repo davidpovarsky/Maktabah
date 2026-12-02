@@ -1,3 +1,4 @@
+#if !OTZARIA_SHARED_ZAYIT || (os(iOS) && OTZARIA_ORIGINAL_ZAYIT_AVAILABLE)
 import Foundation
 
 @_silgen_name("mzayit_engine_create")
@@ -80,3 +81,5 @@ final class ZayitSearchEngineBridge: @unchecked Sendable {
         }
     }
 }
+
+#endif

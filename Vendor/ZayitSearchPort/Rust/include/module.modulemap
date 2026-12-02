@@ -1,0 +1,4 @@
+module OriginalZayitC {
+    header "maktabah_zayit_search.h"
+    export *
+}

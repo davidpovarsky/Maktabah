@@ -8,6 +8,7 @@ final class MaktabahTorahInspectorSession {
     private let otzaria: OtzariaMaktabahBridge
     private var resourceGeneration: UInt64
     private var cachedRepository: TorahInspectorRepository?
+    private var cachedProviderAdapter: MaktabahTorahProviderAdapter?
     private let preferredMode: LibraryReaderTextMode
     private weak var readerViewModel: ReaderViewModel?
     private var locatorsByReference: [String: TextLocator] = [:]
@@ -24,12 +25,14 @@ final class MaktabahTorahInspectorSession {
         let generation: UInt64
         let mode: LibraryReaderTextMode
         let repository: TorahInspectorRepository?
+        let providerRegistry: TorahProviderRegistry?
     }
     func nativeNavigationSource(for reader: ReaderViewModel) -> NativeNavigationSource? {
         guard readerViewModel === reader, coordinator === BackendCoordinator.shared,
               !coordinator.isTransitioning, resourceGeneration == coordinator.generation,
               preferredMode == reader.currentReaderTextMode else { return nil }
-        return .init(generation: resourceGeneration, mode: preferredMode, repository: cachedRepository)
+        return .init(generation: resourceGeneration, mode: preferredMode, repository: cachedRepository,
+                     providerRegistry: cachedProviderAdapter?.registry)
     }
 
     convenience init() {
@@ -64,6 +67,8 @@ final class MaktabahTorahInspectorSession {
         self.readerViewModel = viewModel
     }
 
+    isolated deinit { cachedProviderAdapter?.retire() }
+
     /// The workspace owns this session across Inspector host identities. A host
     /// remount must admit its current text mode even when no change is observed.
     /// Keep a matching session so the first open and its caches stay intact.
@@ -87,6 +92,8 @@ final class MaktabahTorahInspectorSession {
     func refreshForCurrentGeneration() -> Bool {
         guard resourceGeneration != coordinator.generation else { return false }
         resourceGeneration = coordinator.generation
+        cachedProviderAdapter?.retire()
+        cachedProviderAdapter = nil
         cachedRepository = nil
         locatorsByReference.removeAll()
         otzariaUnitsByReference.removeAll()
@@ -124,6 +131,40 @@ final class MaktabahTorahInspectorSession {
         )
         cachedRepository = repository
         return repository
+    }
+
+
+    /// Exposes the registry already attached to this retained reader/session.
+    /// The host's original Hanlin consent/tool registry remains the authority.
+    var providerRegistry: TorahProviderRegistry? { cachedProviderAdapter?.registry }
+
+    func prepareProviderRegistry(zayit: ZayitSearchSessionController) async {
+        refreshForCurrentGeneration()
+        if let adapter = cachedProviderAdapter, adapter.uses(zayit) {
+            do { try await adapter.install() }
+            catch {
+                adapter.retire()
+                if cachedProviderAdapter === adapter { cachedProviderAdapter = nil }
+            }
+            return
+        }
+        cachedProviderAdapter?.retire()
+        let adapter = MaktabahTorahProviderAdapter(session: self, repository: repository,
+            coordinator: coordinator, bridge: otzaria, zayit: zayit)
+        cachedProviderAdapter = adapter
+        do { try await adapter.install() }
+        catch {
+            adapter.retire()
+            if cachedProviderAdapter === adapter { cachedProviderAdapter = nil }
+        }
+    }
+
+    func validateProviderSource(repository: TorahInspectorRepository, generation: UInt64) throws {
+        try requireCurrentGeneration(generation)
+        guard cachedRepository === repository, !coordinator.isTransitioning,
+              readerViewModel.map({ $0.currentReaderTextMode == preferredMode }) ?? true else {
+            throw TorahProviderError.staleProvider(coordinator.activeBackendID.rawValue)
+        }
     }
 
     private func requireCurrentGeneration(_ generation: UInt64) throws {
@@ -391,7 +432,11 @@ final class MaktabahTorahInspectorSession {
         var resolvedUnit: OtzariaReadingUnit?
         var requestMode = currentMode
 
-        if reference.hasPrefix("otzaria:unit:") {
+        if reference.hasPrefix("otzaria:range:") {
+            let address = try OtzariaCorpusAddress(reference: reference)
+            resolvedBookID = address.bookID
+            resolvedLineIndices = Array(address.startLine...address.endLine)
+        } else if reference.hasPrefix("otzaria:unit:") {
             if let cached = otzariaUnitsByReference[key] {
                 resolvedUnit = cached
             } else if let bookID = MaktabahTorahInspectorFormatting.otzariaBookID(from: locator.workKey),
@@ -759,6 +804,44 @@ final class MaktabahTorahInspectorSession {
 
             var locatorsToRemember: [(String, TextLocator)] = []
 
+            if requestedReference.hasPrefix("otzaria:range:") {
+                let address = try OtzariaCorpusAddress(reference: requestedReference)
+                guard address.bookID == bookID, address.startLine == lineIndex else {
+                    throw TorahError.invalidReference
+                }
+                // Reuse the original prepared reader's bounded batch query.
+                // This runs outside the provider's shared snapshot scope, just
+                // like existing point/unit reads; its original lock is retained.
+                let rows = try bridge.fetchStudyText(
+                    bookID: bookID, lineIndices: Array(address.startLine...address.endLine)
+                )
+                try Task.checkCancellation()
+                guard rows.first?.lineIndex == address.startLine,
+                      rows.last?.lineIndex == address.endLine,
+                      zip(rows, rows.dropFirst()).allSatisfy({ pair in pair.0.lineIndex < pair.1.lineIndex }) else {
+                    throw TorahError.invalidReference
+                }
+                let segments = rows.enumerated().map { ordinal, row in
+                    let reference = OtzariaCorpusIdentity.lineReference(bookID: bookID, lineIndex: row.lineIndex)
+                    let item = TextLocator(backend: .otzaria, workKey: "book:\(bookID)",
+                                           position: .legacyLine(row.lineIndex))
+                    locatorsToRemember.append((reference, item))
+                    return TorahTextSegment(canonicalRef: reference, hebrewRef: row.heRef,
+                                            text: row.content.otsariaPlainText, ordinal: ordinal + 1)
+                }
+                locatorsToRemember.append((requestedReference, locator))
+                let document = TorahTextDocument(
+                    providerID: BackendID.otzaria.rawValue, requestedRef: requestedReference,
+                    canonicalRef: requestedReference, hebrewRef: rows.first?.heRef,
+                    sectionRef: requestedReference, hebrewSectionRef: rows.first?.heRef,
+                    segments: segments,
+                    version: .init(language: "he", actualLanguage: "he",
+                                   versionTitle: bridge.bookMetadata(for: bookID)?.title ?? "Otzaria local library",
+                                   direction: "rtl")
+                )
+                return (document, locatorsToRemember, nil)
+            }
+
             // Fast on-demand commentary expansion for single-line segments without loading the full chapter
             if !isUnitRef {
                 if let lineData = try bridge.fetchLineContent(bookId: bookID, lineIndex: lineIndex) {
@@ -924,6 +1007,11 @@ final class MaktabahTorahInspectorSession {
             }
             return TextLocator(backend: backend, workKey: workKey, position: .canonicalRef(reference))
         case .otzaria:
+            if reference.hasPrefix("otzaria:range:") {
+                guard let address = try? OtzariaCorpusAddress(reference: reference) else { return nil }
+                return TextLocator(backend: .otzaria, workKey: "book:\(address.bookID)",
+                                   position: .legacyLine(address.startLine))
+            }
             let parts = reference.split(separator: ":", omittingEmptySubsequences: false)
             if parts.count >= 6, parts[0] == "otzaria", parts[1] == "unit", parts[2] == "v1",
                let bookID = Int(parts[3]),
@@ -1017,7 +1105,9 @@ enum MaktabahTorahInspectorFormatting {
         case (.sefaria, .canonicalRef(let reference)), (.sefariaEmbedded, .canonicalRef(let reference)):
             return reference
         case (.otzaria, .legacyLine(let lineIndex)):
-            return "otzaria:v1:\(otzariaBookID(from: locator.workKey) ?? 0):\(lineIndex)"
+            return OtzariaCorpusIdentity.lineReference(
+                bookID: otzariaBookID(from: locator.workKey) ?? 0, lineIndex: lineIndex
+            )
         default:
             return locator.persistenceKey
         }
