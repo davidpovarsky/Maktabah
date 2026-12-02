@@ -1,0 +1,30 @@
+test_numeric_public_source_preserves_original_private_catalog (public_identity_controls.OriginalPublicIdentityControls.test_numeric_public_source_preserves_original_private_catalog) ... ERROR
+test_legacy_private_public_contract_is_refused (public_identity_controls.OriginalPublicIdentityControls.test_legacy_private_public_contract_is_refused) ... FAIL
+
+======================================================================
+ERROR: test_numeric_public_source_preserves_original_private_catalog (public_identity_controls.OriginalPublicIdentityControls.test_numeric_public_source_preserves_original_private_catalog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 88, in test_numeric_public_source_preserves_original_private_catalog
+    self.accept(value)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 75, in accept
+    self.assertEqual(policy.validate_read_action_inputs(value, require_compact=True), value["readActions"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy.py", line 462, in validate_read_action_inputs
+    require(raw_identity(original["originalWork"].get("locator"))["workKey"] == work_key
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy.py", line 79, in require
+    raise ValueError(message)
+ValueError: Read-action source lost its independent original work or segment
+
+======================================================================
+FAIL: test_legacy_private_public_contract_is_refused (public_identity_controls.OriginalPublicIdentityControls.test_legacy_private_public_contract_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 95, in test_legacy_private_public_contract_is_refused
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+FAILED (failures=1, errors=1)

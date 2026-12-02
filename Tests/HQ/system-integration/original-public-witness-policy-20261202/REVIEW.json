@@ -1,0 +1,24 @@
+{
+  "schema": "otz.pro01.original-public-policy-review/1",
+  "at": "2026-12-02T01:29:33.448722+00:00",
+  "conversation_id": "conv-1a4dae15883246bfa65b1511034cdcc8",
+  "agent_id": "agent-bfe532eb92a144878c5f00408043173e",
+  "source_commit": "2a5b0c6eb4b08dd21e7d37a0debae1e79c5d71cf",
+  "native_witness_adoption": "2429ff4106d0e0b0c92270b883fba56619728a3b",
+  "original_witness_source": "52361194eba4f048caf695105501af08cd8e7376",
+  "unchanged_guards": {
+    "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+    "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Codec/UIRouteCodec.swift": "abbd774134e5198c1f5d390781fe3401868f7a21c20f351ed40bde2b02ad50da",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11"
+  },
+  "independent_reviewer": "intents_extensions",
+  "native_executions": 0,
+  "pending_product_dependencies": [
+    "Original numeric public facade/live repair",
+    "Focused section ActionExecutor truncation contract",
+    "Original composition invocation and source predicate at native mutation"
+  ],
+  "scope": "Portable source policy and independent original exporter fixtures; not native release acceptance"
+}

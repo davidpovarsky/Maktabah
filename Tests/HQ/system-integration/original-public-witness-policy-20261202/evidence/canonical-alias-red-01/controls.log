@@ -1,0 +1,95 @@
+test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) ... 
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='book:99') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='99') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='+99') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='  book:99  ') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias=' 99 ') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='-1') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='0') ... FAIL
+  test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='book:+99') ... FAIL
+test_canonical_private_aliases_preserve_original_int_parse_semantics (public_identity_controls.OriginalPublicIdentityControls.test_canonical_private_aliases_preserve_original_int_parse_semantics) ... ok
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='book:99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='+99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='  book:99  ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias=' 99 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) (alias='book:+99')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 142, in test_canonical_numeric_alias_must_name_the_actual_round_trip_book
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.024s
+
+FAILED (failures=8)

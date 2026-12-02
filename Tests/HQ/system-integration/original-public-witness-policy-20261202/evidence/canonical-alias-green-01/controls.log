@@ -1,0 +1,11 @@
+test_canonical_numeric_alias_must_name_the_actual_round_trip_book (public_identity_controls.OriginalPublicIdentityControls.test_canonical_numeric_alias_must_name_the_actual_round_trip_book) ... ok
+test_canonical_private_aliases_preserve_original_int_parse_semantics (public_identity_controls.OriginalPublicIdentityControls.test_canonical_private_aliases_preserve_original_int_parse_semantics) ... ok
+test_numeric_public_source_preserves_original_private_catalog (public_identity_controls.OriginalPublicIdentityControls.test_numeric_public_source_preserves_original_private_catalog) ... ok
+test_all_original_backends_remain_source_bound (public_identity_controls.OriginalPublicIdentityControls.test_all_original_backends_remain_source_bound) ... ok
+test_all_numeric_arguments_are_typed_and_bounded (public_identity_controls.OriginalPublicIdentityControls.test_all_numeric_arguments_are_typed_and_bounded) ... ok
+test_roundtrip_and_public_roots_cannot_be_relabelled (public_identity_controls.OriginalPublicIdentityControls.test_roundtrip_and_public_roots_cannot_be_relabelled) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.054s
+
+OK

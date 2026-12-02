@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-02T01:14:54.905830+00:00",
+  "command": [
+    "python3",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_consumer_controls.py",
+    "--mode",
+    "all",
+    "--witness",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-03/candidate-portable-export.json",
+    "--output",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/consumer-03"
+  ],
+  "runner_before": "e9d4790c49862fb1504ec0e686cbd3b45f3a0673a7e20caacfd38e7bc768bd9c",
+  "runner_after": "74fababa24dac582879bf1d8a53015e92a5ef85005e10b5a4d3a6f921b9a7b44",
+  "reason": "Previous50s root process timeout retained. Preserve streaming logs and allow bounded600s for actual affected final-gate controls plus corrected original export. No native execution."
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "otz.pro01.original-public-consumer-controls/1",
+  "mode": "join",
+  "started_at": "2026-12-02T01:24:35.584726+00:00",
+  "finished_at": "2026-12-02T01:24:35.588151+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "tests_run": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectors": [],
+  "exporter_join": {
+    "status": "PASS",
+    "proof_count": 6,
+    "positive": "Unmodified original portable exporter accepted",
+    "negative": "Original numeric and private canonical identities are not independently joined",
+    "portableFixtureOnly": true,
+    "nativeExecutions": 0
+  },
+  "inputs": {
+    "policy": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "sha256": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964"
+    },
+    "consumer_controls": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "eb32c64fff0e721e20c85570eb624d0574c67e7f37405f4980fc38580b222771"
+    },
+    "runner": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_consumer_controls.py",
+      "sha256": "b3046e1368125475afbf6d992ba6e92b620e45e992ee4d3c176b8ec0280d0078"
+    },
+    "portable_original_export": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-03/candidate-portable-export.json",
+      "sha256": "4a231a236fa0cdd135a11775f35eef82c599ed586acd1a8dba1507a9be0cffc1"
+    }
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "e70fec2825d9bf206d27463a792768195039599cb39bcca66339f47283f84cce",
+  "native_executions": 0,
+  "scope": "Actual final-consumer Python policy plus original exporter portable fixture. No Apple/hosted/App execution."
+}

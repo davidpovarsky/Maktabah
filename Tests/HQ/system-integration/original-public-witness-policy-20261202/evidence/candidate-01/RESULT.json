@@ -1,0 +1,59 @@
+{
+  "schema": "otz.pro01.original-public-witness-policy/1",
+  "started_at": "2026-12-02T01:01:57.888902+00:00",
+  "finished_at": "2026-12-02T01:01:58.052158+00:00",
+  "status": "PASS",
+  "baseline": false,
+  "tests_run": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectors": [
+    "test_all_numeric_arguments_are_typed_and_bounded",
+    "test_all_original_backends_remain_source_bound",
+    "test_catalog_must_be_the_original_private_canonical_root",
+    "test_duplicate_conflicting_and_unconsumed_proofs_are_rejected",
+    "test_every_roundtrip_field_is_required_and_unknown_fields_are_refused",
+    "test_legacy_private_public_contract_is_refused",
+    "test_numeric_public_source_preserves_original_private_catalog",
+    "test_original_section_segments_and_adjacency_cannot_cross_book_or_backend",
+    "test_original_zero_and_nonzero_first_units_are_preserved",
+    "test_other_engine_roots_use_actual_first_bounded_navigation_item",
+    "test_other_engines_cannot_borrow_numeric_owner_proofs",
+    "test_otzaria_root_cannot_be_replaced_with_guessed_nonzero_unit",
+    "test_public_contract_marker_and_proof_bound_are_mandatory",
+    "test_raw_relationship_numeric_identity_is_preserved",
+    "test_raw_requested_and_resolved_records_are_required_and_exact",
+    "test_roundtrip_and_public_roots_cannot_be_relabelled",
+    "test_six_actual_supplied_keys_are_supported_without_unbounded_lookup",
+    "test_source_book_and_line_are_tied_to_actual_normalized_locator",
+    "test_toc_and_normalizer_cannot_substitute_public_for_original_source"
+  ],
+  "inputs": {
+    "policy": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "sha256": "b28d54c710e9a9677906c5b62bc0a6f27948d5bb57dff981391959b91791dcd8"
+    },
+    "controls": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py",
+      "sha256": "0dcddd3894bbcd80e5ead7d3b3e1f0a5386422f01ca27ea8c47a8aac75b4fc2c"
+    },
+    "runner": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_controls.py",
+      "sha256": "dcf687fdb9c1e8c4407e4adecd1597a74d8d54d4aaaec6b7b63dce5f2cd4f02d"
+    },
+    "fixture_helper": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "22a3cefbf01ce1877ff43d0bedd9d058fe22fbcaed0003ad33c6e2ffa0e93e43"
+    },
+    "legacy_fixture": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/fixtures/legacy-private-read-input.json",
+      "sha256": "cd679adead4048a15669cda20055e587978f09c68ebcfd2ab02b16d18e4a781a"
+    }
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "1113dafdffea02ac974552371a708377e6683e8bd32257d632a4a84358f6735b",
+  "exit_code": 0,
+  "native_executions": 0,
+  "scope": "Actual Python production policy; explicitly synthetic source witness controls. No DB/provider/UIKit/App execution."
+}

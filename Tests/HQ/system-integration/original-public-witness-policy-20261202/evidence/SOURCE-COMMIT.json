@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-02T01:25:51.742275+00:00",
+  "base": "da50fcaf4f42e9006e70b810b24b4b594a34e730",
+  "original_witness_source": "52361194eba4f048caf695105501af08cd8e7376",
+  "adopted_witness": "2429ff4106d0e0b0c92270b883fba56619728a3b",
+  "source_commit": "2a5b0c6eb4b08dd21e7d37a0debae1e79c5d71cf",
+  "paths": {
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "eb32c64fff0e721e20c85570eb624d0574c67e7f37405f4980fc38580b222771"
+  },
+  "output": "[otz/pro01-original-public-witness-policy-20261202 2a5b0c6eb4] Validate original public identity proofs for system surfaces\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 2 files changed, 231 insertions(+), 70 deletions(-)"
+}

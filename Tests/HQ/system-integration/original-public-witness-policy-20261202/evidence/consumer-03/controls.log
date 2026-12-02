@@ -1,0 +1,39 @@
+test_complete_synthetic_contract_only_qualifies_policy (original_consumer_controls.PhasePolicyControls.test_complete_synthetic_contract_only_qualifies_policy) ... ok
+test_read_share_compact_oracle_is_required_and_source_bound (original_consumer_controls.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) ... ok
+test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) ... 
+  test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='contents', change='duplicate-focused-segment') ... FAIL
+  test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='related', change='duplicate-focused-segment') ... FAIL
+test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission (original_consumer_controls.PhasePolicyControls.test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission) ... ok
+test_original_read_action_witnesses_are_mandatory_and_not_relabelled (original_consumer_controls.PhasePolicyControls.test_original_read_action_witnesses_are_mandatory_and_not_relabelled) ... ok
+test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted (original_consumer_controls.PhasePolicyControls.test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted) ... ok
+test_public_identity_proof_is_required_when_all_consumers_agree (original_consumer_controls.PhasePolicyControls.test_public_identity_proof_is_required_when_all_consumers_agree) ... ok
+test_runtime_input_must_carry_exact_original_read_action_witness (original_consumer_controls.PhasePolicyControls.test_runtime_input_must_carry_exact_original_read_action_witness) ... ok
+
+======================================================================
+FAIL: test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='contents', change='duplicate-focused-segment')
+----------------------------------------------------------------------
+ValueError: Original numeric section has ambiguous duplicate segments
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 538, in test_compact_oracle_requires_the_exact_unique_focused_original_segment
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: "compact" does not match "Original numeric section has ambiguous duplicate segments"
+
+======================================================================
+FAIL: test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) (journey='related', change='duplicate-focused-segment')
+----------------------------------------------------------------------
+ValueError: Original numeric section has ambiguous duplicate segments
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 538, in test_compact_oracle_requires_the_exact_unique_focused_original_segment
+    with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+AssertionError: "compact" does not match "Original numeric section has ambiguous duplicate segments"
+
+----------------------------------------------------------------------
+Ran 8 tests in 13.893s
+
+FAILED (failures=2)

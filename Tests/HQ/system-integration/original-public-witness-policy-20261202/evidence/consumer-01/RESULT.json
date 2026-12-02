@@ -1,0 +1,47 @@
+{
+  "schema": "otz.pro01.original-public-consumer-controls/1",
+  "started_at": "2026-12-02T01:09:32.967584+00:00",
+  "finished_at": "2026-12-02T01:09:33.019564+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 8,
+  "skipped": 0,
+  "selectors": [
+    "test_complete_synthetic_contract_only_qualifies_policy",
+    "test_read_share_compact_oracle_is_required_and_source_bound",
+    "test_compact_oracle_requires_the_exact_unique_focused_original_segment",
+    "test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission",
+    "test_original_read_action_witnesses_are_mandatory_and_not_relabelled",
+    "test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted",
+    "test_public_identity_proof_is_required_when_all_consumers_agree",
+    "test_runtime_input_must_carry_exact_original_read_action_witness"
+  ],
+  "exporter_join": {
+    "status": "FAIL",
+    "error": "ValueError: Read-action witness has a different original catalog"
+  },
+  "inputs": {
+    "policy": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "sha256": "b28d54c710e9a9677906c5b62bc0a6f27948d5bb57dff981391959b91791dcd8"
+    },
+    "consumer_controls": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "4590767c1673f4fdca26c43119c21f540937003327807c3eb61e804fa49e2203"
+    },
+    "runner": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_consumer_controls.py",
+      "sha256": "6f7bf1af980c6f47d10a0a46c9dd5bdfd4576f3b3010e9f4f03695f055458568"
+    },
+    "portable_original_export": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitness-20261202/controls-attempt-02/candidate-portable-export.json",
+      "sha256": "fc7e71c21005046df661f3c5185c3c3256c1a3700fbdae6969f270cf14790bff"
+    }
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "dd058cb8c2ee569a494968f8b39cd9204c537a541e40d3ddc52a1f6880cf95a9",
+  "native_executions": 0,
+  "scope": "Actual final-consumer Python policy plus original exporter portable fixture. No Apple/hosted/App execution."
+}

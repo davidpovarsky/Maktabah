@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-02T01:13:59.214355+00:00",
+  "job_id": "job_dc4548e97e36",
+  "finished_at": "2026-12-02T01:11:49.623687+00:00",
+  "status": "TIMEOUT_BEFORE_RECEIPT",
+  "exit_code": 1,
+  "parent_timeout_seconds": 50,
+  "scope": "Affected Python policy controls; no native execution.",
+  "result_file_created": false,
+  "reason": "subprocess.TimeoutExpired from the root wrapper; no test success retained"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "otz.pro01.original-public-witness-policy/1",
+  "started_at": "2026-12-02T01:24:35.352645+00:00",
+  "finished_at": "2026-12-02T01:24:35.376283+00:00",
+  "status": "PASS",
+  "baseline": false,
+  "tests_run": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectors": [
+    "test_foundation_trims_zero_width_space_before_numeric_lookup",
+    "test_foundation_preserves_python_only_control_characters_in_private_keys",
+    "test_canonical_numeric_alias_must_name_the_actual_round_trip_book",
+    "test_canonical_private_aliases_preserve_original_int_parse_semantics"
+  ],
+  "inputs": {
+    "policy": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "sha256": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964"
+    },
+    "controls": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py",
+      "sha256": "378d62dcb0acbe5a1d4f828c1cc831da210274d5d605cfc586a28898de923e4e"
+    },
+    "runner": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_controls.py",
+      "sha256": "a6b7ba86850040a8c6e66fe2f4f6a0298ba2abd56c87e12ca9d6e110bf7d73eb"
+    },
+    "fixture_helper": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "eb32c64fff0e721e20c85570eb624d0574c67e7f37405f4980fc38580b222771"
+    },
+    "legacy_fixture": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/fixtures/legacy-private-read-input.json",
+      "sha256": "cd679adead4048a15669cda20055e587978f09c68ebcfd2ab02b16d18e4a781a"
+    }
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "bdc8fa67af5e37aa6fa579fce34d48800657b801b803608888ca4ad20e9afd02",
+  "exit_code": 0,
+  "native_executions": 0,
+  "scope": "Actual Python production policy; explicitly synthetic source witness controls. No DB/provider/UIKit/App execution."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "otz.pro01.original-public-witness-policy/1",
+  "started_at": "2026-12-02T01:00:59.492699+00:00",
+  "finished_at": "2026-12-02T01:00:59.507119+00:00",
+  "status": "FAIL",
+  "baseline": true,
+  "tests_run": 2,
+  "failures": 1,
+  "errors": 1,
+  "skipped": 0,
+  "selectors": [
+    "test_numeric_public_source_preserves_original_private_catalog",
+    "test_legacy_private_public_contract_is_refused"
+  ],
+  "inputs": {
+    "policy": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy.py",
+      "sha256": "bf4a785d73037709a624baa3ca85e27d3bf9e22b9fe932ec53ae6755be984c29"
+    },
+    "controls": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py",
+      "sha256": "0dcddd3894bbcd80e5ead7d3b3e1f0a5386422f01ca27ea8c47a8aac75b4fc2c"
+    },
+    "runner": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_controls.py",
+      "sha256": "dcf687fdb9c1e8c4407e4adecd1597a74d8d54d4aaaec6b7b63dce5f2cd4f02d"
+    },
+    "fixture_helper": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "22a3cefbf01ce1877ff43d0bedd9d058fe22fbcaed0003ad33c6e2ffa0e93e43"
+    },
+    "legacy_fixture": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/fixtures/legacy-private-read-input.json",
+      "sha256": "cd679adead4048a15669cda20055e587978f09c68ebcfd2ab02b16d18e4a781a"
+    }
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "4db8a5817b75d27afc32b5b535b3b25f1e97023402f816ee18fa82141ebfd800",
+  "exit_code": 1,
+  "native_executions": 0,
+  "scope": "Actual Python production policy; explicitly synthetic source witness controls. No DB/provider/UIKit/App execution."
+}

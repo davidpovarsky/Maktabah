@@ -1,0 +1,116 @@
+{
+  "source": {
+    "backend": "otzaria",
+    "workKey": "policy-only/source",
+    "text": "מקור בקרה בלבד",
+    "locator": "otzaria|policy-only/source|line:11",
+    "bookID": 1,
+    "lineIndex": 11
+  },
+  "readActions": {
+    "version": 1,
+    "catalog": {
+      "offset": 0,
+      "limit": 2,
+      "totalWorkCount": 3,
+      "workKey": "policy-only/source",
+      "entries": [
+        {
+          "backend": "otzaria",
+          "workKey": "policy-only/neighbor",
+          "locator": "otzaria|policy-only/neighbor|line:0"
+        },
+        {
+          "backend": "otzaria",
+          "workKey": "policy-only/source",
+          "locator": "otzaria|policy-only/source|line:0"
+        }
+      ]
+    },
+    "contents": {
+      "limit": 3,
+      "entries": [
+        {
+          "backend": "otzaria",
+          "workKey": "policy-only/source",
+          "locator": "otzaria|policy-only/source|line:5"
+        }
+      ],
+      "read": {
+        "locator": "otzaria|policy-only/source|line:5",
+        "resolvedLocator": "otzaria|policy-only/source|line:5",
+        "text": "מקור בקרה בלבד",
+        "sourceSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964",
+        "compact": {
+          "locator": "otzaria|policy-only/source|line:5",
+          "mode": "source",
+          "rawSourceSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964",
+          "text": "מקור בקרה בלבד",
+          "sourceSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964",
+          "projectedText": "מקור בקרה בלבד",
+          "projectedSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964"
+        }
+      }
+    },
+    "reference": {
+      "input": "1|11",
+      "normalizedLocator": "otzaria|book:1|line:11",
+      "expected": {
+        "backend": "otzaria",
+        "workKey": "policy-only/source",
+        "locator": "otzaria|policy-only/source|line:11"
+      }
+    },
+    "related": {
+      "limit": 3,
+      "sourceLocator": "otzaria|policy-only/source|line:11",
+      "originalProviderInput": "otzaria|book:1|line:11",
+      "entries": [
+        {
+          "backend": "otzaria",
+          "workKey": "policy-only/related",
+          "locator": "otzaria|policy-only/related|line:21"
+        }
+      ],
+      "read": {
+        "locator": "otzaria|policy-only/related|line:21",
+        "resolvedLocator": "otzaria|policy-only/related|line:21",
+        "text": "מקור בקרה בלבד",
+        "sourceSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964",
+        "compact": {
+          "locator": "otzaria|policy-only/related|line:21",
+          "mode": "source",
+          "rawSourceSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964",
+          "text": "מקור בקרה בלבד",
+          "sourceSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964",
+          "projectedText": "מקור בקרה בלבד",
+          "projectedSHA256": "c568a62c21e5232e46a09b4412228bac6e32ae06b45bcc83a3cf965251047964"
+        }
+      }
+    },
+    "rawWitnessJSON": "{\"catalogSHA256\": \"30b388b5986132805958728445a3fdb824905e2c1ee3a6abec8fc20c33608d19\", \"catalogWindow\": [{\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 0, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/neighbor\"}}, {\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 0, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/source\"}}], \"contentsSection\": {\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 5, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/source\"}, \"segments\": [{\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 5, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/source\"}, \"primaryText\": \"מקור בקרה בלבד\"}]}, \"identityProofs\": [{\"bookID\": 1, \"canonicalRoot\": \"otzaria|policy-only/source|line:0\", \"canonicalWorkKey\": \"policy-only/source\", \"expectedBookIdArgument\": 0, \"roundTripBookID\": 1, \"roundTripRoot\": \"otzaria|policy-only/source|line:0\", \"suppliedWorkKey\": \"book:1\"}, {\"bookID\": 2, \"canonicalRoot\": \"otzaria|policy-only/related|line:0\", \"canonicalWorkKey\": \"policy-only/related\", \"expectedBookIdArgument\": 0, \"roundTripBookID\": 2, \"roundTripRoot\": \"otzaria|policy-only/related|line:0\", \"suppliedWorkKey\": \"book:2\"}], \"originalNormalizedLocator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 11, \"kind\": \"legacyLine\"}, \"workKey\": \"book:1\"}, \"originalProviderInput\": \"otzaria|book:1|line:11\", \"originalRelationships\": [{\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 21, \"kind\": \"legacyLine\"}, \"workKey\": \"book:2\"}, \"title\": \"POLICY FIXTURE\"}], \"originalTOC\": [{\"children\": [], \"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 5, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/source\"}, \"title\": \"POLICY FIXTURE\"}], \"relatedSection\": {\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 21, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/related\"}, \"segments\": [{\"locator\": {\"backend\": \"otzaria\", \"position\": {\"integer\": 21, \"kind\": \"legacyLine\"}, \"workKey\": \"policy-only/related\"}, \"primaryText\": \"מקור בקרה בלבד\"}]}}",
+    "rawWitnessSHA256": "e362c811464170f08ffb20d48d2d528176446f2c5ca1eba8174decc613428243"
+  },
+  "catalogSHA256": "30b388b5986132805958728445a3fdb824905e2c1ee3a6abec8fc20c33608d19",
+  "originalWork": {
+    "locator": {
+      "backend": "otzaria",
+      "workKey": "policy-only/source",
+      "position": {
+        "kind": "legacyLine",
+        "integer": 0
+      }
+    }
+  },
+  "originalSegment": {
+    "locator": {
+      "backend": "otzaria",
+      "workKey": "policy-only/source",
+      "position": {
+        "kind": "legacyLine",
+        "integer": 11
+      }
+    },
+    "primaryText": "מקור בקרה בלבד"
+  }
+}

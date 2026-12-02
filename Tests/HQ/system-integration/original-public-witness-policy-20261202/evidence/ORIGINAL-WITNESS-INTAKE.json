@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-02T01:19:04.185990+00:00",
+  "original_commit": "52361194eba4f048caf695105501af08cd8e7376",
+  "adopted_commit": "2429ff4106d0e0b0c92270b883fba56619728a3b",
+  "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+  "before_blob": "e8298595226ba5e544cb11bf83a240792560cf54",
+  "after_blob": "9640b633a79bdf9f9d6dce1930bc24006a08b226",
+  "policy_working_changes_unchanged": {
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "79f09e9be4c30a739c989e5db6c6aa79411a615d29a43beefdf12566790fb314",
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": "eb32c64fff0e721e20c85570eb624d0574c67e7f37405f4980fc38580b222771"
+  },
+  "git_stdout": "[otz/pro01-original-public-witness-policy-20261202 2429ff4106] Fix original system witness public book identities\n Date: Wed Dec 2 01:15:04 2026 +0000\n Committer: Ubuntu <ubuntu@development-server.us-central1-c.c.development-server-516317.internal>\nYour name and email address were configured automatically based\non your username and hostname. Please check that they are accurate.\nYou can suppress this message by setting them explicitly. Run the\nfollowing command and follow the instructions in your editor to edit\nyour configuration file:\n\n    git config --global --edit\n\nAfter doing this, you may fix the identity used for this commit with:\n\n    git commit --amend --reset-author\n\n 1 file changed, 158 insertions(+), 53 deletions(-)\n"
+}

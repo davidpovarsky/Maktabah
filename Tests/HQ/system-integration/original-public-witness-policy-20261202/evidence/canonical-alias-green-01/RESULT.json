@@ -1,0 +1,46 @@
+{
+  "schema": "otz.pro01.original-public-witness-policy/1",
+  "started_at": "2026-12-02T01:14:23.155934+00:00",
+  "finished_at": "2026-12-02T01:14:23.210758+00:00",
+  "status": "PASS",
+  "baseline": false,
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selectors": [
+    "test_canonical_numeric_alias_must_name_the_actual_round_trip_book",
+    "test_canonical_private_aliases_preserve_original_int_parse_semantics",
+    "test_numeric_public_source_preserves_original_private_catalog",
+    "test_all_original_backends_remain_source_bound",
+    "test_all_numeric_arguments_are_typed_and_bounded",
+    "test_roundtrip_and_public_roots_cannot_be_relabelled"
+  ],
+  "inputs": {
+    "policy": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "sha256": "79f09e9be4c30a739c989e5db6c6aa79411a615d29a43beefdf12566790fb314"
+    },
+    "controls": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py",
+      "sha256": "08f9a694befa98749c521c7b25188b1ab811171c37a6b81a3644139e4033f9a3"
+    },
+    "runner": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/run_controls.py",
+      "sha256": "a6b7ba86850040a8c6e66fe2f4f6a0298ba2abd56c87e12ca9d6e110bf7d73eb"
+    },
+    "fixture_helper": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "4590767c1673f4fdca26c43119c21f540937003327807c3eb61e804fa49e2203"
+    },
+    "legacy_fixture": {
+      "path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/fixtures/legacy-private-read-input.json",
+      "sha256": "cd679adead4048a15669cda20055e587978f09c68ebcfd2ab02b16d18e4a781a"
+    }
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "bb213d2f0efb9f69189a5462581a70d4e2309694d33b6f5400a9a0ce2c71108c",
+  "exit_code": 0,
+  "native_executions": 0,
+  "scope": "Actual Python production policy; explicitly synthetic source witness controls. No DB/provider/UIKit/App execution."
+}

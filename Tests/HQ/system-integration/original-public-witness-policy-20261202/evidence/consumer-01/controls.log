@@ -1,0 +1,157 @@
+test_complete_synthetic_contract_only_qualifies_policy (original_consumer_controls.PhasePolicyControls.test_complete_synthetic_contract_only_qualifies_policy) ... ERROR
+test_read_share_compact_oracle_is_required_and_source_bound (original_consumer_controls.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound) ... ERROR
+test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment) ... ERROR
+test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission (original_consumer_controls.PhasePolicyControls.test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission) ... ERROR
+test_original_read_action_witnesses_are_mandatory_and_not_relabelled (original_consumer_controls.PhasePolicyControls.test_original_read_action_witnesses_are_mandatory_and_not_relabelled) ... ERROR
+test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted (original_consumer_controls.PhasePolicyControls.test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted) ... ERROR
+test_public_identity_proof_is_required_when_all_consumers_agree (original_consumer_controls.PhasePolicyControls.test_public_identity_proof_is_required_when_all_consumers_agree) ... ERROR
+test_runtime_input_must_carry_exact_original_read_action_witness (original_consumer_controls.PhasePolicyControls.test_runtime_input_must_carry_exact_original_read_action_witness) ... ERROR
+
+======================================================================
+ERROR: test_complete_synthetic_contract_only_qualifies_policy (original_consumer_controls.PhasePolicyControls.test_complete_synthetic_contract_only_qualifies_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_read_share_compact_oracle_is_required_and_source_bound (original_consumer_controls.PhasePolicyControls.test_read_share_compact_oracle_is_required_and_source_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_compact_oracle_requires_the_exact_unique_focused_original_segment (original_consumer_controls.PhasePolicyControls.test_compact_oracle_requires_the_exact_unique_focused_original_segment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission (original_consumer_controls.PhasePolicyControls.test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_original_read_action_witnesses_are_mandatory_and_not_relabelled (original_consumer_controls.PhasePolicyControls.test_original_read_action_witnesses_are_mandatory_and_not_relabelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted (original_consumer_controls.PhasePolicyControls.test_raw_original_records_and_numeric_identity_proofs_cannot_be_substituted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_public_identity_proof_is_required_when_all_consumers_agree (original_consumer_controls.PhasePolicyControls.test_public_identity_proof_is_required_when_all_consumers_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+======================================================================
+ERROR: test_runtime_input_must_carry_exact_original_read_action_witness (original_consumer_controls.PhasePolicyControls.test_runtime_input_must_carry_exact_original_read_action_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 196, in setUp
+    inputs.update(item["catalog"] for item in policy.required_catalogs(REPO).values())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/runtime/runtime_policy.py", line 397, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Source/Localizable.xcstrings'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.050s
+
+FAILED (errors=8)

@@ -1,0 +1,81 @@
+test_foundation_trims_zero_width_space_before_numeric_lookup (public_identity_controls.OriginalPublicIdentityControls.test_foundation_trims_zero_width_space_before_numeric_lookup) ... FAIL
+test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) ... 
+  test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=28) ... ERROR
+  test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=29) ... ERROR
+  test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=30) ... ERROR
+  test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=31) ... ERROR
+
+======================================================================
+ERROR: test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=28)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 176, in test_foundation_preserves_python_only_control_characters_in_private_keys
+    self.accept(bind(value, doc))
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 75, in accept
+    self.assertEqual(policy.validate_read_action_inputs(value, require_compact=True), value["readActions"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 514, in validate_read_action_inputs
+    require(number == proof["bookID"], "Original numeric alias names a different book")
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 79, in require
+    raise ValueError(message)
+ValueError: Original numeric alias names a different book
+
+======================================================================
+ERROR: test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=29)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 176, in test_foundation_preserves_python_only_control_characters_in_private_keys
+    self.accept(bind(value, doc))
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 75, in accept
+    self.assertEqual(policy.validate_read_action_inputs(value, require_compact=True), value["readActions"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 514, in validate_read_action_inputs
+    require(number == proof["bookID"], "Original numeric alias names a different book")
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 79, in require
+    raise ValueError(message)
+ValueError: Original numeric alias names a different book
+
+======================================================================
+ERROR: test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=30)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 176, in test_foundation_preserves_python_only_control_characters_in_private_keys
+    self.accept(bind(value, doc))
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 75, in accept
+    self.assertEqual(policy.validate_read_action_inputs(value, require_compact=True), value["readActions"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 514, in validate_read_action_inputs
+    require(number == proof["bookID"], "Original numeric alias names a different book")
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 79, in require
+    raise ValueError(message)
+ValueError: Original numeric alias names a different book
+
+======================================================================
+ERROR: test_foundation_preserves_python_only_control_characters_in_private_keys (public_identity_controls.OriginalPublicIdentityControls.test_foundation_preserves_python_only_control_characters_in_private_keys) (code=31)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 176, in test_foundation_preserves_python_only_control_characters_in_private_keys
+    self.accept(bind(value, doc))
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 75, in accept
+    self.assertEqual(policy.validate_read_action_inputs(value, require_compact=True), value["readActions"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 514, in validate_read_action_inputs
+    require(number == proof["bookID"], "Original numeric alias names a different book")
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-OriginalPublicWitnessPolicy-20261202/baseline-inputs/runtime_policy-v2.py", line 79, in require
+    raise ValueError(message)
+ValueError: Original numeric alias names a different book
+
+======================================================================
+FAIL: test_foundation_trims_zero_width_space_before_numeric_lookup (public_identity_controls.OriginalPublicIdentityControls.test_foundation_trims_zero_width_space_before_numeric_lookup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 164, in test_foundation_trims_zero_width_space_before_numeric_lookup
+    self.refuse(contradict)
+  File "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-OriginalPublicWitnessPolicy/Tests/HQ/system-integration/original-public-witness-policy-20261202/test_public_identity_policy.py", line 83, in refuse
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=1, errors=4)
