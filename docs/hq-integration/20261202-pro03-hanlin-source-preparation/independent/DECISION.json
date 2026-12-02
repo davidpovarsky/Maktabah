@@ -1,0 +1,59 @@
+{
+  "schema": "otz-pro03-independent-hanlin-source-preparation-review/1",
+  "reviewed_at": "2026-12-02T06:29:43.330214+00:00",
+  "reviewer": "OTZ-PRO-03-Release",
+  "result": "ACCEPTED_SOURCE_FOR_OWNED_FUTURE_INTAKE",
+  "blocking_source_findings": [],
+  "candidate_sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+  "preimage_sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2",
+  "packet_commit": "f41fa3da162d2d315f4935678980937bc6675c75",
+  "future_base": "17bc3945a4e74194f33818d680d1b2f485684fbc",
+  "current_execution_untouched": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+  "source_insertion": {
+    "candidate_sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+    "original_sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2",
+    "exact_patch_body_bytes": 9266,
+    "exact_patch_body_lines": 164,
+    "body_sha256": "377e14b76458408040c5f37a17bda5cf9b998bae688596c1ab4b3974abdf451d",
+    "insertion_byte_offset": 39000,
+    "prefix_and_suffix_byte_identical": true,
+    "preexisting_lines_removed": 0,
+    "source_only_comparison": true,
+    "scene_observation_declarations": "17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-195-}\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-196-\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-197-/// One instance per actual UIKit session. The app supplies the SAME directory /\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-198-/// S facade used by Core and its current lifetime validator at composition.\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-199-/// Native mutations remain behind P's canonical precommit guard.\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-200-@MainActor @Observable\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift:201:final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-202-    let sceneID: UIStableID\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-203-    let presentation: NativePresentationObserver\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-204-    private(set) var submissionID: UUID?\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift:205:    private(set) var mounted = true\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift:206:    var foreground = false\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-207-    private let directory: NativeSceneDirectory\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-208-    private var project: @MainActor () throws -> MaktabahNativeSceneProjection\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-209-    private let bindings: MaktabahNativeSceneBindings\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-210-    let workspaceProjectionSource: MaktabahNativeWorkspaceProjectionSource?\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-211-    private(set) var workspacePresentation: MaktabahNativeWorkspacePresentationBinding?\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-212-    private(set) var phoneTOCPresentation: MaktabahNativePhoneTOCPresentationBinding?\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-213-    private(set) var sefariaSurfaceBinding: MaktabahNativeSefariaSurfaceBinding?\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-214-    @ObservationIgnored private var sefariaRootSources: [UUID: MaktabahNativeSefariaRootSource] = [:]\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-215-    @ObservationIgnored private var completedSefariaRootSource: MaktabahNativeSefariaRootSource?\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-216-    @ObservationIgnored private var retainedSefariaSurface = false\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-217-    @ObservationIgnored private var retainedPhoneTOC = false\n17bc3945a4e74194f33818d680d1b2f485684fbc:Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift-218-    @ObservationIgnored private weak var forwardingWorkspaceOwner: MaktabahNativeWorkspaceOwner?\n"
+  },
+  "frozen_candidate_files": {
+    "SOURCE.json": {
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/candidate-01-original/SOURCE.json",
+      "bytes": 1178,
+      "sha256": "af9fc9a27fde083c2675c900a89464c805e3c17791b76f0cdc73df1e6775bbae",
+      "mtime_ns": 1796192644926674772,
+      "text": "{\n  \"observed_at\": \"2026-12-02T06:24:04.880620+00:00\",\n  \"base_head\": \"17bc3945a4e74194f33818d680d1b2f485684fbc\",\n  \"original_aggregate\": \"f41fa3da162d2d315f4935678980937bc6675c75\",\n  \"original_google\": \"3ae5808c5c35d17ba279dce76f9dc8dcff7ae74e\",\n  \"original_story\": \"1221082611809992\",\n  \"target\": \"Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift\",\n  \"preimage\": {\n    \"bytes\": 359153,\n    \"sha256\": \"5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2\"\n  },\n  \"patch\": {\n    \"bytes\": 10086,\n    \"sha256\": \"7a7ede1ada181764f2d4f868dc09a1e997b49e8f4ef98a8aebdff29ed387085e\"\n  },\n  \"postimage\": {\n    \"bytes\": 368419,\n    \"sha256\": \"c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae\"\n  },\n  \"diff\": {\n    \"bytes\": 10388,\n    \"sha256\": \"4106aa6b15e2a9ec7ed9d960a88c823484b13c7d87158295f117d1098b36895e\"\n  },\n  \"numstat\": \"164\\t0\\tSource/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift\\n\",\n  \"changed_paths\": [\n    \"Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift\"\n  ],\n  \"compiler\": \"NOT_RUN\",\n  \"focused_tests\": \"NOT_RUN\",\n  \"native\": \"NOT_RUN\"\n}\n"
+    },
+    "MaktabahNativeRoutingComposition.swift": {
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/candidate-01-original/MaktabahNativeRoutingComposition.swift",
+      "bytes": 368419,
+      "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+      "mtime_ns": 1796192644803544853
+    },
+    "ORIGINAL.patch": {
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/candidate-01-original/ORIGINAL.patch",
+      "bytes": 10086,
+      "sha256": "7a7ede1ada181764f2d4f868dc09a1e997b49e8f4ef98a8aebdff29ed387085e",
+      "mtime_ns": 1796192644789079148
+    },
+    "SOURCE.diff": {
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/candidate-01-original/SOURCE.diff",
+      "bytes": 10388,
+      "sha256": "4106aa6b15e2a9ec7ed9d960a88c823484b13c7d87158295f117d1098b36895e",
+      "mtime_ns": 1796192644844544860
+    }
+  },
+  "scope_limits": [
+    "No edits, apply-check, tests, compiler or native execution by reviewer.",
+    "Owner focused compile and native preparation gate remain open.",
+    "Existing79 P2 and5 Inspector methods are not evidence for this seam.",
+    "Original9bc SDK drain/public-facade dependency is not closed by this patch.",
+    "Backend Combine/locale and request-token reads are not new Observation publications.",
+    "Identity comparison is not validation, authorization, lease renewal or worker-drain evidence."
+  ]
+}

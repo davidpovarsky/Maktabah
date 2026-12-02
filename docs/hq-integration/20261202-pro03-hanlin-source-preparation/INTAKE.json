@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-02T06:35:10.085072+00:00",
+  "base": "17bc3945a4e74194f33818d680d1b2f485684fbc",
+  "source_path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+  "original_aggregate": "f41fa3da162d2d315f4935678980937bc6675c75",
+  "preimage": {
+    "bytes": 359153,
+    "sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2"
+  },
+  "postimage": {
+    "bytes": 368419,
+    "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae"
+  },
+  "inserted_block": {
+    "bytes": 9266,
+    "sha256": "377e14b76458408040c5f37a17bda5cf9b998bae688596c1ab4b3974abdf451d"
+  },
+  "removing_exact_added_block_recovers_preimage": true,
+  "source_changed_paths": [
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+  ],
+  "test_scope": "20 new source-boundary groups with verbatim added methods and real original observation implementation; explicit fixture ports; no actual UIKit/SDK/App qualification",
+  "control_result_sha256": "f4bcaf38f335948f2f9099688e308ce2d300d3496fccc38292d693f69da3511b",
+  "whole_app_compile": "NOT_RUN",
+  "native": "NOT_RUN",
+  "published": false
+}

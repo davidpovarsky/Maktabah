@@ -1,0 +1,369 @@
+// Test-only identities and controlled native/backend ports around the verbatim
+// production preparation methods. This does not instantiate UIKit, an SDK host,
+// a grant, an app store, or the complete original Composition.
+import Foundation
+import Observation
+import Synchronization
+
+struct UIStableID: Hashable, Sendable { let rawValue: String }
+struct UIUTF16Range: Equatable, Sendable { let location: UInt64; let length: UInt64 }
+struct UIRouteError: Error { enum Code { case staleState }; init(_ code: Code, _ detail: String) {} }
+enum HanlinHostError: Error { case staleContext }
+struct HanlinHostSession: Equatable, Sendable { let id: UUID; var namespace: String = "original" }
+struct ActionBackendSnapshot: Equatable { var backend = "original"; var generation: UInt64 = 1; var resource = UUID() }
+struct StudyWorkspaceMappingEpoch: Equatable { var revision: UInt64 = 1 }
+struct StudyWorkspaceMappingProjection: Equatable {
+    struct Target: Equatable { var backend = "original" }
+    var targets: [String: Target] = ["work": .init()]
+    var revision = 1
+}
+struct ActionReaderDestination: Equatable {
+    enum PresentationMode { case sameTab }
+    let sectionLocator: String
+    let focusLocator: String?
+    let presentationMode: PresentationMode
+}
+enum ActionAppIdentityBridge { static func actionBackend(_ value: String) -> String { value } }
+enum NativeNavigationAuthority { struct Lease: Equatable { let id = UUID() } }
+enum MaktabahNativeSceneProjection {
+    struct HanlinCurrentWorkReadSource: Equatable { let requestToken: UUID; let text: String }
+}
+final class MaktabahNativePublicInvocationDriver {}
+@MainActor @Observable final class FixtureReaderState {
+    var selectedRange: UIUTF16Range?
+}
+final class FixtureContentLoadCoordinator {
+    // This intentionally is NOT Observation-published, matching the original
+    // coordinator's distinction. The full projector supplies its identity.
+    var token = UUID()
+    func currentRequestToken() -> UUID { token }
+}
+@MainActor @Observable final class FixtureReader {
+    var currentBook = "work"
+    var currentLocator = "section"
+    var currentDestination = "section"
+    var backendSection = "section"
+    var backendRenderModel = "render"
+    var contentText = "original text"
+    var state = "loaded"
+    var selectedTextVersion = "default"
+    var readerInspectorVisible = true
+    let readerState = FixtureReaderState()
+    let contentLoadCoordinator = FixtureContentLoadCoordinator()
+}
+@MainActor @Observable final class iOSNavigationManager {
+    @ObservationIgnored let nativeModePresentationPublication = NativeComponentSourcePublication()
+    var currentMode = "reader" {
+        willSet { nativeModePresentationPublication.invalidateRetainedSources() }
+    }
+    var activeTabId = UUID()
+    var openTabs = [UUID()]
+    var selectedBook = "work"
+    var activeReaderViewModel: FixtureReader? = FixtureReader()
+}
+@MainActor @Observable final class FixtureMapping {
+    enum Phase { case available, unavailable }
+    struct Event: Equatable { var epoch = StudyWorkspaceMappingEpoch(); var phase = Phase.available }
+    var event = Event()
+}
+@MainActor final class FixtureWorkspace {
+    enum Coverage { case liveNativeSetters, missing }
+    struct Mapping {
+        let source: FixtureMapping
+        let epoch: StudyWorkspaceMappingEpoch
+        let projection: StudyWorkspaceMappingProjection
+        let owner: ObjectIdentifier
+        let scene: String
+        let coverage: Coverage
+    }
+    let source: FixtureMapping
+    let owner: ObjectIdentifier
+    let scene: String
+    var projection = StudyWorkspaceMappingProjection()
+    var coverage = Coverage.liveNativeSetters
+    init(source: FixtureMapping, owner: ObjectIdentifier, scene: String) {
+        self.source = source; self.owner = owner; self.scene = scene
+    }
+    func mappingOwnershipObservation() -> Mapping? {
+        .init(source: source, epoch: source.event.epoch, projection: projection,
+              owner: owner, scene: scene, coverage: coverage)
+    }
+}
+@MainActor final class FixtureProjectionSource {
+    var isAuthoritative = true
+    var workspace: FixtureWorkspace
+    var beforeRead: (() throws -> Void)?
+    init(_ workspace: FixtureWorkspace) { self.workspace = workspace }
+    func read() throws -> FixtureWorkspace? {
+        let callback = beforeRead; beforeRead = nil
+        try callback?()
+        return workspace
+    }
+}
+@MainActor final class MaktabahNativePublicBindingAdapter {
+    let workspace: FixtureWorkspace
+    var beforeOwns: (() -> Void)?
+    init(_ workspace: FixtureWorkspace) { self.workspace = workspace }
+    func ownsSource(_ workspace: FixtureWorkspace) -> Bool {
+        let callback = beforeOwns; beforeOwns = nil; callback?()
+        return self.workspace === workspace
+    }
+}
+@MainActor final class FixtureBackend {
+    var value = ActionBackendSnapshot()
+    var beforeSnapshot: (() throws -> Void)?
+    var readCount = 0
+    func currentBackendSnapshot() throws -> ActionBackendSnapshot {
+        readCount += 1
+        let callback = beforeSnapshot; beforeSnapshot = nil
+        try callback?()
+        return value
+    }
+}
+@MainActor @Observable final class MaktabahNativeSceneSession {
+    enum SurfaceKind { case reader }
+    struct Content { let sectionLocator: String; let focusLocator: String? }
+    struct Surface { let content: Content? }
+    var mounted = true
+    var foreground = true
+    var workspaceProjectionSource: FixtureProjectionSource?
+    var studyChatPresentationID: UUID?
+    var foreignPresentation = false
+    var reader: FixtureReader
+    init(_ reader: FixtureReader, _ source: FixtureProjectionSource) {
+        self.reader = reader; self.workspaceProjectionSource = source
+    }
+    func isStudyChatContextReady(allowing id: UUID?) -> Bool {
+        !foreignPresentation && (studyChatPresentationID == nil || studyChatPresentationID == id)
+    }
+    func surface(_ kind: SurfaceKind) -> Surface? {
+        .init(content: .init(sectionLocator: reader.currentLocator, focusLocator: nil))
+    }
+    func hanlinCurrentWorkReadSource() throws -> MaktabahNativeSceneProjection.HanlinCurrentWorkReadSource? {
+        .init(requestToken: reader.contentLoadCoordinator.currentRequestToken(), text: reader.contentText)
+    }
+    func hanlinSelectionRange() throws -> UIUTF16Range? { reader.readerState.selectedRange }
+}
+
+/* ORIGINAL_OBSERVATION */
+
+@MainActor final class MaktabahNativeRoutingComposition {
+    private let backend: FixtureBackend
+    private var scenes: [UIStableID: Registration] = [:]
+    private struct HanlinRegistration { let session: HanlinHostSession }
+    final class HanlinReadConsent {}
+    /* ORIGINAL_REGISTRATION */
+    /* ORIGINAL_SOURCE_OBSERVATION */
+    /* ORIGINAL_PREPARATION */
+    /* ORIGINAL_PROJECTOR */
+
+    init(backend: FixtureBackend) { self.backend = backend }
+    func fixtureRegister(manager: iOSNavigationManager, native: MaktabahNativeSceneSession,
+                         binding: MaktabahNativePublicBindingAdapter, scene: UIStableID) {
+        scenes[scene] = Registration(managerID: ObjectIdentifier(manager), manager: manager,
+            session: native, driver: MaktabahNativePublicInvocationDriver(), lease: .init(),
+            windowNumber: 1, publicBinding: binding)
+    }
+    func fixtureChat(_ value: HanlinHostSession?, scene: UIStableID) {
+        scenes[scene]?.hanlin = value.map { HanlinRegistration(session: $0) }
+    }
+    func fixtureHasChat(_ scene: UIStableID) -> Bool { scenes[scene]?.hanlin != nil }
+    func fixtureReplaceBinding(_ binding: MaktabahNativePublicBindingAdapter, scene: UIStableID) {
+        scenes[scene]?.publicBinding = binding
+    }
+}
+@MainActor final class Fixture {
+    let scene = UIStableID(rawValue: "fixture.scene")
+    let manager = iOSNavigationManager()
+    let mapping = FixtureMapping()
+    let backend = FixtureBackend()
+    let workspace: FixtureWorkspace
+    let projection: FixtureProjectionSource
+    let binding: MaktabahNativePublicBindingAdapter
+    let native: MaktabahNativeSceneSession
+    let composition: MaktabahNativeRoutingComposition
+    var reader: FixtureReader { manager.activeReaderViewModel! }
+    init() {
+        workspace = FixtureWorkspace(source: mapping, owner: ObjectIdentifier(manager), scene: scene.rawValue)
+        projection = FixtureProjectionSource(workspace)
+        binding = MaktabahNativePublicBindingAdapter(workspace)
+        native = MaktabahNativeSceneSession(manager.activeReaderViewModel!, projection)
+        composition = MaktabahNativeRoutingComposition(backend: backend)
+        composition.fixtureRegister(manager: manager, native: native, binding: binding, scene: scene)
+    }
+    func prepare(_ allowing: HanlinHostSession? = nil) throws -> MaktabahNativeRoutingComposition.HanlinSourcePreparation {
+        try composition.prepareHanlinSource(manager: manager, allowing: allowing)
+    }
+    func registerChat(_ value: HanlinHostSession?) {
+        composition.fixtureChat(value, scene: scene)
+        native.studyChatPresentationID = value?.id
+    }
+}
+
+struct ControlFailure: Error, CustomStringConvertible {
+    let description: String
+    init(_ description: String) { self.description = description }
+}
+@MainActor func require(_ value: @autoclosure () -> Bool, _ message: String) throws {
+    guard value() else { throw ControlFailure(message) }
+}
+@MainActor func rejects(_ message: String, _ body: () throws -> Void) throws {
+    do { try body() } catch { return }
+    throw ControlFailure("unexpected acceptance: " + message)
+}
+@MainActor func check(_ name: String, failures: inout [String], _ body: () throws -> Void) {
+    do { try body(); print("PASS " + name) }
+    catch { failures.append(name); print("FAIL " + name + " " + String(describing: error)) }
+}
+@main struct PreparationControls {
+    @MainActor static func main() async {
+        var failures: [String] = []
+        check("source_only_positive_and_whole_observation", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare(); try p.validate()
+            try require(!f.composition.fixtureHasChat(f.scene), "preparation issued a Session")
+            try require(f.backend.readCount >= 4, "original projector not re-read")
+        }
+        check("whole_original_session_and_default_nil", failures: &failures) {
+            let f = Fixture(); let s = HanlinHostSession(id: UUID())
+            f.registerChat(s)
+            try rejects("nil when a Session is registered") { _ = try f.prepare() }
+            var foreign = s; foreign.namespace = "foreign"
+            try rejects("same ID with foreign whole value") { _ = try f.prepare(foreign) }
+            let p = try f.prepare(s); try p.validate(allowing: s)
+            try rejects("wrong allowed Session") { try p.validate(allowing: foreign) }
+            try rejects("failed validation cannot recover") { try p.validate(allowing: s) }
+        }
+        check("legitimate_original_issue_then_own_dismissal", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare(); let s = HanlinHostSession(id: UUID())
+            f.registerChat(s); try p.validate(allowing: s)
+            f.reader.readerInspectorVisible = false
+            f.registerChat(nil)
+            try p.validate()
+            f.reader.readerInspectorVisible = true
+            try p.validate()
+        }
+        check("foreground_aba_is_terminal", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            f.native.foreground = false; f.native.foreground = true
+            try rejects("foreground ABA") { try p.validate() }
+        }
+        check("same_mode_publication_retires", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            let same = f.manager.currentMode; f.manager.currentMode = same
+            try rejects("same-value original publication") { try p.validate() }
+        }
+        check("reader_selection_aba_is_terminal", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            f.reader.readerState.selectedRange = .init(location: 1, length: 2)
+            f.reader.readerState.selectedRange = nil
+            try rejects("selection ABA") { try p.validate() }
+        }
+        check("reader_version_and_content_aba_are_terminal", failures: &failures) {
+            for version in [true, false] {
+                let f = Fixture(); let p = try f.prepare()
+                if version {
+                    f.reader.selectedTextVersion = "other"; f.reader.selectedTextVersion = "default"
+                } else {
+                    f.reader.contentText = "other"; f.reader.contentText = "original text"
+                }
+                try rejects("reader source ABA") { try p.validate() }
+            }
+        }
+        check("unpublished_request_token_uses_full_original_projection", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            f.reader.contentLoadCoordinator.token = UUID()
+            try rejects("new original request token") { try p.validate() }
+        }
+        check("mapping_aba_is_terminal", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare(); let original = f.mapping.event
+            f.mapping.event = .init(epoch: .init(revision: 2), phase: .unavailable)
+            f.mapping.event = original
+            try rejects("mapping ABA") { try p.validate() }
+        }
+        check("backend_generation_and_resource_change_reject", failures: &failures) {
+            for generation in [true, false] {
+                let f = Fixture(); let p = try f.prepare()
+                if generation { f.backend.value.generation += 1 } else { f.backend.value.resource = UUID() }
+                try rejects("backend original snapshot changed") { try p.validate() }
+            }
+        }
+        check("initial_backend_callback_cannot_hide_native_aba", failures: &failures) {
+            let f = Fixture()
+            f.backend.beforeSnapshot = { f.native.foreground = false; f.native.foreground = true }
+            try rejects("callback ABA before projector") { _ = try f.prepare() }
+        }
+        check("workspace_callback_registration_replacement_rejects", failures: &failures) {
+            let f = Fixture()
+            f.projection.beforeRead = {
+                f.composition.fixtureRegister(manager: f.manager, native: f.native, binding: f.binding, scene: f.scene)
+            }
+            try rejects("same scene/manager with new lease and registration") { _ = try f.prepare() }
+        }
+        check("projector_callback_retirement_rejects", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            f.binding.beforeOwns = { p.retire() }
+            try rejects("explicit retirement during original projector") { try p.validate() }
+        }
+        check("validation_callback_reader_aba_rejects", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            f.projection.beforeRead = {
+                f.reader.contentText = "changed"; f.reader.contentText = "original text"
+            }
+            try rejects("reader ABA during validation") { try p.validate() }
+        }
+        check("exact_native_and_public_binding_replacement_reject", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            let other = MaktabahNativePublicBindingAdapter(f.workspace)
+            f.composition.fixtureReplaceBinding(other, scene: f.scene)
+            try rejects("same workspace but different original binding") { try p.validate() }
+            let g = Fixture(); let q = try g.prepare()
+            let replacement = MaktabahNativeSceneSession(g.reader, g.projection)
+            g.composition.fixtureRegister(manager: g.manager, native: replacement, binding: g.binding, scene: g.scene)
+            try rejects("same scene with different native owner") { try q.validate() }
+        }
+        check("retired_anchor_comparison_never_revives_authority", failures: &failures) {
+            let f = Fixture(); let old = try f.prepare(); old.retire()
+            let fresh = try f.prepare()
+            try require(old.hasSameOriginalSource(as: fresh), "same original immutable anchor not equal")
+            try fresh.validate()
+            try rejects("retired anchor") { try old.validate() }
+            let other = Fixture(); let different = try other.prepare()
+            try require(!old.hasSameOriginalSource(as: different), "different Composition/source compared equal")
+        }
+        check("weak_owner_lifetime_not_extended", failures: &failures) {
+            var f: Fixture? = Fixture()
+            weak var manager = f?.manager
+            weak var native = f?.native
+            weak var composition = f?.composition
+            let p = try f!.prepare()
+            f = nil
+            try require(manager == nil && native == nil && composition == nil, "preparation retained original owner")
+            try rejects("released native owners") { try p.validate() }
+        }
+        check("foreign_presentation_stays_unavailable", failures: &failures) {
+            let f = Fixture(); let p = try f.prepare()
+            f.native.foreignPresentation = true
+            try rejects("foreign readiness") { try p.validate() }
+            f.native.foreignPresentation = false
+            try rejects("readiness failure is terminal") { try p.validate() }
+        }
+        do {
+            let f = Fixture(); let p = try f.prepare()
+            await Task.detached { p.retire() }.value
+            try rejects("non-MainActor synchronous retirement") { try p.validate() }
+            print("PASS nonisolated_retire_from_detached_task")
+        } catch { failures.append("nonisolated_retire_from_detached_task"); print("FAIL detached " + String(describing: error)) }
+        do {
+            let f = Fixture(); let p = try f.prepare()
+            let rejected = await Task { @MainActor in
+                withUnsafeCurrentTask { $0?.cancel() }
+                do { try p.validate(); return false } catch { return true }
+            }.value
+            try require(rejected, "cancelled validation accepted")
+            try rejects("cancelled validation permanently retired") { try p.validate() }
+            print("PASS cancellation_is_terminal")
+        } catch { failures.append("cancellation_is_terminal"); print("FAIL cancellation " + String(describing: error)) }
+        print("RESULT controls=20 passed=\(20-failures.count) failed=\(failures.count)")
+        if !failures.isEmpty { exit(1) }
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-02T06:31:08.769407+00:00",
+  "pid": 1941696,
+  "command": [
+    "python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/Tests/HQ/hanlin-source-preparation/verify_preparation.py",
+    "--repo",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202",
+    "--out",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "--source-sha256",
+    "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae"
+  ],
+  "log": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-launch.log",
+  "out": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original",
+  "fixture": {
+    "bytes": 18522,
+    "sha256": "deb3572e89e7b406b0f39e9e3310e2915790a0fd993ecf98ba3a4f8ab000162c"
+  },
+  "runner": {
+    "bytes": 6302,
+    "sha256": "37979fb5462bb95987a770dd7bbdc97c09747d794b0a731bfb01654baf5ae11d"
+  }
+}

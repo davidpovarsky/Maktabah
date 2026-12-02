@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "bytes": 368419,
+      "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "bytes": 3125,
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+    },
+    {
+      "path": "Tests/HQ/hanlin-source-preparation/Fixture.swift.in",
+      "bytes": 18522,
+      "sha256": "deb3572e89e7b406b0f39e9e3310e2915790a0fd993ecf98ba3a4f8ab000162c"
+    }
+  ],
+  "extractions": {
+    "ORIGINAL_OBSERVATION": {
+      "bytes": 3101,
+      "sha256": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e"
+    },
+    "ORIGINAL_REGISTRATION": {
+      "bytes": 755,
+      "sha256": "71c12549a6633c3cb984efabfe03d95d72c31f52e81f161186df7b9bcfef27cf"
+    },
+    "ORIGINAL_SOURCE_OBSERVATION": {
+      "bytes": 462,
+      "sha256": "15633db7c2648818f7574fd8ba62c9c56786f136721c17445002b058119def48"
+    },
+    "ORIGINAL_PREPARATION": {
+      "bytes": 9266,
+      "sha256": "377e14b76458408040c5f37a17bda5cf9b998bae688596c1ab4b3974abdf451d"
+    },
+    "ORIGINAL_PROJECTOR": {
+      "bytes": 1714,
+      "sha256": "30e44ffa22c72fe0fd25a3e84affbf86a6432cd6db6c77d69458ff341bc5ae63"
+    }
+  },
+  "only_observation_transformation": "Remove its import OtzariaUIRouting because test-only surrounding identity/error declarations occupy this single source-control module. All original observation/publication class declarations are otherwise byte-exact.",
+  "generated": {
+    "bytes": 33684,
+    "sha256": "c15151cc2314e062211263ce8856dc6192e25863171d164068f606bab2b6f53c"
+  }
+}

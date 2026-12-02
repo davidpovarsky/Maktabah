@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-02T06:24:04.880620+00:00",
+  "base_head": "17bc3945a4e74194f33818d680d1b2f485684fbc",
+  "original_aggregate": "f41fa3da162d2d315f4935678980937bc6675c75",
+  "original_google": "3ae5808c5c35d17ba279dce76f9dc8dcff7ae74e",
+  "original_story": "1221082611809992",
+  "target": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+  "preimage": {
+    "bytes": 359153,
+    "sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2"
+  },
+  "patch": {
+    "bytes": 10086,
+    "sha256": "7a7ede1ada181764f2d4f868dc09a1e997b49e8f4ef98a8aebdff29ed387085e"
+  },
+  "postimage": {
+    "bytes": 368419,
+    "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae"
+  },
+  "diff": {
+    "bytes": 10388,
+    "sha256": "4106aa6b15e2a9ec7ed9d960a88c823484b13c7d87158295f117d1098b36895e"
+  },
+  "numstat": "164\t0\tSource/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift\n",
+  "changed_paths": [
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
+  ],
+  "compiler": "NOT_RUN",
+  "focused_tests": "NOT_RUN",
+  "native": "NOT_RUN"
+}

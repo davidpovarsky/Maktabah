@@ -1,0 +1,130 @@
+{
+  "schema": "otz-pro03-hanlin-source-preparation-intake-v1",
+  "files": [
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/HANDOFF.md",
+      "bytes": 8795,
+      "sha256": "12a120144698a728e080c1fd0fe4f1097d107e3a0a1b8335a94574fa446f5f5e"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/INTAKE.json",
+      "bytes": 1196,
+      "sha256": "8dd2bbc8422f1adcea60dab7491ccc879003f83bf380e84c0ff7fb023bb39f7c"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/independent/DECISION.json",
+      "bytes": 8985,
+      "sha256": "1c7ebd3cb5dfaf0595fc397b6ccfe51fc8f52c200b4c9cf6cfcc258264f806f7"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/independent/REVIEW.md",
+      "bytes": 13167,
+      "sha256": "6a2b8e3874d3f95cd9e3abf017f482e25710ec41f3dcfa01a7a2102d9d43b838"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/original/ASANA-STORY.json",
+      "bytes": 3786,
+      "sha256": "43c30a7b92b44304f2e49f5dbc49c66816966f0f83beadbddb0bcd1ad7a82c28"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/original/HANDOFF.json",
+      "bytes": 2132,
+      "sha256": "478b3427ab87c724c383c3803a6a6f734e1144d58264ea2f4f2494bda006cfee"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/original/HANLIN_SOURCE_PREPARATION.patch",
+      "bytes": 10086,
+      "sha256": "7a7ede1ada181764f2d4f868dc09a1e997b49e8f4ef98a8aebdff29ed387085e"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/original/README.md",
+      "bytes": 11981,
+      "sha256": "3f8b369b4d6e7e2b52c8fd2ddb80df4995d557e796daba8dee052bed0578c91d"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/ActualPreparationControls.swift",
+      "bytes": 33684,
+      "sha256": "c15151cc2314e062211263ce8856dc6192e25863171d164068f606bab2b6f53c"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/CANDIDATE01-APPLY-CHECK.json",
+      "bytes": 274,
+      "sha256": "a00d9035248f19829656273f696ffa2cf22c3f289c61aba46ec00e1bc067e9c1"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/CANDIDATE01-APPLY.json",
+      "bytes": 259,
+      "sha256": "43fe392e8750b8a0781e47755ac1b41058440f141c57a9947e22d3a3bc013bfa"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/CANDIDATE01-SOURCE.json",
+      "bytes": 1178,
+      "sha256": "af9fc9a27fde083c2675c900a89464c805e3c17791b76f0cdc73df1e6775bbae"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/LAUNCH-01.json",
+      "bytes": 1284,
+      "sha256": "769f502374318fc6826fdb3162430b12a4361d6376e05d5c700577aab4c54843"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/PRODUCTION-PREPARATION.swift",
+      "bytes": 9266,
+      "sha256": "377e14b76458408040c5f37a17bda5cf9b998bae688596c1ab4b3974abdf451d"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/RESULT.json",
+      "bytes": 4121,
+      "sha256": "f4bcaf38f335948f2f9099688e308ce2d300d3496fccc38292d693f69da3511b"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/SOURCE-BINDING.json",
+      "bytes": 1778,
+      "sha256": "d36f7a541b929f82e0c21b583431c23fb7c252fb6ea1a9666a53595d0ab626b5"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/compile.stderr",
+      "bytes": 3296,
+      "sha256": "5f061be9e29258110f8bf2d9911696b4b08121a23fdb7e4e636c038499c1051b"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/controls.stdout",
+      "bytes": 938,
+      "sha256": "4542e0cbbf8e2e624e32ad44a071dee8e166aac22ac70266a48a7225811d8e77"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/swift-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/receipts/swift-version.stdout",
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    },
+    {
+      "path": "Tests/HQ/hanlin-source-preparation/Fixture.swift.in",
+      "bytes": 18522,
+      "sha256": "deb3572e89e7b406b0f39e9e3310e2915790a0fd993ecf98ba3a4f8ab000162c"
+    },
+    {
+      "path": "Tests/HQ/hanlin-source-preparation/README.md",
+      "bytes": 1267,
+      "sha256": "d28e266a88d57b18e84b28177f9c5f4167fb6fc8d36803ae5473f95151421bc4"
+    },
+    {
+      "path": "Tests/HQ/hanlin-source-preparation/verify_preparation.py",
+      "bytes": 6302,
+      "sha256": "37979fb5462bb95987a770dd7bbdc97c09747d794b0a731bfb01654baf5ae11d"
+    }
+  ]
+}

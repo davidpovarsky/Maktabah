@@ -1,0 +1,41 @@
+{
+  "status": "PROPOSED_NOT_APPLIED_TO_RESERVED_SOURCE",
+  "base_commit": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+  "original_owner_frozen_reference": "3a579ebb",
+  "target": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+  "preimage_sha256": "5576763938caad132cf6d94152c5ec6e24e56ade1d7c5cf0bb2d1cb390b041e2",
+  "preimage_bytes": 359153,
+  "proposed_postimage_sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+  "patch_sha256": "7a7ede1ada181764f2d4f868dc09a1e997b49e8f4ef98a8aebdff29ed387085e",
+  "patch_bytes": 10086,
+  "caller_commits": [
+    "86c1700a4e3a53f1fce8d718ede06850333fbb20",
+    "baf7d480f92b2d1e16a82e68c98176e011d78426",
+    "0467d713c9a618c689b982bc10e3cedce25a0da3",
+    "5244066d4729cb97c74bbe25cd7d730f25dae0bf",
+    "ab26588310954eda306d43fe8ec86626f5af4e58"
+  ],
+  "package_composition_commit": "de97ddd7992963f198794f69232eed420c3f3969",
+  "swift_compilation": "NOT_RUN",
+  "focused_native_tests": "NOT_RUN",
+  "review": "ACCEPTED_SOURCE for original-owner intake: independent Corpus review of exact fef6 corrected body, and parent root review of exact prepared-source patch/caller store correction. Swift/Native remain NOT_RUN.",
+  "body_lines": 164,
+  "publication_limits": [
+    "Original Combine backend generation/resource snapshot comparison; no new backend publisher claimed.",
+    "Locale.current is compared by original private observation; no monotonic locale publication claimed."
+  ],
+  "reviews": [
+    {
+      "reviewer": "PRO-02 corpus",
+      "input": "fef6cf8e7ac6afdcfb98f0c5a23a4b5dba504bfc",
+      "result": "ACCEPTED_SOURCE",
+      "scope": "Original private projector/lifetime/mapping and corrected nonisolated retirement; source publication limits retained."
+    },
+    {
+      "reviewer": "PRO-02 root",
+      "patch_sha256": "7a7ede1ada181764f2d4f868dc09a1e997b49e8f4ef98a8aebdff29ed387085e",
+      "result": "ACCEPTED_SOURCE",
+      "scope": "Exact 164-line proposal, original-owner ABI correction, immutable identity and one-way retirement, caller source/store-fix review; no Native acceptance."
+    }
+  ]
+}

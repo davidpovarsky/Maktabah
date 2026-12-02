@@ -1,0 +1,105 @@
+{
+  "schema": "hanlin-preparation-focused-source-controls-v1",
+  "started_at": "2026-12-02T06:31:08.842432+00:00",
+  "scope": "Verbatim new production preparation, original private Registration/source observation/projector and original Observation/Mutex latch, surrounded by explicit test-only native/backend/SDK identity ports. Not whole-file, UIKit, original native model execution, SDK ABI or App qualification.",
+  "native": "NOT_RUN",
+  "whole_app_compile": "NOT_RUN",
+  "sdk_compile": "NOT_RUN",
+  "tests_executed": true,
+  "machine": "x86_64",
+  "compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+  "swift_version_exit": 0,
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-parse-as-library",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original/ActualPreparationControls.swift",
+    "-o",
+    "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original/preparation-controls"
+  ],
+  "compile": {
+    "started_at": "2026-12-02T06:31:11.321950+00:00",
+    "finished_at": "2026-12-02T06:31:16.695543+00:00",
+    "exit_code": 0
+  },
+  "runtime_exit": 0,
+  "pass_lines": [
+    "PASS source_only_positive_and_whole_observation",
+    "PASS whole_original_session_and_default_nil",
+    "PASS legitimate_original_issue_then_own_dismissal",
+    "PASS foreground_aba_is_terminal",
+    "PASS same_mode_publication_retires",
+    "PASS reader_selection_aba_is_terminal",
+    "PASS reader_version_and_content_aba_are_terminal",
+    "PASS unpublished_request_token_uses_full_original_projection",
+    "PASS mapping_aba_is_terminal",
+    "PASS backend_generation_and_resource_change_reject",
+    "PASS initial_backend_callback_cannot_hide_native_aba",
+    "PASS workspace_callback_registration_replacement_rejects",
+    "PASS projector_callback_retirement_rejects",
+    "PASS validation_callback_reader_aba_rejects",
+    "PASS exact_native_and_public_binding_replacement_reject",
+    "PASS retired_anchor_comparison_never_revives_authority",
+    "PASS weak_owner_lifetime_not_extended",
+    "PASS foreign_presentation_stays_unavailable",
+    "PASS nonisolated_retire_from_detached_task",
+    "PASS cancellation_is_terminal"
+  ],
+  "fail_lines": [],
+  "status": "PASS",
+  "finished_at": "2026-12-02T06:31:16.757402+00:00",
+  "files": [
+    {
+      "path": "ActualPreparationControls.swift",
+      "bytes": 33684,
+      "sha256": "c15151cc2314e062211263ce8856dc6192e25863171d164068f606bab2b6f53c"
+    },
+    {
+      "path": "PRODUCTION-PREPARATION.swift",
+      "bytes": 9266,
+      "sha256": "377e14b76458408040c5f37a17bda5cf9b998bae688596c1ab4b3974abdf451d"
+    },
+    {
+      "path": "SOURCE-BINDING.json",
+      "bytes": 1778,
+      "sha256": "d36f7a541b929f82e0c21b583431c23fb7c252fb6ea1a9666a53595d0ab626b5"
+    },
+    {
+      "path": "compile.stderr",
+      "bytes": 3296,
+      "sha256": "5f061be9e29258110f8bf2d9911696b4b08121a23fdb7e4e636c038499c1051b"
+    },
+    {
+      "path": "compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls.stdout",
+      "bytes": 938,
+      "sha256": "4542e0cbbf8e2e624e32ad44a071dee8e166aac22ac70266a48a7225811d8e77"
+    },
+    {
+      "path": "preparation-controls",
+      "bytes": 480640,
+      "sha256": "0287c9ba8fa87ecc9de858070284b08c3df9796cf28eaa4001377a9c5ca1712c"
+    },
+    {
+      "path": "swift-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "swift-version.stdout",
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    }
+  ]
+}

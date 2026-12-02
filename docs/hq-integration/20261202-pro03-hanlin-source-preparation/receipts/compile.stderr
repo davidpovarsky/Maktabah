@@ -1,0 +1,35 @@
+/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original/ActualPreparationControls.swift:432:23: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+430 |             ActionAppIdentityBridge.actionBackend($0.backend) == snapshot.backend
+431 |         }) else { throw HanlinHostError.staleContext }
+432 |         let content = try entry.session.surface(.reader)?.content.map {
+    |                       `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+433 |             ActionReaderDestination(sectionLocator: $0.sectionLocator, focusLocator: $0.focusLocator,
+434 |                 presentationMode: .sameTab)
+
+/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original/ActualPreparationControls.swift:618:22: warning: weak variable 'manager' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+616 |         check("weak_owner_lifetime_not_extended", failures: &failures) {
+617 |             var f: Fixture? = Fixture()
+618 |             weak var manager = f?.manager
+    |                      `- warning: weak variable 'manager' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+619 |             weak var native = f?.native
+620 |             weak var composition = f?.composition
+
+/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original/ActualPreparationControls.swift:619:22: warning: weak variable 'native' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+617 |             var f: Fixture? = Fixture()
+618 |             weak var manager = f?.manager
+619 |             weak var native = f?.native
+    |                      `- warning: weak variable 'native' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+620 |             weak var composition = f?.composition
+621 |             let p = try f!.prepare()
+
+/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-menu-next-20261202/build/artifacts/hanlin-source-preparation-20261202/attempt-01-original/ActualPreparationControls.swift:620:22: warning: weak variable 'composition' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+618 |             weak var manager = f?.manager
+619 |             weak var native = f?.native
+620 |             weak var composition = f?.composition
+    |                      `- warning: weak variable 'composition' was never mutated; consider changing to 'let' constant [#VariableNeverMutated::WeakMutability]
+621 |             let p = try f!.prepare()
+622 |             f = nil
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
