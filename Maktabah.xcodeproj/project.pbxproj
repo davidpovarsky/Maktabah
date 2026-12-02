@@ -30,6 +30,8 @@
 		60DB1F3E58098755E2F671C4 /* HanlinMiniAppsPicker in Frameworks */ = {isa = PBXBuildFile; productRef = 976C5031FA42A812F1702310 /* HanlinMiniAppsPicker */; };
 		4BC135C049250C535F472871 /* HanlinMiniAppsBridge in Frameworks */ = {isa = PBXBuildFile; productRef = 7413321BE558BC1F71A54B4B /* HanlinMiniAppsBridge */; };
 		90B385F55E383935BEAEF25F /* OtzariaMiniAppsCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24AA94A8A28760FBE845CC8B /* OtzariaMiniAppsCoordinator.swift */; };
+		00DC72692B60A74C1F17FCB2 /* OtzariaMiniAppsCatalogSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E99BBE107DB6AA5575E2D8 /* OtzariaMiniAppsCatalogSession.swift */; };
+		5F83108AD38297EC89F5DC80 /* OtzariaMiniAppsCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33FA13EE5D8893C8F1735D72 /* OtzariaMiniAppsCatalogView.swift */; };
 		271517033AF3F4DB5556A1C9 /* OtzariaMiniAppsPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E9DAB057834E634B0EF4FAC /* OtzariaMiniAppsPersistence.swift */; };
 		A8D0FDD98E7AC822576830D0 /* OtzariaMiniAppsDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A0930B3E2A184FCEF2375E /* OtzariaMiniAppsDocument.swift */; };
 		12625FDCCD291F169D6788B2 /* MaktabahBookUpdateSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93BC6D6F42379C09C6C58650 /* MaktabahBookUpdateSafety.swift */; };
@@ -2503,6 +2505,8 @@
 		B547C6A610ED6B855A5FF248 /* AnnotationOriginalEditorLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorLifecycle.swift"; sourceTree = "<group>"; };
 		C4B7F90E14837B2401142E49 /* OtzariaMiniAppsReceiptJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift; sourceTree = SOURCE_ROOT; };
 		24AA94A8A28760FBE845CC8B /* OtzariaMiniAppsCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		A6E99BBE107DB6AA5575E2D8 /* OtzariaMiniAppsCatalogSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift; sourceTree = SOURCE_ROOT; };
+		33FA13EE5D8893C8F1735D72 /* OtzariaMiniAppsCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift; sourceTree = SOURCE_ROOT; };
 		3E9DAB057834E634B0EF4FAC /* OtzariaMiniAppsPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift; sourceTree = SOURCE_ROOT; };
 		43A0930B3E2A184FCEF2375E /* OtzariaMiniAppsDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift; sourceTree = SOURCE_ROOT; };
 		93BC6D6F42379C09C6C58650 /* MaktabahBookUpdateSafety.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BookUpdates/MaktabahBookUpdateSafety.swift"; sourceTree = "<group>"; };
@@ -6158,6 +6162,8 @@
 				8C3C3FCF16863769D7BE6F42 /* OtzariaHanlinConversationStore.swift */,
 				C4B7F90E14837B2401142E49 /* OtzariaMiniAppsReceiptJournal.swift */,
 				24AA94A8A28760FBE845CC8B /* OtzariaMiniAppsCoordinator.swift */,
+				A6E99BBE107DB6AA5575E2D8 /* OtzariaMiniAppsCatalogSession.swift */,
+				33FA13EE5D8893C8F1735D72 /* OtzariaMiniAppsCatalogView.swift */,
 				3E9DAB057834E634B0EF4FAC /* OtzariaMiniAppsPersistence.swift */,
 				43A0930B3E2A184FCEF2375E /* OtzariaMiniAppsDocument.swift */,
 				211B7EF6AFB2FC51C8BCF2D4 /* MaktabahNativeRoutingComposition.swift */,
@@ -7775,6 +7781,8 @@
 				BB72DD22574E9AAA36CB64FB /* OtzariaHanlinConversationStore.swift in Sources */,
 				3865C0F9E0544C8295042E32 /* OtzariaMiniAppsReceiptJournal.swift in Sources */,
 				90B385F55E383935BEAEF25F /* OtzariaMiniAppsCoordinator.swift in Sources */,
+				00DC72692B60A74C1F17FCB2 /* OtzariaMiniAppsCatalogSession.swift in Sources */,
+				5F83108AD38297EC89F5DC80 /* OtzariaMiniAppsCatalogView.swift in Sources */,
 				271517033AF3F4DB5556A1C9 /* OtzariaMiniAppsPersistence.swift in Sources */,
 				A8D0FDD98E7AC822576830D0 /* OtzariaMiniAppsDocument.swift in Sources */,
 				00701EB57805E06E41C36D74 /* MaktabahNativeRoutingComposition.swift in Sources */,
